@@ -124,25 +124,25 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 ## 9. Следующие действия
 
-1. Разблокировать авторизованный Kaggle connector/доступ к приватному Notebook и запустить один bounded read-only run для «Это Кёниг, детка!».
-2. Реализовать узкий incremental inbox в существующем DevCoveer MCP: authenticated Kaggle batch ingest, ChatGPT claim и per-candidate review write. Проверить атомарную запись, same-key replay и поведение при падении kernel/task.
-3. Подключить текущую SQLite checkpoint к private Kaggle Dataset и проверить сохранение/readback; настроить plaintext weekly backup в private Yandex bucket и проверить восстановление.
-4. Получить первые 30–50 последовательных оригинальных permalink/texts, сохранить оригиналы и реальные read receipts; не учитывать TeleMax/snippets как verified corpus.
-5. Сопоставить фактические claims из постов с полными источниками РКБ; оценить качество и полезность комментариев.
-6. Завершить VibePublish PR #248 и live-приёмку exact post read, VK comment create/readback; отдельно проверить возможность читать полный comment thread/replies. Не включать production до доказанного результата.
-7. Добавить сохранение фактической переписки: original post → project comment → replies. Автоответ через РКБ не внедрять.
-8. После проверки source-backed Preview выполнить одну контролируемую debug-публикацию на другом посте, затем отдельно принять production flow и лимит 40/day.
+1. Восстановить авторизованный Kaggle connector/доступ к приватному Notebook и убедиться, что в mounted encrypted inputs уже есть VK_SERVICE_TOKEN и (при необходимости) VK_USER_TOKEN. Сами значения в чат/Git не передавать.
+2. Запустить один bounded read-only run для «Это Кёниг, детка!». Проверить фактическое число wall items, до 30 неприкреплённых owner-wall постов, exact permalink/text, сработавшую роль сессии, run receipt и preview-outbox.
+3. Реализовать и проверить сохранение SQLite checkpoint между запусками: upload новой версии private Kaggle Dataset и точный readback. До этого output текущего run — временный артефакт, не постоянная база.
+4. Разобрать первую выборку по РКБ и проверить разнообразие комментариев на фактических постах; применить UR-022 и редакторский стандарт. Не подгонять правила по нескольким удачным примерам.
+5. Завершить VibePublish PR #248 и live-приёмку exact target read, VK comment create/readback; отдельно проверить VK comment-thread replies. Не публиковать, пока этот путь не принят.
+6. После source-backed Preview выполнить одну контролируемую debug-публикацию на новом посте, который ещё не получал preview/publish reservation; сохранить реальный receipt и точный readback.
+7. Только после проверки фактической переписки и глобального cap/dedupe отдельно принимать production. Автоответы на replies пока не внедрять.
 
-## 10. Текущая архитектура monitoring и scheduled handoff
+## 10. Текущая архитектура первого пилота и future handoff
 
-Актуальный документ: [общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md). Ранний документ [Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) читать только исторически, с учётом позднейших решений.
+Первый пилот описан в [one-off Preview task](docs/operations/CHATGPT_SCHEDULED_TASK.md). Целевая архитектура будущего incremental handoff — в [общем документе](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md).
 
-- Единственная основная SQL-база — SQLite внутри private Kaggle Dataset; запросы к ней выполняются внутри Kaggle Notebook. DevCoveer не держит постоянную копию и не исполняет основную SQL.
-- После commit каждой страницы VK Notebook формирует небольшой batch выбранных кандидатов и отправляет его в durable inbox уже работающего DevCoveer public MCP. Inbox — компактная delivery/review-запись, не вторая crawler DB.
-- Scheduled ChatGPT task получает список постов как результат вызова rkb_comment_claim_batch(request_key, limit), а не из финального Notebook output. После анализа конкретного кандидата она сохраняет draft/abstain через rkb_comment_record_review(candidate_id, request_key, result). Эти MCP tools ещё не реализованы и не развёрнуты.
-- Следующий Kaggle run синхронизирует inbox receipts/reviews назад в основную SQLite. DevCoveer очищает подробные inbox payloads только после подтверждённого checkpoint sync; стабильные target tombstones сохраняют запрет повторного использования owner_id + post_id.
-- Еженедельная резервная копия — обычный SQLite-файл (без отдельного шифрования файла) в private Yandex Object Storage. DevCoveer не хранит backup базы.
-- Основная SQLite также хранит original post → project comment → replies (UR-021). Чтение replies через VibePublish нужно проверить на реальном comment thread. Будущий auto-reply через РКБ пока не внедрять.
+- **Текущий рабочий путь:** Kaggle Notebook получает зашифрованные VK sessions из mounted inputs; сам вызывает groups.getById и wall.get для eto_koenig; исключает закреплённый пост; сохраняет до 30 sequential owner-wall items, полный original_text, permalink, author ID, дату, метрики и безопасные refs вложений.
+- **Текущий handoff:** Notebook записывает preview-outbox.json, run-receipt.json и SQLite в Kaggle run output. ChatGPT получает JSON из output конкретного run. Нет permanent Dataset-version upload и нет DevCoveer inbox в текущем рабочем пути.
+- **Session policy:** service session — primary; optional user session — fallback только на явную auth/token error. Private-wall/access denied не обходится заменой сессии. Ни один секрет не попадает в output.
+- **Permanent state:** SQLite schema содержит source posts, candidate reservations, comment_threads и comment_replies. Но текущий notebook пока не публикует новую версию private Kaggle Dataset, поэтому persistence между run-ами не принята.
+- **Future only:** incremental inbox в существующем DevCoveer public MCP может заменить one-off output, если при дальнейшей работе будет конкретная необходимость доставлять batches до завершения kernel. MCP tools/endpoint не реализованы. До появления этой необходимости не добавлять второй сервис/очередь.
+- **Replies:** код содержит wall.getComments read-only adapter и conversation storage, но live формат/полнота replies не проверены. Отсутствие ответов можно фиксировать только после successful provider read, а не по отсутствию записей в базе.
+- **Writer boundary:** VibePublish остаётся отдельным writer-контуром; исходные стены для первого пилота не читаются через VibePublish. Автоответ на replies через РКБ не внедрять.
 
 ## 11. Основные ссылки
 
