@@ -138,7 +138,7 @@ class VKMonitorTests(unittest.TestCase):
 
     def test_discovery_registry_accepts_signed_profile_and_group_ids(self):
         store = Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=2, user_ids=[22, -33], scanned=2)
+        store.save_discovery_page(-10, "managers", offset=0, total=2, user_ids=[22, -33], scanned=2)
         self.assertEqual([x["user_id"] for x in store.pending_profiles(10)], [-33, 22])
         store.close()
 
@@ -150,7 +150,7 @@ class VKMonitorTests(unittest.TestCase):
                 return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Historic group post"}]}}
             raise AssertionError(method)
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[-33], scanned=1)
+        store.save_discovery_page(-10, "managers", offset=0, total=1, user_ids=[-33], scanned=1)
         sampled = sample_profile(reader, store, -33, posts=1)
         self.assertEqual(sampled["status"], "sampled")
         self.assertEqual(sampled["sample"]["posts"][0]["text_sample"], "Historic group post")
@@ -279,15 +279,48 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(seen[1][1]["offset"], 4)
         store.close()
 
+    def test_discovery_round_robin_visits_managers_friends_and_subscriptions(self):
+        calls = []
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if method == "groups.getMembers":
+                self.assertEqual(params["filter"], "managers")
+                return {"response": {"count": 1, "items": [101]}}
+            if method == "friends.get":
+                return {"response": {"count": 1, "items": [102]}}
+            if method == "users.getSubscriptions":
+                self.assertEqual(params["extended"], 1)
+                return {"response": {"count": 1, "items": [
+                    {"id": 103, "type": "profile", "first_name": "Discovered"}
+                ]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Community")
+        store.add_source(20, "Personal profile")
+        result = run_preview_cycle(
+            reader, store, "balanced-discovery-run",
+            wall_sources=0, discovery_pages=3, profile_samples=0,
+            triage_post=lambda *_: {}, triage_source=lambda *_: {},
+        )
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["metrics"]["discovery_pages"], 3)
+        self.assertEqual(
+            [method for method, _ in calls],
+            ["groups.getMembers", "friends.get", "users.getSubscriptions"],
+        )
+        self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [101, 102, 103])
+        store.close()
+
     def test_discovery_registry_keeps_every_root_relation_for_a_seen_profile(self):
         store = Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        store.save_discovery_page(-10, "managers", offset=0, total=1, user_ids=[22], scanned=1)
         store.save_discovery_page(77, "friends", offset=0, total=1, user_ids=[22], scanned=1)
         rows = store.db.execute(
             "SELECT root_id,relation FROM discovery_hits WHERE user_id=? ORDER BY root_id,relation",
             (22,),
         ).fetchall()
-        self.assertEqual([(r["root_id"], r["relation"]) for r in rows], [(-10, "members"), (77, "friends")])
+        self.assertEqual([(r["root_id"], r["relation"]) for r in rows], [(-10, "managers"), (77, "friends")])
         self.assertEqual(len(store.pending_profiles()), 1)
         store.close()
 
@@ -297,20 +330,20 @@ class VKMonitorTests(unittest.TestCase):
             calls.append(method)
             return {"error": {"error_code": 30, "error_msg": "private"}}
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        self.assertEqual(discover_one_page(reader, store, 77, "followers")["status"], "blocked")
-        self.assertEqual(discover_one_page(reader, store, 77, "followers")["status"], "blocked")
-        self.assertEqual(calls, ["users.getFollowers"])
+        self.assertEqual(discover_one_page(reader, store, 77, "friends")["status"], "blocked")
+        self.assertEqual(discover_one_page(reader, store, 77, "friends")["status"], "blocked")
+        self.assertEqual(calls, ["friends.get"])
         store.close()
 
     def test_profile_sample_is_small_and_waits_for_model_decision(self):
         def transport(method, params):
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"friends": 12000}}]}
             if method == "wall.get":
                 return {"response": {"count": 500, "items": [{"id": 301, "date": 100, "text": "First public post text", "views": {"count": 500}}]}}
             raise AssertionError(method)
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        store.save_discovery_page(-10, "managers", offset=0, total=1, user_ids=[22], scanned=1)
         result = sample_profile(reader, store, 22, posts=1)
         self.assertEqual(result["status"], "sampled")
         self.assertEqual(result["sample"]["audience"], 12000)
@@ -327,12 +360,12 @@ class VKMonitorTests(unittest.TestCase):
     def test_excluded_profile_drops_its_sampled_wall_posts(self):
         def transport(method, params):
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"friends": 12000}}]}
             if method == "wall.get":
                 return {"response": {"count": 1, "items": [{"id": 301, "date": 100, "text": "Sample only"}]}}
             raise AssertionError(method)
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        store.save_discovery_page(-10, "managers", offset=0, total=1, user_ids=[22], scanned=1)
         sample_profile(reader, store, 22, posts=1)
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         store.assess_profile(22, "excluded", "not relevant to monitoring")
@@ -379,7 +412,7 @@ class VKMonitorTests(unittest.TestCase):
                 self.assertEqual(params["filter"], "managers")
                 return {"response": {"count": 1, "items": [22]}}
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"followers": 9000}}]}
+                return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"friends": 9000}}]}
             if method == "wall.get" and params["owner_id"] == 22:
                 return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Profile sample"}]}}
             raise AssertionError((method, params))
