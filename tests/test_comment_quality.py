@@ -24,8 +24,8 @@ class CommentStyleTests(unittest.TestCase):
         self.assertIn("generic_praise_only", result["reasons"])
 
     def test_repeated_opening_is_rejected(self):
-        first = "В архивной описи 1901 года указана прежняя планировка здания."
-        second = "В архивной описи 1910 года уже отмечена новая пристройка."
+        first = "В этой архивной описи 1901 года указана прежняя планировка здания."
+        second = "В этой архивной описи 1910 года отмечена новая пристройка."
         result = assess_comment_style(second, [first])
         self.assertFalse(result["accepted"])
         self.assertIn("repeated_opening", result["reasons"])
