@@ -16,13 +16,15 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from .comment_quality import assess_comment_style
+
 API_URL = "https://api.vk.com/method/"
 API_VERSION = "5.199"
 PAGE_SIZE = 100
 DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
-    "users.getFollowers", "friends.get", "wall.get",
+    "users.getFollowers", "friends.get", "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
 
@@ -50,45 +52,78 @@ def _count(item: Any, key: str = "count") -> int:
 
 
 class VKAPIError(RuntimeError):
-    def __init__(self, method: str, code: int | None = None):
-        self.method, self.code = method, code
+    def __init__(self, method: str, code: int | None = None, message: str = ""):
+        self.method, self.code, self.message = method, code, message
         super().__init__(f"VK {method} failed (code={code})")
 
 
 class VKReader:
-    """Finite read-only VK API client; no write methods are exposed."""
+    """Finite read-only VK API client with a narrowly scoped session fallback."""
 
-    def __init__(self, token: str, *, transport: Callable | None = None, timeout: int = 15):
-        if not isinstance(token, str) or not token.strip():
-            raise ValueError("VK service reader token is required")
+    def __init__(
+        self,
+        token: str,
+        *,
+        fallback_tokens: Sequence[str] = (),
+        transport: Callable | None = None,
+        timeout: int = 15,
+    ):
+        tokens = []
+        for value in (token, *fallback_tokens):
+            if isinstance(value, str) and value.strip() and value.strip() not in tokens:
+                tokens.append(value.strip())
+        if not tokens:
+            raise ValueError("At least one VK read session is required")
         if not 1 <= timeout <= 60:
             raise ValueError("timeout must be 1..60 seconds")
-        self._token, self._transport, self.timeout = token.strip(), transport, timeout
+        self._tokens = tuple(tokens)
+        self._transport, self.timeout = transport, timeout
+        self.active_token_index = 0
+
+    @staticmethod
+    def _may_use_next_session(error: VKAPIError) -> bool:
+        message = error.message.casefold()
+        return error.code == 5 or (
+            error.code == 15
+            and "token" in message
+            and any(word in message for word in ("required", "missing", "invalid", "not provided"))
+        )
 
     def call(self, method: str, params: Mapping[str, Any]) -> Any:
         if method not in READ_METHODS:
             raise ValueError("method is not in the VK read-only allowlist")
-        if self._transport:
-            body = self._transport(method, dict(params))
-        else:
-            form = dict(params, access_token=self._token, v=API_VERSION)
-            request = Request(API_URL + method, data=urlencode(form, doseq=True).encode(),
-                              headers={"Content-Type": "application/x-www-form-urlencoded"})
-            try:
-                with urlopen(request, timeout=self.timeout) as response:
-                    body = json.loads(response.read().decode("utf-8"))
-            except Exception as exc:
-                status = getattr(exc, "code", None)
-                raise VKAPIError(method, status if type(status) is int else None) from None
-        if not isinstance(body, Mapping):
-            raise VKAPIError(method)
-        error = body.get("error")
-        if isinstance(error, Mapping):
-            code = error.get("error_code")
-            raise VKAPIError(method, code if type(code) is int else None)
-        if "response" not in body:
-            raise VKAPIError(method)
-        return body["response"]
+        for token_index, token in enumerate(self._tokens):
+            self.active_token_index = token_index
+            if self._transport:
+                body = self._transport(method, dict(params))
+            else:
+                form = dict(params, access_token=token, v=API_VERSION)
+                request = Request(API_URL + method, data=urlencode(form, doseq=True).encode(),
+                                  headers={"Content-Type": "application/x-www-form-urlencoded"})
+                try:
+                    with urlopen(request, timeout=self.timeout) as response:
+                        body = json.loads(response.read().decode("utf-8"))
+                except Exception as exc:
+                    status = getattr(exc, "code", None)
+                    raise VKAPIError(method, status if type(status) is int else None) from None
+            if not isinstance(body, Mapping):
+                raise VKAPIError(method)
+            error = body.get("error")
+            if isinstance(error, Mapping):
+                code = error.get("error_code")
+                failure = VKAPIError(
+                    method,
+                    code if type(code) is int else None,
+                    str(error.get("error_msg") or ""),
+                )
+                if token_index + 1 < len(self._tokens) and self._may_use_next_session(failure):
+                    continue
+                raise failure
+            if "response" not in body:
+                raise VKAPIError(method)
+            return body["response"]
+        raise VKAPIError(method)
+
 
     def community(self, screen_name: str) -> dict[str, Any]:
         data = self.call("groups.getById", {"group_ids": screen_name, "fields": "members_count,screen_name"})
@@ -109,6 +144,23 @@ class VKReader:
         data = self.call("wall.get", {"owner_id": owner_id, "offset": offset, "count": count})
         if not isinstance(data, Mapping) or not isinstance(data.get("items"), list):
             raise VKAPIError("wall.get")
+        return {"count": _count(data), "items": data["items"]}
+
+    def comment_replies(
+        self, owner_id: int, post_id: int, comment_id: int, *, offset: int = 0, count: int = 100
+    ) -> dict[str, Any]:
+        owner_kind(owner_id)
+        if any(type(value) is not int or value <= 0 for value in (post_id, comment_id)):
+            raise ValueError("post_id and comment_id must be positive integers")
+        if type(offset) is not int or offset < 0 or type(count) is not int or not 1 <= count <= 100:
+            raise ValueError("invalid comment thread page")
+        data = self.call("wall.getComments", {
+            "owner_id": owner_id, "post_id": post_id, "comment_id": comment_id,
+            "offset": offset, "count": count, "sort": "asc", "preview_length": 0,
+            "thread_items_count": 10,
+        })
+        if not isinstance(data, Mapping) or not isinstance(data.get("items"), list):
+            raise VKAPIError("wall.getComments")
         return {"count": _count(data), "items": data["items"]}
 
     def discovery_page(self, root_owner_id: int, relation: str, *, offset: int, count: int) -> dict[str, Any]:
@@ -132,6 +184,30 @@ class VKReader:
         else:
             raise VKAPIError(method)
         return {"items": items, "count": total}
+
+
+def _attachment_references(items: Any) -> list[dict[str, Any]]:
+    """Keep public attachment identifiers/URLs, never media bytes or access keys."""
+    if not isinstance(items, list):
+        return []
+    references = []
+    for attachment in items:
+        if not isinstance(attachment, Mapping):
+            continue
+        kind = attachment.get("type")
+        if not isinstance(kind, str) or not isinstance(attachment.get(kind), Mapping):
+            continue
+        item = attachment[kind]
+        reference: dict[str, Any] = {"type": kind}
+        for key in ("owner_id", "id", "url", "title", "description", "artist", "duration", "date", "ext"):
+            value = item.get(key)
+            if isinstance(value, (str, int, float)) and not isinstance(value, bool):
+                reference[key] = value
+        if kind == "link" and isinstance(item.get("url"), str):
+            reference["url"] = item["url"]
+        if len(reference) > 1:
+            references.append(reference)
+    return references
 
 
 class Portfolio:
@@ -170,6 +246,7 @@ class Portfolio:
           published_at INTEGER NOT NULL, text TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0,
           likes INTEGER NOT NULL DEFAULT 0, comments INTEGER NOT NULL DEFAULT 0,
           reposts INTEGER NOT NULL DEFAULT 0, permalink TEXT NOT NULL, observed_at TEXT NOT NULL,
+          from_id INTEGER, attachments_json TEXT NOT NULL DEFAULT '[]',
           PRIMARY KEY(owner_id,post_id)
         );
         CREATE TABLE IF NOT EXISTS effects(
@@ -203,12 +280,32 @@ class Portfolio:
           decision TEXT NOT NULL CHECK(decision IN ('draft','abstain')),
           result_json TEXT NOT NULL, reviewed_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS comment_threads(
+          owner_id INTEGER NOT NULL, post_id INTEGER NOT NULL,
+          provider_comment_id INTEGER NOT NULL, comment_text TEXT NOT NULL,
+          published_at TEXT NOT NULL, source_post_json TEXT NOT NULL,
+          rkb_evidence_json TEXT NOT NULL DEFAULT '[]', checked_at TEXT,
+          PRIMARY KEY(owner_id,post_id), UNIQUE(owner_id,provider_comment_id)
+        );
+        CREATE TABLE IF NOT EXISTS comment_replies(
+          owner_id INTEGER NOT NULL, post_id INTEGER NOT NULL, reply_id INTEGER NOT NULL,
+          provider_comment_id INTEGER NOT NULL, parent_comment_id INTEGER NOT NULL,
+          author_id INTEGER, published_at INTEGER NOT NULL, text TEXT NOT NULL,
+          attachments_json TEXT NOT NULL DEFAULT '[]', observed_at TEXT NOT NULL,
+          PRIMARY KEY(owner_id,post_id,reply_id)
+        );
         CREATE INDEX IF NOT EXISTS idx_posts_recent ON posts(published_at DESC);
         CREATE INDEX IF NOT EXISTS idx_seen_state ON seen_profiles(state,seen_at);
         CREATE INDEX IF NOT EXISTS idx_effect_stage ON effects(stage,updated_at);
         CREATE INDEX IF NOT EXISTS idx_candidates_status ON candidate_queue(status,created_at);
+        CREATE INDEX IF NOT EXISTS idx_comment_replies_time ON comment_replies(owner_id,post_id,published_at);
         """)
-        self.db.execute("PRAGMA user_version=2")
+        post_columns = {row["name"] for row in self.db.execute("PRAGMA table_info(posts)").fetchall()}
+        if "from_id" not in post_columns:
+            self.db.execute("ALTER TABLE posts ADD COLUMN from_id INTEGER")
+        if "attachments_json" not in post_columns:
+            self.db.execute("ALTER TABLE posts ADD COLUMN attachments_json TEXT NOT NULL DEFAULT '[]'")
+        self.db.execute("PRAGMA user_version=3")
 
     def close(self):
         self.db.close()
@@ -345,17 +442,130 @@ class Portfolio:
                 post_id = p.get("id")
                 if type(post_id) is not int or post_id <= 0: continue
                 exists = self.db.execute("SELECT 1 FROM posts WHERE owner_id=? AND post_id=?", (owner_id, post_id)).fetchone()
+                attachments = _attachment_references(p.get("attachments"))
+                from_id = p.get("from_id") if type(p.get("from_id")) is int else None
                 values = (owner_id, post_id, kind, _count(p, "date"), str(p.get("text") or ""),
                           _count(p.get("views")), _count(p.get("likes")), _count(p.get("comments")),
-                          _count(p.get("reposts")), f"https://vk.com/wall{owner_id}_{post_id}", now)
+                          _count(p.get("reposts")), f"https://vk.com/wall{owner_id}_{post_id}", now,
+                          from_id, json.dumps(attachments, ensure_ascii=False, sort_keys=True))
                 self.db.execute("""
-                  INSERT INTO posts(owner_id,post_id,kind,published_at,text,views,likes,comments,reposts,permalink,observed_at)
-                  VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
+                  INSERT INTO posts(owner_id,post_id,kind,published_at,text,views,likes,comments,reposts,
+                    permalink,observed_at,from_id,attachments_json)
+                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
                     text=excluded.text,views=excluded.views,likes=excluded.likes,
-                    comments=excluded.comments,reposts=excluded.reposts,observed_at=excluded.observed_at
+                    comments=excluded.comments,reposts=excluded.reposts,observed_at=excluded.observed_at,
+                    from_id=excluded.from_id,attachments_json=excluded.attachments_json
                 """, values)
                 inserted += int(exists is None)
         return inserted
+
+    def record_published_comment(
+        self, owner_id: int, post_id: int, provider_comment_id: int, comment_text: str,
+        *, published_at: str | None = None, rkb_evidence: Sequence[Mapping[str, Any]] = (),
+    ) -> dict[str, Any]:
+        if type(provider_comment_id) is not int or provider_comment_id <= 0:
+            raise ValueError("provider_comment_id must be a positive integer")
+        if not isinstance(comment_text, str) or not comment_text.strip():
+            raise ValueError("exact published comment text is required")
+        post = self.db.execute(
+            "SELECT * FROM posts WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+        ).fetchone()
+        if not post:
+            raise ValueError("original VK post is not stored")
+        stamp = published_at or now_utc()
+        source_post = {
+            "owner_id": owner_id, "post_id": post_id, "permalink": post["permalink"],
+            "published_at": post["published_at"], "text": post["text"],
+            "author_id": post["from_id"],
+            "attachments": json.loads(post["attachments_json"] or "[]"),
+        }
+        evidence_json = json.dumps(list(rkb_evidence), ensure_ascii=False, sort_keys=True)
+        existing = self.db.execute(
+            "SELECT * FROM comment_threads WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+        ).fetchone()
+        if existing and (
+            existing["provider_comment_id"] != provider_comment_id
+            or existing["comment_text"] != comment_text
+        ):
+            raise RuntimeError("published comment identity or exact text conflicts with saved thread")
+        with self.db:
+            self.db.execute("""
+              INSERT INTO comment_threads(owner_id,post_id,provider_comment_id,comment_text,
+                published_at,source_post_json,rkb_evidence_json,checked_at)
+              VALUES(?,?,?,?,?,?,?,NULL)
+              ON CONFLICT(owner_id,post_id) DO UPDATE SET
+                source_post_json=excluded.source_post_json,
+                rkb_evidence_json=excluded.rkb_evidence_json
+            """, (owner_id, post_id, provider_comment_id, comment_text, stamp,
+                  json.dumps(source_post, ensure_ascii=False, sort_keys=True), evidence_json))
+        return self.get_comment_conversation(owner_id, post_id)
+
+    def save_comment_replies(
+        self, owner_id: int, post_id: int, provider_comment_id: int,
+        replies: Sequence[Mapping[str, Any]],
+    ) -> dict[str, int]:
+        thread = self.db.execute(
+            "SELECT provider_comment_id FROM comment_threads WHERE owner_id=? AND post_id=?",
+            (owner_id, post_id),
+        ).fetchone()
+        if not thread or thread["provider_comment_id"] != provider_comment_id:
+            raise ValueError("published project comment thread is not registered")
+        now = now_utc()
+        saved = 0
+        with self.db:
+            for reply in replies:
+                reply_id = reply.get("id")
+                if type(reply_id) is not int or reply_id <= 0:
+                    continue
+                parent_id = reply.get("reply_to_comment")
+                if type(parent_id) is not int or parent_id <= 0:
+                    parent_id = provider_comment_id
+                author_id = reply.get("from_id") if type(reply.get("from_id")) is int else None
+                attachments = _attachment_references(reply.get("attachments"))
+                self.db.execute("""
+                  INSERT INTO comment_replies(owner_id,post_id,reply_id,provider_comment_id,
+                    parent_comment_id,author_id,published_at,text,attachments_json,observed_at)
+                  VALUES(?,?,?,?,?,?,?,?,?,?)
+                  ON CONFLICT(owner_id,post_id,reply_id) DO UPDATE SET
+                    parent_comment_id=excluded.parent_comment_id,author_id=excluded.author_id,
+                    published_at=excluded.published_at,text=excluded.text,
+                    attachments_json=excluded.attachments_json,observed_at=excluded.observed_at
+                """, (owner_id, post_id, reply_id, provider_comment_id, parent_id, author_id,
+                      _count(reply, "date"), str(reply.get("text") or ""),
+                      json.dumps(attachments, ensure_ascii=False, sort_keys=True), now))
+                saved += 1
+            self.db.execute(
+                "UPDATE comment_threads SET checked_at=? WHERE owner_id=? AND post_id=?",
+                (now, owner_id, post_id),
+            )
+        return {"received": len(replies), "saved": saved}
+
+    def get_comment_conversation(self, owner_id: int, post_id: int) -> dict[str, Any] | None:
+        row = self.db.execute(
+            "SELECT * FROM comment_threads WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+        ).fetchone()
+        if not row:
+            return None
+        result = dict(row)
+        result["source_post"] = json.loads(result.pop("source_post_json"))
+        result["rkb_evidence"] = json.loads(result.pop("rkb_evidence_json"))
+        result["replies"] = []
+        rows = self.db.execute(
+            "SELECT * FROM comment_replies WHERE owner_id=? AND post_id=? ORDER BY published_at,reply_id",
+            (owner_id, post_id),
+        ).fetchall()
+        for item in rows:
+            reply = dict(item)
+            reply["attachments"] = json.loads(reply.pop("attachments_json"))
+            result["replies"].append(reply)
+        return result
+
+    def comment_threads_to_refresh(self, limit: int = 30) -> list[dict[str, Any]]:
+        rows = self.db.execute(
+            "SELECT owner_id,post_id,provider_comment_id FROM comment_threads "
+            "ORDER BY COALESCE(checked_at,'') LIMIT ?", (limit,)
+        ).fetchall()
+        return [dict(row) for row in rows]
 
     def wall_cursor(self, owner_id: int) -> dict[str, Any] | None:
         row = self.db.execute("SELECT * FROM wall_cursors WHERE owner_id=?", (owner_id,)).fetchone()
@@ -394,6 +604,9 @@ class Portfolio:
             "source_type": str(item["kind"]),
             "source_title": str(item["source_title"]),
             "published_at": int(item["published_at"]),
+            "author_id": item.get("from_id"),
+            "original_text": str(item.get("text") or ""),
+            "attachments": json.loads(item.get("attachments_json") or "[]"),
             "audience": int(item["audience"]),
             "views": int(item["views"]),
             "likes": int(item["likes"]),
@@ -550,6 +763,27 @@ class Portfolio:
                 self.db.rollback()
             raise
 
+    def recent_comment_texts(self, limit: int = 20, exclude_candidate_id: str | None = None) -> list[str]:
+        comments = []
+        published = self.db.execute(
+            "SELECT comment_text FROM comment_threads ORDER BY published_at DESC LIMIT ?", (limit,)
+        ).fetchall()
+        comments.extend(row["comment_text"] for row in published if row["comment_text"])
+        reviews = self.db.execute(
+            "SELECT candidate_id,result_json FROM candidate_reviews ORDER BY reviewed_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        for row in reviews:
+            if row["candidate_id"] == exclude_candidate_id:
+                continue
+            try:
+                draft = json.loads(row["result_json"]).get("draft_comment")
+            except (TypeError, ValueError):
+                draft = None
+            if isinstance(draft, str) and draft.strip():
+                comments.append(draft)
+        return comments[:limit]
+
     def record_candidate_review(self, candidate_id_value: str, request_key: str, result: Mapping[str, Any]) -> dict[str, Any]:
         """Persist one RKB review and its preview effect atomically."""
         if not isinstance(candidate_id_value, str) or not isinstance(request_key, str):
@@ -562,6 +796,17 @@ class Portfolio:
             raise ValueError("draft decision requires draft_comment")
         if decision == "abstain" and draft:
             raise ValueError("abstain must not contain a draft_comment")
+        if decision == "draft":
+            saved = self.db.execute(
+                "SELECT request_key,result_json FROM candidate_reviews WHERE candidate_id=?",
+                (candidate_id_value,),
+            ).fetchone()
+            if not saved:
+                style = assess_comment_style(
+                    draft, self.recent_comment_texts(exclude_candidate_id=candidate_id_value)
+                )
+                if not style["accepted"]:
+                    raise ValueError("comment style guard rejected draft: " + ", ".join(style["reasons"]))
         quality = result.get("quality_score")
         if quality is not None and (type(quality) not in (int, float) or not 0 <= quality <= 1):
             raise ValueError("quality_score must be in [0,1]")
@@ -878,6 +1123,35 @@ def run_preview_cycle(reader: VKReader, store: Portfolio, run_id: str, *, wall_s
         return {"run_id":run_id,"status":status,"metrics":metrics,"candidate_queue":queue,"profile_review_queue":reviews}
     except Exception:
         store.finish_run(run_id,"failed",metrics); raise
+
+
+def sync_comment_replies(
+    reader: VKReader, store: Portfolio, owner_id: int, post_id: int, comment_id: int, *, pages: int = 1
+) -> dict[str, int]:
+    """Read one registered project's VK comment thread and persist its replies."""
+    if type(pages) is not int or not 1 <= pages <= 20:
+        raise ValueError("reply page count must be 1..20")
+    received = saved = 0
+    for page_number in range(pages):
+        page = reader.comment_replies(
+            owner_id, post_id, comment_id, offset=page_number * 100, count=100
+        )
+        raw_items = page["items"]
+        replies = []
+        for item in raw_items:
+            if not isinstance(item, Mapping):
+                continue
+            thread = item.get("thread")
+            if isinstance(thread, Mapping) and isinstance(thread.get("items"), list):
+                replies.extend(reply for reply in thread["items"] if isinstance(reply, Mapping))
+            elif item.get("id") != comment_id:
+                replies.append(item)
+        result = store.save_comment_replies(owner_id, post_id, comment_id, replies)
+        received += result["received"]
+        saved += result["saved"]
+        if len(raw_items) < 100:
+            break
+    return {"received": received, "saved": saved}
 
 
 def rank_candidates(items: Sequence[Mapping[str,Any]], *, limit: int=5):
