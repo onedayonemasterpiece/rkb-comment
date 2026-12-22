@@ -30,7 +30,7 @@ PAGE_SIZE = 100
 DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
-    "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
+    "users.getFollowers", "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
     "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
@@ -531,12 +531,16 @@ class VKReader:
     def discovery_page(self, root_owner_id: int, relation: str, *, offset: int, count: int) -> dict[str, Any]:
         if type(offset) is not int or offset < 0 or type(count) is not int or not 1 <= count <= PAGE_SIZE:
             raise ValueError("invalid discovery page")
-        if relation == "managers" and root_owner_id < 0:
+        if relation == "members" and root_owner_id < 0:
             data = self.call("groups.getMembers", {
-                "group_id": abs(root_owner_id), "filter": "managers",
-                "offset": offset, "count": count,
+                "group_id": abs(root_owner_id), "offset": offset, "count": count,
             })
             method = "groups.getMembers"
+        elif relation == "followers" and root_owner_id > 0:
+            data = self.call("users.getFollowers", {
+                "user_id": root_owner_id, "offset": offset, "count": count,
+            })
+            method = "users.getFollowers"
         elif relation == "friends" and root_owner_id > 0:
             data = self.call("friends.get", {"user_id": root_owner_id, "offset": offset, "count": count})
             method = "friends.get"
@@ -1789,9 +1793,9 @@ def run_preview_cycle(
         if stop_reason is None:
             relation_queues = {"managers": [], "friends": [], "subscriptions": []}
             for source in store.sources(300):
-                # Community roots expose only their public manager list; personal
-                # roots expose friends and subscriptions. Never enumerate all members.
-                relations = ["managers"] if source["kind"] == "community" else ["friends", "subscriptions"]
+                # Each discovery page is deliberately small (25 IDs); profile sample decisions
+                # are capped separately. Never walk a full community/profile list in one run.
+                relations = ["members"] if source["kind"] == "community" else ["followers", "friends", "subscriptions"]
                 for relation in relations:
                     state = store.discovery_state(source["owner_id"], relation)
                     if not state["complete"] and not state["blocked"]:
@@ -1799,7 +1803,7 @@ def run_preview_cycle(
                             (state.get("updated_at") or "", source["owner_id"], relation)
                         )
             jobs = []
-            relation_order = ("managers", "friends", "subscriptions")
+            relation_order = ("members", "followers", "friends", "subscriptions")
             position = 0
             while len(jobs) < discovery_pages and any(
                 position < len(relation_queues[relation]) for relation in relation_order
@@ -1810,7 +1814,7 @@ def run_preview_cycle(
                 position += 1
             for _, root_id, relation in jobs:
                 try:
-                    result = discover_one_page(reader, store, root_id, relation)
+                    result = discover_one_page(reader, store, root_id, relation, count=25)
                     metrics["discovery_pages"] += 1
                     metrics["new_sources_discovered"] += len(result.get("new_profiles", []))
                     metrics["blocked"] += int(result["status"] == "blocked")
