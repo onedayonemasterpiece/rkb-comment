@@ -26,7 +26,7 @@ class VKMonitorTests(unittest.TestCase):
     def test_prefilter_keeps_implicit_local_context_without_region_keywords(self):
         post = {
             "id": 901,
-            "text": "Сегодня опять прошёл по знакомому двору. Дом изменился, а истории жителей остались.",
+            "text": "Сегодня опять прошёл по знакомому двору. Дом изменился, а жители по-прежнему узнают друг друга.",
         }
         result = deterministic_post_prefilter(post, source_context="Публичный профиль местного автора")
         self.assertTrue(result["send_to_opencode"])
