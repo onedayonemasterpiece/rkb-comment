@@ -129,7 +129,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("audit_post=record_post_audit", cycle)
         self.assertIn("audit_source_sample=record_source_audit", cycle)
         self.assertIn("triage-audit.json", output)
-        self.assertIn("deterministic_prefilter", output)
+        self.assertIn('"deterministic_prefilter"', cycle)
         self.assertIn("source_samples", output)
         self.assertIn("audit_post", module)
         self.assertIn("audit_source_sample", module)
