@@ -42,7 +42,7 @@ def _normalise(value: str) -> str:
 
 def _opening_signature(value: str) -> str:
     words = re.findall(r"[а-яa-z0-9]+", _normalise(value))
-    meaningful = [word for word in words if word not in _STOP_WORDS]
+    meaningful = [word for word in words if word not in _STOP_WORDS and not word.isdigit()]
     return " ".join(meaningful[:4])
 
 
