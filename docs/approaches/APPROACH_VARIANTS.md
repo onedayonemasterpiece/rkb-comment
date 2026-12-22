@@ -153,7 +153,7 @@
 
 В отдельном offline prototype package, приложенном к этой работе:
 - prototype/vk_monitor.py;
-- tests/test_vk_monitor.py — 14 passed на synthetic transport;
+- tests/test_vk_monitor.py — 15 passed на synthetic transport;
 - notebooks/vk-monitor-prototype.ipynb — read-only, no VK writer;
 - kernel-metadata.template.json.
 
