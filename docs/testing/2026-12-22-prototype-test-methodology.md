@@ -208,7 +208,7 @@ VibePublish PR #248 открыт и не установлен. В исходни
 
 ## Дополнение 22.12.2026: прямое чтение VK внутри Kaggle
 
-Первый live-read этап выполняется из Kaggle Notebook, а не через VibePublish. Порядок сессий: VK service token primary, optional personal VK session fallback только на явную ошибку отсутствующего/недействительного токена; private-wall/access denied не должен запускать переключение токена. Значения находятся только в зашифрованном split-dataset payload. Точный оригинальный текст, permalink, author ID, метрики и безопасные ссылки вложений сохраняются в Kaggle SQLite и одноразовый `preview-outbox.json`.
+Первый live-read этап выполняется из одного общего Kaggle Notebook `rkb-vk-comments-monitor`, а не через VibePublish. Он принимает массив `sources` для сообществ и публичных профилей. Для всех запусков используется только постоянная сессия `VK_USER_TOKEN_RKB_COMMENTS` из защищённого RKB окружения; общие `VK_USER_TOKEN` / `VK_SERVICE_TOKEN` и session fallback не используются. Сессия передаётся только в encrypted private Dataset. Live run 22.12.2026 успешно прочитал 30 записей `eto_koenig`, сохранил оригиналы/permalink/metadata в SQLite и сформировал `preview-outbox.json`.
 
 Проверять отдельно: фактическое количество wall.get items, порядок/полноту первых 30 элементов, полный текст без усечения, точный owner_id/post_id в permalink, факт записи SQLite checkpoint и наличие output файла. Полный `count` стены не равен числу прочитанных элементов. Если фактически возвращено меньше 30 записей, receipt должен показывать `partial`, а не `complete`.
 
