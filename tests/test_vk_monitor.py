@@ -9,6 +9,7 @@ from prototype.vk_monitor import (
     candidate_id,
     collect_wall,
     deterministic_post_prefilter,
+    high_confidence_comment_candidate,
     parse_opencode_json_events,
     validate_opencode_triage,
     discover_one_page,
@@ -49,11 +50,108 @@ class VKMonitorTests(unittest.TestCase):
         result = deterministic_post_prefilter(post)
         self.assertTrue(result["send_to_opencode"])
 
+    def test_shortlist_gate_requires_historical_anchor_and_commentability(self):
+        base = {
+            "decision": "keep", "history_relevance": "strong",
+            "regional_relevance": "explicit", "historical_anchor": "strong",
+            "commentability": "high", "media_unverified": False,
+        }
+        self.assertTrue(high_confidence_comment_candidate(base))
+        self.assertFalse(high_confidence_comment_candidate({**base, "historical_anchor": "plausible"}))
+        self.assertFalse(high_confidence_comment_candidate({**base, "commentability": "medium"}))
+        self.assertFalse(high_confidence_comment_candidate({**base, "media_unverified": True}))
+        self.assertFalse(high_confidence_comment_candidate({**base, "decision": "maybe"}))
+
+    def test_prefilter_does_not_use_source_name_as_historical_evidence(self):
+        post = {"id": 914, "text": "Рил Кёниг. Ратсхоф", "attachments": [{"type": "photo", "photo": {"id": 1}}]}
+        result = deterministic_post_prefilter(
+            post, source_context="Калининградская область — локальный гид по Кёнигсбергу"
+        )
+        self.assertTrue(result["send_to_opencode"])
+        self.assertNotIn("history_or_memory_marker", result["signals"])
+        self.assertIn("source_context_locality_hint", result["signals"])
+        self.assertIn("media_content_unverified", result["signals"])
+
+    def test_prefilter_keeps_short_local_heritage_news_for_opencode(self):
+        post = {"id": 915, "text": "На Литовском валу снесли старый Дом пожарных в Кёнигсберге."}
+        result = deterministic_post_prefilter(post, source_context="guide_registry; Калининградская область")
+        self.assertTrue(result["send_to_opencode"])
+        self.assertIn("history_or_memory_marker", result["signals"])
+
+    def test_reader_waits_with_injected_jitter_before_each_request(self):
+        delays, calls = [], []
+        reader = VKReader(
+            "fixture",
+            transport=lambda method, params: calls.append(method) or {"response": {"count": 0, "items": []}},
+            request_delay_range=(2.0, 4.0),
+            sleep_fn=delays.append,
+            uniform_fn=lambda low, high: 3.25,
+        )
+        reader.wall(-10, count=1)
+        reader.wall(-10, count=1)
+        self.assertEqual(delays, [3.25, 3.25])
+        self.assertEqual(reader.request_count, 2)
+        self.assertEqual(calls, ["wall.get", "wall.get"])
+
+    def test_reader_stops_without_retry_after_vk_flood_control(self):
+        calls = []
+        def transport(method, params):
+            calls.append(method)
+            return {"error": {"error_code": 9, "error_msg": "Flood control"}}
+        reader = VKReader("dedicated-session", fallback_tokens=["must-not-be-used"], transport=transport)
+        with self.assertRaises(VKAPIError) as raised:
+            reader.wall(-10, count=1)
+        self.assertEqual(raised.exception.code, 9)
+        self.assertTrue(reader.rate_limited)
+        with self.assertRaises(VKAPIError):
+            reader.wall(-10, count=1)
+        self.assertEqual(calls, ["wall.get"])
+        self.assertEqual(reader.request_count, 1)
+
+    def test_subscriptions_discovery_normalizes_profiles_and_communities(self):
+        def transport(method, params):
+            self.assertEqual(method, "users.getSubscriptions")
+            self.assertEqual(params["extended"], 1)
+            return {"response": {"count": 3, "items": [
+                {"id": 101, "type": "profile", "first_name": "A"},
+                {"id": 202, "type": "page", "name": "Local group"},
+                {"id": 303, "type": "group", "name": "Another group"},
+            ]}}
+        reader = VKReader("fixture", transport=transport)
+        page = reader.discovery_page(77, "subscriptions", offset=0, count=20)
+        self.assertEqual([x["owner_id"] for x in page["items"]], [101, -202, -303])
+
+    def test_discovery_registry_accepts_signed_profile_and_group_ids(self):
+        store = Portfolio()
+        store.save_discovery_page(-10, "members", offset=0, total=2, user_ids=[22, -33], scanned=2)
+        self.assertEqual([x["user_id"] for x in store.pending_profiles(10)], [-33, 22])
+        store.close()
+
+    def test_discovered_group_sampling_keeps_text_only_in_memory(self):
+        def transport(method, params):
+            if method == "groups.getById":
+                return {"response": {"groups": [{"id": 33, "name": "Local history group", "members_count": 500}]}}
+            if method == "wall.get":
+                return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Historic group post"}]}}
+            raise AssertionError(method)
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[-33], scanned=1)
+        sampled = sample_profile(reader, store, -33, posts=1)
+        self.assertEqual(sampled["status"], "sampled")
+        self.assertEqual(sampled["sample"]["posts"][0]["text_sample"], "Historic group post")
+        stored = store.profile_review_queue(1)[0]["sample"]
+        self.assertNotIn("text_sample", stored["posts"][0])
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 0)
+        store.assess_profile(-33, "included", "local heritage group")
+        self.assertEqual(store.sources(10)[0]["owner_id"], -33)
+        store.close()
+
     def test_opencode_ndjson_text_event_is_parsed_and_validated(self):
         import json
         answer = {
             "post_id": 905, "decision": "maybe", "history_relevance": "plausible",
-            "regional_relevance": "implicit", "score": 54,
+            "regional_relevance": "implicit", "historical_anchor": "plausible",
+            "commentability": "medium", "media_unverified": False, "score": 54,
             "reason": "Местный контекст вероятен, хотя в тексте нет названия города.",
             "signals": ["implicit_local_context"],
         }
@@ -79,18 +177,19 @@ class VKMonitorTests(unittest.TestCase):
         triage = {
             "deterministic_prefilter": {"send_to_opencode": True, "bucket": "contextual_review", "signals": []},
             "opencode": {
-                "post_id": 907, "decision": "maybe", "history_relevance": "plausible",
-                "regional_relevance": "implicit", "score": 51,
+                "post_id": 907, "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "implicit", "historical_anchor": "strong",
+                "commentability": "high", "media_unverified": False, "score": 91,
                 "reason": "The local context is implied.", "signals": ["implicit_context"],
             },
             "opencode_cli_version": "2.6.4", "opencode_model": "opencode/big-pickle",
         }
         store.save_wall_page(-99, [{"id": 907, "date": 100, "text": "Original", "_rkb_triage": triage}])
         row = store.db.execute("SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=907").fetchone()
-        self.assertIn('"decision": "maybe"', row["triage_json"])
+        self.assertIn('"decision": "keep"', row["triage_json"])
         store.enqueue_candidates()
         candidate = store.list_pending_candidates()[0]
-        self.assertEqual(candidate["opencode_triage"]["opencode"]["decision"], "maybe")
+        self.assertEqual(candidate["opencode_triage"]["opencode"]["decision"], "keep")
         store.close()
 
     def test_signed_owner_identity_covers_community_and_profile(self):
@@ -201,7 +300,9 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(result["sample"]["audience"], 12000)
         review = store.profile_review_queue()[0]
         self.assertEqual(len(store.profile_review_queue()), 1)
-        self.assertEqual(review["sample"]["posts"][0]["text_sample"], "First public post text")
+        self.assertEqual(review["sample"]["posts"][0]["text_length"], len("First public post text"))
+        self.assertNotIn("text_sample", review["sample"]["posts"][0])
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         self.assertEqual(store.sources(), [])
         store.assess_profile(22, "included", "active public wall; relevant posts")
         self.assertEqual(store.sources()[0]["owner_id"], 22)
@@ -217,36 +318,44 @@ class VKMonitorTests(unittest.TestCase):
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
         sample_profile(reader, store, 22, posts=1)
-        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         store.assess_profile(22, "excluded", "not relevant to monitoring")
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         store.close()
 
-    def test_wall_scan_resumes_to_a_previous_timestamp_watermark(self):
-        first_run = True
+    def test_wall_scan_marks_only_ids_and_persists_keep_posts(self):
+        items = [{"id": 1000-i, "date": 300-i, "text": f"P{i}"} for i in range(5)]
         def transport(method, params):
-            nonlocal first_run
-            if method != "wall.get":
-                raise AssertionError(method)
-            if first_run:
-                if params["offset"] == 0:
-                    items = [{"id": 1000-i, "date": 300-i, "text": f"P{i}"} for i in range(100)]
-                else:
-                    items = [{"id": 800, "date": 180, "text": "Older"}]
-                return {"response": {"count": 101, "items": items}}
-            return {"response": {"count": 102, "items": [{"id": 1100, "date": 310, "text": "New"}, {"id": 1000, "date": 300, "text": "P0"}]}}
+            if method != "wall.get" or params.get("filter") != "owner":
+                raise AssertionError((method, params))
+            return {"response": {"count": len(items), "items": items}}
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.add_source(-10, "Community", 1000)
-        first = collect_wall(reader, store, store.sources()[0], pages=2)
-        self.assertEqual(first["new_posts"], 101)
-        self.assertEqual(store.sources()[0]["watermark"], 300)
-        first_run = False
-        second = collect_wall(reader, store, store.sources()[0], pages=2)
-        self.assertEqual(second["new_posts"], 1)
-        self.assertEqual(store.sources()[0]["watermark"], 310)
+        def triage(post, source, prefilter):
+            if post["id"] == 1000:
+                return {
+                    "post_id": post["id"], "decision": "maybe", "history_relevance": "plausible",
+                    "regional_relevance": "implicit", "historical_anchor": "plausible",
+                    "commentability": "medium", "media_unverified": False, "score": 55,
+                    "reason": "A place name without a concrete historical anchor.", "signals": [],
+                }
+            return {
+                "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "media_unverified": False, "score": 95,
+                "reason": "A concrete local historical fact.", "signals": ["named_historical_anchor"],
+            }
+        first = collect_wall(reader, store, store.sources()[0], pages=1, max_new_posts=2, triage_post=triage)
+        self.assertEqual(first["new_posts_seen"], 2)
+        self.assertEqual(first["shortlisted_posts_saved"], 1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM scan_marks").fetchone()[0], 2)
+        second = collect_wall(reader, store, store.sources()[0], pages=1, max_new_posts=2, triage_post=triage)
+        self.assertEqual(second["new_posts_seen"], 2)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 3)
         store.close()
 
-    def test_read_only_run_outputs_group_posts_and_discovered_profile_review(self):
+    def test_read_only_run_outputs_high_confidence_posts_and_discovers_profiles(self):
         def transport(method, params):
             if method == "wall.get" and params["owner_id"] == -10:
                 return {"response": {"count": 1, "items": [{"id": 500, "date": 300, "text": "Group post", "views": {"count": 700}}]}}
@@ -258,18 +367,37 @@ class VKMonitorTests(unittest.TestCase):
                 return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Profile sample"}]}}
             raise AssertionError((method, params))
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        store.add_source(-10, "Seed community", 10000)
-        result = run_preview_cycle(reader, store, "fixture-run-1", wall_sources=1,
-                                   wall_pages=1, discovery_pages=1, profile_samples=1)
+        store.add_source(-10, "Seed community", 10000, source_kind="guide_project", base_region="Kaliningrad Oblast")
+        triage_post = lambda post, source, prefilter: {
+            "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
+            "regional_relevance": "explicit", "historical_anchor": "strong",
+            "commentability": "high", "media_unverified": False, "score": 95,
+            "reason": "A concrete local historical fact.", "signals": ["named_historical_anchor"],
+        }
+        triage_source = lambda sample: {
+            "decision": "review", "reason": "The sampled wall is too short to establish sustained local heritage coverage."
+        }
+        result = run_preview_cycle(
+            reader, store, "fixture-run-1", wall_sources=1, wall_pages=1,
+            discovery_pages=1, profile_samples=1, posts_per_source=2,
+            triage_post=triage_post, triage_source=triage_source,
+        )
         self.assertEqual(result["status"], "complete")
         self.assertEqual(result["candidate_queue"][0]["candidate_id"], "vk:-10:500")
-        self.assertEqual(result["profile_review_queue"][0]["user_id"], 22)
+        self.assertEqual(
+            store.db.execute("SELECT state FROM seen_profiles WHERE user_id=22").fetchone()["state"],
+            "review",
+        )
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         effects = store.db.execute("SELECT stage,mode FROM effects WHERE owner_id=-10 AND post_id=500").fetchone()
         self.assertIsNone(effects)
         queued = store.db.execute("SELECT status FROM candidate_queue WHERE owner_id=-10 AND post_id=500").fetchone()
         self.assertEqual(queued["status"], "pending")
-        second = run_preview_cycle(reader, store, "fixture-run-2", wall_sources=1,
-                                   wall_pages=1, discovery_pages=1, profile_samples=1)
+        second = run_preview_cycle(
+            reader, store, "fixture-run-2", wall_sources=1, wall_pages=1,
+            discovery_pages=0, profile_samples=1, posts_per_source=2,
+            triage_post=triage_post, triage_source=triage_source,
+        )
         self.assertEqual([x["candidate_id"] for x in second["candidate_queue"]], ["vk:-10:500"])
         store.close()
 
