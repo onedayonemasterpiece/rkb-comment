@@ -67,20 +67,24 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 ### Что сделано в исходниках 22.12.2026
 
-В репозитории `onedayonemasterpiece/vibepublish` подготовлена и отправлена на review ветка `chatgpt/vk-public-read-comments`:
-- **PR:** https://github.com/onedayonemasterpiece/vibepublish/pull/247
-- **Commit:** `4b6e90e29ded6330c1d684c9f47707973438a26d`
-- public feed и точная VK wall-ссылка могут читаться через service-role reader, без создания foreign destination binding;
+В репозитории `onedayonemasterpiece/vibepublish` подготовлена чистая ветка непосредственно от актуального `main`:
+- **PR:** https://github.com/onedayonemasterpiece/vibepublish/pull/248
+- **Branch:** `chatgpt/vk-public-read-comments-clean`
+- **Commit:** `d00574bc62e9e7f4f68fd7a66f803b5e1a9bb3ef`
+- Compare с GitHub `main`: ahead by 1, behind by 0; ровно 18 файлов по задаче. Предыдущий PR #247 закрыт как superseded из-за унаследованных посторонних изменений; он не merged.
+- public feed и точная VK wall-ссылка читаются через VK service/reader, без создания foreign destination binding;
 - публичность группы и точная идентичность стены/поста проверяются до чтения/комментария;
 - комментарий создаётся через user/editor методом `wall.createComment` с неизменным VK `guid`; точное подтверждение — через `wall.getComment`;
-- comment ID сохраняется как `comment_id`, отдельно от ID поста; lost-ACK проверяется через существующий worker same-attempt reconciliation, новый локальный retry loop не добавлялся;
+- comment ID сохраняется как `comment_id`, отдельно от ID поста; lost-ACK восстанавливается существующим worker same-attempt reconciliation с тем же `guid`, новый local retry loop не добавлялся;
 - для reply используется узкое разрешение на одну операцию; постоянные права binding не расширяются;
-- обычная публикация постов остаётся в прежнем маршруте и по-прежнему проходит существующую проверку собственных прав на паблик;
-- production bootstrap связывает `VK_SERVICE_TOKEN` с reader и `VK_USER_TOKEN3` с editor/media; systemd unit и installer validator обновлены. Секреты не читались.
+- публикация самостоятельных постов остаётся в прежнем маршруте и проходит существующую проверку собственных прав;
+- production bootstrap связывает `VK_SERVICE_TOKEN` с reader и актуальный main-approved `VK_USER_TOKEN1` с editor/media. Installer validator и source systemd unit требуют оба selector. Значения секретов не читались.
 
-**Проверки:** выбранный regression/contract/deployment-набор завершился **175 passed, 198 subtests passed**. Полный `pytest -q` был запущен, но сборка тестов остановилась с 17 environment errors из-за отсутствующих в текущем devserver `telethon` и `playwright`. Ничего не устанавливалось для обхода этого ограничения.
+**Проверки после переноса на актуальный main:** выбранный regression/contract/deployment-набор завершился **167 passed, 187 subtests passed** за 31,49 секунды. Включены публичный feed/item, закрытая стена, точный comment readback, same-GUID lost-ACK recovery (один фактический комментарий), production credential split, сохранение старых own-alias reads, VK destination, URL schema и systemd installer validation.
 
-**Текущий статус:** PR открыт, не смержен; production unit не установлен и не перезапускался; реальные VK token scopes и live provider read/comment не проверялись. Никаких VK постов или комментариев не создавалось. Для live-приёмки потребуется отдельный согласованный тестовый пост и безопасная проверка уже существующих credentials.
+Полный `pytest -q` в этом devserver ранее остановился при collection с 17 environment errors из-за отсутствующих `telethon` и `playwright`. Никакие зависимости не устанавливались для обхода этого ограничения.
+
+**Текущий статус:** PR #248 открыт, не смержен; production unit не установлен и не перезапускался; реальные VK token scopes и live provider read/comment не проверялись. Никаких VK постов или комментариев не создавалось. Для live-приёмки потребуется отдельный согласованный тестовый пост и безопасная проверка существующих credentials.
 
 Исходный аудит до внесения изменений остаётся здесь: [VK access audit — 22.12.2026](docs/research/2026-12-22-vk-access-audit.md). Его описание отсутствовавших методов относится к состоянию исходного кода до локальной ветки и не должно трактоваться как текущее состояние ветки.
 
