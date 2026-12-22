@@ -112,38 +112,20 @@
 - Способы пакетного подтверждения, автоматизации, оценки/ранжирования черновиков и интерфейса остаются предметом отдельного согласования.
 
 
-## 7. Мониторинг VK через Kaggle и OpenCode
+## 8. Мониторинг VK через Kaggle и OpenCode — актуальная корректировка 22.12.2026
 
-### Рассмотренные варианты
+Старая секция 7 ниже по смыслу удалена и заменена этой записью: старые формулировки о native Kaggle schedule и Kaggle Secrets superseded.
 
-| Вариант | Плюсы | Минусы | Решение |
-|---|---|---|---|
-| Один автономный Kaggle Notebook + приватный versioned Dataset + локальная SQLite | Минимум инфраструктуры; native daily schedule; курсоры и outbox переживают запуск; весь сбор/фильтрация/triage в одном месте | Нужен durable checkpoint и проверка доступа ChatGPT к output Dataset | **Рекомендован для MVP** |
-| OpenCode + PostgreSQL внутри контура my-data-hub | Транзакционное хранилище, очереди, FTS/pgvector, восстановление | Значительно тяжелее для одного потока; другая архитектура/цель продукта | Не использовать для MVP |
-| my-daep / 1–4 Kaggle OpenCode workers | Подходит для параллельной coding-оркестрации и worker recovery | Решает другую задачу; supervisor и GitHub handoff избыточны | Не использовать |
-| Отдельный MCP для очереди комментариев | Стабильный машинный API для ChatGPT task | Новый компонент и контракт до подтверждения необходимости | Отложить до live-проверки Kaggle connector |
-| Добавить endpoint очереди в core РКБ | Один API для всего | Смешивает базу доказательств и состояние campaign/comment workflow | Не делать |
-| Файлы outbox в GitHub | Уже существует подключённый GitHub; versioned | Commits ради каждой выгрузки загрязняют repo; ещё один токен в Kaggle | Резервный handoff, не основной storage |
+### Выбранный контур
 
-### Принятая схема
+- Один приватный Kaggle Notebook; один private versioned Dataset для checkpoint/outbox; SQLite внутри notebook.
+- DevCoveer контролирует запуск. Существующий Agent-Crew minute timer проверяет `interval_min`; два запуска в сутки можно реализовать интервалом примерно 720 минут после отдельной настройки агента. Сейчас такой агент и расписание не созданы.
+- Никаких новых сервисов, cron, PostgreSQL, WSS или worker queues на старте.
+- Kaggle API credentials находятся на DevCoveer host. Runtime secrets идут в notebook через два private datasets: `secrets.enc` и отдельный `fernet.key`, оба зашифрованы/закрыты по EventsBot-паттерну. Референс: `events-bot-new/docs/operations/kaggle-secrets.md` и `source_parsing/telegram/service.py::_prepare_kaggle_datasets`.
+- Checkpoint не считается сохранённым, пока DevCoveer не скачал output, не обновил private Dataset и не подтвердил read-back новой версии. Такой round-trip пока не принят.
+- На вход ChatGPT уходит компактный shortlist: `candidate_id` + точный VK permalink. VibePublish читает оригинальный пост только после завершения и live-приёмки PR #248.
+- Handoff private outbox → scheduled ChatGPT task пока не подтверждён. Сначала проверить существующий connector; только при неудаче добавить минимальные read-only `list_pending_candidates`/`get_candidate`. РКБ core не менять.
+- Общий предел — ≤40 опубликованных комментариев/сутки на весь проект и все ChatGPT accounts/tasks. Для гарантии нужен общий ledger статусов и подтверждённых публикаций; независимые лимиты по аккаунтам запрещены.
+- OpenCode — optional triage, не историческая факт-проверка. На текущем live catalog 95 моделей, 10 `free=true`; несколько free endpoints находятся в `quota_exhausted/probe_due`, новые inference receipts отсутствуют. Модель сравнивать только на одних и тех же 30–50 последовательных реальных постах с ручной разметкой.
 
-- один notebook, daily schedule Kaggle;
-- service-token VK только для чтения списка явно отобранных пабликов;
-- курсор отдельно на паблик и уникальность owner_id + post_id;
-- SQLite в notebook; private versioned Kaggle Dataset — durable checkpoint и JSONL outbox;
-- детерминированные маркеры до любого LLM вызова;
-- OpenCode free model для первичной оценки, но не для фактической проверки исторических сведений;
-- ChatGPT scheduled task — поиск РКБ и создание draft; отдельное одобрение владельца на отправку;
-- при неудаче модели сохранять пост как pending, не двигать аналитический статус и не терять курсор.
-
-### OpenCode model scan (22.12.2026)
-
-Live connected catalog через DevCoveer: 95 моделей, 10 с free=true: Big Pickle, DeepSeek V4.1 Flash 1214 Free, Flint 1.1 Free, Hy4 flash Free, Iceman Free, MiMo-V2.6-Flash Free, Muse Ember 1.1 Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free и SubQ Savant 1.4 Free (beta). Только Big Pickle на момент получения списка имела recent-success inference receipt. Остальные — только активный каталог без подтверждённого inference. Каталог DevCoveer не равен тесту из Kaggle.
-
-Unattended OpenCode требует авторизованный provider account/API key; OPENCODE_API_KEY хранить только в Kaggle Secrets. Бесплатный статус динамический и не гарантирует availability или отсутствие rate limits. Текущая стабильная CLI версия на дату записи — v2.6.7; notebook ставит актуальную стабильную версию официальным installer и сохраняет opencode --version в run receipt.
-
-### Очередь и дневной охват
-
-Сначала качественный фильтр, затем ранжирование по реальным просмотрам поста и аудитории паблика. На близких оценках обеспечивать разнообразие источников: сначала по одному подходящему кандидату из разных пабликов, затем следующие кандидаты. Ежедневный общий предел — 40 опубликованных комментариев на все ChatGPT tasks/accounts; диапазон 20–40 не должен превращаться в квоту. См. [подробное решение](2026-12-22-kaggle-monitoring.md).
-
-Универсальность ограничить topic-profile конфигурацией (сейчас история Калининграда/Восточной Пруссии). Общую платформу мониторинга выделять только после появления второго реального потребителя.
+Подробные основания, точные статусы и порядок приёмки: [актуальное дополнение по control plane](2026-12-22-kaggle-control-plane-restore.md).
