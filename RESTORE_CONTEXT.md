@@ -131,14 +131,15 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 ## 9. Следующие действия
 
-1. Обновить общий Kaggle Notebook из текущей ветки до версии с `triage-audit.json`, provider-quota partial export и bounded crawler. Запустить тот же kernel `rkb-vk-comments-monitor` (не создавать kernel на отдельный паблик); получить terminal status и independent readback.
-2. Проверить полный audit следующего live run: все keep/maybe/exclude/prefilter decisions, плюс source samples. Сравнить новую модельную классификацию с оригинальными постами и предыдущей ручной калибровкой; при новых false positives/negatives обновлять deterministic markers, prompt и caps с regression tests.
+1. Проверить terminal status и output текущего Kaggle version #8 (`rkb-vk-comments-monitor-261222231936df33`). Notebook и три private inputs уже загружены; последний зафиксированный статус — RUNNING после QUEUED. Получить terminal receipt, `preview-outbox.json`, `run-receipt.json`, `triage-audit.json` и independent SQLite readback; не создавать параллельный kernel run.
+2. После v8 проверить полный audit: все keep/maybe/exclude/prefilter decisions плюс source samples. Сравнить классификацию с оригинальными постами и предыдущей ручной калибровкой; при новых false positives/negatives обновлять deterministic markers, prompt и caps с regression tests.
 3. Провести RKB fact-check 20 shortlist из v6 и 7 high-confidence keep из v7; не считать ни одну claim/post pair проверенной до привязки точного RKB passage/page. Отдельно media-review записи, где текст не даёт достаточной опоры.
 4. Live-test публичного личного профиля через тот же generic Notebook. Unit tests подтверждают profile resolution/read, но отдельного live profile source ещё нет.
 5. Реализовать и проверить round-trip долговременного SQLite checkpoint через private Kaggle Dataset version: upload, exact version readback и восстановление следующего run без потери cursor/dedupe.
 6. Отдельно принять VibePublish writer path: точный новый target, create/readback комментария и реальное чтение reply thread через `wall.getComments`. Без отдельной приёмки не публиковать.
 7. Production-ready: отключить full `triage-audit.json` text export; оставить только ID-level marks для не-shortlist и сохранение high-confidence keep. Перед этим не включать production и расписание.
-8. Автоответы на replies остаются future-only. Никаких VK comments/posts не отправлять в read-only этапе.
+8. До production выполнить cleanup legacy v6 preview reservations в checkpoint: 20 старых rows (18 keep + 2 maybe) имеют только `preview_reserved`, без review/thread/replies/published effect; их тексты не должны остаться в production SQLite и не должны повторно выдаваться. Удалять только такие незавершённые legacy preview reservations вместе с дублирующими claims/payload, сохранив ID-level decision; не трогать реальные `previewed`/`published` переписки.
+9. Автоответы на replies остаются future-only. Никаких VK comments/posts не отправлять в read-only этапе.
 
 
 ## 9.1 Первый проход RKB fact-check для v6
@@ -153,6 +154,9 @@ TeleMax 19–20 декабря показал кандидатов по заго
 - **883523 / 883510 — Амалиенау и Ратсхоф:** подтверждены вилльные колонии начала XX века; Ратсхоф развивался по модели города-сада с 1906 года. Это подтверждает региональную/архитектурную релевантность тем, но не содержание приложенных к постам фотографий.
 
 Остальные темы v6 пока не получили достаточной точечной RKB-поддержки в этом проходе. Следующий шаг — отдельно проверить конкретные утверждения и страницы источников по оставшимся постам; пока не писать комментарии. Четыре записи без original_text (883606, 883604, 883590, 883519) требуют отдельного просмотра media; текст описания видео — не замена просмотра самого видео.
+
+- **Live v8 status:** private generic kernel `zigomaro/rkb-vk-comments-monitor`, version 8, run ID `rkb-vk-comments-monitor-261222231936df33`. Точный Notebook payload с embedded module commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` и три private inputs (session/key/v7 SQLite checkpoint) успешно загружены; status перешёл QUEUED → RUNNING. На последней проверке run ещё RUNNING, terminal receipts/output не скачаны. Не считать приёмку завершённой.
+- **Legacy retention finding:** v7 checkpoint содержит 20 v6 candidate_queue rows (18 старых keep + 2 maybe), все `claimed` и имеют `effects.stage=preview_reserved`; candidate_claims — один active 20-item lease. Candidate_reviews=0, comment_threads=0, comment_replies=0, published effects=0. Claim SQL исключает их из повторной выдачи, но payload всё ещё занимает SQLite. Перед production нужна отдельная узкая миграция, удаляющая только эти legacy preview_reserved rows/claims/posts и оставляющая ID-level marks; реальную previewed/published историю не трогать.
 
 ## 9.2 Ручной аудит failed run v7 и калибровка — 23.12.2026
 
