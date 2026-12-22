@@ -1,6 +1,15 @@
 {
-  "seed_communities": ["eto_koenig"],
-  "pilot_sample_posts": 30,
+  "sources": [
+    {
+      "screen_name": "public_group_or_profile",
+      "region_context": "Источник включён в мониторинг локальных публикаций; географию каждого поста нужно оценивать отдельно."
+    }
+  ],
+  "pilot_sample_posts_per_source": 30,
+  "max_candidates_per_run": 100,
   "chatgpt_candidates_per_run": 30,
+  "opencode_model": "opencode/big-pickle",
+  "opencode_timeout_seconds": 180,
+  "region_context": "Калининградская область и исторический контекст Восточной Пруссии",
   "yandex_backup_prefix": "rkb-comment/weekly"
 }
