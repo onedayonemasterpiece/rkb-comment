@@ -157,8 +157,10 @@ VK API использует offset pagination, поэтому список мо�
 
 ## 10. Текущий статус прототипа
 
-- Local module: prototype/vk_monitor.py.
-- Local test suite: 14 passed на синтетическом transport.
-- Private Kaggle notebook: notebooks/vk-monitor-prototype.ipynb, preview-only, service-token только в encrypted split dataset, Kaggle API credentials не передаются.
-- Metadata template: kernel-metadata.template.json; реальные owner/dataset slugs DevCoveer подставляет только после настройки приватных ресурсов.
-- No Kaggle upload/run, no live VK API read, no VibePublish comment, no production schedule and no shared global ledger verified at this point.
+Файлы находятся в отдельном приложенном архиве rkb-comment-vk-monitor-prototype.zip; они не закоммичены в PR #1:
+- prototype/vk_monitor.py — read-only monitor/discovery/effect ledger prototype.
+- tests/test_vk_monitor.py — 14 passed на синтетическом transport.
+- notebooks/vk-monitor-prototype.ipynb — preview-only Kaggle notebook, service-token только в encrypted split dataset, Kaggle API credentials не передаются.
+- kernel-metadata.template.json — шаблон private kernel/datasets; реальные owner/dataset slugs DevCoveer подставляет только после настройки приватных ресурсов.
+
+No Kaggle upload/run, no live VK API read, no VibePublish comment, no production schedule and no shared global ledger verified at this point.
