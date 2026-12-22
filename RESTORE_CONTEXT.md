@@ -113,7 +113,7 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 ## 10. Мониторинг постов и OpenCode
 
-Актуальная архитектурная постановка: [Kaggle-мониторинг исторических публикаций](docs/approaches/2026-12-22-kaggle-monitoring.md).
+**Актуальная архитектурная постановка:** [восстановление control plane, EventsBot secret handoff и ChatGPT queue](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Старое описание в этом разделе ниже сохранено для истории, но его упоминания о Kaggle schedule и Kaggle Secrets superseded и применять их нельзя.
 
 Зафиксированное решение MVP: один ежедневный приватный Kaggle Notebook; инкрементальное чтение выбранных публичных VK-пабликов с отдельными курсорами; SQLite внутри notebook; приватный versioned Kaggle Dataset для надёжного checkpoint; детерминированные фильтры до OpenCode; динамический список бесплатных моделей; экспорт ранжированного outbox в ChatGPT. Kaggle schedule заменяет cron. Нет PostgreSQL, WSS, отдельного worker или MCP на старте.
 
@@ -138,3 +138,18 @@ MCP очереди не создавать до проверки существ�
 - [Initial RKB evidence](docs/research/initial-rkb-evidence.md)
 - [Corpus schema](docs/research/corpus-schema.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
+
+
+## 12. Точная точка остановки и восстановление 22.12.2026
+
+Проверка GitHub и DevCoveer подтвердила:
+- текущий `rkb-comment/main`: `0328adca94e0947a089d6993a1c79e01f69dc223`;
+- Kaggle-архитектурный документ после `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781` не обновлялся по решениям владельца о DevCoveer и EventsBot secret delivery;
+- repo не содержит реализации мониторинга; активной DevCoveer-задачи RKB-comment/Kaggle/VK monitoring нет;
+- отдельного RKB-comment агента и расписания пока нет. На DevCoveer уже есть Agent-Crew minute tick + `interval_min`, способный запускать due agent pass; это инфраструктура для настройки, не активный Kaggle job;
+- EventsBot encrypted split datasets проверены по `docs/operations/kaggle-secrets.md`, `source_parsing/telegram/service.py` и `audio_transcription/kaggle_backend.py`;
+- VibePublish PR #248 открыт, не merged; CI run завершился с двумя ошибками, см. новую архитектурную корректировку. Никаких live VK read/comment действий не подтверждено;
+- Kaggle private Dataset connector не подтвердил чтение private outbox для scheduled ChatGPT task;
+- текущий OpenCode catalog: 95 моделей, 10 `free=true`, но свежих inference receipts недостаточно; runtime provider и несколько free models показывали `quota_exhausted/probe_due`.
+
+Продолжать с [актуального архитектурного дополнения](docs/approaches/2026-12-22-kaggle-control-plane-restore.md), а не восстанавливать старую схему из раздела 10. Требования владельца в `USER_REQUIREMENTS.md` не менялись. До live-приёмки не публиковать комментарии.
