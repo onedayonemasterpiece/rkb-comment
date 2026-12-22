@@ -37,7 +37,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Текущие два test files содержат **36 fixture test functions** (30 в `test_vk_monitor.py`, 6 в `test_comment_quality.py`). После последних изменений ни один полный локальный прогон не выполнен; не считать тесты passed. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+Текущие два test files содержат **37 fixture test functions** (31 в `test_vk_monitor.py`, 6 в `test_comment_quality.py`). После последних изменений ни один полный локальный прогон не выполнен; не считать тесты passed. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
