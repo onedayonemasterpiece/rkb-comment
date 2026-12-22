@@ -5,7 +5,7 @@
 
 ## 1. Фактическая точка остановки
 
-- `rkb-comment/main` изначально был репозиторием документации, а не работающим мониторингом. В PR #1 сейчас добавлены локальный prototype module, unit tests, preview-only Kaggle notebook и test methodology; они ещё не смержены и не запущены в Kaggle.
+- `rkb-comment/main` изначально был репозиторием документации, а не работающим мониторингом. PR #1 содержит требования, архитектуру и методику тестирования. Offline prototype module/tests/notebook поставлены отдельным приложенным архивом; исходники прототипа пока не закоммичены в репозиторий.
 - На `main` подтверждён HEAD `0328adca94e0947a089d6993a1c79e01f69dc223`. Архитектурный документ последний раз менялся коммитом `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781`; последующие обновления `RESTORE_CONTEXT.md` касались VibePublish, а не пересмотра Kaggle control plane.
 - В DevCoveer не найдено активной задачи Codex/OpenCode по `rkb-comment`, Kaggle или VK monitoring. Отдельный агент RKB-comment и расписание не настроены. Ждать продолжения прежней задачи не нужно.
 - Архитектурная корректировка из предыдущего разговора (запуск контролируется DevCoveer; секреты передаются по EventsBot-паттерну) не была внесена в прежнюю архитектурную страницу. Это исправление документации, а не свидетельство уже реализованного контура.
@@ -88,7 +88,7 @@
 2. Если connector не подходит, только тогда добавить самый узкий read-only handoff с двумя операциями: `list_pending_candidates` и `get_candidate`. Не добавлять методы публикации в этот интерфейс и не помещать очередь в ядро РКБ.
 3. До появления этой проверки не утверждать, что ChatGPT task уже может получить список кандидатов.
 
-VibePublish exact-permalink reader — отдельная зависимость. [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248) открыт, не смержен и не установлен в production. После исправления двух устаревших regression fixtures ветка обновлена коммитом `c94ea40e8db471ba460a4f3c2f783a12910d5061`. Узкий локальный набор `test_vk_public_permalink_does_not_create_foreign_group_binding` + весь `test_vk_public_read_comments.py` прошёл: 9 passed. Production credential test проходит `py_compile`; локально запустить его полностью не удалось из-за отсутствующего `telethon`. Полный runtime набор в текущем host environment также упёрся в 15 ошибок `SVG renderer failed` / `carousel_svg_invalid` при 32 passing — это отдельный resvg/native-renderer environmental failure, не доказанная регрессия VK reader. Новый GitHub Actions run `51062578680` на SHA `c94ea40e…` был запущен 22.12.2026 12:54 UTC; на последнем readback оба Telegram P0 jobs (Python 3.12/3.13) прошли, а verify/Core recovery jobs ещё выполнялись, без зафиксированных failures. Дождаться итогового CI перед review/merge; даже зелёный CI не заменяет live read exact permalink. До merge, production rollout и live read маршрут нельзя считать доступным для ChatGPT task.
+VibePublish exact-permalink reader — отдельная зависимость. [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248) открыт, не смержен и не установлен в production. После исправления двух устаревших regression fixtures ветка обновлена коммитом `c94ea40e8db471ba460a4f3c2f783a12910d5061`. Узкий локальный набор `test_vk_public_permalink_does_not_create_foreign_group_binding` + весь `test_vk_public_read_comments.py` прошёл: 9 passed. Production credential test проходит `py_compile`; локально запустить его полностью не удалось из-за отсутствующего `telethon`. Полный runtime набор в текущем host environment также упёрся в 15 ошибок `SVG renderer failed` / `carousel_svg_invalid` при 32 passing — это отдельный resvg/native-renderer environmental failure, не доказанная регрессия VK reader. GitHub Actions run `51062578680` на SHA `c94ea40e…` завершился success: все шесть jobs прошли, включая verify/Core recovery и Telegram P0 на Python 3.12/3.13. PR всё ещё открыт и не установлен. Зелёный CI не заменяет live read exact permalink; до отдельной live-приёмки маршрут нельзя считать доступным для ChatGPT task.
 
 ## 6. Общий лимит и защита от дублей
 
@@ -172,13 +172,13 @@ Prototype defaults на первом pilot: 3 monitored sources/run, 1 wall page
 
 Предварительная формула после ChatGPT quality assessment: 55% quality, 30% reach (audience/views/engagement), 15% rotation (days since last contact / contacts in 30 days), плюс мягкий diversity penalty за повтор одного source и перекос в один source type. Веса не являются утверждёнными постоянными требованиями и будут калиброваться.
 
-### Прототип в текущем PR
+### Offline-прототип (архив-приложение к работе)
 
-- **prototype/vk_monitor.py** — конечный VK read allowlist, community/profile source registry, discovery cursors/hits, sampled profiles, wall watermarks, candidate ranking и preview/debug/production effect ledger.
-- **tests/test_vk_monitor.py** — 14 offline fixture tests.
-- **notebooks/vk-monitor-prototype.ipynb** — read-only Kaggle notebook, без VK write method.
-- **kernel-metadata.template.json** — шаблон private kernel + private cipher/key/checkpoint datasets.
-- **docs/testing/2026-12-22-prototype-test-methodology.md** — staged test methodology.
+- `prototype/vk_monitor.py` — конечный VK read-only allowlist, community/profile source registry, discovery cursors/hits, sampled profiles, wall watermarks, candidate ranking и preview/debug/production effect ledger.
+- `tests/test_vk_monitor.py` — 14 offline fixture tests.
+- `notebooks/vk-monitor-prototype.ipynb` — read-only Kaggle notebook, без VK write methods.
+- `kernel-metadata.template.json` — шаблон private kernel + private cipher/key/checkpoint datasets.
+- `README.md` — setup и ограничения.
 
-Статус этого PR: offline прототип и документы проверены локально. Kaggle notebook пока не загружен/не запущен, live VK read не выполнялся. One-off DevCoveer→Kaggle launcher и shared global VibePublish effect/quota ledger ещё не приняты live. Поэтому это не production и не разрешение на размещение комментариев.
+Архив `rkb-comment-vk-monitor-prototype.zip` приложен отдельно; файлы пока не закоммичены в GitHub. PR #1 содержит документацию, требования и методику. Offline-тесты пройдены локально. Kaggle notebook не загружен/не запущен, live VK read не выполнялся. One-off DevCoveer→Kaggle launcher и shared global VibePublish effect/quota ledger ещё не приняты live. Это не production и не разрешение на размещение комментариев.
 
