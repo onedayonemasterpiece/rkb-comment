@@ -28,6 +28,49 @@ class VKMonitorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             client.call("wall.createComment", {"owner_id": 1})
 
+    def test_community_accepts_current_vk_groups_envelope(self):
+        def transport(method, params):
+            self.assertEqual(method, "groups.getById")
+            self.assertEqual(params["group_ids"], "eto_koenig")
+            return {"response": {
+                "groups": [{"id": 128773382, "name": "Это Кёниг, детка!", "screen_name": "eto_koenig"}],
+                "profiles": [],
+            }}
+        reader = VKReader("fixture", transport=transport)
+        group = reader.community("eto_koenig")
+        self.assertEqual(group["id"], 128773382)
+        self.assertEqual(group["screen_name"], "eto_koenig")
+
+    def test_resolve_source_accepts_community_and_profile_screen_names(self):
+        calls = []
+        def transport(method, params):
+            calls.append(method)
+            if method == "utils.resolveScreenName" and params["screen_name"] == "eto_koenig":
+                return {"response": {"type": "group", "object_id": 128773382}}
+            if method == "utils.resolveScreenName" and params["screen_name"] == "test_profile":
+                return {"response": {"type": "user", "object_id": 77}}
+            if method == "groups.getById":
+                return {"response": {"groups": [{"id": 128773382, "name": "Test group"}], "profiles": []}}
+            if method == "users.get":
+                return {"response": [{"id": 77, "first_name": "Test", "last_name": "Profile"}]}
+            raise AssertionError(method)
+        reader = VKReader("fixture", transport=transport)
+        community = reader.resolve_source("eto_koenig")
+        profile = reader.resolve_source("test_profile")
+        self.assertEqual((community["type"], community["owner_id"]), ("group", -128773382))
+        self.assertEqual((profile["type"], profile["owner_id"]), ("user", 77))
+        self.assertEqual(reader.community(community["object_id"])["id"], 128773382)
+        self.assertEqual(reader.profile(profile["object_id"])["id"], 77)
+        self.assertEqual(calls, [
+            "utils.resolveScreenName", "utils.resolveScreenName", "groups.getById", "users.get"
+        ])
+
+    def test_reader_includes_safe_vk_error_detail_for_diagnosis(self):
+        reader = VKReader("fixture", transport=lambda *_: {"response": {"unexpected": True}})
+        with self.assertRaises(VKAPIError) as raised:
+            reader.community("eto_koenig")
+        self.assertIn("unexpected response shape", str(raised.exception))
+
     def test_discovery_uses_public_lists_and_advances_by_scanned_rows(self):
         seen = []
         def transport(method, params):
