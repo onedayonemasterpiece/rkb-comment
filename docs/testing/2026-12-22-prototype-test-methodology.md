@@ -1,15 +1,15 @@
 # Методика тестирования и запуска VK-мониторинга
 
 **Дата:** 22 декабря 2026  
-**Статус:** методика для прототипа; live-приёмка и публикации ещё не выполнялись.
+**Статус:** read-only live-приёмка первого общего Kaggle Notebook выполнена; preview/outbox создан. РКБ-фактчек кандидатов, profile-source live test, reply-thread read и любые публикации ещё не выполнялись.
 
 ## 1. Режимы работы
 
 | Этап | Что выполняется | Что может попасть в VK |
 |---|---|---|
 | 0. Offline | Unit-тесты на фикстурах, проверка SQLite, scoring, discovery, дедупликации | Ничего |
-| 1. One-off read-only | Один запуск Kaggle в назначенное время; чтение открытых стен и списков; сохранение checkpoint/receipt | Ничего |
-| 2. Preview | ChatGPT использует полный original_text из Kaggle run output, проверяет факты РКБ, показывает готовый текст комментария | Ничего |
+| 1. One-off read-only | DevCoveer инициирует Kaggle через workspace РКБ и официальный Kaggle SDK; Notebook читает открытые стены по конфигу sources, сохраняет SQLite/receipt/Preview | Ничего |
+| 2. Preview | ChatGPT использует доступный original_text из Kaggle run output, проверяет факты РКБ, показывает draft или abstain; media-only без доступного содержания пропускается | Ничего |
 | 3. Debug publish | Отдельный одноразовый тест публикации через VibePublish на новом, ранее не использованном посте | Только конкретный тестовый комментарий |
 | 4. Production | Полностью автоматический мониторинг, проверка фактов, подбор и публикация | Автоматические комментарии без согласования каждого текста |
 
@@ -17,7 +17,7 @@
 
 Пока идёт разработка, постоянное расписание не создаётся. Каждый тестовый прогон — отдельный запуск с конкретным временем, run_id и квитанцией результата. Kaggle Schedule не используется: запуском управляет DevCoveer через существующую host-side Kaggle API-конфигурацию.
 
-**Важная текущая граница:** существующий agent-crew.timer проверяет наступление одноразовых пробуждений и интервалов, но команда codex-wake --after пробуждает нативную Codex-сессию, а сама по себе не запускает Kaggle notebook. Одноразовый вызов Kaggle API из DevCoveer ещё не подключён к RKB-comment и должен быть реализован/проверен до первого live-run. Не выдавать one-shot wake за уже готовый Kaggle launcher.
+**Текущий launcher:** DevCoveer `project_action/job_start` запускает Python launcher в workspace `regional-knowledge-base`; тот использует защищённый RKB `/home/dev/.env` для Kaggle account и dedicated `VK_USER_TOKEN_RKB_COMMENTS`, создаёт encrypted private inputs, выполняет `kernels_push`, опрашивает точную версию каждые 5 секунд и сохраняет stdout/stderr, status history, Kaggle session log, output files и receipt. Это уже проверено live. Само расписание ещё не включено.
 
 ## 2. Этап 0 — локальная проверка
 
@@ -37,7 +37,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Текущие два test files содержат **37 fixture test functions** (31 в `test_vk_monitor.py`, 6 в `test_comment_quality.py`). После последних изменений ни один полный локальный прогон не выполнен; не считать тесты passed. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+Текущий CI набор содержит **46 fixture test functions**; GitHub Actions run `51154864422` завершился success: `compileall` прошёл, `Ran 46 tests`. Эти тесты используют синтетический VK transport; live evidence для одного community source подтверждено отдельно Kaggle run receipt и SQLite readback.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -45,15 +45,16 @@ Fixture-набор использует синтетический VK transport.
 
 ## 3. Этап 1 — one-off read-only Kaggle запуск для первого паблика
 
-Перед запуском:
-1. Notebook принимает encrypted VK session inputs и при наличии checkpoint Dataset input восстанавливает SQLite из него.
-2. Для первого паблика Notebook разрешает `eto_koenig`, затем напрямую из Kaggle вызывает VK `wall.get` с owner filter; service session primary, user session optional fallback только при явной auth error.
-3. Из ответа VK исключается закреплённый пост, сохраняется порядок стены; выбирается до 30 последних последовательных owner-wall публикаций с полным текстом и безопасными refs вложений.
-4. Записи сохраняются в SQLite `/kaggle/working`; формируются `preview-outbox.json` и `run-receipt.json` как Kaggle run output.
-5. ChatGPT получает именно `preview-outbox.json` из конкретного run и проверяет original_text по РКБ; VibePublish не используется для чтения исходной стены.
-6. Текущий Notebook **не создаёт новую версию private Dataset и не отправляет SQLite checkpoint обратно автоматически**. Эта часть persistence loop пока не реализована.
+Первый live-прогон выполнен 22.12.2026:
+1. DevCoveer job `job_2a3656f7f0f0192df711667b` запустил launcher из RKB workspace; Kaggle owner `zigomaro` получен из защищённого `/home/dev/.env`.
+2. В Kaggle передана только dedicated session `VK_USER_TOKEN_RKB_COMMENTS` в encrypted private Dataset `zigomaro/rkb-vk-comments-secret-26122219579c9677`; Fernet key передан отдельным private Dataset `zigomaro/rkb-vk-comments-key-26122219579c9677`.
+3. Notebook identity — общий `zigomaro/rkb-vk-comments-monitor`, kernel_id `154177798`, version 1, `private=true`. Конфиг первого запуска содержал один source `eto_koenig`, но код принимает массив сообществ и публичных профилей.
+4. Kaggle status history: `QUEUED → RUNNING → COMPLETE`. Вызовы VK прошли; receipt использует `VK_USER_TOKEN_RKB_COMMENTS`, `wall_total=96562`, `wall_items_fetched=31`, `wall_items_returned=30`, `posts_saved=30`, `candidates_enqueued=30`.
+5. Независимый SQLite readback подтвердил `sources=1`, `posts=30`, `candidate_queue=30`, `runs=1`. Из 30 постов 24 имеют текст, 6 — media-only/empty; Preview содержит все 30 записей, но media-only нельзя считать готовыми к содержательному комментированию без доступа к самому медиа.
+6. `preview-outbox.json`, `run-receipt.json`, SQLite и Kaggle session log сохранены в `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122219579c9677/`. VK writes не было.
+7. Automatic private Dataset checkpoint versioning и durable DevCoveer inbox пока не реализованы; SQLite текущего run — output artifact, а не ещё восстановленное долговременное состояние.
 
-Notebook не пишет в VK. VibePublish остаётся единственным writer. Kaggle API credentials не передаются в kernel; туда попадает только минимальный зашифрованный VK service token и отдельный технический RKB inbox token. DevCoveer не исполняет основную SQL: его inbox хранит только candidate metadata, claims, reviews и dedupe tombstones.
+Notebook остаётся read-only. VibePublish — единственный VK writer. Секреты в kernel выводятся только как факт наличия; их значения не логируются.
 
 ### Начальные ограниченные бюджеты
 
