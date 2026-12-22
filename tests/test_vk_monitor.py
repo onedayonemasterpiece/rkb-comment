@@ -13,6 +13,7 @@ from prototype.vk_monitor import (
     rank_candidates,
     run_preview_cycle,
     sample_profile,
+    sync_comment_replies,
 )
 
 
@@ -351,6 +352,120 @@ class VKMonitorTests(unittest.TestCase):
             store.reserve_publish(99999, 999, "over cap", mode="production", now=fixed)
         store.close()
 
+
+
+    def test_reader_uses_user_session_only_after_token_required_response(self):
+        calls = []
+        reader = None
+        def transport(method, params):
+            calls.append(reader.active_token_index)
+            if reader.active_token_index == 0:
+                return {"error": {"error_code": 15, "error_msg": "Access denied: token required"}}
+            return {"response": {"count": 1, "items": []}}
+        reader = VKReader("service-session", fallback_tokens=["user-session"], transport=transport)
+        page = reader.wall(-10, count=1)
+        self.assertEqual(page["count"], 1)
+        self.assertEqual(calls, [0, 1])
+        self.assertEqual(reader.active_token_index, 1)
+
+    def test_reader_does_not_fallback_around_private_wall_denial(self):
+        calls = []
+        reader = None
+        def transport(method, params):
+            calls.append(reader.active_token_index)
+            return {"error": {"error_code": 30, "error_msg": "This profile is private"}}
+        reader = VKReader("service-session", fallback_tokens=["user-session"], transport=transport)
+        with self.assertRaises(VKAPIError):
+            reader.wall(77, count=1)
+        self.assertEqual(calls, [0])
+
+    def test_candidate_handoff_contains_exact_post_text_and_safe_attachment_refs(self):
+        store = Portfolio()
+        store.add_source(-10, "Test community", 1000)
+        store.save_wall_page(-10, [{
+            "id": 880, "date": 123, "from_id": 456, "text": "Full original post text",
+            "attachments": [{"type": "link", "link": {
+                "url": "https://example.org/archive", "title": "Archive", "access_key": "do-not-export"
+            }}],
+        }])
+        self.assertEqual(store.enqueue_candidates(), 1)
+        batch = store.claim_pending_candidates("original-post-test", limit=1)
+        item = batch["candidates"][0]
+        self.assertEqual(item["original_text"], "Full original post text")
+        self.assertEqual(item["author_id"], 456)
+        self.assertEqual(item["attachments"], [{
+            "type": "link", "url": "https://example.org/archive", "title": "Archive"
+        }])
+        store.close()
+
+    def test_project_comment_and_replies_are_saved_as_one_conversation(self):
+        store = Portfolio()
+        store.add_source(-10, "Test community", 1000)
+        store.save_wall_page(-10, [{
+            "id": 881, "date": 123, "from_id": 456, "text": "Exact original post",
+        }])
+        saved = store.record_published_comment(
+            -10, 881, 9901, "Exact text actually published",
+            published_at="2026-12-22T12:00:00Z",
+            rkb_evidence=[{"title": "Book", "page": 42}],
+        )
+        self.assertEqual(saved["source_post"]["text"], "Exact original post")
+        self.assertEqual(saved["comment_text"], "Exact text actually published")
+        self.assertEqual(saved["rkb_evidence"][0]["page"], 42)
+        reply_result = store.save_comment_replies(-10, 881, 9901, [{
+            "id": 9902, "from_id": 777, "date": 124, "text": "Reply text",
+            "reply_to_comment": 9901,
+        }])
+        self.assertEqual(reply_result["saved"], 1)
+        conversation = store.get_comment_conversation(-10, 881)
+        self.assertEqual(conversation["replies"][0]["reply_id"], 9902)
+        self.assertEqual(conversation["replies"][0]["parent_comment_id"], 9901)
+        self.assertEqual(conversation["replies"][0]["text"], "Reply text")
+        with self.assertRaises(RuntimeError):
+            store.record_published_comment(-10, 881, 9903, "A different comment")
+        store.close()
+
+    def test_review_rejects_neural_cliche_before_persisting_preview(self):
+        store = Portfolio()
+        store.add_source(-10, "Test community", 1000)
+        store.save_wall_page(-10, [{"id": 882, "date": 123, "text": "Original post"}])
+        store.enqueue_candidates()
+        batch = store.claim_pending_candidates("style-reject-test", limit=1)
+        with self.assertRaisesRegex(ValueError, "style guard"):
+            store.record_candidate_review(batch["candidates"][0]["candidate_id"], "style-reject-test", {
+                "decision": "draft", "quality_score": 0.9,
+                "claims": [{"claim": "Fact", "status": "supported"}],
+                "rkb_evidence": [{"title": "Book", "page": 1}],
+                "strategy": "context",
+                "draft_comment": "Стоит отметить, что это действительно интересная история.",
+            })
+        self.assertEqual(
+            store.db.execute("SELECT COUNT(*) FROM candidate_reviews").fetchone()[0], 0
+        )
+        self.assertIsNone(
+            store.db.execute("SELECT 1 FROM effects WHERE owner_id=-10 AND post_id=882").fetchone()
+        )
+        store.close()
+
+    def test_vk_comment_thread_reader_uses_read_only_api_method(self):
+        calls = []
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            return {"response": {"count": 1, "items": [{
+                "id": 9901, "thread": {"count": 1, "items": [
+                    {"id": 9902, "from_id": 777, "date": 124, "text": "Reply"}
+                ]},
+            }]}}
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Test community", 1000)
+        store.save_wall_page(-10, [{"id": 881, "date": 123, "text": "Post"}])
+        store.record_published_comment(-10, 881, 9901, "Project comment")
+        result = sync_comment_replies(reader, store, -10, 881, 9901)
+        self.assertEqual((result["received"], result["saved"]), (1, 1))
+        self.assertEqual(calls[0][0], "wall.getComments")
+        self.assertEqual(calls[0][1]["comment_id"], 9901)
+        self.assertEqual(store.get_comment_conversation(-10, 881)["replies"][0]["reply_id"], 9902)
+        store.close()
 
 if __name__ == "__main__":
     unittest.main()
