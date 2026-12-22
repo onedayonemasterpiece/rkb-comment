@@ -56,3 +56,11 @@ Do not call Kaggle get_notebook_info/download_notebook_output for candidate retr
 ## Production boundary
 
 This task is Preview-only. Production later uses the same durable inbox but a separately accepted VibePublish writer/effect-ledger path. It must enforce the project-wide maximum of 40 confirmed historical comments per calendar day across every task/account and globally deduplicate owner_id + post_id. These controls have not yet passed live acceptance; do not publish from this task.
+
+## Persistent conversation history (UR-021)
+
+This task is Preview-only and does not publish comments. The project data contract separately requires the production flow to retain the original VK post, the exact comment text actually sent by the project, its native comment ID, and any replies to that comment with their native IDs and parent links. See [the corpus schema](../research/corpus-schema.md).
+
+When production is implemented, the final publisher/provider-readback path must persist that conversation in the main Kaggle SQLite. The reply-reading capability through VibePublish must be proven on a real comment thread before claiming it works. Do not infer reply support from wall.createComment or a single-comment readback.
+
+Automatic reply generation/publication with RKB is a future possibility only. Do not add it to this task, call a reply-writing action, or publish a response to an incoming reply.
