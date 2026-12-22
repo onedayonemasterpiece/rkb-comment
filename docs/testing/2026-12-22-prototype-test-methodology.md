@@ -37,7 +37,11 @@
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Локальный прототип на текущем шаге: **14 тестов passed**. Это фикстуры, не доказательство live VK/Kaggle работы.
+Локальный прототип на текущем шаге: **15 тестов passed**. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+
+Важные регрессии:
+- каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
+- profile sampling возвращает ChatGPT небольшой сохранённый фрагмент открытого текста (до 2 000 символов на sampled post), чтобы решение include/exclude опиралось не только на просмотры/счётчики. Полные стены в ChatGPT не передаются.
 
 ## 3. Этап 1 — one-off read-only Kaggle запуск
 
@@ -90,7 +94,7 @@ COMPLETE Kaggle kernel без подтверждённого output/checkpoint r
 3. ChatGPT извлекает отдельные factual claims, проверяет их по РКБ, читает точные passages и фиксирует альтернативы/пробелы.
 4. ChatGPT оценивает полезность дополнения, доказательность и уместность. При недостатке основания — abstain.
 5. Задача возвращает в текстовом ответе оригинальный permalink, суть найденных доказательств, проект комментария и краткое обоснование. Никакого вызова публикации в Preview нет.
-6. В ledger сохраняется previewed для точной пары owner_id + post_id. Этот пост не может быть повторно использован для debug publish или другой задачи.
+6. Kaggle резервирует preview candidate в checkpoint **до handoff** в outbox; ChatGPT возвращает результат оценки/текст, после чего запись получает previewed для точной пары owner_id + post_id. Даже если outbox не был прочитан или ответ потерян, reservation удерживает пост от повторного использования; неизвестный handoff сверяется, а не выпускает новый candidate.
 
 Preview — не бесплатная для дедупликации операция: она занимает идентичность кандидата, чтобы последующий запуск не выбрал тот же пост снова и не привёл к повтору.
 
@@ -159,9 +163,9 @@ VK API использует offset pagination, поэтому список мо�
 
 ## 10. Текущий статус прототипа
 
-Файлы находятся в отдельном приложенном архиве rkb-comment-vk-monitor-prototype.zip; они не закоммичены в PR #1:
+Файлы находятся в отдельном приложенном архиве rkb-comment-vk-monitor-prototype.zip; отдельная копия исходников пока не закоммичена в PR #1:
 - prototype/vk_monitor.py — read-only monitor/discovery/effect ledger prototype.
-- tests/test_vk_monitor.py — 14 passed на синтетическом transport.
+- tests/test_vk_monitor.py — 15 passed на синтетическом transport.
 - notebooks/vk-monitor-prototype.ipynb — preview-only Kaggle notebook, service-token только в encrypted split dataset, Kaggle API credentials не передаются.
 - kernel-metadata.template.json — шаблон private kernel/datasets; реальные owner/dataset slugs DevCoveer подставляет только после настройки приватных ресурсов.
 
