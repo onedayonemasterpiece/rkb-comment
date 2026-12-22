@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from .comment_quality import assess_comment_style
+try:\n    from .comment_quality import assess_comment_style\nexcept ImportError:  # Kaggle exec loads this single source file outside a package.\n    from comment_quality import assess_comment_style
 
 API_URL = "https://api.vk.com/method/"
 API_VERSION = "5.199"
