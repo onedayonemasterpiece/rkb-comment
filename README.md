@@ -8,7 +8,7 @@
 
 **Историческая фиксация DevCoveer run/secrets:** [ранняя контрольная заметка](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Handoff и общее состояние описаны в следующем, более позднем документе.
 
-**Единое состояние и handoff в scheduled ChatGPT task:** [Kaggle SQLite + incremental durable inbox DevCoveer](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
+**Целевая архитектура durable handoff:** [Kaggle SQLite + incremental inbox DevCoveer](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — не реализована; первый пилот пока получает outbox из Kaggle run output.
 
 **Базовое техническое решение:** [ранний документ Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) — частично superseded корректировкой выше.
 
@@ -16,7 +16,7 @@
 
 - [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца, актуальные UR-001—UR-022. UR-021 описывает сохранение цепочки post → project comment → replies; UR-022 требует естественной вариативной подачи и защиты от AI-клише/повторяющихся паттернов.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
-- [Единое состояние и scheduled ChatGPT handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — актуальная модель Kaggle checkpoint, инкрементального inbox в DevCoveer и синхронизации review. Постоянная история post → project comment → replies остаётся в основной Kaggle SQLite.
+- [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; для первого пилота используется одноразовый Kaggle output. Постоянное обновление private Kaggle Dataset пока не подключено.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
 ## Статус на 22 декабря 2026
@@ -39,7 +39,7 @@
 ## Архитектурное решение по мониторингу
 
 - Приватный Kaggle Notebook сам обращается к VK API. Основная сессия чтения — VK service token; optional user session передаётся как ограниченный fallback только на явную ошибку отсутствующего/недействительного токена. Значения сессий остаются в encrypted split datasets, не в коде и не в notebook output.
-- Первый одноразовый пилот читает стену `eto_koenig` напрямую из Kaggle, начиная с последних 30 последовательных доступных постов, и сохраняет полный текст, owner_id/post_id, дату, автора, метрики, permalink и безопасные ссылки на вложения в private SQLite.
+- Первый одноразовый пилот читает стену `eto_koenig` напрямую из Kaggle, начиная с последних 30 последовательных доступных постов, и сохраняет полный текст, owner_id/post_id, дату, автора, метрики, permalink и безопасные ссылки на вложения в SQLite run output. Новый version private checkpoint Dataset пока автоматически не создаётся.
 - ChatGPT получает Preview из `preview-outbox.json` Kaggle и проверяет оригинальный текст по РКБ. VibePublish не используется как источник исходной стены; он остаётся единственным writer-контуром для будущих controlled debug/production комментариев.
 - Durable DevCoveer inbox и sync/review actions пока не реализованы/не используются в первом пилоте. Пока используется one-off notebook output. Расписание и production отключены.
 - История точного опубликованного комментария и replies заложена в схеме Kaggle SQLite, но publish receipt ещё не подключён, а VK reply-thread read не принят live.
@@ -47,8 +47,8 @@
 
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md): offline → one-off read-only → preview → controlled debug publish → automatic production.
 - [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
-- Кодовый MVP slice находится в PR #1: `prototype/vk_monitor.py`, `prototype/comment_quality.py`, tests и Kaggle Notebook. Сейчас объявлено 33 тест-кейса; после изменения кода тестовый прогон ещё не сделан. Kaggle Notebook не запускался; live VK reads/comments не выполнялись. `preview-outbox.json` используется как временный one-off Preview handoff; durable incremental inbox не реализован.
-- Основная SQLite хранится и исполняется только в private Kaggle Dataset. Текущий первый запуск экспортирует Preview из Kaggle Notebook output; долговременный DevCoveer inbox — отдельный будущий этап. Kaggle connector ранее отвечал `Unauthenticated`; авторизация была отклонена, не повторять. Для фактического run нужны уже настроенные private encrypted inputs с VK service session и optional user session.
+- Кодовый MVP slice находится в PR #1: `prototype/vk_monitor.py`, `prototype/comment_quality.py`, tests и Kaggle Notebook. Сейчас объявлено 36 тест-кейсов; после изменения кода тестовый прогон ещё не сделан. Kaggle Notebook не запускался; live VK reads/comments не выполнялись. `preview-outbox.json` используется как временный one-off Preview handoff; durable incremental inbox не реализован.
+- Основная SQLite предназначена для private Kaggle Dataset, но первый пилот пока пишет checkpoint только в Kaggle run output и не создаёт Dataset version автоматически. Preview экспортируется из Kaggle Notebook output; долговременный DevCoveer inbox — отдельный будущий этап. Kaggle connector ранее отвечал `Unauthenticated`; авторизация была отклонена, не повторять. Для фактического run нужны уже настроенные private encrypted inputs с VK service session и optional user session.
 - Приоритетная формула 55/30/15 пока реализована как offline helper: collector отдаёт до 30 свежих кандидатов с метриками, а quality-score и финальный top-N отбор должны выполняться после Preview/проверки РКБ в ChatGPT. Это ещё не сквозная автоматическая ранжировка.
 - История переписки: в коде есть таблицы для exact post/comment/replies, но publish receipt и live thread readback ещё не связаны и не проверены. Автоответы не внедряются.
 - Естественность комментариев: UR-022 и [редакторский стандарт](docs/research/comment-style-guide.md); механический guard — только частичный фильтр, не детектор AI.
