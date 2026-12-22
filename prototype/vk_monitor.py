@@ -27,7 +27,8 @@ PAGE_SIZE = 100
 DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
-    "users.getFollowers", "friends.get", "wall.get", "wall.getComments",
+    "users.getFollowers", "friends.get", "utils.resolveScreenName",
+    "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
 
@@ -56,8 +57,9 @@ def _count(item: Any, key: str = "count") -> int:
 
 class VKAPIError(RuntimeError):
     def __init__(self, method: str, code: int | None = None, message: str = ""):
-        self.method, self.code, self.message = method, code, message
-        super().__init__(f"VK {method} failed (code={code})")
+        self.method, self.code, self.message = method, code, (message or "")[:240]
+        detail = f", detail={self.message}" if self.message else ""
+        super().__init__(f"VK {method} failed (code={code}{detail})")
 
 
 class VKReader:
@@ -108,37 +110,85 @@ class VKReader:
                         body = json.loads(response.read().decode("utf-8"))
                 except Exception as exc:
                     status = getattr(exc, "code", None)
-                    raise VKAPIError(method, status if type(status) is int else None) from None
+                    reason = getattr(exc, "reason", None)
+                    detail = f"transport={type(exc).__name__}"
+                    if reason is not None:
+                        detail += f"; reason={str(reason)[:160]}"
+                    raise VKAPIError(
+                        method, status if type(status) is int else None, detail
+                    ) from None
             if not isinstance(body, Mapping):
-                raise VKAPIError(method)
+                raise VKAPIError(method, message=f"unexpected JSON body type={type(body).__name__}")
             error = body.get("error")
             if isinstance(error, Mapping):
                 code = error.get("error_code")
                 failure = VKAPIError(
                     method,
                     code if type(code) is int else None,
-                    str(error.get("error_msg") or ""),
+                    str(error.get("error_msg") or "VK error object did not include error_msg"),
                 )
                 if token_index + 1 < len(self._tokens) and self._may_use_next_session(failure):
                     continue
                 raise failure
             if "response" not in body:
-                raise VKAPIError(method)
+                keys = ",".join(sorted(str(key) for key in body.keys())[:12])
+                raise VKAPIError(method, message=f"response field missing; top-level keys={keys or 'none'}")
             return body["response"]
         raise VKAPIError(method)
 
 
-    def community(self, screen_name: str) -> dict[str, Any]:
-        data = self.call("groups.getById", {"group_ids": screen_name, "fields": "members_count,screen_name"})
-        if not isinstance(data, list) or not data or not isinstance(data[0], Mapping):
-            raise VKAPIError("groups.getById")
-        return dict(data[0])
+    def resolve_source(self, screen_name: str) -> dict[str, Any]:
+        """Resolve either a VK community or a public profile screen name."""
+        if not isinstance(screen_name, str) or not screen_name.strip():
+            raise ValueError("screen_name must be a non-empty VK handle")
+        data = self.call("utils.resolveScreenName", {"screen_name": screen_name.strip().lstrip("@")})
+        if not isinstance(data, Mapping):
+            raise VKAPIError("utils.resolveScreenName", message=f"unexpected response type={type(data).__name__}")
+        source_type = data.get("type")
+        object_id = data.get("object_id")
+        if source_type not in {"group", "user"} or type(object_id) is not int or object_id <= 0:
+            raise VKAPIError(
+                "utils.resolveScreenName",
+                message=f"unsupported source resolution type={source_type!r}",
+            )
+        owner_id = -object_id if source_type == "group" else object_id
+        return {"screen_name": screen_name.strip().lstrip("@"), "type": source_type,
+                "object_id": object_id, "owner_id": owner_id}
+
+    def community(self, screen_name: str | int) -> dict[str, Any]:
+        """Return one group from both legacy list and current groups/profiles response shapes."""
+        data = self.call("groups.getById", {"group_ids": str(screen_name), "fields": "members_count,screen_name"})
+        if isinstance(data, list):
+            groups = data
+        elif isinstance(data, Mapping):
+            groups = data.get("groups")
+            if not isinstance(groups, list) or not groups:
+                profiles = data.get("profiles")
+                if isinstance(profiles, list) and profiles:
+                    raise VKAPIError("groups.getById", message="VK resolved a profile where a community was required")
+                raise VKAPIError(
+                    "groups.getById",
+                    message=f"unexpected response shape; keys={','.join(sorted(str(k) for k in data.keys())[:12])}",
+                )
+        else:
+            raise VKAPIError("groups.getById", message=f"unexpected response type={type(data).__name__}")
+        if not groups or not isinstance(groups[0], Mapping):
+            raise VKAPIError("groups.getById", message="groups array is empty or malformed")
+        return dict(groups[0])
 
     def profile(self, user_id: int) -> dict[str, Any]:
+        if type(user_id) is not int or user_id <= 0:
+            raise ValueError("user_id must be a positive integer")
         data = self.call("users.get", {"user_ids": user_id, "fields": "screen_name,counters"})
-        if not isinstance(data, list) or not data or not isinstance(data[0], Mapping):
-            raise VKAPIError("users.get")
-        return dict(data[0])
+        if isinstance(data, list):
+            profiles = data
+        elif isinstance(data, Mapping):
+            profiles = data.get("profiles")
+        else:
+            profiles = None
+        if not isinstance(profiles, list) or not profiles or not isinstance(profiles[0], Mapping):
+            raise VKAPIError("users.get", message=f"unexpected response shape={type(data).__name__}")
+        return dict(profiles[0])
 
     def wall(
         self, owner_id: int, *, offset: int = 0, count: int = PAGE_SIZE, filter: str = "owner"
