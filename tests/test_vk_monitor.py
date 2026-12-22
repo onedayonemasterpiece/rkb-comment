@@ -509,5 +509,17 @@ class VKMonitorTests(unittest.TestCase):
         )
         store.close()
 
+
+    def test_reader_does_not_fallback_on_permission_denied_error_code_5(self):
+        calls = []
+        reader = None
+        def transport(method, params):
+            calls.append(reader.active_token_index)
+            return {"error": {"error_code": 5, "error_msg": "Permission to perform this action is denied"}}
+        reader = VKReader("service-session", fallback_tokens=["user-session"], transport=transport)
+        with self.assertRaises(VKAPIError):
+            reader.wall(-10, count=1)
+        self.assertEqual(calls, [0])
+
 if __name__ == "__main__":
     unittest.main()
