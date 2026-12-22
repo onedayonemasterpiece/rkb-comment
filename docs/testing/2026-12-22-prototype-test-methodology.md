@@ -43,24 +43,19 @@
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
 - profile sampling возвращает ChatGPT небольшой сохранённый фрагмент открытого текста (до 2 000 символов на sampled post), чтобы решение include/exclude опиралось не только на просмотры/счётчики. Полные стены в ChatGPT не передаются.
 
-## 3. Этап 1 — one-off read-only Kaggle запуск
+## 3. Этап 1 — one-off read-only Kaggle запуск с incremental delivery
 
-Перед запуском DevCoveer:
-1. фиксирует run_id, время запуска, версию notebook и checkpoint;
-2. проверяет, что нет другого активного/неизвестного запуска на том же состоянии;
-3. подключает приватные cipher/key datasets и последнюю версию checkpoint Dataset;
-4. запускает notebook один раз через Kaggle API;
-5. Notebook внутри Kaggle выполняет SQLite, сохраняет `vk-monitor.sqlite3`, `preview-outbox.json` и `run-receipt.json`;
-6. существующий DevCoveer launcher только переносит файл checkpoint в следующую версию того же private Dataset и удаляет временный transfer-файл. Он не размещает БД в постоянном хранилище и не выполняет запросы SQLite;
-7. подтверждает readback точной версии Dataset. Еженедельный plaintext SQLite backup Notebook отправляет напрямую в private Yandex Object Storage.
+Перед запуском:
+1. Notebook восстанавливает только основную SQLite из private Kaggle Dataset.
+2. Notebook вызывает DevCoveer inbox sync и идемпотентно импортирует неполученные ранее batches/reviews в Kaggle SQLite.
+3. Notebook начинает bounded VK read. Каждый завершённый wall page сохраняет original posts и следующий cursor/watermark в SQLite одной транзакцией.
+4. Сразу после сохранения страницы Notebook выбирает ограниченный batch (обычно до 10 кандидатов, максимум 30), резервирует target identities и POST-ит batch на существующий DevCoveer public MCP endpoint.
+5. Приёмник записывает batch в маленькую inbox SQLite и возвращает durable receipt. Только после receipt Notebook продолжает следующую страницу.
+6. В конце успешного run DevCoveer Kaggle launcher сохраняет новую версию основного private Dataset с удалением старых версий. После подтверждённого readback launcher отправляет sync-ack для ранее импортированных inbox events.
 
-Notebook читает только публично доступные ресурсы. Никаких VK comments/posts, wall.createComment, публикации постов или удаления в нём нет. Kaggle API credentials остаются в защищённой конфигурации DevCoveer; notebook получает только минимальный зашифрованный VK_SERVICE_TOKEN.
+Notebook не пишет в VK. VibePublish остаётся единственным writer. Kaggle API credentials не передаются в kernel; туда попадает только минимальный зашифрованный VK service token и отдельный технический RKB inbox token. DevCoveer не исполняет основную SQL: его inbox хранит только candidate metadata, claims, reviews и dedupe tombstones.
 
 ### Начальные ограниченные бюджеты
-
-Официальная карта методов и privacy boundary зафиксирована в [VK discovery API map](../research/2026-12-22-vk-discovery-api.md); schema source — [VKCOM/vk-api-schema](https://github.com/VKCOM/vk-api-schema).
-
-Это стартовые защитные значения, а не окончательно выбранная производительность:
 
 | Операция | Начальный лимит на один запуск |
 |---|---:|
@@ -69,20 +64,20 @@ Notebook читает только публично доступные ресу�
 | Discovery pages всего | 2 × до 100 ID |
 | Новые профили для sample | 5 |
 | Публикаций на один profile sample | 5 последних открытых |
-| Методы записи VK | 0 |
+| Inbox batch size | 10 кандидатов, максимум 30 |
+| Методы записи VK из Notebook | 0 |
 
-Фактические лимиты должны быть подтверждены live receipts и требованиями API. Увеличивать порцию следует только после наблюдения времени ответа, ошибок/429, прироста новых ID, числа новых качественных источников и размера checkpoint. Внутренний cursor хранится отдельно для каждого owner_id и каждой discovery-пары (root_id, relation).
+Фактические лимиты должны быть подтверждены live receipts и требованиями API. Увеличивать порцию следует только после наблюдения времени ответа, ошибок/429, прироста новых ID, числа новых качественных источников и размера checkpoint.
 
-### Прямой handoff в scheduled ChatGPT task
+### Что происходит при падении kernel
 
-Сам JSON-кандидат попадает в ChatGPT не через prompt-пересылку и не через новый сервер. Единственный consumer — выделенная scheduled task в existing-chat режиме. Она выполняет два вызова подключённого Kaggle app:
+- До commit страницы: её cursor не продвинут; следующая попытка перечитает страницу.
+- После commit страницы, но до inbox POST: Kaggle checkpoint может остаться старым, но страница перечитается; candidate key стабилен.
+- После inbox commit, но до ответа Kaggle: повтор с тем же batch_id возвращает прежний receipt, уникальный owner_id + post_id не создаёт вторую запись.
+- После нескольких успешных inbox POST и затем kernel failure: уже принятые batches остаются доступными ChatGPT, не ждут финального Notebook output.
+- Если DevCoveer временно недоступен: незавершённый batch не помечается delivered. Notebook прекращает продвижение cursor за предел этой страницы или оставляет локальный batch pending до следующего run.
 
-1. `get_notebook_info` с `userName` и `kernelSlug`, чтобы узнать последнюю завершённую версию Notebook;
-2. `download_notebook_output` с `ownerSlug`, `kernelSlug`, точным `versionNumber` и `filePath="preview-outbox.json"`.
-
-В ответе она получает `run_id`, `request_key` и массив кандидатов с exact permalink и reach/rotation signals. SQL task не скачивает. Затем каждый оригинал читается через VibePublish, claims сверяются с РКБ, и Preview draft возвращается в response задачи. Сохранённый в existing-chat `last_processed_run_id` не позволяет повторно показывать тот же run. Полный текст prompt и правила вызовов: [CHATGPT_SCHEDULED_TASK.md](../operations/CHATGPT_SCHEDULED_TASK.md).
-
-В текущем сеансе Kaggle connector ещё возвращал `Unauthenticated`; private Notebook output не скачан, следовательно live handoff остаётся непроверенным. Обратная запись review результата из scheduled task в SQLite пока не реализована.
+Важное условие: inbox receipt фиксируется на DevCoveer до следующей страницы и независимо от итогового статуса kernel.
 
 ### Содержимое run receipt
 
@@ -92,23 +87,29 @@ Notebook читает только публично доступные ресу�
 - страницы/offsets, прочитанные записи и новые deduplicated IDs;
 - число найденных профилей, новых профилей, sampled, included/excluded/blocked;
 - число новых и уже известных постов;
-- версии checkpoint до и после запуска и подтверждение readback;
-- число кандидатов и короткие сигналы для ранжирования;
-- ошибки API, HTTP status/code, задержки и незавершённые cursors;
+- сколько batches и кандидатов отправлено, batch IDs и receipt IDs;
+- sync_id, импортированный из inbox и ожидающий checkpoint acknowledgement;
+- ошибки VK/HTTP, status/code, задержки и незавершённые cursors;
 - SHA-256 исходника/manifest/выходных файлов.
 
-COMPLETE Kaggle kernel без подтверждённого output/checkpoint readback не считается успешным запуском. DevCoveer не держит постоянную копию SQL; допустим только короткий временный file transfer для версии Dataset.
+COMPLETE Kaggle kernel без dataset checkpoint readback не считается успешным checkpoint. При этом принятые DevCoveer inbox batches остаются durable независимо от failed/timeout kernel.
 
-## 4. Этап 2 — Preview через ChatGPT
+## 4. Этап 2 — scheduled ChatGPT Preview через durable inbox
 
-1. Kaggle отдаёт компактный outbox: candidate_id, точный VK permalink, source type и минимальные reach/rotation signals.
-2. ChatGPT получает оригинальный пост через VibePublish по точному permalink. Не строить комментарий только по сниппету, названию или агрегатору.
-3. ChatGPT извлекает отдельные factual claims, проверяет их по РКБ, читает точные passages и фиксирует альтернативы/пробелы.
-4. ChatGPT оценивает полезность дополнения, доказательность и уместность. При недостатке основания — abstain.
-5. Задача возвращает в текстовом ответе оригинальный permalink, суть найденных доказательств, проект комментария и краткое обоснование. Никакого вызова публикации в Preview нет.
-6. Notebook вызывает `claim_pending_candidates` и `reserve_claim_for_preview` внутри одной сохраняемой SQLite checkpoint до создания outbox. Это закрепляет batch за `run_id` и навсегда резервирует каждый `owner_id + post_id`, даже если scheduled task будет повторно скачивать тот же output. ChatGPT task выводит review в свою историю; обратная запись draft/abstain в SQL на данном MVP-срезе ещё отсутствует.
+Scheduled task получает кандидатов не из Kaggle Notebook output, а из tool response существующего подключённого DevCoveer MCP app.
 
-Preview — не бесплатная для дедупликации операция: reservation фиксируется в Kaggle SQLite до handoff, чтобы следующий notebook run или повторный consumer не мог выбрать тот же пост ещё раз. Для MVP используется одна выделенная scheduled ChatGPT task; остальные задачи не читают тот же outbox.
+1. В начале scheduled occurrence ChatGPT формирует стабильный request_key для этой occurrence и вызывает rkb_comment_claim_batch(request_key, limit=10).
+2. MCP atomic claim возвращает в контекст задачи JSON кандидатов с candidate_id, owner_id, post_id, точным permalink, source type/title, датой и reach/rotation signals.
+3. ChatGPT читает каждый оригинальный пост через VibePublish по точному permalink. Сниппеты и метрики не заменяют оригинал.
+4. ChatGPT извлекает отдельные factual claims, проверяет их по РКБ, читает точные passages и фиксирует автора, год, печатные страницы, альтернативы/пробелы.
+5. После каждого кандидата задача сразу вызывает rkb_comment_record_review(candidate_id, request_key, result): decision draft с полным результатом/цитатами или abstain с объяснением.
+6. Задача возвращает в своём текстовом ответе оригинальный permalink, суть найденных доказательств, комментарий или причину abstain. Никакого VibePublish writer вызова нет.
+
+Если ChatGPT task падает посередине batch, сохранённые per-candidate reviews остаются в inbox. Следующий вызов получает только незавершённые записи после истечения lease. Повторный request_key идемпотентен.
+
+**Ключевая проверка:** candidate JSON должен быть реально получен результатом вызова rkb_comment_claim_batch в scheduled task. Само наличие Kaggle Dataset, Notebook output или инструкции в prompt доказательством handoff не является.
+
+Подробная инструкция: [CHATGPT_SCHEDULED_TASK.md](../operations/CHATGPT_SCHEDULED_TASK.md).
 
 ## 5. Этап 3 — контролируемые debug-публикации
 
