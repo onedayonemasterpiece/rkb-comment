@@ -130,7 +130,13 @@ def parse_opencode_json_events(stdout: str) -> dict[str, Any]:
 
     direct = parse_object(stdout)
     if direct is not None:
-        return direct
+        if "post_id" in direct:
+            return direct
+        direct_part = direct.get("part")
+        if isinstance(direct_part, Mapping) and isinstance(direct_part.get("text"), str):
+            parsed_part = parse_object(direct_part["text"])
+            if parsed_part is not None:
+                return parsed_part
 
     text_parts = []
     for line in stdout.splitlines():
