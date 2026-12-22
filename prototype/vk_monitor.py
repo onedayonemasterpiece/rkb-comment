@@ -86,6 +86,52 @@ def _attachment_text(post: Mapping[str, Any]) -> str:
     return "\n".join(parts)[:5000]
 
 
+def _copy_history_context(post: Mapping[str, Any], *, max_items: int = 3, max_chars: int = 12000) -> list[dict[str, Any]]:
+    """Expose bounded textual context from VK reposts without fetching media bytes."""
+    raw_history = post.get("copy_history")
+    if not isinstance(raw_history, list):
+        return []
+    remaining = max_chars
+    result = []
+    for copied in raw_history[:max_items]:
+        if not isinstance(copied, Mapping) or remaining <= 0:
+            continue
+        copied_text = str(copied.get("text") or "").strip()[:min(6000, remaining)]
+        remaining -= len(copied_text)
+        attachment_text = _attachment_text(copied)[:min(1600, remaining)]
+        remaining -= len(attachment_text)
+        if not copied_text and not attachment_text:
+            continue
+        owner_id = copied.get("owner_id") if type(copied.get("owner_id")) is int else None
+        copied_id = copied.get("id") if type(copied.get("id")) is int else None
+        result.append({
+            "owner_id": owner_id,
+            "post_id": copied_id,
+            "permalink": (
+                f"https://vk.com/wall{owner_id}_{copied_id}"
+                if owner_id is not None and copied_id is not None else None
+            ),
+            "published_at": copied.get("date") if type(copied.get("date")) is int else None,
+            "text": copied_text,
+            "attachment_text": attachment_text,
+            "attachments": _attachment_references(copied.get("attachments")),
+        })
+    return result
+
+
+def _candidate_text_with_reposts(post: Mapping[str, Any]) -> str:
+    """Preserve both the wrapper caption and the referenced original repost text."""
+    main_text = str(post.get("text") or "").strip()
+    parts = [main_text] if main_text else []
+    for copied in _copy_history_context(post):
+        copied_text = str(copied.get("text") or "").strip()
+        if not copied_text:
+            continue
+        reference = copied.get("permalink") or "исходный пост"
+        parts.append(f"[Текст репоста из {reference}]\n{copied_text}")
+    return "\n\n".join(parts)[:20000]
+
+
 def deterministic_post_prefilter(
     post: Mapping[str, Any], *, source_context: str = ""
 ) -> dict[str, Any]:
@@ -97,9 +143,20 @@ def deterministic_post_prefilter(
     """
     text = str(post.get("text") or "").strip()
     attachment_text = _attachment_text(post)
+    copy_history = _copy_history_context(post)
+    copy_history_text = "\n".join(
+        "\n".join(part for part in (
+            str(copied.get("text") or ""),
+            str(copied.get("attachment_text") or ""),
+        ) if part)
+        for copied in copy_history
+    )
     attachments = post.get("attachments")
-    has_attachments = isinstance(attachments, list) and bool(attachments)
-    visible_text = "\n".join(part for part in (text, attachment_text) if part)
+    has_attachments = (
+        (isinstance(attachments, list) and bool(attachments))
+        or any(copied.get("attachments") for copied in copy_history)
+    )
+    visible_text = "\n".join(part for part in (text, attachment_text, copy_history_text) if part)
     if not visible_text and not has_attachments:
         return {
             "send_to_opencode": False,
@@ -129,7 +186,11 @@ def deterministic_post_prefilter(
         signals.append("date_or_century")
     if attachment_text:
         signals.append("textual_attachment_description")
-    if has_attachments and not attachment_text:
+    if copy_history:
+        signals.append("repost_context")
+    if copy_history_text:
+        signals.append("reposted_textual_context")
+    if has_attachments and not (attachment_text or any(c.get("attachment_text") for c in copy_history)):
         signals.append("media_content_unverified")
 
     commercial_signal = bool(_COMMERCIAL_RE.search(text) and _COMMERCIAL_CTA_RE.search(text))
@@ -836,11 +897,35 @@ class Portfolio:
             """, (root_id, relation, code, now_utc()))
 
     def pending_profiles(self, limit: int = 20) -> list[dict[str, Any]]:
-        rows = self.db.execute("""
-          SELECT * FROM seen_profiles WHERE state='new'
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("profile sample limit must be 1..100")
+        relations = ["members", "followers", "friends", "subscriptions"]
+        last_relation = self.get_meta("profile_sample_last_relation") or "subscriptions"
+        start = relations.index(last_relation) + 1 if last_relation in relations else 0
+        order = relations[start:] + relations[:start]
+        queues = {}
+        for relation in order:
+            rows = self.db.execute("""
+              SELECT * FROM seen_profiles WHERE state='new' AND relation=?
+              ORDER BY seen_at,user_id LIMIT ?
+            """, (relation, limit)).fetchall()
+            queues[relation] = [dict(row) for row in rows]
+        unknown = self.db.execute("""
+          SELECT * FROM seen_profiles
+          WHERE state='new' AND relation NOT IN ('members','followers','friends','subscriptions')
           ORDER BY seen_at,user_id LIMIT ?
         """, (limit,)).fetchall()
-        return [dict(row) for row in rows]
+        if unknown:
+            queues["__other__"] = [dict(row) for row in unknown]
+            order.append("__other__")
+        selected = []
+        position = 0
+        while len(selected) < limit and any(position < len(queues[r]) for r in order):
+            for relation in order:
+                if position < len(queues[relation]) and len(selected) < limit:
+                    selected.append(queues[relation][position])
+            position += 1
+        return selected
 
     def save_profile_sample(self, user_id: int, sample: Mapping[str, Any]):
         raw = json.dumps(dict(sample), ensure_ascii=False, sort_keys=True)
@@ -863,12 +948,16 @@ class Portfolio:
             raise ValueError("invalid source decision")
         now = now_utc()
         with self.db:
-            row = self.db.execute("SELECT sample_json FROM seen_profiles WHERE user_id=? AND state='new'", (user_id,)).fetchone()
+            row = self.db.execute("SELECT sample_json,relation FROM seen_profiles WHERE user_id=? AND state='new'", (user_id,)).fetchone()
             if not row:
                 raise ValueError("profile is not awaiting review")
             sample = json.loads(row["sample_json"] or "{}")
             self.db.execute("UPDATE seen_profiles SET state=?,reviewed_at=?,reason=? WHERE user_id=?",
                             (decision, now, reason[:500], user_id))
+            self.db.execute("""
+              INSERT INTO state_meta(key,value) VALUES('profile_sample_last_relation',?)
+              ON CONFLICT(key) DO UPDATE SET value=excluded.value
+            """, (str(row["relation"]),))
             if decision == "included":
                 self.db.execute("""
                   INSERT INTO sources(owner_id,kind,title,audience,state,source_kind,base_region,source_origin)
@@ -893,7 +982,10 @@ class Portfolio:
                 from_id = p.get("from_id") if type(p.get("from_id")) is int else None
                 triage = p.get("_rkb_triage")
                 triage_json = json.dumps(dict(triage), ensure_ascii=False, sort_keys=True) if isinstance(triage, Mapping) else "{}"
-                values = (owner_id, post_id, kind, _count(p, "date"), str(p.get("text") or ""),
+                candidate_text = p.get("_rkb_candidate_text")
+                if not isinstance(candidate_text, str):
+                    candidate_text = _candidate_text_with_reposts(p)
+                values = (owner_id, post_id, kind, _count(p, "date"), candidate_text,
                           _count(p.get("views")), _count(p.get("likes")), _count(p.get("comments")),
                           _count(p.get("reposts")), f"https://vk.com/wall{owner_id}_{post_id}", now,
                           from_id, json.dumps(attachments, ensure_ascii=False, sort_keys=True), triage_json)
@@ -1518,10 +1610,18 @@ def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int 
             raise
         if exc.code in PRIVACY_ERRORS:
             with store.db:
+                relation = store.db.execute(
+                    "SELECT relation FROM seen_profiles WHERE user_id=? AND state='new'", (owner_id,)
+                ).fetchone()
                 store.db.execute(
                     "UPDATE seen_profiles SET state='blocked',reviewed_at=?,reason=? WHERE user_id=?",
                     (now_utc(), f"privacy/API boundary {exc.code}", owner_id),
                 )
+                if relation:
+                    store.db.execute("""
+                      INSERT INTO state_meta(key,value) VALUES('profile_sample_last_relation',?)
+                      ON CONFLICT(key) DO UPDATE SET value=excluded.value
+                    """, (str(relation["relation"]),))
             return {"status": "blocked", "user_id": owner_id}
         raise
 
@@ -1673,10 +1773,16 @@ def collect_wall(
                 break
             if audit_post is not None:
                 audit_post(item, source, prefilter, triage)
-            triage_bundle = {"deterministic_prefilter": prefilter, "opencode": triage}
+            copy_history = _copy_history_context(item)
+            triage_bundle = {
+                "deterministic_prefilter": prefilter,
+                "opencode": triage,
+                "copy_history": copy_history,
+            }
             if high_confidence_comment_candidate(triage):
                 selected = dict(item)
                 selected["_rkb_triage"] = triage_bundle
+                selected["_rkb_candidate_text"] = _candidate_text_with_reposts(item)
                 metrics["shortlisted_posts_saved"] += store.save_wall_page(owner, [selected])
                 store.mark_scanned(owner, post_id, published_at, "kept")
             elif triage.get("decision") == "maybe":
