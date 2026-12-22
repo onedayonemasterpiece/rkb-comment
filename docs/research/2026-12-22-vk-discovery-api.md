@@ -16,6 +16,10 @@
 
 The implementation is deliberately read-only. Its method allowlist contains exactly the six methods above; it exposes no `wall.createComment`, `wall.post`, edit, delete, or repost operation. All comments — including controlled debugging comments — must go through VibePublish, never from Kaggle.
 
+## Service-token support and live boundary
+
+The current VKCOM API schema set pinned by the method reference is API v5.199. Its method definitions list service-token authorization for the selected read methods used by this prototype: groups.getById, groups.getMembers, users.get, users.getFollowers, friends.get and wall.get. This establishes that a service-token read path is supported by the API schema; it does **not** prove the configured project's token is valid, has access to a particular resource, avoids rate limits, or returns private lists. The configured token must be verified only in a bounded one-off read-only run, without exposing its value.
+
 ## Privacy and access constraints
 
 - Only provider-visible lists and walls are eligible for discovery.
