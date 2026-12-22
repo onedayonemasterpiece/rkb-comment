@@ -118,7 +118,7 @@ Production enforcement требует общего источника состо
 ## 8. Следующий порядок работ
 
 1. VibePublish PR #248: CI на HEAD `c94ea40e…` уже зелёный (6/6 jobs). Осталось review/merge в штатном процессе и отдельно доказать live read точного VK permalink. Никаких комментариев во время read-приёмки.
-2. Сохранить preview-first: локальные 14 тестов проходят, но это не live acceptance. Перенести prototype module/tests/notebook в branch и проверить checksum.
+2. Сохранить preview-first: локальные 15 тестов проходят, но это не live acceptance. Перенести prototype module/tests/notebook в branch и проверить checksum.
 3. Подключить DevCoveer one-off Kaggle launcher (без периодического расписания) и доказать один private read-only run с readback checkpoint Dataset.
 4. Проверить encrypted split datasets/private settings на самом kernel, не передавая Kaggle API key внутрь notebook.
 5. Доказать checkpoint round-trip на двух одноразовых запусках и сценарий прерывания/повтора.
@@ -175,7 +175,7 @@ Prototype defaults на первом pilot: 3 monitored sources/run, 1 wall page
 ### Offline-прототип (архив-приложение к работе)
 
 - `prototype/vk_monitor.py` — конечный VK read-only allowlist, community/profile source registry, discovery cursors/hits, sampled profiles, wall watermarks, candidate ranking и preview/debug/production effect ledger.
-- `tests/test_vk_monitor.py` — 14 offline fixture tests.
+- `tests/test_vk_monitor.py` — 15 offline fixture tests.
 - `notebooks/vk-monitor-prototype.ipynb` — read-only Kaggle notebook, без VK write methods.
 - `kernel-metadata.template.json` — шаблон private kernel + private cipher/key/checkpoint datasets.
 - `README.md` — setup и ограничения.
