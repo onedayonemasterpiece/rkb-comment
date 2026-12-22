@@ -20,9 +20,9 @@
 ## Статус на 22 декабря 2026
 
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
-- Проверенная последовательная выборка оригинальных VK-постов пока не получена. Сниппеты и TeleMax-кандидаты не считаются оригиналами и не засчитываются в корпус.
+- Проверенная последовательная выборка оригинальных VK-постов пока не получена. Мониторинг должен охватывать и сообщества, и личные стены. Сниппеты и TeleMax-кандидаты не считаются оригиналами и не засчитываются в корпус.
 - Материалы РКБ по трём темам найдены (дуб в Бабушкино, хронология Мазурского канала, немецкое население 1945–1948); расхождение дат исторической церкви остаётся нерешённым. Ни один материал пока не сопоставлен с конкретной проверенной VK-публикацией. TeleMax дал 10 `candidate_only` тем, но не предоставил прямые permalink и оригинальные тексты; verified VK corpus сейчас 0.
-- В VibePublish открыт [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), текущий HEAD `c94ea40e8db471ba460a4f3c2f783a12910d5061`; не смержен и не установлен. Исправлены два устаревших regression fixtures. Локально 9 targeted public-read tests passed; credential test прошёл `py_compile`, но полный запуск локально блокируется отсутствующим `telethon`; широкий локальный runtime-набор также выявил 15 отдельных SVG/resvg environment failures при 32 passing. Новый GitHub Actions run `51062578680` на указанном HEAD ещё выполняется; Telegram P0 gates на Python 3.12/3.13 уже passed, окончательный CI result не подтверждён. Live read exact permalink не проверен.
+- В VibePublish открыт [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), текущий HEAD `c94ea40e8db471ba460a4f3c2f783a12910d5061`; не смержен и не установлен. Исправлены два устаревших regression fixtures. Локально 9 targeted public-read tests passed; credential test прошёл `py_compile`, но полный запуск локально блокируется отсутствующим `telethon`; широкий локальный runtime-набор также выявил 15 отдельных SVG/resvg environment failures при 32 passing. Новый GitHub Actions run `51062578680` на указанном HEAD ещё выполнялся на последнем readback; Telegram P0 gates на Python 3.12/3.13 прошли. Live read exact permalink не проверен.
 - Никаких VK-комментариев и постов в рамках этой работы не отправлялось.
 
 ## Рабочие принципы
@@ -31,12 +31,19 @@
 2. Проверять каждый факт отдельно по источникам РКБ, различать подтверждённое, спорное, неполное и неподтверждённое.
 3. Подбирать стратегию к конкретному случаю: дополнение, альтернативная версия, хронологическое уточнение, контекст, корректировка, вопрос или отказ.
 4. Не представлять расхождение источников как установленную ошибку автора.
-5. Не публиковать комментарий без явной команды владельца и точной идентификации исходного поста.
+5. На этапах разработки сначала использовать preview-only и показывать комментарий текстом; после перехода в production публиковать автоматически без per-comment согласований. Всегда сохранять точную идентификацию поста и project-wide защиту от дублей.
 6. Не использовать events-bot MCP: он не является источником данных или исполнителем этого проекта.
 
 ## Архитектурное решение по мониторингу
 
-- Выбран один Kaggle Notebook и private checkpoint Dataset, но запуск теперь контролирует DevCoveer (существующий Agent-Crew timer/interval), а не Kaggle schedule. Runtime secrets передаются двумя private encrypted split datasets по EventsBot-паттерну; Kaggle API credentials остаются на host. Компактный ChatGPT outbox — `candidate_id` + permalink. Handoff и checkpoint round-trip пока не приняты live; см. [актуальную корректировку](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
+- Выбран один приватный Kaggle Notebook и private checkpoint Dataset; запуск контролирует DevCoveer, а не Kaggle Schedule. В разработке — одноразовые прогоны, без recurring schedule. Runtime secrets передаются двумя private encrypted split datasets; Kaggle API credentials остаются на host. Notebook только читает и готовит preview outbox; ChatGPT читает личные стены и сообщества через VibePublish, проверяет факты РКБ и сначала показывает комментарий текстом. В production публикация автоматическая через VibePublish, с лимитом 40/day только на уровне всего проекта и shared dedupe/quota ledger. Live handoff и checkpoint round-trip ещё не приняты.
+
+## Прототип и тестирование
+
+- [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md): offline → one-off read-only → preview → controlled debug publish → automatic production.
+- [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
+- Prototype module/tests/notebook/template включены в текущий PR #1. Последний локальный прогон: **14 тестов passed**, только synthetic transport. Kaggle upload/run и live VK reads/comments ещё не выполнены.
+- Стартовые discovery budgets — только гипотеза первого pilot; оптимальные объёмы выбираются по run receipts. Глобальный production cap нельзя включать до shared atomic ledger для всех ChatGPT tasks/accounts.
 
 ## Исследовательский журнал
 
