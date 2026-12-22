@@ -195,3 +195,14 @@ VibePublish #248 status after this context restore:
 - `README.md` — setup и ограничения.
 
 Документы и методика находятся в PR #1; кодовый архив пока не закоммичен в GitHub. Kaggle connector был unauthenticated во время подготовки; notebook не загружен и не запускался. Live VK read не выполнялся. One-off DevCoveer→Kaggle launcher не подключён. Local SQLite ledger не даёт межагентной атомарной гарантии production cap. Никакого production режима или расписания пока нет.
+## 15. Shared state и scheduled ChatGPT handoff — 22.12.2026
+
+Владелец уточнил, что общий state нужен не только для 40/day и дедупликации комментариев. Новое требование записано как UR-020 в `docs/requirements/USER_REQUIREMENTS.md`.
+
+Актуальная архитектура описана в [`docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md`](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md). Она охватывает общий портфель источников; discovery cursor по каждой паре root/relation; глобальные seen IDs и все discovery paths; per-owner wall cursors/watermarks; полный corpus posts; candidate outbox и task claims; RKB evidence/review; историю контактов и ротации; единый project-wide effect/quota ledger; run и backup receipts.
+
+Выбранное направление хранения: один SQLite-файл в private Kaggle Dataset. Kaggle Dataset version update создаёт новую версию; при загрузке новой версии использовать штатное удаление предыдущих версий `--delete-old-versions`, чтобы не накапливать версии. Все изменения выполняет один сериализованный DevCoveer writer; отдельные kernels и ChatGPT-задачи не пишут независимые копии state. Планируется недельная зашифрованная резервная копия в уже используемое хранилище Яндекса; точный путь и восстановление ещё надо принять live.
+
+**Ключевой ответ про handoff:** scheduled ChatGPT task сейчас не получает candidate list. Для этого требуется app action в уже существующем DevCoveer connection: `claim_pending_candidates(request_key, limit)` (атомарный claim и компактный JSON списка permalink/candidate IDs/метрик) и `record_candidate_review(candidate_id, request_key, result)` (сохранение RKB evidence, quality, draft/abstain). Это пока контракт, а не реализованный action. Kaggle output сам по себе не передаёт данные в scheduled task; должен быть доказан реальный one-off scheduled run, который получает candidate IDs из сохранённой БД.
+
+Последняя работа обновила документацию в PR #1. Код мониторинга, notebook, launcher и app actions по-прежнему не следует считать установленными или live-проверенными. Никаких VK comments/posts не публиковалось. Продолжать с нового shared-state документа и UR-020, не отправлять владельцу внешние ZIP/notebook файлы вместо изменений в репозитории.
