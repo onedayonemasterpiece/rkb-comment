@@ -84,3 +84,45 @@ Store all discovery paths even when the same user ID appears in multiple groups 
 ## Effect deduplication
 
 The effect identity is the pair (vk_owner_id, vk_post_id), not ChatGPT task ID, account ID, or comment text. The same candidate cannot be previewed/published again through another task. A lost provider ACK leaves an unknown effect for reconciliation. Deleting a comment by owner decision does not free the post for a second comment.
+
+## Project comment history and replies (UR-021)
+
+The post corpus remains the source record for the original publication. When the project actually publishes a comment, preserve a linked conversation record rather than replacing the candidate with a final text or keeping only the provider receipt.
+
+### Original post snapshot
+
+Retain the exact source identity and the content that was commented on:
+- native VK `owner_id + post_id` and exact permalink;
+- source type/title and author/community identity;
+- published timestamp and capture timestamp;
+- exact available post text and available attachment/link references;
+- the read receipt or source reference that produced the snapshot.
+
+### Project comment record
+
+For each actual project comment, retain:
+- native VK `comment_id` and parent `owner_id + post_id`;
+- exact text that was sent (not a later regenerated draft);
+- provider operation/effect request key and confirmed publish/readback receipt;
+- sent/readback timestamps;
+- RKB claim/evidence references and the draft/review record that produced it.
+
+Preview drafts and abstentions remain distinguishable from actual published comments. A preview is not a published comment and must not be presented as one.
+
+### Replies to the project comment
+
+Store each retrieved reply as its own record, linked to the exact project comment and root post:
+- native reply/comment ID;
+- parent comment ID and root post owner_id/post_id;
+- author identity as returned by VK;
+- created timestamp and retrieval timestamp;
+- exact available reply text and attachment/link references;
+- provider read receipt and pagination/cursor position when exposed by the read API.
+
+Preserve nested parent-child relationships if the provider exposes them. Deduplicate by provider-native reply identity, not by text or author. Keep the saved original comment text unchanged even if the project later replies to a reply.
+
+The record must make it possible to answer: which original post was commented on, exactly what the project wrote, whether anyone replied to that comment, who replied, what they wrote, and whether later replies were added.
+
+### Planned, not implemented: RKB-assisted replies
+
+A future stage may analyse replies and prepare an answer grounded in RKB. The saved relationship between original post, project comment and incoming replies must not prevent this extension. **Do not implement automatic reply generation or publication in the current MVP.** No automatic response to incoming replies is authorized by this schema update; it records the future direction only.
