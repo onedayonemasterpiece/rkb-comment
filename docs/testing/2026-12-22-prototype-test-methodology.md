@@ -37,7 +37,7 @@
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Локальный кодовый MVP slice на текущем шаге: **21 тест passed**. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+Текущий test file содержит **21 fixture test function**. Последний записанный локальный прогон дал **20 passed** до добавления последнего reservation test; повторный прогон после этого добавления ещё нужен. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -176,12 +176,28 @@ VK API использует offset pagination, поэтому список мо�
 | Preview → debug publish | Владелец просмотрел несколько preview результатов; каждый реальный тест идёт на новом post; provider comment readback доказан |
 | Debug → production | Shared global ledger / cap / idempotency работает через все accounts/tasks; automatic publish path tested; daily cap enforced; unknown outcomes do not duplicate; receipts audited |
 
-## 10. Текущий статус прототипа
+## 10. Текущий статус реализации
 
-Файлы находятся в отдельном приложенном архиве rkb-comment-vk-monitor-prototype.zip; отдельная копия исходников пока не закоммичена в PR #1:
-- prototype/vk_monitor.py — read-only monitor/discovery/effect ledger prototype.
-- tests/test_vk_monitor.py — 15 passed на синтетическом transport.
-- notebooks/vk-monitor-prototype.ipynb — preview-only Kaggle notebook, service-token только в encrypted split dataset, Kaggle API credentials не передаются.
-- kernel-metadata.template.json — шаблон private kernel/datasets; реальные owner/dataset slugs DevCoveer подставляет только после настройки приватных ресурсов.
+Код находится непосредственно в GitHub PR #1, не в отдельном архиве:
+- prototype/vk_monitor.py — read-only monitor/discovery, SQLite portfolio, wall/discovery cursors, candidate queue/claim, preview/effect ledger;
+- tests/test_vk_monitor.py — 21 fixture test functions; последний записанный прогон: 20 passed до добавления последнего теста;
+- notebooks/vk-monitor-prototype.ipynb — bounded read-only Kaggle Notebook с checkpoint restore;
+- config.template.json и kernel-metadata.template.json — templates без секретов;
+- docs/operations/CHATGPT_SCHEDULED_TASK.md — Preview prompt через connected DevCoveer inbox.
 
-No Kaggle upload/run, no live VK API read, no VibePublish comment, no production schedule and no shared global ledger verified at this point.
+Kaggle connector на последней проверке ответил Unauthenticated. Private Notebook не создан/не запущен. Live VK wall read не выполнен; анонимный groups.getById вернул error_code 15 (token required). DevCoveer incremental inbox endpoint/tools ещё не реализованы/не установлены. preview-outbox.json оставлен только как диагностический output, не как гарантированный handoff.
+
+VibePublish PR #248 открыт и не установлен. В исходниках подготовлены VK read и comment create/readback, но live provider acceptance не выполнена; получение полной reply thread ещё не проверено. Ни одного VK комментария или поста не опубликовано, production schedule не включён.
+
+## 11. История фактических комментариев и replies — UR-021
+
+Для каждого фактически опубликованного комментария production flow должен сохранять:
+- исходную публикацию с exact permalink, native owner_id/post_id, текстом и доступными attachment references;
+- точный текст реально отправленного комментария, native comment_id, parent post identity и provider readback receipt;
+- все полученные replies: native reply ID, parent comment ID, root post ID, author, timestamp, exact text и доступные attachment references;
+- связи post → project comment → reply и время/позицию последнего чтения, если provider read API предоставляет cursor/pagination.
+
+Основная долговременная копия этих данных находится в Kaggle SQLite. Текущий Preview task не отправляет комментарии, поэтому не создаёт фактических comment/reply records. VibePublish reply-thread readback должен быть проверен отдельно; wall.getComment одного комментария не доказывает чтение всех replies.
+
+Автоматическая подготовка и публикация ответов на replies с опорой на РКБ — только будущее направление. В текущую реализацию/Preview task не добавлять auto-reply.
+
