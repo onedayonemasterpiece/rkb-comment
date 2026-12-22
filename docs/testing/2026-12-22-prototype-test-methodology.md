@@ -170,9 +170,9 @@ VK API использует offset pagination, поэтому список мо�
 
 | Переход | Минимальная приёмка |
 |---|---|
-| Offline → one-off live read | Все offline-тесты зелёные; VibePublish reader route принят; private Kaggle inputs настроены |
-| One-off read → регулярные one-off tests | VK receipts показывают корректные owner IDs, страницы, cursors, записи, checkpoint upload и exact readback |
-| Read-only → preview | ChatGPT получает exact permalink, VibePublish возвращает точный оригинал, РКБ-проверка читается, повторная задача не дублирует candidate |
+| Offline → one-off live read | Все offline-тесты зелёные; Kaggle private encrypted VK-session inputs доступны; Notebook получает реальный VK read receipt |
+| One-off read → регулярные one-off tests | VK receipts показывают корректные owner IDs, возвращённые wall items, exact text/permalink, SQLite output и checkpoint round-trip |
+| Read-only → preview | ChatGPT получает exact permalink и полный original_text из того же Kaggle run output, РКБ-проверка читается, повторный Preview не дублирует candidate |
 | Preview → debug publish | Владелец просмотрел несколько preview результатов; каждый реальный тест идёт на новом post; provider comment readback доказан |
 | Debug → production | Shared global ledger / cap / idempotency работает через все accounts/tasks; automatic publish path tested; daily cap enforced; unknown outcomes do not duplicate; receipts audited |
 
@@ -180,12 +180,12 @@ VK API использует offset pagination, поэтому список мо�
 
 Код находится непосредственно в GitHub PR #1, не в отдельном архиве:
 - prototype/vk_monitor.py — read-only monitor/discovery, SQLite portfolio, wall/discovery cursors, candidate queue/claim, preview/effect ledger;
-- tests/test_vk_monitor.py — 21 fixture test functions; последний записанный прогон: 20 passed до добавления последнего теста;
-- notebooks/vk-monitor-prototype.ipynb — bounded read-only Kaggle Notebook с checkpoint restore;
+- tests/test_vk_monitor.py — 30 fixture test functions; tests/test_comment_quality.py — ещё 6. Полный suite (36 tests) после последних изменений ещё не запускался;
+- notebooks/vk-monitor-prototype.ipynb — прямой read-only Kaggle VK pilot для eto_koenig, pinned exclusion, encrypted session input и SQLite/output artifacts;
 - config.template.json и kernel-metadata.template.json — templates без секретов;
-- docs/operations/CHATGPT_SCHEDULED_TASK.md — Preview prompt через connected DevCoveer inbox.
+- docs/operations/CHATGPT_SCHEDULED_TASK.md — одноразовый Preview prompt по Kaggle run output; DevCoveer inbox пока не используется.
 
-Kaggle connector на последней проверке ответил Unauthenticated. Private Notebook не создан/не запущен. Live VK wall read не выполнен; анонимный groups.getById вернул error_code 15 (token required). DevCoveer incremental inbox endpoint/tools ещё не реализованы/не установлены. preview-outbox.json оставлен только как диагностический output, не как гарантированный handoff.
+Kaggle connector на последней проверке ответил Unauthenticated; попытка авторизации была отклонена, повторять её нельзя. Private Notebook не создан/не запущен. Live VK wall read не выполнен. Первый пилот использует preview-outbox.json как one-off handoff из конкретного run output, не как durable inbox. SQLite checkpoint пока не отправляется автоматически в новую версию private Dataset.
 
 VibePublish PR #248 открыт и не установлен. В исходниках подготовлены VK read и comment create/readback, но live provider acceptance не выполнена; получение полной reply thread ещё не проверено. Ни одного VK комментария или поста не опубликовано, production schedule не включён.
 
@@ -197,7 +197,7 @@ VibePublish PR #248 открыт и не установлен. В исходни
 - все полученные replies: native reply ID, parent comment ID, root post ID, author, timestamp, exact text и доступные attachment references;
 - связи post → project comment → reply и время/позицию последнего чтения, если provider read API предоставляет cursor/pagination.
 
-Основная долговременная копия этих данных находится в Kaggle SQLite. Текущий Preview task не отправляет комментарии, поэтому не создаёт фактических comment/reply records. VibePublish reply-thread readback должен быть проверен отдельно; wall.getComment одного комментария не доказывает чтение всех replies.
+Планируемая долговременная копия этих данных находится в Kaggle SQLite; первый пилот пока записывает SQLite только в Kaggle run output. Текущий Preview task не отправляет комментарии, поэтому не создаёт фактических comment/reply records. VibePublish reply-thread readback должен быть проверен отдельно; wall.getComment одного комментария не доказывает чтение всех replies.
 
 Автоматическая подготовка и публикация ответов на replies с опорой на РКБ — только будущее направление. В текущую реализацию/Preview task не добавлять auto-reply.
 
@@ -205,7 +205,7 @@ VibePublish PR #248 открыт и не установлен. В исходни
 
 ## Дополнение 22.12.2026: прямое чтение VK внутри Kaggle
 
-Первый live-read этап выполняется из Kaggle Notebook, а не через VibePublish. Порядок сессий: VK service token primary, optional personal VK session fallback только на явный token missing/invalid; private-wall/access denied не должен запускать переключение токена. Значения находятся только в зашифрованном split-dataset payload. Точный оригинальный текст, permalink, author ID, метрики и безопасные ссылки вложений сохраняются в Kaggle SQLite и одноразовый `preview-outbox.json`.
+Первый live-read этап выполняется из Kaggle Notebook, а не через VibePublish. Порядок сессий: VK service token primary, optional personal VK session fallback только на явную ошибку отсутствующего/недействительного токена; private-wall/access denied не должен запускать переключение токена. Значения находятся только в зашифрованном split-dataset payload. Точный оригинальный текст, permalink, author ID, метрики и безопасные ссылки вложений сохраняются в Kaggle SQLite и одноразовый `preview-outbox.json`.
 
 Проверять отдельно: фактическое количество wall.get items, порядок/полноту первых 30 элементов, полный текст без усечения, точный owner_id/post_id в permalink, факт записи SQLite checkpoint и наличие output файла. Полный `count` стены не равен числу прочитанных элементов. Если фактически возвращено меньше 30 записей, receipt должен показывать `partial`, а не `complete`.
 
