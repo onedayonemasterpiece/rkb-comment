@@ -1791,7 +1791,7 @@ def run_preview_cycle(
                 break
 
         if stop_reason is None:
-            relation_queues = {"managers": [], "friends": [], "subscriptions": []}
+            relation_queues = {"members": [], "followers": [], "friends": [], "subscriptions": []}
             for source in store.sources(300):
                 # Each discovery page is deliberately small (25 IDs); profile sample decisions
                 # are capped separately. Never walk a full community/profile list in one run.
