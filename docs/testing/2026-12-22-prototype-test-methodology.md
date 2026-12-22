@@ -53,6 +53,8 @@ Notebook читает только публично доступные ресу�
 
 ### Начальные ограниченные бюджеты
 
+Официальная карта методов и privacy boundary зафиксирована в [VK discovery API map](../research/2026-12-22-vk-discovery-api.md); schema source — [VKCOM/vk-api-schema](https://github.com/VKCOM/vk-api-schema).
+
 Это стартовые защитные значения, а не окончательно выбранная производительность:
 
 | Операция | Начальный лимит на один запуск |
