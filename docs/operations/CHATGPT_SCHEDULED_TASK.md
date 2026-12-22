@@ -10,6 +10,15 @@
 - Текст каждого поста используется в памяти Kaggle. Сначала мягкий детерминистический prefilter, затем OpenCode v2 inference внутри Kaggle. В SQLite и Preview сохраняются только `keep`/`maybe` с original_text, native owner_id/post_id, датой, автором, метриками, permalink, triage-обоснованием и безопасными refs вложений. Тексты и вложения `exclude` не сохраняются. Media-only проходит в OpenCode как `maybe` при недостатке визуальной информации; содержание по ID/названию вложения не домысливается.
 - Секрет хранится только в зашифрованном split-dataset payload, смонтированном как Kaggle input. Не печатать токен, cookies или расшифрованный payload и не помещать его в notebook output.
 
+
+## Фактический live run v6 — 22.12.2026
+
+- Run `rkb-vk-monitor-20261222T212140Z`, kernel version 6, status `COMPLETE`; OpenCode v2.6.7 / `opencode/big-pickle` исполнялся внутри Kaggle.
+- 30 новых записей источника: 1 исключена пустым prefilter, 29 оценены OpenCode, 18 keep / 2 maybe / 9 exclude; shortlist 20.
+- SQLite independent readback подтверждает `posts=20`, `candidate_queue=20`, `runs=1`; Preview IDs и SQLite IDs совпадают, excluded records отсутствуют.
+- Четыре из 20 записей имеют пустой `original_text`, но содержат VK video-description в refs вложений. Это не означает, что само видео просмотрено. Перед комментированием нужен media review; при недоступности — abstain.
+- Artifacts: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122221201b4a96/`.
+
 ## Получение Preview из Kaggle
 
 1. Запустить приватный Notebook вручную, одноразово; расписание пока не создавать.
