@@ -1,0 +1,44 @@
+import ast
+import json
+from pathlib import Path
+import re
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def embedded_source(name: str) -> str:
+    notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+    cells = "\n".join(
+        "".join(cell.get("source", []))
+        for cell in notebook.get("cells", [])
+        if cell.get("cell_type") == "code"
+    )
+    matches = re.findall(rf"^{re.escape(name)}\\s*=\\s*(.+)$", cells, flags=re.MULTILINE)
+    if len(matches) != 1:
+        raise AssertionError(f"expected exactly one {name} assignment, found {len(matches)}")
+    value = ast.literal_eval(matches[0])
+    if not isinstance(value, str):
+        raise AssertionError(f"{name} must be a string")
+    return value
+
+
+class NotebookSourceSyncTests(unittest.TestCase):
+    def test_notebook_embeds_exact_editor_guard_source(self):
+        expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
+        self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
+
+    def test_notebook_embeds_exact_vk_monitor_source(self):
+        expected = (ROOT / "prototype/vk_monitor.py").read_text(encoding="utf-8")
+        self.assertEqual(embedded_source("VK_MONITOR_SOURCE"), expected)
+
+    def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertNotIn("raw.githubusercontent.com", cells)
+        self.assertNotIn("urllib.request.urlopen", cells)
+
+
+if __name__ == "__main__":
+    unittest.main()
