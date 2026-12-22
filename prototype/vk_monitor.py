@@ -1152,9 +1152,18 @@ def sync_comment_replies(
         total = page["count"]
         replies = []
         for item in raw_items:
-            if not isinstance(item, Mapping) or item.get("id") == comment_id:
+            if not isinstance(item, Mapping):
                 continue
             thread = item.get("thread")
+            if item.get("id") == comment_id:
+                if isinstance(thread, Mapping):
+                    thread_items = thread.get("items") or []
+                    if _count(thread) > len(thread_items):
+                        raise RuntimeError(
+                            "VK returned a truncated nested reply thread; refusing to mark it fully checked"
+                        )
+                    replies.extend(reply for reply in thread_items if isinstance(reply, Mapping))
+                continue
             if isinstance(thread, Mapping) and _count(thread) > len(thread.get("items") or []):
                 raise RuntimeError(
                     "VK returned a truncated nested reply thread; refusing to mark it fully checked"
