@@ -163,3 +163,10 @@ Do not reuse the existing VK publication path as a substitute for commenting. Do
 ## Next step
 
 Work on the rkb-comment project should begin with a small read-only access capability and an exact feed receipt, not with speculative filters. Once actual posts have been acquired and the corpus is in this repo, assess the smallest viable VK comment implementation separately. No permission should be broadened to publish/edit merely to make read-only research work.
+
+
+## Follow-up requirement: read and retain replies to project comments — 22.12.2026
+
+UR-021 in the RKB-comment project additionally requires retaining the original post, the exact comment sent by the project, and any replies to that comment as a linked conversation. The current audit establishes the comment-create and exact single-comment readback work prepared in VibePublish PR #248; it does **not** establish that the full reply thread can be enumerated or incrementally read.
+
+Do not infer reply-thread support from `wall.createComment` or `wall.getComment`. A separate exact-post/comment-thread read test is still required: confirm the provider method and VibePublish read surface can return replies to a specific comment, preserve native reply IDs and parent links, and retrieve later additions. No automatic RKB-based reply generation or publishing is part of the current stage.
