@@ -112,12 +112,16 @@ def deterministic_post_prefilter(
     history_signal = bool(_HISTORY_CONTEXT_RE.search(content))
     region_signal = bool(_REGION_CONTEXT_RE.search(content))
     source_region_hint = bool(_REGION_CONTEXT_RE.search(context))
+    contextual_source_hint = bool(re.search(
+        r"\b(?:местн\w*|local|гид\w*|экскурсовод\w*|краевед\w*)\b", context,
+        re.IGNORECASE,
+    ))
     signals = []
     if history_signal:
         signals.append("history_or_memory_marker")
     if region_signal:
         signals.append("regional_marker")
-    elif source_region_hint:
+    elif source_region_hint or contextual_source_hint:
         signals.append("source_context_locality_hint")
     if re.search(r"\b(?:18|19|20)\d{2}\b|\b(?:XVIII|XIX|XX|XXI)\s+век", content, re.IGNORECASE):
         signals.append("date_or_century")
@@ -146,7 +150,7 @@ def deterministic_post_prefilter(
     priority = 0
     priority += 3 if history_signal else 0
     priority += 2 if region_signal else 0
-    priority += 1 if source_region_hint else 0
+    priority += 1 if source_region_hint or contextual_source_hint else 0
     priority += 1 if "date_or_century" in signals else 0
     priority += 1 if attachment_text else 0
     priority -= 2 if greeting_only else 0
@@ -155,7 +159,8 @@ def deterministic_post_prefilter(
         "send_to_opencode": True,
         "bucket": (
             "history_or_region_signal" if history_signal or region_signal
-            else "contextual_review" if source_region_hint or attachment_text
+            else "commercial_review" if commercial_signal
+            else "contextual_review" if source_region_hint or contextual_source_hint or attachment_text
             else "low_information_review"
         ),
         "signals": signals,
@@ -1503,10 +1508,13 @@ def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int 
 
     # The model sees raw samples only in this function's returned value. SQLite gets IDs,
     # timestamps and lengths, never post text, attachment descriptions or media URLs.
+    relation = store.db.execute(
+        "SELECT root_id FROM seen_profiles WHERE user_id=?", (owner_id,)
+    ).fetchone()
     root = store.db.execute(
         "SELECT base_region FROM sources WHERE owner_id=?",
-        (store.db.execute("SELECT root_id FROM seen_profiles WHERE user_id=?", (owner_id,)).fetchone() or {"root_id": 0})["root_id"],
-    ).fetchone()
+        (int(relation["root_id"]),),
+    ).fetchone() if relation else None
     sample = {
         "user_id": owner_id,
         "owner_id": owner_id,
