@@ -94,20 +94,20 @@ Notebook не пишет в VK. VibePublish остаётся единствен�
 
 COMPLETE Kaggle kernel без dataset checkpoint readback не считается успешным checkpoint. При этом принятые DevCoveer inbox batches остаются durable независимо от failed/timeout kernel.
 
-## 4. Этап 2 — scheduled ChatGPT Preview через durable inbox
+## 4. Этап 2 — одноразовый ChatGPT Preview из Kaggle output
 
-Scheduled task получает кандидатов не из Kaggle Notebook output, а из tool response существующего подключённого DevCoveer MCP app.
+Первый Preview получает candidate records из `preview-outbox.json` конкретного одноразового Kaggle run. Это временный handoff первого пилота; постоянное расписание и DevCoveer inbox пока не используются.
 
-1. В начале scheduled occurrence ChatGPT формирует стабильный request_key для этой occurrence и вызывает rkb_comment_claim_batch(request_key, limit=10).
-2. MCP atomic claim возвращает в контекст задачи JSON кандидатов с candidate_id, owner_id, post_id, точным permalink, source type/title, датой и reach/rotation signals.
-3. ChatGPT читает каждый оригинальный пост через VibePublish по точному permalink. Сниппеты и метрики не заменяют оригинал.
-4. ChatGPT извлекает отдельные factual claims, проверяет их по РКБ, читает точные passages и фиксирует автора, год, печатные страницы, альтернативы/пробелы.
-5. После каждого кандидата задача сразу вызывает rkb_comment_record_review(candidate_id, request_key, result): decision draft с полным результатом/цитатами или abstain с объяснением.
-6. Задача возвращает в своём текстовом ответе оригинальный permalink, суть найденных доказательств, комментарий или причину abstain. Никакого VibePublish writer вызова нет.
+1. ChatGPT получает именно `preview-outbox.json` через Kaggle `download_notebook_output`.
+2. Каждый candidate record уже содержит точный permalink, полный `original_text`, owner_id/post_id, дату/автора/метрики и доступные attachment references.
+3. Не подменять оригинальный текст сниппетом, не перечитывать стену через VibePublish и не загружать основную SQLite в ChatGPT.
+4. Извлечь отдельные factual claims, проверить их по РКБ, прочитать точные passages и зафиксировать автора, год, печатные страницы, альтернативы/пробелы.
+5. После evidence review выбрать draft или abstain; draft должен проходить [редакторский стандарт](../research/comment-style-guide.md).
+6. Вернуть permalink, подтверждённые сведения и комментарий либо конкретную причину abstain. Никакого VibePublish writer вызова нет.
 
-Если ChatGPT task падает посередине batch, сохранённые per-candidate reviews остаются в inbox. Следующий вызов получает только незавершённые записи после истечения lease. Повторный request_key идемпотентен.
+Это one-off preview, поэтому повторное получение того же outbox не должно означать повторную публикацию; Notebook резервирует `owner_id + post_id` в SQLite. При повторном run тот же пост не должен становиться новым preview-кандидатом.
 
-**Ключевая проверка:** candidate JSON должен быть реально получен результатом вызова rkb_comment_claim_batch в scheduled task. Само наличие Kaggle Dataset, Notebook output или инструкции в prompt доказательством handoff не является.
+**Ключевая проверка:** candidate JSON должен быть получен из output именно того Kaggle run, а receipt должен подтверждать фактический `wall.get` в Kaggle. Само наличие notebook-кода или Dataset не является доказательством live-read.
 
 Подробная инструкция: [CHATGPT_SCHEDULED_TASK.md](../operations/CHATGPT_SCHEDULED_TASK.md).
 
