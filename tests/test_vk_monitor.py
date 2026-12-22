@@ -6,6 +6,8 @@ from prototype.vk_monitor import (
     Portfolio,
     VKAPIError,
     VKReader,
+    VKRequestBudgetExceeded,
+    TriageUnavailable,
     candidate_id,
     collect_wall,
     deterministic_post_prefilter,
@@ -116,7 +118,7 @@ class VKMonitorTests(unittest.TestCase):
             max_requests=1,
         )
         reader.wall(-10, count=1)
-        with self.assertRaisesRegex(RuntimeError, "VK read budget exhausted"):
+        with self.assertRaises(VKRequestBudgetExceeded):
             reader.wall(-10, count=1)
         self.assertEqual(calls, ["wall.get"])
         self.assertEqual(reader.request_count, 1)
@@ -262,15 +264,16 @@ class VKMonitorTests(unittest.TestCase):
         def transport(method, params):
             seen.append((method, dict(params)))
             if method == "groups.getMembers":
+                self.assertEqual(params["filter"], "managers")
                 if params["offset"] == 0:
                     return {"response": {"count": 5, "items": [1, 1, 2, 3]}}
                 return {"response": {"count": 5, "items": [4]}}
             raise AssertionError(method)
         reader, store = VKReader("fixture", transport=transport), Portfolio()
-        first = discover_one_page(reader, store, -99, "members", count=4)
+        first = discover_one_page(reader, store, -99, "managers", count=4)
         self.assertEqual(first["new_profiles"], [1, 2, 3])
         self.assertEqual(first["next_offset"], 4)
-        second = discover_one_page(reader, store, -99, "members", count=4)
+        second = discover_one_page(reader, store, -99, "managers", count=4)
         self.assertEqual(second["new_profiles"], [4])
         self.assertEqual(second["status"], "complete")
         self.assertEqual(seen[1][1]["offset"], 4)
@@ -373,6 +376,7 @@ class VKMonitorTests(unittest.TestCase):
             if method == "wall.get" and params["owner_id"] == -10:
                 return {"response": {"count": 1, "items": [{"id": 500, "date": 300, "text": "Group post", "views": {"count": 700}}]}}
             if method == "groups.getMembers":
+                self.assertEqual(params["filter"], "managers")
                 return {"response": {"count": 1, "items": [22]}}
             if method == "users.get":
                 return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"followers": 9000}}]}
@@ -412,6 +416,80 @@ class VKMonitorTests(unittest.TestCase):
             triage_post=triage_post, triage_source=triage_source,
         )
         self.assertEqual([x["candidate_id"] for x in second["candidate_queue"]], ["vk:-10:500"])
+        store.close()
+
+    def test_sources_rotation_interleaves_communities_and_personal_profiles(self):
+        store = Portfolio()
+        for owner_id in (-1, -2, -3, 101, 102, 103):
+            store.add_source(owner_id, str(owner_id), 100)
+        selected = store.sources(6)
+        self.assertEqual([row["owner_id"] for row in selected], [-1, 101, -2, 102, -3, 103])
+        self.assertEqual(sum(row["kind"] == "community" for row in selected), 3)
+        self.assertEqual(sum(row["kind"] == "profile" for row in selected), 3)
+        store.close()
+
+    def test_preview_cycle_returns_partial_and_keeps_completed_candidates_on_opencode_limit(self):
+        calls = []
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if method == "wall.get" and params["owner_id"] == -10:
+                return {"response": {"count": 1, "items": [
+                    {"id": 500, "date": 300, "text": "A concrete local history post"}
+                ]}}
+            if method == "wall.get" and params["owner_id"] == 22:
+                return {"response": {"count": 1, "items": [
+                    {"id": 700, "date": 250, "text": "Another local post"}
+                ]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Community", 1000)
+        store.add_source(22, "Personal profile", 1000)
+
+        def triage_post(post, source, prefilter):
+            if post["id"] == 700:
+                raise TriageUnavailable(
+                    "provider_free_limit", context="post 700", retry_after_ms=3771000
+                )
+            return {
+                "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "media_unverified": False, "score": 95,
+                "reason": "A specific local historical fact supports a useful addition.",
+                "signals": ["named_historical_anchor"],
+            }
+
+        result = run_preview_cycle(
+            reader, store, "partial-opencode-run",
+            wall_sources=2, wall_pages=1, discovery_pages=1,
+            profile_samples=1, posts_per_source=1,
+            triage_post=triage_post,
+            triage_source=lambda sample: {"decision": "include", "reason": "fixture"},
+        )
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["metrics"]["stop_reason"], "provider_free_limit")
+        self.assertEqual(result["metrics"]["retry_after_ms"], 3771000)
+        self.assertEqual(result["metrics"]["shortlisted_posts_saved"], 1)
+        self.assertEqual([row["candidate_id"] for row in result["candidate_queue"]], ["vk:-10:500"])
+        self.assertEqual([method for method, _ in calls], ["wall.get", "wall.get"])
+        self.assertEqual(
+            store.db.execute("SELECT status FROM runs WHERE run_id='partial-opencode-run'").fetchone()["status"],
+            "partial",
+        )
+        self.assertEqual(
+            store.db.execute("SELECT COUNT(*) FROM scan_marks WHERE owner_id=22 AND post_id=700").fetchone()[0],
+            0,
+        )
+        store.close()
+
+    def test_pending_source_sample_is_revisited_after_an_interrupted_source_decision(self):
+        store = Portfolio()
+        store.save_discovery_page(-10, "managers", offset=0, total=1, user_ids=[22], scanned=1)
+        store.save_profile_sample(22, {
+            "user_id": 22, "title": "Sampled profile", "audience": 100,
+            "posts": [{"post_id": 1, "date": 100, "text_length": 20, "attachments_count": 0}],
+        })
+        self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [22])
         store.close()
 
     def test_diversity_rotation_can_select_personal_profile_after_top_community(self):
