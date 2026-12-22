@@ -348,7 +348,7 @@ class VKMonitorTests(unittest.TestCase):
     def test_profile_sample_is_small_and_waits_for_model_decision(self):
         def transport(method, params):
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"friends": 12000}}]}
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
             if method == "wall.get":
                 return {"response": {"count": 500, "items": [{"id": 301, "date": 100, "text": "First public post text", "views": {"count": 500}}]}}
             raise AssertionError(method)
@@ -370,7 +370,7 @@ class VKMonitorTests(unittest.TestCase):
     def test_excluded_profile_drops_its_sampled_wall_posts(self):
         def transport(method, params):
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"friends": 12000}}]}
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
             if method == "wall.get":
                 return {"response": {"count": 1, "items": [{"id": 301, "date": 100, "text": "Sample only"}]}}
             raise AssertionError(method)
@@ -422,7 +422,7 @@ class VKMonitorTests(unittest.TestCase):
                 self.assertEqual(params["filter"], "managers")
                 return {"response": {"count": 1, "items": [22]}}
             if method == "users.get":
-                return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"friends": 9000}}]}
+                return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"followers": 9000}}]}
             if method == "wall.get" and params["owner_id"] == 22:
                 return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Profile sample"}]}}
             raise AssertionError((method, params))
