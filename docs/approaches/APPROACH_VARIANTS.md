@@ -112,24 +112,28 @@
 - Способы пакетного подтверждения, автоматизации, оценки/ранжирования черновиков и интерфейса остаются предметом отдельного согласования.
 
 
-## 8. Мониторинг VK через Kaggle и OpenCode — актуальная корректировка 22.12.2026
+## 8. Мониторинг VK через Kaggle и DevCoveer — актуальная корректировка 22.12.2026
 
-Эта секция заменяет прежнюю секцию 7. Старые формулировки о native Kaggle schedule и Kaggle Secrets superseded.
+Эта секция заменяет прежнюю передачу через финальный Kaggle output. Полный протокол и границы live-реализации: [shared state и incremental handoff](2026-12-22-shared-state-and-scheduled-handoff.md).
 
 ### Выбранный контур
 
-- Один приватный Kaggle Notebook; один private versioned Dataset для checkpoint/outbox; SQLite внутри notebook.
-- В разработке — одноразовые прогоны без повторяющегося расписания. Существующий Agent-Crew minute timer может будить due task, но `codex-wake --after` пробуждает Codex-сессию и сам по себе не запускает Kaggle. DevCoveer→Kaggle one-off launcher ещё нужно подключить. В production после отладки может использоваться существующий Agent-Crew interval около 720 минут.
-- Никаких новых сервисов, cron, PostgreSQL, WSS или worker queues на старте.
-- Kaggle API credentials находятся на DevCoveer host. Runtime secrets идут в notebook через два private datasets: `secrets.enc` и отдельный `fernet.key`, оба зашифрованы/закрыты по EventsBot-паттерну. Референс: `events-bot-new/docs/operations/kaggle-secrets.md` и `source_parsing/telegram/service.py::_prepare_kaggle_datasets`.
-- Checkpoint не считается сохранённым, пока DevCoveer не скачал output, не обновил private Dataset и не подтвердил read-back новой версии. Такой round-trip пока не принят.
-- На вход ChatGPT уходит компактный shortlist: `candidate_id` + точный VK permalink + минимальные reach/rotation signals. VibePublish читает точный original post на личной или community wall; ChatGPT сверяет claims с РКБ.
-- Handoff private outbox → scheduled ChatGPT task пока не подтверждён. Сначала проверить существующий connector; только при неудаче добавить минимальные read-only `list_pending_candidates`/`get_candidate`. РКБ core не менять.
-- Лимит ≤40 фактически опубликованных комментариев/сутки относится только к fully automatic production и суммируется по проекту/всем задачам/accounts. Preview/debug лимита не имеют, но effect dedupe действует во всех режимах. Для production нужен shared atomic global effect/quota ledger; локальный SQLite Kaggle checkpoint недостаточен.
-- OpenCode — optional triage, не историческая факт-проверка. На текущем live catalog 95 моделей, 10 `free=true`; несколько free endpoints находятся в `quota_exhausted/probe_due`, новые inference receipts отсутствуют. Модель сравнивать только на одних и тех же 30–50 последовательных реальных постах с ручной разметкой.
+- Единственная основная SQL-база — SQLite внутри private Kaggle Dataset. DevCoveer не разворачивает SQL runtime и не хранит постоянную копию базы.
+- Kaggle Notebook после каждой успешно сохранённой страницы стены формирует компактную партию кандидатов и отправляет её в durable inbox уже работающего DevCoveer public MCP. Если kernel позже завершится с ошибкой, принятые batches остаются доступными.
+- Inbox — небольшой delivery state: candidate records, receipts, claim/review results и dedupe identity. Он не содержит crawler history, полные стены, профили или основную SQLite.
+- Scheduled ChatGPT task забирает посты через connected MCP tool rkb_comment_claim_batch(request_key, limit), а после анализа каждого сохраняет draft/abstain через rkb_comment_record_review(candidate_id, request_key, result). Список кандидатов в prompt вручную не вставляется; финальный Notebook output не является handoff.
+- Следующий Kaggle run импортирует inbox events в основную SQLite. DevCoveer compacts detailed inbox payloads только после подтверждённого checkpoint sync; дедупликационные tombstones сохраняют запрет повторного использования owner_id + post_id.
+- Техническая идентичность Kaggle — отдельный least-privilege machine token на ingest/sync, не DevCoveer owner OAuth и не user bearer. Использовать текущую локальную interservice policy; не добавлять публичный proxy/tunnel или новый сервис.
+- Недельный Yandex backup — обычный SQLite-файл в private Object Storage, без отдельного клиентского шифрования файла. Шифруются credentials; данные защищаются приватным bucket/IAM.
+- Основная SQLite также хранит фактическую переписку post → project comment → replies по UR-021. VibePublish comment-thread readback пока не проверен на реальном посте. Автоответ через РКБ — только будущая возможность, не часть MVP.
+- Preview/debug не расходуют production cap, но target dedupe действует во всех режимах. Production cap — максимум 40 фактически опубликованных исторических комментариев/день по всему проекту и всем tasks/accounts.
 
-Подробные основания, точные статусы и порядок приёмки: [актуальное дополнение по control plane](2026-12-22-kaggle-control-plane-restore.md).
+### Что уже есть и чего нет
 
+- В PR #1 находятся prototype/vk_monitor.py, tests/test_vk_monitor.py, notebooks/vk-monitor-prototype.ipynb и документация.
+- В текущем test file 21 fixture test functions. Последний зафиксированный локальный прогон дал 20 passed до добавления последнего reservation test; повторный прогон нужен.
+- Durable DevCoveer inbox endpoint/tools ещё не реализованы/не установлены. Kaggle connector в последней проверке вернул Unauthenticated; Notebook не запускался. Live VK wall read и получение реальных candidate receipts не выполнялись.
+- Старый preview-outbox.json оставлен только как диагностический output; он не является устойчивым транспортом и не должен описываться как рабочий scheduled handoff.
 
 ## 9. Discovery и портфель наблюдаемых источников
 
@@ -147,14 +151,19 @@
 
 Первый пилотный budget — 2 discovery pages на запуск и до 5 profile samples по 5 последних постов. Параметры временные; оптимум устанавливается по реальным run receipts и VK API throttling.
 
-## 10. Тестовые этапы и текущий локальный прототип
+## 10. Тестовые этапы и текущий кодовый MVP-slice
 
 Подробная методика: [docs/testing/2026-12-22-prototype-test-methodology.md](../testing/2026-12-22-prototype-test-methodology.md).
 
-В отдельном offline prototype package, приложенном к этой работе:
-- prototype/vk_monitor.py;
-- tests/test_vk_monitor.py — 15 passed на synthetic transport;
-- notebooks/vk-monitor-prototype.ipynb — read-only, no VK writer;
-- kernel-metadata.template.json.
+Код теперь находится непосредственно в PR #1, не в отдельном архиве:
+- prototype/vk_monitor.py — read-only VK reader, source portfolio, cursors/discovery, post corpus, queue/claims, preview/effect ledger;
+- tests/test_vk_monitor.py — 21 fixture test functions;
+- notebooks/vk-monitor-prototype.ipynb — bounded Kaggle read-only notebook;
+- kernel-metadata.template.json и config.template.json — templates без секретов;
+- docs/operations/CHATGPT_SCHEDULED_TASK.md — Preview task prompt для connected DevCoveer inbox;
+- docs/research/corpus-schema.md — исходные посты, RKB evidence, опубликованные комментарии и replies.
 
-Архив не закоммичен в GitHub; PR #1 содержит документацию, требования и методику. Текущая проверка не доказывает live Kaggle/VK работу. Kaggle connector был unauthenticated, notebook не uploaded/run; one-off DevCoveer→Kaggle call и shared global VibePublish ledger пока не реализованы/не приняты.
+Последний зафиксированный локальный прогон: 20 tests passed до добавления последнего reservation test; suite теперь содержит 21 test function и должен быть повторно запущен. Это synthetic transport, не live VK/Kaggle acceptance.
+
+Kaggle connector был unauthenticated, частный notebook не создан и не запускался; live VK API без токена возвращает token-required. DevCoveer inbox/tools и per-candidate review write ещё не реализованы/не установлены. Ни одного комментария VK не опубликовано.
+
