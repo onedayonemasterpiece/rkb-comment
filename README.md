@@ -8,15 +8,15 @@
 
 **Актуальная корректировка архитектуры:** [контроль DevCoveer, секреты и передача кандидатов](docs/approaches/2026-12-22-kaggle-control-plane-restore.md)
 
-**Единое состояние и handoff в scheduled ChatGPT task:** [Kaggle checkpoint, plaintext Yandex backup и прямое чтение Notebook output через Kaggle app](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
+**Единое состояние и handoff в scheduled ChatGPT task:** [Kaggle SQLite + incremental durable inbox DevCoveer](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
 
 **Базовое техническое решение:** [ранний документ Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) — частично superseded корректировкой выше.
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца. Технические решения и прогресс сюда не записываются; менять существующие пункты можно только по прямому указанию владельца.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца, актуальные UR-001—UR-021. UR-021 добавляет сохранение исходного поста, точного опубликованного комментария и replies как связанной переписки; автоответ через РКБ пока только планируется.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
-- [Единое состояние и scheduled ChatGPT handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — актуальная модель checkpoint, всех общих курсоров и реестров, outbox claim/review и резервного копирования. Ранние документы ниже читаются с учётом этого уточнения.
+- [Единое состояние и scheduled ChatGPT handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — актуальная модель Kaggle checkpoint, инкрементального inbox в DevCoveer и синхронизации review. Постоянная история post → project comment → replies остаётся в основной Kaggle SQLite.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
 ## Статус на 22 декабря 2026
@@ -44,16 +44,18 @@
 
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md): offline → one-off read-only → preview → controlled debug publish → automatic production.
 - [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
-- Кодовый MVP slice теперь находится в самом PR: `prototype/vk_monitor.py`, `tests/test_vk_monitor.py`, `notebooks/vk-monitor-prototype.ipynb`, private kernel metadata template и config template. Локально **21 тест passed** на synthetic transport. Notebook создаёт `preview-outbox.json`; ChatGPT получает его через Kaggle `download_notebook_output`, а не через скачивание SQLite и не через новый сервер. Kaggle upload/run и live VK reads/comments ещё не выполнены.
-- SQLite хранится только в private Kaggle Dataset и исполняется внутри Kaggle Notebook; DevCoveer не держит постоянную копию БД. Недельный plaintext backup отправляется Notebook напрямую в private Yandex Object Storage (доступ ограничивается IAM/bucket policy). Стартовые discovery budgets — гипотеза первого pilot. Shared production effect/quota/readback через все tasks/accounts ещё не принят.
+- Кодовый MVP slice находится в PR #1: `prototype/vk_monitor.py`, `tests/test_vk_monitor.py`, `notebooks/vk-monitor-prototype.ipynb` и шаблоны. В suite 21 fixture-тест; последний зафиксированный локальный прогон дал 20 passed до добавления последнего теста, повторный прогон нужен. Kaggle Notebook не загружен/не запускался; live VK reads и comments не выполнялись. `preview-outbox.json` теперь только диагностический артефакт, не транспорт к ChatGPT.
+- Основная SQLite хранится и исполняется только в private Kaggle Dataset. DevCoveer не держит её копию; целевой handoff — небольшие batches после каждой обработанной страницы в durable inbox существующего DevCoveer public MCP. Inbox tools ещё не реализованы/не установлены. Scheduled ChatGPT task должна получать посты через `rkb_comment_claim_batch`, а записывать per-post result через `rkb_comment_record_review`. Kaggle connector в последней проверке отвечал `Unauthenticated`, live run не выполнен. Недельный backup планируется как обычный файл в private Yandex Object Storage, без шифрования самой SQLite.
 - Приоритетная формула 55/30/15 пока реализована как offline helper: collector отдаёт до 30 свежих кандидатов с метриками, а quality-score и финальный top-N отбор должны выполняться после Preview/проверки РКБ в ChatGPT. Это ещё не сквозная автоматическая ранжировка.
+- История переписки: сохранять оригинальный пост, точный отправленный комментарий и replies с их provider IDs и parent linkage; схема описана в [corpus-schema.md](docs/research/corpus-schema.md). Автоматические ответы на replies с опорой на РКБ не внедряются.
 
 ## Исследовательский журнал
 
 - [Аудит доступа к VK до доработки](docs/research/2026-12-22-vk-access-audit.md)
 - [VK API методы для discovery личных профилей и сообществ](docs/research/2026-12-22-vk-discovery-api.md)
 - [Первоначальные материалы РКБ и правила их трактовки](docs/research/initial-rkb-evidence.md)
-- [Схема корпуса публикаций](docs/research/corpus-schema.md)
+- [Схема корпуса публикаций, включая комментарии и replies](docs/research/corpus-schema.md)
+- [Инструкция scheduled ChatGPT task](docs/operations/CHATGPT_SCHEDULED_TASK.md)
 - [Кандидаты из индекса TeleMax — не подтверждённые оригиналы VK](docs/research/2026-12-22-telemax-post-index.md)
 
 Каждый существенный шаг фиксировать в рабочем журнале и обновлять [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md), не изменяя требования владельца.
