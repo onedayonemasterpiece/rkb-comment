@@ -714,7 +714,9 @@ class Portfolio:
               INSERT INTO sources(owner_id,kind,title,audience,state,source_kind,base_region,source_origin)
               VALUES(?,?,?,?,'included',?,?,?)
               ON CONFLICT(owner_id) DO UPDATE SET title=excluded.title,
-                audience=MAX(sources.audience,excluded.audience),state='included',
+                audience=MAX(sources.audience,excluded.audience),
+                state=CASE WHEN sources.state='blocked' AND excluded.source_origin='guide_registry'
+                           THEN 'blocked' ELSE 'included' END,
                 source_kind=CASE WHEN excluded.source_kind<>'' THEN excluded.source_kind ELSE sources.source_kind END,
                 base_region=CASE WHEN excluded.base_region<>'' THEN excluded.base_region ELSE sources.base_region END,
                 source_origin=CASE WHEN excluded.source_origin<>'' THEN excluded.source_origin ELSE sources.source_origin END
