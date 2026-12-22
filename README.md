@@ -6,7 +6,7 @@
 
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
-**Актуальная корректировка архитектуры:** [контроль DevCoveer, секреты и передача кандидатов](docs/approaches/2026-12-22-kaggle-control-plane-restore.md)
+**Историческая фиксация DevCoveer run/secrets:** [ранняя контрольная заметка](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Handoff и общее состояние описаны в следующем, более позднем документе.
 
 **Единое состояние и handoff в scheduled ChatGPT task:** [Kaggle SQLite + incremental durable inbox DevCoveer](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
 
