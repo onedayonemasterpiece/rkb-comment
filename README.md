@@ -48,6 +48,7 @@
 ## Исследовательский журнал
 
 - [Аудит доступа к VK до доработки](docs/research/2026-12-22-vk-access-audit.md)
+- [VK API методы для discovery личных профилей и сообществ](docs/research/2026-12-22-vk-discovery-api.md)
 - [Первоначальные материалы РКБ и правила их трактовки](docs/research/initial-rkb-evidence.md)
 - [Схема корпуса публикаций](docs/research/corpus-schema.md)
 - [Кандидаты из индекса TeleMax — не подтверждённые оригиналы VK](docs/research/2026-12-22-telemax-post-index.md)
