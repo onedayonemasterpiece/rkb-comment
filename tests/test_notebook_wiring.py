@@ -54,6 +54,36 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertNotIn("eto_koenig", cells)
         self.assertEqual(metadata["id"].rsplit("/", 1)[-1], "rkb-vk-comments-monitor")
 
+    def test_opencode_v2_is_installed_and_run_inside_kaggle(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertIn("https://opencode.ai/v2/install", cells)
+        self.assertIn('UserSecretsClient().get_secret("OPENCODE_API_KEY")', cells)
+        self.assertIn('[OPENCODE_BIN, "--version"]', cells)
+        self.assertIn('"opencode_runtime": "kaggle"', cells)
+        self.assertIn('OPENCODE_BIN, "run", "--standalone"', cells)
+        self.assertNotIn("DEV COVEER", cells.upper())
+
+    def test_wall_text_is_persisted_only_after_both_filters(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        source = "".join(next(
+            cell["source"] for cell in notebook["cells"]
+            if cell.get("id") == "rkb-filter-and-opencode"
+        ))
+        self.assertLess(source.index("deterministic_post_prefilter(item"), source.index("run_opencode_post_triage("))
+        self.assertLess(source.index("run_opencode_post_triage("), source.index("store.save_wall_page(owner_id, selected_items)"))
+        self.assertNotIn("store.save_wall_page(owner_id, wall_items)", source)
+        self.assertIn('triage["decision"] == "maybe"', source)
+        self.assertIn("store.advance_source_watermark", source) if "store.advance_source_watermark" in source else self.assertIn("UPDATE sources SET watermark", source)
+
+    def test_opencode_v2_notebook_records_only_shortlist_outputs(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertIn('"shortlisted_posts_saved"', cells)
+        self.assertIn('"opencode_assessed"', cells)
+        self.assertIn('"opencode_cli_version"', cells)
+        self.assertIn('triage_json TEXT NOT NULL DEFAULT', cells)
+
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
