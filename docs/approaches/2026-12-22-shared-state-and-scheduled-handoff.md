@@ -130,16 +130,16 @@ ChatGPT task не читает Kaggle Dataset и не ждёт завершен�
 
 ## 8. Текущая граница реализации
 
-Первый пилот теперь построен вокруг прямого чтения VK внутри Kaggle:
-- Notebook получает VK service session (optional VK user session — только ограниченный fallback при явной auth error) из encrypted split-dataset input;
-- разрешает `eto_koenig` в VK и читает стену через `wall.get`;
-- сохраняет в private SQLite оригинальный полный текст, author_id, date, views/engagement, permalink и безопасные ссылки на вложения;
-- создаёт одноразовый `preview-outbox.json` для получения кандидатов ChatGPT.
+Первый live-пилот построен вокруг одного общего приватного Kaggle Notebook `rkb-vk-comments-monitor`; он поддерживает массив источников `sources`, как сообществ, так и публичных личных профилей. Имя/ID Notebook не содержит название канала. Первый runtime config содержал `eto_koenig` как единственный тестовый источник.
 
-VibePublish остаётся отдельным writer-контуром; исходные посты первого пилота читаются не через него. На первом read-only этапе никакие комментарии и посты не отправляются.
+- постоянная VK-сессия берётся только из `VK_USER_TOKEN_RKB_COMMENTS` защищённого RKB окружения и передаётся через encrypted split-dataset input;
+- `utils.resolveScreenName` определяет, является ли screen name группой или профилем; актуальная форма ответа `groups.getById` с контейнерами `groups/profiles` поддерживается adapter;
+- Notebook читает соответствующую стену через `wall.get`, сохраняет оригиналы и безопасные ссылки вложений в private SQLite и формирует одноразовый `preview-outbox.json`.
 
-В коде также подготовлены persistence helpers для фактической цепочки post → published comment → replies, а также редакторский фильтр клише/дублей. Однако persistence helper пока не подключён к принятому provider publish receipt, а reply-thread чтение через VK `wall.getComments` должно быть проверено в реальном Kaggle runtime.
+Live run `rkb-vk-comments-monitor-26122219579c9677` завершился `COMPLETE`: 31 wall item получен, 30 сохранено и поставлено кандидатами. 24 записи имеют текст оригинала; 6 медиа-постов вернулись без текста. SQLite и preview сохранены в Kaggle run output. VibePublish остаётся отдельным writer-контуром; ни один VK comment/post не отправлен.
 
-**Не реализовано/не принято live:** Kaggle Notebook не создан/не запущен с действующими private inputs; реальное чтение `eto_koenig` не выполнено. Kaggle connector ранее ответил `Unauthenticated`; попытка авторизации была отклонена, не повторять и не обходить. Сессии VK в Kaggle не подтверждены. DevCoveer durable inbox и MCP claim/review actions не реализованы; для первого пилота они не нужны — используется one-off notebook output.
+Предыдущая версия Notebook, имевшая имя с названием канала, завершилась `ERROR`. Kaggle log установил причину: adapter ожидал список от `groups.getById`, а VK вернул актуальный envelope `{groups, profiles}`; этот разбор исправлен и покрыт fixture-тестами.
 
-До перехода дальше нужны: authenticated Kaggle run receipt, фактическое количество прочитанных постов, exact permalink/text readback внутри Kaggle, сохранённый SQLite checkpoint и доступный `preview-outbox.json`. Отдельно нужны реальные proof для comment write и чтения replies прежде чем включать debug publish.
+В коде также подготовлены persistence helpers для цепочки post → published comment → replies и редакторский фильтр. Persistence helper пока не подключён к принятому provider publish receipt, а live reply-thread read через VK `wall.getComments` не проверен. Автоматический ответ на replies остаётся future-only.
+
+**Не реализовано:** постоянное обновление private Kaggle checkpoint Dataset и DevCoveer durable inbox/MCP claim/review actions. Первый пилот использует one-off Kaggle run output.
