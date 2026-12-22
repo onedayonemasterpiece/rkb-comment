@@ -33,6 +33,11 @@ class NotebookSourceSyncTests(unittest.TestCase):
         expected = (ROOT / "prototype/vk_monitor.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("VK_MONITOR_SOURCE"), expected)
 
+    def test_kernel_metadata_template_uses_matching_id_slug_and_title(self):
+        metadata = json.loads((ROOT / "kernel-metadata.template.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["id"].rsplit("/", 1)[-1], metadata["slug"])
+        self.assertEqual(metadata["slug"], metadata["title"])
+
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
