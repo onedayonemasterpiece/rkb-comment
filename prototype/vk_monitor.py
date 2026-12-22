@@ -1828,6 +1828,7 @@ def run_preview_cycle(
 
         if stop_reason is None:
             for discovered in store.pending_profiles(profile_samples):
+                sampled = None
                 try:
                     sampled = sample_profile(reader, store, discovered["user_id"], posts=5)
                     if sampled["status"] != "sampled":
