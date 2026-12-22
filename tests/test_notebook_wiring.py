@@ -38,7 +38,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         cell = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime")
         lines = cell.get("source", [])
         self.assertGreater(len(lines), 50)
-        self.assertTrue(all(line.endswith("\\n") for line in lines[:-1]))
+        self.assertTrue(all(line.endswith("\n") for line in lines[:-1]))
         self.assertTrue(any(line.startswith("def run_opencode_post_triage(") for line in lines))
         self.assertTrue(any(line.startswith("OPENCODE_BIN = None") for line in lines))
         self.assertFalse(lines[0].startswith("# Install and configure") and lines[0].endswith("import os, shutil, subprocess"))
