@@ -4,15 +4,31 @@
 
 ## 1. Назначение
 
-Проект предназначен для подготовки интересных, полезных и фактологически обоснованных комментариев к реальным историческим публикациям Калининграда и Восточной Пруссии на основе РКБ. Мониторятся как сообщества, так и личные стены пользователей. В development сначала работает preview-only: ChatGPT показывает текст комментария в ответе задачи; после перехода в production VibePublish публикует комментарии полностью автоматически, без согласования каждого текста.
+Проект предназначен для подготовки интересных, полезных и фактологически обоснованных комментариев к реальным историческим публикациям Калининграда и Восточной Пруссии на основе Региональной базы знаний (РКБ). Это не только исследовательский архив: конечная задача — найти подходящие публикации, проверить их утверждения, подготовить уместный комментарий и, после явной команды владельца, отправить его к точному посту.
 
 Главная ценность репозитория — непрерывность проекта. Новое окно сначала читает этот файл, затем [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md), [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) и нужные исследовательские документы.
 
 ## 2. Требования владельца — отдельный неизменяемый слой
 
+## Актуальный снимок проекта — 22 декабря 2026
+
+**Сейчас проект на стадии кодового MVP и интеграционной отладки; live-приёмка ещё не пройдена.** Не считать описанную архитектуру работающим потоком, пока не появились реальные receipts и прочитанные оригинальные VK-публикации.
+
+- **Исходные требования:** [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md), актуальный диапазон UR-001—UR-021. Новый UR-021 требует хранить оригинальный пост, точный опубликованный комментарий и полученные ответы на него как связанную переписку. Возможный автоответ через РКБ — только будущее направление, сейчас не реализовывать.
+- **RKB PR #1:** [ветка и PR](https://github.com/onedayonemasterpiece/rkb-comment/pull/1) открыты, не merged. В ней находятся read-only VK collector, SQLite queue/claim/review helpers, Kaggle Notebook и документация. В тестовом файле 21 fixture-тест; предыдущий локальный прогон дал 20 passed до добавления последней проверки reservation. Live Kaggle/VK run не выполнен.
+- **Поток кандидатов:** актуальный проектный вариант — incremental durable inbox в существующем DevCoveer public MCP. Notebook отправляет кандидатные batch после сохранения каждой страницы; scheduled ChatGPT task забирает их через MCP tools rkb_comment_claim_batch / rkb_comment_record_review. Эти инструменты и inbox ещё не реализованы/не установлены; старый финальный notebook output не является транспортом.
+- **Основная база:** SQLite исполняется и постоянно хранится в private Kaggle Dataset. DevCoveer не держит копию основной БД. Inbox DevCoveer содержит только небольшие, ещё не синхронизированные кандидатные/review-записи. Недельный backup SQLite — обычный файл в private Yandex Object Storage, без отдельного шифрования файла.
+- **Доступ:** последняя попытка Kaggle connector завершилась Unauthenticated; приватный Notebook не создан и не запускался. Анонимный VK API запрос к groups.getById вернул error_code 15: token required. Это не доказательство недоступности при корректном service token, но live-read ещё не проверен.
+- **VibePublish:** PR #248 открыт, не смержен и не установлен. В исходниках подготовлены публичное чтение и VK comment create/readback, но production unit и live-проверки токенов/поста/комментария не приняты. Получение replies к комментарию также ещё не проверено; не предполагать наличие соответствующего read API.
+- **Старт:** первая калибровочная выборка — 30–50 последовательных оригинальных постов [«Это Кёниг, детка!»](https://vk.com/eto_koenig), не поиск случайных кандидатов. Пока verified corpus = 0; материалы РКБ по нескольким темам есть, но не сопоставлены с конкретными оригинальными постами.
+- **Публикации:** в рамках текущей работы комментарии/посты VK не отправлялись. Development идёт preview-first, затем отдельная контролируемая debug-публикация на другом посте. После принятия production система должна комментировать автоматически без per-comment approval; общий жёсткий максимум — 40 исторических комментариев в календарный день на весь проект и все tasks/accounts. Не включать production до live acceptance.
+
+**Прочитать при продолжении:** сначала этот снимок, затем [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md), [общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md), [инструкция scheduled task](docs/operations/CHATGPT_SCHEDULED_TASK.md), [корпус и история комментариев/replies](docs/research/corpus-schema.md), [методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md).
+
+
 - [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — единственный текущий реестр требований владельца. Дополнять только новыми требованиями/изменениями, которые владелец прямо сформулировал; не переносить туда решения, выводы, задачи реализации или журнал работы.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — рабочая карта способов и альтернатив; не считать её источником требований.
-- Пункты UR-001—UR-010 восстановлены из сохранённых сводок и помечены как пересказ: исходные полные транскрипты старых обсуждений не восстановлены. UR-011—UR-019 происходят из сообщений владельца 22.12.2026; UR-009 superseded прямым уточнением о полностью автоматическом production и preview-first development.
+- Пункты UR-001—UR-010 восстановлены из сохранённых сводок и помечены как пересказ: исходные полные транскрипты старых обсуждений не восстановлены. UR-011—UR-015 происходят из сообщений владельца 22.12.2026.
 - Не выдавать пересказ за дословное требование и не утверждать, что все старые варианты полностью восстановлены.
 
 ## 3. Цель и этапы проекта
@@ -28,7 +44,7 @@
 - поиск РКБ, точные запросы, источники, авторов, страницы и подтверждающие фрагменты;
 - согласие/расхождение источников, альтернативные версии и пробелы;
 - подходящую стратегию ответа и причины отказа;
-- текст preview/draft, доказательства, риски, stage и provider publish/readback receipt.
+- черновик комментария, риски и статус согласования/публикации.
 
 Только после репрезентативной последовательной выборки оценивать детерминированные признаки и фильтры. Не подгонять фильтры под несколько удачных примеров.
 
@@ -63,7 +79,7 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 ### Требование владельца от 22.12.2026
 
-Читать открытые стены сообществ и личных профилей, а также писать комментарии на точные открытые публикации можно без требования владеть или администрировать источник. Самостоятельная публикация wall posts остаётся ограниченной собственными/управляемыми пабликами. Предпочтительный split: service token для чтения, user token для комментариев и существующей публикации. Для личных профилей дополнительно соблюдается provider privacy/access boundary: закрытые friends/followers/wall не обходятся. Изменения VibePublish должны быть аккуратными, без регрессий, с соблюдением [devserver-simplicity](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md).
+Читать и комментировать публичные сообщества VK можно независимо от того, является ли паблик собственным или администрируемым; самостоятельная публикация постов по-прежнему разрешена только в собственные/управляемые паблики. Предпочтительный split: service token для чтения, user token для комментариев и существующей публикации. Изменения должны быть аккуратными, без регрессий, с соблюдением [devserver-simplicity](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md).
 
 ### Что сделано в исходниках 22.12.2026
 
@@ -84,7 +100,7 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 Полный `pytest -q` в этом devserver ранее остановился при collection с 17 environment errors из-за отсутствующих `telethon` и `playwright`. Никакие зависимости не устанавливались для обхода этого ограничения.
 
-**Текущий статус:** PR #248 открыт, не смержен; production unit не установлен и не перезапускался; реальные VK token scopes и live provider read/comment не проверялись. Никаких VK постов или комментариев не создавалось. Для read-only приёмки нужен exact permalink. Для debug publish используется новый пост, который ещё не получал preview/publish reservation; отдельное согласование каждого текста в production не требуется.
+**Текущий статус:** PR #248 открыт, не смержен; production unit не установлен и не перезапускался; реальные VK token scopes и live provider read/comment не проверялись. Никаких VK постов или комментариев не создавалось. Для live-приёмки потребуется отдельный согласованный тестовый пост и безопасная проверка существующих credentials.
 
 Исходный аудит до внесения изменений остаётся здесь: [VK access audit — 22.12.2026](docs/research/2026-12-22-vk-access-audit.md). Его описание отсутствовавших методов относится к состоянию исходного кода до локальной ветки и не должно трактоваться как текущее состояние ветки.
 
@@ -97,34 +113,35 @@ TeleMax 19–20 декабря показал кандидатов по заго
 - Не использовать events-bot / events-bot MCP: это другой продукт и другой поток работы.
 - Не подменять реальные VK-публикации поисковыми сниппетами, статистикой агрегаторов или результатами поиска РКБ.
 - Не угадывать VK ID сообщества или post ID по названию/короткой ссылке.
-- Не путать чтение, комментарий, публикацию поста и административные полномочия.
-- На development сначала показывать preview в ответе ChatGPT без записи в VK; production публикует автоматически через VibePublish. Всегда требовать точную идентификацию исходного поста и общий dedupe/unknown-effect guard.
+- Не путать чтение, создание комментария, чтение replies, публикацию самостоятельного wall post и административные полномочия.
+- Не обходить закрытые стены, followers/friends и недоступные API-методы.
+- Development: сначала preview-only; debug publish — только одноразовая контролируемая проверка на новом посте, который ещё не получал preview/publish reservation.
+- Production после приёмки: комментарии полностью автоматические, без per-comment approval; project-wide дедупликация по owner_id + post_id и максимум 40 опубликованных комментариев/день.
+- Не включать auto-reply на ответы к комментариям: это будущее направление, не текущая функция.
 - Не создавать дополнительные сервисы, БД, очереди, режимы или ручные recovery-процедуры без доказанной необходимости; соблюдать devserver-simplicity.
-- Не выполнять развёртывание/изменение производственных credentials автоматически в рамках локальной доработки.
+- Не развёртывать production credentials/units и не считать PR или тесты доказательством live-функции.
 
 ## 9. Следующие действия
 
-1. Завершить review локального VibePublish diff, документацию и полный test run; сохранить все изменения только в относящейся к задаче ветке.
-2. Продолжить preview-first разработку и one-off test methodology; не включать recurring schedule во время отладки.
-3. Для live read-only проверить существующие reader/editor credentials и точное чтение community и personal permalink; значения токенов не читать и не раскрывать.
-4. После preview-оценки перейти к controlled debug publish только на новом, ранее не использованном посте. Сохранить idempotency, provider readback и unknown-outcome reconciliation; удалить неудачный тестовый комментарий можно только по отдельному решению владельца.
-5. Получить 30–50 последовательных оригинальных публикаций как с личных стен, так и с сообществ; фиксировать provider receipts и доступные вложения.
-6. Разметить claims, привязать доказательства РКБ и альтернативные источники по [схеме корпуса](docs/research/corpus-schema.md); затем калибровать filter/scoring/discovery budgets.
-7. Перейти к fully automatic production только после shared global effect/quota ledger, общей dedupe между ChatGPT tasks/accounts и проверки лимита 40/day.
+1. Разблокировать авторизованный Kaggle connector/доступ к приватному Notebook и запустить один bounded read-only run для «Это Кёниг, детка!».
+2. Реализовать узкий incremental inbox в существующем DevCoveer MCP: authenticated Kaggle batch ingest, ChatGPT claim и per-candidate review write. Проверить атомарную запись, same-key replay и поведение при падении kernel/task.
+3. Подключить текущую SQLite checkpoint к private Kaggle Dataset и проверить сохранение/readback; настроить plaintext weekly backup в private Yandex bucket и проверить восстановление.
+4. Получить первые 30–50 последовательных оригинальных permalink/texts, сохранить оригиналы и реальные read receipts; не учитывать TeleMax/snippets как verified corpus.
+5. Сопоставить фактические claims из постов с полными источниками РКБ; оценить качество и полезность комментариев.
+6. Завершить VibePublish PR #248 и live-приёмку exact post read, VK comment create/readback; отдельно проверить возможность читать полный comment thread/replies. Не включать production до доказанного результата.
+7. Добавить сохранение фактической переписки: original post → project comment → replies. Автоответ через РКБ не внедрять.
+8. После проверки source-backed Preview выполнить одну контролируемую debug-публикацию на другом посте, затем отдельно принять production flow и лимит 40/day.
 
-## 10. Мониторинг постов и OpenCode
+## 10. Текущая архитектура monitoring и scheduled handoff
 
-**Актуальная архитектурная постановка:** [восстановление control plane, EventsBot secret handoff и ChatGPT queue](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Старое описание в этом разделе ниже сохранено для истории, но его упоминания о Kaggle schedule и Kaggle Secrets superseded и применять их нельзя.
+Актуальный документ: [общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md). Ранний документ [Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) читать только исторически, с учётом позднейших решений.
 
-**Текущее решение:** DevCoveer запускает один private Kaggle Notebook; Kaggle Schedule не используется. Notebook читает community и personal walls, постепенно обходит публичные members/followers/friends lists, хранит SQLite checkpoint и отдаёт компактный preview outbox. Runtime secrets поступают через private encrypted split datasets; Kaggle API credentials остаются на host. ChatGPT читает originals через VibePublish, проверяет claims в РКБ и в development показывает preview текстом. В production VibePublish публикует полностью автоматически.
-
-Тестирование проходит последовательно: offline fixtures → one-off read-only Kaggle run → ChatGPT preview → controlled debug publish на новых постах → production. В отладке нет постоянного расписания и нет лимита 40/day; защита от дублей остаётся. Production cap 40/day действует на весь проект и все ChatGPT tasks/accounts. До его включения нужен shared atomic effect/quota ledger; локальный Kaggle SQLite этого не гарантирует.
-
-Discovery охватывает публичные участники communities и открытых followers/friends profiles. Каждый список имеет cursor и общий seen-ID registry; все пути нахождения профиля сохраняются. Новые профили проходят ограниченный sample публичной стены и review для решения include/exclude. Закрытые ресурсы не обходятся.
-
-Стартовый пилотный budget: 3 monitored sources/run, 1 wall page/source, 2 discovery pages/run, 5 profile samples/run × 5 posts. Это provisional defaults, а не окончательно подобранные значения. Ranking предварительно сочетает quality 55%, reach 30%, rotation 15% и diversity penalty; веса калибруются после реальных receipts.
-
-Подробная методика: [staged testing methodology](docs/testing/2026-12-22-prototype-test-methodology.md). Архитектура и ограничения: [control-plane restore](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
+- Единственная основная SQL-база — SQLite внутри private Kaggle Dataset; запросы к ней выполняются внутри Kaggle Notebook. DevCoveer не держит постоянную копию и не исполняет основную SQL.
+- После commit каждой страницы VK Notebook формирует небольшой batch выбранных кандидатов и отправляет его в durable inbox уже работающего DevCoveer public MCP. Inbox — компактная delivery/review-запись, не вторая crawler DB.
+- Scheduled ChatGPT task получает список постов как результат вызова rkb_comment_claim_batch(request_key, limit), а не из финального Notebook output. После анализа конкретного кандидата она сохраняет draft/abstain через rkb_comment_record_review(candidate_id, request_key, result). Эти MCP tools ещё не реализованы и не развёрнуты.
+- Следующий Kaggle run синхронизирует inbox receipts/reviews назад в основную SQLite. DevCoveer очищает подробные inbox payloads только после подтверждённого checkpoint sync; стабильные target tombstones сохраняют запрет повторного использования owner_id + post_id.
+- Еженедельная резервная копия — обычный SQLite-файл (без отдельного шифрования файла) в private Yandex Object Storage. DevCoveer не хранит backup базы.
+- Основная SQLite также хранит original post → project comment → replies (UR-021). Чтение replies через VibePublish нужно проверить на реальном comment thread. Будущий auto-reply через РКБ пока не внедрять.
 
 ## 11. Основные ссылки
 
@@ -135,80 +152,8 @@ Discovery охватывает публичные участники communities
 - Сообщество: https://vk.com/eto_koenig
 - [VK access audit](docs/research/2026-12-22-vk-access-audit.md)
 - [Initial RKB evidence](docs/research/initial-rkb-evidence.md)
-- [Corpus schema](docs/research/corpus-schema.md)
+- [Corpus schema, включая комментарии и replies](docs/research/corpus-schema.md)
+- [Общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
+- [Инструкция scheduled ChatGPT task](docs/operations/CHATGPT_SCHEDULED_TASK.md)
+- [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
-
-
-## 12. Точная точка остановки и восстановление 22.12.2026
-
-Проверка GitHub и DevCoveer подтвердила:
-- текущий `rkb-comment/main`: `0328adca94e0947a089d6993a1c79e01f69dc223`;
-- Kaggle-архитектурный документ после `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781` не обновлялся по решениям владельца о DevCoveer и EventsBot secret delivery;
-- в `main` нет deployed мониторинга; в PR #1 есть offline prototype archive, но он не загружен в Kaggle и не запущен. Активной DevCoveer-задачи RKB-comment/Kaggle/VK monitoring нет;
-- отдельного RKB-comment агента и расписания пока нет. На DevCoveer уже есть Agent-Crew minute tick + `interval_min`, способный запускать due agent pass; это инфраструктура для настройки, не активный Kaggle job;
-- EventsBot encrypted split datasets проверены по `docs/operations/kaggle-secrets.md`, `source_parsing/telegram/service.py` и `audio_transcription/kaggle_backend.py`;
-- VibePublish PR #248 открыт, не merged; исправленные регрессии прошли GitHub Actions run 51062578680 (6/6 jobs success). Live VK read/comment действий не подтверждено;
-- Kaggle private Dataset connector не подтвердил чтение private outbox для scheduled ChatGPT task;
-- текущий OpenCode catalog: 95 моделей, 10 `free=true`, но свежих inference receipts недостаточно; runtime provider и несколько free models показывали `quota_exhausted/probe_due`.
-
-Продолжать с [актуального архитектурного дополнения](docs/approaches/2026-12-22-kaggle-control-plane-restore.md), а не восстанавливать старую схему из раздела 10. Требования владельца в `USER_REQUIREMENTS.md` не менялись. До live-приёмки не публиковать комментарии.
-
-
-## 13. Research corpus and current acceptance state — 22.12.2026
-
-Полная проверка всех 9 файлов репозитория main добавила важные ограничения:
-
-- `docs/research/2026-12-22-vk-discovery-api.md`: карта шести read-only методов и privacy/offset-pagination границ; актуальная схема VK API 5.199 перечисляет service-token для всех шести методов. Реальные scopes настроенного токена ещё не проверены.
-- `docs/research/2026-12-22-vk-access-audit.md`: предыдущая архитектура VibePublish не умела читать чужой public feed (resolver требовал publish/admin destination) и не имела VK comment action (нет `wall.createComment`, reply только MAX). Это причина работы PR #248.
-- `docs/research/corpus-schema.md`: цель 30–50 последовательных реальных постов «Это Кёниг, детка!». Каждая запись должна иметь точный permalink, оригинальный текст и source receipt, а фактические утверждения разбиваются на отдельные claims, для которых фиксируются точные RKB passages, printed pages и альтернативы.
-- `docs/research/2026-12-22-telemax-post-index.md`: TeleMax дал 10 темовых кандидатов (2–20 Dec 2026), но это aggregator snippets без оригинального текста, permalink и native IDs. Все они только `candidate_only`, не входят в verified corpus.
-- `docs/research/initial-rkb-evidence.md`: есть исходные RKB evidence leads по дубу в Бабушкино (2017, стр.56; в т.ч. 600 лет и захоронение 1914 г.), Мазурскому каналу (Миловский 2010 стр.91; Кулаков 2000 стр.227; даты относятся к разным этапам), немецкому населению 1945–48 (Маркин 2009 стр.68; Костяшов 2009 стр.196), плюс неразрешённое расхождение дат исторической церкви. Ни один lead ещё не связан с конкретным проверенным VK постом.
-
-Current evidence snapshot: **0 verified VK posts**, **10 TeleMax candidate_only records**, **3 substantive RKB evidence leads and 1 unresolved church-dating topic**. Do not invent a link between the sources and a post. See full source-derived details in [control-plane restore and research context](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
-
-VibePublish #248 status after this context restore:
-- PR remains open; new head `c94ea40e8db471ba460a4f3c2f783a12910d5061` contains two corrected regression fixtures and a changelog entry.
-- Local focused tests passed (9); production credential test syntax compiles, but its full local execution needs `telethon`. The wider runtime set has 15 environment-specific SVG renderer failures with 32 passing.
-- GitHub Actions run `51062578680` on VibePublish SHA `c94ea40e8db471ba460a4f3c2f783a12910d5061` completed **success**; all 6 jobs passed, including verify/Core recovery and Telegram P0 on Python 3.12/3.13. PR #248 remains open/unmerged and is not installed in production; live VK read/comment is not confirmed.
-- Прототип Kaggle notebook уже подготовлен в приложенном архиве, но не загружен/не запущен в Kaggle. RKB-comment Agent-Crew agent и постоянное расписание не созданы; one-off DevCoveer→Kaggle launcher ещё не подключён.
-
-
-## 14. Новые требования и кодовый MVP slice — 22.12.2026
-
-Владелец уточнил UR-015—UR-020:
-- мониторить личные стены наряду с пабликами; крупный профиль может быть выгоднее сообщества;
-- ранжировать по содержательному качеству, ожидаемому охвату и давности предыдущего контакта, поддерживать ротацию источников;
-- production публикация fully automatic, без per-comment approval;
-- в development сначала preview text в ответе ChatGPT, затем one-off debug publish на новых постах, и только потом production;
-- никогда не комментировать повторно тот же owner_id + post_id, даже при смене ChatGPT task/account или потере ACK;
-- удаление тестового комментария — только по отдельному решению владельца;
-- постепенно обходить публичные group members, profile followers/friends, сохранять все discovery paths, seen IDs и cursors; закрытые списки/стены не обходить;
-- 40/day ограничивает только fully automatic production, суммарно по всем задачам и аккаунтам;
-- весь crawler/outbox/review/effect state общий и долговременный, а не только счётчик публикаций (UR-020).
-
-### Код проекта в PR #1
-
-Исходники теперь находятся непосредственно в GitHub PR #1, не в отдельном архиве:
-- `prototype/vk_monitor.py` — read-only VK API client, signed owner IDs, community/profile sources, discovery cursor/hits, sampled profiles, wall watermark, candidate queue/claim, preview reservation и effect ledger;
-- `tests/test_vk_monitor.py` — **21 тест passed** на synthetic transport;
-- `notebooks/vk-monitor-prototype.ipynb` — Kaggle Notebook с embedded source SHA, checkpoint restore, bounded VK collection, `preview-outbox.json` и weekly Yandex backup;
-- `config.template.json` и `kernel-metadata.template.json` — несекретные шаблоны;
-- `docs/operations/CHATGPT_SCHEDULED_TASK.md` — точная инструкция для scheduled ChatGPT task.
-
-Notebook JSON и все code cells локально проверены; SHA embedded source сверяется с `prototype/vk_monitor.py`. Kaggle Notebook пока не загружен и не запускался. Live VK read не выполнялся. 21 тест — fixture-проверки, не live acceptance.
-
-### Хранение SQL и резервная копия
-
-Единственная постоянная SQLite-база находится в private Kaggle Dataset и исполняется внутри Kaggle Notebook. DevCoveer не держит постоянную копию базы и не выполняет SQL-запросы; его роль ограничена запуском и временной файловой передачей output в следующую версию Dataset с удалением старых версий. Недельная резервная копия — обычный SQLite-файл без отдельного клиентского шифрования, который Notebook отправляет напрямую в private Yandex Object Storage по HTTPS. Шифруются только credentials в уже принятом runtime secret payload; bucket защищён IAM/private policy. Сам факт live backup и восстановление ещё не приняты.
-
-### Как scheduled ChatGPT task получает список постов
-
-Это теперь описано не как гипотетический custom API, а как конкретный Kaggle connector handoff:
-1. Notebook в одной сохраняемой SQLite-транзакции выбирает партию, вызывает `claim_pending_candidates("chatgpt:<run_id>")` и `reserve_claim_for_preview(...)`.
-2. Notebook записывает только компактный `preview-outbox.json` в output: run_id, request_key, candidate_id, owner_id, post_id, точный permalink, source type/title и reach/rotation signals.
-3. Scheduled ChatGPT task вызывает Kaggle `get_notebook_info({request:{userName,kernelSlug}})`, берёт номер последней завершённой версии и затем вызывает `download_notebook_output({request:{ownerSlug,kernelSlug,versionNumber,filePath:"preview-outbox.json",hasVersionNumber:true,hasFilePath:true}})`.
-4. Задача получает JSON прямо в контекст, читает каждый оригинальный пост через VibePublish, проверяет claims по РКБ и возвращает draft/abstain в своём ответе. SQLite не скачивает, отдельный сервер не нужен.
-
-**Фактическое состояние:** Kaggle connector в текущей сессии вернул `Unauthenticated`; приватного Notebook/output ещё нет; запланированная ChatGPT task с реальным `run_id` и candidate IDs не проверена и не создана. Поэтому описан точный механизм, но handoff пока не работает live. Обратная запись RKB review и решений по включению новых профилей из ChatGPT в SQLite также ещё не реализована.
-
-Production не включать до live Kaggle checkpoint round-trip, реального scheduled output download и проверки общего effect/quota/readback через VibePublish. Никаких VK comments/posts не публиковалось. Продолжать с [общей архитектуры и scheduled handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md); не присылать владельцу ZIP вместо правок в репозитории.
