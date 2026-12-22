@@ -9,7 +9,7 @@
 |---|---|---|
 | 0. Offline | Unit-тесты на фикстурах, проверка SQLite, scoring, discovery, дедупликации | Ничего |
 | 1. One-off read-only | Один запуск Kaggle в назначенное время; чтение открытых стен и списков; сохранение checkpoint/receipt | Ничего |
-| 2. Preview | ChatGPT читает точные permalink через VibePublish, проверяет факты РКБ, показывает готовый текст комментария в ответе задачи | Ничего |
+| 2. Preview | ChatGPT использует полный original_text из Kaggle run output, проверяет факты РКБ, показывает готовый текст комментария | Ничего |
 | 3. Debug publish | Отдельный одноразовый тест публикации через VibePublish на новом, ранее не использованном посте | Только конкретный тестовый комментарий |
 | 4. Production | Полностью автоматический мониторинг, проверка фактов, подбор и публикация | Автоматические комментарии без согласования каждого текста |
 
@@ -21,7 +21,7 @@
 
 ## 2. Этап 0 — локальная проверка
 
-Первый прототип использует только синтетический VK transport. Он не обращается к VK и не содержит метода записи.
+Fixture-набор использует синтетический VK transport. Реальный Notebook использует VK read-only methods и не содержит методов записи.
 
 Проверяются:
 - идентичность публикации owner_id + post_id, включая отрицательный owner_id для сообщества и положительный для профиля;
@@ -37,21 +37,21 @@
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Текущий test file содержит **21 fixture test function**. Последний записанный локальный прогон дал **20 passed** до добавления последнего reservation test; повторный прогон после этого добавления ещё нужен. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+Текущие два test files содержат **36 fixture test functions** (30 в `test_vk_monitor.py`, 6 в `test_comment_quality.py`). После последних изменений ни один полный локальный прогон не выполнен; не считать тесты passed. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
 - profile sampling возвращает ChatGPT небольшой сохранённый фрагмент открытого текста (до 2 000 символов на sampled post), чтобы решение include/exclude опиралось не только на просмотры/счётчики. Полные стены в ChatGPT не передаются.
 
-## 3. Этап 1 — one-off read-only Kaggle запуск с incremental delivery
+## 3. Этап 1 — one-off read-only Kaggle запуск для первого паблика
 
 Перед запуском:
-1. Notebook восстанавливает только основную SQLite из private Kaggle Dataset.
-2. Notebook вызывает DevCoveer inbox sync и идемпотентно импортирует неполученные ранее batches/reviews в Kaggle SQLite.
-3. Notebook начинает bounded VK read. Каждый завершённый wall page сохраняет original posts и следующий cursor/watermark в SQLite одной транзакцией.
-4. Сразу после сохранения страницы Notebook выбирает ограниченный batch (обычно до 10 кандидатов, максимум 30), резервирует target identities и POST-ит batch на существующий DevCoveer public MCP endpoint.
-5. Приёмник записывает batch в маленькую inbox SQLite и возвращает durable receipt. Только после receipt Notebook продолжает следующую страницу.
-6. В конце успешного run DevCoveer Kaggle launcher сохраняет новую версию основного private Dataset с удалением старых версий. После подтверждённого readback launcher отправляет sync-ack для ранее импортированных inbox events.
+1. Notebook принимает encrypted VK session inputs и при наличии checkpoint Dataset input восстанавливает SQLite из него.
+2. Для первого паблика Notebook разрешает `eto_koenig`, затем напрямую из Kaggle вызывает VK `wall.get` с owner filter; service session primary, user session optional fallback только при явной auth error.
+3. Из ответа VK исключается закреплённый пост, сохраняется порядок стены; выбирается до 30 последних последовательных owner-wall публикаций с полным текстом и безопасными refs вложений.
+4. Записи сохраняются в SQLite `/kaggle/working`; формируются `preview-outbox.json` и `run-receipt.json` как Kaggle run output.
+5. ChatGPT получает именно `preview-outbox.json` из конкретного run и проверяет original_text по РКБ; VibePublish не используется для чтения исходной стены.
+6. Текущий Notebook **не создаёт новую версию private Dataset и не отправляет SQLite checkpoint обратно автоматически**. Эта часть persistence loop пока не реализована.
 
 Notebook не пишет в VK. VibePublish остаётся единственным writer. Kaggle API credentials не передаются в kernel; туда попадает только минимальный зашифрованный VK service token и отдельный технический RKB inbox token. DevCoveer не исполняет основную SQL: его inbox хранит только candidate metadata, claims, reviews и dedupe tombstones.
 
@@ -98,11 +98,11 @@ COMPLETE Kaggle kernel без dataset checkpoint readback не считаетс�
 
 Первый Preview получает candidate records из `preview-outbox.json` конкретного одноразового Kaggle run. Это временный handoff первого пилота; постоянное расписание и DevCoveer inbox пока не используются.
 
-1. ChatGPT получает именно `preview-outbox.json` через Kaggle `download_notebook_output`.
-2. Каждый candidate record уже содержит точный permalink, полный `original_text`, owner_id/post_id, дату/автора/метрики и доступные attachment references.
-3. Не подменять оригинальный текст сниппетом, не перечитывать стену через VibePublish и не загружать основную SQLite в ChatGPT.
-4. Извлечь отдельные factual claims, проверить их по РКБ, прочитать точные passages и зафиксировать автора, год, печатные страницы, альтернативы/пробелы.
-5. После evidence review выбрать draft или abstain; draft должен проходить [редакторский стандарт](../research/comment-style-guide.md).
+1. ChatGPT получает именно `preview-outbox.json` из output конкретного Kaggle run.
+2. Каждый candidate record содержит точный permalink, полный `original_text`, owner_id/post_id, дату/автора/метрики и доступные attachment references.
+3. Не подменять оригинальный текст сниппетом, не перечитывать исходную стену через VibePublish и не загружать SQLite целиком в ChatGPT.
+4. Извлечь атомарные factual claims, проверить каждый по РКБ, прочитать точные passages и зафиксировать автора, год, печатные страницы, альтернативы/пробелы.
+5. Выбрать draft или abstain; draft должен проходить [редакторский стандарт](../research/comment-style-guide.md), включая отсутствие повторяемых клише и одинаковых начал.
 6. Вернуть permalink, подтверждённые сведения и комментарий либо конкретную причину abstain. Никакого VibePublish writer вызова нет.
 
 Это one-off preview, поэтому повторное получение того же outbox не должно означать повторную публикацию; Notebook резервирует `owner_id + post_id` в SQLite. При повторном run тот же пост не должен становиться новым preview-кандидатом.
@@ -207,7 +207,7 @@ VibePublish PR #248 открыт и не установлен. В исходни
 
 Первый live-read этап выполняется из Kaggle Notebook, а не через VibePublish. Порядок сессий: VK service token primary, optional personal VK session fallback только на явный token missing/invalid; private-wall/access denied не должен запускать переключение токена. Значения находятся только в зашифрованном split-dataset payload. Точный оригинальный текст, permalink, author ID, метрики и безопасные ссылки вложений сохраняются в Kaggle SQLite и одноразовый `preview-outbox.json`.
 
-Проверять отдельно: фактическое количество wall.get items, порядок/полноту первых 30 элементов, полный текст без усечения, точный owner_id/post_id в permalink, факт записи SQLite checkpoint и наличие output файла. Полный `count` стены не равно количеству прочитанных постов.
+Проверять отдельно: фактическое количество wall.get items, порядок/полноту первых 30 элементов, полный текст без усечения, точный owner_id/post_id в permalink, факт записи SQLite checkpoint и наличие output файла. Полный `count` стены не равен числу прочитанных элементов. Если фактически возвращено меньше 30 записей, receipt должен показывать `partial`, а не `complete`.
 
 ## Дополнение 22.12.2026: естественность комментариев (UR-022)
 
