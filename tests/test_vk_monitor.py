@@ -14,6 +14,7 @@ from prototype.vk_monitor import (
     run_preview_cycle,
     sample_profile,
     sync_comment_replies,
+    select_sequential_wall_sample,
 )
 
 
@@ -451,11 +452,10 @@ class VKMonitorTests(unittest.TestCase):
         calls = []
         def transport(method, params):
             calls.append((method, dict(params)))
-            return {"response": {"count": 1, "items": [{
-                "id": 9901, "thread": {"count": 1, "items": [
-                    {"id": 9902, "from_id": 777, "date": 124, "text": "Reply"}
-                ]},
-            }]}}
+            return {"response": {"count": 1, "current_level_count": 1, "items": [
+                {"id": 9902, "from_id": 777, "date": 124, "text": "Reply",
+                 "reply_to_comment": 9901}
+            ]}}
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.add_source(-10, "Test community", 1000)
         store.save_wall_page(-10, [{"id": 881, "date": 123, "text": "Post"}])
@@ -465,6 +465,48 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(calls[0][0], "wall.getComments")
         self.assertEqual(calls[0][1]["comment_id"], 9901)
         self.assertEqual(store.get_comment_conversation(-10, 881)["replies"][0]["reply_id"], 9902)
+        store.close()
+
+
+    def test_wall_sample_excludes_pinned_post_and_preserves_vk_order(self):
+        items = [
+            {"id": 999, "date": 999, "is_pinned": 1, "text": "Pinned"},
+            {"id": 100, "date": 900, "text": "Latest"},
+            {"id": 99, "date": 800, "text": "Next"},
+            {"id": 98, "date": 700, "text": "Older"},
+        ]
+        sample = select_sequential_wall_sample(items, 3)
+        self.assertEqual([item["id"] for item in sample], [100, 99, 98])
+
+    def test_wall_reader_uses_owner_filter_for_first_party_wall_sample(self):
+        calls = []
+        reader = VKReader("fixture", transport=lambda method, params: (
+            calls.append((method, dict(params))) or {"response": {"count": 0, "items": []}}
+        ))
+        reader.wall(-10, count=31, filter="owner")
+        self.assertEqual(calls[0][0], "wall.get")
+        self.assertEqual(calls[0][1]["filter"], "owner")
+        self.assertEqual(calls[0][1]["count"], 31)
+
+    def test_reply_sync_rejects_truncated_nested_thread(self):
+        calls = []
+        def transport(method, params):
+            calls.append(method)
+            return {"response": {"count": 1, "items": [{
+                "id": 9901, "thread": {"count": 11, "items": [
+                    {"id": 9902 + i, "from_id": 777, "date": 124 + i, "text": f"Reply {i}"}
+                    for i in range(10)
+                ]},
+            }]}}
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Test community", 1000)
+        store.save_wall_page(-10, [{"id": 881, "date": 123, "text": "Post"}])
+        store.record_published_comment(-10, 881, 9901, "Project comment")
+        with self.assertRaisesRegex(RuntimeError, "truncated nested reply thread"):
+            sync_comment_replies(reader, store, -10, 881, 9901)
+        self.assertEqual(
+            store.db.execute("SELECT COUNT(*) FROM comment_replies").fetchone()[0], 0
+        )
         store.close()
 
 if __name__ == "__main__":
