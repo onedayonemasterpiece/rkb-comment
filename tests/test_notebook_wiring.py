@@ -120,6 +120,30 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("RATE_LIMIT_ERRORS = {6, 9, 429}", module)
         self.assertIn("self.rate_limited = True", module)
 
+    def test_notebook_exports_partial_results_after_opencode_provider_quota(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        output = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output"))
+        self.assertIn("provider.free-limit", runtime)
+        self.assertIn("retryAfterMs", runtime)
+        self.assertIn("TriageUnavailable", module)
+        self.assertIn('status = "partial" if stop_reason or metrics["errors"] else "complete"', module)
+        self.assertIn("preview-outbox.json", output)
+        self.assertIn("run-receipt.json", output)
+
+    def test_notebook_crawler_has_fixed_batch_limits_and_uses_manager_lists(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        self.assertIn('config.get("wall_sources_per_run", 20)', cycle)
+        self.assertIn('config.get("discovered_sources_per_run", 4)', cycle)
+        self.assertIn('config.get("posts_per_source_per_run", 1)', cycle)
+        self.assertIn('"managers"', module)
+        self.assertIn('"friends"', module)
+        self.assertIn('"subscriptions"', module)
+        self.assertNotIn('relations = ["members"]', module)
+
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
