@@ -7,7 +7,7 @@
 - Один общий приватный Notebook `rkb-vk-comments-monitor` принимает массив источников `sources`: сообществ и публичных личных профилей. Для каждого screen_name вызывается `utils.resolveScreenName`; затем `groups.getById` / `users.get` и `wall.get` внутри Kaggle. ID Notebook не включает имя паблика или профиля.
 - Первый live calibration source — публичное сообщество `eto_koenig`; это конфигурация текущего запуска, а не ограничение архитектуры.
 - Используется только постоянная сессия `VK_USER_TOKEN_RKB_COMMENTS` из защищённого RKB окружения. Не использовать вместо неё generic `VK_USER_TOKEN` или `VK_SERVICE_TOKEN`.
-- Текст каждого поста используется в памяти Kaggle. Сначала мягкий детерминистический prefilter, затем OpenCode v2 inference внутри Kaggle. В SQLite и Preview сохраняются только `keep`/`maybe` с original_text, native owner_id/post_id, датой, автором, метриками, permalink, triage-обоснованием и безопасными refs вложений. Тексты и вложения `exclude` не сохраняются. Media-only проходит в OpenCode как `maybe` при недостатке визуальной информации; содержание по ID/названию вложения не домысливается.
+- Текст каждого поста используется в памяти Kaggle. Сначала мягкий deterministic prefilter, затем OpenCode v2 inference внутри Kaggle. В постоянной SQLite/Preview записываются только high-confidence `keep` по UR-025. `maybe`, `exclude` и prefilter rejects представлены только минимальной ID-level scan mark; исходный текст не хранится в SQLite. Во время калибровки все категории решений дополнительно попадают в отдельный per-run `triage-audit.json` вместе с оригинальным текстом, текстовыми описаниями вложений, source, permalink и полным triage rationale. Это временный QA-артефакт запуска; перед production full audit export отключается. Media-only не превращаются в выводы о содержимом по ID/названию вложения.
 - Секрет хранится только в зашифрованном split-dataset payload, смонтированном как Kaggle input. Не печатать токен, cookies или расшифрованный payload и не помещать его в notebook output.
 
 
@@ -19,13 +19,32 @@
 - Четыре из 20 записей имеют пустой `original_text`, но содержат VK video-description в refs вложений. Это не означает, что само видео просмотрено. Перед комментированием нужен media review; при недоступности — abstain.
 - Artifacts: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122221201b4a96/`.
 
+## Калибровка v7 — 23.12.2026
+
+- Kaggle version 7 / run `rkb-vk-monitor-20261222T221820Z` завершился `Failed` на OpenCode `provider.free-limit` / HTTP 429; `retryAfterMs=3771000`. VK-запросы не были причиной остановки.
+- Все 47 scan marks восстановлены из частично сохранённой SQLite и проверены по оригинальным публичным VK-стенам: 7 keep, 12 maybe, 21 exclude, 7 prefilter_excluded. Один достоверный false negative — музейный анонс выставки о первых переселенцах Калининградской области; промпт и deterministic markers скорректированы.
+- В текущей ветке Notebook создаёт полный per-run `triage-audit.json` для постов всех категорий и source samples. Это требование к калибровочным запускам; пока новый Notebook не загружен и не принят live в Kaggle.
+- Crawler budgets: 20 wall sources/run, один пост/source, 4 discovery pages по 25 ID, до 4 source samples по 5 posts; максимум 24 OpenCode triage calls, 60 VK requests и jitter 2,0–4,5 s. Discovery использует публичные members для сообществ и followers/friends/subscriptions для профилей, с round-robin и глобальной дедупликацией.
+
 ## Получение Preview из Kaggle
 
 1. Запустить приватный Notebook вручную, одноразово; расписание пока не создавать.
-2. Убедиться, что Kaggle run действительно завершился и создал `preview-outbox.json`, `run-receipt.json` и SQLite checkpoint.
-3. Получить именно `preview-outbox.json` через подключённое Kaggle действие `download_notebook_output`. Не скачивать основную SQLite в ChatGPT и не использовать поисковые snippets вместо original text.
-4. В ответе Kaggle должны быть `run_id`, число wall items, число явных prefilter exclusions, число OpenCode assessments/exclusions/`maybe`/`keep`, число сохранённых shortlist записей, фактическая версия OpenCode CLI и модель, `vk_session_used=VK_USER_TOKEN_RKB_COMMENTS`; само значение сессии не выводится.
+2. Убедиться, что Kaggle run завершился как `complete` или `partial` и создал `preview-outbox.json`, `run-receipt.json`, SQLite checkpoint и, пока идёт калибровка, `triage-audit.json`. У `failed` без receipt нельзя считать обработку завершённой; прочитать точный Kaggle session log и проверить частично сохранённую SQLite.
+3. Получить `preview-outbox.json` через подключённое Kaggle действие `download_notebook_output`. В калибровочной фазе получить и `triage-audit.json`; не скачивать основную SQLite в ChatGPT и не использовать поисковые snippets вместо original text.
+4. В ответе Kaggle должны быть `run_id`, статус, wall source/page/post counts, prefilter exclusions, OpenCode decisions по всем категориям, discovery pages/samples, число high-confidence keep, фактические версии OpenCode CLI/model и `vk_session_used=VK_USER_TOKEN_RKB_COMMENTS`. Для `partial` обязательно фиксировать `stop_reason` и `retry_after_ms`, если провайдер их вернул. Само значение сессии не выводится.
 5. Запуск и чтение логов/статуса выполнять через DevCoveer API из workspace РКБ по существующему проектному механизму; не использовать Kaggle app connector как альтернативный путь. При `ERROR` читать exact session log этой версии и исправлять причину, а не останавливаться на факте push/queue.
+
+## Аудит всех решений во время калибровки
+
+В калибровочной фазе ChatGPT обязан просматривать **все строки** `triage-audit.json`, а не только high-confidence Preview:
+
+1. `keep`: проверять, что есть конкретный исторический anchor и что комментарий может добавить новый факт/контекст.
+2. `maybe`: искать missed positives — например, музейные/архивные анонсы с конкретной регионально-исторической темой, краткие тексты и неявные топонимы. Для неоднозначности из-за фото/видео не домысливать медиа.
+3. `exclude`: проверять, не отрезан ли подходящий исторический сюжет; фиксировать ложные исключения отдельно от верных.
+4. `prefilter_excluded`: сверять с оригиналом, что у него действительно нет ни текста, ни вложений. Никакой ключевой термин не должен быть жёстким фильтром сам по себе.
+5. `source_samples`: проверять решения `include/review/exclude` по доступным пяти постам и контексту источника, не включать источник только по числу подписчиков/названию.
+
+После каждого калибровочного запуска записывать false positives/false negatives и конкретные примеры, затем менять deterministic markers, prompt или cap only where evidence justifies it; добавлять regression test на каждый найденный тип ошибки. В production full audit export отключается — это не постоянный архив VK.
 
 ## Работа ChatGPT с каждым кандидатом
 
@@ -58,8 +77,9 @@
 - число реально возвращённых записей стены (не считать total count числом прочитанных);
 - наличие полнотекстового original_text и permalink;
 - ошибки/сессии VK по кодам, без значений токенов;
+- OpenCode decisions по всем категориям (keep/maybe/exclude/prefilter), вручную проверенные false positives и false negatives, а также корректировки prefilter/prompt/thresholds;
 - количество кандидатов с сильной РКБ-опорой, draft и abstain;
 - тесты естественности: пропущенные клише, повторяющиеся начала, близкие дубли;
 - отсутствие VK write effects в этом Preview запуске.
 
-Нельзя считать все прочитанные wall items кандидатами. В Preview должны попасть только OpenCode `keep` и `maybe`; `maybe` сохраняет неоднозначные местные сюжеты, а `exclude` удаляет только явную нерелевантность. Нельзя писать «прочитано 30 последовательных постов», если API вернул меньше 30 записей либо не подтверждено, что это исходный список постов без закреплённых/удалённых/недоступных элементов.
+Нельзя считать все прочитанные wall items кандидатами. В Preview/candidate queue должны попасть только high-confidence `keep`, прошедшие strong historical-anchor и high-commentability gate. `maybe` и `exclude` не передаются в окна ChatGPT; в калибровке их полный текст доступен через временный `triage-audit.json`, а в production от них остаются только ID-level marks. Нельзя писать «прочитано 30 последовательных постов», если API вернул меньше 30 записей либо не подтверждено, что это исходный список постов без закреплённых/удалённых/недоступных элементов.
