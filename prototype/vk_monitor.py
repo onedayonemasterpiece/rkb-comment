@@ -34,7 +34,7 @@ READ_METHODS = {
     "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
-RATE_LIMIT_ERRORS = {6, 9}
+RATE_LIMIT_ERRORS = {6, 9, 429}
 
 
 _HISTORY_CONTEXT_RE = re.compile(
@@ -1565,13 +1565,12 @@ def collect_wall(
             and not store.was_scanned(owner, int(item["id"]))
         ]
         if not unseen:
-            if offset == 0 and len(items) == page_size:
-                older_offset = max(older_offset, page_size)
+            if len(items) == page_size:
+                older_offset = page_size if offset == 0 else offset + page_size
                 store.save_wall_cursor(owner, 0, older_offset, 0, True)
                 continue
-            if len(items) < page_size:
-                store.save_wall_cursor(owner, 0, 0, 0, False)
-                metrics["caught_up"] = True
+            store.save_wall_cursor(owner, 0, 0, 0, False)
+            metrics["caught_up"] = True
             break
 
         remaining_budget = max_new_posts
