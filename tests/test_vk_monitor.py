@@ -1,0 +1,356 @@
+import unittest
+from datetime import datetime, timezone
+
+from prototype.vk_monitor import (
+    DAILY_PRODUCTION_CAP,
+    Portfolio,
+    VKAPIError,
+    VKReader,
+    candidate_id,
+    collect_wall,
+    discover_one_page,
+    mark_unknown,
+    rank_candidates,
+    run_preview_cycle,
+    sample_profile,
+)
+
+
+class VKMonitorTests(unittest.TestCase):
+    def test_signed_owner_identity_covers_community_and_profile(self):
+        self.assertEqual(candidate_id(-12, 34), "vk:-12:34")
+        self.assertEqual(candidate_id(56, 78), "vk:56:78")
+
+    def test_reader_refuses_all_write_methods(self):
+        client = VKReader("fixture", transport=lambda *_: {"response": {}})
+        with self.assertRaises(ValueError):
+            client.call("wall.createComment", {"owner_id": 1})
+
+    def test_discovery_uses_public_lists_and_advances_by_scanned_rows(self):
+        seen = []
+        def transport(method, params):
+            seen.append((method, dict(params)))
+            if method == "groups.getMembers":
+                if params["offset"] == 0:
+                    return {"response": {"count": 5, "items": [1, 1, 2, 3]}}
+                return {"response": {"count": 5, "items": [4]}}
+            raise AssertionError(method)
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        first = discover_one_page(reader, store, -99, "members", count=4)
+        self.assertEqual(first["new_profiles"], [1, 2, 3])
+        self.assertEqual(first["next_offset"], 4)
+        second = discover_one_page(reader, store, -99, "members", count=4)
+        self.assertEqual(second["new_profiles"], [4])
+        self.assertEqual(second["status"], "complete")
+        self.assertEqual(seen[1][1]["offset"], 4)
+        store.close()
+
+    def test_discovery_registry_keeps_every_root_relation_for_a_seen_profile(self):
+        store = Portfolio()
+        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        store.save_discovery_page(77, "friends", offset=0, total=1, user_ids=[22], scanned=1)
+        rows = store.db.execute(
+            "SELECT root_id,relation FROM discovery_hits WHERE user_id=? ORDER BY root_id,relation",
+            (22,),
+        ).fetchall()
+        self.assertEqual([(r["root_id"], r["relation"]) for r in rows], [(-10, "members"), (77, "friends")])
+        self.assertEqual(len(store.pending_profiles()), 1)
+        store.close()
+
+    def test_private_discovery_list_is_marked_blocked_without_retries(self):
+        calls = []
+        def transport(method, params):
+            calls.append(method)
+            return {"error": {"error_code": 30, "error_msg": "private"}}
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        self.assertEqual(discover_one_page(reader, store, 77, "followers")["status"], "blocked")
+        self.assertEqual(discover_one_page(reader, store, 77, "followers")["status"], "blocked")
+        self.assertEqual(calls, ["users.getFollowers"])
+        store.close()
+
+    def test_profile_sample_is_small_and_waits_for_model_decision(self):
+        def transport(method, params):
+            if method == "users.get":
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
+            if method == "wall.get":
+                return {"response": {"count": 500, "items": [{"id": 301, "date": 100, "text": "First public post text", "views": {"count": 500}}]}}
+            raise AssertionError(method)
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        result = sample_profile(reader, store, 22, posts=1)
+        self.assertEqual(result["status"], "sampled")
+        self.assertEqual(result["sample"]["audience"], 12000)
+        review = store.profile_review_queue()[0]
+        self.assertEqual(len(store.profile_review_queue()), 1)
+        self.assertEqual(review["sample"]["posts"][0]["text_sample"], "First public post text")
+        self.assertEqual(store.sources(), [])
+        store.assess_profile(22, "included", "active public wall; relevant posts")
+        self.assertEqual(store.sources()[0]["owner_id"], 22)
+        store.close()
+
+    def test_excluded_profile_drops_its_sampled_wall_posts(self):
+        def transport(method, params):
+            if method == "users.get":
+                return {"response": [{"id": 22, "first_name": "Test", "last_name": "Author", "counters": {"followers": 12000}}]}
+            if method == "wall.get":
+                return {"response": {"count": 1, "items": [{"id": 301, "date": 100, "text": "Sample only"}]}}
+            raise AssertionError(method)
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
+        sample_profile(reader, store, 22, posts=1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 1)
+        store.assess_profile(22, "excluded", "not relevant to monitoring")
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
+        store.close()
+
+    def test_wall_scan_resumes_to_a_previous_timestamp_watermark(self):
+        first_run = True
+        def transport(method, params):
+            nonlocal first_run
+            if method != "wall.get":
+                raise AssertionError(method)
+            if first_run:
+                if params["offset"] == 0:
+                    items = [{"id": 1000-i, "date": 300-i, "text": f"P{i}"} for i in range(100)]
+                else:
+                    items = [{"id": 800, "date": 180, "text": "Older"}]
+                return {"response": {"count": 101, "items": items}}
+            return {"response": {"count": 102, "items": [{"id": 1100, "date": 310, "text": "New"}, {"id": 1000, "date": 300, "text": "P0"}]}}
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Community", 1000)
+        first = collect_wall(reader, store, store.sources()[0], pages=2)
+        self.assertEqual(first["new_posts"], 101)
+        self.assertEqual(store.sources()[0]["watermark"], 300)
+        first_run = False
+        second = collect_wall(reader, store, store.sources()[0], pages=2)
+        self.assertEqual(second["new_posts"], 1)
+        self.assertEqual(store.sources()[0]["watermark"], 310)
+        store.close()
+
+    def test_read_only_run_outputs_group_posts_and_discovered_profile_review(self):
+        def transport(method, params):
+            if method == "wall.get" and params["owner_id"] == -10:
+                return {"response": {"count": 1, "items": [{"id": 500, "date": 300, "text": "Group post", "views": {"count": 700}}]}}
+            if method == "groups.getMembers":
+                return {"response": {"count": 1, "items": [22]}}
+            if method == "users.get":
+                return {"response": [{"id": 22, "first_name": "Profile", "last_name": "Author", "counters": {"followers": 9000}}]}
+            if method == "wall.get" and params["owner_id"] == 22:
+                return {"response": {"count": 1, "items": [{"id": 700, "date": 250, "text": "Profile sample"}]}}
+            raise AssertionError((method, params))
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Seed community", 10000)
+        result = run_preview_cycle(reader, store, "fixture-run-1", wall_sources=1,
+                                   wall_pages=1, discovery_pages=1, profile_samples=1)
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["candidate_queue"][0]["candidate_id"], "vk:-10:500")
+        self.assertEqual(result["profile_review_queue"][0]["user_id"], 22)
+        effects = store.db.execute("SELECT stage,mode FROM effects WHERE owner_id=-10 AND post_id=500").fetchone()
+        self.assertIsNone(effects)
+        queued = store.db.execute("SELECT status FROM candidate_queue WHERE owner_id=-10 AND post_id=500").fetchone()
+        self.assertEqual(queued["status"], "pending")
+        second = run_preview_cycle(reader, store, "fixture-run-2", wall_sources=1,
+                                   wall_pages=1, discovery_pages=1, profile_samples=1)
+        self.assertEqual([x["candidate_id"] for x in second["candidate_queue"]], ["vk:-10:500"])
+        store.close()
+
+    def test_diversity_rotation_can_select_personal_profile_after_top_community(self):
+        rows = [
+            {"owner_id": -1, "post_id": 1, "source_type": "community", "quality_score": .95, "audience": 100000, "views": 40000, "days_since_contact": 1, "contacts_30d": 4},
+            {"owner_id": -1, "post_id": 2, "source_type": "community", "quality_score": .94, "audience": 100000, "views": 35000, "days_since_contact": 1, "contacts_30d": 4},
+            {"owner_id": 2, "post_id": 3, "source_type": "profile", "quality_score": .88, "audience": 55000, "views": 24000, "days_since_contact": 90, "contacts_30d": 0},
+        ]
+        ranked = rank_candidates(rows, limit=2)
+        self.assertEqual(ranked[0]["owner_id"], -1)
+        self.assertEqual(ranked[1]["owner_id"], 2)
+
+    def test_preview_outbox_reserves_post_before_handoff_and_blocks_debug_reuse(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 333, "date": 100, "text": "Historic post"}])
+        first = store.pending_posts(10)
+        self.assertEqual(len(first), 1)
+        reservation = store.reserve_preview_candidate(-99, 333)
+        self.assertTrue(reservation["created"])
+        self.assertEqual(reservation["effect"]["stage"], "preview_reserved")
+        self.assertEqual(store.pending_posts(10), [])
+        shown = store.preview_once(-99, 333, "A useful source-backed draft")
+        self.assertTrue(shown["created"])
+        self.assertEqual(shown["effect"]["stage"], "previewed")
+        with self.assertRaises(RuntimeError):
+            store.reserve_publish(-99, 333, "A different debug draft", mode="debug")
+        store.close()
+
+
+    def test_candidate_claim_is_idempotent_and_exclusive_between_tasks(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 333, "date": 100, "text": "Historic post", "views": {"count": 50}}])
+        self.assertEqual(store.enqueue_candidates(), 1)
+        first = store.claim_pending_candidates("chat-task-a-run-1", limit=1)
+        again = store.claim_pending_candidates("chat-task-a-run-1", limit=1)
+        second = store.claim_pending_candidates("chat-task-b-run-1", limit=1)
+        self.assertEqual(first, again)
+        self.assertEqual(len(first["candidates"]), 1)
+        self.assertEqual(second["candidates"], [])
+        self.assertEqual(second["status"], "completed")
+        effect = store.db.execute("SELECT * FROM effects WHERE owner_id=-99 AND post_id=333").fetchone()
+        self.assertIsNone(effect)
+        store.close()
+
+    def test_expired_candidate_claim_requeues_without_creating_preview_effect(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 334, "date": 100, "text": "Historic post"}])
+        store.enqueue_candidates()
+        start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        first = store.claim_pending_candidates("abandoned-run", limit=1, lease_seconds=60, now=start)
+        self.assertEqual(len(first["candidates"]), 1)
+        repeated = store.claim_pending_candidates(
+            "abandoned-run", limit=1, lease_seconds=60,
+            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual(repeated["status"], "expired")
+        self.assertEqual(repeated["candidates"], [])
+        next_task = store.claim_pending_candidates(
+            "new-run", limit=1, now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual([x["candidate_id"] for x in next_task["candidates"]], ["vk:-99:334"])
+        self.assertIsNone(store.db.execute("SELECT 1 FROM effects WHERE owner_id=-99 AND post_id=334").fetchone())
+        store.close()
+
+    def test_record_candidate_review_writes_evidence_and_preview_effect_atomically(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 335, "date": 100, "text": "Historic post"}])
+        store.enqueue_candidates()
+        batch = store.claim_pending_candidates("review-run", limit=1)
+        result = {
+            "decision": "draft", "quality_score": 0.9,
+            "claims": [{"claim": "The site was built in 1901", "status": "supported"}],
+            "rkb_evidence": [{"title": "Regional book", "page": 42, "passage": "..."}],
+            "strategy": "chronology", "draft_comment": "A source-backed addition.",
+        }
+        reserved = store.reserve_claim_for_preview("review-run")
+        self.assertEqual(len(reserved), 1)
+        pre_effect = store.db.execute("SELECT stage FROM effects WHERE owner_id=-99 AND post_id=335").fetchone()
+        self.assertEqual(pre_effect["stage"], "preview_reserved")
+        saved = store.record_candidate_review(batch["candidates"][0]["candidate_id"], "review-run", result)
+        repeated = store.record_candidate_review(batch["candidates"][0]["candidate_id"], "review-run", result)
+        self.assertTrue(saved["created"])
+        self.assertFalse(repeated["created"])
+        effect = store.db.execute("SELECT stage,mode FROM effects WHERE owner_id=-99 AND post_id=335").fetchone()
+        self.assertEqual((effect["stage"], effect["mode"]), ("previewed", "preview"))
+        review = store.db.execute("SELECT result_json FROM candidate_reviews WHERE candidate_id=?", ("vk:-99:335",)).fetchone()
+        self.assertEqual(__import__("json").loads(review["result_json"])["rkb_evidence"][0]["page"], 42)
+        self.assertEqual(store.db.execute("SELECT status FROM candidate_queue WHERE candidate_id='vk:-99:335'").fetchone()[0], "reviewed")
+        store.close()
+
+    def test_abstain_is_persisted_without_creating_publication_effect(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 336, "date": 100, "text": "Weakly related post"}])
+        store.enqueue_candidates()
+        batch = store.claim_pending_candidates("abstain-run", limit=1)
+        saved = store.record_candidate_review(batch["candidates"][0]["candidate_id"], "abstain-run", {
+            "decision": "abstain", "quality_score": 0.1, "abstain_reason": "No relevant RKB evidence.",
+            "claims": [], "rkb_evidence": [],
+        })
+        self.assertTrue(saved["created"])
+        self.assertIsNone(store.db.execute("SELECT 1 FROM effects WHERE owner_id=-99 AND post_id=336").fetchone())
+        self.assertEqual(store.db.execute("SELECT status FROM candidate_queue WHERE candidate_id='vk:-99:336'").fetchone()[0], "abstained")
+        store.close()
+
+    def test_candidate_queue_survives_portfolio_reopen(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = str(Path(temp_dir) / "state.sqlite3")
+            first = Portfolio(path)
+            first.add_source(-99, "Seed community", 1000)
+            first.save_wall_page(-99, [{"id": 337, "date": 100, "text": "Historic post"}])
+            first.enqueue_candidates()
+            first.close()
+            reopened = Portfolio(path)
+            batch = reopened.claim_pending_candidates("resumed-run", limit=1)
+            self.assertEqual([x["candidate_id"] for x in batch["candidates"]], ["vk:-99:337"])
+            reopened.close()
+
+    def test_preview_outbox_reservation_survives_expired_claim_and_prevents_reissue(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        store.save_wall_page(-99, [{"id": 338, "date": 100, "text": "Historic post"}])
+        store.enqueue_candidates()
+        start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        batch = store.claim_pending_candidates("chatgpt-run-1", limit=1, lease_seconds=60, now=start)
+        store.reserve_claim_for_preview("chatgpt-run-1")
+        expired = store.claim_pending_candidates(
+            "chatgpt-run-1", limit=1, lease_seconds=60,
+            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual(expired["status"], "expired")
+        self.assertEqual(store.list_pending_candidates(10), [])
+        next_batch = store.claim_pending_candidates(
+            "chatgpt-run-2", limit=1,
+            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual(next_batch["candidates"], [])
+        effect = store.db.execute("SELECT stage,mode FROM effects WHERE owner_id=-99 AND post_id=338").fetchone()
+        self.assertEqual((effect["stage"], effect["mode"]), ("preview_reserved", "preview"))
+        store.close()
+
+    def test_preview_and_debug_reservation_never_repeat_same_post(self):
+        store = Portfolio()
+        first = store.preview_once(-1, 100, "A useful source-backed comment")
+        second = store.preview_once(-1, 100, "Changed draft")
+        self.assertTrue(first["created"])
+        self.assertFalse(second["created"])
+        with self.assertRaises(RuntimeError):
+            store.reserve_publish(-1, 100, "draft", mode="debug")
+        store.reserve_publish(2, 101, "debug draft", mode="debug")
+        store.close()
+
+    def test_unknown_publish_intent_cannot_be_reissued_with_new_key(self):
+        store = Portfolio()
+        effect = store.reserve_publish(2, 101, "draft", mode="debug")
+        self.assertEqual(effect["request_key"], "rkb-comment-" + effect["request_key"].split("rkb-comment-")[-1])
+        mark_unknown(store, 2, 101)
+        with self.assertRaises(RuntimeError):
+            store.reserve_publish(2, 101, "draft", mode="debug")
+        store.confirm_published(2, 101, 501)
+        store.confirm_published(2, 101, 501)
+        with self.assertRaises(RuntimeError):
+            store.confirm_published(2, 101, 502)
+        store.close()
+
+    def test_production_cap_counts_yesterday_intent_that_published_today(self):
+        store = Portfolio()
+        yesterday = datetime(2026, 12, 21, 20, tzinfo=timezone.utc)
+        today = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        effect = store.reserve_publish(3000, 900, "draft", mode="production", now=yesterday)
+        store.db.execute(
+            "UPDATE effects SET stage='published',published_at=?,provider_comment_id=? WHERE owner_id=? AND post_id=?",
+            (today.isoformat().replace("+00:00", "Z"), 700, 3000, 900),
+        )
+        store.db.commit()
+        self.assertEqual(store.production_slots_today(now=today), 1)
+        self.assertEqual(store.published_today(now=today), 1)
+        store.close()
+
+    def test_production_daily_cap_counts_intents_and_excludes_debug(self):
+        store = Portfolio()
+        fixed = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        for i in range(45):
+            store.reserve_publish(1000+i, i+1, "debug", mode="debug", now=fixed)
+        self.assertEqual(store.production_slots_today(now=fixed), 0)
+        for i in range(DAILY_PRODUCTION_CAP):
+            store.reserve_publish(2000+i, i+1, "production", mode="production", now=fixed)
+        self.assertEqual(store.published_today(now=fixed), 0)
+        self.assertEqual(store.production_slots_today(now=fixed), DAILY_PRODUCTION_CAP)
+        with self.assertRaises(RuntimeError):
+            store.reserve_publish(99999, 999, "over cap", mode="production", now=fixed)
+        store.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
