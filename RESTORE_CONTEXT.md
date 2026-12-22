@@ -153,3 +153,21 @@ MCP очереди не создавать до проверки существ�
 - текущий OpenCode catalog: 95 моделей, 10 `free=true`, но свежих inference receipts недостаточно; runtime provider и несколько free models показывали `quota_exhausted/probe_due`.
 
 Продолжать с [актуального архитектурного дополнения](docs/approaches/2026-12-22-kaggle-control-plane-restore.md), а не восстанавливать старую схему из раздела 10. Требования владельца в `USER_REQUIREMENTS.md` не менялись. До live-приёмки не публиковать комментарии.
+
+
+## 13. Research corpus and current acceptance state — 22.12.2026
+
+Полная проверка всех 9 файлов репозитория main добавила важные ограничения:
+
+- `docs/research/2026-12-22-vk-access-audit.md`: предыдущая архитектура VibePublish не умела читать чужой public feed (resolver требовал publish/admin destination) и не имела VK comment action (нет `wall.createComment`, reply только MAX). Это причина работы PR #248.
+- `docs/research/corpus-schema.md`: цель 30–50 последовательных реальных постов «Это Кёниг, детка!». Каждая запись должна иметь точный permalink, оригинальный текст и source receipt, а фактические утверждения разбиваются на отдельные claims, для которых фиксируются точные RKB passages, printed pages и альтернативы.
+- `docs/research/2026-12-22-telemax-post-index.md`: TeleMax дал 10 темовых кандидатов (2–20 Dec 2026), но это aggregator snippets без оригинального текста, permalink и native IDs. Все они только `candidate_only`, не входят в verified corpus.
+- `docs/research/initial-rkb-evidence.md`: есть исходные RKB evidence leads по дубу в Бабушкино (2017, стр.56; в т.ч. 600 лет и захоронение 1914 г.), Мазурскому каналу (Миловский 2010 стр.91; Кулаков 2000 стр.227; даты относятся к разным этапам), немецкому населению 1945–48 (Маркин 2009 стр.68; Костяшов 2009 стр.196), плюс неразрешённое расхождение дат исторической церкви. Ни один lead ещё не связан с конкретным проверенным VK постом.
+
+Current evidence snapshot: **0 verified VK posts**, **10 TeleMax candidate_only records**, **3 substantive RKB evidence leads and 1 unresolved church-dating topic**. Do not invent a link between the sources and a post. See full source-derived details in [control-plane restore and research context](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
+
+VibePublish #248 status after this context restore:
+- PR remains open; new head `c94ea40e8db471ba460a4f3c2f783a12910d5061` contains two corrected regression fixtures and a changelog entry.
+- Local focused tests passed (9); production credential test syntax compiles, but its full local execution needs `telethon`. The wider runtime set has 15 environment-specific SVG renderer failures with 32 passing.
+- GitHub Actions run `51062578680` was still in progress at the last status read; Telegram P0 source gates passed for Python 3.12 and 3.13. No final green CI, merge, production rollout or live VK read/comment has been confirmed.
+- No Kaggle notebook, RKB-comment Agent-Crew agent or scheduled run is implemented/configured.
