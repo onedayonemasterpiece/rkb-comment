@@ -312,6 +312,20 @@ class VKAPIError(RuntimeError):
         super().__init__(f"VK {method} failed (code={code}{detail})")
 
 
+class VKRequestBudgetExceeded(RuntimeError):
+    """The configured per-run read budget was reached; do not start more VK requests."""
+
+
+class TriageUnavailable(RuntimeError):
+    """OpenCode cannot safely continue this run; preserve completed work and stop."""
+
+    def __init__(self, reason: str, *, context: str = "", retry_after_ms: int | None = None):
+        self.reason = str(reason)[:120]
+        self.context = str(context)[:160]
+        self.retry_after_ms = retry_after_ms if type(retry_after_ms) is int and retry_after_ms > 0 else None
+        super().__init__(f"OpenCode unavailable ({self.reason}) for {self.context or 'current item'}")
+
+
 class VKReader:
     """Finite read-only VK API client with a narrowly scoped session fallback."""
 
@@ -371,7 +385,7 @@ class VKReader:
         if self.rate_limited:
             raise VKAPIError(method, 9, "reader stopped after VK flood/rate-limit response; no retry attempted")
         if self.request_count >= self.max_requests:
-            raise RuntimeError(
+            raise VKRequestBudgetExceeded(
                 f"VK read budget exhausted ({self.max_requests} requests); stop this run without retry"
             )
         delay_min, delay_max = self.request_delay_range
@@ -515,8 +529,11 @@ class VKReader:
     def discovery_page(self, root_owner_id: int, relation: str, *, offset: int, count: int) -> dict[str, Any]:
         if type(offset) is not int or offset < 0 or type(count) is not int or not 1 <= count <= PAGE_SIZE:
             raise ValueError("invalid discovery page")
-        if relation == "members" and root_owner_id < 0:
-            data = self.call("groups.getMembers", {"group_id": abs(root_owner_id), "offset": offset, "count": count})
+        if relation == "managers" and root_owner_id < 0:
+            data = self.call("groups.getMembers", {
+                "group_id": abs(root_owner_id), "filter": "managers",
+                "offset": offset, "count": count,
+            })
             method = "groups.getMembers"
         elif relation == "followers" and root_owner_id > 0:
             data = self.call("users.getFollowers", {"user_id": root_owner_id, "offset": offset, "count": count})
@@ -738,9 +755,21 @@ class Portfolio:
     def sources(self, limit: int = 20) -> list[dict[str, Any]]:
         rows = self.db.execute("""
           SELECT * FROM sources WHERE state='included'
-          ORDER BY COALESCE(last_checked,''),owner_id LIMIT ?
-        """, (limit,)).fetchall()
-        return [dict(row) for row in rows]
+          ORDER BY COALESCE(last_checked,''),ABS(owner_id)
+        """).fetchall()
+        # Alternate communities and personal profiles so signed owner IDs do not
+        # starve the positive-ID profile half of the same guide registry.
+        buckets = {"community": [], "profile": []}
+        for row in rows:
+            buckets[row["kind"]].append(dict(row))
+        selected = []
+        index = 0
+        while len(selected) < limit and (index < len(buckets["community"]) or index < len(buckets["profile"])):
+            for kind in ("community", "profile"):
+                if index < len(buckets[kind]) and len(selected) < limit:
+                    selected.append(buckets[kind][index])
+            index += 1
+        return selected
 
     def was_scanned(self, owner_id: int, post_id: int) -> bool:
         return self.db.execute(
@@ -805,7 +834,7 @@ class Portfolio:
 
     def pending_profiles(self, limit: int = 20) -> list[dict[str, Any]]:
         rows = self.db.execute("""
-          SELECT * FROM seen_profiles WHERE state='new' AND sample_json IS NULL
+          SELECT * FROM seen_profiles WHERE state='new'
           ORDER BY seen_at,user_id LIMIT ?
         """, (limit,)).fetchall()
         return [dict(row) for row in rows]
@@ -1549,6 +1578,7 @@ def collect_wall(
 
     Every considered post gets an ID-only scan mark, including excludes/maybe. The
     mark prevents repeated model calls but does not archive text or media from VK.
+    A provider/VK limit stops this source cleanly; already processed posts remain saved.
     """
     owner = int(source["owner_id"])
     if triage_post is None:
@@ -1571,7 +1601,16 @@ def collect_wall(
         # Always inspect the newest page first, so new posts are not hidden by a
         # persisted older-page offset. Scan marks make this safe to repeat.
         offset = 0 if page_index == 0 else older_offset
-        page = reader.wall(owner, offset=offset, count=page_size, filter="owner")
+        try:
+            page = reader.wall(owner, offset=offset, count=page_size, filter="owner")
+        except VKAPIError as exc:
+            if exc.code not in RATE_LIMIT_ERRORS:
+                raise
+            metrics["stop_reason"] = f"vk_rate_limit_{exc.code}"
+            break
+        except VKRequestBudgetExceeded:
+            metrics["stop_reason"] = "vk_request_budget_exhausted"
+            break
         items = page["items"]
         metrics["pages"] += 1
         metrics["wall_items_fetched"] += len(items)
@@ -1611,7 +1650,15 @@ def collect_wall(
                 processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
-            triage = dict(triage_post(item, source, prefilter))
+            try:
+                triage = dict(triage_post(item, source, prefilter))
+            except TriageUnavailable as exc:
+                metrics["stop_reason"] = exc.reason
+                if exc.retry_after_ms is not None:
+                    metrics["retry_after_ms"] = exc.retry_after_ms
+                if exc.context:
+                    metrics["stop_context"] = exc.context
+                break
             triage_bundle = {"deterministic_prefilter": prefilter, "opencode": triage}
             if high_confidence_comment_candidate(triage):
                 selected = dict(item)
@@ -1645,6 +1692,8 @@ def collect_wall(
             store.save_wall_cursor(owner, 0, 0, 0, False)
             metrics["caught_up"] = True
             break
+        if metrics.get("stop_reason"):
+            break
 
     with store.db:
         store.db.execute(
@@ -1659,8 +1708,8 @@ def collect_wall(
 
 def run_preview_cycle(
     reader: VKReader, store: Portfolio, run_id: str, *,
-    wall_sources: int = 24, wall_pages: int = 1, discovery_pages: int = 3,
-    profile_samples: int = 3, posts_per_source: int = 2,
+    wall_sources: int = 20, wall_pages: int = 2, discovery_pages: int = 4,
+    profile_samples: int = 4, posts_per_source: int = 1,
     triage_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]] | None = None,
     triage_source: Callable[[Mapping[str, Any]], Mapping[str, Any]] | None = None,
 ):
@@ -1676,8 +1725,10 @@ def run_preview_cycle(
         "sources_included": 0, "sources_reviewed": 0, "sources_excluded": 0,
         "blocked": 0, "errors": 0, "vk_requests_made": 0,
     }
+    stop_reason = None
     try:
         sources = store.sources(wall_sources)
+        metrics["wall_source_batch_limit"] = len(sources)
         for source in sources:
             try:
                 result = collect_wall(
@@ -1692,9 +1743,23 @@ def run_preview_cycle(
                 ):
                     target = "wall_pages" if key == "pages" else key
                     metrics[target] += result.get(key, 0)
+                if result.get("stop_reason"):
+                    stop_reason = result["stop_reason"]
+                    metrics["stop_context"] = result.get("stop_context", "")
+                    if "retry_after_ms" in result:
+                        metrics["retry_after_ms"] = result["retry_after_ms"]
+                    break
+            except TriageUnavailable as exc:
+                stop_reason = exc.reason
+                if exc.context:
+                    metrics["stop_context"] = exc.context
+                if exc.retry_after_ms is not None:
+                    metrics["retry_after_ms"] = exc.retry_after_ms
+                break
             except VKAPIError as exc:
                 if exc.code in RATE_LIMIT_ERRORS:
-                    raise
+                    stop_reason = f"vk_rate_limit_{exc.code}"
+                    break
                 if exc.code in PRIVACY_ERRORS:
                     with store.db:
                         store.db.execute(
@@ -1704,52 +1769,84 @@ def run_preview_cycle(
                     metrics["blocked"] += 1
                 else:
                     metrics["errors"] += 1
-            if reader.rate_limited:
-                raise VKAPIError("run_preview_cycle", 9, "run stopped after VK flood-control response")
+            except VKRequestBudgetExceeded:
+                stop_reason = "vk_request_budget_exhausted"
+                break
 
-        jobs = []
-        for source in store.sources(300):
-            relations = ["members"] if source["kind"] == "community" else ["friends", "subscriptions"]
-            for relation in relations:
-                state = store.discovery_state(source["owner_id"], relation)
-                if not state["complete"] and not state["blocked"]:
-                    jobs.append((state.get("updated_at") or "", source["owner_id"], relation))
-        for _, root_id, relation in sorted(jobs)[:discovery_pages]:
-            try:
-                result = discover_one_page(reader, store, root_id, relation)
-                metrics["discovery_pages"] += 1
-                metrics["new_sources_discovered"] += len(result.get("new_profiles", []))
-                metrics["blocked"] += int(result["status"] == "blocked")
-            except VKAPIError as exc:
-                if exc.code in RATE_LIMIT_ERRORS:
-                    raise
-                if exc.code in PRIVACY_ERRORS:
-                    metrics["blocked"] += 1
-                else:
+        if stop_reason is None:
+            jobs = []
+            for source in store.sources(300):
+                # Community roots expose a narrow manager list; personal roots use
+                # public friends and subscriptions. Never scan all community members.
+                relations = ["managers"] if source["kind"] == "community" else ["friends", "subscriptions"]
+                for relation in relations:
+                    state = store.discovery_state(source["owner_id"], relation)
+                    if not state["complete"] and not state["blocked"]:
+                        jobs.append((state.get("updated_at") or "", source["owner_id"], relation))
+            for _, root_id, relation in sorted(jobs)[:discovery_pages]:
+                try:
+                    result = discover_one_page(reader, store, root_id, relation)
+                    metrics["discovery_pages"] += 1
+                    metrics["new_sources_discovered"] += len(result.get("new_profiles", []))
+                    metrics["blocked"] += int(result["status"] == "blocked")
+                except VKAPIError as exc:
+                    if exc.code in RATE_LIMIT_ERRORS:
+                        stop_reason = f"vk_rate_limit_{exc.code}"
+                        break
+                    if exc.code in PRIVACY_ERRORS:
+                        metrics["blocked"] += 1
+                    else:
+                        metrics["errors"] += 1
+                except VKRequestBudgetExceeded:
+                    stop_reason = "vk_request_budget_exhausted"
+                    break
+
+        if stop_reason is None:
+            for discovered in store.pending_profiles(profile_samples):
+                try:
+                    sampled = sample_profile(reader, store, discovered["user_id"], posts=5)
+                    if sampled["status"] != "sampled":
+                        metrics["blocked"] += int(sampled["status"] == "blocked")
+                        continue
+                    metrics["source_samples"] += 1
+                    outcome = dict(triage_source(sampled["sample"]))
+                except TriageUnavailable as exc:
+                    stop_reason = exc.reason
+                    if exc.context:
+                        metrics["stop_context"] = exc.context
+                    if exc.retry_after_ms is not None:
+                        metrics["retry_after_ms"] = exc.retry_after_ms
+                    break
+                except VKAPIError as exc:
+                    if exc.code in RATE_LIMIT_ERRORS:
+                        stop_reason = f"vk_rate_limit_{exc.code}"
+                        break
+                    if exc.code in PRIVACY_ERRORS:
+                        metrics["blocked"] += 1
+                        continue
                     metrics["errors"] += 1
+                    continue
+                except VKRequestBudgetExceeded:
+                    stop_reason = "vk_request_budget_exhausted"
+                    break
 
-        for discovered in store.pending_profiles(profile_samples):
-            sampled = sample_profile(reader, store, discovered["user_id"], posts=5)
-            if sampled["status"] != "sampled":
-                metrics["blocked"] += int(sampled["status"] == "blocked")
-                continue
-            metrics["source_samples"] += 1
-            outcome = dict(triage_source(sampled["sample"]))
-            decision = outcome.get("decision")
-            reason = str(outcome.get("reason") or "No source triage reason supplied")
-            if decision == "include":
-                store.assess_profile(discovered["user_id"], "included", reason)
-                metrics["sources_included"] += 1
-            elif decision == "review":
-                store.assess_profile(discovered["user_id"], "review", reason)
-                metrics["sources_reviewed"] += 1
-            else:
-                store.assess_profile(discovered["user_id"], "excluded", reason)
-                metrics["sources_excluded"] += 1
+                decision = outcome.get("decision")
+                reason = str(outcome.get("reason") or "No source triage reason supplied")
+                if decision == "include":
+                    store.assess_profile(discovered["user_id"], "included", reason)
+                    metrics["sources_included"] += 1
+                elif decision == "review":
+                    store.assess_profile(discovered["user_id"], "review", reason)
+                    metrics["sources_reviewed"] += 1
+                else:
+                    store.assess_profile(discovered["user_id"], "excluded", reason)
+                    metrics["sources_excluded"] += 1
 
         metrics["candidate_rows_enqueued"] = store.enqueue_candidates(100)
         queue = store.list_pending_candidates(30)
-        status = "partial" if metrics["errors"] else "complete"
+        status = "partial" if stop_reason or metrics["errors"] else "complete"
+        if stop_reason:
+            metrics["stop_reason"] = stop_reason
         metrics["vk_requests_made"] = reader.request_count
         metrics["vk_rate_limited"] = reader.rate_limited
         store.finish_run(run_id, status, metrics)
@@ -1763,7 +1860,6 @@ def run_preview_cycle(
         metrics["vk_rate_limited"] = reader.rate_limited
         store.finish_run(run_id, "failed", metrics)
         raise
-
 
 def sync_comment_replies(
     reader: VKReader, store: Portfolio, owner_id: int, post_id: int, comment_id: int, *, pages: int = 20
