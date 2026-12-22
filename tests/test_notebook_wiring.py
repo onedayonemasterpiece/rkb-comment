@@ -38,6 +38,22 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertEqual(metadata["id"].rsplit("/", 1)[-1], metadata["slug"])
         self.assertEqual(metadata["slug"], metadata["title"])
 
+    def test_notebook_uses_the_dedicated_rkb_comments_session(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertIn('secret_payload.get("VK_USER_TOKEN_RKB_COMMENTS")', cells)
+        self.assertNotIn("VK_SERVICE_TOKEN", cells)
+        self.assertNotIn('secret_payload.get("VK_USER_TOKEN")', cells)
+
+    def test_notebook_reads_configured_multiple_sources_without_a_fixed_channel(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        metadata = json.loads((ROOT / "kernel-metadata.template.json").read_text(encoding="utf-8"))
+        self.assertIn('config.get("sources", [])', cells)
+        self.assertIn("reader.resolve_source", cells)
+        self.assertNotIn("eto_koenig", cells)
+        self.assertEqual(metadata["id"].rsplit("/", 1)[-1], "rkb-vk-comments-monitor")
+
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
