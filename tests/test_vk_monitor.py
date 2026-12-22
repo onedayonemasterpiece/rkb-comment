@@ -8,6 +8,9 @@ from prototype.vk_monitor import (
     VKReader,
     candidate_id,
     collect_wall,
+    deterministic_post_prefilter,
+    parse_opencode_json_events,
+    validate_opencode_triage,
     discover_one_page,
     mark_unknown,
     rank_candidates,
@@ -19,6 +22,76 @@ from prototype.vk_monitor import (
 
 
 class VKMonitorTests(unittest.TestCase):
+
+    def test_prefilter_keeps_implicit_local_context_without_region_keywords(self):
+        post = {
+            "id": 901,
+            "text": "Сегодня опять прошёл по знакомому двору. Дом изменился, а истории жителей остались.",
+        }
+        result = deterministic_post_prefilter(post, source_context="Публичный профиль местного автора")
+        self.assertTrue(result["send_to_opencode"])
+        self.assertEqual(result["bucket"], "contextual_review")
+
+    def test_prefilter_drops_only_clear_commercial_ad_with_call_to_action(self):
+        post = {"id": 902, "text": "Скидка 20%, доставка по городу. Заказывайте, пишите в личные сообщения!"}
+        result = deterministic_post_prefilter(post)
+        self.assertFalse(result["send_to_opencode"])
+        self.assertEqual(result["bucket"], "clear_commercial_ad")
+
+    def test_prefilter_keeps_history_related_offer_even_if_it_is_commercial(self):
+        post = {"id": 903, "text": "Экскурсия по бывшим немецким кварталам. Билет 900 рублей, записывайтесь!"}
+        result = deterministic_post_prefilter(post)
+        self.assertTrue(result["send_to_opencode"])
+
+    def test_prefilter_does_not_drop_media_only_post(self):
+        post = {"id": 904, "text": "", "attachments": [{"type": "video", "video": {"id": 7}}]}
+        result = deterministic_post_prefilter(post)
+        self.assertTrue(result["send_to_opencode"])
+
+    def test_opencode_ndjson_text_event_is_parsed_and_validated(self):
+        import json
+        answer = {
+            "post_id": 905, "decision": "maybe", "history_relevance": "plausible",
+            "regional_relevance": "implicit", "score": 54,
+            "reason": "Местный контекст вероятен, хотя в тексте нет названия города.",
+            "signals": ["implicit_local_context"],
+        }
+        raw = json.dumps({
+            "type": "text",
+            "part": {"type": "text", "text": json.dumps(answer, ensure_ascii=False)},
+        })
+        parsed = parse_opencode_json_events(raw)
+        checked = validate_opencode_triage(parsed, expected_post_id=905)
+        self.assertEqual(checked["decision"], "maybe")
+        self.assertEqual(checked["regional_relevance"], "implicit")
+
+    def test_opencode_triage_rejects_mismatched_post_identity(self):
+        with self.assertRaises(ValueError):
+            validate_opencode_triage({
+                "post_id": 999, "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "score": 90, "reason": "Historical topic",
+            }, expected_post_id=906)
+
+    def test_selected_post_persists_opencode_triage_with_original(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        triage = {
+            "deterministic_prefilter": {"send_to_opencode": True, "bucket": "contextual_review", "signals": []},
+            "opencode": {
+                "post_id": 907, "decision": "maybe", "history_relevance": "plausible",
+                "regional_relevance": "implicit", "score": 51,
+                "reason": "The local context is implied.", "signals": ["implicit_context"],
+            },
+            "opencode_cli_version": "2.6.4", "opencode_model": "opencode/big-pickle",
+        }
+        store.save_wall_page(-99, [{"id": 907, "date": 100, "text": "Original", "_rkb_triage": triage}])
+        row = store.db.execute("SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=907").fetchone()
+        self.assertIn('"decision": "maybe"', row["triage_json"])
+        store.enqueue_candidates()
+        candidate = store.list_pending_candidates()[0]
+        self.assertEqual(candidate["opencode_triage"]["opencode"]["decision"], "maybe")
+        store.close()
+
     def test_signed_owner_identity_covers_community_and_profile(self):
         self.assertEqual(candidate_id(-12, 34), "vk:-12:34")
         self.assertEqual(candidate_id(56, 78), "vk:56:78")
