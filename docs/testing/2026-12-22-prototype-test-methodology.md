@@ -1,7 +1,7 @@
 # Методика тестирования и запуска VK-мониторинга
 
 **Дата:** 22 декабря 2026  
-**Статус:** read-only live-приёмка первого общего Kaggle Notebook выполнена; это был smoke-test чтения без OpenCode. Новый Kaggle/OpenCode triage код пока не имеет live receipt.
+**Статус:** OpenCode soft-triage принят live в Kaggle version 6 (`rkb-vk-monitor-20261222T212140Z`, COMPLETE). Старый v1 запуск остаётся историческим smoke-test без тематического отбора.
 
 ## 1. Режимы работы
 
@@ -46,6 +46,15 @@ GitHub Actions run `51165728382` для актуального кода/Notebook
 - profile sampling возвращает ChatGPT небольшой сохранённый фрагмент открытого текста (до 2 000 символов на sampled post), чтобы решение include/exclude опиралось не только на просмотры/счётчики. Полные стены в ChatGPT не передаются.
 
 ## 3. Этап 1 — one-off read-only Kaggle запуск для первого паблика
+
+### Принятый live Kaggle/OpenCode run v6 (22.12.2026)
+
+- Kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version 6, `COMPLETE`; run ID `rkb-vk-monitor-20261222T212140Z`.
+- OpenCode `v2.6.7` / `opencode/big-pickle` установлен и вызван внутри Kaggle. VK использовал только `VK_USER_TOKEN_RKB_COMMENTS`.
+- 30 новых post records; 1 deterministic prefilter exclusion; 29 OpenCode assessments: 18 keep, 2 maybe, 9 exclude; saved shortlist=20.
+- SQLite independent readback: sources=1, posts=20, candidate_queue=20, runs=1. Preview/SQLite owner_id+post_id и triage совпадают; нет exclude и записей без triage.
+- Четыре selected entries имеют пустой original_text и VK video description; медиа не просматривалось. До comment draft — media review, иначе abstain.
+- Runtime files: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122221201b4a96/`.
 
 ### Исторический smoke-test до UR-024
 
@@ -157,7 +166,7 @@ COMPLETE Kaggle kernel без dataset checkpoint readback не считаетс�
 
 Эта формула — начальная гипотеза для эксперимента, не постоянное требование. В receipts сохраняются сигналы и итоговый rank; веса калибруются после реальных выборок и ручного просмотра preview.
 
-**Граница текущего кода:** OpenCode выполняет только тематический отбор `keep`/`maybe` и не выставляет итоговую пригодность комментария/качество фактов. ChatGPT сначала проверяет выбранные записи по РКБ; ранжирование по содержательности/охвату применяется только после этой проверки. Старый collector, который отдавал все свежие posts до thematic triage, superseded и не является актуальным способом формирования outbox.
+**Граница текущего кода:** OpenCode выполняет только тематический отбор `keep`/`maybe` и не выставляет итоговую пригодность комментария/качество фактов. В принятом run OpenCode отобрал 20 из 30. ChatGPT должен проверить эти записи по РКБ; при этом 4 video posts с пустым original_text не комментировать без проверки самих медиа. Ранжирование по содержательности/охвату применяется только после RKB fact-check. Старый collector superseded.
 
 ## 8. Discovery: постепенное расширение портфеля
 
