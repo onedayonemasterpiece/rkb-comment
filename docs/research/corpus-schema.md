@@ -1,8 +1,8 @@
 # VK post corpus schema
 
-Target initial corpus: 30–50 consecutive, real posts from «Это Кёниг, детка!».
+Target initial calibration corpus: 30–50 consecutive, real posts from the seed community «Это Кёниг, детка!». The ongoing monitoring portfolio is broader: it includes public community walls and public personal profile walls. Profile/community sources may be discovered through public group members, profile followers and friends, with bounded sampling before inclusion.
 
-No record should be admitted to the corpus without a direct, reproducible post permalink and captured text. Search snippets and aggregate statistics are discovery hints, not corpus records.
+No record should be admitted to the corpus without a direct, reproducible post permalink and captured text. Search snippets and aggregate statistics are discovery hints, not corpus records. Do not bypass closed lists or walls.
 
 ## Per-post record
 
@@ -10,12 +10,12 @@ No record should be admitted to the corpus without a direct, reproducible post p
 |---|---|
 | corpus_id | Stable local id, e.g. eto-0001. |
 | permalink | Exact VK wall-post permalink. Required. |
-| vk_owner_id, vk_post_id | Native identifiers, if returned from trusted VK read. |
+| source_type | community or profile. |\n| vk_owner_id, vk_post_id | Native identifiers, if returned from trusted VK read. Negative owner_id denotes a community; positive owner_id denotes a personal profile. |
 | published_at | Original post timestamp and timezone if available. |
 | captured_at | When this sample was read. |
 | source_method | Exact API/tool/browser method used. |
 | source_receipt | Read receipt / operation id, with secrets removed. |
-| community | Community title and handle verified from provider. |
+| source_title | Verified community title or profile display name. |\n| discovery_origin | For discovered profiles: first root source/relation and all additional discovery paths (group members, profile followers, profile friends). |
 | text_original | Exact captured text; preserve punctuation and line breaks. |
 | attachments | Available photos, scans, maps, links and attachment references. |
 | historical_entities | People, places, buildings, dates, institutions, events. |
@@ -27,7 +27,7 @@ No record should be admitted to the corpus without a direct, reproducible post p
 | strategy | Add fact / alternative view / chronology / context / correction / question / abstain. |
 | draft_comment | Candidate reply. Empty if abstaining. |
 | abstain_reason | Why comment would be weak or unsafe. |
-| review_status | Unreviewed / evidence checked / owner approved / posted / readback verified. |
+| review_status | Unreviewed / evidence checked / previewed / debug publish intent / published / readback verified / abstained. |
 
 ## Claim granularity
 
@@ -45,8 +45,10 @@ Do not mark all claims supported because one related book was found.
 - rkb_evidence_only: source evidence exists but no matching VK post.
 - reviewed: evidence and caveats have been examined.
 - abstain: no defensible contribution.
-- ready_for_owner: draft ready for explicit approval; not posted.
-- posted: actual VK mutation confirmed by readback.
+- ready_for_preview: draft ready to be shown in ChatGPT task output; not posted.
+- previewed: draft shown in task output; the exact post is reserved against reuse by a later task.
+- debug_publish_intent: one-off test publish reserved on a new post; unknown outcomes are reconciled, never blindly retried.
+- posted: actual VK mutation confirmed by provider readback.
 
 Only verified_post records count toward the 30–50 post target.
 
@@ -63,3 +65,22 @@ Only after enough records exist, assess:
 - what a deterministic filter can safely detect versus what needs semantic judgement.
 
 Do not design or tune the advanced filter based on a handful of anecdotal cases.
+
+
+## Personal profile walls and discovery
+
+The schema treats a personal wall as a first-class source, not a special attachment to a community. Preserve the positive VK owner_id and exact profile permalink. A profile is included in the permanent monitoring portfolio only after a bounded sample of its public wall has been evaluated.
+
+The discovery registry should contain:
+- profile user_id (globally unique);
+- every root community/profile and relation through which it was found;
+- first_seen timestamp and page cursor/offset for each root relation;
+- sample timestamp and a small set of public post IDs/permalinks/engagement signals;
+- decision: new / included / excluded / blocked, reviewer and reason;
+- whether its public wall is accessible.
+
+Store all discovery paths even when the same user ID appears in multiple groups or profile networks. Do not repeat completed list scans by default. Closed followers/friends/walls are recorded as blocked and are not bypassed.
+
+## Effect deduplication
+
+The effect identity is the pair (vk_owner_id, vk_post_id), not ChatGPT task ID, account ID, or comment text. The same candidate cannot be previewed/published again through another task. A lost provider ACK leaves an unknown effect for reconciliation. Deleting a comment by owner decision does not free the post for a second comment.
