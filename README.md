@@ -4,6 +4,8 @@
 
 ## Точка входа
 
+**Калибровка triage и краулер источников:** [исторический отбор + guide registry crawler](docs/approaches/2026-12-22-triage-calibration-and-guide-crawler.md).
+
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
 **Историческая фиксация DevCoveer run/secrets:** [ранняя контрольная заметка](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Handoff и общее состояние описаны в следующем, более позднем документе.
@@ -14,12 +16,15 @@
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца, актуальные UR-001—UR-024. UR-021 описывает сохранение цепочки post → project comment → replies; UR-022 требует естественной вариативной подачи; UR-023 фиксирует постоянную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024 — мягкий prefilter + OpenCode внутри Kaggle и хранение только shortlist.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-026. UR-021 описывает сохранение цепочки post → project comment → replies; UR-022 требует естественной вариативной подачи; UR-023 фиксирует постоянную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024 — мягкий prefilter + OpenCode внутри Kaggle и хранение только shortlist; UR-025/026 уточняют high-confidence shortlist и guide-registry crawler.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
-- [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; для первого пилота используется одноразовый Kaggle output. Постоянное обновление private Kaggle Dataset пока не подключено.
+- [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
 ## Статус на 22 декабря 2026
+
+> Последняя корректировка отбора: v6 показал, что OpenCode переоценил одно лишь название места/района и фотографии. Поэтому `keep` теперь требует сильного исторического якоря и высокой комментируемости; `maybe` не попадает в очередь ChatGPT. v7 в Kaggle (версия 7 общего Notebook) запущен на действующем реестре 209 VK-источников, 99 профилей + 110 сообществ; завершение и readback описываются только после получения terminal receipt.
+
 
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
 - Первый live Kaggle run общего Notebook `zigomaro/rkb-vk-comments-monitor` v1 завершился `COMPLETE` до внедрения тематического triage. Это был технический smoke-test чтения: VK вернул 31 запись, 30 были сохранены как диагностический corpus (24 с текстом, 6 media-only). Эти 30 записей не являются shortlist и не считаются кандидатами для окон ChatGPT.
@@ -46,7 +51,7 @@
 3. Подбирать стратегию к конкретному случаю: дополнение, альтернативная версия, хронологическое уточнение, контекст, корректировка, вопрос или отказ.
 4. Не представлять расхождение источников как установленную ошибку автора.
 5. На этапах разработки сначала использовать preview-only и показывать комментарий текстом; после перехода в production публиковать автоматически без per-comment согласований. Всегда сохранять точную идентификацию поста и project-wide защиту от дублей.
-6. Не использовать events-bot MCP: он не является источником данных или исполнителем этого проекта.
+6. Не использовать events-bot как writer или исполнитель. Единственное узкое исключение для мониторинга — launcher делает read-only SQL snapshot канонического `guide_source` в production Events Bot (`platform='vk' AND enabled=1`); RKB-comment не меняет его данные и не читает общую таблицу `vk_source`.
 
 ## Архитектурное решение по мониторингу
 
@@ -65,6 +70,15 @@
 - Private Kaggle output содержит `preview-outbox.json`, `run-receipt.json` и SQLite. Automatic checkpoint Dataset versioning и durable DevCoveer inbox пока не реализованы; Preview handoff one-off. OpenCode должен быть установлен последней доступной v2 прямо в Kaggle, версия CLI сохраняется в receipt.
 - История переписки: в коде есть таблицы для exact post/comment/replies, но publish receipt и live thread readback ещё не связаны и не проверены. Автоответы не внедряются.
 - Естественность комментариев: UR-022 и [редакторский стандарт](docs/research/comment-style-guide.md); механический guard — только частичный фильтр, не детектор AI.
+
+## Текущая схема мониторинга (после калибровки v6)
+
+- Стартовый roster — все включённые VK-источники из `events-bot.guide_source`: проверено 209 записей, 99 личных профилей и 110 групп; 0 неразрешённых ID и 0 дублей. Это не все 427 записей общей event-таблицы `vk_source`.
+- За запуск ротируется ограниченная партия до 24 источников и до двух новых постов на источник. Граф discovery: участники групп, друзья и подписки личных профилей; новые профили/группы проходят отдельный source-triage `include/review/exclude`, автоматически включается только `include`.
+- Публикация постов и комментариев выключена. Обращения к РКБ и фактчекинг не входят в этот проход.
+- VK pacing: случайная задержка 2,0–4,5 с между запросами, максимум 60 read requests за запуск, немедленный stop на VK error 6/9 или HTTP 429; никаких повторов для обхода ограничения.
+- Raw текст и attachments остаются в памяти до prefilter/OpenCode. SQLite получает только высокоуверенные `keep` с оригинальным текстом; `maybe`/`exclude` представлены только `owner_id`, `post_id`, timestamp, decision и checked_at. Для discovery samples текст тоже не сохраняется.
+- OpenCode запускается внутри Kaggle, CLI v2 проверяется; используется только `VK_USER_TOKEN_RKB_COMMENTS` и OpenCode key из encrypted private input.
 
 ## Исследовательский журнал
 
