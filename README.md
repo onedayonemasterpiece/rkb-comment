@@ -31,5 +31,6 @@
 - [Аудит доступа к VK и точные причины отказа](docs/research/2026-12-22-vk-access-audit.md)
 - [Первоначальные материалы РКБ и правила их трактовки](docs/research/initial-rkb-evidence.md)
 - [Схема корпуса публикаций для будущей выборки 30–50 постов](docs/research/corpus-schema.md)
+- [Кандидаты из индекса TeleMax (не подтверждённые оригиналы VK)](docs/research/2026-12-22-telemax-post-index.md)
 
 Каждый новый рабочий сеанс должен дополнять журнал и обновлять [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md).
