@@ -33,6 +33,16 @@ class NotebookSourceSyncTests(unittest.TestCase):
             source = "".join(cell.get("source", []))
             compile(source, f"notebook-cell-{index}", "exec")
 
+    def test_opencode_runtime_cell_has_real_line_boundaries_and_top_level_function(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cell = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime")
+        lines = cell.get("source", [])
+        self.assertGreater(len(lines), 50)
+        self.assertTrue(all(line.endswith("\\n") for line in lines[:-1]))
+        self.assertTrue(any(line.startswith("def run_opencode_post_triage(") for line in lines))
+        self.assertTrue(any(line.startswith("OPENCODE_BIN = None") for line in lines))
+        self.assertFalse(lines[0].startswith("# Install and configure") and lines[0].endswith("import os, shutil, subprocess"))
+
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
@@ -66,7 +76,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         self.assertIn("https://opencode.ai/v2/install", cells)
-        self.assertIn('UserSecretsClient().get_secret("OPENCODE_API_KEY")', cells)
+        self.assertIn('secret_payload.get("OPENCODE_API_KEY")', cells)
+        self.assertNotIn("UserSecretsClient", cells)
         self.assertIn('[OPENCODE_BIN, "--version"]', cells)
         self.assertIn('"opencode_runtime": "kaggle"', cells)
         self.assertIn('OPENCODE_BIN, "run", "--standalone"', cells)
