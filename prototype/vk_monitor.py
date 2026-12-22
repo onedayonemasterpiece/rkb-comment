@@ -88,21 +88,19 @@ def deterministic_post_prefilter(
             "bucket": "no_visible_content",
             "signals": ["no_text_or_attachments"],
         }
-    if (
-        _COMMERCIAL_RE.search(text)
-        and _COMMERCIAL_CTA_RE.search(text)
-        and not history_signal
-        and not region_signal
-    ):
-        return {
-            "send_to_opencode": False,
-            "bucket": "clear_commercial_ad",
-            "signals": ["commercial_terms", "commercial_call_to_action"],
-        }
-    # No absence-of-keywords rule: ordinary and ambiguous local posts reach OpenCode.
+    commercial_signal = bool(_COMMERCIAL_RE.search(text) and _COMMERCIAL_CTA_RE.search(text))
+    if commercial_signal:
+        signals.append("commercial_promotion_marker")
+    # Promotion language is only a hint: a local historical tour, book, archive item,
+    # exhibition or heritage service can also contain prices and a call to action.
+    # Let OpenCode decide rather than hard-dropping potentially useful local material.
     return {
         "send_to_opencode": True,
-        "bucket": "history_or_region_signal" if signals else "contextual_review",
+        "bucket": (
+            "commercial_review" if commercial_signal
+            else "history_or_region_signal" if signals
+            else "contextual_review"
+        ),
         "signals": signals,
     }
 
