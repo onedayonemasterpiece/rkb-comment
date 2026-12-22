@@ -39,7 +39,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-GitHub Actions run `51164866137` для кода/Notebook HEAD `903b1b2` завершился success: compileall + **56 тестов** на Python 3.12. Fixture tests не заменяют live OpenCode inference внутри Kaggle.
+GitHub Actions run `51165728382` для актуального кода/Notebook HEAD `7e18e0c` завершился success: compileall + **57 тестов** на Python 3.12; дополнительно компилируется каждая code cell Notebook. Fixture tests не заменяют live OpenCode inference внутри Kaggle.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
