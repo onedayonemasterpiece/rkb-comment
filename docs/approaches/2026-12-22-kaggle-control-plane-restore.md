@@ -172,6 +172,8 @@ Prototype defaults на первом pilot: 3 monitored sources/run, 1 wall page
 
 Предварительная формула после ChatGPT quality assessment: 55% quality, 30% reach (audience/views/engagement), 15% rotation (days since last contact / contacts in 30 days), плюс мягкий diversity penalty за повтор одного source и перекос в один source type. Веса не являются утверждёнными постоянными требованиями и будут калиброваться.
 
+Текущая граница: `rank_candidates()` реализует и тестирует эту формулу, но `run_preview_cycle()` пока не вызывает её, поскольку quality_score появляется только после ChatGPT read/evidence review. Collector пока отдаёт до 30 свежих eligible posts с reach/rotation inputs; ChatGPT Preview должен присвоить quality_score и выбрать top-N среди доказательно пригодных. Сквозная автоматическая выдача уже ранжированного top-N ещё не принята.
+
 ### Offline-прототип (архив-приложение к работе)
 
 - `prototype/vk_monitor.py` — конечный VK read-only allowlist, community/profile source registry, discovery cursors/hits, sampled profiles, wall watermarks, candidate ranking и preview/debug/production effect ledger.
