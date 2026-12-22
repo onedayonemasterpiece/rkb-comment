@@ -28,10 +28,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
     def test_every_notebook_code_cell_compiles(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         for index, cell in enumerate(notebook.get("cells", [])):
-            if cell.get("cell_type") != "code":
-                continue
-            source = "".join(cell.get("source", []))
-            compile(source, f"notebook-cell-{index}", "exec")
+            if cell.get("cell_type") == "code":
+                compile("".join(cell.get("source", [])), f"notebook-cell-{index}", "exec")
 
     def test_opencode_runtime_cell_has_real_line_boundaries_and_top_level_function(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
@@ -40,8 +38,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertGreater(len(lines), 50)
         self.assertTrue(all(line.endswith("\n") for line in lines[:-1]))
         self.assertTrue(any(line.startswith("def run_opencode_post_triage(") for line in lines))
+        self.assertTrue(any(line.startswith("def run_opencode_source_triage(") for line in lines))
         self.assertTrue(any(line.startswith("OPENCODE_BIN = None") for line in lines))
-        self.assertFalse(lines[0].startswith("# Install and configure") and lines[0].endswith("import os, shutil, subprocess"))
 
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
@@ -55,26 +53,31 @@ class NotebookSourceSyncTests(unittest.TestCase):
         metadata = json.loads((ROOT / "kernel-metadata.template.json").read_text(encoding="utf-8"))
         self.assertEqual(metadata["id"].rsplit("/", 1)[-1], metadata["slug"])
         self.assertEqual(metadata["slug"], metadata["title"])
+        self.assertEqual(metadata["slug"], "rkb-vk-comments-monitor")
 
-    def test_notebook_uses_the_dedicated_rkb_comments_session(self):
+    def test_notebook_uses_only_the_dedicated_rkb_comments_session(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         self.assertIn('secret_payload.get("VK_USER_TOKEN_RKB_COMMENTS")', cells)
         self.assertNotIn("VK_SERVICE_TOKEN", cells)
         self.assertNotIn('secret_payload.get("VK_USER_TOKEN")', cells)
 
-    def test_notebook_reads_configured_multiple_sources_without_a_fixed_channel(self):
+    def test_notebook_seeds_multiple_sources_from_guide_registry_without_fixed_channel(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         metadata = json.loads((ROOT / "kernel-metadata.template.json").read_text(encoding="utf-8"))
         self.assertIn('config.get("sources", [])', cells)
-        self.assertIn("reader.resolve_source", cells)
+        self.assertIn("source_origin=\"guide_registry\"", cells)
+        self.assertIn('source_kind=str(source_spec.get("source_kind")', cells)
+        self.assertIn("wall_sources_per_run", cells)
+        self.assertIn("users.getSubscriptions", embedded_source("VK_MONITOR_SOURCE"))
+        self.assertIn("friends.get", embedded_source("VK_MONITOR_SOURCE"))
         self.assertNotIn("eto_koenig", cells)
         self.assertEqual(metadata["id"].rsplit("/", 1)[-1], "rkb-vk-comments-monitor")
 
     def test_opencode_v2_is_installed_and_run_inside_kaggle(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         self.assertIn("https://opencode.ai/v2/install", cells)
         self.assertIn('secret_payload.get("OPENCODE_API_KEY")', cells)
         self.assertNotIn("UserSecretsClient", cells)
@@ -85,24 +88,37 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertNotIn("DEV COVEER", cells.upper())
 
     def test_wall_text_is_persisted_only_after_both_filters(self):
-        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        source = "".join(next(
-            cell["source"] for cell in notebook["cells"]
-            if cell.get("id") == "rkb-filter-and-opencode"
-        ))
-        self.assertLess(source.index("deterministic_post_prefilter(item"), source.index("run_opencode_post_triage("))
-        self.assertLess(source.index("run_opencode_post_triage("), source.index("store.save_wall_page(owner_id, selected_items)"))
-        self.assertNotIn("store.save_wall_page(owner_id, wall_items)", source)
-        self.assertIn('triage["decision"] == "maybe"', source)
-        self.assertIn("store.advance_source_watermark", source) if "store.advance_source_watermark" in source else self.assertIn("UPDATE sources SET watermark", source)
+        module = embedded_source("VK_MONITOR_SOURCE")
+        start = module.index("def collect_wall(")
+        end = module.index("\ndef run_preview_cycle(", start)
+        source = module[start:end]
+        self.assertLess(source.index("deterministic_post_prefilter("), source.index("triage_post("))
+        self.assertLess(source.index("triage_post("), source.index("store.save_wall_page("))
+        self.assertIn("high_confidence_comment_candidate(triage)", source)
+        self.assertIn('store.mark_scanned(owner, post_id, published_at, "maybe")', source)
+        self.assertNotIn("store.save_wall_page(owner, items)", source)
+        self.assertIn("scan_marks", module)
 
     def test_opencode_v2_notebook_records_only_shortlist_outputs(self):
+        module = embedded_source("VK_MONITOR_SOURCE")
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
-        self.assertIn('"shortlisted_posts_saved"', cells)
-        self.assertIn('"opencode_assessed"', cells)
+        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertIn('"shortlisted_posts_saved"', module)
+        self.assertIn('"opencode_assessed"', module)
         self.assertIn('"opencode_cli_version"', cells)
-        self.assertIn('triage_json TEXT NOT NULL DEFAULT', cells)
+        self.assertIn("historical_anchor", cells)
+        self.assertIn("commentability", cells)
+        self.assertIn("maybe", cells)
+
+    def test_vk_reader_has_conservative_pacing_and_stops_on_rate_limit(self):
+        module = embedded_source("VK_MONITOR_SOURCE")
+        self.assertIn("request_delay_range=(2.0, 4.5)", "\n".join(
+            "".join(cell.get("source", [])) for cell in json.loads(
+                (ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8")
+            )["cells"]
+        ))
+        self.assertIn("RATE_LIMIT_ERRORS = {6, 9, 429}", module)
+        self.assertIn("self.rate_limited = True", module)
 
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
