@@ -148,17 +148,19 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("preview-outbox.json", output)
         self.assertIn("run-receipt.json", output)
 
-    def test_notebook_crawler_has_fixed_batch_limits_and_uses_manager_lists(self):
+    def test_notebook_crawler_has_fixed_batch_limits_and_uses_small_public_lists(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         module = embedded_source("VK_MONITOR_SOURCE")
         self.assertIn('config.get("wall_sources_per_run", 20)', cycle)
         self.assertIn('config.get("discovered_sources_per_run", 4)', cycle)
         self.assertIn('config.get("posts_per_source_per_run", 1)', cycle)
-        self.assertIn('"managers"', module)
+        self.assertIn('"members"', module)
+        self.assertIn('"followers"', module)
         self.assertIn('"friends"', module)
         self.assertIn('"subscriptions"', module)
-        self.assertNotIn('relations = ["members"]', module)
+        self.assertIn('relations = ["members"]', module)
+        self.assertIn("count=25", module)
 
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
