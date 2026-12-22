@@ -1,7 +1,7 @@
 # Единое состояние и потоковая доставка кандидатов из Kaggle в ChatGPT
 
 **Дата:** 22 декабря 2026  
-**Статус:** целевая архитектура MVP. Кодовый клиент и приёмник/ChatGPT actions ещё должны быть интегрированы и приняты live; этот документ не утверждает, что путь уже работает.
+**Статус:** целевой вариант долговременного incremental handoff после первого read/preview-пилота. Для первого прогона используется прямой Kaggle VK read и one-off `preview-outbox.json`; inbox ниже не реализован и не является блокером первого чтения. Этот документ не утверждает, что описанный inbox уже работает.
 
 ## 1. Основное хранение
 
@@ -87,14 +87,14 @@ ChatGPT task не читает Kaggle Dataset и не ждёт завершен�
 Запись review идемпотентна. Результат одного кандидата сохраняется сразу, а не после всей партии. Если scheduled task завершилась аварийно посередине, уже сохранённые результаты остаются, а следующий запуск забирает только незавершённые позиции после истечения lease. Повторная выдача уже reviewed/abstained candidate невозможна.
 
 После получения JSON ChatGPT:
-1. читает оригинальную публикацию по точному permalink через VibePublish;
+1. использует `original_text`, точный permalink и attachment references, уже полученные Kaggle напрямую из VK и включённые в candidate record; не повторяет чтение исходной стены через VibePublish;
 2. извлекает атомарные фактические утверждения;
 3. ищет релевантные материалы РКБ и читает полные passages/печатные страницы;
 4. решает, есть ли полезное доказательное дополнение; при недостатке доказательств — abstain;
 5. показывает в ответе scheduled task permalink, краткую доказательную основу и проект комментария либо причину abstain;
 6. после каждого кандидата сразу записывает результат через rkb_comment_record_review.
 
-Так список поступает в ChatGPT **не как финальный файл ноутбука, а как результат реального вызова connected DevCoveer tool**. Это и есть планируемый production-grade handoff для Preview.
+Это — целевой future handoff, не действующий путь. Первый отладочный Preview получает candidate records из `preview-outbox.json` конкретного Kaggle run. Inbox строится отдельно только после доказанного сбоя one-off handoff и конкретного решения владельца о необходимости.
 
 ## 5. Как синхронизируется inbox обратно в основную Kaggle SQLite
 
@@ -130,6 +130,16 @@ ChatGPT task не читает Kaggle Dataset и не ждёт завершен�
 
 ## 8. Текущая граница реализации
 
-На данный момент в RKB репозитории уже есть read-only VK collector, SQLite queue/claim/review helpers и Kaggle Notebook. Но **новый incremental inbox endpoint и два DevCoveer MCP tools ещё не реализованы/не развернуты**; Kaggle Unaunthenticated препятствовал созданию/проверке приватного Notebook. Поэтому реальный scheduled ChatGPT task пока не получает кандидатные посты. Старый preview-outbox.json в Notebook остаётся только debug artifact и не является гарантированным transport.
+Первый пилот теперь построен вокруг прямого чтения VK внутри Kaggle:
+- Notebook получает VK service session (optional VK user session — только ограниченный fallback при явной auth error) из encrypted split-dataset input;
+- разрешает `eto_koenig` в VK и читает стену через `wall.get`;
+- сохраняет в private SQLite оригинальный полный текст, author_id, date, views/engagement, permalink и безопасные ссылки на вложения;
+- создаёт одноразовый `preview-outbox.json` для получения кандидатов ChatGPT.
 
-До live acceptance нельзя считать handoff рабочим и включать production. Критерии приёмки: authenticated Kaggle POST после каждой страницы, durable receipt, получение кандидатов scheduled ChatGPT через rkb_comment_claim_batch, per-post review write, failure injection между batch-ами и подтверждённый sync-ack после checkpoint readback.
+VibePublish остаётся отдельным writer-контуром; исходные посты первого пилота читаются не через него. На первом read-only этапе никакие комментарии и посты не отправляются.
+
+В коде также подготовлены persistence helpers для фактической цепочки post → published comment → replies, а также редакторский фильтр клише/дублей. Однако persistence helper пока не подключён к принятому provider publish receipt, а reply-thread чтение через VK `wall.getComments` должно быть проверено в реальном Kaggle runtime.
+
+**Не реализовано/не принято live:** Kaggle Notebook не создан/не запущен с действующими private inputs; реальное чтение `eto_koenig` не выполнено. Kaggle connector ранее ответил `Unauthenticated`; попытка авторизации была отклонена, не повторять и не обходить. Сессии VK в Kaggle не подтверждены. DevCoveer durable inbox и MCP claim/review actions не реализованы; для первого пилота они не нужны — используется one-off notebook output.
+
+До перехода дальше нужны: authenticated Kaggle run receipt, фактическое количество прочитанных постов, exact permalink/text readback внутри Kaggle, сохранённый SQLite checkpoint и доступный `preview-outbox.json`. Отдельно нужны реальные proof для comment write и чтения replies прежде чем включать debug publish.
