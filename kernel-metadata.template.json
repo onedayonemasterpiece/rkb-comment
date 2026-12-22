@@ -10,5 +10,7 @@
     "<KAGGLE_USERNAME>/<PRIVATE_CIPHER_DATASET_WITH_secrets.enc>",
     "<KAGGLE_USERNAME>/<PRIVATE_KEY_DATASET_WITH_fernet.key>",
     "<KAGGLE_USERNAME>/<PRIVATE_CHECKPOINT_DATASET_IF_PRESENT>"
-  ]
+  ],
+  "title": "rkb-vk-monitor-prototype",
+  "slug": "rkb-vk-monitor-prototype"
 }
