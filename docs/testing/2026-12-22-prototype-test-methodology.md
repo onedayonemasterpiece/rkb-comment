@@ -37,7 +37,7 @@
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Локальный прототип на текущем шаге: **15 тестов passed**. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
+Локальный кодовый MVP slice на текущем шаге: **21 тест passed**. Это синтетический transport; результат не доказывает live VK/Kaggle работу.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -48,10 +48,11 @@
 Перед запуском DevCoveer:
 1. фиксирует run_id, время запуска, версию notebook и checkpoint;
 2. проверяет, что нет другого активного/неизвестного запуска на том же состоянии;
-3. подключает приватные cipher/key datasets и не более одной версии checkpoint Dataset;
+3. подключает приватные cipher/key datasets и последнюю версию checkpoint Dataset;
 4. запускает notebook один раз через Kaggle API;
-5. получает output, сверяет manifest и переносит следующую версию private checkpoint Dataset;
-6. читает обратно точную версию Dataset и сохраняет run receipt.
+5. Notebook внутри Kaggle выполняет SQLite, сохраняет `vk-monitor.sqlite3`, `preview-outbox.json` и `run-receipt.json`;
+6. существующий DevCoveer launcher только переносит файл checkpoint в следующую версию того же private Dataset и удаляет временный transfer-файл. Он не размещает БД в постоянном хранилище и не выполняет запросы SQLite;
+7. подтверждает readback точной версии Dataset. Еженедельный plaintext SQLite backup Notebook отправляет напрямую в private Yandex Object Storage.
 
 Notebook читает только публично доступные ресурсы. Никаких VK comments/posts, wall.createComment, публикации постов или удаления в нём нет. Kaggle API credentials остаются в защищённой конфигурации DevCoveer; notebook получает только минимальный зашифрованный VK_SERVICE_TOKEN.
 
@@ -72,6 +73,17 @@ Notebook читает только публично доступные ресу�
 
 Фактические лимиты должны быть подтверждены live receipts и требованиями API. Увеличивать порцию следует только после наблюдения времени ответа, ошибок/429, прироста новых ID, числа новых качественных источников и размера checkpoint. Внутренний cursor хранится отдельно для каждого owner_id и каждой discovery-пары (root_id, relation).
 
+### Прямой handoff в scheduled ChatGPT task
+
+Сам JSON-кандидат попадает в ChatGPT не через prompt-пересылку и не через новый сервер. Единственный consumer — выделенная scheduled task в existing-chat режиме. Она выполняет два вызова подключённого Kaggle app:
+
+1. `get_notebook_info` с `userName` и `kernelSlug`, чтобы узнать последнюю завершённую версию Notebook;
+2. `download_notebook_output` с `ownerSlug`, `kernelSlug`, точным `versionNumber` и `filePath="preview-outbox.json"`.
+
+В ответе она получает `run_id`, `request_key` и массив кандидатов с exact permalink и reach/rotation signals. SQL task не скачивает. Затем каждый оригинал читается через VibePublish, claims сверяются с РКБ, и Preview draft возвращается в response задачи. Сохранённый в existing-chat `last_processed_run_id` не позволяет повторно показывать тот же run. Полный текст prompt и правила вызовов: [CHATGPT_SCHEDULED_TASK.md](../operations/CHATGPT_SCHEDULED_TASK.md).
+
+В текущем сеансе Kaggle connector ещё возвращал `Unauthenticated`; private Notebook output не скачан, следовательно live handoff остаётся непроверенным. Обратная запись review результата из scheduled task в SQLite пока не реализована.
+
 ### Содержимое run receipt
 
 Обязательно сохранять без токенов и полного текста личных публикаций:
@@ -85,7 +97,7 @@ Notebook читает только публично доступные ресу�
 - ошибки API, HTTP status/code, задержки и незавершённые cursors;
 - SHA-256 исходника/manifest/выходных файлов.
 
-COMPLETE Kaggle kernel без подтверждённого output/checkpoint readback не считается успешным запуском.
+COMPLETE Kaggle kernel без подтверждённого output/checkpoint readback не считается успешным запуском. DevCoveer не держит постоянную копию SQL; допустим только короткий временный file transfer для версии Dataset.
 
 ## 4. Этап 2 — Preview через ChatGPT
 
@@ -94,9 +106,9 @@ COMPLETE Kaggle kernel без подтверждённого output/checkpoint r
 3. ChatGPT извлекает отдельные factual claims, проверяет их по РКБ, читает точные passages и фиксирует альтернативы/пробелы.
 4. ChatGPT оценивает полезность дополнения, доказательность и уместность. При недостатке основания — abstain.
 5. Задача возвращает в текстовом ответе оригинальный permalink, суть найденных доказательств, проект комментария и краткое обоснование. Никакого вызова публикации в Preview нет.
-6. Kaggle резервирует preview candidate в checkpoint **до handoff** в outbox; ChatGPT возвращает результат оценки/текст, после чего запись получает previewed для точной пары owner_id + post_id. Даже если outbox не был прочитан или ответ потерян, reservation удерживает пост от повторного использования; неизвестный handoff сверяется, а не выпускает новый candidate.
+6. Notebook вызывает `claim_pending_candidates` и `reserve_claim_for_preview` внутри одной сохраняемой SQLite checkpoint до создания outbox. Это закрепляет batch за `run_id` и навсегда резервирует каждый `owner_id + post_id`, даже если scheduled task будет повторно скачивать тот же output. ChatGPT task выводит review в свою историю; обратная запись draft/abstain в SQL на данном MVP-срезе ещё отсутствует.
 
-Preview — не бесплатная для дедупликации операция: она занимает идентичность кандидата, чтобы последующий запуск не выбрал тот же пост снова и не привёл к повтору.
+Preview — не бесплатная для дедупликации операция: reservation фиксируется в Kaggle SQLite до handoff, чтобы следующий notebook run или повторный consumer не мог выбрать тот же пост ещё раз. Для MVP используется одна выделенная scheduled ChatGPT task; остальные задачи не читают тот же outbox.
 
 ## 5. Этап 3 — контролируемые debug-публикации
 
