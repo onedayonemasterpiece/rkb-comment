@@ -16,14 +16,14 @@
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-026. UR-021 описывает сохранение цепочки post → project comment → replies; UR-022 требует естественной вариативной подачи; UR-023 фиксирует постоянную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024 — мягкий prefilter + OpenCode внутри Kaggle и хранение только shortlist; UR-025/026 уточняют high-confidence shortlist и guide-registry crawler.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-027. UR-021 описывает post → project comment → replies; UR-022 — естественность и вариативность; UR-023 — выделенную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024/025 — triage и high-confidence shortlist; UR-026 — реестр и ограниченный crawler; UR-027 — обязательный полный аудит всех решений в калибровочной фазе.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
-## Статус на 22 декабря 2026
+## Статус на 23 декабря 2026
 
-> Последняя корректировка отбора: v6 показал, что OpenCode переоценил одно лишь название места/района и фотографии. Поэтому `keep` теперь требует сильного исторического якоря и высокой комментируемости; `maybe` не попадает в очередь ChatGPT. v7 в Kaggle (версия 7 общего Notebook) запущен на действующем реестре 209 VK-источников, 99 профилей + 110 сообществ; завершение и readback описываются только после получения terminal receipt.
+> После v7 проведён ручной аудит всех **47 scan marks** по оригинальным публичным VK-постам из 24 сообществ: 7 keep, 12 maybe, 21 exclude, 7 prefilter_excluded. Нашли один подтверждённый false negative — музейный анонс выставки о первых переселенцах Калининградской области. Notebook v7 упал на OpenCode `provider.free-limit` / HTTP 429; финальный outbox не сформирован. Код и Notebook скорректированы, полный per-run QA audit добавлен для калибровки; локально 71/71 тестов passed. Новый live Kaggle run на этих изменениях ещё не выполнен.
 
 
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
@@ -43,6 +43,16 @@
 - 4 из 20 имеют пустой `original_text`, но VK передал текстовое описание video attachment; до отдельного просмотра/проверки самого медиа комментарий по ним не писать.
 - Independent SQLite readback: `sources=1`, `posts=20`, `candidate_queue=20`, `runs=1`, `comment_threads=0`, `comment_replies=0`. Ни одного VK write не отправлялось.
 - Полные receipts и SQLite сохранены в RKB workspace: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122221201b4a96/`.
+
+### Калибровка после failed run v7 — 23.12.2026
+
+- Kaggle kernel `zigomaro/rkb-vk-comments-monitor`, version 7, завершился `Failed`: OpenCode вернул `provider.free-limit`, HTTP 429, `retryAfterMs=3771000`. VK не был причиной отказа; Papermill остановил ячейку до финального outbox/receipt. Уже сохранённые SQLite-данные не потеряны.
+- Из частичной SQLite восстановлены все **47 scan marks** (24 публичных сообщества) и перечитаны точные оригиналы VK по `owner_id + post_id`: ни одного отсутствующего оригинала. Ручная оценка: 7 `kept`, 12 `maybe`, 21 `excluded`, 7 `prefilter_excluded`. Важно: старый run receipt сообщал 46 новых постов; 47-й mark относится к частично обработанной последней стене, чьи локальные метрики старый аварийный путь не вернул в общий счётчик. Нельзя считать 46 и 47 одной метрикой.
+- Подтверждённая ошибка качества: `https://vk.com/wall-229570191_352` («Багаж истории», Музей истории и культуры Славского района) — анонс выставки о жизни первых переселенцев Калининградской области был понижен до `maybe`. Для конкретной региональной исторической темы исправлены deterministic markers и prompt; generic museum events по-прежнему не должны проходить в `keep` автоматически.
+- На этапе настройки Notebook формирует отдельный временный `triage-audit.json` для всех категорий и новых source samples. Это run artifact для ручной проверки, не постоянная SQLite. Перед production полный text audit должен быть выключен.
+- Crawler ограничен: 20 источников/run, 1 новый пост на стену, 4 discovery pages, 4 новых источника на sample (по 5 постов), максимум 24 OpenCode triage calls, 60 VK requests и jitter 2,0–4,5 сек. Сообщества — только публичные managers; профили — публичные friends/subscriptions. Ротация чередует сообщества/профили и discovery relations.
+- При OpenCode quota/VK rate-limit уже обработанные результаты должны экспортироваться как `partial`; пост с незавершённым inference не получает scan mark.
+- Изолированная локальная проверка затронутых Python-модулей и Notebook: **71/71 tests passed**. Это не GitHub Actions и не новый live Kaggle run. Производство, расписание и VK writes выключены.
 
 ## Рабочие принципы
 
@@ -71,14 +81,15 @@
 - История переписки: в коде есть таблицы для exact post/comment/replies, но publish receipt и live thread readback ещё не связаны и не проверены. Автоответы не внедряются.
 - Естественность комментариев: UR-022 и [редакторский стандарт](docs/research/comment-style-guide.md); механический guard — только частичный фильтр, не детектор AI.
 
-## Текущая схема мониторинга (после калибровки v6)
+## Текущая схема мониторинга (после калибровки v7)
 
-- Стартовый roster — все включённые VK-источники из `events-bot.guide_source`: проверено 209 записей, 99 личных профилей и 110 групп; 0 неразрешённых ID и 0 дублей. Это не все 427 записей общей event-таблицы `vk_source`.
-- За запуск ротируется ограниченная партия до 24 источников и до двух новых постов на источник. Граф discovery: участники групп, друзья и подписки личных профилей; новые профили/группы проходят отдельный source-triage `include/review/exclude`, автоматически включается только `include`.
-- Публикация постов и комментариев выключена. Обращения к РКБ и фактчекинг не входят в этот проход.
-- VK pacing: случайная задержка 2,0–4,5 с между запросами, максимум 60 read requests за запуск, немедленный stop на VK error 6/9 или HTTP 429; никаких повторов для обхода ограничения.
-- Raw текст и attachments остаются в памяти до prefilter/OpenCode. SQLite получает только высокоуверенные `keep` с оригинальным текстом; `maybe`/`exclude` представлены только `owner_id`, `post_id`, timestamp, decision и checked_at. Для discovery samples текст тоже не сохраняется.
-- OpenCode запускается внутри Kaggle, CLI v2 проверяется; используется только `VK_USER_TOKEN_RKB_COMMENTS` и OpenCode key из encrypted private input.
+- Стартовый roster — действующий `events-bot.guide_source`: проверено 209 VK identities (99 profiles + 110 communities), без неразрешённых ID и дубликатов по типу/ID. Отдельная SQLite может содержать дополнительные уже известные сообщества; состав реестра и счётчик источников в ней не смешивать.
+- На один run: до 20 текущих источников с чередованием communities/profiles; один новый пост на каждую стену; до 4 discovery pages; до 4 новых профилей/сообществ для source sample, до 5 публичных постов на sample. OpenCode upper bound — 24 вызова (20 post triage + 4 source triage).
+- Community discovery ограничен публичными managers, не полной массой участников. Personal profile discovery использует доступные friends/subscriptions. Discovery jobs чередуют managers/friends/subscriptions; глобальные ID, пути, курсоры и scan marks дедуплицируются в существующей SQLite.
+- VK read budget — максимум 60 запросов/run, jitter 2,0–4,5 секунды. На VK 6/9/429 — stop без token fallback и retry. На OpenCode provider quota — partial result; обработанные результаты экспортируются, незавершённый пост не помечается scanned.
+- Во время калибровки Kaggle export содержит per-run `triage-audit.json`: оригинальный текст, доступные текстовые attachment descriptions, source, deterministic signals и полный OpenCode decision для keep/maybe/exclude/prefilter; аналогично сохраняется source sample для новых источников. Это временный QA output, не долговременный архив в SQLite. Перед production full audit export отключается.
+- SQLite хранит только high-confidence `keep` посты с оригинальным текстом, а для maybe/exclude/prefilter — минимальный `owner_id, post_id, timestamp, decision, checked_at`. Pinned posts не используются как обычные новые записи.
+- Publishing, replies and RKB fact-check отсутствуют в этом проходе. Writer остаётся VibePublish, Kaggle только read-only. Production и scheduling disabled.
 
 ## Исследовательский журнал
 
