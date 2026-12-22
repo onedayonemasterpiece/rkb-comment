@@ -25,6 +25,14 @@ def embedded_source(name: str) -> str:
 
 
 class NotebookSourceSyncTests(unittest.TestCase):
+    def test_every_notebook_code_cell_compiles(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        for index, cell in enumerate(notebook.get("cells", [])):
+            if cell.get("cell_type") != "code":
+                continue
+            source = "".join(cell.get("source", []))
+            compile(source, f"notebook-cell-{index}", "exec")
+
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
