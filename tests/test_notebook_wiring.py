@@ -79,6 +79,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('secret_payload.get("OPENCODE_API_KEY")', cells)
         self.assertNotIn("UserSecretsClient", cells)
         self.assertIn('[OPENCODE_BIN, "--version"]', cells)
+        self.assertIn('OPENCODE_VERSION.removeprefix("opencode v")', cells)
         self.assertIn('"opencode_runtime": "kaggle"', cells)
         self.assertIn('OPENCODE_BIN, "run", "--standalone"', cells)
         self.assertNotIn("DEV COVEER", cells.upper())
