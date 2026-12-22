@@ -40,10 +40,11 @@
 
 Это начальный этап, необходимый для проверки методов и отбора, а не ограничение конечного проекта и не замена задаче комментирования.
 
-Для каждой записи сохранять:
+Для каждой записи shortlist сохранять:
 - точный VK permalink, дату/время, автора/сообщество;
-- полный доступный текст и вложения/ссылки;
-- отдельные проверяемые утверждения;
+- полный доступный текст и refs вложений;
+- исходную оценку OpenCode и её короткое обоснование;
+- после передачи в ChatGPT — отдельные проверяемые утверждения;
 - поиск РКБ, точные запросы, источники, авторов, страницы и подтверждающие фрагменты;
 - согласие/расхождение источников, альтернативные версии и пробелы;
 - подходящую стратегию ответа и причины отказа;
@@ -138,10 +139,10 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 Первый пилот описан в [one-off Preview task](docs/operations/CHATGPT_SCHEDULED_TASK.md). Целевая архитектура будущего incremental handoff — в [общем документе](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md).
 
-- **Текущий рабочий путь:** один общий private Kaggle Notebook `rkb-vk-comments-monitor` принимает массив источников `sources` для сообществ и публичных профилей; разрешает screen_name через `utils.resolveScreenName`; читает `wall.get` с owner filter; сохраняет полный доступный текст, permalink, owner_id/post_id, дату/автора/метрики и безопасные refs вложений.
+- **Текущий рабочий путь:** один общий private Kaggle Notebook `rkb-vk-comments-monitor` принимает массив источников `sources` для сообществ и публичных профилей; разрешает screen_name через `utils.resolveScreenName`; читает `wall.get` с owner filter; держит каждый wall post в памяти, выполняет мягкий deterministic prefilter и OpenCode v2 inference внутри Kaggle. В SQLite/outbox попадают только `keep`/`maybe` с original_text, permalink, owner_id/post_id, метриками, attachment refs и triage rationale; `exclude` не сохраняются.
 - **Session policy:** только постоянная `VK_USER_TOKEN_RKB_COMMENTS` из защищённого RKB `.env`, доставляемая через encrypted private Dataset. Никаких generic `VK_USER_TOKEN`/`VK_SERVICE_TOKEN`, session fallback или секретов в output.
 - **Live evidence до UR-024:** `zigomaro/rkb-vk-comments-monitor` v1, kernel_id `154177798`, private, status `COMPLETE`; run ID `rkb-vk-comments-monitor-26122219579c9677`. Первый источник — `eto_koenig`: wall_total 96 562, получено 31 item, старым вариантом 30 raw постов попали в SQLite/queue. Этот receipt подтверждает VK read, но не thematic triage. Нового Kaggle/OpenCode receipt ещё нет.
-- **Current handoff:** `preview-outbox.json`, `run-receipt.json` и SQLite сохраняются в Kaggle run output. Automatic private Dataset checkpoint versioning и DevCoveer inbox пока не реализованы; состояние между run-ами ещё не принято.
+- **Current handoff:** `preview-outbox.json` нового run содержит только shortlist, если receipt подтверждает завершённый prefilter/OpenCode triage. Старый outbox run `rkb-vk-comments-monitor-26122219579c9677` сформирован до UR-024 и не подходит для RKB-фактчека. `run-receipt.json` и SQLite остаются в Kaggle run output; automatic private Dataset checkpoint versioning и DevCoveer inbox пока не реализованы.
 - **Replies:** код содержит `wall.getComments` read-only adapter и conversation storage, но live format/fullness replies не проверены. Отсутствие replies фиксировать только после successful provider read.
 - **Writer boundary:** VibePublish остаётся отдельным writer-контуром; исходные стены читаются напрямую из Kaggle. Ни comments/posts не отправлялись; auto-reply на replies не внедрять.
 - **Future only:** incremental inbox в существующем DevCoveer public MCP может заменить one-off output, если будет доказана потребность. MCP tools/endpoint не реализованы; не добавлять второй сервис/очередь заранее.
