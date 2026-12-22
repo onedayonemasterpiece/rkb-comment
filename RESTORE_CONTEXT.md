@@ -173,9 +173,9 @@ VibePublish #248 status after this context restore:
 - Прототип Kaggle notebook уже подготовлен в приложенном архиве, но не загружен/не запущен в Kaggle. RKB-comment Agent-Crew agent и постоянное расписание не созданы; one-off DevCoveer→Kaggle launcher ещё не подключён.
 
 
-## 14. Новые требования и прототип — 22.12.2026
+## 14. Новые требования и кодовый MVP slice — 22.12.2026
 
-Владелец уточнил UR-015—UR-019:
+Владелец уточнил UR-015—UR-020:
 - мониторить личные стены наряду с пабликами; крупный профиль может быть выгоднее сообщества;
 - ранжировать по содержательному качеству, ожидаемому охвату и давности предыдущего контакта, поддерживать ротацию источников;
 - production публикация fully automatic, без per-comment approval;
@@ -183,26 +183,32 @@ VibePublish #248 status after this context restore:
 - никогда не комментировать повторно тот же owner_id + post_id, даже при смене ChatGPT task/account или потере ACK;
 - удаление тестового комментария — только по отдельному решению владельца;
 - постепенно обходить публичные group members, profile followers/friends, сохранять все discovery paths, seen IDs и cursors; закрытые списки/стены не обходить;
-- 40/day ограничивает только fully automatic production, суммарно по всем задачам и аккаунтам.
+- 40/day ограничивает только fully automatic production, суммарно по всем задачам и аккаунтам;
+- весь crawler/outbox/review/effect state общий и долговременный, а не только счётчик публикаций (UR-020).
 
-### Offline-прототип и приложенный артефакт
+### Код проекта в PR #1
 
-Исходники прототипа и Kaggle notebook собраны в приложенный к этой работе архив `rkb-comment-vk-monitor-prototype.zip`:
-- `prototype/vk_monitor.py` — конечный read-only VK API client, signed owner IDs, community/profile sources, discovery cursor/hits, sampled profiles, wall watermark, quality/reach/rotation rank и локальный effect ledger preview/debug/production;
-- `tests/test_vk_monitor.py` — 15 tests passed на synthetic transport;
-- `notebooks/vk-monitor-prototype.ipynb` — read-only Kaggle notebook, без VK write methods;
-- `kernel-metadata.template.json` — private kernel/dataset template;
-- `README.md` — setup и ограничения.
+Исходники теперь находятся непосредственно в GitHub PR #1, не в отдельном архиве:
+- `prototype/vk_monitor.py` — read-only VK API client, signed owner IDs, community/profile sources, discovery cursor/hits, sampled profiles, wall watermark, candidate queue/claim, preview reservation и effect ledger;
+- `tests/test_vk_monitor.py` — **21 тест passed** на synthetic transport;
+- `notebooks/vk-monitor-prototype.ipynb` — Kaggle Notebook с embedded source SHA, checkpoint restore, bounded VK collection, `preview-outbox.json` и weekly Yandex backup;
+- `config.template.json` и `kernel-metadata.template.json` — несекретные шаблоны;
+- `docs/operations/CHATGPT_SCHEDULED_TASK.md` — точная инструкция для scheduled ChatGPT task.
 
-Документы и методика находятся в PR #1; кодовый архив пока не закоммичен в GitHub. Kaggle connector был unauthenticated во время подготовки; notebook не загружен и не запускался. Live VK read не выполнялся. One-off DevCoveer→Kaggle launcher не подключён. Local SQLite ledger не даёт межагентной атомарной гарантии production cap. Никакого production режима или расписания пока нет.
-## 15. Shared state и scheduled ChatGPT handoff — 22.12.2026
+Notebook JSON и все code cells локально проверены; SHA embedded source сверяется с `prototype/vk_monitor.py`. Kaggle Notebook пока не загружен и не запускался. Live VK read не выполнялся. 21 тест — fixture-проверки, не live acceptance.
 
-Владелец уточнил, что общий state нужен не только для 40/day и дедупликации комментариев. Новое требование записано как UR-020 в `docs/requirements/USER_REQUIREMENTS.md`.
+### Хранение SQL и резервная копия
 
-Актуальная архитектура описана в [`docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md`](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md). Она охватывает общий портфель источников; discovery cursor по каждой паре root/relation; глобальные seen IDs и все discovery paths; per-owner wall cursors/watermarks; полный corpus posts; candidate outbox и task claims; RKB evidence/review; историю контактов и ротации; единый project-wide effect/quota ledger; run и backup receipts.
+Единственная постоянная SQLite-база находится в private Kaggle Dataset и исполняется внутри Kaggle Notebook. DevCoveer не держит постоянную копию базы и не выполняет SQL-запросы; его роль ограничена запуском и временной файловой передачей output в следующую версию Dataset с удалением старых версий. Недельная резервная копия — обычный SQLite-файл без отдельного клиентского шифрования, который Notebook отправляет напрямую в private Yandex Object Storage по HTTPS. Шифруются только credentials в уже принятом runtime secret payload; bucket защищён IAM/private policy. Сам факт live backup и восстановление ещё не приняты.
 
-Выбранное направление хранения: один SQLite-файл в private Kaggle Dataset. Kaggle Dataset version update создаёт новую версию; при загрузке новой версии использовать штатное удаление предыдущих версий `--delete-old-versions`, чтобы не накапливать версии. Все изменения выполняет один сериализованный DevCoveer writer; отдельные kernels и ChatGPT-задачи не пишут независимые копии state. Планируется недельная зашифрованная резервная копия в уже используемое хранилище Яндекса; точный путь и восстановление ещё надо принять live.
+### Как scheduled ChatGPT task получает список постов
 
-**Ключевой ответ про handoff:** scheduled ChatGPT task сейчас не получает candidate list. Для этого требуется app action в уже существующем DevCoveer connection: `claim_pending_candidates(request_key, limit)` (атомарный claim и компактный JSON списка permalink/candidate IDs/метрик) и `record_candidate_review(candidate_id, request_key, result)` (сохранение RKB evidence, quality, draft/abstain). Это пока контракт, а не реализованный action. Kaggle output сам по себе не передаёт данные в scheduled task; должен быть доказан реальный one-off scheduled run, который получает candidate IDs из сохранённой БД.
+Это теперь описано не как гипотетический custom API, а как конкретный Kaggle connector handoff:
+1. Notebook в одной сохраняемой SQLite-транзакции выбирает партию, вызывает `claim_pending_candidates("chatgpt:<run_id>")` и `reserve_claim_for_preview(...)`.
+2. Notebook записывает только компактный `preview-outbox.json` в output: run_id, request_key, candidate_id, owner_id, post_id, точный permalink, source type/title и reach/rotation signals.
+3. Scheduled ChatGPT task вызывает Kaggle `get_notebook_info({request:{userName,kernelSlug}})`, берёт номер последней завершённой версии и затем вызывает `download_notebook_output({request:{ownerSlug,kernelSlug,versionNumber,filePath:"preview-outbox.json",hasVersionNumber:true,hasFilePath:true}})`.
+4. Задача получает JSON прямо в контекст, читает каждый оригинальный пост через VibePublish, проверяет claims по РКБ и возвращает draft/abstain в своём ответе. SQLite не скачивает, отдельный сервер не нужен.
 
-Последняя работа обновила документацию в PR #1. Код мониторинга, notebook, launcher и app actions по-прежнему не следует считать установленными или live-проверенными. Никаких VK comments/posts не публиковалось. Продолжать с нового shared-state документа и UR-020, не отправлять владельцу внешние ZIP/notebook файлы вместо изменений в репозитории.
+**Фактическое состояние:** Kaggle connector в текущей сессии вернул `Unauthenticated`; приватного Notebook/output ещё нет; запланированная ChatGPT task с реальным `run_id` и candidate IDs не проверена и не создана. Поэтому описан точный механизм, но handoff пока не работает live. Обратная запись RKB review и решений по включению новых профилей из ChatGPT в SQLite также ещё не реализована.
+
+Production не включать до live Kaggle checkpoint round-trip, реального scheduled output download и проверки общего effect/quota/readback через VibePublish. Никаких VK comments/posts не публиковалось. Продолжать с [общей архитектуры и scheduled handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md); не присылать владельцу ZIP вместо правок в репозитории.
