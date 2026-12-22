@@ -168,7 +168,7 @@ Current evidence snapshot: **0 verified VK posts**, **10 TeleMax candidate_only 
 VibePublish #248 status after this context restore:
 - PR remains open; new head `c94ea40e8db471ba460a4f3c2f783a12910d5061` contains two corrected regression fixtures and a changelog entry.
 - Local focused tests passed (9); production credential test syntax compiles, but its full local execution needs `telethon`. The wider runtime set has 15 environment-specific SVG renderer failures with 32 passing.
-- GitHub Actions run `51062578680` was still in progress at the last status read; Telegram P0 source gates passed for Python 3.12 and 3.13. No final green CI, merge, production rollout or live VK read/comment has been confirmed.
+- GitHub Actions run `51062578680` on VibePublish SHA `c94ea40e8db471ba460a4f3c2f783a12910d5061` completed **success**; all 6 jobs passed, including verify/Core recovery and Telegram P0 on Python 3.12/3.13. PR #248 remains open/unmerged and is not installed in production; live VK read/comment is not confirmed.
 - No Kaggle notebook, RKB-comment Agent-Crew agent or scheduled run is implemented/configured.
 
 
@@ -184,13 +184,13 @@ VibePublish #248 status after this context restore:
 - постепенно обходить публичные group members, profile followers/friends, сохранять все discovery paths, seen IDs и cursors; закрытые списки/стены не обходить;
 - 40/day ограничивает только fully automatic production, суммарно по всем задачам и аккаунтам.
 
-### Прототип в PR #1
+### Offline-прототип и приложенный артефакт
 
-Ветка chatgpt/restore-kaggle-control-plane-20261222 содержит:
-- prototype/vk_monitor.py — конечный read-only VK API client, signed owner IDs, источник для community/profile, discovery cursor/hits, sampled profiles, wall watermark, quality/reach/rotation rank, локальная effect ledger preview/debug/production;
-- tests/test_vk_monitor.py — 14 tests passed на synthetic transport;
-- notebooks/vk-monitor-prototype.ipynb — read-only Kaggle notebook, без VK write methods;
-- kernel-metadata.template.json — private kernel/dataset template;
-- docs/testing/2026-12-22-prototype-test-methodology.md — staged test methodology.
+Исходники прототипа и Kaggle notebook собраны в приложенный к этой работе архив `rkb-comment-vk-monitor-prototype.zip`:
+- `prototype/vk_monitor.py` — конечный read-only VK API client, signed owner IDs, community/profile sources, discovery cursor/hits, sampled profiles, wall watermark, quality/reach/rotation rank и локальный effect ledger preview/debug/production;
+- `tests/test_vk_monitor.py` — 14 tests passed на synthetic transport;
+- `notebooks/vk-monitor-prototype.ipynb` — read-only Kaggle notebook, без VK write methods;
+- `kernel-metadata.template.json` — private kernel/dataset template;
+- `README.md` — setup и ограничения.
 
-Kaggle connector был unauthenticated во время подготовки; notebook не загружен и не запускался. Live VK read не выполнялся. One-off DevCoveer→Kaggle launch operation не подключён. Local SQLite ledger не даёт межагентной атомарной гарантии production cap. Никакого production режима или расписания пока нет.
+Документы и методика находятся в PR #1; кодовый архив пока не закоммичен в GitHub. Kaggle connector был unauthenticated во время подготовки; notebook не загружен и не запускался. Live VK read не выполнялся. One-off DevCoveer→Kaggle launcher не подключён. Local SQLite ledger не даёт межагентной атомарной гарантии production cap. Никакого production режима или расписания пока нет.
