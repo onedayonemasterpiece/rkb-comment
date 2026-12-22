@@ -157,13 +157,13 @@ def deterministic_post_prefilter(
         or any(copied.get("attachments") for copied in copy_history)
     )
     visible_text = "\n".join(part for part in (text, attachment_text, copy_history_text) if part)
-    if not visible_text and not has_attachments:
+    if not visible_text:
         return {
             "send_to_opencode": False,
-            "bucket": "no_visible_content",
-            "signals": ["no_text_or_attachments"],
+            "bucket": "media_only_without_textual_anchor" if has_attachments else "no_visible_content",
+            "signals": ["media_only_without_textual_anchor"] if has_attachments else ["no_text_or_attachments"],
             "priority": 0,
-            "media_unverified": False,
+            "media_unverified": bool(has_attachments),
         }
 
     content = visible_text.casefold().replace("ё", "е")
@@ -190,7 +190,7 @@ def deterministic_post_prefilter(
         signals.append("repost_context")
     if copy_history_text:
         signals.append("reposted_textual_context")
-    if has_attachments and not (attachment_text or any(c.get("attachment_text") for c in copy_history)):
+    if has_attachments and not visible_text:
         signals.append("media_content_unverified")
 
     commercial_signal = bool(_COMMERCIAL_RE.search(text) and _COMMERCIAL_CTA_RE.search(text))
@@ -228,7 +228,7 @@ def deterministic_post_prefilter(
         ),
         "signals": signals,
         "priority": priority,
-        "media_unverified": bool(has_attachments and not attachment_text),
+        "media_unverified": bool(has_attachments and not visible_text),
     }
 
 
@@ -320,6 +320,21 @@ def validate_opencode_triage(
     signals = result.get("signals", [])
     if not isinstance(signals, list) or any(not isinstance(x, str) for x in signals):
         raise ValueError("OpenCode triage signals must be a string array")
+    visual_review = result.get("visual_review", "none")
+    if visual_review not in {"none", "identify_site", "read_inscription", "inspect_document", "architectural_detail"}:
+        raise ValueError("OpenCode visual_review is invalid")
+    visual_reason = result.get("visual_reason", "")
+    if not isinstance(visual_reason, str):
+        raise ValueError("OpenCode visual_reason must be a string")
+    visual_observation = result.get("visual_observation", "")
+    if not isinstance(visual_observation, str):
+        raise ValueError("OpenCode visual_observation must be a string")
+    visual_anchor = result.get("visual_anchor", "")
+    if not isinstance(visual_anchor, str):
+        raise ValueError("OpenCode visual_anchor must be a string")
+    visual_anchor_confidence = result.get("visual_anchor_confidence", "none")
+    if visual_anchor_confidence not in {"none", "low", "medium", "high"}:
+        raise ValueError("OpenCode visual_anchor_confidence is invalid")
     return {
         "post_id": post_id,
         "decision": decision,
@@ -331,7 +346,52 @@ def validate_opencode_triage(
         "score": score,
         "reason": reason.strip()[:500],
         "signals": [x[:100] for x in signals[:8]],
+        "visual_review": visual_review,
+        "visual_reason": visual_reason.strip()[:300],
+        "visual_observation": visual_observation.strip()[:1000],
+        "visual_anchor": visual_anchor.strip()[:300],
+        "visual_anchor_confidence": visual_anchor_confidence,
     }
+
+
+def should_request_visual_review(post: Mapping[str, Any], triage: Mapping[str, Any]) -> bool:
+    """Vision is optional and only useful after text already establishes local history context."""
+    if triage.get("visual_review") == "none":
+        return False
+    if triage.get("visual_review") not in {
+        "identify_site", "read_inscription", "inspect_document", "architectural_detail",
+    }:
+        return False
+    if triage.get("decision") not in {"keep", "maybe"}:
+        return False
+    if triage.get("media_unverified") is not True:
+        return False
+    if triage.get("history_relevance") not in {"strong", "plausible"}:
+        return False
+    if triage.get("regional_relevance") not in {"explicit", "implicit", "comparison"}:
+        return False
+    text = _candidate_text_with_reposts(post)
+    if len(re.sub(r"\\s+", " ", text).strip()) < 80:
+        return False
+    attachments = post.get("attachments")
+    photos = []
+    if isinstance(attachments, list):
+        photos.extend(attachments)
+    for copied in post.get("copy_history") if isinstance(post.get("copy_history"), list) else []:
+        if isinstance(copied, Mapping) and isinstance(copied.get("attachments"), list):
+            photos.extend(copied["attachments"])
+    for attachment in photos:
+        if not isinstance(attachment, Mapping) or attachment.get("type") != "photo":
+            continue
+        photo = attachment.get("photo")
+        if not isinstance(photo, Mapping):
+            continue
+        if any(
+            isinstance(size, Mapping) and isinstance(size.get("url"), str) and size["url"].startswith("https://")
+            for size in photo.get("sizes", [])
+        ):
+            return True
+    return False
 
 
 def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
