@@ -325,6 +325,7 @@ class VKReader:
         request_delay_range: tuple[float, float] = (0.0, 0.0),
         sleep_fn: Callable[[float], None] | None = None,
         uniform_fn: Callable[[float, float], float] | None = None,
+        max_requests: int = 100,
     ):
         tokens = []
         for value in (token, *fallback_tokens):
@@ -343,6 +344,9 @@ class VKReader:
             or request_delay_range[1] > 30
         ):
             raise ValueError("request_delay_range must be a non-negative (min,max) pair up to 30 seconds")
+        if type(max_requests) is not int or not 1 <= max_requests <= 500:
+            raise ValueError("max_requests must be 1..500")
+        self.max_requests = max_requests
         self._tokens = tuple(tokens)
         self._transport, self.timeout = transport, timeout
         self.request_delay_range = (float(request_delay_range[0]), float(request_delay_range[1]))
@@ -366,6 +370,10 @@ class VKReader:
             raise ValueError("method is not in the VK read-only allowlist")
         if self.rate_limited:
             raise VKAPIError(method, 9, "reader stopped after VK flood/rate-limit response; no retry attempted")
+        if self.request_count >= self.max_requests:
+            raise RuntimeError(
+                f"VK read budget exhausted ({self.max_requests} requests); stop this run without retry"
+            )
         delay_min, delay_max = self.request_delay_range
         if delay_max > 0:
             self._sleep(self._uniform(delay_min, delay_max))
