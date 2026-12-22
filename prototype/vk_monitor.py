@@ -762,6 +762,10 @@ class Portfolio:
                     "INSERT OR IGNORE INTO discovery_hits(user_id,root_id,relation,first_seen) VALUES(?,?,?,?)",
                     (user_id, root_id, relation, now),
                 )
+                if self.db.execute(
+                    "SELECT 1 FROM sources WHERE owner_id=? AND state='included'", (user_id,)
+                ).fetchone():
+                    continue
                 cur = self.db.execute("INSERT OR IGNORE INTO seen_profiles(user_id,root_id,relation,seen_at) VALUES(?,?,?,?)",
                                       (user_id, root_id, relation, now))
                 if cur.rowcount:
@@ -808,7 +812,7 @@ class Portfolio:
         return result
 
     def assess_profile(self, user_id: int, decision: str, reason: str):
-        if decision not in {"included", "excluded", "blocked"}:
+        if decision not in {"included", "review", "excluded", "blocked"}:
             raise ValueError("invalid source decision")
         now = now_utc()
         with self.db:
@@ -1497,6 +1501,10 @@ def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int 
 
     # The model sees raw samples only in this function's returned value. SQLite gets IDs,
     # timestamps and lengths, never post text, attachment descriptions or media URLs.
+    root = store.db.execute(
+        "SELECT base_region FROM sources WHERE owner_id=?",
+        (store.db.execute("SELECT root_id FROM seen_profiles WHERE user_id=?", (owner_id,)).fetchone() or {"root_id": 0})["root_id"],
+    ).fetchone()
     sample = {
         "user_id": owner_id,
         "owner_id": owner_id,
@@ -1504,6 +1512,7 @@ def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int 
         "source_kind": source_kind,
         "title": name,
         "audience": audience,
+        "base_region": root["base_region"] if root else "",
         "wall_count": wall["count"],
         "posts": transient_posts,
     }
@@ -1631,43 +1640,112 @@ def collect_wall(
     return metrics
 
 
-def run_preview_cycle(reader: VKReader, store: Portfolio, run_id: str, *, wall_sources: int=3,
-                      wall_pages: int=1, discovery_pages: int=2, profile_samples: int=5):
+def run_preview_cycle(
+    reader: VKReader, store: Portfolio, run_id: str, *,
+    wall_sources: int = 24, wall_pages: int = 1, discovery_pages: int = 3,
+    profile_samples: int = 3, posts_per_source: int = 2,
+    triage_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]] | None = None,
+    triage_source: Callable[[Mapping[str, Any]], Mapping[str, Any]] | None = None,
+):
+    """Run a bounded read-only source/wall/discovery cycle inside Kaggle."""
+    if triage_post is None or triage_source is None:
+        raise ValueError("both post and source triage callbacks are required")
     store.start_run(run_id)
-    metrics={"sources":0,"wall_pages":0,"new_posts":0,"discovery_pages":0,"new_profiles":0,"profile_samples":0,"blocked":0,"errors":0}
+    metrics = {
+        "sources_scanned": 0, "wall_pages": 0, "wall_items_fetched": 0,
+        "new_posts_seen": 0, "prefilter_excluded": 0, "opencode_assessed": 0,
+        "opencode_excluded": 0, "opencode_maybe": 0, "shortlisted_posts_saved": 0,
+        "discovery_pages": 0, "new_sources_discovered": 0, "source_samples": 0,
+        "sources_included": 0, "sources_reviewed": 0, "sources_excluded": 0,
+        "blocked": 0, "errors": 0, "vk_requests_made": 0,
+    }
     try:
-        sources=store.sources(wall_sources)
+        sources = store.sources(wall_sources)
         for source in sources:
             try:
-                result=collect_wall(reader,store,source,pages=wall_pages)
-                metrics["sources"]+=1; metrics["wall_pages"]+=result["pages"]; metrics["new_posts"]+=result["new_posts"]
+                result = collect_wall(
+                    reader, store, source, pages=wall_pages,
+                    max_new_posts=posts_per_source, triage_post=triage_post,
+                )
+                metrics["sources_scanned"] += 1
+                for key in (
+                    "pages", "wall_items_fetched", "new_posts_seen", "prefilter_excluded",
+                    "opencode_assessed", "opencode_excluded", "opencode_maybe",
+                    "shortlisted_posts_saved",
+                ):
+                    target = "wall_pages" if key == "pages" else key
+                    metrics[target] += result.get(key, 0)
             except VKAPIError as exc:
+                if exc.code in RATE_LIMIT_ERRORS:
+                    raise
                 if exc.code in PRIVACY_ERRORS:
-                    with store.db: store.db.execute("UPDATE sources SET state='blocked',last_checked=? WHERE owner_id=?",(now_utc(),source["owner_id"]))
-                    metrics["blocked"]+=1
-                else: metrics["errors"]+=1
-        jobs=[]
-        for source in store.sources(100):
-            relations=["members"] if source["kind"]=="community" else ["followers","friends"]
-            for rel in relations:
-                st=store.discovery_state(source["owner_id"],rel)
-                if not st["complete"] and not st["blocked"]: jobs.append((st.get("updated_at") or "",source["owner_id"],rel))
-        for _,root,rel in sorted(jobs)[:discovery_pages]:
+                    with store.db:
+                        store.db.execute(
+                            "UPDATE sources SET state='blocked',last_checked=? WHERE owner_id=?",
+                            (now_utc(), source["owner_id"]),
+                        )
+                    metrics["blocked"] += 1
+                else:
+                    metrics["errors"] += 1
+            if reader.rate_limited:
+                raise VKAPIError("run_preview_cycle", 9, "run stopped after VK flood-control response")
+
+        jobs = []
+        for source in store.sources(300):
+            relations = ["members"] if source["kind"] == "community" else ["friends", "subscriptions"]
+            for relation in relations:
+                state = store.discovery_state(source["owner_id"], relation)
+                if not state["complete"] and not state["blocked"]:
+                    jobs.append((state.get("updated_at") or "", source["owner_id"], relation))
+        for _, root_id, relation in sorted(jobs)[:discovery_pages]:
             try:
-                result=discover_one_page(reader,store,root,rel)
-                metrics["discovery_pages"]+=1; metrics["new_profiles"]+=len(result.get("new_profiles",[])); metrics["blocked"]+=int(result["status"]=="blocked")
-            except VKAPIError: metrics["errors"]+=1
-        for profile in store.pending_profiles(profile_samples):
-            result=sample_profile(reader,store,profile["user_id"])
-            metrics["profile_samples"]+=int(result["status"]=="sampled"); metrics["blocked"]+=int(result["status"]=="blocked")
-        metrics["candidate_rows_enqueued"] = store.enqueue_candidates(30)
+                result = discover_one_page(reader, store, root_id, relation)
+                metrics["discovery_pages"] += 1
+                metrics["new_sources_discovered"] += len(result.get("new_profiles", []))
+                metrics["blocked"] += int(result["status"] == "blocked")
+            except VKAPIError as exc:
+                if exc.code in RATE_LIMIT_ERRORS:
+                    raise
+                if exc.code in PRIVACY_ERRORS:
+                    metrics["blocked"] += 1
+                else:
+                    metrics["errors"] += 1
+
+        for discovered in store.pending_profiles(profile_samples):
+            sampled = sample_profile(reader, store, discovered["user_id"], posts=5)
+            if sampled["status"] != "sampled":
+                metrics["blocked"] += int(sampled["status"] == "blocked")
+                continue
+            metrics["source_samples"] += 1
+            outcome = dict(triage_source(sampled["sample"]))
+            decision = outcome.get("decision")
+            reason = str(outcome.get("reason") or "No source triage reason supplied")
+            if decision == "include":
+                store.assess_profile(discovered["user_id"], "included", reason)
+                metrics["sources_included"] += 1
+            elif decision == "review":
+                store.assess_profile(discovered["user_id"], "review", reason)
+                metrics["sources_reviewed"] += 1
+            else:
+                store.assess_profile(discovered["user_id"], "excluded", reason)
+                metrics["sources_excluded"] += 1
+
+        metrics["candidate_rows_enqueued"] = store.enqueue_candidates(100)
         queue = store.list_pending_candidates(30)
-        reviews=store.profile_review_queue(profile_samples)
-        status="partial" if metrics["errors"] else "complete"
-        store.finish_run(run_id,status,metrics)
-        return {"run_id":run_id,"status":status,"metrics":metrics,"candidate_queue":queue,"profile_review_queue":reviews}
+        status = "partial" if metrics["errors"] else "complete"
+        metrics["vk_requests_made"] = reader.request_count
+        metrics["vk_rate_limited"] = reader.rate_limited
+        store.finish_run(run_id, status, metrics)
+        return {
+            "run_id": run_id, "status": status, "metrics": metrics,
+            "candidate_queue": queue,
+            "profile_review_queue": store.profile_review_queue(profile_samples),
+        }
     except Exception:
-        store.finish_run(run_id,"failed",metrics); raise
+        metrics["vk_requests_made"] = reader.request_count
+        metrics["vk_rate_limited"] = reader.rate_limited
+        store.finish_run(run_id, "failed", metrics)
+        raise
 
 
 def sync_comment_replies(
