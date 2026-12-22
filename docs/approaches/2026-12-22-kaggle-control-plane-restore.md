@@ -5,7 +5,7 @@
 
 ## 1. Фактическая точка остановки
 
-- `rkb-comment` — репозиторий документации, а не работающий мониторинг: в нём нет Kaggle notebook, collector или очереди кандидатов.
+- `rkb-comment/main` изначально был репозиторием документации, а не работающим мониторингом. В PR #1 сейчас добавлены локальный prototype module, unit tests, preview-only Kaggle notebook и test methodology; они ещё не смержены и не запущены в Kaggle.
 - На `main` подтверждён HEAD `0328adca94e0947a089d6993a1c79e01f69dc223`. Архитектурный документ последний раз менялся коммитом `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781`; последующие обновления `RESTORE_CONTEXT.md` касались VibePublish, а не пересмотра Kaggle control plane.
 - В DevCoveer не найдено активной задачи Codex/OpenCode по `rkb-comment`, Kaggle или VK monitoring. Отдельный агент RKB-comment и расписание не настроены. Ждать продолжения прежней задачи не нужно.
 - Архитектурная корректировка из предыдущего разговора (запуск контролируется DevCoveer; секреты передаются по EventsBot-паттерну) не была внесена в прежнюю архитектурную страницу. Это исправление документации, а не свидетельство уже реализованного контура.
@@ -16,10 +16,11 @@
 
 Подтверждённая возможность на текущем хосте:
 - В существующем `agent-crew` используется `agent-crew.timer` с минутным tick. Tick проверяет, кому пора выполнять проход; сама модель между проходами не работает.
-- Интервал конкретного агента задаётся `interval_min`. Для ориентировочных двух проходов в сутки подходит интервал около 720 минут. Это интервал от предыдущего запуска, а не обещание запуска ровно в заданные часы.
-- В документации Agent-Crew описан executor `opencode`, который использует тот же timer; отдельный планировщик для OpenCode не нужен.
+- В разработке/отладке не настраивается `interval_min` и не включается повторяющееся расписание: выполняются только назначенные одноразовые прогоны.
+- Команда `codex-wake arm --after ...` пробуждает нативную Codex-сессию, но сама по себе не запускает Kaggle notebook и пока не подключена к RKB-comment.
+- Для production после успешной отладки можно настроить существующий Agent-Crew на интервал около 720 минут. Это период от предыдущего прохода, не гарантия двух точных часов запуска.
 
-Это существующая инфраструктурная возможность DevCoveer, не готовое расписание RKB-comment. Сейчас RKB-comment-агента нет. До реализации нужно проверить, что один проход умеет безопасно вызвать конкретную зарегистрированную операцию запуска Kaggle, сохранить run receipt и дождаться/сверить результат. Не добавлять новый systemd service, timer, cron, очередь или supervisor.
+Сейчас у RKB-comment нет работающего агента и одноразового DevCoveer→Kaggle launcher. До первого live-run нужно подключить одну безопасную host-side операцию, которая в назначенное время вызывает Kaggle API, сохраняет run receipt и проверяет результат/checkpoint. Kaggle API keys остаются в защищённом `/home/dev/.env`; notebook их не получает. Не добавлять новый systemd service, timer, cron, очередь или supervisor.
 
 Источники: `agent-crew/README.md` (описание `bin/tick`, `agent-crew.timer`, `interval_min` и OpenCode executor); журнал действующего `agent-crew.service` подтверждает регулярные tick-проходы на хосте.
 
@@ -53,7 +54,7 @@
 Остаётся выбранным один notebook и SQLite, без PostgreSQL/WSS/нового сервера.
 
 Обязательные свойства:
-- отдельный watermark на каждый выбранный паблик;
+- отдельный watermark/cursor на каждый выбранный источник: сообщество или личный профиль. VK owner_id отрицательный для сообщества и положительный для профиля;
 - стабильный ключ публикации `owner_id + post_id`;
 - оригинальный пост сохраняется до продвижения курсора;
 - повторное чтение с ограниченным overlap безопасно дедуплицируется;
@@ -69,11 +70,16 @@
 Внутренний checkpoint хранит исходные snapshots, метрики, результаты фильтров, историю попыток и статусы. Но **пакет для ChatGPT должен быть компактным**: стабильный `candidate_id` + точный VK permalink; при необходимости — минимум метрик/почему кандидат попал в shortlist. Не дублировать в prompt полный текст поста, если VibePublish может прочитать именно этот пост по permalink.
 
 План обработки:
-- одна ChatGPT-задача получает непересекающуюся партию из 3–5 кандидатов;
-- по permalink читает оригинальный пост через VibePublish;
+- одна ChatGPT-задача получает непересекающуюся партию кандидатов;
+- по permalink читает оригинальную публикацию через VibePublish;
 - проверяет утверждения и источники через РКБ;
-- готовит индивидуальный draft или abstain с обоснованием;
-- ничего не публикует автоматически.
+- оценивает качество и готовит индивидуальный draft или abstain с обоснованием;
+- на этапе preview показывает комментарий текстом в ответе ChatGPT и не пишет в VK;
+- на этапе debug/production writer вызывается только через VibePublish, никогда из Kaggle notebook.
+
+В debug можно выполнить реальные публикации на новых, ранее не использованных постах без production cap, но не повторять тот же post после preview/публикации. Unknown effect сначала reconcile. Удаление — только по отдельному решению владельца для конкретного comment ID.
+
+В production публикация полностью автоматическая: никакого согласования каждого комментария. Preview/отладочный контроль — стадия разработки, а не постоянная approval-пауза.
 
 **Handoff пока не решён live-проверкой.** Попытка чтения private Kaggle datasets через доступный в этой сессии Kaggle connector не вернула подтверждённого доступа к private outbox (ответ на запрос `MyPrivate` был пустым). Наличие инструмента в списке не доказывает, что scheduled ChatGPT task сможет читать Dataset.
 
@@ -88,14 +94,16 @@ VibePublish exact-permalink reader — отдельная зависимость
 
 Лимит UR-015 остаётся одним общим лимитом проекта: максимум 40 **опубликованных** исторических комментариев в сутки на все задачи и аккаунты. 20–40 — ориентир, не обязательная квота.
 
-Для реального enforcement нужен общий источник состояния:
-- стабильный candidate_id;
-- партия/lease, чтобы две задачи не взяли один кандидат одновременно;
-- состояния как минимум pending → assigned → drafted/abstained → approved → published;
-- `published` ставится только после подтверждения provider-side факта публикации;
-- суточный счётчик считается из подтверждённых публикаций по проекту, а не суммируется по аккаунтам ChatGPT.
+Защита от дублей действует во всех режимах, включая preview и debug: стабильный ключ строится от `owner_id + post_id`, и один пост получает не более одной reservation проекта. Повторный запуск или другая ChatGPT task не могут создавать новый ключ для обхода уже существующего эффекта. После lost ACK состояние остаётся unknown до provider readback; blind retry запрещён.
 
-До реализации общего ledger лимит можно контролировать только организационно; нельзя заявлять, что несколько независимых scheduled tasks технически его гарантированно соблюдают. Публикация остаётся отдельной командой владельца через VibePublish.
+Production enforcement требует общего источника состояния для всех задач и аккаунтов:
+- стабильный candidate_id и общий `owner_id + post_id` effect key;
+- lease/reservation, чтобы две задачи не взяли один кандидат одновременно;
+- состояния pending → assigned → drafted/abstained → previewed или publish_intent → unknown/published;
+- published ставится только после provider-side подтверждения и readback;
+- ежедневный лимит считается один раз на весь проект, а не отдельно по аккаунтам ChatGPT.
+
+40/day применяется только к полностью автоматическому production. В preview/debug лимит не применяется, но dedupe/unknown protection остаются. Локальный Kaggle SQLite checkpoint — только прототипный ledger и не обеспечивает общую атомарность между независимыми запусками/задачами; production не включать до интеграции общего VibePublish/control-plane ledger.
 
 ## 7. Текущий OpenCode catalog — не inference benchmark
 
@@ -109,17 +117,17 @@ VibePublish exact-permalink reader — отдельная зависимость
 
 ## 8. Следующий порядок работ
 
-1. Проверить завершение GitHub Actions run `51062578680` на PR #248 / SHA `c94ea40e…`. Два прежних красных теста исправлены; review/merge — только после зелёного CI и в обычном owner flow. Затем отдельно доказать live read точного поста. Никаких комментариев в рамках приёмки.
-2. Описать один RKB-comment DevCoveer agent pass, использующий существующий Agent-Crew timer, без нового сервиса. Сначала ручной запуск один раз; расписание 2 раза в сутки включать после доказательства корректного run receipt.
-3. Подготовить минимальный приватный Kaggle Notebook: один паблик, VK reader, OpenCode triage optional, checkpoint и output.
-4. Проверить encrypted split datasets и все private settings на самом kernel.
-5. Доказать round-trip checkpoint на двух запусках и сценарий прерывания/повтора.
-6. Получить 30–50 последовательных оригинальных постов и сделать ручную разметку; затем benchmark бесплатных моделей и калибровка рейтинга охвата.
-7. Проверить handoff в ChatGPT scheduled task и единый ledger. Только если прямое чтение не работает — добавить узкий read-only MCP.
-8. Не публиковать комментарии, пока владелец отдельно не подтвердит сам процесс и конкретные цели.
+1. Довести VibePublish PR #248: проверить финальный CI на актуальном SHA, review/merge в штатном процессе и отдельно доказать live read точного VK permalink. Никаких комментариев во время read-приёмки.
+2. Сохранить preview-first: локальные 14 тестов проходят, но это не live acceptance. Перенести prototype module/tests/notebook в branch и проверить checksum.
+3. Подключить DevCoveer one-off Kaggle launcher (без периодического расписания) и доказать один private read-only run с readback checkpoint Dataset.
+4. Проверить encrypted split datasets/private settings на самом kernel, не передавая Kaggle API key внутрь notebook.
+5. Доказать checkpoint round-trip на двух одноразовых запусках и сценарий прерывания/повтора.
+6. Получить последовательные оригинальные посты как с личных стен, так и с сообществ; собрать 30–50 verified posts и ручную разметку.
+7. Калибровать profile/community discovery budgets, quality/reach/rotation scoring и бесплатные OpenCode модели на одной размеченной выборке.
+8. Проверить ChatGPT outbox handoff и подключить единый effect/quota ledger через VibePublish/control plane. Только если имеющийся private connector не подходит — рассматривать узкий read-only interface.
+9. Последовательно пройти preview → controlled debug publish (новые posts) → fully automatic production. Не включать production schedule раньше общей dedupe/quota приёмки.
 
-**Итог:** сохраняется один Kaggle Notebook и один private checkpoint Dataset. Запуски контролирует DevCoveer через уже имеющийся Agent-Crew scheduler; runtime secrets передаются EventsBot-паттерном через private encrypted split datasets; Kaggle API credentials остаются на host. Компактный outbox выдаёт candidate_id + permalink, но handoff в scheduled ChatGPT и общий ledger ещё должны быть проверены. Отдельные сервисы, очередь и MCP не создаются заранее.
-
+**Итог:** один private Kaggle Notebook читает публичные community и personal walls, постепенно обходит публичные members/followers/friends lists, хранит cursors/checkpoint и готовит preview outbox. DevCoveer управляет одноразовыми development runs и, после приёмки, production interval; Kaggle Schedule не используется. Runtime secrets поступают через EventsBot encrypted split datasets; Kaggle API keys остаются на host. ChatGPT сначала показывает preview текстом, а в production полностью автоматически вызывает VibePublish. Production cap 40/day и защита от дублей требуют shared global ledger; local SQLite не является достаточным. Никаких новых сервисов, очередей или MCP заранее не создаётся.
 
 ## 9. Исследовательский контекст: что уже найдено, а что ещё не является корпусом
 
@@ -145,3 +153,32 @@ VibePublish exact-permalink reader — отдельная зависимость
 Сначала получить из VK прямой permalink и точный оригинальный текст. Затем извлечь атомарные claims, искать подтверждение в РКБ, читать полные passages и фиксировать автора/год/печатную страницу/ограничения. Если даты расходятся, объяснять, какое событие датирует каждая версия, а не объявлять пост ошибочным. Не создавать комментарий «по теме» только потому, что похожий материал найден в РКБ. При отсутствии точного сопоставления — abstain.
 
 **Текущее состояние корпуса:** verified VK posts = 0 подтверждённых в этих research-файлах; TeleMax shortlist = 10 candidate_only; RKB evidence leads = 3 содержательно проработанные темы + 1 нерешённое расхождение дат. 30–50 corpus target ещё не достигнут.
+
+
+## 10. Уточнения владельца 22.12.2026: тестирование, автоматизация и discovery
+
+Текущая версия требований UR-015—UR-019 находится в [USER_REQUIREMENTS.md](../requirements/USER_REQUIREMENTS.md). Эти пункты supersede старые предложения о per-comment owner approval и только пабликах.
+
+- Мониторятся личные стены и сообщества. Reach-score личного автора может быть выше community reach.
+- Приоритет — сначала качество/доказательность комментария, затем ожидаемый охват и ротация. Важны followers/members, views, engagement и давность предыдущего контакта с источником.
+- Discovery постепенно обходит открытых участников communities, followers и friends профилей. Для нового профиля берётся малый sample последних публичных постов; решение include/exclude принимает ChatGPT. IDs, все пути discovery и cursors сохраняются, повторный обход завершённых страниц не делается.
+- В разработке/отладке используются одноразовые запуски по назначенному времени, без повторяющегося расписания. Сначала preview-only; далее controlled debug publish на новом посте; затем fully automatic production.
+- Production не имеет per-comment approvals. 40/day действует только production и только как общий project-wide cap.
+- Один пост нельзя повторно комментировать после preview или publish reservation; lost ACK требует reconciliation, а не новой попытки под другим ключом.
+
+### Discovery budgets и scoring — provisional
+
+Prototype defaults на первом pilot: 3 monitored sources/run, 1 wall page/source, 2 discovery pages total/run, 5 profile samples/run × 5 recent posts/profile. Одна API page ограничена 100 элементами в prototype. Эти значения выбраны как стартовый low-risk бюджет; оптимум устанавливается по фактическим receipts, API latency/rate errors, новых unique IDs, пригодным профилям и размеру outbox.
+
+Предварительная формула после ChatGPT quality assessment: 55% quality, 30% reach (audience/views/engagement), 15% rotation (days since last contact / contacts in 30 days), плюс мягкий diversity penalty за повтор одного source и перекос в один source type. Веса не являются утверждёнными постоянными требованиями и будут калиброваться.
+
+### Прототип в текущем PR
+
+- **prototype/vk_monitor.py** — конечный VK read allowlist, community/profile source registry, discovery cursors/hits, sampled profiles, wall watermarks, candidate ranking и preview/debug/production effect ledger.
+- **tests/test_vk_monitor.py** — 14 offline fixture tests.
+- **notebooks/vk-monitor-prototype.ipynb** — read-only Kaggle notebook, без VK write method.
+- **kernel-metadata.template.json** — шаблон private kernel + private cipher/key/checkpoint datasets.
+- **docs/testing/2026-12-22-prototype-test-methodology.md** — staged test methodology.
+
+Статус этого PR: offline прототип и документы проверены локально. Kaggle notebook пока не загружен/не запущен, live VK read не выполнялся. One-off DevCoveer→Kaggle launcher и shared global VibePublish effect/quota ledger ещё не приняты live. Поэтому это не production и не разрешение на размещение комментариев.
+
