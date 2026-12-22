@@ -39,7 +39,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Прежний CI набор содержал **46 fixture test functions** (`51154864422`). Дополнительно добавлены проверки мягкого prefilter, OpenCode JSON и wiring Kaggle Notebook; CI для нового HEAD должен быть принят отдельно. Ни один fixture test не заменяет live OpenCode inference внутри Kaggle.
+GitHub Actions run `51164866137` для кода/Notebook HEAD `903b1b2` завершился success: compileall + **56 тестов** на Python 3.12. Fixture tests не заменяют live OpenCode inference внутри Kaggle.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -102,10 +102,10 @@ COMPLETE Kaggle kernel без dataset checkpoint readback не считаетс�
 
 ## 4. Этап 2 — одноразовый ChatGPT Preview из Kaggle output
 
-Первый Preview получает candidate records из `preview-outbox.json` конкретного одноразового Kaggle run. Это временный handoff первого пилота; постоянное расписание и DevCoveer inbox пока не используются.
+Новый Preview разрешён только из `preview-outbox.json` нового Kaggle run, в котором receipt подтверждает prefilter и OpenCode inference. Outbox исторического smoke-test `rkb-vk-comments-monitor-26122219579c9677` содержит raw wall posts до UR-024 и **не является допустимым shortlist**. Постоянное расписание и DevCoveer inbox пока не используются.
 
 1. ChatGPT получает именно `preview-outbox.json` из output конкретного Kaggle run.
-2. Каждый candidate record содержит точный permalink, полный `original_text`, owner_id/post_id, дату/автора/метрики и доступные attachment references.
+2. Каждый shortlist record содержит точный permalink, полный `original_text`, owner_id/post_id, дату/автора/метрики, `opencode_triage` и доступные attachment references.
 3. Не подменять оригинальный текст сниппетом, не перечитывать исходную стену через VibePublish и не загружать SQLite целиком в ChatGPT.
 4. Извлечь атомарные factual claims, проверить каждый по РКБ, прочитать точные passages и зафиксировать автора, год, печатные страницы, альтернативы/пробелы.
 5. Выбрать draft или abstain; draft должен проходить [редакторский стандарт](../research/comment-style-guide.md), включая отсутствие повторяемых клише и одинаковых начал.
@@ -157,7 +157,7 @@ COMPLETE Kaggle kernel без dataset checkpoint readback не считаетс�
 
 Эта формула — начальная гипотеза для эксперимента, не постоянное требование. В receipts сохраняются сигналы и итоговый rank; веса калибруются после реальных выборок и ручного просмотра preview.
 
-**Граница текущего кода:** `rank_candidates()` реализует формулу и покрыт offline-тестом, но `run_preview_cycle()` пока не вызывает его автоматически: Kaggle не знает quality_score до чтения оригинала и проверки РКБ в ChatGPT. Сейчас collector выдаёт до 30 самых свежих eligible posts с reach/rotation inputs и резервирует их до handoff. На этапе Preview ChatGPT должен сначала оценить каждый оригинал/доказательства, затем назначить quality_score и применить формулу к прошедшим фильтр кандидатам. Автоматический end-to-end top-N selection до выдачи outbox — открытая доработка, её нельзя считать выполненной.
+**Граница текущего кода:** OpenCode выполняет только тематический отбор `keep`/`maybe` и не выставляет итоговую пригодность комментария/качество фактов. ChatGPT сначала проверяет выбранные записи по РКБ; ранжирование по содержательности/охвату применяется только после этой проверки. Старый collector, который отдавал все свежие posts до thematic triage, superseded и не является актуальным способом формирования outbox.
 
 ## 8. Discovery: постепенное расширение портфеля
 
