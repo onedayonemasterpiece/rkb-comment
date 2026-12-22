@@ -44,6 +44,7 @@
 - [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
 - Offline prototype поставлен отдельным приложенным архивом `rkb-comment-vk-monitor-prototype.zip` (read-only module, **15 тестов**, Kaggle notebook и metadata template). Последний локальный прогон: **15 тестов passed** на synthetic transport. Preview candidate резервируется в checkpoint до outbox handoff; профильный review sample включает небольшой фрагмент открытого текста. Исходники прототипа пока не закоммичены в PR #1. Kaggle upload/run и live VK reads/comments ещё не выполнены.
 - Стартовые discovery budgets — только гипотеза первого pilot; оптимальные объёмы выбираются по run receipts. Глобальный production cap нельзя включать до shared atomic ledger для всех ChatGPT tasks/accounts.
+- Приоритетная формула 55/30/15 пока реализована как offline helper: collector отдаёт до 30 свежих кандидатов с метриками, а quality-score и финальный top-N отбор должны выполняться после Preview/проверки РКБ в ChatGPT. Это ещё не сквозная автоматическая ранжировка.
 
 ## Исследовательский журнал
 
