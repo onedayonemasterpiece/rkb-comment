@@ -189,7 +189,7 @@ VibePublish #248 status after this context restore:
 
 Исходники прототипа и Kaggle notebook собраны в приложенный к этой работе архив `rkb-comment-vk-monitor-prototype.zip`:
 - `prototype/vk_monitor.py` — конечный read-only VK API client, signed owner IDs, community/profile sources, discovery cursor/hits, sampled profiles, wall watermark, quality/reach/rotation rank и локальный effect ledger preview/debug/production;
-- `tests/test_vk_monitor.py` — 14 tests passed на synthetic transport;
+- `tests/test_vk_monitor.py` — 15 tests passed на synthetic transport;
 - `notebooks/vk-monitor-prototype.ipynb` — read-only Kaggle notebook, без VK write methods;
 - `kernel-metadata.template.json` — private kernel/dataset template;
 - `README.md` — setup и ограничения.
