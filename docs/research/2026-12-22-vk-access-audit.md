@@ -170,3 +170,21 @@ Work on the rkb-comment project should begin with a small read-only access capab
 UR-021 in the RKB-comment project additionally requires retaining the original post, the exact comment sent by the project, and any replies to that comment as a linked conversation. The current audit establishes the comment-create and exact single-comment readback work prepared in VibePublish PR #248; it does **not** establish that the full reply thread can be enumerated or incrementally read.
 
 Do not infer reply-thread support from `wall.createComment` or `wall.getComment`. A separate exact-post/comment-thread read test is still required: confirm the provider method and VibePublish read surface can return replies to a specific comment, preserve native reply IDs and parent links, and retrieve later additions. No automatic RKB-based reply generation or publishing is part of the current stage.
+
+
+## Correction after owner clarification: Kaggle reads VK directly
+
+Владелец уточнил, что VK должен читать сам Kaggle Notebook изнутри своего runtime. Поэтому схема «ChatGPT/VibePublish читает wall, Kaggle только собирает индекс» не является текущей целевой схемой первого пилота.
+
+Текущая реализация `notebooks/vk-monitor-prototype.ipynb`:
+- получает VK service session из encrypted split-dataset payload;
+- может получить и личную VK session как ограниченный fallback, если первый токен явно отсутствует/недействителен;
+- разрешает `eto_koenig` через VK API и вызывает `wall.get` внутри Kaggle;
+- помещает полный доступный текст и permalink оригинального поста в preview-outbox;
+- не вызывает VibePublish для чтения исходной стены и не пишет в VK.
+
+Ни один token value/cookie не должен попадать в Git, вывод ноутбука, JSON receipt или ChatGPT. Ошибки приватности/прав сообщества не обходятся перебором сессий.
+
+Это исправление описывает реализацию и не меняет исторические наблюдения audit: на момент раннего read-only аудита VibePublish destination resolver не мог читать не принадлежащий ему паблик. Текущий Kaggle path ещё требует реального authenticated run.
+
+VK API schema documents `wall.getComments` with `comment_id` and `thread_items_count` (maximum 10), but the authenticated Kaggle thread-read response and pagination have not yet been verified. See provider schema: https://github.com/VKCOM/vk-api-schema/blob/master/methods/wall/wall.getComments.json.
