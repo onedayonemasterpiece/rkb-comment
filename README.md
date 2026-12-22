@@ -14,7 +14,7 @@
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца, актуальные UR-001—UR-021. UR-021 добавляет сохранение исходного поста, точного опубликованного комментария и replies как связанной переписки; автоответ через РКБ пока только планируется.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — только требования владельца, актуальные UR-001—UR-022. UR-021 описывает сохранение цепочки post → project comment → replies; UR-022 требует естественной вариативной подачи и защиты от AI-клише/повторяющихся паттернов.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
 - [Единое состояние и scheduled ChatGPT handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — актуальная модель Kaggle checkpoint, инкрементального inbox в DevCoveer и синхронизации review. Постоянная история post → project comment → replies остаётся в основной Kaggle SQLite.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
@@ -38,13 +38,16 @@
 
 ## Архитектурное решение по мониторингу
 
-- Выбран один приватный Kaggle Notebook и private checkpoint Dataset; запуск контролирует DevCoveer, а не Kaggle Schedule. В разработке — одноразовые прогоны, без recurring schedule. Runtime secrets передаются двумя private encrypted split datasets; Kaggle API credentials остаются на host. Notebook только читает и готовит preview outbox; ChatGPT читает личные стены и сообщества через VibePublish, проверяет факты РКБ и сначала показывает комментарий текстом. В production публикация автоматическая через VibePublish, с лимитом 40/day только на уровне всего проекта и shared dedupe/quota ledger. Live handoff и checkpoint round-trip ещё не приняты.
-
+- Приватный Kaggle Notebook сам обращается к VK API. Основная сессия чтения — VK service token; optional user session передаётся как ограниченный fallback только на явную ошибку отсутствующего/недействительного токена. Значения сессий остаются в encrypted split datasets, не в коде и не в notebook output.
+- Первый одноразовый пилот читает стену `eto_koenig` напрямую из Kaggle, начиная с последних 30 последовательных доступных постов, и сохраняет полный текст, owner_id/post_id, дату, автора, метрики, permalink и безопасные ссылки на вложения в private SQLite.
+- ChatGPT получает Preview из `preview-outbox.json` Kaggle и проверяет оригинальный текст по РКБ. VibePublish не используется как источник исходной стены; он остаётся единственным writer-контуром для будущих controlled debug/production комментариев.
+- Durable DevCoveer inbox и sync/review actions пока не реализованы/не используются в первом пилоте. Пока используется one-off notebook output. Расписание и production отключены.
+- История точного опубликованного комментария и replies заложена в схеме Kaggle SQLite, но publish receipt ещё не подключён, а VK reply-thread read не принят live.
 ## Прототип и тестирование
 
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md): offline → one-off read-only → preview → controlled debug publish → automatic production.
 - [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
-- Кодовый MVP slice находится в PR #1: `prototype/vk_monitor.py`, `tests/test_vk_monitor.py`, `notebooks/vk-monitor-prototype.ipynb` и шаблоны. В suite 21 fixture-тест; последний зафиксированный локальный прогон дал 20 passed до добавления последнего теста, повторный прогон нужен. Kaggle Notebook не загружен/не запускался; live VK reads и comments не выполнялись. `preview-outbox.json` теперь только диагностический артефакт, не транспорт к ChatGPT.
+- Кодовый MVP slice находится в PR #1: `prototype/vk_monitor.py`, `tests/test_vk_monitor.py`, `notebooks/vk-monitor-prototype.ipynb` и шаблоны. В suite 21 fixture-тест; последний зафиксированный локальный прогон дал 20 passed до добавления последнего теста, повторный прогон нужен. Kaggle Notebook не загружен/не запускался; live VK reads и comments не выполнялись. `preview-outbox.json` используется как временный one-off Preview handoff для первого пилота; durable incremental inbox остаётся будущей, пока не реализованной интеграцией.
 - Основная SQLite хранится и исполняется только в private Kaggle Dataset. DevCoveer не держит её копию; целевой handoff — небольшие batches после каждой обработанной страницы в durable inbox существующего DevCoveer public MCP. Inbox tools ещё не реализованы/не установлены. Scheduled ChatGPT task должна получать посты через `rkb_comment_claim_batch`, а записывать per-post result через `rkb_comment_record_review`. Kaggle connector в последней проверке отвечал `Unauthenticated`, live run не выполнен. Недельный backup планируется как обычный файл в private Yandex Object Storage, без шифрования самой SQLite.
 - Приоритетная формула 55/30/15 пока реализована как offline helper: collector отдаёт до 30 свежих кандидатов с метриками, а quality-score и финальный top-N отбор должны выполняться после Preview/проверки РКБ в ChatGPT. Это ещё не сквозная автоматическая ранжировка.
 - История переписки: сохранять оригинальный пост, точный отправленный комментарий и replies с их provider IDs и parent linkage; схема описана в [corpus-schema.md](docs/research/corpus-schema.md). Автоматические ответы на replies с опорой на РКБ не внедряются.
@@ -55,6 +58,7 @@
 - [VK API методы для discovery личных профилей и сообществ](docs/research/2026-12-22-vk-discovery-api.md)
 - [Первоначальные материалы РКБ и правила их трактовки](docs/research/initial-rkb-evidence.md)
 - [Схема корпуса публикаций, включая комментарии и replies](docs/research/corpus-schema.md)
+- [Редакторский стандарт естественности и вариативности комментариев](docs/research/comment-style-guide.md)
 - [Инструкция scheduled ChatGPT task](docs/operations/CHATGPT_SCHEDULED_TASK.md)
 - [Кандидаты из индекса TeleMax — не подтверждённые оригиналы VK](docs/research/2026-12-22-telemax-post-index.md)
 
