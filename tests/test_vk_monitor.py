@@ -21,6 +21,7 @@ from prototype.vk_monitor import (
     sample_profile,
     sync_comment_replies,
     select_sequential_wall_sample,
+    should_request_visual_review,
 )
 
 
@@ -47,10 +48,74 @@ class VKMonitorTests(unittest.TestCase):
         result = deterministic_post_prefilter(post)
         self.assertTrue(result["send_to_opencode"])
 
-    def test_prefilter_does_not_drop_media_only_post(self):
-        post = {"id": 904, "text": "", "attachments": [{"type": "video", "video": {"id": 7}}]}
-        result = deterministic_post_prefilter(post)
+    def test_prefilter_drops_media_only_post_without_textual_anchor(self):
+        post = {"id": 904, "text": "", "attachments": [{"type": "photo", "photo": {"id": 7}}]}
+        result = deterministic_post_prefilter(post, source_context="локальный гид Калининградской области")
+        self.assertFalse(result["send_to_opencode"])
+        self.assertEqual(result["bucket"], "media_only_without_textual_anchor")
+        self.assertTrue(result["media_unverified"])
+
+    def test_prefilter_keeps_media_post_when_vk_supplies_historical_attachment_text(self):
+        post = {
+            "id": 905, "text": "",
+            "attachments": [{"type": "photo", "photo": {"description": "Кирха XIV века в Романово"}}],
+        }
+        result = deterministic_post_prefilter(post, source_context="гид Калининградской области")
         self.assertTrue(result["send_to_opencode"])
+        self.assertIn("history_or_memory_marker", result["signals"])
+
+    def test_prefilter_uses_text_from_vk_repost_as_historical_context(self):
+        post = {
+            "id": 906,
+            "text": "Ещё один исторический объект области обретает новую жизнь.",
+            "copy_history": [{
+                "owner_id": -190663987, "id": 9711, "date": 1790000000,
+                "text": "Кирха Побетена в Романово, построенная в XIV веке, получила новую кровлю; сохранены старинные росписи.",
+                "attachments": [{"type": "photo", "photo": {"id": 8}}],
+            }],
+        }
+        result = deterministic_post_prefilter(post, source_context="Сергей Привалов, гид Калининград")
+        self.assertTrue(result["send_to_opencode"])
+        self.assertIn("reposted_textual_context", result["signals"])
+        self.assertIn("history_or_memory_marker", result["signals"])
+
+    def test_candidate_persistence_keeps_original_repost_text_and_provenance(self):
+        store = Portfolio()
+        store.add_source(-43714477, "Сергей Привалов")
+        post = {
+            "id": 1175, "date": 1790000000,
+            "text": "Ещё один исторический объект области обретает новую жизнь.",
+            "copy_history": [{
+                "owner_id": -190663987, "id": 9711, "date": 1789990000,
+                "text": "Кирха Побетена в Романово — кирха XIV века; сохранились остатки старинных росписей.",
+            }],
+        }
+        store.save_wall_page(-43714477, [post])
+        row = store.db.execute("SELECT text FROM posts WHERE owner_id=? AND post_id=?", (-43714477, 1175)).fetchone()
+        self.assertIn("Ещё один исторический объект", row["text"])
+        self.assertIn("Кирха Побетена", row["text"])
+        self.assertIn("wall-190663987_9711", row["text"])
+        store.close()
+
+    def test_visual_review_requires_textual_history_context_and_actual_photo(self):
+        triage = {
+            "decision": "maybe", "history_relevance": "plausible",
+            "regional_relevance": "explicit", "historical_anchor": "plausible",
+            "commentability": "medium", "media_unverified": True,
+            "visual_review": "identify_site",
+        }
+        post = {
+            "id": 907,
+            "text": "Экскурсия по Правдинску и Железнодорожному: посмотрим средневековые кирхи и поговорим об истории малых городов области.",
+            "attachments": [{"type": "photo", "photo": {"sizes": [{"url": "https://sun9-1.userapi.com/photo.jpg"}]}}],
+        }
+        self.assertTrue(should_request_visual_review(post, triage))
+        self.assertFalse(should_request_visual_review({**post, "text": ""}, triage))
+        self.assertFalse(should_request_visual_review({
+            **post, "attachments": [{"type": "video", "video": {"id": 9}}],
+        }, triage))
+        self.assertFalse(should_request_visual_review(post, {**triage, "visual_review": "none"}))
+        self.assertFalse(should_request_visual_review(post, {**triage, "history_relevance": "none"}))
 
     def test_shortlist_gate_requires_historical_anchor_and_commentability(self):
         base = {
@@ -343,6 +408,34 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(discover_one_page(reader, store, 77, "friends")["status"], "blocked")
         self.assertEqual(discover_one_page(reader, store, 77, "friends")["status"], "blocked")
         self.assertEqual(calls, ["friends.get"])
+        store.close()
+
+    def test_pending_profile_samples_rotate_across_discovery_relations(self):
+        store = Portfolio()
+        for root, relation, first_id in (
+            (-10, "members", -101),
+            (20, "followers", 201),
+            (21, "friends", 301),
+            (22, "subscriptions", 401),
+        ):
+            store.save_discovery_page(
+                root, relation, offset=0, total=2,
+                user_ids=[first_id, first_id - 1], scanned=2,
+            )
+        first_batch = store.pending_profiles(4)
+        self.assertEqual([x["relation"] for x in first_batch], [
+            "members", "followers", "friends", "subscriptions",
+        ])
+        for row in first_batch:
+            store.save_profile_sample(row["user_id"], {
+                "user_id": row["user_id"], "title": "sample", "audience": 10, "posts": [],
+            })
+            store.assess_profile(row["user_id"], "review", "sample checked")
+        second_batch = store.pending_profiles(4)
+        self.assertEqual({x["relation"] for x in second_batch}, {
+            "members", "followers", "friends", "subscriptions",
+        })
+        self.assertEqual(len({x["user_id"] for x in second_batch}), 4)
         store.close()
 
     def test_profile_sample_is_small_and_waits_for_model_decision(self):
