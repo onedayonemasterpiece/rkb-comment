@@ -120,6 +120,22 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("RATE_LIMIT_ERRORS = {6, 9, 429}", module)
         self.assertIn("self.rate_limited = True", module)
 
+    def test_notebook_exports_a_full_calibration_audit_outside_sqlite(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        output = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        prompt = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn("audit_post=record_post_audit", cycle)
+        self.assertIn("audit_source_sample=record_source_audit", cycle)
+        self.assertIn("triage-audit.json", output)
+        self.assertIn("deterministic_prefilter", output)
+        self.assertIn("source_samples", output)
+        self.assertIn("audit_post", module)
+        self.assertIn("audit_source_sample", module)
+        self.assertIn("первых переселенцев Калининградской области", prompt)
+        self.assertIn("triage_audit_file", output)
+
     def test_notebook_exports_partial_results_after_opencode_provider_quota(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
