@@ -108,6 +108,19 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(calls, ["wall.get"])
         self.assertEqual(reader.request_count, 1)
 
+    def test_reader_stops_when_per_run_request_budget_is_exhausted(self):
+        calls = []
+        reader = VKReader(
+            "fixture",
+            transport=lambda method, params: calls.append(method) or {"response": {"count": 0, "items": []}},
+            max_requests=1,
+        )
+        reader.wall(-10, count=1)
+        with self.assertRaisesRegex(RuntimeError, "VK read budget exhausted"):
+            reader.wall(-10, count=1)
+        self.assertEqual(calls, ["wall.get"])
+        self.assertEqual(reader.request_count, 1)
+
     def test_subscriptions_discovery_normalizes_profiles_and_communities(self):
         def transport(method, params):
             self.assertEqual(method, "users.getSubscriptions")
