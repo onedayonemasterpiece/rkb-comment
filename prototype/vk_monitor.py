@@ -42,7 +42,9 @@ _HISTORY_CONTEXT_RE = re.compile(
     r"крепост\w*|замок\w*|кирх\w*|собор\w*|старин\w*|старый|старое|бывш\w*|"
     r"дореволюц\w*|довоенн\w*|послевоенн\w*|прусс\w*|кёнигсберг\w*|конигсберг\w*|"
     r"восточн\w+\s+прусс\w*|калининград\w*|самби\w*|замланд\w*|краевед\w*|"
-    r"раскопк\w*|археолог\w*|биограф\w*|летопис\w*|воспоминан\w*|фотограф\w*)\b",
+    r"раскопк\w*|археолог\w*|биограф\w*|летопис\w*|воспоминан\w*|фотограф\w*|"
+    r"переселен\w*|первопоселен\w*|освоен\w*|репатриац\w*|"
+    r"стар\w*\s+(?:план\w*|карт\w*))\b",
     re.IGNORECASE,
 )
 _REGION_CONTEXT_RE = re.compile(
@@ -1569,6 +1571,7 @@ def collect_wall(
     reader: VKReader, store: Portfolio, source: Mapping[str, Any], *,
     pages: int = 1, max_new_posts: int = 2,
     triage_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]] | None = None,
+    audit_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], None] | None = None,
     page_size: int = PAGE_SIZE,
 ):
     """Read a small slice of a public wall; persist only high-confidence historical candidates.
@@ -1642,6 +1645,8 @@ def collect_wall(
                 )),
             )
             if not prefilter["send_to_opencode"]:
+                if audit_post is not None:
+                    audit_post(item, source, prefilter, {"decision": "prefilter_excluded"})
                 store.mark_scanned(owner, post_id, published_at, "prefilter_excluded")
                 metrics["prefilter_excluded"] += 1
                 processed_indexes.add(index)
@@ -1650,12 +1655,20 @@ def collect_wall(
             try:
                 triage = dict(triage_post(item, source, prefilter))
             except TriageUnavailable as exc:
+                if audit_post is not None:
+                    audit_post(item, source, prefilter, {
+                        "decision": "triage_error",
+                        "reason": exc.reason,
+                        "retry_after_ms": exc.retry_after_ms,
+                    })
                 metrics["stop_reason"] = exc.reason
                 if exc.retry_after_ms is not None:
                     metrics["retry_after_ms"] = exc.retry_after_ms
                 if exc.context:
                     metrics["stop_context"] = exc.context
                 break
+            if audit_post is not None:
+                audit_post(item, source, prefilter, triage)
             triage_bundle = {"deterministic_prefilter": prefilter, "opencode": triage}
             if high_confidence_comment_candidate(triage):
                 selected = dict(item)
@@ -1709,6 +1722,8 @@ def run_preview_cycle(
     profile_samples: int = 4, posts_per_source: int = 1,
     triage_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]] | None = None,
     triage_source: Callable[[Mapping[str, Any]], Mapping[str, Any]] | None = None,
+    audit_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], None] | None = None,
+    audit_source_sample: Callable[[Mapping[str, Any], Mapping[str, Any]], None] | None = None,
 ):
     """Run a bounded read-only source/wall/discovery cycle inside Kaggle."""
     if triage_post is None or triage_source is None:
@@ -1731,6 +1746,7 @@ def run_preview_cycle(
                 result = collect_wall(
                     reader, store, source, pages=wall_pages,
                     max_new_posts=posts_per_source, triage_post=triage_post,
+                    audit_post=audit_post,
                 )
                 metrics["sources_scanned"] += 1
                 for key in (
@@ -1819,7 +1835,15 @@ def run_preview_cycle(
                         continue
                     metrics["source_samples"] += 1
                     outcome = dict(triage_source(sampled["sample"]))
+                    if audit_source_sample is not None:
+                        audit_source_sample(sampled["sample"], outcome)
                 except TriageUnavailable as exc:
+                    if "sampled" in locals() and sampled.get("status") == "sampled" and audit_source_sample is not None:
+                        audit_source_sample(sampled["sample"], {
+                            "decision": "triage_error",
+                            "reason": exc.reason,
+                            "retry_after_ms": exc.retry_after_ms,
+                        })
                     stop_reason = exc.reason
                     if exc.context:
                         metrics["stop_context"] = exc.context
