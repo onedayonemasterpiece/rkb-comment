@@ -6,7 +6,9 @@
 
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
-**Мониторинг публикаций:** [Архитектурное решение по Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md)
+**Актуальная корректировка архитектуры:** [контроль DevCoveer, секреты и передача кандидатов](docs/approaches/2026-12-22-kaggle-control-plane-restore.md)
+
+**Базовое техническое решение:** [ранний документ Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) — частично superseded корректировкой выше.
 
 ## Требования и рабочие решения
 
@@ -20,7 +22,7 @@
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
 - Проверенная последовательная выборка оригинальных VK-постов пока не получена. Сниппеты и TeleMax-кандидаты не считаются оригиналами и не засчитываются в корпус.
 - Материалы РКБ по нескольким историческим темам найдены, но пока не сопоставлены с конкретными проверенными VK-публикациями.
-- В VibePublish создан чистый [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), commit `d00574bc62e9e7f4f68fd7a66f803b5e1a9bb3ef`, одна ветка поверх актуального `main`, ровно 18 файлов по задаче. Публичные feed/item читаются через VK service/reader; комментарии — через VK user/editor; публикация самостоятельных постов остаётся только в прежнем контуре собственных назначений. После переноса на актуальный `main` выбранный regression/contract/deployment-набор — **167 passed, 187 subtests passed**. Полный `pytest -q` ранее не собрал 17 модулей из-за отсутствующих `telethon` и `playwright`; зависимости не устанавливались. PR открыт и не смержен, production unit не установлен, реальные VK credentials/scopes не проверены и никаких VK постов/комментариев не отправлялось. Старый загрязнённый PR #247 закрыт как заменённый, не merged.
+- В VibePublish открыт [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), HEAD `d00574bc62e9e7f4f68fd7a66f803b5e1a9bb3ef`; он не смержен и не установлен. Локальный targeted suite: 167 passed, 187 subtests passed. Последний GitHub Actions run завершился failure на `test_vk_permalink_does_not_grant_another_group` (KeyError `error`) и `test_vk_exact_key_and_no_fallback` (DomainError: approved VK service token missing). Live read exact permalink не проверен; ничего в VK не отправлялось.
 - Никаких VK-комментариев и постов в рамках этой работы не отправлялось.
 
 ## Рабочие принципы
@@ -34,7 +36,7 @@
 
 ## Архитектурное решение по мониторингу
 
-- Выбран первый контур: один автономный Kaggle Notebook, приватный versioned Dataset для checkpoint, SQLite внутри notebook и OpenCode только для первичного triage. PostgreSQL, WSS и отдельный MCP на старте не добавляются. Решение ещё не реализовано и требует live-приёмки.
+- Выбран один Kaggle Notebook и private checkpoint Dataset, но запуск теперь контролирует DevCoveer (существующий Agent-Crew timer/interval), а не Kaggle schedule. Runtime secrets передаются двумя private encrypted split datasets по EventsBot-паттерну; Kaggle API credentials остаются на host. Компактный ChatGPT outbox — `candidate_id` + permalink. Handoff и checkpoint round-trip пока не приняты live; см. [актуальную корректировку](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
 
 ## Исследовательский журнал
 
