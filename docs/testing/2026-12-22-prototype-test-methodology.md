@@ -1,9 +1,11 @@
 # Методика тестирования и запуска VK-мониторинга
 
 **Дата:** 22 декабря 2026  
-**Статус:** read-only live-приёмка первого общего Kaggle Notebook выполнена; preview/outbox создан. РКБ-фактчек кандидатов, profile-source live test, reply-thread read и любые публикации ещё не выполнялись.
+**Статус:** read-only live-приёмка первого общего Kaggle Notebook выполнена; это был smoke-test чтения без OpenCode. Новый Kaggle/OpenCode triage код пока не имеет live receipt.
 
 ## 1. Режимы работы
+
+**Корректировка 22.12.2026 (UR-024):** wall read count — это не число кандидатов. Полные тексты обрабатываются в памяти Kaggle; OpenCode внутри Kaggle выполняет только тематический triage. SQLite и ChatGPT outbox получают лишь `keep`/`maybe`. Старый run ниже — smoke-test до triage, не доказательство shortlist.
 
 | Этап | Что выполняется | Что может попасть в VK |
 |---|---|---|
@@ -37,7 +39,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-Текущий CI набор содержит **46 fixture test functions**; GitHub Actions run `51154864422` завершился success: `compileall` прошёл, `Ran 46 tests`. Эти тесты используют синтетический VK transport; live evidence для одного community source подтверждено отдельно Kaggle run receipt и SQLite readback.
+Прежний CI набор содержал **46 fixture test functions** (`51154864422`). Дополнительно добавлены проверки мягкого prefilter, OpenCode JSON и wiring Kaggle Notebook; CI для нового HEAD должен быть принят отдельно. Ни один fixture test не заменяет live OpenCode inference внутри Kaggle.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -45,12 +47,15 @@ Fixture-набор использует синтетический VK transport.
 
 ## 3. Этап 1 — one-off read-only Kaggle запуск для первого паблика
 
+### Исторический smoke-test до UR-024
+
+
 Первый live-прогон выполнен 22.12.2026:
 1. DevCoveer job `job_2a3656f7f0f0192df711667b` запустил launcher из RKB workspace; Kaggle owner `zigomaro` получен из защищённого `/home/dev/.env`.
 2. В Kaggle передана только dedicated session `VK_USER_TOKEN_RKB_COMMENTS` в encrypted private Dataset `zigomaro/rkb-vk-comments-secret-26122219579c9677`; Fernet key передан отдельным private Dataset `zigomaro/rkb-vk-comments-key-26122219579c9677`.
 3. Notebook identity — общий `zigomaro/rkb-vk-comments-monitor`, kernel_id `154177798`, version 1, `private=true`. Конфиг первого запуска содержал один source `eto_koenig`, но код принимает массив сообществ и публичных профилей.
-4. Kaggle status history: `QUEUED → RUNNING → COMPLETE`. Вызовы VK прошли; receipt использует `VK_USER_TOKEN_RKB_COMMENTS`, `wall_total=96562`, `wall_items_fetched=31`, `wall_items_returned=30`, `posts_saved=30`, `candidates_enqueued=30`.
-5. Независимый SQLite readback подтвердил `sources=1`, `posts=30`, `candidate_queue=30`, `runs=1`. Из 30 постов 24 имеют текст, 6 — media-only/empty; Preview содержит все 30 записей, но media-only нельзя считать готовыми к содержательному комментированию без доступа к самому медиа.
+4. Kaggle status history: `QUEUED → RUNNING → COMPLETE`. Вызовы VK прошли; receipt использует `VK_USER_TOKEN_RKB_COMMENTS`, `wall_total=96562`, `wall_items_fetched=31`, `wall_items_returned=30`. В старом pre-triage коде были `posts_saved=30`, `candidates_enqueued=30`; это не shortlist и не число постов, пригодных для ChatGPT.
+5. Независимый SQLite readback старого прототипа подтвердил `sources=1`, `posts=30`, `candidate_queue=30`, `runs=1`. Эти 30 строк были сохранены до UR-024 и не должны трактоваться как кандидаты. В новом потоке в SQLite записываются только `keep`/`maybe`; 24 text / 6 media-only — диагностическая статистика прежнего чтения, не будущая квота или ожидание.
 6. `preview-outbox.json`, `run-receipt.json`, SQLite и Kaggle session log сохранены в `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122219579c9677/`. VK writes не было.
 7. Automatic private Dataset checkpoint versioning и durable DevCoveer inbox пока не реализованы; SQLite текущего run — output artifact, а не ещё восстановленное долговременное состояние.
 
