@@ -1,5 +1,5 @@
 {
-  "id": "<KAGGLE_USERNAME>/rkb-vk-monitor-prototype",
+  "id": "<KAGGLE_USERNAME>/rkb-vk-comments-monitor",
   "code_file": "vk-monitor-prototype.ipynb",
   "language": "python",
   "kernel_type": "notebook",
@@ -11,6 +11,6 @@
     "<KAGGLE_USERNAME>/<PRIVATE_KEY_DATASET_WITH_fernet.key>",
     "<KAGGLE_USERNAME>/<PRIVATE_CHECKPOINT_DATASET_IF_PRESENT>"
   ],
-  "title": "rkb-vk-monitor-prototype",
-  "slug": "rkb-vk-monitor-prototype"
+  "title": "rkb-vk-comments-monitor",
+  "slug": "rkb-vk-comments-monitor"
 }
