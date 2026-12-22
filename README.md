@@ -21,8 +21,8 @@
 
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
 - Проверенная последовательная выборка оригинальных VK-постов пока не получена. Сниппеты и TeleMax-кандидаты не считаются оригиналами и не засчитываются в корпус.
-- Материалы РКБ по нескольким историческим темам найдены, но пока не сопоставлены с конкретными проверенными VK-публикациями.
-- В VibePublish открыт [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), HEAD `d00574bc62e9e7f4f68fd7a66f803b5e1a9bb3ef`; он не смержен и не установлен. Локальный targeted suite: 167 passed, 187 subtests passed. Последний GitHub Actions run завершился failure на `test_vk_permalink_does_not_grant_another_group` (KeyError `error`) и `test_vk_exact_key_and_no_fallback` (DomainError: approved VK service token missing). Live read exact permalink не проверен; ничего в VK не отправлялось.
+- Материалы РКБ по трём темам найдены (дуб в Бабушкино, хронология Мазурского канала, немецкое население 1945–1948); расхождение дат исторической церкви остаётся нерешённым. Ни один материал пока не сопоставлен с конкретной проверенной VK-публикацией. TeleMax дал 10 `candidate_only` тем, но не предоставил прямые permalink и оригинальные тексты; verified VK corpus сейчас 0.
+- В VibePublish открыт [PR #248](https://github.com/onedayonemasterpiece/vibepublish/pull/248), текущий HEAD `c94ea40e8db471ba460a4f3c2f783a12910d5061`; не смержен и не установлен. Исправлены два устаревших regression fixtures. Локально 9 targeted public-read tests passed; credential test прошёл `py_compile`, но полный запуск локально блокируется отсутствующим `telethon`; широкий локальный runtime-набор также выявил 15 отдельных SVG/resvg environment failures при 32 passing. Новый GitHub Actions run `51062578680` на указанном HEAD ещё выполняется; Telegram P0 gates на Python 3.12/3.13 уже passed, окончательный CI result не подтверждён. Live read exact permalink не проверен.
 - Никаких VK-комментариев и постов в рамках этой работы не отправлялось.
 
 ## Рабочие принципы
