@@ -158,6 +158,7 @@ Discovery охватывает публичные участники communities
 
 Полная проверка всех 9 файлов репозитория main добавила важные ограничения:
 
+- `- `docs/research/2026-12-22-vk-discovery-api.md`: карта read-only методов `groups.getMembers`, `users.getFollowers`, `friends.get`, `wall.get`, а также privacy и offset-pagination ограничений.
 - `docs/research/2026-12-22-vk-access-audit.md`: предыдущая архитектура VibePublish не умела читать чужой public feed (resolver требовал publish/admin destination) и не имела VK comment action (нет `wall.createComment`, reply только MAX). Это причина работы PR #248.
 - `docs/research/corpus-schema.md`: цель 30–50 последовательных реальных постов «Это Кёниг, детка!». Каждая запись должна иметь точный permalink, оригинальный текст и source receipt, а фактические утверждения разбиваются на отдельные claims, для которых фиксируются точные RKB passages, printed pages и альтернативы.
 - `docs/research/2026-12-22-telemax-post-index.md`: TeleMax дал 10 темовых кандидатов (2–20 Dec 2026), но это aggregator snippets без оригинального текста, permalink и native IDs. Все они только `candidate_only`, не входят в verified corpus.
