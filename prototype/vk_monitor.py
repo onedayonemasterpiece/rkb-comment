@@ -140,11 +140,17 @@ class VKReader:
             raise VKAPIError("users.get")
         return dict(data[0])
 
-    def wall(self, owner_id: int, *, offset: int = 0, count: int = PAGE_SIZE) -> dict[str, Any]:
+    def wall(
+        self, owner_id: int, *, offset: int = 0, count: int = PAGE_SIZE, filter: str = "owner"
+    ) -> dict[str, Any]:
         owner_kind(owner_id)
         if type(offset) is not int or offset < 0 or type(count) is not int or not 1 <= count <= PAGE_SIZE:
             raise ValueError("invalid wall page")
-        data = self.call("wall.get", {"owner_id": owner_id, "offset": offset, "count": count})
+        if filter not in {"owner", "others", "all"}:
+            raise ValueError("invalid wall filter")
+        data = self.call("wall.get", {
+            "owner_id": owner_id, "offset": offset, "count": count, "filter": filter
+        })
         if not isinstance(data, Mapping) or not isinstance(data.get("items"), list):
             raise VKAPIError("wall.get")
         return {"count": _count(data), "items": data["items"]}
@@ -164,7 +170,11 @@ class VKReader:
         })
         if not isinstance(data, Mapping) or not isinstance(data.get("items"), list):
             raise VKAPIError("wall.getComments")
-        return {"count": _count(data), "items": data["items"]}
+        return {
+            "count": _count(data),
+            "current_level_count": _count(data, "current_level_count"),
+            "items": data["items"],
+        }
 
     def discovery_page(self, root_owner_id: int, relation: str, *, offset: int, count: int) -> dict[str, Any]:
         if type(offset) is not int or offset < 0 or type(count) is not int or not 1 <= count <= PAGE_SIZE:
@@ -1129,32 +1139,47 @@ def run_preview_cycle(reader: VKReader, store: Portfolio, run_id: str, *, wall_s
 
 
 def sync_comment_replies(
-    reader: VKReader, store: Portfolio, owner_id: int, post_id: int, comment_id: int, *, pages: int = 1
+    reader: VKReader, store: Portfolio, owner_id: int, post_id: int, comment_id: int, *, pages: int = 20
 ) -> dict[str, int]:
-    """Read one registered project's VK comment thread and persist its replies."""
+    """Read the specific parent comment's direct replies, paging by the returned total."""
     if type(pages) is not int or not 1 <= pages <= 20:
         raise ValueError("reply page count must be 1..20")
-    received = saved = 0
-    for page_number in range(pages):
-        page = reader.comment_replies(
-            owner_id, post_id, comment_id, offset=page_number * 100, count=100
-        )
+    received = saved = offset = 0
+    total: int | None = None
+    for _ in range(pages):
+        page = reader.comment_replies(owner_id, post_id, comment_id, offset=offset, count=100)
         raw_items = page["items"]
+        total = page["count"]
         replies = []
         for item in raw_items:
-            if not isinstance(item, Mapping):
+            if not isinstance(item, Mapping) or item.get("id") == comment_id:
                 continue
             thread = item.get("thread")
-            if isinstance(thread, Mapping) and isinstance(thread.get("items"), list):
-                replies.extend(reply for reply in thread["items"] if isinstance(reply, Mapping))
-            elif item.get("id") != comment_id:
-                replies.append(item)
+            if isinstance(thread, Mapping) and _count(thread) > len(thread.get("items") or []):
+                raise RuntimeError(
+                    "VK returned a truncated nested reply thread; refusing to mark it fully checked"
+                )
+            replies.append(item)
         result = store.save_comment_replies(owner_id, post_id, comment_id, replies)
         received += result["received"]
         saved += result["saved"]
-        if len(raw_items) < 100:
-            break
+        offset += len(raw_items)
+        if not raw_items or offset >= total:
+            return {"received": received, "saved": saved}
+    if total is not None and offset < total:
+        raise RuntimeError("VK reply thread exceeds the configured page bound; not fully checked")
     return {"received": received, "saved": saved}
+
+
+def select_sequential_wall_sample(items: Sequence[Mapping[str, Any]], limit: int) -> list[Mapping[str, Any]]:
+    """Exclude the pinned item, then preserve VK's newest-first owner-wall order."""
+    if type(limit) is not int or not 1 <= limit <= 50:
+        raise ValueError("wall sample limit must be 1..50")
+    posts = [
+        item for item in items
+        if isinstance(item, Mapping) and item.get("is_pinned") not in (True, 1, "1")
+    ]
+    return posts[:limit]
 
 
 def rank_candidates(items: Sequence[Mapping[str,Any]], *, limit: int=5):
