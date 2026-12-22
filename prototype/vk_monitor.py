@@ -30,7 +30,7 @@ PAGE_SIZE = 100
 DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
-    "users.getFollowers", "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
+    "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
     "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
@@ -535,9 +535,6 @@ class VKReader:
                 "offset": offset, "count": count,
             })
             method = "groups.getMembers"
-        elif relation == "followers" and root_owner_id > 0:
-            data = self.call("users.getFollowers", {"user_id": root_owner_id, "offset": offset, "count": count})
-            method = "users.getFollowers"
         elif relation == "friends" and root_owner_id > 0:
             data = self.call("friends.get", {"user_id": root_owner_id, "offset": offset, "count": count})
             method = "friends.get"
@@ -1774,16 +1771,28 @@ def run_preview_cycle(
                 break
 
         if stop_reason is None:
-            jobs = []
+            relation_queues = {"managers": [], "friends": [], "subscriptions": []}
             for source in store.sources(300):
-                # Community roots expose a narrow manager list; personal roots use
-                # public friends and subscriptions. Never scan all community members.
+                # Community roots expose only their public manager list; personal
+                # roots expose friends and subscriptions. Never enumerate all members.
                 relations = ["managers"] if source["kind"] == "community" else ["friends", "subscriptions"]
                 for relation in relations:
                     state = store.discovery_state(source["owner_id"], relation)
                     if not state["complete"] and not state["blocked"]:
-                        jobs.append((state.get("updated_at") or "", source["owner_id"], relation))
-            for _, root_id, relation in sorted(jobs)[:discovery_pages]:
+                        relation_queues[relation].append(
+                            (state.get("updated_at") or "", source["owner_id"], relation)
+                        )
+            jobs = []
+            relation_order = ("managers", "friends", "subscriptions")
+            position = 0
+            while len(jobs) < discovery_pages and any(
+                position < len(relation_queues[relation]) for relation in relation_order
+            ):
+                for relation in relation_order:
+                    if position < len(relation_queues[relation]) and len(jobs) < discovery_pages:
+                        jobs.append(relation_queues[relation][position])
+                position += 1
+            for _, root_id, relation in jobs:
                 try:
                     result = discover_one_page(reader, store, root_id, relation)
                     metrics["discovery_pages"] += 1
