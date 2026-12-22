@@ -1,46 +1,58 @@
-# Scheduled ChatGPT task: read Kaggle outbox and prepare RKB-grounded previews
+# Scheduled ChatGPT task: claim incremental RKB candidate batches
 
-This is the task's operating prompt. Replace the Kaggle username and kernel slug only after the private Notebook exists and its output is readable from the Kaggle app.
+This is the operating prompt for the single scheduled Preview consumer. It must use the connected **DevCoveer** tools; it must not wait for Kaggle Notebook output or download the SQLite database.
 
-## Connection requirements
+## Required connected applications
 
-The same ChatGPT task/chat must have these connected apps available:
+- **DevCoveer**: tools named rkb_comment_claim_batch and rkb_comment_record_review. They read and update the durable incremental inbox.
+- **VibePublish**: read the exact VK post by permalink. No write call in Preview.
+- **Regional Knowledge Base (RKB)**: search and read the complete source passages and printed pages, not only titles/snippets.
 
-- **Kaggle** — read the private Notebook metadata and download its output file.
-- **VibePublish** — read the exact VK post by permalink. Do not publish during Preview.
-- **RKB knowledge search** — search the actual regional knowledge base and read source passages/pages, not just titles or search snippets.
+Do not activate this scheduled task until both DevCoveer tools appear in its connected-app tool list and a real tool call returns an accepted test batch.
 
-A scheduled task can use connected tools/apps available to its chat. Use an existing-chat task so its conversation context preserves the last processed run ID.
+## Exact candidate retrieval
 
-## Exact data path
+At the start of each scheduled occurrence:
 
-1. Call Kaggle \`get_notebook_info\` for the configured \`userName\` and \`kernelSlug\`.
-2. Verify that a completed Notebook version exists. Get that version number from the result.
-3. Call Kaggle \`download_notebook_output\` with \`ownerSlug\` (the same value as Kaggle \`userName\`), \`kernelSlug\`, the exact completed \`versionNumber\`, and \`filePath="preview-outbox.json"\`.
-4. Parse the returned JSON. Require \`schema_version=1\`, non-empty \`run_id\`, \`request_key\`, and a \`candidates\` array. If the file is absent, malformed, or the Notebook did not complete, report that no new batch is available; do not guess a URL or query another Dataset.
-5. Compare \`run_id\` with \`last_processed_run_id\` in this task's existing chat context. If equal, do nothing. If different, process this batch and record the run ID in the task response/context.
+1. Form a stable request key for this occurrence, e.g. rkb-preview:<scheduled-run-UTC-timestamp>. Keep using the exact same request key if the same occurrence retries after an error.
+2. Call DevCoveer tool rkb_comment_claim_batch with that request_key and limit=10.
+3. Read the returned tool result. It contains candidate records directly in the ChatGPT task context: candidate_id, owner_id, post_id, permalink, source type/title, published date, audience, post views/engagement and contact-rotation signals.
+4. If there are no candidates, report the queue is empty and finish. Do not fetch a Kaggle Notebook output as a fallback, and do not invent candidate URLs.
+5. The same request_key is idempotent. A repeated tool call returns the remaining unreviewed candidates in that claim. Another task cannot claim candidates held by a live claim.
 
-The task downloads **only** \`preview-outbox.json\`, never \`vk-monitor.sqlite3\`. There is no custom claim API or separate queue server: the Notebook has already claimed and reserved the batch in the canonical Kaggle SQLite checkpoint before it wrote the output.
+This is the only supported transport into the scheduled task. The Notebook sends each finished page's selected candidates to the inbox as soon as the page has been committed; completion of the full Kaggle kernel is not required.
 
-## Candidate analysis
+## Per-candidate analysis
 
-For each candidate:
+For every returned candidate:
 
-1. Validate the pair \`owner_id + post_id\` against its permalink. Read that exact original publication using VibePublish; never write a comment based on a title, aggregator, snippet or outbox metrics.
-2. Extract atomic factual claims from the VK post. Search RKB using the claims, then read the actual passages. Record the exact work/title, author, year, printed page and what the passage does and does not support. Look for independent or conflicting evidence where relevant.
-3. Decide whether a comment adds something genuinely useful: a supported fact, chronology clarification, context, alternative source/version, careful correction, or a specific evidence-based question. If not, abstain and say why.
-4. Assign a quality score only after reading the original and the RKB passages. Then rank only draft-eligible candidates using quality first, reach second and rotation third. Do not let reach or rotation rescue a weak or unsupported comment.
-5. Return the run ID, processed candidate IDs, exact permalinks, concise evidence, proposed comment text and abstentions. In Preview, never call a VibePublish write action.
+1. Verify owner_id/post_id against the exact VK permalink and read that original post through VibePublish. Never write based on an aggregator snippet, outbox preview, source title or metrics alone.
+2. Extract atomic factual claims from the original publication.
+3. Search RKB using those claims and relevant names/place-name variants; read the actual passages and page images/text as appropriate. Record bibliographic title, author, year, exact printed page and what the passage establishes or does not establish. Check alternative/conflicting evidence where relevant.
+4. Decide whether there is a useful, proportionate, source-backed addition: contextual fact, chronology clarification, competing source version, careful correction or precise question. A weak thematic match is insufficient.
+5. If evidence is insufficient, choose abstain and give the reason. Do not manufacture a comment merely to fill a batch.
+6. Score draft-eligible candidates only after original-post and RKB review. Evidence/quality is the eligibility gate; reach and rotation order only eligible candidates.
+7. Immediately call DevCoveer tool rkb_comment_record_review for this candidate using the same request_key. Save either:
+   - decision=draft with draft_comment, quality_score, claims, exact rkb_evidence/citations and strategy; or
+   - decision=abstain with abstain_reason and the sources/claims checked.
+8. Do not wait until all candidates have been processed before saving the first review.
+
+Per-candidate writes are idempotent. If the task fails after recording some results, a later claim will return only the unprocessed candidates after the lease expires. Do not request a second claim under a new request key just to retry the same occurrence.
+
+## User-facing response
+
+Return a concise but inspectable Preview result:
+- source and permalink;
+- one-paragraph summary of what the RKB passages support, with exact bibliographic page references;
+- proposed comment text, or an explicit abstain reason;
+- total candidates claimed, drafted and abstained.
+
+Never call VibePublish write/comment/publish or engage actions. Preview must not create a VK effect.
+
+## Explicit non-fallback rule
+
+Do not call Kaggle get_notebook_info/download_notebook_output for candidate retrieval. The Notebook output is a diagnostic artifact only. Do not read or download the main SQLite file. The durable inbox tool response is the source of candidates for this task.
 
 ## Production boundary
 
-The same data-fetch mechanism can later be used by production, but this Preview prompt must not be silently switched into publishing. Production is a separate accepted configuration: fully automatic VibePublish writing, one project-wide effect key per \`owner_id + post_id\`, reconciliation of uncertain outcomes, provider readback, and a single 40/day project-wide maximum. These controls have not passed live acceptance.
-
-## Exact task placeholders
-
-- Kaggle owner username: \`<KAGGLE_USERNAME>\`
-- Kaggle Notebook slug: \`rkb-vk-monitor-prototype\`
-- Output file: \`preview-outbox.json\`
-- Expected file schema: \`schema_version=1\`
-
-The task is not ready to activate until Kaggle authentication and a real private Notebook output download have both been tested from the same connected-app context that the scheduled task will use.
+This task is Preview-only. Production later uses the same durable inbox but a separately accepted VibePublish writer/effect-ledger path. It must enforce the project-wide maximum of 40 confirmed historical comments per calendar day across every task/account and globally deduplicate owner_id + post_id. These controls have not yet passed live acceptance; do not publish from this task.
