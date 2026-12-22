@@ -1,11 +1,11 @@
 # Методика тестирования и запуска VK-мониторинга
 
-**Дата:** 22 декабря 2026  
-**Статус:** OpenCode soft-triage принят live в Kaggle version 6 (`rkb-vk-monitor-20261222T212140Z`, COMPLETE). Старый v1 запуск остаётся историческим smoke-test без тематического отбора.
+**Обновлено:** 23 декабря 2026  
+**Статус:** v6 остаётся принятым live triage-run. Kaggle v7 завершился Failed из-за OpenCode `provider.free-limit` / HTTP 429; все 47 persisted scan marks вручную проверены по оригинальным VK-постам. В PR #1 добавлены full per-run calibration audit и ограниченный crawler. Изолированная локальная проверка затронутых Python-модулей и Notebook — 71/71 тестов passed; новая версия Notebook ещё не прошла live Kaggle acceptance.
 
 ## 1. Режимы работы
 
-**Корректировка 22.12.2026 (UR-024):** wall read count — это не число кандидатов. Полные тексты обрабатываются в памяти Kaggle; OpenCode внутри Kaggle выполняет только тематический triage. SQLite и ChatGPT outbox получают лишь `keep`/`maybe`. Старый run ниже — smoke-test до triage, не доказательство shortlist.
+**Корректировка 23.12.2026 (UR-024/025/027):** wall read count — не число кандидатов. OpenCode выполняет только тематический triage внутри Kaggle; SQLite и candidate queue получают только high-confidence `keep`. В калибровке отдельный временный `triage-audit.json` содержит оригинальные данные и решения всех категорий (`keep`, `maybe`, `exclude`, prefilter) плюс source samples, чтобы проверять false positives/negatives. В production full audit export отключается, от не-shortlist остаётся только ID-level mark. Старый v1 run — smoke-test до triage, не shortlist.
 
 | Этап | Что выполняется | Что может попасть в VK |
 |---|---|---|
@@ -28,7 +28,7 @@ Fixture-набор использует синтетический VK transport.
 Проверяются:
 - идентичность публикации owner_id + post_id, включая отрицательный owner_id для сообщества и положительный для профиля;
 - чтение через конечный allowlist методов VK API;
-- groups.getMembers, users.getFollowers, friends.get и хранение cursor/offset;
+- groups.getMembers (bounded public member pages), users.getFollowers, friends.get, users.getSubscriptions и хранение cursor/offset;
 - сохранение всех путей discovery для одного профиля и глобальная дедупликация его ID;
 - остановка при закрытом списке/стене без обхода ограничений приватности;
 - малая выборка открытых профильных публикаций и решение включить/исключить профиль;
@@ -39,7 +39,7 @@ Fixture-набор использует синтетический VK transport.
 - сохранение unknown после потерянной квитанции без новой попытки под другим request key;
 - резервирование production-слотов при конкурирующих операциях и учёт публикации, подтверждённой уже после полуночи.
 
-GitHub Actions run `51165728382` для актуального кода/Notebook HEAD `7e18e0c` завершился success: compileall + **57 тестов** на Python 3.12; дополнительно компилируется каждая code cell Notebook. Fixture tests не заменяют live OpenCode inference внутри Kaggle.
+Исторические GitHub Actions run `51165728382` (57 tests) и `51175349357` (58 tests) относятся к предыдущим HEAD. Для текущих изменений PR #1 выполнен изолированный локальный прогон **71/71 tests passed** (Python 3.14), включая компиляцию каждой code cell Notebook и проверку embedded-source sync. Это не GitHub Actions run и не заменяет live OpenCode inference внутри Kaggle.
 
 Важные регрессии:
 - каждый preview candidate резервируется в local checkpoint до выдачи outbox. Следующий run или другая task не может повторно забрать ту же пару owner_id + post_id;
@@ -70,9 +70,9 @@ GitHub Actions run `51165728382` для актуального кода/Notebook
 
 Notebook остаётся read-only. VibePublish — единственный VK writer. Секреты в kernel выводятся только как факт наличия; их значения не логируются.
 
-### Начальные ограниченные бюджеты
+### Исторические начальные бюджеты (до UR-027)
 
-| Операция | Начальный лимит на один запуск |
+| Операция | Начальный лимит v1 |
 |---|---:|
 | Стены уже включённых источников | 3 источника |
 | Страницы стены на источник | 1 × 100 записей |
@@ -82,7 +82,25 @@ Notebook остаётся read-only. VibePublish — единственный VK
 | Inbox batch size | 10 кандидатов, максимум 30 |
 | Методы записи VK из Notebook | 0 |
 
-Фактические лимиты должны быть подтверждены live receipts и требованиями API. Увеличивать порцию следует только после наблюдения времени ответа, ошибок/429, прироста новых ID, числа новых качественных источников и размера checkpoint.
+### Текущие калибровочные ограничения в PR #1 (ещё не live-приняты)
+
+| Операция | Максимум на один запуск |
+|---|---:|
+| Стены включённых источников | 20, с чередованием communities/profiles |
+| Новых постов на одну стену | 1 |
+| Discovery pages | 4 × 25 ID = до 100 обнаруженных IDs |
+| Новых source samples | 4 источника |
+| Постов в каждом source sample | 5 последних публичных постов |
+| OpenCode post triage | до 20 вызовов |
+| OpenCode source triage | до 4 вызовов |
+| **OpenCode triage total** | **до 24 вызовов** |
+| VK read requests | максимум 60 |
+| Пауза между VK requests | 2,0–4,5 секунды |
+| VK write methods in Notebook | 0 |
+
+Community discovery читает небольшие страницы открытого member list; profile discovery rotates followers/friends/subscriptions. Курсоры и globally seen IDs сохраняются в имеющейся SQLite. Все параметры имеют жёсткий верхний clamp в Notebook; live время и количество полученных ID ещё надо измерить.
+
+На фазе настройки каждый run должен выгружать full `triage-audit.json` и проходить ручную проверку всех decision categories. Это отдельный output artifact; в SQLite не записывать тексты maybe/exclude/prefilter. Перед production audit output выключить.
 
 ### Что происходит при падении kernel
 
@@ -171,15 +189,28 @@ COMPLETE Kaggle kernel без dataset checkpoint readback не считаетс�
 ## 8. Discovery: постепенное расширение портфеля
 
 Обход начинается от seed-сообществ и уже включённых профилей:
-- для сообщества — открытый список участников через groups.getMembers;
-- для личного профиля — публично доступные подписчики через users.getFollowers и друзья через friends.get;
-- каждый найденный user ID сохраняется глобально, а отдельная таблица хранит все пути обнаружения: исходный профиль/сообщество, relation и дату первого нахождения;
-- discovery cursor хранится отдельно для каждого (root_id, relation);
-- новому профилю читаются только несколько последних открытых постов; ChatGPT получает небольшой sample и решает, включать ли профиль в постоянный monitoring portfolio;
-- excluded profile не остаётся в активном источнике; его sample-тексты удаляются из рабочего корпуса, сохраняется только запись о решении и discovery identity;
-- закрытые/недоступные списки и стены отмечаются blocked; нет обхода приватности, браузерных обходов login-wall или подмены токена.
+- для сообщества — небольшие страницы открытого member list через groups.getMembers, по 25 ID за страницу и не более четырёх discovery pages за run;
+- для личного профиля — публично доступные followers через users.getFollowers, friends через friends.get и subscriptions через users.getSubscriptions;
+- relation queues чередуются (members/followers/friends/subscriptions), чтобы один большой список не вытеснял остальные;
+- каждый найденный user/group ID сохраняется глобально, отдельная таблица сохраняет все пути обнаружения: исходный root, relation и дату первого нахождения;
+- cursor хранится отдельно для каждой пары (root_id, relation);
+- не более четырёх новых источников за run проходят sample из пяти последних открытых постов и отдельное решение include/review/exclude; автоматически добавляется только include;
+- excluded/review source sample-тексты остаются вне долговременной SQLite; сохраняются только profile metadata, decision и discovery identity;
+- закрытые/недоступные списки и стены отмечаются blocked; нет обхода приватности, браузерных обходов login-wall, token fallback или обхода VK rate limit.
 
 VK API использует offset pagination, поэтому список может изменяться между страницами. Cursor/overlap и фактическую полноту последовательного обхода нужно проверить на живых списках до заявления о гарантированном полном проходе. Уже увиденные ID дедуплицируются даже если API повторно вернул их на другой странице или по другому пути.
+
+## 8.1. Полный QA-аудит на фазе калибровки (UR-027)
+
+Проверяется не только shortlist, но и все строки `triage-audit.json`: `keep`, `maybe`, `exclude`, deterministic prefilter rejects и source samples. Для каждого поста сопоставляются точный owner/post ID, permalink, источник, исходный текст, доступные текстовые attachment descriptions, deterministic signals и полный OpenCode decision.
+
+- `keep`: проверять ложноположительный отбор и реальный потенциал дополнительного исторического контекста.
+- `maybe`: искать missed positives — например, музейные/архивные анонсы с конкретной регионально-исторической темой, краткие тексты и неявные топонимы. Для неоднозначности из-за фото/видео не домысливать медиа.
+- `exclude`: проверять ложные исключения; локальность источника не делает каждый пост историческим.
+- `prefilter_excluded`: проверять, что у оригинала действительно нет ни текста, ни вложений.
+- `source_samples`: проверять include/review/exclude и не включать профиль/паблик по одному названию/аудитории.
+
+Каждый тип ошибки должен приводить к конкретному примеру, корректировке deterministic markers/prompt/settings и regression test. Пример v7: выставка «Багаж истории» о первых переселенцах Калининградской области получила `maybe`; prompt и history markers уточнены. Визуальное содержимое фото/видео не считается проверенным, если его фактически не просматривали. В production full audit export отключается; SQLite оставляет только ID-level scan marks для не-shortlist.
 
 ## 9. Что должно быть доказано перед переходом дальше
 
