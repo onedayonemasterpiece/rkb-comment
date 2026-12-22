@@ -20,6 +20,12 @@ The implementation is deliberately read-only. Its method allowlist contains exac
 
 The current VKCOM API schema set pinned by the method reference is API v5.199. Its method definitions list service-token authorization for the selected read methods used by this prototype: groups.getById, groups.getMembers, users.get, users.getFollowers, friends.get and wall.get. This establishes that a service-token read path is supported by the API schema; it does **not** prove the configured project's token is valid, has access to a particular resource, avoids rate limits, or returns private lists. The configured token must be verified only in a bounded one-off read-only run, without exposing its value.
 
+## Service-token support and live boundary
+
+The checked VKCOM schema is API version 5.199. Its current method definitions list `service` in `access_token_type` for all six read methods used by this prototype: `groups.getById`, `groups.getMembers`, `users.get`, `users.getFollowers`, `friends.get` and `wall.get`. In particular, `groups.getMembers`, `users.getFollowers`, `friends.get` and `wall.get` all support the service-token read path in the schema. `groups.getMembers` allows up to 1,000 records per request; `wall.get` allows up to 100. The prototype deliberately starts with 100-item pages for all discovery methods to keep the first pilot conservative.
+
+This schema evidence proves that the service-token method family is supported; it does **not** prove the configured project's token is valid, has access to a given profile/list/wall, bypasses no privacy restriction, or avoids provider throttling. Verify the actual configured token only in a bounded one-off read-only run. Never print or store its value.
+
 ## Privacy and access constraints
 
 - Only provider-visible lists and walls are eligible for discovery.
