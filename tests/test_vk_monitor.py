@@ -74,6 +74,16 @@ class VKMonitorTests(unittest.TestCase):
         self.assertIn("source_context_locality_hint", result["signals"])
         self.assertIn("media_content_unverified", result["signals"])
 
+    def test_prefilter_marks_regional_settlement_history_as_historical(self):
+        post = {
+            "id": 916,
+            "text": "Выставка о жизни первых переселенцев Калининградской области отправилась в Славск.",
+        }
+        result = deterministic_post_prefilter(post)
+        self.assertTrue(result["send_to_opencode"])
+        self.assertIn("history_or_memory_marker", result["signals"])
+        self.assertIn("regional_marker", result["signals"])
+
     def test_prefilter_keeps_short_local_heritage_news_for_opencode(self):
         post = {"id": 915, "text": "На Литовском валу снесли старый Дом пожарных в Кёнигсберге."}
         result = deterministic_post_prefilter(post, source_context="guide_registry; Калининградская область")
@@ -427,12 +437,17 @@ class VKMonitorTests(unittest.TestCase):
         triage_source = lambda sample: {
             "decision": "review", "reason": "The sampled wall is too short to establish sustained local heritage coverage."
         }
+        post_audit, source_audit = [], []
         result = run_preview_cycle(
             reader, store, "fixture-run-1", wall_sources=1, wall_pages=1,
             discovery_pages=1, profile_samples=1, posts_per_source=2,
             triage_post=triage_post, triage_source=triage_source,
+            audit_post=lambda post, source, prefilter, triage: post_audit.append((post["id"], triage["decision"])),
+            audit_source_sample=lambda sample, outcome: source_audit.append((sample["user_id"], outcome["decision"])),
         )
         self.assertEqual(result["status"], "complete")
+        self.assertEqual(post_audit, [(500, "keep")])
+        self.assertEqual(source_audit, [(22, "review")])
         self.assertEqual(result["candidate_queue"][0]["candidate_id"], "vk:-10:500")
         self.assertEqual(
             store.db.execute("SELECT state FROM seen_profiles WHERE user_id=22").fetchone()["state"],
@@ -449,6 +464,46 @@ class VKMonitorTests(unittest.TestCase):
             triage_post=triage_post, triage_source=triage_source,
         )
         self.assertEqual([x["candidate_id"] for x in second["candidate_queue"]], ["vk:-10:500"])
+        store.close()
+
+    def test_collect_wall_audits_prefilter_excluded_and_model_assessed_posts(self):
+        posts = [
+            {"id": 801, "date": 100, "text": "", "attachments": []},
+            {"id": 802, "date": 99, "text": "Дом построен в 1905 году в Славске."},
+        ]
+        reader, store = VKReader(
+            "fixture",
+            transport=lambda method, params: {"response": {"count": 2, "items": posts}},
+        ), Portfolio()
+        store.add_source(-10, "Local source")
+        audit_rows = []
+
+        def audit(post, source, prefilter, triage):
+            audit_rows.append({
+                "post_id": post["id"],
+                "source": source["title"],
+                "prefilter": dict(prefilter),
+                "triage": dict(triage),
+                "text": post["text"],
+            })
+
+        result = collect_wall(
+            reader, store, store.sources()[0], pages=1, max_new_posts=2,
+            triage_post=lambda post, *_: {
+                "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "media_unverified": False, "score": 93,
+                "reason": "A specific regional historical anchor.", "signals": ["year", "town"],
+            },
+            audit_post=audit,
+        )
+        self.assertEqual(len(audit_rows), 2)
+        self.assertEqual([row["post_id"] for row in audit_rows], [801, 802])
+        self.assertEqual(audit_rows[0]["triage"]["decision"], "prefilter_excluded")
+        self.assertEqual(audit_rows[1]["triage"]["decision"], "keep")
+        self.assertEqual(result["prefilter_excluded"], 1)
+        self.assertEqual(result["shortlisted_posts_saved"], 1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 1)
         store.close()
 
     def test_sources_rotation_interleaves_communities_and_personal_profiles(self):
