@@ -15,7 +15,7 @@ def embedded_source(name: str) -> str:
         for cell in notebook.get("cells", [])
         if cell.get("cell_type") == "code"
     )
-    matches = re.findall(rf"^{re.escape(name)}\\s*=\\s*(.+)$", cells, flags=re.MULTILINE)
+    matches = re.findall(rf"^{re.escape(name)}\s*=\s*(.+)$", cells, flags=re.MULTILINE)
     if len(matches) != 1:
         raise AssertionError(f"expected exactly one {name} assignment, found {len(matches)}")
     value = ast.literal_eval(matches[0])
