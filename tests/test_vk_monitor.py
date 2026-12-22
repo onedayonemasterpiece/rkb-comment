@@ -32,11 +32,12 @@ class VKMonitorTests(unittest.TestCase):
         self.assertTrue(result["send_to_opencode"])
         self.assertEqual(result["bucket"], "contextual_review")
 
-    def test_prefilter_drops_only_clear_commercial_ad_with_call_to_action(self):
+    def test_prefilter_does_not_hard_drop_commercial_posts(self):
         post = {"id": 902, "text": "Скидка 20%, доставка по городу. Заказывайте, пишите в личные сообщения!"}
         result = deterministic_post_prefilter(post)
-        self.assertFalse(result["send_to_opencode"])
-        self.assertEqual(result["bucket"], "clear_commercial_ad")
+        self.assertTrue(result["send_to_opencode"])
+        self.assertEqual(result["bucket"], "commercial_review")
+        self.assertIn("commercial_promotion_marker", result["signals"])
 
     def test_prefilter_keeps_history_related_offer_even_if_it_is_commercial(self):
         post = {"id": 903, "text": "Экскурсия по бывшим немецким кварталам. Билет 900 рублей, записывайтесь!"}
