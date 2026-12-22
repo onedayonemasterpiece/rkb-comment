@@ -371,7 +371,7 @@ def should_request_visual_review(post: Mapping[str, Any], triage: Mapping[str, A
     if triage.get("regional_relevance") not in {"explicit", "implicit", "comparison"}:
         return False
     text = _candidate_text_with_reposts(post)
-    if len(re.sub(r"\\s+", " ", text).strip()) < 80:
+    if len(re.sub(r"\s+", " ", text).strip()) < 80:
         return False
     attachments = post.get("attachments")
     photos = []
