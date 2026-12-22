@@ -1,66 +1,56 @@
-# Scheduled ChatGPT task: claim incremental RKB candidate batches
+# One-off Preview: first VK wall sample «Это Кёниг, детка!»
 
-This is the operating prompt for the single scheduled Preview consumer. It must use the connected **DevCoveer** tools; it must not wait for Kaggle Notebook output or download the SQLite database.
+Этот файл описывает текущий отладочный запуск, а не постоянно действующее расписание. Первый запуск — чтение напрямую из VK внутри приватного Kaggle Notebook; публикаций и комментариев VK нет.
 
-## Required connected applications
+## Источник оригинала
 
-- **DevCoveer**: tools named rkb_comment_claim_batch and rkb_comment_record_review. They read and update the durable incremental inbox.
-- **VibePublish**: read the exact VK post by permalink. No write call in Preview.
-- **Regional Knowledge Base (RKB)**: search and read the complete source passages and printed pages, not only titles/snippets.
+- Единственный стартовый источник: публичное сообщество `eto_koenig`.
+- Kaggle разрешает его handle через `groups.getById`, затем читает `wall.get` непосредственно с VK.
+- Первый срез — 30 последовательных последних записей стены; настройка может быть увеличена до 50 после проверки формата и полноты.
+- Kaggle сохраняет точный доступный текст поста, native owner_id/post_id, дату, автора, метрики, permalink и безопасные ссылки/идентификаторы вложений.
+- VK service session используется для чтения первой. Опциональная пользовательская VK session допускается как ограниченная запасная сессия только если VK явно отвечает, что токен отсутствует/недействителен. Ошибка приватности или доступа к конкретной стене не должна обходиться сменой токена.
+- Секреты хранятся только в зашифрованном split-dataset payload, смонтированном как Kaggle input. Не печатать токены, cookies или расшифрованный payload и не помещать их в notebook output.
 
-Do not activate this scheduled task until both DevCoveer tools appear in its connected-app tool list and a real tool call returns an accepted test batch.
+## Получение Preview из Kaggle
 
-## Exact candidate retrieval
+1. Запустить приватный Notebook вручную, одноразово; расписание пока не создавать.
+2. Убедиться, что Kaggle run действительно завершился и создал `preview-outbox.json`, `run-receipt.json` и SQLite checkpoint.
+3. Получить именно `preview-outbox.json` через подключённое Kaggle действие `download_notebook_output`. Не скачивать основную SQLite в ChatGPT и не использовать поисковые snippets вместо original text.
+4. В ответе Kaggle должны быть `run_id`, число прочитанных оригиналов, число сохранённых записей и фактически использованная роль сессии (`service` или `user`), но никогда не её значение.
+5. Если Kaggle connector не авторизован или Notebook не имеет нужных inputs, не имитировать результат. Зафиксировать точный блокер и не переключать источник чтения на VibePublish.
 
-At the start of each scheduled occurrence:
+## Работа ChatGPT с каждым кандидатом
 
-1. Form a stable request key for this occurrence, e.g. rkb-preview:<scheduled-run-UTC-timestamp>. Keep using the exact same request key if the same occurrence retries after an error.
-2. Call DevCoveer tool rkb_comment_claim_batch with that request_key and limit=10.
-3. Read the returned tool result. It contains candidate records directly in the ChatGPT task context: candidate_id, owner_id, post_id, permalink, source type/title, published date, audience, post views/engagement and contact-rotation signals.
-4. If there are no candidates, report the queue is empty and finish. Do not fetch a Kaggle Notebook output as a fallback, and do not invent candidate URLs.
-5. The same request_key is idempotent. A repeated tool call returns the remaining unreviewed candidates in that claim. Another task cannot claim candidates held by a live claim.
+1. Использовать полный `original_text` и точный `permalink` из outbox. Это уже оригинал, полученный внутри Kaggle из VK. Для первичной проверки не делать повторный read через VibePublish.
+2. Разобрать конкретные утверждения исходного текста. Не приписывать автору утверждений, которых он не делал.
+3. Искать РКБ по каждому релевантному утверждению; открывать полные passages/страницы, сохранять автора, название, год, печатную страницу и границы доказательства.
+4. Выбрать полезную стратегию: добавить факт, уточнить хронологию, дать контекст, сопоставить версии, аккуратно поправить подтверждённое утверждение, задать точный вопрос или воздержаться.
+5. Сначала доказательства, затем текст комментария. Не выдумывать факт ради комментария и не подменять отсутствие данных общими словами.
+6. Применять [редакторский стандарт естественности и разнообразия](../research/comment-style-guide.md). Не повторять одинаковые начала и синтаксис; избегать нейросетевых клише, пустой похвалы, искусственных вступлений и одинакового ритма. Варьировать подачу по содержанию конкретного поста, а не механически чередовать шаблоны.
+7. Возвращать inspectable Preview: permalink, суть evidence с библиографией/страницей, draft_comment или обоснованный abstain.
 
-This is the only supported transport into the scheduled task. The Notebook sends each finished page's selected candidates to the inbox as soon as the page has been committed; completion of the full Kaggle kernel is not required.
+## Безопасность текущего этапа
 
-## Per-candidate analysis
+- Только read-only VK run и Preview текстом.
+- Не использовать VibePublish для чтения исходной стены: в текущей архитектуре это чтение внутри Kaggle напрямую через VK API.
+- Не вызывать VibePublish write/comment/publish/engage.
+- Не публиковать комментарии, не тестировать автоответы на replies.
+- Не создавать повторный preview для уже зарезервированной пары owner_id + post_id.
+- Не включать расписание или production режим.
 
-For every returned candidate:
+## Разнообразие и анти-клише
 
-1. Verify owner_id/post_id against the exact VK permalink and read that original post through VibePublish. Never write based on an aggregator snippet, outbox preview, source title or metrics alone.
-2. Extract atomic factual claims from the original publication.
-3. Search RKB using those claims and relevant names/place-name variants; read the actual passages and page images/text as appropriate. Record bibliographic title, author, year, exact printed page and what the passage establishes or does not establish. Check alternative/conflicting evidence where relevant.
-4. Decide whether there is a useful, proportionate, source-backed addition: contextual fact, chronology clarification, competing source version, careful correction or precise question. A weak thematic match is insufficient.
-5. If evidence is insufficient, choose abstain and give the reason. Do not manufacture a comment merely to fill a batch.
-6. Score draft-eligible candidates only after original-post and RKB review. Evidence/quality is the eligibility gate; reach and rotation order only eligible candidates.
-7. Immediately call DevCoveer tool rkb_comment_record_review for this candidate using the same request_key. Save either:
-   - decision=draft with draft_comment, quality_score, claims, exact rkb_evidence/citations and strategy; or
-   - decision=abstain with abstain_reason and the sources/claims checked.
-8. Do not wait until all candidates have been processed before saving the first review.
+Низкое качество нельзя компенсировать красивой фразой. Пустая похвала, универсальное начало, повтор первого оборота или почти дословный дубль требуют переписывания. Системный style-guard ловит очевидные шаблоны и повторения, но не доказывает «человеческое авторство»; финальная смысловая проверка делается по редакторскому стандарту.
 
-Per-candidate writes are idempotent. If the task fails after recording some results, a later claim will return only the unprocessed candidates after the lease expires. Do not request a second claim under a new request key just to retry the same occurrence.
+## Как фиксировать реальную отладку
 
-## User-facing response
+Отдельно фиксировать:
+- Kaggle run receipt и факт чтения из VK внутри Kaggle;
+- число реально возвращённых записей стены (не считать total count числом прочитанных);
+- наличие полнотекстового original_text и permalink;
+- ошибки/сессии VK по кодам, без значений токенов;
+- количество кандидатов с сильной РКБ-опорой, draft и abstain;
+- тесты естественности: пропущенные клише, повторяющиеся начала, близкие дубли;
+- отсутствие VK write effects в этом Preview запуске.
 
-Return a concise but inspectable Preview result:
-- source and permalink;
-- one-paragraph summary of what the RKB passages support, with exact bibliographic page references;
-- proposed comment text, or an explicit abstain reason;
-- total candidates claimed, drafted and abstained.
-
-Never call VibePublish write/comment/publish or engage actions. Preview must not create a VK effect.
-
-## Explicit non-fallback rule
-
-Do not call Kaggle get_notebook_info/download_notebook_output for candidate retrieval. The Notebook output is a diagnostic artifact only. Do not read or download the main SQLite file. The durable inbox tool response is the source of candidates for this task.
-
-## Production boundary
-
-This task is Preview-only. Production later uses the same durable inbox but a separately accepted VibePublish writer/effect-ledger path. It must enforce the project-wide maximum of 40 confirmed historical comments per calendar day across every task/account and globally deduplicate owner_id + post_id. These controls have not yet passed live acceptance; do not publish from this task.
-
-## Persistent conversation history (UR-021)
-
-This task is Preview-only and does not publish comments. The project data contract separately requires the production flow to retain the original VK post, the exact comment text actually sent by the project, its native comment ID, and any replies to that comment with their native IDs and parent links. See [the corpus schema](../research/corpus-schema.md).
-
-When production is implemented, the final publisher/provider-readback path must persist that conversation in the main Kaggle SQLite. The reply-reading capability through VibePublish must be proven on a real comment thread before claiming it works. Do not infer reply support from wall.createComment or a single-comment readback.
-
-Automatic reply generation/publication with RKB is a future possibility only. Do not add it to this task, call a reply-writing action, or publish a response to an incoming reply.
+Нельзя писать «прочитано 30 последовательных постов», если API вернул меньше 30 записей либо не подтверждено, что это исходный список постов без закреплённых/удалённых/недоступных элементов.
