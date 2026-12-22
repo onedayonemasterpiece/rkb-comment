@@ -86,11 +86,11 @@ class VKReader:
     @staticmethod
     def _may_use_next_session(error: VKAPIError) -> bool:
         message = error.message.casefold()
-        return error.code == 5 or (
-            error.code == 15
-            and "token" in message
-            and any(word in message for word in ("required", "missing", "invalid", "not provided"))
+        token_is_explicitly_missing_or_invalid = (
+            "token" in message
+            and any(word in message for word in ("required", "missing", "invalid", "expired", "not provided"))
         )
+        return error.code in {5, 15} and token_is_explicitly_missing_or_invalid
 
     def call(self, method: str, params: Mapping[str, Any]) -> Any:
         if method not in READ_METHODS:
