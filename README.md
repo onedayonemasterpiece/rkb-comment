@@ -8,7 +8,7 @@
 
 **Актуальная корректировка архитектуры:** [контроль DevCoveer, секреты и передача кандидатов](docs/approaches/2026-12-22-kaggle-control-plane-restore.md)
 
-**Единое состояние и handoff в scheduled ChatGPT task:** [полная модель shared state, Kaggle Dataset и claim/review actions](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
+**Единое состояние и handoff в scheduled ChatGPT task:** [Kaggle checkpoint, plaintext Yandex backup и прямое чтение Notebook output через Kaggle app](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
 
 **Базовое техническое решение:** [ранний документ Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) — частично superseded корректировкой выше.
 
@@ -44,8 +44,8 @@
 
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md): offline → one-off read-only → preview → controlled debug publish → automatic production.
 - [Актуальная архитектура и точка остановки](docs/approaches/2026-12-22-kaggle-control-plane-restore.md).
-- Offline prototype поставлен отдельным приложенным архивом `rkb-comment-vk-monitor-prototype.zip` (read-only module, **15 тестов**, Kaggle notebook и metadata template). Последний локальный прогон: **15 тестов passed** на synthetic transport. Preview candidate резервируется в checkpoint до outbox handoff; профильный review sample включает небольшой фрагмент открытого текста. Исходники прототипа пока не закоммичены в PR #1. Kaggle upload/run и live VK reads/comments ещё не выполнены.
-- Стартовые discovery budgets — только гипотеза первого pilot; оптимальные объёмы выбираются по run receipts. Глобальный production cap нельзя включать до shared atomic ledger для всех ChatGPT tasks/accounts.
+- Кодовый MVP slice теперь находится в самом PR: `prototype/vk_monitor.py`, `tests/test_vk_monitor.py`, `notebooks/vk-monitor-prototype.ipynb`, private kernel metadata template и config template. Локально **21 тест passed** на synthetic transport. Notebook создаёт `preview-outbox.json`; ChatGPT получает его через Kaggle `download_notebook_output`, а не через скачивание SQLite и не через новый сервер. Kaggle upload/run и live VK reads/comments ещё не выполнены.
+- SQLite хранится только в private Kaggle Dataset и исполняется внутри Kaggle Notebook; DevCoveer не держит постоянную копию БД. Недельный plaintext backup отправляется Notebook напрямую в private Yandex Object Storage (доступ ограничивается IAM/bucket policy). Стартовые discovery budgets — гипотеза первого pilot. Shared production effect/quota/readback через все tasks/accounts ещё не принят.
 - Приоритетная формула 55/30/15 пока реализована как offline helper: collector отдаёт до 30 свежих кандидатов с метриками, а quality-score и финальный top-N отбор должны выполняться после Preview/проверки РКБ в ChatGPT. Это ещё не сквозная автоматическая ранжировка.
 
 ## Исследовательский журнал
