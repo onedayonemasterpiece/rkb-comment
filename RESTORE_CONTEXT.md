@@ -144,10 +144,10 @@ Discovery охватывает публичные участники communities
 Проверка GitHub и DevCoveer подтвердила:
 - текущий `rkb-comment/main`: `0328adca94e0947a089d6993a1c79e01f69dc223`;
 - Kaggle-архитектурный документ после `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781` не обновлялся по решениям владельца о DevCoveer и EventsBot secret delivery;
-- repo не содержит реализации мониторинга; активной DevCoveer-задачи RKB-comment/Kaggle/VK monitoring нет;
+- в `main` нет deployed мониторинга; в PR #1 есть offline prototype archive, но он не загружен в Kaggle и не запущен. Активной DevCoveer-задачи RKB-comment/Kaggle/VK monitoring нет;
 - отдельного RKB-comment агента и расписания пока нет. На DevCoveer уже есть Agent-Crew minute tick + `interval_min`, способный запускать due agent pass; это инфраструктура для настройки, не активный Kaggle job;
 - EventsBot encrypted split datasets проверены по `docs/operations/kaggle-secrets.md`, `source_parsing/telegram/service.py` и `audio_transcription/kaggle_backend.py`;
-- VibePublish PR #248 открыт, не merged; CI run завершился с двумя ошибками, см. новую архитектурную корректировку. Никаких live VK read/comment действий не подтверждено;
+- VibePublish PR #248 открыт, не merged; исправленные регрессии прошли GitHub Actions run 51062578680 (6/6 jobs success). Live VK read/comment действий не подтверждено;
 - Kaggle private Dataset connector не подтвердил чтение private outbox для scheduled ChatGPT task;
 - текущий OpenCode catalog: 95 моделей, 10 `free=true`, но свежих inference receipts недостаточно; runtime provider и несколько free models показывали `quota_exhausted/probe_due`.
 
@@ -158,7 +158,7 @@ Discovery охватывает публичные участники communities
 
 Полная проверка всех 9 файлов репозитория main добавила важные ограничения:
 
-- `- `docs/research/2026-12-22-vk-discovery-api.md`: карта read-only методов `groups.getMembers`, `users.getFollowers`, `friends.get`, `wall.get`, а также privacy и offset-pagination ограничений.
+- `docs/research/2026-12-22-vk-discovery-api.md`: карта шести read-only методов и privacy/offset-pagination границ; актуальная схема VK API 5.199 перечисляет service-token для всех шести методов. Реальные scopes настроенного токена ещё не проверены.
 - `docs/research/2026-12-22-vk-access-audit.md`: предыдущая архитектура VibePublish не умела читать чужой public feed (resolver требовал publish/admin destination) и не имела VK comment action (нет `wall.createComment`, reply только MAX). Это причина работы PR #248.
 - `docs/research/corpus-schema.md`: цель 30–50 последовательных реальных постов «Это Кёниг, детка!». Каждая запись должна иметь точный permalink, оригинальный текст и source receipt, а фактические утверждения разбиваются на отдельные claims, для которых фиксируются точные RKB passages, printed pages и альтернативы.
 - `docs/research/2026-12-22-telemax-post-index.md`: TeleMax дал 10 темовых кандидатов (2–20 Dec 2026), но это aggregator snippets без оригинального текста, permalink и native IDs. Все они только `candidate_only`, не входят в verified corpus.
@@ -170,7 +170,7 @@ VibePublish #248 status after this context restore:
 - PR remains open; new head `c94ea40e8db471ba460a4f3c2f783a12910d5061` contains two corrected regression fixtures and a changelog entry.
 - Local focused tests passed (9); production credential test syntax compiles, but its full local execution needs `telethon`. The wider runtime set has 15 environment-specific SVG renderer failures with 32 passing.
 - GitHub Actions run `51062578680` on VibePublish SHA `c94ea40e8db471ba460a4f3c2f783a12910d5061` completed **success**; all 6 jobs passed, including verify/Core recovery and Telegram P0 on Python 3.12/3.13. PR #248 remains open/unmerged and is not installed in production; live VK read/comment is not confirmed.
-- No Kaggle notebook, RKB-comment Agent-Crew agent or scheduled run is implemented/configured.
+- Прототип Kaggle notebook уже подготовлен в приложенном архиве, но не загружен/не запущен в Kaggle. RKB-comment Agent-Crew agent и постоянное расписание не созданы; one-off DevCoveer→Kaggle launcher ещё не подключён.
 
 
 ## 14. Новые требования и прототип — 22.12.2026
