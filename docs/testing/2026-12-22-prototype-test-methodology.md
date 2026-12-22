@@ -179,13 +179,15 @@ VK API использует offset pagination, поэтому список мо�
 ## 10. Текущий статус реализации
 
 Код находится непосредственно в GitHub PR #1, не в отдельном архиве:
-- prototype/vk_monitor.py — read-only monitor/discovery, SQLite portfolio, wall/discovery cursors, candidate queue/claim, preview/effect ledger;
-- tests/test_vk_monitor.py — 30 fixture test functions; tests/test_comment_quality.py — ещё 6. Полный suite (36 tests) после последних изменений ещё не запускался;
-- notebooks/vk-monitor-prototype.ipynb — прямой read-only Kaggle VK pilot для eto_koenig, pinned exclusion, encrypted session input и SQLite/output artifacts;
-- config.template.json и kernel-metadata.template.json — templates без секретов;
-- docs/operations/CHATGPT_SCHEDULED_TASK.md — одноразовый Preview prompt по Kaggle run output; DevCoveer inbox пока не используется.
+- `prototype/vk_monitor.py` — read-only multi-source monitor/discovery, SQLite portfolio, wall/discovery cursors, candidate queue/claim, preview/effect ledger;
+- `tests/test_vk_monitor.py` и `tests/test_notebook_wiring.py` проверяют актуальную форму VK API, разрешение community/profile, dedicated session и generic Notebook; последний GitHub Actions run `51154864422` завершился success: **46 tests passed**, compileall passed;
+- `notebooks/vk-monitor-prototype.ipynb` — общий private Kaggle Notebook `rkb-vk-comments-monitor`, источники задаются runtime config, используется только `VK_USER_TOKEN_RKB_COMMENTS`;
+- `kernel-metadata.template.json` — общий Notebook ID/title/slug, не привязанный к одному паблику;
+- `docs/operations/CHATGPT_SCHEDULED_TASK.md` — одноразовый Preview prompt по Kaggle run output; DevCoveer inbox пока не используется.
 
-Kaggle connector на последней проверке ответил Unauthenticated; попытка авторизации была отклонена, повторять её нельзя. Private Notebook не создан/не запущен. Live VK wall read не выполнен. Первый пилот использует preview-outbox.json как one-off handoff из конкретного run output, не как durable inbox. SQLite checkpoint пока не отправляется автоматически в новую версию private Dataset.
+Kaggle Notebook реально запущен через DevCoveer job в workspace RKB. Live kernel `zigomaro/rkb-vk-comments-monitor` v1 (`kernel_id=154177798`) завершился `COMPLETE`. Его run receipt подтверждает `VK_USER_TOKEN_RKB_COMMENTS`, 30 сохранённых постов и 30 кандидатов. Независимый SQLite readback подтвердил таблицы `sources=1`, `posts=30`, `candidate_queue=30`, `runs=1`. Из 30 постов 24 содержат текст, 6 — media-only. Все реальные outputs находятся в RKB workspace в каталоге run ID `rkb-vk-comments-monitor-26122219579c9677`.
+
+Первый channel-specific Notebook завершился `ERROR` из-за неверного разбора VK `groups.getById` response wrapper; причина исправлена. Live comment write и reply-thread readback не выполнялись. Первый пилот использует `preview-outbox.json` как one-off handoff; SQLite checkpoint пока не отправляется автоматически в новую версию private Dataset.
 
 VibePublish PR #248 открыт и не установлен. В исходниках подготовлены VK read и comment create/readback, но live provider acceptance не выполнена; получение полной reply thread ещё не проверено. Ни одного VK комментария или поста не опубликовано, production schedule не включён.
 
