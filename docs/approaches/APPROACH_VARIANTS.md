@@ -149,10 +149,10 @@
 
 Подробная методика: [docs/testing/2026-12-22-prototype-test-methodology.md](../testing/2026-12-22-prototype-test-methodology.md).
 
-В PR #1 есть offline-only prototype:
+В отдельном offline prototype package, приложенном к этой работе:
 - prototype/vk_monitor.py;
 - tests/test_vk_monitor.py — 14 passed на synthetic transport;
 - notebooks/vk-monitor-prototype.ipynb — read-only, no VK writer;
 - kernel-metadata.template.json.
 
-Текущая проверка не доказывает live Kaggle/VK работу. Kaggle connector был unauthenticated, notebook не uploaded/run; one-off DevCoveer→Kaggle call и shared global VibePublish ledger пока не реализованы/не приняты.
+Архив не закоммичен в GitHub; PR #1 содержит документацию, требования и методику. Текущая проверка не доказывает live Kaggle/VK работу. Kaggle connector был unauthenticated, notebook не uploaded/run; one-off DevCoveer→Kaggle call и shared global VibePublish ledger пока не реализованы/не приняты.
