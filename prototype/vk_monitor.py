@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
+import re
 import sqlite3
 from typing import Any, Callable, Mapping, Sequence
 from urllib.parse import urlencode
@@ -31,6 +32,163 @@ READ_METHODS = {
     "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
+
+
+_HISTORY_CONTEXT_RE = re.compile(
+    r"\b(?:истор\w*|век\w*|год\w*|архив\w*|музе\w*|памятник\w*|мемориал\w*|"
+    r"крепост\w*|замок\w*|кирх\w*|собор\w*|старин\w*|старый|старое|бывш\w*|"
+    r"дореволюц\w*|довоенн\w*|послевоенн\w*|прусс\w*|кёнигсберг\w*|конигсберг\w*|"
+    r"восточн\w+\s+прусс\w*|калининград\w*|самби\w*|замланд\w*|краевед\w*|"
+    r"раскопк\w*|археолог\w*|биограф\w*|летопис\w*|воспоминан\w*|фотограф\w*)\b",
+    re.IGNORECASE,
+)
+_REGION_CONTEXT_RE = re.compile(
+    r"\b(?:калининград\w*|кёнигсберг\w*|конигсберг\w*|восточн\w+\s+прусс\w*|"
+    r"прусс\w*|самби\w*|замланд\w*|куршск\w*|балтийск\w*|пиллау|фишхаузен|"
+    r"тильзит|советск\w*|инстербург|черняховск\w*|гумбиннен|гвардейск\w*|"
+    r"тапиау|гросс-егерсдорф|мемель|клайпед\w*)\b",
+    re.IGNORECASE,
+)
+_COMMERCIAL_RE = re.compile(
+    r"\b(?:купить|продам|прода[её]м|заказать|доставка|скидк\w*|прайс|"
+    r"стоимость|цена|руб(?:лей|ля)?|аренд\w*|запись на услуг\w*)\b|[₽€$]",
+    re.IGNORECASE,
+)
+_COMMERCIAL_CTA_RE = re.compile(
+    r"\b(?:пишите|звоните|заказывайте|переходите|оплачивайте|"
+    r"успейте|оформляйте|в наличии|записывайтесь)\b",
+    re.IGNORECASE,
+)
+
+
+def deterministic_post_prefilter(
+    post: Mapping[str, Any], *, source_context: str = ""
+) -> dict[str, Any]:
+    """A deliberately permissive prefilter; only unmistakable non-content is dropped.
+
+    Absence of local/history keywords is never a rejection reason. Locality may be
+    implicit in the source and in the everyday context of the post.
+    """
+    text = str(post.get("text") or "").strip()
+    attachments = post.get("attachments")
+    has_attachments = isinstance(attachments, list) and bool(attachments)
+    combined = f"{text}\n{source_context}".casefold().replace("ё", "е")
+    history_signal = bool(_HISTORY_CONTEXT_RE.search(combined))
+    region_signal = bool(_REGION_CONTEXT_RE.search(combined))
+    signals = []
+    if history_signal:
+        signals.append("history_or_memory_marker")
+    if region_signal:
+        signals.append("regional_marker")
+    if re.search(r"\b(?:18|19|20)\d{2}\b|\b(?:XVIII|XIX|XX|XXI)\s+век", text, re.IGNORECASE):
+        signals.append("date_or_century")
+    if not text and not has_attachments:
+        return {
+            "send_to_opencode": False,
+            "bucket": "no_visible_content",
+            "signals": ["no_text_or_attachments"],
+        }
+    if (
+        _COMMERCIAL_RE.search(text)
+        and _COMMERCIAL_CTA_RE.search(text)
+        and not history_signal
+        and not region_signal
+    ):
+        return {
+            "send_to_opencode": False,
+            "bucket": "clear_commercial_ad",
+            "signals": ["commercial_terms", "commercial_call_to_action"],
+        }
+    # No absence-of-keywords rule: ordinary and ambiguous local posts reach OpenCode.
+    return {
+        "send_to_opencode": True,
+        "bucket": "history_or_region_signal" if signals else "contextual_review",
+        "signals": signals,
+    }
+
+
+def parse_opencode_json_events(stdout: str) -> dict[str, Any]:
+    """Extract the final JSON object from OpenCode's newline-delimited JSON output."""
+    if not isinstance(stdout, str) or not stdout.strip():
+        raise ValueError("OpenCode returned empty output")
+
+    def parse_object(raw: str) -> dict[str, Any] | None:
+        candidate = raw.strip()
+        fence = chr(96) * 3
+        candidate = candidate.removeprefix(fence + "json").removeprefix(fence).removesuffix(fence).strip()
+        try:
+            value = json.loads(candidate)
+        except (TypeError, ValueError):
+            start, end = candidate.find("{"), candidate.rfind("}")
+            if start < 0 or end <= start:
+                return None
+            try:
+                value = json.loads(candidate[start:end + 1])
+            except (TypeError, ValueError):
+                return None
+        return dict(value) if isinstance(value, Mapping) else None
+
+    direct = parse_object(stdout)
+    if direct is not None:
+        return direct
+
+    text_parts = []
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(event, Mapping):
+            continue
+        part = event.get("part")
+        if isinstance(part, Mapping) and isinstance(part.get("text"), str):
+            text_parts.append(part["text"])
+        elif event.get("type") == "text" and isinstance(event.get("text"), str):
+            text_parts.append(event["text"])
+    for part in reversed(text_parts):
+        parsed = parse_object(part)
+        if parsed is not None:
+            return parsed
+    raise ValueError("OpenCode output did not contain a JSON object")
+
+
+def validate_opencode_triage(
+    result: Mapping[str, Any], *, expected_post_id: int
+) -> dict[str, Any]:
+    """Validate a model classification; malformed output must not advance the wall cursor."""
+    try:
+        post_id = int(result.get("post_id"))
+    except (TypeError, ValueError):
+        raise ValueError("OpenCode triage post_id is missing or invalid") from None
+    if post_id != expected_post_id:
+        raise ValueError("OpenCode triage returned a different post_id")
+    decision = result.get("decision")
+    history = result.get("history_relevance")
+    region = result.get("regional_relevance")
+    if decision not in {"keep", "maybe", "exclude"}:
+        raise ValueError("OpenCode triage decision is invalid")
+    if history not in {"strong", "plausible", "none", "uncertain"}:
+        raise ValueError("OpenCode history_relevance is invalid")
+    if region not in {"explicit", "implicit", "comparison", "outside", "uncertain"}:
+        raise ValueError("OpenCode regional_relevance is invalid")
+    score = result.get("score")
+    if type(score) is not int or not 0 <= score <= 100:
+        raise ValueError("OpenCode triage score must be an integer from 0 to 100")
+    reason = result.get("reason")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("OpenCode triage reason is required")
+    signals = result.get("signals", [])
+    if not isinstance(signals, list) or any(not isinstance(x, str) for x in signals):
+        raise ValueError("OpenCode triage signals must be a string array")
+    return {
+        "post_id": post_id,
+        "decision": decision,
+        "history_relevance": history,
+        "regional_relevance": region,
+        "score": score,
+        "reason": reason.strip()[:500],
+        "signals": [x[:100] for x in signals[:8]],
+    }
 
 
 def now_utc() -> str:
@@ -310,6 +468,7 @@ class Portfolio:
           likes INTEGER NOT NULL DEFAULT 0, comments INTEGER NOT NULL DEFAULT 0,
           reposts INTEGER NOT NULL DEFAULT 0, permalink TEXT NOT NULL, observed_at TEXT NOT NULL,
           from_id INTEGER, attachments_json TEXT NOT NULL DEFAULT '[]',
+          triage_json TEXT NOT NULL DEFAULT '{}',
           PRIMARY KEY(owner_id,post_id)
         );
         CREATE TABLE IF NOT EXISTS effects(
@@ -368,7 +527,9 @@ class Portfolio:
             self.db.execute("ALTER TABLE posts ADD COLUMN from_id INTEGER")
         if "attachments_json" not in post_columns:
             self.db.execute("ALTER TABLE posts ADD COLUMN attachments_json TEXT NOT NULL DEFAULT '[]'")
-        self.db.execute("PRAGMA user_version=3")
+        if "triage_json" not in post_columns:
+            self.db.execute("ALTER TABLE posts ADD COLUMN triage_json TEXT NOT NULL DEFAULT '{}'")
+        self.db.execute("PRAGMA user_version=4")
 
     def close(self):
         self.db.close()
@@ -507,17 +668,20 @@ class Portfolio:
                 exists = self.db.execute("SELECT 1 FROM posts WHERE owner_id=? AND post_id=?", (owner_id, post_id)).fetchone()
                 attachments = _attachment_references(p.get("attachments"))
                 from_id = p.get("from_id") if type(p.get("from_id")) is int else None
+                triage = p.get("_rkb_triage")
+                triage_json = json.dumps(dict(triage), ensure_ascii=False, sort_keys=True) if isinstance(triage, Mapping) else "{}"
                 values = (owner_id, post_id, kind, _count(p, "date"), str(p.get("text") or ""),
                           _count(p.get("views")), _count(p.get("likes")), _count(p.get("comments")),
                           _count(p.get("reposts")), f"https://vk.com/wall{owner_id}_{post_id}", now,
-                          from_id, json.dumps(attachments, ensure_ascii=False, sort_keys=True))
+                          from_id, json.dumps(attachments, ensure_ascii=False, sort_keys=True), triage_json)
                 self.db.execute("""
                   INSERT INTO posts(owner_id,post_id,kind,published_at,text,views,likes,comments,reposts,
-                    permalink,observed_at,from_id,attachments_json)
-                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
+                    permalink,observed_at,from_id,attachments_json,triage_json)
+                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
                     text=excluded.text,views=excluded.views,likes=excluded.likes,
                     comments=excluded.comments,reposts=excluded.reposts,observed_at=excluded.observed_at,
-                    from_id=excluded.from_id,attachments_json=excluded.attachments_json
+                    from_id=excluded.from_id,attachments_json=excluded.attachments_json,
+                    triage_json=excluded.triage_json
                 """, values)
                 inserted += int(exists is None)
         return inserted
@@ -670,6 +834,7 @@ class Portfolio:
             "author_id": item.get("from_id"),
             "original_text": str(item.get("text") or ""),
             "attachments": json.loads(item.get("attachments_json") or "[]"),
+            "opencode_triage": json.loads(item.get("triage_json") or "{}"),
             "audience": int(item["audience"]),
             "views": int(item["views"]),
             "likes": int(item["likes"]),
