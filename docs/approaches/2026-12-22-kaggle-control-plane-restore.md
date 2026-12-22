@@ -5,12 +5,19 @@
 
 **Новое уточнение от владельца 22.12.2026:** разделы о checkpoint, outbox/handoff и общей БД ниже superseded документом [«Единое состояние проекта и handoff в scheduled ChatGPT task`](2026-12-22-shared-state-and-scheduled-handoff.md). Именно он является текущим источником для полной общей state-модели, Kaggle Dataset versioning/backup и механики выдачи кандидатов запланированной задаче.
 
-## 1. Фактическая точка остановки
+## 1. Актуальная точка состояния
 
-- `rkb-comment/main` изначально был репозиторием документации, а не работающим мониторингом. PR #1 содержит требования, архитектуру и методику тестирования. Offline prototype module/tests/notebook поставлены отдельным приложенным архивом; исходники прототипа пока не закоммичены в репозиторий.
-- На `main` подтверждён HEAD `0328adca94e0947a089d6993a1c79e01f69dc223`. Архитектурный документ последний раз менялся коммитом `0df87ff2f34cd7d65bfe89e91f7a7e60bc2fd781`; последующие обновления `RESTORE_CONTEXT.md` касались VibePublish, а не пересмотра Kaggle control plane.
-- В DevCoveer не найдено активной задачи Codex/OpenCode по `rkb-comment`, Kaggle или VK monitoring. Отдельный агент RKB-comment и расписание не настроены. Ждать продолжения прежней задачи не нужно.
-- Архитектурная корректировка из предыдущего разговора (запуск контролируется DevCoveer; секреты передаются по EventsBot-паттерну) не была внесена в прежнюю архитектурную страницу. Это исправление документации, а не свидетельство уже реализованного контура.
+Этот документ сохраняет историю раннего решения по DevCoveer-controlled Kaggle run и передаче runtime secrets. Он **не является текущим нормативным описанием checkpoint/outbox/handoff**: для них использовать [новую модель единого состояния и incremental inbox](2026-12-22-shared-state-and-scheduled-handoff.md).
+
+Состояние репозитория после продолжения работ 22.12.2026:
+- PR #1 остаётся открытым, не merged. В branch находятся prototype/vk_monitor.py, tests/test_vk_monitor.py, notebooks/vk-monitor-prototype.ipynb, templates и актуальные проектные docs.
+- Suite содержит 21 fixture test functions; последний записанный локальный прогон дал 20 passed до добавления последнего reservation test. Полный повторный прогон после этого изменения ещё нужен.
+- DevCoveer incremental inbox и MCP tools rkb_comment_claim_batch / rkb_comment_record_review пока не реализованы/не установлены.
+- Kaggle connector в последней проверке ответил Unauthenticated; private notebook не создан и не запускался. Live VK post read и candidate delivery не подтверждены.
+- Yandex backup по актуальному решению — обычный SQLite-файл в private Object Storage без отдельного клиентского шифрования файла. Старое упоминание зашифрованного backup ниже считать superseded.
+- UR-021 требует сохранять исходный пост, точный опубликованный комментарий и полученные replies. Схема — в corpus-schema.md. Автоответ по РКБ пока только план, не реализовывать.
+
+Всё, что ниже описывает старую финальную передачу Kaggle output, прежнюю оценку отсутствия кода или зашифрованный backup, является историческим снимком и не должно использоваться для запуска текущего MVP.
 
 ## 2. Управление запусками: DevCoveer, не Kaggle schedule
 
