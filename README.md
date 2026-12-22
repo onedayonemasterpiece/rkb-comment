@@ -8,6 +8,8 @@
 
 **Актуальная корректировка архитектуры:** [контроль DevCoveer, секреты и передача кандидатов](docs/approaches/2026-12-22-kaggle-control-plane-restore.md)
 
+**Единое состояние и handoff в scheduled ChatGPT task:** [полная модель shared state, Kaggle Dataset и claim/review actions](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
+
 **Базовое техническое решение:** [ранний документ Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md) — частично superseded корректировкой выше.
 
 ## Требования и рабочие решения
