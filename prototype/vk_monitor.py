@@ -10,8 +10,10 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
+import random
 import re
 import sqlite3
+import time
 from typing import Any, Callable, Mapping, Sequence
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -28,10 +30,11 @@ PAGE_SIZE = 100
 DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
-    "users.getFollowers", "friends.get", "utils.resolveScreenName",
+    "users.getFollowers", "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
     "wall.get", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
+RATE_LIMIT_ERRORS = {6, 9}
 
 
 _HISTORY_CONTEXT_RE = re.compile(
@@ -61,47 +64,103 @@ _COMMERCIAL_CTA_RE = re.compile(
 )
 
 
+def _attachment_text(post: Mapping[str, Any]) -> str:
+    """Return only text supplied by VK attachment metadata; never infer pixels/audio."""
+    parts = []
+    attachments = post.get("attachments")
+    if not isinstance(attachments, list):
+        return ""
+    for attachment in attachments:
+        if not isinstance(attachment, Mapping):
+            continue
+        kind = attachment.get("type")
+        item = attachment.get(kind) if isinstance(kind, str) else None
+        if not isinstance(item, Mapping):
+            continue
+        for key in ("description", "text", "title", "artist"):
+            value = item.get(key)
+            if isinstance(value, str) and value.strip():
+                parts.append(value.strip()[:1600])
+    return "\n".join(parts)[:5000]
+
+
 def deterministic_post_prefilter(
     post: Mapping[str, Any], *, source_context: str = ""
 ) -> dict[str, Any]:
-    """A deliberately permissive prefilter; only unmistakable non-content is dropped.
+    """Conservative recall-first triage; only records with no visible content are dropped.
 
-    Absence of local/history keywords is never a rejection reason. Locality may be
-    implicit in the source and in the everyday context of the post.
+    Source metadata is a weak locality prior, not evidence that the post itself is
+    historical. Attachment descriptions are text signals; image/video contents are
+    never inferred from IDs, titles, or attachment counts.
     """
     text = str(post.get("text") or "").strip()
+    attachment_text = _attachment_text(post)
     attachments = post.get("attachments")
     has_attachments = isinstance(attachments, list) and bool(attachments)
-    combined = f"{text}\n{source_context}".casefold().replace("ё", "е")
-    history_signal = bool(_HISTORY_CONTEXT_RE.search(combined))
-    region_signal = bool(_REGION_CONTEXT_RE.search(combined))
+    visible_text = "\n".join(part for part in (text, attachment_text) if part)
+    if not visible_text and not has_attachments:
+        return {
+            "send_to_opencode": False,
+            "bucket": "no_visible_content",
+            "signals": ["no_text_or_attachments"],
+            "priority": 0,
+            "media_unverified": False,
+        }
+
+    content = visible_text.casefold().replace("ё", "е")
+    context = str(source_context or "").casefold().replace("ё", "е")
+    history_signal = bool(_HISTORY_CONTEXT_RE.search(content))
+    region_signal = bool(_REGION_CONTEXT_RE.search(content))
+    source_region_hint = bool(_REGION_CONTEXT_RE.search(context))
     signals = []
     if history_signal:
         signals.append("history_or_memory_marker")
     if region_signal:
         signals.append("regional_marker")
-    if re.search(r"\b(?:18|19|20)\d{2}\b|\b(?:XVIII|XIX|XX|XXI)\s+век", text, re.IGNORECASE):
+    elif source_region_hint:
+        signals.append("source_context_locality_hint")
+    if re.search(r"\b(?:18|19|20)\d{2}\b|\b(?:XVIII|XIX|XX|XXI)\s+век", content, re.IGNORECASE):
         signals.append("date_or_century")
-    if not text and not has_attachments:
-        return {
-            "send_to_opencode": False,
-            "bucket": "no_visible_content",
-            "signals": ["no_text_or_attachments"],
-        }
+    if attachment_text:
+        signals.append("textual_attachment_description")
+    if has_attachments and not attachment_text:
+        signals.append("media_content_unverified")
+
     commercial_signal = bool(_COMMERCIAL_RE.search(text) and _COMMERCIAL_CTA_RE.search(text))
     if commercial_signal:
         signals.append("commercial_promotion_marker")
-    # Promotion language is only a hint: a local historical tour, book, archive item,
-    # exhibition or heritage service can also contain prices and a call to action.
-    # Let OpenCode decide rather than hard-dropping potentially useful local material.
+
+    greeting_only = bool(
+        re.fullmatch(
+            r"[\W_]*(?:доброе утро|добрый день|добрый вечер|привет|всем привет)"
+            r"(?:\s*,?\s*#?[\wёа-я-]+)?[\W_]*",
+            text.casefold().replace("ё", "е"),
+            re.IGNORECASE,
+        )
+    )
+    if greeting_only:
+        signals.append("generic_greeting_low_information")
+
+    # This score only prioritizes review; it is not a probability and never hard-rejects
+    # a post for lacking literal city/history keywords.
+    priority = 0
+    priority += 3 if history_signal else 0
+    priority += 2 if region_signal else 0
+    priority += 1 if source_region_hint else 0
+    priority += 1 if "date_or_century" in signals else 0
+    priority += 1 if attachment_text else 0
+    priority -= 2 if greeting_only else 0
+    priority -= 1 if commercial_signal and not history_signal else 0
     return {
         "send_to_opencode": True,
         "bucket": (
-            "commercial_review" if commercial_signal
-            else "history_or_region_signal" if signals
-            else "contextual_review"
+            "history_or_region_signal" if history_signal or region_signal
+            else "contextual_review" if source_region_hint or attachment_text
+            else "low_information_review"
         ),
         "signals": signals,
+        "priority": priority,
+        "media_unverified": bool(has_attachments and not attachment_text),
     }
 
 
@@ -175,6 +234,15 @@ def validate_opencode_triage(
         raise ValueError("OpenCode history_relevance is invalid")
     if region not in {"explicit", "implicit", "comparison", "outside", "uncertain"}:
         raise ValueError("OpenCode regional_relevance is invalid")
+    historical_anchor = result.get("historical_anchor")
+    commentability = result.get("commentability")
+    if historical_anchor not in {"strong", "plausible", "none", "uncertain"}:
+        raise ValueError("OpenCode historical_anchor is invalid")
+    if commentability not in {"high", "medium", "low"}:
+        raise ValueError("OpenCode commentability is invalid")
+    media_unverified = result.get("media_unverified")
+    if type(media_unverified) is not bool:
+        raise ValueError("OpenCode media_unverified must be boolean")
     score = result.get("score")
     if type(score) is not int or not 0 <= score <= 100:
         raise ValueError("OpenCode triage score must be an integer from 0 to 100")
@@ -189,10 +257,25 @@ def validate_opencode_triage(
         "decision": decision,
         "history_relevance": history,
         "regional_relevance": region,
+        "historical_anchor": historical_anchor,
+        "commentability": commentability,
+        "media_unverified": media_unverified,
         "score": score,
         "reason": reason.strip()[:500],
         "signals": [x[:100] for x in signals[:8]],
     }
+
+
+def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
+    """Only high-confidence, historically anchored posts enter ChatGPT's candidate queue."""
+    return (
+        triage.get("decision") == "keep"
+        and triage.get("history_relevance") == "strong"
+        and triage.get("regional_relevance") in {"explicit", "implicit", "comparison"}
+        and triage.get("historical_anchor") == "strong"
+        and triage.get("commentability") == "high"
+        and triage.get("media_unverified") is False
+    )
 
 
 def now_utc() -> str:
@@ -234,6 +317,9 @@ class VKReader:
         fallback_tokens: Sequence[str] = (),
         transport: Callable | None = None,
         timeout: int = 15,
+        request_delay_range: tuple[float, float] = (0.0, 0.0),
+        sleep_fn: Callable[[float], None] | None = None,
+        uniform_fn: Callable[[float, float], float] | None = None,
     ):
         tokens = []
         for value in (token, *fallback_tokens):
@@ -243,9 +329,23 @@ class VKReader:
             raise ValueError("At least one VK read session is required")
         if not 1 <= timeout <= 60:
             raise ValueError("timeout must be 1..60 seconds")
+        if (
+            not isinstance(request_delay_range, tuple)
+            or len(request_delay_range) != 2
+            or not all(isinstance(value, (int, float)) for value in request_delay_range)
+            or request_delay_range[0] < 0
+            or request_delay_range[1] < request_delay_range[0]
+            or request_delay_range[1] > 30
+        ):
+            raise ValueError("request_delay_range must be a non-negative (min,max) pair up to 30 seconds")
         self._tokens = tuple(tokens)
         self._transport, self.timeout = transport, timeout
+        self.request_delay_range = (float(request_delay_range[0]), float(request_delay_range[1]))
+        self._sleep = sleep_fn or time.sleep
+        self._uniform = uniform_fn or random.uniform
         self.active_token_index = 0
+        self.request_count = 0
+        self.rate_limited = False
 
     @staticmethod
     def _may_use_next_session(error: VKAPIError) -> bool:
@@ -259,8 +359,14 @@ class VKReader:
     def call(self, method: str, params: Mapping[str, Any]) -> Any:
         if method not in READ_METHODS:
             raise ValueError("method is not in the VK read-only allowlist")
+        if self.rate_limited:
+            raise VKAPIError(method, 9, "reader stopped after VK flood/rate-limit response; no retry attempted")
+        delay_min, delay_max = self.request_delay_range
+        if delay_max > 0:
+            self._sleep(self._uniform(delay_min, delay_max))
         for token_index, token in enumerate(self._tokens):
             self.active_token_index = token_index
+            self.request_count += 1
             if self._transport:
                 body = self._transport(method, dict(params))
             else:
@@ -273,6 +379,8 @@ class VKReader:
                 except Exception as exc:
                     status = getattr(exc, "code", None)
                     reason = getattr(exc, "reason", None)
+                    if status == 429:
+                        self.rate_limited = True
                     detail = f"transport={type(exc).__name__}"
                     if reason is not None:
                         detail += f"; reason={str(reason)[:160]}"
@@ -289,6 +397,9 @@ class VKReader:
                     code if type(code) is int else None,
                     str(error.get("error_msg") or "VK error object did not include error_msg"),
                 )
+                if failure.code in RATE_LIMIT_ERRORS:
+                    self.rate_limited = True
+                    raise failure
                 if token_index + 1 < len(self._tokens) and self._may_use_next_session(failure):
                     continue
                 raise failure
@@ -400,6 +511,11 @@ class VKReader:
         elif relation == "friends" and root_owner_id > 0:
             data = self.call("friends.get", {"user_id": root_owner_id, "offset": offset, "count": count})
             method = "friends.get"
+        elif relation == "subscriptions" and root_owner_id > 0:
+            data = self.call("users.getSubscriptions", {
+                "user_id": root_owner_id, "extended": 1, "offset": offset, "count": count,
+            })
+            method = "users.getSubscriptions"
         else:
             raise ValueError("relationship does not match root source type")
         if isinstance(data, list):
@@ -408,6 +524,20 @@ class VKReader:
             items, total = data["items"], _count(data)
         else:
             raise VKAPIError(method)
+        if relation == "subscriptions":
+            normalized = []
+            for item in items:
+                if not isinstance(item, Mapping) or type(item.get("id")) is not int or item["id"] <= 0:
+                    continue
+                item_type = str(item.get("type") or "").casefold()
+                if item_type in {"profile", "user"}:
+                    owner_id = item["id"]
+                elif item_type in {"page", "group", "community"}:
+                    owner_id = -item["id"]
+                else:
+                    continue
+                normalized.append({"owner_id": owner_id, "title": str(item.get("name") or item.get("screen_name") or "")})
+            items = normalized
         return {"items": items, "count": total}
 
 
@@ -446,7 +576,9 @@ class Portfolio:
         CREATE TABLE IF NOT EXISTS sources(
           owner_id INTEGER PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL DEFAULT '',
           audience INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'included',
-          watermark INTEGER NOT NULL DEFAULT 0, last_checked TEXT, last_contact TEXT
+          watermark INTEGER NOT NULL DEFAULT 0, last_checked TEXT, last_contact TEXT,
+          source_kind TEXT NOT NULL DEFAULT '', base_region TEXT NOT NULL DEFAULT '',
+          source_origin TEXT NOT NULL DEFAULT 'manual'
         );
         CREATE TABLE IF NOT EXISTS wall_cursors(
           owner_id INTEGER PRIMARY KEY, anchor INTEGER NOT NULL, offset INTEGER NOT NULL,
@@ -465,6 +597,11 @@ class Portfolio:
         CREATE TABLE IF NOT EXISTS discovery_hits(
           user_id INTEGER NOT NULL, root_id INTEGER NOT NULL, relation TEXT NOT NULL,
           first_seen TEXT NOT NULL, PRIMARY KEY(user_id,root_id,relation)
+        );
+        CREATE TABLE IF NOT EXISTS scan_marks(
+          owner_id INTEGER NOT NULL, post_id INTEGER NOT NULL, published_at INTEGER NOT NULL,
+          decision TEXT NOT NULL, checked_at TEXT NOT NULL,
+          PRIMARY KEY(owner_id,post_id)
         );
         CREATE TABLE IF NOT EXISTS posts(
           owner_id INTEGER NOT NULL, post_id INTEGER NOT NULL, kind TEXT NOT NULL,
@@ -526,6 +663,14 @@ class Portfolio:
         CREATE INDEX IF NOT EXISTS idx_candidates_status ON candidate_queue(status,created_at);
         CREATE INDEX IF NOT EXISTS idx_comment_replies_time ON comment_replies(owner_id,post_id,published_at);
         """)
+        source_columns = {row["name"] for row in self.db.execute("PRAGMA table_info(sources)").fetchall()}
+        for name, declaration in (
+            ("source_kind", "TEXT NOT NULL DEFAULT ''"),
+            ("base_region", "TEXT NOT NULL DEFAULT ''"),
+            ("source_origin", "TEXT NOT NULL DEFAULT 'manual'"),
+        ):
+            if name not in source_columns:
+                self.db.execute(f"ALTER TABLE sources ADD COLUMN {name} {declaration}")
         post_columns = {row["name"] for row in self.db.execute("PRAGMA table_info(posts)").fetchall()}
         if "from_id" not in post_columns:
             self.db.execute("ALTER TABLE posts ADD COLUMN from_id INTEGER")
@@ -557,17 +702,23 @@ class Portfolio:
             raise ValueError("resolved group ID required")
         self.add_source(-ident, str(info.get("name") or ""), _count(info, "members_count"))
 
-    def add_source(self, owner_id: int, title: str = "", audience: int = 0):
+    def add_source(
+        self, owner_id: int, title: str = "", audience: int = 0, *,
+        source_kind: str = "", base_region: str = "", source_origin: str = "manual",
+    ):
         kind = owner_kind(owner_id)
         if type(audience) is not int or audience < 0:
             audience = 0
         with self.db:
             self.db.execute("""
-              INSERT INTO sources(owner_id,kind,title,audience,state)
-              VALUES(?,?,?,?,'included')
+              INSERT INTO sources(owner_id,kind,title,audience,state,source_kind,base_region,source_origin)
+              VALUES(?,?,?,?,'included',?,?,?)
               ON CONFLICT(owner_id) DO UPDATE SET title=excluded.title,
-                audience=MAX(sources.audience,excluded.audience),state='included'
-            """, (owner_id, kind, title, audience))
+                audience=MAX(sources.audience,excluded.audience),state='included',
+                source_kind=CASE WHEN excluded.source_kind<>'' THEN excluded.source_kind ELSE sources.source_kind END,
+                base_region=CASE WHEN excluded.base_region<>'' THEN excluded.base_region ELSE sources.base_region END,
+                source_origin=CASE WHEN excluded.source_origin<>'' THEN excluded.source_origin ELSE sources.source_origin END
+            """, (owner_id, kind, title, audience, source_kind, base_region, source_origin))
 
     def sources(self, limit: int = 20) -> list[dict[str, Any]]:
         rows = self.db.execute("""
@@ -575,6 +726,21 @@ class Portfolio:
           ORDER BY COALESCE(last_checked,''),owner_id LIMIT ?
         """, (limit,)).fetchall()
         return [dict(row) for row in rows]
+
+    def was_scanned(self, owner_id: int, post_id: int) -> bool:
+        return self.db.execute(
+            "SELECT 1 FROM scan_marks WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+        ).fetchone() is not None
+
+    def mark_scanned(self, owner_id: int, post_id: int, published_at: int, decision: str):
+        if decision not in {"kept", "maybe", "excluded", "prefilter_excluded", "source_only"}:
+            raise ValueError("invalid scan decision")
+        with self.db:
+            self.db.execute("""
+              INSERT INTO scan_marks(owner_id,post_id,published_at,decision,checked_at)
+              VALUES(?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
+                decision=excluded.decision,checked_at=excluded.checked_at
+            """, (owner_id, post_id, published_at, decision, now_utc()))
 
     def discovery_state(self, root_id: int, relation: str) -> dict[str, Any]:
         row = self.db.execute("SELECT * FROM discovery WHERE root_id=? AND relation=?", (root_id, relation)).fetchone()
@@ -585,7 +751,7 @@ class Portfolio:
         state = self.discovery_state(root_id, relation)
         if offset != state["offset"]:
             raise ValueError("discovery cursor conflict")
-        ids = list(dict.fromkeys(i for i in user_ids if type(i) is int and i > 0))
+        ids = list(dict.fromkeys(i for i in user_ids if type(i) is int and i != 0))
         if type(scanned) is not int or scanned < len(ids) or not 0 <= scanned <= PAGE_SIZE:
             raise ValueError("invalid scanned page length")
         now = now_utc()
@@ -654,14 +820,16 @@ class Portfolio:
                             (decision, now, reason[:500], user_id))
             if decision == "included":
                 self.db.execute("""
-                  INSERT INTO sources(owner_id,kind,title,audience,state) VALUES(?,'profile',?,?,'included')
+                  INSERT INTO sources(owner_id,kind,title,audience,state,source_kind,base_region,source_origin)
+                  VALUES(?,?,?,?, 'included',?,?, 'graph_discovery')
                   ON CONFLICT(owner_id) DO UPDATE SET title=excluded.title,
-                    audience=MAX(sources.audience,excluded.audience),state='included'
-                """, (user_id, sample.get("title", ""), sample.get("audience", 0)))
-            elif not self.db.execute(
-                "SELECT 1 FROM sources WHERE owner_id=? AND state='included'", (user_id,)
-            ).fetchone():
-                self.db.execute("DELETE FROM posts WHERE owner_id=?", (user_id,))
+                    audience=MAX(sources.audience,excluded.audience),state='included',
+                    source_kind=excluded.source_kind,base_region=excluded.base_region,
+                    source_origin='graph_discovery'
+                """, (
+                    user_id, owner_kind(user_id), sample.get("title", ""), sample.get("audience", 0),
+                    sample.get("source_kind", "discovered"), sample.get("base_region", ""),
+                ))
 
     def save_wall_page(self, owner_id: int, items: Sequence[Mapping[str, Any]]) -> int:
         kind = owner_kind(owner_id); inserted = 0; now = now_utc()
@@ -1241,81 +1409,226 @@ def register_community(reader: VKReader, store: Portfolio, screen_name: str) -> 
 
 
 def discover_one_page(reader: VKReader, store: Portfolio, root_id: int, relation: str, *, count: int = PAGE_SIZE):
-    state = store.discovery_state(root_id,relation)
-    if state["complete"]: return {"status":"complete","new_profiles":[]}
-    if state["blocked"]: return {"status":"blocked","new_profiles":[]}
+    state = store.discovery_state(root_id, relation)
+    if state["complete"]:
+        return {"status": "complete", "new_profiles": []}
+    if state["blocked"]:
+        return {"status": "blocked", "new_profiles": []}
     try:
-        page = reader.discovery_page(root_id,relation,offset=state["offset"],count=count)
+        page = reader.discovery_page(root_id, relation, offset=state["offset"], count=count)
     except VKAPIError as exc:
+        if exc.code in RATE_LIMIT_ERRORS:
+            raise
         if exc.code in PRIVACY_ERRORS:
-            store.block_discovery(root_id,relation,exc.code)
-            return {"status":"blocked","error_code":exc.code,"new_profiles":[]}
+            store.block_discovery(root_id, relation, exc.code)
+            return {"status": "blocked", "error_code": exc.code, "new_profiles": []}
         raise
-    ids=[]
+    ids = []
     for item in page["items"]:
-        value = item if type(item) is int else item.get("id") if isinstance(item,Mapping) else None
-        if type(value) is int and value > 0: ids.append(value)
-    fresh=store.save_discovery_page(root_id,relation,offset=state["offset"],total=page["count"],user_ids=ids,scanned=len(page["items"]))
-    return {"status":"complete" if store.discovery_state(root_id,relation)["complete"] else "advanced",
-            "new_profiles":fresh,"next_offset":store.discovery_state(root_id,relation)["offset"]}
+        if type(item) is int:
+            owner_id = item
+        elif isinstance(item, Mapping):
+            owner_id = item.get("owner_id")
+            if type(owner_id) is not int:
+                owner_id = item.get("id")
+        else:
+            owner_id = None
+        if type(owner_id) is int and owner_id != 0:
+            ids.append(owner_id)
+    fresh = store.save_discovery_page(
+        root_id, relation, offset=state["offset"], total=page["count"],
+        user_ids=ids, scanned=len(page["items"]),
+    )
+    return {
+        "status": "complete" if store.discovery_state(root_id, relation)["complete"] else "advanced",
+        "new_profiles": fresh,
+        "next_offset": store.discovery_state(root_id, relation)["offset"],
+    }
 
 
 def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int = 5):
+    """Sample a discovered public account in memory; persist only non-content metadata."""
+    owner_id = user_id
     try:
-        profile=reader.profile(user_id); wall=reader.wall(user_id,count=posts)
+        if owner_id < 0:
+            profile = reader.community(abs(owner_id))
+            name = str(profile.get("name") or profile.get("screen_name") or owner_id)
+            audience = _count(profile, "members_count")
+            source_kind = "discovered_community"
+        else:
+            profile = reader.profile(owner_id)
+            name = " ".join(str(profile.get(k) or "").strip() for k in ("first_name", "last_name")).strip()
+            name = name or str(profile.get("screen_name") or owner_id)
+            audience = _audience(profile)
+            source_kind = "discovered_profile"
+        wall = reader.wall(owner_id, count=posts, filter="owner")
     except VKAPIError as exc:
+        if exc.code in RATE_LIMIT_ERRORS:
+            raise
         if exc.code in PRIVACY_ERRORS:
-            with store.db: store.db.execute("UPDATE seen_profiles SET state='blocked',reviewed_at=?,reason=? WHERE user_id=?", (now_utc(),f"privacy/API boundary {exc.code}",user_id))
-            return {"status":"blocked","user_id":user_id}
+            with store.db:
+                store.db.execute(
+                    "UPDATE seen_profiles SET state='blocked',reviewed_at=?,reason=? WHERE user_id=?",
+                    (now_utc(), f"privacy/API boundary {exc.code}", owner_id),
+                )
+            return {"status": "blocked", "user_id": owner_id}
         raise
-    name=" ".join(str(profile.get(k) or "").strip() for k in ("first_name","last_name")).strip() or str(profile.get("screen_name") or user_id)
-    items=wall["items"]
-    store.save_wall_page(user_id,items)
-    sample_posts=[]
-    for item in items:
-        if not isinstance(item,Mapping) or type(item.get("id")) is not int:
+
+    transient_posts = []
+    persisted_posts = []
+    for item in wall["items"]:
+        if not isinstance(item, Mapping) or type(item.get("id")) is not int:
             continue
-        original_text=str(item.get("text") or "")
-        sample_posts.append({
-            "permalink":f"https://vk.com/wall{user_id}_{item['id']}",
-            "date":_count(item,"date"),"views":_count(item.get("views")),
-            "comments":_count(item.get("comments")),"reposts":_count(item.get("reposts")),
-            "text_sample":original_text[:2000],"text_truncated":len(original_text)>2000,
-            "attachments_count":len(item.get("attachments") or []) if isinstance(item.get("attachments"),list) else 0,
+        original_text = str(item.get("text") or "")
+        attachments = _attachment_references(item.get("attachments"))
+        transient_posts.append({
+            "post_id": item["id"],
+            "permalink": f"https://vk.com/wall{owner_id}_{item['id']}",
+            "date": _count(item, "date"),
+            "text_sample": original_text[:1600],
+            "attachments": attachments,
         })
-    sample={"user_id":user_id,"title":name,"audience":_audience(profile),"wall_count":wall["count"],
-            "posts":sample_posts}
-    raw=json.dumps(sample,ensure_ascii=False,sort_keys=True)
-    with store.db: store.db.execute("UPDATE seen_profiles SET sample_json=? WHERE user_id=? AND state='new'",(raw,user_id))
-    return {"status":"sampled","sample":sample}
+        persisted_posts.append({
+            "post_id": item["id"],
+            "date": _count(item, "date"),
+            "text_length": len(original_text),
+            "attachments_count": len(attachments),
+        })
+
+    # The model sees raw samples only in this function's returned value. SQLite gets IDs,
+    # timestamps and lengths, never post text, attachment descriptions or media URLs.
+    sample = {
+        "user_id": owner_id,
+        "owner_id": owner_id,
+        "source_type": owner_kind(owner_id),
+        "source_kind": source_kind,
+        "title": name,
+        "audience": audience,
+        "wall_count": wall["count"],
+        "posts": transient_posts,
+    }
+    persisted = {**sample, "posts": persisted_posts}
+    store.save_profile_sample(owner_id, persisted)
+    return {"status": "sampled", "sample": sample}
 
 
-def collect_wall(reader: VKReader, store: Portfolio, source: Mapping[str,Any], *, pages: int = 2):
-    owner=int(source["owner_id"]); cursor=store.wall_cursor(owner)
-    if cursor and cursor["active"]:
-        anchor,offset,newest=cursor["anchor"],cursor["offset"],cursor["max_seen"]
-    else:
-        anchor,offset,newest=source["watermark"],0,source["watermark"]
-        store.save_wall_cursor(owner,anchor,0,newest,True)
-    fetched=added=0; done=False
-    bootstrap=anchor==0
-    for _ in range(pages):
-        page=reader.wall(owner,offset=offset); items=page["items"]; fetched+=1
-        added+=store.save_wall_page(owner,items)
-        dates=[_count(i,"date") for i in items if isinstance(i,Mapping)]
-        if dates: newest=max(newest,max(dates))
-        if not items or len(items)<PAGE_SIZE or (not bootstrap and dates and min(dates)<=anchor):
-            done=True; break
-        offset+=len(items); store.save_wall_cursor(owner,anchor,offset,newest,True)
-    if bootstrap and fetched==pages: done=True
-    if done:
-        with store.db:
-            store.db.execute("UPDATE sources SET watermark=MAX(watermark,?),last_checked=? WHERE owner_id=?",(newest,now_utc(),owner))
-        store.save_wall_cursor(owner,newest,0,newest,False)
-    else:
-        store.save_wall_cursor(owner,anchor,offset,newest,True)
-        with store.db: store.db.execute("UPDATE sources SET last_checked=? WHERE owner_id=?",(now_utc(),owner))
-    return {"pages":fetched,"new_posts":added,"caught_up":done,"watermark":newest}
+def collect_wall(
+    reader: VKReader, store: Portfolio, source: Mapping[str, Any], *,
+    pages: int = 1, max_new_posts: int = 2,
+    triage_post: Callable[[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]] | None = None,
+    page_size: int = PAGE_SIZE,
+):
+    """Read a small slice of a public wall; persist only high-confidence historical candidates.
+
+    Every considered post gets an ID-only scan mark, including excludes/maybe. The
+    mark prevents repeated model calls but does not archive text or media from VK.
+    """
+    owner = int(source["owner_id"])
+    if triage_post is None:
+        raise ValueError("triage_post callback is required; raw wall copies are not permitted")
+    if type(pages) is not int or not 1 <= pages <= 3:
+        raise ValueError("pages must be 1..3")
+    if type(max_new_posts) is not int or not 1 <= max_new_posts <= 20:
+        raise ValueError("max_new_posts must be 1..20")
+    if type(page_size) is not int or not 5 <= page_size <= PAGE_SIZE:
+        raise ValueError("page_size must be 5..100")
+
+    cursor = store.wall_cursor(owner)
+    older_offset = int(cursor["offset"]) if cursor and cursor["active"] else 0
+    metrics = {
+        "pages": 0, "wall_items_fetched": 0, "new_posts_seen": 0,
+        "prefilter_excluded": 0, "opencode_assessed": 0, "opencode_excluded": 0,
+        "opencode_maybe": 0, "shortlisted_posts_saved": 0, "caught_up": False,
+    }
+    for page_index in range(pages):
+        # Always inspect the newest page first, so new posts are not hidden by a
+        # persisted older-page offset. Scan marks make this safe to repeat.
+        offset = 0 if page_index == 0 else older_offset
+        page = reader.wall(owner, offset=offset, count=page_size, filter="owner")
+        items = page["items"]
+        metrics["pages"] += 1
+        metrics["wall_items_fetched"] += len(items)
+        unseen = [
+            (index, item) for index, item in enumerate(items)
+            if isinstance(item, Mapping)
+            and type(item.get("id")) is int
+            and item.get("is_pinned") not in (True, 1, "1")
+            and not store.was_scanned(owner, int(item["id"]))
+        ]
+        if not unseen:
+            if offset == 0 and len(items) == page_size:
+                older_offset = max(older_offset, page_size)
+                store.save_wall_cursor(owner, 0, older_offset, 0, True)
+                continue
+            if len(items) < page_size:
+                store.save_wall_cursor(owner, 0, 0, 0, False)
+                metrics["caught_up"] = True
+            break
+
+        remaining_budget = max_new_posts
+        processed_indexes = set()
+        for index, item in unseen:
+            if remaining_budget <= 0:
+                break
+            post_id = int(item["id"])
+            published_at = _count(item, "date")
+            metrics["new_posts_seen"] += 1
+            prefilter = deterministic_post_prefilter(
+                item,
+                source_context=" ".join(str(source.get(key) or "") for key in (
+                    "title", "source_kind", "base_region", "source_origin",
+                )),
+            )
+            if not prefilter["send_to_opencode"]:
+                store.mark_scanned(owner, post_id, published_at, "prefilter_excluded")
+                metrics["prefilter_excluded"] += 1
+                processed_indexes.add(index)
+                remaining_budget -= 1
+                continue
+            triage = dict(triage_post(item, source, prefilter))
+            triage_bundle = {"deterministic_prefilter": prefilter, "opencode": triage}
+            if high_confidence_comment_candidate(triage):
+                selected = dict(item)
+                selected["_rkb_triage"] = triage_bundle
+                metrics["shortlisted_posts_saved"] += store.save_wall_page(owner, [selected])
+                store.mark_scanned(owner, post_id, published_at, "kept")
+            elif triage.get("decision") == "maybe":
+                metrics["opencode_maybe"] += 1
+                store.mark_scanned(owner, post_id, published_at, "maybe")
+            else:
+                metrics["opencode_excluded"] += 1
+                store.mark_scanned(owner, post_id, published_at, "excluded")
+            metrics["opencode_assessed"] += 1
+            processed_indexes.add(index)
+            remaining_budget -= 1
+
+        # Persist only a numeric wall offset and IDs already considered. Leave the
+        # cursor on the current page until its unscanned posts have been handled.
+        more_unseen = [index for index, _ in unseen if index not in processed_indexes]
+        if more_unseen:
+            if offset > 0:
+                store.save_wall_cursor(owner, 0, offset, 0, True)
+            break
+        if len(items) == page_size and offset == 0:
+            older_offset = page_size
+            store.save_wall_cursor(owner, 0, older_offset, 0, True)
+        elif len(items) == page_size:
+            older_offset = offset + page_size
+            store.save_wall_cursor(owner, 0, older_offset, 0, True)
+        else:
+            store.save_wall_cursor(owner, 0, 0, 0, False)
+            metrics["caught_up"] = True
+            break
+
+    with store.db:
+        store.db.execute(
+            "UPDATE sources SET last_checked=?,watermark=MAX(watermark,?) WHERE owner_id=?",
+            (now_utc(), max((int(row["published_at"]) for row in store.db.execute(
+                "SELECT published_at FROM scan_marks WHERE owner_id=? ORDER BY published_at DESC LIMIT 100",
+                (owner,),
+            ).fetchall()), default=0), owner),
+        )
+    return metrics
 
 
 def run_preview_cycle(reader: VKReader, store: Portfolio, run_id: str, *, wall_sources: int=3,
