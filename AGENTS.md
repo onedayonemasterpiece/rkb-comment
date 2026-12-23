@@ -53,7 +53,8 @@ Keep these categories separate:
 - posts read from monitored walls versus posts read only for crawler source samples;
 - deterministic prefilter pass/reject;
 - OpenCode logical decisions versus physical model requests (fallback can make multiple requests for one decision);
-- OpenCode keep versus records that pass the stricter high-confidence save gate;
+- Exact model decisions (`keep`/`maybe`/`exclude`) versus high-confidence gate pass/reject; `opencode_excluded` is the downstream non-shortlist count and can overlap a model `keep` rejected by the gate;
+- exact numeric VK request count (`vk_requests_count`) separate from the boolean `vk_requests_made`;
 - crawler source-sample attempts, completed samples, source-model decisions and inclusions;
 - blocked/error/partial outcomes and the exact stop reason.
 
