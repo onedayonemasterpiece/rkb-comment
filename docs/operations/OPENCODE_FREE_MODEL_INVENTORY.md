@@ -1,0 +1,115 @@
+# OpenCode: бесплатные модели, доступность и резервирование
+
+**Снимок:** 23 декабря 2026  
+**Назначение:** зафиксировать проверяемый список кандидатов и способ определить, какие бесплатные модели действительно доступны конкретному OpenCode workspace в Kaggle.  
+**Важно:** этот документ не утверждает, что все перечисленные модели уже доступны в Kaggle или прошли проверку качества.
+
+## 1. Что установил Kaggle run #10
+
+Notebook `zigomaro/rkb-vk-comments-monitor`, version #10, run `rkb-vk-monitor-20261223T002630Z`:
+
+- Kaggle execution завершился `COMPLETE`; сам монитор сформировал результат `partial`.
+- OpenCode CLI: `v2.6.7`; выбранная текстовая модель: `opencode/big-pickle`.
+- VK прочитал 100 wall items (1 страница); к triage дошёл один новый пост.
+- Для поста `https://vk.com/wall-68052913_4528` triage не состоялся: `provider_free_limit`. В audit это `triage_error`, а не `exclude`.
+- `candidate_count=0`, `opencode_assessed=0`, `visual_model_requests=0`; VK rate limit отсутствовал. Комментарии и публикации не отправлялись.
+
+Это подтверждает, что выбранная модель/учётная запись достигла ответа provider quota, но **не** подтверждает успешный inference этой модели в run #10. Текстовое качество #10 не оценено.
+
+Код `collect_wall()` при `TriageUnavailable` записывает `triage_error` в per-run audit, не вызывает `mark_scanned()` для прерванного поста и оставляет текущую страницу стены на повторное чтение. Поэтому пост #4528 остаётся незавершённым и может быть обработан следующим запуском; вручную удалять scan mark не требуется.
+
+## 2. Три разных статуса модели
+
+Нельзя смешивать следующие утверждения:
+
+1. **Есть в публичном каталоге / каталоге DevCoveer.** Это кандидат для проверки, а не доказательство доступа из Kaggle.
+2. **Доступна данному Kaggle workspace и прошла inference smoke test.** Это подтверждается только списком моделей, полученным с тем же OpenCode credential в Kaggle, и успешным реальным вызовом.
+3. **Пригодна для исторического triage.** Это отдельный результат сравнительного теста на одинаковом размеченном корпусе. Успешный API-вызов ещё не означает хорошее рассуждение.
+
+Для каждой модели и каждого variant вести эти статусы отдельно. Не переносить состояние старой DevCoveer-инсталляции в новый Kaggle runtime: OpenCode показывает модели доступного проекта/workspace; подключение и credentials другого проекта автоматически не переносятся.
+
+## 3. Как получить фактический список внутри Kaggle
+
+После установки OpenCode CLI и установки `OPENCODE_API_KEY` из существующего зашифрованного private input, до первого triage:
+
+1. Выполнить аутентифицированный `GET https://opencode.ai/inference/v1/models` с тем же ключом, который использует Kaggle OpenCode. По документации OpenCode список с ключом ограничивается моделями, которые доступны workspace этого ключа. Альтернативный workspace-aware endpoint — `GET https://opencode.ai/console/api/v1/models` (требуется право Models: Read).
+2. Сохранить только безопасную проекцию ответа: время снимка, OpenCode CLI version, model ID/name, provider/owned_by, type/modalities, input price, поддерживаемые variants и краткий итог доступности. Не сохранять API key, Authorization header, cookies или полный секретный payload.
+3. Для triage-кандидатов оставить только chat-модели с текстовым input и нулевой input price у OpenCode provider. Не путать бесплатную цену с неограниченной квотой: некоторые бесплатные варианты имеют отдельные лимиты, а список может меняться.
+4. Сохранить результат как отдельный run artifact `opencode-model-inventory.json` и краткую таблицу в receipt. Снимок привязать к конкретной Kaggle version/run и CLI version.
+
+Документация OpenCode:
+- [Models: проектная доступность и free models](https://opencode.ai/docs/models/)
+- [Model list API: workspace-specific models и inference catalog](https://opencode.ai/docs/console/api/models/)
+- [Console models и текущие тарифные статусы](https://opencode.ai/docs/console/models/)
+
+Критерий «фактически доступна в Kaggle»: модель присутствует в ключ-зависимом списке этого run **и** принимает реальный тестовый запрос. Одна лишь запись в публичном или DevCoveer каталоге недостаточна.
+
+## 4. Публичный каталог OpenCode: бесплатные кандидаты
+
+На дату этого снимка официальная страница Console Models показывает следующие модели с бесплатной ценой входа. Для вызова через OpenCode используется provider-qualified ID `opencode/<model-id>`.
+
+| Model ID | Название из каталога | Kaggle inference |
+|---|---|---|
+| `opencode/big-pickle` | Big Pickle | Выбран в #10; inference не состоялся из-за `provider_free_limit` |
+| `opencode/muse-ember-1.1-free` | Muse Ember 1.1 Free | Не проверен |
+| `opencode/tidepool-alpha-free` | Tidepool Alpha Free | Не проверен |
+| `opencode/iceman-free` | Iceman Free | Не проверен |
+| `opencode/deepseek-v4.1-flash-free` | DeepSeek V4.1 Flash 1214 Free | Не проверен |
+| `opencode/flint-v1.1-free` | Flint 1.1 Free | Не проверен |
+| `opencode/hy4-flash-free` | Hy4 flash Free | Не проверен |
+| `opencode/mimo-v2.6-flash-free` | MiMo-V2.6-Flash Free | Не проверен для текстового triage; указан в конфигурации как vision candidate |
+| `opencode/nemotron-3.5-lightning-free` | Nemotron 3.5 Lightning Free | Не проверен |
+| `opencode/nemotron-3.5-super-vl-free` | Nemotron 3.5 Super VL Free | Не проверен для текстового triage; указан в конфигурации как vision candidate |
+| `opencode/subq-savant-1.4-free` | SubQ Savant 1.4 Free | Не проверен |
+| `opencode/jev-1.13-free` | Jev 1.13 Free | Не проверен |
+
+Это каталог публично заявленных бесплатных вариантов, а не результат проверки доступности конкретного Kaggle API key. Официальная страница отдельно предупреждает, что некоторые варианты бесплатны ограниченное время или имеют собственный daily request limit. Нельзя считать квоты разных моделей независимыми, пока это не показано реальными вызовами.
+
+## 5. Отдельный снимок каталога DevCoveer
+
+На 23.12.2026 `list_models(provider="opencode", verified_only=false)` вернул 95 активных записей каталога, среди которых 10 помечены как `free=true`:
+
+| Model ID | Отображаемое имя |
+|---|---|
+| `opencode/big-pickle` | Big Pickle |
+| `opencode/deepseek-v4.1-flash-free` | DeepSeek V4.1 Flash 1214 Free |
+| `opencode/flint-v1.1-free` | Flint 1.1 Free |
+| `opencode/hy4-flash-free` | Hy4 flash Free |
+| `opencode/iceman-free` | Iceman Free |
+| `opencode/mimo-v2.6-flash-free` | MiMo-V2.6-Flash Free |
+| `opencode/muse-ember-1.1-free` | Muse Ember 1.1 Free |
+| `opencode/nemotron-3.5-lightning-free` | Nemotron 3.5 Lightning Free |
+| `opencode/nemotron-3.5-super-vl-free` | Nemotron 3.5 Super VL Free |
+| `opencode/subq-savant-1.4-free` | SubQ Savant 1.4 Free |
+
+DevCoveer catalog reported these entries active/connected and task-routing-ready, but runtime health was `unknown`, no live probes were performed, and `verifiedAt` was empty. This is a separate, older installation and not a Kaggle availability test. It also did not list the public-catalog candidates Tidepool Alpha Free and Jev 1.13 Free at that snapshot.
+
+## 6. Резервный выбор после provider quota
+
+Задача следующего Kaggle runtime — использовать альтернативные бесплатные модели, но не превращать доступность в автоматическое доверие к качеству.
+
+1. Взять runtime inventory из §3; не использовать статический список как доказательство availability.
+2. Сначала пробовать настроенную primary model `opencode/big-pickle`. Если она возвращает именно `provider_free_limit`, не повторять тот же запрос этой моделью в текущем проходе.
+3. Последовательно пробовать ещё не проверенные в текущем run модели из key-bound free chat inventory. Для каждого вызова записывать model ID, variant, тип задачи, успех/ошибку и retry metadata. Не делать слепых повторов при неизвестной ошибке.
+4. Если альтернативная модель успешно ответила, её решение проходит тот же JSON/schema validation и тот же неизменённый high-confidence gate. В per-run audit обязательно записать фактический model ID/variant. Не поднимать порог keep и не принимать модельный вывод за фактчек по РКБ.
+5. Если доступные модели исчерпаны или inference недоступен, завершить run как `partial`. Не ставить scan mark на незавершённый пост; не записывать его как `exclude`. Повторное чтение должно оставаться возможным.
+
+Сбой `provider_free_limit` одной модели сам по себе не доказывает, что все остальные бесплатные модели исчерпали квоту. Но и независимость квот пока не доказана: это проверяется последовательным пробным вызовом другой модели под тем же ключом.
+
+## 7. Отдельная оценка качества моделей
+
+Доступность, скорость и качество рассуждения — независимые метрики. Перед тем как считать модель штатным triage fallback:
+
+- На одном и том же фиксированном наборе исходных постов прогнать одинаковый prompt, source context, schema и лимиты; менять только model ID/variant.
+- Использовать уже вручную проверенный v7 набор из 47 постов как начальную калибровочную базу после фиксации gold labels. Отдельно добавить regression cases: анонс выставки «Багаж истории» (`wall-229570191_352`) и repost о кирхе Побетена (`wall-43714477_1175`).
+- Пост #10 `wall-68052913_4528` пока имеет только `triage_error` и **не является gold negative/positive**. Сначала его нужно вручную оценить; ошибка доступности модели не создаёт метку качества.
+- Считать confusion matrix, keep precision/recall, false negatives по важным историческим темам, корректность JSON/schema, объяснимость решения, обоснованность historical anchor/commentability и стоимость/задержку. Размеченные ответы оценивать вслепую относительно model ID, затем сравнивать результаты по моделям.
+- Не ранжировать модели по одному smoke test и не присваивать «хорошее мышление» только по fluent rationale. Сохранить raw metrics и конкретные false positive/false negative примеры в отдельном calibration report.
+
+До получения этого benchmark все альтернативы имеют статус **quality unknown**. Успешный fallback допускается для диагностического продолжения калибровочного run, но его keep/maybe/exclude всё равно подлежит полному ручному audit по UR-027. Production и расписание остаются выключенными.
+
+## 8. Текущий вывод
+
+На 23.12.2026 подтверждены: Kaggle CLI v2.6.7; quota failure на `opencode/big-pickle`; две модели в конфигурации optional vision, ни одна не вызвана в run #10; 10 бесплатных записей старого DevCoveer каталога и 12 бесплатных кандидатов в публичном каталоге OpenCode. **Фактический набор бесплатных моделей, доступный Kaggle workspace, пока не считан; успешный текстовый inference альтернативных моделей не проверен; качество всех альтернатив неизвестно.**
+
+Следующий технический шаг — key-bound inventory + ограниченные inference smoke tests прямо в Kaggle. До этого не утверждать, что MiMo, Nemotron или любая другая модель уже подменяет `big-pickle`.
