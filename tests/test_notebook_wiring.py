@@ -41,6 +41,22 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("def run_opencode_source_triage(") for line in lines))
         self.assertTrue(any(line.startswith("OPENCODE_BIN = None") for line in lines))
 
+    def test_opencode_runtime_discovers_key_scoped_free_models(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        self.assertIn("https://opencode.ai/inference/v1/models", runtime)
+        self.assertIn('item.get("owned_by")', runtime)
+        self.assertIn('item.get("type")', runtime)
+        self.assertIn('input_cost.get("price")', runtime)
+        self.assertIn("input_price != 0", runtime)
+        self.assertIn("opencode-model-inventory.json", runtime)
+        self.assertIn('if reason == "provider_free_limit" and model is None and not files:', runtime)
+        self.assertIn("OPENCODE_EXHAUSTED_MODELS.add(candidate_model)", runtime)
+        self.assertIn('"opencode_model_id": OPENCODE_LAST_USED_MODEL', runtime)
+        self.assertIn('"opencode_model_usage": list(OPENCODE_MODEL_USAGE)', cycle)
+        self.assertIn('"opencode_free_model_inventory_status"', cycle)
+
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
