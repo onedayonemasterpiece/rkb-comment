@@ -704,7 +704,7 @@ Exact model ledger: `opencode/big-pickle`, context `new source -211726961`, stat
 
 ### HTTP inventory finding
 
-`output/opencode-model-inventory.json` now contains `error_type=HTTPError` and **`http_status=403`**, captured inside Kaggle by the new Notebook revision. `models=[]`, inventory status `unavailable`. OpenCode documents that 403 means the key cannot list the catalogue; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). This is separate from the Big Pickle `provider_free_limit`: the 403 prevents model discovery/fallback selection, but it does not explain the inference quota rejection. No response body, headers or secret values are persisted.
+`output/opencode-model-inventory.json` now contains `error_type=HTTPError` and **`http_status=403`**, captured inside Kaggle by the new Notebook revision, for the key source `saved_local_opencode_api`. `models=[]`, inventory status `unavailable`. A second read-only GET using `OPENCODE_KEY` from `/home/dev/.env` returned HTTP 403 too (request-id `a6eae09b5e81eff9-YYZ`); a protected metadata-only comparison confirmed it is a different credential, without exposing either value. Both configured credential sources therefore lack catalogue-read permission. OpenCode documents that 403 means the key cannot list the catalogue; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). This is separate from the Big Pickle `provider_free_limit`: the 403 prevents model discovery/fallback selection, but it does not explain the inference quota rejection. No credential precedence was changed; no response body, headers or secret values are persisted.
 
 ### Full sample review and source state
 
