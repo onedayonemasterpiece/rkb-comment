@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя подтверждённая точка — 23.12.2026 10:21:11Z: Kaggle v11, запущенный через DevCoveer RKB launcher, остаётся `RUNNING`, последний статус без `failure_message`; run `rkb-vk-comments-monitor-2612231010dc9408`, kernel `zigomaro/rkb-vk-comments-monitor` version 11. Выходные файлы/receipt ещё не появились, поэтому runtime метрики UR-029, key-bound model inventory и результат fallback пока не подтверждены. Второй запуск не создавать. v11 использует Notebook SHA `572dc25c8b12e84781374d34ea373620d5f4940d`, embedded module commit `77b735b177add7dd17c6daad3b7d70632fc3b29d`, исходный SQLite checkpoint v10 471040 bytes, roster 110 communities /99 profiles и экспериментальный config 28 monitor slots +10 crawler samples +4 discovery pages. Correct route: DevCoveer `regional-knowledge-base` → existing RKB launcher → official Kaggle SDK/CLI; ChatGPT Kaggle connector не используется. 28/10 — upper bounds, не защищённая квота: monitor-first ordering может пропустить crawler source-sample triage при quota stop, хотя discovery продолжит добавлять IDs. Это задокументировано. GitHub Actions run `51307889051` на точном PR HEAD `ccf0ecc5c21e91fcbcad983c8dde98ea65824ef5` завершился `success` (compile + unit tests). PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> **Последняя подтверждённая точка — 23.12.2026 10:35:24Z: Kaggle v11 завершён, внутренний monitor receipt — complete.** Run rkb-vk-comments-monitor-2612231010dc9408, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798), version #11; запущен через DevCoveer regional-knowledge-base → существующий RKB launcher → официальный Kaggle SDK/CLI. Получено 28 post decisions + 7 crawler-source decisions: 35/35 физических запросов opencode/big-pickle успешны, quota rejection 0, inference errors 0. Monitor: 28 новых постов, 3 keep / 7 maybe / 18 exclude, shortlist 3. Crawler: 4 discovery pages, 69 новых ID (20 communities /49 profiles), 7 завершённых samples из 10 попыток, 35 sample posts; source decisions 1 include /3 review /3 exclude, 3 недоступных sample; ошибок triage 0. VK: 52 read requests, rate limit 0, VK writes 0. Preview и три кандидата независимо подтверждены по SQLite. Key-bound model inventory endpoint вернул HTTPError; альтернативные модели не обнаружены и fallback не проверялся. 28/10 остаётся экспериментальным upper cap, не гарантированной квотой и не доказанной постоянной ёмкостью. **Следующая итерация должна стартовать от v11 SQLite checkpoint 585728 bytes, SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524, не от v10.** Правильный control path — только DevCoveer/RKB launcher; ChatGPT Kaggle connector не используется. PR #1 открыт, не merged; production/schedule/VK writes выключены. Последующие метрики/правки после независимого readback записаны в §§9.9–9.10.
 
 ## 1. Назначение
 
@@ -282,22 +282,84 @@ The split is provisional. For each following live run compare actual per-model r
 
 
 
-## 9.9. Kaggle Version #11 — первая live-итерация UR-029 / budget 28+10 — 23.12.2026
 
-**Состояние на последнее чтение 10:21:11Z: `RUNNING`; failure_message пустой. Переход `QUEUED` → `RUNNING` произошёл в 10:15:11Z. Kernel output/monitor receipt пока не появились. Не запускать дубликат.**
+## 9.9. Kaggle Version #11 — live acceptance UR-029 / первый эксперимент budget 28+10 — 23.12.2026
 
-- DevCoveer project: `regional-knowledge-base`; существующий RKB launcher был скопирован во временный run-specific файл `scripts/.tmp_rkb_metrics_v11_launcher_20261223.py`, без изменения исходного v10 launcher или tracked RKB files. Стартовый helper: `scripts/.tmp_start_rkb_metrics_v11_20261223.py`.
-- Kernel: `zigomaro/rkb-vk-comments-monitor`, same existing kernel slug, kernel ID `154177798`, **version #11**.
-- Launcher run ID: `rkb-vk-comments-monitor-2612231010dc9408`; output root: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612231010dc9408/`; console log: `artifacts/codex/kaggle/rkb-comment/metrics-v11-launcher-console.log`.
-- Source: current rkb-comment branch Notebook blob SHA `572dc25c8b12e84781374d34ea373620d5f4940d`; `SOURCE_COMMIT` and launcher `MODULE_COMMIT` both `77b735b177add7dd17c6daad3b7d70632fc3b29d`. Embedded `VK_MONITOR_SOURCE` was verified byte-identical to current `prototype/vk_monitor.py`.
-- Launcher preflight: Kaggle SDK authenticated, owner `zigomaro`, OpenCode API key configured from saved local OpenCode auth, dedicated VK session key configured (value not logged), live guide roster 209 (110 communities / 99 profiles).
-- Private input Datasets created and marked ready: `zigomaro/rkb-vk-comments-secret-2612231010dc9408`, `zigomaro/rkb-vk-comments-key-2612231010dc9408`, `zigomaro/rkb-vk-comments-state-2612231010dc9408`. State source is exact v10 checkpoint `.../rkb-vk-comments-monitor-26122300221f71d7/output/vk-monitor.sqlite3`, 471040 bytes; previously verified checkpoint SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`.
-- v11 config: `wall_sources_per_run=28`, `discovered_sources_per_run=10`, `discovery_pages_per_run=4`, `posts_per_source_per_run=1`; this is the provisional first budget experiment, not a provider quota guarantee.
-- Budget caveat discovered during source review: 28/10 are upper bounds, not protected reservations. Execution order is monitor walls → discovery pages → crawler source-sample triage. If monitor triage hits a provider stop, discovery pages still advance and add IDs, but crawler source-sample triage is skipped in that run. Thus both model-driven streams are not guaranteed to advance under a small quota. This is now documented in `AGENTS.md`, the runbook and `APPROACH_VARIANTS.md`; use v11 receipt to decide whether next iteration needs fair-share/ordering change.
-- Status history has repeated `QUEUED` observations from 10:11:07Z through 10:15:06Z and `RUNNING` observations from 10:15:11Z through 10:21:11Z, all with empty failure_message. Launcher status/event files continue to grow, but only launcher-side files are present so far; receipt/output/monitor log are still missing. Launcher console/events and status-history are growing; outputs and monitor receipt are not yet indexed/downloaded. No v11 runtime metric or OpenCode fallback result may be claimed until exact version #11 reaches terminal and launcher receipt/output artifacts are read.
-- GitHub Actions run `51307889051` for exact current PR HEAD `ccf0ecc5c21e91fcbcad983c8dde98ea65824ef5` completed `success` (compile + unit tests). Earlier successful runs cover preceding commits. CI results are separate from Kaggle runtime acceptance.
-- The previous RKB workspace checkout remains on its pre-existing dirty branch; the launcher/payload/start helpers are untracked temporary files. No tracked RKB source file was changed, no production service or schedule was changed, and VK comments/posts remain disabled.
+**Итог: Kaggle kernel COMPLETE, внутренний run-receipt.json — complete; завершение launcher зафиксировано в 10:35:24Z.** Это первый live-прогон, который одновременно проверил оба потока с полным набором фактических метрик и без OpenCode quota rejection.
 
+### Control plane и точная версия
+
+- DevCoveer project: regional-knowledge-base; существующий RKB launcher, официальный Kaggle Python SDK/CLI. Не использовать ChatGPT Kaggle connector.
+- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, **version #11**.
+- Launcher run ID: rkb-vk-comments-monitor-2612231010dc9408; inner monitor run ID: rkb-vk-monitor-20261223T101527Z.
+- Launcher status: COMPLETE; kernel terminal status: COMPLETE; monitor receipt status: complete. Завершение kernel около 2026-12-23T10:35:23Z, launcher receipt 2026-12-23T10:35:24Z.
+- Notebook blob SHA v11: 572dc25c8b12e84781374d34ea373620d5f4940d; embedded module commit v11: 77b735b177add7dd17c6daad3b7d70632fc3b29d. Это исходная версия, которая реально отработала в Kaggle; более поздние изменения метрик из §9.10 ещё не были в v11.
+- Private input Datasets были READY: zigomaro/rkb-vk-comments-secret-2612231010dc9408, zigomaro/rkb-vk-comments-key-2612231010dc9408, zigomaro/rkb-vk-comments-state-2612231010dc9408. State source — v10 SQLite checkpoint 471040 bytes, SHA256 77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3.
+- Экспериментальная конфигурация: до 28 мониторинговых стен/постов, до 10 crawler source samples, 4 discovery pages, максимум 1 новый post на monitored source. Это лимиты планирования цикла, а не гарантированная бронь provider quota.
+- Launcher output root: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612231010dc9408/; получены launcher receipt/events/status, kernel log и шесть выходных файлов: run-receipt.json, preview-outbox.json, triage-audit.json, vk-monitor.sqlite3, rkb-vk-comments-monitor.log, opencode-model-inventory.json. Console log: artifacts/codex/kaggle/rkb-comment/metrics-v11-launcher-console.log.
+
+### Фактические метрики run
+
+| Область | Факт v11 |
+|---|---:|
+| Настроенный guide registry | 110 community + 99 profile = 209 |
+| Постоянный monitor roster до / после | 111→112 community; 99→99 profile |
+| Выбрано / просканировано | 14/14 communities; 14/14 profiles |
+| Заблокировано в monitor | 0 |
+| Мониторинговые стены | 28 страниц; 2,800 wall items; 7 skipped |
+| Новые посты для triage | 28 |
+| Deterministic prefilter | 28 pass; 0 reject |
+| OpenCode post decisions | 28 attempted; 28 assessed; 0 errors |
+| Post decisions | 3 keep; 7 maybe; 18 exclude |
+| High-confidence shortlist saved | 3 |
+| Discovery | 4 страницы: 1 community root + 3 profile roots |
+| Новые unique crawler IDs | 69: 20 communities + 49 profiles |
+| Crawler registry totals до / после | 21→41 communities; 50→99 profiles |
+| Crawler pending до / после | 21→38 communities; 46→88 profiles |
+| Crawler sample attempts / completed | 10 / 7: community 3/3; profile 7/4 |
+| Посты в crawler samples | 35: community 15; profile 20 |
+| Source triage attempted / assessed / errors | 7 / 7 / 0 |
+| Source decisions | 1 include; 3 review; 3 exclude; 3 blocked samples |
+| VK read requests / rate limit | 52 / 0 |
+| Все прочитанные wall + sample posts | 2,835 |
+| VK comments/posts sent | 0 |
+
+Source decisions by type из audit: communities — 1 include, 1 review, 1 exclude; personal profiles — 2 review, 2 exclude. Три недоступные sample были профилями; ошибки OpenCode triage отсутствовали. Новое сообщество, получившее include, добавлено в постоянный roster; в v11 это +1 community, личных профилей добавлено 0.
+
+### Реальное OpenCode usage и квотная оценка
+
+- Физические model requests: **35 attempts / 35 successful / 0 quota rejection / 0 errors**.
+- По task: 28 post + 7 new source + 0 vision.
+- Все 35 запросов выполнены одной моделью opencode/big-pickle; каждый receipt row имеет статус inference_ok.
+- Логические решения и физические запросы учитываются отдельно; в v11 каждое логическое решение потребовало один физический запрос.
+- Key-bound GET https://opencode.ai/inference/v1/models вернул HTTPError в 10:15:26Z. opencode-model-inventory.json: status=unavailable, models_count=0. Поэтому альтернативные модели фактически не обнаружены, не проверены и не использовались; fallback в этом run не срабатывал и не считается live-accepted.
+- Ранее v7 дал 39 успешных post decisions до следующего вызова, который вернул provider.free-limit / HTTP 429 с retryAfterMs=3,771,000; v8 имел 22 успешных логических решения; v10 попал на уже исчерпанный лимит до первого успешного inference. Совокупность этих наблюдений **не позволяет объявить постоянную квоту 35 или 39** и не доказывает safe upper bound. Оставить split 28+10 как экспериментальный cap ещё на несколько повторных runs; корректировать только по фактическим receipt и очередям. Повышать общий cap по одному успешному запуску не следует.
+
+### Preview и независимый SQLite readback
+
+- preview-outbox.json: status active, candidate_count 3. Все три записи имеют решение keep, непустой original text, permalink, точные owner/post IDs и совпадают с rows в SQLite posts + candidate_queue:
+  - vk:-99453147:1573 — https://vk.com/wall-99453147_1573;
+  - vk:5885419:2531 — https://vk.com/wall5885419_2531;
+  - vk:5867042:1019 — https://vk.com/wall5867042_1019.
+- SQLite: 585,728 bytes; SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524.
+- Readback counts: sources=211, posts=30, candidate_queue=30, candidate_claims=4, candidate_reviews=0, effects=30, discovery=8, discovery_hits=150, seen_profiles=140, runs=5, scan_marks=95, comment_threads=0, comment_replies=0.
+- Queue lifecycle расшифрован по коду и DB: candidate_queue_pending_after=3 снимается после triage и до Preview-claim; следующая Notebook cell забирает эти 3 строки и переводит их в claimed через одну активную заявку. Поздний SQLite readback поэтому показывает 30 rows claimed и ноль pending, а не потерю кандидатов. В текущем Notebook это было неочевидно: §9.10 добавляет отдельные поля до и после claim.
+- preview-outbox.json 26,754 bytes, SHA256 f1771b76ad687d8b9b6c22496fc657bfbbe518517ab6d2d5d7aa099e2f85baf9; triage-audit.json 182,114 bytes, SHA256 958ce227961a0613972cfcce12432f284f939f9b7496f50dc2e414e0045f44e7; run-receipt.json 9,030 bytes, SHA256 e2e76499eb035b4101ecc64678056077dff47a4ade34d0bdbf052dfa0fa5c390.
+- Внутренний receipt: candidate_count=3, status=complete, created_at=2026-12-23T10:35:05.876321Z. SQLite read выполнен в read-only режиме; Preview и три target pairs совпали. Никаких VK comments/posts не отправлено. RKB fact-check и подготовка фактических комментариев для этих трёх кандидатов ещё не выполнены.
+
+**Вывод по v11:** оба потока реально продвинулись в одном run; monitor-first порядок не помешал crawler source triage. 28+10 — приемлемый следующий повторяемый cap, но не измеренная provider quota. Не запускать повторный Kaggle run, используя v10 checkpoint; следующий run, если продолжать эксперимент, должен наследовать exact v11 checkpoint выше.
+
+## 9.10. Метрики и handoff — корректировки после независимого readback v11 — 23.12.2026
+
+В v11 нашли не потерю данных, а неоднозначность фазового счётчика: candidate_queue_pending_after=3 снимался после triage, но до отдельного Preview claim. После claim эти три строки закономерно становились claimed. Это подтверждено кодом Notebook и independent SQLite. Также UR-029 требовал разбивки source decisions по типу сущности, а прежняя реализация давала только общую include/review/exclude сумму.
+
+В PR #1 внесены:
+- prototype/vk_monitor.py commit 4d0adb2708be4b2a33091026644ee3020c3f37c2: candidate queue pending before cycle; source include/review/exclude/blocked by community/profile; crawler sample post counts, blocked/error counts by type; discovery root page attempted/scanned/blocked by type; retry_after_ms; explicit stop_reason и stop_stage, включая штатное завершение и completed-with-errors.
+- tests/test_vk_monitor.py commit 120c872ae25ca7d7f09d0162e3941fbba766786a: дополнительные assertions в monitor/crawler metric test и отдельный scenario test, который покрывает заблокированный community, успешный community include, profile review и profile exclude.
+- notebooks/vk-monitor-prototype.ipynb commit 1864ecf50e241accb04779991bc841cc99490d87: embedded module byte-identical к текущему prototype/vk_monitor.py, SOURCE_COMMIT=4d0adb2708be4b2a33091026644ee3020c3f37c2; Preview cell записывает candidate_queue_claimed_in_run, candidate_queue_claim_status и candidate_queue_pending_after_claim, затем синхронизирует полный metrics JSON в текущую строку runs; audit summary split by source type.
+- tests/test_notebook_wiring.py commit 60911576d11c91f11a21e410ea8f3685009463d9: проверки новых crawler metrics, queue stages, stop reason/stage, claim readback и source-decision audit breakdown.
+- **Текущий PR #1 остаётся open / unmerged.** Результат CI для последнего HEAD ещё не подтверждён; проверять Actions только по exact current HEAD, не переносить success с предыдущего коммита.
+- Эти изменения пока не выполнялись в Kaggle runtime. Следующий live acceptance должен использовать updated Notebook из этой ветки и state checkpoint v11 выше. Не менять split бюджета, пока не будет ещё одного сопоставимого receipt; v11 — первый run, в котором обе triage ветки полностью отработали.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
