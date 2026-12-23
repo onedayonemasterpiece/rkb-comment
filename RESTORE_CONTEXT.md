@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> **Последняя подтверждённая точка — 23.12.2026 10:35:24Z: Kaggle v11 завершён, внутренний monitor receipt — complete.** Run rkb-vk-comments-monitor-2612231010dc9408, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798), version #11; запущен через DevCoveer regional-knowledge-base → существующий RKB launcher → официальный Kaggle SDK/CLI. Получено 28 post decisions + 7 crawler-source decisions: 35/35 физических запросов opencode/big-pickle успешны, quota rejection 0, inference errors 0. Monitor: 28 новых постов, 3 keep / 7 maybe / 18 exclude, shortlist 3. Crawler: 4 discovery pages, 69 новых ID (20 communities /49 profiles), 7 завершённых samples из 10 попыток, 35 sample posts; source decisions 1 include /3 review /3 exclude, 3 недоступных sample; ошибок triage 0. VK: 52 read requests, rate limit 0, VK writes 0. Preview и три кандидата независимо подтверждены по SQLite. Key-bound model inventory endpoint вернул HTTPError; альтернативные модели не обнаружены и fallback не проверялся. 28/10 остаётся экспериментальным upper cap, не гарантированной квотой и не доказанной постоянной ёмкостью. **Следующая итерация должна стартовать от v11 SQLite checkpoint 585728 bytes, SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524, не от v10.** Правильный control path — только DevCoveer/RKB launcher; ChatGPT Kaggle connector не используется. PR #1 открыт, не merged; production/schedule/VK writes выключены. Последующие метрики/правки после независимого readback записаны в §§9.9–9.10.
+> **Последняя подтверждённая точка — 23.12.2026 11:46:23Z: Kaggle v12 принял обновлённый Notebook и находится в QUEUED.** Run rkb-vk-comments-monitor-26122311458b3cda, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798), version #12. Launcher использует Notebook blob SHA 76a28978c45e404103407472264871c589de1de5 и module commit 4d0adb2708be4b2a33091026644ee3020c3f37c2. Все три private Kaggle input datasets READY; checkpoint input создан строго из v11 SQLite 585728 bytes, SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. В v12 оставлен сопоставимый cap 28 monitor /10 crawler /4 discovery. notebook_pushed зафиксирован в 11:46:22Z, статус QUEUED — в 11:46:23Z, failure_message пустой; kernel output пока не получен, новый запуск не создавать. Предыдущий v11 COMPLETE, его receipts/метрики/SQLite и результаты CI для code/test HEAD описаны в §§9.9–9.10. PR #1 остаётся open / unmerged; VK writes/production/schedule выключены.
 
 ## 1. Назначение
 
@@ -360,6 +360,21 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 - tests/test_notebook_wiring.py commit 60911576d11c91f11a21e410ea8f3685009463d9: проверки новых crawler metrics, queue stages, stop reason/stage, claim readback и source-decision audit breakdown.
 - **Проверка кода и тестов:** GitHub Actions workflow 51323465183 для exact HEAD ccb366a310965c16884f95017aec4e31e571ef26 завершился success; job unit-tests: Set up job, checkout, Python setup, compile source/tests и Run unit tests — все шаги success. Это относится к текущему коду и тестам до последующих documentation-only коммитов; CI для HEAD, созданного следующим документальным обновлением, проверяется отдельно. PR #1 остаётся open / unmerged.
 - Эти изменения пока не выполнялись в Kaggle runtime. Следующий live acceptance должен использовать updated Notebook из этой ветки и state checkpoint v11 выше. Не менять split бюджета, пока не будет ещё одного сопоставимого receipt; v11 — первый run, в котором обе triage ветки полностью отработали.
+
+
+## 9.11. Kaggle Version #12 — live acceptance updated metrics — 23.12.2026
+
+**Состояние на 11:46:23Z: QUEUED; push подтверждён, kernel output ещё отсутствует.** Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
+
+- DevCoveer run ID: rkb-vk-comments-monitor-26122311458b3cda.
+- Kernel ref zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, Kaggle version #12.
+- В launcher events: preflight_ok в 11:45:45.608997Z; secret dataset created 11:45:55Z; key dataset created 11:46:02Z; secret/key datasets READY; checkpoint dataset READY 11:46:20.746231Z; notebook_pushed 11:46:22.394987Z; kernel_status QUEUED 11:46:23.204267Z; failure_message пустой.
+- Private datasets: zigomaro/rkb-vk-comments-secret-26122311458b3cda, zigomaro/rkb-vk-comments-key-26122311458b3cda, zigomaro/rkb-vk-comments-state-26122311458b3cda. Все READY. Кратковременные HTTPError при dataset_status polling были восстановлены следующими наблюдениями READY; фактического dataset error не зарегистрировано.
+- Notebook blob SHA: 76a28978c45e404103407472264871c589de1de5; module source commit embedded: 4d0adb2708be4b2a33091026644ee3020c3f37c2. Notebook five code cells compiled; embedded VK_MONITOR_SOURCE byte-matched staged module; queue phases, per-type crawler metrics, stop reason/stage and retry_after_ms присутствуют.
+- State dataset создан только после pin validation: source artifact v11 .../rkb-vk-comments-monitor-2612231010dc9408/output/vk-monitor.sqlite3; 585728 bytes; SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. v10 не использовался.
+- Roster: 209 entries (110 communities /99 profiles). Budget kept comparable: 28 monitored wall slots, 10 crawler sample slots, 4 discovery pages. No VK writes enabled.
+- Launcher console: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher-console.log. PID file: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher.pid. Run root: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122311458b3cda/.
+- At this checkpoint run receipt/status history contain no terminal output yet. Check same run’s status, launcher-receipt, outputs and exact Kaggle version; never infer completion from push or QUEUED.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
