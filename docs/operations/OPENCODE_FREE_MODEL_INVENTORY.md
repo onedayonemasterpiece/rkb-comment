@@ -220,7 +220,7 @@ PR #1 now contains a narrow Notebook diagnostic:
 - Catch `urllib.error.HTTPError` separately by type and store only its numeric `http_status` alongside `error_type`.
 - Do not persist the response body, response headers, authorization data, or exception text.
 - A focused wiring test covers HTTP 403 and generic exceptions, including the no-error-message-leak assertion.
-- Code/test revision validated by CI: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`. Current PR branch HEAD after documentation-only commits: `b2e7809cbf1154855903072ac206c74e41be21dd`; no Notebook/test code changed after the passing run.
+- Code/test revision validated by CI: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`. Later PR commits are documentation-only; Notebook/test code has not changed since the passing run. Resolve current PR HEAD from GitHub before any subsequent change or upload.
 - GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) passed on that exact HEAD.
 
 This change is not yet uploaded to Kaggle and has no live runtime result. The v14 checkpoint remains authoritative. No immediate v15 retry or extra quota probe was performed.
