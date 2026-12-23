@@ -98,6 +98,12 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('"stop_stage"', module)
         self.assertIn("guide_registry_profiles_configured", cycle)
         self.assertIn("opencode_model_request_attempts", cycle)
+        run_cycle = module[module.index("def run_preview_cycle("):module.index("\\ndef sync_comment_replies(", module.index("def run_preview_cycle("))]
+        self.assertLess(run_cycle.index('current_stage = "crawler_discovery"'), run_cycle.index('current_stage = "crawler_source_sampling"'))
+        self.assertLess(run_cycle.index('current_stage = "crawler_source_sampling"'), run_cycle.index('current_stage = "monitor_wall_triage"'))
+        aggregate = run_cycle[run_cycle.index("for key in ("):run_cycle.index("if result.get(\\"stop_reason\\")", run_cycle.index("for key in ("))]
+        for field in ("opencode_decision_excluded", "high_confidence_gate_passed", "high_confidence_gate_rejected"):
+            self.assertIn(field, aggregate)
         self.assertIn('"vk_requests_count"', cycle)
         self.assertIn("opencode_post_model_request_attempts", cycle)
         self.assertIn("opencode_source_model_request_attempts", cycle)
