@@ -2,13 +2,19 @@
 
 Последнее обновление: **24 декабря 2026**.
 
-> **Последнее подтверждённое OpenCode inference — чистые signed-out smoke runs v16/v17.** Оба использовали существующий private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), без VK session и без входных Dataset. OpenCode v2.6.7 установлен в новый пустой HOME; не передавались `OPENCODE_API_KEY`, host `auth.json` или иной OpenCode auth. v16 `opencode-clean-smoke-20261223T230745Z-e2fa56b3` завершился Kaggle `COMPLETE`: реальный вызов `opencode/big-pickle` дал `OPENCODE_CLEAN_INFERENCE_OK`, exit=0, 4.21 s. v17 `opencode-clean-smoke-20261223T231303Z-5cad4015` завершился `COMPLETE`: 7 из 11 дополнительных вариантов ответили. Итого 8 бесплатных text model IDs подтверждены реальным clean signed-out inference. 3 вернули no-route/model unavailable; `iceman-free` — rate-limit/429 и timeout. API endpoint `GET /inference/v1/models` вернул HTTP403, но CLI inference работал. Подробные receipts и SHA — §9.17.
+> **Последний мониторинговый run — Kaggle kernel v18, COMPLETE.** Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; run `rkb-vk-comments-monitor-2612232330a63dfc`. Push принят `2026-12-23T23:31:06Z`; Kaggle перешёл в `RUNNING` в `23:35:19Z`, завершился `COMPLETE` в `23:45:50Z`; launcher закончил скачивание/readback в `23:48:22Z`. Inner monitor run `rkb-vk-monitor-20261223T233538Z`, `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`. Это первый после v15 полноценный мониторинговый цикл с clean signed-out OpenCode.
 
-> **Последний мониторинг-результат остаётся v15 PARTIAL; это единственный актуальный SQLite checkpoint.** Run `rkb-vk-comments-monitor-2612232236e406a2`, kernel version #15; inner monitor `rkb-vk-monitor-20261223T223745Z`, `provider_free_limit` на первом crawler source triage. v16/v17 были диагностическими версиями того же kernel slug, VK не читали и SQLite не меняли. Рабочий монитор должен быть восстановлен следующей версией под тем же slug и с v15 SQLite; не использовать smoke outputs как monitor checkpoint.
+> **OpenCode v18:** OpenCode v2.6.7 установлен внутри Kaggle в чистом новом HOME, без `OPENCODE_API_KEY`, host `auth.json` или иного OpenCode auth. `opencode/big-pickle` дал один успешный ответ, затем один `provider_free_limit`; fallback на `opencode/deepseek-v4.1-flash-free` продолжил работу. Всего 35 физических inference requests: 34 успешных, 1 quota rejection, 0 triage errors. Оценено 26 wall posts и 8 source samples; visual inference не вызывался. Каталог `GET /inference/v1/models` вернул HTTP 403, но проверенный CLI fallback работал.
 
-> **v15 SQLite checkpoint:** 819200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`. Independent readback подтверждает, что `runs.metrics_json` совпадает с receipt; queue: 16 claimed /20 pending. Для следующего мониторинга использовать именно этот checkpoint.
+> **Результат triage:** 2 550 wall/sample posts fetched; 28 стен просмотрено; 27 новых wall posts; 26 прошли OpenCode assessment; 7 model keep, 5 maybe, 14 exclude и 1 prefilter reject. High-confidence gate прошли 6, отклонён 1; в Preview сохранено ровно 6 кандидатов (IDs и scores): `1497/78`, `124/88`, `3183/93`, `503/93`, `837/80`, `398/84`. Все шесть остаются Preview/claim, ни один комментарий не публиковался.
 
-> **Исправленное OpenCode решение:** не требовать `Models: Read` / `Models: Request`, не использовать и не передавать ключ или host `auth.json`. Notebook использует clean signed-out HOME и fallback allowlist из семи моделей, реально проверенных в v17. Smoke подтверждает доступность, но не качество исторического triage; качество остаётся unknown до benchmark и ручного UR-027 audit.
+> **SQLite readback:** v18 DB 872 448 bytes, SHA256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; последняя строка `runs` имеет статус `complete`, `metrics_json` в точности совпадает с `run-receipt.json`. Из v15 сохранены все 36 прежних post keys и 36 queue keys; пропусков старых ключей нет, добавлено ровно по 6 новых. Таблицы `comment_threads` / `comment_replies` пусты; все 42 effect rows в режиме `preview` / `preview_reserved`; provider comment IDs = 0. `comments_or_posts_sent=false`, VK writes = 0.
+
+> **Двухфазная очередь:** `candidate_queue_pending_after=26` измерено до Preview claim. Затем claim-фаза освободила семь записей из истёкшего claim от 22.12 и зарезервировала шесть новых кандидатов с lease до `2026-12-24T23:45:28Z`. После claim в SQLite: 27 pending и 15 claimed. Это согласуется с `candidate_queue_pending_after_claim=27`; строки не потеряны и расхождения в метрике нет. См. подробный разбор в §9.18.
+
+> **Исходный checkpoint:** использован ровно v15 SQLite — 819 200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`. Smoke v16/v17 были только диагностическими versions того же kernel slug; v18 восстановил мониторинг на исходном checkpoint.
+
+> **OpenCode decision:** не требовать `Models: Read` / `Models: Request`, не использовать и не передавать OpenCode key или host `auth.json`. Notebook использует clean signed-out HOME и семь fallback-моделей, реально проверенных в v17; v18 доказал выполнение fallback в полном цикле. Это доказательство доступности, а не сравнительного качества triage — quality остаётся unknown до gold-set benchmark и UR-027 audit.
 
 ## 1. Назначение
 
@@ -824,3 +830,82 @@ PR #1 branch now changes `notebooks/vk-monitor-prototype.ipynb` to:
 The tests were updated to reject reintroduction of `OPENCODE_API_KEY` / Authorization headers and to pin the exact tested allowlist. The notebook's embedded `VK_MONITOR_SOURCE` and `COMMENT_QUALITY_SOURCE` remain unchanged and continue to be checked against the source modules.
 
 These smoke runs did not read or write VK and did not update SQLite. v15 remains the latest monitor checkpoint. Kernel versions #16/#17 were diagnostics only; after their use the existing slug must be restored with the actual monitor Notebook and v15 checkpoint in the next version. No comment or post was sent.
+
+## 9.18. Live Kaggle monitor v18: clean signed-out OpenCode fallback выполнен — 24.12.2026
+
+### Точная версия и execution timeline
+
+- Repo: `onedayonemasterpiece/rkb-comment`; PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`.
+- Kernel: existing private `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #18. Новый slug не создавался.
+- DevCoveer run ID: `rkb-vk-comments-monitor-2612232330a63dfc`.
+- Push accepted: `2026-12-23T23:31:06.758091Z`.
+- Kaggle: `QUEUED` → `RUNNING` at `23:35:19.369351Z` → terminal `COMPLETE` at `23:45:50.274059Z`; failure_message пустой.
+- Inner monitor run: `rkb-vk-monitor-20261223T233538Z`, started `23:35:38.799778Z`, finished `23:45:28Z`, `status=complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- Launcher completed output download and reconciliation: `2026-12-23T23:48:22.748444Z`; 10 output files downloaded; required files missing: 0.
+- Launcher and inner receipt both set `comments_or_posts_sent=false`.
+
+### Clean OpenCode runtime and real fallback
+
+- OpenCode v2.6.7 installed inside Kaggle under fresh `/kaggle/working/opencode-clean-home`, clean HOME/XDG directories.
+- `OPENCODE_API_KEY` was not supplied; host `auth.json` was not read; no OpenCode login/auth was used. Only the pre-existing VK session was mounted as the separate encrypted input.
+- Primary `opencode/big-pickle` physically returned one successful inference, then one `provider_free_limit`.
+- The existing verified fallback switched to `opencode/deepseek-v4.1-flash-free` and continued the cycle without an OpenCode credential.
+- Total physical model requests: 35; successful: 34; quota rejections: 1; OpenCode triage errors: 0.
+- Post requests: 26; source triage requests: 9; vision requests: 0. Last used model: `opencode/deepseek-v4.1-flash-free`.
+- `GET https://opencode.ai/inference/v1/models` still returned HTTP 403. This remained catalogue-only unavailability; it did not prevent the CLI fallback.
+
+### Monitoring and triage outcome
+
+- 209 configured guide sources: 110 communities and 99 profiles.
+- 2,550 wall/sample posts fetched; 28 monitored wall sources scanned; 27 new wall posts seen.
+- 8 source samples completed out of 10 attempts; 39 crawler sample posts fetched; source triage errors: 0.
+- 26 wall posts assessed by OpenCode: 7 keep, 5 maybe, 14 exclude; one more post was rejected by deterministic prefilter.
+- High-confidence gate: 6 passed, 1 rejected. `shortlisted_posts_saved=6`.
+- Preview candidate IDs/scores:
+  - `1497` — 78; regional film history / filming of “Воскресный день в аду”.
+  - `124` — 88; E. T. A. Hoffmann and “Щелкунчик”.
+  - `3183` — 93; “Дом пожарных” on Литовский вал.
+  - `503` — 93; Villa Ahron / early Königsberg cinema.
+  - `837` — 80; church in Правдинск / former Friedland.
+  - `398` — 84; Rominten Forest / Красный лес.
+- These six are only Preview/claim records. No provider comment IDs were created and no publication was attempted.
+
+### SQLite receipt readback and checkpoint continuity
+
+- v18 SQLite: 872,448 bytes; SHA256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`.
+- Independent read-only SQLite inspection: latest `runs` row `rkb-vk-monitor-20261223T233538Z` is `complete`; stored `metrics_json` exactly equals `output/run-receipt.json`.
+- Key row counts: `posts=42`, `sources=211`, `candidate_queue=42`, `candidate_claims=9`, `effects=42`, `runs=10`, `discovery_hits=448`, `scan_marks=175`, `comment_threads=0`, `comment_replies=0`.
+- v15 → v18 continuity: all 36 old post keys and all 36 old queue keys preserved; missing old keys = 0; six new post and queue keys added.
+- All 42 effects have `mode=preview` and `stage=preview_reserved`; non-empty `provider_comment_id` count = 0. VK writes = 0.
+
+### Two-phase queue: why pending-after-claim is 27, not 26
+
+- `candidate_queue_pending_before=20`; triage enqueued six fresh rows.
+- `candidate_queue_pending_after=26` is measured after classification/enqueue but before the Preview claim phase.
+- The Preview claim phase uses request key `chatgpt:rkb-vk-monitor-20261223T233538Z` and 24-hour lease to `2026-12-24T23:45:28Z`.
+- During this atomic claim operation, the existing code first releases seven queue rows assigned to the expired 22-Dec request `chatgpt:rkb-vk-monitor-20261222T232447Z`, returning them from `claimed` to `pending`; it then claims the six new Preview candidates.
+- Thus after claim, the DB contains 27 pending and 15 claimed rows; `candidate_queue_pending_after_claim=27`. This is expected two-phase lease cleanup, not new candidates, duplicate rows or data loss. Existing rows are preserved by owner_id+post_id/candidate_id.
+- This is consistent with the runbook's UR-029 two-phase queue semantics. Keep both metrics; do not collapse them into one.
+
+### Durable artifacts
+
+Run directory:
+`artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/`
+
+- `launcher-receipt.json`
+- `output/run-receipt.json`
+- `output/preview-outbox.json`
+- `output/triage-audit.json`
+- `output/opencode-model-inventory.json`
+- `output/vk-monitor.sqlite3`
+- `output/rkb-vk-comments-monitor.log`
+- `kaggle-session.log`, `status-history.jsonl`, `output-manifest.json`
+
+Source notebook blob: `74e70549a8f45a71f60bd95007dc06fa42c8e818`; embedded module commit: `000b985b1cd88992c7b9e3d59a04d4dcade944d5`. v15 source checkpoint SHA remains `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`.
+
+### Next state
+
+- v18 is the latest monitor checkpoint; use its downloaded `vk-monitor.sqlite3` (not v15) for the next exact continuation.
+- The six candidates are Preview-only and claimed until lease expiry. Do not send comments/posts from this monitor; VibePublish remains the only provider writer.
+- PR #1 remains open and unmerged. Production scheduling and VK writer activation remain disabled.
+- The next controlled step is review of the six Preview candidates and their audit evidence; no new Kaggle run is needed just to inspect them.
