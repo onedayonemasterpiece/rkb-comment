@@ -609,6 +609,13 @@ class VKMonitorTests(unittest.TestCase):
             }
         first = collect_wall(reader, store, store.sources()[0], pages=1, max_new_posts=2, triage_post=triage)
         self.assertEqual(first["new_posts_seen"], 2)
+        self.assertEqual(first["prefilter_passed"], 2)
+        self.assertEqual(first["prefilter_excluded"], 0)
+        self.assertEqual(first["opencode_attempted"], 2)
+        self.assertEqual(first["opencode_assessed"], 2)
+        self.assertEqual(first["opencode_keep"], 1)
+        self.assertEqual(first["opencode_maybe"], 1)
+        self.assertEqual(first["opencode_triage_errors"], 0)
         self.assertEqual(first["shortlisted_posts_saved"], 1)
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 1)
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM scan_marks").fetchone()[0], 2)
