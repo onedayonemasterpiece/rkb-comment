@@ -54,7 +54,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('if reason == "provider_free_limit" and model is None and not files:', runtime)
         self.assertIn("OPENCODE_EXHAUSTED_MODELS.add(candidate_model)", runtime)
         self.assertIn('validated["opencode_model_id"]', runtime)
-        self.assertIn('"opencode_model_usage": list(OPENCODE_MODEL_USAGE)', cycle)
+        self.assertIn('"opencode_model_usage": model_usage', cycle)
         self.assertIn('"opencode_free_model_inventory_status"', cycle)
 
     def test_notebook_reports_split_monitor_and_crawler_progress_metrics(self):
@@ -250,8 +250,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         module = embedded_source("VK_MONITOR_SOURCE")
-        self.assertIn('config.get("wall_sources_per_run", 20)', cycle)
-        self.assertIn('config.get("discovered_sources_per_run", 4)', cycle)
+        self.assertIn('config.get("wall_sources_per_run", 28)', cycle)
+        self.assertIn('config.get("discovered_sources_per_run", 10)', cycle)
         self.assertIn('config.get("posts_per_source_per_run", 1)', cycle)
         self.assertIn('"members"', module)
         self.assertIn('"followers"', module)
