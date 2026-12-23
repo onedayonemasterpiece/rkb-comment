@@ -98,6 +98,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('"stop_stage"', module)
         self.assertIn("guide_registry_profiles_configured", cycle)
         self.assertIn("opencode_model_request_attempts", cycle)
+        self.assertIn('"vk_requests_count"', cycle)
         self.assertIn("opencode_post_model_request_attempts", cycle)
         self.assertIn("opencode_source_model_request_attempts", cycle)
         self.assertIn("opencode_monitor_decision_budget", cycle)
