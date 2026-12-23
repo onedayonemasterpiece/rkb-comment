@@ -130,8 +130,19 @@ OpenCode Console на 23.12.2026 перечисляет бесплатные `op
 
 Повторы ограничиваются текущей SQLite: уникальными source ID, `seen_profiles`, курсорами по паре root/relation, `discovery_hits` и `scan_marks(owner_id, post_id)`. Один и тот же найденный профиль хранится один раз, но все пути обнаружения можно сохранить. Повторный запуск не должен снова вызывать OpenCode для уже отмеченного поста. При VK 6/9/429 не менять token, не повторять запрос и не запускать параллельный crawler для обхода ограничения.
 
+
+
+## 7.1. Live submission v9 — 23.12.2026
+
+- Kaggle generic kernel `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, Version #9 принят; run ID `rkb-vk-comments-monitor-2612230009b7a751`.
+- Private input Datasets: `zigomaro/rkb-vk-comments-secret-2612230009b7a751`, `zigomaro/rkb-vk-comments-key-2612230009b7a751`, `zigomaro/rkb-vk-comments-state-2612230009b7a751`. Все три подтвердили ожидаемые файлы.
+- Checkpoint источник: v8 SQLite `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261222231936df33/output/vk-monitor.sqlite3`, 471040 bytes. До отправки подтверждены SQLite counts: sources=210, posts=27, candidate_queue=27, scan_marks=67, effects=27, comment_threads=0, comment_replies=0.
+- Точная загрузка: Notebook blob SHA `809b0248ad0043c2c3554c039c993ef5258f96ae`; embedded source commit `4549c0165468e9d7a10664acde7c03b20b6d5d66`. OpenCode API key и dedicated VK session присутствовали; значения секретов не раскрывались.
+- Последний terminal-independent poll вернул `QUEUED`, без failure_message. Это означает, что submit принят, но выполнение ещё не началось; не запускать дубликат и не объявлять успех.
+- После terminal state проверить audit v9 целиком: post decisions включая `copy_history`, relation distribution source samples, visual requests/results/unavailable counters, inherited Preview vs new keep, SQLite readback, no comments/posts sent.
+
 ## 7. Статус реализации и проверок
 
-В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **78/78 тестов passed**, включая компиляцию каждой code cell Notebook, exact source embedding, quota partial-run, fair source rotation, discovery round-robin и полную QA-аудит-проводку. Это локальный тестовый прогон; live Kaggle run v8 завершился успешно; новая ветка с repost-aware и optional vision-проверкой ещё не загружена в Kaggle.
+В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **78/78 тестов passed**, включая компиляцию каждой code cell Notebook, exact source embedding, quota partial-run, fair source rotation, discovery round-robin и полную QA-аудит-проводку. Live Kaggle run v8 завершился успешно. Следующий Notebook с repost-aware и optional vision загружен как **Version #9**, run ID `rkb-vk-comments-monitor-2612230009b7a751`; checkpoint v8 передан как private Dataset. Последний status poll: `QUEUED`, failure_message пустой; terminal status и output ещё не получены. Не засчитывать v9 runtime acceptance до терминального receipt и независимого readback.
 
 Не выполнялось: RKB fact-check всех семи сохранённых v7 keep, live sampling личного профиля, Dataset checkpoint round-trip, чтение реальных reply threads, публикация VK-комментариев/постов, production rollout и расписание. Не считать PR, локальные тесты или v7 partial run доказательством этих функций.
