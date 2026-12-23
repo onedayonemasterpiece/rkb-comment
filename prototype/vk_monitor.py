@@ -1788,7 +1788,10 @@ def collect_wall(
         "pages": 0, "wall_items_fetched": 0, "wall_items_skipped": 0,
         "new_posts_seen": 0, "prefilter_passed": 0, "prefilter_excluded": 0,
         "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
-        "opencode_excluded": 0, "opencode_maybe": 0, "opencode_triage_errors": 0,
+        "opencode_excluded": 0, "opencode_maybe": 0,
+        "opencode_decision_excluded": 0,
+        "high_confidence_gate_passed": 0, "high_confidence_gate_rejected": 0,
+        "opencode_triage_errors": 0,
         "shortlisted_posts_saved": 0, "caught_up": False,
     }
     for page_index in range(pages):
@@ -1873,19 +1876,25 @@ def collect_wall(
                 "opencode": triage,
                 "copy_history": copy_history,
             }
-            if triage.get("decision") == "keep":
+            decision = str(triage.get("decision") or "")
+            if decision == "keep":
                 metrics["opencode_keep"] += 1
             if high_confidence_comment_candidate(triage):
+                metrics["high_confidence_gate_passed"] += 1
                 selected = dict(item)
                 selected["_rkb_triage"] = triage_bundle
                 selected["_rkb_candidate_text"] = _candidate_text_with_reposts(item)
                 metrics["shortlisted_posts_saved"] += store.save_wall_page(owner, [selected])
                 store.mark_scanned(owner, post_id, published_at, "kept")
-            elif triage.get("decision") == "maybe":
+            elif decision == "maybe":
                 metrics["opencode_maybe"] += 1
                 store.mark_scanned(owner, post_id, published_at, "maybe")
             else:
                 metrics["opencode_excluded"] += 1
+                if decision == "exclude":
+                    metrics["opencode_decision_excluded"] += 1
+                elif decision == "keep":
+                    metrics["high_confidence_gate_rejected"] += 1
                 store.mark_scanned(owner, post_id, published_at, "excluded")
             metrics["opencode_assessed"] += 1
             processed_indexes.add(index)
