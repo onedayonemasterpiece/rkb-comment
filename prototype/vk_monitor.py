@@ -190,7 +190,10 @@ def deterministic_post_prefilter(
         signals.append("repost_context")
     if copy_history_text:
         signals.append("reposted_textual_context")
-    if has_attachments and not visible_text:
+    has_attachment_text = bool(
+        attachment_text or any(c.get("attachment_text") for c in copy_history)
+    )
+    if has_attachments and not has_attachment_text:
         signals.append("media_content_unverified")
 
     commercial_signal = bool(_COMMERCIAL_RE.search(text) and _COMMERCIAL_CTA_RE.search(text))
@@ -228,7 +231,7 @@ def deterministic_post_prefilter(
         ),
         "signals": signals,
         "priority": priority,
-        "media_unverified": bool(has_attachments and not visible_text),
+        "media_unverified": bool(has_attachments and not has_attachment_text),
     }
 
 
@@ -957,8 +960,10 @@ class Portfolio:
             """, (root_id, relation, code, now_utc()))
 
     def pending_profiles(self, limit: int = 20) -> list[dict[str, Any]]:
-        if type(limit) is not int or not 1 <= limit <= 100:
-            raise ValueError("profile sample limit must be 1..100")
+        if type(limit) is not int or not 0 <= limit <= 100:
+            raise ValueError("profile sample limit must be 0..100")
+        if limit == 0:
+            return []
         relations = ["members", "followers", "friends", "subscriptions"]
         last_relation = self.get_meta("profile_sample_last_relation") or "subscriptions"
         start = relations.index(last_relation) + 1 if last_relation in relations else 0
