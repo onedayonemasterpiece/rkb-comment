@@ -156,6 +156,18 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("VisionUnavailable", runtime)
         self.assertIn("visual_reviews_unavailable", cycle)
 
+    def test_visual_model_output_needs_high_confidence_specific_anchor(self):
+        module = embedded_source("VK_MONITOR_SOURCE")
+        runtime = "".join(next(cell["source"] for cell in json.loads(
+            (ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8")
+        )["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn("def accept_visual_triage_refinement(", module)
+        self.assertIn("accept_visual_triage_refinement(initial_triage, refined)", runtime)
+        self.assertIn('refined.get("visual_anchor_confidence") != "high"', module)
+        self.assertIn('not anchor.strip()', module)
+        self.assertIn('refined.get("media_unverified") is not False', module)
+        self.assertIn('refined.get("decision") == "keep" and not high_confidence_comment_candidate(refined)', module)
+
     def test_notebook_audit_contains_repost_origin_and_full_effective_text(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
