@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя подтверждённая точка — 23.12.2026 10:11Z: Kaggle v11 уже отправлен через DevCoveer RKB launcher и получил `QUEUED` на kernel `zigomaro/rkb-vk-comments-monitor`, version 11, run `rkb-vk-comments-monitor-2612231010dc9408`. Notebook blob SHA `572dc25c8b12e84781374d34ea373620d5f4940d`; embedded module commit `77b735b177add7dd17c6daad3b7d70632fc3b29d`. Kaggle SDK authenticated; Events Bot guide roster 209 (110 communities / 99 profiles); private secret/key/state inputs created, v10 SQLite checkpoint 471040 bytes passed through. Initial run budget 28 monitor slots + 10 crawler samples, 4 discovery pages. **v11 terminal status and monitor metrics not yet available; do not launch a duplicate.** Prior v10 output remains COMPLETE/partial with 100 wall items and provider_free_limit. The correct launch path is DevCoveer `regional-knowledge-base` → existing RKB launcher → official Kaggle SDK/CLI; ChatGPT Kaggle connector is not used. PR #1 remains open, unmerged; production/schedule/VK writes remain disabled.
+> Последняя подтверждённая точка — 23.12.2026 10:14:15Z: Kaggle v11 отправлен через DevCoveer RKB launcher; kernel `zigomaro/rkb-vk-comments-monitor`, version 11, run `rkb-vk-comments-monitor-2612231010dc9408` остаётся `QUEUED`, failure_message пустой. Launcher продолжает опрашивать именно эту версию; не запускать дубликат. Notebook blob SHA `572dc25c8b12e84781374d34ea373620d5f4940d`; embedded module commit `77b735b177add7dd17c6daad3b7d70632fc3b29d`. Kaggle SDK authenticated; Events Bot guide roster 209 (110 communities / 99 profiles); private secret/key/state inputs created, v10 SQLite checkpoint 471040 bytes passed through. Initial run budget 28 monitor slots + 10 crawler samples, 4 discovery pages. **v11 terminal status and monitor metrics not yet available; do not launch a duplicate.** Prior v10 output remains COMPLETE/partial with 100 wall items and provider_free_limit. The correct launch path is DevCoveer `regional-knowledge-base` → existing RKB launcher → official Kaggle SDK/CLI; ChatGPT Kaggle connector is not used. PR #1 remains open, unmerged; production/schedule/VK writes remain disabled.
 
 ## 1. Назначение
 
@@ -284,7 +284,7 @@ The split is provisional. For each following live run compare actual per-model r
 
 ## 9.9. Kaggle Version #11 — первая live-итерация UR-029 / budget 28+10 — 23.12.2026
 
-**Состояние на последнее чтение 10:11:07Z: `QUEUED`; результат ещё не получен. Не запускать дубликат.**
+**Состояние на последнее чтение 10:14:15Z: `QUEUED`; failure_message пустой, status_history продолжает обновляться. Результат ещё не получен. Не запускать дубликат.**
 
 - DevCoveer project: `regional-knowledge-base`; существующий RKB launcher был скопирован во временный run-specific файл `scripts/.tmp_rkb_metrics_v11_launcher_20261223.py`, без изменения исходного v10 launcher или tracked RKB files. Стартовый helper: `scripts/.tmp_start_rkb_metrics_v11_20261223.py`.
 - Kernel: `zigomaro/rkb-vk-comments-monitor`, same existing kernel slug, kernel ID `154177798`, **version #11**.
@@ -293,7 +293,8 @@ The split is provisional. For each following live run compare actual per-model r
 - Launcher preflight: Kaggle SDK authenticated, owner `zigomaro`, OpenCode API key configured from saved local OpenCode auth, dedicated VK session key configured (value not logged), live guide roster 209 (110 communities / 99 profiles).
 - Private input Datasets created and marked ready: `zigomaro/rkb-vk-comments-secret-2612231010dc9408`, `zigomaro/rkb-vk-comments-key-2612231010dc9408`, `zigomaro/rkb-vk-comments-state-2612231010dc9408`. State source is exact v10 checkpoint `.../rkb-vk-comments-monitor-26122300221f71d7/output/vk-monitor.sqlite3`, 471040 bytes; previously verified checkpoint SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`.
 - v11 config: `wall_sources_per_run=28`, `discovered_sources_per_run=10`, `discovery_pages_per_run=4`, `posts_per_source_per_run=1`; this is the provisional first budget experiment, not a provider quota guarantee.
-- Exact status history currently contains only `QUEUED` at 10:11:07Z, no failure message. Kernel outputs and monitor receipt are not yet indexed/downloaded. No v11 runtime metric or OpenCode fallback result may be claimed until exact version #11 reaches terminal and the launcher receipt/output artifacts are read.
+- Status history has repeated `QUEUED` observations from 10:11:07Z through 10:14:15Z, all with empty failure_message. Launcher console/events and status-history are growing; outputs and monitor receipt are not yet indexed/downloaded. No v11 runtime metric or OpenCode fallback result may be claimed until exact version #11 reaches terminal and launcher receipt/output artifacts are read.
+- GitHub Actions for the PR HEAD after the v11 documentation handoff: run `51306319256`, HEAD `968a327065ae0eae902b34190f6c2f4aaef90ce5`, completed `success`; the unit-tests job passed both source compilation and the full unit suite. This is CI evidence only, not Kaggle runtime acceptance.
 - The previous RKB workspace checkout remains on its pre-existing dirty branch; the launcher/payload/start helpers are untracked temporary files. No tracked RKB source file was changed, no production service or schedule was changed, and VK comments/posts remain disabled.
 
 
