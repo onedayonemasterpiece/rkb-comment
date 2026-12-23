@@ -45,7 +45,7 @@
 
 Если все доступные модели отказали или runtime inventory недоступен, run остаётся `partial`; незавершённый пост не получает scan mark и должен быть перечитан следующим циклом. Ошибка quota одной модели не доказывает независимость квот остальных: проверять это нужно последовательным запросом под тем же Kaggle key. Модели, перечисленные только как vision candidates (включая MiMo/Nemotron Super VL), не считаются text fallback без отдельного текстового вызова. Сам факт успешного вызова не является оценкой качества рассуждения.
 
-**Текущее ограничение:** Kaggle #10 работал только с `opencode/big-pickle`; runtime fallback по альтернативным моделям ещё не включён/не принят. Не считать его активным до обновления Notebook и подтверждающего Kaggle run. [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+**Текущий статус:** Kaggle #10 работал только с `opencode/big-pickle`; альтернативные модели там не вызывались. В текущей ветке Notebook добавлены key-bound inventory через OpenCode API, сохранение `opencode-model-inventory.json`, переход к следующей доступной free text chat model только при `provider_free_limit`, фиксация попыток и model provenance в receipt/audit. Это изменение исходников, а не live acceptance: до следующего Kaggle run нельзя утверждать, что список получен, fallback сработал или альтернатива качественна. Подробности: [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
 ## Аудит всех решений во время калибровки
 
