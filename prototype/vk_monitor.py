@@ -1785,9 +1785,11 @@ def collect_wall(
     cursor = store.wall_cursor(owner)
     older_offset = int(cursor["offset"]) if cursor and cursor["active"] else 0
     metrics = {
-        "pages": 0, "wall_items_fetched": 0, "new_posts_seen": 0,
-        "prefilter_excluded": 0, "opencode_assessed": 0, "opencode_excluded": 0,
-        "opencode_maybe": 0, "shortlisted_posts_saved": 0, "caught_up": False,
+        "pages": 0, "wall_items_fetched": 0, "wall_items_skipped": 0,
+        "new_posts_seen": 0, "prefilter_passed": 0, "prefilter_excluded": 0,
+        "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
+        "opencode_excluded": 0, "opencode_maybe": 0, "opencode_triage_errors": 0,
+        "shortlisted_posts_saved": 0, "caught_up": False,
     }
     for page_index in range(pages):
         # Always inspect the newest page first, so new posts are not hidden by a
@@ -1813,6 +1815,7 @@ def collect_wall(
             and item.get("is_pinned") not in (True, 1, "1")
             and not store.was_scanned(owner, int(item["id"]))
         ]
+        metrics["wall_items_skipped"] += len(items) - len(unseen)
         if not unseen:
             if len(items) == page_size:
                 older_offset = page_size if offset == 0 else offset + page_size
@@ -1844,6 +1847,8 @@ def collect_wall(
                 processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
+            metrics["prefilter_passed"] += 1
+            metrics["opencode_attempted"] += 1
             try:
                 triage = dict(triage_post(item, source, prefilter))
             except TriageUnavailable as exc:
@@ -1853,6 +1858,7 @@ def collect_wall(
                         "reason": exc.reason,
                         "retry_after_ms": exc.retry_after_ms,
                     })
+                metrics["opencode_triage_errors"] += 1
                 metrics["stop_reason"] = exc.reason
                 if exc.retry_after_ms is not None:
                     metrics["retry_after_ms"] = exc.retry_after_ms
@@ -1867,6 +1873,8 @@ def collect_wall(
                 "opencode": triage,
                 "copy_history": copy_history,
             }
+            if triage.get("decision") == "keep":
+                metrics["opencode_keep"] += 1
             if high_confidence_comment_candidate(triage):
                 selected = dict(item)
                 selected["_rkb_triage"] = triage_bundle
@@ -1926,18 +1934,78 @@ def run_preview_cycle(
     """Run a bounded read-only source/wall/discovery cycle inside Kaggle."""
     if triage_post is None or triage_source is None:
         raise ValueError("both post and source triage callbacks are required")
+
+    def grouped_counts(sql: str, params: tuple = ()) -> dict[str, int]:
+        result = {"community": 0, "profile": 0}
+        for row in store.db.execute(sql, params).fetchall():
+            kind = str(row["kind"])
+            if kind in result:
+                result[kind] = int(row["count"])
+        return result
+
+    def monitored_counts() -> dict[str, int]:
+        return grouped_counts("""
+            SELECT kind,COUNT(*) AS count FROM sources
+            WHERE state='included' GROUP BY kind
+        """)
+
+    def crawler_counts(state: str | None = None) -> dict[str, int]:
+        sql = """
+            SELECT CASE WHEN user_id < 0 THEN 'community' ELSE 'profile' END AS kind,
+                   COUNT(*) AS count
+            FROM seen_profiles
+        """
+        params: tuple = ()
+        if state is not None:
+            sql += " WHERE state=?"
+            params = (state,)
+        sql += " GROUP BY kind"
+        return grouped_counts(sql, params)
+
     store.start_run(run_id)
+    monitored_before = monitored_counts()
+    crawler_before = crawler_counts()
+    crawler_pending_before = crawler_counts("new")
+    sources = store.sources(wall_sources)
+    selected_by_kind = {
+        "community": sum(1 for source in sources if source.get("kind") == "community"),
+        "profile": sum(1 for source in sources if source.get("kind") == "profile"),
+    }
     metrics = {
         "sources_scanned": 0, "wall_pages": 0, "wall_items_fetched": 0,
-        "new_posts_seen": 0, "prefilter_excluded": 0, "opencode_assessed": 0,
-        "opencode_excluded": 0, "opencode_maybe": 0, "shortlisted_posts_saved": 0,
+        "wall_items_skipped": 0, "new_posts_seen": 0,
+        "prefilter_passed": 0, "prefilter_excluded": 0,
+        "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
+        "opencode_excluded": 0, "opencode_maybe": 0, "opencode_triage_errors": 0,
+        "shortlisted_posts_saved": 0,
         "discovery_pages": 0, "new_sources_discovered": 0, "source_samples": 0,
+        "source_sample_attempts": 0, "source_triage_attempted": 0,
+        "source_triage_assessed": 0, "source_triage_errors": 0,
         "sources_included": 0, "sources_reviewed": 0, "sources_excluded": 0,
         "blocked": 0, "errors": 0, "vk_requests_made": 0,
+        "monitored_communities_total": monitored_before["community"],
+        "monitored_profiles_total": monitored_before["profile"],
+        "monitor_communities_selected": selected_by_kind["community"],
+        "monitor_profiles_selected": selected_by_kind["profile"],
+        "monitor_communities_scanned": 0, "monitor_profiles_scanned": 0,
+        "monitor_communities_blocked": 0, "monitor_profiles_blocked": 0,
+        "crawler_communities_total": crawler_before["community"],
+        "crawler_profiles_total": crawler_before["profile"],
+        "crawler_communities_pending_before": crawler_pending_before["community"],
+        "crawler_profiles_pending_before": crawler_pending_before["profile"],
+        "crawler_community_root_pages_scanned": 0,
+        "crawler_profile_root_pages_scanned": 0,
+        "crawler_communities_added": 0, "crawler_profiles_added": 0,
+        "crawler_community_sample_attempts": 0, "crawler_profile_sample_attempts": 0,
+        "crawler_community_samples_completed": 0, "crawler_profile_samples_completed": 0,
+        "crawler_community_triage_attempted": 0, "crawler_profile_triage_attempted": 0,
+        "crawler_community_triage_assessed": 0, "crawler_profile_triage_assessed": 0,
+        "crawler_community_triage_errors": 0, "crawler_profile_triage_errors": 0,
+        "crawler_communities_selected_for_monitoring": 0,
+        "crawler_profiles_selected_for_monitoring": 0,
     }
     stop_reason = None
     try:
-        sources = store.sources(wall_sources)
         metrics["wall_source_batch_limit"] = len(sources)
         for source in sources:
             try:
@@ -1947,10 +2015,14 @@ def run_preview_cycle(
                     audit_post=audit_post,
                 )
                 metrics["sources_scanned"] += 1
+                kind = str(source.get("kind") or "")
+                if kind in {"community", "profile"} and result.get("pages", 0) > 0:
+                    metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_scanned"] += 1
                 for key in (
-                    "pages", "wall_items_fetched", "new_posts_seen", "prefilter_excluded",
-                    "opencode_assessed", "opencode_excluded", "opencode_maybe",
-                    "shortlisted_posts_saved",
+                    "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen",
+                    "prefilter_passed", "prefilter_excluded", "opencode_attempted",
+                    "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
+                    "opencode_triage_errors", "shortlisted_posts_saved",
                 ):
                     target = "wall_pages" if key == "pages" else key
                     metrics[target] += result.get(key, 0)
@@ -1977,6 +2049,9 @@ def run_preview_cycle(
                             "UPDATE sources SET state='blocked',last_checked=? WHERE owner_id=?",
                             (now_utc(), source["owner_id"]),
                         )
+                    kind = str(source.get("kind") or "")
+                    if kind in {"community", "profile"}:
+                        metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_blocked"] += 1
                     metrics["blocked"] += 1
                 else:
                     metrics["errors"] += 1
@@ -2007,10 +2082,15 @@ def run_preview_cycle(
                         jobs.append(relation_queues[relation][position])
                 position += 1
             for _, root_id, relation in jobs:
+                root_kind = "community" if root_id < 0 else "profile"
                 try:
                     result = discover_one_page(reader, store, root_id, relation, count=25)
                     metrics["discovery_pages"] += 1
-                    metrics["new_sources_discovered"] += len(result.get("new_profiles", []))
+                    metrics[f"crawler_{'community' if root_kind == 'community' else 'profile'}_root_pages_scanned"] += 1
+                    new_ids = result.get("new_profiles", [])
+                    metrics["new_sources_discovered"] += len(new_ids)
+                    metrics["crawler_communities_added"] += sum(1 for user_id in new_ids if user_id < 0)
+                    metrics["crawler_profiles_added"] += sum(1 for user_id in new_ids if user_id > 0)
                     metrics["blocked"] += int(result["status"] == "blocked")
                 except VKAPIError as exc:
                     if exc.code in RATE_LIMIT_ERRORS:
@@ -2027,13 +2107,23 @@ def run_preview_cycle(
         if stop_reason is None:
             for discovered in store.pending_profiles(profile_samples):
                 sampled = None
+                user_id = int(discovered["user_id"])
+                kind = "community" if user_id < 0 else "profile"
+                key = "community" if kind == "community" else "profile"
+                metrics[f"crawler_{key}_sample_attempts"] += 1
+                metrics["source_sample_attempts"] += 1
                 try:
-                    sampled = sample_profile(reader, store, discovered["user_id"], posts=5)
+                    sampled = sample_profile(reader, store, user_id, posts=5)
                     if sampled["status"] != "sampled":
                         metrics["blocked"] += int(sampled["status"] == "blocked")
                         continue
                     metrics["source_samples"] += 1
+                    metrics[f"crawler_{key}_samples_completed"] += 1
+                    metrics["source_triage_attempted"] += 1
+                    metrics[f"crawler_{key}_triage_attempted"] += 1
                     outcome = dict(triage_source(sampled["sample"]))
+                    metrics["source_triage_assessed"] += 1
+                    metrics[f"crawler_{key}_triage_assessed"] += 1
                     if audit_source_sample is not None:
                         audit_source_sample(sampled["sample"], outcome)
                 except TriageUnavailable as exc:
@@ -2043,6 +2133,8 @@ def run_preview_cycle(
                             "reason": exc.reason,
                             "retry_after_ms": exc.retry_after_ms,
                         })
+                    metrics["source_triage_errors"] += 1
+                    metrics[f"crawler_{key}_triage_errors"] += 1
                     stop_reason = exc.reason
                     if exc.context:
                         metrics["stop_context"] = exc.context
@@ -2067,6 +2159,7 @@ def run_preview_cycle(
                 if decision == "include":
                     store.assess_profile(discovered["user_id"], "included", reason)
                     metrics["sources_included"] += 1
+                    metrics[f"crawler_{key}s_selected_for_monitoring"] += 1
                 elif decision == "review":
                     store.assess_profile(discovered["user_id"], "review", reason)
                     metrics["sources_reviewed"] += 1
@@ -2076,6 +2169,20 @@ def run_preview_cycle(
 
         metrics["candidate_rows_enqueued"] = store.enqueue_candidates(100)
         queue = store.list_pending_candidates(30)
+        monitored_after = monitored_counts()
+        crawler_after = crawler_counts()
+        crawler_pending_after = crawler_counts("new")
+        metrics.update({
+            "monitored_communities_total_after": monitored_after["community"],
+            "monitored_profiles_total_after": monitored_after["profile"],
+            "crawler_communities_total_after": crawler_after["community"],
+            "crawler_profiles_total_after": crawler_after["profile"],
+            "crawler_communities_pending_after": crawler_pending_after["community"],
+            "crawler_profiles_pending_after": crawler_pending_after["profile"],
+            "candidate_queue_pending_after": int(store.db.execute(
+                "SELECT COUNT(*) FROM candidate_queue WHERE status='pending'"
+            ).fetchone()[0]),
+        })
         status = "partial" if stop_reason or metrics["errors"] else "complete"
         if stop_reason:
             metrics["stop_reason"] = stop_reason
