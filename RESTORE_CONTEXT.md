@@ -467,7 +467,8 @@ Independent v12 audit выявил две потери точности в recei
 - `notebooks/vk-monitor-prototype.ipynb` commit `2903748000b121cd6555c2892e9566cf66dd1a86`: exact numeric VK count passed through Kaggle receipt.
 - `tests/test_vk_monitor.py` commit `87abd54f96a8dbe2792f4aacfad14387df012ca2`: assert exact VK count equals VKReader request_count and test fixture requests.
 - `tests/test_notebook_wiring.py` commit `61c7555048b739c1be2107864bf1bb9cef860fa2`: require `vk_requests_count` in Notebook wiring.
-- Эти исправления после v12 live run ещё не выполнялись в Kaggle; ожидается GitHub Actions для exact implementation HEAD и затем следующий сопоставимый live run на v12 SQLite checkpoint.
+- GitHub Actions workflow `51432607241` завершился `success` на точном HEAD `ebdacbbbe815f01de757aaaebf5082a91fae6093`; job `unit-tests`, включая `Compile source and tests` и `Run unit tests`, оба success. Это CI-подтверждение новых decision/gate и numeric VK count changes.
+- Эти исправления после v12 live run ещё не выполнялись в Kaggle; следующий сопоставимый live run должен использовать updated Notebook из этой ветки и exact v12 SQLite checkpoint выше.
 
 PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до следующего успешного live run и не активировать production/schedule/VK writes.
 
