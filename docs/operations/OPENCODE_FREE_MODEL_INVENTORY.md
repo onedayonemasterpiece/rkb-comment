@@ -145,3 +145,29 @@ Key-bound GET https://opencode.ai/inference/v1/models в v11 завершилс�
 | Fallback branch | Не был задействован в v11; live acceptance отсутствует |
 
 Полные receipts, SHA артефактов, точный Kaggle version и SQLite readback сохранены в RESTORE_CONTEXT.md §9.9. Следующий run должен использовать v11 checkpoint и после каждого запуска обновлять эту таблицу по реальному model-usage ledger.
+
+
+## 10. Live v12: 37 text inference successes + one vision call — 23.12.2026
+
+Kaggle Notebook version #12 completed with monitor receipt `complete`. Exact model-usage ledger in `run-receipt.json` contains 38 physical attempts and 38 successful responses:
+- **28 post text requests** to `opencode/big-pickle`, all `inference_ok`;
+- **9 new-source text requests** to `opencode/big-pickle`, all `inference_ok`;
+- **1 vision request** to `opencode/mimo-v2.6-flash-free`, `inference_ok`;
+- quota rejections 0; triage errors 0.
+
+Thus v12 has 37 successful Big Pickle text requests and a separate Mimo vision request. The Mimo call is not a text-fallback success and must not be added to the observed Big Pickle text throughput. The reviewed post was 2398; its visual inspection returned an architectural-detail observation but did not change the post's `maybe` outcome. Only one vision request was made, so this is a runtime smoke observation, not a quality benchmark. The configured `opencode/nemotron-3.5-super-vl-free` was not called.
+
+The key-bound `GET https://opencode.ai/inference/v1/models` still returned `HTTPError` at 2026-12-23T11:47:55Z. The saved inventory has `status=unavailable`, `models=[]`, `error_type=HTTPError`. It therefore did not enumerate the active models. A direct, explicitly configured Mimo vision call succeeded independently of this inventory lookup; this does not establish Mimo as a free text fallback.
+
+Post-audit results are 3 model `keep`, 8 `maybe`, 17 literal model `exclude`. One of the three `keep` results (post 9843, the “Дом пожарных” demolition announcement) failed the high-confidence gate because its media remained unverified. Two passed and appear in Preview. In the v12 implementation, `opencode_excluded=18` counts all posts not shortlisted, including that one keep rejected by the gate; it is **not** identical to the model's literal `exclude` decision. The follow-up code adds `opencode_decision_excluded` and `high_confidence_gate_rejected/passed` for explicit accounting.
+
+Quota calibration across completed runs:
+| Run | Text requests successfully completed | Vision | Quota rejection |
+|---|---:|---:|---:|
+| v11 | 35 (28 post +7 source) | 0 | 0 |
+| v12 | 37 (28 post +9 source) | 0 text-fallback; one separate vision | 0 |
+| v7 historical failure boundary | 39 successful posts before a subsequent 429/free-limit | 0 recorded | 1 after the 39 successes |
+
+These observations still do **not** define a guaranteed fixed free quota. Continue with 28 monitor /10 crawler /4 discovery caps for another comparable run; do not increase the cap based on v12 alone. Keep text and vision request accounting separate. Do not claim a model list or fallback availability from an unavailable inventory endpoint.
+
+Full v12 receipts, hashes, SQLite reconciliation, post-level audit and checkpoint lineage: RESTORE_CONTEXT.md §9.11. The updated decision/gate and VK request counters for the next run are listed in §9.12.
