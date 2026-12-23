@@ -71,12 +71,12 @@ Every receipt must expose numeric values, including explicit zeros, for the curr
 | Crawler inventory | `crawler_communities_total`, `crawler_profiles_total`, new unique discoveries `crawler_communities_added`, `crawler_profiles_added`, before/after pending counts |
 | Crawler roots/pages | `crawler_*_root_pages_attempted/scanned/blocked` split by community/profile, overall discovery pages and VK request count |
 | Posts from monitored walls | `wall_items_fetched`, `new_posts_seen`, `wall_items_skipped`, `prefilter_passed`, `prefilter_excluded`, and `posts_fetched_total` |
-| OpenCode post triage | `opencode_attempted`, `opencode_assessed`, `opencode_keep`, `opencode_maybe`, `opencode_excluded`, `opencode_triage_errors`, `shortlisted_posts_saved` |
+| OpenCode post triage | `opencode_attempted`, `opencode_assessed`, model decisions `opencode_keep`, `opencode_maybe`, `opencode_decision_excluded`; gate outcomes `high_confidence_gate_passed/rejected`; downstream non-shortlist `opencode_excluded`; `opencode_triage_errors`, `shortlisted_posts_saved` |
 | Crawler source analysis | sample attempts/completions, sampled posts, sample blocked/errors, source-triage attempts/assessments/errors, include/review/exclude/blocked, all split by community/profile |
 | Candidate state | `candidate_queue_pending_before`, `candidate_rows_enqueued`, `candidate_queue_pending_after` (after triage, before Preview claim), `candidate_queue_claimed_in_run`, `candidate_queue_claim_status`, `candidate_queue_pending_after_claim`; crawler backlog before and after |
 | OpenCode physical usage | actual attempts, successful requests, quota rejections and errors by model and task class (post/source/vision); preserve exact model IDs and attempt outcomes in the receipt |
 
-| Stop and retry | explicit `stop_reason`, `stop_stage`, `retry_after_ms` (null when provider gave no retry interval), `vk_rate_limited`, `errors`, and monitor receipt status |
+| Stop, retry and VK I/O | explicit `stop_reason`, `stop_stage`, `retry_after_ms` (null when provider gave no retry interval), numeric `vk_requests_count`, boolean `vk_requests_made`, `vk_rate_limited`, `errors`, monitor receipt status |
 
 
 Definitions matter:
@@ -84,6 +84,8 @@ Definitions matter:
 - A discovered entity may exist in crawler history and later also be part of the permanent monitored roster. Those are different stages; do not combine them into one count.
 - Crawler sample posts are reported separately from monitored wall posts. Add them only in the explicitly named `posts_fetched_total`.
 - OpenCode `keep` is the model's decision, not a saved candidate. `shortlisted_posts_saved` is counted only after the current high-confidence gate.
+- `opencode_decision_excluded` is the model's literal `exclude` decision. `high_confidence_gate_rejected` counts a model `keep` that failed the downstream gate; `opencode_excluded` retains the historical downstream meaning “not shortlisted” and may therefore overlap with `opencode_keep`. Read the explicit decision/gate counters for mutually exclusive model outcomes.
+- `vk_requests_count` is the exact number of VK API request attempts counted by the run's VKReader; `vk_requests_made` is only a boolean. Never infer the count from posts/pages or change the boolean into a numeric value.
 - Logical decisions and physical model requests are different: one logical decision can generate several provider attempts during model fallback. Never label logical decisions as API request count.
 - The queue is a two-phase handoff. `candidate_queue_pending_after` is measured after classification/enqueue but before the notebook calls `claim_pending_candidates`. The Preview cell then claims/reserves selected rows; report `candidate_queue_claimed_in_run` and `candidate_queue_pending_after_claim` separately. A database read taken after this later claim can legitimately show zero pending rows and newly claimed candidates; it does not contradict the earlier metric.
 - `crawler_*_sources_included/reviewed/excluded/blocked` are decisions/access outcomes for sampled entities, split by their signed VK owner type. `crawler_*_root_pages_blocked` is separate: it reports a blocked discovery root/page, not a sampled entity. Likewise sample attempts, completed samples, blocked samples, sample errors and sample posts are separate quantities.
