@@ -2057,6 +2057,8 @@ def run_preview_cycle(
                     "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen",
                     "prefilter_passed", "prefilter_excluded", "opencode_attempted",
                     "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
+                    "opencode_decision_excluded", "high_confidence_gate_passed",
+                    "high_confidence_gate_rejected",
                     "opencode_triage_errors", "shortlisted_posts_saved",
                 ):
                     target = "wall_pages" if key == "pages" else key
