@@ -136,6 +136,37 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("первых переселенцев Калининградской области", prompt)
         self.assertIn("triage_audit_file", output)
 
+    def test_notebook_optional_vision_is_gated_and_non_fatal(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        self.assertIn("opencode/mimo-v2.6-flash-free", runtime)
+        self.assertIn("opencode/nemotron-3.5-super-vl-free", runtime)
+        self.assertIn('command.extend(["--file", str(Path(file_path).resolve())])', runtime)
+        self.assertIn("run_opencode_visual_triage(", cycle)
+        self.assertIn("should_request_visual_review(post, result)", cycle)
+        self.assertIn('config.get("visual_review_posts_per_run", 2)', cycle)
+        self.assertIn("def should_request_visual_review(", module)
+        self.assertIn('len(re.sub(r"\\s+", " ", text).strip()) < 80', module)
+        self.assertIn('attachment.get("type") != "photo"', module)
+        self.assertIn('if not visible_text:', module)
+        self.assertIn('"media_only_without_textual_anchor"', module)
+        self.assertIn("TriageUnavailable", runtime)
+        self.assertIn("VisionUnavailable", runtime)
+        self.assertIn("visual_reviews_unavailable", cycle)
+
+    def test_notebook_audit_contains_repost_origin_and_full_effective_text(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        self.assertIn('"effective_text_with_reposts": _candidate_text_with_reposts(post)', cycle)
+        self.assertIn('"copy_history": _copy_history_context(post)', cycle)
+        self.assertIn('"copy_history": _copy_history_context(post)', runtime)
+        self.assertIn("reposted_textual_context", module)
+        self.assertIn("profile_sample_last_relation", module)
+
     def test_notebook_exports_partial_results_after_opencode_provider_quota(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
