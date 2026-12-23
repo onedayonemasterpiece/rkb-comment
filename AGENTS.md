@@ -1,0 +1,77 @@
+# Agent instructions — rkb-comment
+
+These instructions apply to every human or AI agent working in this repository.
+
+## 1. Restore context before acting
+
+1. Read [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md) first. It is the continuity record and must be kept current during work, not only at the end.
+2. Read [docs/requirements/USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md). This is the owner-requirements source of truth. Do not silently reinterpret or weaken an UR.
+3. Read [docs/approaches/APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) for recorded approaches and open decisions. It is not a requirements document.
+4. Read the operation-specific runbook before using Kaggle/OpenCode: [CHATGPT_SCHEDULED_TASK.md](docs/operations/CHATGPT_SCHEDULED_TASK.md) and [OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+5. Before modifying code, prompts, model routing, budgets, or tests, read the [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md). For Kaggle operations, also read the current RKB DevCoveer workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, and its rkb-profile.md, lifecycle.md, and evidence.md references.
+
+## 2. Keep the continuity record live
+
+Update RESTORE_CONTEXT.md as soon as a material fact has been established, a run has completed, a code change has landed, a decision has been made, or a blocker has been resolved. Do not postpone all context writing until the end of a task.
+
+For every run record:
+- exact run ID, kernel slug/version, source commit and Notebook blob SHA;
+- exact launcher/control-plane route and status;
+- terminal Kaggle status and monitor receipt status (these are different);
+- output artifacts actually received and any missing artifacts;
+- per-run metric snapshot, model IDs/attempts, stop reason and retry metadata;
+- what was changed, what remains unverified, and the next concrete action.
+
+Keep older run results as dated history. Do not overwrite or blur previously observed facts. Keep the README status summary and links aligned with the latest verified state. A GitHub push, queued run, successful CI, or Kaggle COMPLETE alone is not product acceptance.
+
+## 3. Kaggle control plane: use DevCoveer, not the Kaggle connector
+
+The RKB Kaggle workflow is launched and controlled from the existing DevCoveer workspace:
+
+- DevCoveer project: regional-knowledge-base.
+- Project workspace: /home/dev/projects/regional-knowledge-base.
+- Existing private kernel: zigomaro/rkb-vk-comments-monitor.
+- Keep the kernel slug stable. Reuse the existing launcher, warm execution/control path, official Kaggle Python SDK/CLI and the project's existing artifact/receipt conventions.
+- The active Kaggle credentials are loaded by the existing RKB launcher from /home/dev/.env using KAGGLE_RKB_USERNAME and KAGGLE_RKB_KEY. The dedicated VK session is VK_USER_TOKEN_RKB_COMMENTS; the OpenCode API credential is read from the existing protected RKB/local OpenCode auth source.
+
+**Do not use the Kaggle ChatGPT connector as the launch/status/output path for this project.** A permission error from that separate connector is not evidence that the RKB DevCoveer Kaggle route is unavailable. Use the existing DevCoveer project workspace and its launcher/SDK. Do not create a second service, scheduler, broker, proxy, credential store, or alternate launch route.
+
+Before a new launch, inspect the exact existing kernel/run state and reconcile any active or unknown outcome. Never duplicate a queued/running launch. After push, read exact version status to terminal, download the run outputs through the existing launcher, and read the exact receipt/log/audit/checkpoint. Keep provider COMPLETE distinct from monitor complete or partial.
+
+Never print, copy into committed files, or expose credential values, private keys, authorization headers, cookies, or decrypted payloads. Safe receipts may include credential key names and configured/not-configured flags, never values. VK actions remain read-only in this stage: do not send comments or posts.
+
+## 4. Metrics and budget discipline
+
+Every Kaggle run must expose integer metrics for both work streams: permanent monitoring and crawler/discovery. See UR-029 and the runbook for field meanings.
+
+Keep these categories separate:
+- configured live guide-registry roster;
+- currently permanent monitored sources;
+- selected/scanned monitored sources this run;
+- unique crawler entities discovered and their pending backlog;
+- crawler discovery roots/pages scanned;
+- posts read from monitored walls versus posts read only for crawler source samples;
+- deterministic prefilter pass/reject;
+- OpenCode logical decisions versus physical model requests (fallback can make multiple requests for one decision);
+- OpenCode keep versus records that pass the stricter high-confidence save gate;
+- crawler source-sample attempts, completed samples, source-model decisions and inclusions;
+- blocked/error/partial outcomes and the exact stop reason.
+
+Do not hide zeros or manufacture activity. A zero is useful only with enough context to tell whether a queue was empty, a source was blocked, no eligible post appeared, the run stopped early, or the relevant stage was not reached. Track queue sizes before and after each run so progress and starvation are visible.
+
+The current initial budget is an **experiment, not a guaranteed provider limit**: up to 28 monitored wall/source slots with at most one new post per source, plus up to 10 crawler source samples. This reserves roughly 28 logical monitor decisions and 10 crawler decisions; optional vision requests and fallback model attempts are measured separately. VK request ceiling remains 60. Recalculate from actual per-model receipts over successive runs; do not infer a permanent quota from a single provider_free_limit.
+
+## 5. Code and delivery rules
+
+- Preserve read-only VK behaviour and the existing owner_id/post_id dedupe/effects safeguards.
+- Preserve the full temporary calibration audit required by UR-027. Do not move rejected post text into durable SQLite.
+- Keep model catalogue presence, successful inference under the Kaggle credential, and reasoning quality as three different statuses.
+- When a model returns provider_free_limit, do not mark the unfinished post as excluded or scanned. Preserve the existing retry/readability rule.
+- Keep the Notebook's embedded VK_MONITOR_SOURCE byte-for-byte identical to prototype/vk_monitor.py; keep the embedded editor guard identical to prototype/comment_quality.py. The wiring tests must prove this.
+- Make the smallest change that satisfies the owner requirement. Do not add a queue, service, scheduler, state machine, retry path, or alternate authority when an existing mechanism already solves the problem.
+- Run relevant unit tests and inspect the GitHub Actions result for the exact final HEAD. CI success is code evidence, not Kaggle live evidence.
+- Keep PR #1 on its existing branch unless the owner explicitly directs otherwise. Do not merge or deploy without an explicit request.
+
+## 6. End-of-turn handoff
+
+Before stopping, update RESTORE_CONTEXT.md and the README summary with the latest verified state. State clearly what was actually tested live, what only passed CI, what remains unknown, and the next concrete step. Do not ask the owner to repeat information already present in these files.
