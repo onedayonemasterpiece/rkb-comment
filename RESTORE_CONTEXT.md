@@ -475,10 +475,10 @@ PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до с
 
 ## 9.13. Kaggle Version #13 — live acceptance of metric fixes — 23.12.2026
 
-**Состояние на последней проверке 20:55:48Z: Kaggle version #13 RUNNING; failure_message пустой, kernel log_bytes=0, output_files=[]**. Это единственный активный Kaggle run; не создавать повторный.
+**Состояние на последней проверке 21:00:49Z: Kaggle version #13 RUNNING; failure_message пустой, kernel log_bytes=0, output_files=[]**. Это единственный активный Kaggle run; не создавать повторный.
 
 - DevCoveer run ID: rkb-vk-comments-monitor-2612232048f43cb1; launcher PID 219974; console: artifacts/codex/kaggle/rkb-comment/metrics-v13-launcher-console-retry.log; PID file metrics-v13-launcher-retry.pid; run root artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232048f43cb1/.
-- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version #13. Push confirmed 2026-12-23T20:48:43.313953Z; initial status QUEUED at 20:48:43.897342Z; RUNNING by 20:48:48.976857Z. Separate exact `version_label=v13` reads at 20:49:59.040294Z and 20:55:48.894087Z: RUNNING, empty failure_message, log_bytes=0, output_files=[]. Local status-history continues to append RUNNING every ~5s; no run receipt/output yet.
+- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version #13. Push confirmed 2026-12-23T20:48:43.313953Z; initial status QUEUED at 20:48:43.897342Z; RUNNING by 20:48:48.976857Z. Separate exact `version_label=v13` reads at 20:49:59.040294Z, 20:55:48.894087Z and 21:00:49.255850Z: RUNNING, empty failure_message, log_bytes=0, output_files=[]. Local status-history continues to append RUNNING every ~5s; no run receipt/output yet.
 - Module: PR prototype/vk_monitor.py source commit e84aef2cecb62be29ed94ac529a3897ec0eb4658; Notebook blob SHA 8b477e6953e581afc6fd08f3ee5b5d1f9364444b; embedded VK_MONITOR_SOURCE is byte-identical to current module; five Notebook code cells compiled.
 - This run tests the post-v12 fixes: literal model exclude vs high-confidence gate pass/reject counters, and exact numeric vk_requests_count alongside boolean vk_requests_made. They were CI-tested but had not been live-accepted before this version.
 - All private Kaggle input Datasets are READY: zigomaro/rkb-vk-comments-secret-2612232048f43cb1, zigomaro/rkb-vk-comments-key-2612232048f43cb1, zigomaro/rkb-vk-comments-state-2612232048f43cb1.
