@@ -1,8 +1,8 @@
 # RESTORE_CONTEXT — rkb-comment
 
-Последнее обновление: **23 декабря 2026**.
+Последнее обновление: **24 декабря 2026**.
 
-> **Последняя подтверждённая точка — v14 / Kaggle version #14 завершён, внутренний monitor receipt — PARTIAL.** DevCoveer run `rkb-vk-comments-monitor-261223212642e90a`, kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version #14. Kernel `COMPLETE` в 21:33:02.526953Z; launcher `COMPLETE` в 21:33:04.035525Z; failure_message пустой; inner monitor run `rkb-vk-monitor-20261223T213223Z` — `partial`, stop_reason `provider_free_limit`, stop_stage `crawler_source_sampling`, retry_after_ms null. Crawler-first order фактически выполнился: 4 discovery pages, 70 новых ID (22 communities/48 profiles), первый source sample прочитал 5 постов, но единственный OpenCode source call получил quota rejection; monitor wall phase не началась. OpenCode: 1 попытка /0 успехов /1 provider_free_limit, `opencode/big-pickle`; VK requests=6, rate_limit=false, VK writes=0. Preview=0; SQLite/receipt точно совпадают. Stale claim из 22 Dec expired at 21:30:52Z; 20 old queue rows correctly returned to pending after v14's claim phase. SQLite v14: 819200 bytes, SHA256 `5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626`; это единственный следующий checkpoint. Exact PR code v14: Notebook SHA `4cd7e3b7c30e8776f192c4979e1e8590207d315c`, module commit `000b985b1cd88992c7b9e3d59a04d4dcade944d5`, CI для implementation HEAD 9ab822ad1735cb7f0af5a1d487977da119c6ecf0 — workflow 51441594485 passed. Текущий exact PR HEAD `fec3f8321678b6034af6d0cf1cd72e0a3a83d1a7` также прошёл workflow `51445411251` (Compile source and tests + Run unit tests success). Никаких VK comments/posts не отправлено. PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> **Последняя подтверждённая точка — v15 / Kaggle version #15 завершён, внутренний monitor receipt — PARTIAL.** DevCoveer run `rkb-vk-comments-monitor-2612232236e406a2`, kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version #15. Kaggle `COMPLETE` at `2026-12-23T22:38:30.268349Z`; launcher `COMPLETE` at `22:38:31.678301Z`; failure_message пустой; inner monitor run `rkb-vk-monitor-20261223T223745Z` — `partial`, stop_reason `provider_free_limit`, stop_stage `crawler_source_sampling`, retry_after_ms null. Crawler-first: 4 discovery pages, 61 новых ID (9 communities/52 profiles), первый community sample прочитал 5 постов; первая Big Pickle inference попытка снова получила quota rejection, мониторинг стен не начинался. OpenCode: 1 попытка /0 успехов /1 provider_free_limit; inventory `HTTPError`, `http_status=403`, models=[]; VK requests=6, rate_limit=false, VK writes=0. Preview=0. Все 6 output artifacts скачаны. v15 SQLite: 819200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`; `runs.metrics_json` точно равен receipt; queue 16 claimed/20 pending. Это текущий единственный checkpoint.
 
 ## 1. Назначение
 
@@ -651,7 +651,7 @@ The sampled community was `-211726961` (discovered through root `3177658`, relat
 - `output/rkb-vk-comments-monitor.log`: 17,807 bytes, SHA256 `2cbf914274be95d0aece81ccabff3623b3fb573484350971f67ab973d3a48bbb`;
 - `output-manifest.json`: 384 bytes, SHA256 `1f6af198d72eb7b91ea021333201a8e0f5597342fdf7ed1ae60b416deec209ba`.
 
-**Next state:** v14 SQLite above is the sole checkpoint for any future run. But provider quota was exhausted on the first request; avoid another immediate run until there is evidence that inference capacity is available. Do not revert to v13/v12/v11 state.
+**Historical next state at v14:** v14 SQLite was the sole checkpoint at that time. It was consumed as the exact input to v15; see §9.16 for the newer v15 checkpoint and result. Do not revert to v13/v12/v11 state.
 
 ### Inventory HTTP-status diagnostic — PR #1 update after v14
 
@@ -668,6 +668,76 @@ A narrow diagnostic change was committed to the existing PR #1 branch:
 This is a source/CI change only. It has **not** been uploaded to Kaggle or validated in a live Notebook run. The v14 SQLite checkpoint above remains the sole current checkpoint; no v15 run was launched. Do not spend another Big Pickle inference request merely to diagnose the inventory endpoint: wait until there is independent evidence of usable inference capacity, then read the new numeric status from the inventory artifact.
 
 The next owner-side correction is to grant `Models: Read` to this saved key if it is a service-account/Custom key, or provide an appropriately scoped API key through the existing protected auth source. Before any new Kaggle launch, a single read-only inventory GET can verify the permission change; do not use model inference as a permission probe. No endpoint, model, quota, crawler order, or fallback policy was changed.
+
+## 9.16 Live Kaggle version 15 — crawler-first rerun, HTTP 403 inventory, quota still exhausted — 24.12.2026
+
+### Exact launch/control evidence
+
+- Existing DevCoveer project: `regional-knowledge-base`; existing launcher and official Kaggle Python SDK/CLI. No ChatGPT Kaggle connector used.
+- Kernel: private `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, version **15**.
+- DevCoveer run directory: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232236e406a2/`.
+- Run ID in the inner receipt: `rkb-vk-monitor-20261223T223745Z`.
+- Exact Kaggle version readback at `2026-12-23T22:39:23.787321Z`: status `COMPLETE`, failure_message empty. Launcher receipt also has `status=COMPLETE`, completed at `22:38:31.678301Z`, and lists all six outputs downloaded.
+- Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`; embedded module commit: `000b985b1cd88992c7b9e3d59a04d4dcade944d5`.
+- Secret, Fernet key and state input Datasets all reached READY. The input state was the exact v14 SQLite checkpoint: 819,200 bytes, SHA256 `5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626`.
+- The live guide roster was re-read through the existing read-only Events Bot path: 209 identities (110 communities /99 profiles).
+
+### Live run result
+
+Inner monitor receipt status is `partial`; Kaggle kernel completion only means the Notebook terminated normally.
+
+| Metric | v15 result |
+|---|---:|
+| Discovery pages | 4 |
+| Newly discovered IDs | 61 (9 communities /52 profiles) |
+| Community source samples | 1 |
+| Posts read in the sample | 5 |
+| Source model attempts | 1 |
+| Big Pickle successful responses | 0 |
+| Big Pickle quota rejections | 1 |
+| Monitor wall pages / posts | 0 /0 (stage skipped) |
+| VK requests / VK rate limit | 6 /false |
+| Preview candidates | 0 |
+| VK writes | 0 |
+
+Exact model ledger: `opencode/big-pickle`, context `new source -211726961`, status `provider_free_limit`, retry_after_ms `null`. The run began about 65 minutes after the v14 source inference rejection; this interval still did not restore inference capacity. Do not infer a reset window or fixed quota.
+
+### HTTP inventory finding
+
+`output/opencode-model-inventory.json` now contains `error_type=HTTPError` and **`http_status=403`**, captured inside Kaggle by the new Notebook revision. `models=[]`, inventory status `unavailable`. OpenCode documents that 403 means the key cannot list the catalogue; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). This is separate from the Big Pickle `provider_free_limit`: the 403 prevents model discovery/fallback selection, but it does not explain the inference quota rejection. No response body, headers or secret values are persisted.
+
+### Full sample review and source state
+
+The audit contains five recent posts from public community **«Сама Меньшова»** (`owner_id=-211726961`):
+- [Post 372202](https://vk.com/wall-211726961_372202): announcement of a self-development/psychology video with Sergey Nasibyan about happiness, relationships and self-realisation; not a Kaliningrad historical topic.
+- [Post 378072](https://vk.com/wall-211726961_378072): a dog's first birthday.
+- [Post 376988](https://vk.com/wall-211726961_376988): humorous everyday story about a young man being lured home with pelmeni.
+- [Post 376547](https://vk.com/wall-211726961_376547): humorous retelling of a Chekhov quote about manners and spilled sauce.
+- [Post 375455](https://vk.com/wall-211726961_375455): humorous story about Gorin, Zakharov, Mironov and a cast-iron radiator.
+
+All five are weak or irrelevant for the regional-history purpose. However, the model did not assess the sample: audit records `triage_error/provider_free_limit`. Do **not** rewrite this as a model `exclude`. Independent SQLite readback shows `seen_profiles.user_id=-211726961` still has `state='new'`, `reviewed_at IS NULL`, so it remains retryable.
+
+### SQLite and receipt reconciliation
+
+- v15 SQLite: **819,200 bytes**, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`.
+- Exactly one `runs` row exists for `rkb-vk-monitor-20261223T223745Z`; DB status `partial`; its `metrics_json` equals `run-receipt.json.metrics` exactly.
+- Candidate queue remains 16 `claimed` /20 `pending`; all 20 pending rows pre-date this run and were already present in v14. v15 enqueued no candidate and did not release/change them.
+- Preview `candidate_count=0`; no comments or posts were sent.
+
+### Output artifacts and hashes
+
+| Artifact | Bytes | SHA256 |
+|---|---:|---|
+| `launcher-receipt.json` | 3,745 | `8eb7884f1c1c7526380cd3045c6764e015f5230e0593a85964bd78b89240e9f7` |
+| `output/run-receipt.json` | 6,100 | `aa68fc4926563be785c49dc81764c5df5e1ce747d7d75a7efa570a35d230d69a` |
+| `output/preview-outbox.json` | 294 | `3b93048d5623d892afcd5e13edf4518b77b667220dd998f68afbe08d59c8c739` |
+| `output/triage-audit.json` | 19,081 | `6f417527fb9c4f2f5e04c6f76f0dd669db4062608a71d86e1761b8843d3e8c05` |
+| `output/opencode-model-inventory.json` | 232 | `c5cf07704562d802297c0077abeb77cb867a87ed455abb773c102d6287099a3c` |
+| `output/rkb-vk-comments-monitor.log` | 17,815 | `32d1189d8283666c2157bf615e383420f8ee95498de3cac4431d0586caa568db` |
+| `output/vk-monitor.sqlite3` | 819,200 | `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4` |
+| `output-manifest.json` | 384 | `1f6af198d72eb7b91ea021333201a8e0f5597342fdf7ed1ae60b416deec209ba` |
+
+**Current checkpoint:** v15 SQLite above supersedes v14 for every future run. Do not start another immediate inference attempt: v15 still returned `provider_free_limit` with no retry hint. The next meaningful provider-side change is to grant `Models: Read` to the current saved key (so the exact free text catalogue can be read) and establish actual inference capacity; that permission by itself does not replenish Big Pickle quota. Keep caps/order unchanged, do not invent a fallback model from public lists, and preserve the source as retryable.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
