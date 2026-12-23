@@ -658,12 +658,12 @@ The sampled community was `-211726961` (discovered through root `3177658`, relat
 The v14 `opencode-model-inventory.json` records only `error_type=HTTPError` for the authenticated `GET /inference/v1/models` lookup; v14 itself did not save its numeric HTTP status. A later, separate read-only GET to the same endpoint on DevCoveer, using the exact same saved local OpenCode API credential source selected by the v14 launcher (`saved_local_opencode_api`), returned **HTTP 403**, request-id `a6eaaba85ee4ebb6-YYZ`. This is direct evidence that this credential cannot list the model catalogue in the host probe context. OpenCode documents 403 as “the key can’t list models”; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). Keep the evidence boundary explicit: this is a same-key host probe, not the missing status retroactively recovered from v14.
 
 A narrow diagnostic change was committed to the existing PR #1 branch:
-- PR HEAD: `eadebecdae7481a967d475038fdc64dd1ae6edbc`.
+- Code/test revision validated by CI: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; current PR branch HEAD after six documentation-only commits: `b2e7809cbf1154855903072ac206c74e41be21dd`. The intervening commits touch only README and operational handoff documents; the Notebook and regression test are unchanged from the tested revision.
 - Notebook commit: `c5a716c774b92270ca246f786dd0d1c3f2437d04`; new Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`.
 - Regression-test commit: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; test blob: `cebb7b75aec82795c9527a781cb33b7f72026f68`.
 - The Notebook now stores `http_status` only when the caught exception is an `urllib.error.HTTPError`. It deliberately does not save the response body, response headers, authorization material, or exception text.
 - One focused wiring test exercises HTTP 403 and a generic exception, and proves that a sensitive exception message is not copied into the inventory.
-- GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) completed successfully on the exact PR HEAD (`unit-tests`, including Python compile and unit tests).
+- GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) completed successfully on the exact code/test revision above (`unit-tests`, including Python compile and unit tests); later commits on current PR HEAD are documentation-only.
 
 This is a source/CI change only. It has **not** been uploaded to Kaggle or validated in a live Notebook run. The v14 SQLite checkpoint above remains the sole current checkpoint; no v15 run was launched. Do not spend another Big Pickle inference request merely to diagnose the inventory endpoint: wait until there is independent evidence of usable inference capacity, then read the new numeric status from the inventory artifact.
 
