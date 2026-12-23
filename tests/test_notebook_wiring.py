@@ -136,6 +136,16 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("первых переселенцев Калининградской области", prompt)
         self.assertIn("triage_audit_file", output)
 
+    def test_embedded_modules_are_executed_and_export_runtime_api(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        source = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-embedded-sources"))
+        namespace = {"__name__": "__main__"}
+        exec(compile(source, "rkb-embedded-sources", "exec"), namespace)
+        for name in ("Portfolio", "VKReader", "run_preview_cycle", "collect_wall"):
+            self.assertIn(name, namespace)
+        self.assertIn("vk_monitor", __import__("sys").modules)
+        self.assertIn("comment_quality", __import__("sys").modules)
+
     def test_notebook_optional_vision_is_gated_and_non_fatal(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
