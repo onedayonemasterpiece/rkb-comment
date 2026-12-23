@@ -8,6 +8,8 @@
 
 **Бесплатные OpenCode-модели и проверка fallback:** [inventory и статус доступности](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
+**Правила для всех агентов:** [AGENTS.md](AGENTS.md) — контекст, DevCoveer/Kaggle control plane, метрики и handoff.
+
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
 **Историческая фиксация DevCoveer run/secrets:** [ранняя контрольная заметка](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Handoff и общее состояние описаны в следующем, более позднем документе.
@@ -18,14 +20,14 @@
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-028. UR-021 описывает post → project comment → replies; UR-022 — естественность и вариативность; UR-023 — выделенную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024/025 — triage и high-confidence shortlist; UR-026 — реестр и ограниченный crawler; UR-027 — обязательный полный аудит всех решений в калибровочной фазе; UR-028 — необязательная gated vision-проверка с текстовым историческим якорем.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца UR-001—UR-029. UR-029 задаёт обязательную прозрачность per-run metrics для постоянного мониторинга, crawler, публикаций и реального OpenCode usage.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
 ## Статус на 23 декабря 2026
 
-> **Актуальный live результат — Kaggle Notebook #10 (23.12.2026):** kernel `zigomaro/rkb-vk-comments-monitor`, version #10 / run `rkb-vk-comments-monitor-26122300221f71d7` завершился `COMPLETE`; сам monitor receipt имеет статус `partial`. OpenCode v2.6.7 загрузился в Kaggle, выбран `opencode/big-pickle`; VK прочитал 100 wall items. Для одного нового поста `https://vk.com/wall-68052913_4528` inference остановился с `provider_free_limit`: `triage_error`, не `exclude`; `opencode_assessed=0`, `candidate_count=0`. Ошибки VK/rate limit не было, vision-вызовов не было, VK comments/posts не отправлялись. Код не поставил scan mark прерванному посту, поэтому он остаётся доступен для повторного чтения. `runtime_api_loaded=true`, receipt, triage audit, Preview, SQLite и monitor log получены. В Notebook ветки PR #1 добавлены key-bound inventory через OpenCode API, artifact `opencode-model-inventory.json` и резервный переход к следующей доступной free text chat model после `provider_free_limit`; model provenance/ошибки попадают в receipt/audit. Это пока не проверено live: фактический Kaggle inventory, успешный альтернативный inference и quality benchmark ожидают следующего запуска; fallback не считается runtime-принятым. [Inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md) разделяет публичный каталог, 10 записей DevCoveer и реальные runtime-проверки. Предыдущие результаты v6–v9 и v8-калибровка сохранены ниже как история.
+> **Актуальный live результат — Kaggle Notebook #10 (23.12.2026):** kernel `zigomaro/rkb-vk-comments-monitor`, version #10 / run `rkb-vk-comments-monitor-26122300221f71d7` завершился `COMPLETE`; monitor receipt имеет статус `partial`. OpenCode v2.6.7 загрузился в Kaggle, `opencode/big-pickle` достиг `provider_free_limit` на единственном новом посте `https://vk.com/wall-68052913_4528`; VK прочитал 100 wall items, `opencode_assessed=0`, `candidate_count=0`, VK rate limit не было, VK writes не было. Незавершённый пост не получил scan mark и остаётся доступен для повторного чтения. **Подтверждённый launch/control path — DevCoveer project `regional-knowledge-base` → existing RKB launcher → official Kaggle SDK/CLI**, а не ChatGPT Kaggle connector. Ветке PR #1 добавлены key-bound model inventory/fallback и, сейчас, per-run мониторинговые/crawler метрики; Notebook embedded code синхронизирован, но новые метрики и бюджет ещё требуют следующего live Kaggle run. Начальный экспериментальный split — до 28 monitor wall/source slots + 10 crawler source samples; это не гарантия provider quota. v7 дал 39 успешных post assessments до quota; v8 — 19 post + 3 crawler decisions без quota; v10 начался при уже исчерпанной квоте. [Runbook и метрики](docs/operations/CHATGPT_SCHEDULED_TASK.md), [OpenCode inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md), [AGENTS.md](AGENTS.md).
 
 
 - Цель проекта — рабочий процесс фактологически обоснованного комментирования; исследование первых 30–50 последовательных реальных постов — этап калибровки, а не предел проекта.
