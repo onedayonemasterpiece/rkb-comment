@@ -32,7 +32,7 @@ The RKB Kaggle workflow is launched and controlled from the existing DevCoveer w
 - Project workspace: /home/dev/projects/regional-knowledge-base.
 - Existing private kernel: zigomaro/rkb-vk-comments-monitor.
 - Keep the kernel slug stable. Reuse the existing launcher, warm execution/control path, official Kaggle Python SDK/CLI and the project's existing artifact/receipt conventions.
-- The active Kaggle credentials are loaded by the existing RKB launcher from /home/dev/.env using KAGGLE_RKB_USERNAME and KAGGLE_RKB_KEY. The dedicated VK session is VK_USER_TOKEN_RKB_COMMENTS; the OpenCode API credential is read from the existing protected RKB/local OpenCode auth source.
+- The active Kaggle control-plane credentials are loaded by the existing RKB launcher from /home/dev/.env using KAGGLE_RKB_USERNAME and KAGGLE_RKB_KEY. The dedicated VK session is VK_USER_TOKEN_RKB_COMMENTS. OpenCode is installed in Kaggle with a fresh signed-out HOME: do not copy OPENCODE_API_KEY, local auth.json or any host OpenCode credential into Kaggle.
 
 **Do not use the Kaggle ChatGPT connector as the launch/status/output path for this project.** A permission error from that separate connector is not evidence that the RKB DevCoveer Kaggle route is unavailable. Use the existing DevCoveer project workspace and its launcher/SDK. Do not create a second service, scheduler, broker, proxy, credential store, or alternate launch route.
 
