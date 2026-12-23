@@ -2039,80 +2039,10 @@ def run_preview_cycle(
     }
     stop_reason = None
     stop_stage = None
-    current_stage = "monitor_wall_triage"
-    try:
-        metrics["wall_source_batch_limit"] = len(sources)
-        for source in sources:
-            try:
-                result = collect_wall(
-                    reader, store, source, pages=wall_pages,
-                    max_new_posts=posts_per_source, triage_post=triage_post,
-                    audit_post=audit_post,
-                )
-                metrics["sources_scanned"] += 1
-                kind = str(source.get("kind") or "")
-                if kind in {"community", "profile"} and result.get("pages", 0) > 0:
-                    metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_scanned"] += 1
-                for key in (
-                    "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen",
-                    "prefilter_passed", "prefilter_excluded", "opencode_attempted",
-                    "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
-                    "opencode_decision_excluded", "high_confidence_gate_passed",
-                    "high_confidence_gate_rejected",
-                    "opencode_triage_errors", "shortlisted_posts_saved",
-                ):
-                    target = "wall_pages" if key == "pages" else key
-                    metrics[target] += result.get(key, 0)
-                if result.get("stop_reason"):
-                    stop_reason = result["stop_reason"]
-                    stop_stage = current_stage
-                    metrics["stop_context"] = result.get("stop_context", "")
-                    if "retry_after_ms" in result:
-                        metrics["retry_after_ms"] = result["retry_after_ms"]
-                    break
-            except TriageUnavailable as exc:
-                stop_reason = exc.reason
-                stop_stage = current_stage
-                if exc.context:
-                    metrics["stop_context"] = exc.context
-                if exc.retry_after_ms is not None:
-                    metrics["retry_after_ms"] = exc.retry_after_ms
-                break
-            except VKAPIError as exc:
-                if exc.code in RATE_LIMIT_ERRORS:
-                    stop_reason = f"vk_rate_limit_{exc.code}"
-                    stop_stage = current_stage
-                    break
-                if exc.code in PRIVACY_ERRORS:
-                    with store.db:
-                        store.db.execute(
-                            "UPDATE sources SET state='blocked',last_checked=? WHERE owner_id=?",
-                            (now_utc(), source["owner_id"]),
-                        )
-                    kind = str(source.get("kind") or "")
-                    if kind in {"community", "profile"}:
-                        metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_blocked"] += 1
-                    metrics["blocked"] += 1
-                else:
-                    metrics["errors"] += 1
-            except VKRequestBudgetExceeded:
-                stop_reason = "vk_request_budget_exhausted"
-                stop_stage = current_stage
-                break
-
         current_stage = "crawler_discovery"
-        # A model quota/availability stop does not prevent VK discovery pages from
-        # advancing their existing cursors. This preserves crawler intake even when
-        # source triage must wait for another run; VK rate limits still stop discovery.
-        model_stop_reason = (
-            stop_reason if stop_reason and (
-                stop_reason.startswith("provider_") or stop_reason.startswith("opencode_")
-            ) else None
-        )
-        if model_stop_reason:
-            metrics["model_stop_reason"] = model_stop_reason
-
-        if stop_reason is None or model_stop_reason is not None:
+        # Crawler discovery and bounded source triage run before monitored walls.
+        # This gives the crawler its configured share of the shared OpenCode quota.
+        if stop_reason is None:
             relation_queues = {"members": [], "followers": [], "friends": [], "subscriptions": []}
             for source in store.sources(300):
                 # Each discovery page is deliberately small (25 IDs); profile sample decisions
@@ -2249,6 +2179,72 @@ def run_preview_cycle(
                     store.assess_profile(discovered["user_id"], "excluded", reason)
                     metrics["sources_excluded"] += 1
                     metrics[f"crawler_{key}_sources_excluded"] += 1
+
+        if stop_reason and (
+            stop_reason.startswith("provider_") or stop_reason.startswith("opencode_")
+        ):
+            metrics["model_stop_reason"] = stop_reason
+
+    current_stage = "monitor_wall_triage"
+    try:
+        metrics["wall_source_batch_limit"] = len(sources)
+        for source in (sources if stop_reason is None else []):
+            try:
+                result = collect_wall(
+                    reader, store, source, pages=wall_pages,
+                    max_new_posts=posts_per_source, triage_post=triage_post,
+                    audit_post=audit_post,
+                )
+                metrics["sources_scanned"] += 1
+                kind = str(source.get("kind") or "")
+                if kind in {"community", "profile"} and result.get("pages", 0) > 0:
+                    metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_scanned"] += 1
+                for key in (
+                    "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen",
+                    "prefilter_passed", "prefilter_excluded", "opencode_attempted",
+                    "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
+                    "opencode_decision_excluded", "high_confidence_gate_passed",
+                    "high_confidence_gate_rejected",
+                    "opencode_triage_errors", "shortlisted_posts_saved",
+                ):
+                    target = "wall_pages" if key == "pages" else key
+                    metrics[target] += result.get(key, 0)
+                if result.get("stop_reason"):
+                    stop_reason = result["stop_reason"]
+                    stop_stage = current_stage
+                    metrics["stop_context"] = result.get("stop_context", "")
+                    if "retry_after_ms" in result:
+                        metrics["retry_after_ms"] = result["retry_after_ms"]
+                    break
+            except TriageUnavailable as exc:
+                stop_reason = exc.reason
+                stop_stage = current_stage
+                if exc.context:
+                    metrics["stop_context"] = exc.context
+                if exc.retry_after_ms is not None:
+                    metrics["retry_after_ms"] = exc.retry_after_ms
+                break
+            except VKAPIError as exc:
+                if exc.code in RATE_LIMIT_ERRORS:
+                    stop_reason = f"vk_rate_limit_{exc.code}"
+                    stop_stage = current_stage
+                    break
+                if exc.code in PRIVACY_ERRORS:
+                    with store.db:
+                        store.db.execute(
+                            "UPDATE sources SET state='blocked',last_checked=? WHERE owner_id=?",
+                            (now_utc(), source["owner_id"]),
+                        )
+                    kind = str(source.get("kind") or "")
+                    if kind in {"community", "profile"}:
+                        metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_blocked"] += 1
+                    metrics["blocked"] += 1
+                else:
+                    metrics["errors"] += 1
+            except VKRequestBudgetExceeded:
+                stop_reason = "vk_request_budget_exhausted"
+                stop_stage = current_stage
+                break
 
         metrics["candidate_rows_enqueued"] = store.enqueue_candidates(100)
         queue = store.list_pending_candidates(30)
