@@ -737,6 +737,8 @@ class VKMonitorTests(unittest.TestCase):
                 return {"response": {"count": 1, "items": [
                     {"id": 700, "date": 250, "text": "Another local post"}
                 ]}}
+            if method == "groups.getMembers":
+                return {"response": {"count": 1, "items": [101]}}
             raise AssertionError((method, params))
 
         reader, store = VKReader("fixture", transport=transport), Portfolio()
@@ -768,7 +770,10 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["retry_after_ms"], 3771000)
         self.assertEqual(result["metrics"]["shortlisted_posts_saved"], 1)
         self.assertEqual([row["candidate_id"] for row in result["candidate_queue"]], ["vk:-10:500"])
-        self.assertEqual([method for method, _ in calls], ["wall.get", "wall.get"])
+        self.assertEqual([method for method, _ in calls], ["wall.get", "wall.get", "groups.getMembers"])
+        self.assertEqual(result["metrics"]["crawler_profiles_added"], 1)
+        self.assertEqual(result["metrics"]["crawler_profiles_pending_after"], 1)
+        self.assertEqual(result["metrics"]["source_triage_attempted"], 0)
         self.assertEqual(
             store.db.execute("SELECT status FROM runs WHERE run_id='partial-opencode-run'").fetchone()["status"],
             "partial",
