@@ -2039,6 +2039,7 @@ def run_preview_cycle(
     }
     stop_reason = None
     stop_stage = None
+    try:
         current_stage = "crawler_discovery"
         # Crawler discovery and bounded source triage run before monitored walls.
         # This gives the crawler its configured share of the shared OpenCode quota.
@@ -2185,8 +2186,7 @@ def run_preview_cycle(
         ):
             metrics["model_stop_reason"] = stop_reason
 
-    current_stage = "monitor_wall_triage"
-    try:
+        current_stage = "monitor_wall_triage"
         metrics["wall_source_batch_limit"] = len(sources)
         for source in (sources if stop_reason is None else []):
             try:
