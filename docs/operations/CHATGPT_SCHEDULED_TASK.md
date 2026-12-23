@@ -34,6 +34,19 @@
 4. В ответе Kaggle должны быть `run_id`, статус, wall source/page/post counts, prefilter exclusions, OpenCode decisions по всем категориям, discovery pages/samples, число high-confidence keep, фактические версии OpenCode CLI/model и `vk_session_used=VK_USER_TOKEN_RKB_COMMENTS`. Для `partial` обязательно фиксировать `stop_reason` и `retry_after_ms`, если провайдер их вернул. Само значение сессии не выводится.
 5. Запуск и чтение логов/статуса выполнять через DevCoveer API из workspace РКБ по существующему проектному механизму; не использовать Kaggle app connector как альтернативный путь. При `ERROR` читать exact session log этой версии и исправлять причину, а не останавливаться на факте push/queue.
 
+
+## OpenCode: каталог, лимиты и fallback
+
+Список фактически доступных моделей нужно получать **внутри того же Kaggle runtime и под тем же `OPENCODE_API_KEY`**, с которым работает Notebook. После установки OpenCode CLI выполнить key-bound `GET https://opencode.ai/inference/v1/models` (либо workspace-aware `/console/api/v1/models`, если есть право Models: Read). В inventory оставлять только безопасные поля: model ID/name, provider, type/modalities, input price и variants. Ключ, headers и secret payload не логировать. Подробный перечень публичных и DevCoveer-кандидатов, их происхождение и ограничения: [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+
+Для triage допускаются только доступные workspace chat-модели с текстовым input и нулевой входной ценой OpenCode provider. Публичный каталог и старая установка DevCoveer — источники кандидатов, не доказательство того, что модель доступна в этой Kaggle-сессии.
+
+При `provider_free_limit` у основной модели не объявлять пост исключённым, не повторять тот же вызов в цикле и не принимать это за VK failure. Следующий вариант может быть использован только после runtime inventory и ограниченного реального text-inference smoke test. В audit/receipt фиксировать точный model ID, variant и статус каждого вызова. Все успешные ответы проходят обычную schema validation и неизменённый high-confidence gate; full audit всех решений остаётся обязательным по UR-027.
+
+Если все доступные модели отказали или runtime inventory недоступен, run остаётся `partial`; незавершённый пост не получает scan mark и должен быть перечитан следующим циклом. Ошибка quota одной модели не доказывает независимость квот остальных: проверять это нужно последовательным запросом под тем же Kaggle key. Модели, перечисленные только как vision candidates (включая MiMo/Nemotron Super VL), не считаются text fallback без отдельного текстового вызова. Сам факт успешного вызова не является оценкой качества рассуждения.
+
+**Текущее ограничение:** Kaggle #10 работал только с `opencode/big-pickle`; runtime fallback по альтернативным моделям ещё не включён/не принят. Не считать его активным до обновления Notebook и подтверждающего Kaggle run. [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+
 ## Аудит всех решений во время калибровки
 
 В калибровочной фазе ChatGPT обязан просматривать **все строки** `triage-audit.json`, а не только high-confidence Preview:
