@@ -116,6 +116,8 @@ class VKMonitorTests(unittest.TestCase):
         }, triage))
         self.assertFalse(should_request_visual_review(post, {**triage, "visual_review": "none"}))
         self.assertFalse(should_request_visual_review(post, {**triage, "history_relevance": "none"}))
+        self.assertFalse(should_request_visual_review(post, {**triage, "historical_anchor": "uncertain"}))
+        self.assertFalse(should_request_visual_review(post, {**triage, "commentability": "low"}))
 
     def test_shortlist_gate_requires_historical_anchor_and_commentability(self):
         base = {
