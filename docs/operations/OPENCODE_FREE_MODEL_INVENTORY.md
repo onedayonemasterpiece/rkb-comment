@@ -86,7 +86,7 @@ DevCoveer catalog reported these entries active/connected and task-routing-ready
 
 ## 6. Резервный выбор после provider quota
 
-Задача следующего Kaggle runtime — использовать альтернативные бесплатные модели, но не превращать доступность в автоматическое доверие к качеству.
+В Notebook на текущей ветке PR #1 реализовано получение key-bound inventory и ограниченный fallback: сначала primary `big-pickle`, а при `provider_free_limit` — следующие доступные бесплатные text chat models из списка этого Kaggle workspace. Исчерпанная модель не вызывается повторно в этом run; model ID, исходы попыток и последний использованный model ID пишутся в audit/receipt. Эта логика пока не прошла live Kaggle run.
 
 1. Взять runtime inventory из §3; не использовать статический список как доказательство availability.
 2. Сначала пробовать настроенную primary model `opencode/big-pickle`. Если она возвращает именно `provider_free_limit`, не повторять тот же запрос этой моделью в текущем проходе.
@@ -110,6 +110,6 @@ DevCoveer catalog reported these entries active/connected and task-routing-ready
 
 ## 8. Текущий вывод
 
-На 23.12.2026 подтверждены: Kaggle CLI v2.6.7; quota failure на `opencode/big-pickle`; две модели в конфигурации optional vision, ни одна не вызвана в run #10; 10 бесплатных записей старого DevCoveer каталога и 12 бесплатных кандидатов в публичном каталоге OpenCode. **Фактический набор бесплатных моделей, доступный Kaggle workspace, пока не считан; успешный текстовый inference альтернативных моделей не проверен; качество всех альтернатив неизвестно.**
+На 23.12.2026 подтверждены: Kaggle CLI v2.6.7; quota failure на `opencode/big-pickle`; две модели в конфигурации optional vision, ни одна не вызвана в run #10; 10 бесплатных записей старого DevCoveer каталога и 12 бесплатных кандидатов в публичном каталоге OpenCode. В PR #1 добавлен код получения key-bound inventory, сохранения `opencode-model-inventory.json` и перехода к следующей доступной free text model только при `provider_free_limit`. **Фактический набор моделей Kaggle workspace ещё не считан; новый fallback не прошёл live Kaggle run; успешный текстовый inference альтернатив и их качество не подтверждены.**
 
 Следующий технический шаг — key-bound inventory + ограниченные inference smoke tests прямо в Kaggle. До этого не утверждать, что MiMo, Nemotron или любая другая модель уже подменяет `big-pickle`.
