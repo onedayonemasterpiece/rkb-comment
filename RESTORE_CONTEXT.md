@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> **Последняя подтверждённая точка — 23.12.2026 11:46:23Z: Kaggle v12 принял обновлённый Notebook и находится в QUEUED.** Run rkb-vk-comments-monitor-26122311458b3cda, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798), version #12. Launcher использует Notebook blob SHA 76a28978c45e404103407472264871c589de1de5 и module commit 4d0adb2708be4b2a33091026644ee3020c3f37c2. Все три private Kaggle input datasets READY; checkpoint input создан строго из v11 SQLite 585728 bytes, SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. В v12 оставлен сопоставимый cap 28 monitor /10 crawler /4 discovery. notebook_pushed зафиксирован в 11:46:22Z, статус QUEUED — в 11:46:23Z, failure_message пустой; kernel output пока не получен, новый запуск не создавать. Предыдущий v11 COMPLETE, его receipts/метрики/SQLite и результаты CI для code/test HEAD описаны в §§9.9–9.10. PR #1 остаётся open / unmerged; VK writes/production/schedule выключены.
+> **Последняя подтверждённая точка — v12 / Kaggle version #12, статус RUNNING.** Run rkb-vk-comments-monitor-26122311458b3cda, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798). Последнее локальное событие launcher — RUNNING в 11:48:19Z; отдельный read-only запрос к exact `version_label=v12` после этого также вернул RUNNING, `failure_message` пустой. Provider output пока пуст: log_bytes=0, output_files=[]. Launcher PID 222670 остаётся живым. Это ещё не terminal result; новый запуск запрещён до разрешения статуса этого exact run. v12 принят с Notebook SHA 76a28978c45e404103407472264871c589de1de5, module commit 4d0adb2708be4b2a33091026644ee3020c3f37c2, all three private input datasets READY и v11 checkpoint 585728 bytes / SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. Подробности и lineage — §9.11. Предыдущий v11 COMPLETE описан в §9.9, метрики/правки в §9.10. PR #1 открыт, не merged; VK writes/production/schedule выключены.
 
 ## 1. Назначение
 
@@ -364,7 +364,7 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 
 ## 9.11. Kaggle Version #12 — live acceptance updated metrics — 23.12.2026
 
-**Состояние на 11:46:23Z: QUEUED; push подтверждён, kernel output ещё отсутствует.** Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
+**Состояние после последней проверки: RUNNING; push подтверждён, terminal output ещё отсутствует.** Локальный launcher polling дошёл до RUNNING в 11:48:19Z. Дополнительный read-only вызов Kaggle SDK с точным `version_label=v12` также вернул RUNNING, `failure_message` пустой; provider log_bytes=0, output_files=[]. Launcher process PID 222670 жив, без traceback; текущие локальные launcher/status files не содержат terminal receipt. Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
 
 - DevCoveer run ID: rkb-vk-comments-monitor-26122311458b3cda.
 - Kernel ref zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, Kaggle version #12.
@@ -374,7 +374,7 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 - State dataset создан только после pin validation: source artifact v11 .../rkb-vk-comments-monitor-2612231010dc9408/output/vk-monitor.sqlite3; 585728 bytes; SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. v10 не использовался.
 - Roster: 209 entries (110 communities /99 profiles). Budget kept comparable: 28 monitored wall slots, 10 crawler sample slots, 4 discovery pages. No VK writes enabled.
 - Launcher console: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher-console.log. PID file: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher.pid. Run root: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122311458b3cda/.
-- At this checkpoint run receipt/status history contain no terminal output yet. Check same run’s status, launcher-receipt, outputs and exact Kaggle version; never infer completion from push or QUEUED.
+- At latest readback run receipt/status history contain no terminal output yet. The exact v12 version remains RUNNING despite no provider log/output. Continue reconciling this same execution and its result artifacts; never infer completion from push or RUNNING alone.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
