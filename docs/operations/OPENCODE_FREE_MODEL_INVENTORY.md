@@ -184,3 +184,30 @@ Crawler discovery continued after the monitor quota stop: four pages, 64 new uni
 The next implementation changes only the order of the existing cycle: crawler discovery → up to ten crawler source samples → up to 28 monitored wall decisions. It does not claim a reserved provider quota; it gives crawler priority within the same shared quota pool. If source triage hits the quota first, discovery remains stored and monitor is skipped; if monitor hits it, crawler has already had its opportunity. Caps remain 28/10/4, with vision and fallback counted separately.
 
 The exact numeric VK count worked in v13: `vk_requests_count=30`, `vk_requests_made=true`; 26 wall pages and four discovery pages, no VK rate limit. `/models` remained unavailable (HTTPError; no model catalogue inferred). Full run and SQLite evidence are in RESTORE_CONTEXT.md §9.13.
+
+
+## 12. Live v14: shared free pool still exhausted at the first crawler source request — 23.12.2026
+
+Kaggle v14 used the crawler-first Notebook and the exact v13 SQLite checkpoint. Kernel COMPLETE, monitor receipt PARTIAL. The physical model ledger contains exactly one call: `opencode/big-pickle`, context `new source -211726961`, status `provider_free_limit`. Successful responses=0, quota rejections=1, retry_after_ms=null, fallback calls=0, vision calls=0. The key-bound /models inventory remains unavailable (HTTPError; models=[]).
+
+This followed v13 by about 28 minutes: v13 had 25 successful Big Pickle post inferences and then provider_free_limit; v14's first source inference attempt was again rejected. This is evidence that the usable free pool was still exhausted across runs or consumed by other usage during the interval. It does **not** establish the exact reset window, total quota or a 25-call per-run limit. No retry interval was supplied, so do not invent one.
+
+Fair-share order outcome:
+- Crawler discovery completed 4 pages and added 70 IDs (22 communities/48 profiles).
+- One community source sample was successfully read (5 posts), then its first model assessment failed with provider_free_limit. The source remains in state=new, without an include/review/exclude decision, so it remains retryable.
+- Monitor wall triage was not started. Post requests=0. This was the deliberate crawler-first priority, not an empty monitor roster.
+- VK requests=6, rate_limit=false, no comments/posts sent.
+- Decision/gate receipt fields all exist and are zero; numeric vk_requests_count=6 and boolean vk_requests_made=true. The complete receipt agrees exactly with SQLite runs.metrics_json.
+
+Quota calibration:
+| Run | Big Pickle successes | Big Pickle quota rejects | First task stopped |
+|---|---:|---:|---|
+| v11 | 35 (28 post +7 source) | 0 | completed |
+| v12 | 37 (28 post +9 source) | 0 | completed |
+| v13 | 25 | 1 | monitor wall triage |
+| v14 | 0 | 1 | first crawler source triage |
+| v7 historical | 39, then a later 429 | 1 | post triage |
+
+These counts are per-run observations, not a provider quota definition. The consecutive v13/v14 rejections mean the provider pool remained exhausted at least through the next run. Do not start v15 immediately against the same exhausted key state; wait for evidence of capacity (for example a later provider response or an explicit retry signal), and do not probe repeatedly with extra requests. Keep configured caps 28/10/4; phase priority has already been tested and no further quota tuning is justified by zero-capacity v14.
+
+Full receipt, per-run counters, queue/lease explanation, SQLite and hashes: RESTORE_CONTEXT.md §9.15.
