@@ -2,7 +2,13 @@
 
 Последнее обновление: **24 декабря 2026**.
 
-> **Последняя подтверждённая точка — v15 / Kaggle version #15 завершён, внутренний monitor receipt — PARTIAL.** DevCoveer run `rkb-vk-comments-monitor-2612232236e406a2`, kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version #15. Kaggle `COMPLETE` at `2026-12-23T22:38:30.268349Z`; launcher `COMPLETE` at `22:38:31.678301Z`; failure_message пустой; inner monitor run `rkb-vk-monitor-20261223T223745Z` — `partial`, stop_reason `provider_free_limit`, stop_stage `crawler_source_sampling`, retry_after_ms null. Crawler-first: 4 discovery pages, 61 новых ID (9 communities/52 profiles), первый community sample прочитал 5 постов; первая Big Pickle inference попытка снова получила quota rejection, мониторинг стен не начинался. OpenCode: 1 попытка /0 успехов /1 provider_free_limit; inventory `HTTPError`, `http_status=403`, models=[]; VK requests=6, rate_limit=false, VK writes=0. Preview=0. Все 6 output artifacts скачаны. v15 SQLite: 819200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`; `runs.metrics_json` точно равен receipt; queue 16 claimed/20 pending. Это текущий единственный checkpoint.
+> **Последнее подтверждённое OpenCode inference — чистые signed-out smoke runs v16/v17.** Оба использовали существующий private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), без VK session и без входных Dataset. OpenCode v2.6.7 установлен в новый пустой HOME; не передавались `OPENCODE_API_KEY`, host `auth.json` или иной OpenCode auth. v16 `opencode-clean-smoke-20261223T230745Z-e2fa56b3` завершился Kaggle `COMPLETE`: реальный вызов `opencode/big-pickle` дал `OPENCODE_CLEAN_INFERENCE_OK`, exit=0, 4.21 s. v17 `opencode-clean-smoke-20261223T231303Z-5cad4015` завершился `COMPLETE`: 7 из 11 дополнительных вариантов ответили. Итого 8 бесплатных text model IDs подтверждены реальным clean signed-out inference. 3 вернули no-route/model unavailable; `iceman-free` — rate-limit/429 и timeout. API endpoint `GET /inference/v1/models` вернул HTTP403, но CLI inference работал. Подробные receipts и SHA — §9.17.
+
+> **Последний мониторинг-результат остаётся v15 PARTIAL; это единственный актуальный SQLite checkpoint.** Run `rkb-vk-comments-monitor-2612232236e406a2`, kernel version #15; inner monitor `rkb-vk-monitor-20261223T223745Z`, `provider_free_limit` на первом crawler source triage. v16/v17 были диагностическими версиями того же kernel slug, VK не читали и SQLite не меняли. Рабочий монитор должен быть восстановлен следующей версией под тем же slug и с v15 SQLite; не использовать smoke outputs как monitor checkpoint.
+
+> **v15 SQLite checkpoint:** 819200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`. Independent readback подтверждает, что `runs.metrics_json` совпадает с receipt; queue: 16 claimed /20 pending. Для следующего мониторинга использовать именно этот checkpoint.
+
+> **Исправленное OpenCode решение:** не требовать `Models: Read` / `Models: Request`, не использовать и не передавать ключ или host `auth.json`. Notebook использует clean signed-out HOME и fallback allowlist из семи моделей, реально проверенных в v17. Smoke подтверждает доступность, но не качество исторического triage; качество остаётся unknown до benchmark и ручного UR-027 audit.
 
 ## 1. Назначение
 
@@ -770,3 +776,51 @@ All five are weak or irrelevant for the regional-history purpose. However, the m
 - [OpenCode free-model inventory, quota fallback и quality benchmark](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md)
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
+
+## 9.17. Clean signed-out OpenCode inference: Kaggle v16/v17 — 24.12.2026
+
+Эта запись исправляет предыдущую гипотезу о необходимости OpenCode API key и разрешений каталога. Рабочая схема действительно функционирует через OpenCode CLI в Kaggle при отсутствии авторизации OpenCode.
+
+### v16 — primary Big Pickle
+
+- Kernel: `zigomaro/rkb-vk-comments-monitor`, ID 154177798, version #16.
+- Run ID: `opencode-clean-smoke-20261223T230745Z-e2fa56b3`.
+- Kaggle terminal status: `COMPLETE`; launcher receipt finished `2026-12-23T23:12:16.760298Z`.
+- Environment: OpenCode v2.6.7, fresh `/kaggle/working/opencode-clean-home`, no `OPENCODE_API_KEY`, no host `auth.json`, no VK token and no Dataset inputs. CLI auth list: `No authenticated integrations`.
+- Actual call: `opencode run --standalone --format json --model opencode/big-pickle ...`.
+- Result: exit code 0; exact model response `OPENCODE_CLEAN_INFERENCE_OK`; elapsed 4.21 s; reported cost 0.
+- Receipt path: `artifacts/codex/kaggle/rkb-comment/opencode-clean-smoke-20261223T230745Z-e2fa56b3/output/opencode-clean-smoke-receipt.json`.
+- Receipt SHA256: `1679dd14bd2e88cc7c9b358c0358d5722a7ea433bd5f11d7106236ab4b3aa2f5`.
+
+### v17 — additional free model smoke tests
+
+- Kernel: same private kernel, version #17.
+- Run ID: `opencode-clean-smoke-20261223T231303Z-5cad4015`.
+- Kaggle terminal status: `COMPLETE` at `2026-12-23T23:18:34.867655Z`.
+- Same clean signed-out environment; no OpenCode key, no local auth.json, no VK token, no Dataset inputs.
+- Successful responses: 7/11:
+  - `opencode/deepseek-v4.1-flash-free`
+  - `opencode/mimo-v2.6-flash-free`
+  - `opencode/nemotron-3.5-lightning-free`
+  - `opencode/nemotron-3.5-super-vl-free`
+  - `opencode/muse-ember-1.1-free`
+  - `opencode/flint-v1.1-free`
+  - `opencode/hy4-flash-free`
+- Failed candidates: `tidepool-alpha-free`, `subq-savant-1.4-free`, `jev-1.13-free` returned model-unavailable/no-route; `iceman-free` reached rate-limit/429 and timed out. These four are not in the automatic fallback list.
+- Receipt path: `artifacts/codex/kaggle/rkb-comment/opencode-clean-smoke-20261223T231303Z-5cad4015/output/opencode-clean-smoke-receipt.json`.
+- Receipt SHA256: `97dc89db37324db04d71a4bf6ada42c816571922319736fe60603c0c8c3e1b09`.
+
+### Interpretation and code handoff
+
+The unauthenticated `GET https://opencode.ai/inference/v1/models` returned HTTP 403. This is only an unavailable model-list API response; it did not prevent the CLI from calling Big Pickle and seven other free text models. The earlier conclusion that the owner must set `Models: Read` / `Models: Request` was wrong and is withdrawn. No owner-side permission or credential change is required for the signed-out CLI path.
+
+PR #1 branch now changes `notebooks/vk-monitor-prototype.ipynb` to:
+- use a fresh signed-out HOME/XDG environment, with no OpenCode credential injection;
+- keep the dedicated VK session as its existing separate encrypted input;
+- keep the seven successful v17 models as the verified text fallback allowlist;
+- keep the model catalogue endpoint informational only and preserve the allowlist if it returns 403;
+- pass the clean environment to every OpenCode CLI subprocess.
+
+The tests were updated to reject reintroduction of `OPENCODE_API_KEY` / Authorization headers and to pin the exact tested allowlist. The notebook's embedded `VK_MONITOR_SOURCE` and `COMMENT_QUALITY_SOURCE` remain unchanged and continue to be checked against the source modules.
+
+These smoke runs did not read or write VK and did not update SQLite. v15 remains the latest monitor checkpoint. Kernel versions #16/#17 were diagnostics only; after their use the existing slug must be restored with the actual monitor Notebook and v15 checkpoint in the next version. No comment or post was sent.
