@@ -79,6 +79,9 @@ Every receipt must expose numeric values, including explicit zeros, for the curr
 | Stop, retry and VK I/O | explicit `stop_reason`, `stop_stage`, `retry_after_ms` (null when provider gave no retry interval), numeric `vk_requests_count`, boolean `vk_requests_made`, `vk_rate_limited`, `errors`, monitor receipt status |
 
 
+
+**Shared-quota phase order (current experiment):** run up to four crawler discovery pages, then up to ten crawler source-sample decisions, then up to 28 monitored-wall post decisions. This is deterministic priority ordering inside the existing cycle, not a hard reservation of provider quota. A provider stop in the crawler phase preserves already discovered IDs and skips the later monitor phase. A provider stop in the monitor phase occurs after crawler sampling has had its opportunity. Always report the actual `stop_stage`.
+
 Definitions matter:
 - “Crawler total” is the count of unique discovered entities in the crawler registry, split by signed owner ID (negative = community; positive = personal profile). It is not the number of root sources whose public lists were scanned. Root/page counts are separate.
 - A discovered entity may exist in crawler history and later also be part of the permanent monitored roster. Those are different stages; do not combine them into one count.
