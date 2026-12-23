@@ -509,6 +509,82 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=22").fetchone()[0], 0)
         store.close()
 
+    def test_run_receipt_metrics_separate_monitored_roster_and_crawler_growth(self):
+        calls = []
+
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if method == "wall.get":
+                owner_id = int(params["owner_id"])
+                if owner_id == 20:
+                    return {"response": {"count": 0, "items": []}}
+                return {"response": {"count": 1, "items": [
+                    {"id": 100000 + abs(owner_id), "date": 500, "text": "Short public sample post"}
+                ]}}
+            if method == "users.getFollowers":
+                return {"response": {"count": 1, "items": [101]}}
+            if method == "friends.get":
+                return {"response": {"count": 1, "items": [102]}}
+            if method == "users.getSubscriptions":
+                self.assertEqual(params["extended"], 1)
+                return {"response": {"count": 2, "items": [
+                    {"id": 103, "type": "profile", "first_name": "Candidate"},
+                    {"id": 202, "type": "group", "name": "Candidate community"},
+                ]}}
+            if method == "users.get":
+                return {"response": [{
+                    "id": params["user_ids"], "first_name": "Candidate",
+                    "last_name": "Profile", "counters": {"followers": 100},
+                }]}
+            if method == "groups.getById":
+                return {"response": {"groups": [
+                    {"id": params["group_ids"], "name": "Candidate community", "members_count": 200}
+                ]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(20, "Monitored personal profile", 1000)
+        result = run_preview_cycle(
+            reader, store, "transparent-run-metrics",
+            wall_sources=1, wall_pages=1, discovery_pages=3, profile_samples=4,
+            posts_per_source=1,
+            triage_post=lambda *_: self.fail("empty monitored wall must not invoke post triage"),
+            triage_source=lambda sample: {
+                "decision": "include", "reason": "public regional source"
+            },
+        )
+        metrics = result["metrics"]
+        self.assertEqual(metrics["monitored_communities_total"], 0)
+        self.assertEqual(metrics["monitored_profiles_total"], 1)
+        self.assertEqual(metrics["monitor_profiles_selected"], 1)
+        self.assertEqual(metrics["monitor_profiles_scanned"], 1)
+        self.assertEqual(metrics["monitor_communities_scanned"], 0)
+        self.assertEqual(metrics["crawler_profile_root_pages_scanned"], 3)
+        self.assertEqual(metrics["crawler_community_root_pages_scanned"], 0)
+        self.assertEqual(metrics["crawler_profiles_added"], 3)
+        self.assertEqual(metrics["crawler_communities_added"], 1)
+        self.assertEqual(metrics["crawler_profile_sample_attempts"], 3)
+        self.assertEqual(metrics["crawler_community_sample_attempts"], 1)
+        self.assertEqual(metrics["crawler_profile_samples_completed"], 3)
+        self.assertEqual(metrics["crawler_community_samples_completed"], 1)
+        self.assertEqual(metrics["crawler_profile_triage_assessed"], 3)
+        self.assertEqual(metrics["crawler_community_triage_assessed"], 1)
+        self.assertEqual(metrics["crawler_profiles_selected_for_monitoring"], 3)
+        self.assertEqual(metrics["crawler_communities_selected_for_monitoring"], 1)
+        self.assertEqual(metrics["crawler_profiles_total_after"], 3)
+        self.assertEqual(metrics["crawler_communities_total_after"], 1)
+        self.assertEqual(metrics["monitored_profiles_total_after"], 4)
+        self.assertEqual(metrics["monitored_communities_total_after"], 1)
+        self.assertEqual(metrics["crawler_profiles_pending_after"], 0)
+        self.assertEqual(metrics["crawler_communities_pending_after"], 0)
+        self.assertEqual(metrics["crawler_sample_posts_fetched"], 4)
+        self.assertEqual(metrics["source_triage_assessed"], 4)
+        self.assertEqual(metrics["source_triage_errors"], 0)
+        self.assertEqual(metrics["discovery_pages"], 3)
+        self.assertEqual(metrics["new_sources_discovered"], 4)
+        self.assertEqual(len([call for call in calls if call[0] == "wall.get"]), 5)
+        store.close()
+
     def test_wall_scan_marks_only_ids_and_persists_keep_posts(self):
         items = [{"id": 1000-i, "date": 300-i, "text": f"P{i}"} for i in range(5)]
         def transport(method, params):
