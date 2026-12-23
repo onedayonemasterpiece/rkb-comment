@@ -436,6 +436,7 @@ class VKMonitorTests(unittest.TestCase):
             "members", "followers", "friends", "subscriptions",
         })
         self.assertEqual(len({x["user_id"] for x in second_batch}), 4)
+        self.assertEqual(store.pending_profiles(0), [])
         store.close()
 
     def test_profile_sample_is_small_and_waits_for_model_decision(self):
