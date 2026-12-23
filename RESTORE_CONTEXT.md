@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя подтверждённая точка — 23.12.2026: Kaggle Notebook #10 завершился на уровне kernel `COMPLETE`, а monitor вернул `partial`. OpenCode v2.6.7 загрузился в Kaggle и выбрал `opencode/big-pickle`; VK прочитал 100 wall items. Единственный новый пост `https://vk.com/wall-68052913_4528` не получил решения из-за `provider_free_limit`: audit `triage_error`, не `exclude`; `opencode_assessed=0`, `candidate_count=0`. VK rate limit не было, vision-вызовов и VK write effects не было. `runtime_api_loaded=true`; получены receipt, audit, Preview, SQLite и log. По коду `collect_wall()` прерванный пост не получает scan mark, курсор остаётся на текущей странице — он будет перечитан. В Notebook ветки PR #1 добавлен key-bound inventory через OpenCode API, сохранение `opencode-model-inventory.json` и резервный переход к следующей доступной бесплатной text chat model только при `provider_free_limit`; model provenance и попытки пишутся в receipt/audit. Это ещё не проверено live: фактический inventory Kaggle workspace, успешный альтернативный inference и quality benchmark ожидают следующего запуска, поэтому fallback пока не считается runtime-принятым. Предыдущие итоги v6–v9 и v8 остаются ниже как исторические записи. PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> Последняя подтверждённая точка — 23.12.2026: Kaggle Notebook #10 (zigomaro/rkb-vk-comments-monitor, v10) был запущен через **DevCoveer project regional-knowledge-base → существующий RKB launcher → официальный Kaggle SDK/CLI**. Kernel завершился COMPLETE, monitor receipt — partial; OpenCode v2.6.7 загрузился, opencode/big-pickle вернул provider_free_limit на единственном новом посте https://vk.com/wall-68052913_4528, VK прочитал 100 wall items, opencode_assessed=0, candidate_count=0, VK rate limit не было, write effects не было. runtime_api_loaded=true; точные output artifacts и launcher receipt сохранены в RKB workspace. **Предыдущая ссылка на отказ Kaggle connector была ошибкой выбора control plane:** у RKB уже есть работающий DevCoveer launch path и credentials через protected /home/dev/.env; Kaggle connector не используется для этого проекта. Live Events Bot guide roster в v10: **110 monitored communities + 99 personal profiles**. В PR #1 добавлены key-bound OpenCode model inventory/fallback и, далее, метрики обоих потоков (мониторинг и crawler), плюс root AGENTS.md и UR-029. Новый код/метрики пока не прошли следующий live Kaggle run. Начальный экспериментальный баланс: до 28 wall/source slots + до 10 crawler samples, 4 discovery pages; это гипотеза по прошлым run receipts, не гарантированная quota. Исторические результаты v6–v10 сохранены ниже. PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ## 1. Назначение
 
@@ -231,11 +231,62 @@ Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
 - Три статуса остаются раздельными: каталог → реальный inference под Kaggle key → качество решения. Временный успешный fallback во время calibration не отменяет обязательный ручной audit всех решений по UR-027 и обычный high-confidence gate.
 
 
+
+## 9.6. Правильный Kaggle control plane — исправление прежней ошибки — 23.12.2026
+
+- Фактический RKB project для запуска: DevCoveer regional-knowledge-base, workspace /home/dev/projects/regional-knowledge-base. Для этого проекта Kaggle запускается существующим RKB launcher и официальным Kaggle SDK/CLI; постоянный kernel identity — zigomaro/rkb-vk-comments-monitor, один slug, новые версии.
+- Launcher script, который был использован для v10: scripts/.tmp_rkb_vk_comments_monitor_launch_20261222.py. Он читает /home/dev/.env без вывода credential values, получает KAGGLE_RKB_USERNAME/KAGGLE_RKB_KEY, отдельную VK session VK_USER_TOKEN_RKB_COMMENTS и OpenCode API key из сохранённого защищённого источника; credentials упаковываются в encrypted private Kaggle input Datasets. Kaggle SDK аутентифицирован, kernel status читается по точной versionLabel, затем скачиваются exact output files.
+- v10 launcher receipt подтверждает kaggle_sdk=authenticated, kaggle_owner=zigomaro, guide roster 209 (110 communities / 99 profiles), opencode_api_key_configured=true, private input Datasets created, kernel v10 COMPLETE и 5 outputs downloaded. Это доказательство working DevCoveer control plane, а не предположение.
+- Отказ доступа от ChatGPT Kaggle connector не имеет отношения к этой схеме. Прежняя формулировка о невозможности дальнейшей проверки из-за connector permissions была неправильной и удалена из актуального handoff. Не повторять этот путь.
+- При запуске в DevCoveer читать workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, references rkb-profile.md, lifecycle.md, evidence.md и devserver-simplicity skill. Не дублировать запуск при неизвестном/активном исходе; читать launcher receipt, exact kernel version status, logs, audit, Preview, SQLite.
+- RKB workspace в момент восстановления имел dirty checkout на другой ветке chatgpt/rkb-title-in-import-activity-20261222, HEAD 88b38985b695d61d9f207828c468d8578d3e54ed. В нём выполнялись только read-only inspections; source changes для этого проекта — в текущей ветке rkb-comment.
+
+## 9.7. UR-029 и per-run metric implementation — 23.12.2026
+
+Владелец сформулировал требование UR-029 о прозрачности метрик мониторинга и crawler; полный текст находится в [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md). Основное правило: для каждого run показывать числовые метрики обоих потоков, до/после и изменения за run; нули не скрывать и объяснять причиной/стадией остановки.
+
+Текущая baseline snapshot:
+- Guide registry / постоянный мониторинг перед v10: **110 communities / 99 profiles**.
+- v10 output: 100 wall items, 1 new post; triage error provider_free_limit; 0 post assessments.
+- v7 quota evidence: 39 successful big-pickle post assessments before the next request hit provider.free-limit, retryAfterMs=3,771,000.
+- v8 quota evidence: 19 post triage + 3 crawler source triage decisions (22 logical text decisions), no quota stop.
+
+В PR #1 добавлены в prototype/vk_monitor.py:
+- per-kind monitored roster/current selection/scanned/blocked counts;
+- crawler unique totals and pending before/after by signed ID, root pages scanned by root kind, newly discovered community/profile IDs;
+- crawler sample attempts/completions, sample posts read, source triage attempts/assessments/errors and include counts by entity type;
+- monitor post flow: wall items read/skipped, new posts, deterministic pass/reject, OpenCode attempts/assessments/keep/maybe/exclude/errors and high-confidence shortlist saved;
+- pending candidate queue count after the run.
+
+Notebook embeds the source module; tests/test_notebook_wiring.py checks the same source is embedded. The Notebook receipt adds configured guide roster community/profile counts, per-task logical decision budgets, and physical OpenCode request attempts/success/quota/error counts by post/source/vision context. **These metrics are code/CI work, not live-accepted metrics until a new DevCoveer-launched Kaggle run returns them.**
+
+Definitions:
+- crawler total means unique discovered entities in seen_profiles; discovered entities that later join permanent monitoring can exist in both stage metrics.
+- crawler roots/pages scanned are separate from newly discovered entity types.
+- wall posts from monitored roster are separate from posts read during crawler source samples; posts_fetched_total combines only for convenience.
+- OpenCode logical decisions and physical model requests are different because fallback can try several models; keep and shortlisted_posts_saved are also different because of the high-confidence gate.
+
+## 9.8. Initial quota/budget experiment #1 — 23.12.2026
+
+Initial split for the next calibration iteration:
+- **Monitor:** up to 28 monitored wall/source slots, maximum one new post per source.
+- **Crawler:** up to 10 new source samples/triage decisions.
+- **Discovery:** 4 pages of public relationships per run.
+- **VK ceiling:** existing max 60 read requests per run.
+
+Estimated full VK read load: 28 monitored wall pages + 4 discovery pages + 20 crawler profile/group+wall sample reads = 52 requests, inside the existing 60-request cap. This is a theoretical upper bound for the planned operations, not a measured live receipt.
+
+This reserves 38 logical text decisions (28 post +10 source) using the v7 observation of 39 successful post assessments and leaves room below that single observed threshold. Optional vision requests and physical fallback attempts are tracked separately; whether quotas are shared between those models remains unproven.
+
+The split is provisional. For each following live run compare actual per-model request attempts, successful post/source decisions, keep/shortlist, crawler include counts, before/after backlogs and stop reason. Adjust after multiple receipts so neither flow starves. Do not call 38 a guaranteed free limit.
+
+
 ## 10. Текущая архитектура первого пилота и future handoff
 
 Первый пилот описан в [one-off Preview task](docs/operations/CHATGPT_SCHEDULED_TASK.md). Целевая архитектура будущего incremental handoff — в [общем документе](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md).
 
-- **Текущий рабочий путь:** один общий private Kaggle Notebook `rkb-vk-comments-monitor` принимает массив источников `sources` для сообществ и публичных профилей; разрешает screen_name через `utils.resolveScreenName`; читает `wall.get` с owner filter; держит wall post в памяти, выполняет deterministic prefilter и OpenCode v2 inference внутри Kaggle. В SQLite/outbox попадают только high-confidence `keep` с original_text; maybe/exclude/prefilter сохраняют только ID-level scan mark. В калибровочной фазе все решения дополнительно экспортируются в временный `triage-audit.json`; до production export отключается.
+- **Текущий Kaggle launch/control path:** DevCoveer RKB workspace regional-knowledge-base → existing launcher → official Kaggle SDK/CLI; stable private kernel zigomaro/rkb-vk-comments-monitor. Do not use the ChatGPT Kaggle connector. The launcher reads the protected credentials, creates encrypted private input Datasets, pushes the same kernel slug, checks the exact version to terminal, and downloads receipt/log/audit/Preview/SQLite outputs.
+- **Текущий Notebook workflow:** один общий private Kaggle Notebook `rkb-vk-comments-monitor` принимает массив источников `sources` для сообществ и публичных профилей; разрешает screen_name через `utils.resolveScreenName`; читает `wall.get` с owner filter; держит wall post в памяти, выполняет deterministic prefilter и OpenCode v2 inference внутри Kaggle. В SQLite/outbox попадают только high-confidence `keep` с original_text; maybe/exclude/prefilter сохраняют только ID-level scan mark. В калибровочной фазе все решения дополнительно экспортируются в временный `triage-audit.json`; до production export отключается.
 - **Session policy:** только постоянная `VK_USER_TOKEN_RKB_COMMENTS` из защищённого RKB `.env`, доставляемая через encrypted private Dataset. Никаких generic `VK_USER_TOKEN`/`VK_SERVICE_TOKEN`, session fallback или секретов в output.
 - **Live v6 evidence:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, version 6, `COMPLETE`; Kaggle run `rkb-vk-monitor-20261222T212140Z`. One source `eto_koenig`: 31 wall items fetched, 30 new, 1 prefilter exclusion, 29 OpenCode assessments (`18 keep`, `2 maybe`, `9 exclude`), shortlist 20. OpenCode v2.6.7 / `opencode/big-pickle` executed in Kaggle. Independent SQLite confirmed 20 shortlist IDs match outbox. This is a separate accepted triage test, not v7.
 - **v7 failure and audit:** run `rkb-vk-monitor-20261222T221820Z` ended on OpenCode `provider.free-limit`/HTTP429. 47 persisted scan marks from 24 sources were manually checked against original VK posts; 7 keep / 12 maybe / 21 exclude / 7 prefilter. One false negative is the 352 post about first settlers. A per-run QA export and prompt correction are now in the branch; next step is upload and live test in the same generic kernel.
@@ -257,6 +308,7 @@ Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
 - [Corpus schema, включая комментарии и replies](docs/research/corpus-schema.md)
 - [Общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
 - [Инструкция scheduled ChatGPT task](docs/operations/CHATGPT_SCHEDULED_TASK.md)
+- [Инструкции агентов и контекст](AGENTS.md)
 - [OpenCode free-model inventory, quota fallback и quality benchmark](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md)
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
