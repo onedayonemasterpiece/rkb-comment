@@ -203,7 +203,7 @@ Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
 ### Текущая проверка и что ещё не выполнено
 
 - Изолированная копия текущих branch-файлов: **78/78 tests passed**; проверены все Python code cells Notebook, точное совпадение embedded source, prefilter/repost persistence, fair crawler sampling и visual eligibility.
-- OpenCode Console на 23.12.2026 перечисляет MiMo V2.6 Flash Free и Nemotron 3.5 Super VL Free; официальный CLI поддерживает передачу файла через `opencode run --file`. Но issue #72062 от 17 декабря описывает `unsupported_media` у free vision models, включая оба указанных ID. Поэтому код не зависит от того, будет ли реально работать бесплатная vision-модель: live-контракт ещё не принят.
+- OpenCode Console на 23.12.2026 перечисляет MiMo V2.6 Flash Free и Nemotron 3.5 Super VL Free; официальный CLI поддерживает передачу файла через `opencode run --file`. В issue #72062 автор 17 декабря сообщил об `unsupported_media` у этих и других бесплатных vision-моделей, но maintainer затем не смог воспроизвести ошибку на Linux и успешно описал тестовое изображение; issue закрыт как not planned. Доступность vision поэтому следует считать переменной по маршруту/среде, а не заранее недоступной или гарантированной.
 - Ветка и Notebook обновлены, но **новая версия Notebook после этих изменений ещё не загружена в Kaggle, live v9 не запускался**. Не считать optional vision проверенной в реальном OpenCode runtime.
 - GitHub Actions для последнего HEAD и независимый Kaggle v9 runtime readback требуется проверить после документального коммита.
 - Никаких VK comments/posts не публиковалось; production и расписание остаются выключенными.
