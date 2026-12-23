@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя точка — 23.12.2026: Kaggle Notebook #8 завершился `COMPLETE` и полностью разобран. 20 источников / 20 новых постов: 1 пустой prefilter reject, 19 OpenCode decisions (10 exclude / 9 maybe), **0 новых keep**; семь Preview-записей пришли из checkpoint v7. Discovery: 4 страницы / 71 новых ID / 3 source samples (2 exclude, 1 review), без rate-limit. Найден false negative из-за пропуска `copy_history` у репоста о кирхе XIV века и перекос source sample к members. Добавлены repost-aware triage, fair sampling и optional gated vision; затем обнаружена и исправлена ошибка исполнения embedded modules. Kaggle Version #9 завершилась `ERROR` из-за `NameError: Portfolio is not defined`: ячейка с embedded sources объявляла строковые константы, но не исполняла модуль. VK requests не начались; SQLite readback v9 совпал с v8. В Notebook добавлен реальный `exec(compile(...))` для обоих модулей и проверка API; 81/81 локальных тестов проходят. Kaggle Version #10 загружена, run `rkb-vk-comments-monitor-26122300221f71d7`, последний poll `QUEUED`, без failure_message. Notebook blob SHA `806598003e6fef68baae2037c450dcad998dc8ab`, module commit `4c50824d1f5f314307da8e662745127c87097e11`; private inputs готовы; checkpoint взят из v9 error output, SHA256 совпадает с v8 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`, 471040 bytes. Перед submit выполнен embedded cell в чистом namespace; API `Portfolio/VKReader/run_preview_cycle/collect_wall` присутствуют; launcher и все Notebook code cells compiled. **V10 runtime acceptance ещё не засчитана** — требуется terminal result, Kaggle log с `runtime_api_loaded=true`, outputs/audit и SQLite readback. PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> Последняя подтверждённая точка — 23.12.2026: Kaggle Notebook #10 завершился на уровне kernel `COMPLETE`, а monitor вернул `partial`. OpenCode v2.6.7 загрузился в Kaggle и выбрал `opencode/big-pickle`; VK прочитал 100 wall items. Единственный новый пост `https://vk.com/wall-68052913_4528` не получил решения из-за `provider_free_limit`: audit `triage_error`, не `exclude`; `opencode_assessed=0`, `candidate_count=0`. VK rate limit не было, vision-вызовов и VK write effects не было. `runtime_api_loaded=true`; получены receipt, audit, Preview, SQLite и log. По коду `collect_wall()` прерванный пост не получает scan mark, курсор остаётся на текущей странице — он будет перечитан. Бесплатные альтернативы пока не подтверждены в этом Kaggle workspace: в [inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md) разделены публичный каталог, 10 записей старого DevCoveer каталога и key-bound проверка, которую ещё нужно провести в Kaggle. Ни одна альтернативная модель пока не прошла Kaggle inference или quality benchmark, поэтому fallback нельзя считать включённым. Предыдущие итоги v6–v9 и v8 остаются ниже как исторические записи. PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ## 1. Назначение
 
@@ -170,17 +170,17 @@ TeleMax 19–20 декабря показал кандидатов по заго
 - Ограничения crawler: 20 walls/run, 1 new post/source, 4 discovery pages × 25 IDs, 4 new source samples с максимум 5 posts/sample, максимум 24 OpenCode triage calls, 60 VK requests, pacing 2.0–4.5 сек. Communities discover через небольшие страницы публичного member list; profile roots — followers/friends/subscriptions; rotations чередуют relations.
 - Изолированный тестовый прогон исходников текущей ветки: 71/71 tests passed (Python 3.14; Notebook code cells compile). Это не GitHub Actions и не live Kaggle acceptance. Notebook с полным audit ещё не загружен и не прогонялся live.
 
-## 9.4. Kaggle Version #10 submission — 23.12.2026
+## 9.4. Kaggle Version #10: COMPLETE / PARTIAL — 23.12.2026
 
-- Generic kernel: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, **Version #10**.
-- Run ID: `rkb-vk-comments-monitor-26122300221f71d7`.
-- Status at last poll: `QUEUED`, failure_message empty. Kaggle accepted the push and created three private inputs; terminal status not yet received.
-- Notebook blob SHA: `806598003e6fef68baae2037c450dcad998dc8ab`.
-- Embedded source commit: `4c50824d1f5f314307da8e662745127c87097e11`.
-- Private inputs: secret `zigomaro/rkb-vk-comments-secret-26122300221f71d7`; key `zigomaro/rkb-vk-comments-key-26122300221f71d7`; state `zigomaro/rkb-vk-comments-state-26122300221f71d7`.
-- State input is 471040 bytes. Its source artifact is the v9 error-run SQLite, but v9 SQLite was proven byte-identical to v8 checkpoint: SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`.
-- Before submission, the exact staged Notebook's embedded-source cell was executed in a clean Python namespace. It exported `Portfolio`, `VKReader`, `run_preview_cycle`, `collect_wall`; all Notebook cells and launcher compiled; exact Git blob SHA matched. This specifically guards against v9's missing module execution.
-- v10 has not yet been accepted. After terminal state, first confirm Kaggle log contains `runtime_api_loaded=true` before trusting any later metrics; then inspect audit, repost decisions, fair relation sampling, optional visual counters, Preview inherited vs newly selected, and independent SQLite readback. No duplicate run while v10 is queued/running.
+- Generic kernel: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, **Version #10**. Run ID: `rkb-vk-comments-monitor-26122300221f71d7`; monitor run ID: `rkb-vk-monitor-20261223T002630Z`.
+- Kaggle session terminal status: `COMPLETE` at `2026-12-23T00:27:00Z`; failure_message empty. Launcher downloaded five outputs: `preview-outbox.json`, `run-receipt.json`, `triage-audit.json`, `vk-monitor.sqlite3`, monitor log.
+- The monitor receipt is **`partial`**, not complete: OpenCode v2.6.7 loaded in Kaggle; selected text model `opencode/big-pickle`; embedded runtime API reported `runtime_api_loaded=true` with `Portfolio`, `VKReader`, `run_preview_cycle`, `collect_wall`.
+- VK read 100 wall items from one page. There was one newly unseen post: `owner_id=-68052913`, `post_id=4528`, source «Туроператор "Универсал-тур" Калининград», [exact permalink](https://vk.com/wall-68052913_4528). Original text was empty, but VK supplied a textual video attachment description; that does not mean the video pixels/content were reviewed.
+- OpenCode call failed with `provider_free_limit`, context `post 4528`. Audit contains `decision=triage_error`, `reason=provider_free_limit`; this is neither `exclude` nor a VK/vision failure. Metrics: `opencode_assessed=0`, `candidate_count=0`, `shortlisted_posts_saved=0`, `visual_model_requests=0`, `vk_rate_limited=false`, `errors=0`.
+- **The unfinished post remains eligible for rereading.** In `collect_wall()`, `TriageUnavailable` writes audit and exits without calling `mark_scanned()`; its index is not added to `processed_indexes`, and the current wall page remains the cursor. `was_scanned()` therefore will not suppress post #4528 next time. No manual scan-mark deletion is needed.
+- No comments or posts were sent. The run did not test any alternate text model and did not invoke either configured vision model. The two configured vision IDs are candidates only; they are not a successful text fallback.
+- Kaggle #10 artifacts are stored in the RKB workspace at `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122300221f71d7/`. Notebook blob SHA `806598003e6fef68baae2037c450dcad998dc8ab`; embedded module commit `4c50824d1f5f314307da8e662745127c87097e11`.
+
 
 ## 9.3. Полный разбор successful v8 и изменения после него — 23.12.2026
 
@@ -220,6 +220,17 @@ Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
 - GitHub Actions для последнего HEAD и независимый Kaggle v9 runtime readback требуется проверить после документального коммита.
 - Никаких VK comments/posts не публиковалось; production и расписание остаются выключенными.
 
+## 9.5. OpenCode free model inventory и резервирование — 23.12.2026
+
+- Пользовательская гипотеза, что бесплатная quota считается отдельно для каждой модели, пока **не доказана**. Ответ `provider_free_limit` от `big-pickle` не показывает, доступен ли после него другой free model.
+- Текущий Kaggle Notebook задаёт `big-pickle` как основную text model; `mimo-v2.6-flash-free` и `nemotron-3.5-super-vl-free` внесены только в optional vision list. В run #10 `visual_model_requests=0`; это не подтверждает ни vision, ни text inference у этих моделей.
+- В старом DevCoveer OpenCode каталоге на 23.12.2026 было 10 активных записей с `free=true`, но `runtimeHealth=unknown`, `probesPerformed=false`, `verifiedAt=null`. Это отдельная установка и не список моделей Kaggle workspace.
+- Официальная страница OpenCode Console Models показывает 12 публичных бесплатных кандидатов на момент фиксации. Фактический набор конкретной Kaggle key/workspace необходимо прочитать с тем же `OPENCODE_API_KEY`: `GET https://opencode.ai/inference/v1/models` возвращает доступные этому workspace модели; нулевая input price у OpenCode provider определяет free entry. Workspace-aware Console endpoint требует Models: Read. См. [официальный API список моделей](https://opencode.ai/docs/console/api/models/) и [описание бесплатных моделей](https://opencode.ai/docs/models/).
+- Сохранённый полный список, происхождение, точные IDs, safe inventory fields и критерии fallback/quality benchmark: [OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md). Операционная инструкция: [CHATGPT_SCHEDULED_TASK.md](docs/operations/CHATGPT_SCHEDULED_TASK.md).
+- Состояние реализации: key-bound inventory Kaggle ещё не получен; inference альтернативных моделей не проверен; качество всех альтернатив unknown; автоматический fallback в Notebook пока не реализован/не принят. Следующий шаг — включить получение inventory и ограниченные модельные smoke tests в одном Kaggle run, записывать выбранный model ID/variant и ошибки по каждому вызову; затем сравнить модели на одном и том же вручную размеченном наборе. Пока альтернативы не прошли это, не объявлять их пригодными и не считать fallback включённым.
+- Три статуса остаются раздельными: каталог → реальный inference под Kaggle key → качество решения. Временный успешный fallback во время calibration не отменяет обязательный ручной audit всех решений по UR-027 и обычный high-confidence gate.
+
+
 ## 10. Текущая архитектура первого пилота и future handoff
 
 Первый пилот описан в [one-off Preview task](docs/operations/CHATGPT_SCHEDULED_TASK.md). Целевая архитектура будущего incremental handoff — в [общем документе](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md).
@@ -246,5 +257,6 @@ Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
 - [Corpus schema, включая комментарии и replies](docs/research/corpus-schema.md)
 - [Общая архитектура и incremental handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md)
 - [Инструкция scheduled ChatGPT task](docs/operations/CHATGPT_SCHEDULED_TASK.md)
+- [OpenCode free-model inventory, quota fallback и quality benchmark](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md)
 - [Методика тестирования](docs/testing/2026-12-22-prototype-test-methodology.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
