@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> **Последняя подтверждённая точка — v14 / Kaggle version #14, статус QUEUED.** DevCoveer run `rkb-vk-comments-monitor-261223212642e90a`, kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version #14. `notebook_pushed` в 21:27:17.159157Z; exact `version_label=v14` reads at 21:28:51.027304Z and 21:30:50.085720Z returned QUEUED; the direct exact read at 21:32:26.420837Z returned RUNNING, `failure_message` empty, `log_bytes=0`, `output_files=[]`. Launcher PID 263981 continues polling; local console `artifacts/codex/kaggle/rkb-comment/metrics-v14-launcher-console.log`. All three private datasets READY: secret/key/state refs ending `261223212642e90a`; state dataset is exact v13 SQLite 712704 bytes, SHA256 `50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879`. v13 kernel was COMPLETE / monitor PARTIAL due provider_free_limit, and its receipt metrics exactly reconciled with SQLite before v14. Live Events Bot registry read-only via host bind mount: 209 unique IDs (110 communities/99 profiles); `deployment-events-1` was not restarted or written. v14 Notebook SHA `4cd7e3b7c30e8776f192c4979e1e8590207d315c`, embedded module commit `000b985b1cd88992c7b9e3d59a04d4dcade944d5`; five code cells compiled; crawler-first order discovery → up to10 source samples → up to28 monitor wall posts; caps 28/10/4 unchanged. Current exact PR HEAD `9ab822ad1735cb7f0af5a1d487977da119c6ecf0` passed Actions workflow `51441594485` (compile + unit tests). Do not create another Kaggle run; wait for exact #14 receipt and verify new decision/gate counters, numeric VK count and crawler-sample share before promoting its SQLite. PR #1 open/unmerged; VK writes/production/schedule remain disabled.
+> **Последняя подтверждённая точка — v14 / Kaggle version #14 завершён, внутренний monitor receipt — PARTIAL.** DevCoveer run `rkb-vk-comments-monitor-261223212642e90a`, kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version #14. Kernel `COMPLETE` в 21:33:02.526953Z; launcher `COMPLETE` в 21:33:04.035525Z; failure_message пустой; inner monitor run `rkb-vk-monitor-20261223T213223Z` — `partial`, stop_reason `provider_free_limit`, stop_stage `crawler_source_sampling`, retry_after_ms null. Crawler-first order фактически выполнился: 4 discovery pages, 70 новых ID (22 communities/48 profiles), первый source sample прочитал 5 постов, но единственный OpenCode source call получил quota rejection; monitor wall phase не началась. OpenCode: 1 попытка /0 успехов /1 provider_free_limit, `opencode/big-pickle`; VK requests=6, rate_limit=false, VK writes=0. Preview=0; SQLite/receipt точно совпадают. Stale claim из 22 Dec expired at 21:30:52Z; 20 old queue rows correctly returned to pending after v14's claim phase. SQLite v14: 819200 bytes, SHA256 `5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626`; это единственный следующий checkpoint. Exact PR code v14: Notebook SHA `4cd7e3b7c30e8776f192c4979e1e8590207d315c`, module commit `000b985b1cd88992c7b9e3d59a04d4dcade944d5`, CI для implementation HEAD 9ab822ad1735cb7f0af5a1d487977da119c6ecf0 — workflow 51441594485 passed. Никаких VK comments/posts не отправлено. PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ## 1. Назначение
 
@@ -569,34 +569,87 @@ Exact implementation:
 Live acceptance is pending: v13 used the previous module/Notebook and monitor-first order. v14 must use the updated Notebook above and start from v13 SQLite (712,704 bytes, SHA256 50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879). Keep 28/10/4 caps unchanged to isolate the effect of phase order.
 
 
-## 9.15. Kaggle Version #14 — live acceptance of crawler-first order and receipt metrics — 23.12.2026
+## 9.15. Kaggle Version #14 — crawler-first live acceptance; provider quota exhausted at first source decision — 23.12.2026
 
-**Состояние на 21:32:26Z: Kaggle version #14 RUNNING; failure_message пустой; provider log_bytes=0, output_files=[].** Один v14 launcher / один Kaggle push; не создавать дубль.
+**Итог: Kaggle kernel COMPLETE; launcher COMPLETE; inner monitor receipt PARTIAL.** Version #14 proves that crawler-first stage order is wired and executed, all decision/gate receipt counters are propagated, and exact numeric VK request count is preserved. It does **not** prove successful crawler inference: provider quota was already exhausted when the first source sample reached OpenCode.
 
-### Exact identity and inputs
+### Exact identity / inputs / code
 
 - DevCoveer run ID: `rkb-vk-comments-monitor-261223212642e90a`.
-- Kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #14.
-- `notebook_pushed`: `2026-12-23T21:27:17.159157Z`; first provider status QUEUED at 21:27:17.608860Z; status history moved QUEUED→RUNNING at 21:32:01.769429Z; exact independent `version_label=v14` read at 21:32:26.420837Z: RUNNING, failure_message empty, log_bytes=0, output_files=[].
-- Launcher PID: `263981`; local console `artifacts/codex/kaggle/rkb-comment/metrics-v14-launcher-console.log`; run root expected `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261223212642e90a/`.
-- Updated Notebook SHA: `4cd7e3b7c30e8776f192c4979e1e8590207d315c`; embedded module commit: `000b985b1cd88992c7b9e3d59a04d4dcade944d5`. Notebook module is byte-identical to current PR source. Five code cells compiled at preflight.
-- Private datasets all READY:
+- Inner monitor run ID: `rkb-vk-monitor-20261223T213223Z`; receipt created `2026-12-23T21:32:48.189786Z`.
+- Kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #14.
+- Kaggle terminal status `COMPLETE` at `2026-12-23T21:33:02.526953Z`; launcher completed `2026-12-23T21:33:04.035525Z`; failure_message empty. Inner monitor status `partial`.
+- Executed Notebook SHA `4cd7e3b7c30e8776f192c4979e1e8590207d315c`; embedded module commit `000b985b1cd88992c7b9e3d59a04d4dcade944d5`. Launcher receipt confirms those exact pins.
+- All three private input datasets READY:
   - `zigomaro/rkb-vk-comments-secret-261223212642e90a`;
   - `zigomaro/rkb-vk-comments-key-261223212642e90a`;
   - `zigomaro/rkb-vk-comments-state-261223212642e90a`.
-- Exact v13 checkpoint input: source run `rkb-vk-comments-monitor-2612232048f43cb1`, inner monitor run `rkb-vk-monitor-20261223T204905Z`, 712,704 bytes, SHA256 `50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879`. Before creating input, helper independently checked v13 Kaggle version #13 COMPLETE, inner run partial with `provider_free_limit` at `monitor_wall_triage`, launcher receipt download attestation, exact SQLite SHA/size, `runs.metrics_json == run-receipt.json.metrics`, and all four Preview candidates claimed in SQLite under the v13 run key.
-- Live Events Bot roster was re-read in read-only mode against the same host bind-mounted production SQLite: 209 unique VK IDs, 110 communities /99 profiles. Container `deployment-events-1` was not restarted or mutated. Registry access mode: SSH host + existing `/var/lib/runcoveer/events/data/db.sqlite`, SQLite `mode=ro`.
-- Config unchanged: 28 monitored wall slots, up to 10 crawler source samples, 4 discovery pages, one new post per wall. No VK write operation is enabled.
+- The state input was exact v13 SQLite: 712,704 bytes, SHA256 `50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879`; v13 kernel COMPLETE / inner monitor PARTIAL due quota stop. Before creating inputs, helper verified v13 launcher receipt, inner receipt, exact v13 provider status, SQLite SHA/size, `runs.metrics_json == run-receipt.json.metrics`, and all four Preview candidates claimed under v13 request key.
+- Live Events Bot source roster was queried read-only through the same host bind-mounted SQLite: 209 unique VK IDs, 110 communities /99 profiles. Container `deployment-events-1` was not restarted or written.
+- Config remained 28 monitored wall slots /10 crawler source samples /4 discovery pages /one new post per monitored wall. No VK write operation enabled.
 
-### What v14 is testing
+### Run metrics (receipt + audit)
 
-- v13 confirmed the actual quota boundary in that run: 25 successful Big Pickle text calls, then one provider_free_limit; crawler discovery continued and added 64 IDs, but 0/10 crawler source samples were attempted because monitor-first triage consumed the available provider capacity.
-- The current Notebook uses a fixed stage order inside the existing cycle: crawler discovery → up to 10 crawler source-sample triage decisions → up to 28 monitor wall decisions. This is a priority order in the existing shared quota pool, not a hard quota reservation or new scheduler.
-- v14 also includes the run-level aggregation/init fix for `opencode_decision_excluded`, `high_confidence_gate_passed`, and `high_confidence_gate_rejected`; `vk_requests_count` remains numeric and `vk_requests_made` boolean.
-- Expected comparison: keep the same 28/10/4 caps and compare actual physical model calls, crawler sample attempts/completions, monitor post attempts, stop_stage, numeric VK count, exact decision/gate counters, Preview/SQLite. Do not infer success from QUEUED/RUNNING or from a completed Kaggle kernel alone.
-- Current exact implementation PR HEAD `9ab822ad1735cb7f0af5a1d487977da119c6ecf0` passed workflow `51441594485`; `Compile source and tests` and `Run unit tests` both success. PR #1 remains open/unmerged.
-- On terminal status: obtain launcher/inner receipts, post/source audit, Preview, SQLite, output manifest and log; compare metrics exactly with SQLite `runs.metrics_json`; then record terminal kernel status separately from monitor complete/partial. v14 SQLite becomes the next checkpoint only after this reconciliation.
+| Area | v14 observed |
+|---|---:|
+| Permanent monitor roster | 112 communities /99 profiles before and after |
+| Monitor selected | 14 communities /14 profiles |
+| Monitor scanned / wall pages | 0 /0 (stage was not reached) |
+| Monitor posts fetched / new posts | 0 /0 |
+| Post OpenCode attempts / assessments | 0 /0 |
+| Post decisions / gate counters | keep=0, maybe=0, decision_excluded=0, gate_passed=0, gate_rejected=0 |
+| Shortlist / Preview | 0 /0 |
+| Crawler discovery pages | 4 |
+| Community discovery roots | 1 attempted /1 scanned /0 blocked |
+| Profile discovery roots | 3 attempted /3 scanned /0 blocked |
+| New crawler IDs | 70: 22 communities /48 profiles |
+| Crawler community totals | 81→103 |
+| Crawler profile totals | 171→219 |
+| Crawler community pending | 75→97 |
+| Crawler profile pending | 153→201 |
+| Crawler sample attempts / completed | 1 /1 (community) |
+| Crawler sample posts fetched | 5 |
+| Source triage attempted / assessed / errors | 1 /0 /1 |
+| Community source triage | 1 triage_error; no include/review/exclude decision |
+| Profile source triage | 0 attempts |
+| OpenCode physical calls | 1 attempt /0 successful /1 quota rejection |
+| OpenCode request context | `new source -211726961`, model `opencode/big-pickle`, status `provider_free_limit` |
+| VK requests count / made | 6 / true |
+| VK rate limit | false |
+| Retry after | null (provider gave no retry metadata) |
+| Comments/posts sent | false |
 
+The sampled community was `-211726961` (discovered through root `3177658`, relation `subscriptions`). Five recent wall posts were read in memory and sample metadata was saved; source triage failed on the first model request. The source remains in `seen_profiles.state='new'`, `reviewed_at IS NULL`, with no exclude/review/include outcome. It is retryable on a future run with provider capacity. Its post text/attachment descriptions were not persisted as crawler source sample content in SQLite; the sample record stores only metadata, IDs, dates, text lengths and attachment counts.
+
+### Quota evidence / what crawler-first achieved
+
+- v13 (27m earlier) ended after 25 successful Big Pickle post inferences and one provider_free_limit.
+- v14's first source inference (the first OpenCode request in this run) was immediately rejected with provider_free_limit; zero successful model calls in v14. No retry_after_ms was returned. This indicates the free provider pool remained exhausted across runs or had been consumed by other usage; do not treat 25 successful calls as a fixed per-run quota or infer a reset interval.
+- The important ordering result is real: v14 read and persisted the first crawler sample before the quota rejection; the monitor wall phase did not start. Under the old monitor-first implementation (v13), the crawler sample phase got 0 attempts. The new order therefore prevents monitor triage from consuming capacity before crawler has an opportunity, but it does not reserve a guaranteed number of successful requests.
+- Keep 28/10/4 caps for now. Do not increase limits or fire repeated immediate runs while Big Pickle is still returning provider_free_limit. No working text fallback was established: key-bound `/models` inventory remains unavailable (HTTPError; empty models list); vision models were not called.
+
+### Queue / Preview / SQLite reconciliation
+
+- Preview `status=completed`, `candidate_count=0`; launcher receipt also reports preview candidate_count 0.
+- Current run: candidate_queue_pending_before=0; candidate_rows_enqueued=0; candidate_queue_pending_after=0; candidate_queue_claimed_in_run=0; claim_status=completed; candidate_queue_pending_after_claim=20.
+- This is not an inconsistent metric. The SQLite claim ledger shows an earlier 20-candidate claim `chatgpt:rkb-vk-monitor-20261222T212140Z` with lease_until `2026-12-23T21:30:52Z`, now status `expired`. v14 monitor run started at `21:32:48Z`, after that lease expired; the Preview claim phase released the 20 old rows back to `pending`. These rows are old queue candidates from 22 Dec, not new candidates created by v14. The 16 other candidates remain `claimed` under still-live historical requests; v13's four claimed Preview rows remain intact.
+- Exact DB status aggregate: 16 `claimed`, 20 `pending`. Queue rows by original request: v13 4 claimed; v12 2 claimed; v11 3 claimed; older 7 claimed; 20 expired-claim rows now pending.
+- SQLite: **819,200 bytes**, SHA256 `5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626`.
+- DB table counts: sources=211, posts=36, candidate_queue=36, candidate_claims=7, candidate_reviews=0, effects=36, discovery=17, discovery_hits=350, seen_profiles=322, runs=8, scan_marks=148, comment_threads=0, comment_replies=0.
+- Read-only DB check: current run has exactly one `runs` row, and its `metrics_json` equals `run-receipt.json.metrics` exactly. No source triage decision was persisted for `-211726961`; it remains pending/new.
+
+### Output hashes
+
+- `launcher-receipt.json`: 10,070 bytes, SHA256 `c05ad823f8f4fb8caa8122029c409394c568e48d8046e1f18e483f6706aa8c8d`;
+- `output/run-receipt.json`: 6,097 bytes, SHA256 `21d3a273011178475d035818a39e0cb252514eeced2897c61f109bcc20cbcd75`;
+- `output/preview-outbox.json`: 294 bytes, SHA256 `9141ac4dd45e171ff3124d571737cb123b255b2e20fdacd23f31a66d429d1db5`;
+- `output/triage-audit.json`: 19,081 bytes, SHA256 `0f65e5ff7e8b8b5692a2fa1aa0c7eb126d77b9be7c093cee182b0671fb5e94af`;
+- `output/vk-monitor.sqlite3`: 819,200 bytes, SHA256 as above;
+- `output/opencode-model-inventory.json`: 210 bytes, SHA256 `45db8175d44335346905215d4225b9d6640b947dacb7e15932e5a7aa107ff3c9`;
+- `output/rkb-vk-comments-monitor.log`: 17,807 bytes, SHA256 `2cbf914274be95d0aece81ccabff3623b3fb573484350971f67ab973d3a48bbb`;
+- `output-manifest.json`: 384 bytes, SHA256 `1f6af198d72eb7b91ea021333201a8e0f5597342fdf7ed1ae60b416deec209ba`.
+
+**Next state:** v14 SQLite above is the sole checkpoint for any future run. But provider quota was exhausted on the first request; avoid another immediate run until there is evidence that inference capacity is available. Do not revert to v13/v12/v11 state.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
