@@ -655,7 +655,7 @@ The sampled community was `-211726961` (discovered through root `3177658`, relat
 
 ### Inventory HTTP-status diagnostic — PR #1 update after v14
 
-The v14 `opencode-model-inventory.json` records only `error_type=HTTPError` for the authenticated `GET /inference/v1/models` lookup. The HTTP status was not captured by that run, so the exact cause remains **unknown**; do not retrospectively label it 401, 403, or a permission failure.
+The v14 `opencode-model-inventory.json` records only `error_type=HTTPError` for the authenticated `GET /inference/v1/models` lookup; v14 itself did not save its numeric HTTP status. A later, separate read-only GET to the same endpoint on DevCoveer, using the exact same saved local OpenCode API credential source selected by the v14 launcher (`saved_local_opencode_api`), returned **HTTP 403**, request-id `a6eaaba85ee4ebb6-YYZ`. This is direct evidence that this credential cannot list the model catalogue in the host probe context. OpenCode documents 403 as “the key can’t list models”; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). Keep the evidence boundary explicit: this is a same-key host probe, not the missing status retroactively recovered from v14.
 
 A narrow diagnostic change was committed to the existing PR #1 branch:
 - PR HEAD: `eadebecdae7481a967d475038fdc64dd1ae6edbc`.
@@ -667,7 +667,7 @@ A narrow diagnostic change was committed to the existing PR #1 branch:
 
 This is a source/CI change only. It has **not** been uploaded to Kaggle or validated in a live Notebook run. The v14 SQLite checkpoint above remains the sole current checkpoint; no v15 run was launched. Do not spend another Big Pickle inference request merely to diagnose the inventory endpoint: wait until there is independent evidence of usable inference capacity, then read the new numeric status from the inventory artifact.
 
-The documented OpenCode API distinction is useful only after that status is available: 401 indicates missing/invalid credentials; 403 means the key is not permitted to list models (service-account and custom keys need Models: Read). The v14 artifact does not tell us which case occurred. No endpoint, model, quota, crawler order, or fallback policy was changed.
+The next owner-side correction is to grant `Models: Read` to this saved key if it is a service-account/Custom key, or provide an appropriately scoped API key through the existing protected auth source. Before any new Kaggle launch, a single read-only inventory GET can verify the permission change; do not use model inference as a permission probe. No endpoint, model, quota, crawler order, or fallback policy was changed.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
