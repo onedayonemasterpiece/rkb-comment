@@ -57,6 +57,35 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('"opencode_model_usage": list(OPENCODE_MODEL_USAGE)', cycle)
         self.assertIn('"opencode_free_model_inventory_status"', cycle)
 
+    def test_notebook_reports_split_monitor_and_crawler_progress_metrics(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        module = embedded_source("VK_MONITOR_SOURCE")
+        for field in (
+            "monitored_communities_total", "monitored_profiles_total",
+            "monitor_communities_selected", "monitor_profiles_selected",
+            "monitor_communities_scanned", "monitor_profiles_scanned",
+            "crawler_communities_total", "crawler_profiles_total",
+            "crawler_communities_added", "crawler_profiles_added",
+            "crawler_community_triage_assessed", "crawler_profile_triage_assessed",
+            "crawler_communities_selected_for_monitoring",
+            "crawler_profiles_selected_for_monitoring",
+            "crawler_communities_pending_after", "crawler_profiles_pending_after",
+            "prefilter_passed", "opencode_attempted", "opencode_keep",
+            "opencode_triage_errors", "crawler_sample_posts_fetched",
+        ):
+            self.assertIn('"' + field + '"', module)
+        self.assertIn("posts_fetched_total", cycle)
+        self.assertIn("guide_registry_communities_configured", cycle)
+        self.assertIn("guide_registry_profiles_configured", cycle)
+        self.assertIn("opencode_model_request_attempts", cycle)
+        self.assertIn("opencode_post_model_request_attempts", cycle)
+        self.assertIn("opencode_source_model_request_attempts", cycle)
+        self.assertIn("opencode_monitor_decision_budget", cycle)
+        self.assertIn("opencode_crawler_decision_budget", cycle)
+        self.assertIn('config.get("wall_sources_per_run", 28)', cycle)
+        self.assertIn('config.get("discovered_sources_per_run", 10)', cycle)
+
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
