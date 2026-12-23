@@ -138,11 +138,32 @@ OpenCode Console на 23.12.2026 перечисляет бесплатные `op
 - Private input Datasets: `zigomaro/rkb-vk-comments-secret-2612230009b7a751`, `zigomaro/rkb-vk-comments-key-2612230009b7a751`, `zigomaro/rkb-vk-comments-state-2612230009b7a751`. Все три подтвердили ожидаемые файлы.
 - Checkpoint источник: v8 SQLite `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261222231936df33/output/vk-monitor.sqlite3`, 471040 bytes. До отправки подтверждены SQLite counts: sources=210, posts=27, candidate_queue=27, scan_marks=67, effects=27, comment_threads=0, comment_replies=0.
 - Точная загрузка: Notebook blob SHA `809b0248ad0043c2c3554c039c993ef5258f96ae`; embedded source commit `4549c0165468e9d7a10664acde7c03b20b6d5d66`. OpenCode API key и dedicated VK session присутствовали; значения секретов не раскрывались.
-- Последний terminal-independent poll вернул `QUEUED`, без failure_message. Это означает, что submit принят, но выполнение ещё не началось; не запускать дубликат и не объявлять успех.
+- Run #9 перешёл `QUEUED → RUNNING → ERROR`. В Kaggle log точный traceback: `NameError: name 'Portfolio' is not defined` в cell In [4] при создании `store`. Причина: embedded cell `rkb-embedded-sources` определяла `COMMENT_QUALITY_SOURCE`/`VK_MONITOR_SOURCE` как строки, но не исполняла их и не экспортировала symbols. OpenCode v2.6.7 установился и VK session loaded, однако VK wall requests не начались.
 - После terminal state проверить audit v9 целиком: post decisions включая `copy_history`, relation distribution source samples, visual requests/results/unavailable counters, inherited Preview vs new keep, SQLite readback, no comments/posts sent.
+
+## 7.2. Причина ошибки v9 и correction в Notebook — 23.12.2026
+
+### Точная ошибка
+
+Kaggle v9 действительно начал исполняться после очереди: OpenCode v2.6.7 установился, dedicated VK session загрузилась, но papermill завершил `ERROR` на cell In [4] с `NameError: name 'Portfolio' is not defined`. Проблема была до первого VK API вызова и не связана с OpenCode inference, изображениями, free-tier quota или VK rate limit.
+
+Embedded cell `rkb-embedded-sources` содержала `COMMENT_QUALITY_SOURCE` и `VK_MONITOR_SOURCE` как строки и печатала их hash, но не исполняла. В ячейке цикла следующий код обращался к `Portfolio`, которого в global namespace не существовало.
+
+### Исправление
+
+В embedded cell добавлено:
+
+1. Создание `types.ModuleType` для `comment_quality` и `vk_monitor` и регистрация в `sys.modules`.
+2. Исполнение exact embedded source через `exec(compile(...))` в отдельном `__dict__`. Это сохраняет совместимость с `from __future__ import annotations` и относительным/резервным импортом `comment_quality`.
+3. Экспорт API модуля в Notebook globals; обязательное наличие `Portfolio`, `VKReader`, `run_preview_cycle` и `collect_wall` проверяется прямо при выполнении cell, до загрузки/анализа стены.
+4. Regression test не просто ищет embedded source, а исполняет саму cell в чистом namespace и проверяет четыре runtime symbols.
+
+Независимый readback SQLite v9 совпал с checkpoint v8 по таблицам и счётчикам: sources=210, posts=27, candidate_queue=27, scan_marks=67, effects=27, comment_threads=0, comment_replies=0. Ошибка произошла до VK requests; реальных comment/post writes не было. Выгружены только SQLite и Kaggle log; receipt/outbox/audit отсутствуют.
+
+Изолированная локальная проверка после исправления: **81/81 tests passed**. Это локальная проверка нового Notebook wiring, не live Kaggle acceptance.
 
 ## 7. Статус реализации и проверок
 
-В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **78/78 тестов passed**, включая компиляцию каждой code cell Notebook, exact source embedding, quota partial-run, fair source rotation, discovery round-robin и полную QA-аудит-проводку. Live Kaggle run v8 завершился успешно. Следующий Notebook с repost-aware и optional vision загружен как **Version #9**, run ID `rkb-vk-comments-monitor-2612230009b7a751`; checkpoint v8 передан как private Dataset. Последний status poll: `QUEUED`, failure_message пустой; terminal status и output ещё не получены. Не засчитывать v9 runtime acceptance до терминального receipt и независимого readback.
+В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **81/81 тестов passed**, включая фактическое исполнение embedded cell и экспорт runtime API. Live Kaggle v8 успешно разобран. Kaggle v9 завершился `ERROR` из-за отсутствующего выполнения embedded module source; SQLite осталась равна checkpoint v8, VK requests не начались. Ветка и Notebook исправлены; новый wiring test выполняет embedded cell. Version #10 ещё не загружена; v9 не считать runtime acceptance.
 
 Не выполнялось: RKB fact-check всех семи сохранённых v7 keep, live sampling личного профиля, Dataset checkpoint round-trip, чтение реальных reply threads, публикация VK-комментариев/постов, production rollout и расписание. Не считать PR, локальные тесты или v7 partial run доказательством этих функций.
