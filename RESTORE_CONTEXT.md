@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> **Последняя подтверждённая точка — v13 / Kaggle version #13, статус RUNNING.** Run rkb-vk-comments-monitor-2612232048f43cb1, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798). Kaggle принял updated Notebook SHA 8b477e6953e581afc6fd08f3ee5b5d1f9364444b и module commit e84aef2cecb62be29ed94ac529a3897ec0eb4658; `notebook_pushed` в 20:48:43Z, последний direct exact `version_label=v13` read в 20:49:59.040294Z вернул RUNNING, failure_message пустой, log_bytes=0, output_files=[]. Launcher PID 219974 жив; run events продолжают статусные опросы. Все private inputs READY; state input — v12 SQLite 651264 bytes, SHA256 eff740761534ef7c7d082f90842cdc59d32ce5cf4fb80918f2908f3b646f08b0. Live guide roster перед запуском прочитан с той же bind-mounted Events Bot SQLite хоста в mode=ro: 209 уникальных VK IDs (110 communities/99 profiles). Контейнер deployment-events-1 не перезапускался; его docker exec временно неисправен (container Running/no containerd Task), поэтому одноразовый v13 launcher использует SSH host + тот же bind-mounted DB read-only. Не создавать дубль v13; дождаться exact receipt/outputs и проверить новые decision/gate/VK numeric metrics. PR #1 открыт, не merged; VK writes/production/schedule выключены.
+> **Последняя подтверждённая точка — 23.12.2026 21:05:06Z: Kaggle v13 завершён, внутренний monitor receipt — partial.** Run rkb-vk-comments-monitor-2612232048f43cb1, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798), version #13. Launcher receipt COMPLETE в 21:05:06.458736Z; kernel failure_message пустой; inner run rkb-vk-monitor-20261223T204905Z завершился partial со stop_reason provider_free_limit на stop_stage monitor_wall_triage. Получено 25 успешных Big Pickle inference из 26 post attempts; один provider_free_limit, 4 keep /6 maybe /15 exclude, одна triage_error. Crawler discovery сделал 4 pages и добавил 64 ID (17 communities /47 profiles), но source-sample triage не начался: 0/10 attempts. Это реальное следствие monitor-first ordering. VK requests count=30, rate limit=false, VK writes=0. Preview содержит 4 кандидата; все четыре сопоставлены с SQLite posts/candidate_queue, claim current run. SQLite v13 712704 bytes, SHA256 50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879; это следующий checkpoint, использовать его для v14. PR code/test изменён на crawler-first (discovery → up to10 source samples → up to28 monitor posts), counters и агрегация инициализированы; CI workflow 51440094148 прошёл на implementation HEAD 86846a71416ea92d719e8b012197efa951c57cfd. Следующий шаг: обновить точный PR HEAD CI после doc changes, затем запустить v14 от exact v13 checkpoint новым Notebook/module. PR #1 открыт, не merged; VK writes/production/schedule выключены.
 
 ## 1. Назначение
 
@@ -473,23 +473,100 @@ Independent v12 audit выявил две потери точности в recei
 PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до следующего успешного live run и не активировать production/schedule/VK writes.
 
 
-## 9.13. Kaggle Version #13 — live acceptance of metric fixes — 23.12.2026
 
-**Состояние на последней проверке 21:00:49Z: Kaggle version #13 RUNNING; failure_message пустой, kernel log_bytes=0, output_files=[]**. Это единственный активный Kaggle run; не создавать повторный.
+## 9.13. Kaggle Version #13 — live calibration / first observed provider stop at 25 calls — 23.12.2026
 
-- DevCoveer run ID: rkb-vk-comments-monitor-2612232048f43cb1; launcher PID 219974; console: artifacts/codex/kaggle/rkb-comment/metrics-v13-launcher-console-retry.log; PID file metrics-v13-launcher-retry.pid; run root artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232048f43cb1/.
-- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version #13. Push confirmed 2026-12-23T20:48:43.313953Z; initial status QUEUED at 20:48:43.897342Z; RUNNING by 20:48:48.976857Z. Separate exact `version_label=v13` reads at 20:49:59.040294Z, 20:55:48.894087Z and 21:00:49.255850Z: RUNNING, empty failure_message, log_bytes=0, output_files=[]. Local status-history continues to append RUNNING every ~5s; no run receipt/output yet.
-- Module: PR prototype/vk_monitor.py source commit e84aef2cecb62be29ed94ac529a3897ec0eb4658; Notebook blob SHA 8b477e6953e581afc6fd08f3ee5b5d1f9364444b; embedded VK_MONITOR_SOURCE is byte-identical to current module; five Notebook code cells compiled.
-- This run tests the post-v12 fixes: literal model exclude vs high-confidence gate pass/reject counters, and exact numeric vk_requests_count alongside boolean vk_requests_made. They were CI-tested but had not been live-accepted before this version.
-- All private Kaggle input Datasets are READY: zigomaro/rkb-vk-comments-secret-2612232048f43cb1, zigomaro/rkb-vk-comments-key-2612232048f43cb1, zigomaro/rkb-vk-comments-state-2612232048f43cb1.
-- State checkpoint was pinned before input creation: source run rkb-vk-comments-monitor-26122311458b3cda, v12 SQLite 651264 bytes, SHA256 eff740761534ef7c7d082f90842cdc59d32ce5cf4fb80918f2908f3b646f08b0. Exact source receipt v12 COMPLETE, inner monitor receipt complete, downloaded_files attested SQLite transfer. v11/v10 not used.
-- Caps unchanged for comparison: wall_sources_per_run=28, discovered_sources_per_run=10, discovery_pages_per_run=4, max one new post per wall. No VK write operation enabled.
-- Live guide registry: RKB launcher original Docker exec failed before push because production container deployment-events-1 was reported Running but without a containerd Task (returncode 126, stdout: “container … is in Running state but has no containerd Task set”). Container inspect read-only: Status=running, PID=1815, StartedAt=2026-12-21T22:10:39Z, RestartCount=0, Health=starting, no health log entries. Container was not restarted. Its bind mount maps host /var/lib/runcoveer/events/data to container /data. Same SQLite file was queried via existing SSH host read-only route with URI mode=ro; query verified 209 active VK sources, and the launcher’s full source identity validation then returned 110 communities /99 profiles /209 unique IDs. v13 preflight event includes guide_registry_query_mode=ssh_host_readonly_bind_mount. This is a one-run read-only access fallback to the same DB file, not a second DB or writer.
-- First v13 preflight attempt, run ID rkb-vk-comments-monitor-26122320423dc229, failed before Kaggle datasets/push at load_guide_registry because of the Docker exec task issue. Its run root is empty; it is not a Kaggle version or run and does not affect v13 identity. Evidence is in metrics-v13-launcher-console.log. The successful push is the second launcher invocation / current run ID listed above.
-- Do not infer completion or progress metrics from push/RUNNING. After terminal status, download actual files, validate exact artifact hashes, run receipt and SQLite readback, verify new metrics equal SQLite runs.metrics_json, and only then promote v13 as the next checkpoint.
-- Current implementation CI: workflow 51432607241 passed exact code/test HEAD ebdacbbbe815f01de757aaaebf5082a91fae6093 (compile + unit tests). Later full PR HEADs `0576bf54873e2102bc162757e597776c71e92fc0` and `afb1b95a91ff97773c639a4af6c32ea87ce5639b` also passed workflows `51435261488` and `51435495902`; each `unit-tests` job completed `Compile source and tests` and `Run unit tests` successfully. These checks cover the new code and wiring; Kaggle live acceptance remains v13.
-- The current exact PR HEAD `245720589decc8c4ad1295f3cb30fbb906f54a33` also passed workflow `51435929588`; `Compile source and tests` and `Run unit tests` both success.
-- After the README/continuity refresh, exact PR HEAD `46322afffe35e9bef308d836fc2927d2d77d55af` also passed workflow `51436374662`; `Compile source and tests` and `Run unit tests` both success.
+**Итог: Kaggle kernel COMPLETE, launcher receipt COMPLETE, inner monitor receipt PARTIAL.** Version #13 is a valid partial run and the next state checkpoint, not a fully completed two-stream run.
+
+### Exact identity / inputs
+
+- DevCoveer run ID: rkb-vk-comments-monitor-2612232048f43cb1; inner monitor run ID: rkb-vk-monitor-20261223T204905Z.
+- Kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, version #13.
+- Kaggle terminal status COMPLETE; inner monitor receipt status partial; launcher completed 2026-12-23T21:05:06.458736Z; failure_message empty.
+- Executed Notebook blob SHA 8b477e6953e581afc6fd08f3ee5b5d1f9364444b; embedded module commit e84aef2cecb62be29ed94ac529a3897ec0eb4658.
+- Private inputs all READY. State input was the exact v12 SQLite: 651,264 bytes, SHA256 eff740761534ef7c7d082f90842cdc59d32ce5cf4fb80918f2908f3b646f08b0.
+- Source roster: 209 unique VK IDs, 110 communities +99 profiles. Read-only host bind-mount lookup was used only because docker exec deployment-events-1 failed with containerd task missing; the same SQLite authority was queried via SSH host mode=ro. Production container was not restarted or written.
+- Configured caps: monitor 28 wall sources /1 new post each; crawler 10 source samples; 4 discovery pages. No VK writes enabled.
+
+### Run receipt
+
+| Area | v13 observed |
+|---|---:|
+| Permanent monitor selected | 14 communities /14 profiles |
+| Permanent monitor scanned | 13 communities /13 profiles |
+| Monitored wall pages | 26 |
+| Wall items fetched / skipped | 2,572 /10 |
+| New posts / prefilter pass / reject | 26 /26 /0 |
+| OpenCode post attempts | 26 |
+| Successful post assessments | 25 |
+| Model decisions from audit | 4 keep /6 maybe /15 literal exclude |
+| Model quota rejection / triage error | 1 /1 |
+| High-confidence shortlist saved | 4 |
+| Crawler discovery pages | 4 |
+| New unique crawler IDs | 64: 17 communities /47 profiles |
+| Crawler community roots | 1 attempted /1 scanned /0 blocked |
+| Crawler profile roots | 3 attempted /3 scanned /0 blocked |
+| Crawler source sample attempts/completions | 0 /0 |
+| Crawler source triage attempts/assessments | 0 /0 |
+| Crawler sample posts fetched | 0 |
+| VK request count | 30 |
+| VK rate limit | false |
+| Retry after | null (provider gave no retry metadata) |
+| Comments/posts sent | false |
+
+### Actual provider stop / starvation finding
+
+- Physical OpenCode usage ledger: 26 attempts, 25 inference_ok, 1 provider_free_limit; every attempt was opencode/big-pickle in post context. There were no source or vision model calls.
+- Stop reason provider_free_limit, stop stage monitor_wall_triage, retry_after_ms null. One of the 26 audit records is triage_error; unfinished post was not marked as excluded/scanned.
+- Because the implementation was monitor-first, four crawler discovery pages ran after the monitor hit the quota, adding 64 IDs, but the later crawler sample-triage stage had 0 attempts despite a non-empty pending queue. This is confirmed starvation, not an empty queue.
+- This is the first run in the current v11–v13 sequence to observe a quota stop after 25 successful Big Pickle text calls. It does not prove a fixed 25-call quota; v11 and v12 had 35 and 37 successes respectively without rejection. Keep caps 28/10/4; adjust phase order before changing numeric limits.
+
+### Preview / SQLite readback
+
+- Preview: status active, candidate_count=4. Candidates:
+  - vk:-199783703:8182 — https://vk.com/wall-199783703_8182, score 93;
+  - vk:-211983686:299 — https://vk.com/wall-211983686_299, score 82;
+  - vk:-204905642:379 — https://vk.com/wall-204905642_379, score 93;
+  - vk:35816485:1577 — https://vk.com/wall35816485_1577, score 76.
+- All four owner/post pairs matched rows in SQLite posts and candidate_queue; all queue rows were claimed under request key chatgpt:rkb-vk-monitor-20261223T204905Z.
+- Queue phases: pending_before=0; candidate_rows_enqueued=4; pending_after classification=4; claimed_in_run=4; pending_after_claim=0. Receipt metrics match the SQLite runs.metrics_json row exactly.
+- SQLite v13: 712,704 bytes, SHA256 50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879.
+- DB table counts: sources=211, posts=36, candidate_queue=36, candidate_claims=6, candidate_reviews=0, effects=36, discovery=16, discovery_hits=275, seen_profiles=252, runs=7, scan_marks=148, comment_threads=0, comment_replies=0. Candidate queue: 36 claimed, 0 pending.
+- Output file hashes:
+  - output/run-receipt.json: 9,104 bytes, SHA256 788c864a212cf4beeefe8bf5738858edef48edd1f344cd2256800b4e365053eb;
+  - output/preview-outbox.json: 24,679 bytes, SHA256 a3cfd329ac155f5504741b98a1d75a3d3c5a59c72ef80de0859715f4f1980fd5;
+  - output/triage-audit.json: 139,975 bytes, SHA256 7e0499b91365e7fd04c2b6e41b95a35479bdfa1b60f5db9dce919ae9cb5fb280;
+  - output/vk-monitor.sqlite3: 712,704 bytes, SHA256 as above;
+  - output/opencode-model-inventory.json: 210 bytes, SHA256 d9af9c548ef0b6451e5687dfd6f7e669e62ba98e42af7d3912fd4c75a3ffd0d2;
+  - output/rkb-vk-comments-monitor.log: 28,321 bytes, SHA256 19a9ee3bb57caef3bdd613e0b6e643a5665db7c8a4693ec1fad6821e19f7d.
+  - launcher receipt: 24,506 bytes, SHA256 5a7166d7a1631aeb057c8fc6478c87033b7190e4fa0539825100d14d7adf2450.
+
+**Next state:** v13 SQLite above is the sole checkpoint for v14. Do not revert to v12/v11/v10.
+
+
+
+## 9.14. Decision/gate aggregator fix and crawler-first fair-share order — 23.12.2026
+
+v13 produced accurate local wall counters but the run-level aggregator did not initialize the three new decision/gate keys. This meant collect_wall counted them, but outer run_preview_cycle aggregation could raise KeyError or omit them. The current PR fixes both initialization and propagation:
+- opencode_decision_excluded
+- high_confidence_gate_passed
+- high_confidence_gate_rejected
+The legacy opencode_excluded keeps its downstream “not shortlisted” meaning for compatibility.
+
+v13 also proved that monitor-first ordering can starve crawler source triage: 25 successful Big Pickle post calls plus one quota rejection happened before crawler sampling. Discovery continued, but no source samples were attempted. The next code/Notebook order is now:
+1. crawler discovery (up to 4 pages);
+2. crawler source-sample triage (up to 10 samples);
+3. monitored wall triage (up to 28 slots).
+This is a fixed priority order inside the existing cycle, using the same single SQLite and Kaggle Notebook; it is not a hard provider quota reservation and does not add another scheduler/service. If the quota ends in crawler, discovered IDs remain stored and monitor is skipped; if it ends in monitor, crawler has already had its opportunity.
+
+Exact implementation:
+- prototype/vk_monitor.py commit 000b985b1cd88992c7b9e3d59a04d4dcade944d5: run-level zero initialization for all decision/gate fields, aggregation of those counters, and crawler-first stage order.
+- notebooks/vk-monitor-prototype.ipynb blob SHA 4cd7e3b7c30e8776f192c4979e1e8590207d315c: embedded module byte-identical to current prototype; SOURCE_COMMIT=000b985b1cd88992c7b9e3d59a04d4dcade944d5.
+- tests/test_vk_monitor.py commit 23f072546470bcec8df30a5705290d1bbb735a66: crawler success before monitor quota stop; crawler quota stop preserves discovery and skips monitor; decision/gate counters asserted at the partial run level.
+- tests/test_notebook_wiring.py commit ef59df8f7bccfe8cd7aded292cb1ba0ead13af3a: phase-order and metric aggregation wiring assertions.
+- GitHub Actions workflow 51440094148 passed exact implementation HEAD 86846a71416ea92d719e8b012197efa951c57cfd; compile and all unit tests success.
+
+Live acceptance is pending: v13 used the previous module/Notebook and monitor-first order. v14 must use the updated Notebook above and start from v13 SQLite (712,704 bytes, SHA256 50bbd09f15546f90d37209c8e3a8664ef320231d4e1e19adf7f4d37a034c2879). Keep 28/10/4 caps unchanged to isolate the effect of phase order.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
