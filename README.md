@@ -27,7 +27,7 @@
 
 ## Статус на 23 декабря 2026
 
-> **Последний завершённый live run — Kaggle Notebook #13: kernel COMPLETE / monitor receipt PARTIAL.** Version #14 уже отправлен в Kaggle и пока **QUEUED**. Run rkb-vk-comments-monitor-261223212642e90a; kernel zigomaro/rkb-vk-comments-monitor, version #14. Push принят в 21:27:17Z; последний direct exact version-qualified readback в 21:28:51Z — QUEUED, failure_message пустой, log_bytes=0, output_files=[]. Не создавать дубль. Inputs все READY; state input — exact v13 SQLite.
+> **Последний завершённый live run — Kaggle Notebook #13: kernel COMPLETE / monitor receipt PARTIAL.** Version #14 уже отправлен в Kaggle и пока **QUEUED**. Run rkb-vk-comments-monitor-261223212642e90a; kernel zigomaro/rkb-vk-comments-monitor, version #14. Push принят в 21:27:17Z; последний direct exact version-qualified readback в 21:30:50Z — QUEUED, failure_message пустой, log_bytes=0, output_files=[]. Не создавать дубль. Inputs все READY; state input — exact v13 SQLite.
 
 > **v13 факты:** 25 успешных Big Pickle inference из 26 post attempts, один provider_free_limit. Monitor: 26 новых постов, 25 assessed, audit 4 keep /6 maybe /15 exclude +1 triage_error, четыре кандидата сохранены. Crawler discovery: 4 страницы, 64 новых ID (17 communities /47 profiles), но source sample triage 0/10 — monitor-first ordering исчерпал квоту раньше crawler. VK request count=30, rate limit false, VK writes=0. Все четыре Preview candidates подтверждены в SQLite и связаны с текущим claim; runs.metrics_json совпадает с receipt.
 
