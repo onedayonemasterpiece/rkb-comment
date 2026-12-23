@@ -211,3 +211,18 @@ Quota calibration:
 These counts are per-run observations, not a provider quota definition. The consecutive v13/v14 rejections mean the provider pool remained exhausted at least through the next run. Do not start v15 immediately against the same exhausted key state; wait for evidence of capacity (for example a later provider response or an explicit retry signal), and do not probe repeatedly with extra requests. Keep configured caps 28/10/4; phase priority has already been tested and no further quota tuning is justified by zero-capacity v14.
 
 Full receipt, per-run counters, queue/lease explanation, SQLite and hashes: RESTORE_CONTEXT.md §9.15.
+
+## 13. Inventory HTTP-status diagnosis added after v14
+
+The v14 `opencode-model-inventory.json` captured `error_type=HTTPError` but not the numeric HTTP status. The actual `/inference/v1/models` failure therefore remains unclassified: the run does not establish 401, 403, a missing Models: Read permission, or any other particular cause.
+
+PR #1 now contains a narrow Notebook diagnostic:
+- Catch `urllib.error.HTTPError` separately by type and store only its numeric `http_status` alongside `error_type`.
+- Do not persist the response body, response headers, authorization data, or exception text.
+- A focused wiring test covers HTTP 403 and generic exceptions, including the no-error-message-leak assertion.
+- Exact PR HEAD: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`.
+- GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) passed on that exact HEAD.
+
+This change is not yet uploaded to Kaggle and has no live runtime result. The v14 checkpoint remains authoritative. No immediate v15 retry or extra quota probe was performed.
+
+Once a future permitted run produces an HTTP status, interpret the evidence narrowly: a 401 is a credential/authentication problem; a 403 means the key cannot list models, and OpenCode documents Models: Read as required for service-account and custom keys. Any other status needs its own evidence. Do not switch to the Console endpoint, infer a fallback catalogue from public listings, or alter the fallback policy before the actual response is known.
