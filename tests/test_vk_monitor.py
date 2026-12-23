@@ -384,7 +384,7 @@ class VKMonitorTests(unittest.TestCase):
             [method for method, _ in calls],
             ["groups.getMembers", "users.getFollowers", "friends.get", "users.getSubscriptions"],
         )
-        self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [101, 102, 103, 104])
+        self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [101, 104, 102, 103])
         store.close()
 
     def test_discovery_registry_keeps_every_root_relation_for_a_seen_profile(self):
