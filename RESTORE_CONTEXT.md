@@ -489,6 +489,7 @@ PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до с
 - Do not infer completion or progress metrics from push/RUNNING. After terminal status, download actual files, validate exact artifact hashes, run receipt and SQLite readback, verify new metrics equal SQLite runs.metrics_json, and only then promote v13 as the next checkpoint.
 - Current implementation CI: workflow 51432607241 passed exact code/test HEAD ebdacbbbe815f01de757aaaebf5082a91fae6093 (compile + unit tests). Later full PR HEADs `0576bf54873e2102bc162757e597776c71e92fc0` and `afb1b95a91ff97773c639a4af6c32ea87ce5639b` also passed workflows `51435261488` and `51435495902`; each `unit-tests` job completed `Compile source and tests` and `Run unit tests` successfully. These checks cover the new code and wiring; Kaggle live acceptance remains v13.
 - The current exact PR HEAD `245720589decc8c4ad1295f3cb30fbb906f54a33` also passed workflow `51435929588`; `Compile source and tests` and `Run unit tests` both success.
+- After the README/continuity refresh, exact PR HEAD `46322afffe35e9bef308d836fc2927d2d77d55af` also passed workflow `51436374662`; `Compile source and tests` and `Run unit tests` both success.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
