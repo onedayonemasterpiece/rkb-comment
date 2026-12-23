@@ -47,7 +47,7 @@ OpenCode CLI устанавливается официальным v2 installer 
 
 Если все проверенные варианты исчерпаны или inference недоступен, run остаётся `partial`; незавершённый пост не получает scan mark и должен быть перечитан следующим циклом. Успешный smoke подтверждает только доступность/ответ CLI, а не качество исторического triage. Сравнительное качество моделей проверяется отдельно на фиксированном вручную размеченном наборе; до этого все fallback остаются `quality unknown`. Подробный реестр: [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
-**Live evidence 24.12.2026:** clean signed-out v16 (`opencode-clean-smoke-20261223T230745Z-e2fa56b3`) подтвердил Big Pickle. v17 (`opencode-clean-smoke-20261223T231303Z-5cad4015`) проверил ещё 11 вариантов: 7 успешных, 3 no-route/model unavailable, 1 rate-limited timeout. Оба kernel runs завершились `COMPLETE`; ни ключ OpenCode, ни auth.json, ни VK session не передавались. См. inventory и RESTORE_CONTEXT §9.17.
+**Live evidence 24.12.2026:** clean signed-out v16/v17 подтвердили восемь бесплатных text models без OpenCode key/auth.json. Полный monitor v18 (`rkb-vk-comments-monitor-2612232330a63dfc`, kernel #18) тоже завершился `COMPLETE`: 35 физических inference requests, 34 успеха, один `provider_free_limit` у Big Pickle; после него fallback `opencode/deepseek-v4.1-flash-free` завершил цикл. 26 post assessments, 8 source samples, 6 high-confidence Preview candidates, zero VK writes. Каталог `/inference/v1/models` вернул HTTP403, но CLI inference продолжился. Полный per-model ledger, SQLite и queue lease evidence: inventory §16 и RESTORE_CONTEXT §9.18.
 
 ## DevCoveer launch path and evidence
 
@@ -163,3 +163,20 @@ This is an experimental split. Prefilter rejects and blocked samples can make ac
 - отсутствие VK write effects в этом Preview запуске.
 
 Нельзя считать все прочитанные wall items кандидатами. В Preview/candidate queue должны попасть только high-confidence `keep`, прошедшие strong historical-anchor и high-commentability gate. `maybe` и `exclude` не передаются в окна ChatGPT; в калибровке их полный текст доступен через временный `triage-audit.json`, а в production от них остаются только ID-level marks. Нельзя писать «прочитано 30 последовательных постов», если API вернул меньше 30 записей либо не подтверждено, что это исходный список постов без закреплённых/удалённых/недоступных элементов.
+
+## Live monitor v18 — 23.12.2026 (read-only preview)
+
+This run confirms that the existing Kaggle monitor and clean signed-out OpenCode fallback work together in one full cycle.
+
+- Kernel: existing private `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #18; no new slug.
+- Run: `rkb-vk-comments-monitor-2612232330a63dfc`; inner monitor `rkb-vk-monitor-20261223T233538Z`.
+- Kaggle `COMPLETE` at `2026-12-23T23:45:50.274059Z`; inner receipt `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- OpenCode v2.6.7 ran with a fresh HOME/XDG tree; no `OPENCODE_API_KEY`, host `auth.json` or OpenCode login/auth. The encrypted private credential input contained only the existing `VK_USER_TOKEN_RKB_COMMENTS`.
+- Primary Big Pickle produced one successful inference, then one `provider_free_limit`; fallback to `opencode/deepseek-v4.1-flash-free` continued. Physical requests=35, successful=34, quota rejection=1, triage errors=0. Post inference=26; source inference=9; vision inference=0.
+- Monitoring: 2,550 wall/sample posts fetched; 28 wall sources scanned; 27 new wall posts; 8 source samples completed; 26 post triage assessments; 6 passed the high-confidence gate.
+- Preview: six candidates; no comments or posts sent. VK requests=52, rate limit=false, VK writes=0.
+- SQLite exact readback: 872,448 bytes, SHA256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; latest run status `complete`, DB `metrics_json` exactly equals the inner receipt.
+- v15 checkpoint continuity: all 36 prior posts and 36 prior queue keys preserved; six new rows added. The Preview claim phase released seven entries from an expired 22-Dec lease and claimed the six new Preview candidates: pre-claim pending=26, post-claim pending=27, claimed=15. This is the expected two-phase queue behavior documented above, not data loss.
+- Outputs: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/`. Detailed ledger and hashes: [RESTORE_CONTEXT §9.18](../../RESTORE_CONTEXT.md#918-live-kaggle-monitor-v18-clean-signed-out-opencode-fallback---24122026) and [OpenCode inventory §16](OPENCODE_FREE_MODEL_INVENTORY.md#16-live-monitor-v18-fallback-executed-in-the-full-clean-signed-out-kaggle-cycle--24122026).
+
+**Boundary remains unchanged:** this is a read-only VK monitor and a Preview handoff. Do not send comments/posts from this monitor; VibePublish remains the only provider writer. Production scheduling and writer activation remain disabled.
