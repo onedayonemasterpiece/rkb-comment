@@ -364,7 +364,7 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 
 ## 9.11. Kaggle Version #12 — live acceptance updated metrics — 23.12.2026
 
-**Состояние на 11:51:12Z: RUNNING; push подтверждён, terminal output ещё отсутствует.** Локальный launcher процесс PID 222670 жив и циклически опрашивает Kaggle примерно каждые 5 секунд (последние события status-history — 11:51:02, 11:51:07, 11:51:12Z). `wchan=hrtimer_nanosleep` соответствует ожиданию между poll calls, а не зависанию. Отдельный read-only вызов Kaggle SDK с точным `version_label=v12` также вернул RUNNING, `failure_message` пустой; provider log_bytes=0, output_files=[]. Traceback/terminal receipt пока отсутствуют. Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
+**Состояние на 11:51:53Z: RUNNING; push подтверждён, terminal output ещё отсутствует.** Локальный launcher процесс PID 222670 жив и циклически опрашивает Kaggle примерно каждые 5 секунд (последние события status-history на локальной проверке — 11:51:02, 11:51:07, 11:51:12Z; отдельный точный API readback в 11:51:53Z вновь подтвердил RUNNING). `wchan=hrtimer_nanosleep` соответствует ожиданию между poll calls, а не зависанию. Отдельный read-only вызов Kaggle SDK с точным `version_label=v12` также вернул RUNNING, `failure_message` пустой; provider log_bytes=0, output_files=[]. Traceback/terminal receipt пока отсутствуют. Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
 
 - DevCoveer run ID: rkb-vk-comments-monitor-26122311458b3cda.
 - Kernel ref zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, Kaggle version #12.
@@ -375,6 +375,8 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 - Roster: 209 entries (110 communities /99 profiles). Budget kept comparable: 28 monitored wall slots, 10 crawler sample slots, 4 discovery pages. No VK writes enabled.
 - Launcher console: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher-console.log. PID file: artifacts/codex/kaggle/rkb-comment/metrics-v12-launcher.pid. Run root: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122311458b3cda/.
 - At latest readback run receipt/status history contain no terminal output yet. The exact v12 version remains RUNNING despite no provider log/output. Continue reconciling this same execution and its result artifacts; never infer completion from push or RUNNING alone.
+
+- Последняя проверка GitHub Actions: workflow 51325446152 завершился `success` на точном PR HEAD `73da896f0d5e1e6d0d4cce223926cee9d88b7a6a`; job `unit-tests`, включая `Compile source and tests` и `Run unit tests`, оба success. PR #1 остаётся open / unmerged.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
