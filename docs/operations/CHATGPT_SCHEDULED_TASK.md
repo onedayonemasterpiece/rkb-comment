@@ -94,6 +94,8 @@ Observed receipts provide a starting point, not a universal quota guarantee:
 
 Initial split for the next calibration iteration: **up to 28 monitored wall/source slots** (one new post per source, so no more than 28 logical post decisions) and **up to 10 crawler source samples** (no more than 10 logical source decisions). Keep the existing 4 discovery pages. With the existing sample flow this estimates up to 28 wall reads + 4 discovery reads + 20 profile/group-and-wall sample reads = 52 VK requests, within the current 60-request ceiling.
 
+**Important scheduling caveat:** these are upper bounds, not protected reservations. The current execution order is monitored walls first, discovery pages second, crawler source-sample triage last. If OpenCode raises a stop during monitored triage, discovery pages still advance and new IDs can enter the crawler backlog, but source-sample triage is skipped for this run. Therefore 28/10 does not yet guarantee that both model-driven streams get decisions before the quota is exhausted. v11 is the first live run that will show whether the split works with the current fallback. This caveat must be considered when interpreting zeros and deciding the next iteration's ordering/fair-share policy.
+
 This is an experimental split. Prefilter rejects and blocked samples can make actual model usage lower; fallback can make physical requests higher than logical decisions; optional vision calls are measured separately. After each real run, compare per-task and per-model requests, successful decisions, quota stops, shortlisted posts, source inclusions and crawler backlog. Adjust only from those receipts over successive iterations, not from assumptions. No production guarantee is claimed.
 
 
