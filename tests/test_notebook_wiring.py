@@ -81,6 +81,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
             "crawler_profiles_selected_for_monitoring",
             "crawler_communities_pending_after", "crawler_profiles_pending_after",
             "prefilter_passed", "opencode_attempted", "opencode_keep",
+            "opencode_maybe", "opencode_excluded", "opencode_decision_excluded",
+            "high_confidence_gate_passed", "high_confidence_gate_rejected",
             "opencode_triage_errors", "crawler_sample_posts_fetched",
         ):
             self.assertIn('"' + field + '"', module)
