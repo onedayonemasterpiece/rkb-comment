@@ -1979,8 +1979,9 @@ def run_preview_cycle(
         "opencode_excluded": 0, "opencode_maybe": 0, "opencode_triage_errors": 0,
         "shortlisted_posts_saved": 0,
         "discovery_pages": 0, "new_sources_discovered": 0, "source_samples": 0,
-        "source_sample_attempts": 0, "source_triage_attempted": 0,
-        "source_triage_assessed": 0, "source_triage_errors": 0,
+        "source_sample_attempts": 0, "crawler_sample_posts_fetched": 0,
+        "source_triage_attempted": 0, "source_triage_assessed": 0,
+        "source_triage_errors": 0,
         "sources_included": 0, "sources_reviewed": 0, "sources_excluded": 0,
         "blocked": 0, "errors": 0, "vk_requests_made": 0,
         "monitored_communities_total": monitored_before["community"],
@@ -2130,6 +2131,7 @@ def run_preview_cycle(
                         continue
                     metrics["source_samples"] += 1
                     metrics[f"crawler_{key}_samples_completed"] += 1
+                    metrics["crawler_sample_posts_fetched"] += len(sampled["sample"].get("posts") or [])
                     metrics["source_triage_attempted"] += 1
                     metrics[f"crawler_{key}_triage_attempted"] += 1
                     outcome = dict(triage_source(sampled["sample"]))
