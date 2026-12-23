@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя точка — 23.12.2026: Kaggle Notebook #8 завершился `COMPLETE` и полностью разобран. 20 источников / 20 новых постов: 1 пустой prefilter reject, 19 OpenCode decisions (10 exclude / 9 maybe), **0 новых keep**; семь Preview-записей пришли из checkpoint v7. Discovery: 4 страницы / 71 новых ID / 3 source samples (2 exclude, 1 review), без rate-limit. Найден false negative из-за пропуска `copy_history` у репоста о кирхе XIV века и перекос source sample к members. Добавлены repost-aware triage, fair sampling и optional gated vision; затем обнаружена и исправлена ошибка исполнения embedded modules. Kaggle Version #9 завершилась `ERROR` из-за `NameError: Portfolio is not defined`: ячейка с embedded sources объявляла строковые константы, но не исполняла модуль. VK requests не начались; SQLite readback v9 совпал с v8. В Notebook добавлен реальный `exec(compile(...))` для обоих модулей и проверка API; 81/81 локальных тестов проходят. Version #10 ещё не загружена; PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> Последняя точка — 23.12.2026: Kaggle Notebook #8 завершился `COMPLETE` и полностью разобран. 20 источников / 20 новых постов: 1 пустой prefilter reject, 19 OpenCode decisions (10 exclude / 9 maybe), **0 новых keep**; семь Preview-записей пришли из checkpoint v7. Discovery: 4 страницы / 71 новых ID / 3 source samples (2 exclude, 1 review), без rate-limit. Найден false negative из-за пропуска `copy_history` у репоста о кирхе XIV века и перекос source sample к members. Добавлены repost-aware triage, fair sampling и optional gated vision; затем обнаружена и исправлена ошибка исполнения embedded modules. Kaggle Version #9 завершилась `ERROR` из-за `NameError: Portfolio is not defined`: ячейка с embedded sources объявляла строковые константы, но не исполняла модуль. VK requests не начались; SQLite readback v9 совпал с v8. В Notebook добавлен реальный `exec(compile(...))` для обоих модулей и проверка API; 81/81 локальных тестов проходят. Kaggle Version #10 загружена, run `rkb-vk-comments-monitor-26122300221f71d7`, последний poll `QUEUED`, без failure_message. Notebook blob SHA `806598003e6fef68baae2037c450dcad998dc8ab`, module commit `4c50824d1f5f314307da8e662745127c87097e11`; private inputs готовы; checkpoint взят из v9 error output, SHA256 совпадает с v8 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`, 471040 bytes. Перед submit выполнен embedded cell в чистом namespace; API `Portfolio/VKReader/run_preview_cycle/collect_wall` присутствуют; launcher и все Notebook code cells compiled. **V10 runtime acceptance ещё не засчитана** — требуется terminal result, Kaggle log с `runtime_api_loaded=true`, outputs/audit и SQLite readback. PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ## 1. Назначение
 
@@ -169,6 +169,18 @@ TeleMax 19–20 декабря показал кандидатов по заго
 - Ветвь содержит per-run `triage-audit.json`, куда на калибровке записываются keep/maybe/exclude/prefilter, точный исходный текст, attachment text, permalink, source, deterministic signals и полный OpenCode decision; source samples также включаются. Это временный run artifact вне SQLite. В production full audit export отключить.
 - Ограничения crawler: 20 walls/run, 1 new post/source, 4 discovery pages × 25 IDs, 4 new source samples с максимум 5 posts/sample, максимум 24 OpenCode triage calls, 60 VK requests, pacing 2.0–4.5 сек. Communities discover через небольшие страницы публичного member list; profile roots — followers/friends/subscriptions; rotations чередуют relations.
 - Изолированный тестовый прогон исходников текущей ветки: 71/71 tests passed (Python 3.14; Notebook code cells compile). Это не GitHub Actions и не live Kaggle acceptance. Notebook с полным audit ещё не загружен и не прогонялся live.
+
+## 9.4. Kaggle Version #10 submission — 23.12.2026
+
+- Generic kernel: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, **Version #10**.
+- Run ID: `rkb-vk-comments-monitor-26122300221f71d7`.
+- Status at last poll: `QUEUED`, failure_message empty. Kaggle accepted the push and created three private inputs; terminal status not yet received.
+- Notebook blob SHA: `806598003e6fef68baae2037c450dcad998dc8ab`.
+- Embedded source commit: `4c50824d1f5f314307da8e662745127c87097e11`.
+- Private inputs: secret `zigomaro/rkb-vk-comments-secret-26122300221f71d7`; key `zigomaro/rkb-vk-comments-key-26122300221f71d7`; state `zigomaro/rkb-vk-comments-state-26122300221f71d7`.
+- State input is 471040 bytes. Its source artifact is the v9 error-run SQLite, but v9 SQLite was proven byte-identical to v8 checkpoint: SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`.
+- Before submission, the exact staged Notebook's embedded-source cell was executed in a clean Python namespace. It exported `Portfolio`, `VKReader`, `run_preview_cycle`, `collect_wall`; all Notebook cells and launcher compiled; exact Git blob SHA matched. This specifically guards against v9's missing module execution.
+- v10 has not yet been accepted. After terminal state, first confirm Kaggle log contains `runtime_api_loaded=true` before trusting any later metrics; then inspect audit, repost decisions, fair relation sampling, optional visual counters, Preview inherited vs newly selected, and independent SQLite readback. No duplicate run while v10 is queued/running.
 
 ## 9.3. Полный разбор successful v8 и изменения после него — 23.12.2026
 
