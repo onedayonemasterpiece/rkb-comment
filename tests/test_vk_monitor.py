@@ -726,6 +726,9 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(audit_rows[0]["triage"]["decision"], "prefilter_excluded")
         self.assertEqual(audit_rows[1]["triage"]["decision"], "keep")
         self.assertEqual(result["prefilter_excluded"], 1)
+        self.assertEqual(result["opencode_decision_excluded"], 0)
+        self.assertEqual(result["high_confidence_gate_passed"], 1)
+        self.assertEqual(result["high_confidence_gate_rejected"], 0)
         self.assertEqual(result["shortlisted_posts_saved"], 1)
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 1)
         store.close()
@@ -1243,6 +1246,72 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(metrics["candidate_queue_pending_after"], 0)
         self.assertEqual(metrics["stop_reason"], "completed")
         self.assertEqual(metrics["stop_stage"], "cycle_complete")
+        store.close()
+
+
+
+    def test_collect_wall_separates_model_exclude_from_high_confidence_gate_rejection(self):
+        posts = [
+            {"id": 1001, "date": 400, "text": "Дом построен в 1905 году в Славске."},
+            {"id": 1002, "date": 399, "text": "Историческое здание сносят в Калининграде после долгой борьбы."},
+            {"id": 1003, "date": 398, "text": "Улица города и старый дом, история местных жителей."},
+            {"id": 1004, "date": 397, "text": "Рекламное сообщение о скидке."},
+        ]
+        reader, store = VKReader(
+            "fixture",
+            transport=lambda method, params: {"response": {"count": len(posts), "items": posts}},
+        ), Portfolio()
+        store.add_source(-10, "Local source")
+
+        decisions = {
+            1001: ("keep", False),
+            1002: ("keep", True),
+            1003: ("maybe", False),
+            1004: ("exclude", False),
+        }
+
+        def triage(post, source, prefilter):
+            decision, media_unverified = decisions[post["id"]]
+            if decision == "keep":
+                return {
+                    "post_id": post["id"], "decision": decision,
+                    "history_relevance": "strong", "regional_relevance": "explicit",
+                    "historical_anchor": "strong", "commentability": "high",
+                    "media_unverified": media_unverified, "score": 95,
+                    "reason": "A specific local historical anchor supports a useful addition.",
+                    "signals": ["named_historical_anchor"],
+                }
+            if decision == "maybe":
+                return {
+                    "post_id": post["id"], "decision": decision,
+                    "history_relevance": "plausible", "regional_relevance": "implicit",
+                    "historical_anchor": "plausible", "commentability": "medium",
+                    "media_unverified": False, "score": 55,
+                    "reason": "A local context exists but needs a stronger anchor.",
+                    "signals": ["local_context"],
+                }
+            return {
+                "post_id": post["id"], "decision": decision,
+                "history_relevance": "weak", "regional_relevance": "implicit",
+                "historical_anchor": "none", "commentability": "low",
+                "media_unverified": False, "score": 10,
+                "reason": "No useful historical contribution is available.",
+                "signals": [],
+            }
+
+        result = collect_wall(
+            reader, store, store.sources()[0], pages=1, max_new_posts=4,
+            triage_post=triage,
+        )
+        self.assertEqual(result["opencode_attempted"], 4)
+        self.assertEqual(result["opencode_assessed"], 4)
+        self.assertEqual(result["opencode_keep"], 2)
+        self.assertEqual(result["opencode_maybe"], 1)
+        self.assertEqual(result["opencode_decision_excluded"], 1)
+        self.assertEqual(result["high_confidence_gate_passed"], 1)
+        self.assertEqual(result["high_confidence_gate_rejected"], 1)
+        self.assertEqual(result["opencode_excluded"], 2)
+        self.assertEqual(result["shortlisted_posts_saved"], 1)
         store.close()
 
 
