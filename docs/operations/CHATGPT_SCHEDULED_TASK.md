@@ -47,6 +47,56 @@
 
 **Текущий статус:** Kaggle #10 работал только с `opencode/big-pickle`; альтернативные модели там не вызывались. В текущей ветке Notebook добавлены key-bound inventory через OpenCode API, сохранение `opencode-model-inventory.json`, переход к следующей доступной free text chat model только при `provider_free_limit`, фиксация попыток и model provenance в receipt/audit. Это изменение исходников, а не live acceptance: до следующего Kaggle run нельзя утверждать, что список получен, fallback сработал или альтернатива качественна. Подробности: [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
+## DevCoveer launch path and evidence
+
+This project launches Kaggle **through the existing RKB DevCoveer workspace**, not through the Kaggle connector in ChatGPT.
+
+- DevCoveer project: `regional-knowledge-base`, workspace `/home/dev/projects/regional-knowledge-base`.
+- Use the existing RKB launcher and official Kaggle Python SDK/CLI. Preserve the private kernel identity `zigomaro/rkb-vk-comments-monitor`; upload a new version of that same kernel rather than creating a second notebook slug.
+- The existing launcher loads `KAGGLE_RKB_USERNAME` and `KAGGLE_RKB_KEY` from `/home/dev/.env`; the dedicated VK session is `VK_USER_TOKEN_RKB_COMMENTS`; the OpenCode key is taken from the protected RKB/local OpenCode auth source. Never print or copy credential values into logs, Git, Notebook output or reports.
+- Before a run, read the current RKB workspace `AGENTS.md`, `.agents/skills/kaggle-warm-debugging/SKILL.md`, and the skill references for RKB profile, lifecycle and evidence. Also follow the repo-level [AGENTS.md](../../AGENTS.md).
+- Reconcile the exact kernel/version state and previous launcher receipt before starting. Never create a duplicate while a prior version is queued/running or its outcome is uncertain. After launch, read the exact version to terminal, then use the existing launcher to download that version's output manifest, log, receipt, audit, preview and SQLite checkpoint.
+- Kaggle kernel status `COMPLETE` and monitor receipt status `partial` are not contradictory: the former means the notebook process terminated successfully; the latter means the monitoring/crawler stages intentionally stopped early.
+
+A previous ChatGPT Kaggle-connector permission error is **not** a project access blocker. The valid RKB route uses DevCoveer and its configured Kaggle CLI/SDK credentials. Do not retry through the Kaggle connector or invent another credential/launch path.
+
+## Per-run progress metrics (UR-029)
+
+Every receipt must expose numeric values, including explicit zeros, for the current run and the before/after state where applicable. Keep these groups separate.
+
+| Group | Required fields / interpretation |
+|---|---|
+| Configured and monitored roster | `guide_registry_communities_configured`, `guide_registry_profiles_configured`; `monitored_communities_total`, `monitored_profiles_total`, plus `*_total_after` |
+| Monitored batch | `monitor_communities_selected`, `monitor_profiles_selected`, `monitor_communities_scanned`, `monitor_profiles_scanned`, and blocked counts |
+| Crawler inventory | `crawler_communities_total`, `crawler_profiles_total`, new unique discoveries `crawler_communities_added`, `crawler_profiles_added`, before/after pending counts |
+| Crawler roots/pages | `crawler_community_root_pages_scanned`, `crawler_profile_root_pages_scanned`, overall discovery pages and VK request count |
+| Posts from monitored walls | `wall_items_fetched`, `new_posts_seen`, `wall_items_skipped`, `prefilter_passed`, `prefilter_excluded`, and `posts_fetched_total` |
+| OpenCode post triage | `opencode_attempted`, `opencode_assessed`, `opencode_keep`, `opencode_maybe`, `opencode_excluded`, `opencode_triage_errors`, `shortlisted_posts_saved` |
+| Crawler source analysis | sample attempts/completions by community/profile, `crawler_sample_posts_fetched`, source-triage attempts/assessments/errors, include/review/exclude, and selected-for-monitoring counts by type |
+| Candidate state | `candidate_rows_enqueued`, `candidate_queue_pending_after`, crawler backlog before and after |
+| OpenCode physical usage | actual attempts, successful requests, quota rejections and errors by model and task class (post/source/vision); preserve exact model IDs and attempt outcomes in the receipt |
+
+Definitions matter:
+- “Crawler total” is the count of unique discovered entities in the crawler registry, split by signed owner ID (negative = community; positive = personal profile). It is not the number of root sources whose public lists were scanned. Root/page counts are separate.
+- A discovered entity may exist in crawler history and later also be part of the permanent monitored roster. Those are different stages; do not combine them into one count.
+- Crawler sample posts are reported separately from monitored wall posts. Add them only in the explicitly named `posts_fetched_total`.
+- OpenCode `keep` is the model's decision, not a saved candidate. `shortlisted_posts_saved` is counted only after the current high-confidence gate.
+- Logical decisions and physical model requests are different: one logical decision can generate several provider attempts during model fallback. Never label logical decisions as API request count.
+- Zeros are valid but must be explainable by an empty queue, no new posts, blocked source, quota stop, request budget or a stage not reached. Do not fabricate activity or force every metric to be non-zero in a single run.
+
+## Initial empirical budget — experiment 1
+
+Observed receipts provide a starting point, not a universal quota guarantee:
+
+- v7 completed 39 successful `big-pickle` post assessments before the next request returned `provider.free-limit` with `retryAfterMs=3771000`.
+- v8 completed 19 post assessments plus 3 crawler source decisions (22 logical text decisions) without a quota stop.
+- v10 completed zero triage decisions because the first post request hit the prior `big-pickle` quota state. It is not evidence that the per-run capacity is zero.
+
+Initial split for the next calibration iteration: **up to 28 monitored wall/source slots** (one new post per source, so no more than 28 logical post decisions) and **up to 10 crawler source samples** (no more than 10 logical source decisions). Keep the existing 4 discovery pages. With the existing sample flow this estimates up to 28 wall reads + 4 discovery reads + 20 profile/group-and-wall sample reads = 52 VK requests, within the current 60-request ceiling.
+
+This is an experimental split. Prefilter rejects and blocked samples can make actual model usage lower; fallback can make physical requests higher than logical decisions; optional vision calls are measured separately. After each real run, compare per-task and per-model requests, successful decisions, quota stops, shortlisted posts, source inclusions and crawler backlog. Adjust only from those receipts over successive iterations, not from assumptions. No production guarantee is claimed.
+
+
 ## Аудит всех решений во время калибровки
 
 В калибровочной фазе ChatGPT обязан просматривать **все строки** `triage-audit.json`, а не только high-confidence Preview:
