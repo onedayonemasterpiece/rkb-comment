@@ -1966,6 +1966,9 @@ def run_preview_cycle(
     monitored_before = monitored_counts()
     crawler_before = crawler_counts()
     crawler_pending_before = crawler_counts("new")
+    candidate_queue_pending_before = int(store.db.execute(
+        "SELECT COUNT(*) FROM candidate_queue WHERE status='pending'"
+    ).fetchone()[0])
     sources = store.sources(wall_sources)
     selected_by_kind = {
         "community": sum(1 for source in sources if source.get("kind") == "community"),
@@ -1982,6 +1985,20 @@ def run_preview_cycle(
         "source_sample_attempts": 0, "crawler_sample_posts_fetched": 0,
         "source_triage_attempted": 0, "source_triage_assessed": 0,
         "source_triage_errors": 0,
+        "crawler_community_sample_posts_fetched": 0,
+        "crawler_profile_sample_posts_fetched": 0,
+        "crawler_community_samples_blocked": 0,
+        "crawler_profile_samples_blocked": 0,
+        "crawler_community_sample_errors": 0,
+        "crawler_profile_sample_errors": 0,
+        "crawler_community_sources_included": 0,
+        "crawler_community_sources_reviewed": 0,
+        "crawler_community_sources_excluded": 0,
+        "crawler_community_sources_blocked": 0,
+        "crawler_profile_sources_included": 0,
+        "crawler_profile_sources_reviewed": 0,
+        "crawler_profile_sources_excluded": 0,
+        "crawler_profile_sources_blocked": 0,
         "sources_included": 0, "sources_reviewed": 0, "sources_excluded": 0,
         "blocked": 0, "errors": 0, "vk_requests_made": 0,
         "monitored_communities_total": monitored_before["community"],
@@ -1994,18 +2011,26 @@ def run_preview_cycle(
         "crawler_profiles_total": crawler_before["profile"],
         "crawler_communities_pending_before": crawler_pending_before["community"],
         "crawler_profiles_pending_before": crawler_pending_before["profile"],
+        "crawler_community_root_pages_attempted": 0,
+        "crawler_profile_root_pages_attempted": 0,
         "crawler_community_root_pages_scanned": 0,
         "crawler_profile_root_pages_scanned": 0,
+        "crawler_community_root_pages_blocked": 0,
+        "crawler_profile_root_pages_blocked": 0,
         "crawler_communities_added": 0, "crawler_profiles_added": 0,
         "crawler_community_sample_attempts": 0, "crawler_profile_sample_attempts": 0,
         "crawler_community_samples_completed": 0, "crawler_profile_samples_completed": 0,
         "crawler_community_triage_attempted": 0, "crawler_profile_triage_attempted": 0,
         "crawler_community_triage_assessed": 0, "crawler_profile_triage_assessed": 0,
         "crawler_community_triage_errors": 0, "crawler_profile_triage_errors": 0,
+        "candidate_queue_pending_before": candidate_queue_pending_before,
+        "retry_after_ms": None,
         "crawler_communities_selected_for_monitoring": 0,
         "crawler_profiles_selected_for_monitoring": 0,
     }
     stop_reason = None
+    stop_stage = None
+    current_stage = "monitor_wall_triage"
     try:
         metrics["wall_source_batch_limit"] = len(sources)
         for source in sources:
@@ -2029,12 +2054,14 @@ def run_preview_cycle(
                     metrics[target] += result.get(key, 0)
                 if result.get("stop_reason"):
                     stop_reason = result["stop_reason"]
+                    stop_stage = current_stage
                     metrics["stop_context"] = result.get("stop_context", "")
                     if "retry_after_ms" in result:
                         metrics["retry_after_ms"] = result["retry_after_ms"]
                     break
             except TriageUnavailable as exc:
                 stop_reason = exc.reason
+                stop_stage = current_stage
                 if exc.context:
                     metrics["stop_context"] = exc.context
                 if exc.retry_after_ms is not None:
@@ -2043,6 +2070,7 @@ def run_preview_cycle(
             except VKAPIError as exc:
                 if exc.code in RATE_LIMIT_ERRORS:
                     stop_reason = f"vk_rate_limit_{exc.code}"
+                    stop_stage = current_stage
                     break
                 if exc.code in PRIVACY_ERRORS:
                     with store.db:
@@ -2058,8 +2086,10 @@ def run_preview_cycle(
                     metrics["errors"] += 1
             except VKRequestBudgetExceeded:
                 stop_reason = "vk_request_budget_exhausted"
+                stop_stage = current_stage
                 break
 
+        current_stage = "crawler_discovery"
         # A model quota/availability stop does not prevent VK discovery pages from
         # advancing their existing cursors. This preserves crawler intake even when
         # source triage must wait for another run; VK rate limits still stop discovery.
@@ -2095,27 +2125,35 @@ def run_preview_cycle(
                 position += 1
             for _, root_id, relation in jobs:
                 root_kind = "community" if root_id < 0 else "profile"
+                metrics[f"crawler_{root_kind}_root_pages_attempted"] += 1
                 try:
                     result = discover_one_page(reader, store, root_id, relation, count=25)
                     metrics["discovery_pages"] += 1
-                    metrics[f"crawler_{'community' if root_kind == 'community' else 'profile'}_root_pages_scanned"] += 1
+                    if result["status"] == "blocked":
+                        metrics["blocked"] += 1
+                        metrics[f"crawler_{root_kind}_root_pages_blocked"] += 1
+                    else:
+                        metrics[f"crawler_{root_kind}_root_pages_scanned"] += 1
                     new_ids = result.get("new_profiles", [])
                     metrics["new_sources_discovered"] += len(new_ids)
                     metrics["crawler_communities_added"] += sum(1 for user_id in new_ids if user_id < 0)
                     metrics["crawler_profiles_added"] += sum(1 for user_id in new_ids if user_id > 0)
-                    metrics["blocked"] += int(result["status"] == "blocked")
                 except VKAPIError as exc:
                     if exc.code in RATE_LIMIT_ERRORS:
                         stop_reason = f"vk_rate_limit_{exc.code}"
+                        stop_stage = current_stage
                         break
                     if exc.code in PRIVACY_ERRORS:
                         metrics["blocked"] += 1
+                        metrics[f"crawler_{root_kind}_root_pages_blocked"] += 1
                     else:
                         metrics["errors"] += 1
                 except VKRequestBudgetExceeded:
                     stop_reason = "vk_request_budget_exhausted"
+                    stop_stage = current_stage
                     break
 
+        current_stage = "crawler_source_sampling"
         if stop_reason is None:
             for discovered in store.pending_profiles(profile_samples):
                 sampled = None
@@ -2127,11 +2165,19 @@ def run_preview_cycle(
                 try:
                     sampled = sample_profile(reader, store, user_id, posts=5)
                     if sampled["status"] != "sampled":
-                        metrics["blocked"] += int(sampled["status"] == "blocked")
+                        if sampled["status"] == "blocked":
+                            metrics["blocked"] += 1
+                            metrics[f"crawler_{key}_samples_blocked"] += 1
+                            metrics[f"crawler_{key}_sources_blocked"] += 1
+                        else:
+                            metrics[f"crawler_{key}_sample_errors"] += 1
+                            metrics["errors"] += 1
                         continue
                     metrics["source_samples"] += 1
                     metrics[f"crawler_{key}_samples_completed"] += 1
-                    metrics["crawler_sample_posts_fetched"] += len(sampled["sample"].get("posts") or [])
+                    sample_post_count = len(sampled["sample"].get("posts") or [])
+                    metrics["crawler_sample_posts_fetched"] += sample_post_count
+                    metrics[f"crawler_{key}_sample_posts_fetched"] += sample_post_count
                     metrics["source_triage_attempted"] += 1
                     metrics[f"crawler_{key}_triage_attempted"] += 1
                     outcome = dict(triage_source(sampled["sample"]))
@@ -2149,6 +2195,7 @@ def run_preview_cycle(
                     metrics["source_triage_errors"] += 1
                     metrics[f"crawler_{key}_triage_errors"] += 1
                     stop_reason = exc.reason
+                    stop_stage = current_stage
                     if exc.context:
                         metrics["stop_context"] = exc.context
                     if exc.retry_after_ms is not None:
@@ -2157,14 +2204,19 @@ def run_preview_cycle(
                 except VKAPIError as exc:
                     if exc.code in RATE_LIMIT_ERRORS:
                         stop_reason = f"vk_rate_limit_{exc.code}"
+                        stop_stage = current_stage
                         break
                     if exc.code in PRIVACY_ERRORS:
                         metrics["blocked"] += 1
+                        metrics[f"crawler_{key}_samples_blocked"] += 1
+                        metrics[f"crawler_{key}_sources_blocked"] += 1
                         continue
                     metrics["errors"] += 1
+                    metrics[f"crawler_{key}_sample_errors"] += 1
                     continue
                 except VKRequestBudgetExceeded:
                     stop_reason = "vk_request_budget_exhausted"
+                    stop_stage = current_stage
                     break
 
                 decision = outcome.get("decision")
@@ -2172,6 +2224,7 @@ def run_preview_cycle(
                 if decision == "include":
                     store.assess_profile(discovered["user_id"], "included", reason)
                     metrics["sources_included"] += 1
+                    metrics[f"crawler_{key}_sources_included"] += 1
                     selected_metric = (
                         "crawler_communities_selected_for_monitoring"
                         if key == "community" else "crawler_profiles_selected_for_monitoring"
@@ -2180,9 +2233,11 @@ def run_preview_cycle(
                 elif decision == "review":
                     store.assess_profile(discovered["user_id"], "review", reason)
                     metrics["sources_reviewed"] += 1
+                    metrics[f"crawler_{key}_sources_reviewed"] += 1
                 else:
                     store.assess_profile(discovered["user_id"], "excluded", reason)
                     metrics["sources_excluded"] += 1
+                    metrics[f"crawler_{key}_sources_excluded"] += 1
 
         metrics["candidate_rows_enqueued"] = store.enqueue_candidates(100)
         queue = store.list_pending_candidates(30)
@@ -2203,6 +2258,13 @@ def run_preview_cycle(
         status = "partial" if stop_reason or metrics["errors"] else "complete"
         if stop_reason:
             metrics["stop_reason"] = stop_reason
+            metrics["stop_stage"] = stop_stage or current_stage
+        elif metrics["errors"]:
+            metrics["stop_reason"] = "completed_with_errors"
+            metrics["stop_stage"] = "cycle_finished_with_errors"
+        else:
+            metrics["stop_reason"] = "completed"
+            metrics["stop_stage"] = "cycle_complete"
         metrics["vk_requests_made"] = reader.request_count
         metrics["vk_rate_limited"] = reader.rate_limited
         store.finish_run(run_id, status, metrics)
