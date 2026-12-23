@@ -132,7 +132,7 @@
 
 - В PR #1 находятся prototype/vk_monitor.py, tests/test_vk_monitor.py, notebooks/vk-monitor-prototype.ipynb и документация.
 - В текущем test file 21 fixture test functions. Последний зафиксированный локальный прогон дал 20 passed до добавления последнего reservation test; повторный прогон нужен.
-- Durable DevCoveer inbox endpoint/tools ещё не реализованы/не установлены. Kaggle connector в последней проверке вернул Unauthenticated; Notebook не запускался. Live VK wall read и получение реальных candidate receipts не выполнялись.
+- Durable DevCoveer inbox endpoint/tools для потоковой передачи review ещё не реализованы; это отдельный future handoff, не текущий путь. При этом **Kaggle launch/control plane уже работает через DevCoveer RKB workspace**: официальный Kaggle SDK/CLI, protected inputs и стабильный private kernel zigomaro/rkb-vk-comments-monitor. Run v6, v8, v10 реально завершались в Kaggle; в v10 получены terminal status, receipt, audit, Preview, SQLite и log. Исторический Unauthenticated от ChatGPT Kaggle connector относился только к этому connector и не является блокером DevCoveer route.
 - Старый preview-outbox.json оставлен только как диагностический output; он не является устойчивым транспортом и не должен описываться как рабочий scheduled handoff.
 
 ## 9. Discovery и портфель наблюдаемых источников
@@ -149,7 +149,7 @@
 
 Каждый список получает независимый cursor. Общий реестр seen user IDs предотвращает повторный sampling; отдельный discovery_hits сохраняет все причины/пути, по которым профиль был найден. Для нового профиля берутся только несколько последних публичных постов; ChatGPT решает include/exclude. Закрытые списки/стены отмечаются blocked и не обходятся.
 
-Первый пилотный budget — 2 discovery pages на запуск и до 5 profile samples по 5 последних постов. Параметры временные; оптимум устанавливается по реальным run receipts и VK API throttling.
+Исторический ранний бюджет (2 discovery pages / до 5 samples) заменён текущим экспериментом №1: до 4 discovery pages, до 28 wall/source slots и до 10 crawler source samples; VK request ceiling 60. Это ограничение/сплит ещё надо принять по live receipt с раздельными метриками monitoring и crawler; не считать постоянной квотой.
 
 ## 10. Тестовые этапы и текущий кодовый MVP-slice
 
@@ -163,7 +163,19 @@
 - docs/operations/CHATGPT_SCHEDULED_TASK.md — Preview task prompt для connected DevCoveer inbox;
 - docs/research/corpus-schema.md — исходные посты, RKB evidence, опубликованные комментарии и replies.
 
-Последний зафиксированный локальный прогон: 20 tests passed до добавления последнего reservation test; suite теперь содержит 21 test function и должен быть повторно запущен. Это synthetic transport, не live VK/Kaggle acceptance.
+Состояние на 23.12.2026: unit tests и wiring tests выполняются в GitHub Actions; фактическое CI подтверждается run для точного HEAD. Live Kaggle run v10 через DevCoveer завершился COMPLETE, а monitor receipt — partial: 100 wall items, один post triage остановлен на provider_free_limit, VK rate limit не было. Это подтверждает работающий DevCoveer→Kaggle SDK/CLI route; ChatGPT Kaggle connector не используется. Durable inbox/per-candidate review write по-прежнему не реализованы. Ни одного комментария VK не опубликовано.
 
-Kaggle connector был unauthenticated, частный notebook не создан и не запускался; live VK API без токена возвращает token-required. DevCoveer inbox/tools и per-candidate review write ещё не реализованы/не установлены. Ни одного комментария VK не опубликовано.
+## 11. Прозрачные метрики и первый эксперимент баланса — 23.12.2026
 
+UR-029 требует считать отдельно состояние roster, выборку этого запуска, результат чтения, post triage, crawler discovery/source triage и физические model requests.
+
+Текущая базовая арифметика:
+- permanent guide roster на v10: **110 сообществ + 99 личных профилей**;
+- crawler totals — unique discovered IDs, отдельно по знаку owner_id; корневые discovery pages считаются отдельно;
+- v7: 39 успешных post assessments до следующего provider_free_limit (retryAfterMs 3,771,000);
+- v8: 19 post assessments + 3 crawler source decisions = 22 logical text decisions, без quota stop;
+- v10: 0 assessments, потому что первая попытка попала в уже исчерпанный big-pickle limit; это не оценка ёмкости нового запуска.
+
+Эксперимент №1: **28 мониторинговых wall/source slots + 10 crawler source samples**, один новый post на monitored source, 4 discovery pages, 60 VK requests. Полные 10 crawler samples требуют до 20 VK API calls (profile/group read + wall read), плюс до 28 wall reads и 4 discovery reads — ориентир 52 из 60. Логические решения и физические OpenCode model requests (с fallback и optional vision) должны учитываться отдельно.
+
+Смысл первой итерации — не доказать квоту числом 38, а получить измерение в одном run и проверить, растут ли оба потока. Следующие корректировки — только по реальным receipt: доля использованной квоты по каждой модели и task type, количество успешных post/source decisions, include/shortlist, backlog до/после и stop reason. Подробные определения метрик и control-plane находятся в [UR-029](../requirements/USER_REQUIREMENTS.md), [runbook](../operations/CHATGPT_SCHEDULED_TASK.md) и [RESTORE_CONTEXT](../../RESTORE_CONTEXT.md).
