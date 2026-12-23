@@ -53,7 +53,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("opencode-model-inventory.json", runtime)
         self.assertIn('if reason == "provider_free_limit" and model is None and not files:', runtime)
         self.assertIn("OPENCODE_EXHAUSTED_MODELS.add(candidate_model)", runtime)
-        self.assertIn('"opencode_model_id": OPENCODE_LAST_USED_MODEL', runtime)
+        self.assertIn('validated["opencode_model_id"]', runtime)
         self.assertIn('"opencode_model_usage": list(OPENCODE_MODEL_USAGE)', cycle)
         self.assertIn('"opencode_free_model_inventory_status"', cycle)
 
