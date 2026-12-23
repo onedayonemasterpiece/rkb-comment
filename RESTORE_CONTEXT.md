@@ -538,7 +538,7 @@ PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до с
   - output/triage-audit.json: 139,975 bytes, SHA256 7e0499b91365e7fd04c2b6e41b95a35479bdfa1b60f5db9dce919ae9cb5fb280;
   - output/vk-monitor.sqlite3: 712,704 bytes, SHA256 as above;
   - output/opencode-model-inventory.json: 210 bytes, SHA256 d9af9c548ef0b6451e5687dfd6f7e669e62ba98e42af7d3912fd4c75a3ffd0d2;
-  - output/rkb-vk-comments-monitor.log: 28,321 bytes, SHA256 19a9ee3bb57caef3bdd613e0b6e643a5665db7c8a4693ec1fad6821e19f7d.
+  - output/rkb-vk-comments-monitor.log: 28,321 bytes, SHA256 19a9ee3bb57caef3bdd613e0b6e643a5665db7c8a4693ec1fad6820c80947afe.
   - launcher receipt: 24,506 bytes, SHA256 5a7166d7a1631aeb057c8fc6478c87033b7190e4fa0539825100d14d7adf2450.
 
 **Next state:** v13 SQLite above is the sole checkpoint for v14. Do not revert to v12/v11/v10.
