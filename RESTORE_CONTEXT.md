@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя точка — 23.12.2026. v6 — принятый live smoke test triage (20 high-confidence shortlist). v7 — реальный failed Kaggle run из-за OpenCode `provider.free-limit`/HTTP 429. Из частичной SQLite вручную восстановлены и проверены все 47 scan marks по оригинальным VK-стенам 24 сообществ: 7 keep, 12 maybe, 21 exclude, 7 prefilter_excluded. Одно подтверждённое false negative — анонс выставки «Багаж истории» о первых переселенцах региона; prompt и deterministic markers скорректированы. В ветке добавлен per-run `triage-audit.json` на всю категорию решений и лимиты crawler. Изолированная локальная проверка — 71/71 tests passed; новая версия Notebook ещё не отправлена в Kaggle/live. PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> Последняя точка — 23.12.2026: live Kaggle Notebook #8 завершился `COMPLETE` и все output-файлы скачаны. Он просмотрел 20 источников и 20 новых постов: 1 пустой prefilter reject, 19 OpenCode assessments (10 exclude / 9 maybe), **0 новых keep**. 7 Preview-кандидатов пришли из checkpoint v7, а не были отобраны v8. Discovery: 4 страницы / 71 новых ID / 3 source samples (2 exclude, 1 review), rate-limit отсутствовал. Полный разбор выявил пропуск текста `copy_history` у репоста о кирхе XIV века и смещение source sample к members. Repost-aware triage, fair source sampling и необязательная gated vision-проверка добавлены; 78/78 локальных regression/wiring тестов проходят. Новая версия ещё не загружена в Kaggle, v9 не запускался. PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ## 1. Назначение
 
@@ -155,7 +155,7 @@ TeleMax 19–20 декабря показал кандидатов по заго
 
 Остальные темы v6 пока не получили достаточной точечной RKB-поддержки в этом проходе. Следующий шаг — отдельно проверить конкретные утверждения и страницы источников по оставшимся постам; пока не писать комментарии. Четыре записи без original_text (883606, 883604, 883590, 883519) требуют отдельного просмотра media; текст описания видео — не замена просмотра самого видео.
 
-- **Live v8 status:** private generic kernel `zigomaro/rkb-vk-comments-monitor`, version 8, run ID `rkb-vk-comments-monitor-261222231936df33`. Точный Notebook payload с embedded module commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` и три private inputs (session/key/v7 SQLite checkpoint) успешно загружены; status перешёл QUEUED → RUNNING. На последней проверке run ещё RUNNING, terminal receipts/output не скачаны. Не считать приёмку завершённой.
+- **Live v8 status (исправлено по terminal receipt):** private generic kernel `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, version 8; run ID `rkb-vk-comments-monitor-261222231936df33` завершился `COMPLETE`. Module commit внутри Notebook на тот момент: `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74`. Скачать удалось все 5 output files: `preview-outbox.json`, `run-receipt.json`, `triage-audit.json`, `vk-monitor.sqlite3`, `rkb-vk-comments-monitor.log`. Это окончательный receipt; старое сообщение о `RUNNING` было промежуточным, уже не актуально.
 - **Legacy retention finding:** v7 checkpoint содержит 20 v6 candidate_queue rows (18 старых keep + 2 maybe), все `claimed` и имеют `effects.stage=preview_reserved`; candidate_claims — один active 20-item lease. Candidate_reviews=0, comment_threads=0, comment_replies=0, published effects=0. Claim SQL исключает их из повторной выдачи, но payload всё ещё занимает SQLite. Перед production нужна отдельная узкая миграция, удаляющая только эти legacy preview_reserved rows/claims/posts и оставляющая ID-level marks; реальную previewed/published историю не трогать.
 
 ## 9.2 Ручной аудит failed run v7 и калибровка — 23.12.2026
@@ -169,6 +169,44 @@ TeleMax 19–20 декабря показал кандидатов по заго
 - Ветвь содержит per-run `triage-audit.json`, куда на калибровке записываются keep/maybe/exclude/prefilter, точный исходный текст, attachment text, permalink, source, deterministic signals и полный OpenCode decision; source samples также включаются. Это временный run artifact вне SQLite. В production full audit export отключить.
 - Ограничения crawler: 20 walls/run, 1 new post/source, 4 discovery pages × 25 IDs, 4 new source samples с максимум 5 posts/sample, максимум 24 OpenCode triage calls, 60 VK requests, pacing 2.0–4.5 сек. Communities discover через небольшие страницы публичного member list; profile roots — followers/friends/subscriptions; rotations чередуют relations.
 - Изолированный тестовый прогон исходников текущей ветки: 71/71 tests passed (Python 3.14; Notebook code cells compile). Это не GitHub Actions и не live Kaggle acceptance. Notebook с полным audit ещё не загружен и не прогонялся live.
+
+## 9.3. Полный разбор successful v8 и изменения после него — 23.12.2026
+
+### Фактические результаты v8
+
+Kaggle version #8 / run `rkb-vk-monitor-20261222T232447Z`:
+- 20 sources scanned, 20 wall pages, 1972 wall items fetched, 20 new posts.
+- 1 `prefilter_excluded` (пустой пост без текста и вложений); OpenCode оценил 19: 10 `exclude`, 9 `maybe`.
+- `shortlisted_posts_saved=0`: новых keep не было.
+- `preview-outbox.json` всё же содержал 7 кандидатов из checkpoint v7. Их нельзя считать результатом v8.
+- 4 discovery pages, 71 new discovered ID, 3 source samples: 2 exclude, 1 review; 1 privacy/API blocked. 32 VK requests, errors=0, VK rate limit=false, pacing 2,0–4,5 s.
+- OpenCode v2.6.7 / `opencode/big-pickle` работал внутри Kaggle. VK comments/posts sent=false.
+
+Из SQLite независимым readback подтверждены: 210 sources, 27 posts, 27 candidate_queue rows, 27 preview_reserved effects, 67 aggregated scan marks; comment_threads и comment_replies не появились. 7 Preview rows — новые v7 keeps в checkpoint, а остальные reservation rows — прежние v6/старые защищённые candidate reservations. Повторную выдачу блокирует effects lock; перед production остаётся отдельный legacy retention вопрос, не удалять реальные previewed/published threads.
+
+### Что v8 показал по качеству
+
+- Большинство 10 excludes обоснованы: современные яхтенные/туристические промо-посты, бытовой контент, лазертаг, актуальные поездки/очереди и т.п. не содержали исторической основы.
+- Часть maybe действительно остаётся слабо привязанной: общие туристические подборки башен/замков без конкретного объекта и пустые медиа-посты. Их нельзя автоматически переводить в keep.
+- Есть пограничные полезные посты: маршрут по виллам Марауненхофа с улицами Тельмана/Гоголя; сообщение об инклюзивной экскурсии по Правдинску и Железнодорожному с фото кирх/замков. Для них можно просить visual review только если фото может установить конкретный объект и текст уже задаёт историческую тему.
+- **Подтверждённый false negative:** [`wall-43714477_1175`](https://vk.com/wall-43714477_1175). В короткой подводке нет деталей, но VK `copy_history` содержит оригинальный рассказ о кирхе Побетена в Романово: XIV век, реставрационные работы и остатки росписей. Причина ошибки — полное отсутствие текста исходного репоста в prompt. Повторное чтение стены подтвердило исходную запись `wall-190663987_9711`.
+
+### Принятые корректировки в ветке
+
+1. `prototype/vk_monitor.py` теперь передаёт ограниченный текст и provenance до трёх уровней `copy_history` в prefilter, prompt и candidate payload. Сохраняется объединённый текст подводки и исходного репоста; ссылки/owner_id исходника остаются видимыми. Исключённые и maybe по-прежнему не сохраняют исходный текст в долговременную SQLite.
+2. Если в посте нет текста и текстового описания вложения, один лишь photo/video ID не запускает OpenCode и не служит поводом для vision; остаётся ID-only `prefilter_excluded`. Если текст/описание есть — обычный soft prefilter работает дальше. Неизвестный image content отмечается `media_unverified`.
+3. `pending_profiles()` теперь выбирает source samples round-robin между `members`, `followers`, `friends`, `subscriptions`; последняя обслуженная relation хранится в `state_meta` существующей SQLite. `profile_samples=0` корректно отключает sampling.
+4. Дополнительная vision-проверка необязательна. Текстовый triage должен уже видеть локальную историческую тему, anchor уровня plausible/strong, regional relevance и commentability не ниже medium; OpenCode должен выбрать конкретную задачу (`identify_site`, `read_inscription`, `inspect_document`, `architectural_detail`). Пустые текстом посты, видео/аудио и обычные фото без конкретной исторической подоплёки не отправляются в vision.
+5. За run визуально проверяется не более двух постов, по одному статичному фото на пост (до 3 MiB), только с VK CDN; вход — через OpenCode CLI `--file`. Кандидаты по умолчанию: `opencode/mimo-v2.6-flash-free`, затем `opencode/nemotron-3.5-super-vl-free`; список можно переопределить конфигом. Альтернативная модель пробуется при явном unsupported_media. При free-limit/quota/timeout/отказе изображения результат текстового triage сохраняется, run не блокируется.
+6. Visual result сам по себе не доказывает дату/происхождение здания. Допустима только видимая конкретная зацепка, которая поможет найти/проверить объект в РКБ: опознанный памятник, надпись, подпись документа/карты или идентифицирующая архитектурная деталь.
+
+### Текущая проверка и что ещё не выполнено
+
+- Изолированная копия текущих branch-файлов: **78/78 tests passed**; проверены все Python code cells Notebook, точное совпадение embedded source, prefilter/repost persistence, fair crawler sampling и visual eligibility.
+- OpenCode Console на 23.12.2026 перечисляет MiMo V2.6 Flash Free и Nemotron 3.5 Super VL Free; официальный CLI поддерживает передачу файла через `opencode run --file`. Но issue #72062 от 17 декабря описывает `unsupported_media` у free vision models, включая оба указанных ID. Поэтому код не зависит от того, будет ли реально работать бесплатная vision-модель: live-контракт ещё не принят.
+- Ветка и Notebook обновлены, но **новая версия Notebook после этих изменений ещё не загружена в Kaggle, live v9 не запускался**. Не считать optional vision проверенной в реальном OpenCode runtime.
+- GitHub Actions для последнего HEAD и независимый Kaggle v9 runtime readback требуется проверить после документального коммита.
+- Никаких VK comments/posts не публиковалось; production и расписание остаются выключенными.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
