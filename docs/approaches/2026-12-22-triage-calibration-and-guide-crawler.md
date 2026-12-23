@@ -162,8 +162,18 @@ Embedded cell `rkb-embedded-sources` содержала `COMMENT_QUALITY_SOURCE`
 
 Изолированная локальная проверка после исправления: **81/81 tests passed**. Это локальная проверка нового Notebook wiring, не live Kaggle acceptance.
 
+## 7.3. Kaggle Version #10 submission — 23.12.2026
+
+- Generic kernel `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, **Version #10** принят Kaggle.
+- Run ID: `rkb-vk-comments-monitor-26122300221f71d7`; последний poll возвращал `QUEUED`, failure_message empty. Launcher остаётся на одном run, дубликат не создавался.
+- Точный Notebook blob: `806598003e6fef68baae2037c450dcad998dc8ab`; module commit внутри: `4c50824d1f5f314307da8e662745127c87097e11`.
+- Private inputs готовы: `zigomaro/rkb-vk-comments-secret-26122300221f71d7`, `zigomaro/rkb-vk-comments-key-26122300221f71d7`, `zigomaro/rkb-vk-comments-state-26122300221f71d7`.
+- Checkpoint state: 471040 bytes, взят из v9 error output, чья SQLite была проверена byte-identical v8 (SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`). Предварительные counts: 210 sources, 27 posts, 27 candidate queue, 67 scan marks, 27 effects, 0 threads/replies.
+- Перед Kaggle submit исполнили embedded cell в изолированном namespace; она экспортировала `Portfolio`, `VKReader`, `run_preview_cycle`, `collect_wall`. Launcher и все Notebook code cells compiled; Git blob SHA совпал.
+- Это подтверждает submission и preflight, но не runtime execution. После перехода в RUNNING сначала проверить Kaggle log на `runtime_api_loaded=true`, затем OpenCode/VK progress. Terminal audit должен отдельно подтвердить copy_history, source sample rotation, visual review counters, old vs new Preview, DB readback and no writes.
+
 ## 7. Статус реализации и проверок
 
-В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **81/81 тестов passed**, включая фактическое исполнение embedded cell и экспорт runtime API. Live Kaggle v8 успешно разобран. Kaggle v9 завершился `ERROR` из-за отсутствующего выполнения embedded module source; SQLite осталась равна checkpoint v8, VK requests не начались. Ветка и Notebook исправлены; новый wiring test выполняет embedded cell. Version #10 ещё не загружена; v9 не считать runtime acceptance.
+В PR #1 обновлены `prototype/vk_monitor.py`, общий Kaggle Notebook, tests. Текущие изменения локально проверены на изолированной копии исходников из этой ветки: **81/81 тестов passed**, включая фактическое исполнение embedded cell и экспорт runtime API. Live Kaggle v8 успешно разобран. Kaggle v9 завершился `ERROR` из-за отсутствующего выполнения embedded module source; SQLite осталась равна checkpoint v8, VK requests не начались. Исправление проверено новым wiring test. Kaggle Version #10 загружена, run `rkb-vk-comments-monitor-26122300221f71d7`, last known status `QUEUED`, no failure. Runtime acceptance пока не засчитана.
 
 Не выполнялось: RKB fact-check всех семи сохранённых v7 keep, live sampling личного профиля, Dataset checkpoint round-trip, чтение реальных reply threads, публикация VK-комментариев/постов, production rollout и расписание. Не считать PR, локальные тесты или v7 partial run доказательством этих функций.
