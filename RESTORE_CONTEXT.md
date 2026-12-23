@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> **Последняя подтверждённая точка — v12 / Kaggle version #12, статус RUNNING.** Run rkb-vk-comments-monitor-26122311458b3cda, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798). Последнее локальное событие launcher — RUNNING в 11:48:19Z; отдельный read-only запрос к exact `version_label=v12` после этого также вернул RUNNING, `failure_message` пустой. Provider output пока пуст: log_bytes=0, output_files=[]. Launcher PID 222670 остаётся живым. Это ещё не terminal result; новый запуск запрещён до разрешения статуса этого exact run. v12 принят с Notebook SHA 76a28978c45e404103407472264871c589de1de5, module commit 4d0adb2708be4b2a33091026644ee3020c3f37c2, all three private input datasets READY и v11 checkpoint 585728 bytes / SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. Подробности и lineage — §9.11. Предыдущий v11 COMPLETE описан в §9.9, метрики/правки в §9.10. PR #1 открыт, не merged; VK writes/production/schedule выключены.
+> **Последняя подтверждённая точка — v12 / Kaggle version #12, статус RUNNING.** Run rkb-vk-comments-monitor-26122311458b3cda, kernel zigomaro/rkb-vk-comments-monitor (ID 154177798). Последнее локальное событие launcher — RUNNING в 11:51:12Z; отдельный read-only запрос к exact `version_label=v12` после этого также вернул RUNNING, `failure_message` пустой. Launcher PID 222670 жив, штатно спит между status polls; event/status logs обновляются каждые ~5 секунд. Provider output пока пуст: log_bytes=0, output_files=[]. Это ещё не terminal result; новый запуск не создавать до разрешения статуса этого exact run. v12 использует Notebook SHA 76a28978c45e404103407472264871c589de1de5, module commit 4d0adb2708be4b2a33091026644ee3020c3f37c2, all three private input datasets READY и v11 checkpoint 585728 bytes / SHA256 0d5e55f229986e58917d4790086ba53ddb7eb092230204da12d734eb7c865524. Подробности и lineage — §9.11. Предыдущий v11 COMPLETE описан в §9.9, метрики/правки в §9.10. PR #1 открыт, не merged; VK writes/production/schedule выключены.
 
 ## 1. Назначение
 
@@ -364,7 +364,7 @@ Source decisions by type из audit: communities — 1 include, 1 review, 1 excl
 
 ## 9.11. Kaggle Version #12 — live acceptance updated metrics — 23.12.2026
 
-**Состояние после последней проверки: RUNNING; push подтверждён, terminal output ещё отсутствует.** Локальный launcher polling дошёл до RUNNING в 11:48:19Z. Дополнительный read-only вызов Kaggle SDK с точным `version_label=v12` также вернул RUNNING, `failure_message` пустой; provider log_bytes=0, output_files=[]. Launcher process PID 222670 жив, без traceback; текущие локальные launcher/status files не содержат terminal receipt. Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
+**Состояние на 11:51:12Z: RUNNING; push подтверждён, terminal output ещё отсутствует.** Локальный launcher процесс PID 222670 жив и циклически опрашивает Kaggle примерно каждые 5 секунд (последние события status-history — 11:51:02, 11:51:07, 11:51:12Z). `wchan=hrtimer_nanosleep` соответствует ожиданию между poll calls, а не зависанию. Отдельный read-only вызов Kaggle SDK с точным `version_label=v12` также вернул RUNNING, `failure_message` пустой; provider log_bytes=0, output_files=[]. Traceback/terminal receipt пока отсутствуют. Не создавать повторный запуск и не приписывать v12 метрики до получения receipt.
 
 - DevCoveer run ID: rkb-vk-comments-monitor-26122311458b3cda.
 - Kernel ref zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, Kaggle version #12.
