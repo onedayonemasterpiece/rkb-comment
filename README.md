@@ -33,7 +33,7 @@
 
 > **Следующий checkpoint:** v12 SQLite 651264 bytes, SHA256 eff740761534ef7c7d082f90842cdc59d32ce5cf4fb80918f2908f3b646f08b0. v13 был загружен именно с него. Исправления receipt decision/gate semantics и numeric vk_requests_count выполняются впервые в v13; их live acceptance пока не подтверждён.
 
-В PR #1 исправлены неоднозначности OpenCode model decision vs high-confidence gate и boolean vs numeric VK request count. GitHub Actions workflow 51435929588 прошёл на exact HEAD 245720589decc8c4ad1295f3cb30fbb906f54a33 (compile + unit tests success). [Полный v12 live evidence и hashes](RESTORE_CONTEXT.md#911-kaggle-version-12--live-acceptance-updated-metrics--23122026). PR #1 открыт, не merged; production/schedule/VK writes выключены.
+В PR #1 исправлены неоднозначности OpenCode model decision vs high-confidence gate и boolean vs numeric VK request count. GitHub Actions workflow 51436374662 прошёл на exact HEAD 46322afffe35e9bef308d836fc2927d2d77d55af (compile + unit tests success). [Полный v12 live evidence и hashes](RESTORE_CONTEXT.md#911-kaggle-version-12--live-acceptance-updated-metrics--23122026). PR #1 открыт, не merged; production/schedule/VK writes выключены.
 
 ### Новый live Kaggle triage — 22.12.2026
 
