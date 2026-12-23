@@ -214,7 +214,7 @@ Full receipt, per-run counters, queue/lease explanation, SQLite and hashes: REST
 
 ## 13. Inventory HTTP-status diagnosis added after v14
 
-The v14 `opencode-model-inventory.json` captured `error_type=HTTPError` but not the numeric HTTP status. The actual `/inference/v1/models` failure therefore remains unclassified: the run does not establish 401, 403, a missing Models: Read permission, or any other particular cause.
+The v14 `opencode-model-inventory.json` captured `error_type=HTTPError` but not the numeric HTTP status. A later one-off read-only GET to the same `/inference/v1/models` endpoint on DevCoveer, using the exact same saved local OpenCode API credential source used by the v14 launcher, returned **HTTP 403** (request-id `a6eaaba85ee4ebb6-YYZ`). OpenCode documents 403 as the key being unable to list models; service-account and Custom keys need `Models: Read` (https://opencode.ai/docs/console/api/models/). The 403 is a same-key host observation; it is not a status retroactively extracted from the v14 Kaggle receipt.
 
 PR #1 now contains a narrow Notebook diagnostic:
 - Catch `urllib.error.HTTPError` separately by type and store only its numeric `http_status` alongside `error_type`.
@@ -225,4 +225,4 @@ PR #1 now contains a narrow Notebook diagnostic:
 
 This change is not yet uploaded to Kaggle and has no live runtime result. The v14 checkpoint remains authoritative. No immediate v15 retry or extra quota probe was performed.
 
-Once a future permitted run produces an HTTP status, interpret the evidence narrowly: a 401 is a credential/authentication problem; a 403 means the key cannot list models, and OpenCode documents Models: Read as required for service-account and custom keys. Any other status needs its own evidence. Do not switch to the Console endpoint, infer a fallback catalogue from public listings, or alter the fallback policy before the actual response is known.
+The next correction is to grant `Models: Read` to this saved key when it is a service-account/Custom key, or replace it through the existing protected auth source with an appropriately scoped key. Verify the permission using one read-only inventory GET before launching Kaggle again. Do not spend a model inference request to test catalogue permissions. Do not switch to the Console endpoint, infer a fallback catalogue from public listings, or alter the fallback policy.
