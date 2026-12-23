@@ -2,7 +2,7 @@
 
 Последнее обновление: **23 декабря 2026**.
 
-> Последняя подтверждённая точка — 23.12.2026: Kaggle Notebook #10 (zigomaro/rkb-vk-comments-monitor, v10) был запущен через **DevCoveer project regional-knowledge-base → существующий RKB launcher → официальный Kaggle SDK/CLI**. Kernel завершился COMPLETE, monitor receipt — partial; OpenCode v2.6.7 загрузился, opencode/big-pickle вернул provider_free_limit на единственном новом посте https://vk.com/wall-68052913_4528, VK прочитал 100 wall items, opencode_assessed=0, candidate_count=0, VK rate limit не было, write effects не было. runtime_api_loaded=true; точные output artifacts и launcher receipt сохранены в RKB workspace. **Предыдущая ссылка на отказ Kaggle connector была ошибкой выбора control plane:** у RKB уже есть работающий DevCoveer launch path и credentials через protected /home/dev/.env; Kaggle connector не используется для этого проекта. Live Events Bot guide roster в v10: **110 monitored communities + 99 personal profiles**. В PR #1 добавлены key-bound OpenCode model inventory/fallback и, далее, метрики обоих потоков (мониторинг и crawler), плюс root AGENTS.md и UR-029. Новый код/метрики пока не прошли следующий live Kaggle run. Начальный экспериментальный баланс: до 28 wall/source slots + до 10 crawler samples, 4 discovery pages; это гипотеза по прошлым run receipts, не гарантированная quota. Исторические результаты v6–v10 сохранены ниже. PR #1 открыт, не merged; production/schedule/VK writes выключены.
+> Последняя подтверждённая точка — 23.12.2026 10:11Z: Kaggle v11 уже отправлен через DevCoveer RKB launcher и получил `QUEUED` на kernel `zigomaro/rkb-vk-comments-monitor`, version 11, run `rkb-vk-comments-monitor-2612231010dc9408`. Notebook blob SHA `572dc25c8b12e84781374d34ea373620d5f4940d`; embedded module commit `77b735b177add7dd17c6daad3b7d70632fc3b29d`. Kaggle SDK authenticated; Events Bot guide roster 209 (110 communities / 99 profiles); private secret/key/state inputs created, v10 SQLite checkpoint 471040 bytes passed through. Initial run budget 28 monitor slots + 10 crawler samples, 4 discovery pages. **v11 terminal status and monitor metrics not yet available; do not launch a duplicate.** Prior v10 output remains COMPLETE/partial with 100 wall items and provider_free_limit. The correct launch path is DevCoveer `regional-knowledge-base` → existing RKB launcher → official Kaggle SDK/CLI; ChatGPT Kaggle connector is not used. PR #1 remains open, unmerged; production/schedule/VK writes remain disabled.
 
 ## 1. Назначение
 
@@ -279,6 +279,22 @@ Estimated full VK read load: 28 monitored wall pages + 4 discovery pages + 20 cr
 This reserves 38 logical text decisions (28 post +10 source) using the v7 observation of 39 successful post assessments and leaves room below that single observed threshold. Optional vision requests and physical fallback attempts are tracked separately; whether quotas are shared between those models remains unproven.
 
 The split is provisional. For each following live run compare actual per-model request attempts, successful post/source decisions, keep/shortlist, crawler include counts, before/after backlogs and stop reason. Adjust after multiple receipts so neither flow starves. Do not call 38 a guaranteed free limit.
+
+
+
+## 9.9. Kaggle Version #11 — первая live-итерация UR-029 / budget 28+10 — 23.12.2026
+
+**Состояние на последнее чтение 10:11:07Z: `QUEUED`; результат ещё не получен. Не запускать дубликат.**
+
+- DevCoveer project: `regional-knowledge-base`; существующий RKB launcher был скопирован во временный run-specific файл `scripts/.tmp_rkb_metrics_v11_launcher_20261223.py`, без изменения исходного v10 launcher или tracked RKB files. Стартовый helper: `scripts/.tmp_start_rkb_metrics_v11_20261223.py`.
+- Kernel: `zigomaro/rkb-vk-comments-monitor`, same existing kernel slug, kernel ID `154177798`, **version #11**.
+- Launcher run ID: `rkb-vk-comments-monitor-2612231010dc9408`; output root: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612231010dc9408/`; console log: `artifacts/codex/kaggle/rkb-comment/metrics-v11-launcher-console.log`.
+- Source: current rkb-comment branch Notebook blob SHA `572dc25c8b12e84781374d34ea373620d5f4940d`; `SOURCE_COMMIT` and launcher `MODULE_COMMIT` both `77b735b177add7dd17c6daad3b7d70632fc3b29d`. Embedded `VK_MONITOR_SOURCE` was verified byte-identical to current `prototype/vk_monitor.py`.
+- Launcher preflight: Kaggle SDK authenticated, owner `zigomaro`, OpenCode API key configured from saved local OpenCode auth, dedicated VK session key configured (value not logged), live guide roster 209 (110 communities / 99 profiles).
+- Private input Datasets created and marked ready: `zigomaro/rkb-vk-comments-secret-2612231010dc9408`, `zigomaro/rkb-vk-comments-key-2612231010dc9408`, `zigomaro/rkb-vk-comments-state-2612231010dc9408`. State source is exact v10 checkpoint `.../rkb-vk-comments-monitor-26122300221f71d7/output/vk-monitor.sqlite3`, 471040 bytes; previously verified checkpoint SHA256 `77569a519b99b67baecb6f3dd1d34dbf7a23f5223c3ac757f82519e7f284c9b3`.
+- v11 config: `wall_sources_per_run=28`, `discovered_sources_per_run=10`, `discovery_pages_per_run=4`, `posts_per_source_per_run=1`; this is the provisional first budget experiment, not a provider quota guarantee.
+- Exact status history currently contains only `QUEUED` at 10:11:07Z, no failure message. Kernel outputs and monitor receipt are not yet indexed/downloaded. No v11 runtime metric or OpenCode fallback result may be claimed until exact version #11 reaches terminal and the launcher receipt/output artifacts are read.
+- The previous RKB workspace checkout remains on its pre-existing dirty branch; the launcher/payload/start helpers are untracked temporary files. No tracked RKB source file was changed, no production service or schedule was changed, and VK comments/posts remain disabled.
 
 
 ## 10. Текущая архитектура первого пилота и future handoff
