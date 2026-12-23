@@ -401,6 +401,25 @@ def should_request_visual_review(post: Mapping[str, Any], triage: Mapping[str, A
     return False
 
 
+def accept_visual_triage_refinement(
+    initial: Mapping[str, Any], refined: Mapping[str, Any]
+) -> dict[str, Any]:
+    """Accept image-based changes only when a specific, high-confidence visual anchor exists."""
+    anchor = refined.get("visual_anchor")
+    observation = refined.get("visual_observation")
+    if (
+        refined.get("visual_anchor_confidence") != "high"
+        or not isinstance(anchor, str) or not anchor.strip()
+        or not isinstance(observation, str) or len(observation.strip()) < 20
+        or refined.get("media_unverified") is not False
+        or refined.get("decision") not in {"keep", "maybe"}
+    ):
+        return dict(initial)
+    if refined.get("decision") == "keep" and not high_confidence_comment_candidate(refined):
+        return dict(initial)
+    return dict(refined)
+
+
 def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
     """Only high-confidence, historically anchored posts enter ChatGPT's candidate queue."""
     return (
