@@ -114,15 +114,18 @@ Smoke test подтверждает доступность CLI-модели, н�
 
 ## 8. Текущий вывод
 
-На 24.12.2026 подтверждены OpenCode CLI v2.6.7 и clean signed-out inference внутри Kaggle без `OPENCODE_API_KEY` и без host `auth.json`.
+На 24.12.2026 подтверждены OpenCode CLI v2.6.7 и clean signed-out inference внутри Kaggle без `OPENCODE_API_KEY` и без host `auth.json`. Полный мониторинговый цикл v18 использовал этот же режим и реально выполнил fallback.
 
 - v16: `opencode/big-pickle` — реальный ответ успешен, exit 0.
 - v17: 7/11 дополнительных бесплатных text candidates дали успешный ответ.
-- Итого 8 моделей прошли inference smoke; 3 кандидата вернули no-route/model unavailable; `opencode/iceman-free` завершился timeout после rate-limit/429.
-- GET `/inference/v1/models` вернул HTTP 403. Это ограничение именно endpoint каталога; оно не ограничило CLI inference.
+- v18: 35 физических inference requests; 34 успешных, 1 quota rejection. Primary Big Pickle получил `provider_free_limit`, после чего DeepSeek V4.1 Flash Free продолжил цикл до `COMPLETE`.
+- Итого 8 моделей прошли clean signed-out inference smoke; в v18 реально использованы Big Pickle и DeepSeek.
+- 3 кандидата v17 вернули no-route/model unavailable; `opencode/iceman-free` завершился timeout после rate-limit/429.
+- GET `/inference/v1/models` вернул HTTP 403. Это ограничение именно endpoint каталога; оно не ограничивает CLI inference и не требует менять credentials или permissions.
+- Монитор v18 завершился `complete`: 26 wall-post decisions, 8 source samples, 6 high-confidence Preview candidates. VK writes = 0.
 - Альтернативные модели пока не прошли benchmark качества исторического triage. Не считать свободный доступ smoke test достаточным основанием для повышения качества/автоматической публикации.
 
-Точный per-model ledger и receipts: §15 и RESTORE_CONTEXT.md §9.17.
+Точный per-model ledger и receipts: §§15–16 и RESTORE_CONTEXT.md §9.18.
 
 ## 9. Live v11: подтверждённая inference-доступность и текущая квотная оценка — 23.12.2026
 
@@ -233,17 +236,19 @@ v16/v17 доказали, что OpenCode CLI v2.6.7 может вызывать
 
 Исторический факт 403 сохраняется, но он не является блокером CLI inference и не должен влиять на fallback.
 
-## 14. Live Kaggle v15: the HTTP 403 is now captured in-kernel; inference quota remains exhausted
+## 14. Live Kaggle v15: the HTTP 403 is an inventory-only failure — 23.12.2026
 
 Kaggle version **15** ran through the existing DevCoveer RKB launcher and official Kaggle SDK/CLI on the existing private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798). Kernel status `COMPLETE`; monitor receipt `partial`. It continued from exact v14 SQLite and did not change phase order or caps.
 
-The key-bound `GET https://opencode.ai/inference/v1/models` now saves `error_type=HTTPError` plus **`http_status=403`** directly in the Kaggle artifact for the selected `saved_local_opencode_api` credential. The model list remains empty. A separate read-only GET using the distinct `OPENCODE_KEY` from `/home/dev/.env` also returned HTTP 403 (request-id `a6eae09b5e81eff9-YYZ`). Thus both already configured credential sources lack model-catalogue access; switching between them does not resolve inventory. OpenCode documents 403 as the key being unable to list models. A usable inference-only key needs both `Models: Read` (catalogue) and `Models: Request` (inference); the `Models only` preset includes both, while `Read only` can list but cannot call models (https://opencode.ai/docs/console/api/).
+The key-bound `GET https://opencode.ai/inference/v1/models` returned HTTP 403 and saved `error_type=HTTPError` / `http_status=403` in the Kaggle artifact. A second read-only GET using the other configured credential also returned HTTP 403. This proved only that the model-list endpoint did not return a catalogue for those requests.
 
-The physical inference ledger contains exactly one request: `opencode/big-pickle`, context `new source -211726961`, status `provider_free_limit`; successful responses=0, quota rejections=1, retry_after_ms=null. v15 ran about 65 minutes after v14 and still received the quota stop. This does not establish a provider reset window or fixed quota. The HTTP 403 prevents model discovery/fallback selection; it does **not** explain the Big Pickle inference quota rejection.
+The v15 physical inference ledger contains exactly one request: `opencode/big-pickle`, context `new source -211726961`, status `provider_free_limit`; successful responses=0, quota rejections=1, retry_after_ms=null. v15 ran about 65 minutes after v14 and still received the quota stop. This does not establish a provider reset window or fixed quota.
 
-v15 read four discovery pages and added 61 IDs (9 communities /52 profiles), read one community sample (five posts), then skipped monitor-wall triage. VK requests=6, rate limit false, writes=0, Preview=0. The sample is from «Сама Меньшова»; all five posts were manually checked and are unrelated to regional history, but because inference failed the source remains `new` and retryable rather than being marked `exclude`.
+At the time, the catalogue HTTP 403 was incorrectly described as a blocker for fallback and a need for `Models: Read` / `Models: Request`. That conclusion is withdrawn. v16/v17 subsequently proved clean signed-out CLI inference for eight free models despite the same inventory endpoint returning 403; v18 then completed a full monitor cycle by falling back from Big Pickle to DeepSeek without an OpenCode credential. See §§13, 15, 16 and RESTORE_CONTEXT §9.18.
 
-Independent SQLite readback confirms one partial `runs` row whose `metrics_json` exactly equals the run receipt. v15 SQLite is 819,200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`; this is the current checkpoint. Full details and artifact hashes: RESTORE_CONTEXT.md §9.16.
+v15 read four discovery pages and added 61 IDs (9 communities /52 profiles), read one community sample (five posts), then skipped monitor-wall triage. VK requests=6, rate limit false, writes=0, Preview=0. The sample is from «Сама Меньшова»; all five posts were manually checked and are unrelated to regional history, but because inference failed the source remained `new` and retryable rather than being marked `exclude`.
+
+Independent SQLite readback confirmed one partial `runs` row whose `metrics_json` exactly equalled the run receipt. v15 SQLite was 819,200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`; it was the checkpoint restored by v18. Full details and artifact hashes: RESTORE_CONTEXT.md §§9.16 and 9.18.
 
 ## 15. Live clean signed-out OpenCode smoke v16/v17 — 24.12.2026
 
@@ -295,3 +300,52 @@ Independent SQLite readback confirms one partial `runs` row whose `metrics_json`
 - The HTTP 403 API catalog remains informational and cannot empty the verified allowlist or block CLI inference.
 - These are availability smoke tests, not historical-triage quality tests. Quality stays unknown until the fixed gold-set benchmark and UR-027 manual audit.
 - This evidence supersedes the earlier key/permission assumptions in §§3, 6, 8, 13 and 14. No owner credential or permission action is required.
+
+## 16. Live monitor v18: fallback executed in the full clean signed-out Kaggle cycle — 24.12.2026
+
+This is end-to-end availability evidence, beyond the isolated v16/v17 smoke tests. The monitor installed OpenCode in a fresh signed-out Kaggle HOME, ran the configured source/post triage, encountered a real primary-model quota rejection, selected a verified fallback and completed the cycle.
+
+### Run identity and runtime
+
+- Existing kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #18. No new slug.
+- Run: `rkb-vk-comments-monitor-2612232330a63dfc`; inner monitor: `rkb-vk-monitor-20261223T233538Z`.
+- Kaggle: `COMPLETE` at `2026-12-23T23:45:50.274059Z`; inner run `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- OpenCode CLI: v2.6.7; fresh `/kaggle/working/opencode-clean-home`; no `OPENCODE_API_KEY`, no host `auth.json`, no OpenCode login/auth. The separate encrypted input contained only the existing VK session.
+- Inventory API `GET /inference/v1/models` returned HTTP 403. The CLI calls still worked.
+
+### Actual physical inference ledger
+
+- Primary `opencode/big-pickle`: one `inference_ok`, then one `provider_free_limit`.
+- Fallback `opencode/deepseek-v4.1-flash-free`: 33 successful calls, including the retry of the decision that first hit the primary quota rejection.
+- Total physical requests: 35; successful: 34; quota rejections: 1; OpenCode triage errors: 0.
+- Task split: 26 post requests, 9 source requests, 0 vision requests.
+- Last used model: `opencode/deepseek-v4.1-flash-free`.
+- This proves the existing `provider_free_limit` fallback path is operational in the full monitor cycle without credentials. It does not establish a permanent quota or comparative quality superiority.
+
+### Seven-model clean signed-out fallback allowlist
+
+The automatic fallback list is still limited to the seven IDs that passed actual signed-out CLI inference in v17:
+
+- `opencode/deepseek-v4.1-flash-free`
+- `opencode/mimo-v2.6-flash-free`
+- `opencode/nemotron-3.5-lightning-free`
+- `opencode/nemotron-3.5-super-vl-free`
+- `opencode/muse-ember-1.1-free`
+- `opencode/flint-v1.1-free`
+- `opencode/hy4-flash-free`
+
+v18 physically used only DeepSeek as fallback. The other six alternatives were not needed in this run.
+
+### Full monitor outcome
+
+- 2,550 wall/sample posts fetched; 28 monitored wall sources scanned; 27 new wall posts.
+- 26 post assessments: 7 keep, 5 maybe, 14 exclude; plus one deterministic prefilter rejection.
+- 8 source samples completed; 39 crawler sample posts; source triage errors=0.
+- High-confidence gate passed 6 and rejected 1; six Preview candidates saved.
+- 52 VK API requests; VK rate limit false; no VK writes.
+
+### Interpretation
+
+The v18 result closes the runtime/authentication problem: a clean signed-out OpenCode CLI can install, make real model requests, survive a Big Pickle free quota rejection by switching to a verified free fallback, and finish the full read-only triage cycle. No owner-side API permission or OpenCode credential change is required.
+
+The six Preview candidates are not published comments. Their factual relevance and rationale remain subject to normal human review; the smoke and inference success metrics establish availability, not model quality. For the full output, SQLite proof, queue leases and v15 continuity see RESTORE_CONTEXT.md §9.18.
