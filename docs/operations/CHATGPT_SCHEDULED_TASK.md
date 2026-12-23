@@ -69,12 +69,15 @@ Every receipt must expose numeric values, including explicit zeros, for the curr
 | Configured and monitored roster | `guide_registry_communities_configured`, `guide_registry_profiles_configured`; `monitored_communities_total`, `monitored_profiles_total`, plus `*_total_after` |
 | Monitored batch | `monitor_communities_selected`, `monitor_profiles_selected`, `monitor_communities_scanned`, `monitor_profiles_scanned`, and blocked counts |
 | Crawler inventory | `crawler_communities_total`, `crawler_profiles_total`, new unique discoveries `crawler_communities_added`, `crawler_profiles_added`, before/after pending counts |
-| Crawler roots/pages | `crawler_community_root_pages_scanned`, `crawler_profile_root_pages_scanned`, overall discovery pages and VK request count |
+| Crawler roots/pages | `crawler_*_root_pages_attempted/scanned/blocked` split by community/profile, overall discovery pages and VK request count |
 | Posts from monitored walls | `wall_items_fetched`, `new_posts_seen`, `wall_items_skipped`, `prefilter_passed`, `prefilter_excluded`, and `posts_fetched_total` |
 | OpenCode post triage | `opencode_attempted`, `opencode_assessed`, `opencode_keep`, `opencode_maybe`, `opencode_excluded`, `opencode_triage_errors`, `shortlisted_posts_saved` |
-| Crawler source analysis | sample attempts/completions by community/profile, `crawler_sample_posts_fetched`, source-triage attempts/assessments/errors, include/review/exclude, and selected-for-monitoring counts by type |
-| Candidate state | `candidate_rows_enqueued`, `candidate_queue_pending_after`, crawler backlog before and after |
+| Crawler source analysis | sample attempts/completions, sampled posts, sample blocked/errors, source-triage attempts/assessments/errors, include/review/exclude/blocked, all split by community/profile |
+| Candidate state | `candidate_queue_pending_before`, `candidate_rows_enqueued`, `candidate_queue_pending_after` (after triage, before Preview claim), `candidate_queue_claimed_in_run`, `candidate_queue_claim_status`, `candidate_queue_pending_after_claim`; crawler backlog before and after |
 | OpenCode physical usage | actual attempts, successful requests, quota rejections and errors by model and task class (post/source/vision); preserve exact model IDs and attempt outcomes in the receipt |
+
+| Stop and retry | explicit `stop_reason`, `stop_stage`, `retry_after_ms` (null when provider gave no retry interval), `vk_rate_limited`, `errors`, and monitor receipt status |
+
 
 Definitions matter:
 - “Crawler total” is the count of unique discovered entities in the crawler registry, split by signed owner ID (negative = community; positive = personal profile). It is not the number of root sources whose public lists were scanned. Root/page counts are separate.
@@ -82,6 +85,10 @@ Definitions matter:
 - Crawler sample posts are reported separately from monitored wall posts. Add them only in the explicitly named `posts_fetched_total`.
 - OpenCode `keep` is the model's decision, not a saved candidate. `shortlisted_posts_saved` is counted only after the current high-confidence gate.
 - Logical decisions and physical model requests are different: one logical decision can generate several provider attempts during model fallback. Never label logical decisions as API request count.
+- The queue is a two-phase handoff. `candidate_queue_pending_after` is measured after classification/enqueue but before the notebook calls `claim_pending_candidates`. The Preview cell then claims/reserves selected rows; report `candidate_queue_claimed_in_run` and `candidate_queue_pending_after_claim` separately. A database read taken after this later claim can legitimately show zero pending rows and newly claimed candidates; it does not contradict the earlier metric.
+- `crawler_*_sources_included/reviewed/excluded/blocked` are decisions/access outcomes for sampled entities, split by their signed VK owner type. `crawler_*_root_pages_blocked` is separate: it reports a blocked discovery root/page, not a sampled entity. Likewise sample attempts, completed samples, blocked samples, sample errors and sample posts are separate quantities.
+- `stop_stage` identifies the stage that actually stopped (monitor wall triage, crawler discovery or crawler source sampling). A provider quota stop may still permit read-only discovery pages to advance; it does not mean source sampling ran. For a normal finish use `stop_reason=completed`, `stop_stage=cycle_complete`; if nonfatal errors occurred use `completed_with_errors`. Keep `retry_after_ms` null when absent rather than inventing an estimate.
+
 - Zeros are valid but must be explainable by an empty queue, no new posts, blocked source, quota stop, request budget or a stage not reached. Do not fabricate activity or force every metric to be non-zero in a single run.
 
 ## Initial empirical budget — experiment 1
