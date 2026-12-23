@@ -475,10 +475,10 @@ PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до с
 
 ## 9.13. Kaggle Version #13 — live acceptance of metric fixes — 23.12.2026
 
-**Состояние на последней проверке 20:49:59Z: Kaggle version #13 RUNNING; failure_message пустой, kernel log_bytes=0, output_files=[]**. Это единственный активный Kaggle run; не создавать повторный.
+**Состояние на последней проверке 20:55:48Z: Kaggle version #13 RUNNING; failure_message пустой, kernel log_bytes=0, output_files=[]**. Это единственный активный Kaggle run; не создавать повторный.
 
 - DevCoveer run ID: rkb-vk-comments-monitor-2612232048f43cb1; launcher PID 219974; console: artifacts/codex/kaggle/rkb-comment/metrics-v13-launcher-console-retry.log; PID file metrics-v13-launcher-retry.pid; run root artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232048f43cb1/.
-- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version #13. Push confirmed 2026-12-23T20:48:43.313953Z; initial status QUEUED at 20:48:43.897342Z; RUNNING by 20:48:48.976857Z. Separate exact `version_label=v13` read at 20:49:59.040294Z: RUNNING, empty failure_message, log_bytes=0, output_files=[]. No run receipt/output yet.
+- Kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version #13. Push confirmed 2026-12-23T20:48:43.313953Z; initial status QUEUED at 20:48:43.897342Z; RUNNING by 20:48:48.976857Z. Separate exact `version_label=v13` reads at 20:49:59.040294Z and 20:55:48.894087Z: RUNNING, empty failure_message, log_bytes=0, output_files=[]. Local status-history continues to append RUNNING every ~5s; no run receipt/output yet.
 - Module: PR prototype/vk_monitor.py source commit e84aef2cecb62be29ed94ac529a3897ec0eb4658; Notebook blob SHA 8b477e6953e581afc6fd08f3ee5b5d1f9364444b; embedded VK_MONITOR_SOURCE is byte-identical to current module; five Notebook code cells compiled.
 - This run tests the post-v12 fixes: literal model exclude vs high-confidence gate pass/reject counters, and exact numeric vk_requests_count alongside boolean vk_requests_made. They were CI-tested but had not been live-accepted before this version.
 - All private Kaggle input Datasets are READY: zigomaro/rkb-vk-comments-secret-2612232048f43cb1, zigomaro/rkb-vk-comments-key-2612232048f43cb1, zigomaro/rkb-vk-comments-state-2612232048f43cb1.
@@ -488,6 +488,7 @@ PR #1 остаётся open / unmerged. Не менять budget 28/10/4 до с
 - First v13 preflight attempt, run ID rkb-vk-comments-monitor-26122320423dc229, failed before Kaggle datasets/push at load_guide_registry because of the Docker exec task issue. Its run root is empty; it is not a Kaggle version or run and does not affect v13 identity. Evidence is in metrics-v13-launcher-console.log. The successful push is the second launcher invocation / current run ID listed above.
 - Do not infer completion or progress metrics from push/RUNNING. After terminal status, download actual files, validate exact artifact hashes, run receipt and SQLite readback, verify new metrics equal SQLite runs.metrics_json, and only then promote v13 as the next checkpoint.
 - Current implementation CI: workflow 51432607241 passed exact code/test HEAD ebdacbbbe815f01de757aaaebf5082a91fae6093 (compile + unit tests). Later full PR HEADs `0576bf54873e2102bc162757e597776c71e92fc0` and `afb1b95a91ff97773c639a4af6c32ea87ce5639b` also passed workflows `51435261488` and `51435495902`; each `unit-tests` job completed `Compile source and tests` and `Run unit tests` successfully. These checks cover the new code and wiring; Kaggle live acceptance remains v13.
+- The current exact PR HEAD `245720589decc8c4ad1295f3cb30fbb906f54a33` also passed workflow `51435929588`; `Compile source and tests` and `Run unit tests` both success.
 
 ## 10. Текущая архитектура первого пилота и future handoff
 
