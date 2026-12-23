@@ -68,6 +68,15 @@ class NotebookSourceSyncTests(unittest.TestCase):
             "crawler_communities_total", "crawler_profiles_total",
             "crawler_communities_added", "crawler_profiles_added",
             "crawler_community_triage_assessed", "crawler_profile_triage_assessed",
+            "crawler_community_sources_included", "crawler_profile_sources_included",
+            "crawler_community_sources_reviewed", "crawler_profile_sources_reviewed",
+            "crawler_community_sources_excluded", "crawler_profile_sources_excluded",
+            "crawler_community_sources_blocked", "crawler_profile_sources_blocked",
+            "crawler_community_samples_blocked", "crawler_profile_samples_blocked",
+            "crawler_community_sample_errors", "crawler_profile_sample_errors",
+            "crawler_community_sample_posts_fetched", "crawler_profile_sample_posts_fetched",
+            "crawler_community_root_pages_attempted", "crawler_profile_root_pages_attempted",
+            "crawler_community_root_pages_blocked", "crawler_profile_root_pages_blocked",
             "crawler_communities_selected_for_monitoring",
             "crawler_profiles_selected_for_monitoring",
             "crawler_communities_pending_after", "crawler_profiles_pending_after",
@@ -77,6 +86,14 @@ class NotebookSourceSyncTests(unittest.TestCase):
             self.assertIn('"' + field + '"', module)
         self.assertIn("posts_fetched_total", cycle)
         self.assertIn("guide_registry_communities_configured", cycle)
+        self.assertIn('"candidate_queue_claimed_in_run"', "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output")))
+        self.assertIn('"candidate_queue_pending_after_claim"', "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output")))
+        self.assertIn("UPDATE runs SET metrics_json=?", "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output")))
+        self.assertIn("source_decision_counts_by_type", "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output")))
+        self.assertIn('"candidate_queue_pending_before"', module)
+        self.assertIn('"candidate_queue_pending_after"', module)
+        self.assertIn('"stop_reason"', module)
+        self.assertIn('"stop_stage"', module)
         self.assertIn("guide_registry_profiles_configured", cycle)
         self.assertIn("opencode_model_request_attempts", cycle)
         self.assertIn("opencode_post_model_request_attempts", cycle)
