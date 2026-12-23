@@ -16,7 +16,7 @@
 
 ## Требования и рабочие решения
 
-- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-028. UR-021 описывает post → project comment → replies; UR-022 — естественность и вариативность; UR-023 — выделенную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024/025 — triage и high-confidence shortlist; UR-026 — реестр и ограниченный crawler; UR-027 — обязательный полный аудит всех решений в калибровочной фазе.
+- [USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) — требования владельца, актуальные UR-001—UR-028. UR-021 описывает post → project comment → replies; UR-022 — естественность и вариативность; UR-023 — выделенную сессию `VK_USER_TOKEN_RKB_COMMENTS` и общий Notebook; UR-024/025 — triage и high-confidence shortlist; UR-026 — реестр и ограниченный crawler; UR-027 — обязательный полный аудит всех решений в калибровочной фазе; UR-028 — необязательная gated vision-проверка с текстовым историческим якорем.
 - [APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) — отдельный рабочий реестр подходов, альтернатив и открытых решений. Это не источник требований.
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
