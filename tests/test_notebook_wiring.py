@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from urllib.error import HTTPError
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +41,22 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("def run_opencode_post_triage(") for line in lines))
         self.assertTrue(any(line.startswith("def run_opencode_source_triage(") for line in lines))
         self.assertTrue(any(line.startswith("OPENCODE_BIN = None") for line in lines))
+
+    def test_inventory_http_errors_preserve_status_without_exposing_body(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+        helper = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_opencode_inventory_error_fields")
+        namespace = {"HTTPError": HTTPError}
+        exec(compile(ast.Module(body=[helper], type_ignores=[]), "inventory-error-helper", "exec"), namespace)
+        details = namespace["_opencode_inventory_error_fields"](
+            HTTPError("https://opencode.ai/inference/v1/models", 403, "Forbidden", {}, None)
+        )
+        self.assertEqual(details, {"error_type": "HTTPError", "http_status": 403})
+        self.assertEqual(
+            namespace["_opencode_inventory_error_fields"](RuntimeError("secret response")),
+            {"error_type": "RuntimeError"},
+        )
 
     def test_opencode_runtime_discovers_key_scoped_free_models(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
