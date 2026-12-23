@@ -580,6 +580,21 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(metrics["crawler_sample_posts_fetched"], 4)
         self.assertEqual(metrics["source_triage_assessed"], 4)
         self.assertEqual(metrics["source_triage_errors"], 0)
+        self.assertEqual(metrics["crawler_community_sources_included"], 1)
+        self.assertEqual(metrics["crawler_profile_sources_included"], 3)
+        self.assertEqual(metrics["crawler_community_sources_reviewed"], 0)
+        self.assertEqual(metrics["crawler_profile_sources_reviewed"], 0)
+        self.assertEqual(metrics["crawler_community_sources_excluded"], 0)
+        self.assertEqual(metrics["crawler_profile_sources_excluded"], 0)
+        self.assertEqual(metrics["crawler_community_sources_blocked"], 0)
+        self.assertEqual(metrics["crawler_profile_sources_blocked"], 0)
+        self.assertEqual(metrics["crawler_community_sample_posts_fetched"], 1)
+        self.assertEqual(metrics["crawler_profile_sample_posts_fetched"], 3)
+        self.assertEqual(metrics["candidate_queue_pending_before"], 0)
+        self.assertEqual(metrics["candidate_queue_pending_after"], 0)
+        self.assertIsNone(metrics["retry_after_ms"])
+        self.assertEqual(metrics["stop_reason"], "completed")
+        self.assertEqual(metrics["stop_stage"], "cycle_complete")
         self.assertEqual(metrics["discovery_pages"], 3)
         self.assertEqual(metrics["new_sources_discovered"], 4)
         self.assertEqual(len([call for call in calls if call[0] == "wall.get"]), 5)
@@ -1158,6 +1173,78 @@ class VKMonitorTests(unittest.TestCase):
         with self.assertRaises(VKAPIError):
             reader.wall(-10, count=1)
         self.assertEqual(calls, [0])
+
+
+    def test_crawler_source_metrics_split_decisions_and_blocked_by_owner_kind(self):
+        def transport(method, params):
+            if method == "wall.get":
+                owner_id = int(params["owner_id"])
+                if int(params.get("count", 100)) == 100:
+                    return {"response": {"count": 0, "items": []}}
+                return {"response": {"count": 1, "items": [
+                    {"id": 900000 + abs(owner_id), "date": 500, "text": "Short public sample post"}
+                ]}}
+            if method == "groups.getById":
+                group_id = int(params["group_ids"])
+                if group_id == 101:
+                    return {"error": {"error_code": 30, "error_msg": "Community is private"}}
+                return {"response": {"groups": [
+                    {"id": group_id, "name": f"Community {group_id}", "members_count": 100}
+                ]}}
+            if method == "users.get":
+                user_id = int(params["user_ids"])
+                return {"response": [{
+                    "id": user_id, "first_name": "Candidate",
+                    "last_name": str(user_id), "counters": {"followers": 100},
+                }]}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-20, "Monitored community root", 1000)
+        store.add_source(30, "Monitored profile root", 1000)
+        store.save_discovery_page(
+            -20, "members", offset=0, total=2, user_ids=[-101, -102], scanned=2,
+        )
+        store.save_discovery_page(
+            30, "followers", offset=0, total=2, user_ids=[201, 202], scanned=2,
+        )
+        decisions = {-102: "include", 201: "review", 202: "exclude"}
+        result = run_preview_cycle(
+            reader, store, "crawler-kind-metrics",
+            wall_sources=2, wall_pages=1, discovery_pages=0, profile_samples=4,
+            posts_per_source=1,
+            triage_post=lambda *_: self.fail("empty monitored walls must not invoke post triage"),
+            triage_source=lambda sample: {
+                "decision": decisions[sample["owner_id"]],
+                "reason": "deterministic fixture decision",
+            },
+        )
+        metrics = result["metrics"]
+        self.assertEqual(metrics["crawler_community_sample_attempts"], 2)
+        self.assertEqual(metrics["crawler_profile_sample_attempts"], 2)
+        self.assertEqual(metrics["crawler_community_samples_completed"], 1)
+        self.assertEqual(metrics["crawler_profile_samples_completed"], 2)
+        self.assertEqual(metrics["crawler_community_samples_blocked"], 1)
+        self.assertEqual(metrics["crawler_profile_samples_blocked"], 0)
+        self.assertEqual(metrics["crawler_community_sources_blocked"], 1)
+        self.assertEqual(metrics["crawler_profile_sources_blocked"], 0)
+        self.assertEqual(metrics["crawler_community_sample_posts_fetched"], 1)
+        self.assertEqual(metrics["crawler_profile_sample_posts_fetched"], 2)
+        self.assertEqual(metrics["crawler_community_triage_assessed"], 1)
+        self.assertEqual(metrics["crawler_profile_triage_assessed"], 2)
+        self.assertEqual(metrics["crawler_community_sources_included"], 1)
+        self.assertEqual(metrics["crawler_community_sources_reviewed"], 0)
+        self.assertEqual(metrics["crawler_community_sources_excluded"], 0)
+        self.assertEqual(metrics["crawler_profile_sources_included"], 0)
+        self.assertEqual(metrics["crawler_profile_sources_reviewed"], 1)
+        self.assertEqual(metrics["crawler_profile_sources_excluded"], 1)
+        self.assertEqual(metrics["blocked"], 1)
+        self.assertEqual(metrics["candidate_queue_pending_before"], 0)
+        self.assertEqual(metrics["candidate_queue_pending_after"], 0)
+        self.assertEqual(metrics["stop_reason"], "completed")
+        self.assertEqual(metrics["stop_stage"], "cycle_complete")
+        store.close()
+
 
 if __name__ == "__main__":
     unittest.main()
