@@ -171,3 +171,16 @@ Quota calibration across completed runs:
 These observations still do **not** define a guaranteed fixed free quota. Continue with 28 monitor /10 crawler /4 discovery caps for another comparable run; do not increase the cap based on v12 alone. Keep text and vision request accounting separate. Do not claim a model list or fallback availability from an unavailable inventory endpoint.
 
 Full v12 receipts, hashes, SQLite reconciliation, post-level audit and checkpoint lineage: RESTORE_CONTEXT.md §9.11. The updated decision/gate and VK request counters for the next run are listed in §9.12.
+
+
+## 11. Live v13: provider free-limit and crawler starvation under monitor-first ordering — 23.12.2026
+
+Kaggle v13 completed at kernel level, but the inner monitor receipt was `partial`. The exact physical model ledger contained 26 Big Pickle post attempts: **25 `inference_ok`, one `provider_free_limit`**, zero other inference errors, with no `retry_after_ms` supplied. No source or vision requests were made. The stop occurred during `monitor_wall_triage`.
+
+The monitor handled 26 new posts: 25 assessments and one triage error. Audit outcomes were 4 keep, 6 maybe and 15 literal exclude; one post had `triage_error`. Four keep candidates passed the high-confidence gate and were saved to Preview. The run-level decision/gate counters were locally computed but not all initialized in the outer aggregator, so v13's receipt does not carry all three new fields; raw audit and Preview independently support the four saved keep items. The current PR initializes and propagates the fields.
+
+Crawler discovery continued after the monitor quota stop: four pages, 64 new unique IDs (17 communities,47 profiles). It reached **zero source sample attempts and zero source triage decisions**, not because the queue was empty, but because monitor-first ordering consumed the provider's remaining text capacity before the crawler sample stage. This is a concrete starvation observation.
+
+The next implementation changes only the order of the existing cycle: crawler discovery → up to ten crawler source samples → up to 28 monitored wall decisions. It does not claim a reserved provider quota; it gives crawler priority within the same shared quota pool. If source triage hits the quota first, discovery remains stored and monitor is skipped; if monitor hits it, crawler has already had its opportunity. Caps remain 28/10/4, with vision and fallback counted separately.
+
+The exact numeric VK count worked in v13: `vk_requests_count=30`, `vk_requests_made=true`; 26 wall pages and four discovery pages, no VK rate limit. `/models` remained unavailable (HTTPError; no model catalogue inferred). Full run and SQLite evidence are in RESTORE_CONTEXT.md §9.13.
