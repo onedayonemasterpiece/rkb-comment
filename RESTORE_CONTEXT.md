@@ -653,6 +653,22 @@ The sampled community was `-211726961` (discovered through root `3177658`, relat
 
 **Next state:** v14 SQLite above is the sole checkpoint for any future run. But provider quota was exhausted on the first request; avoid another immediate run until there is evidence that inference capacity is available. Do not revert to v13/v12/v11 state.
 
+### Inventory HTTP-status diagnostic — PR #1 update after v14
+
+The v14 `opencode-model-inventory.json` records only `error_type=HTTPError` for the authenticated `GET /inference/v1/models` lookup. The HTTP status was not captured by that run, so the exact cause remains **unknown**; do not retrospectively label it 401, 403, or a permission failure.
+
+A narrow diagnostic change was committed to the existing PR #1 branch:
+- PR HEAD: `eadebecdae7481a967d475038fdc64dd1ae6edbc`.
+- Notebook commit: `c5a716c774b92270ca246f786dd0d1c3f2437d04`; new Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`.
+- Regression-test commit: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; test blob: `cebb7b75aec82795c9527a781cb33b7f72026f68`.
+- The Notebook now stores `http_status` only when the caught exception is an `urllib.error.HTTPError`. It deliberately does not save the response body, response headers, authorization material, or exception text.
+- One focused wiring test exercises HTTP 403 and a generic exception, and proves that a sensitive exception message is not copied into the inventory.
+- GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) completed successfully on the exact PR HEAD (`unit-tests`, including Python compile and unit tests).
+
+This is a source/CI change only. It has **not** been uploaded to Kaggle or validated in a live Notebook run. The v14 SQLite checkpoint above remains the sole current checkpoint; no v15 run was launched. Do not spend another Big Pickle inference request merely to diagnose the inventory endpoint: wait until there is independent evidence of usable inference capacity, then read the new numeric status from the inventory artifact.
+
+The documented OpenCode API distinction is useful only after that status is available: 401 indicates missing/invalid credentials; 403 means the key is not permitted to list models (service-account and custom keys need Models: Read). The v14 artifact does not tell us which case occurred. No endpoint, model, quota, crawler order, or fallback policy was changed.
+
 ## 10. Текущая архитектура первого пилота и future handoff
 
 Первый пилот описан в [one-off Preview task](docs/operations/CHATGPT_SCHEDULED_TASK.md). Целевая архитектура будущего incremental handoff — в [общем документе](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md).
