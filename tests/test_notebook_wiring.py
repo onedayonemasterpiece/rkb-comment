@@ -58,16 +58,28 @@ class NotebookSourceSyncTests(unittest.TestCase):
             {"error_type": "RuntimeError"},
         )
 
-    def test_opencode_runtime_discovers_key_scoped_free_models(self):
+    def test_opencode_runtime_uses_clean_signed_out_kaggle_and_verified_free_fallbacks(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        self.assertIn('Path("/kaggle/working/opencode-clean-home")', runtime)
+        self.assertIn('if key.startswith("OPENCODE_"):', runtime)
+        self.assertIn('"opencode_api_key_supplied": False', runtime)
+        self.assertNotIn('secret_payload.get("OPENCODE_API_KEY")', runtime)
+        self.assertNotIn('os.environ["OPENCODE_API_KEY"]', runtime)
+        self.assertNotIn('"Authorization": "Bearer "', runtime)
         self.assertIn("https://opencode.ai/inference/v1/models", runtime)
-        self.assertIn('item.get("owned_by")', runtime)
-        self.assertIn('item.get("type")', runtime)
-        self.assertIn('input_cost.get("price")', runtime)
-        self.assertIn("input_price != 0", runtime)
-        self.assertIn("opencode-model-inventory.json", runtime)
+        self.assertIn("clean_signed_out_kaggle_runtime_smoke_v17", runtime)
+        for model_id in (
+            "opencode/deepseek-v4.1-flash-free",
+            "opencode/mimo-v2.6-flash-free",
+            "opencode/nemotron-3.5-lightning-free",
+            "opencode/nemotron-3.5-super-vl-free",
+            "opencode/muse-ember-1.1-free",
+            "opencode/flint-v1.1-free",
+            "opencode/hy4-flash-free",
+        ):
+            self.assertIn(model_id, runtime)
         self.assertIn('if reason == "provider_free_limit" and model is None and not files:', runtime)
         self.assertIn("OPENCODE_EXHAUSTED_MODELS.add(candidate_model)", runtime)
         self.assertIn('validated["opencode_model_id"]', runtime)
@@ -165,13 +177,17 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertNotIn("eto_koenig", cells)
         self.assertEqual(metadata["id"].rsplit("/", 1)[-1], "rkb-vk-comments-monitor")
 
-    def test_opencode_v2_is_installed_and_run_inside_kaggle(self):
+    def test_opencode_v2_is_installed_clean_and_runs_inside_kaggle(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         self.assertIn("https://opencode.ai/v2/install", cells)
-        self.assertIn('secret_payload.get("OPENCODE_API_KEY")', cells)
+        self.assertIn('OPENCODE_HOME = Path("/kaggle/working/opencode-clean-home")', cells)
+        self.assertIn('"HOME": str(OPENCODE_HOME)', cells)
+        self.assertIn('["bash", "-c", "curl -fsSL https://opencode.ai/v2/install | bash"]', cells)
+        self.assertNotIn('secret_payload.get("OPENCODE_API_KEY")', cells)
+        self.assertNotIn('os.environ["OPENCODE_API_KEY"]', cells)
         self.assertNotIn("UserSecretsClient", cells)
-        self.assertIn('[OPENCODE_BIN, "--version"]', cells)
+        self.assertIn('OPENCODE_BIN, "--version"', cells)
         self.assertIn('OPENCODE_VERSION.removeprefix("opencode v")', cells)
         self.assertIn('"opencode_runtime": "kaggle"', cells)
         self.assertIn('OPENCODE_BIN, "run", "--standalone"', cells)
