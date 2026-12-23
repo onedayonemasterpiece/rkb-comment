@@ -113,3 +113,35 @@ DevCoveer catalog reported these entries active/connected and task-routing-ready
 На 23.12.2026 подтверждены: Kaggle CLI v2.6.7; quota failure на `opencode/big-pickle`; две модели в конфигурации optional vision, ни одна не вызвана в run #10; 10 бесплатных записей старого DevCoveer каталога и 12 бесплатных кандидатов в публичном каталоге OpenCode. В PR #1 добавлен код получения key-bound inventory, сохранения `opencode-model-inventory.json` и перехода к следующей доступной free text model только при `provider_free_limit`. **Фактический набор моделей Kaggle workspace ещё не считан; новый fallback не прошёл live Kaggle run; успешный текстовый inference альтернатив и их качество не подтверждены.**
 
 Следующий технический шаг — key-bound inventory + ограниченные inference smoke tests прямо в Kaggle. До этого не утверждать, что MiMo, Nemotron или любая другая модель уже подменяет `big-pickle`.
+
+
+## 9. Live v11: подтверждённая inference-доступность и текущая квотная оценка — 23.12.2026
+
+Kaggle Notebook version #11 реально завершился через DevCoveer existing RKB launcher. В exact run receipt присутствуют 35 отдельных model-usage rows:
+- 28 контекстов post;
+- 7 контекстов new source;
+- 0 vision;
+- 35 статусов inference_ok;
+- 0 provider_free_limit;
+- 0 ошибок triage.
+
+Во всех 35 строках model_id = opencode/big-pickle. Это подтверждает, что эта модель и текущий key/runtime смогли обработать 35 последовательных вызовов в одном run. Это **не подтверждает**, что её quota равна 35 или что следующий вызов обязательно пройдёт. История v7 содержит 39 успешных решений перед следующим 429/provider.free-limit; в v10 первый inference остановился по уже исчерпанной квоте, не показав пропускную способность. Эти точки не задают фиксированный потолок. Наблюдавшийся retryAfterMs для v7 составлял 3,771,000 ms; в v11 retry/quota отказов не было.
+
+Key-bound GET https://opencode.ai/inference/v1/models в v11 завершился HTTPError (снимок 2026-12-23T10:15:26Z). Файл opencode-model-inventory.json сохранён, но содержит status=unavailable, error_type=HTTPError, models_count=0. Поэтому:
+- Никакая альтернативная бесплатная text-модель не была подтверждена через этот endpoint.
+- Fallback не запускался: primary model не вернула provider_free_limit.
+- Нельзя утверждать, что квоты других моделей независимы или что другие модели доступны в Kaggle.
+- Публичные/DevCoveer каталоги из §§4–5 остаются только списком кандидатов, не заменяют key-bound runtime inventory.
+
+Экспериментальное решение: оставить 28 monitored wall decisions +10 crawler sample decisions +4 discovery pages до следующего сравнимого запуска, не повышая cap после единственного удачного run. В v11 реально выполнено 28+7=35 логических решений, 35 физических вызовов. Это означает, что crawler не был вытеснен monitor-first порядком в данном run. Если повторные runs регулярно показывают доступную квоту и обе очереди растут, cap можно постепенно пересматривать; если появляются quota stops — фиксировать exact model/context/retryAfterMs и завершать run partial, не переводить незавершённое inference в exclude.
+
+Текущая классификация:
+| Модель / состояние | Evidence |
+|---|---|
+| opencode/big-pickle — runtime доступность | Подтверждена: 35/35 inference_ok в v11 |
+| opencode/big-pickle — квотный предел | Не установлен; нет доказанного фиксированного потолка |
+| Любые альтернативные free text models | Не подтверждены key-bound inventory или inference smoke test |
+| MiMo / Nemotron vision candidates | Не вызывались; доступность и качество не подтверждены |
+| Fallback branch | Не был задействован в v11; live acceptance отсутствует |
+
+Полные receipts, SHA артефактов, точный Kaggle version и SQLite readback сохранены в RESTORE_CONTEXT.md §9.9. Следующий run должен использовать v11 checkpoint и после каждого запуска обновлять эту таблицу по реальному model-usage ledger.
