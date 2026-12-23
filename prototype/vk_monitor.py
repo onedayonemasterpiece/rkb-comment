@@ -2059,7 +2059,18 @@ def run_preview_cycle(
                 stop_reason = "vk_request_budget_exhausted"
                 break
 
-        if stop_reason is None:
+        # A model quota/availability stop does not prevent VK discovery pages from
+        # advancing their existing cursors. This preserves crawler intake even when
+        # source triage must wait for another run; VK rate limits still stop discovery.
+        model_stop_reason = (
+            stop_reason if stop_reason and (
+                stop_reason.startswith("provider_") or stop_reason.startswith("opencode_")
+            ) else None
+        )
+        if model_stop_reason:
+            metrics["model_stop_reason"] = model_stop_reason
+
+        if stop_reason is None or model_stop_reason is not None:
             relation_queues = {"members": [], "followers": [], "friends": [], "subscriptions": []}
             for source in store.sources(300):
                 # Each discovery page is deliberately small (25 IDs); profile sample decisions
@@ -2159,7 +2170,11 @@ def run_preview_cycle(
                 if decision == "include":
                     store.assess_profile(discovered["user_id"], "included", reason)
                     metrics["sources_included"] += 1
-                    metrics[f"crawler_{key}s_selected_for_monitoring"] += 1
+                    selected_metric = (
+                        "crawler_communities_selected_for_monitoring"
+                        if key == "community" else "crawler_profiles_selected_for_monitoring"
+                    )
+                    metrics[selected_metric] += 1
                 elif decision == "review":
                     store.assess_profile(discovered["user_id"], "review", reason)
                     metrics["sources_reviewed"] += 1
