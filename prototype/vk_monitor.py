@@ -2274,7 +2274,8 @@ def run_preview_cycle(
         else:
             metrics["stop_reason"] = "completed"
             metrics["stop_stage"] = "cycle_complete"
-        metrics["vk_requests_made"] = reader.request_count
+        metrics["vk_requests_count"] = reader.request_count
+        metrics["vk_requests_made"] = reader.request_count > 0
         metrics["vk_rate_limited"] = reader.rate_limited
         store.finish_run(run_id, status, metrics)
         return {
@@ -2283,7 +2284,8 @@ def run_preview_cycle(
             "profile_review_queue": store.profile_review_queue(profile_samples),
         }
     except Exception:
-        metrics["vk_requests_made"] = reader.request_count
+        metrics["vk_requests_count"] = reader.request_count
+        metrics["vk_requests_made"] = reader.request_count > 0
         metrics["vk_rate_limited"] = reader.rate_limited
         store.finish_run(run_id, "failed", metrics)
         raise
