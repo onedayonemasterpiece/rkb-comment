@@ -1,8 +1,8 @@
 # OpenCode: бесплатные модели, доступность и резервирование
 
-**Снимок:** 23 декабря 2026  
+**Снимок:** 24 декабря 2026  
 **Назначение:** зафиксировать проверяемый список кандидатов и способ определить, какие бесплатные модели действительно доступны конкретному OpenCode workspace в Kaggle.  
-**Важно:** этот документ не утверждает, что все перечисленные модели уже доступны в Kaggle или прошли проверку качества.
+**Важно:** clean signed-out CLI inference в Kaggle уже доказан для 8 model ID. Это подтверждает доступность конкретных вызовов в конкретных runs, но не постоянную доступность и не качество исторического triage.
 
 ## 1. Что установил Kaggle run #10
 
@@ -28,21 +28,23 @@ Notebook `zigomaro/rkb-vk-comments-monitor`, version #10, run `rkb-vk-monitor-20
 
 Для каждой модели и каждого variant вести эти статусы отдельно. Не переносить состояние старой DevCoveer-инсталляции в новый Kaggle runtime: OpenCode показывает модели доступного проекта/workspace; подключение и credentials другого проекта автоматически не переносятся.
 
-## 3. Как получить фактический список внутри Kaggle
+## 3. Как проверять фактическую доступность внутри Kaggle
 
-После установки OpenCode CLI и установки `OPENCODE_API_KEY` из существующего зашифрованного private input, до первого triage:
+OpenCode устанавливается официальным v2 installer в новый пустой `HOME` непосредственно внутри Kaggle. Для CLI используются собственные чистые `HOME` / XDG dirs. Не копировать в них host `auth.json`, не передавать `OPENCODE_API_KEY` и не требовать входа в аккаунт.
 
-1. Выполнить аутентифицированный `GET https://opencode.ai/inference/v1/models` с тем же ключом, который использует Kaggle OpenCode. По документации OpenCode список с ключом ограничивается моделями, которые доступны workspace этого ключа. Альтернативный workspace-aware endpoint — `GET https://opencode.ai/console/api/v1/models` (требуется право Models: Read).
-2. Сохранить только безопасную проекцию ответа: время снимка, OpenCode CLI version, model ID/name, provider/owned_by, type/modalities, input price, поддерживаемые variants и краткий итог доступности. Не сохранять API key, Authorization header, cookies или полный секретный payload.
-3. Для triage-кандидатов оставить только chat-модели с текстовым input и нулевой input price у OpenCode provider. Не путать бесплатную цену с неограниченной квотой: некоторые бесплатные варианты имеют отдельные лимиты, а список может меняться.
-4. Сохранить результат как отдельный run artifact `opencode-model-inventory.json` и краткую таблицу в receipt. Снимок привязать к конкретной Kaggle version/run и CLI version.
+`GET https://opencode.ai/inference/v1/models` можно запрашивать отдельно как информационный источник, но он не является обязательной частью inference path. HTTP 403 означает только, что endpoint не вернул каталог в данной конфигурации. Это не означает, что OpenCode CLI не может вызвать бесплатную модель: в v16/v17 CLI успешно выполнил 8 вызовов при том, что каталог вернул HTTP 403.
+
+Критерий реальной runtime availability — конкретный успешный `opencode run --standalone --format json --model <id>` в том же Kaggle runtime и в signed-out HOME. В `opencode-model-inventory.json` отдельно фиксировать:
+- статус информационного API каталога и безопасные сведения, если список прочитан;
+- проверенные fallback candidates и ссылку на smoke-run, в котором они ответили;
+- в основном run receipt — каждый физический inference attempt, точный model ID, context, status, время/ошибку и последний использованный model ID.
+
+Не считать произвольную запись каталога автоматически разрешённым fallback. Текущий allowlist формируется только из моделей, которые прошли реальный clean signed-out smoke test: см. §15. Нулевой input price из каталога, если каталог доступен, не является гарантией квоты или качества.
 
 Документация OpenCode:
 - [Models: проектная доступность и free models](https://opencode.ai/docs/models/)
-- [Model list API: workspace-specific models и inference catalog](https://opencode.ai/docs/console/api/models/)
-- [Console models и текущие тарифные статусы](https://opencode.ai/docs/console/models/)
-
-Критерий «фактически доступна в Kaggle»: модель присутствует в ключ-зависимом списке этого run **и** принимает реальный тестовый запрос. Одна лишь запись в публичном или DevCoveer каталоге недостаточна.
+- [Model list API](https://opencode.ai/docs/console/api/models/)
+- [Console models и текущие тарифные статусы](https://opencode.ai/docs/console/models/).
 
 ## 4. Публичный каталог OpenCode: бесплатные кандидаты
 
@@ -50,18 +52,18 @@ Notebook `zigomaro/rkb-vk-comments-monitor`, version #10, run `rkb-vk-monitor-20
 
 | Model ID | Название из каталога | Kaggle inference |
 |---|---|---|
-| `opencode/big-pickle` | Big Pickle | Выбран в #10; inference не состоялся из-за `provider_free_limit` |
-| `opencode/muse-ember-1.1-free` | Muse Ember 1.1 Free | Не проверен |
-| `opencode/tidepool-alpha-free` | Tidepool Alpha Free | Не проверен |
-| `opencode/iceman-free` | Iceman Free | Не проверен |
-| `opencode/deepseek-v4.1-flash-free` | DeepSeek V4.1 Flash 1214 Free | Не проверен |
-| `opencode/flint-v1.1-free` | Flint 1.1 Free | Не проверен |
-| `opencode/hy4-flash-free` | Hy4 flash Free | Не проверен |
-| `opencode/mimo-v2.6-flash-free` | MiMo-V2.6-Flash Free | Не проверен для текстового triage; указан в конфигурации как vision candidate |
-| `opencode/nemotron-3.5-lightning-free` | Nemotron 3.5 Lightning Free | Не проверен |
-| `opencode/nemotron-3.5-super-vl-free` | Nemotron 3.5 Super VL Free | Не проверен для текстового triage; указан в конфигурации как vision candidate |
-| `opencode/subq-savant-1.4-free` | SubQ Savant 1.4 Free | Не проверен |
-| `opencode/jev-1.13-free` | Jev 1.13 Free | Не проверен |
+| `opencode/big-pickle` | Big Pickle | **Успешный clean signed-out CLI smoke в v16** |
+| `opencode/muse-ember-1.1-free` | Muse Ember 1.1 Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/tidepool-alpha-free` | Tidepool Alpha Free | Проверка v17: model unavailable / no route |
+| `opencode/iceman-free` | Iceman Free | Проверка v17: rate-limit/429, затем timeout; не включён в allowlist |
+| `opencode/deepseek-v4.1-flash-free` | DeepSeek V4.1 Flash 1214 Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/flint-v1.1-free` | Flint 1.1 Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/hy4-flash-free` | Hy4 flash Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/mimo-v2.6-flash-free` | MiMo-V2.6-Flash Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/nemotron-3.5-lightning-free` | Nemotron 3.5 Lightning Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/nemotron-3.5-super-vl-free` | Nemotron 3.5 Super VL Free | **Успешный clean signed-out CLI smoke в v17** |
+| `opencode/subq-savant-1.4-free` | SubQ Savant 1.4 Free | Проверка v17: model unavailable / no route |
+| `opencode/jev-1.13-free` | Jev 1.13 Free | Проверка v17: model unavailable / no route |
 
 Это каталог публично заявленных бесплатных вариантов, а не результат проверки доступности конкретного Kaggle API key. Официальная страница отдельно предупреждает, что некоторые варианты бесплатны ограниченное время или имеют собственный daily request limit. Нельзя считать квоты разных моделей независимыми, пока это не показано реальными вызовами.
 
@@ -86,15 +88,17 @@ DevCoveer catalog reported these entries active/connected and task-routing-ready
 
 ## 6. Резервный выбор после provider quota
 
-В Notebook на текущей ветке PR #1 реализовано получение key-bound inventory и ограниченный fallback: сначала primary `big-pickle`, а при `provider_free_limit` — следующие доступные бесплатные text chat models из списка этого Kaggle workspace. Исчерпанная модель не вызывается повторно в этом run; model ID, исходы попыток и последний использованный model ID пишутся в audit/receipt. Эта логика пока не прошла live Kaggle run.
+Notebook использует primary `opencode/big-pickle`, затем проверенный allowlist из §15. Все вызовы идут через один OpenCode CLI в том же clean signed-out HOME.
 
-1. Взять runtime inventory из §3; не использовать статический список как доказательство availability.
-2. Сначала пробовать настроенную primary model `opencode/big-pickle`. Если она возвращает именно `provider_free_limit`, не повторять тот же запрос этой моделью в текущем проходе.
-3. Последовательно пробовать ещё не проверенные в текущем run модели из key-bound free chat inventory. Для каждого вызова записывать model ID, variant, тип задачи, успех/ошибку и retry metadata. Не делать слепых повторов при неизвестной ошибке.
-4. Если альтернативная модель успешно ответила, её решение проходит тот же JSON/schema validation и тот же неизменённый high-confidence gate. В per-run audit обязательно записать фактический model ID/variant. Не поднимать порог keep и не принимать модельный вывод за фактчек по РКБ.
-5. Если доступные модели исчерпаны или inference недоступен, завершить run как `partial`. Не ставить scan mark на незавершённый пост; не записывать его как `exclude`. Повторное чтение должно оставаться возможным.
+1. В начале обычного triage сначала пробовать настроенную primary model `opencode/big-pickle`.
+2. При явном `provider_free_limit` не повторять исчерпанную модель в этом run; последовательно попробовать оставшиеся model ID из clean signed-out allowlist.
+3. Для каждого физического вызова записывать model ID, variant (если задан), context/task, результат и retry metadata. Не делать слепых повторов при timeout, unknown error или no-route.
+4. Успешный ответ альтернативной модели проходит ту же JSON/schema validation и тот же неизменённый high-confidence gate. Не менять prompt, критерии keep, crawler budget или очередь ради выбора модели.
+5. Если все проверенные варианты исчерпаны или inference недоступен, завершить run как `partial`. Не ставить scan mark на незавершённый пост и не записывать его как `exclude`; он должен оставаться доступен следующему циклу.
 
-Сбой `provider_free_limit` одной модели сам по себе не доказывает, что все остальные бесплатные модели исчерпали квоту. Но и независимость квот пока не доказана: это проверяется последовательным пробным вызовом другой модели под тем же ключом.
+API catalogue 403 не блокирует этот путь и не является основанием менять credentials/permissions. Новые модели не добавлять в automatic fallback до отдельного реального signed-out smoke test.
+
+Smoke test подтверждает доступность CLI-модели, но не её пригодность для исторического отбора. Все альтернативы имеют `quality unknown`, пока не завершён сравнительный benchmark по §7 и ручной аудит по UR-027.
 
 ## 7. Отдельная оценка качества моделей
 
@@ -110,10 +114,15 @@ DevCoveer catalog reported these entries active/connected and task-routing-ready
 
 ## 8. Текущий вывод
 
-На 23.12.2026 подтверждены: Kaggle CLI v2.6.7; quota failure на `opencode/big-pickle`; две модели в конфигурации optional vision, ни одна не вызвана в run #10; 10 бесплатных записей старого DevCoveer каталога и 12 бесплатных кандидатов в публичном каталоге OpenCode. В PR #1 добавлен код получения key-bound inventory, сохранения `opencode-model-inventory.json` и перехода к следующей доступной free text model только при `provider_free_limit`. **Фактический набор моделей Kaggle workspace ещё не считан; новый fallback не прошёл live Kaggle run; успешный текстовый inference альтернатив и их качество не подтверждены.**
+На 24.12.2026 подтверждены OpenCode CLI v2.6.7 и clean signed-out inference внутри Kaggle без `OPENCODE_API_KEY` и без host `auth.json`.
 
-Следующий технический шаг — key-bound inventory + ограниченные inference smoke tests прямо в Kaggle. До этого не утверждать, что MiMo, Nemotron или любая другая модель уже подменяет `big-pickle`.
+- v16: `opencode/big-pickle` — реальный ответ успешен, exit 0.
+- v17: 7/11 дополнительных бесплатных text candidates дали успешный ответ.
+- Итого 8 моделей прошли inference smoke; 3 кандидата вернули no-route/model unavailable; `opencode/iceman-free` завершился timeout после rate-limit/429.
+- GET `/inference/v1/models` вернул HTTP 403. Это ограничение именно endpoint каталога; оно не ограничило CLI inference.
+- Альтернативные модели пока не прошли benchmark качества исторического triage. Не считать свободный доступ smoke test достаточным основанием для повышения качества/автоматической публикации.
 
+Точный per-model ledger и receipts: §15 и RESTORE_CONTEXT.md §9.17.
 
 ## 9. Live v11: подтверждённая inference-доступность и текущая квотная оценка — 23.12.2026
 
@@ -212,20 +221,17 @@ These counts are per-run observations, not a provider quota definition. The cons
 
 Full receipt, per-run counters, queue/lease explanation, SQLite and hashes: RESTORE_CONTEXT.md §9.15.
 
-## 13. Inventory HTTP-status diagnosis added after v14
+## 13. Историческая диагностика HTTP 403 — вывод пересмотрен 24.12.2026
 
-The v14 `opencode-model-inventory.json` captured `error_type=HTTPError` but not the numeric HTTP status. A later one-off read-only GET to the same `/inference/v1/models` endpoint on DevCoveer, using the exact same saved local OpenCode API credential source used by the v14 launcher, returned **HTTP 403** (request-id `a6eaaba85ee4ebb6-YYZ`). OpenCode documents 403 as the key being unable to list models. A usable inference-only key needs both `Models: Read` (catalogue) and `Models: Request` (inference); the `Models only` preset includes both, while `Read only` can list but cannot call models (https://opencode.ai/docs/console/api/). The 403 is a same-key host observation; it is not a status retroactively extracted from the v14 Kaggle receipt.
+В v14/v15 `GET /inference/v1/models` вернул HTTP 403. Первоначальный вывод, что для inference обязательно нужно изменить права `Models: Read` / `Models: Request`, оказался неверным. Он смешал API чтения каталога с OpenCode CLI inference.
 
-PR #1 now contains a narrow Notebook diagnostic:
-- Catch `urllib.error.HTTPError` separately by type and store only its numeric `http_status` alongside `error_type`.
-- Do not persist the response body, response headers, authorization data, or exception text.
-- A focused wiring test covers HTTP 403 and generic exceptions, including the no-error-message-leak assertion.
-- Code/test revision validated by CI: `eadebecdae7481a967d475038fdc64dd1ae6edbc`; Notebook blob: `ccb6ecc1026a5a4ce3f0c7ef94281eb805e8af66`. Later PR commits are documentation-only; Notebook/test code has not changed since the passing run. Resolve current PR HEAD from GitHub before any subsequent change or upload.
-- GitHub Actions run [51448658725](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51448658725) passed on that exact HEAD.
+v16/v17 доказали, что OpenCode CLI v2.6.7 может вызывать бесплатные модели в Kaggle с пустым HOME и без API key/auth.json, даже когда этот endpoint возвращает 403. Следовательно:
+- не просить владельца менять API permissions ради мониторинга;
+- не требовать ключ или host auth для OpenCode;
+- оставлять HTTP 403 только как `inventory.status=unavailable`;
+- запускать CLI по clean signed-out пути и использовать только реально проверенные модели из §15.
 
-The diagnostic was uploaded and exercised in live Kaggle v15. Its `opencode-model-inventory.json` now captures `http_status=403` alongside `error_type=HTTPError`. The v15 kernel completed, but the inner receipt was `partial`: the only Big Pickle inference attempt still returned `provider_free_limit`, with zero successful requests and no retry hint. The current SQLite checkpoint is v15, not v14. Full evidence is recorded in RESTORE_CONTEXT.md §9.16.
-
-The owner-side permission correction is to use the `Models only` preset, or ensure the selected key has both `Models: Read` and `Models: Request`. Do not choose `Read only`: it permits listing but not inference. Either configured credential source returned 403 on catalogue listing, and v15 confirms this is a catalog-read permission issue; it does not fix or explain the separate Big Pickle `provider_free_limit`. After permissions are corrected, verify the catalogue with one read-only GET, then use only an actually listed zero-input-cost text chat model for a bounded inference test. Do not spend repeated Big Pickle requests to test catalogue permissions, switch to an undocumented endpoint, infer a fallback catalogue from public lists, or alter the fallback policy. Keep v15 SQLite as the sole current checkpoint.
+Исторический факт 403 сохраняется, но он не является блокером CLI inference и не должен влиять на fallback.
 
 ## 14. Live Kaggle v15: the HTTP 403 is now captured in-kernel; inference quota remains exhausted
 
@@ -238,3 +244,54 @@ The physical inference ledger contains exactly one request: `opencode/big-pickle
 v15 read four discovery pages and added 61 IDs (9 communities /52 profiles), read one community sample (five posts), then skipped monitor-wall triage. VK requests=6, rate limit false, writes=0, Preview=0. The sample is from «Сама Меньшова»; all five posts were manually checked and are unrelated to regional history, but because inference failed the source remains `new` and retryable rather than being marked `exclude`.
 
 Independent SQLite readback confirms one partial `runs` row whose `metrics_json` exactly equals the run receipt. v15 SQLite is 819,200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`; this is the current checkpoint. Full details and artifact hashes: RESTORE_CONTEXT.md §9.16.
+
+## 15. Live clean signed-out OpenCode smoke v16/v17 — 24.12.2026
+
+Оба запуска прошли через существующий DevCoveer → RKB workspace → официальный Kaggle SDK/CLI маршрут и использовали прежний private kernel `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`. Это отдельные диагностические Notebook versions; они не подключали VK session, не имели Dataset inputs и не изменяли v15 SQLite checkpoint.
+
+### Условия чистоты
+
+- OpenCode v2 installer запущен непосредственно внутри Kaggle.
+- Новый пустой `HOME`: `/kaggle/working/opencode-clean-home`, отдельные XDG dirs.
+- `OPENCODE_API_KEY` не передавался; host `~/.local/share/opencode/auth.json` не читался/не копировался.
+- `opencode auth list` сообщил `No authenticated integrations`.
+- Установка и CLI вызовы работали в том же clean environment.
+- В обоих запусках `VK session=false`, `input_datasets=[]`, `comments_or_posts_sent=false`.
+
+### v16 — primary Big Pickle
+
+- Run: `opencode-clean-smoke-20261223T230745Z-e2fa56b3`, kernel version #16.
+- Kaggle: `COMPLETE`; launcher terminal receipt: `2026-12-23T23:12:16.760298Z`.
+- CLI: `opencode v2.6.7`.
+- Model: `opencode/big-pickle`.
+- Command: `opencode run --standalone --format json --model opencode/big-pickle ...`.
+- Result: success; exact response `OPENCODE_CLEAN_INFERENCE_OK`; exit code 0; 4.21 s; reported cost 0.
+- Receipt: `artifacts/codex/kaggle/rkb-comment/opencode-clean-smoke-20261223T230745Z-e2fa56b3/output/opencode-clean-smoke-receipt.json`.
+- SHA256: `1679dd14bd2e88cc7c9b358c0358d5722a7ea433bd5f11d7106236ab4b3aa2f5`.
+
+### v17 — fallback candidates
+
+- Run: `opencode-clean-smoke-20261223T231303Z-5cad4015`, kernel version #17.
+- Kaggle: `COMPLETE` at `2026-12-23T23:18:34.867655Z`.
+- Same clean signed-out conditions and CLI v2.6.7.
+- 11 distinct candidates physically attempted; 7 successful:
+  - `opencode/deepseek-v4.1-flash-free`
+  - `opencode/mimo-v2.6-flash-free`
+  - `opencode/nemotron-3.5-lightning-free`
+  - `opencode/nemotron-3.5-super-vl-free`
+  - `opencode/muse-ember-1.1-free`
+  - `opencode/flint-v1.1-free`
+  - `opencode/hy4-flash-free`
+- 3 unavailable/no-route: `tidepool-alpha-free`, `subq-savant-1.4-free`, `jev-1.13-free`.
+- `iceman-free`: rate-limit/429 followed by 75-second timeout; excluded from automatic fallback for now.
+- Receipt: `artifacts/codex/kaggle/rkb-comment/opencode-clean-smoke-20261223T231303Z-5cad4015/output/opencode-clean-smoke-receipt.json`.
+- SHA256: `97dc89db37324db04d71a4bf6ada42c816571922319736fe60603c0c8c3e1b09`.
+
+### Решение для Notebook
+
+- Primary remains `opencode/big-pickle`.
+- Automatic text fallback allowlist consists only of the seven successful v17 models above; Big Pickle is primary and passed v16.
+- Fallback occurs only on the already handled explicit `provider_free_limit`; no automatic retries for generic failures, model unavailable, rate-limit timeout or unknown outcomes.
+- The HTTP 403 API catalog remains informational and cannot empty the verified allowlist or block CLI inference.
+- These are availability smoke tests, not historical-triage quality tests. Quality stays unknown until the fixed gold-set benchmark and UR-027 manual audit.
+- This evidence supersedes the earlier key/permission assumptions in §§3, 6, 8, 13 and 14. No owner credential or permission action is required.
