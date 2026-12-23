@@ -371,6 +371,10 @@ def should_request_visual_review(post: Mapping[str, Any], triage: Mapping[str, A
         return False
     if triage.get("history_relevance") not in {"strong", "plausible"}:
         return False
+    if triage.get("historical_anchor") not in {"strong", "plausible"}:
+        return False
+    if triage.get("commentability") not in {"high", "medium"}:
+        return False
     if triage.get("regional_relevance") not in {"explicit", "implicit", "comparison"}:
         return False
     text = _candidate_text_with_reposts(post)
