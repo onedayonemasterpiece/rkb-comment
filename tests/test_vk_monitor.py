@@ -22,6 +22,7 @@ from prototype.vk_monitor import (
     sync_comment_replies,
     select_sequential_wall_sample,
     should_request_visual_review,
+    accept_visual_triage_refinement,
 )
 
 
@@ -35,6 +36,32 @@ class VKMonitorTests(unittest.TestCase):
         result = deterministic_post_prefilter(post, source_context="Публичный профиль местного автора")
         self.assertTrue(result["send_to_opencode"])
         self.assertEqual(result["bucket"], "contextual_review")
+
+    def test_visual_refinement_requires_a_specific_high_confidence_anchor(self):
+        initial = {
+            "decision": "maybe", "history_relevance": "plausible",
+            "regional_relevance": "explicit", "historical_anchor": "plausible",
+            "commentability": "medium", "media_unverified": True,
+        }
+        vague = {
+            **initial, "decision": "keep", "history_relevance": "strong",
+            "historical_anchor": "strong", "media_unverified": False,
+            "visual_anchor": "старое здание", "visual_observation": "На фото виден старый фасад.",
+            "visual_anchor_confidence": "low",
+        }
+        self.assertEqual(accept_visual_triage_refinement(initial, vague), initial)
+        concrete_but_not_visible = {
+            **vague, "visual_anchor": "Кирха Побетена",
+            "visual_observation": "На фото видна кирха Побетена с узнаваемой башней и читаемой табличкой.",
+            "visual_anchor_confidence": "high", "media_unverified": True,
+        }
+        self.assertEqual(
+            accept_visual_triage_refinement(initial, concrete_but_not_visible), initial
+        )
+        verified = {**concrete_but_not_visible, "media_unverified": False}
+        accepted = accept_visual_triage_refinement(initial, verified)
+        self.assertEqual(accepted["decision"], "keep")
+        self.assertEqual(accepted["visual_anchor"], "Кирха Побетена")
 
     def test_prefilter_does_not_hard_drop_commercial_posts(self):
         post = {"id": 902, "text": "Скидка 20%, доставка по городу. Заказывайте, пишите в личные сообщения!"}
