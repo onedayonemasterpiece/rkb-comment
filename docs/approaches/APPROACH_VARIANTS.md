@@ -224,3 +224,25 @@ Crawler discovery ran after the monitor stop and added 64 IDs (17 communities/47
 The current PR changes only ordering inside the existing `run_preview_cycle`: (1) up to four crawler discovery pages; (2) up to ten crawler source-sample decisions; (3) up to 28 monitored-wall decisions. Both streams still share one dynamic provider pool, so this is not a hard reservation. If the quota ends during crawler sample triage, the discovered IDs remain stored and monitor triage is skipped; if it ends in monitor triage, crawler has already had its configured opportunity. No new scheduler/service/queue is introduced. Caps remain 28/10/4.
 
 The v13 numeric VK counter passed live: 30 VK requests, rate limit false. SQLite and run receipt were reconciled exactly; preview had four candidates, all present in posts/candidate_queue and claimed under the current run. See RESTORE_CONTEXT.md §9.13. The next live run v14 will test the new crawler-first order starting from the exact v13 SQLite checkpoint.
+
+
+## 15. Live v14: crawler-first order accepted; shared OpenCode free pool still exhausted — 23.12.2026
+
+Kaggle v14 used the current PR Notebook/module and continued from exact v13 SQLite. Kernel COMPLETE, monitor receipt PARTIAL. The fixed phase order was executed:
+1. crawler discovery: all 4 pages scanned, 70 new IDs (22 communities/48 profiles);
+2. crawler sample: one community sample completed, 5 public wall posts fetched;
+3. OpenCode source triage: the first Big Pickle request for source -211726961 returned provider_free_limit; source remains state=new and retryable;
+4. monitored wall phase was correctly skipped after the crawler-stage quota stop.
+
+The source-level retry failure is not misclassified as exclude/review. Receipt shows source_sample_attempts=1, source_samples=1, source_triage_attempted=1, source_triage_assessed=0, source_triage_errors=1. Monitor: selected 14 communities/14 profiles, scanned 0, wall pages=0, post attempts=0. The source-stage stop is explicit: stop_reason=provider_free_limit, stop_stage=crawler_source_sampling, retry_after_ms=null, model_stop_reason=provider_free_limit.
+
+This is the intended priority result, but not a successful inference-capacity test: v14 had exactly one Big Pickle physical attempt, 0 successes and 1 quota rejection. It followed v13 (~28 minutes later), whose first provider stop occurred after 25 successful Big Pickle post calls. The quota was therefore still unavailable at the next run or had been consumed by other usage; no reset time was returned. Do not treat 25 calls as a fixed per-run quota, do not infer a 24h reset, and do not send repeated quota probes. Keep the 28 monitor /10 crawler /4 discovery caps; do not launch another immediate run while the model returns provider_free_limit.
+
+Metric contract live accepted in v14:
+- opencode_decision_excluded and high_confidence_gate_passed/rejected are present as numeric counters in the final run receipt (all zero because the monitor wall phase did not run);
+- vk_requests_count=6 is numeric, vk_requests_made=true is boolean;
+- receipt metrics exactly match SQLite runs.metrics_json;
+- candidate queue pending_after_claim=20 is explained by one older 20-candidate claim whose lease expired at 21:30:52Z. The v14 claim phase released those older rows to pending; 20 were not created by this run.
+- Preview candidate_count=0 and no VK comments/posts were sent. The four v13 claimed candidates remain in SQLite.
+
+V14 SQLite checkpoint: 819,200 bytes, SHA256 5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626. This is the latest saved state. Do not revert to v13 or older; however, defer the next live run until there is evidence that provider capacity is available. Full receipts and database reconciliation: RESTORE_CONTEXT.md §9.15.
