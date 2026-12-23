@@ -213,3 +213,14 @@ Measured v12:
 The v12 Notebook also converted the numeric `reader.request_count` into boolean `vk_requests_made`, losing the exact API count in the receipt. Follow-up code/Notebook now emit numeric `vk_requests_count` plus boolean `vk_requests_made`. Regression tests cover both semantics. The v12 receipt itself has no recoverable numeric VK request count; do not infer it from pages or sample totals.
 
 Empirical free-quota evidence now includes v11 35 successful Big Pickle text requests and v12 37 successful Big Pickle text requests, no quota rejection in either; historical v7 had 39 successful post decisions before the next request failed with 429/provider.free-limit (retryAfterMs 3,771,000). This still gives no guaranteed fixed quota. Keep 28+10 caps for at least one further comparable run; optional vision remains separate. Update only from actual receipts and backlog/quality evidence.
+
+
+## 14. Live v13 quota boundary and crawler-first fair-share policy — 23.12.2026
+
+Kaggle v13 ended with kernel `COMPLETE` / monitor receipt `partial`, stop reason `provider_free_limit`, stop stage `monitor_wall_triage`, retry_after_ms null. All 26 model calls were `opencode/big-pickle` post attempts: 25 successes, one provider quota rejection. The monitor assessed 25 posts: 4 keep /6 maybe /15 literal exclude, plus one triage_error. Four keep posts passed the gate and were saved to Preview. The gate-counter aggregator was incomplete; the follow-up code now initializes and aggregates all decision/gate counters at run level.
+
+Crawler discovery ran after the monitor stop and added 64 IDs (17 communities/47 profiles) from four pages, but **zero of the ten source samples were attempted**. The pending queue was not empty; sample triage had simply not been reached. This demonstrates that monitor-first ordering starved the crawler source-analysis stream when the shared provider quota ran out.
+
+The current PR changes only ordering inside the existing `run_preview_cycle`: (1) up to four crawler discovery pages; (2) up to ten crawler source-sample decisions; (3) up to 28 monitored-wall decisions. Both streams still share one dynamic provider pool, so this is not a hard reservation. If the quota ends during crawler sample triage, the discovered IDs remain stored and monitor triage is skipped; if it ends in monitor triage, crawler has already had its configured opportunity. No new scheduler/service/queue is introduced. Caps remain 28/10/4.
+
+The v13 numeric VK counter passed live: 30 VK requests, rate limit false. SQLite and run receipt were reconciled exactly; preview had four candidates, all present in posts/candidate_queue and claimed under the current run. See RESTORE_CONTEXT.md §9.13. The next live run v14 will test the new crawler-first order starting from the exact v13 SQLite checkpoint.
