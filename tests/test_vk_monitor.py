@@ -58,7 +58,11 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(
             accept_visual_triage_refinement(initial, concrete_but_not_visible), initial
         )
-        verified = {**concrete_but_not_visible, "media_unverified": False}
+        verified_medium = {**concrete_but_not_visible, "media_unverified": False}
+        self.assertEqual(
+            accept_visual_triage_refinement(initial, verified_medium), initial
+        )
+        verified = {**verified_medium, "commentability": "high"}
         accepted = accept_visual_triage_refinement(initial, verified)
         self.assertEqual(accepted["decision"], "keep")
         self.assertEqual(accepted["visual_anchor"], "Кирха Побетена")
