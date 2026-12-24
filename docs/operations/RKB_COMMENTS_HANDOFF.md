@@ -62,7 +62,7 @@ Do not infer a fixed free limit or quota reset interval from these runs. v11/v12
 
 ## Current source state and first next action
 
-- PR #1 current code/test baseline at the goal setup: tested code/test commit 6610577008888c6bfc7586eb6c4b3964756f483c; later PR changes up to the docs handoff are documentation-only. Always reread current PR head before working.
+- PR #1 code/test baseline at goal setup was `6610577008888c6bfc7586eb6c4b3964756f483c`; a later window added untested source/Notebook/test commits `7fd7cb4...`, `440fb66...`, and `e8f45fa...` (see Latest window result below). Never infer current source state or PR HEAD from this historical baseline; reread the live branch before each shared write.
 - The latest known live monitor output/checkpoint is v18. Do not rerun an old kernel version or restore v15; use the v18 SQLite checkpoint lineage.
 - The mistaken initial registration rkb-shortlist / lane main is paused. Its first task was sent to a different chat and must not be used as the RKB working identity.
 - Correct goal is rkb-comments / lane comments. First RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10, chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last confirmed status sent / model_status=started. Its progress note mentioned checking lane main, which is incorrect. Treat this as a stale/cross-project context clue and re-anchor strictly to this handoff before any write or Kaggle action.
@@ -113,14 +113,14 @@ Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgp
 This section supersedes the earlier "Current source state and first next action" note above.
 
 - Goal/job identity: `rkb-comments` / `comments`; current first job remains `c6ca578c-0638-4f5e-9faa-f9cde5945c10` in chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605. Task Launcher still reports `sent/started`. A read-only chat-history inspection returned `history_error` (inaccessible frame, `last_user_text=null`, `reply_generating=true`); this is not proof of non-delivery. Do not retry/resend the original prompt.
-- PR #1 remains open and unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`. Latest branch HEAD after creating the append-only worklog: `870022d5fd29afbfef75bf0c480b19f5beb8f33e`.
+- PR #1 remains open and unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`. Its source-bearing changes for this metric item are module commit `7fd7cb4...`, Notebook commit `440fb66...`, and regression-test commit `e8f45fa...`; subsequent worklog/handoff commits advance the branch ref. Read the live PR/branch HEAD before any next shared write.
 - Current source/test blobs, remotely read back:
   - `prototype/vk_monitor.py` blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`, change commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`;
   - `notebooks/vk-monitor-prototype.ipynb` blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`, change commit `440fb66b69f5b9d64ca69c1847803d425b9b2344`;
   - `tests/test_notebook_wiring.py` blob `4698c169ea1ed21237142633a7289ef69e9e0698`, change commit `e8f45fa99bf85ad73cf0f6ef962018b7bd17f64a`.
 - Readback checks PASS: embedded `VK_MONITOR_SOURCE` exactly equals the saved module; `SOURCE_COMMIT` points to `7fd7cb4...`; runtime API requires `summarize_opencode_model_usage`; raw `opencode_model_usage` remains unchanged; derived summary is emitted in the receipt metrics; regression/wiring test is present.
 - The v18 raw ledger was re-read from the exact retained receipt and retrospectively grouped to 35 attempts: deepseek/post/inference_ok=26; deepseek/source/inference_ok=7; big-pickle/source/inference_ok=1; big-pickle/source/provider_free_limit=1. The sum reconciles to 35 raw rows. This grouping was computed from old evidence only; v18 receipt itself was not rewritten.
-- Test execution remains **NOT RUN**. GitHub Actions has no run/status for the current source/test commits; the earlier run #266 targets the older `e4b75f76...` code and is not applicable.
+- Test execution remains **NOT RUN**. GitHub Actions has no run/status for the current source/test commits; the earlier run #266 targets the older `e4b75f76...` code and is not applicable. The PR description's stale tested-baseline statement was corrected and remotely read back; it now clearly distinguishes the old CI pass from the unexecuted new regression test.
 - The retained v18 run directory lists receipt, Preview, triage audit, logs and model inventory, but not `output/vk-monitor.sqlite3`. The previous independent DB readback and hash remain recorded in RESTORE_CONTEXT §12; the exact DB bytes are not currently present in this retained directory. Do not start a new run from the historical hash or filename alone.
 - The DevCoveer workspace found is `regional-knowledge-base`, not a local `rkb-comment` checkout; it contains unrelated dirty source changes and artifacts. Do not edit or clean that workspace for this task. A separate active book source-intake work item was left untouched.
 - No Kaggle v19 run, VK write, comment, merge or deployment was performed. Current live Kaggle kernel/run identity has **not** been reverified in this window.
