@@ -445,3 +445,32 @@ This section supersedes earlier run-count, latest-version and next-action notes 
 - v21 and v22 remain the two last fully completed `cycle_complete` runs; v23 adds a real provider-successful monitor+crawler data point but remains internally partial. Community pending decreased by7; profile pending grew by12. The profile backlog remains the main throughput gap; do not weaken source triage or UR-025.
 
 **Next action:** start from the byte-verified v23 output SQLite, not v18/v19/v22. Reconcile the current private kernel v23 terminal receipt and output checkpoint, then build one v24 from exact current PR HEAD/Notebook blob `a74db64...` with the tested 80-request budget. Run the exact v24 preflight against the v23 checkpoint before any push. Keep one active run maximum, no quota-pair retries, no VK writes and no PR merge/deploy.
+
+## Mandatory owner-visible metrics dashboard for every window (2026-12-24T16:31:00Z)
+
+Every recurring window must show the latest run's complete 16-metric owner scoreboard in its first substantive user-visible response. After each real run, present latest value, immediately previous real-run value and delta. If there is no new run, repeat the latest saved run's table and state that no new run occurred. This is not optional progress narration; it is part of goal acceptance and operational observability. Never hide zeros or convert missing fields to zero.
+
+| Показатель | v22 | v23 | Δ v23−v22 |
+|---|---:|---:|---:|
+| Сообщества в постоянном мониторинге, после запуска | 112 | **113** | **+1** |
+| Профили в постоянном мониторинге, после запуска | 98 | **98** | **0** |
+| Сообщества всего в crawler, после запуска | 112 | **112** | **0** |
+| Профили всего в crawler, после запуска | 347 | **372** | **+25** |
+| Сообщества постоянного мониторинга реально просмотрено | 14 | **10** | **−4** |
+| Профили постоянного мониторинга реально просмотрено | 14 | **9** | **−5** |
+| Публикаций на стенах мониторинга просмотрено (wall_items_fetched) | 2 390 | **1 596** | **−794** |
+| Публикаций прошло детерминистический фильтр | 27 | **19** | **−8** |
+| Публикаций оценено OpenCode (opencode_assessed) | 27 | **19** | **−8** |
+| Публикаций отобрано OpenCode (keep) | 3 | **3** | **0** |
+| Сообществ добавлено в будущий анализ crawler | 0 | **0** | **0** |
+| Профилей добавлено в будущий анализ crawler | 24 | **25** | **+1** |
+| Сообществ проанализировано crawler (triage_assessed) | 3 | **7** | **+4** |
+| Профилей проанализировано crawler (triage_assessed) | 7 | **8** | **+1** |
+| Сообществ отобрано crawler в постоянный мониторинг | 0 | **1** | **+1** |
+| Профилей отобрано crawler в постоянный мониторинг | 0 | **0** | **0** |
+
+For this table, show after-run persistent-monitor totals, after-run crawler registry totals, actually scanned monitor sources (separate communities/profiles), wall items fetched, audit-derived or receipt-native deterministic filter pass count, OpenCode logical post assessments and keep decisions, crawler future-analysis additions, crawler source triage assessed, and crawler additions to the permanent monitor. Beside it, show monitor selected/scanned/blocked; wall pages/items/skipped/new posts; crawler sample attempts/completions/blocked/sample posts and backlog before→after/delta by type; OpenCode physical model requests/success/quota/error separate from logical decisions; Preview/UR-025/queue lifecycle; provider and inner monitor terminal statuses; VK writes and source-isolation evidence.
+
+Definitions: monitor wall items (wall_items_fetched) are not crawler sample posts; keep them separate. Use monitored_*_total_after and crawler_*_total_after for current persistent totals. Use monitor_*_scanned (not selected) for viewed sources. Use crawler_*_added for future-analysis intake, crawler_*_triage_assessed for completed source analysis, and crawler_*_selected_for_monitoring for the permanent roster transition. Deterministic filter counts must come from persisted counters or a full audit; label derived values and use UNKNOWN when evidence is incomplete.
+
+v23 is the first owner-visible baseline recorded here: 113/98 monitor roster; 112/372 crawler registries; 10/9 monitor sources scanned; 1,596 wall items; 19 deterministic passes; 19 OpenCode assessments / 3 keeps; crawler future-analysis adds 0 communities /25 profiles; crawler analysis 7 communities /8 profiles; permanent-monitor selections 1 community /0 profiles. Full comparison and caveats are in the canonical Handoff and root Worklog. The goal is not complete.
