@@ -492,3 +492,23 @@ Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a906
 - Launch gate is clear: count 0/8, latest v18 is terminal COMPLETE, and the exact v18 checkpoint bytes and receipt are verified. No prior run is active/uncertain.
 - Prepare one v19 launch using the existing v18 launcher path, but bind it to current module/Notebook revision and exact v18 SQLite checkpoint. Record one real attempt only when the existing push path is invoked; no diagnostic/smoke run, no second slug, no new launcher service, no VK writes/comments/posts, no merge/deploy.
 - Save the exact v19 launch intent, run ID and partial receipt, then let the run continue across windows. Goal remains incomplete until all eight §6 acceptance criteria are proven.
+
+## 2026-12-24T11:23:00Z — canonical memory source and recurring-window correction
+
+Goal/lane: `rkb-comments` / `comments`.
+
+### Verified Launcher state
+- The persistent goal remains enabled and active at a 20-minute interval. Its `goal_ref` points to `docs/operations/RKB_COMMENTS_HANDOFF.md`; `updated_at` remains `2026-12-24T09:58:35.543Z`. No goal settings were changed in this correction.
+- Goal status reported `run_count=5`; latest scheduled job `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98` was queued/not_started, with no chat ID. The desktop device was offline at its last check.
+- Previous same-lane job `fe2b32d7-a24c-492a-8240-971f02a90626` was still reported `sent / model_status=started`; its last progress note did not prove a Kaggle push or run. Reconcile current launcher/kernel evidence once before any v19 push.
+
+### Source-of-truth correction
+- The authoritative append-only Worklog is the repository-root `RKB_COMMENTS_WORKLOG.md`. A stale duplicate at `docs/operations/RKB_COMMENTS_WORKLOG.md` existed and was linked by the Goal; the Goal/Handoff now point only to the root file. Do not read or append to the duplicate.
+- The persistent goal's exposed configuration has no separate prompt-text field; `goal_ref` is the durable instruction source. The goal was not re-registered or updated, because that action would immediately create another chat.
+- The Handoff has been consolidated to one current execution boundary: v18 checkpoint verified, post-registration Kaggle attempts 0/8, v19 tuning fixed at `discovery_pages_per_run=1`, and one actual v19 run is the next execution action after reconciling existing jobs/kernel state.
+- Earlier setup entries remain historical. Once the newest entry and current Handoff establish the active boundary, do not mine older setup entries for current instructions or carry extraneous historical details into a new window.
+
+### Owner direction
+- Do not create another manual/one-off window or ask the owner to relay prompt corrections. Continue through the existing recurring goal and its current `goal_ref`.
+- Do not claim a prompt fix from document edits alone. Verify the next delivered recurring window's actual startup behavior before treating the recurring launch as corrected.
+- No Kaggle push/run, code change, VK write, comment, merge or deployment was made by this documentation correction.
