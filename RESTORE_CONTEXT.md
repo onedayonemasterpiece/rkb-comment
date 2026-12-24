@@ -1550,3 +1550,35 @@ v21 and v22 are two fully reconciled post-fix real runs. Community backlog decre
 8. При каждом новом run сравнивай с предыдущим реальным run. Если значение не изменилось — показывай Δ=0; если поле отсутствует — UNKNOWN + причина; запрещено подменять отсутствие метрики нулём. Поясняй, почему счётчик вырос, упал или не сдвинулся.
 9. Отделяй Kaggle provider terminal status от inner monitor status, stop_reason и stop_stage. Успешный Kaggle kernel с partial monitor не называй полноценным циклом.
 10. Пользовательский итог каждого окна обязан содержать таблицу этих 16 показателей, backlog/quality/safety и один ясный следующий шаг. Не заканчивай только техническим status/done сообщением.
+
+
+## 9.39 v24 serialization failure, RKB candidate enrichment and model-pool update — 2026-12-24
+
+### v24 exact failure and checkpoint
+
+- Latest attempted Kaggle version is **v24 / attempt 6/8**, run `rkb-vk-comments-monitor-26122416448f1c3e`, on existing kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`. Provider status **ERROR**. It did not reach the monitor cycle.
+- The Kaggle traceback surfaced as `NameError: name 'run_result' is not defined` in Papermill cell `In [5]`. The actual root cause was confirmed by inspecting the v24 Notebook JSON: the 15 KB `rkb-filter-and-opencode` code cell's source array was serialized as a single string without line breaks. Its first character sequence was a Python comment, so the full monitor code was commented out and `run_result` was never assigned. The claim cell then failed on the missing name.
+- No inner monitor receipt, Preview, triage audit or SQLite output exists for v24. v24 is not a valid data point or checkpoint; all monitor metrics are UNKNOWN / not run. No inference was reached; the model-inventory HTTP 403 is unrelated.
+- Last valid checkpoint remains v23 output SQLite, **1,200,128 bytes**, SHA-256 `5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc`. v23 provider COMPLETE, inner monitor partial at `monitor_wall_triage` / `vk_request_budget_exhausted`. v21 and v22 remain the two completed comparable runs (2/5).
+
+### Current code/test state
+
+- PR #1 exact HEAD at verification: `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; PR remains open/unmerged. Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3`; tests blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`.
+- Notebook cell 4 has 295 JSON source-line entries / 296 physical lines; it now defines `run_result` before cell 5 uses it and retains `max_requests=80`. Tests check newline-preserving serialization, AST assignment-before-use, Preview dependency and model rotation.
+- Exact-head GitHub Actions query and combined commit status returned **no runs/statuses**. The previously recorded 99/99 suite belongs to the older HEAD `7ca0734...`; it is not evidence for this exact code. Current regression/full suite still needs to run. No Kaggle push was issued after v24.
+
+### Candidate-level RKB enrichment (ChatGPT-side MCP)
+
+- The three v23 Preview candidates received **6/6** authorized RKB MCP searches (two targeted queries each); all requests returned status ok, with **18 passages**. Full evidence is in `docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md`.
+- Kant: direct evidence for university timeline and burial location. Svetlogorsk/Rauschen route: contextual support for the upper railway station in 1906 and sanatorium/water tower in 1907–1908; no direct proof for the Villa Mignon identification. Astronomical Bastion: contextual fortress-engineering passages, not direct proof of the specific rainwater layout or WWII damage.
+- This is a separate authorized ChatGPT RKB MCP stage; it is not the Kaggle `runs.metrics_json` counter. The in-Notebook RKB reader remains unbound because no genuine controller-issued restore capability is wired into the standalone consumer. Do not bypass that boundary. For each future claimed Preview candidate, execute the prepared RKB MCP queries, preserve passage IDs and classify support; on MCP failure keep the candidate pending/unavailable. No generic Web Search fallback.
+
+### Multi-model text inference rotation
+
+- v23 used DeepSeek for all 34 successful text requests, because the prior dispatcher began every decision at the same primary and rotated only on quota rejection.
+- The runtime has been changed to round-robin across the configured primary plus seven experimentally verified free text alternatives (maximum eight distinct IDs), advancing after successful text/source inference. A quota-rejected model is exhausted only for the current run; continue to the next, without repeating the same model/context. Vision remains pinned and separately counted.
+- New receipt fields: `opencode_text_model_pool_size`, `opencode_text_model_pool_ids`, `opencode_text_model_rotation_next_index`. Regression coverage is present, but live validation is pending because v24 never reached inference.
+
+### Next decision
+
+Run focused Notebook-wiring regression and the full suite on exact HEAD `e12397a70cecffdfbe42b8d84f4944a6a157e78d`. Only after exact-head tests pass, recheck terminal kernel version and v23 checkpoint bytes/hash, then consider **v25 / attempt 7/8**. Never repeat v24. Preserve all v23 cursors/queue state; keep UR-025 and VK writes=0, no new infrastructure, no merge/deploy. `goal_done=false`.
