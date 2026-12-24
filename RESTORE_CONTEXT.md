@@ -1806,3 +1806,37 @@ Latest valid checkpoint remains v25, run rkb-vk-monitor-20261224T181807Z, provid
 - No VK writes/comments/posts/replies, no RKB database write or MCP query in this window, no Dataset/kernel mutation, PR merge or deployment. VK write actions = 0. Existing shared RKB workspace tracked HEAD/digest remained guarded and unchanged.
 - SHORTLIST_GOAL hard stop applies: all 8 attempts consumed without complete acceptance. Goal status BLOCKED / `goal_done=false`. Resume live commissioning only if a fresh bounded attempt budget or changed live-validation condition is explicitly authorized. Routine owner diagnostics, access repair or credential re-entry are not needed.
 
+
+
+## §9.32 Persisted crawler sample reuse after interrupted triage — 2026-12-25
+
+The offline FIFO/sample-retry audit following §9.31 found a concrete avoidable VK-read path. `sample_profile()` writes a compact sample into `seen_profiles.sample_json` before calling `triage_source()`. When triage raised `TriageUnavailable`, the row correctly remained `state='new'` and retained that sample. However, the next cycle iterated `pending_profiles()` and unconditionally called `sample_profile()` again, re-reading the same public profile and wall despite a complete persisted sample.
+
+### Code correction
+
+- In `run_preview_cycle()`, an existing `sample_json` is now decoded and reused directly for `triage_source()`. `sample_profile()` runs only for rows without a saved sample.
+- Physical sampling counters (`source_sample_attempts`, per-kind sample attempts/completions, and sample-post counts) increase only when a new VK sample is actually fetched. Source-triage attempt/assessed/error counters still account for a resumed decision. Successful assessment uses the existing `assess_profile()` path and advances the stored `profile_sample_last_relation`.
+- No new storage, migration, queue, cap, retry route, model routing, VK write, or relaxed UR-025. Existing root-discovery fairness fix from §9.31 remains in place.
+
+### Regression and exact code identity
+
+- Replaced the shallow `test_pending_source_sample_is_revisited_after_an_interrupted_source_decision` check with `test_pending_source_sample_is_reused_after_interrupted_triage`.
+- The new integration fixture executes two actual `run_preview_cycle()` calls. First cycle: one community `groups.getMembers` page discovers profile 22, `users.get` and `wall.get` produce a persisted sample, then source triage stops on `provider_free_limit`. It asserts the row remains new with non-empty `sample_json`. Second cycle: the saved sample is assessed as review; the VK transport call list remains byte-for-byte unchanged (zero additional VK reads), sample-attempt counters are 0, and source-triage attempted/assessed counters are 1/1.
+- PR #1 remains open/unmerged. Validated code-bearing HEAD `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`. Module commit `25320dbc1a1f634a1f132e17a61c45d540dc3dc5`; test commit `56b03f517a5f55b0df60165d6ce6e0a1b08cfe3d`; Notebook sync commit `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`.
+- GitHub blobs at this code HEAD: module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, Notebook `134599830c487c7b317a9667843951cd692ac268`. Notebook `SOURCE_COMMIT` points to `25320dbc1a1f634a1f132e17a61c45d540dc3dc5`; embedded module exactly matches the source file. Notebook runtime reports the required API loaded and `vk_monitor.py` embedded SHA-256 `69fe624eb93cb1c1bb5ebbdc46903214ed9a1f138e168e919c4b73aecdf7afd3`.
+- Focused regression **1/1 PASS**, operation `op_dbdcbbbd48ef441d6db8bdba`. Exact-head isolated full suite **130/130 PASS**, exit 0; DevCoveer job `job_6214c0f3658a56eff0972021`, operation `op_b7bc92b3924946381dd6c5ab`. The first test-snapshot invocation exposed a missing root `kernel-metadata.template.json` fixture (two setup errors); the fixture was fetched from the exact same PR HEAD into the isolated snapshot, then the full suite was rerun and passed. Do not count the incomplete first snapshot run as product or code failure.
+- Test snapshot: `/home/dev/projects/regional-knowledge-base/artifacts/codex/kaggle/rkb-comment/pr-validation-profile-replay-3d107a1/`. It was created using guarded writes in a new untracked artifact folder. Shared workspace tracked HEAD/digest were `2fe836d741b45c821fbc4ebca245c6e269e0855f` / `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; no tracked project source was modified.
+- GitHub Actions `unit-tests.yml` has no `pull_request` workflow run for exact code HEAD `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`; CI remains UNKNOWN / not run.
+
+### Kaggle / acceptance status — unchanged
+
+- Latest valid data checkpoint: v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; byte/hash/receipt/output attestation `op_ac7fdd5f4f92d13cfccd6d7c` **11/11**.
+- v26 remains final attempt **8/8**, official provider terminal ERROR, outer observer TIMEOUT, empty official manifest and required outputs absent. Its recovered SQLite is diagnostic only. This window performed no Kaggle push, run, kernel-version change or Dataset mutation.
+- No post-fix live run or monitor metrics were produced. The five comparable accepted runs, two consecutive post-fix audits, community/profile backlog non-growth across the final five runs, live eight-model round-robin and technical Web Search/Web Fetch source-isolation evidence are still absent. Historical profile pending remains 253→339 (+86); community pending 106→88 (−18). Do not attribute any live backlog improvement to this offline change.
+- v25 Preview count was 0, so no RKB MCP query was done in this window. Future Preview candidates still require the real authorized RKB MCP search stage before comment-ready status.
+
+### Safety and continuation
+
+No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes. No shared workspace tracked-source edits, merge, or deploy. Only fixture SQLite in the offline test was mutated.
+
+Goal remains BLOCKED / incomplete; `goal_done=false`. The finite Kaggle attempt budget is exhausted at 8/8. No v27/retry/ninth push. Live commissioning may resume only after an explicit new bounded owner-authorized attempt budget or changed live-validation condition. Until then continue only safe offline audits and regression work; do not ask for routine diagnostics, credential re-entry or access repair.
