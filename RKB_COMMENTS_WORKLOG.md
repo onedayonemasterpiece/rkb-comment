@@ -257,3 +257,12 @@ Goal/lane: rkb-comments / comments. Active scheduled window at observation: job 
 
 The active job ae15dfba-8fe6-43c9-a1cb-d9e180595e7c may continue its focused checkpoint investigation, but it should begin with the already saved goal/journal/handoff and use the exact read-only operation_get path rather than repeat environment discovery. Next scheduled windows must inherit this state, preserve the shared workspace, and focus only on the missing exact v18 SQLite bytes/authorized artifact route and then the v19 cycle. Do not reclassify the dirty worktree as unrelated, do not repeat the denied kernels.get call, and do not launch from an unverified/empty checkpoint.
 
+
+## 2026-12-24T10:49:38.935Z — bootstrap card and live handoff refresh verified
+
+- Updated live handoff commit: 4d69f090b78f1c18524737917b74349f87c731e5; blob a2604eedd0a2f7894cb2e9f38195d4946a1d8f80. Read back from the PR branch.
+- The handoff now begins with the explicit window bootstrap order and a reusable runtime/launcher card. The current execution block records the latest Task Launcher job ae15dfba-8fe6-43c9-a1cb-d9e180595e7c as sent/started, and says not to fork its work.
+- The boot order is goal/acceptance first, then append-only action journal, then live shared memory, then exact linked operation receipts/evidence, then project instructions, then one narrow live refresh.
+- The current handoff explicitly supersedes earlier blanket "unrelated dirty checkout" wording and records the owner correction: regional-knowledge-base is the shared RKB runtime workspace; preserve streamed work and classify per path.
+- The exact operation_get path and saved receipt IDs/results are in the handoff. Operation receipt retrieval is proven; raw v18 SQLite file bytes remain missing. Do not conflate an auditable DB readback with a reloadable checkpoint file.
+- No code, Notebook, runtime, database, Kaggle run, provider permission or VK state changed in this refresh. No goal schedule/configuration change was made.
