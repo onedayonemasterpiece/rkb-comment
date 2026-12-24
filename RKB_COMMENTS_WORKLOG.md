@@ -2022,3 +2022,9 @@ Goal: rkb-comments; lane: comments; Launcher job: 5b67b350-628e-440e-b40c-de4a8f
 ### Status and one continuation condition
 
 The finite commissioning gate in `SHORTLIST_GOAL.md` is exhausted at 8/8 without full acceptance. This goal window is therefore `status=blocked`, `goal_done=false`; the code defect itself is fixed and preserved in PR #1. Resume live commissioning only after an explicit new owner decision authorizes a fresh bounded Kaggle-attempt budget or changes the live-validation condition. No owner-side access repair, credential re-entry or manual diagnosis is needed; the previously working RKB launcher route remains the documented route.
+
+
+### Documentation-only HEAD clarification — 2026-12-25
+
+- The code-bearing revision used for final offline tests and exact Notebook/source readback is `5c69c3627b96604d0cddfee98b517febf9e87e61`. The subsequent state-record synchronization commit `9bf400a8f88ad84c5e9c5daa0699b75630eb492a` changes only README, Worklog, Handoff and Restore Context; it does not change module, tests or Notebook blobs. Treat `5c69...` as the tested code-bearing revision, not as the branch's latest commit after documentation sync.
+- PR #1 remains open/unmerged. Re-fetch live branch HEAD before any later branch-dependent action. No workflow run or live Kaggle run was added by the documentation sync.
