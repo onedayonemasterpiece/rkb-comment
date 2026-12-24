@@ -241,7 +241,14 @@ Do not repeat SDK introspection, inspect `kernels_output` parameters, attempt an
 
 ## Latest window continuity note — 24 December 2026
 
-The most recent Task Launcher window is `fe2b32d7-a24c-492a-8240-971f02a90626` in chat https://chatgpt.com/c/6b2cfbfa-2f1c-83eb-a9f3-2a877114b36e. Launcher confirms goal `rkb-comments`, lane `comments`, status `sent` / `model_status=started`. The owner reported that this window was still considering an SDK output-download/check sequence. That route is now superseded: Worklog entry `2026-12-24T11:09:36.409Z` and the checkpoint section below prove that v18 bytes were already present and independently verified. Do not download again or study how to launch a Notebook.
+The most recent Task Launcher window is `fe2b32d7-a24c-492a-8240-971f02a90626` in chat https://chatgpt.com/c/6b2cfbfa-2f1c-83eb-a9f3-2a877114b36e. Launcher confirms goal `rkb-comments`, lane `comments`, status `sent` / `model_status=started`. The owner reported that this window was still considering an SDK output-download/check sequence. That route is superseded: Worklog entry `2026-12-24T11:09:36.409Z` and the checkpoint section below prove that v18 bytes were already present and independently verified. Do not download again or study how to launch a Notebook.
+
+The owner also reported that the generated window prompt contained Hippel-specific instructions and the wrong startup order. The canonical fix is saved:
+- `SHORTLIST_GOAL.md` memory-first bootstrap: commit `172d5bf5504987e1e805f6582bc63e52af091af4`; stale first-run action corrected to the attempt-count gate: commit `a96e1b36af810d9dbdf86280b649b015cc36362f`.
+- This Handoff: memory-first bootstrap, explicit cross-lane contamination rule, fixed launcher route, and removal of the stale v18 retrieval instruction: commit `8e8333728a6c2b1e332c4d98e0d4a6c7fd5c9743`.
+- Append-only Worklog: owner correction and no-rediscovery rule: commit `54ee19d77d214ac8a894b999d6fffa82cfcbb65a`; final stale-next-action correction: commit `cd04ec7e5e8e96a7855a0838039eb701048f9780`.
+
+The owner should not have to relay these corrections manually. Do not make copy/paste the recovery mechanism for future windows. When a running Task Launcher conversation needs a further correction, use its existing Launcher continuation route once it is no longer in-flight; otherwise the next scheduled window must obey the canonical files above.
 
 **Immediate next action for this active window:** reconcile the exact number of new Kaggle run attempts since `rkb-comments` registration using the append-only launch ledger and exact launcher intents/receipts. Versions v11–v18 are historical kernel-version labels and do not by themselves prove the number of post-registration attempts. Do not start v19 until the count is proven and is below eight. No other generic launcher/SDK research is needed.
 
