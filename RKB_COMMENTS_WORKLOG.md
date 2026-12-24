@@ -224,3 +224,36 @@ Goal/lane: rkb-comments / comments. Chat: https://chatgpt.com/c/6b2cf1bb-f660-83
 - Leave the comments lane active and `goal_done=false`. Full UR-027 audit/visual review, exact-head test receipt, five comparable terminal runs, two consecutive final audited runs and final-five-run backlog balance remain unproven.
 - The bounded provider retrieval denied access. Further progress on the immediate v18→v19 cycle requires the owner to restore `kernels.get` access or authorize the existing exact-artifact path. This window stops blocked rather than launching from unverified bytes.
 
+
+## 2026-12-24T10:49:04.003Z — owner correction: mandatory goal/journal/memory bootstrap and shared runtime workspace
+
+Goal/lane: rkb-comments / comments. Active scheduled window at observation: job ae15dfba-8fe6-43c9-a1cb-d9e180595e7c, chat https://chatgpt.com/c/6b2cf68d-3140-83eb-9e8e-87914d54ad58; Task Launcher reports sent/started. The owner supplied that window's current note: it had confirmed the RKB workspace, read its AGENTS.md and Kaggle warm-debugging skill, and was still looking for the existing read-only route. The owner objected that this repeats standard discovery despite saved shared context and that the dirty checkout was incorrectly treated as foreign.
+
+### Owner correction and decision
+
+- New windows must start from the goal, then the action/operation journal, then the live shared memory/handoff, then exact linked evidence. Only after these are loaded may a window inspect project instructions or refresh a narrow live status.
+- The goal is the reason and acceptance contract; RKB_COMMENTS_WORKLOG.md is the action/decision journal; RKB_COMMENTS_HANDOFF.md is the compact current shared memory; RESTORE_CONTEXT.md is the detailed evidence ledger. A new chat is not a new project start.
+- Do not use the first window minutes for generic tool catalog searches, find_projects, Kaggle connector checks, or rediscovering the normal launcher. This project identity and route are fixed in the handoff. New windows should read saved operation IDs and only reconcile state that may have changed.
+- Owner correction: the regional-knowledge-base dirty worktree must not be blanket-classified as unrelated/contaminated. It is the shared RKB runtime workspace and may carry legitimate streamed work. A dirty state is not a provenance verdict. Preserve it; compare exact file paths/diffs against active work IDs and this journal. Never clean/reset/stash/restore or abandon the workspace solely because it is dirty. Keep the distinction that rkb-comment is the monitor source/PR repository while regional-knowledge-base is the standard RKB runtime/launcher workspace.
+
+### Established route and saved operations — re-used, not re-run
+
+- Project: regional-knowledge-base; workspace: /home/dev/projects/regional-knowledge-base.
+- Standard runtime route: existing RKB launcher in this workspace, using official Kaggle Python SDK/CLI. Do not use the ChatGPT Kaggle connector or invent another runner.
+- Stable kernel: owner zigomaro, slug zigomaro/rkb-vk-comments-monitor, kernel ID 154177798.
+- The existing DevCoveer read-only operation lookup was explicitly verified in this window. First direct_ops_v2(operation="describe") returned operation_get among the available project_probe operations. A schema lookup for operation_get confirmed its payload is exactly {operation_id: "op_..."}.
+- Read saved operation op_b535dc8dacc6cdfdeabc5652 via direct_ops_v2(project="regional-knowledge-base", plane="project_probe", operation="operation_get", payload={operation_id: ...}). Receipt seq 77385, completed; stdout confirms private kernel zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, current version 18, v18_status=COMPLETE, no failure message.
+- Read saved operation op_b880db7c69871b0a86507dba the same way. Receipt seq 77388, completed; it returns the independent SQLite result: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364; current run row is complete; stored runs.metrics_json exactly matches the run receipt. It also returns candidate/audit consistency and Preview candidate rows. These are existing read-only operation records; no Kaggle job was launched.
+- This route retrieves the durable operation receipt/result, not the raw SQLite file bytes. The exact v18 database bytes remain unlocated in the retained artifact tree. The one prior list_notebook_session_output(owner=zigomaro, kernel=rkb-vk-comments-monitor, version=v18) call returned Permission 'kernels.get' was denied; do not repeat it or equivalent direct endpoint probes. Continue only on the narrower exact checkpoint-byte retrieval problem through the established launcher/artifact path.
+- The owner's supplied note from the active job ae15... says it had already identified regional-knowledge-base and read AGENTS + Kaggle warm-debugging skill. Its exact subsequent read-only route result is not yet known; do not assume completion. The reusable operation_get route above is now saved here and in the handoff.
+
+### Prompt and memory changes
+
+- SHORTLIST_GOAL.md now has a mandatory warm-start order: goal/acceptance → append-only action journal → current handoff/shared memory → linked evidence → project instructions → one targeted live refresh. It explicitly prohibits rediscovering the established Kaggle path and adds the shared dirty-worktree rule. Commit c289f7053e3dcf6585a13c7b86f665b3c3e64552, blob fcc7c86e36d8f7546d62d9d94226a9ed5eb31327.
+- RKB_COMMENTS_HANDOFF.md now puts the same bootstrap and known runtime route at the top, records the exact operation_get IDs and results, distinguishes operation receipts from database bytes, and supersedes old blanket "unrelated dirty checkout" wording. Commit b6c5adc1acd2b0aa3cfa82d166a55689bfe8da9b, blob d51d62b64c8adcf4b330e579961a12f4465a02e3.
+- No source code, Notebook, database, Kaggle kernel, provider access, VK state, goal interval or launch configuration was modified. No v19 run was started.
+
+### Next action
+
+The active job ae15dfba-8fe6-43c9-a1cb-d9e180595e7c may continue its focused checkpoint investigation, but it should begin with the already saved goal/journal/handoff and use the exact read-only operation_get path rather than repeat environment discovery. Next scheduled windows must inherit this state, preserve the shared workspace, and focus only on the missing exact v18 SQLite bytes/authorized artifact route and then the v19 cycle. Do not reclassify the dirty worktree as unrelated, do not repeat the denied kernels.get call, and do not launch from an unverified/empty checkpoint.
+
