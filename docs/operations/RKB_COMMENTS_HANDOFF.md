@@ -246,3 +246,15 @@ This entry supersedes the older 12:25Z kernel-permission/checkpoint statements a
 ## v20 queue state at window close — 2026-12-24T13:08:31Z
 
 Latest observation supersedes the earlier 13:06Z poll timestamp: Kaggle v20 for run rkb-vk-comments-monitor-2612241305012721 remains QUEUED, last sample 2026-12-24T13:08:31.528750Z, failure message empty; DevCoveer job job_d56e7973f56275502349488d remains active. No terminal run receipt or monitor/crawler metrics are available yet. Continue the same job; no retry or next push until it is terminal and all artifacts are inspected. Keep goal_done=false.
+
+
+## Current comments-lane state — 2026-12-24T13:28:25Z (supersedes earlier v20-queued notes)
+
+- PR #1 is open/unmerged at exact HEAD 401a3dee5102a075b782e04a357fb9004e3cb388; source/test commit 401a3dee5102a075b782e04a357fb9004e3cb388. Notebook blob d318bc891c1587e4c6106bb8ac5a2a1f1bf9bc17; test blob ab0104ad24f7dd2b5b8b61d857f88c127add06cb. The source now has provider/tool hard-deny policies for OpenCode web search and fetch in addition to the prior websearch:false and Web Fetch deny permission.
+- Exact-head PR Actions lookup returned no workflow run and no commit status. New regression test and full 29-test suite are NOT RUN / NOT PASSED; unit workflow has no manual dispatch trigger.
+- Existing v20 operation op_c56e2d5a95eae04f31d8981d / job job_d56e7973f56275502349488d, Kaggle run rkb-vk-comments-monitor-2612241305012721, kernel version 20, is terminal provider ERROR (2026-12-24T13:14:23.105455Z). It used old Notebook blob d85ebd09e2a6706e863933edcab2323f930e7b40, so it is not a post-fix live run. Papermill failed with ValueError: OpenCode regional_relevance is invalid; required run receipt, Preview and triage audit are missing. Monitor/crawler metrics are unavailable, not zero. The available OpenCode log has one free-quota rejection and five CLI run invocations; no Web Search event is recorded, but no isolation acceptance can be claimed.
+- The exact v18 input Dataset remains verified: zigomaro/rkb-vk-comments-state-26122411272456c2, 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364; six-candidate Preview and run-receipt metrics match. Never use v19 or v20 partial SQLite as checkpoint.
+- Post-registration Kaggle attempts: v19 = 1/8 (terminal ERROR); v20 = 2/8 (terminal ERROR). No further push now. Next eligible v21 / 3/8 requires passing exact-head regression/full suite, fresh v18 checkpoint re-attestation, and one-run reconciliation first.
+- Local RKB reader remains unavailable/unbound; do not use Web Search/Web Fetch fallback. No VK write/comment/post; no merge/deployment. Goal remains active, goal_done=false.
+
+**Next action:** execute the current PR regression/full suite through an allowed exact-branch route (or inspect normal PR Actions when available), then fix the separate regional_relevance model-output validation failure from saved evidence. Only after tests pass and v18 is re-attested may v21 be considered. Do not repeat v20 or create another run now.

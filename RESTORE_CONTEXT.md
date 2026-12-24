@@ -1337,3 +1337,29 @@ The available DevCoveer workspace is `regional-knowledge-base`, not an rkb-comme
 This is a confirmed authorization/capability blocker, not an open-ended search task. Owner action required: restore `kernels.get` access for the connected Kaggle account or provide the exact v18 SQLite output through an already-approved launcher artifact path, preserving the expected SHA-256 above. Do not retry broad artifact hunting, bypass the workspace path guard, or launch from a fabricated/empty checkpoint.
 
 After exact bytes are recovered and re-hashed, continue the integrated exact-head focused test/CI start and v19 launch sequence; the long CI/run may continue across windows. Keep the saved six-candidate shortlist and UR-025 gate unchanged. Lane completion remains false: UR-027 visual/full audit, exact-head test receipt, five comparable terminal runs, two consecutive final audited runs and final-five-run backlog balance remain unproven.
+
+
+## 9.34. v20 terminal result and OpenCode external-search policy hardening — 24.12.2026
+
+This entry supersedes the earlier v20-queued statements and the earlier assumption that v20 was a post-fix isolation run.
+
+### Exact source change
+
+PR #1 branch chatgpt/restore-kaggle-control-plane-20261222 is at 401a3dee5102a075b782e04a357fb9004e3cb388, open and unmerged. Commit 401a3dee5102a075b782e04a357fb9004e3cb388 changes only the existing OpenCode config in the Notebook and its existing regression test. The config retains websearch:false and Web Fetch permission deny and adds three hard policies: deny websearch.use on *, deny tool.use on websearch:*, deny tool.use on webfetch:*. The test asserts the exact policy list and that the child OpenCode process receives dict(OPENCODE_ENV or {}) with the intended config directory.
+
+The rationale is the observed v19 failure: OpenCode's Web Search input request was not stopped by the old test's static assertion of websearch:false and Web Fetch permission deny. OpenCode's policy layer is a distinct, stricter provider/tool authorization layer (OpenCode Policies docs, read 2026-12-24); the new policies explicitly deny both search provider discovery/use and web tools. This is source-level hardening only until the test and live runtime are exercised on the patched Notebook.
+
+### v20 reconciliation
+
+- The existing v20 push was made before this code change and used Notebook blob d85ebd09e2a6706e863933edcab2323f930e7b40; it did not include policies. Its downloaded opencode.json confirms only the old websearch:false and Web Fetch deny settings.
+- Kernel 154177798, version 20, run rkb-vk-comments-monitor-2612241305012721, DevCoveer job job_d56e7973f56275502349488d, operation op_c56e2d5a95eae04f31d8981d. Provider status terminal ERROR at 2026-12-24T13:14:23.105455Z; launcher output reconciliation at 2026-12-24T13:16:17.911874Z.
+- Papermill failure: ValueError: OpenCode regional_relevance is invalid in the validator after post triage. The raw invalid value is not retained; do not infer it or repeat the inference. The required run receipt, Preview and triage audit are missing; inner metrics are null/empty. All monitor/crawler metrics are therefore unavailable, not zero. The launcher says no VK writes/comments/posts were sent.
+- OpenCode runtime log records one Free usage limit reached on the first selected model and five CLI run invocations overall (two opencode/big-pickle, three opencode/deepseek-v4.1-flash-free). No Web Search invocation is visible in the available v20 logs, but because v20 used old code and failed on model-output validation, this does not prove isolation.
+- v20's input was the exact verified v18 Dataset, 872,448 bytes / SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364. No v20 output is accepted as the next checkpoint. Direct local SQLite file stat/hash was denied by the workspace guard; byte-level v20 SQLite acceptance remains unknown.
+
+### Code/test execution boundary and next step
+
+- On exact HEAD 401a3dee5102a075b782e04a357fb9004e3cb388, GitHub returned no PR workflow run and no commit status. The standard workflow has pull_request and push-to-main triggers but no workflow_dispatch; no test pass is claimed. The 29-test suite and new regression assertion remain NOT RUN / NOT PASSED.
+- The shared regional-knowledge-base worktree is dirty with unrelated tracked changes; it was not altered. The rkb-comment repo is not a registered DevCoveer local project. No workaround was run in another project checkout.
+- No next Kaggle push now. The next eligible run is v21 / attempt 3/8 only after exact-head test pass and v18 checkpoint re-attestation through the established official SDK/launcher. Do not replay v19/v20 or repeat an exhausted model request.
+- Lane remains incomplete: five comparable terminal runs, final-five-run community/profile backlog non-growth, two consecutive final clean audits, full visual/manual audit and live post-fix isolation proof remain outstanding. Preserve UR-025 and the local-reader-unavailable/no-web-fallback rule.

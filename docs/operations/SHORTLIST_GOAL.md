@@ -390,3 +390,14 @@ Do not defer all notes to the end. Do not leave an important finding only in cha
 ## 20-minute independent-window policy
 
 At each window, check the last RKB job and actual Kaggle kernel/run state before shared writes or launches. If another window/run is active or uncertain, do read-only source inspection, visual/audit review, metric analysis and append findings to the worklog; do not race writes or start another run. A missing browser tab is not proof a task ended. No mutex, lease or separate scheduler is to be introduced; this is a prompt-level decision. A 20-minute tick is an opportunity for progress, not a demand to launch Kaggle every 20 minutes.
+
+## Current status override — 2026-12-24T13:28:25Z
+
+This section supersedes the stale initial v19/0-of-8 launch note in §9 and any older v20-queued statements above. The append-only Worklog and current Handoff are authoritative for exact receipts.
+
+- Current PR #1 branch HEAD: 401a3dee5102a075b782e04a357fb9004e3cb388, open/unmerged. Latest source/test commit: 401a3dee5102a075b782e04a357fb9004e3cb388. Notebook blob d318bc891c1587e4c6106bb8ac5a2a1f1bf9bc17; test blob ab0104ad24f7dd2b5b8b61d857f88c127add06cb.
+- The Notebook's OpenCode config now denies websearch.use:*, tool.use:websearch:*, and tool.use:webfetch:*, while retaining websearch:false and Web Fetch permission deny. The exact-head regression test is present but NOT RUN; GitHub returned no PR workflow run or combined status. Full 29-test suite is also NOT RUN.
+- Two post-registration real pushes have been used: v19 attempt 1/8 (terminal ERROR) and v20 attempt 2/8 (terminal ERROR). v20 was launched with pre-fix Notebook blob d85ebd09e2a6706e863933edcab2323f930e7b40, not the current patched blob; it failed with ValueError: OpenCode regional_relevance is invalid and lacks required run receipt, Preview and triage audit. It is not a comparable run and does not prove the new search policy works. Treat its monitor/crawler counters as unavailable, not zero.
+- The v18 checkpoint Dataset remains byte-verified at 872,448 bytes / SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364, with metrics matched and six-candidate Preview. Reuse this exact lineage; never continue from v19/v20 partial SQLite.
+
+**Next action:** run the exact-head regression/full unit suite through an allowed branch route, fix the model-output validation failure from available evidence without relaxing UR-025, and re-attest v18 before considering v21 (attempt 3/8). Do not push another Kaggle version now, repeat v20, or claim acceptance. Lane remains active and goal_done=false.
