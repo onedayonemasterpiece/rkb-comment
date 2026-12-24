@@ -1,5 +1,8 @@
 # rkb-comment
 
+> **Active engineering goal:** prepare and balance the durable VK post shortlist only. Scope, required per-run metrics, finite acceptance criteria and window-to-window handoff: [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md). Final comment writing and publishing are downstream and out of scope.
+
+
 Проект подготовки полезных, разнообразных и фактологически обоснованных комментариев к историческим публикациям Калининграда и Восточной Пруссии на основе Региональной базы знаний (РКБ).
 
 ## Точка входа
