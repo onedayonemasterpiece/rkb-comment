@@ -1148,22 +1148,22 @@ This change does not add a VK write path, a publish capability, a new service, o
 
 ### Latest code/test acceptance
 
-- Tested code/test HEAD: \`6610577008888c6bfc7586eb6c4b3964756f483c\`.
-- GitHub Actions workflow \`51504658864\` (run 256), job \`159171324949\`, completed with **success**. Both \`Compile source and tests\` and \`Run unit tests\` passed.
-- The previous intermediate implementation commit \`baf36bff32677d51b7a10041efc80a08f137b639\` had a failing CI because Notebook source arrays lost trailing newline boundaries. This was fixed in \`4514edcede71e2eeaf91ef93ccf51ebb9955be6a\`; the regression was made explicit in \`tests/test_notebook_wiring.py::test_notebook_code_cell_source_preserves_line_boundaries\`. The current successful run is on the corrected code/test head above.
-- Notebook \`VK_MONITOR_SOURCE\` embedded literal matches \`prototype/vk_monitor.py\` exactly. Runtime code-cell line boundaries are preserved.
+- Tested code/test HEAD: `6610577008888c6bfc7586eb6c4b3964756f483c`.
+- GitHub Actions workflow `51504658864` (run 256), job `159171324949`, completed with **success**. Both `Compile source and tests` and `Run unit tests` passed.
+- The previous intermediate implementation commit `baf36bff32677d51b7a10041efc80a08f137b639` had a failing CI because Notebook source arrays lost trailing newline boundaries. This was fixed in `4514edcede71e2eeaf91ef93ccf51ebb9955be6a`; the regression was made explicit in `tests/test_notebook_wiring.py::test_notebook_code_cell_source_preserves_line_boundaries`. The current successful run is on the corrected code/test head above.
+- Notebook `VK_MONITOR_SOURCE` embedded literal matches `prototype/vk_monitor.py` exactly. Runtime code-cell line boundaries are preserved.
 
 ### Social-fit gate
 
-- First-stage OpenCode triage validates and persists \`social_fit\` / \`social_fit_reason\` separately from historical anchor and commentability.
-- The accepted categories are \`appropriate\`, \`sensitive\`, \`intrusive\`, and \`uncertain\`. The optional vision stage preserves the text-derived social fields unchanged.
-- \`intrusive\` short-circuits before vision and RKB retrieval and cannot pass the high-confidence shortlist gate. \`sensitive\` is not auto-rejected. Restoration/preservation appeals for the same historical object are not automatically treated as intrusive.
-- Existing \`collect_wall\` persistence writes the enriched triage bundle through \`_rkb_triage\` into the normal saved triage/audit path. No new store or table was added.
+- First-stage OpenCode triage validates and persists `social_fit` / `social_fit_reason` separately from historical anchor and commentability.
+- The accepted categories are `appropriate`, `sensitive`, `intrusive`, and `uncertain`. The optional vision stage preserves the text-derived social fields unchanged.
+- `intrusive` short-circuits before vision and RKB retrieval and cannot pass the high-confidence shortlist gate. `sensitive` is not auto-rejected. Restoration/preservation appeals for the same historical object are not automatically treated as intrusive.
+- Existing `collect_wall` persistence writes the enriched triage bundle through `_rkb_triage` into the normal saved triage/audit path. No new store or table was added.
 
 ### Current project state
 
-- Repository \`onedayonemasterpiece/rkb-comment\`; branch \`chatgpt/restore-kaggle-control-plane-20261222\`; PR #1 remains open and unmerged.
+- Repository `onedayonemasterpiece/rkb-comment`; branch `chatgpt/restore-kaggle-control-plane-20261222`; PR #1 remains open and unmerged.
 - Tested code/test HEAD is the SHA above. This handoff update is documentation-only; the current branch HEAD will advance to the docs commit that appends this section.
-- Exact RKB input is \`zigomaro/rkb-pg-checkpoints@1164\`; account identity and manifest/control metadata were verified through RKB's own publisher. The archive itself was not downloaded, restored or independently rehashed.
-- \`RKB_LOCAL_SEARCH=None\` remains intentional until a real rkb-comment consumer run has independent provider attestation for Dataset ref/version + notebook version + run ID, and the existing RKB native PG restore, read-only \`rkb_reader\` pool and pinned BGE runtime are wired and accepted.
+- Exact RKB input is `zigomaro/rkb-pg-checkpoints@1164`; account identity and manifest/control metadata were verified through RKB's own publisher. The archive itself was not downloaded, restored or independently rehashed.
+- `RKB_LOCAL_SEARCH=None` remains intentional until a real rkb-comment consumer run has independent provider attestation for Dataset ref/version + notebook version + run ID, and the existing RKB native PG restore, read-only `rkb_reader` pool and pinned BGE runtime are wired and accepted.
 - No RKB kernel was stopped/restarted, no new Kaggle run was launched, no PG archive was restored, no PostgreSQL or BGE runtime was started, no deployment/schedule was activated, and no VK post/comment was written.
