@@ -1444,3 +1444,44 @@ Next action: run the current PR HEAD unit suite (including the cap-20 wiring ass
 - Do not restart from v19 or use the v18/v22 checkpoint as the latest state. v23 is the latest actual Kaggle version and its output SQLite is the continuation state. Count v23 as push attempt **5/8**. v21 and v22 are the last two fully completed `cycle_complete` runs; v23 is provider-successful but internally partial. Keep that distinction when calculating comparable-run acceptance.
 - Next: reconcile v23 terminal receipt/output/checkpoint through the existing launcher; then prepare one v24 only from the byte-verified v23 output SQLite and the exact current PR HEAD/Notebook blob `a74db64...`, with the tested `max_requests=80`. Re-run the bounded v24 preflight against that exact state before a push. Do not issue another push in this documentation update. Keep UR-025 unchanged, no OpenCode quota replays, one active Kaggle run maximum, and VK writes at zero.
 - Acceptance remains active: five comparable real runs, two consecutive final audited runs without confirmed unresolved FP/FN, sustainable separate community/profile backlog over the final five runs, full queue/Preview reconciliation and complete evidence. v23 community backlog improved by 7 while profile backlog grew by 12; profile throughput remains the primary unresolved balance gap.
+
+## 2026-12-24T16:31:00Z — owner-visible 16-metric dashboard contract and v23 scoreboard
+
+Owner requested that every recurring window expose operational progress as numbers rather than a black-box status. This is now a mandatory reporting contract: every window begins with the latest real-run scoreboard; after a new run the scoreboard is refreshed and compared with the immediately previous real run. If no new run exists, show the last run and explicitly state that no new run has occurred. Provider and inner monitor status remain separate.
+
+### v23 owner-facing 16-metric scoreboard (v22 → v23)
+
+| Показатель | v22 | v23 | Δ v23−v22 |
+|---|---:|---:|---:|
+| Сообщества в постоянном мониторинге, после запуска | 112 | **113** | **+1** |
+| Профили в постоянном мониторинге, после запуска | 98 | **98** | **0** |
+| Сообщества всего в crawler, после запуска | 112 | **112** | **0** |
+| Профили всего в crawler, после запуска | 347 | **372** | **+25** |
+| Сообщества постоянного мониторинга реально просмотрено | 14 | **10** | **−4** |
+| Профили постоянного мониторинга реально просмотрено | 14 | **9** | **−5** |
+| Публикаций на стенах мониторинга просмотрено (wall_items_fetched) | 2 390 | **1 596** | **−794** |
+| Публикаций прошло детерминистический фильтр | 27 | **19** | **−8** |
+| Публикаций оценено OpenCode (opencode_assessed) | 27 | **19** | **−8** |
+| Публикаций отобрано OpenCode (keep) | 3 | **3** | **0** |
+| Сообществ добавлено в будущий анализ crawler | 0 | **0** | **0** |
+| Профилей добавлено в будущий анализ crawler | 24 | **25** | **+1** |
+| Сообществ проанализировано crawler (triage_assessed) | 3 | **7** | **+4** |
+| Профилей проанализировано crawler (triage_assessed) | 7 | **8** | **+1** |
+| Сообществ отобрано crawler в постоянный мониторинг | 0 | **1** | **+1** |
+| Профилей отобрано crawler в постоянный мониторинг | 0 | **0** | **0** |
+
+### Definitions and accompanying counters
+
+- Permanent monitor totals after v23: **113 communities / 98 profiles**. Crawler totals after v23: **112 communities / 372 profiles**.
+- Monitor sources selected: 14 communities / 14 profiles; actually scanned: **10 / 9**; blocked: **0 / 0**. Therefore 4 selected communities and 5 selected profiles were not scanned before the request-budget stop.
+- Wall items fetched: **1,596** (19 pages; 33 skipped); new wall posts: **19**. Crawler sample posts: **35 community + 32 profile = 67**, reported separately.
+- Deterministic filter: **19 pass / 0 reject**, verified from the audit/run flow; v23 receipt does not expose separate prefilter_passed/prefilter_excluded metric keys, so this is marked audit-derived, not receipt-native. Future windows must get the count from explicit receipt metrics or full triage audit; otherwise mark UNKNOWN.
+- OpenCode: **19/19** post assessments, **3 keep / 3 maybe / 13 exclude**, zero post-triage errors; high-confidence gate **3 pass / 0 reject**. Physical model ledger: **34 requests =34 success +0 quota rejection**, DeepSeek V4.1 Flash Free; never merge physical requests with logical post decisions.
+- Crawler: 25 unique IDs discovered. Communities: root 1/1/0, sample 7 attempted /7 completed /35 posts, triage 7 assessed (1 include/0 review/6 exclude/0 blocked), pending 96→89 (−7), future-analysis adds 0, permanent-monitor selections 1. Profiles: root 0/0/0, samples 13 attempted/8 complete/5 blocked/32 posts, triage 8 assessed (0 include/2 review/6 exclude/5 blocked), pending 309→321 (+12), future-analysis adds 25, permanent-monitor selections 0.
+- Preview 3; all 3 satisfy UR-025 and match the current claimed rows; active queue 37 =12 pending+25 claimed; 20 legacy abstained remain separate. VK writes0; RKB search0; Web Search/Web Fetch calls0.
+
+### Mandatory repeatable report behavior
+
+Every window must show the exact 16-metric table plus selected/scanned/blocked, wall pages/items/new posts, crawler sample posts/triage/backlog deltas, OpenCode logical and physical counts, queue/UR-025, provider/inner status and safety counters. New run: show latest value, previous value and delta. No new run: show latest saved values and say no fresh run. Zero is shown as 0; missing is UNKNOWN; derived metrics are labeled. This contract is written into the canonical Handoff and SHORTLIST_GOAL so future Launcher windows inherit it.
+
+No new Kaggle push or code change was made in this documentation update.
