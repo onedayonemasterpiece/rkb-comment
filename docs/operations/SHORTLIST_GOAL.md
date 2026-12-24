@@ -4,7 +4,7 @@ Updated: 24 December 2026
 Goal ID: rkb-comments  
 Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
 
-**Shared working context (mandatory every window):** [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md). **Launcher entry point:** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md).
+**Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [RKB_COMMENTS_WORKLOG.md](RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
 ## 1. Result this goal must deliver
 
@@ -244,14 +244,14 @@ This file is the active goal contract. RESTORE_CONTEXT.md is the chronological e
 
 At the start of every window:
 
-1. Read [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md) first, then [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md), this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and the relevant runbook sections. The shared context is mandatory input, not an optional summary.
+1. Read [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md) and the newest entries in [RKB_COMMENTS_WORKLOG.md](RKB_COMMENTS_WORKLOG.md) first. These are mandatory live memory, not optional summaries. Then read RESTORE_CONTEXT.md, this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and relevant runbook sections.
 2. Read the Devserver simplicity skill before any code, prompt, routing, budget or test change: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 3. Read the current PR #1 handoff and reconcile the latest commit, tested code commit, Notebook blob and latest real run. Do not repeat an investigation whose exact result is already recorded.
 4. Read the latest run's exact receipt, checkpoint lineage and next action before deciding what to do.
 
 At the end of every window that establishes a result:
 
-- update [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md) with the latest state, what was learned, accepted/rejected decisions, important failed approaches and next action;
+- append a worklog entry immediately after each material discovery/decision/test/blocker, and update [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md) with current state and next action; do not wait until the end of the window;
 - append exact run/change evidence to RESTORE_CONTEXT.md without rewriting historical facts;
 - update the Current handoff and compact five-run comparison table in this file;
 - record what changed, what was live-verified, what remains unverified and the next single concrete action;
@@ -290,3 +290,18 @@ For every addition, state the observed failure, who notices/how often, the exist
 | Pending 5 | — | — | — | — | — | — | — |
 
 **Next action:** reconcile current PR #1 HEAD and exact Notebook/source embedding; then run the first current-code calibration cycle through the existing DevCoveer RKB launcher from the v18 checkpoint. Do not run until active kernel/session state is reconciled.
+## Continuous memory rule — persist learnings during every window
+
+The project handoff is persistent working memory, not a one-time checklist. Each window must save learning while work is happening.
+
+After every material observation, metric comparison, visual review, engineering decision, rejected hypothesis, test, failed attempt, blocker or change of next action:
+1. Append a timestamped entry to RKB_COMMENTS_WORKLOG.md before continuing.
+2. Refresh the corresponding current-state section in RKB_COMMENTS_HANDOFF.md if it changes accepted understanding, project state, risk or next action.
+3. Include exact evidence/artifact links and clearly distinguish observed facts from hypotheses.
+4. State what future windows should remember and what they must not repeat.
+
+Do not defer all notes to the end. Do not leave an important finding only in chat. The next window must inherit accumulated work memory even if the previous chat is no longer visible.
+
+## 20-minute independent-window policy
+
+At each window, check the last RKB job and actual Kaggle kernel/run state before shared writes or launches. If another window/run is active or uncertain, do read-only source inspection, visual/audit review, metric analysis and append findings to the worklog; do not race writes or start another run. A missing browser tab is not proof a task ended. No mutex, lease or separate scheduler is to be introduced; this is a prompt-level decision. A 20-minute tick is an opportunity for progress, not a demand to launch Kaggle every 20 minutes.
