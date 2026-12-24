@@ -2028,3 +2028,35 @@ The finite commissioning gate in `SHORTLIST_GOAL.md` is exhausted at 8/8 without
 
 - The code-bearing revision used for final offline tests and exact Notebook/source readback is `5c69c3627b96604d0cddfee98b517febf9e87e61`. The subsequent state-record synchronization commit `9bf400a8f88ad84c5e9c5daa0699b75630eb492a` changes only README, Worklog, Handoff and Restore Context; it does not change module, tests or Notebook blobs. Treat `5c69...` as the tested code-bearing revision, not as the branch's latest commit after documentation sync.
 - PR #1 remains open/unmerged. Re-fetch live branch HEAD before any later branch-dependent action. No workflow run or live Kaggle run was added by the documentation sync.
+
+
+## 2026-12-25 — persisted crawler sample replay fixed and exact offline suite passed
+
+Goal: `rkb-comments`; lane: `comments`.
+
+### Finding and correction
+
+- Offline source audit found that `sample_profile()` saved a valid `seen_profiles.sample_json` before source triage, but `run_preview_cycle()` unconditionally called `sample_profile()` again on the next run when OpenCode triage had interrupted. The row remained `state='new'`, so it was retryable, but the next run re-read the same public profile and wall before retrying the already persisted sample. This wasted VK read budget and risked delaying other crawler work.
+- The existing persisted sample is now decoded and passed directly to `triage_source()` on retry. A fresh VK sample is requested only when `sample_json` is absent. Physical sample-attempt/completed/post counters remain tied to actual VK sampling; logical source-triage attempt/assessed counters still record the retried decision. Successful assessment advances the existing profile relation cursor. No new table, schema, queue, cap, retry route or model policy; UR-025 is unchanged.
+- Replaced the previous shallow pending-row check with `test_pending_source_sample_is_reused_after_interrupted_triage`: first cycle reads a public profile/wall and stops on `provider_free_limit`; the sample remains persisted and pending; the next cycle assesses that sample without another VK request.
+
+### Exact PR source and verification
+
+- PR #1 remains OPEN / unmerged on `chatgpt/restore-kaggle-control-plane-20261222`. Validated code-bearing HEAD: `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`. Module commit `25320dbc1a1f634a1f132e17a61c45d540dc3dc5`; test commit `56b03f517a5f55b0df60165d6ce6e0a1b08cfe3d`; self-contained Notebook sync commit / code-bearing HEAD `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`.
+- Exact GitHub blobs: `prototype/vk_monitor.py` `a9006ea98ca6226d3985d61ba0c15857c6841c3c`; `tests/test_vk_monitor.py` `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`; `notebooks/vk-monitor-prototype.ipynb` `134599830c487c7b317a9667843951cd692ac268`. Notebook `SOURCE_COMMIT=25320dbc1a1f634a1f132e17a61c45d540dc3dc5`; exact embedded module readback matched the source blob. Notebook runtime API loaded; embedded `vk_monitor.py` SHA-256 `69fe624eb93cb1c1bb5ebbdc46903214ed9a1f138e168e919c4b73aecdf7afd3`.
+- Focused regression: **1/1 PASS**, operation `op_dbdcbbbd48ef441d6db8bdba`.
+- Exact-head isolated full unit + Notebook wiring suite: **130/130 PASS**, exit 0; DevCoveer job `job_6214c0f3658a56eff0972021`, operation `op_b7bc92b3924946381dd6c5ab`. Runtime source marker and embedded-module hash were printed by the Notebook wiring test. The complete snapshot was materialized under `/home/dev/projects/regional-knowledge-base/artifacts/codex/kaggle/rkb-comment/pr-validation-profile-replay-3d107a1/`; writes were limited to this new untracked test-artifact directory. The shared workspace's tracked HEAD/digest were guarded at `2fe836d741b45c821fbc4ebca245c6e269e0855f` / `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; no tracked project files changed.
+- GitHub Actions `unit-tests.yml` is active, but the workflow-run lookup for exact code HEAD `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1` returned no `pull_request` runs. CI remains UNKNOWN / not run; the 130/130 result is offline test evidence only.
+
+### Checkpoint and remaining acceptance gaps
+
+- Latest valid Kaggle checkpoint is unchanged: v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed **11/11**.
+- v26 remains attempt **8/8**, official provider terminal ERROR, outer launcher observer TIMEOUT, empty official manifest and required outputs missing. Recovered SQLite is diagnostic only. This correction was code/test/Notebook only: no Kaggle push/run/version, no Dataset/kernel mutation, and no new monitor metrics.
+- Acceptance remains incomplete: no post-fix live run; fewer than five comparable accepted runs; no two consecutive post-fix audited runs; final-five separate community/profile backlog non-growth not established; live eight-model round-robin and Web Search/Web Fetch source-isolation proofs absent. Historical profile pending remains 253→339 (+86) and community pending 106→88 (−18); this change has no measured live backlog delta.
+- v25 Preview count was 0; no RKB MCP search was needed or executed in this window. Every future Preview candidate still requires actual authorized RKB MCP evidence before comment-ready handoff.
+
+### Safety and continuation
+
+- No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes, no Dataset/kernel operation, no PR merge/deploy. Only fixture SQLite used by offline unit tests was mutated.
+- Goal remains BLOCKED / incomplete; `goal_done=false`. The finite Kaggle attempt gate is exhausted at 8/8. No v27/retry/ninth push; live commissioning may resume only after an explicit new bounded owner-authorized attempt budget or a changed live-validation condition. Routine credential/access repair is not required.
+- Next safe continuation while that gate remains closed: continue bounded offline audits of existing model-pool/source-isolation and error-path regressions; do not make a Kaggle operation.
