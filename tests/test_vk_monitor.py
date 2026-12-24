@@ -1459,7 +1459,7 @@ if __name__ == "__main__":
         original = store.db.execute(
             "SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=901"
         ).fetchone()["triage_json"]
-        now = now_utc()
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         with store.db:
             store.db.execute("""
               INSERT INTO effects(owner_id,post_id,candidate_id,request_key,stage,mode,draft_sha,
