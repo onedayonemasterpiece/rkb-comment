@@ -368,14 +368,15 @@ For every addition, state the observed failure, who notices/how often, the exist
 
 | Run | Code/config | Monitor: selected/scanned/posts triaged/shortlist | Crawler: IDs added/samples triaged/includes | OpenCode physical: success/quota/error | Queue delta by type | Receipt / checkpoint | Notes |
 |---|---|---|---|---|---|---|---|
-| Pending 1 | — | — | — | — | — | — | First run must use the current tested Notebook and latest v18 checkpoint lineage. |
-| Pending 2 | — | — | — | — | — | — | Compare same metric semantics; record any single tuning change. |
-| Pending 3 | — | — | — | — | — | — | — |
-| Pending 4 | — | — | — | — | — | — | — |
-| Pending 5 | — | — | — | — | — | — | — |
+| v21 — comparable 1/5 | Post-fix path; module `4318ca767e2069f82ffb47535545ced684373601` | 28 wall sources; 27 new; 26 assessed; 9 shortlist | 20 IDs; 8 source samples triaged; 0 includes | 34 / 2 / 0 | communities −3; profiles +13 | `rkb-vk-comments-monitor-2612241401c76239`; SQLite SHA `55a70728e4d9d6894742ba6e46d3a3753fd76dd3fefd6db8c731f11a2f34713` | Provider COMPLETE; all 9 Preview candidates pass UR-025. |
+| v22 — comparable 2/5 | Module `4318ca767e2069f82ffb47535545ced684373601`; Notebook blob `1377018e8ff0ef413372b3c3becec2b8fc4d91c5` | 28 wall sources; 28 new; 27 assessed; 3 shortlist | 24 IDs; 10 source samples triaged; 0 includes | 37 / 2 / 0 | communities −3; profiles +17 | `rkb-vk-comments-monitor-261224151700afc0`; SQLite SHA `91f9f2b56bbe981cc7bbf34aa861f0859a50afd58484a948650526dd23708da5` | Provider COMPLETE; 34 active queue rows pass UR-025; 20 legacy rows are abstained, not active. Web isolation live PASS. |
+| Pending 3/5 | Current PR HEAD `228c8e38f618e1187bb3d0224513407e693c13d2`; cap20 change not yet unit-tested | — | — | — | — | Start only from verified v22 checkpoint | Run exact-head suite first; one full live run after tests. |
+| Pending 4/5 | — | — | — | — | — | — | Compare after run 3; tune only from receipts. |
+| Pending 5/5 | — | — | — | — | — | — | Final five-run backlog and audit acceptance. |
 
-**Current next action:** restore the newest entry of the root `RKB_COMMENTS_WORKLOG.md`, then the canonical Handoff. The post-registration budget is already reconciled at 0/8; v18 checkpoint bytes and receipt are verified. Reconcile the latest Task Launcher job and actual kernel/launcher push state once. If no v19 push/run exists and the kernel remains at v18 COMPLETE, launch exactly one real v19 run through the established launcher using the selected `discovery_pages_per_run=1` tuning and the verified v18 checkpoint. Count the push as attempt 1/8, including quota-limited attempts. Do not create a manual replacement window, repeat SDK/checkpoint discovery, launch a smoke run, or make a ninth attempt.
-## Continuous memory rule — persist learnings during every window
+v19 (attempt 1/8) and v20 (attempt 2/8) terminated in ERROR and are not counted as comparable full runs. v21 and v22 are two fully reconciled post-fix runs (2/5); three comparable runs remain. The five-run backlog gate is not met: profile pending backlog increased +13 in v21 and +17 in v22, while community backlog decreased −3 in each.
+
+**Current next action:** test the exact latest PR HEAD (`228c8e38f618e1187bb3d0224513407e693c13d2`), including the newly updated cap20 wiring tests. The parent Notebook commit `9f4d632f814e15a3ec8367ad0d8ca9c878bb46d5` raises only the existing bounded crawler source sample/decision cap from 10 to 20; this is not yet live Kaggle evidence. If relevant tests pass, launch one v23 from the exact verified v22 SQLite checkpoint; preserve crawler-first ordering and UR-025. Never replay a quota-rejected model/context pair.## Continuous memory rule — persist learnings during every window
 
 The project handoff is persistent working memory, not a one-time checklist. Each window must save learning while work is happening.
 
@@ -413,3 +414,19 @@ This update supersedes earlier §9/§9.35 next-action notes that predate the v21
 - Exact focused Notebook wiring suite on the patched code: 30/30 PASS, operation `op_9a087447f3219ce269380e54`. Full repo test/CI remains NOT RUN. Live external-search isolation still requires the actual v21 runtime logs/receipt.
 
 **Next action:** continue the same v21 job and reconcile every required artifact/metric/SQLite equality at terminal state. No additional push while active/unknown; preserve UR-025. Goal remains incomplete (`goal_done=false`).
+
+
+## Current execution override — 2026-12-24T15:46:56Z
+
+This section supersedes older v19/v20/v21-only next-action notes above.
+
+- Post-registration Kaggle attempts: v19=1/8 ERROR; v20=2/8 ERROR; v21=3/8 COMPLETE; v22=4/8 COMPLETE. Current exact provider is private kernel `zigomaro/rkb-vk-comments-monitor` / 154177798 version22, run `rkb-vk-comments-monitor-261224151700afc0`, monitor run `rkb-vk-monitor-20261224T152009Z`. No active or uncertain Kaggle run remains; do not repeat v22.
+- v22 ran module commit `4318ca767e2069f82ffb47535545ced684373601` and Notebook blob `1377018e8ff0ef413372b3c3becec2b8fc4d91c5`. It consumed v21 checkpoint Dataset `zigomaro/rkb-vk-comments-state-261224151700afc0`, 1,015,808 bytes / SHA `55a70728e4d9d6894742ba6e46d3a3753fd76dd3f3efd6db8c731f11a2f34713`. Output SQLite 1,126,400 bytes / SHA `91f9f2b56bbe981cc7bbf34aa861f0859a50afd58484a948650526dd23708da5`; 11/11 manifest files verified; 141 metrics; SQLite metrics_json exact match. Reconciled launcher receipt SHA `f1c872c8c6f89a940f9088da5d954ec2e6bacdd8a319ed28c3d9f65916178afa` and integrity audit SHA `96e71db8d7383e006b0d7d55798aa0d86789d1ebdb8b82566b1e1a563f13bb41`.
+- v22 monitor: registry209 (110 communities/99 profiles); monitor roster112 communities/98 profiles; monitored communities14/14/0 and profiles14/14/0 selected/scanned/blocked; wall28 pages,2390 items,21 skipped,28 new; prefilter27/1; post OpenCode27/27/0 errors, decisions3/7/17, gate3/0, saved3.
+- v22 crawler: community pending99→96 (−3), profile292→309 (+17); community root1/1/0 and samples3/3 (15 posts); profile root0/0/0 and samples7/7 (35 posts); source decisions community exclude3, profiles exclude5/review2; unique new source IDs24; includes0. Keep wall posts and crawler sample posts separate.
+- v22 OpenCode physical ledger39 =37 success +2 provider_free_limit; DeepSeek37 success (27 posts,10 sources), Big-Pickle source quota1, MiMo visual quota1; retry_after_ms null, no repeated model/context inference. Config websearch=false, global webfetch deny, provider/tool search/fetch deny; actual OpenCode log843866 bytes and monitor log40099 bytes have zero websearch/webfetch references. Local RKB reader unavailable, RKB requests0, no internet fallback. VK requests49; VK writes0.
+- Active candidate queue34 rows (pending12,claimed22) all pass UR-025; current Preview3 exactly match claims and pass. 20 old rows are status abstained under `system:ur025-legacy-reconcile:v1`; do not present physical count54 as 54 active passes. One Preview record is social_fit=sensitive. Goal criteria remain unfulfilled until final review.
+- Two fully reconciled post-fix runs (v21/v22) are recorded, not five. Community backlog decreased by3 both; profile backlog increased by13 then17. No claim of sustainable five-run backlog or absence of unresolved FP/FN.
+- Latest PR #1 HEAD `228c8e38f618e1187bb3d0224513407e693c13d2`, open/unmerged. Parent commit `9f4d632f814e15a3ec8367ad0d8ca9c878bb46d5` raises the existing sample/decision cap10→20; HEAD updates exact wiring tests. This change is **not** included in v22 and has no current exact-head test/CI result. The earlier 99/99 suite belongs to commit `4318ca7`, not this new HEAD.
+
+**Next action:** run unit tests on exact HEAD `228c8e3`; inspect profile sample/discovery throughput with cap20, then one v23 from the verified v22 checkpoint only after relevant tests pass. Do not push another version before that, do not relax UR-025, and keep VK write actions at 0. Lane remains active; `goal_done=false`.

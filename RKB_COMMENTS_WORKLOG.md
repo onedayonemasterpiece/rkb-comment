@@ -1348,3 +1348,44 @@ All required outputs are present; the output manifest reports version 21 and no 
   "wall_source_batch_limit": 28
 }
 ```
+
+
+## 2026-12-24T15:46:56Z — v22 terminal reconciliation, active UR-025 audit and source-isolation proof
+
+### Exact run and control-plane recovery
+
+- Kaggle attempt **4/8**: existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version **22**; run `rkb-vk-comments-monitor-261224151700afc0`; inner monitor run `rkb-vk-monitor-20261224T152009Z`.
+- Notebook blob used by v22: `1377018e8ff0ef413372b3c3becec2b8fc4d91c5`; embedded/source module commit: `4318ca767e2069f82ffb47535545ced684373601`.
+- Original launcher operation/job: `op_2565be6efadbd893826271ec` / `job_42b62aaa6f1fdfe6e418b80d`. The host job ended `interrupted`; this was not treated as Kaggle failure and was not retried. Exact official Kaggle SDK status/output recovery used job `job_99dd06a55e7d92e41f8606b8`; provider status readback for version 22 is **COMPLETE**, kernel ID/version/private identity match, failure_message empty, 11 outputs downloaded.
+- Reconciliation job/operation: `job_2e2aeced1844376226e399b9` / `op_c0d904e0592e5c1124292ee5`, succeeded. Separate active-queue audit: `job_93dd0ede34907c603ef5afc2` / `op_9e05c4009f796ca77e8c8b0d`, succeeded. Recovery snapshot returned zero uncertain operations; no duplicate push or run was made.
+- Attempt history: v19 = 1/8 ERROR; v20 = 2/8 ERROR; v21 = 3/8 COMPLETE; v22 = 4/8 COMPLETE. v19/v20 are not comparable accepted runs. No new push in this window; PR #1 remains open/unmerged and no deploy occurred.
+
+### Checkpoint and durable artifacts
+
+- v22 input state Dataset: `zigomaro/rkb-vk-comments-state-261224151700afc0`, descended from v21 SQLite checkpoint, 1,015,808 bytes, SHA-256 `55a70728e4d9d6894742ba6e46d3a3753fd76dd3f3efd6db8c731f11a2f34713`. The earlier v18 lineage remains recorded and byte-verified.
+- v22 output SQLite: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224151700afc0/output/vk-monitor.sqlite3`, 1,126,400 bytes, SHA-256 `91f9f2b56bbe981cc7bbf34aa861f0859a50afd58484a948650526dd23708da5`.
+- Inner run receipt: `output/run-receipt.json`, 13,192 bytes, SHA-256 `3a8c0209c6e119919648308de48285f9971c5097798f42222d5ab7c201d99e41`; 141 metrics. Reconciliation independently proved SQLite `runs.metrics_json` exactly equals receipt metrics.
+- Reconciled launcher receipt: `v22-reconciled-launcher-receipt.json`, 25,313 bytes, SHA-256 `f1c872c8c6f89a940f9088da5d954ec2e6bacdd8a319ed28c3d9f65916178afa`. Integrity audit: `v22-integrity-audit.json`, 7,415 bytes, SHA-256 `96e71db8d7383e006b0d7d55798aa0d86789d1ebdb8b82566b1e1a563f13bb41`.
+- Output manifest contains 11 files; all 11 byte lengths and SHA-256 values match. Required Preview, audit, model inventory, monitor log, provider log, receipt and SQLite are present.
+
+### v22 metric snapshot
+
+- Canonical guide registry: **209** sources = **110 communities + 99 profiles**. Permanent monitor roster: **112 communities + 98 profiles**, unchanged before/after.
+- Monitor: communities selected/scanned/blocked = **14/14/0**; profiles = **14/14/0**. Wall retrieval: **28 pages**, **2,390 items**, **21 skipped**, **28 new posts**. Prefilter = **27 pass / 1 reject**. OpenCode post triage = **27 attempted / 27 assessed / 0 errors**; decisions **3 keep / 7 maybe / 17 exclude**; high-confidence gate **3 pass / 0 reject**; **3** shortlist rows saved.
+- Crawler registry: communities **112→112**, profiles **323→347** (+24 profiles). Community pending backlog **99→96 (−3)**; profile backlog **292→309 (+17)**. Community root pages **1 attempted / 1 scanned / 0 blocked**; profile root pages **0/0/0**. Community samples **3 attempted / 3 complete / 15 sample posts**; profile samples **7/7/35**. Source triage: communities **3/3/0 errors** (3 exclude); profiles **7/7/0 errors** (5 exclude, 2 review); includes **0** for both types. Unique new source IDs **24**; source samples assessed **10**; monitor wall posts and crawler sample posts remain separate (2,390 vs 50).
+- Candidate queue after reconciliation: **54 physical rows** = **34 active** (**12 pending + 22 claimed**) and **20 legacy abstained** rows recorded under `system:ur025-legacy-reconcile:v1`. Every one of the **34 active rows passes UR-025**; active failures **0**; owner_id+post_id pairs unique. The 3 Preview candidate IDs exactly match the current claimed rows and all 3 pass UR-025. Do not describe the 20 legacy abstained rows as active candidates or claim 54/54 pass; the full physical-table interpretation remains explicitly visible.
+- OpenCode physical ledger: **39 requests = 37 successes + 2 provider_free_limit rejections**; no other physical errors. DeepSeek V4.1 Flash Free: 27 post + 10 source successes. Big-Pickle: 1 source quota rejection. MiMo V2.6 Flash Free: 1 optional vision quota rejection. Both quota rows had `retry_after_ms=null`; the same model/context inference was not re-requested. Model inventory endpoint remained unavailable (HTTP 403); raw usage ledger is canonical.
+- VK requests **49**, rate-limited **false**, `comments_or_posts_sent=false`; provider comment IDs **0**, published effects **0**, comment_threads **0**, comment_replies **0**. VK write actions **0**.
+
+### Source isolation and quality boundary
+
+- Actual v22 OpenCode config: `websearch=false`; Web Fetch globally denied; provider/tool policies deny `websearch.use:*`, `tool.use:websearch:*` and `tool.use:webfetch:*`. The actual OpenCode log is **843,866 bytes** and monitor log **40,099 bytes**; both contain zero Web Search/Web Fetch references. Reconciliation check `web_search_web_fetch_isolated=true`.
+- Local RKB reader remained `unavailable`; RKB search requests **0**. No Web Search/Web Fetch fallback was used.
+- Full branch test evidence **99/99 PASS** belongs to source commit `4318ca767e2069f82ffb47535545ced684373601`, job `job_20d5d3e1e0a29cf21822758d`, operation `op_18e13914c0a34968f463c7a2`. It covers the runtime config denials and fail-closed output validation; it does not validate later cap-20 commits.
+- Subsequent branch changes are separate from v22 runtime: commit `9f4d632f814e15a3ec8367ad0d8ca9c878bb46d5` raises the existing bounded `discovered_sources_per_run` cap from 10 to 20 in the Notebook's `profile_samples` and `crawler_decision_budget`; HEAD `228c8e38f618e1187bb3d0224513407e693c13d2` updates wiring tests to assert that bound. These changes have **not** been run in Kaggle; no PR workflow run or combined status was returned for HEAD `228c8e3`. Preserve them; do not overwrite or claim live acceptance.
+
+### Interpretation and continuation
+
+v21 and v22 are the two fully reconciled post-fix real runs. Community backlog fell by 3 in each; profile backlog grew by 13 in v21 and 17 in v22. The current cap-20 change is a bounded response to that demonstrated profile intake/analysis imbalance, but it is not yet validated by the unit suite on the exact new HEAD or a live Kaggle run. The acceptance window remains **2/5**, not complete. The last two audited runs have not yet received the remaining calibration review required to assert no confirmed unresolved false positives/false negatives. One v22 candidate is `social_fit=sensitive` and still requires careful downstream review; it is not publication authorization.
+
+Next action: run the current PR HEAD unit suite (including the cap-20 wiring assertions) and inspect the bounded profile sampling/discovery balance; only after those checks pass, start one v23 from the exact v22 SQLite checkpoint. Keep crawler-first ordering, do not repeat quota-rejected model/context pairs, do not relax UR-025, and keep VK writes at zero.

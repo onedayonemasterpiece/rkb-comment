@@ -349,3 +349,17 @@ v18 physically used only DeepSeek as fallback. The other six alternatives were n
 The v18 result closes the runtime/authentication problem: a clean signed-out OpenCode CLI can install, make real model requests, survive a Big Pickle free quota rejection by switching to a verified free fallback, and finish the full read-only triage cycle. No owner-side API permission or OpenCode credential change is required.
 
 The six Preview candidates are not published comments. Their factual relevance and rationale remain subject to normal human review; the smoke and inference success metrics establish availability, not model quality. For the full output, SQLite proof, queue leases and v15 continuity see RESTORE_CONTEXT.md §9.18.
+
+
+## 17. Live monitor v22 — raw model ledger and enforced source isolation — 24.12.2026
+
+The v22 full monitor run confirms the signed-out OpenCode route and the runtime-level no-external-search boundary on the same live cycle.
+
+- Kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version #22; run `rkb-vk-comments-monitor-261224151700afc0`; inner monitor `rkb-vk-monitor-20261224T152009Z`; provider and inner status `COMPLETE/complete`.
+- OpenCode model ledger: 39 physical requests, 37 successes and 2 explicit `provider_free_limit` responses. `opencode/deepseek-v4.1-flash-free` succeeded 37 times (27 post decisions and 10 source decisions); `opencode/big-pickle` received one quota rejection on a source decision; `opencode/mimo-v2.6-flash-free` received one quota rejection on optional visual review. Both quota rows had `retry_after_ms=null`. The same model/context pair was not re-requested after quota rejection.
+- The model inventory endpoint remained unavailable (HTTP 403); this does not negate the actual successful CLI inference rows and is not Kaggle authentication evidence. The raw per-request ledger and derived group totals reconcile exactly.
+- Actual runtime config had `websearch=false`; global Web Fetch permission was deny; OpenCode policies denied `websearch.use:*`, `tool.use:websearch:*`, and `tool.use:webfetch:*`. The 843,866-byte OpenCode log and 40,099-byte monitor log contained zero Web Search/Web Fetch references. The live source-isolation reconciliation check passed.
+- Local RKB reader remained unavailable; RKB requests=0. No external Web Search/Web Fetch fallback was used.
+- This is live availability/isolation evidence, not a model-quality benchmark. The 99/99 repository suite is tied to source commit `4318ca767e2069f82ffb47535545ced684373601`; later crawler-cap commits must be tested separately before the next Kaggle run.
+
+Full manifest, exact request contexts/statuses and receipt hashes: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224151700afc0/` and [RESTORE_CONTEXT.md §9.38](../../RESTORE_CONTEXT.md#938-v22-terminal-reconciliation--20261224).
