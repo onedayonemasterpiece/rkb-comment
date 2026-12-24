@@ -42,6 +42,15 @@ The deliverable is an accurate, durable, deduplicated queue and an exact shortli
 
 Do not expand this goal into end-to-end comment production. The downstream ChatGPT workflow receives the shortlist and decides what to write and publish. This Notebook only discovers, filters, selects and hands off posts.
 
+### Граница источников
+
+- Исходные посты и сведения о сообществах/профилях поступают через read-only VK API.
+- Первичная triage-модель анализирует переданные ей данные; самостоятельный интернет-поиск не входит в цикл.
+- Для исторических свидетельств используется только локально смонтированная/скачанная в Kaggle база РКБ через существующий read-only reader.
+- OpenCode Web Search должен быть отключён в конфигурации, Web Fetch запрещён. Промпт сам по себе не считается техническим ограничением.
+- Если локальный RKB reader не подключён или недоступен, screening возвращает существующий статус `unavailable`; внешний поиск не является fallback и не должен ломать VK triage.
+
+
 ## 3. Selection rules that must not be weakened
 
 The shortlist gate remains the owner-defined UR-025 rule. A post enters the candidate queue only when all six conditions hold:
@@ -210,6 +219,7 @@ The goal is complete only when all criteria below are proven from real receipts 
 6. **Sustainable crawler intake:** over the final five-run window, crawler pending backlog at the end must not exceed the starting backlog for either communities or profiles. If the observed discovery yield exceeds analysis capacity, tune the existing discovery/sample caps until the queue is stable; do not hide the backlog or auto-include unreviewed sources.
 7. **Real progress:** the five-run window must show successful monitor decisions, successful crawler source decisions and unique discovery activity. A shortlist candidate or crawler include is counted only when the existing gate/audit supports it. If no candidate or include is justified, preserve the zero and the audit explaining why; do not weaken the gate to satisfy a quota.
 8. **Operational handoff:** the existing runner launches one run at a time, reconciles active/unknown runs before another launch, downloads the exact artifacts, and leaves one exact current checkpoint plus a clear next action for the next ChatGPT window.
+9. **Source isolation:** the OpenCode triage runtime does not expose Web Search and denies Web Fetch; primary data comes from VK API and historical evidence, when available, comes only from the locally mounted RKB database. A missing local RKB reader is recorded as `unavailable`, never replaced by internet search. The runtime config is covered by a regression test and confirmed in a real post-fix run.
 
 A **comparable run** uses the accepted current code/Notebook revision and a known checkpoint lineage, has a terminal provider result and complete metric receipt, and has enough eligible inputs to evaluate both streams. A quota-limited partial run remains a useful measurement but does not count as a balanced-throughput run unless both streams actually completed work.
 
