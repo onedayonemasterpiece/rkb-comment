@@ -222,43 +222,69 @@ A **comparable run** uses the accepted current code/Notebook revision and a know
 
 The five-run window is the stability test; the eight-attempt ceiling makes the commissioning effort finite. A later long-term operating schedule is a separate decision after this goal is accepted.
 
-## 7. Required continuity between ChatGPT windows
+## 7. Required continuity and execution-first work cycle
 
-This is an execution goal, not a documentation-only review. Every launched window must move the implementation or its live verification forward. Do not spend a window merely repeating the plan, printing status, rewriting the same handoff, or proposing another future step.
+### Owner's execution-first instruction
 
-### Work cycle for every window
+This is a live tuning and measurement goal, not an open-ended analysis, documentation or readiness-review project. Its purpose is to improve the monitor/crawler system using real metric feedback and to complete the finite acceptance criteria in §6.
 
-1. Recover the exact current state from the project files and latest launcher/Kaggle receipts. Determine whether the previous run actually finished, whether its checkpoint and outputs were saved, and whether a kernel/session is still active. Never duplicate an active or uncertain run.
-2. Open and inspect the actual Notebook source and the actual outputs from the latest run. Read the receipt, model ledger, audit, logs and SQLite readback. Visually inspect rendered Notebook outputs and the available post/attachment material for the selected shortlist and audited decisions; do not rely only on metric summaries or generated prose.
-3. Compare every metric with the prior run and the rolling window. Explain changes in both streams: monitor posts, crawler discovery, source samples/decisions, include rate, per-type backlog, shortlist yield and OpenCode usage by model/task/status. Identify starvation, wasted capacity, skew between communities/profiles, and misleading counters.
-4. Make a concrete engineering decision. When evidence shows a defect or imbalance, change the smallest relevant existing Notebook code, prompt, existing launcher input/configuration or budget. Do not change several unrelated variables at once. If no change is warranted, state why and run the next comparable measurement when safe; do not manufacture a code diff.
-5. Verify the change with the relevant tests and Notebook/source wiring checks, then launch the next real run through the existing DevCoveer RKB launcher when the provider and kernel state allow it. Inspect the complete/partial run, its visible output, model ledger, audit and persisted state before accepting it.
-6. Save the evidence and exact next action in RESTORE_CONTEXT.md and update the five-run ledger here. The next window must be able to identify the exact last checkpoint, code/Notebook revision, last parameter change, result, unresolved issue and next action without reconstructing the conversation.
+The required cycle is:
 
-At least one concrete implementation, runtime, or verified acceptance step is expected per window. A quota stop or external outage is not a reason to run empty status-only windows: preserve partial outputs, respect provider retry metadata, and either make an independently justified improvement or pause pending a genuine change in provider availability. Never probe repeatedly just to obtain a non-zero metric.
+**TUNE OR IMPROVE → TEST THE CHANGE → LAUNCH A REAL KAGGLE RUN → DEBUG THE ACTUAL RESULT → SAVE THE METRICS/DECISION → REPEAT.**
 
-The visual review is about the monitor's candidate selection and evidence: check that shortlisted items correspond to the real original VK posts and their available text/attachments, and that rejected/maybe/prefilter examples in the calibration audit were classified consistently. Do not infer the contents of media that was not actually viewed. No final comment writing or publishing is part of this visual review.
+A complete real run is the default unit of progress. Do not split routine tuning, its relevant test and its validating Kaggle run across several 20-minute windows. Batch related work into one meaningful iteration. A no-change run is valid and required when the evidence does not justify another code/config change: preserve the current revision and launch the next comparable measurement.
 
+### Default rule: run in every safe window
 
-This file is the active goal contract. RESTORE_CONTEXT.md is the chronological evidence log. Never rely on chat memory alone.
+For each scheduled window, after checking the authoritative current run/kernel state:
 
-At the start of every window:
+1. If no Kaggle run is active or uncertain and the required checkpoint is available, make at most one evidence-backed, high-leverage adjustment to the existing code, prompt, Notebook wiring or current budget; or explicitly choose **no change** because the last result supports the current settings.
+2. Run the relevant existing regression/wiring tests for any code or prompt change. Do not create a new test project or wait for a separate documentation/CI window. Trigger the normal CI workflow when appropriate, but CI is supporting evidence, never a substitute for the live run.
+3. Launch **one real, full monitor/crawler run** through the existing DevCoveer RKB launcher in that same window. Use the current accepted code/Notebook and the latest valid checkpoint. Do not run a metadata-only, smoke or artificial activity run.
+4. Inspect the actual partial/complete run: receipt, all UR-029 metrics, model ledger by model × task × status, audit, logs, persisted SQLite readback, queue deltas, shortlist and available original post/attachment output. Debug unexpected results and identify the next smallest adjustment.
+5. Immediately append the result and decision to RKB_COMMENTS_WORKLOG.md; update this file's five-run ledger and the live handoff with the current checkpoint, code/Notebook identity, attempt number, metrics and next action.
 
-1. Read [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md) and the newest entries in [RKB_COMMENTS_WORKLOG.md](RKB_COMMENTS_WORKLOG.md) first. These are mandatory live memory, not optional summaries. Then read RESTORE_CONTEXT.md, this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and relevant runbook sections.
-2. Read the Devserver simplicity skill before any code, prompt, routing, budget or test change: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
-3. Read the current PR #1 handoff and reconcile the latest commit, tested code commit, Notebook blob and latest real run. Do not repeat an investigation whose exact result is already recorded.
-4. Read the latest run's exact receipt, checkpoint lineage and next action before deciding what to do.
+A window is **not** productive merely because it read files, checked statuses, reconciled old receipts, wrote documentation, created a test, triggered CI, or described a future run. Those activities are supporting steps inside the execution cycle; they do not replace the real Kaggle attempt.
 
-At the end of every window that establishes a result:
+### Narrow exceptions to launching
 
-- append a worklog entry immediately after each material discovery/decision/test/blocker, and update [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md) with current state and next action; do not wait until the end of the window;
-- append exact run/change evidence to RESTORE_CONTEXT.md without rewriting historical facts;
-- update the Current handoff and compact five-run comparison table in this file;
-- record what changed, what was live-verified, what remains unverified and the next single concrete action;
-- link the exact receipt and artifact location; include zero metrics and stop reason;
-- do not call a docs update, CI pass, queued launch or Kaggle kernel COMPLETE a product success without the inner receipt and state readback.
+Do not start a second run while another Kaggle run is active or its state is genuinely uncertain. Do not launch from a fabricated/empty checkpoint. Do not repeatedly call a provider after a current provider_free_limit or ignore an explicit retry_after_ms.
 
-Keep one configured lane for this project. Multiple independent windows may exist on the 20-minute cadence, but only one may perform a shared Notebook/code/config write or Kaggle run at a time. Any window that finds an active or uncertain predecessor/run must remain read-only, save its findings to RKB_COMMENTS_WORKLOG.md and update the live handoff; it must not race the active operation.
+These are operational exceptions, not permission for indefinite preparation:
+
+- A window may end without a new run only when a specific current blocker is evidenced: an active/uncertain run, a presently unavailable provider with applicable retry metadata, or an exact required checkpoint/input that cannot be obtained through the existing supported path.
+- When a blocker prevents launch, do only the focused work that removes that blocker; record the exact evidence and one concrete unblock action. Do not repeat broad status checks, artifact searches, CI reviews or the same failed retrieval in later windows without new evidence.
+- The next window must begin by resolving that recorded blocker and launch as soon as it is removed. Do not restart general analysis or choose an unrelated documentation task.
+- Never let the same unchanged blocker produce a chain of runless windows. After one bounded, supported unblock attempt, either use an existing valid alternative that preserves checkpoint integrity, or report the exact capability/owner decision that is required and stop the goal as blocked. Do not fabricate a successful run or keep the schedule spinning.
+- A historical quota rejection is not proof that the provider is unavailable now. Use current runtime evidence, and respect its actual retry metadata.
+
+Only one shared code/Notebook/config write or Kaggle run may be active at a time. If another window/run is active, the other window may perform useful read-only audit/debug work and save it immediately, but it must not duplicate or race the operation. As soon as that operation becomes terminal, continue the cycle; do not wait for another scheduled tick merely to begin the next safe step.
+
+### Tuning and debugging discipline
+
+- Start with the latest known-good checkpoint and the current source/Notebook revision. Never replay v18 as a new run.
+- Keep crawler-first ordering unless a current receipt demonstrates a different starvation problem.
+- Compare monitor and crawler independently, with communities and profiles separate. Base tuning on actual source backlog, successful triage, discovery yield, shortlist quality, provider usage and stop reasons.
+- Change the smallest relevant existing parameter(s), normally one meaningful tuning dimension per run. Do not change unrelated knobs together.
+- If the previous run demonstrates that the current settings are balanced, do not invent a change to appear busy; launch another comparable run unchanged.
+- A partial/quota-limited attempt is still a real measurement and counts toward the eight-attempt ceiling. Preserve partial outputs and all numeric metrics; do not spend further attempts probing after an explicit provider limit.
+- Never relax the UR-025 gate, invent source activity, or optimize only for raw counts. A useful zero remains zero when the audit supports it.
+- Inspect actual rendered Notebook output and available original VK post/attachment material. Confirm that shortlist candidates correspond to the real posts; review keep/maybe/exclude/prefilter examples for classification errors. Do not infer unseen media. No final comment writing or VK publishing is part of this goal.
+
+### Required continuity and durable memory
+
+This remains an execution goal with persistent project memory. Read the canonical RKB handoff and newest append-only worklog at the beginning of each window, together with the exact source/run evidence needed for the next action. Do not reconstruct already documented facts or repeat completed investigations.
+
+Save learning while work is happening, not only at the end. Immediately after each material discovery, metric interpretation, visual finding, accepted/rejected hypothesis, tuning decision, test, run result, blocker or change of next action:
+
+1. Append a timestamped entry to RKB_COMMENTS_WORKLOG.md.
+2. Refresh RKB_COMMENTS_HANDOFF.md when the current state, risk or next action changes.
+3. Include the job/chat identity, evidence pointer, fact-versus-hypothesis distinction, interpretation, decision and rejected alternatives, what changed or deliberately did not change, verification status and next action.
+4. Read back the saved worklog/handoff before dependent risky work. Never leave important reasoning only in chat.
+
+At window completion, save exact receipt/artifact paths, checkpoint identity, source and Notebook revision, complete numeric metrics (including zeros), stop reason, visual/audit findings, test result, one next tuning decision and the next run number. Update the five-run ledger in this file. End-of-window reporting is an index to durable evidence, not the first time that evidence is saved.
+
+The goal may be marked complete only when every finite acceptance criterion in §6 is satisfied. Count every new Kaggle attempt against the maximum of eight. If the limit is exhausted without acceptance, stop and report the exact unmet criteria; do not extend the loop indefinitely.
 
 ## 8. Devserver simplicity is mandatory
 
