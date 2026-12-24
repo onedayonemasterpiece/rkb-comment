@@ -207,3 +207,19 @@ The 35 grouped attempts reconcile to the 35 raw rows (34 inference successes and
 The derived summary and Notebook wiring are saved and remotely verified, but are not tested or live-verified. The comments lane remains incomplete: only the v18 run is established here, not the required five comparable real runs or the remaining continuity, audit, throughput, backlog and shortlist criteria.
 
 Next: reconcile the original Task Launcher job and obtain a fresh read-only live kernel/run status through the existing DevCoveer RKB launcher; recover and verify the exact v18 SQLite bytes; run the regression suite against the exact current PR code through a valid test path; only then consider one v19 run from the exact v18 checkpoint. No smoke run, resend, gate relaxation, merge or deployment.
+
+
+## 14. RKB Comments live continuation checkpoint — 24 December 2026
+
+This is a pointer checkpoint on `main`; the active RKB Comments lane's canonical operating memory remains on its unmerged PR branch. Do not copy the append-only Worklog or Handoff into a second main-branch copy, and do not merge/deploy PR #1 as part of the shortlist goal.
+
+- Goal/lane: `rkb-comments` / `comments`; Task Launcher job `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98`; goal remains enabled/active, 20-minute cadence.
+- Canonical PR branch: `chatgpt/restore-kaggle-control-plane-20261222`, current head at checkpoint `fc60d88c69cb5a004cd9b1e9dbceb8cf9c3f70e3`.
+- Canonical Handoff: [RKB_COMMENTS_HANDOFF.md](https://github.com/onedayonemasterpiece/rkb-comment/blob/chatgpt/restore-kaggle-control-plane-20261222/docs/operations/RKB_COMMENTS_HANDOFF.md); current saved blob `e7f461d2e4bdd521730a64fd70cc256804b90ec9`.
+- Canonical append-only Worklog: [RKB_COMMENTS_WORKLOG.md](https://github.com/onedayonemasterpiece/rkb-comment/blob/chatgpt/restore-kaggle-control-plane-20261222/RKB_COMMENTS_WORKLOG.md); current saved blob `78c3756e44ee27f99a5056e8f66319d90aaff50b`.
+- Current real run: DevCoveer job `job_b2271f2b65ede66854e8428e`, operation `op_f77854e495a1d3f87feda538`, run `rkb-vk-comments-monitor-26122411272456c2`, private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version 19. The one actual push occurred at 2026-12-24T11:28:16.850218Z and counts as attempt **1/8**. Never repeat it.
+- Last observed provider state: `QUEUED` through 2026-12-24T11:30:44Z, failure message empty; launcher job remained active/running. There was no terminal v19 receipt, metrics, Preview, triage audit or SQLite output at the last bounded read.
+- Exact v18 starting checkpoint remained verified at 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; only selected tuning is `discovery_pages_per_run=1`.
+- Independent readback of v18's complete `preview-outbox.json` found six shortlist rows, but no original candidate media payloads in the retained run tree; every row has `visual_review=none`. The text-only audit in §9.33 does not close visual/manual acceptance. Do not infer media contents or loosen UR-025. Detailed evidence is in the canonical Worklog/Handoff linked above.
+- Acceptance remains incomplete: no comparable terminal run yet, no five-run balanced-throughput/backlog window, no two consecutive final clean audited runs, and visual/manual review remains open. Next action is to follow this exact v19 job/run and inspect full artifacts only after meaningful progress/terminal state. No duplicate push, VK comment/post/write, merge or deployment.
+
