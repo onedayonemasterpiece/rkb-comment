@@ -66,7 +66,7 @@ Do not infer a fixed free limit or quota reset interval from these runs. v11/v12
 - The latest known live monitor output/checkpoint is v18. Do not rerun an old kernel version or restore v15; use the v18 SQLite checkpoint lineage.
 - The mistaken initial registration rkb-shortlist / lane main is paused. Its first task was sent to a different chat and must not be used as the RKB working identity.
 - Correct goal is rkb-comments / lane comments. First RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10, chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last confirmed status sent / model_status=started. Its progress note mentioned checking lane main, which is incorrect. Treat this as a stale/cross-project context clue and re-anchor strictly to this handoff before any write or Kaggle action.
-- The current cadence is being changed from 30 to 20 minutes. A tick is an opportunity for independent work, not an instruction to start a duplicate Kaggle run.
+- Task Launcher is configured for a 20-minute interval. Current next scheduled launch reported at 2026-12-24T10:18:26Z (12:18:26 Europe/Tallinn). A tick is an opportunity for independent work, not an instruction to start a duplicate Kaggle run.
 
 ## How every window updates this context
 
@@ -106,4 +106,4 @@ After every important entry, remote-read back the worklog. If the current state 
 
 The goal runs every 20 minutes. Windows are independent; there is no project mutex/lease, and none should be added for this purpose. Before any shared Notebook/config/code write or Kaggle launch, check the last RKB window recorded above and the actual kernel/run state through the existing DevCoveer RKB launcher. If another window/run is active or uncertain, do read-only inspection, visual/audit review and metric analysis; append useful findings to the worklog; do not race the active operation. A missing visible tab is not proof of completion. A 20-minute tick is an opportunity to progress, not a demand to launch Kaggle every 20 minutes.
 
-Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last known status sent / started; progress note incorrectly referred to main. Verify its actual state before shared writes or runs.
+Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last known status sent / started; progress note incorrectly referred to main. The owner also observed Hippel content in this chat; the exact full prompt could not yet be read back through the launcher. Verify its actual state before shared writes or runs.
