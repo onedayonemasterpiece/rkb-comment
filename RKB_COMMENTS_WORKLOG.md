@@ -117,3 +117,44 @@ Goal: rkb-comments; lane: comments; chat: https://chatgpt.com/c/6b2cf1bb-f660-83
 - **Changed:** this decision is being recorded first; the corresponding launch contract is now being updated in SHORTLIST_GOAL.md and the canonical RKB_COMMENTS_HANDOFF.md. No Notebook/source code, Kaggle state, launcher interval, PR merge/deploy or VK state is changed.
 - **Verification:** pending remote readback of all three updated documents and confirmation that the goal_ref still points at the same live handoff.
 - **Next action:** next rkb-comments/comments window must execute the integrated current-code test + exact v18 checkpoint/kernel reconciliation + v19 run when safe, then inspect the terminal receipt and metrics. It must not split those steps into repeated status-only windows.
+
+## 2026-12-24T10:29:00Z — owner correction: execution-first launch prompt
+
+Goal/lane: rkb-comments / comments. Prompt source: docs/operations/RKB_COMMENTS_HANDOFF.md (the configured goal_ref). Contract: docs/operations/SHORTLIST_GOAL.md.
+
+### Observation
+
+- **Owner instruction:** scheduled windows must not spend many hours in small status/checklist/documentation tasks. The goal must drive a productive loop of tuning or implementation, a real Kaggle run, debugging the actual metrics/results, and repeating. Without runs, useful metric tuning cannot progress; the work must not become endless.
+- The previous contract did say to launch the next real run when state allowed, but that wording was permissive. The latest handoff's next action also prioritized CI inspection and manual audit before v19, which allowed several runless preparation windows.
+- Current saved evidence still says v18 is the latest completed run; v19 has not launched. The v18 SQLite was independently read back as 872,448 bytes with the recorded SHA-256, but its exact file is not present in the retained v18 run directory. The readback receipt alone is not a reloadable DB file.
+- The exact-head regression test for the derived OpenCode usage summary remained NOT RUN in the latest saved evidence. This should be handled inside the next execution cycle, not turned into a separate indefinite CI-only phase.
+
+### Decision
+
+Make a real Kaggle attempt the default unit of progress in every safe window:
+
+**TUNE OR IMPROVE → TEST → REAL KAGGLE RUN → DEBUG THE RESULT → SAVE METRICS AND DECISION → REPEAT.**
+
+A no-change run is required when the evidence does not justify another tuning change. Do not invent a diff merely to justify another run. Batch routine code/prompt/budget change, relevant tests and the validating run in one meaningful window. One full real monitor/crawler attempt per safe window; no metadata-only or smoke substitutes.
+
+A window may omit launch only for a currently evidenced active/uncertain run, actual provider retry condition, or an exact required checkpoint/input that cannot be obtained through the existing supported path. A no-launch window must work specifically on that blocker; the next window must address that saved blocker first. Do not repeat the same broad check/search or let an unchanged blocker create an endless sequence of runless windows. Preserve the existing one-run-at-a-time rule, checkpoint integrity, UR-025 gate, eight-attempt ceiling, and no-VK-write boundary.
+
+Rejected: making CI, document edits, status reconciliation, old receipt review or writing a test the primary objective of a scheduled window; making every run depend on a new code diff; forcing a run from a fabricated/empty checkpoint; adding a new scheduler, lock or recovery subsystem.
+
+### Changes made
+
+- Replaced §7 of docs/operations/SHORTLIST_GOAL.md with explicit execution-first steps, same-window run requirement, no-change measurement rule, narrow hard-blocker exceptions and anti-stagnation policy.
+- Updated the canonical RKB handoff (the configured goal_ref) with a top-priority owner instruction and made the immediate next action an integrated v18-checkpoint recovery + current-code test + v19 launch cycle. The old CI/manual-audit-first next action is superseded.
+- No code, Notebook, Kaggle kernel, database, VK state, credentials or runtime configuration was modified. No Kaggle run was launched in this prompt-only window.
+
+### Verification
+
+- SHORTLIST_GOAL.md updated and remotely read back; execution cycle text and no-change run rule are present. Commit: 0506b2dc553cdc62e7bd9e1ca4d32a4ab13a2967; blob: 871e5c9e0a6e0c86d7ca8bcc85b4da3893f51d23.
+- RKB_COMMENTS_HANDOFF.md updated and remotely read back; the owner rule and same-window v19 next action are present. Commit: a5997abee3e5386b7b983ebba759238fbf4f4be8; blob: 50bd6971cf96e392736b643a15fbd4a3a07a655e.
+- The durable goal was last read as active, interval 20 minutes, lane comments; the configured goal_ref already points to the handoff URL and did not need a goal_set call. No immediate relaunch was triggered by this documentation update.
+- The launcher cadence remains 20 minutes. The next safe window should use this updated prompt, not repeat the older CI-only next action.
+
+### Next action
+
+In the next safe RKB window, reconcile the authoritative current Kaggle state, perform one focused retrieval of the exact v18 SQLite checkpoint through the existing supported launcher/artifact path, execute the relevant test against the live PR head, and launch v19 in that same window as soon as the checkpoint/run/provider preconditions are satisfied. If exact checkpoint recovery fails after that bounded supported attempt, record the precise missing capability/decision rather than repeating the search.
+
