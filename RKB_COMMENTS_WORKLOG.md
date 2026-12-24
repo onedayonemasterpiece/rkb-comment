@@ -1687,3 +1687,42 @@ No new Kaggle push or code change was made in this documentation update.
 - Do not use another Kaggle push: 8/8 is final and v26 is terminal ERROR without output. Preserve v25 as the only valid checkpoint.
 - Continue safe non-Kaggle work against the current PR: inspect source-crawler profile backlog growth (+18 in v25) and review the existing cap/timeout path without relaxing UR-025, changing unrelated workspace files or claiming live model-pool validation. Any Preview candidate from a future valid receipt still requires actual authorized Kalinigrad_base.search calls before handoff.
 - Goal remains active/incomplete (`goal_done=false`). No owner action is required for this ordinary technical continuation. No VK writes, PR merge or deploy.
+
+
+## 2026-12-24T20:20:00.628Z — v26 post-failure recovery, invalid-JSON triage repair, and exact-HEAD verification
+
+### Provider state and checkpoint boundary
+
+- Reconciled the single v26 run on the existing private kernel `zigomaro/rkb-vk-comments-monitor` (ID `154177798`): version 26 / attempt 8 of 8; run `rkb-vk-comments-monitor-2612243623c2a6v8`; launcher job `job_019b5e04e875f130eab3729c`; operation `op_77c48928ccbd492f8482a4cb`; request key `rkb-comments-v26-3623c2a6`. Official SDK terminal provider status is `ERROR`; outer launcher receipt remains `TIMEOUT` at `2026-12-24T19:23:53.286906Z`. The two statuses are distinct. No retry or ninth push.
+- The official launcher receipt / output manifest still reports no required outputs: `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`; manifest `{"files":[]}`. The official provider output bundle/session log was empty. These facts continue to invalidate v26 as a checkpoint.
+- A separate post-failure recovery artifact was found in the local retained v26 directory: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612243623c2a6v8/output/vk-monitor.sqlite3`, 1,261,568 bytes, SHA-256 `9aefa96e7e26fb175878e231963c04315cadd1a85d0257b639dd405292c3f7d`; `PRAGMA integrity_check=ok`. This file is **diagnostic only**: it is not listed in the official output manifest, has no matching official `run-receipt.json`, Preview or audit, and cannot supersede the valid checkpoint. Its latest run row `rkb-vk-monitor-20261224T185710Z` has `status=failed`.
+- v25 remains the latest valid data checkpoint: SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; the v25 receipt, required files, integrity and exact metrics_json equality were validated earlier. The v26 recovery artifact was not promoted to Dataset or checkpoint.
+
+### Partial diagnostic data recovered from v26 (not official receipt metrics)
+
+- Monitor: communities 14 selected / 7 scanned / 0 blocked; profiles 14 / 7 / 0; wall pages 14; 1,308 wall items, 25 skipped and 14 new posts. Deterministic prefilter 12 pass / 2 reject. OpenCode logical post triage 12 attempted / 12 assessed / 0 errors; keep/maybe/exclude 3/2/7. UR-025 high-confidence gate 3 passed / 0 rejected. These are diagnostic DB/log observations only; no official Preview or audit was produced.
+- Crawler communities: registry total 112; pending before 88; root pages 1 attempted / 1 scanned / 0 blocked; samples 7 attempted / 7 completed / 35 posts; source triage 7 attempted / 7 assessed; include/review/exclude 2/1/4; two selected for permanent monitoring, zero additional discovery intake count recorded.
+- Crawler profiles: registry total 393; pending before 339; sample attempts/completions/blocked 13/10/3; 50 sample posts; source triage 10 attempted / 10 assessed; include/review/exclude 0/5/5; 20 newly queued/discovered profile IDs; zero selected for permanent monitoring.
+- Recovered queue snapshot: pending 12, claimed 25, abstained 20; 37 active rows, zero owner_id+post_id duplicates and zero active UR-025 predicate failures. Three diagnostic UR-025 pass rows do **not** equal three Preview candidates: Preview/outbox and audit are absent. Actual v26 RKB MCP requests remain 0; there is no handoff candidate to enrich.
+- Recovered DB records 56 VK requests and no VK write effects; v26 intent says `comments_or_posts_sent=false`. VK write actions remain **0**.
+- The recovered SQLite's `opencode_model_usage` ledger is empty while the OpenCode log contains inference activity and provider quota messages. Therefore physical model attempts/successes/quota counts and pool rotation cannot be reconciled from this failed run; do not derive them from logical 12 assessments or model-name sightings.
+
+### Root cause and minimal repair
+
+- The failed notebook call path is `run_preview_cycle → collect_wall → triage_post → run_opencode_post_triage → _run_opencode_json → parse_opencode_json_events`. When parsing a successful-process stdout with no JSON object, `_run_opencode_json` appended an `invalid_json` row to the model usage ledger, but for ordinary text/source triage it then used a bare `raise` (raw `ValueError`). `collect_wall` and `run_preview_cycle` handle `TriageUnavailable`, not raw `ValueError`; the exception escaped the monitor cell, set the run to failed and aborted Papermill before partial outputs could be exported.
+- Notebook runtime now converts this exact non-vision parse failure to `TriageUnavailable("invalid_json", context=context)`. Vision remains `VisionUnavailable`; provider-free-limit handling, round-robin, retry policy and UR-025 are unchanged. This allows the existing managed triage-error/partial-stop path to record the failure, leave the unfinished post unscanned, and let the existing partial-output/export path run.
+- Notebook fix commit: `4600d60a18291b10a3dc8a25ef45924f3b003e4d`; blob `017242bf2eb9b3e6da96149b34ede5f3d3496f32`. Regression-test commit: `9b2b7821e992387711679a71da4963673010010b`; test blob `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. PR #1 is open/unmerged at this current head. No merge or deploy.
+
+### Exact-HEAD validation
+
+- All eight source/notebook/test files were copied from immutable GitHub commit `9b2b7821e992387711679a71da4963673010010b` into the existing isolated directory `artifacts/codex/kaggle/rkb-comment/pr-validation-d03ee291`; no shared tracked checkout was changed. The test stdout confirms the Notebook's embedded module hashes/source commit and runtime API wiring.
+- Full `python -m unittest discover -s tests -v`: **129 tests, 0 failures, 0 errors, 0 skipped**, 1.731 seconds, exit 0. Durable job `job_9fa06ffa67a25912c57818e3`; launch operation `op_8fd91db731560ffcacba2ec5`.
+- `python -m compileall -q prototype tests`: exit 0, 457 ms, operation `op_624c18bd098742b14614cbea`.
+- The same exact GitHub commit was queried for Actions runs and commit statuses: Actions API `total_count=0`, workflow_runs empty, combined status empty. Therefore this is exact-head isolated test evidence, **not GitHub Actions CI**.
+- PR #1 current HEAD at this entry: `9b2b7821e992387711679a71da4963673010010b`; Notebook blob `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, wiring test blob `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. PR remains open and unmerged.
+
+### Boundary and next action
+
+- All eight Kaggle push attempts are consumed. Do not retry v26, push v27, create another kernel or dispatch another run. No post-fix live Kaggle run can be performed under the current attempt budget; the model-pool and graceful partial-export behavior remain not live-validated.
+- Do not claim that the three recovered diagnostic UR-025 rows were handed off. Every actual Preview candidate still requires its prepared queries through authorized `Kalinigrad_base.search`; absent Preview means no v26 MCP calls.
+- Keep goal active/incomplete (`goal_done=false`). Continue only with safe source/test/audit work from already retained evidence; next focus is validating the whole partial-stop/export path offline and auditing the profile crawler backlog without relaxing UR-025. VK writes/comments/posts/replies = 0; no PR merge/deploy.
