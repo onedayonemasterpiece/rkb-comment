@@ -107,3 +107,24 @@ After every important entry, remote-read back the worklog. If the current state 
 The goal runs every 20 minutes. Windows are independent; there is no project mutex/lease, and none should be added for this purpose. Before any shared Notebook/config/code write or Kaggle launch, check the last RKB window recorded above and the actual kernel/run state through the existing DevCoveer RKB launcher. If another window/run is active or uncertain, do read-only inspection, visual/audit review and metric analysis; append useful findings to the worklog; do not race the active operation. A missing visible tab is not proof of completion. A 20-minute tick is an opportunity to progress, not a demand to launch Kaggle every 20 minutes.
 
 Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last known status sent / started; progress note incorrectly referred to main. The owner also observed Hippel content in this chat; the exact full prompt could not yet be read back through the launcher. Verify its actual state before shared writes or runs.
+
+## Latest window result — 24 December 2026, 10:01 UTC
+
+This section supersedes the earlier "Current source state and first next action" note above.
+
+- Goal/job identity: `rkb-comments` / `comments`; current first job remains `c6ca578c-0638-4f5e-9faa-f9cde5945c10` in chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605. Task Launcher still reports `sent/started`. A read-only chat-history inspection returned `history_error` (inaccessible frame, `last_user_text=null`, `reply_generating=true`); this is not proof of non-delivery. Do not retry/resend the original prompt.
+- PR #1 remains open and unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`. Latest branch HEAD after creating the append-only worklog: `870022d5fd29afbfef75bf0c480b19f5beb8f33e`.
+- Current source/test blobs, remotely read back:
+  - `prototype/vk_monitor.py` blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`, change commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`;
+  - `notebooks/vk-monitor-prototype.ipynb` blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`, change commit `440fb66b69f5b9d64ca69c1847803d425b9b2344`;
+  - `tests/test_notebook_wiring.py` blob `4698c169ea1ed21237142633a7289ef69e9e0698`, change commit `e8f45fa99bf85ad73cf0f6ef962018b7bd17f64a`.
+- Readback checks PASS: embedded `VK_MONITOR_SOURCE` exactly equals the saved module; `SOURCE_COMMIT` points to `7fd7cb4...`; runtime API requires `summarize_opencode_model_usage`; raw `opencode_model_usage` remains unchanged; derived summary is emitted in the receipt metrics; regression/wiring test is present.
+- The v18 raw ledger was re-read from the exact retained receipt and retrospectively grouped to 35 attempts: deepseek/post/inference_ok=26; deepseek/source/inference_ok=7; big-pickle/source/inference_ok=1; big-pickle/source/provider_free_limit=1. The sum reconciles to 35 raw rows. This grouping was computed from old evidence only; v18 receipt itself was not rewritten.
+- Test execution remains **NOT RUN**. GitHub Actions has no run/status for the current source/test commits; the earlier run #266 targets the older `e4b75f76...` code and is not applicable.
+- The retained v18 run directory lists receipt, Preview, triage audit, logs and model inventory, but not `output/vk-monitor.sqlite3`. The previous independent DB readback and hash remain recorded in RESTORE_CONTEXT §12; the exact DB bytes are not currently present in this retained directory. Do not start a new run from the historical hash or filename alone.
+- The DevCoveer workspace found is `regional-knowledge-base`, not a local `rkb-comment` checkout; it contains unrelated dirty source changes and artifacts. Do not edit or clean that workspace for this task. A separate active book source-intake work item was left untouched.
+- No Kaggle v19 run, VK write, comment, merge or deployment was performed. Current live Kaggle kernel/run identity has **not** been reverified in this window.
+
+Append-only decision memory was initialized because the handoff's required root file did not exist: [RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md), initial entry for job `c6ca578c-0638-4f5e-9faa-f9cde5945c10`, saved and read back (blob `f96df711fdeaee833b2c4da76dad502465c06fb2`).
+
+**Next single action:** reconcile the existing Task Launcher job and obtain a fresh read-only live kernel/run status through the existing DevCoveer RKB launcher; recover the exact v18 SQLite bytes before any v19 launch. Separately obtain an actual test result for the exact current PR code. Do not resend the original prompt, use the dirty RKB checkout as a substitute code checkout, replay v18, launch a smoke run, merge or deploy.
