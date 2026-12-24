@@ -208,3 +208,18 @@ This supersedes the earlier expectation that the documentation synchronization w
 - Do not create additional documentation-only commits to try to trigger Actions. The configured unit workflow has no workflow_dispatch trigger, and no existing job is available for rerun. The regression test is present but NOT EXECUTED / NOT PASSED.
 - Keep the existing source isolation fix unchanged. The next valid step is to inspect a real normal PR Actions run when one appears; only a passing exact-head suite plus v18 checkpoint re-attestation permits considering post-fix Kaggle attempt 2/8.
 - v19 remains terminal ERROR, one push/attempt 1/8; no repeat. No VK write/comment/post, merge or deployment. Lane remains incomplete (goal_done=false).
+
+
+## Current comments-lane checkpoint — 2026-12-24T12:25:30Z
+
+This entry supersedes earlier live-state statements where they conflict. Append-only evidence: root `RKB_COMMENTS_WORKLOG.md`, entry at 2026-12-24T12:25:30Z (commit `da2c1b836d6900fa7d701cea48e1a4d9ded63942`).
+
+- Persistent goal `rkb-comments/comments` is enabled, 20-minute cadence, `run_count=8`; current window job `9d5a6c22-23f0-452d-941c-58b6b2232739` is started. Its next scheduled launch is `2026-12-24T12:42:10.185Z`. This is a Launcher window, not a Kaggle execution.
+- PR #1 remains open/unmerged at `3a8f8c5993be2c2fb5c395676ec2827ad81d8ce7`. Exact-head Actions lookup is empty and combined commit status has no checks. The external-search isolation test exists but is NOT RUN / NOT VERIFIED. Do not create docs-only commits to manufacture a CI event.
+- Only one post-registration Kaggle push is evidenced: v19 / run `rkb-vk-comments-monitor-26122411272456c2`, attempt 1/8, terminal ERROR. It has no complete run receipt, Preview or triage audit; its partial SQLite is not a continuation checkpoint. Do not retry it.
+- Both direct Kaggle notebook-info and session-status calls are denied with `Permission 'kernels.get' was denied`; current live kernel/session state is NOT VERIFIED. Do not try another endpoint or bypass this denial.
+- The previous v18 run's local retained directory contains receipt, Preview and triage audit but not `output/vk-monitor.sqlite3`. The expected historical checkpoint identity is 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; metadata in v19 confirms it was the v19 input, but the bytes are not locally available. Never reconstruct from the hash or use the v19 partial DB.
+- Current Notebook blob `d85ebd09e2a6706e863933edcab2323f930e7b40` contains OpenCode V2 `websearch=False` and `webfetch` deny; test blob `7fb0d72e5c8109e20343c24a887ec4e62bb668ee` asserts it. This is remote source readback only, not test or runtime acceptance. `RKB_LOCAL_SEARCH=None` remains unbound; preserve the existing `unavailable` behavior and do not use web fallback.
+- No local `rkb-comment` checkout exists. The separate `regional-knowledge-base` workspace remains dirty with unrelated tracked changes; do not modify or clean it.
+
+**Next safe action / owner dependency:** restore `kernels.get` permission for the connected Kaggle account, or provide the exact v18 SQLite bytes via the existing approved launcher artifact path (expected 872,448 bytes and SHA-256 above). Then re-attest the live kernel/run and valid v18 checkpoint through the existing path. Only after valid code-test evidence and checkpoint re-attestation may a single full post-fix Kaggle run be considered as attempt 2/8. No smoke run, duplicate push, gate relaxation, VK write, comment/post, merge or deployment. `goal_done=false`.
