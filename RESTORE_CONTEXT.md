@@ -1614,8 +1614,6 @@ The code-bearing snapshot remains commit `e12397a70cecffdfbe42b8d84f4944a6a157e7
 
 ## 9.43 v26 launcher TIMEOUT; provider still RUNNING; no valid v26 checkpoint — 2026-12-24T19:27Z
 
-## 2026-12-24T19:27Z — v26 launcher TIMEOUT; Kaggle provider still RUNNING; v25 remains the only valid checkpoint
-
 ### Exact launch and terminal launcher receipt
 
 - The single real final launch is Kaggle kernel `zigomaro/rkb-vk-comments-monitor` (ID `154177798`), version **26 / attempt 8 of 8**. Run `rkb-vk-comments-monitor-2612243623c2a6v8`; launcher job `job_019b5e04e875f130eab3729c`; operation `op_77c48928ccbd492f8482a4cb`; stable request key `rkb-comments-v26-3623c2a6`. The real push was accepted once. No ninth attempt exists or is allowed.
