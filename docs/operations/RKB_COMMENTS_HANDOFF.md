@@ -271,3 +271,12 @@ Latest observation supersedes the earlier 13:06Z poll timestamp: Kaggle v20 for 
 - Do not launch another run while this exact job/version is active or unknown. Do not repeat v19/v20. Keep UR-025 unchanged; no VK writes/comments/posts, no merge/deploy. goal_done=false.
 
 **Next action:** continue the same job `job_d0a68c205fdf537a39ca3301`. On terminal state, inspect all required artifacts and reconcile the raw model ledger, metrics, queue/outbox, and SQLite receipt equality; preserve incomplete/failed elements for a later eligible run. The goal remains active.
+
+
+## Current comments-lane state — 2026-12-24T14:09:05Z (supersedes earlier v21 queued note)
+
+- User's current prompt text names v19 as the last push, but the canonical receipts and live launcher reconcile later work: v19 attempt 1/8 ERROR, v20 attempt 2/8 ERROR, and v21 attempt **3/8** is the current run. Do not launch a duplicate.
+- The one existing v21 operation/job is `op_231ece3d36c7448857f9c261` / `job_d0a68c205fdf537a39ca3301`; exact run `rkb-vk-comments-monitor-2612241401c76239`, kernel v21, ID 154177798, Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`. Last provider sample is **RUNNING** at 2026-12-24T14:09:00.284092Z; DevCoveer unit remains active. No terminal output artifacts or run metrics are available yet. All v21 monitor/crawler/model/queue metrics are PENDING / NOT OBSERVED, not zero.
+- The run reuses exact v18 checkpoint Dataset `zigomaro/rkb-vk-comments-state-26122411272456c2`, 872,448 bytes / SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, with source receipt and SQLite metrics equality verified; Preview=6 and queue_pending=26 at preflight. It did not create a replacement checkpoint. Current roster at preflight: 209 total (110 communities, 99 profiles).
+- Patched OpenCode runtime hard-denies Web Search and Web Fetch in config before CLI start; exact-head focused wiring suite recorded 30/30 PASS (operation `op_9a087447f3219ce269380e54`). Full CI/full repository suite remain not run; a real v21 receipt/log is still required for live source-isolation acceptance. Local RKB reader remains unavailable/unbound; no fallback to web.
+- **Continuation:** observe this exact job only. At terminal state read all mandatory receipts/audit/Preview/model ledger/SQLite, reconcile every metric and DB `runs.metrics_json`, and confirm no VK writes. Do not start another push while v21 is active/unknown. No VK write/comment/post, merge or deployment. `goal_done=false`.
