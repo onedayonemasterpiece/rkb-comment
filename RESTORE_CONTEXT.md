@@ -968,3 +968,22 @@ The RKB controller journal currently records rkb-bge-m3-cpu provider version 457
 ### Owner requirement ledger correction
 
 The prior patch accidentally added implementer-authored UR-032 to docs/requirements/USER_REQUIREMENTS.md. This was not an explicit new owner requirement. The file is restored exactly to the last owner-authoritative version at parent dbe3dcc. The RKB-stage design remains in the approach and handoff documents only.
+
+## 9.21. Subject-identity validation and SearchResult adapter — 24.12.2026
+
+### What was tightened
+
+- The RKB model assessment now has an explicit relation: direct_subject, contextual_only, incidental_overlap or unrelated.
+- supported is valid only for direct_subject with at least one exact returned passage ID.
+- partial requires at least one actual passage ID and may represent a directly identified subject with incomplete facts or contextual-only evidence.
+- not_found requires incidental_overlap or unrelated and no supporting IDs.
+- This rejects the v18 false-positive patterns: a different fire station at another address, general Amalienau development, general city cinema history and other films cannot be marked direct support for the named object/film.
+- The normalizer now accepts the actual RKB kaggle_search.SearchResult shape (passage_id/source_id/body/bibliography/locator/source_provenance), without reimplementing retrieval. It preserves incomplete/limitation metadata from the bounded ANN path.
+- Standard successful hybrid QueryResult is also marked as bounded top-k; receipt tracks rkb_incomplete_search_count. Empty results remain only not_found_in_checked_queries.
+- The Notebook embeds the exact canonical rkb_screening.py source; the existing source-sync test covers it.
+
+### Validation
+
+The v18 gold set is docs/approaches/RKB_EVIDENCE_GOLD_SET_20261224.md. It contains direct, contextual-only, incidental and social-suitability-separate cases. This is a manually reviewed question bank; no live OpenCode before/after prompt eval has yet been run.
+
+The current code/test/Notebook blobs are prepared on top of branch HEAD a487343f909788dc1e3d32052852605dbc46d8b2. The RKB local reader remains unbound, so the new stage still cannot execute against the mounted PG/BGE in rkb-comment. No new Kaggle run, PG restore, BGE load or VK write occurred.
