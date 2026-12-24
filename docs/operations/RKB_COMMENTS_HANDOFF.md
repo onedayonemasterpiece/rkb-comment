@@ -1,6 +1,6 @@
 # RKB Comments — canonical live handoff
 
-Updated: 24 December 2026, 13:23 Europe/Tallinn  
+Updated: 24 December 2026 (2026-12-24T16:24:40Z UTC)
 Goal ID: `rkb-comments`  
 Lane: `comments`  
 Repository: `onedayonemasterpiece/rkb-comment`  
@@ -8,6 +8,16 @@ Branch: `chatgpt/restore-kaggle-control-plane-20261222`
 PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
 This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text.
+
+## Current execution pointer — v23 is latest (supersedes historical v19–v22 notes below)
+
+- **Current provider:** existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, **Version #23 — Successful / COMPLETE**, attempt **5/8**. Run `rkb-vk-comments-monitor-261224155214ffe0`; launcher job `job_06f6a501d974bc2c3547e2e7`. Do not repeat v23.
+- **Inner monitor:** `rkb-vk-monitor-20261224T155747Z`, status `partial`; stop `vk_request_budget_exhausted` at `monitor_wall_triage` after exactly 60 VK read requests; `vk_rate_limited=false`. This was the v23 runtime cap `max_requests=60`, not a Kaggle failure or provider/model quota issue.
+- **Latest saved state:** v23 output SQLite `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224155214ffe0/output/vk-monitor.sqlite3`, 1,200,128 bytes, SHA-256 `5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc`. v23 receipt has 142 metrics and SQLite `runs.metrics_json` exact match; output manifest verifier confirms 11/11 files.
+- **v23 result:** registry 209 (110 communities/99 profiles); monitor 19 new wall posts, 19/19 post triage, decisions 3 keep/3 maybe/13 exclude, gate 3/0; crawler discovered 25 IDs. Community backlog 96→89 (−7), profile backlog 309→321 (+12). Communities sampled 7/7; profiles 8/13 completed (5 blocked). OpenCode 34/34 successful model requests, zero quota rejections. Three Preview rows all pass UR-025, zero duplicates/failures.
+- **Safety:** source isolation passes (Web Search off, Web Fetch denied, zero calls); RKB reader unavailable with zero RKB searches; VK writes/comments/posts/replies 0.
+- **Current code:** PR #1 open/unmerged, current branch HEAD `7ca0734b9bb52129d4d7b56ae05428dc39e41674`. Current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718` contains `max_requests=80`; wiring tests pin 80. Full suite on refreshed current PR copy passed **99/99** (job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`). That cap-80 code is not yet proven by a live Kaggle run.
+- **Next action:** continue from the byte-verified v23 output SQLite; prepare one v24 from the exact current PR HEAD/Notebook blob above with `max_requests=80`; perform exact checkpoint + preflight reconciliation before push. v21/v22 remain the last two full `cycle_complete` runs; v23 is provider-successful but inner-partial. No new push in this documentation update.
 
 The **only authoritative append-only Worklog** is the repository-root file [`RKB_COMMENTS_WORKLOG.md`](../../RKB_COMMENTS_WORKLOG.md). The old duplicate at `docs/operations/RKB_COMMENTS_WORKLOG.md` is deprecated and must not be read or updated. The acceptance contract is [`SHORTLIST_GOAL.md`](SHORTLIST_GOAL.md); detailed evidence is [`RESTORE_CONTEXT.md`](../../RESTORE_CONTEXT.md).
 
@@ -43,51 +53,23 @@ This lane ends at the shortlist handoff. Do not write final comments, perform do
 - Saved operation lookup: use the existing DevCoveer `direct_ops_v2` / `operation_get` route with the exact `operation_id`. Reuse existing receipts rather than repeating their work.
 - Do not use the ChatGPT Kaggle connector, create another launcher/service, inspect generic SDK endpoints, or search for an alternate runtime route.
 
-## Verified baseline and exact checkpoint
+## Historical v18 lineage checkpoint — superseded by current execution pointer above
 
-Latest real monitor run is v18:
+This section records the pre-v19 bootstrap only. v18 is **not** the latest run and its SQLite is **not** the current continuation checkpoint. The v18 Dataset/hash remains useful only for ancestry and historical reconciliation. Current continuation uses the v23 output SQLite named above; never restart from v18 or reconstruct a v19 starting state.
 
-- Kaggle run: `rkb-vk-comments-monitor-2612232330a63dfc`.
-- Inner run: `rkb-vk-monitor-20261223T233538Z`.
-- Kernel and inner run are terminal COMPLETE.
-- Exact SQLite checkpoint: 872,448 bytes; SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`.
-- Saved operation `op_f13c31ba36d8559e4bb6a67e` verifies one complete `runs` row, exact equality between stored `runs.metrics_json` and `output/run-receipt.json`, and six claimed/shortlisted candidates.
-- Kernel identity/status receipt: `op_b535dc8dacc6cdfdeabc5652`.
-- Do not retrieve, redownload, recreate or re-probe this checkpoint. The existing verified bytes are the v19 starting checkpoint.
+## Historical v19 launch plan — superseded; do not execute
 
-Current code identity:
-
-- Module blob: `1d304210321fcc5f7f9e8645c2b1697356dfe143`, change commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`.
-- Notebook blob: `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`; embedded `SOURCE_COMMIT` matches the module.
-- Focused exact-branch test: 28 passed in 0.771s, operation `op_05e5d411a058dd5f62c7b30b`, code-bearing commit `b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2`.
-- No exact-head GitHub Actions run is recorded. Do not claim CI success.
-
-## Attempt budget and v19 decision
-
-- The persistent goal registration timestamp is `2026-12-24T09:41:21.550Z`.
-- The newest authoritative Worklog reconciliation at `2026-12-24T11:19:43.988Z` proves **0 of 8 post-registration Kaggle run attempts**. Historical kernel versions v11–v18 predate registration and do not consume this budget.
-- One evidence-backed v19 tuning change is selected: `discovery_pages_per_run: 4 → 1`. Keep `wall_sources_per_run=28`, `discovered_sources_per_run=10`, current execution order, current source/module and UR-025 unchanged.
-- Launch exactly one real v19 monitor/crawler run from the verified v18 checkpoint, through the established launcher, to the same private kernel. A quota-limited push still counts as attempt 1/8. No smoke/metadata-only run, duplicate push, new slug, gate relaxation or VK write.
-- Before pushing, perform one narrow reconciliation of the latest Task Launcher job and actual kernel/run state. A ChatGPT job marked `started` is not proof that Kaggle was pushed; use the actual launcher intent/operation and run evidence. If a v19 push/run already exists, inherit and inspect it instead of launching again. If no push/run exists and the kernel remains at v18 COMPLETE, proceed with the single v19 launch. Do not let an unchanged ChatGPT status create endless runless windows.
+The original v19 one-run plan, its 0/8 attempt count, its v18 starting-state directions and its old `discovery_pages_per_run` proposal are historical. Actual attempts are v19=1/8 ERROR, v20=2/8 ERROR, v21=3/8 COMPLETE, v22=4/8 COMPLETE, v23=5/8 provider COMPLETE / inner partial. Use the current execution pointer above and the newest Worklog entry for all future decisions.
 
 ## Persistent Task Launcher state
 
-Last verified goal state:
-
-- `goal_id=rkb-comments`, `goal_ref` points to this file, enabled and active, lane `comments`, interval 20 minutes.
-- Goal `updated_at=2026-12-24T09:58:35.543Z`; cadence/configuration have not been changed.
-- `run_count=5`; latest scheduled job is `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98`, created `2026-12-24T11:20:41.950Z` UTC. At last read it was queued/not_started with no chat ID. Desktop was offline at its last device check.
-- Previous same-lane job `fe2b32d7-a24c-492a-8240-971f02a90626` remained marked `sent / model_status=started` at last read; its progress note had not established a Kaggle launch. Reconcile its current durable result and the actual kernel/launcher evidence once; do not assume it launched, and do not wait indefinitely on a stale ChatGPT status.
-- **Root cause:** the shared Launcher prompt generator hard-coded another project's workflow into every recurring goal. The scheduler itself supports multiple independent goals; only its common prompt template was project-specific.
-- **Plain-text fix:** [Launcher PR #149](https://github.com/onedayonemasterpiece/chatgpt-mcp-launcher/pull/149), branch `chatgpt/fix-goal-bootstrap-prompt-20261224`, head `2affa9dc596a1cf04835b288040b61fcc2611115`. The public field is now `goal_prompt`: a plain string inserted unchanged. The Relay appends only technical lane identity and completion reporting; it does not prescribe project instructions or memory order.
-- **CI:** [run 51577691112](https://github.com/onedayonemasterpiece/chatgpt-mcp-launcher/actions/runs/51577691112) succeeded; `npm test` reported 252 passed, 0 failed.
-- **Not yet live:** PR #149 is open/unmerged and the installed Relay is unchanged. The current `rkb-comments` record still contains the legacy `goal_ref` value. Do not update it via `chatgpt_goal_set` before the new interface is installed: that operation immediately creates a new chat. Convert it to a real `goal_prompt` as part of the ordinary goal update after release.
-
-Only the recurring goal should advance this lane. Do not create a manual replacement chat or another one-off task.
+- Goal remains `rkb-comments`, lane `comments`, 20-minute interval. This Handoff remains the configured `goal_ref`.
+- Current window/job reference supplied to Launcher: `5922b808-8f11-469e-ba36-c14e7c3d62c8`. Reconcile that exact job and the real Kaggle state; do not infer a provider run from a ChatGPT job status.
+- Older scheduled-job IDs and scheduler snapshots in the historical Worklog are not the current job. Do not recreate the goal or start a manual replacement chat. The recurring goal must continue from this Handoff and the root Worklog.
 
 ## Remaining acceptance work
 
-The goal is incomplete. Still required: five comparable real runs, balanced monitor/crawler throughput, stable community/profile backlog, complete manual/visual candidate audit, and two consecutive final clean audited runs. Keep exact run receipts and numeric metrics (including zeros); count every actual post-registration Kaggle push against the eight-attempt ceiling.
+The goal remains incomplete. Latest push attempt is v23 (5/8). v21 and v22 are the last two fully completed `cycle_complete` monitor runs; v23 is provider-successful but inner `partial` after the 60-request cap. The current PR code/tests have raised this bounded cap to 80, but a live cap-80 run is still required. Remaining acceptance: five comparable real runs, two consecutive final audited runs without confirmed unresolved FP/FN, sustainable separate community/profile crawler backlog over the final five runs, exhaustive active queue/Preview UR-025 reconciliation, exact metrics/SQLite equality and complete source-isolation evidence. Keep candidate thresholds unchanged.
 
 ## Continuous memory rule
 
