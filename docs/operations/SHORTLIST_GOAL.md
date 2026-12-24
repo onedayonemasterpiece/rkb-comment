@@ -1,16 +1,24 @@
 # Durable goal: stable monitoring, crawler and post shortlist
 
-Updated: 24 December 2026  
+Updated: 25 December 2026  
 Goal ID: rkb-comments  
 Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Current operational status — 24 December 2026
+## Current operational status — 25 December 2026
+
+- **Latest valid data checkpoint:** v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed 11/11. v26 remains attempt 8/8 / provider terminal ERROR; outer observer TIMEOUT, official manifest empty and required outputs missing. Recovered SQLite is diagnostic only. No further Kaggle push/run is allowed under the current budget.
+- **Latest validated code-bearing PR #1 HEAD:** `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1` (PR open/unmerged). New source retry logic reuses persisted `seen_profiles.sample_json` after interrupted source triage rather than re-reading the public profile and wall. The existing root-discovery fairness cursor fix remains in the same code line. No new schema, queue, cap or service.
+- **Regression and verification:** `test_pending_source_sample_is_reused_after_interrupted_triage` focused 1/1 PASS; full isolated unit + Notebook wiring suite 130/130 PASS, exit 0. Exact module/test/Notebook blobs are module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, Notebook `134599830c487c7b317a9667843951cd692ac268`; Notebook source marker and embedded source match. GitHub Actions has no pull_request run for this exact code HEAD; CI is not claimed. All testing here is offline, not live Kaggle evidence.
+- **Acceptance remains incomplete:** no post-fix live run; fewer than five comparable accepted runs; no two consecutive post-fix audited runs; final-five backlog non-growth by communities/profiles not established; live eight-model round-robin and Web Search/Web Fetch source-isolation evidence still absent. Historical profile pending 253→339 (+86), community pending 106→88 (−18); no live effect is claimed for the offline sample-reuse fix.
+- v25 Preview count was 0, so no v25 RKB MCP calls. Any future Preview candidate still requires actual authorized RKB MCP searches before comment-ready handoff. No RKB/VK write, no publication, no PR merge/deploy. Goal remains BLOCKED/incomplete; `goal_done=false`.
+
+## Historical operational status — 24 December 2026
 
 - v25 remains the latest valid data checkpoint (1,220,608 bytes; SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`). v26 is attempt 8/8 and provider terminal ERROR; its supplemental SQLite is diagnostic only and does not satisfy the required output/receipt contract. No further Kaggle pushes or runs.
 - The invalid-JSON repair is covered by the exact Notebook/test blobs `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. Full isolated suite: 129/129; compileall passes. An additional offline end-to-end check drove `TriageUnavailable("invalid_json")` through the monitor and the actual Notebook output cell: partial run, audit row, retryable failed post, zero Preview candidates, all four required output files, SQLite integrity `ok`, exact run-metrics/receipt equality, VK writes 0. This is not a live Kaggle run.
-- Profile sampling is already round-robin across members/followers/friends/subscriptions and interrupted items remain retryable; tests cover rotation and retry. Do not change sampling caps from one valid backlog observation and invalid v26 diagnostics. Preserve strict UR-025 and crawler-first ordering.
+- Profile sampling rotates across members/followers/friends/subscriptions. When source triage is interrupted after a sample has been persisted, the next cycle now reuses that sample_json instead of re-reading the same VK profile and wall; physical sample-read counters stay separate from logical triage attempts. Integration regression test covers the two-cycle resume. No sampling cap change; preserve strict UR-025 and crawler-first ordering.
 - PR #1 remains open/unmerged; no GitHub Actions run/status for the tested source revision. No VK write, no publication and no downstream comment task. Acceptance remains incomplete; keep `goal_done=false`.
 - RKB claim-screening backfill: v13 5/5, v21 18/18 and v22 6/6 real authorized MCP searches succeeded (29 calls, 87 returned result slots); candidate-level query/passages/source/page classifications are in [RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md](../research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md). This does not yet satisfy full receipts for the six v18 and three v23 claims (opaque passage IDs/request counters still to reconcile). Read-only queue audit found 37 active rows, 0 UR-025 failures, 0 duplicate owner/post pairs; 25 claimed, 12 pending, plus 20 historical abstained.
 
