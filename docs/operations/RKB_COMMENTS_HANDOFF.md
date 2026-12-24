@@ -112,3 +112,15 @@ Append every material observation, decision, test, launch, result or blocker imm
 - Staged Notebook and launcher remain verified with hashes in the latest Worklog entry; the temporary readback helper was deleted and verified absent. No source/PR code or Notebook blob was edited.
 
 **Immediate next action:** use `job_wait` on `job_b2271f2b65ede66854e8428e` to capture its next meaningful output. Count attempt 1/8 only when `notebook_pushed` confirms version 19; then save exact launch intent/version and follow the same job/run to a terminal or partial result in subsequent windows. If it errors before push, preserve the exact failure and reconcile private input-dataset side effects; never blindly repeat a possibly applied push. No VK write/comment/post, no merge/deploy. Lane remains incomplete.
+
+
+## Latest v19 launch state — 2026-12-24T11:29:05.492Z
+
+- **Attempt 1/8 is confirmed.** Existing RKB launcher job `job_b2271f2b65ede66854e8428e`, operation `op_f77854e495a1d3f87feda538`, generated run ID `rkb-vk-comments-monitor-26122411272456c2` issued `notebook_pushed` at 2026-12-24T11:28:16.850Z and received v19 on the same private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798). Do not issue another push.
+- Private input datasets are ready and bound: `zigomaro/rkb-vk-comments-secret-26122411272456c2`, `zigomaro/rkb-vk-comments-key-26122411272456c2`, `zigomaro/rkb-vk-comments-state-26122411272456c2`.
+- Exact v18 starting checkpoint was verified and passed unchanged: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; inner run `rkb-vk-monitor-20261223T233538Z`; one complete SQLite run row, exact metrics/receipt match, six existing candidates. No empty/reconstructed checkpoint.
+- v19 uses current PR module/Notebook identity and only `discovery_pages_per_run=1`; 28 wall-source slots, 10 sample cap, order and UR-025 are unchanged. Preflight roster=209 (110 communities/99 profiles); OpenCode clean signed-out; no API key/host auth; no VK writes.
+- Latest returned status after push was `QUEUED` (four consecutive observations at 11:28:17–11:28:32 UTC, empty failure message). DevCoveer job remains running; no terminal Kaggle status or output artifacts have yet been returned. The run is not yet a comparable completed run.
+- Worklog append was saved and read back at blob `21ce81efd642676b26421b7532af7c355f8ae49a`, commit `eff21b68f802c195881615acc4379d935ae82208`.
+
+**Next action:** continue the exact DevCoveer job `job_b2271f2b65ede66854e8428e` with bounded progress/terminal readback. Do not retry the push or start another run while v19 is queued/running. At terminal completion, inspect the full launcher receipt, inner metrics, model-ledger reconciliation, audit, Preview, SQLite continuity/hash/metrics match and per-type community/profile queue deltas; preserve partial outputs if quota-limited. No VK write/comment/post, merge or deploy. The lane remains active and incomplete (`goal_done=false`).
