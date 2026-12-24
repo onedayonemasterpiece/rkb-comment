@@ -1295,3 +1295,45 @@ The six Preview IDs are vk:-212130668:1497, vk:-212917964:124, vk:143652664:3183
 ### Next action
 
 Run and inspect the normal PR unit-test workflow against the exact current branch HEAD after these documentation checkpoints are saved. Continue with the outstanding candidate/audit review without claiming unseen media as reviewed. Only consider v19 after exact v18 checkpoint bytes are attested again through the permitted launcher path and all overlap checks pass.
+
+
+
+## 9.33. v18 full text triage audit and provider access blocker — 24.12.2026
+
+This entry supplements §§9.18, 9.20 and 9.32. It records a complete text-only review of the saved v18 triage audit and one focused attempt to recover the exact database output through the existing Kaggle provider API. No source, Notebook, runtime, database, VK state, or acceptance threshold was changed.
+
+### Text-only post and source audit
+
+The full saved file `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/output/triage-audit.json` (3,061 lines / 221,848 bytes) was read in bounded chunks and parsed. It contains all 27 new wall posts and eight crawler source-sample decisions for inner run `rkb-vk-monitor-20261223T233538Z`.
+
+The post decisions reconcile exactly: 7 keep, 5 maybe, 14 exclude, and 1 deterministic prefilter exclusion; 14 posts came from communities and 13 from profiles. All seven keep rows and every audit decision ID are present. Cross-check against the saved gate audit and six-row Preview confirms the seventh keep (`vk:159429355:1558`, Grollman Bastion museum video) was rejected because `media_unverified=true`; six high-confidence keep rows are the Preview.
+
+The six Preview IDs and textual anchors are:
+- `vk:-212130668:1497` — Vladimir Bogin and the film «Воскресный день в аду», claimed to have been shot on the Kaliningrad/Baltic coast;
+- `vk:-212819188:398` — Rominten Forest / Red Forest and royal hunting grounds;
+- `vk:143652664:3183` — the firefighter houses on Litovskyi Val;
+- `vk:-212917964:124` — Hoffmann, Königsberg and «The Nutcracker»;
+- `vk:148334123:503` — Villa Aron in Amalienau, Hans Aron and early cinema;
+- `vk:-213111974:837` — St George church in Pravdinsk, stated to be over 500 years old.
+
+Ambiguous examples remain in maybe, not Preview: unnamed operating hydroelectric station with photo-only evidence (`72821905:705`), Tapiau Castle information-sign update (`-213752651:11323`), Schaken Dorf gastronomy/brand claim (`-214631498:627`), silent-film-with-tapper clip without a concrete local anchor (`-218373883:1033`), and Tapiau Castle concert raffle (`222990759:1833`). Exclusions mainly cover current event/promotional content with place-name-only anchors, commercial reposts and out-of-region material.
+
+The eight source-sample decisions: exclude `-211726961` (Сама Меньшова), `-211705765` (Креспектива. Калининград), `161925248` (Эдуард Матвеев), `-197423454` (Школа креативных индустрий РГИСИ), `314271` (Дима Селин), `204809974` (Николай Лазарев), and `-161582550` (КОМК им. С.В. Рахманинова); review `155909965` (Лариса Ершова), whose four sampled posts had no text and photo references only. The one college post mentioning the regional anniversary does not by itself establish recurring historical focus; the source-level exclusion remains defensible.
+
+No clear text-only gate defect was established. Keep the §9.20 gold-set observation for candidate 1497 as a later source-evidence/social-fit question: its checked RKB results were incidental/unrelated, whereas the source post itself explicitly states the named Bogin film was shot on the Baltic/Kaliningrad coast. This is not a retroactive reason to change the saved v18 decision.
+
+**Visual boundary:** v18 receipt records `vision_requests=0`, `vision_reviews=0`; every audit row has `visual_review=none`. No photo/video pixels were reviewed in this window. This text audit does not close UR-027's full manual/visual review.
+
+### Exact v18 checkpoint retrieval
+
+The saved v18 launcher receipt lists `output/vk-monitor.sqlite3` under `downloaded_files` and `download_error=null`, but the exact file is absent from the bounded run-directory listing. The prior independent SQLite readback (operation `op_b880db7c69871b0a86507dba`) attests 872,448 bytes and SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; it is not itself a reloadable database file.
+
+The workspace `file_stat` and `file_sha256` probes for the database path were denied by its path guard. One focused retrieval attempt was made through Kaggle's exact notebook output listing for owner `zigomaro`, kernel `rkb-vk-comments-monitor`, version label `v18`; it failed with the literal provider response `Permission 'kernels.get' was denied`. No alternate Kaggle endpoint was retried after that denial.
+
+The available DevCoveer workspace is `regional-knowledge-base`, not an rkb-comment checkout; it contains unrelated dirty tracked changes and an active unrelated work item `work_289507498520b954c57b9a67`. It was left untouched. No helper script, source edit, runtime change, kernel stop, new Kaggle version, v19 run or VK write occurred.
+
+### Decision and next action
+
+This is a confirmed authorization/capability blocker, not an open-ended search task. Owner action required: restore `kernels.get` access for the connected Kaggle account or provide the exact v18 SQLite output through an already-approved launcher artifact path, preserving the expected SHA-256 above. Do not retry broad artifact hunting, bypass the workspace path guard, or launch from a fabricated/empty checkpoint.
+
+After exact bytes are recovered and re-hashed, continue the integrated exact-head focused test/CI start and v19 launch sequence; the long CI/run may continue across windows. Keep the saved six-candidate shortlist and UR-025 gate unchanged. Lane completion remains false: UR-027 visual/full audit, exact-head test receipt, five comparable terminal runs, two consecutive final audited runs and final-five-run backlog balance remain unproven.
