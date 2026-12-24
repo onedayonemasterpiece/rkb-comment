@@ -1164,7 +1164,7 @@ This change does not add a VK write path, a publish capability, a new service, o
 ### Current project state
 
 - Repository `onedayonemasterpiece/rkb-comment`; branch `chatgpt/restore-kaggle-control-plane-20261222`; PR #1 remains open and unmerged.
-- Tested code/test HEAD is the SHA above. This handoff update is documentation-only; the current branch HEAD will advance to the docs commit that appends this section.
+- Tested code/test HEAD is the SHA above. Subsequent branch commits are documentation-only. Before resuming, read PR #1's single `Current handoff` section for the exact current branch HEAD; the code/test SHA above remains the tested implementation.
 - Exact RKB input is `zigomaro/rkb-pg-checkpoints@1164`; account identity and manifest/control metadata were verified through RKB's own publisher. The archive itself was not downloaded, restored or independently rehashed.
 - `RKB_LOCAL_SEARCH=None` remains intentional until a real rkb-comment consumer run has independent provider attestation for Dataset ref/version + notebook version + run ID, and the existing RKB native PG restore, read-only `rkb_reader` pool and pinned BGE runtime are wired and accepted.
 - No RKB kernel was stopped/restarted, no new Kaggle run was launched, no PG archive was restored, no PostgreSQL or BGE runtime was started, no deployment/schedule was activated, and no VK post/comment was written.
