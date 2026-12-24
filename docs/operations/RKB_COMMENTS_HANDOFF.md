@@ -258,3 +258,16 @@ Latest observation supersedes the earlier 13:06Z poll timestamp: Kaggle v20 for 
 - Local RKB reader remains unavailable/unbound; do not use Web Search/Web Fetch fallback. No VK write/comment/post; no merge/deployment. Goal remains active, goal_done=false.
 
 **Next action:** execute the current PR regression/full suite through an allowed exact-branch route (or inspect normal PR Actions when available), then fix the separate regional_relevance model-output validation failure from saved evidence. Only after tests pass and v18 is re-attested may v21 be considered. Do not repeat v20 or create another run now.
+
+
+## Current comments-lane state — 2026-12-24T14:02:55Z (supersedes prior v20 no-push/next-step notes)
+
+- PR #1 remains open and unmerged. Code/test commit: `9901705263de1bac0296a393bec8d479a9cb593d`; Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`; test blob `c35088db281ae53f59fb853401f7e208769a9ed9`.
+- The v20 malformed `regional_relevance` failure is now handled fail-closed through `TriageUnavailable("opencode_invalid_output")`; a dedicated regression test verifies the post remains unscanned and the same inference is not retried. Exact-head `test_notebook_wiring.py`: **30/30 passed** (operation `op_9a087447f3219ce269380e54`). GitHub Actions/full repository suite were not run; live source isolation still requires the real post-fix Notebook run.
+- v20 (attempt 2/8) is terminal ERROR and incomplete; required receipt/Preview/audit absent, its monitor/crawler metrics unavailable (not zero), never use its partial SQLite. Its OpenCode log contains one provider free-limit error but no applicable v20 retryAfterMs; do not repeat a rejected same-model inference.
+- The exact v18 state Dataset was re-attested by official SDK: `zigomaro/rkb-vk-comments-state-26122411272456c2`, 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, complete run row and receipt metrics match, Preview=6, candidate queue pending=26.
+- **v21 / attempt 3/8 is now pushed once**: run `rkb-vk-comments-monitor-2612241401c76239`, kernel `154177798`, version 21, Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`; job `job_d0a68c205fdf537a39ca3301`, operation `op_231ece3d36c7448857f9c261`. The launcher confirmed version 20 was terminal ERROR, current read-only roster 209 (110 communities, 99 profiles), and exact v18 checkpoint SHA/size. It reused the v18 state Dataset (no new state Dataset).
+- Latest Kaggle status is QUEUED at 2026-12-24T14:02:55.651154Z with no failure message; DevCoveer job remains running. Terminal status/inner metrics/mandatory run receipt, Preview, audit and SQLite are not yet available; all v21 flow metrics are PENDING / NOT OBSERVED, not zero.
+- Do not launch another run while this exact job/version is active or unknown. Do not repeat v19/v20. Keep UR-025 unchanged; no VK writes/comments/posts, no merge/deploy. goal_done=false.
+
+**Next action:** continue the same job `job_d0a68c205fdf537a39ca3301`. On terminal state, inspect all required artifacts and reconcile the raw model ledger, metrics, queue/outbox, and SQLite receipt equality; preserve incomplete/failed elements for a later eligible run. The goal remains active.

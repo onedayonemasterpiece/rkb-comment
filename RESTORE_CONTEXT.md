@@ -1363,3 +1363,28 @@ The rationale is the observed v19 failure: OpenCode's Web Search input request w
 - The shared regional-knowledge-base worktree is dirty with unrelated tracked changes; it was not altered. The rkb-comment repo is not a registered DevCoveer local project. No workaround was run in another project checkout.
 - No next Kaggle push now. The next eligible run is v21 / attempt 3/8 only after exact-head test pass and v18 checkpoint re-attestation through the established official SDK/launcher. Do not replay v19/v20 or repeat an exhausted model request.
 - Lane remains incomplete: five comparable terminal runs, final-five-run community/profile backlog non-growth, two consecutive final clean audits, full visual/manual audit and live post-fix isolation proof remain outstanding. Preserve UR-025 and the local-reader-unavailable/no-web-fallback rule.
+
+
+## 9.35. Fail-closed OpenCode output validation, exact-head regression result and v21 launch — 24.12.2026
+
+### Code and test
+
+PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222` received one minimal code/test commit: `9901705263de1bac0296a393bec8d479a9cb593d`. Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`; regression-test blob `c35088db281ae53f59fb853401f7e208769a9ed9`. Only the existing Notebook OpenCode runtime cell and its wiring test changed; the embedded module source remained identical.
+
+v20 Papermill failed because the model returned an unsupported `regional_relevance` and the validator's `ValueError` escaped the existing `TriageUnavailable` path. The current runtime maps schema/plan validation `ValueError` to `TriageUnavailable("opencode_invalid_output", context=...)`, which leaves the post unscanned and lets the existing cycle produce partial receipts/audit. UR-025 stays strict; no same-run model retry was added. Regression `test_invalid_regional_relevance_is_recorded_as_a_partial_triage_error` passed.
+
+Exact-head focused suite: operation `op_9a087447f3219ce269380e54`; `tests/test_notebook_wiring.py` **30 passed, 0 failed, 0 errors**. It includes the provider/tool Web Search and Web Fetch denial regression. GitHub Actions lookup was empty and full repo suite was not run. No live source-isolation claim until the real run completes.
+
+### v20 quota/failure record
+
+v20 kernel version 20 / run `rkb-vk-comments-monitor-2612241305012721` / job `job_d56e7973f56275502349488d` is terminal provider ERROR. The required Preview, run receipt and triage audit are absent; all inner monitor/crawler metrics are unavailable, not zero. The available OpenCode log records a `provider.free-limit` error at 13:11:11.964Z without an applicable v20 retryAfterMs; the separately observed retry metadata from older v7 is not applicable. Five CLI invocations remain diagnostic only, not a full usage ledger. No retry of that request was manually performed.
+
+### v18 checkpoint and v21
+
+The exact v18 checkpoint has been re-read through the existing official Kaggle SDK path: Dataset `zigomaro/rkb-vk-comments-state-26122411272456c2`, exactly 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; expected complete monitor run and receipt metrics match; Preview=6. v21 launch preflight repeated the byte/SHA/database/receipt verification and recorded candidate queue pending=26. The active guide registry was read-only loaded as 209 sources (110 communities, 99 profiles).
+
+One post-fix full run was pushed as **attempt 3/8**: DevCoveer job `job_d0a68c205fdf537a39ca3301`, operation `op_231ece3d36c7448857f9c261`, run `rkb-vk-comments-monitor-2612241401c76239`, kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798, version 21. The exact current Notebook Git blob is `f9d57ce2126e0fbf7cda44038c50eec090682a7b`. The prior v20 status was confirmed terminal ERROR. The launcher made one push, reused the exact v18 state Dataset and created only the two run-scoped credential input datasets.
+
+Latest Kaggle provider sample: QUEUED at 2026-12-24T14:02:55.651154Z, empty failure message. The job remains running. No terminal inner monitor result or mandatory outputs have yet been observed; all v21 monitor/crawler/model/queue counters are pending/not observed, not zero. The launcher receipt is expected at `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612241401c76239/launcher-receipt.json` after completion.
+
+**Continuation:** observe this exact job/run only. On terminal state reconcile launcher receipt, Kaggle logs/status, monitor run receipt, Preview, triage audit, OpenCode model inventory/usage ledger, SQLite and exact `runs.metrics_json` equality. Confirm live external-search isolation. Do not start a parallel/duplicate run or repeat a quota-rejected same-model inference. No VK write/comment/post, merge or deployment. Goal remains incomplete (goal_done=false).
