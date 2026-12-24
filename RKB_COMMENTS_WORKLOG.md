@@ -1527,3 +1527,35 @@ No new Kaggle push or code change was made in this documentation update.
 - The recurring prompt now requires round-robin OpenCode text/source decisions over the configured primary plus seven experimentally verified alternatives, per-model free-limit exhaustion and per-model receipt metrics. It also reflects v23 as the latest valid checkpoint, v24 as invalid, and v25 as the next allowed attempt only after tests pass.
 - Current PR #1 HEAD: e12397a70cecffdfbe42b8d84f4944a6a157e78d; PR remains open/unmerged. The Unit tests workflow is active but no run/status is visible for the code commits, so tests are not claimed as passed.
 - v23 remains the exact valid checkpoint. v24 remains invalid. No new Kaggle push, VK write, comment or post was performed.
+
+
+## 2026-12-24T17:46:43.239Z — continuity repair: stale v19 prompt/document pointers corrected
+
+### Root cause of repeated stale starts
+
+- The persistent goal had been carrying a frozen v19/v18 starting point after executor windows had already progressed through v20–v24. Goal status later showed the prompt was refreshed by an executor at 17:39Z to v23/v24, RKB MCP and round-robin, but it still lacked an explicit source-precedence contract; it could become stale again as soon as the next push or checkpoint was recorded.
+- Task Launcher run_count=23 counts recurring ChatGPT windows, **not** Kaggle versions or post-registration push attempts. Kaggle push ledger remains v19=1/8 ERROR, v20=2/8 ERROR, v21=3/8 COMPLETE, v22=4/8 COMPLETE, v23=5/8 provider COMPLETE / inner partial, v24=6/8 ERROR before monitor execution.
+- v24's actual cause remains Notebook JSON source serialization: the 15 KB rkb-filter-and-opencode cell was collapsed into one physical line starting with #, commenting out the monitor body and leaving run_result undefined. No monitor receipt/Preview/audit/SQLite exists for v24. The exact valid checkpoint is still v23 SQLite 1,200,128 bytes, SHA-256 5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc.
+
+### Code-bearing snapshot vs documentation HEAD
+
+- Code-bearing repair snapshot: commit e12397a70cecffdfbe42b8d84f4944a6a157e78d; Notebook blob aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3; wiring tests blob 21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01. The repaired cell has 295 JSON source-line entries / 296 physical lines, assigns run_result before claim cell use and retains max_requests=80. Tests cover line serialization, AST assignment-before-use, Preview dependency, and multi-model rotation/exhaustion.
+- Docs-only commits since the code-bearing repair synchronized SHORTLIST_GOAL, RESTORE_CONTEXT, README, AGENTS, OPENCODE_FREE_MODEL_INVENTORY, Handoff and PR description. Latest PR HEAD observed immediately before this Worklog append was b08662476e4741555c25a3ddde30750cf0bd2072; its code blobs remain the hashes above. Because docs commits themselves move the PR HEAD, no file should describe a previously observed SHA as a permanent current head.
+- Exact Actions run list and combined status for b086624... were both empty. The earlier 99/99 result is for older code and does not prove exact-current-branch tests. No full test suite is claimed as passed.
+
+### Durable continuity updates
+
+- docs/operations/RKB_COMMENTS_HANDOFF.md: top override records v24 failure, v23 checkpoint, actual serialization diagnosis, RKB MCP evidence, model pool change and dynamic PR-head rule. The v23 dashboard is explicitly the last monitor-metric snapshot; v24 has no metrics. Remaining acceptance and next step now say exact-head tests first, then v25/7/8 only if successful.
+- docs/operations/SHORTLIST_GOAL.md: appended current v24/v23/RKB/model-pool override plus dynamic-head correction. Historical v23 metric ledger remains unchanged.
+- RESTORE_CONTEXT.md: appended §9.39 and §9.40 with v24 root cause, exact v23 checkpoint, RKB MCP passages, model rotation and current-head precedence.
+- README.md: latest attempt/status now says v24 ERROR and v23 last valid; its current metric summary is updated from v22 to v23. v24 is never a checkpoint.
+- AGENTS.md: added current-state evidence precedence, RKB MCP per-candidate evidence requirement and model-pool invariants.
+- docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md: records that round-robin code exists but v24 did not reach inference; live validation remains pending.
+- PR #1 body now starts with the v24/v23 state, serialization root cause, code/test blobs, RKB MCP enrichment and model rotation; PR remains open/unmerged.
+- No code changes, Kaggle push, VK write, comment or post were made by this continuity repair.
+
+### Next action and prompt contract
+
+- The next window must fetch live PR #1 HEAD; verify the Notebook/test blobs; run the focused wiring regression and full available suite against that exact fetched SHA. If passing, re-attest the v23 SQLite bytes/hash and terminal kernel version; only then consider v25 / attempt 7/8. Never repeat v24 or regress to v19.
+- The persistent goal_prompt must distinguish the invariant goal from mutable run state. It must state evidence precedence (fresh provider/launcher receipts and byte-verified checkpoint → newest root Worklog → current Handoff override → chronological Restore Context → acceptance contract → README/PR summary), say that newer evidence supersedes the embedded dated snapshot, and clarify that Launcher run_count is a window count, not a Kaggle attempt/version counter.
+- Goal remains active / incomplete. No merge/deploy. No user/owner action required.
