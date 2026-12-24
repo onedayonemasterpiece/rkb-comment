@@ -996,14 +996,75 @@ class VKMonitorTests(unittest.TestCase):
         ])
         store.close()
 
-    def test_pending_source_sample_is_revisited_after_an_interrupted_source_decision(self):
-        store = Portfolio()
-        store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)
-        store.save_profile_sample(22, {
-            "user_id": 22, "title": "Sampled profile", "audience": 100,
-            "posts": [{"post_id": 1, "date": 100, "text_length": 20, "attachments_count": 0}],
-        })
-        self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [22])
+    def test_pending_source_sample_is_reused_after_interrupted_triage(self):
+        calls = []
+
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if method == "groups.getMembers":
+                return {"response": {"count": 1, "items": [22]}}
+            if method == "users.get":
+                return {"response": [{
+                    "id": 22, "first_name": "Sampled", "last_name": "Profile",
+                    "counters": {"followers": 100},
+                }]}
+            if method == "wall.get" and int(params["owner_id"]) == 22:
+                return {"response": {"count": 1, "items": [
+                    {"id": 2201, "date": 100, "text": "A public local-history sample"},
+                ]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Discovery root", 1000)
+
+        def interrupted_triage(sample):
+            self.assertEqual(sample["user_id"], 22)
+            raise TriageUnavailable(
+                "provider_free_limit", context="source 22", retry_after_ms=60000
+            )
+
+        first = run_preview_cycle(
+            reader, store, "sample-retry-first",
+            wall_sources=0, discovery_pages=1, profile_samples=1,
+            triage_post=lambda *_: {},
+            triage_source=interrupted_triage,
+        )
+        self.assertEqual(first["status"], "partial")
+        self.assertEqual(first["metrics"]["stop_stage"], "crawler_source_sampling")
+        self.assertEqual(first["metrics"]["source_sample_attempts"], 1)
+        self.assertEqual(first["metrics"]["source_triage_errors"], 1)
+        saved = store.db.execute(
+            "SELECT state,sample_json FROM seen_profiles WHERE user_id=22"
+        ).fetchone()
+        self.assertEqual(saved["state"], "new")
+        self.assertTrue(saved["sample_json"])
+        first_calls = list(calls)
+        self.assertEqual([method for method, _ in first_calls], [
+            "groups.getMembers", "users.get", "wall.get",
+        ])
+
+        second = run_preview_cycle(
+            reader, store, "sample-retry-second",
+            wall_sources=0, discovery_pages=0, profile_samples=1,
+            triage_post=lambda *_: {},
+            triage_source=lambda sample: {
+                "decision": "review",
+                "reason": "The persisted public sample is sufficient for source review.",
+            },
+        )
+        self.assertEqual(calls, first_calls)
+        self.assertEqual(second["metrics"]["source_sample_attempts"], 0)
+        self.assertEqual(second["metrics"]["crawler_profile_sample_attempts"], 0)
+        self.assertEqual(second["metrics"]["source_triage_attempted"], 1)
+        self.assertEqual(second["metrics"]["source_triage_assessed"], 1)
+        self.assertEqual(second["metrics"]["sources_reviewed"], 1)
+        self.assertEqual(
+            store.db.execute(
+                "SELECT state FROM seen_profiles WHERE user_id=22"
+            ).fetchone()["state"],
+            "review",
+        )
+        self.assertEqual(store.get_meta("profile_sample_last_relation"), "members")
         store.close()
 
     def test_diversity_rotation_can_select_personal_profile_after_top_community(self):
