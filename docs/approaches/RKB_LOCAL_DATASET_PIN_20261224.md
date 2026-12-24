@@ -108,3 +108,35 @@ Implementation order:
 7. Only then bind RKB_LOCAL_SEARCH. No VK publication/commenting is part of this stage.
 
 Until those steps pass, the correct state is RKB_LOCAL_SEARCH=None. The old “Dataset slug/version unknown” blocker is resolved; the remaining blocker is consumer-run version attestation plus standalone restore/model/runtime wiring and its live acceptance.
+
+
+## Consumer integration audit — 24 December 2026
+
+### Existing Stage0 input path
+
+The RKB main worktree was inspected read-only at `2fe836d741b45c821fbc4ebca245c6e269e0855f`.
+
+- `src/regional_knowledge/kaggle_stage0.py` already parses the exact `kaggle-dataset://owner/slug/version/file` locator. `Stage0Spec.dataset_sources` derives version-qualified Kaggle dependencies (`owner/slug/version`) before notebook execution.
+- `src/regional_knowledge/kaggle_stage0_dataset.py::probe_stage0_datasets` is a read-only controller preflight. It observes provider metadata, requires the requested version to exist, checks the selected and mount-compatible latest file listings/sizes, and re-observes metadata to detect a concurrent version change. It does **not** prove the actual consumer mount bytes or the consumer run identity.
+- `verify_mounted_dataset_base()` remains the byte-level gate: it requires independent observations of Dataset ref/version, notebook version and run ID to match the run-specific `DatasetBasePin`, then hashes the mounted manifest, source-control and archive and validates their cross-bindings.
+
+### Why the existing native restore is not a standalone API
+
+The actual recovery path was traced through `kaggle_recovery_phases.py`, `kaggle_pg_snapshot_native.py`, `kaggle_target_runtime.py` and `kaggle_restored_database.py`:
+
+- `prepare_dataset_base()` is called from the existing recovery phase handler after an authenticated WSS frame supplies `dataset_base` and `dataset_observation`.
+- The native factory also checks its existing restore-owner `binding` and exact run identity through `current(binding)`; the outer phase checks the fixed database and identity. The returned initialized-database capability is owned by that factory and retains its candidate, identity and binding.
+- Therefore this method cannot safely be invoked by a separate rkb-comment Notebook by supplying a dummy binding, fabricating WSS/controller claims, or manually constructing the capability. The SQL role `rkb_reader` is a read-only database role, not a substitute for the restore-owner capability.
+
+This is a narrower finding than “the native restore code cannot be reused”: the existing byte checks and native PG verification are reusable, but their current orchestration is specifically owned by the RKB WSS recovery controller. A standalone consumer needs an explicitly supported read-only restore composition or a real controller-issued capability; it must not bypass that ownership boundary.
+
+### rkb-comment consumer code already present
+
+The current PR branch Notebook already defines `bind_rkb_local_search(async_search, initialize, close_runtime)`, creates `AsyncSearchBridge` and adapts the existing `fused_search` result. The current runtime sets `RKB_LOCAL_SEARCH = None`; `run_opencode_rkb_screening()` fails closed with `local_rkb_reader_not_bound`. The Notebook metadata does not yet attach the PG Dataset, and the missing part is the run-attested restore/model/pool initializer—not the synchronous/asynchronous result adapter.
+
+### Decision and remaining gate
+
+- The owner's visibility of Dataset version updates is consistent with the authenticated RKB publisher's earlier read-only observation of private Dataset `zigomaro/rkb-pg-checkpoints@1164`. The separate ChatGPT Kaggle connector's `datasets.get denied` response is a different credential boundary and is not evidence that the RKB publisher or the owner's Kaggle UI lacks access.
+- Keep the exact saved checkpoint pin; do not silently substitute “latest”, an unversioned Dataset slug, or a mount-directory name.
+- Keep `RKB_LOCAL_SEARCH=None` until the consumer run has the independently attested ref/version/notebook-version/run-ID tuple and a supported native read-only restore owner. Then load the exact pinned BGE runtime, create the bounded `rkb_reader` pool on the bridge loop, run every v18 gold case and record restore disk/RSS/CPU/warm latency.
+- This audit made no RKB source changes and no rkb-comment runtime changes. No Kaggle run, archive download/restore, PostgreSQL/BGE start, schedule activation or VK write was performed.
