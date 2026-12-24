@@ -273,6 +273,9 @@ class NotebookSourceSyncTests(unittest.TestCase):
         ))
         self.assertIn("RATE_LIMIT_ERRORS = {6, 9, 429}", module)
         self.assertIn("self.rate_limited = True", module)
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        self.assertIn("max_requests=80", cycle)
 
     def test_notebook_exports_a_full_calibration_audit_outside_sqlite(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
