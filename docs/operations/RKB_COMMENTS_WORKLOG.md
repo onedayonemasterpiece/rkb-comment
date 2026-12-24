@@ -33,3 +33,10 @@ Append material discoveries and decisions immediately, before proceeding to depe
 - Last status observed: sent / model_status=started. Progress note said it was checking main; this is incorrect for RKB.
 - No Notebook change or new Kaggle run is proven by that status.
 - Next action: check exact window and current kernel state; if still active, don't duplicate a run/edit. The next interval window may inspect read-only and preserve learnings.
+### Entry 006 — corrected live scheduler configuration
+- Timestamp: 2026-12-24T09:58Z (UTC).
+- Observed: Task Launcher goal rkb-comments is active, lane comments; the goal_ref points directly to RKB_COMMENTS_HANDOFF.md. The scheduler now reports interval_minutes=20. Next scheduled launch reported at 2026-12-24T10:18:26Z (12:18:26 Europe/Tallinn).
+- Decision: keep 20-minute cadence. A scheduled window is an opportunity for independent work, not a mandatory Kaggle run. Prompt-level overlap rule governs: if the previous chat or kernel is active/uncertain, inspect and append findings only.
+- Current first job: c6ca578c-0638-4f5e-9faa-f9cde5945c10 in chat 6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last confirmed sent/model_status=started, progress note still referenced main. Do not treat it as complete.
+- Important: read-reply inspection attempts remained queued, so the exact full first user prompt/reply could not be independently retrieved through the launcher during this check. The owner's observation that this chat showed Hippel content is therefore recorded as owner-reported; the progress note's wrong main reference is independently observed.
+- No Kaggle run, Notebook edit or writer action is proven by this window's launcher status.
