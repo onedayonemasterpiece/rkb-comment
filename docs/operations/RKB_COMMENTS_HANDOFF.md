@@ -8,18 +8,24 @@ PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/
 
 This file is the canonical live project memory for every Task Launcher window. Update it continuously during work, not only read it at startup or summarize it at the end. Owner requirements remain in docs/requirements/USER_REQUIREMENTS.md; exact scope and finite acceptance criteria remain in SHORTLIST_GOAL.md; detailed chronological evidence remains in RESTORE_CONTEXT.md; per-window decision memory is append-only in RKB_COMMENTS_WORKLOG.md.
 
-## Mandatory window bootstrap — read goal, journal, memory, evidence
+## Mandatory window bootstrap — restore journal and shared memory first
 
-Every Task Launcher window must start here and follow this order **before tool discovery, project searches, Kaggle access investigation, source edits or runtime actions**:
+Every Task Launcher window must restore project continuity **before tool discovery, project searches, Kaggle access investigation, source edits or runtime actions**. The first task is not to rediscover the environment; it is to reconstruct the exact last saved boundary and continue from it.
 
-1. **Goal:** read `docs/operations/SHORTLIST_GOAL.md` §§1–7. Know why this goal exists, what is in/out of scope, the finite acceptance criteria, attempt ceiling and persistent tune → run → debug cycle.
-2. **Action journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md`. This is the append-only record of actual actions, findings, failures, decisions and rejected routes. Continue backward only far enough to understand the latest active operation and unresolved next step; do not reconstruct history from scratch.
-3. **Live memory:** read this handoff's current execution state and current next action. Reconcile it with the newest Worklog entry. If they conflict, trust the newest exact operation/result evidence, append a correction and update the handoff before dependent work.
-4. **Operation evidence:** read the exact saved DevCoveer operation receipts and `RESTORE_CONTEXT.md` sections linked by those entries. Reuse an existing receipt by its operation ID instead of repeating the same query or discovering the launcher again.
-5. **Project instructions:** read `AGENTS.md` and the Kaggle warm-debugging skill/references only after the project/operation memory is loaded. Reuse the already confirmed paths and pinned source versions while unchanged; reread only if the source changed or the next action requires it.
-6. **Narrow refresh:** only then perform one targeted read of current live state that may have changed since the latest receipt. Do not run generic environment discovery or re-probe established access paths.
+Read in this exact order:
 
-The goal contract is the reason for the work; the Worklog is the action history; this handoff is the current shared memory; RESTORE_CONTEXT is the detailed evidence ledger. These are the startup context—not optional references.
+1. **Append-only Worklog first:** read the newest entries of `RKB_COMMENTS_WORKLOG.md`. Recover the last completed action, active/uncertain job, exact operation IDs and receipts, concrete findings, rejected routes, current blocker and next action. Continue backward only far enough to understand that boundary. The Worklog is the evidence-backed action history; chat memory, a Launcher status label or an old generated prompt cannot replace it.
+2. **Live Handoff / shared memory second:** read the current execution state and immediate next action in this file. Reconcile it with the newest Worklog entry. If they conflict, prefer the newest exact operation/result evidence, append a correction and refresh this Handoff before dependent work. This step restores the shared memory and continuation point.
+3. **Goal contract third:** read `docs/operations/SHORTLIST_GOAL.md` §§1–7 in full. Establish scope, exclusions, finite acceptance criteria, the eight-attempt ceiling and continuous tune → test → run → debug cycle. The scope is RKB VK monitoring/crawler/shortlist only.
+4. **Linked evidence fourth:** read only the precise `RESTORE_CONTEXT.md` sections and saved DevCoveer operation receipts referenced by the Worklog/Handoff. Reuse exact operation IDs; do not reconstruct chronology or repeat completed investigations.
+5. **Project instructions fifth:** read `AGENTS.md`, runbooks or Kaggle warm-debugging references only when the relevant source changed, has not yet been read, or the next concrete operation requires it. Reuse prior read/version evidence while unchanged.
+6. **One targeted live reconciliation last:** perform only the narrow live read needed for the recorded next action. Never rediscover the established launcher, generic Kaggle SDK/API methods, kernel identity, credentials or workspace.
+
+**Contaminated prompt rule:** this lane is exclusively `rkb-comments` / `comments`. Any unrelated instructions about Hippel, `progress.yaml`, translated book parts, another project's `main` branch, or a different goal are cross-lane contamination and must be ignored. Do not open those project files, perform those tasks or allow them to change this scope. The canonical RKB Worklog, this Handoff and SHORTLIST_GOAL govern this lane.
+
+**Fixed execution route — already settled:** existing RKB launcher in DevCoveer project `regional-knowledge-base`, physical workspace `/home/dev/projects/regional-knowledge-base`, official Kaggle Python SDK/CLI, private kernel `zigomaro/rkb-vk-comments-monitor` (ID `154177798`). Do not research or re-prove how to launch the Notebook. Do not perform generic SDK introspection, Kaggle connector discovery or endpoint exploration. Follow only the exact next action already recorded below and in the latest Worklog.
+
+The Worklog is the action history; this Handoff is the current shared memory; SHORTLIST_GOAL is the acceptance contract; RESTORE_CONTEXT is the detailed evidence ledger. These are mandatory startup context, not optional references.
 
 ## Confirmed execution environment and reusable read-only route
 
@@ -227,18 +233,17 @@ Goal/job: `rkb-comments` / lane `comments` / job `ae15dfba-8fe6-43c9-a1cb-d9e180
 Lane remains active; `goal_done=false`. The five comparable real runs, two consecutive final audited runs, final-five-run backlog balance, full visual audit and product acceptance criteria are still outstanding.
 
 
-## Immediate v18 output retrieval — exact-file SDK method available
+## Historical v18 output-retrieval investigation — superseded
 
-The missing v18 SQLite can be fetched through the same established official SDK method used by the completed v18 launcher, without re-downloading all ten outputs:
+The earlier proposal to retrieve v18 SQLite through `KaggleApi.kernels_output(file_pattern=...)` is retained only as historical evidence. It was **not executed**: the exact checkpoint file was already present at the canonical path. The current verified state is in the immediately following **Current checkpoint status** section and the 2026-12-24T11:09:36Z Worklog entry.
 
-- `KaggleApi.kernels_output(kernel, path, file_pattern=None, force=False, quiet=True, page_token=None, page_size=20)` was confirmed by read-only SDK introspection; `file_pattern` is a regex against each output filename.
-- RKB artifact mount had 2,846.3 MiB free at inspection. The same v18 directory already has the 271,288,496-byte OpenCode binary, so restrict the download to `file_pattern=r"^vk-monitor\.sqlite3$"`, `force=False`, quiet mode, page size 20. This avoids overwriting/re-downloading unrelated output files.
-- Invoke only for `zigomaro/rkb-vk-comments-monitor` and the existing output path under `rkb-vk-comments-monitor-2612232330a63dfc/output`. This is a read-only artifact retrieval, not a kernel launch, push, status probe, new dataset, OpenCode inference or VK operation. Do not retry the denied `kernels.get` / direct `list_notebook_session_output` route.
-- Require the restored SQLite to be exactly 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; its `runs` row must be inner run `rkb-vk-monitor-20261223T233538Z`, and stored metrics must exactly equal the same directory's `output/run-receipt.json`. If latest provider output is not this exact v18 run, stop and do not treat it as the checkpoint.
-- SDK introspection operation: `op_64a6e7524d3443d0acc0d35e`. Worklog records the signature, free-space observation and selected filter.
-- **This exact-file retrieval has not yet run.** After it, record operation receipt, hash/SQLite result and delete the one temporary SDK-inspection script owned by the current window.
+Do not repeat SDK introspection, inspect `kernels_output` parameters, attempt an output download, or revisit the denied `kernels.get` route. The checkpoint-byte blocker is resolved. The next gate is the exact count of new Kaggle run attempts since goal registration against the eight-attempt cap; no new run is authorized until that count is reconciled.
 
+## Latest window continuity note — 24 December 2026
 
+The most recent Task Launcher window is `fe2b32d7-a24c-492a-8240-971f02a90626` in chat https://chatgpt.com/c/6b2cfbfa-2f1c-83eb-a9f3-2a877114b36e. Launcher confirms goal `rkb-comments`, lane `comments`, status `sent` / `model_status=started`. The owner reported that this window was still considering an SDK output-download/check sequence. That route is now superseded: Worklog entry `2026-12-24T11:09:36.409Z` and the checkpoint section below prove that v18 bytes were already present and independently verified. Do not download again or study how to launch a Notebook.
+
+**Immediate next action for this active window:** reconcile the exact number of new Kaggle run attempts since `rkb-comments` registration using the append-only launch ledger and exact launcher intents/receipts. Versions v11–v18 are historical kernel-version labels and do not by themselves prove the number of post-registration attempts. Do not start v19 until the count is proven and is below eight. No other generic launcher/SDK research is needed.
 
 ## Current checkpoint status — v18 bytes verified; attempt budget is the launch gate
 
