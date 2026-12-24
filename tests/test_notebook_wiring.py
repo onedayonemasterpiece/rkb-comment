@@ -676,7 +676,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         advance("m2")
         self.assertEqual(candidates(), ["m3", "m1"])
         self.assertIn("candidate_models = _opencode_text_model_candidates()", runtime)
-        self.assertEqual(runtime.count("_advance_opencode_text_model(candidate_model)"), 3)
+        self.assertEqual(runtime.count("_advance_opencode_text_model(candidate_model)"), 4)
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         self.assertIn('"opencode_text_model_pool_ids": list(OPENCODE_TEXT_MODEL_POOL)', cycle)
 
