@@ -69,6 +69,43 @@ class NotebookSourceSyncTests(unittest.TestCase):
             {"error_type": "RuntimeError"},
         )
 
+    def test_opencode_text_pool_uses_primary_plus_seven_distinct_verified_alternatives(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+
+        primary_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_MODEL" for target in node.targets)
+            and 'config.get("opencode_primary_text_model")' in ast.get_source_segment(runtime, node)
+        )
+        namespace = {"config": {"opencode_model": "opencode/deepseek-v4.1-flash-free"}}
+        exec(compile(ast.Module(body=[primary_assignment], type_ignores=[]), "text-primary", "exec"), namespace)
+        primary = namespace["OPENCODE_MODEL"]
+        self.assertEqual(primary, "opencode/big-pickle")
+
+        alternatives_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "VERIFIED_FREE_TEXT_MODELS" for target in node.targets)
+        )
+        alternatives = ast.literal_eval(alternatives_assignment.value)
+        alternative_ids = [item["model_id"] for item in alternatives]
+        self.assertEqual(len(alternative_ids), 7)
+        self.assertEqual(len(set(alternative_ids)), 7)
+        self.assertNotIn(primary, alternative_ids)
+
+        pool_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_TEXT_MODEL_POOL" for target in node.targets)
+        )
+        pool_namespace = {"OPENCODE_MODEL": primary, "VERIFIED_FREE_TEXT_MODELS": alternatives}
+        exec(compile(ast.Module(body=[pool_assignment], type_ignores=[]), "text-model-pool", "exec"), pool_namespace)
+        self.assertEqual(pool_namespace["OPENCODE_TEXT_MODEL_POOL"], [primary, *alternative_ids])
+        self.assertEqual(len(pool_namespace["OPENCODE_TEXT_MODEL_POOL"]), 8)
+
     def test_opencode_runtime_uses_clean_signed_out_kaggle_and_verified_free_fallbacks(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
