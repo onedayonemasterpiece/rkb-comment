@@ -383,10 +383,29 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertEqual(config["permissions"], [
             {"action": "webfetch", "resource": "*", "effect": "deny"},
         ])
+        self.assertEqual(config["policies"], [
+            {"action": "websearch.use", "resource": "*", "effect": "deny"},
+            {"action": "tool.use", "resource": "websearch:*", "effect": "deny"},
+            {"action": "tool.use", "resource": "webfetch:*", "effect": "deny"},
+        ])
         self.assertIn('OPENCODE_CONFIG_DIR = Path(OPENCODE_ENV["OPENCODE_CONFIG_DIR"])', runtime)
+        self.assertIn('"OPENCODE_CONFIG_DIR": str(OPENCODE_HOME / ".config" / "opencode")', runtime)
+        self.assertIn('if key.startswith("OPENCODE_"):', runtime)
         write_config = '(OPENCODE_CONFIG_DIR / "opencode.json").write_text('
         self.assertIn(write_config, runtime)
         self.assertLess(runtime.index(write_config), runtime.index("install_result = subprocess.run("))
+        run_start = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_run_opencode_json")
+        run_call = next(
+            node for node in ast.walk(run_start)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "subprocess"
+            and node.func.attr == "run"
+            and any(keyword.arg == "env" for keyword in node.keywords)
+        )
+        env_arg = next(keyword.value for keyword in run_call.keywords if keyword.arg == "env")
+        self.assertEqual(ast.unparse(env_arg), "dict(OPENCODE_ENV or {})")
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
