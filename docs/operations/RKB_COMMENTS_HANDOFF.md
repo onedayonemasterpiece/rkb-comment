@@ -1,3 +1,21 @@
+## Current execution override — profile capacity audit completed; no cap tuning (2026-12-25)
+
+This newest override supersedes the older next-step text where it conflicts. It records read-only analysis only; no code or Kaggle settings were changed.
+
+- **PR #1:** OPEN / unmerged. Live head before this documentation batch: 6eccfc9b93f371ed82eb31ea3d7838c18aa2cf6f; fetch actual PR HEAD before any later branch-dependent action. Current source blobs are Notebook 017242bf2eb9b3e6da96149b34ede5f3d3496f32, module cb3b4adc4fcb490d499471805ca4bd54d5441c25, Notebook wiring test 8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e. Offline suite 129/129, focused model-pool tests 3/3 and compileall exit 0 are existing evidence for this code snapshot; no CI run on this docs head is claimed.
+- **Latest valid checkpoint:** v25, run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d. Attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11.
+- **v26:** final attempt 8/8; provider ERROR, official manifest empty, five required outputs unavailable. Recovered SQLite is failed-run diagnostic only. No retry, v27 or ninth push.
+- **Profile intake/assessment audit:** five retained runs v18/v21/v22/v23/v25 show pending profiles 253→279→292→309→321→339 (+86 in every run interval); 122 profile additions, 36 attempts, 27 completed, 9 blocked, 125 posts; 27 profile triage assessed / 0 triage errors; 0 included / 11 reviewed / 16 excluded. Community pending separately fell 106→88 (−18). Mean intake 24.4 profiles/run vs 7.2 attempts/run. This is an historical imbalance, not the final five post-tuning acceptance runs.
+- **v25 details:** 21 profile IDs added, but only 3 profile samples (3 completed, 14 posts); 3/3 source assessments, 2 review / 1 exclude, 0 included. The run stopped after 5/20 total crawler decision slots on a timeout from a community source, not on the sample cap. Effective v25 discovery-page limit was 1; profile-root pages were 0. One discovery page and 21 new profile IDs are recorded, but source causality is not inferred.
+- **Model path evidence:** v25 physical ledger contains 6 requests (4 success, 1 Lightning free-limit, 1 Flint timeout), actual 7 model IDs and no big-pickle, while intent specified expected pool size 8 and primary big-pickle. Thus v25 is not proof of the repaired pool. Current PR source builds primary + 7 verified alternatives (8 total) and advances to another model on text/source timeout; wiring tests assert 8 models and exercise timeout fallback offline. Latest test proof is not live Kaggle proof because v26 did not produce a valid official receipt/model ledger.
+- **Decision:** preserve current crawler-first order, 20-source cap, discovery cap and one-post/source behavior. Do not raise limits based on this series because v25 stopped well before 20 due to an old model timeout. Validate the repaired path only through a future legitimate run when a new authorized attempt budget exists; no such run is permitted now (8/8 exhausted).
+- **Detailed evidence:** [Profile capacity audit](../research/RKB_PROFILE_CAPACITY_AUDIT_20261225.md); [v18 RKB MCP evidence](../research/RKB_PREVIEW_EVIDENCE_v18_20261225.md). Worklog append commit b44d90724204f77201a5843a062a38735bf39996, new blob 629b19ecf93eae66063d68d5505f65780a19febf.
+- **Safety:** shared regional-knowledge-base workspace untouched because it contains unrelated dirty changes. No local rkb-comment checkout. No code/config/Kaggle Dataset/Kernel/SQLite/RKB DB/VK mutation. VK writes/comments/posts/replies = 0. No merge/deploy. Goal stays active/incomplete (goal_done=false).
+
+**Next executable step:** continue offline inspection of existing profile FIFO relation-rotation, crawler stop behavior and regression coverage; no Kaggle push/run/retry is available.
+
+---
+
 ## Current execution override — v18 RKB evidence backfill complete (2026-12-25)
 
 This override supersedes the older "v18 six-post gold-set receipt gap" next step below. It does not change Kaggle data or the shortlist contract.
