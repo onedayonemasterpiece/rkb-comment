@@ -640,3 +640,14 @@ Goal/lane context: `rkb-comments` / `comments`. This is a shared Launcher defect
 - Do not change/re-register `rkb-comments` to update prompt text. Goal registration has no prompt-body field and calling goal_set starts a new chat immediately.
 - Next: use the existing root/coordinator release path to merge/install the accepted Launcher revision, then verify the next ordinarily scheduled window's delivered startup prompt. Do not create a manual one-off test window. The unchanged active goal configuration should consume the new generic generator after the Relay release.
 - No Kaggle push/run, RKB data write, VK operation, goal re-registration, Relay installation or production restart occurred in this work.
+
+## 2026-12-24T11:44:00Z — goal content simplified to plain text
+
+Owner clarification: a persistent goal's content should be only a text prompt, not a required document reference and not a Launcher-defined memory protocol.
+
+- Launcher PR #149: https://github.com/onedayonemasterpiece/chatgpt-mcp-launcher/pull/149
+- The public setting is now `goal_prompt`, a plain string. The common Relay inserts it unchanged; it adds only goal/lane identity and completion reporting.
+- No universal Worklog/Handoff order, prompt parser, project mode, or special goal type is introduced. Every goal states its own instructions in its own text.
+- CI on current head `2affa9dc596a1cf04835b288040b61fcc2611115`: Windows acceptance succeeded; `npm test` 252/252 passed, including the verbatim goal_prompt test.
+- The PR is not merged or deployed. The active `rkb-comments` record still has the legacy `goal_ref` value; it has not been rewritten, because doing so through `chatgpt_goal_set` immediately creates a new chat. After the new API is installed, convert the active goal to a genuine `goal_prompt` as part of the ordinary goal update, not by creating a manual one-off window.
+- No RKB/Kaggle/VK runtime action, goal update, Relay install or restart occurred.
