@@ -16,6 +16,21 @@ Prepare a reliable, growing, deduplicated shortlist of suitable VK posts using t
 
 The goal ends when exact high-confidence candidate post records are durably handed off to the downstream ChatGPT workflow. It does not write final comments, research the full bibliography for comments, publish comments or enable VibePublish. Do not let unrelated project context change this scope.
 
+## Owner's latest operating instruction — execution first
+
+This is a live tuning-and-measurement goal. The point is to improve balanced monitor/crawler throughput and shortlist quality using real run evidence, not to spend scheduled windows repeatedly preparing, auditing, or documenting a run.
+
+**Required loop: TUNE OR IMPROVE → TEST → REAL KAGGLE RUN → DEBUG THE RESULT → SAVE METRICS AND DECISION → REPEAT.**
+
+- A real Kaggle run is the default unit of progress. In every safe window, make one evidence-backed adjustment to the existing code/prompt/Notebook wiring/budget and validate it with a run in that same window; or make an explicit no-change decision and launch the next comparable run unchanged. Do not invent a change merely to appear busy.
+- Do not split ordinary tuning, tests and the validating run across multiple 20-minute windows. Batch them into one meaningful iteration using the existing DevCoveer RKB launcher.
+- One real, full monitor/crawler attempt per safe window. A smoke, metadata-only or documentation-only operation is not a run and does not count as progress. CI and regression tests support the live run; they never replace it.
+- A window may omit a new launch only for a current evidenced hard condition: another Kaggle run is active/uncertain, current provider retry metadata says unavailable, or the exact required checkpoint/input cannot be obtained through the existing supported path. A historical quota error or an old status note is not enough.
+- A no-launch window must do focused work on that exact blocker and save one concrete unblock action. The next window begins with that action and launches as soon as the blocker is removed. Do not repeat broad status checks, old receipt reviews or the same failed artifact search without new evidence. Never allow the same unchanged blocker to create an endless sequence of runless windows; after one bounded supported unblock attempt, either use a valid existing alternative or identify the exact missing capability/owner decision and stop as blocked.
+- Do not launch from a fabricated or empty database, race an active run, exceed the existing eight-attempt ceiling, weaken UR-025, or write to VK. A quota-limited partial run still counts as a real attempt and its partial metrics must be retained.
+
+This instruction takes priority over older next-action wording below if it would otherwise lead to another analysis-only, CI-only or documentation-only window. Persistent memory remains mandatory: append material discoveries/decisions to RKB_COMMENTS_WORKLOG.md immediately and refresh this handoff when the current state or next action changes. Memory updates are part of the execution cycle, not its substitute.
+
 ## Current verified baseline
 
 Latest real monitor run is Kaggle kernel v18:
@@ -36,33 +51,23 @@ The last confirmed roster baseline was 209 active guide identities: 110 communit
 ## Current operating decisions
 
 - One private multi-source Kaggle Notebook: zigomaro/rkb-vk-comments-monitor.
-- Use the existing DevCoveer RKB workspace/launcher and its existing Kaggle SDK/CLI path. Never use another launch route or create a second scheduler/service.
-- VK access remains read-only in this goal, through the dedicated VK_USER_TOKEN_RKB_COMMENTS input. Do not write to VK.
-- Keep communities and personal profiles separately identified and separately measured.
-- Current phase order: crawler discovery → crawler source sampling/triage → monitored wall triage. The old monitor-first order starved crawler sampling in v13 and is no longer current.
-- Initial caps are experimental, not a guaranteed provider quota: 4 discovery pages, 10 crawler source samples, 28 monitored wall-source slots, at most one new post per monitored source, 60 VK requests/run.
-- Logical OpenCode decisions and physical model requests must be reported separately. Fallback attempts and optional vision are physical requests too; vision is a separate task type.
-- OpenCode keep is not a shortlist entry. Only the complete UR-025 six-condition gate may save a candidate.
-- Full audit remains enabled during calibration for keep/maybe/exclude/prefilter and crawler source samples. Do not persist rejected post text in the long-term SQLite checkpoint.
-- Every run must report all UR-029 metrics as numeric fields including zeros, before/after totals, queue sizes, stop reason/stage and retry metadata. Every zero must be interpretable. Do not manufacture activity or loosen filters to improve counts.
-- Each window must inspect real receipts, logs, SQLite readback and actual visual output, compare metrics with previous runs, decide on the smallest evidence-backed adjustment, and validate it with a new run when the provider/kernel state allows it.
-- Do not use CI or Kaggle kernel COMPLETE alone as product proof.
+- Use the existing DevCoveer RKB workspace/launcher and its existing Kaggle SDK/CLI path. Never use another launch route or create## Current execution state and immediate next action
 
-## Empirical balance history
+- Latest confirmed real monitor run remains Kaggle v18: the kernel and inner run are terminal/COMPLETE, receipt stop reason is completed/cycle_complete, and the independent SQLite readback matched the receipt's stored metrics exactly. Six candidates passed the high-confidence gate; the apparent 7-versus-6 difference was reconciled (one keep failed media verification and was excluded). No v19 run has been launched.
+- The v18 SQLite checkpoint was independently read back as 872,448 bytes with SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364. However, the exact SQLite file is not present in the retained v18 run directory. The old readback receipt proves the earlier DB contents; it is not itself a reloadable checkpoint file. Recover the exact bytes only through the existing supported DevCoveer launcher/artifact/checkpoint path. Never reconstruct a DB from its hash or launch with an empty substitute.
+- The OpenCode usage-summary module, embedded Notebook wiring and regression test are present in PR #1 and were remotely read back. Their regression test was still marked NOT RUN in the latest evidence. Read the live PR head before any source edit or launch; do not assume a historical SHA is current.
+- The current exact-head test/CI result has not been established by the latest saved evidence. This is a supporting task within the next execution cycle, not a reason to spend multiple windows on CI-only inspection.
+- The finite acceptance criteria remain incomplete: five comparable runs, balanced throughput, stable crawler backlog, the full audited decision window and two consecutive final clean audited runs are not yet proven.
 
-| Run | Monitor post decisions | Crawler source decisions/samples | OpenCode physical result | Finding |
-|---|---:|---:|---:|---|
-| v11 | 28 | 7 decisions; 10 sample attempts | 35 successes, 0 quota rejects | Both streams progressed. |
-| v12 | 28 | 9 decisions; 10 attempts, 9 completed | 38 successes incl. one optional vision request | Both streams progressed; 2 shortlist candidates. |
-| v13 | 25 | 0 samples attempted | 25 successes then quota rejection | Old monitor-first ordering starved crawler; reason for changing phase order. |
-| v14 | 0 | 1 sample attempted, 0 decisions | First crawler inference quota-rejected | Provider remained exhausted after v13; not a capacity measurement. |
-| v18 | 26 | 8 completed source samples | 34 successes, 1 quota rejection | Both streams progressed; 6 shortlist candidates. |
+**Next execution cycle (priority):** Reconcile only the authoritative current kernel/run state through the existing DevCoveer RKB launcher. Make one focused retrieval of the exact v18 SQLite checkpoint bytes through the existing supported path; do not repeat broad directory/status searches. Read the current PR head, execute the relevant regression/wiring test against that exact source, and launch the first current-code calibration run (v19) through the existing launcher in the same window as soon as the exact checkpoint and run state are safe. Then debug the actual receipt, model ledger, audit, queue deltas, SQLite persistence and visible shortlist output; save the metrics and tuning decision immediately. Do not make GitHub Actions inspection or manual audit a separate preliminary window: do them alongside this cycle or after the live run where practical.
 
-Do not infer a fixed free limit or quota reset interval from these runs. v11/v12/v18 show some successful windows around the mid-30s; v13/v14 show provider availability can stop early.
+If the exact checkpoint cannot be recovered through one focused supported retrieval attempt, do not fake it or keep repeating the search. Record the exact missing artifact/capability and the single decision needed to unblock it. The next window must address that one blocker first; it must not restart general analysis. If another run is active or provider retry metadata genuinely prevents a run, inspect that run/result and preserve the precise retry condition rather than launching a duplicate.
 
-## Current source state and next action
+### Historical launcher contamination note
 
-- Current repository is on PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`; PR #1 remains open and unmerged. Main is currently `476dda53388ef9e20abcbb9b392f7f573f9095b1`; the branch was at `9e36a1eb683b8753ef6612ed52f65237c653ce5e` before this handoff update. The two main-only commits touching RESTORE_CONTEXT.md have been carried into the branch as §13, preserving branch-only §§9.18–9.31 and adding the v18 reconciliation in §9.32. The source branch is not rebased or merged.
+The first registered RKB job c6ca578c-0638-4f5e-9faa-f9cde5945c10 had a progress note referring to lane main; the owner also reported Hippel content in that chat. Treat this as historical cross-project contamination only. Do not inherit its prompt or use the Hippel project state. The correct durable identity remains rkb-comments / comments, with this handoff as its goal_ref.
+
+7c653ce5e` before this handoff update. The two main-only commits touching RESTORE_CONTEXT.md have been carried into the branch as §13, preserving branch-only §§9.18–9.31 and adding the v18 reconciliation in §9.32. The source branch is not rebased or merged.
 - Latest real Kaggle monitor remains kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version 18, run `rkb-vk-comments-monitor-2612232330a63dfc`, inner run `rkb-vk-monitor-20261223T233538Z`. The current existing launcher receipt reports v18 COMPLETE with no failure message. The full receipt and independent SQLite readback are recorded in RESTORE_CONTEXT.md §§9.18 and 9.32.
 - SQLite v18 readback evidence: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; exact runs.metrics_json/receipt match; 36 prior post and queue keys preserved, six added; all 42 effects are preview-only and provider_comment_id count is zero. The current file metadata probe is denied by the workspace path guard; use the permitted launcher/runtime path for any future byte-level re-attestation, do not bypass it.
 - v18 saved six Preview candidates after the complete UR-025 gate. Seven model keep rows reduce to six because vk:159429355:1558 failed media_unverified; no row was lost. v18 did not run vision or social-fit review. Do not say that media was viewed. The RKB gold-set results in §9.20 are downstream review context, not a change to this lane's shortlist contract.
