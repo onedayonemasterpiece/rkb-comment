@@ -26,6 +26,17 @@ def embedded_source(name: str) -> str:
 
 
 class NotebookSourceSyncTests(unittest.TestCase):
+    def test_notebook_code_cell_source_preserves_line_boundaries(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        for index, cell in enumerate(notebook.get("cells", [])):
+            if cell.get("cell_type") != "code":
+                continue
+            lines = cell.get("source", [])
+            self.assertTrue(
+                all(line.endswith("\\n") for line in lines[:-1]),
+                f"notebook code cell {index} lost source line boundaries",
+            )
+
     def test_every_notebook_code_cell_compiles(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         for index, cell in enumerate(notebook.get("cells", [])):
