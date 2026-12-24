@@ -188,3 +188,15 @@ The latest append-only evidence is in the root [RKB_COMMENTS_WORKLOG.md](../../R
 - The exact v18 input checkpoint remains the only known-good lineage: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364, inner run rkb-vk-monitor-20261223T233538Z. Re-attest/reuse through the existing permitted launcher path before the next run; do not reconstruct it from a hash or use v19's partial DB.
 
 **Immediate next action:** finish the normal documentation checkpoint on this PR branch, let its existing pull_request workflow run, and inspect the resulting run against the exact final branch head. Only after the regression/full suite passes and the v18 checkpoint is re-attested may one post-fix full run be considered as attempt **2/8**. No duplicate v19 push, no smoke run, no VK writes/comments/posts, no merge/deploy. Lane remains incomplete (goal_done=false).
+
+
+## Exact-head CI readback — 2026-12-24T12:06:00Z
+
+This supersedes the earlier expectation that the documentation synchronization would itself produce an Actions run.
+
+- After the Handoff commit, branch head was 49620308657a7fa8e22043e11fbf2a0ebc7d4789. GitHub returned no workflow runs for that SHA under pull_request or push; combined status was empty.
+- A subsequent Worklog-only checkpoint commit records the same exact-head result. The current root Worklog blob is 78bc49c5bb9ee699ce9329e837db0652e30f59f5; its entry at 2026-12-24T12:06:00Z explicitly states that no run was produced.
+- The configured workflow has pull_request and push-to-main triggers, but no workflow_dispatch trigger; no existing job is available for rerun. No workflow file was changed to manufacture an event.
+- The exact regression test and Notebook config remain present on the PR branch, but the test is NOT EXECUTED / NOT PASSED. The rkb-comment repository is not a registered DevCoveer project; do not run it in regional-knowledge-base.
+- Next: use the normal PR synchronization/Actions route when it produces a run, inspect that run against its exact head, and only then proceed. Re-attest the v18 checkpoint before any post-fix full run (attempt 2/8). Existing v19 remains terminal ERROR, attempt 1/8; never repeat it.
+- Lane remains incomplete; all acceptance criteria not yet proven remain open. No source code change, Kaggle push, VK write, comment/post, merge or deployment occurred in this window.
