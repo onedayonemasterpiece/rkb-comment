@@ -681,6 +681,82 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         self.assertIn('"opencode_text_model_pool_ids": list(OPENCODE_TEXT_MODEL_POOL)', cycle)
 
 
+
+    def test_opencode_provider_free_limit_exhausts_only_one_text_model_and_falls_back(self):
+        import subprocess
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+        wanted = {
+            "_opencode_text_model_candidates",
+            "_advance_opencode_text_model",
+            "_run_opencode_json",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in wanted
+        ]
+        self.assertEqual({node.name for node in helpers}, wanted)
+
+        calls = Mock(side_effect=[
+            SimpleNamespace(returncode=0, stdout='{"error":"provider.free-limit"}', stderr=""),
+            SimpleNamespace(returncode=0, stdout='{"decision":"keep"}', stderr=""),
+        ])
+        fake_subprocess = SimpleNamespace(TimeoutExpired=subprocess.TimeoutExpired, run=calls)
+
+        class FakeTriageUnavailable(RuntimeError):
+            def __init__(self, reason, *, context=None, retry_after_ms=None):
+                super().__init__(reason)
+                self.reason = reason
+                self.context = context
+                self.retry_after_ms = retry_after_ms
+
+        namespace = {
+            "Path": Path,
+            "subprocess": fake_subprocess,
+            "OPENCODE_BIN": "opencode",
+            "OPENCODE_MODEL": "primary",
+            "OPENCODE_WORKDIR": ROOT,
+            "OPENCODE_ENV": {},
+            "OPENCODE_TIMEOUT_SECONDS": 180,
+            "OPENCODE_TEXT_MODEL_POOL": ["primary", "fallback", "third"],
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+            "OPENCODE_MODEL_LIMITS": {},
+            "OPENCODE_MODEL_USAGE": [],
+            "OPENCODE_LAST_USED_MODEL": None,
+            "TriageUnavailable": FakeTriageUnavailable,
+            "VisionUnavailable": RuntimeError,
+            "_opencode_provider_limit": lambda raw: (
+                ("provider_free_limit", 123456) if "provider.free-limit" in raw else (None, None)
+            ),
+            "parse_opencode_json_events": lambda raw: {"decision": "keep"},
+        }
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "provider-free-limit-fallback", "exec"), namespace)
+
+        result = namespace["_run_opencode_json"]("source prompt", context="new source 101")
+
+        model_args = [
+            call.args[0][call.args[0].index("--model") + 1]
+            for call in calls.call_args_list
+        ]
+        self.assertEqual(result, {"decision": "keep"})
+        self.assertEqual(model_args, ["primary", "fallback"])
+        self.assertEqual(calls.call_count, 2)
+        self.assertEqual(
+            [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
+            [("primary", "provider_free_limit"), ("fallback", "inference_ok")],
+        )
+        self.assertEqual(namespace["OPENCODE_EXHAUSTED_MODELS"], {"primary"})
+        self.assertEqual(namespace["OPENCODE_MODEL_LIMITS"], {"primary": 123456})
+        self.assertEqual(namespace["OPENCODE_LAST_USED_MODEL"], "fallback")
+        self.assertEqual(namespace["OPENCODE_MODEL_ROTATION_INDEX"], 2)
+        self.assertEqual(namespace["_opencode_text_model_candidates"](), ["third", "fallback"])
+
+
     def test_invalid_json_output_becomes_a_partial_triage_error(self):
         import subprocess
         from types import SimpleNamespace
