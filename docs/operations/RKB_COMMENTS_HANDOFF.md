@@ -130,7 +130,7 @@ The original v19 one-run plan, its 0/8 attempt count, its v18 starting-state dir
 
 ## Persistent Task Launcher state
 
-- Goal remains `rkb-comments`, lane `comments`, 20-minute interval. This Handoff remains the configured `goal_ref`.
+- Goal remains `rkb-comments`, lane `comments`, 20-minute interval; the persistent goal_prompt was refreshed on 24.12.2026 with dynamic evidence precedence so newer receipts/Worklog/Handoff supersede the dated v23/v24 baseline. Launcher lane is active; current run_count=23 counts ChatGPT windows, not Kaggle pushes. This Handoff remains the configured `goal_ref`.
 - Do not hardcode a Task Launcher window-job ID here. Resolve the lane's current `last_job_id` from goal state; Launcher `run_count` is the number of recurring ChatGPT windows, not the Kaggle kernel version or the 8-attempt push counter. A window/job ID never proves a Kaggle provider run.
 - Older scheduled-job IDs and scheduler snapshots in the historical Worklog are not the current job. Do not recreate the goal or start a manual replacement chat. The recurring goal must continue from this Handoff and the root Worklog.
 
