@@ -89,3 +89,16 @@ The goal is incomplete. Still required: five comparable real runs, balanced moni
 ## Continuous memory rule
 
 Append every material observation, decision, test, launch, result or blocker immediately to the **root** `RKB_COMMENTS_WORKLOG.md`. Refresh this Handoff whenever current state or next action changes. Read back both files before dependent risky work. The Worklog is chronological evidence; this Handoff is the current state and next action. Persistent memory supports the execution cycle; it must never replace it.
+
+
+## Current v19 staging state — 2026-12-24T11:26:50.701Z
+
+- The exact v19 staging artifacts are now saved in the established RKB runtime workspace and read back:
+  - Notebook `scripts/.tmp_rkb_comments_v19_notebook_20261224.ipynb`: 267,241 bytes, SHA-256 `1eedb3a24f1111020ecf6fb25affaa406fb440ff896bac41afcdf81a2355e0fd`; six-cell JSON; embedded `SOURCE_COMMIT=7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`; source blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`.
+  - Launcher `scripts/.tmp_rkb_comments_v19_launcher_20261224.py`: 33,406 bytes / 784 lines, SHA-256 `472822891701311134c2a7e016ffe431a76c8a5fcbd712c3060764bf90871aa6`; Python AST parse PASS; exactly one `kernels_push`; previous kernel version 18, expected output version 19; source checkpoint v18 exact SHA `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; runtime-only `discovery_pages_per_run=1`.
+- The readback verifier returned `status=verified` in operation `op_9bc63e9a7fd4d50c8c259d5a`. Its helper was removed with exact hash guard; file_stat confirms absent. The two v19 staging files remain.
+- This was staging/validation only: **no Kaggle push, run, inference, VK write, comment/post or PR merge/deploy occurred**. Attempt usage remains 0/8 until the single v19 push is invoked.
+- Latest Worklog evidence is saved and read back at blob `ad5dbb3874d89591dc398994c0bef421c209251c` (commit `47b9dd094235789bf86f427e8cc0fc0600a3d1c1`).
+- Persistent recurring goal: last read says job `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98` is queued / not_started with no chat ID; it is not an active Kaggle run. The current window remains job `fe2b32d7-a24c-492a-8240-971f02a90626`. Do not create a manual replacement window. Reconcile this queued job and actual launcher/run evidence once before push; if a v19 push exists, inherit it. Otherwise, with kernel v18 COMPLETE and exact checkpoint verified, invoke the staged launcher once as attempt 1/8.
+
+**Immediate next action:** one final exact reconciliation of current Task Launcher delivery plus the existing launcher output root / direct-operation history; then invoke the staged launcher through the established DevCoveer RKB job path exactly once. Save the returned job ID and any launch intent/partial receipt immediately. Let the 10–30+ minute Kaggle run continue across scheduled windows; do not wait synchronously.
