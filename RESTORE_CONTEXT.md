@@ -1209,3 +1209,11 @@ The launcher handoff and explicit shared context are now separated from the deta
 The shared context is not optional and must be updated after each material window. Each window must inspect the latest Notebook and actual run outputs visually, compare all monitor/crawler metrics, make evidence-backed engineering decisions, apply the smallest justified existing-path change, and verify via the next real run when safe. The scope ends at shortlist preparation; final comment writing, comment research and publication remain downstream.
 
 No new Kaggle run was launched while correcting the goal identity/context. The most recent live monitor baseline remains v18 / run rkb-vk-comments-monitor-2612232330a63dfc; see §9.18.
+
+## 9.31. Continuous project memory and 20-minute independent windows — 24.12.2026
+
+The owner clarified the required memory behavior: reading a handoff at startup and writing one summary at the end is insufficient. Every window must persist material discoveries and decisions while working. RKB_COMMENTS_HANDOFF.md is the current live memory; RKB_COMMENTS_WORKLOG.md is the append-only record of observations, hypotheses, accepted/rejected options, changes, tests, failures, blockers and next actions. The sequence is observe → decide what matters → append worklog → update current handoff if state changed → proceed. Do not leave important learning only in chat.
+
+The goal runs every 20 minutes. This is an opportunity for an independent window, not a fixed Kaggle launch interval. Each window checks active prior work and actual Kaggle kernel/run status at prompt level. While another window/run is active or uncertain, the window performs read-only review and records useful findings; no duplicate run or conflicting shared write. No mutex/lease/service is to be added.
+
+The goal_ref points directly to RKB_COMMENTS_HANDOFF.md. The start prompt must identify goal_id=rkb-comments, lane_id=comments and repository=onedayonemasterpiece/rkb-comment, and explicitly reject other project contexts.
