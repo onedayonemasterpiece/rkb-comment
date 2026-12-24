@@ -1433,3 +1433,64 @@ class VKMonitorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    def test_legacy_pending_candidates_failing_ur025_are_abstained_without_losing_provenance(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        invalid_triage = {
+            "decision": "maybe", "history_relevance": "plausible",
+            "regional_relevance": "explicit", "historical_anchor": "plausible",
+            "commentability": "medium", "social_fit": "appropriate",
+            "media_unverified": False,
+        }
+        valid_triage = {
+            "decision": "keep", "history_relevance": "strong",
+            "regional_relevance": "explicit", "historical_anchor": "strong",
+            "commentability": "high", "social_fit": "appropriate",
+            "media_unverified": False,
+        }
+        store.save_wall_page(-99, [
+            {"id": 901, "date": 100, "text": "Legacy maybe post",
+             "_rkb_triage": {"deterministic_prefilter": {}, "opencode": invalid_triage}},
+            {"id": 902, "date": 200, "text": "Current high-confidence post",
+             "_rkb_triage": {"deterministic_prefilter": {}, "opencode": valid_triage}},
+        ])
+        self.assertEqual(store.enqueue_candidates(), 2)
+        invalid_id = candidate_id(-99, 901)
+        original = store.db.execute(
+            "SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=901"
+        ).fetchone()["triage_json"]
+        now = now_utc()
+        with store.db:
+            store.db.execute("""
+              INSERT INTO effects(owner_id,post_id,candidate_id,request_key,stage,mode,draft_sha,
+                provider_comment_id,published_at,created_at,updated_at)
+              VALUES(?,?,?,?, 'preview_reserved','preview',?,NULL,NULL,?,?)
+            """, (
+                -99, 901, invalid_id, store._key(-99, 901),
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                now, now,
+            ))
+
+        reconciled = store.reconcile_noncompliant_pending_candidates()
+        self.assertEqual(reconciled, {"count": 1, "candidate_ids": [invalid_id]})
+        self.assertEqual(
+            store.db.execute(
+                "SELECT status FROM candidate_queue WHERE candidate_id=?", (invalid_id,)
+            ).fetchone()["status"],
+            "abstained",
+        )
+        saved_review = store.db.execute(
+            "SELECT decision,result_json FROM candidate_reviews WHERE candidate_id=?", (invalid_id,)
+        ).fetchone()
+        self.assertEqual(saved_review["decision"], "abstain")
+        self.assertEqual(json.loads(saved_review["result_json"])["original_triage_json"], original)
+        effect = store.db.execute(
+            "SELECT stage,mode,provider_comment_id,published_at FROM effects WHERE owner_id=-99 AND post_id=901"
+        ).fetchone()
+        self.assertEqual(tuple(effect), ("preview_reserved", "preview", None, None))
+        self.assertEqual(store.reconcile_noncompliant_pending_candidates(), {"count": 0, "candidate_ids": []})
+
+        claimed = store.claim_pending_candidates("current-run", limit=1)
+        self.assertEqual([x["candidate_id"] for x in claimed["candidates"]], [candidate_id(-99, 902)])
+        store.close()
+

@@ -1330,6 +1330,66 @@ class Portfolio:
                 inserted += cur.rowcount
         return inserted
 
+    def reconcile_noncompliant_pending_candidates(self) -> dict[str, Any]:
+        """Quarantine legacy pending rows that cannot pass UR-025 without losing provenance."""
+        request_key = "system:ur025-legacy-reconcile:v1"
+        now = now_utc()
+        rows = self.db.execute("""
+          SELECT q.candidate_id,q.owner_id,q.post_id,p.triage_json,e.stage AS effect_stage
+          FROM candidate_queue q
+          LEFT JOIN posts p ON p.owner_id=q.owner_id AND p.post_id=q.post_id
+          LEFT JOIN effects e ON e.owner_id=q.owner_id AND e.post_id=q.post_id
+          WHERE q.status='pending'
+          ORDER BY q.created_at,q.candidate_id
+        """).fetchall()
+        reconciled = []
+        with self.db:
+            for row in rows:
+                original_triage_json = row["triage_json"] or "{}"
+                try:
+                    wrapper = json.loads(original_triage_json)
+                except (TypeError, ValueError):
+                    wrapper = {}
+                triage = (
+                    wrapper.get("opencode")
+                    if isinstance(wrapper, Mapping) and isinstance(wrapper.get("opencode"), Mapping)
+                    else wrapper
+                )
+                if high_confidence_comment_candidate(triage if isinstance(triage, Mapping) else {}):
+                    continue
+
+                existing = self.db.execute(
+                    "SELECT decision FROM candidate_reviews WHERE candidate_id=?",
+                    (row["candidate_id"],),
+                ).fetchone()
+                if existing:
+                    queue_status = "reviewed" if existing["decision"] == "draft" else "abstained"
+                else:
+                    review = {
+                        "decision": "abstain",
+                        "abstain_reason": "legacy_pending_candidate_does_not_pass_UR-025",
+                        "gate": "UR-025",
+                        "original_triage_json": original_triage_json,
+                        "effect_stage": row["effect_stage"],
+                    }
+                    self.db.execute("""
+                      INSERT INTO candidate_reviews(candidate_id,request_key,decision,result_json,reviewed_at)
+                      VALUES(?,?,?,?,?)
+                    """, (
+                        row["candidate_id"], request_key, "abstain",
+                        json.dumps(review, ensure_ascii=False, sort_keys=True), now,
+                    ))
+                    queue_status = "abstained"
+
+                updated = self.db.execute("""
+                  UPDATE candidate_queue
+                  SET status=?,claim_request_key=NULL,lease_until=NULL,updated_at=?
+                  WHERE candidate_id=? AND status='pending'
+                """, (queue_status, now, row["candidate_id"]))
+                if updated.rowcount:
+                    reconciled.append(str(row["candidate_id"]))
+        return {"count": len(reconciled), "candidate_ids": reconciled}
+
     def list_pending_candidates(self, limit: int = 30) -> list[dict[str, Any]]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("candidate limit must be 1..100")
@@ -2037,6 +2097,7 @@ def run_preview_cycle(
         return grouped_counts(sql, params)
 
     store.start_run(run_id)
+    queue_reconciliation = store.reconcile_noncompliant_pending_candidates()
     monitored_before = monitored_counts()
     crawler_before = crawler_counts()
     crawler_pending_before = crawler_counts("new")
@@ -2057,6 +2118,7 @@ def run_preview_cycle(
         "opencode_decision_excluded": 0,
         "high_confidence_gate_passed": 0, "high_confidence_gate_rejected": 0,
         "opencode_triage_errors": 0,
+        "candidate_queue_ur025_legacy_abstained": queue_reconciliation["count"],
         "shortlisted_posts_saved": 0,
         "discovery_pages": 0, "new_sources_discovered": 0, "source_samples": 0,
         "source_sample_attempts": 0, "crawler_sample_posts_fetched": 0,

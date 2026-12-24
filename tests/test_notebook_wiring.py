@@ -439,6 +439,13 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
         self.assertIn('if triage.get("social_fit") == "intrusive"', runtime)
         self.assertIn('refined["social_fit"] = initial_triage["social_fit"]', runtime)
 
+    def test_commercial_workshops_and_public_events_are_not_intrusive_by_default(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn("не ставь social_fit=intrusive только потому", runtime)
+        self.assertIn("анонсирует мастер-класс, экскурсию или публичное мероприятие", runtime)
+        self.assertIn("исторической релевантности и commentability", runtime)
+
     def test_rkb_screen_runs_after_optional_visual_refinement(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
