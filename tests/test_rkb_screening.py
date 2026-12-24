@@ -4,6 +4,7 @@ import unittest
 from types import SimpleNamespace
 
 from prototype.rkb_screening import (
+    AsyncSearchBridge,
     normalize_search_result,
     summarize_search_results,
     validate_assessment,
