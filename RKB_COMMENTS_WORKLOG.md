@@ -765,3 +765,29 @@ Goal/lane/job: `rkb-comments` / `comments` / `0ba42fe4-2c0d-4d9b-9092-fbf3504994
 - Canonical Handoff content at this point is blob 090ba5ec4ef0c4734c0265307d2f7522c222df96. This Worklog entry is the append-only evidence; the Handoff pointer will be refreshed to its new blob after this append.
 - Do not create more documentation-only commits to try to trigger Actions. No workflow_dispatch is configured, and no existing job can be rerun. Next useful action belongs to the normal PR Actions route when it produces a real run; inspect exact head and test outcome before any Kaggle attempt 2/8.
 - v19 remains terminal ERROR, one push/attempt 1/8; no second push, VK write, comment/post, merge or deployment. Lane acceptance remains incomplete.
+
+
+## 2026-12-24T12:25:30Z — live boundary rechecked; v19 is terminal and v18 checkpoint bytes remain unavailable
+
+Goal/lane/window: `rkb-comments` / `comments` / `9d5a6c22-23f0-452d-941c-58b6b2232739`.
+
+### Current control state
+
+- Persistent goal readback: enabled, lane `comments`, 20-minute interval, `run_count=8`, latest job is this window, next scheduled launch `2026-12-24T12:42:10.185Z`. The current Task Launcher job is `sent/started`; it is not a Kaggle run.
+- Existing PR #1 remains open and unmerged, head `3a8f8c5993be2c2fb5c395676ec2827ad81d8ce7`. Exact-head GitHub Actions lookup for `pull_request` returned no workflow runs; combined status returned an empty `statuses=[]`. The source-isolation regression test is present but **NOT RUN / NOT VERIFIED**.
+- `find_projects("rkb-comment")` still returns `not_found`. The only resolved workspace is `regional-knowledge-base`, main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`; it has unrelated tracked modifications and many existing RKB/Kaggle artifacts. It was read-only and left untouched.
+- The latest recorded RKB launcher start is still operation `op_f77854e495a1d3f87feda538`, sequence 77428, job `job_b2271f2b65ede66854e8428e`; there is no later `job_start` in the recent operation ledger. The associated v19 run is the only post-registration push found: attempt **1/8**. No new push was made in this window.
+
+### Exact Kaggle/runtime evidence and boundary
+
+- Both direct Kaggle reads, `get_notebook_info` and `get_notebook_session_status`, returned the exact denial `Permission 'kernels.get' was denied` for `zigomaro/rkb-vk-comments-monitor` (kernel ID 154177798). Therefore the current live kernel version/session state is **NOT VERIFIED** in this window. No alternate Kaggle endpoint was tried.
+- Read-only local receipt inspection reconfirms v19 run `rkb-vk-comments-monitor-26122411272456c2`, version 19, terminal `ERROR`, completed at `2026-12-24T11:41:28.732787Z`; `comments_or_posts_sent=false`. Its inner monitor has empty metrics and null run/status/stop fields. Mandatory `preview-outbox.json`, `run-receipt.json` and `triage-audit.json` are absent. The downloaded v19 SQLite file is partial and is not a valid continuation checkpoint.
+- v19's input metadata points to the exact previous v18 state Dataset and records the expected v18 checkpoint SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; this is provenance metadata, not the database bytes.
+- The exact retained v18 run directory `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc` contains its run receipt, Preview and triage audit, but its directory listing does **not** contain `output/vk-monitor.sqlite3`. The earlier independent readback is historical evidence only (872,448 bytes and the SHA above); do not reconstruct or restore a database from its hash.
+- The current Notebook still has the corrected OpenCode V2 configuration (`websearch=False`; `webfetch` denied for `*`) in blob `d85ebd09e2a6706e863933edcab2323f930e7b40`; the corresponding regression test is in blob `7fb0d72e5c8109e20343c24a887ec4e62bb668ee`. Remote presence is verified; test execution and post-fix live runtime isolation are not. `RKB_LOCAL_SEARCH` remains intentionally unbound; preserve `unavailable`, with no web fallback.
+
+### Decision and next action
+
+- **No push**: attempt count remains 1/8. Do not retry v19, use its partial SQLite, launch a smoke run, weaken UR-025, or route around the Kaggle permission denial.
+- The next safe continuation requires the owner to restore `kernels.get` permission for the connected Kaggle account **or** provide the exact v18 SQLite bytes via the already-approved launcher artifact path, with expected size 872,448 bytes and SHA-256 above. Then re-attest the live kernel/run and checkpoint through the existing path. The current-code tests and post-fix run remain outstanding.
+- No VK write/comment/post, source change, merge, deployment, or cleanup occurred. Acceptance remains incomplete; `goal_done=false`.
