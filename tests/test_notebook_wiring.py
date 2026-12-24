@@ -585,6 +585,72 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         self.assertIn('run_result["run_id"]', preview)
         self.assertIn("max_requests=80", source)
 
+    def test_opencode_text_timeout_advances_to_next_model_without_retrying_same_context(self):
+        import subprocess
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+        wanted = {
+            "_opencode_text_model_candidates",
+            "_advance_opencode_text_model",
+            "_run_opencode_json",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in wanted
+        ]
+        self.assertEqual({node.name for node in helpers}, wanted)
+
+        calls = Mock(side_effect=[
+            subprocess.TimeoutExpired(cmd=["opencode"], timeout=180),
+            SimpleNamespace(returncode=0, stdout="{}", stderr=""),
+        ])
+        fake_subprocess = SimpleNamespace(TimeoutExpired=subprocess.TimeoutExpired, run=calls)
+
+        class FakeTriageUnavailable(RuntimeError):
+            def __init__(self, reason, *, context=None, retry_after_ms=None):
+                super().__init__(reason)
+                self.reason = reason
+                self.context = context
+                self.retry_after_ms = retry_after_ms
+
+        namespace = {
+            "Path": Path,
+            "subprocess": fake_subprocess,
+            "OPENCODE_BIN": "opencode",
+            "OPENCODE_MODEL": "primary",
+            "OPENCODE_WORKDIR": ROOT,
+            "OPENCODE_ENV": {},
+            "OPENCODE_TIMEOUT_SECONDS": 180,
+            "OPENCODE_TEXT_MODEL_POOL": ["primary", "fallback"],
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+            "OPENCODE_MODEL_LIMITS": {},
+            "OPENCODE_MODEL_USAGE": [],
+            "OPENCODE_LAST_USED_MODEL": None,
+            "TriageUnavailable": FakeTriageUnavailable,
+            "VisionUnavailable": RuntimeError,
+            "_opencode_provider_limit": lambda raw: (None, None),
+            "parse_opencode_json_events": lambda raw: {"decision": "review"},
+        }
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "opencode-timeout-fallback", "exec"), namespace)
+
+        result = namespace["_run_opencode_json"]("source prompt", context="new source 1")
+
+        self.assertEqual(result, {"decision": "review"})
+        self.assertEqual(calls.call_count, 2)
+        self.assertEqual(calls.call_args_list[0].args[0][calls.call_args_list[0].args[0].index("--model") + 1], "primary")
+        self.assertEqual(calls.call_args_list[1].args[0][calls.call_args_list[1].args[0].index("--model") + 1], "fallback")
+        self.assertEqual(
+            [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
+            [("primary", "timeout"), ("fallback", "inference_ok")],
+        )
+        self.assertEqual(namespace["OPENCODE_LAST_USED_MODEL"], "fallback")
+        self.assertEqual(namespace["OPENCODE_MODEL_ROTATION_INDEX"], 0)
+
     def test_opencode_text_models_rotate_and_skip_a_model_after_its_own_free_limit(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
