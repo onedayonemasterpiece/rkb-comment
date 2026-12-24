@@ -1919,3 +1919,22 @@ Goal: rkb-comments; lane: comments; Task Launcher job: 164099df-acbd-40bc-a10f-f
 - v18 six-post gold-set receipt gap remains. It predates persisted rkb_queries; its gold-set file contains subject notes and prior result summaries, not a recoverable original query plan with exact passage IDs/counters. Do not claim the old query plan was executed exactly. Next step: bounded read-only searches from the exact post topics; report actual request counts and any not_found_in_checked_queries precisely.
 - Acceptance remains incomplete: only one latest valid v25 data run after final tuning, monitor wall scan 0/0, no five comparable accepted cycles, no two consecutive clean post-tuning audits, profile backlog increased by 18 in v25, no live confirmation of eight-model round-robin/source isolation (v26 had no usable usage ledger), v18 evidence receipts still incomplete. Preserve UR-025 and goal_done=false.
 - No Kaggle push/run/retry, RKB database write, VK write/comment/post/reply, PR merge/deploy or shared-workspace mutation.
+
+
+## 2026-12-24T22:49:24.677Z — v18 six-candidate RKB evidence backfill
+
+Goal: `rkb-comments`; lane: `comments`; Launcher job: `2877fb7d-cb31-441f-9fb2-c9c7a844a3c2`.
+
+### Reconciled state and work performed
+
+- Re-read current Handoff override and the newest v26 launcher intent/receipt. v26 is attempt **8/8**, provider terminal **ERROR** (outer launcher receipt TIMEOUT), official output manifest empty, required outputs absent; its recovered SQLite (1,261,568 bytes, SHA-256 `9aefa96e7e26fb175878e2319633c04315cadd1a85d0257b639dd405292c3f7d`) is failed-run diagnostic data only, not a checkpoint.
+- Latest valid data checkpoint remains v25, inner monitor PARTIAL / provider COMPLETE, run `rkb-vk-monitor-20261224T181807Z`, SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; existing attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed **11/11**. Attempt budget exhausted: **no push/run/retry/v27**.
+- Fetched the complete v18 Preview from retained artifacts and reconstructed its six exact candidate IDs/permalinks and original post subjects. v18 predates persisted `rkb_queries`; no claim that its historical query plan was recovered.
+- Executed **12 actual authorized RKB MCP search requests**, exactly 2 per candidate, all 12 returned `status=ok`, 0 search failures; observed data/projection seq 66231/66231. Four follow-up fetches were attempted with the wrong identifier form (URN instead of the native search `id`) and returned `invalid_query/invalid_input`; 0 successful fetch payloads, and no evidence claim depends on them. No generic Web Search, no RKB DB write, and no Kaggle metric mutation.
+- Durable evidence, exact query strings, passage IDs, bibliographic locators, excerpts and classifications: [RKB_PREVIEW_EVIDENCE_v18_20261225.md](docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md). Outcomes: candidate 837 and 398 direct support; 1497 and 3183 contextual-only; 503 contextual-only overall (direct support only for early Königsberg cinema, not Villa Aron); 124 not-found-in-checked-queries (only an Hoffmann image caption). The file explicitly prevents false attribution between distinct fire stations, villas and film titles.
+- PR #1 remains OPEN / unmerged. Code-bearing blobs remain unchanged: Notebook `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, monitor module `cb3b4adc4fcb490d499471805ca4bd54d5441c25`, wiring tests `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`; latest exact source snapshot had offline suite 129/129, focused model-pool 3/3 and compileall exit 0. No Actions/CI claim for the moving documentation head.
+- Shared `regional-knowledge-base` workspace had unrelated dirty changes and was not modified; no local `rkb-comment` checkout was available. No merge/deploy. VK comments/posts/replies/writes = **0**.
+
+### Next executable step
+
+Continue the separate read-only crawler profile-intake versus assessment-capacity audit from retained v25/v26 receipts. Keep community/profile queues separate; do not tune caps from a single partial run. Preserve UR-025. Goal remains active/incomplete: `goal_done=false`.
