@@ -689,3 +689,11 @@ Goal/lane/job: `rkb-comments` / `comments` / `85feb2b1-eba1-4670-b97a-475a1b5b61
 - No second Kaggle push, VK write, comment/post, merge, or deploy occurred. Next: focused test/CI, then complete the existing local RKB reader binding; only after those and exact checkpoint lineage may a future Kaggle launch be considered as attempt 2/8. Never retry v19 or fabricate its missing artifacts.
 - Lane remains incomplete: zero post-fix live runs, fewer than five comparable runs, throughput/backlog and full visual/manual audit criteria remain open, and no two consecutive final clean audited runs exist.
 
+## 2026-12-24T11:56:00Z — OpenCode V2 permission schema corrected against official docs
+
+- A follow-up check of the OpenCode V2 config and permissions documentation found that the first saved deny example used the older/incorrect `policies/tool.use` shape for the Web Fetch built-in action. The Web Search setting `websearch=false` was already correct; the Web Fetch rule must use `permissions: [{action: "webfetch", resource: "*", effect: "deny"}]`.
+- Corrected the existing Notebook config and the same regression assertion. This keeps the change at the exact same config boundary and adds no new mechanism.
+- Final remote readback: Notebook blob `d85ebd09e2a6706e863933edcab2323f930e7b40`; test blob `7fb0d72e5c8109e20343c24a887ec4e62bb668ee`; commits `d13964be45d01fcd968c9e59a97b9a96e5d6da5b` and `c15447461e9e4f4658690b7bad2f34ebeed5be02`.
+- OpenCode docs confirm `websearch=false` removes the Web Search tool from model requests; V2 permissions list `webfetch` as its own action and `deny` blocks the operation. References: https://opencode.ai/docs/websearch/ and https://opencode.ai/docs/permissions/.
+- The earlier `policies/tool.use` config is superseded and must not be copied. The current Notebook now uses the documented V2 permission action. Regression test/CI execution and actual post-fix Kaggle runtime confirmation are still NOT RUN.
+
