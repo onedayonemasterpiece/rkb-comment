@@ -258,7 +258,7 @@ At the end of every window that establishes a result:
 - link the exact receipt and artifact location; include zero metrics and stop reason;
 - do not call a docs update, CI pass, queued launch or Kaggle kernel COMPLETE a product success without the inner receipt and state readback.
 
-Only one lane may operate this project goal. Do not launch parallel windows against the same Kaggle kernel/checkpoint.
+Keep one configured lane for this project. Multiple independent windows may exist on the 20-minute cadence, but only one may perform a shared Notebook/code/config write or Kaggle run at a time. Any window that finds an active or uncertain predecessor/run must remain read-only, save its findings to RKB_COMMENTS_WORKLOG.md and update the live handoff; it must not race the active operation.
 
 ## 8. Devserver simplicity is mandatory
 
