@@ -680,5 +680,73 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         self.assertIn('"opencode_text_model_pool_ids": list(OPENCODE_TEXT_MODEL_POOL)', cycle)
 
+
+    def test_invalid_json_output_becomes_a_partial_triage_error(self):
+        import subprocess
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(
+            cell["source"] for cell in notebook["cells"]
+            if cell.get("id") == "rkb-opencode-runtime"
+        ))
+        tree = ast.parse(runtime)
+        wanted = {
+            "_opencode_text_model_candidates",
+            "_advance_opencode_text_model",
+            "_run_opencode_json",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in wanted
+        ]
+        self.assertEqual({node.name for node in helpers}, wanted)
+        calls = Mock(return_value=SimpleNamespace(
+            returncode=0, stdout="provider returned no JSON", stderr=""
+        ))
+        fake_subprocess = SimpleNamespace(TimeoutExpired=subprocess.TimeoutExpired, run=calls)
+
+        class FakeTriageUnavailable(RuntimeError):
+            def __init__(self, reason, *, context=None, retry_after_ms=None):
+                super().__init__(reason)
+                self.reason = reason
+                self.context = context
+                self.retry_after_ms = retry_after_ms
+
+        namespace = {
+            "Path": Path,
+            "subprocess": fake_subprocess,
+            "OPENCODE_BIN": "opencode",
+            "OPENCODE_MODEL": "primary",
+            "OPENCODE_WORKDIR": ROOT,
+            "OPENCODE_ENV": {},
+            "OPENCODE_TIMEOUT_SECONDS": 180,
+            "OPENCODE_TEXT_MODEL_POOL": ["primary"],
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+            "OPENCODE_MODEL_LIMITS": {},
+            "OPENCODE_MODEL_USAGE": [],
+            "OPENCODE_LAST_USED_MODEL": None,
+            "TriageUnavailable": FakeTriageUnavailable,
+            "VisionUnavailable": RuntimeError,
+            "_opencode_provider_limit": lambda raw: (None, None),
+            "parse_opencode_json_events": lambda raw: (_ for _ in ()).throw(
+                ValueError("OpenCode output did not contain a JSON object")
+            ),
+        }
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "invalid-json-triage", "exec"), namespace)
+
+        with self.assertRaises(FakeTriageUnavailable) as raised:
+            namespace["_run_opencode_json"]("post prompt", context="post 7302")
+
+        self.assertEqual(raised.exception.reason, "invalid_json")
+        self.assertEqual(raised.exception.context, "post 7302")
+        self.assertEqual(calls.call_count, 1)
+        self.assertEqual(
+            [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
+            [("primary", "invalid_json")],
+        )
+
 if __name__ == "__main__":
     unittest.main()
