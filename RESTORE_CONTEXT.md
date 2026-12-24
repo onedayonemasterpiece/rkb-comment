@@ -1048,3 +1048,13 @@ The RKB main worktree's recovery snapshot shows another active owner request, `r
 - Root: different sync/async contracts. The existing PG pool and encoder require one persistent async loop.
 - Kept one in-process loop bridge instead of converting the existing monitor pipeline or introducing a service/queue.
 - Distinguished test: repeated async searches execute on the same loop/thread; timeout cancels and marks the bridge unusable.
+
+
+## 9.24. Async bridge CI acceptance and current handoff — 24.12.2026
+
+- The bridge patch was first committed at `a6b0f8d`; its first unit-test run exposed a missing import of `AsyncSearchBridge` in the test module (five NameErrors; other tests passed). The test-only import was fixed in `1ad974d7254887384f6b35e7454d8425f6a44a07`.
+- Exact HEAD `1ad974d...` passed GitHub Actions workflow `51481425833`, job `159094672702`: both `Compile source and tests` and `Run unit tests` succeeded.
+- Notebook wiring embeds the exact canonical `prototype/rkb_screening.py`; test source-sync remains in place. The bridge tests prove persistent loop/thread reuse, timeout cancellation and fail-closed behavior, non-awaitable/reentrant/closed rejection.
+- This is unit/wiring acceptance only. It does not prove a real PG pool, BGE model or local fused_search is bound. Exact owner-controlled PG Dataset pin remains unavailable through the current authorized Kaggle metadata connector. `RKB_LOCAL_SEARCH` remains disabled/unbound.
+- Latest branch/PR head at handoff: `1ad974d7254887384f6b35e7454d8425f6a44a07`; PR #1 open/unmerged. Latest live monitor still v18; no new Kaggle run, Dataset restore, BGE load, VK post or VK comment occurred.
+- Next implementation step: when the exact Dataset pin is available, use `bind_rkb_local_search` with initialization, async search and close callbacks. Create one PG async pool and one resident pinned BGE encoder on the bridge loop, call the existing `fused_search` with source-only filters and the `rkb_reader` role, run v18 gold cases, and record actual RSS/CPU/disk/latency. Do not invent a Dataset slug/version or interfere with RKB kernel v457.
