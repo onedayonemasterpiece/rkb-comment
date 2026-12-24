@@ -65,7 +65,7 @@ Do not infer a fixed free limit or quota reset interval from these runs. v11/v12
 - PR #1 current code/test baseline at the goal setup: tested code/test commit 6610577008888c6bfc7586eb6c4b3964756f483c; later PR changes up to the docs handoff are documentation-only. Always reread current PR head before working.
 - The latest known live monitor output/checkpoint is v18. Do not rerun an old kernel version or restore v15; use the v18 SQLite checkpoint lineage.
 - The initial Task Launcher registration was mistakenly created as rkb-shortlist. That goal is paused. Its first job 39695959-2c1c-4026-924f-c0d65dbd98a7 was sent and reported started in chat https://chatgpt.com/c/6b2ce67b-a3bc-83eb-a63d-149e6dd8ab9b. Reconcile its terminal state before starting another job against the same Notebook/checkpoint. Do not duplicate its run or assume its work is complete.
-- Correct registration must be rkb-comments, one lane only, with this handoff/goal/context linked, and must not inherit context from an unrelated task or project.
+- Correct goal is now registered as rkb-comments with unique lane ID comments, 30-minute interval and goal_ref pointing to RKB_COMMENTS_HANDOFF.md (which links the goal contract and this shared context). It is deliberately paused with run_count=0 until the mistaken started window reaches a terminal state; this prevents parallel work on the same Notebook/checkpoint. Once reconciled, activate this exact goal without changing its ID or lane.
 
 ## How every window updates this context
 
