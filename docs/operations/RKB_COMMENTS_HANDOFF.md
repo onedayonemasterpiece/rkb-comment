@@ -1,3 +1,19 @@
+## Current execution override — root-discovery relation starvation identified (2026-12-25)
+
+This newest override supersedes older next-step text where it conflicts.
+
+- **PR #1:** OPEN / unmerged. Live HEAD before this documentation batch: 76ffc9e0f71e93d789472a2a221ce5625c2cc39a. Re-fetch PR #1 HEAD before branch-dependent changes. No code change in this window. Current code blobs: Notebook 017242bf2eb9b3e6da96149b34ede5f3d3496f32, prototype/vk_monitor.py cb3b4adc4fcb490d499471805ca4bd54d5441c25, tests/test_vk_monitor.py ecaab67c025f68cd41f8071b2e66659b86bc072d.
+- **Root-discovery fairness finding:** source selects relation queues in a fixed order (members → followers → friends → subscriptions), with no persistent relation cursor. If discovery_pages=1 and any members page remains pending, each run selects a members page before profile relations. This is distinct from profile sampling, which already persists profile_sample_last_relation and round-robins the four relations.
+- **Receipt pattern:** v21/v22/v23/v25 each used discovery_pages=1 and recorded community root attempted/scanned 1/1, profile root 0/0. v18 used discovery_pages=4 and recorded community 1 and profile 3. This is strong evidence consistent with fixed-priority starvation, but exact v25 SQLite discovery cursor rows were not readable; actual existence of pending profile root rows is not asserted.
+- Existing discovery round-robin test covers four relations within one four-page run only. Existing profile-sampling rotation test is a separate behavior. Missing test: four sequential runs with discovery_pages=1, members queue intentionally kept incomplete, and persistent expected root relation order members/followers/friends/subscriptions.
+- **Minimal next code step:** use existing state_meta (get_meta/set_meta) for discovery_last_relation, rotate the relation-order before page selection, persist it only after a page result is accepted (including privacy-blocked persisted results), and leave pointer unchanged on rate-limit/request-budget interruption. Add the above regression test; update the self-contained Notebook embedded source and source marker in lockstep. Run exact full tests and wiring checks on current live PR HEAD. No new service/schema/queue/cap or broader redesign.
+- **Latest valid checkpoint:** v25 run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11. v26 remains final attempt 8/8, provider ERROR, official output manifest empty; recovered SQLite diagnostic only.
+- **Attempt limit:** all 8 Kaggle pushes consumed. Do not retry v26, create v27, push a new Notebook, create a Dataset or another kernel. The repaired model pool and timeout fallback remain offline-tested only; v25 did not prove the 8-model live pool.
+- Durable evidence files: [profile capacity audit](../research/RKB_PROFILE_CAPACITY_AUDIT_20261225.md); [v18 RKB candidate evidence](../research/RKB_PREVIEW_EVIDENCE_v18_20261225.md). Worklog append commit 27c21b6b27882abd50f7992711242655f3523bfe, blob 8fc440ab51ed510451f500fed5d932ba7d5af5e4.
+- No code/config/Kaggle/RKB database/VK/shared-workspace mutation; VK writes/comments/posts/replies = 0. No merge/deploy. Goal stays active/incomplete (goal_done=false).
+
+---
+
 ## Current execution override — profile capacity audit completed; no cap tuning (2026-12-25)
 
 This newest override supersedes the older next-step text where it conflicts. It records read-only analysis only; no code or Kaggle settings were changed.
