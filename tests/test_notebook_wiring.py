@@ -446,5 +446,74 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
         self.assertIn('refined["rkb_queries"] = list(result.get("rkb_queries") or [])', cycle)
 
 
+
+class OpenCodeInvalidPostOutputTests(unittest.TestCase):
+    def test_invalid_regional_relevance_is_recorded_as_a_partial_triage_error(self):
+        from typing import Any, Mapping
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(
+            cell["source"] for cell in notebook["cells"]
+            if cell.get("id") == "rkb-opencode-runtime"
+        ))
+        module = embedded_source("VK_MONITOR_SOURCE")
+
+        module_tree = ast.parse(module)
+        validator = next(
+            node for node in module_tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "validate_opencode_triage"
+        )
+        unavailable = next(
+            node for node in module_tree.body
+            if isinstance(node, ast.ClassDef) and node.name == "TriageUnavailable"
+        )
+        namespace = {"Any": Any, "Mapping": Mapping}
+        exec(compile(
+            ast.Module(body=[unavailable, validator], type_ignores=[]),
+            "vk-triage-validation", "exec",
+        ), namespace)
+
+        calls = {"inference": 0}
+        invalid_model_result = {
+            "post_id": 7301,
+            "decision": "keep",
+            "history_relevance": "strong",
+            "regional_relevance": "not-a-supported-region",
+        }
+
+        def fake_inference(prompt, *, context):
+            calls["inference"] += 1
+            self.assertEqual(context, "post 7301")
+            return invalid_model_result
+
+        runtime_tree = ast.parse(runtime)
+        post_triage = next(
+            node for node in runtime_tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "run_opencode_post_triage"
+        )
+        namespace.update({
+            "json": json,
+            "_attachment_references": lambda attachments: [],
+            "_copy_history_context": lambda post: [],
+            "_run_opencode_json": fake_inference,
+        })
+        exec(compile(
+            ast.Module(body=[post_triage], type_ignores=[]),
+            "opencode-post-triage", "exec",
+        ), namespace)
+
+        with self.assertRaises(namespace["TriageUnavailable"]) as raised:
+            namespace["run_opencode_post_triage"](
+                {"id": 7301, "date": 1, "text": "A historical local post", "attachments": []},
+                source_title="test source",
+                source_type="community",
+                source_region_context="Kaliningrad Oblast",
+            )
+
+        self.assertEqual(raised.exception.reason, "opencode_invalid_output")
+        self.assertEqual(raised.exception.context, "post 7301")
+        self.assertEqual(calls["inference"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
