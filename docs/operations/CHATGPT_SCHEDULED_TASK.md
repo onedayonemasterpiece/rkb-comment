@@ -1,5 +1,7 @@
 # One-off Preview: RKB VK source monitor
 
+> **Scope boundary:** this runbook also contains the downstream ChatGPT evidence-review/comment-drafting procedure. That downstream work is not part of the rkb-shortlist engineering goal. The goal prepares, measures and hands off the candidate shortlist only; it does not write or publish comments.
+
 Этот файл описывает текущий отладочный запуск, а не постоянно действующее расписание. Первый запуск — чтение напрямую из VK внутри приватного Kaggle Notebook; публикаций и комментариев VK нет.
 
 ## Источник оригинала
