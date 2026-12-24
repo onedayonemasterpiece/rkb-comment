@@ -1780,3 +1780,15 @@ This is the newest read-only continuation record. It supersedes older profile-ca
 - No code, Kaggle, RKB database, Dataset, kernel, VK or shared workspace writes. VK writes/comments/posts/replies = 0. No merge/deploy. Goal remains active/incomplete, goal_done=false.
 
 Next step: offline audit the current FIFO relation-rotation and stop/error handling tests; preserve all existing project state.
+
+
+## §9.30 Root-discovery relation fairness finding — 2026-12-25
+
+The current root-discovery implementation uses fixed relation order members → followers → friends → subscriptions without a persisted relation cursor. With discovery_pages=1 and at least one pending community members page, the members queue wins selection every time; profile-root relations are deferred. The source does alternate community and profile roots in Portfolio.sources(), and missing discovery_state rows are treated as incomplete, so the policy can starve profile roots under the stated condition.
+
+Receipts: v21, v22, v23 and v25 all had discovery_pages=1 and community root attempted/scanned=1/1 with profile roots 0/0. v18 had discovery_pages=4 and community/profile root pages 1/3. This is consistent with starvation, but SQLite cursor rows were not read; do not assert that profile roots were definitely pending in every run.
+
+The current test for root relation round robin exercises all four relations in one run at cap4, while the other test for profile sampling fairness covers the separate profile sample queue. Missing coverage is successive one-page runs with an intentionally incomplete members root. Proposed minimal repair: store discovery_last_relation in existing state_meta, rotate the root relation order, persist after an accepted discovery outcome (including privacy-blocked outcomes), and do not advance on rate-limit/request-budget interruption. Add a sequential one-page regression test. Update the self-contained Notebook embedded source/source marker in lockstep, test full suite and wiring on exact PR HEAD. No changes were made to code/tests/Notebook/config this window.
+
+Latest valid checkpoint remains v25, run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11. v26 is attempt 8/8 and provider ERROR with no official outputs; do not retry or create v27. All Kaggle attempts are exhausted. See docs/research/RKB_PROFILE_CAPACITY_AUDIT_20261225.md and docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md. VK writes/comments/posts/replies 0; no RKB DB write, shared workspace mutation, PR merge or deployment. Goal remains active/incomplete, goal_done=false.
+
