@@ -200,3 +200,11 @@ This supersedes the earlier expectation that the documentation synchronization w
 - The exact regression test and Notebook config remain present on the PR branch, but the test is NOT EXECUTED / NOT PASSED. The rkb-comment repository is not a registered DevCoveer project; do not run it in regional-knowledge-base.
 - Next: use the normal PR synchronization/Actions route when it produces a run, inspect that run against its exact head, and only then proceed. Re-attest the v18 checkpoint before any post-fix full run (attempt 2/8). Existing v19 remains terminal ERROR, attempt 1/8; never repeat it.
 - Lane remains incomplete; all acceptance criteria not yet proven remain open. No source code change, Kaggle push, VK write, comment/post, merge or deployment occurred in this window.
+
+
+## Final no-CI boundary — 2026-12-24T12:07:00Z
+
+- Latest root Worklog blob is e327c640c7385ef961e1bfff30641ea152541205. Its 12:07Z append records the final observed PR head 9215cc3c7372738fd4ad11abe32663ee67610e53, which had no pull_request/push workflow run and no combined commit status. PR #1 was open, unmerged and mergeable=false.
+- Do not create additional documentation-only commits to try to trigger Actions. The configured unit workflow has no workflow_dispatch trigger, and no existing job is available for rerun. The regression test is present but NOT EXECUTED / NOT PASSED.
+- Keep the existing source isolation fix unchanged. The next valid step is to inspect a real normal PR Actions run when one appears; only a passing exact-head suite plus v18 checkpoint re-attestation permits considering post-fix Kaggle attempt 2/8.
+- v19 remains terminal ERROR, one push/attempt 1/8; no repeat. No VK write/comment/post, merge or deployment. Lane remains incomplete (goal_done=false).
