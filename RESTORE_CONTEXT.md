@@ -1168,3 +1168,26 @@ This change does not add a VK write path, a publish capability, a new service, o
 - Exact RKB input is `zigomaro/rkb-pg-checkpoints@1164`; account identity and manifest/control metadata were verified through RKB's own publisher. The archive itself was not downloaded, restored or independently rehashed.
 - `RKB_LOCAL_SEARCH=None` remains intentional until a real rkb-comment consumer run has independent provider attestation for Dataset ref/version + notebook version + run ID, and the existing RKB native PG restore, read-only `rkb_reader` pool and pinned BGE runtime are wired and accepted.
 - No RKB kernel was stopped/restarted, no new Kaggle run was launched, no PG archive was restored, no PostgreSQL or BGE runtime was started, no deployment/schedule was activated, and no VK post/comment was written.
+
+
+## 9.28. Stage0 and standalone reader integration audit — 24.12.2026
+
+### What was verified
+
+- Read-only inspection of the RKB main worktree at `2fe836d741b45c821fbc4ebca245c6e269e0855f` confirmed an existing Stage0 path for version-qualified `kaggle-dataset://owner/slug/version/file` locators. `Stage0Spec.dataset_sources` derives `owner/slug/version`; `probe_stage0_datasets()` performs provider metadata and file-list/size preflight and detects a concurrent Dataset change.
+- That Stage0 preflight is not the final run attestation: it does not prove which Dataset version the consumer kernel actually mounted or bind it to that consumer's run ID/notebook version. The final gate is still `verify_mounted_dataset_base()`, which compares the independent `dataset_ref + dataset_version + notebook_version + run_id` observation to `DatasetBasePin` and hashes actual mounted bytes and manifest/control bindings.
+- The existing native restore is owned by RKB's WSS recovery path. `kaggle_recovery_phases.py` receives `dataset_base` and `dataset_observation` in the authenticated frame; `NativeSnapshotFactory.prepare_dataset_base()` checks the existing restore-owner binding and exact run identity. Its initialized-database capability is factory-owned and retains the candidate/identity/binding. It is not a standalone function that a separate Notebook can call with a dummy binding.
+- The SQL role `rkb_reader` limits database permissions after restoration; it does not replace the restore-owner capability or prove the origin/version of the mounted archive.
+- rkb-comment already has `bind_rkb_local_search()`, the persistent `AsyncSearchBridge`, and the `fused_search` result adapter. The current Notebook intentionally keeps `RKB_LOCAL_SEARCH=None`; the fail-closed result is `local_rkb_reader_not_bound`. Its missing component is a supported run-attested native restore/model/pool initializer, not another result-format adapter.
+
+### Consequence for the Dataset question
+
+The owner's observation of updates in the Kaggle Dataset interface is consistent with the actual RKB publisher's authenticated read-only observation of private `zigomaro/rkb-pg-checkpoints@1164`. The generic ChatGPT Kaggle connector's permission error came from a separate credential boundary and must not be used to infer that the Dataset is absent or not updating. The saved handoff's exact checkpoint remains v1164; a future successor must be pinned deliberately, not selected by an unversioned slug or “latest” alias.
+
+### Current safe state and next implementation seam
+
+- PR #1 remains open and unmerged. Branch `chatgpt/restore-kaggle-control-plane-20261222`; tested code/test HEAD remains `6610577008888c6bfc7586eb6c4b3964756f483c`; documentation-only handoff commits follow it.
+- Keep `RKB_LOCAL_SEARCH=None`. Do not invent WSS/controller identity or bypass the factory-owned capability. The next code change must provide a supported read-only restore composition for the separate consumer, or obtain a real RKB controller-issued capability for that exact run, while reusing Stage0 version-qualified inputs and the existing mounted-byte/native checks.
+- Only after that seam exists: attach the exact PG Dataset version to the rkb-comment run; attest the real ref/version/notebook-version/run-ID tuple; restore privately; load the exact pinned BGE model/tokenizer; create one bounded `rkb_reader` pool on the existing async bridge; run the complete v18 gold set and record disk/RSS/CPU/warm-query latency.
+- This update is documentation-only. No Kaggle run, PG archive download/restore, PostgreSQL/BGE startup, kernel/session change, deployment/schedule activation or VK write occurred.
+
