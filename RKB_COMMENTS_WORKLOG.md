@@ -917,3 +917,434 @@ Continue observing only job `job_d0a68c205fdf537a39ca3301` and Kaggle run `rkb-v
 - Keep the existing v21 job as the only active Kaggle run. Do not push another version, re-run v19/v20, or use the ChatGPT Kaggle connector. Do not interpret one failed artifact-listing route as evidence the artifacts or run do not exist; use the existing launcher/job and exact local artifact paths.
 - At terminal state, reconcile the same run's launcher receipt, provider log/status history, monitor run receipt, Preview, triage audit, model inventory/raw physical usage ledger, SQLite, and exact `runs.metrics_json` equality. Separate communities/profiles and monitor-wall/crawler-sample metrics; fill explicit zeros only from the complete run receipt/audit/DB. Verify live search isolation from the actual patched run before claiming acceptance.
 - No new Kaggle push, VK write, PR merge or deployment occurred. The persistent goal remains active; `goal_done=false`.
+
+
+## 2026-12-24T15:18:51.763Z — v21 terminal reconciliation, UR-025 shortlist audit, exact-HEAD regression suite
+
+### Run identity and provider reconciliation
+
+- Task Launcher window/job: `33c12207-07ea-4876-bf16-26f14cbece79`; lane remains `rkb-comments/comments`, 20-minute cadence. Window result is **done**, persistent goal is **not done**.
+- Canonical PR #1 is still OPEN / UNMERGED on `chatgpt/restore-kaggle-control-plane-20261222`; pre-checkout HEAD was `d3473008b7b68b751995557266d9ce24d1a4e995`. Do not merge or deploy.
+- The actual latest run was not v19: v19 (attempt 1/8) and v20 (attempt 2/8) are terminal ERROR and were not repeated. v21 is attempt **3/8**, one push only: run `rkb-vk-comments-monitor-2612241401c76239`, private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version **21**, DevCoveer job `job_d0a68c205fdf537a39ca3301`, operation `op_231ece3d36c7448857f9c261`. Runtime Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`, module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`.
+- DevCoveer job's terminal result projection was `interrupted/result_missing`; this did **not** mean Kaggle failed or the run was unknown. The exact existing operation was reconciled through the official Kaggle SDK against kernel version 21: provider terminal status **COMPLETE**, failure message empty; inner monitor run `rkb-vk-monitor-20261224T140617Z` status `complete`, stop stage `cycle_complete`, stop reason `completed`. No new push/run was made during reconciliation. The saved `launcher-receipt.json` is a `reconciled_launcher_receipt`; its reconciliation section explicitly records `original_launcher_receipt_missing=true` and the official-SDK status source.
+- Exact v18 input checkpoint used by v21 remained the verified Dataset `zigomaro/rkb-vk-comments-state-26122411272456c2`, 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; no replacement state Dataset was made at v21 preflight. The new complete v21 SQLite output is now available: **1,015,808 bytes**, SHA-256 `55a70728e4d9d6894742ba6e46d3a3753fd76dd3f3efd6db8c731f11a2f34713`. This is the next exact continuation checkpoint, after verifying the output manifest and the complete run row.
+
+### Required artifacts and consistency
+
+All required outputs are present; the output manifest reports version 21 and no missing required output:
+- `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612241401c76239/launcher-receipt.json` — 39,174 bytes, SHA-256 `496c303b6d552b28964ea67a7d41d69ef5f4d1c17f182f1e0971cd3463c43d4b`.
+- `.../output/run-receipt.json` — 12,829 bytes, SHA-256 `7bbb1e4e63c1066047e460c19891179b2c9b70e9757269b2b15166ee093d2453`.
+- `.../output/preview-outbox.json` — 69,272 bytes, SHA-256 `9915e960637acd096c4c7d3b8c31e31134e906eeba1cd4de280e9234250e18b7`.
+- `.../output/triage-audit.json` — 222,669 bytes, SHA-256 `f501a338674abb0bad7b28f3e522212ec4d639e192265fedcc93f239057a2e54`.
+- `.../output/opencode-model-inventory.json` — 2,119 bytes, SHA-256 `a595a6e1d84043c8778eea6c8133485fece5c1d16ed3b454b0f8039b1e5552b3`.
+- `.../output/vk-monitor.sqlite3` — 1,015,808 bytes, SHA-256 `55a70728e4d9d6894742ba6e46d3a3753fd76dd3f3efd6db8c731f11a2f34713`.
+- `.../output-manifest.json` lists all above files and their matching byte counts / SHA-256 values. Required output set has no omissions.
+- Inner receipt contains **140 metrics**. Readback confirms SQLite `runs.metrics_json` exactly equals the final `run-receipt.json` metrics object. Full metrics, including zero-valued counters and raw physical-model usage rows, are retained verbatim below.
+
+### v21 monitor and crawler metrics
+
+- Active guide registry loaded read-only: **209 total = 110 communities + 99 profiles**.
+- Permanent monitor roster: communities **112 → 112**, profiles **99 → 98**. Monitor selected/scanned/blocked: communities **14 / 14 / 0**, profiles **14 / 13 / 1**.
+- Monitor wall: **27 pages**, **2,449 items fetched**, **11 skipped**, **27 new posts seen**. Deterministic prefilter: **26 passed / 1 excluded**. OpenCode post triage: **26 attempted / 26 assessed / 0 errors**; decisions **10 keep / 5 maybe / 11 exclude**. High-confidence gate: **9 passed / 1 rejected**. Candidate queue: pending **27 before**, **9 enqueued**, pending **36 after enqueue**, **9 claimed in this run**, pending **32 after claim**; physical table readback **51 rows = 32 pending + 19 claimed**. The nine preview IDs are present in the queue with status `claimed`, match the nine outbox entries, and are unique by `owner_id + post_id`.
+- UR-025 check on every item in the current preview-outbox: **9/9 pass** all six conjunctive fields (decision keep; history_relevance strong; historical_anchor strong; regional_relevance explicit/implicit/comparison; commentability high; media_unverified false); all nine have non-intrusive social fit. One additional model `keep` (post 1416) was rejected by the high-confidence gate because `media_unverified=true`; it is not in the preview. The full historical 51-row queue has not yet been exhaustively re-audited for UR-025 in this window; do not infer 51/51 from the 9/9 preview result.
+- Crawler discovery: **1** community root page attempted/scanned, **0** blocked; **0** profile root pages attempted/scanned/blocked. Community sample attempts/completed/blocked **3 / 3 / 0**, fetched **15** posts; source triage **3 attempted / 3 assessed / 0 errors**, decisions **2 exclude / 1 review / 0 include**; community crawler registry total **112 → 112**, pending **102 → 99**, additions **0**. Profile sample attempts/completed/blocked **7 / 5 / 2**, fetched **25** posts; source triage **5 attempted / 5 assessed / 0 errors**, decisions **1 exclude / 4 review / 0 include**; discovered profiles added to crawler registry **20**, crawler profile total **303 → 323**, pending **279 → 292**. Total unique sources discovered **20**; total sample attempts **10**, completed sample rows **8**, posts fetched **40**. Community backlog fell by **3**; profile backlog rose by **13**. Do not adjust caps from a single run; the five-run per-type backlog criterion remains open.
+- Canonical audit summary: post rows **27** = exclude **11**, keep **10**, maybe **5**, prefilter_excluded **1**; source samples **8** = exclude **3**, review **5** (communities: 2 exclude / 1 review; profiles: 1 exclude / 4 review). Post and source triage errors **0**. The separate reconstructed launcher receipt currently projects nested audit decisions as `null`; use the canonical `triage-audit.json` summary above rather than that derived receipt counter until its parser is corrected.
+- VK requests are read-only: **49** requests. `comments_or_posts_sent=false`; VK write actions **0**. Local RKB reader remains unavailable/unbound; `rkb_search_requests=0`; no Web Search/Web Fetch fallback.
+
+### OpenCode model usage and source isolation
+
+- Raw physical ledger: **36 attempts = 34 successful + 2 provider_free_limit**. Breakdown: source tasks **9** (7 Big-Pickle successes, 1 Big-Pickle quota rejection on source 439338, then 1 DeepSeek success for that source); post triage **26** DeepSeek successes; visual task **1** MiMo quota rejection on post 1416. Both quota entries have `retry_after_ms=null`; neither rejected model/inference pair was repeated. The optional visual review remained unavailable and the post failed the media-unverified gate. Free-model inventory endpoint returned HTTP 403 / unavailable; the fallback model list is inventory context only, while the per-request ledger is the authoritative physical usage record. Raw ledger rows and derived grouping both total 36.
+- The v21 runtime isolation audit reports **0** Web Search / **0** Web Fetch occurrences in the 766,511-byte OpenCode runtime log (SHA-256 `01bbe2676c943e623948a04242bd4fc10c542442a2203a820b5a8e9d526c5a6d`); Kaggle session and monitor logs also have 0. Actual runtime config has `websearch=false`, global Web Fetch deny, and explicit provider/tool denials for Web Search and Web Fetch. `runtime_isolation_pass=true`. This is live run evidence, not just static config.
+- Exact PR #1 HEAD at the time of test-source capture: `d3473008b7b68b751995557266d9ce24d1a4e995`; current Notebook blob `1377018e8ff0ef413372b3c3becec2b8fc4d91c5`, test blob `e55111789dd3321491a3d5d43e78676622710873`, module source commit `4318ca767e2069f82ffb47535545ced684373601`. Full project test run from the exact copied PR snapshot: DevCoveer operation `op_18e13914c0a34968f463c7a2`, job `job_20d5d3e1e0a29cf21822758d`; **99 tests, 99 passed, 0 failures, 0 errors, 0 skipped**, process exit 0. Saved result: `artifacts/codex/rkb-comment-pr1-d347300/test-result.json`, SHA-256 `0c13cd3afa9844b2898dd0623d85ea7922a06cf8e9e68ff60352577493ef23b2`. This includes the regression that asserts Web Search/Web Fetch config and policies, and the malformed `regional_relevance` fail-closed regression.
+- The earlier exact-head Notebook wiring test remains recorded at operation `op_9a087447f3219ce269380e54`: **30/30 passed**. Full live source-isolation is now evidenced by v21; no Web Search/Web Fetch fallback occurred.
+
+### Next action and remaining acceptance gaps
+
+- Do not repeat v19/v20 or v21. The next checkpoint bytes are the v21 SQLite above. Another shared-workspace window has already created/edited an untracked v22 builder at `scripts/.tmp_rkb_comments_v22_builder_20261224.py`; a prior build attempt `op_45735e143a159d74d2b8a665` failed deterministically because a replacement marker occurred twice, then the builder was edited under `op_43d4ca09e33bef65e31e3914`. No v22 push was observed in this window. Reconcile this existing builder/operation before any new push; do not overwrite or duplicate it.
+- Lane acceptance remains incomplete: only one fully reconciled post-fix real run is confirmed here; five comparable accepted-code-path runs, two consecutive clean post-tuning audits, five-run non-growing crawler backlogs (community/profile separately), exhaustive UR-025 validation of all 51 persistent queue rows, and complete final monitor/crawler acceptance remain open. No owner action is required.
+- No code, credentials, ACL, Kaggle account, VK write, PR merge or deployment was changed in this window. `goal_done=false`.
+
+### Exact v21 metrics_json retained from run-receipt.json
+
+```json
+{
+  "blocked": 3,
+  "candidate_queue_claim_status": "active",
+  "candidate_queue_claimed_in_run": 9,
+  "candidate_queue_pending_after": 36,
+  "candidate_queue_pending_after_claim": 32,
+  "candidate_queue_pending_before": 27,
+  "candidate_rows_enqueued": 9,
+  "comments_or_posts_sent": false,
+  "crawler_communities_added": 0,
+  "crawler_communities_pending_after": 99,
+  "crawler_communities_pending_before": 102,
+  "crawler_communities_selected_for_monitoring": 0,
+  "crawler_communities_total": 112,
+  "crawler_communities_total_after": 112,
+  "crawler_community_root_pages_attempted": 1,
+  "crawler_community_root_pages_blocked": 0,
+  "crawler_community_root_pages_scanned": 1,
+  "crawler_community_sample_attempts": 3,
+  "crawler_community_sample_errors": 0,
+  "crawler_community_sample_posts_fetched": 15,
+  "crawler_community_samples_blocked": 0,
+  "crawler_community_samples_completed": 3,
+  "crawler_community_sources_blocked": 0,
+  "crawler_community_sources_excluded": 2,
+  "crawler_community_sources_included": 0,
+  "crawler_community_sources_reviewed": 1,
+  "crawler_community_triage_assessed": 3,
+  "crawler_community_triage_attempted": 3,
+  "crawler_community_triage_errors": 0,
+  "crawler_profile_root_pages_attempted": 0,
+  "crawler_profile_root_pages_blocked": 0,
+  "crawler_profile_root_pages_scanned": 0,
+  "crawler_profile_sample_attempts": 7,
+  "crawler_profile_sample_errors": 0,
+  "crawler_profile_sample_posts_fetched": 25,
+  "crawler_profile_samples_blocked": 2,
+  "crawler_profile_samples_completed": 5,
+  "crawler_profile_sources_blocked": 2,
+  "crawler_profile_sources_excluded": 1,
+  "crawler_profile_sources_included": 0,
+  "crawler_profile_sources_reviewed": 4,
+  "crawler_profile_triage_assessed": 5,
+  "crawler_profile_triage_attempted": 5,
+  "crawler_profile_triage_errors": 0,
+  "crawler_profiles_added": 20,
+  "crawler_profiles_pending_after": 292,
+  "crawler_profiles_pending_before": 279,
+  "crawler_profiles_selected_for_monitoring": 0,
+  "crawler_profiles_total": 303,
+  "crawler_profiles_total_after": 323,
+  "crawler_sample_posts_fetched": 40,
+  "discovered_sources_per_run_limit": 10,
+  "discovery_pages": 1,
+  "discovery_pages_per_run_limit": 1,
+  "errors": 0,
+  "guide_registry_communities_configured": 110,
+  "guide_registry_profiles_configured": 99,
+  "guide_registry_sources_configured": 209,
+  "high_confidence_gate_passed": 9,
+  "high_confidence_gate_rejected": 1,
+  "monitor_communities_blocked": 0,
+  "monitor_communities_scanned": 14,
+  "monitor_communities_selected": 14,
+  "monitor_profiles_blocked": 1,
+  "monitor_profiles_scanned": 13,
+  "monitor_profiles_selected": 14,
+  "monitored_communities_total": 112,
+  "monitored_communities_total_after": 112,
+  "monitored_profiles_total": 99,
+  "monitored_profiles_total_after": 98,
+  "new_posts_seen": 27,
+  "new_sources_discovered": 20,
+  "opencode_assessed": 26,
+  "opencode_attempted": 26,
+  "opencode_cli_version": "opencode v2.6.7",
+  "opencode_crawler_decision_budget": 10,
+  "opencode_decision_excluded": 11,
+  "opencode_excluded": 12,
+  "opencode_exhausted_models": [
+    "opencode/big-pickle"
+  ],
+  "opencode_free_model_inventory_status": "unavailable",
+  "opencode_free_text_model_ids": [
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/nemotron-3.5-lightning-free",
+    "opencode/nemotron-3.5-super-vl-free",
+    "opencode/muse-ember-1.1-free",
+    "opencode/flint-v1.1-free",
+    "opencode/hy4-flash-free"
+  ],
+  "opencode_keep": 10,
+  "opencode_last_used_model": "opencode/deepseek-v4.1-flash-free",
+  "opencode_maybe": 5,
+  "opencode_model": "opencode/big-pickle",
+  "opencode_model_quota_rejections": 2,
+  "opencode_model_request_attempts": 36,
+  "opencode_model_successful_requests": 34,
+  "opencode_model_usage": [
+    {
+      "context": "new source 340923",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source -153045156",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source 384120",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source 234794207",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source -151577515",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source 307049247",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source -144579068",
+      "model_id": "opencode/big-pickle",
+      "status": "inference_ok"
+    },
+    {
+      "context": "new source 439338",
+      "model_id": "opencode/big-pickle",
+      "retry_after_ms": null,
+      "status": "provider_free_limit"
+    },
+    {
+      "context": "new source 439338",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 147",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 14522",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 1217",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 442",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 353",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 96",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 2057",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 11263",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 6220",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 783",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 10685",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 3854",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 10262",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 2204",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 364",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 3538",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 2873",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 1416",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "visual post 1416",
+      "model_id": "opencode/mimo-v2.6-flash-free",
+      "retry_after_ms": null,
+      "status": "provider_free_limit"
+    },
+    {
+      "context": "post 1022",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 1891",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 826",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 1543",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 68",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 4127",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 162",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    },
+    {
+      "context": "post 250",
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "status": "inference_ok"
+    }
+  ],
+  "opencode_model_usage_summary": {
+    "groups": [
+      {
+        "attempts": 7,
+        "model_id": "opencode/big-pickle",
+        "status": "inference_ok",
+        "task_type": "source"
+      },
+      {
+        "attempts": 1,
+        "model_id": "opencode/big-pickle",
+        "status": "provider_free_limit",
+        "task_type": "source"
+      },
+      {
+        "attempts": 26,
+        "model_id": "opencode/deepseek-v4.1-flash-free",
+        "status": "inference_ok",
+        "task_type": "post"
+      },
+      {
+        "attempts": 1,
+        "model_id": "opencode/deepseek-v4.1-flash-free",
+        "status": "inference_ok",
+        "task_type": "source"
+      },
+      {
+        "attempts": 1,
+        "model_id": "opencode/mimo-v2.6-flash-free",
+        "status": "provider_free_limit",
+        "task_type": "vision"
+      }
+    ],
+    "total_attempts": 36
+  },
+  "opencode_monitor_decision_budget": 28,
+  "opencode_post_model_request_attempts": 26,
+  "opencode_rkb_model_request_attempts": 0,
+  "opencode_runtime": "kaggle",
+  "opencode_source_model_request_attempts": 9,
+  "opencode_total_logical_decision_budget": 38,
+  "opencode_triage_errors": 0,
+  "opencode_vision_model_request_attempts": 1,
+  "opencode_vision_models": [
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/nemotron-3.5-super-vl-free"
+  ],
+  "posts_fetched_total": 2489,
+  "posts_per_source_limit": 1,
+  "prefilter_excluded": 1,
+  "prefilter_passed": 26,
+  "retry_after_ms": null,
+  "rkb_incomplete_search_count": 0,
+  "rkb_queries_planned": 26,
+  "rkb_screening_not_found_in_checked_queries": 0,
+  "rkb_screening_not_searchable": 1,
+  "rkb_screening_partial": 0,
+  "rkb_screening_status_counts": {
+    "not_applicable": 11,
+    "not_recorded": 1,
+    "not_searchable": 1,
+    "unavailable": 14
+  },
+  "rkb_screening_supported": 0,
+  "rkb_screening_unavailable": 14,
+  "rkb_search_requests": 0,
+  "shortlisted_posts_saved": 9,
+  "source_sample_attempts": 10,
+  "source_samples": 8,
+  "source_triage_assessed": 8,
+  "source_triage_attempted": 8,
+  "source_triage_errors": 0,
+  "sources_excluded": 3,
+  "sources_included": 0,
+  "sources_reviewed": 5,
+  "sources_scanned": 27,
+  "stop_reason": "completed",
+  "stop_stage": "cycle_complete",
+  "visual_model_requests": 1,
+  "visual_posts_considered": 1,
+  "visual_posts_reviewed": 1,
+  "visual_review_posts_per_run_limit": 2,
+  "visual_reviews_completed": 0,
+  "visual_reviews_unavailable": 1,
+  "vk_rate_limited": false,
+  "vk_request_pacing_seconds": [
+    2,
+    4.5
+  ],
+  "vk_requests_count": 49,
+  "vk_requests_made": true,
+  "vk_session_used": "VK_USER_TOKEN_RKB_COMMENTS",
+  "wall_items_fetched": 2449,
+  "wall_items_skipped": 11,
+  "wall_pages": 27,
+  "wall_source_batch_limit": 28
+}
+```
