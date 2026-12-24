@@ -12,6 +12,8 @@
 
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
+**Точный RKB PG input и pin:** [верифицированный Dataset и условия локального reader](docs/approaches/RKB_LOCAL_DATASET_PIN_20261224.md).
+
 **Историческая фиксация DevCoveer run/secrets:** [ранняя контрольная заметка](docs/approaches/2026-12-22-kaggle-control-plane-restore.md). Handoff и общее состояние описаны в следующем, более позднем документе.
 
 **Целевая архитектура durable handoff:** [Kaggle SQLite + incremental inbox DevCoveer](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — не реализована; первый пилот пока получает outbox из Kaggle run output.
@@ -47,6 +49,8 @@
 > **Входной checkpoint:** v15 SQLite 819 200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`. Использовался ровно этот файл. Smoke v16/v17 были отдельными диагностическими versions того же kernel slug; v18 восстановил мониторинг на исходном checkpoint.
 
 RKB-stage groundwork is now present in the branch: the first triage can prepare up to two targeted RKB queries, returned hybrid passages are validated against exact passage IDs, and a source-backed `maybe` can pass the shortlist gate. The local `RKB_LOCAL_SEARCH` runtime is **not bound yet**; an unavailable reader falls back to the existing strict textual gate. This is not a live acceptance of the RKB filter. v18 remains the latest live monitor run; no new Kaggle version was started.
+
+The exact RKB PG input has now been identified and metadata-verified read-only: **zigomaro/rkb-pg-checkpoints, version 1164** (base_sequence 62462, schema 49, PostgreSQL 17.11, pgvector 0.8.4). RKB authentication uses its dedicated KAGGLE_RKB_USERNAME / KAGGLE_RKB_KEY pair from /home/dev/.env; the verified owner is zigomaro. The local reader is still unbound because the rkb-comment run-specific provider attestation and standalone restore/Stage0 wiring are not implemented or live-tested. Details and exact hashes: [RKB PG Dataset pin — 24.12.2026](docs/approaches/RKB_LOCAL_DATASET_PIN_20261224.md).
 
 PR #1 остаётся открытым, не merged; production/schedule и VK write path остаются выключенными. Полные receipts и per-model ledger: [RESTORE_CONTEXT §9.18](RESTORE_CONTEXT.md#918-live-kaggle-monitor-v18-clean-signed-out-opencode--24122026), [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 

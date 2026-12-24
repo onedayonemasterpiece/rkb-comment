@@ -262,3 +262,10 @@ Gate сохраняет строгий прежний `keep` при недост
 Наблюдаемый стык: `run_preview_cycle()/collect_wall()` синхронны, а штатный RKB `kaggle_search.fused_search` асинхронен и должен выполнять PG-pool lease и BGE encode на одном event loop. Передача напрямую возвращает coroutine вместо SearchResult и фильтр никогда не срабатывает. В `prototype/rkb_screening.py` добавлен компактный in-process `AsyncSearchBridge`: один постоянный loop/thread, сериализованные вызовы, bounded timeout, отмена и fail-closed после внешнего timeout. Notebook binder создаёт PG/model runtime внутри того же loop и закрывает там же. Никакой новый сервис, очередь или async-переделка всего monitor не добавляется.
 
 Точный PG Dataset pin пока не получен; reader остаётся unbound. Bridge contract/unit tests доказывают только async execution/lifecycle, не live PG/BGE integration. Раздел требований владельца не меняется.
+
+
+## 16. RKB PG input pin identified; local reader binding remains pending — 24.12.2026
+
+The old uncertainty about the PG Dataset slug/version is resolved by a read-only check through the RKB publisher's own dedicated Kaggle identity: zigomaro/rkb-pg-checkpoints@1164, base_sequence=62462, database generation rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50, schema 49, PG 17.11, pgvector 0.8.4. Manifest and source-control bytes were verified by the publisher; the 8.29 GB archive itself was not downloaded.
+
+The RKB current/successor controller targets v458/v459 had already frozen Dataset v1163, so those targets were not changed. The new reader must pin v1164 independently to the exact rkb-comment consumer notebook version/run using the existing Stage0 version-qualified Dataset mechanism; a floating slug is not acceptable. The tested async bridge remains unbound until the actual run attestation, native PG restore, pinned BGE runtime, gold-set comparison and RSS/disk/latency acceptance pass. See [RKB_LOCAL_DATASET_PIN_20261224.md](RKB_LOCAL_DATASET_PIN_20261224.md) for hashes and the exact implementation boundary.

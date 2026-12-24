@@ -1058,3 +1058,65 @@ The RKB main worktree's recovery snapshot shows another active owner request, `r
 - This is unit/wiring acceptance only. It does not prove a real PG pool, BGE model or local fused_search is bound. Exact owner-controlled PG Dataset pin remains unavailable through the current authorized Kaggle metadata connector. `RKB_LOCAL_SEARCH` remains disabled/unbound.
 - Latest tested code/test HEAD: `1ad974d7254887384f6b35e7454d8425f6a44a07`. The following docs-only commit advances the current branch/PR HEAD to `83bf28110b4fcd8e959dd93059e9bd15ee659378`; PR #1 remains open/unmerged. Latest live monitor still v18; no new Kaggle run, Dataset restore, BGE load, VK post or VK comment occurred.
 - Next implementation step: when the exact Dataset pin is available, use `bind_rkb_local_search` with initialization, async search and close callbacks. Create one PG async pool and one resident pinned BGE encoder on the bridge loop, call the existing `fused_search` with source-only filters and the `rkb_reader` role, run v18 gold cases, and record actual RSS/CPU/disk/latency. Do not invent a Dataset slug/version or interfere with RKB kernel v457.
+
+
+## 9.25. RKB PG Dataset найден и проверен metadata-only — 24.12.2026
+
+### Identity and exact input
+
+- The RKB controller does not use a generic Kaggle application credential. Its publisher calls authenticated_service_api() and loads the dedicated KAGGLE_RKB_USERNAME / KAGGLE_RKB_KEY pair from /home/dev/.env. The username is zigomaro, matching the owner of the RKB controller's zigomaro/rkb-bge-m3-cpu provider reference and the private PG Dataset.
+- Authentication through the RKB publisher itself succeeded. This is stronger evidence than the separate ChatGPT Kaggle connector's public-profile lookup; that connector's private kernels.get / datasets.get calls remain permission-denied and are not the credential path used by RKB.
+- The canonical PG Dataset is **zigomaro/rkb-pg-checkpoints**, not any rkb-vk-comments-state-* monitor checkpoint. The latest RKB rkb_dataset_recovery_store.latest_json points to Dataset version **1164**, base_sequence=62462, database generation rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50.
+- RKB publisher observe() confirmed the private Dataset exists and current version is 1164. The version-specific file listing returned the pinned files/sizes. RKB read_control() read the exact base-manifest.json and source-control.json, verifying each file's pinned length and SHA-256. Manifest checks all passed: database generation, base sequence, archive size/hash, source-control size/hash and source-control readback.
+- This is deliberately **metadata/control-file verification only**. The 8,287,262,720-byte PG archive was not downloaded, its body hash was not recomputed in this inspection, and the 1,677,283,660-byte journal was not downloaded. The archive hash below is the exact hash recorded by the trusted RKB checkpoint and its manifest, not an independent local re-hash of the archive bytes.
+
+### Exact version 1164 pin
+
+| Field | Verified value |
+|---|---|
+| Kaggle Dataset | zigomaro/rkb-pg-checkpoints |
+| Dataset version | 1164 |
+| Database generation | rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50 |
+| Base sequence | 62462 |
+| Schema | 49 |
+| PostgreSQL | 17.11 (server_version_num=170011) |
+| pgvector | 0.8.4 |
+| PG archive | pg-bd50edf1f6d116f18920d0aa6517f214dcfc18ab0bf3b703d8b9d4281ea66ea3.blob |
+| Archive bytes / SHA-256 | 8,287,262,720 / c9471b3720af617f88daedc4714fd61c9918b2495a65d86a05a9575a3ccc604b |
+| Unpacked bytes / file count | 8,284,534,116 / 1,765 |
+| Manifest | base-manifest.json, 2,769 bytes, SHA-256 9ecc6d0886500695be946669d139b94c98c5a1fff43da844cebdd1bf61c8d3bc |
+| Source control | source-control.json, 17,197 bytes, SHA-256 cfdf279f0ee32c4597b8f7d8ab366648d08de99df9bbd8b459684ea05c82af2d |
+| Journal control | journal-control.json, 1,677,283,660 bytes, SHA-256 54d50448670dfe4242857c820733530e5d82fb8c80f56d6e68d1e671badd0ea6 |
+
+Manifest model contract: model SHA-256 9717af2b74842d4fcd66b02af690632ec1fa623acb4b8a9deba5bc35bbe7e886; tokenizer SHA-256 e8fd8f190649399a0d152eb333f3c10d92e35a930f7926db86c502e472e93590. These are manifest-level model/tokenizer fingerprints, not the SHA of an individual file.
+
+### Existing controller pins are immutable
+
+- RKB read-only queue inspection found current provider run v458 and successor v459. Both already have frozen per-run target.json files referencing **Dataset version 1163**, base_sequence=62362, with the same database generation. In particular successor run b2b70d50-281c-4c1d-a780-0ccd54bcd43b is already frozen on v1163.
+- Recovery store latest_json has advanced to v1164, but an existing run's target.json is immutable. No attempt was made to rewrite v459 or move it to 1164. The newer v1164 pin is for a separate, independently-attested rkb-comment run only.
+- Kernel #457 was not stopped, restarted, updated or otherwise touched. No Kaggle run/version was started in this investigation. The RKB main worktree, including the owner's uncommitted source request, was not edited.
+
+### Reusable RKB runtime inventory
+
+The v459 target already records the relevant Stage0 inventory: 63 pinned downloads and 55 Python packages, including the exact BGE-M3 model/tokenizer inputs, PG native bundle, Psycopg and CPU inference dependencies. The observed locked versions include torch=2.11.0+cpu, transformers=5.16.1, tokenizers=0.23.1, huggingface-hub=1.29.0, psycopg=3.3.3 and psycopg-pool=3.3.0. The target pins native manifest native-manifest.json SHA-256 5b661f62d700e578460924f1cdf4354bafc78f8896ffec9314283bd7665acf47 and dependency digest 883a33ee2a94c30ffddaae1e72cb0241a63030efb9848114ab3e8c205c3eccc7.
+
+RKB Stage0 already understands version-qualified Dataset dependencies: its Stage0Spec.dataset_sources derives owner/slug/version from the exact kaggle-dataset://owner/slug/version/path locator. Do not substitute an unversioned dataset_sources=["zigomaro/rkb-pg-checkpoints"] and assume it is pinned.
+
+### Why the rkb-comment reader is still intentionally off
+
+Finding the Dataset resolves the old “unknown slug/version” blocker; it does **not** make a safe local reader live. The RKB contract is stricter:
+
+1. DatasetBasePin binds owner, Dataset slug/version, the consuming notebook's exact version and run ID, database generation, base sequence and manifest/archive/control file pins.
+2. verify_mounted_dataset_base() requires an independent provider observation of dataset_ref + dataset_version + notebook_version + run_id matching that pin, then opens the fixed read-only Kaggle input mount and rechecks the exact manifest, control and archive bytes.
+3. NativeSnapshotFactory.prepare_dataset_base() requires the existing restore-owner binding and exact run identity before it restores the archive to private scratch. It then invokes native PostgreSQL verification and the existing restore checks. Do not fabricate TrustedActorContext, WSS claims or a fake controller identity to call this path.
+4. The current rkb-comment Notebook has the tested async bridge and binder, but no run-specific Stage0 Dataset attestation, native PG restore composition, pinned model inventory loader or live local pool yet. RKB_LOCAL_SEARCH therefore remains None; the strict legacy textual gate and scheduled ChatGPT full-RKB check remain the fallback.
+
+### Next implementation sequence
+
+1. Reuse the existing RKB Stage0 version-qualified Dataset input mechanism for zigomaro/rkb-pg-checkpoints@1164 and the already-pinned BGE/native inventory. Build a consumer DatasetBasePin from the **actual** rkb-comment provider launch/run receipt; never infer its run/version from the mount slug.
+2. Reuse the RKB verified mounted-base checks and the established native PG restore implementation in the notebook's own private scratch. Keep the PG connection role rkb_reader; do not add arbitrary SQL over corpus tables.
+3. Load one exact pinned BGE-M3 encoder/tokenizer on the same persistent event loop as the async PG pool. Invoke the existing fused_search with QueryFilters(kinds=("source",)); preserve passage IDs and bounded-search limitation metadata.
+4. Run all v18 gold cases through the local path; compare exact subject identity, passage/source IDs and limitations with the existing RKB search receipts. Measure actual archive restore disk, peak RSS, CPU contention and warm-query latency.
+5. Only after these checks pass, call the existing bind_rkb_local_search() binder. Until then, keep it unbound and do not claim a live RKB filter.
+
+The prior statements in §§9.22–9.24 that the exact Dataset reference was unknown describe the earlier connector-only investigation and are superseded on this point by this section. The remaining limitation is run-specific input attestation plus local restore/model wiring and runtime acceptance.

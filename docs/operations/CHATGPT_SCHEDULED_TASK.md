@@ -191,3 +191,17 @@ This run confirms that the existing Kaggle monitor and clean signed-out OpenCode
 При `partial` проверь конкретные неподтверждённые утверждения; при `unavailable`, `not_searchable` или отсутствии RKB-данных выполни собственный поиск. Ошибка локального reader не является доказательством отсутствия материала.
 
 ChatGPT отвечает за полную фактологическую проверку, актуальность текущей темы и социальную уместность ответа автору. Notebook не пишет финальный комментарий и не публикует его в VK.
+
+
+## Final ChatGPT evidence and social-suitability gate
+
+The Notebook shortlist is a routing aid, not permission to comment. For every candidate selected for a scheduled ChatGPT review:
+
+1. Read the full current VK post and its original repost/source context. Preserve the exact publication timestamp; resolve relative dates such as “today”, “last year” or “on this day” against that timestamp, not the review date.
+2. Search RKB using the planned queries and inspect the actual returned source passages. Confirm the identity of the exact building, person, event, institution or object. A different building in the same district, a general city history passage or a similar-sounding title is context only, not direct support. Record real source/passage references; do not cite passage IDs that were not returned.
+3. Treat retrieval states precisely: direct same-subject evidence may support a draft; context-only/incidental overlap cannot support a factual claim about the target; an empty bounded top-k result means only “not found in the checked queries”; failed/incomplete retrieval means “unavailable/partial”, never “RKB has no material”. If the local reader is unbound, use the existing full RKB search route rather than accepting an empty local result.
+4. Verify names, dates, locations, chronology, historical attribution and the current factual premise against the source itself. Separate facts established by RKB from background context and from modern claims in the VK post. Do not turn a source title, search snippet, image caption or model inference into a verified fact.
+5. Make a separate social decision. Abstain when a historical aside would intrude on a direct donation request, urgent appeal, tragedy, grief, personal emergency or another post whose primary purpose is not historical discussion, unless the historical material directly helps the post's purpose. A technically correct fact is not automatically an appropriate public comment.
+6. Draft only when the comment adds one specific, useful fact or perspective that the post does not already say. Keep the hook natural and concrete; avoid generic praise, repeated post copy, speculative correction, filler and inflated exposition. Otherwise return abstain with the exact reason (unsupported subject identity, insufficient source, stale/currentness issue, unverified media, or poor social fit).
+
+This gate is the final human-facing quality boundary. Neither OpenCode's keep/maybe nor an RKB supported result alone can authorize publication. The scheduled task drafts or abstains only; it does not post, reply or write to VK.
