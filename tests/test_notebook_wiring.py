@@ -442,7 +442,7 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
     def test_commercial_workshops_and_public_events_are_not_intrusive_by_default(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
-        self.assertIn("не ставь social_fit=intrusive только потому", runtime)
+        self.assertIn("Не ставь social_fit=intrusive только потому", runtime)
         self.assertIn("анонсирует мастер-класс, экскурсию или публичное мероприятие", runtime)
         self.assertIn("исторической релевантности и commentability", runtime)
 
