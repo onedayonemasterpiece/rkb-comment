@@ -33,7 +33,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
                 continue
             lines = cell.get("source", [])
             self.assertTrue(
-                all(line.endswith("\\n") for line in lines[:-1]),
+                all(line.endswith("\n") for line in lines[:-1]),
                 f"notebook code cell {index} lost source line boundaries",
             )
 
