@@ -512,3 +512,27 @@ Goal/lane: `rkb-comments` / `comments`.
 - Do not create another manual/one-off window or ask the owner to relay prompt corrections. Continue through the existing recurring goal and its current `goal_ref`.
 - Do not claim a prompt fix from document edits alone. Verify the next delivered recurring window's actual startup behavior before treating the recurring launch as corrected.
 - No Kaggle push/run, code change, VK write, comment, merge or deployment was made by this documentation correction.
+
+
+## 2026-12-24T11:26:35.727Z — v19 staging artifacts saved and read back; push not yet invoked
+
+Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a90626`.
+
+### Exact staging/readback evidence
+
+- Source: current PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`, HEAD `52ea223e398f0eb208aeed0fee7970c9fe5e87c9`; module blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`, module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`; Notebook blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`.
+- Staged Notebook: `scripts/.tmp_rkb_comments_v19_notebook_20261224.ipynb`; verified by readback helper and independent file hash: 267,241 bytes, SHA-256 `1eedb3a24f1111020ecf6fb25affaa406fb440ff896bac41afcdf81a2355e0fd`; JSON parsed; six cells; embedded `SOURCE_COMMIT` equals the exact module commit above.
+- Staged launcher: `scripts/.tmp_rkb_comments_v19_launcher_20261224.py`; exact readback SHA-256 `472822891701311134c2a7e016ffe431a76c8a5fcbd712c3060764bf90871aa6`; 33,406 bytes / 784 lines; Python `ast.parse` PASS. It is derived from the existing v18 launcher only. Static invariants: exactly one `kernels_push` call; v18 status preflight; expected pushed version v19; v18 source run/checkpoint pinned to SHA `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; `discovery_pages_per_run=1`; no stale v15/v17/v18-run or v15-checkpoint pins.
+- Verification operation `op_9bc63e9a7fd4d50c8c259d5` exited 0 and returned `status=verified`, notebook/runner bytes and SHA values, JSON parse and Python AST parse. The one-off verification helper was removed with exact SHA guard (delete op `op_83330f4a79967b2c0d03b740`) and file_stat confirms it is absent. Only the two intended v19 staging files remain.
+- During staging, source reads redacted the VK credential assignment/guard. The derived runner initially contained literal redaction placeholders; this was caught by AST validation before launch and corrected to the already-documented environment key `VK_USER_TOKEN_RKB_COMMENTS` and the existing `raise RuntimeError` guard. No credential value was read, written or disclosed. Final AST/readback passed.
+
+### Run/overlap state
+
+- Post-registration run budget remains **0/8**; no Kaggle push has been called from this job. The verification helper only parsed files and checked hashes. No output directory, launch intent, Kaggle version or run has been created.
+- Task Launcher goal remains enabled/active, 20-minute cadence. Latest following recurring job `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98` is still `queued / execution=not_started`, with no chat ID at this read. The earlier `ae15...` chat is transport-blocked; this job is the current executing recurring window. Do not start a parallel manual/one-off window; only the recurring goal should advance this lane.
+- Runtime workspace identity remains `regional-knowledge-base`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`. Existing unrelated/streaming tracked and untracked paths are preserved; no cleanup/reset/branch switch.
+- No Kaggle kernel mutation/push/run, provider inference, VK write, comment/post, PR merge or deploy occurred.
+
+### Next action
+
+Before push, perform one last narrow read: reconcile the queued recurring job and confirm no newer run directory/launcher operation exists, then use the exact staged launcher once through the existing DevCoveer RKB job route. Its own preflight must confirm the same private kernel ID/slug, current version 18, v18 COMPLETE, and the exact v18 checkpoint identity; only then should it create the private input datasets and issue its one `kernels_push` expecting v19. Count the push as attempt 1/8 even if quota-limited. If a v19 push/run already appears, do not push again; follow its receipt. Leave the long run active across windows rather than waiting synchronously.
