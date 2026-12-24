@@ -152,7 +152,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn("opencode_monitor_decision_budget", cycle)
         self.assertIn("opencode_crawler_decision_budget", cycle)
         self.assertIn('config.get("wall_sources_per_run", 28)', cycle)
-        self.assertIn('config.get("discovered_sources_per_run", 10)', cycle)
+        self.assertIn('config.get("discovered_sources_per_run", 20)', cycle)
 
     def test_notebook_groups_physical_opencode_usage_by_model_task_and_status(self):
         from prototype.vk_monitor import summarize_opencode_model_usage
@@ -360,7 +360,9 @@ class NotebookSourceSyncTests(unittest.TestCase):
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         module = embedded_source("VK_MONITOR_SOURCE")
         self.assertIn('config.get("wall_sources_per_run", 28)', cycle)
-        self.assertIn('config.get("discovered_sources_per_run", 10)', cycle)
+        self.assertIn('config.get("discovered_sources_per_run", 20)', cycle)
+        self.assertIn('profile_samples=min(max(int(config.get("discovered_sources_per_run", 20)), 0), 20)', cycle)
+        self.assertIn('crawler_decision_budget = min(max(int(config.get("discovered_sources_per_run", 20)), 0), 20)', cycle)
         self.assertIn('config.get("posts_per_source_per_run", 1)', cycle)
         self.assertIn('"members"', module)
         self.assertIn('"followers"', module)
