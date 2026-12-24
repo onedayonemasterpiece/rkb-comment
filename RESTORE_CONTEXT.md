@@ -1502,3 +1502,51 @@ v21 and v22 are two fully reconciled post-fix real runs. Community backlog decre
 - Do not restart from v19 or use the v18/v22 checkpoint as the latest state. v23 is the latest actual Kaggle version and its output SQLite is the continuation state. Count v23 as push attempt **5/8**. v21 and v22 are the last two fully completed `cycle_complete` runs; v23 is provider-successful but internally partial. Keep that distinction when calculating comparable-run acceptance.
 - Next: reconcile v23 terminal receipt/output/checkpoint through the existing launcher; then prepare one v24 only from the byte-verified v23 output SQLite and the exact current PR HEAD/Notebook blob `a74db64...`, with the tested `max_requests=80`. Re-run the bounded v24 preflight against that exact state before a push. Do not issue another push in this documentation update. Keep UR-025 unchanged, no OpenCode quota replays, one active Kaggle run maximum, and VK writes at zero.
 - Acceptance remains active: five comparable real runs, two consecutive final audited runs without confirmed unresolved FP/FN, sustainable separate community/profile backlog over the final five runs, full queue/Preview reconciliation and complete evidence. v23 community backlog improved by 7 while profile backlog grew by 12; profile throughput remains the primary unresolved balance gap.
+
+## Обязательный owner-visible dashboard — каждый запуск и каждое окно
+
+**Это обязательный пользовательский вывод, а не необязательная заметка в Worklog.** При каждом 20-минутном старте окна показывай в первом содержательном ответе полный срез последнего реального Kaggle run по 16 показателям ниже. Если нового run ещё нет, повторяй последний сохранённый срез и явно пиши «нового запуска нет»; не подменяй его статусным обзором. После терминального состояния нового run показывай новую таблицу и сравнение с непосредственно предыдущим реальным run: значение, предыдущее значение и дельту. Это обязательно и для partial/failed runs, если receipt/audit сохранили метрики.
+
+### Последний запуск: v23 (provider COMPLETE, inner monitor partial)
+
+| Показатель | v22 | v23 | Δ v23−v22 |
+|---|---:|---:|---:|
+| Сообщества в постоянном мониторинге, после запуска | 112 | **113** | **+1** |
+| Профили в постоянном мониторинге, после запуска | 98 | **98** | **0** |
+| Сообщества всего в crawler, после запуска | 112 | **112** | **0** |
+| Профили всего в crawler, после запуска | 347 | **372** | **+25** |
+| Сообщества постоянного мониторинга реально просмотрено | 14 | **10** | **−4** |
+| Профили постоянного мониторинга реально просмотрено | 14 | **9** | **−5** |
+| Публикаций на стенах мониторинга просмотрено (wall_items_fetched) | 2 390 | **1 596** | **−794** |
+| Публикаций прошло детерминистический фильтр | 27 | **19** | **−8** |
+| Публикаций оценено OpenCode (opencode_assessed) | 27 | **19** | **−8** |
+| Публикаций отобрано OpenCode (keep) | 3 | **3** | **0** |
+| Сообществ добавлено в будущий анализ crawler | 0 | **0** | **0** |
+| Профилей добавлено в будущий анализ crawler | 24 | **25** | **+1** |
+| Сообществ проанализировано crawler (triage_assessed) | 3 | **7** | **+4** |
+| Профилей проанализировано crawler (triage_assessed) | 7 | **8** | **+1** |
+| Сообществ отобрано crawler в постоянный мониторинг | 0 | **1** | **+1** |
+| Профилей отобрано crawler в постоянный мониторинг | 0 | **0** | **0** |
+
+Дополнительная детализация v23, которую обязательно показывать рядом с таблицей:
+
+- Monitor: выбрано 14 сообществ и 14 профилей; просмотрено 10/14 и 9/14; blocked 0/0; 19 страниц стен; 1 596 wall items; 33 пропущено; 19 новых публикаций.
+- Deterministic filter: **19 pass / 0 reject**. В v23 это проверено по triage audit и потоку 19 новых публикаций → 19 OpenCode attempts; в текущем receipt отдельные persisted counters prefilter_passed/prefilter_excluded отсутствуют. Не выдавай derived значение за отдельное поле receipt; если audit не позволяет его подтвердить, показывай UNKNOWN и фиксируй gap.
+- OpenCode post decisions: **3 keep / 3 maybe / 13 exclude**, 19 assessed, 0 triage errors; final high-confidence gate **3 pass / 0 reject**. Физические model requests показывай отдельно: **34 attempts / 34 success / 0 quota rejection**, model opencode/deepseek-v4.1-flash-free.
+- Crawler: discovered **25** unique IDs; community root **1/1/0**, samples **7/7**, sample posts **35**, source decisions **7 assessed / 1 include / 0 review / 6 exclude / 0 blocked**; profile root **0/0/0**, samples **13 attempted / 8 completed / 5 blocked**, sample posts **32**, source decisions **8 assessed / 0 include / 2 review / 6 exclude / 5 blocked**. Всего crawler sample posts **67** — отдельно от 1 596 wall items мониторинга.
+- Backlog: communities **96→89 (−7)**; profiles **309→321 (+12)**. Показывай обе величины и дельты отдельно.
+- Shortlist: Preview **3**, все 3 проходят UR-025 и совпадают с текущими claimed rows; active queue **37** = 12 pending +25 claimed; 20 legacy abstained показываются отдельно.
+- Safety: VK reads **60**, rate-limited **false**, VK writes/comments/posts/replies **0**; RKB reader unavailable, RKB search requests **0**; Web Search off/Web Fetch denied, фактических вызовов **0**.
+
+### Правила определения и публикации показателей
+
+1. Постоянный мониторинг — after-run значения monitored_communities_total_after и monitored_profiles_total_after. Crawler registry — after-run crawler_communities_total_after и crawler_profiles_total_after. Это разные популяции; не складывай их.
+2. Просмотренные источники мониторинга — monitor_communities_scanned и monitor_profiles_scanned. Всегда рядом показывай selected и blocked, чтобы было видно, сколько выбранных реально обработано. Не называй selected просмотренными.
+3. Публикации стен мониторинга — wall_items_fetched; новые публикации — new_posts_seen. Sample posts crawler — crawler_community_sample_posts_fetched и crawler_profile_sample_posts_fetched. Никогда не смешивай эти три счётчика и не называй общее число fetched уникальными публикациями.
+4. Deterministic filter: считай pass/reject из явных counters, если они сохранены; иначе суммируй решения из полного triage-audit.json. Отмечай derived. Не выводи pass из одного лишь числа OpenCode без проверки audit. Если полного audit нет — UNKNOWN, не ноль.
+5. OpenCode публикации: логические decisions — opencode_attempted, opencode_assessed, opencode_keep, opencode_maybe, opencode_decision_excluded; high-confidence gate — отдельно. Физические model requests — другая группа, не смешивать.
+6. Добавления crawler в будущий анализ — crawler_communities_added / crawler_profiles_added; анализ crawler — crawler_community_triage_assessed / crawler_profile_triage_assessed; отбор в постоянный мониторинг — crawler_communities_selected_for_monitoring / crawler_profiles_selected_for_monitoring.
+7. Каждый раз показывай backlog before→after и delta отдельно для communities и profiles, число attempts/completed/blocked и sample posts. Нулевые значения печатай как **0**, не скрывай.
+8. При каждом новом run сравнивай с предыдущим реальным run. Если значение не изменилось — показывай Δ=0; если поле отсутствует — UNKNOWN + причина; запрещено подменять отсутствие метрики нулём. Поясняй, почему счётчик вырос, упал или не сдвинулся.
+9. Отделяй Kaggle provider terminal status от inner monitor status, stop_reason и stop_stage. Успешный Kaggle kernel с partial monitor не называй полноценным циклом.
+10. Пользовательский итог каждого окна обязан содержать таблицу этих 16 показателей, backlog/quality/safety и один ясный следующий шаг. Не заканчивай только техническим status/done сообщением.
