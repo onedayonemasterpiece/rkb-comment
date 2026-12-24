@@ -15,6 +15,17 @@ For the recurring RKB Comments goal, follow the same bootstrap order as its cano
 7. Before modifying code, prompts, model routing, budgets, or tests, read the [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md). For Kaggle operations, also read the current RKB DevCoveer workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, and its rkb-profile.md, lifecycle.md, and evidence.md references.
 
 For every new window, use the current-state precedence below; the goal_prompt is not a frozen latest-run pointer.
+
+**Current-state precedence:**
+1. Newest provider/launcher receipt and operation; checkpoint validity requires all required outputs plus exact SQLite byte count and SHA-256 readback.
+2. Newest entry in root RKB_COMMENTS_WORKLOG.md.
+3. First/current override in RKB_COMMENTS_HANDOFF.md.
+4. Relevant chronological evidence in RESTORE_CONTEXT.md.
+5. SHORTLIST_GOAL.md acceptance contract.
+6. README and PR description are summaries only.
+
+If these disagree, reconcile the newest receipts, preserve the correct valid checkpoint, and align the current documents before risky work. Historical paragraphs and static prompt snapshots never override newer evidence. A pushed kernel version alone is not a checkpoint. Launcher lane run_count counts recurring ChatGPT windows, not Kaggle kernel versions or push attempts.
+
 ## 2. Keep the continuity record live
 
 Update RESTORE_CONTEXT.md as soon as a material fact has been established, a run has completed, a code change has landed, a decision has been made, or a blocker has been resolved. Do not postpone all context writing until the end of a task.
