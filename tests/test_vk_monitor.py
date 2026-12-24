@@ -1431,8 +1431,6 @@ class VKMonitorTests(unittest.TestCase):
         store.close()
 
 
-if __name__ == "__main__":
-    unittest.main()
     def test_legacy_pending_candidates_failing_ur025_are_abstained_without_losing_provenance(self):
         store = Portfolio()
         store.add_source(-99, "Seed community", 1000)
@@ -1493,4 +1491,7 @@ if __name__ == "__main__":
         claimed = store.claim_pending_candidates("current-run", limit=1)
         self.assertEqual([x["candidate_id"] for x in claimed["candidates"]], [candidate_id(-99, 902)])
         store.close()
+
+if __name__ == "__main__":
+    unittest.main()
 
