@@ -1513,3 +1513,10 @@ No new Kaggle push or code change was made in this documentation update.
 - No new Kaggle push was performed. v23 SQLite remains the exact latest valid checkpoint; v24 must not be reused.
 - VK writes/comments/posts/replies: 0. No VK write was performed during this work.
 - RKB MCP: 6 successful reads; no RKB database or write operation was used.
+
+## 2026-12-24T17:38:03.215Z — regression assertion correction and CI state
+
+- Follow-up commit 1cc2bfc48e11f118b46fdc2c96fb7eaaf3c24cb0 corrects the Notebook newline assertion in tests/test_notebook_wiring.py so it checks an actual newline character and keeps owner requirements numbered after existing UR-030 as UR-031/UR-032.
+- Exact PR HEAD is now 1cc2bfc48e11f118b46fdc2c96fb7eaaf3c24cb0. The Notebook blob and tests blob have been read back from this commit; the monitor cell has 295 JSON source-line entries, 296 physical source lines, two run_result assignments, and max_requests=80. OpenCode runtime contains the verified round-robin pool, advances after success and in both explicit quota paths, and exports pool/rotation metrics.
+- GitHub Actions workflow "Unit tests" is active and configured for pull_request, but both the Actions API query by this exact head SHA and commit combined status returned zero runs/statuses. Therefore no full test suite is claimed as passed. This remains a verification gap.
+- No Kaggle push has been issued. v23 is the latest valid checkpoint; v24 is invalid and must not be used. PR remains open/unmerged.
