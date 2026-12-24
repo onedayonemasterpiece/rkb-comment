@@ -1730,3 +1730,26 @@ The code-bearing snapshot remains commit `e12397a70cecffdfbe42b8d84f4944a6a157e7
 - Offline test evidence: 129/129 full suite and 3/3 focused model-pool/timeout/free-limit tests pass; no CI claim. The exact code/test blobs on the live branch were re-fetched after the docs sync and match the tested snapshot.
 - v25 remains the only valid checkpoint (1,220,608 bytes; SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; operation `op_ac7fdd5f4f92d13cfccd6d7c`, 11/11 pass). v25 is partial and created no Preview candidates. v26 remains provider ERROR / attempt 8/8. No additional Kaggle push or run.
 - No VK writes/comments/posts/replies; no RKB DB write; no PR merge or deployment. Shared workspace digest remains unchanged and unrelated dirty tracked files remain untouched. Goal remains `goal_done=false`.
+
+
+## 9.50 Authorized RKB MCP evidence backfill for v13, v21 and v22 Preview claims — 2026-12-24
+
+### Actual retrieval and persisted receipt
+
+- The latest valid data checkpoint was re-confirmed as v25: provider COMPLETE / inner monitor PARTIAL, SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed 11/11. v26 remains attempt 8/8, provider terminal ERROR, five required outputs missing, manifest empty; its diagnostic DB is invalid. No push/retry/version 27.
+- Through the existing authorized `Kalinigrad_base.search` MCP read path, all saved v21 query plans (9 candidates ×2) and v22 query plans (3×2) were executed, plus five retrospective queries for the four v13 claims (v13's original outbox predates persisted `rkb_queries`). Counts: v13 5/5, v21 18/18, v22 6/6; total **29 actual calls, 29 status=ok, zero failures, top_k=3, 87 returned result slots**. This is not a unique passage count and these MCP calls are separate from Kaggle `runs.metrics_json`.
+- Detailed exact query strings, candidate IDs/permalinks, selected passage UUIDs, source bibliographies, years/locators, excerpts and classifications are saved in `docs/research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md`. This is a query/evidence audit, not a comment or handoff permission.
+- Strong direct support in this batch: v13 Brachert memorial house-museum; v13 Julchenthal/early cinema subclaim; v21 Tapiau castle; v21 Preussisch-Eylau castle/forburg. Other matches are contextual-only/partial or `not_found_in_checked_queries`; examples: Benckendorff is not named in campaign references; Grollman engineering references do not establish the reported rainwater restoration; WWI memorial captions do not establish the exact Chkalovo/Enzunen event; the named Kreuz pharmacy was not found and the returned Tragheimer Tor date is 1910, not 1810.
+- v18's six-candidate gold-set file still has bibliography/page findings but no opaque passage IDs or per-candidate MCP request counters; v23's three-candidate evidence file records six successful requests and 18 passages but omits exact passage IDs. Those nine older claims remain incomplete under the full receipt rule and are not represented as fully receipt-complete here. v25 created zero Preview candidates and therefore had zero RKB calls.
+
+### Shortlist queue consistency
+
+- Read-only v25 queue audit: 57 total rows — 37 active (25 claimed, 12 pending), plus 20 historical abstained.
+- Among the 37 active rows, UR-025 failed rows = 0 and duplicate `owner_id + post_id` pairs = 0. v25 Preview count = 0.
+- This confirms queue/gate consistency for the inspected checkpoint, not the two-consecutive-run audit, five-run cadence, profile backlog balance or final acceptance.
+
+### PR and runtime boundary
+
+- PR #1 remains OPEN / unmerged. At the start of this documentation sync, live PR HEAD was `056a0e908bd64eca26798817b3d0d5cf952b566b`. Notebook/test blobs remain `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e` and `ecaab67c025f68cd41f8071b2e66659b86bc072d`; no code/test blob changed. Previously recorded offline suite 129/129, focused model-pool 3/3 and compileall exit 0 remain applicable to those unchanged blobs. GitHub Actions for the exact latest docs HEAD are not claimed.
+- No Kaggle push/run/retry, Dataset/kernel mutation, VK write, RKB database write, PR merge/deploy or shared-workspace mutation. The eight-push limit is exhausted; unrelated dirty workspace content was left intact.
+- Next: backfill the exact MCP request counts and opaque passage IDs for the v18 six-candidate gold set and v23 three-candidate evidence, then continue the read-only profile intake/assessment-capacity audit. Preserve UR-025 and `goal_done=false`.
