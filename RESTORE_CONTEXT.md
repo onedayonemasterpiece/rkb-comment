@@ -1217,3 +1217,81 @@ The owner clarified the required memory behavior: reading a handoff at startup a
 The goal runs every 20 minutes. This is an opportunity for an independent window, not a fixed Kaggle launch interval. Each window checks active prior work and actual Kaggle kernel/run status at prompt level. While another window/run is active or uncertain, the window performs read-only review and records useful findings; no duplicate run or conflicting shared write. No mutex/lease/service is to be added.
 
 The goal_ref points directly to RKB_COMMENTS_HANDOFF.md. The start prompt must identify goal_id=rkb-comments, lane_id=comments and repository=onedayonemasterpiece/rkb-comment, and explicitly reject other project contexts.
+
+## 13. Derived OpenCode usage summary and current verification boundary — 24.12.2026
+
+### Minimal code change saved in PR #1
+
+- The next action from §12 was completed on the existing PR branch `chatgpt/restore-kaggle-control-plane-20261222`, without merging or deploying:
+  - `prototype/vk_monitor.py`: added pure `summarize_opencode_model_usage(rows)`, grouping physical rows by `model_id × task_type × status`; context categories are `rkb_evidence`, `vision`, `source`, `post`, `other`; returns `total_attempts` plus sorted groups. Commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`, blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`.
+  - `notebooks/vk-monitor-prototype.ipynb`: embedded module replaced with exact saved module; `SOURCE_COMMIT` synchronized to `7fd7cb4...`; runtime API guard requires the helper; metrics now contain `opencode_model_usage_summary` next to the unchanged raw `opencode_model_usage`. Commit `440fb66b69f5b9d64ca69c1847803d425b9b2344`, blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`.
+  - `tests/test_notebook_wiring.py`: added regression test for multiple model/task/status groups, count reconciliation and Notebook wiring. Commit `e8f45fa99bf85ad73cf0f6ef962018b7bd17f64a`, blob `4698c169ea1ed21237142633a7289ef69e9e0698`.
+- Remote readback from PR branch verified the embedded module exactly matches the module file; marker points to the exact module commit; raw ledger remains; summary is wired into the metrics object; and test is present. Current PR head after worklog and handoff updates: `39f695831f87d3798239aa5475c20d1c70e9d4d7`. PR #1 remains open and unmerged.
+- Regression test execution is **NOT RUN**. GitHub Actions has no run or combined status for these code/test commits. The previously observed run #266 targets the older `e4b75f76...` code and is not applicable evidence. The test must not be reported as passing.
+
+### Retrospective grouping of the v18 physical ledger
+
+The exact saved v18 `run-receipt.json` was re-read in two ranges and parsed as one JSON document. The 35 `opencode_model_usage` rows regroup to:
+
+| model_id | task_type | status | attempts |
+|---|---|---|---:|
+| `opencode/deepseek-v4.1-flash-free` | post | inference_ok | 26 |
+| `opencode/deepseek-v4.1-flash-free` | source | inference_ok | 7 |
+| `opencode/big-pickle` | source | inference_ok | 1 |
+| `opencode/big-pickle` | source | provider_free_limit | 1 |
+| **Total** | | | **35** |
+
+The 35 grouped attempts reconcile to the 35 raw rows (34 inference successes and one provider quota rejection). This is a retrospective calculation from v18 evidence; the old receipt was not changed and this is not yet a live receipt produced by the new helper.
+
+### Runtime and continuity limits
+
+- The retained v18 artifact tree currently contains `run-receipt.json`, `preview-outbox.json`, `triage-audit.json`, logs and model inventory, but not `output/vk-monitor.sqlite3`. §12 records the successful earlier independent DB readback: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`. The previous readback remains historical evidence; the exact file bytes are not present in the retained run directory observed in this window. Do not start v19 from a filename or historical hash alone.
+- DevCoveer lookup found no local `rkb-comment` checkout. The available `regional-knowledge-base` worktree is a separate repository on main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, dirty with unrelated tracked changes and RKB artifacts; it was not edited or cleaned. An unrelated active book source-intake work item was left untouched.
+- The current Task Launcher goal is active as `rkb-comments/comments`, 20-minute interval; job `c6ca578c-0638-4f5e-9faa-f9cde5945c10` is `sent/started`. Read-only history inspection of its chat returned `history_error` (inaccessible frame, `last_user_text=null`, `reply_generating=true`). This does not prove non-delivery; preserve the original job identity and do not resend it.
+- The current live Kaggle kernel/run identity was not reverified here. No v19 run, VK write, comment, merge or deployment was performed.
+- The current handoff and append-only memory were updated in the PR branch: handoff commit `39f695831f87d3798239aa5475c20d1c70e9d4d7`, readback blob `82882467b4bfb08ff5df8327060dbeab2e4112c9`; `RKB_COMMENTS_WORKLOG.md` was created because it was absent, commit `870022d5fd29afbfef75bf0c480b19f5beb8f33e`, readback blob `f96df711fdeaee833b2c4da76dad502465c06fb2`.
+
+### Current decision and next action
+
+The derived summary and Notebook wiring are saved and remotely verified, but are not tested or live-verified. The comments lane remains incomplete: only the v18 run is established here, not the required five comparable real runs or the remaining continuity, audit, throughput, backlog and shortlist criteria.
+
+Next: reconcile the original Task Launcher job and obtain a fresh read-only live kernel/run status through the existing DevCoveer RKB launcher; recover and verify the exact v18 SQLite bytes; run the regression suite against the exact current PR code through a valid test path; only then consider one v19 run from the exact v18 checkpoint. No smoke run, resend, gate relaxation, merge or deployment.
+
+
+
+
+## 9.32. v18 state, SQLite continuity and shortlist-gate reconciliation — 24.12.2026
+
+This section supplements §9.18 and the branch's later memory entries. It records read-only verification performed while reconciling the previous Launcher window; no Kaggle job was started.
+
+### Current kernel and run receipt
+
+- Existing private kernel: zigomaro/rkb-vk-comments-monitor, ID 154177798, owner zigomaro; current version 18, status COMPLETE, failure message absent. The saved DevCoveer operation is sequence 77385 / op_b535dc8dacc6cdfdeabc5652.
+- Run directory: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc; inner run rkb-vk-monitor-20261223T233538Z. The full run-receipt.json was read in ranges 1–200 and 201–358; status complete, stop_reason completed, stop_stage cycle_complete, retry_after_ms null, comments_or_posts_sent false.
+- Receipt metric closure: monitored communities/profiles selected and scanned 14/14 each (28 sources total); 27 new wall posts, 26 post assessments (7 keep, 5 maybe, 14 exclude) and one deterministic prefilter exclusion. Crawler: 10 sample attempts, 8 completed samples, 39 sample posts, eight source decisions (four community samples and four profile samples), 32 new profiles, zero new communities. Physical OpenCode usage: 35 requests = 34 successes + 1 provider_free_limit; split 26 post and 9 source requests; triage errors 0. High-confidence gate passed 6 and rejected 1. VK requests 52, rate limit false. Vision requests/reviews 0.
+- Backlog movement for this single run: communities 106→102 pending; profiles 253→279 pending. It is not evidence that the final five-run backlog criterion has passed. The source registry in the receipt was 209 guide identities (110 communities, 99 profiles).
+
+### Independent SQLite readback
+
+The saved operation op_b880db7c69871b0a86507dba records a read-only SQLite inspection performed against the v18 output: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364. The latest runs row was complete and its metrics_json exactly matched the final run receipt.
+
+Readback table counts: posts 42; sources 211; candidate_queue 42; candidate_claims 9; effects 42; runs 10; discovery_hits 448; scan_marks 175; comment_threads 0; comment_replies 0. Compared with v15, all 36 old post keys and all 36 old queue keys were retained, no old keys were missing, and six new keys were added to each. All 42 effects were mode=preview / stage=preview_reserved; provider_comment_id count remained zero. No VK write occurred.
+
+The workspace's later file_stat/file_sha256 probes for the .sqlite3 path return denied and the ordinary directory listing omits the database. Those denials do not invalidate the earlier successful SQLite readback, but the path must be re-attested through the permitted launcher/runtime path before a future restore. Do not bypass the path guard.
+
+### Why seven model keeps produced six Preview candidates
+
+The independent gate audit (operation op_50fde8c1a5d64fee934467d2) inspected seven model keep rows. Six have gate_pass_by_source=true and are present in Preview. The seventh row is vk:159429355:1558; media_unverified=true, gate_pass_by_source=false and in_preview=false. This correctly reconciles the receipt counters high_confidence_gate_passed=6 and high_confidence_gate_rejected=1. It is not a missing or duplicated candidate.
+
+The six Preview IDs are vk:-212130668:1497, vk:-212917964:124, vk:143652664:3183, vk:148334123:503, vk:-213111974:837 and vk:-212819188:398. No provider comment IDs exist. v18 predates the newer social_fit implementation and has no visual-review evidence; visual requests and reviews were both zero. Do not describe the photos/videos as inspected. The separate v18 gold-set results in §9.20 remain downstream review context: post 1497's checked RKB results were incidental/unrelated; 3183 and parts of 503 were contextual-only; 398, 124 and 837 had direct support.
+
+### Current execution boundary
+
+- PR #1 remains open/unmerged. The current branch head before this evidence update was 150240624d4404a3296f8be7e43adc0abd6ac5c5; main was 476dda53388ef9e20abcbb9b392f7f573f9095b1. Main contained two additional commits affecting only RESTORE_CONTEXT.md; their §13 is merged immediately above, without removing branch-only §§9.18–9.31.
+- The latest successful Unit tests workflow observed was #51557924566 on older SHA e4b75f76fa33dc866fa0d8ac854310783718f69c. Combined status for 150240624d4404a3296f8be7e43adc0abd6ac5c5 was empty; the new model-usage summary regression test remains unproven until CI runs at a current code-bearing head.
+- The previous Launcher job c6ca578c-0638-4f5e-9faa-f9cde5945c10 is absent from the job registry; its chat read-reply produced no readable messages because one frame was inaccessible. No prompt was resent. The current comments lane job is 8b671b39-50ec-4ea0-8f22-b21222f6c470 in chat 6b2cf1bb-f660-83eb-a0b1-76f718a5ffcb.
+- No new Kaggle version, v19 run, kernel stop/restart, VK write, merge or deployment occurred in this verification. The comments lane remains incomplete until full UR-027 audit, five comparable runs, two consecutive final audited runs, backlog balance, exact current-code tests and all other SHORTLIST_GOAL criteria are proven.
+
+### Next action
+
+Run and inspect the normal PR unit-test workflow against the exact current branch HEAD after these documentation checkpoints are saved. Continue with the outstanding candidate/audit review without claiming unseen media as reviewed. Only consider v19 after exact v18 checkpoint bytes are attested again through the permitted launcher path and all overlap checks pass.
