@@ -266,3 +266,19 @@ As of 2026-12-24T11:09:58.046Z UTC:
 - One temporary script owned by this window remains: `scripts/.tmp_rkb_v18_sdk_inspect_20261224.py`. Remove only this exact script with its current SHA guard after attempt-count reconciliation.
 
 **Next single action:** reconcile v11–v18 launch intents/launcher receipts and the finite eight-attempt ceiling. Do not perform general status discovery or a Kaggle launch before that arithmetic is settled.
+
+
+## Current launch gate — 0/8 post-registration Kaggle attempts; v19 is next
+
+As of 2026-12-24T11:17:16.275Z UTC:
+
+- Exact v18 checkpoint bytes and its SQLite/receipt match are verified. Reuse operation op_f13c31ba36d8559e4bb6a67e; SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364; inner run rkb-vk-monitor-20261223T233538Z. Do not redownload or re-probe it.
+- The eight-attempt boundary starts with goal registration commit 20cdae569c7f86972ce53f2361b20a222f527ad6 at 2026-12-24T09:26:10Z. A complete, untruncated artifact-root listing contains 21 run/diagnostic directories, all dated 22–23 December; no 24 December monitor run directory exists. Exact saved kernel receipt op_b535dc8dacc6cdfdeabc5652 still says current version 18, v18 COMPLETE. The failed output-retrieval preflight job_c6388f4469f2d6218313e81c stopped before download/push/run and is not an attempt.
+- **Verified post-registration usage: 0/8; eight attempts remain.** Historical versions v11–v18 are pre-registration evidence and are not charged to this goal. Full reasoning and artifact evidence are in the latest append-only Worklog entry dated 2026-12-24T11:16:52Z.
+- Code-bearing PR revision b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2, Notebook blob dea26f59f45e76dcc1daf2b76680dbf2ded8caf6, and module blob 1d304210321fcc5f7f9e8645c2b1697356dfe143 have focused exact-branch test evidence: 28 passed (operation op_05e5d411a058dd5f62c7b30b). No exact-head GitHub Actions run exists; do not report CI success. PR #1 remains open/unmerged.
+- The exact current RKB workspace remains main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f and tracked digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581. Its existing dirty/streaming paths remain preserved. The sole temporary inspection script owned by the previous window was deleted and verified absent.
+- Two Task Launcher windows were marked started at last read: current window ae15dfba-8fe6-43c9-a1cb-d9e180595e7c and same-lane window fe2b32d7-a24c-492a-8240-971f02a90626. Neither is evidence of a Kaggle run. No new run directory appeared in the complete artifact list. Avoid two simultaneous v19 launches; this is prompt-level continuity, not a new lock.
+
+**Next action:** start exactly one real v19 monitor/crawler run from the exact verified v18 checkpoint, using the existing private kernel and the tested PR revision above, through the established RKB launcher. Count it as attempt 1/8 even if quota-limited. Save launcher operation/job/run identity immediately; do not wait for terminal completion in the same window. No smoke-only run, new slug, duplicate launch, UR-025 relaxation, VK write, comment, merge or deployment.
+
+Lane and goal remain active/incomplete (`goal_done=false`). The five comparable-run window, two consecutive final audited runs, final-five-run backlog balance, community/profile coverage and full visual/manual audit are still outstanding.
