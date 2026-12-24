@@ -651,3 +651,41 @@ Owner clarification: a persistent goal's content should be only a text prompt, n
 - CI on current head `2affa9dc596a1cf04835b288040b61fcc2611115`: Windows acceptance succeeded; `npm test` 252/252 passed, including the verbatim goal_prompt test.
 - The PR is not merged or deployed. The active `rkb-comments` record still has the legacy `goal_ref` value; it has not been rewritten, because doing so through `chatgpt_goal_set` immediately creates a new chat. After the new API is installed, convert the active goal to a genuine `goal_prompt` as part of the ordinary goal update, not by creating a manual one-off window.
 - No RKB/Kaggle/VK runtime action, goal update, Relay install or restart occurred.
+
+## 2026-12-24T11:53:00Z — v19 Web Search failure diagnosed; source boundary fixed in code and owner requirements
+
+Goal/lane/job: `rkb-comments` / `comments` / `85feb2b1-eba1-4670-b97a-475a1b5b612d`.
+
+### Observed failure and root cause
+
+- Continued only the existing v19 DevCoveer job `job_b2271f2b65ede66854e8428e`, operation `op_f77854e495a1d3f87feda538`, run `rkb-vk-comments-monitor-26122411272456c2`. It is now terminal **ERROR** on the existing private kernel v19. This was the one already-confirmed post-registration push, attempt **1/8**; no repeat push was made.
+- The downloaded launcher result contains `output/vk-monitor.sqlite3` and logs, but misses all three required final outputs: `run-receipt.json`, `preview-outbox.json`, `triage-audit.json`. Inner run ID/status/metrics/stop reason are null. It is not a comparable completed run. `comments_or_posts_sent=false`.
+- Exact Kaggle monitor log path: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122411272456c2/output/rkb-vk-comments-monitor.log`. Papermill failed in In [4], through `run_preview_cycle → collect_wall → triage_post → run_opencode_post_triage → _run_opencode_json`.
+- The isolated OpenCode log records: `Cancelled a request for input this run cannot answer: Web Search`. Thus the Web Search tool was exposed by default in the clean OpenCode runtime and the model attempted a tool action the non-interactive Kaggle run could not service. This is a product/source-boundary defect, not a VK failure or provider quota rejection.
+- The first-pass prompt explicitly says it is not RKB fact-checking, but text-only prompt instructions did not remove the platform Web Search tool from the model's available tool list.
+
+### Owner requirement and code correction
+
+- Added owner requirement **UR-030 — Источники данных: VK и локальная РКБ, без интернет-поиска** to `docs/requirements/USER_REQUIREMENTS.md`. It records the owner's exact wording from 24 December: primary posts/data through VK; historical evidence through the downloaded/local RKB database; no search-engine/OpenCode Web Search/Web Fetch in triage; missing local RKB means `unavailable`, not external fallback or fatal VK triage.
+- In the existing Notebook `rkb-opencode-runtime` cell, configured the already-isolated OpenCode directory before CLI installation/start:
+  - `websearch=false` removes web search from model tool requests;
+  - a `tool.use` deny policy blocks `webfetch:*`.
+  The clean HOME and existing config path are reused; no service, mode, queue, scheduler, or recovery mechanism was added.
+- Added one distinguishing regression test `test_opencode_runtime_disables_external_web_search_and_fetch`, asserting the exact tool config and that it is written to the active `OPENCODE_CONFIG_DIR` before CLI installation.
+- Saved and remotely read back:
+  - Notebook blob `027c5f6c1e722f57695a85b108d6cb2d70abe05c`;
+  - test blob `ae935b96b17e678bc8fe151feea5219ea2315cfa`;
+  - source module remains unchanged at `1d304210321fcc5f7f9e8645c2b1697356dfe143` / `SOURCE_COMMIT=7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`;
+  - code/test commit `a89cc185d4ac817fe6d292f422e25dc5ba307278`;
+  - UR-030 requirements commit `efa9f8aa8880884cb32415508b349fe44f190148`, requirements blob `2dd3ac83056dcd67704d788a3b57c1e97410055a`.
+- No exact-head GitHub Actions run or combined status is available for this commit. Focused test execution is **NOT RUN**. Do not claim test/CI/runtime pass.
+- Existing RKB bridge inspection found a separate known gap: Notebook defines `initialize_rkb_search_bridge()`, but `RKB_LOCAL_SEARCH` remains `None`, and no call to the initializer is present in code cells. Therefore no local RKB screening occurred during v19. Do not mistake bridge code for live binding and do not compensate with internet search.
+
+### Durable docs and next action
+
+- The architecture note now defines the same VK + local-RKB-only source boundary and records the v19 root cause and remaining local-reader binding gap.
+- The goal contract adds source isolation to scope and as a ninth finite acceptance criterion: Web Search absent, Web Fetch denied, local RKB is the sole RKB evidence source; unavailable is never replaced by web search; configuration must be tested and live-confirmed.
+- The canonical Handoff now records the terminal v19 failure, exact output gap, UR-030, config/test blobs and next action.
+- No second Kaggle push, VK write, comment/post, merge, or deploy occurred. Next: focused test/CI, then complete the existing local RKB reader binding; only after those and exact checkpoint lineage may a future Kaggle launch be considered as attempt 2/8. Never retry v19 or fabricate its missing artifacts.
+- Lane remains incomplete: zero post-fix live runs, fewer than five comparable runs, throughput/backlog and full visual/manual audit criteria remain open, and no two consecutive final clean audited runs exist.
+
