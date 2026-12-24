@@ -1195,7 +1195,9 @@ The owner's observation of updates in the Kaggle Dataset interface is consistent
 
 ## 9.29. Task Launcher goal setup — corrected project identity and shared context — 24.12.2026
 
-The original registration mistakenly used goal ID **rkb-shortlist**. It was disabled/paused after the owner corrected the required ID to **rkb-comments**. Its first start job 39695959-2c1c-4026-924f-c0d65dbd98a7 was delivered to chat https://chatgpt.com/c/6b2ce67b-a3bc-83eb-a63d-149e6dd8ab9b and reported started; its terminal state must be reconciled before another window operates on the same Notebook/checkpoint. The mistaken goal must remain paused and must not be resumed.
+The original registration mistakenly used goal ID **rkb-shortlist**. It is disabled/paused after the owner corrected the required ID to **rkb-comments**. Its first start job 39695959-2c1c-4026-924f-c0d65dbd98a7 was delivered to chat https://chatgpt.com/c/6b2ce67b-a3bc-83eb-a63d-149e6dd8ab9b and reported started; its terminal state remains unconfirmed. A read-reply job 6d90a457-6c2c-43ee-aafb-3c39b7dcafa2 is also still claimed. Do not start another window against the same Notebook/checkpoint until the mistaken job reaches a terminal state. The mistaken goal must remain paused and must not be resumed.
+
+The correct goal **rkb-comments** is registered with unique lane ID **comments**, interval 30 minutes and goal_ref pointing to [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md). It is deliberately **paused with run_count=0** pending reconciliation of the mistaken started job. After reconciliation, enable this existing goal; do not create another goal or reuse the lane ID main.
 
 The launcher handoff and explicit shared context are now separated from the detailed chronological evidence:
 
@@ -1206,4 +1208,4 @@ The launcher handoff and explicit shared context are now separated from the deta
 
 The shared context is not optional and must be updated after each material window. Each window must inspect the latest Notebook and actual run outputs visually, compare all monitor/crawler metrics, make evidence-backed engineering decisions, apply the smallest justified existing-path change, and verify via the next real run when safe. The scope ends at shortlist preparation; final comment writing, comment research and publication remain downstream.
 
-No new Kaggle run was launched while correcting the goal identity/context. The most recent live monitor baseline remains v18 / run rkb-vk-comments-monitor-2612232330a63dfc; see §9.18. Do not start a parallel task until the previously delivered mistaken start is reconciled.
+No new Kaggle run was launched while correcting the goal identity/context. The most recent live monitor baseline remains v18 / run rkb-vk-comments-monitor-2612232330a63dfc; see §9.18.
