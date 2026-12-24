@@ -363,3 +363,11 @@ The v22 full monitor run confirms the signed-out OpenCode route and the runtime-
 - This is live availability/isolation evidence, not a model-quality benchmark. The 99/99 repository suite is tied to source commit `4318ca767e2069f82ffb47535545ced684373601`; later crawler-cap commits must be tested separately before the next Kaggle run.
 
 Full manifest, exact request contexts/statuses and receipt hashes: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224151700afc0/` and [RESTORE_CONTEXT.md §9.38](../../RESTORE_CONTEXT.md#938-v22-terminal-reconciliation--20261224).
+
+## 18. Multi-model text inference scheduling — 24.12.2026
+
+The existing clean signed-out Kaggle smoke evidence proves that the configured primary and seven alternate free text models can be called. The full v23 monitor nevertheless sent all 34 successful text requests to DeepSeek because the dispatcher began every decision on the same configured primary and only rotated after a quota error. That is a fallback path, not balanced use of per-model free capacity.
+
+The runtime now round-robins across the configured primary plus the seven verified alternatives (deduplicated, maximum eight distinct IDs): after every successful ordinary text/source inference, the next logical decision starts with the next model; after explicit provider_free_limit, only that model is marked exhausted for the remainder of the run and the same decision proceeds to the next verified model. Do not retry the same model/context after a quota rejection. Explicit vision calls stay pinned and are accounted separately. The public model catalogue remains informational; HTTP 403 does not erase the experimentally verified allowlist.
+
+New receipt fields: opencode_text_model_pool_size, opencode_text_model_pool_ids and opencode_text_model_rotation_next_index. Raw physical request ledger remains the evidence and grouped totals must reconcile.

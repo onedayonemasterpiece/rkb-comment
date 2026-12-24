@@ -1485,3 +1485,31 @@ Owner requested that every recurring window expose operational progress as numbe
 Every window must show the exact 16-metric table plus selected/scanned/blocked, wall pages/items/new posts, crawler sample posts/triage/backlog deltas, OpenCode logical and physical counts, queue/UR-025, provider/inner status and safety counters. New run: show latest value, previous value and delta. No new run: show latest saved values and say no fresh run. Zero is shown as 0; missing is UNKNOWN; derived metrics are labeled. This contract is written into the canonical Handoff and SHORTLIST_GOAL so future Launcher windows inherit it.
 
 No new Kaggle push or code change was made in this documentation update.
+
+## 2026-12-24T17:35:42.555Z — RKB candidate enrichment, v24 serialization diagnosis and model-pool rotation
+
+### Observed facts
+
+- v23 remains the latest valid Kaggle checkpoint. v24 terminally failed in Papermill at In [5] with NameError: run_result is not defined. Inspection of the actual v24 log and Notebook JSON shows the rkb-filter-and-opencode cell's 15 KB source array had been collapsed into one string without newline characters. It began with a Python comment, so Python interpreted the entire monitor body as comment text and never assigned run_result. The later candidate-claim cell consequently failed. v24 is invalid and is not the continuation checkpoint.
+- The v23 code made 34/34 successful OpenCode text inferences on opencode/deepseek-v4.1-flash-free. Seven additional verified free models existed in the allowlist; current fallback logic only reaches them after a quota error. This underuses the already tested pool.
+- The authorized RKB MCP connector is available. Six actual searches were executed against the three saved v23 Preview candidates; all six returned status ok, with 18 passages total. Evidence is saved in docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md.
+
+### Candidate evidence summary
+
+- vk:225151:712 (Kant): direct source support. Galtsov 2012, pp. 92–93, confirms the 1740–1746 university period and 1770 professorship; Kucherjavy/Fedorov 1989, p.45, locates Kant's grave on the lower island; additional Kneiphof context in Glinski/Wörster 1996 and Kropotkin 2022.
+- vk:896241201:47 (Svetlogorsk route): contextual support. Gubin/Strokin 2013, p.42, records the 1906 upper railway station and the sanatorium with water tower built in 1907–1908; Belintseva 2018, p.40, adds architectural context for early Rauschen villas. No direct returned passage verified the Villa Mignon/Kessler sisters identification.
+- vk:-231606395:373 (Astronomical Bastion drainage restoration): contextual-only/partial. Kropotkin 2022, p.333, dates the Bastion to 1853; Ovsianov 1999, p.260, gives general fort engineering-network context (sewerage, water, ventilation, drainage and a collection well), but no returned passage proves the exact Bastion rainwater layout or its WWII damage.
+
+### Interpretation and decisions
+
+- RKB is a real selection step, not a decorative metric. A row with rkb_screening.status=unavailable from the local Kaggle reader has not been fact-checked by that reader. However, the separately authorized ChatGPT RKB MCP can and must perform candidate-level enrichment for each Preview handoff. Do not bypass the standalone Notebook's controller/restore/ACL boundary to make a local reader appear available. Do not substitute generic Web Search.
+- A candidate can be useful through either a source-grounded factual supplement or a discussion hook; direct support, contextual-only, incidental overlap, not-found and unavailable must remain distinct. No RKB result can relax UR-025 or justify an unsupported factual claim.
+- The model dispatcher needs round-robin distribution across the configured primary plus every experimentally verified free text model (currently seven alternatives, up to eight distinct IDs). An explicit free-limit exhausts only the rejecting model for the current run; continue with the next model. Keep vision calls pinned, raw model ledger intact and no repeated model/context after free-limit.
+- Restore the known-good v23 main Notebook cell source with its already tested max_requests=80 value, preserve newline-per-line JSON source serialization, and add an AST/wiring regression test that specifically proves the main cell defines run_result before the claim cell.
+
+### State and boundaries
+
+- PR #1 is open/unmerged. Previous HEAD before this write: 660e74710f7a94ab2f543e0747dced9eefd708ad.
+- No new Kaggle push was performed. v23 SQLite remains the exact latest valid checkpoint; v24 must not be reused.
+- VK writes/comments/posts/replies: 0. No VK write was performed during this work.
+- RKB MCP: 6 successful reads; no RKB database or write operation was used.

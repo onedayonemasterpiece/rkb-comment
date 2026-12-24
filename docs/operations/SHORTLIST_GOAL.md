@@ -13,7 +13,7 @@ One existing private Kaggle Notebook, launched and controlled through the existi
 1. read the complete active VK guide-source roster (communities and personal profiles);
 2. rotate through monitored walls and discover new public communities/profiles from the allowed public connections;
 3. sample and assess discovered sources before they can enter permanent monitoring;
-4. read new wall posts, run the deterministic prefilter and OpenCode triage, and retain only posts that pass the existing high-confidence shortlist gate;
+4. read new wall posts, run the deterministic prefilter and OpenCode triage, retain only posts that pass UR-025, then run a mandatory RKB evidence-enrichment search for every saved candidate before treating the handoff as comment-ready;
 5. preserve its source roster, discovery cursors, queues, candidate IDs and run history across Notebook versions and ChatGPT windows;
 6. emit a complete, comparable run receipt on every run, so the two work streams and the shared OpenCode budget can be tuned from evidence.
 
@@ -34,10 +34,10 @@ The deliverable is an accurate, durable, deduplicated queue and an exact shortli
 ### Explicitly excluded from this goal
 
 - Writing, editing or evaluating the final public comment.
-- Final RKB source research/fact-checking for the comment, bibliography preparation or drafting strategy.
+- Full downstream comment drafting and bibliography preparation remain outside the monitor/crawler lane; bounded RKB evidence screening for every shortlisted candidate is included and mandatory.
 - Publishing comments/posts, replies, VibePublish writer integration, publish-rate limits and production writer activation.
 - Comment style-guide tuning and comment-text quality criteria.
-- Building a local PostgreSQL/BGE RKB reader for the downstream comment fact-checking stage.
+- Building a separate local PostgreSQL/BGE RKB reader or bypassing the existing controller-issued restore/identity boundary.
 - A new service, scheduler, broker, database, durable inbox, second queue or alternate launcher.
 
 Do not expand this goal into end-to-end comment production. The downstream ChatGPT workflow receives the shortlist and decides what to write and publish. This Notebook only discovers, filters, selects and hands off posts.
@@ -45,10 +45,10 @@ Do not expand this goal into end-to-end comment production. The downstream ChatG
 ### Граница источников
 
 - Исходные посты и сведения о сообществах/профилях поступают через read-only VK API.
-- Первичная triage-модель анализирует переданные ей данные; самостоятельный интернет-поиск не входит в цикл.
-- Для исторических свидетельств используется только локально смонтированная/скачанная в Kaggle база РКБ через существующий read-only reader.
-- OpenCode Web Search должен быть отключён в конфигурации, Web Fetch запрещён. Промпт сам по себе не считается техническим ограничением.
-- Если локальный RKB reader не подключён или недоступен, screening возвращает существующий статус `unavailable`; внешний поиск не является fallback и не должен ломать VK triage.
+- Первичная triage-модель анализирует переданные ей данные; самостоятельный интернет-поиск не входит в цикл. OpenCode Web Search/Web Fetch остаются запрещены.
+- Исторические свидетельства для shortlist-кандидатов обязательно проверяются через существующий авторизованный RKB MCP Kalinigrad_base.search на этапе ChatGPT handoff. Для каждого кандидата выполняются все подготовленные rkb_queries (обычно не более двух), сохраняются реальные passages, source title/year/locator/citation и оценка связи с темой поста.
+- Локальный RKB reader внутри Kaggle используется только при фактической доступности через существующий controller-issued read-only путь. Его unavailable не отменяет обязательный отдельный RKB MCP этап и не может считаться выполненной проверкой.
+- Если RKB MCP сам недоступен, кандидат остаётся pending/unavailable; не выдавать его за fact-checked и не подменять generic Web Search. OpenCode Web Search должен быть отключён, Web Fetch запрещён. Промпт сам по себе не считается техническим ограничением.
 
 
 ## 3. Selection rules that must not be weakened
@@ -67,6 +67,18 @@ An OpenCode keep is not itself a shortlist entry. The receipt must distinguish t
 An intrusive social-fit result cannot enter the shortlist. Do not loosen a criterion to improve a counter. A zero shortlist count is acceptable only when the full audit confirms that no post met the gate; it must never be manufactured into a positive count.
 
 The deterministic prefilter remains recall-first. A post that failed inference is not marked as scanned/excluded. Keep the existing ID-level deduplication by owner_id + post_id and the existing storage rule: rejected post text is a temporary calibration audit artifact, not durable SQLite content.
+
+
+## 3.1. Mandatory RKB evidence-enrichment after UR-025
+
+OpenCode triage and UR-025 identify a potentially commentable post; they do not prove that the Regional Knowledge Base contains useful support. Every saved Preview/claimed candidate must therefore pass a separate, real RKB evidence-enrichment search in the same recurring ChatGPT window before the handoff is described as comment-ready.
+
+- Use the existing authorized Kalinigrad_base.search RKB MCP tool, never a generic web search, to run every model-prepared rkb_queries for the exact candidate (normally one or two bounded queries). A second focused query may be added when the first is too broad or a named detail is unsupported.
+- Record each query, real search status, returned passage ID, source title, authors where present, year, page/locator, bibliography/citation and a short factual note. Keep the distinction between direct same-subject support, contextual-only support, incidental lexical overlap, unrelated material and a failed/incomplete search.
+- A useful candidate may yield either a sourced factual supplement or a source-grounded discussion question/contrast. Do not require a direct match when contextual material supports a meaningful discussion hook; equally, do not claim that generic fortress/region material proves a specific building detail.
+- RKB findings never relax UR-025, invent facts or guarantee that a public comment should be written. insufficient_basis is a valid outcome; do not force a comment.
+- If the local Kaggle RKB reader is unavailable, the ChatGPT MCP search is still mandatory. If the MCP search is unavailable, preserve the candidate as pending/unavailable, state the exact failure and do not call the RKB stage complete.
+- Report separately the candidate count, planned queries, actual RKB requests, successes/failures, passages returned, direct/contextual/incidental/not-found outcomes and incomplete retrieval. This is a ChatGPT-side evidence receipt linked to the exact Kaggle run; it is not misrepresented as a Kaggle runs.metrics_json field.
 
 ## 4. Required metrics in every Notebook run
 
@@ -136,7 +148,7 @@ Logical decisions and physical model requests are different measures and must ne
 - physical attempts by task type: opencode_post_model_request_attempts, opencode_source_model_request_attempts and opencode_vision_model_request_attempts;
 - the full opencode_model_usage ledger, with model_id, task/context, status and retry_after_ms.
 
-The receipt must also provide a compact grouped summary by model_id × task type × status, including successful responses, provider_free_limit rejections and all other errors. Raw rows in opencode_model_usage remain the evidence; the grouped summary is derived from those same rows and must reconcile to their total. Vision is a separate optional task type and must not be presented as text-triage capacity.
+The receipt must also provide a compact grouped summary by model_id × task type × status, including successful responses, provider_free_limit rejections and all other errors. Ordinary text/source decisions rotate across the configured primary plus every experimentally verified free text model (currently seven verified alternatives, up to eight distinct IDs including the primary); each model's explicit free-limit rejection exhausts only that model for the current run, after which the next verified model is used. Do not spend the entire run on one model merely because it has not yet returned a quota error. Raw rows in opencode_model_usage remain the evidence; the grouped summary is derived from those same rows and must reconcile to their total. Vision is a separate optional task type and must not be presented as text-triage capacity.
 
 This grouped error summary is the one additional aggregation to verify/add if the existing receipt only exposes the raw model ledger and overall success/quota totals.
 
@@ -202,7 +214,7 @@ Tuning procedure:
 2. Keep the crawler-first ordering unless a receipt demonstrates a different starvation problem.
 3. For each run, compare the actual source-analysis backlog and its growth with successful source triage, separately for communities and profiles. If backlog grows faster than it is analyzed, reduce discovery intake or allocate more of the existing decision budget to source samples. If the monitor is starved, rebalance the same existing caps/order. Do not add a scheduler or a second queue.
 4. Change only the smallest relevant existing parameter(s) per iteration. Compare receipts with the same code revision/checkpoint semantics and record each change.
-5. Do not probe a model repeatedly after provider_free_limit. Use the existing tested fallback behavior, respect retry metadata when returned, preserve partial results and leave unfinished work eligible for a later run.
+5. Distribute ordinary OpenCode text/source decisions round-robin across the configured primary and all experimentally verified free text models. On one model's explicit provider_free_limit, record it, mark only that model exhausted for this run, and continue with the next verified model; do not retry the same model/context pair. Preserve partial results and leave unfinished work eligible for a later run.
 6. Review the full calibration audit for every post decision (keep/maybe/exclude/prefilter reject) and every source sample. Every confirmed false positive/false negative must lead to a concrete correction and regression test. Never relax UR-025 merely to increase shortlist volume.
 
 The purpose of budget tuning is not to maximize raw counts. It is to give both flows a dependable opportunity, grow useful monitored sources, analyze crawler backlog at a sustainable rate, and produce a non-empty shortlist when genuinely suitable posts exist.

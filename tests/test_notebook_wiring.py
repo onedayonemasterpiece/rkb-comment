@@ -527,5 +527,55 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         self.assertEqual(calls["inference"], 1)
 
 
+
+    def test_monitor_cell_is_line_split_and_defines_run_result_before_claim_cell(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode")
+        source_lines = cycle.get("source", [])
+        self.assertGreater(len(source_lines), 250)
+        self.assertTrue(all(line.endswith("\\n") for line in source_lines[:-1]))
+        source = "".join(source_lines)
+        tree = ast.parse(source)
+        assignments = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "run_result" for target in node.targets)
+        ]
+        self.assertGreaterEqual(len(assignments), 2)
+        self.assertIn("run_preview_cycle(", source)
+        self.assertIn("run_result = {", source)
+        preview = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output"))
+        self.assertIn('run_result["run_id"]', preview)
+        self.assertIn("max_requests=80", source)
+
+    def test_opencode_text_models_rotate_and_skip_a_model_after_its_own_free_limit(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef)
+            and node.name in {"_opencode_text_model_candidates", "_advance_opencode_text_model"}
+        ]
+        self.assertEqual({node.name for node in helpers}, {"_opencode_text_model_candidates", "_advance_opencode_text_model"})
+        namespace = {
+            "OPENCODE_TEXT_MODEL_POOL": ["m1", "m2", "m3"],
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+        }
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "model-rotation", "exec"), namespace)
+        candidates = namespace["_opencode_text_model_candidates"]
+        advance = namespace["_advance_opencode_text_model"]
+        self.assertEqual(candidates(), ["m1", "m2", "m3"])
+        advance("m1")
+        self.assertEqual(candidates(), ["m2", "m3", "m1"])
+        namespace["OPENCODE_EXHAUSTED_MODELS"].add("m2")
+        advance("m2")
+        self.assertEqual(candidates(), ["m3", "m1"])
+        self.assertIn("candidate_models = _opencode_text_model_candidates()", runtime)
+        self.assertEqual(runtime.count("_advance_opencode_text_model(candidate_model)"), 3)
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        self.assertIn('"opencode_text_model_pool_ids": list(OPENCODE_TEXT_MODEL_POOL)', cycle)
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,22 @@ PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/
 
 This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text.
 
+
+## Current execution override — RKB funnel and v24 failure (24 December 2026)
+
+This override supersedes older v23-only next-action notes below.
+
+- Latest valid Kaggle state remains v23 / rkb-vk-comments-monitor-261224155214ffe0; its SQLite is the continuation checkpoint. v24 was attempted once but terminated in Papermill ERROR at In [5]: NameError: run_result is not defined. The exact cause is a malformed JSON Notebook code cell rkb-filter-and-opencode whose entire 15 KB source was stored as one line beginning with a comment; Python treated the whole cell as a comment, so the main monitor body never ran. v24 is not a valid run/checkpoint and must not be used. No new push until the serialization regression test passes.
+- The known-good v23 main cell source is restored with the already tested max_requests=80 adjustment. The regression test now asserts line-split source, two run_result branches and the Preview dependency.
+- OpenCode v23 used 34/34 successful text calls on DeepSeek only, although seven alternate free text models had passed clean signed-out Kaggle inference. The current dispatcher starts every decision on the same configured primary and only reaches alternatives after quota refusal. The updated contract/code rotates ordinary text/source decisions across the configured primary plus seven verified alternatives (up to eight distinct IDs); an explicit provider_free_limit exhausts only that model for this run and the next verified model is used. Vision stays pinned. The exact per-model ledger remains in the receipt.
+- The v23 Preview candidates have received six real authorized RKB MCP searches through Kalinigrad_base.search (two per candidate), all successful, returning 18 passages. Evidence: docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md. Results: Kant candidate — direct source support; Svetlogorsk route — contextual support including the 1906 station / 1907–1908 sanatorium-water tower timeline; Astronomical Bastion — contextual fortress-engineering passages, not direct proof of the specific drainage network.
+- The local Kaggle RKB reader remains intentionally unbound because a standalone Notebook cannot manufacture the real controller-issued restore capability. This is not permission to bypass ACL. It is also not a reason to skip RKB: the ChatGPT recurring lane must execute the separate authorized RKB MCP search for each claimed Preview candidate and persist its result in the Worklog/Handoff. If the MCP is unavailable, mark the candidate pending/unavailable; never report the RKB step as complete or switch to generic Web Search.
+- PR #1 current HEAD at this update is 660e74710f7a94ab2f543e0747dced9eefd708ad. PR remains open/unmerged. v23 is the latest valid checkpoint; no new Kaggle push has been issued for this update.
+
+### Mandatory RKB evidence receipt per Preview handoff
+
+For each candidate, run all prepared rkb_queries through the connected RKB MCP; record candidate ID/permalink, queries, actual request count, status, passage IDs, source title/authors/year/locator/citation and concise assessment as direct support, contextual-only, incidental/unrelated, not found in checked queries or unavailable. A useful outcome may be a grounded factual supplement or a question that opens a well-supported discussion; do not force a comment or inflate direct-support counts. Keep this ChatGPT-side receipt separate from Kaggle runs.metrics_json.
+
 ## Current execution pointer — v23 is latest (supersedes historical v19–v22 notes below)
 
 - **Current provider:** existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, **Version #23 — Successful / COMPLETE**, attempt **5/8**. Run `rkb-vk-comments-monitor-261224155214ffe0`; launcher job `job_06f6a501d974bc2c3547e2e7`. Do not repeat v23.
