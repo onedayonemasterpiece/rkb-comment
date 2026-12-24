@@ -1,9 +1,9 @@
 # rkb-comment
 
-> **Active Task Launcher goal:** `rkb-comments`. Read the [launcher handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [shared working context](docs/operations/RKB_COMMENTS_CONTEXT.md) and [goal contract](docs/operations/SHORTLIST_GOAL.md) before every window. The goal prepares the shortlist only; final comment writing and publishing are downstream.
+> **Active Task Launcher goal:** `rkb-comments`. Read and continuously update the [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and append discoveries/decisions to the [worklog](docs/operations/RKB_COMMENTS_WORKLOG.md); read the [goal contract](docs/operations/SHORTLIST_GOAL.md) each window. Task Launcher interval: 20 minutes with prompt-level overlap checks. The goal prepares the shortlist only; final comment writing and publishing are downstream.
 
 
-> **Active engineering goal:** prepare and balance the durable VK post shortlist only. Scope, required per-run metrics, finite acceptance criteria and window-to-window handoff: [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md). Final comment writing and publishing are downstream and out of scope.
+> **Active engineering goal:** prepare and balance the durable VK post shortlist only. Scope, required per-run metrics and finite acceptance criteria: [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md). Live context and continuously saved decisions: [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md) and [RKB_COMMENTS_WORKLOG.md](docs/operations/RKB_COMMENTS_WORKLOG.md). Final comment writing and publishing are downstream and out of scope.
 
 
 Проект подготовки полезных, разнообразных и фактологически обоснованных комментариев к историческим публикациям Калининграда и Восточной Пруссии на основе Региональной базы знаний (РКБ).
