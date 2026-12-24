@@ -362,3 +362,18 @@ Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e
 
 - Receipt/event/code readbacks above are confirmed. The retrieval attempt itself has **not yet run**.
 - Next: perform that one read-only v18 output download through the official SDK path, then read/hash the resulting local file and reconcile its SQLite metrics. The eight-attempt Kaggle budget is unchanged because no kernel run was started.
+
+
+## 2026-12-24T11:07:12.483Z — official Kaggle SDK supports exact-file output filtering
+
+Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e7c`.
+
+- Read-only local SDK introspection was run through the established `regional-knowledge-base` environment; operation `op_64a6e7524d3443d0acc0d35e` exited 0. No Kaggle API/auth/status request was made by the inspection.
+- `KaggleApi.kernels_output` signature is `(kernel, path, file_pattern=None, force=False, quiet=True, page_token=None, page_size=20)`. Its documented `file_pattern` is an optional regex matched against output filenames before each download. The existing v18 launcher already uses this same method and the established official SDK route; the only refinement is restricting it to the exact SQLite basename.
+- Disk inspection at the RKB artifact mount found 2,846.3 MiB free (total 115,599,151,104 bytes). The v18 output tree includes the previously downloaded OpenCode binary of 271,288,496 bytes, so downloading all outputs again would be unnecessary; exact-file filtering avoids that extra transfer.
+- Chosen bounded call: `api.kernels_output("zigomaro/rkb-vk-comments-monitor", path=<existing v18 output dir>, file_pattern=r"^vk-monitor\.sqlite3$", force=False, quiet=True, page_size=20)`. `force=False` avoids overwriting a file should one already exist; the exact file was absent from the complete prior listing. No kernel push/run, version/status request, dataset creation, OpenCode inference, or VK operation is involved.
+- This remains an attempt to restore the known v18 artifact only, not a new Kaggle run. After download, verify exact run id `rkb-vk-monitor-20261223T233538Z`, 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, one matching `runs` row and equality of stored metrics to `output/run-receipt.json`. If latest provider output is not this exact v18 run, do not treat it as the checkpoint.
+- SDK method signature and disk space are verified facts. The exact-file retrieval is **not yet executed**. No SDK output download was made in this entry.
+- Shared workspace snapshot before the next operation: main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; preserve all other dirty/streamed paths. A temporary introspection script from this window is present and will be repurposed for this one-file retrieval, then deleted by exact SHA.
+
+Next action: run only the exact-file `kernels_output` retrieval above, then verify the byte-level checkpoint. Do not retry the denied `list_notebook_session_output/kernels.get` route or any equivalent direct endpoint; use only the already-used official launcher method with its file filter. No v19 until byte-level verification passes.
