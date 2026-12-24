@@ -555,3 +555,28 @@ Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a906
 ### Decision and next action
 
 Continue `job_b2271f2b65ede66854e8428e` with bounded status/progress readback only. As soon as `notebook_pushed` is observed, record version 19 and count attempt 1/8; save the launch intent, dataset refs and next available terminal/partial outputs. If the launcher errors before push, record that exact failure and reconcile whether any input datasets were created; never repeat the push blindly or start a duplicate. Allow the long Kaggle run to continue across windows.
+
+
+## 2026-12-24T11:28:51.109Z — v19 push confirmed; attempt 1/8; kernel queued
+
+Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a90626`.
+
+### Exact launch receipt
+
+- DevCoveer RKB job: `job_b2271f2b65ede66854e8428e`; operation `op_f77854e495a1d3f87feda538`; runner `scripts/.tmp_rkb_comments_v19_launcher_20261224.py`.
+- Launcher-generated run ID: `rkb-vk-comments-monitor-26122411272456c2`; artifact root: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-26122411272456c2`.
+- Existing private kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; `notebook_pushed` event at `2026-12-24T11:28:16.850218Z`, returned **version 19**. This is the first actual post-registration Kaggle push: **attempt 1/8**. It counts even if the run later ends quota-limited or partial.
+- Exact private input datasets from the same push:
+  - secrets: `zigomaro/rkb-vk-comments-secret-26122411272456c2`;
+  - Fernet key: `zigomaro/rkb-vk-comments-key-26122411272456c2`;
+  - v18 checkpoint: `zigomaro/rkb-vk-comments-state-26122411272456c2`.
+- The checkpoint input event confirms 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, source kernel version 18, inner run `rkb-vk-monitor-20261223T233538Z`. No recreated or empty DB was used.
+- Launcher `preflight_ok` confirms owner `zigomaro`, kernel ID/slug/private identity, prior version 18 status COMPLETE, live read-only roster 209 (110 communities/99 profiles), current module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`, Notebook blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`, clean signed-out OpenCode, no OpenCode API key and no host auth.json read.
+- v19 uses the one selected tuning change `discovery_pages_per_run=1`; `wall_sources_per_run=28`, `discovered_sources_per_run=10`, order, module, Notebook content and UR-025 gate unchanged.
+
+### Live state / next action
+
+- Latest returned kernel status events at 11:28:17, 11:28:22, 11:28:27 and 11:28:32 UTC are `QUEUED`, failure message empty. DevCoveer job status remains `running`; no terminal Kaggle status, inner receipt, metrics, Preview, triage audit or v19 SQLite output is available yet. Do not mark this as a completed/comparable run.
+- Continue only `job_b2271f2b65ede66854e8428e`; do not launch another kernel push or create a new slug. Let Kaggle continue across windows and follow the same job/run until meaningful progress or terminal result.
+- No model inference, VK write, comment or post has been observed in the returned tail. No PR merge, deploy or code change occurred.
+- Acceptance remains incomplete: five comparable runs, balanced throughput, sustainable community/profile backlog, complete manual/visual audit, two consecutive final clean audited runs and operational artifact handoff remain outstanding. `goal_done=false`.
