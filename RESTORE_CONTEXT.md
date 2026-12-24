@@ -1120,3 +1120,11 @@ Finding the Dataset resolves the old “unknown slug/version” blocker; it does
 5. Only after these checks pass, call the existing bind_rkb_local_search() binder. Until then, keep it unbound and do not claim a live RKB filter.
 
 The prior statements in §§9.22–9.24 that the exact Dataset reference was unknown describe the earlier connector-only investigation and are superseded on this point by this section. The remaining limitation is run-specific input attestation plus local restore/model wiring and runtime acceptance.
+
+
+### rkb-comment branch / CI receipt at this handoff
+
+- Repository: onedayonemasterpiece/rkb-comment; branch: chatgpt/restore-kaggle-control-plane-20261222; PR #1 remains open and unmerged.
+- Current branch head for this handoff: dc7f9606837d1c41d4a9e88cab69498a3880ecbc. The associated PR body was deduplicated and now contains one current handoff section.
+- Latest code/test commit remains 1ad974d7254887384f6b35e7454d8425f6a44a07; GitHub Actions workflow 51481425833 / job 159094672702 passed compile and unit tests. Commits after that code/test head, including this Dataset-pin handoff, are documentation-only. No claim is made that this docs-only HEAD itself ran the code CI.
+- This pin-finding update changed project documentation only; the Notebook, monitor code, kernel metadata and runtime were not changed. No Kaggle run, Dataset restore, PostgreSQL startup, BGE load, VK post or VK comment was triggered.
