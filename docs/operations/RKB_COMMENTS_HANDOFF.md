@@ -1,6 +1,6 @@
 # RKB Comments — canonical live handoff
 
-Updated: 24 December 2026 (2026-12-24T16:24:40Z UTC)
+Updated: 24 December 2026 — owner metrics dashboard contract added
 Goal ID: `rkb-comments`  
 Lane: `comments`  
 Repository: `onedayonemasterpiece/rkb-comment`  
@@ -16,7 +16,7 @@ This file is the exact `goal_ref` of the persistent Task Launcher goal. It is th
 - **Latest saved state:** v23 output SQLite `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224155214ffe0/output/vk-monitor.sqlite3`, 1,200,128 bytes, SHA-256 `5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc`. v23 receipt has 142 metrics and SQLite `runs.metrics_json` exact match; output manifest verifier confirms 11/11 files.
 - **v23 result:** registry 209 (110 communities/99 profiles); monitor 19 new wall posts, 19/19 post triage, decisions 3 keep/3 maybe/13 exclude, gate 3/0; crawler discovered 25 IDs. Community backlog 96→89 (−7), profile backlog 309→321 (+12). Communities sampled 7/7; profiles 8/13 completed (5 blocked). OpenCode 34/34 successful model requests, zero quota rejections. Three Preview rows all pass UR-025, zero duplicates/failures.
 - **Safety:** source isolation passes (Web Search off, Web Fetch denied, zero calls); RKB reader unavailable with zero RKB searches; VK writes/comments/posts/replies 0.
-- **Current code:** PR #1 open/unmerged, current PR HEAD `a885d0fe5bb2c9d9cfb04afea2c2900decfb8ef4` (the latest code-bearing snapshot is `7ca0734b9bb52129d4d7b56ae05428dc39e41674`; the commits after it change documentation only). Current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718` contains `max_requests=80`; wiring tests pin 80. Full suite on refreshed current PR copy passed **99/99** (job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`). That cap-80 code is not yet proven by a live Kaggle run.
+- **Current code:** PR #1 remains open/unmerged. Do not treat a documentation HEAD as a permanent code pin: fetch the exact live PR #1 HEAD from GitHub at each window before branch-dependent work. The latest code-bearing snapshot verified for this handoff was `7ca0734b9bb52129d4d7b56ae05428dc39e41674`; later commits in this documentation sequence changed only docs. Current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718` contains `max_requests=80`; wiring tests pin 80. Full suite on refreshed current PR copy passed **99/99** (job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`). That cap-80 code is not yet proven by a live Kaggle run.
 - **Next action:** continue from the byte-verified v23 output SQLite; prepare one v24 from the exact current PR HEAD/Notebook blob above with `max_requests=80`; perform exact checkpoint + preflight reconciliation before push. v21/v22 remain the last two full `cycle_complete` runs; v23 is provider-successful but inner-partial. No new push in this documentation update.
 
 ## Обязательный owner-visible dashboard — каждый запуск и каждое окно
