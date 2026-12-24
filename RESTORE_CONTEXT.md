@@ -987,3 +987,34 @@ The prior patch accidentally added implementer-authored UR-032 to docs/requireme
 The v18 gold set is docs/approaches/RKB_EVIDENCE_GOLD_SET_20261224.md. It contains direct, contextual-only, incidental and social-suitability-separate cases. This is a manually reviewed question bank; no live OpenCode before/after prompt eval has yet been run.
 
 The current code/test/Notebook blobs are prepared on top of branch HEAD a487343f909788dc1e3d32052852605dbc46d8b2. The RKB local reader remains unbound, so the new stage still cannot execute against the mounted PG/BGE in rkb-comment. No new Kaggle run, PG restore, BGE load or VK write occurred.
+
+
+## 9.22. Dataset pin discovery and local reader binding blocker — 24.12.2026
+
+### What is established in RKB main
+
+- RKB main checkout inspected at `2fe836d741b45c821fbc4ebca245c6e269e0855f`.
+- The restore path uses a version-pinned `DatasetBasePin`, not a floating dataset slug. The pin validates Dataset version, originating notebook run/version, manifest, archive SHA256, database generation and base sequence before restore/readback. A random/latest Dataset version is not an acceptable substitute.
+- Existing RKB search component `src/regional_knowledge/kaggle_search.py::fused_search` is the appropriate local retrieval core. It takes an existing async PG connection and the pinned BGE encoder; uses the existing lexical+dense candidate functions, reciprocal-rank fusion, source hydration and existing filters. Use source-only filtering and the existing read-only `rkb_reader` role.
+- Native `SearchResult` carries source-bound passages (`passage_id`, `source_id`, revision, locator, body, bibliography and source provenance) and a bounded-ANN incompleteness/limitation marker. rkb-comment normalizer in `prototype/rkb_screening.py` accepts this native shape and preserves that limitation in audit/receipt.
+- Do NOT transplant `KaggleWorkerQuery` or construct a pretend `TrustedActorContext`/`compute_claim`: those belong to the controller-verified WSS request path. Do not query arbitrary corpus tables or create a new service.
+
+### Exact Dataset reference still not discovered through current connector
+
+- The exact PG Dataset owner/slug/version and the matching notebook run/version for `rkb-bge-m3-cpu` v457 were not present in the inspected tracked code/config/docs. The only checked-in explicit Kaggle Dataset URL found in repository docs points to an old SQLite archive; it is not the PG Dataset and must not be used.
+- Both available Kaggle connectors denied `kernels.get` for `get_notebook_info(userName=zigomaro, kernelSlug=rkb-bge-m3-cpu)`. The second connector's notebook search returned `Unauthenticated`; private Dataset search for `rkb postgres` returned an empty payload. These are connector permission/authentication failures, not evidence that the owner's working notebook or PG Dataset does not exist.
+- An earlier controller journal snapshot recorded `rkb-bge-m3-cpu` v457 as `RUNNING` while provider-session state was `unknown`. No action was taken against it. Do not stop, restart, publish a version of or otherwise interfere with v457.
+- No PG Dataset was downloaded/restored in this rkb-comment turn. No local PostgreSQL connection or BGE model was started. Do not guess the Dataset slug/version or silently substitute the old SQLite archive.
+
+### Next minimal step for local reader
+
+1. Obtain the exact existing PG Dataset pin (owner, slug, version, manifest/archive hash, originating kernel run/version) from an authorized notebook metadata/output or the owner-controlled RKB launch receipt.
+2. In rkb-comment, mount that exact pinned Dataset read-only, restore via the existing RKB PG restore path into the notebook's writable private scratch, and use the existing read-only `rkb_reader` connection/pool.
+3. Load one pinned BGE-M3 tokenizer/encoder under the already accepted RKB contract and call `fused_search` with source-only filters. No custom SQL ranking, no duplicate model, no new service.
+4. Measure actual concurrent PG+BGE+OpenCode peak RSS, CPU contention, restore disk, and warm per-query latency. Run the v18 gold set and compare local result identity/limitations with the already observed RKB search results before enabling the filter in a new monitor run.
+
+Until steps 1–4 pass, `RKB_LOCAL_SEARCH` remains intentionally unbound and returns `unavailable`. The monitor keeps the prior strict textual gate and ChatGPT still performs scheduled full RKB search. v18 remains the latest live monitor; VK writes remain zero.
+
+### Separate RKB workspace isolation
+
+The RKB main worktree's recovery snapshot shows another active owner request, `rkb-source-url-start-20261224`, with uncommitted edits in `regional-knowledge-base`. This rkb-comment task did not touch those files. Do not clean, reset, merge or otherwise modify that RKB worktree as part of this branch.
