@@ -697,3 +697,28 @@ Goal/lane/job: `rkb-comments` / `comments` / `85feb2b1-eba1-4670-b97a-475a1b5b61
 - OpenCode docs confirm `websearch=false` removes the Web Search tool from model requests; V2 permissions list `webfetch` as its own action and `deny` blocks the operation. References: https://opencode.ai/docs/websearch/ and https://opencode.ai/docs/permissions/.
 - The earlier `policies/tool.use` config is superseded and must not be copied. The current Notebook now uses the documented V2 permission action. Regression test/CI execution and actual post-fix Kaggle runtime confirmation are still NOT RUN.
 
+
+
+## 2026-12-24T11:58:00Z — Reconciled the actual persistent-goal Relay runtime and PR #149 release boundary
+
+### Actual running Relay source (read-only host proof)
+
+- The running Linux user service is `chatgpt-launcher.service`, PID `197398`, ActiveState `active`, SubState `running`, NRestarts `0`; systemd `WorkingDirectory` and `ExecStart` both resolve to `/home/dev/projects/launcher-auto-resume-main-wt`.
+- That checkout is clean at HEAD `00ac50c84e411ec0e47261a78fa3a4803914bee1`, branch `chatgpt/serialize-rkb-book-discovery-20261222`.
+- Live `relay/queue.mjs` SHA-256 is `f4d8daa588a9951a28b2d9042bd999b88b1d7c63206ebe72e0b4ba00783f70d1`; live `relay/server.mjs` SHA-256 is `ab7ce6fd0fe9155bb57fb95d7a9e5f32036f136aa43670f2d1d77ada808c883f`.
+- The running server still has the old generic `goal_ref` interface and the hard-coded Hippel-specific prompt lines in `#goalPrompt` (queue line 893); `chatgpt_goal_set` requires `goal_ref` in the server schema (server lines 101–106). The live Relay has not received PR #149.
+- Against current `origin/main=71864173c09d8be6475b23636dc460ff846a5c33`, the *server files* `relay/queue.mjs`, `relay/server.mjs`, `package.json` and `README.md` have no diff. The only net source differences in that running checkout are `extension/page-driver.js` and `tests/send-button.test.mjs`: the running branch lacks main's newer bounded retry after composer hydration for the «Размышление» control. This is a more precise comparison than treating the entire branch as unknown code.
+- Commit graph is still divergent: active HEAD `00ac50c` versus `origin/main=7186417` has 2 commits ahead / 3 behind, merge base `c45bee26a7b683846bd3f0c2e4151b3b490dbff9`. Do not switch/deploy until root release reconciles the exact ancestry under the repo's main-release rule, even though the Relay server source files themselves match main.
+
+### PRs and updater boundary
+
+- PR #149 `Use plain-text goal_prompt for persistent goals`: exact head `2affa9dc596a1cf04835b288040b61fcc2611115`, base main `71864173c09d8be6475b23636dc460ff846a5c33`, open and mergeable. Windows installer acceptance run `51577691112` succeeded; its npm suite reported 252 passed, 0 failed. The diff changes Relay queue/server, tests and docs; it does not change Chrome extension code.
+- PR #148 `Chain persistent goal windows immediately after successful completion` is separate: head `bb933a5a019a95ca9fea1c3152d7623c5eb7a218`, open, `mergeable=false`, 11 files changed in the current GitHub view. It combines branch-divergent RKB/goal-runner changes with immediate chaining and archived task-status lookup. Do not merge it blindly or bundle it into #149; its behavior is not a prerequisite for the plain-text prompt change.
+- Owner Chrome device is online, but `device_status` reports extension revision `71864173c09d8be6475b23636dc460ff846a5c33`, manifest `0.3.18`, updater `webexception_timeout` at 2026-12-24T11:44:41Z. This is the Windows extension updater state, not evidence that the server-only PR #149 cannot be installed on the Linux Relay. Earlier diagnosis incorrectly treated it as a backend deploy blocker.
+
+### Existing goal and next action
+
+- `rkb-comments` remains unchanged: active, interval 20 minutes, lane `comments`, `run_count=6`, legacy `goal_ref`, latest job `85feb2b1-eba1-4670-b97a-475a1b5b612d`, next scheduled launch `2026-12-24T12:01:42.102Z` UTC. No `goal_set` call or manual window was made.
+- `chatgpt_task_status` for that latest job returned `Job not found` after queue compaction; PR #148 contains an independent archived-receipt lookup fix for this symptom. Do not mark the lane done from the missing job lookup.
+- After root reconciles release ancestry and merges/installs the plain-text prompt change, refresh the ChatGPT plugin tools, verify `chatgpt_goal_set(goal_prompt)` in the actual exposed schema, then update the existing `rkb-comments` goal with its plain-text task and accept the next ordinary recurring window. The goal update itself starts a new chat; do not call it before the new schema is live. Do not create a manual test window.
+- No Relay restart, service mutation, goal mutation, Kaggle push, VK write, comment or post occurred in this inspection.
