@@ -1582,3 +1582,8 @@ v21 and v22 are two fully reconciled post-fix real runs. Community backlog decre
 ### Next decision
 
 Run focused Notebook-wiring regression and the full suite on exact HEAD `e12397a70cecffdfbe42b8d84f4944a6a157e78d`. Only after exact-head tests pass, recheck terminal kernel version and v23 checkpoint bytes/hash, then consider **v25 / attempt 7/8**. Never repeat v24. Preserve all v23 cursors/queue state; keep UR-025 and VK writes=0, no new infrastructure, no merge/deploy. `goal_done=false`.
+
+
+## 9.40 PR-head pointer after continuity-doc synchronization — 2026-12-24
+
+The code-bearing snapshot remains commit `e12397a70cecffdfbe42b8d84f4944a6a157e78d` with Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3` and wiring-test blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`. README, Handoff, SHORTLIST_GOAL, RESTORE_CONTEXT and agent-instruction synchronization creates later docs-only commits, so a recorded SHA quickly ceases to be the latest PR HEAD. The live PR API is the authority for current branch HEAD; fetch it before each branch-dependent action and verify the code/test blobs remain unchanged. Current-head CI is not passed unless a workflow run/result is attached to that exact SHA. No Kaggle v25 push until exact-head regression/full suite passes. The data continuation remains v23 SQLite; v24 remains invalid.
