@@ -60,13 +60,16 @@ The last confirmed roster baseline was 209 active guide identities: 110 communit
 
 Do not infer a fixed free limit or quota reset interval from these runs. v11/v12/v18 show some successful windows around the mid-30s; v13/v14 show provider availability can stop early.
 
-## Current source state and first next action
+## Current source state and next action
 
-- PR #1 code/test baseline at goal setup was `6610577008888c6bfc7586eb6c4b3964756f483c`; a later window added untested source/Notebook/test commits `7fd7cb4...`, `440fb66...`, and `e8f45fa...` (see Latest window result below). Never infer current source state or PR HEAD from this historical baseline; reread the live branch before each shared write.
-- The latest known live monitor output/checkpoint is v18. Do not rerun an old kernel version or restore v15; use the v18 SQLite checkpoint lineage.
-- The mistaken initial registration rkb-shortlist / lane main is paused. Its first task was sent to a different chat and must not be used as the RKB working identity.
-- Correct goal is rkb-comments / lane comments. First RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10, chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last confirmed status sent / model_status=started. Its progress note mentioned checking lane main, which is incorrect. Treat this as a stale/cross-project context clue and re-anchor strictly to this handoff before any write or Kaggle action.
-- Task Launcher is configured for a 20-minute interval. Current next scheduled launch reported at 2026-12-24T10:18:26Z (12:18:26 Europe/Tallinn). A tick is an opportunity for independent work, not an instruction to start a duplicate Kaggle run.
+- Current repository is on PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`; PR #1 remains open and unmerged. Main is currently `476dda53388ef9e20abcbb9b392f7f573f9095b1`; the branch was at `9e36a1eb683b8753ef6612ed52f65237c653ce5e` before this handoff update. The two main-only commits touching RESTORE_CONTEXT.md have been carried into the branch as §13, preserving branch-only §§9.18–9.31 and adding the v18 reconciliation in §9.32. The source branch is not rebased or merged.
+- Latest real Kaggle monitor remains kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version 18, run `rkb-vk-comments-monitor-2612232330a63dfc`, inner run `rkb-vk-monitor-20261223T233538Z`. The current existing launcher receipt reports v18 COMPLETE with no failure message. The full receipt and independent SQLite readback are recorded in RESTORE_CONTEXT.md §§9.18 and 9.32.
+- SQLite v18 readback evidence: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; exact runs.metrics_json/receipt match; 36 prior post and queue keys preserved, six added; all 42 effects are preview-only and provider_comment_id count is zero. The current file metadata probe is denied by the workspace path guard; use the permitted launcher/runtime path for any future byte-level re-attestation, do not bypass it.
+- v18 saved six Preview candidates after the complete UR-025 gate. Seven model keep rows reduce to six because vk:159429355:1558 failed media_unverified; no row was lost. v18 did not run vision or social-fit review. Do not say that media was viewed. The RKB gold-set results in §9.20 are downstream review context, not a change to this lane's shortlist contract.
+- Previous Launcher job `c6ca578c-0638-4f5e-9faa-f9cde5945c10` is no longer in the job registry; reconcile returned no existing start/continue job. A read-only read-reply produced no readable messages because one frame was inaccessible. This does not resolve whether that prompt was delivered; do not resend it. The current job is `8b671b39-50ec-4ea0-8f22-b21222f6c470`, chat https://chatgpt.com/c/6b2cf1bb-f660-83eb-a0b1-76f718a5ffcb.
+- Exact current-code CI is still outstanding. Combined status on the pre-update branch HEAD `150240624d4404a3296f8be7e43adc0abd6ac5c5` was empty; latest observed successful Unit tests run #51557924566 targeted older SHA `e4b75f76fa33dc866fa0d8ac854310783718f69c`. New model-usage summary/test commits `7fd7cb4...`, `440fb66...`, `e8f45fa...` remain unproven until an Actions run covers the current code-bearing head.
+- The separate DevCoveer workspace `regional-knowledge-base` is on main with unrelated dirty tracked changes. It remains read-only and must not be used as an rkb-comment checkout.
+- No new Kaggle run, v19 launch, kernel stop/restart, VK write, comment, merge or deployment occurred in this window. SHORTLIST_GOAL remains unchanged: no new comparable run was added to the five-run ledger.
 
 ## How every window updates this context
 
@@ -128,3 +131,15 @@ This section supersedes the earlier "Current source state and first next action"
 Append-only decision memory was initialized because the handoff's required root file did not exist: [RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md), initial entry for job `c6ca578c-0638-4f5e-9faa-f9cde5945c10`, saved and read back (blob `f96df711fdeaee833b2c4da76dad502465c06fb2`).
 
 **Next single action:** reconcile the existing Task Launcher job and obtain a fresh read-only live kernel/run status through the existing DevCoveer RKB launcher; recover the exact v18 SQLite bytes before any v19 launch. Separately obtain an actual test result for the exact current PR code. Do not resend the original prompt, use the dirty RKB checkout as a substitute code checkout, replay v18, launch a smoke run, merge or deploy.
+
+
+## Latest window result — 2026-12-24T10:29:13.932Z UTC
+
+Goal/job: rkb-comments / comments / 8b671b39-50ec-4ea0-8f22-b21222f6c470; chat: https://chatgpt.com/c/6b2cf1bb-f660-83eb-a0b1-76f718a5ffcb.
+
+- Reconciled the already-saved v18 launcher, run receipt, SQLite and gate-audit operation receipts. Kernel is COMPLETE; receipt is complete/cycle_complete; SQLite receipt metrics match exactly; six Preview candidates are accounted for. Exact evidence is in RESTORE_CONTEXT.md §9.32 and the append-only RKB_COMMENTS_WORKLOG.md entry for this job.
+- Main-only RESTORE_CONTEXT §13 was carried into the PR branch without dropping branch-only chronology. Worklog and RESTORE_CONTEXT were saved and read back from GitHub; this handoff is now being refreshed against the latest main and branch state.
+- No media pixels were reviewed; v18 vision requests/reviews were zero. Social-fit is absent in v18; the current implementation still needs exact-head CI. No source/runtime/VK writes were made.
+- The lane is not complete. UR-027 full audit, two consecutive final audited runs, five comparable runs, backlog balance and all other SHORTLIST_GOAL acceptance conditions remain outstanding.
+
+**Next action:** inspect the normal GitHub Actions Unit tests run triggered by the latest PR branch update and confirm it covers the current code-bearing HEAD. Then continue the missing manual candidate/audit review; do not launch v19 until the checkpoint is re-attested through the permitted launcher path and overlap checks pass.
