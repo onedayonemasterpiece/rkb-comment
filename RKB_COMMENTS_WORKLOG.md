@@ -1520,3 +1520,10 @@ No new Kaggle push or code change was made in this documentation update.
 - Exact PR HEAD is now 1cc2bfc48e11f118b46fdc2c96fb7eaaf3c24cb0. The Notebook blob and tests blob have been read back from this commit; the monitor cell has 295 JSON source-line entries, 296 physical source lines, two run_result assignments, and max_requests=80. OpenCode runtime contains the verified round-robin pool, advances after success and in both explicit quota paths, and exports pool/rotation metrics.
 - GitHub Actions workflow "Unit tests" is active and configured for pull_request, but both the Actions API query by this exact head SHA and commit combined status returned zero runs/statuses. Therefore no full test suite is claimed as passed. This remains a verification gap.
 - No Kaggle push has been issued. v23 is the latest valid checkpoint; v24 is invalid and must not be used. PR remains open/unmerged.
+
+## 2026-12-24T17:39:26.673Z — durable launcher prompt refreshed; final PR pointer
+
+- The persistent rkb-comments Task Launcher prompt is now updated at the same 20-minute interval. Every saved Preview candidate requires real RKB MCP evidence enrichment using prepared rkb_queries; local Kaggle reader unavailable no longer permits silently skipping RKB. Generic Web Search/Web Fetch remain prohibited.
+- The recurring prompt now requires round-robin OpenCode text/source decisions over the configured primary plus seven experimentally verified alternatives, per-model free-limit exhaustion and per-model receipt metrics. It also reflects v23 as the latest valid checkpoint, v24 as invalid, and v25 as the next allowed attempt only after tests pass.
+- Current PR #1 HEAD: e12397a70cecffdfbe42b8d84f4944a6a157e78d; PR remains open/unmerged. The Unit tests workflow is active but no run/status is visible for the code commits, so tests are not claimed as passed.
+- v23 remains the exact valid checkpoint. v24 remains invalid. No new Kaggle push, VK write, comment or post was performed.
