@@ -400,3 +400,28 @@ Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e
 - Do **not** immediately launch v19 yet: the goal's finite cap is eight new Kaggle run attempts after registration, and the known real version sequence v11–v18 may already consume all eight. Reconcile the append-only run ledger and exact launcher intents/receipts for v11–v18 to determine the exact count before any run. If eight attempts are already consumed, stop further tuning/launches and report blocked with the specific remaining acceptance criteria; do not make a ninth attempt.
 - No Kaggle run was launched in this window. The five comparable-run, two consecutive final audited run, sustainable-backlog, visual audit and other goal criteria remain unproven.
 
+
+
+## 2026-12-24T11:11:46.818Z — owner correction: restore Worklog/Handoff before goal; stop rediscovering launcher
+
+Goal/lane: `rkb-comments` / `comments`. Active Task Launcher job: `fe2b32d7-a24c-492a-8240-971f02a90626`; chat https://chatgpt.com/c/6b2cfbfa-2f1c-83eb-a9f3-2a877114b36e.
+
+### Owner feedback and confirmed prompt defect
+
+- The owner identified that the recurring window prompt still contained unrelated Hippel/translation instructions and a directive to reread `main` for that other project. This is cross-lane contamination; it has no authority over RKB Comments. Do not inspect `progress.yaml`, translated parts or Hippel project state in this lane.
+- The owner also identified that the previous bootstrap order did not satisfy the requested memory-first behavior: it started with the goal contract, then the Worklog and Handoff. The required order is now **Worklog → Handoff/shared memory → SHORTLIST_GOAL → linked evidence → only necessary project instructions → one targeted live reconciliation**.
+- The owner explicitly objected to being asked to copy correction prompts into each active window. Do not make manual copy/paste the normal recovery mechanism. When a running Task Launcher conversation needs a correction, deliver it through the available Task Launcher continuation route when the current chat is no longer in-flight; do not ask the owner to relay repeated instructions.
+
+### Durable contract changes saved
+
+- `docs/operations/SHORTLIST_GOAL.md` changed in commit `172d5bf5504987e1e805f6582bc63e52af091af4`: section 7 now restores the Worklog first, Handoff second, then reads the goal contract. It explicitly prohibits rediscovering the existing Kaggle launcher or doing generic SDK/API introspection.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md` changed in commit `8e8333728a6c2b1e332c4d98e0d4a6c7fd5c9743`: bootstrap order is corrected; Hippel/other-project text is classified as contamination; established RKB route is marked settled; the stale proposed v18 output download section is now historical/superseded; no further SDK introspection/download is authorized for the already verified checkpoint.
+- The current exact checkpoint evidence remains operation `op_f13c31ba36d8559e4bb6a67e`: v18 SQLite file already existed, 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, inner run `rkb-vk-monitor-20261223T233538Z`, one complete runs row, and `runs.metrics_json` exactly equals the run receipt. No download or kernel action was needed.
+- The reported active window had still been considering an SDK download / pre-download status check. That whole retrieval route is now superseded by the already verified file. Do not repeat it, do not inspect how to launch the Notebook, and do not start v19 yet.
+
+### Required next action
+
+- Reconcile the exact number of **new Kaggle run attempts since goal registration** from the append-only launch ledger and exact launcher intents/receipts. Kernel version labels v11–v18 are not sufficient proof of attempts after registration.
+- The eight-attempt hard cap applies; no v19 launch before the count is proven and is below eight. If the cap is exhausted, report blocked with exact unmet acceptance criteria and the concrete owner/engineering decision; do not launch a ninth attempt.
+- No other generic launcher/Kaggle SDK/API exploration is useful or permitted. The next window must inherit the Worklog/Handoff state above and act on the attempt-count gate.
+
