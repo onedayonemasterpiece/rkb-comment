@@ -1846,3 +1846,29 @@ Goal: `rkb-comments`; lane: `comments`; current window job: `50193905-5b19-4de1-
 - No new Kaggle push/run/retry. Attempt budget remains exhausted at v26/8. No VK writes/comments/posts/replies; no RKB DB writes; no PR merge or deploy. No secret file content or credentials printed.
 - Shared RKB tracked-workspace digest remains `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581` at main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`; unrelated dirty tracked files untouched. Diagnostic audit scripts are confined to the existing untracked v26 artifact directory.
 - Goal remains active/incomplete (`goal_done=false`). Next step is offline-only: keep Handoff/Worklog explicit that v26 intended primary key was not persisted, but the actual Notebook fallback selects big-pickle; preserve `UNKNOWN` for physical v26 usage. No additional Kaggle attempt is available.
+
+
+## 2026-12-24T21:20:16.337Z — recurring comments window: v26/v25 and live PR head reconciled
+
+Goal: `rkb-comments`; lane: `comments`; Task Launcher job: `74a26a5f-979f-43cc-9011-2a50fe95ba6d`.
+
+### Latest provider and checkpoint boundary
+
+- Re-read the exact saved v26 launcher receipt at `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612243623c2a6v8/launcher-receipt.json` (file SHA-256 `7be2ee8e65ecc7a0f6fc60a760a403a2192444f3f73c3022148a65e45bb59a68`). It records the existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version 26 / attempt 8 of 8, run `rkb-vk-comments-monitor-2612243623c2a6v8`, launcher job `job_019b5e04e875f130eab3729c`, dispatch op `op_77c48928ccbd492f8482a4cb`, request key `rkb-comments-v26-3623c2a6`, outer status `TIMEOUT` at `2026-12-24T19:23:53.286906Z`, `downloaded_files=[]`, zero-byte session log, no inner run ID/metrics, and five missing required outputs: Preview, run receipt, SQLite, model inventory and triage audit.
+- The exact v26 official output manifest is `{"files":[]}` (SHA-256 `59d46edd352b0c7d9422f35f9c05369182b80a19d81b2ea6b4c230bd45ef681f`). A prior exact-version official Kaggle SDK reconciliation recorded provider terminal `ERROR`; this remains distinct from the launcher observer's `TIMEOUT`. Supplemental v26 SQLite/diagnostics remain non-checkpoint evidence (failed run row, no required official receipt/outbox/audit). No attempt beyond 8/8 exists or is allowed.
+- Re-read the existing v25 attestation operation `op_ac7fdd5f4f92d13cfccd6d7c`; exit 0, **11/11** assertions true: provider COMPLETE, inner monitor PARTIAL, run ID matches, SQLite bytes/hash match launcher receipt, exact readback, `PRAGMA integrity_check=ok`, exactly one run row, SQLite `runs.metrics_json` equals run receipt and launcher metrics, all required outputs exist, VK write flag false.
+- The sole latest valid checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`: **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v26 input was this exact checkpoint, but v26 cannot replace it.
+
+### Exact live PR/code/test binding
+
+- Re-fetched PR #1: OPEN / unmerged, branch `chatgpt/restore-kaggle-control-plane-20261222`, live HEAD `bbea9e992442ad5b4045ae57d66cfcc5eec28b06`.
+- At that branch the Notebook blob remains `017242bf2eb9b3e6da96149b34ede5f3d3496f32`; wiring-test blob remains `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. Both match the existing isolated test snapshot. Full suite remains **129/129 PASS** (job `job_9fa06ffa67a25912c57818e3`, op `op_8fd91db731560ffcacba2ec5`); compileall exit 0 (op `op_624c18bd098742b14614cbea`); focused primary/rotation/timeout/free-limit tests **3/3 PASS** (op `op_f96baffb1fe1ff0e85d44834`). These are offline/source tests, not live inference or CI.
+- GitHub Actions workflow runs for exact current HEAD returned an empty list. No CI pass is claimed. No code or test blobs changed in this window; no test rerun was necessary.
+
+### Continuation and scope
+
+- The accepted v25 run remains the only comparable latest data checkpoint: guide registry 209 (110 communities / 99 profiles); permanent monitor roster 113 / 98; crawler registries 112 / 393; monitor selected 14 / 14 but scanned 0 / 0; no wall items, posts, prefilter decisions, post triage or UR-025 candidates. Crawler sample/triage evidence is recorded above in the prior entries; pending communities 89→88 (−1), profiles 321→339 (+18). This single valid post-tuning run does not justify speculative cap changes.
+- v25 Preview count is 0, so RKB MCP planned/actual calls are 0 because there was no saved Preview candidate. Prior v23 candidate evidence remains separate; no new candidate is promoted.
+- Next executable work remains offline source/audit work on profile intake versus assessment capacity and the existing FIFO relation rotation. Preserve strict UR-025, do not infer valid metrics from v26 diagnostic data, and do not spend a ninth Kaggle push.
+- No VK writes/comments/posts/replies; no RKB DB write; no Kaggle push/run/retry; no Dataset or kernel mutation; no PR merge/deploy. Shared RKB main checkout remains at `2fe836d741b45c821fbc4ebca245c6e269e0855f` with tracked digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; unrelated dirty work was left untouched.
+- Goal remains active/incomplete: `goal_done=false`.
