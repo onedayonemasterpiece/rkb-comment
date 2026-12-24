@@ -380,8 +380,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         )
         config = ast.literal_eval(config_assignment.value)
         self.assertIs(config["websearch"], False)
-        self.assertEqual(config["policies"], [
-            {"action": "tool.use", "resource": "webfetch:*", "effect": "deny"},
+        self.assertEqual(config["permissions"], [
+            {"action": "webfetch", "resource": "*", "effect": "deny"},
         ])
         self.assertIn('OPENCODE_CONFIG_DIR = Path(OPENCODE_ENV["OPENCODE_CONFIG_DIR"])', runtime)
         write_config = '(OPENCODE_CONFIG_DIR / "opencode.json").write_text('
