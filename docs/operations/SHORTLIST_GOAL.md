@@ -4,7 +4,7 @@ Updated: 24 December 2026
 Goal ID: rkb-comments  
 Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
 
-**Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [RKB_COMMENTS_WORKLOG.md](RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
+**Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
 ## 1. Result this goal must deliver
 
@@ -230,7 +230,7 @@ The five-run window is the stability test; the eight-attempt ceiling makes the c
 
 Read in this exact order, before changing files or starting runtime work:
 
-1. **Action / operation journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to recover the last completed action, active/uncertain job, exact saved operation IDs and receipts, concrete findings, rejected routes, current blocker and next action. This is the record of what actually happened; do not substitute chat memory, an old Launcher status or a stale prompt.
+1. **Action / operation journal:** read the newest entries of `../../RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to recover the last completed action, active/uncertain job, exact saved operation IDs and receipts, concrete findings, rejected routes, current blocker and next action. This is the record of what actually happened; do not substitute chat memory, an old Launcher status or a stale prompt.
 2. **Live handoff / shared memory:** read the current execution-state and next-action sections of `docs/operations/RKB_COMMENTS_HANDOFF.md`. Reconcile them with the newest Worklog entry. If they conflict, prefer the newest exact evidence, append a correction and refresh the handoff before dependent work. This step restores the shared memory and continuation point.
 3. **Goal and acceptance:** now read `docs/operations/SHORTLIST_GOAL.md` sections 1–7. Establish scope, exclusions, finite acceptance criteria, the eight-attempt ceiling and the continuous tune → test → run → debug cycle. The goal is the VK shortlist through monitor and crawler; it is not to write comments or publish.
 4. **Evidence ledger:** open only the exact `RESTORE_CONTEXT.md` sections and saved operation receipts linked from the Worklog/Handoff. Reuse exact operation IDs. Do not reconstruct history, repeat completed analysis or search broadly when a precise evidence pointer is already saved.
@@ -326,7 +326,7 @@ This remains an execution goal with persistent project memory. Read the canonica
 
 Save learning while work is happening, not only at the end. Immediately after each material discovery, metric interpretation, visual finding, accepted/rejected hypothesis, tuning decision, test, run result, blocker or change of next action:
 
-1. Append a timestamped entry to RKB_COMMENTS_WORKLOG.md.
+1. Append a timestamped entry to ../../RKB_COMMENTS_WORKLOG.md.
 2. Refresh RKB_COMMENTS_HANDOFF.md when the current state, risk or next action changes.
 3. Include the job/chat identity, evidence pointer, fact-versus-hypothesis distinction, interpretation, decision and rejected alternatives, what changed or deliberately did not change, verification status and next action.
 4. Read back the saved worklog/handoff before dependent risky work. Never leave important reasoning only in chat.
@@ -364,13 +364,13 @@ For every addition, state the observed failure, who notices/how often, the exist
 | Pending 4 | — | — | — | — | — | — | — |
 | Pending 5 | — | — | — | — | — | — | — |
 
-**Current next action (supersedes historical first-cycle notes):** restore the newest Worklog and Handoff first, then reconcile the exact number of new Kaggle run attempts since `rkb-comments` goal registration from the append-only launch ledger and exact launcher intents/receipts. The v18 SQLite checkpoint bytes are already present and independently verified; do not repeat checkpoint retrieval or SDK/API discovery. Kernel version labels v11–v18 do not by themselves prove attempts after goal registration. Do not launch v19 (or any new Kaggle attempt) until the post-registration count is proven and is below the hard maximum of eight, and the active kernel/session is confirmed safe. If the cap is exhausted, stop and report blocked with the exact unmet acceptance criteria and concrete owner/engineering decision; never make a ninth attempt.
+**Current next action:** restore the newest entry of the root `RKB_COMMENTS_WORKLOG.md`, then the canonical Handoff. The post-registration budget is already reconciled at 0/8; v18 checkpoint bytes and receipt are verified. Reconcile the latest Task Launcher job and actual kernel/launcher push state once. If no v19 push/run exists and the kernel remains at v18 COMPLETE, launch exactly one real v19 run through the established launcher using the selected `discovery_pages_per_run=1` tuning and the verified v18 checkpoint. Count the push as attempt 1/8, including quota-limited attempts. Do not create a manual replacement window, repeat SDK/checkpoint discovery, launch a smoke run, or make a ninth attempt.
 ## Continuous memory rule — persist learnings during every window
 
 The project handoff is persistent working memory, not a one-time checklist. Each window must save learning while work is happening.
 
 After every material observation, metric comparison, visual review, engineering decision, rejected hypothesis, test, failed attempt, blocker or change of next action:
-1. Append a timestamped entry to RKB_COMMENTS_WORKLOG.md before continuing.
+1. Append a timestamped entry to ../../RKB_COMMENTS_WORKLOG.md before continuing.
 2. Refresh the corresponding current-state section in RKB_COMMENTS_HANDOFF.md if it changes accepted understanding, project state, risk or next action.
 3. Include exact evidence/artifact links and clearly distinguish observed facts from hypotheses.
 4. State what future windows should remember and what they must not repeat.
