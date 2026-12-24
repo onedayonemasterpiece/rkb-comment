@@ -172,3 +172,14 @@ ChatGPT — следующий, более качественный этап: ч
 - [OpenCode models and free-model semantics](https://opencode.ai/docs/models/)
 - [OpenCode provider setup and API-key authentication](https://opencode.ai/docs/providers/)
 - [OpenCode v2.6.7 release](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
+
+## 11. Граница источников triage: VK API + локальная РКБ — 24.12.2026
+
+Штатный мониторинг получает исходные публикации, тексты, метаданные вложений и сведения об источниках через предусмотренный read-only VK API. Первая оценка OpenCode работает только с этими уже переданными данными и не выполняет самостоятельный поиск.
+
+Когда требуется историческая проверка, единственный источник — локально смонтированная/скачанная в Kaggle база РКБ через существующий локальный read-only reader. Не заменять её внешним поиском, поисковыми системами, OpenCode Web Search или Web Fetch. Отсутствие локального reader/данных означает `unavailable` для RKB screening, а не повод уходить в интернет и не фатальную ошибку VK triage.
+
+Наблюдавшийся дефект: в v19 OpenCode v2.6.7 получил штатный Web Search tool и запросил его в non-interactive Kaggle run; CLI завершился ошибкой `Cancelled a request for input this run cannot answer: Web Search`, после чего Papermill аварийно остановил Notebook. Корень — изолированный `OPENCODE_CONFIG_DIR` создавался пустым. В Notebook теперь до запуска CLI записывается конфигурация с `websearch=false` и явным deny для `webfetch:*`. Это удаляет внешний поиск из штатного набора инструментов, а не только запрещает его текстом промпта.
+
+Оставшийся отдельный интеграционный долг: Notebook содержит `initialize_rkb_search_bridge()`, но в проверенной версии `RKB_LOCAL_SEARCH` остаётся `None`, а вызова инициализатора в кодовых ячейках нет. Поэтому нельзя утверждать, что v19 выполнил поиск по локальной РКБ. Следующий шаг — корректно завершить уже предусмотренное подключение локального reader; внешний поиск не является обходным вариантом.
+
