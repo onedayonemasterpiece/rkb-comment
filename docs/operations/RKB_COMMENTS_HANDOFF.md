@@ -7,7 +7,9 @@ Repository: `onedayonemasterpiece/rkb-comment`
 Branch: `chatgpt/restore-kaggle-control-plane-20261222`  
 PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
-This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text## Current execution override — v26 provider terminal ERROR; attempt 8/8 exhausted (24 December 2026)
+This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text
+
+## Current execution override — v26 provider terminal ERROR; attempt 8/8 exhausted (24 December 2026)
 
 This current override supersedes every earlier v26 RUNNING/UNKNOWN observation below. The local launcher wait and the later Kaggle provider terminal status are different evidence. v25 remains the latest valid monitor/checkpoint state.
 
