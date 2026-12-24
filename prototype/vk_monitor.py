@@ -2238,10 +2238,17 @@ def run_preview_cycle(
                 user_id = int(discovered["user_id"])
                 kind = "community" if user_id < 0 else "profile"
                 key = "community" if kind == "community" else "profile"
-                metrics[f"crawler_{key}_sample_attempts"] += 1
-                metrics["source_sample_attempts"] += 1
+                persisted_sample = discovered.get("sample_json")
+                sampled_now = not bool(persisted_sample)
                 try:
-                    sampled = sample_profile(reader, store, user_id, posts=5)
+                    if persisted_sample:
+                        # Reuse the already-read public sample after an interrupted model decision.
+                        # Re-fetching the same profile and wall wastes VK budget without adding evidence.
+                        sampled = {"status": "sampled", "sample": json.loads(persisted_sample)}
+                    else:
+                        metrics[f"crawler_{key}_sample_attempts"] += 1
+                        metrics["source_sample_attempts"] += 1
+                        sampled = sample_profile(reader, store, user_id, posts=5)
                     if sampled["status"] != "sampled":
                         if sampled["status"] == "blocked":
                             metrics["blocked"] += 1
@@ -2251,11 +2258,12 @@ def run_preview_cycle(
                             metrics[f"crawler_{key}_sample_errors"] += 1
                             metrics["errors"] += 1
                         continue
-                    metrics["source_samples"] += 1
-                    metrics[f"crawler_{key}_samples_completed"] += 1
-                    sample_post_count = len(sampled["sample"].get("posts") or [])
-                    metrics["crawler_sample_posts_fetched"] += sample_post_count
-                    metrics[f"crawler_{key}_sample_posts_fetched"] += sample_post_count
+                    if sampled_now:
+                        metrics["source_samples"] += 1
+                        metrics[f"crawler_{key}_samples_completed"] += 1
+                        sample_post_count = len(sampled["sample"].get("posts") or [])
+                        metrics["crawler_sample_posts_fetched"] += sample_post_count
+                        metrics[f"crawler_{key}_sample_posts_fetched"] += sample_post_count
                     metrics["source_triage_attempted"] += 1
                     metrics[f"crawler_{key}_triage_attempted"] += 1
                     outcome = dict(triage_source(sampled["sample"]))
@@ -2264,7 +2272,7 @@ def run_preview_cycle(
                     if audit_source_sample is not None:
                         audit_source_sample(sampled["sample"], outcome)
                 except TriageUnavailable as exc:
-                    if "sampled" in locals() and sampled.get("status") == "sampled" and audit_source_sample is not None:
+                    if sampled is not None and sampled.get("status") == "sampled" and audit_source_sample is not None:
                         audit_source_sample(sampled["sample"], {
                             "decision": "triage_error",
                             "reason": exc.reason,
