@@ -266,3 +266,32 @@ The active job ae15dfba-8fe6-43c9-a1cb-d9e180595e7c may continue its focused che
 - The current handoff explicitly supersedes earlier blanket "unrelated dirty checkout" wording and records the owner correction: regional-knowledge-base is the shared RKB runtime workspace; preserve streamed work and classify per path.
 - The exact operation_get path and saved receipt IDs/results are in the handoff. Operation receipt retrieval is proven; raw v18 SQLite file bytes remain missing. Do not conflate an auditable DB readback with a reloadable checkpoint file.
 - No code, Notebook, runtime, database, Kaggle run, provider permission or VK state changed in this refresh. No goal schedule/configuration change was made.
+
+
+## 2026-12-24T10:57:33.574Z — exact-head regression test repair diagnosed; current branch file still invalid
+
+Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e7c` (current window; continuation of the same job).
+
+### Fresh contract and state reconciliation
+
+- Re-read the current PR-branch copies of `docs/operations/SHORTLIST_GOAL.md`, `RKB_COMMENTS_WORKLOG.md` and `docs/operations/RKB_COMMENTS_HANDOFF.md` at branch HEAD `961f6a2047f01dc4df0af3cda2d8cee3c653454d`. The goal requires grouped OpenCode attempt summary by model × task × status, preserving the raw ledger; a real run must start from exact checkpoint bytes; v19 must not launch from a historical hash or empty substitute. The goal explicitly permits long CI/Kaggle operations to continue across windows and forbids duplicate launches.
+- Current shared state still identifies v18 as the last real run: private kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), version 18, inner run `rkb-vk-monitor-20261223T233538Z`. Saved read-only operation IDs remain authoritative: `op_b535dc8dacc6cdfdeabc5652` (seq 77385, v18 COMPLETE) and `op_b880db7c69871b0a86507dba` (seq 77388, SQLite readback 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; DB metrics equal receipt). These existing receipts were re-used; no Kaggle/provider operation was repeated.
+- The one prior `list_notebook_session_output(...version=v18)` call returned `Permission 'kernels.get' was denied`. This remains a hard route constraint; this window did not retry that or an equivalent endpoint and did not launch v19.
+
+### Regression-test diagnosis (facts, not hypotheses)
+
+- The source implementation is present and consistent: `prototype/vk_monitor.py` blob `1d304210321fcc5f7f9e8645c2b1697356dfe143` contains `summarize_opencode_model_usage`, grouping `model_id × task_type × status`; Notebook blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6` embeds source commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`, preserves `opencode_model_usage`, and emits `opencode_model_usage_summary` from the same raw rows.
+- The test regression originates in commit `e8f45fa99bf85ad73cf0f6ef962018b7bd17f64a`: its diff inserted an unterminated `self.assertRegex(...` at line 183 and repeated the remainder of the test file after `if __name__ == "__main__": unittest.main()`, ending with an orphan ` ,)`. The subsequent commits from this window (`e88ee48`, `c2492f5`, `961f6a2`) did not repair the full syntax/structure; the exact file at `961f6a2` remains 638 lines with duplicated `RKBScreeningNotebookWiringTests` and the orphan tail.
+- Exact-head focused execution used a temporary isolated directory populated from the PR-branch files; `unittest discover -s tests -p test_notebook_wiring.py -v` failed at `tests/test_notebook_wiring.py:409` with `SyntaxError: unmatched ')'`. This is the actual test result, not a CI-status inference.
+- Clean pre-regression baseline exists at commit `6610577008888c6bfc7586eb6c4b3964756f483c`, file blob `4a83dac801a64994b1f7bc1ffdad970f5b779bed`, 24,601 bytes / 380 lines. The regression commit added only the grouped-usage test and its malformed duplicate tail; use this clean file as the reconstruction base, then add one complete test method in the existing class.
+- One temporary runner created by this window exists at `regional-knowledge-base/scripts/.tmp_rkb_comments_exact_head_test_20261224.py` (untracked, 573,008 bytes). It is isolated test harness material, not project code; retain only until the repaired focused test has run, then remove this exact file. The tracked workspace files/digest were not changed by this window; preserve all pre-existing streamed dirty paths.
+
+### Changes and rejected alternatives
+
+- No production module, Notebook, database, launcher config, kernel state or VK data was changed. No Kaggle run, provider probe, comment, merge or deployment was performed.
+- Rejected: reusing the malformed 638-line file and patching individual fragments again; broad changes to production code/Notebook; re-probing denied Kaggle endpoints; launching v19 without the actual checkpoint bytes. The repair will restore the clean test baseline and add one narrowly scoped behavior + Notebook-wiring regression test.
+
+### Verification and next action
+
+- Fresh document reconciliation is complete. Test diagnosis is verified by the exact-head execution failure and Git diff/history.
+- Next: reconstruct `tests/test_notebook_wiring.py` from blob `4a83dac...` plus one complete grouped-summary regression test; commit against the live branch head, read the saved file back, run the focused test in the existing isolated RKB workspace, and remove the temporary harness. Start exact-head CI once only after the focused test passes. Then return to the still-missing exact v18 SQLite file-byte retrieval via the established RKB launcher/artifact path; do not start v19 until that input is available and verified.
