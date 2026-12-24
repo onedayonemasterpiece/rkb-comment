@@ -1,6 +1,6 @@
 # RESTORE_CONTEXT — rkb-comment
 
-Последнее обновление: **24 декабря 2026**.
+Последнее обновление: **25 декабря 2026**.
 
 > **Последний мониторинговый run — Kaggle kernel v18, COMPLETE.** Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; run `rkb-vk-comments-monitor-2612232330a63dfc`. Push принят `2026-12-23T23:31:06Z`; Kaggle перешёл в `RUNNING` в `23:35:19Z`, завершился `COMPLETE` в `23:45:50Z`; launcher закончил скачивание/readback в `23:48:22Z`. Inner monitor run `rkb-vk-monitor-20261223T233538Z`, `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`. Это первый после v15 полноценный мониторинговый цикл с clean signed-out OpenCode.
 
@@ -1765,3 +1765,18 @@ The current comments window re-executed all six saved query strings from the v23
 - No claims were promoted on lexical overlap alone. No generic Web Search/Web Fetch, RKB write, VK write, comment or publication.
 - v25 remains the latest valid data checkpoint: provider COMPLETE / inner monitor PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d, attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11. v26 remains attempt 8/8, official provider ERROR, missing five required outputs; no further Kaggle push/run.
 - PR #1 remains open/unmerged. No code/test changes, RKB DB writes, VK writes, merge or deployment. The v18 six-post evidence receipt gap and independent profile-backlog/assessment-capacity audit remain open. Goal active, goal_done=false.
+
+
+## §9.29 Profile crawler intake versus assessment capacity — 2026-12-25
+
+This is the newest read-only continuation record. It supersedes older profile-capacity next steps but does not change the acceptance criteria or current Kaggle checkpoint.
+
+- PR #1 remains OPEN / unmerged on branch chatgpt/restore-kaggle-control-plane-20261222; live head before this documentation batch was 6eccfc9b93f371ed82eb31ea3d7838c18aa2cf6f. Fetch live HEAD before any future branch-dependent action. Current Notebook/module/wiring-test blobs: 017242bf2eb9b3e6da96149b34ede5f3d3496f32 / cb3b4adc4fcb490d499471805ca4bd54d5441c25 / 8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e. Offline full suite 129/129, focused model-pool tests 3/3 and compileall exit 0 are existing code-snapshot evidence; no CI on this docs head is claimed.
+- Five retained valid monitor receipts v18/v21/v22/v23/v25 show profile pending 253→279→292→309→321→339 (+86 every interval), 122 additions / 36 sample attempts / 27 completed / 9 blocked / 125 posts; profile triage 27 assessed / 0 errors; decisions 0 included / 11 reviewed / 16 excluded. Community pending separately moved 106→88 (−18). The arithmetic is 122 new IDs − 36 attempts = +86 pending; averages 24.4 additions and 7.2 sample attempts per run. These are historical mixed-code receipts, not final post-tuning acceptance runs.
+- v25: 21 profiles added, only 3 profile samples completed, 14 posts; 2 review / 1 exclude / 0 include. No profile triage errors. The run stopped at 5/20 crawler decisions due to a community-source OpenCode timeout. The configured discovery-page cap used by v25 was 1, profile root page attempts 0. Current source supports primary + seven verified alternatives (eight IDs) and advances to next model on ordinary text/source timeout; wiring tests cover this offline. v25 itself recorded only seven IDs and no big-pickle, so it is not live proof of the repaired pool.
+- No cap change: do not infer sample-cap starvation from a run that stopped before 20 slots. Preserve crawler-first ordering and current caps until there is live evidence on the repaired model path. v26 is attempt 8/8 / provider ERROR, and no new Kaggle push/run/retry is permitted.
+- Detailed audit: [RKB_PROFILE_CAPACITY_AUDIT_20261225.md](docs/research/RKB_PROFILE_CAPACITY_AUDIT_20261225.md). Related six-candidate RKB backfill: [RKB_PREVIEW_EVIDENCE_v18_20261225.md](docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md).
+- Latest valid data checkpoint unchanged: v25 run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11. v26 recovered SQLite is diagnostic only.
+- No code, Kaggle, RKB database, Dataset, kernel, VK or shared workspace writes. VK writes/comments/posts/replies = 0. No merge/deploy. Goal remains active/incomplete, goal_done=false.
+
+Next step: offline audit the current FIFO relation-rotation and stop/error handling tests; preserve all existing project state.
