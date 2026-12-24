@@ -1,5 +1,12 @@
 # RKB Comments — canonical live handoff
 
+## Final documentation readback — append-only records synchronized (2026-12-24)
+
+- The last pre-refresh live GitHub readback showed PR #1 OPEN / unmerged at `b102138034ca0a5e6937d2a8712b389143feae04`. This Handoff update itself creates another documentation-only commit; **fetch the actual live PR HEAD before any next branch-dependent action**, never reuse that SHA as a permanent pointer.
+- Latest readbacks before this Handoff update: Worklog blob `c88333d9ee81b409ff8ad87839b9504dbaa69ce2`; Restore Context blob `b586bc3b1cb80102f0959ea2a993f5e881cd58a0`; Shortlist Goal blob `247a12dcc17888de567bc29bd06372dbfb8a8d04`; new v13/v21/v22 RKB evidence blob `78f5443197e057f7fc4de648c1a84d5eb4a76d09`.
+- All four state/evidence docs read back with the new v25/v26 status, 29 successful RKB MCP calls, queue audit and explicit v18/v23 receipt gaps. No code/test changes. Notebook/wiring/module-test blobs still match `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e` / `ecaab67c025f68cd41f8071b2e66659b86bc072d`.
+- No Kaggle push/run/retry, VK/RKB write, Dataset/kernel mutation, PR merge or deployment. Goal stays `goal_done=false`.
+
 ## Current execution override — RKB candidate evidence backfill complete for v13/v21/v22 (2026-12-24)
 
 This override supersedes older next-step text where it conflicts. The current window performed read-only RKB search/audit and documentation synchronization only. No source, test, Notebook, Kaggle state, SQLite, Dataset, RKB database or VK state was mutated.
