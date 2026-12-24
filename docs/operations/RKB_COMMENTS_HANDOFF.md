@@ -162,3 +162,14 @@ Append every material observation, decision, test, launch, result or blocker imm
 
 The source boundary and failed-run evidence are also recorded in the root Worklog and the goal's §2 / §6 acceptance contract. Lane remains incomplete: zero post-fix live runs, no five-run balanced-throughput/backlog window, incomplete full visual/manual audit, and no two consecutive final clean audited runs.
 
+
+
+## Launcher release reconciliation — 2026-12-24 13:58 Europe/Tallinn
+
+The actual Linux Relay process was read from systemd, not inferred from the Chrome device revision: `chatgpt-launcher.service` is active (PID 197398, zero restarts) and runs from `/home/dev/projects/launcher-auto-resume-main-wt`, branch `chatgpt/serialize-rkb-book-discovery-20261222`, HEAD `00ac50c84e411ec0e47261a78fa3a4803914bee1`. Its live `relay/queue.mjs` and `relay/server.mjs` still use legacy `goal_ref` and the shared prompt builder still injects Hippel-specific instructions. Those two server files, package.json and README have no net diff from `origin/main=71864173c09d8be6475b23636dc460ff846a5c33`; only the extension reasoning-control file and its test differ, with the running branch missing main's newer hydration retry. Git ancestry remains divergent (2 ahead / 3 behind, merge base `c45bee26a7b683846bd3f0c2e4151b3b490dbff9`), so reconcile ancestry under the main-release rule before switching the running service.
+
+PR #149 remains open/mergeable at `2affa9dc596a1cf04835b288040b61fcc2611115`; exact-head Windows acceptance run `51577691112` succeeded with 252/252 tests. It changes Relay server code, tests and docs, not the Windows extension. The Chrome device's `webexception_timeout` is a separate extension-updater issue, not the blocker for this server-only release. PR #148 is separate and currently unmergeable; it must not be blindly bundled with #149.
+
+The existing `rkb-comments` registration remains active with its old `goal_ref`, interval 20 minutes and latest scheduled job `85feb2b1-eba1-4670-b97a-475a1b5b612d`; `chatgpt_task_status` returns `Job not found` after compaction (the independent archived-receipt fix is in PR #148). No goal update or manual window has been issued. After the root release and plugin-tool refresh, migrate this existing goal to a plain-text `goal_prompt`; the setter immediately starts a new window, so do not invoke it before the new schema is actually live.
+
+No Relay restart, goal mutation, Kaggle push, VK write, comment or post occurred during this inspection. The append-only evidence and full tool receipts are in the root `RKB_COMMENTS_WORKLOG.md` entry at 2026-12-24T11:58:00Z.
