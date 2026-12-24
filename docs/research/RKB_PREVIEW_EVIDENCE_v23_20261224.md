@@ -118,7 +118,7 @@ Assessment: direct historical support for Kant's university timeline and burial 
 
 ## Receipt disposition
 
-- Calls: 6; successful: 6; failures/unavailable: 0; returned result slots: 18; distinct passage UUIDs: 13.
+- Calls: 6; successful: 6; failures/unavailable: 0; returned result slots: 18; distinct passage UUIDs: 15.
 - Bastion: contextual-only/partial for the exact drainage claim.
 - Rauschen route: contextual support; named Villa Mignon/Kessler detail not found in checked queries.
 - Kant: direct subject support for university timeline and burial place.
