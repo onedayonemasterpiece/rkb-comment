@@ -195,3 +195,32 @@ Rejected: the previous overly strict reading that tuning, tests, Kaggle launch, 
 
 The next rkb-comments/comments window should continue the v18 checkpoint recovery + exact-head focused test/CI start + v19 launch sequence. It must not wait for Kaggle or CI to become terminal in one window; it must save exact operation IDs and continue across windows, with no duplicate run. If a current run is active, follow that run and do independent metric/audit/tuning work.
 
+
+
+## 2026-12-24T10:38:13.224Z — full v18 text triage audit and checkpoint-access blocker — job 8b671b39-50ec-4ea0-8f22-b21222f6c470
+
+Goal/lane: rkb-comments / comments. Chat: https://chatgpt.com/c/6b2cf1bb-f660-83eb-a0b1-76f718a5ffcb. Evidence is read-only; no code, runtime, Notebook, database, VK or goal-criteria changes in this window.
+
+### Completed text audit
+
+- Read the complete saved `output/triage-audit.json` (3061 lines, 221,848 bytes) in bounded chunks and parsed all 27 post decisions plus all eight crawler source-sample decisions. Read the six-row `preview-outbox.json` and existing gate-audit operation receipt for cross-check. Run: `rkb-vk-monitor-20261223T233538Z`, v18 directory: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc`.
+- Post decisions reconcile to 7 keep, 5 maybe, 14 exclude and 1 deterministic prefilter exclusion; 14 posts came from communities and 13 from profiles. All seven keep rows and every audit decision ID are present in the audit. The saved gate receipt confirms six keep rows are high-confidence/Preview; the seventh, `vk:159429355:1558` (Grollman Bastion museum clip), is correctly rejected because `media_unverified=true`. No lost Preview row.
+- The six Preview IDs are `vk:-212130668:1497`, `vk:-212819188:398`, `vk:143652664:3183`, `vk:-212917964:124`, `vk:148334123:503`, and `vk:-213111974:837`. Textual anchors: regional film-history claim for Bogin's film; Rominten Forest/royal hunting grounds; the firefighter houses on Litovskyi Val; Hoffmann/Königsberg/Nutcracker; Villa Aron/Amalienau and early cinema; and the 500-year-old church in Pravdinsk.
+- Ambiguous examples correctly stayed in maybe rather than Preview: unnamed operating hydroelectric station with photos only (`72821905:705`), information signs at Tapiau Castle (`-213752651:11323`), Schaken Dorf gastronomy/brand story (`-214631498:627`), silent-film-with-tapper clip with no concrete local anchor (`-218373883:1033`), and Tapiau Castle concert raffle (`222990759:1833`). Exclusions include modern event/promotional content with place-name-only anchors, unrelated commercial reposts and out-of-region content.
+- Source-sample decisions: exclude `-211726961` (Сама Меньшова), `-211705765` (Креспектива. Калининград), `161925248` (Эдуард Матвеев), `-197423454` (Школа креативных индустрий РГИСИ), `314271` (Дима Селин), `204809974` (Николай Лазарев), and `-161582550` (КОМК им. С.В. Рахманинова); review `155909965` (Лариса Ершова), whose sampled posts have no text and photo references only. The local college's one current regional-anniversary post does not establish recurring historical focus; the excluded source is a defensible source-level decision, not a claim that every post is irrelevant.
+- No clear text-only gate defect was established. One review note for later calibration: the gold-set note (§9.20) says the tested RKB search hits for post 1497 were incidental/unrelated, while the post itself explicitly claims that a named film starring Vladimir Bogin was shot on the Baltic/ Kaliningrad coast. Keep this as a source-evidence/social-fit question, not a retroactive reason to alter the saved v18 gate decision.
+- Important limit: v18 has `vision_requests=0`, `vision_reviews=0`, and every row has `visual_review=none`. This was a complete text audit only; no photograph or video pixels were inspected. Therefore UR-027's full manual/visual review is still open.
+
+### Exact checkpoint retrieval attempt and blocker
+
+- Saved launcher receipt lists `output/vk-monitor.sqlite3` among downloaded_files with `download_error=null`, but the exact file is absent from the bounded run-directory listing. Historical independent SQLite readback (RESTORE_CONTEXT §9.32; operation `op_b880db7c69871b0a86507dba`) reports 872,448 bytes and SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; this receipt does not provide reloadable bytes.
+- The normal workspace `file_stat` and `file_sha256` calls for the SQLite path were denied by its path guard. As the one focused existing provider-artifact retrieval attempt, called Kaggle `list_notebook_session_output` for owner `zigomaro`, kernel `rkb-vk-comments-monitor`, version label `v18`; API returned exact permission error: `Permission 'kernels.get' was denied`. No download or alternate equivalent API retry was attempted after the denial.
+- The RKB workspace is `regional-knowledge-base`, not an rkb-comment checkout; it has unrelated dirty tracked changes and an active unrelated work item `work_289507498520b954c57b9a67`. It must remain untouched. No temporary helper script was added, no source changes were made, no Kaggle v19 run was started, and no existing kernel was stopped.
+- This is now a confirmed access-capability blocker, not a search/verification task. Required owner action: restore/authorize Kaggle `kernels.get` for the connected account or provide the exact v18 SQLite output through an already-approved launcher artifact path, preserving the expected SHA above. Do not retry broad artifact hunting, bypass the workspace path guard, or fabricate an empty checkpoint. Once exact bytes are recovered and re-hashed, continue the integrated exact-head focused test/CI start and v19 launch sequence; no run until then.
+
+### Decision
+
+- Keep the v18 six-candidate shortlist and UR-025 gate unchanged; no text evidence justifies changing thresholds.
+- Leave the comments lane active and `goal_done=false`. Full UR-027 audit/visual review, exact-head test receipt, five comparable terminal runs, two consecutive final audited runs and final-five-run backlog balance remain unproven.
+- The bounded provider retrieval denied access. Further progress on the immediate v18→v19 cycle requires the owner to restore `kernels.get` access or authorize the existing exact-artifact path. This window stops blocked rather than launching from unverified bytes.
+
