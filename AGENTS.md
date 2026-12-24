@@ -7,7 +7,7 @@ These instructions apply to every human or AI agent working in this repository.
 1. Read [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md) first. It is the continuity record and must be kept current during work, not only at the end.
 2. Read [docs/requirements/USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md). This is the owner-requirements source of truth. Do not silently reinterpret or weaken an UR.
 3. Read [docs/approaches/APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) for recorded approaches and open decisions. It is not a requirements document.
-4. For the persistent shortlist goal, read [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md) as the active scope/acceptance contract. Read the operation-specific runbook before using Kaggle/OpenCode: [CHATGPT_SCHEDULED_TASK.md](docs/operations/CHATGPT_SCHEDULED_TASK.md) and [OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+4. For the persistent RKB Comments goal, read [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md) first, then [RKB_COMMENTS_CONTEXT.md](docs/operations/RKB_COMMENTS_CONTEXT.md) as mandatory shared working memory and [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md) as the active scope/acceptance contract. Update the shared context after every material window. Read the operation-specific runbook before using Kaggle/OpenCode: [CHATGPT_SCHEDULED_TASK.md](docs/operations/CHATGPT_SCHEDULED_TASK.md) and [OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 5. Before modifying code, prompts, model routing, budgets, or tests, read the [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md). For Kaggle operations, also read the current RKB DevCoveer workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, and its rkb-profile.md, lifecycle.md, and evidence.md references.
 
 ## 2. Keep the continuity record live
@@ -75,4 +75,4 @@ The current initial budget is an **experiment, not a guaranteed provider limit o
 
 ## 6. End-of-turn handoff
 
-Before stopping a shortlist-goal window, update RESTORE_CONTEXT.md, the run comparison ledger in SHORTLIST_GOAL.md and the README summary with the latest verified state. State clearly what was actually tested live, what only passed CI, what remains unknown, and the next concrete step. Do not ask the owner to repeat information already present in these files.
+Before stopping an RKB Comments goal window, update RKB_COMMENTS_CONTEXT.md with current state/decisions/next action, append detailed evidence to RESTORE_CONTEXT.md, update the run comparison ledger in SHORTLIST_GOAL.md and align the README summary. State clearly what was actually tested live, what only passed CI, what remains unknown, and the next concrete step. Do not ask the owner to repeat information already present in these files.
