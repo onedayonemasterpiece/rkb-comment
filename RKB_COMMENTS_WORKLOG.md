@@ -432,3 +432,38 @@ Goal/lane: `rkb-comments` / `comments`. Active Task Launcher job: `fe2b32d7-a24c
 - A final consistency check found the historical `SHORTLIST_GOAL.md` tail still said to launch the first current-code calibration run from v18. That instruction was obsolete and contradicted the newer checkpoint/attempt-budget evidence.
 - Replaced it in commit `a96e1b36af810d9dbdf86280b649b015cc36362f`: the next action is now to count new Kaggle attempts since goal registration from exact launch intents/receipts. No v19 or other new attempt is allowed until the count is proven below eight and active kernel/session state is safe. If the cap is exhausted, stop blocked; no ninth attempt.
 - The v18 SQLite bytes are already independently verified in `op_f13c31ba36d8559e4bb6a67e`; do not repeat retrieval or Kaggle SDK/API exploration.
+
+
+## 2026-12-24T11:16:52.354Z — post-registration Kaggle attempts reconciled: 0/8 consumed
+
+Goal/lane/current window: rkb-comments / comments / ae15dfba-8fe6-43c9-a1cb-d9e180595e7c.
+Concurrent same-lane Task Launcher job observed: fe2b32d7-a24c-492a-8240-971f02a90626 (started 2026-12-24T11:03:29Z; no launch/run artifact observed at reconciliation).
+
+### Exact evidence for the attempt count
+
+- The hard-cap boundary is the initial goal registration commit 20cdae569c7f86972ce53f2361b20a222f527ad6 at 2026-12-24T09:26:10Z. SHORTLIST_GOAL.md section 6 counts only new Kaggle run attempts after this registration; quota-limited attempts count.
+- A complete, untruncated project_probe.file_list of artifacts/codex/kaggle/rkb-comment at depth 1 returned 41 entries, complete=true, truncated=false. It contained 21 run/diagnostic directories. Every monitor run directory has a 261222 or 261223 prefix; the two smoke directories are timestamped 2026-12-23. There is no 261224 or 20261224 run directory and no later monitor output directory.
+- The listed historical monitor runs correspond to Kaggle versions v1–v15 (including the failed v9 and v13/v14 quota-limited cases); the two opencode-clean-smoke directories are v16 and v17 diagnostics; v18 is rkb-vk-comments-monitor-2612232330a63dfc. All of those runs/artifacts predate the goal-registration boundary on 24 December 09:26:10Z.
+- The exact saved kernel receipt was re-read through operation_get/operation_result, not rerun: operation op_b535dc8dacc6cdfdeabc5652, seq 77385, says private kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, current_version=18, v18_status=COMPLETE, no failure message.
+- The retained DevCoveer operation ledger contains no post-registration monitor kernel push/run. In particular, operation op_f35070df9b6b95552a9cfb79 / job job_c6388f4469f2d6218313e81c was a one-off output-retrieval preflight in another window; its job failed with 'Refusing unversioned output download: current version=0, expected=18'. It exited before file download and before any kernel push/run. Its temporary helper was subsequently removed by that window (operation op_28dd3e26864f447ca6bd81d3). It is not a Kaggle run attempt.
+- The RKB root artifact listing therefore proves no post-registration run directory was created under the only authorized launcher's output root. Current attempt count is 0/8 used; 8 remain. Pre-registration v11–v18 history is a tuning baseline, not charged to the new goal. Our focused unit test, read-only SQLite checks and local scripts also are not Kaggle run attempts.
+
+### Preconditions and current state
+
+- v18 checkpoint: exact canonical SQLite bytes already verified via operation op_f13c31ba36d8559e4bb6a67e: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364, inner run rkb-vk-monitor-20261223T233538Z, one complete row, runs.metrics_json exactly equals run-receipt.json. No retrieval or copy was needed in this window.
+- Current code-bearing PR commit b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2 has an exact-branch focused test receipt: operation op_05e5d411a058dd5f62c7b30b, 28 passed in 0.771s. No exact-head GitHub Actions run exists and the workflow has no workflow_dispatch; do not claim CI success.
+- PR #1 remains open/unmerged. Do not merge or deploy.
+- Both Task Launcher jobs ae15dfba-8fe6-43c9-a1cb-d9e180595e7c and fe2b32d7-a24c-492a-8240-971f02a90626 were reported model_status=started at the last status read. The second same-lane window is not a Kaggle run, but it may be preparing one. No run directory from it exists at the artifact-root reconciliation above. Follow the goal's one-active-window/run discipline: no duplicate launch from this window while the second same-lane task is still marked started; preserve this count so the active window can act on it.
+
+### Cleanup and workspace preservation
+
+- Removed this window's only remaining temporary file scripts/.tmp_rkb_v18_sdk_inspect_20261224.py with exact SHA-256 guard. Delete operation op_9fac5715aeb60dfeb5509c0c completed; follow-up file_stat returned not_found.
+- Shared RKB workspace remains on main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581. The same two pre-existing tracked edits remain; all other existing streamed/untracked RKB paths were preserved. No clean/reset/stash/branch switch occurred.
+- No Kaggle API call, kernel push/run, provider inference, VK write, comment, merge or deployment occurred in this window.
+
+### Decision and next action
+
+- The finite cap is not exhausted: one v19 run is within budget as attempt 1 of 8. The exact v18 checkpoint and focused exact-code test are available.
+- Next: one window should start exactly one real v19 monitor/crawler cycle from the verified v18 checkpoint using code-bearing PR revision b481d47... / Notebook blob dea26f59f45e76dcc1daf2b76680dbf2ded8caf6 / module blob 1d304210321fcc5f7f9e8645c2b1697356dfe143, with the existing private kernel slug and existing RKB launcher. Count v19 as attempt 1 even if quota-limited. No new slug, no parallel run, no smoke-only launch, no gate relaxation.
+- This window did not launch v19 because the second same-lane Task Launcher job was still started; this avoids racing a concurrent launch. No owner decision is needed for the budget: 0/8 is proven.
+- After launch, save exact operation/job/run identity immediately, allow long Kaggle execution to continue across windows, then inspect complete/partial receipts, all required metrics, grouped OpenCode ledger, audit, Preview, SQLite continuity and queue deltas. The five-run, two-consecutive-audit, backlog, real-progress and visual/manual audit criteria remain unproven; lane and overall goal remain incomplete (goal_done=false).
