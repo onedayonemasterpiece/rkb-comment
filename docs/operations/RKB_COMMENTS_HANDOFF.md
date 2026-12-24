@@ -8,6 +8,44 @@ PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/
 
 This file is the canonical live project memory for every Task Launcher window. Update it continuously during work, not only read it at startup or summarize it at the end. Owner requirements remain in docs/requirements/USER_REQUIREMENTS.md; exact scope and finite acceptance criteria remain in SHORTLIST_GOAL.md; detailed chronological evidence remains in RESTORE_CONTEXT.md; per-window decision memory is append-only in RKB_COMMENTS_WORKLOG.md.
 
+## Mandatory window bootstrap — read goal, journal, memory, evidence
+
+Every Task Launcher window must start here and follow this order **before tool discovery, project searches, Kaggle access investigation, source edits or runtime actions**:
+
+1. **Goal:** read `docs/operations/SHORTLIST_GOAL.md` §§1–7. Know why this goal exists, what is in/out of scope, the finite acceptance criteria, attempt ceiling and persistent tune → run → debug cycle.
+2. **Action journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md`. This is the append-only record of actual actions, findings, failures, decisions and rejected routes. Continue backward only far enough to understand the latest active operation and unresolved next step; do not reconstruct history from scratch.
+3. **Live memory:** read this handoff's current execution state and current next action. Reconcile it with the newest Worklog entry. If they conflict, trust the newest exact operation/result evidence, append a correction and update the handoff before dependent work.
+4. **Operation evidence:** read the exact saved DevCoveer operation receipts and `RESTORE_CONTEXT.md` sections linked by those entries. Reuse an existing receipt by its operation ID instead of repeating the same query or discovering the launcher again.
+5. **Project instructions:** read `AGENTS.md` and the Kaggle warm-debugging skill/references only after the project/operation memory is loaded. Reuse the already confirmed paths and pinned source versions while unchanged; reread only if the source changed or the next action requires it.
+6. **Narrow refresh:** only then perform one targeted read of current live state that may have changed since the latest receipt. Do not run generic environment discovery or re-probe established access paths.
+
+The goal contract is the reason for the work; the Worklog is the action history; this handoff is the current shared memory; RESTORE_CONTEXT is the detailed evidence ledger. These are the startup context—not optional references.
+
+## Confirmed execution environment and reusable read-only route
+
+- Project/lane: `rkb-comments` / `comments`.
+- Code and PR: `onedayonemasterpiece/rkb-comment`, PR #1, branch `chatgpt/restore-kaggle-control-plane-20261222`.
+- Runtime/launcher workspace: DevCoveer project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`. This is the established RKB execution workspace, not a local clone of `rkb-comment`.
+- Run route: existing RKB launcher in that workspace, using its official Kaggle Python SDK/CLI. Do not use the ChatGPT Kaggle connector, another generic Kaggle route, or a new runner.
+- Stable monitor kernel: `zigomaro/rkb-vk-comments-monitor`, owner `zigomaro`, kernel ID `154177798`; keep the same slug across versions.
+- The workspace `AGENTS.md` points to `.agents/skills/kaggle-warm-debugging/SKILL.md` and applicable RKB references. These paths are already known; do not rediscover them each window.
+- **Read-only saved-operation lookup is proven:** use DevCoveer's cache-resistant `direct_ops_v2` with `project="regional-knowledge-base"`, `plane="project_probe"`, `operation="operation_get"`, `payload={"operation_id":"op_..."}`. The current `operation_get` schema requires only `operation_id`. To inspect the current operation catalogue/schema if a new operation is genuinely needed, the one existing discovery route is `direct_ops_v2` with `operation="describe"`; do not scan tools or invent shell routes.
+- Saved receipt `op_b535dc8dacc6cdfdeabc5652` (sequence 77385) confirms private kernel identity and v18 COMPLETE status.
+- Saved receipt `op_b880db7c69871b0a86507dba` (sequence 77388) contains the successful independent read-only SQLite result: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; latest run row complete and `runs.metrics_json` exactly equals the run receipt. It includes the saved candidate/audit comparison. Read the operation receipt by ID; do not repeat its DB analysis.
+- That receipt is **not the reloadable SQLite file bytes**. The one recorded direct `list_notebook_session_output(..., version=v18)` call returned `Permission 'kernels.get' was denied`. Do not repeat that exact denied call or equivalent provider endpoint. The remaining narrow problem is obtaining the exact checkpoint bytes through a supported existing RKB launcher/artifact path—not discovering how Kaggle is generally accessed.
+- The expected SQLite hash is an integrity reference, not a substitute checkpoint. Do not launch v19 from an empty DB, a recreated DB or the hash alone.
+
+## Shared runtime workspace — dirty does not mean unrelated
+
+The owner explicitly corrected the previous blanket description of the `regional-knowledge-base` checkout as "unrelated dirty changes". It is the shared RKB runtime workspace and may carry legitimate in-progress/streaming work from the same ongoing RKB workflow or another active RKB task.
+
+A dirty `git status` is only a state observation, not an ownership verdict:
+- Never reject the established launcher/workspace because the tree is dirty or because its repository name differs from `rkb-comment`.
+- Attribute changes per path using the Worklog, active work/task identity, operation receipts and exact diffs. The shared workspace can contain more than one RKB workstream.
+- Treat uncertain changes as inherited in-progress work and preserve them. Do not clean/reset/stash/restore, switch branch, delete files or discard edits.
+- Keep the two roles distinct: `rkb-comment` PR branch is the code/Notebook source for this monitor; `regional-knowledge-base` is the established runtime/launcher workspace. Do not edit unrelated files there, but do use the workspace's intended read-only and launcher operations.
+- Historical blanket labels of the checkout as unrelated are superseded by this owner correction and must not be used as a reason to start environment discovery again.
+
 ## Goal boundary
 
 Prepare a reliable, growing, deduplicated shortlist of suitable VK posts using two coordinated streams:
