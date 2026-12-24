@@ -252,3 +252,11 @@ Pointer/checkpoint only. Canonical append-only Worklog and live Handoff remain o
 - Exact known-good checkpoint lineage is v18: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364, inner run rkb-vk-monitor-20261223T233538Z. Re-attest/reuse via the existing permitted launcher path before the next run; never reconstruct from hash or use the v19 partial DB.
 
 Next action: inspect a real ordinary PR Actions run when the normal route produces one. Once the full suite passes and the v18 checkpoint is re-attested, consider one post-fix full Kaggle run as attempt 2/8. All lane acceptance criteria remain incomplete: metric/registry/UR-025 continuity, five comparable balanced runs and sustainable backlog, complete manual/visual audit, two consecutive final clean audited runs, operational handoff and a confirmed post-fix source-isolation run.
+
+
+## 17. Final exact PR head status — 24.12.2026
+
+- Exact current PR #1 branch head is 3a8f8c5993be2c2fb5c395676ec2827ad81d8ce7; PR head_sha matches. GitHub Actions lookup for this exact SHA returned no runs for pull_request or push, and combined commit status is empty. PR remains open, unmerged and mergeable=false.
+- Current canonical Handoff blob on the PR branch is 1752fd77ffde99aa20686c1af46eeff19095ec8e; canonical append-only Worklog blob is e327c640c7385ef961e1bfff30641ea152541205. Their content was read back after writing. Do not copy these files to main.
+- The configured PR unit-test workflow did not execute on the final head. The existing Web Search/Web Fetch regression test is present but unexecuted; no test/CI pass is claimed. Do not create further docs-only PR commits to manufacture a workflow event.
+- v19 remains terminal ERROR, one push/attempt 1/8; no repeat. The next valid step is an ordinary PR Actions run when the normal route produces one, followed by exact v18 checkpoint re-attestation before considering run attempt 2/8. Lane acceptance remains incomplete.
