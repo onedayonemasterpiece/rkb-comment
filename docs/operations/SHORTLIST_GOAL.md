@@ -518,3 +518,8 @@ This entry supersedes the earlier v23-only execution snapshot and all earlier in
 2. If exact-head tests pass, recheck the existing kernel's terminal version and the v23 checkpoint's exact bytes/SHA through the existing DevCoveer/RKB launcher.
 3. Only then consider one v25 push, attempt **7/8**, from the v23 checkpoint. Do not replay v24 or start a fresh smoke run. Keep one active/unknown Kaggle run maximum.
 4. Keep UR-025, read-only VK, source isolation and the separate ChatGPT RKB MCP evidence stage unchanged. No VK writes, new infrastructure, merge/deploy. The goal remains incomplete.
+
+
+## PR-head pointer correction after documentation sync — 2026-12-24
+
+The code-bearing commit referenced above is `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; it contains Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3` and wiring-test blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`. Subsequent commits were documentation synchronizations; the latest PR HEAD therefore changes as documents are updated. **Never use a hardcoded PR SHA from this file as the current head. Fetch PR #1 HEAD live at each window, confirm the Notebook/test blobs, and run tests against that exact fetched SHA.** No full suite or Actions result is presently claimed for the latest PR HEAD. Next push remains v25 / 7 of 8 only after exact-head tests pass and the v23 checkpoint is re-attested.
