@@ -138,3 +138,32 @@ MCP очереди не создавать до проверки существ�
 - [Initial RKB evidence](docs/research/initial-rkb-evidence.md)
 - [Corpus schema](docs/research/corpus-schema.md)
 - [TeleMax candidate index](docs/research/2026-12-22-telemax-post-index.md)
+
+
+## 12. RKB shortlist — direct v18 readback and corrected Task Launcher goal — 24.12.2026
+
+### Текущая идентичность цели и состояние launcher
+
+- В актуальном контракте [SHORTLIST_GOAL.md на рабочей ветке PR #1](https://github.com/onedayonemasterpiece/rkb-comment/blob/chatgpt/restore-kaggle-control-plane-20261222/docs/operations/SHORTLIST_GOAL.md) канонический Goal ID уже изменён на **rkb-comments**. Регистрация **rkb-shortlist** была ошибочной; она остаётся paused/disabled и не должна возобновляться.
+- Стартовый job ошибочной регистрации `39695959-2c1c-4026-924f-c0d65dbd98a7` теперь имеет `model_status=done`, `execution=done`, `goal_done=false`; итог окна записан в его `model_summary`. Цель этим не завершена.
+- Связанный отдельный read-only job `6d90a457-6c2c-43ee-aafb-3c39b7dcafa2` завершился `needs_review` после тайм-аута браузерного чтения; его сообщение говорит, что prompt не отправлялся. Попытка штатной reconciliation отклонена, поскольку этот job имеет тип `read`, а не `start/continue`; операция не изменила состояние. Не повторять чтение вслепую и не считать этот job новой рабочей сессией.
+- Правильная цель **rkb-comments**, lane `comments`, 30 минут, зарегистрирована, но при проверке оставалась paused с `run_count=0`. После терминализации стартового job ошибочной цели допустимо включить только эту уже существующую цель с тем же lane ID. Не создавать новую цель/дорожку и не включать `rkb-shortlist`.
+
+### Прямая проверка Kaggle v18 и SQLite
+
+- Текущее состояние приватного kernel проверено непосредственно через официальный Kaggle SDK в существующем DevCoveer workspace `regional-knowledge-base`: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, latest version **18**, `is_private=true`, status **COMPLETE**, failure message отсутствует. Другой Kaggle connector не использовался.
+- Launcher run: `rkb-vk-comments-monitor-2612232330a63dfc`; inner monitor run: `rkb-vk-monitor-20261223T233538Z`. Inner receipt: `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- Монитор: 28 wall sources scanned, 27 новых wall posts, 26 post triage assessments. Crawler: 4 discovery pages, 8 завершённых source samples, 39 sample posts fetched; source triage errors=0.
+- OpenCode physical ledger: 35 requests = 34 successes + 1 `provider_free_limit`; post decisions=26; source decisions=8; vision requests=0. Ошибок triage нет. Это измерение одного запуска, не фиксированная квота и не оценка качества reasoning.
+- VK: 52 API requests, rate limit=false, `vk_requests_made=true`; комментарии/посты не отправлялись, VK writes=0.
+- Exact artifacts: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/`. Preview содержит 6 кандидатов. Полный `triage-audit.json` содержит 27 post rows: keep=7, maybe=5, exclude=14, prefilter_excluded=1. Source audit: 8 samples — exclude=7, review=1 (community exclude=4; profile exclude=3, review=1).
+- Все 6 Preview candidate keys совпали с audit rows и решением `keep`; каждая из этих шести записей проходит шесть полей UR-025: `decision=keep`, strong history relevance, допустимая regional relevance, strong historical anchor, high commentability, `media_unverified=false`. Разделение Preview: 4 community + 2 profile. Седьмой model `keep` — `vk:159429355:1558` — не был передан в shortlist из-за `media_unverified=true`; строгий gate не ослаблялся.
+- Preview audit не равен полной визуальной приёмке: в полученном output доступны текст, ссылки и метаданные attachment IDs/types/titles, но фактические image/video payloads не были предоставлены для просмотра. Поэтому содержание медиа не подтверждено визуально. Кандидат `vk:-213111974:837` — просьба о пожертвованиях на ремонт исторического храма — требует отдельного downstream социального решения; сам факт сильной исторической темы не является разрешением писать публичный комментарий.
+- Независимый SQLite readback выполнен в режиме `mode=ro` + `PRAGMA query_only=ON`: файл **872,448 bytes**, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; ровно одна строка `runs` для inner run, `status=complete`, а `runs.metrics_json` в точности равен `metrics` из inner `run-receipt.json`. Таблица `candidate_queue` содержит 42 строки. Полный per-candidate claim/request-key reconciliation в этом окне не выполнялся.
+- Важный незакрытый пункт metric contract: raw `opencode_model_usage` присутствует, но производная сводка **model_id × task_type/context × status** (успешные ответы, `provider_free_limit`, прочие ошибки) в receipt отсутствует. В следующем кодовом шаге добавить только вычисляемую агрегацию из raw ledger и тест её сверки; raw rows оставить источником истины.
+- Текущий код/test baseline в PR #1 — commit `6610577008888c6bfc7586eb6c4b3964756f483c`; актуальный Notebook на ветке PR содержит эти source changes, включая social-fit. Его embedded `SOURCE_COMMIT` всё ещё указывает на `000b985b1cd88992c7b9e3d59a04d4dcade944d5`, то есть marker надо синхронизировать с фактическим source/test commit перед следующей загрузкой Notebook. Сам v18 использовал более ранний Notebook blob `74e70549a8f45a71f60bd95007dc06fa42c8e818` и module commit `000b985b1cd88992c7b9e3d59a04d4dcade944d5`; не приписывать v18 более поздний social-fit код.
+- Код, Notebook и тесты остаются в открытом PR #1 (`chatgpt/restore-kaggle-control-plane-20261222`, проверенный head на момент этой записи: `e4b75f76fa33dc866fa0d8ac854310783718f69c`). На `main` этих файлов нет. Этот checkpoint добавлен только в `main/RESTORE_CONTEXT.md`; PR не смержен, deploy не выполнялся, code changes и новый Kaggle run v19 в этом окне не выполнялись.
+
+### Следующий рабочий шаг
+
+В правильной существующей цели `rkb-comments`: исправить derived model/task/status summary и stale Notebook source marker минимальным diff в текущем PR branch; добавить regression/wiring test; проверить актуальный HEAD и только затем через существующий DevCoveer launcher выполнить один v19 run, начиная от этой exact v18 SQLite checkpoint. До такого запуска не менять критерии UR-025, не считать неизвестные визуальные вложения просмотренными и не расходовать попытку на пустой smoke/status run.
