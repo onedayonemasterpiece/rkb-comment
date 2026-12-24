@@ -475,6 +475,38 @@ def owner_kind(owner_id: int) -> str:
     return "community" if owner_id < 0 else "profile"
 
 
+def summarize_opencode_model_usage(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Group physical OpenCode attempts by model, task type and result status."""
+    grouped: dict[tuple[str, str, str], int] = {}
+    for row in rows:
+        model_id = str(row.get("model_id") or "unknown")
+        context = str(row.get("context") or "")
+        if context.startswith("RKB evidence review post "):
+            task_type = "rkb_evidence"
+        elif context.startswith("visual post "):
+            task_type = "vision"
+        elif context.startswith("new source "):
+            task_type = "source"
+        elif context.startswith("post "):
+            task_type = "post"
+        else:
+            task_type = "other"
+        status = str(row.get("status") or "unknown")
+        key = (model_id, task_type, status)
+        grouped[key] = grouped.get(key, 0) + 1
+
+    groups = [
+        {
+            "model_id": model_id,
+            "task_type": task_type,
+            "status": status,
+            "attempts": attempts,
+        }
+        for (model_id, task_type, status), attempts in sorted(grouped.items())
+    ]
+    return {"total_attempts": sum(grouped.values()), "groups": groups}
+
+
 def candidate_id(owner_id: int, post_id: int) -> str:
     owner_kind(owner_id)
     if type(post_id) is not int or post_id <= 0:
