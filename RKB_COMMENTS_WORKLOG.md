@@ -819,3 +819,11 @@ Goal/lane/window: `rkb-comments` / `comments` / `9d5a6c22-23f0-452d-941c-58b6b22
 ### Next action
 
 Continue observing **the same** DevCoveer job `job_d56e7973f56275502349488d` and Kaggle run `rkb-vk-comments-monitor-2612241305012721`. Do not launch another push while it is active or unknown. At terminal state, download/read the complete launcher receipt, Kaggle log/status history, monitor run receipt, Preview, triage audit, model inventory and SQLite; reconcile all required zero/nonzero metrics and DB `runs.metrics_json` exactly, then append results and update Handoff. `goal_done=false`.
+
+
+## v20 provider-queue observation — 2026-12-24T13:08:31Z
+
+- Same DevCoveer job job_d56e7973f56275502349488d / Kaggle run rkb-vk-comments-monitor-2612241305012721; no new push or duplicate run.
+- Latest observed Kaggle status: QUEUED at 2026-12-24T13:08:31.528750Z, failure_message empty. Previous 5-second status samples from 13:05:54Z through 13:08:26Z were also QUEUED. DevCoveer job status remains running, unit active.
+- No terminal Kaggle status, inner monitor status, run receipt, Preview, triage audit or SQLite output is yet available. All v20 monitor/crawler/model/queue metrics remain PENDING / NOT YET OBSERVED (not zero).
+- No retry is warranted while the same provider run is queued. Continue observing this exact job only. goal_done=false.
