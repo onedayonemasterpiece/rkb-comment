@@ -431,7 +431,7 @@ def accept_visual_triage_refinement(
 
 
 def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
-    """Require a strong historical anchor and no explicitly intrusive social fit."""
+    """Enforce the complete UR-025 intersection; RKB evidence never relaxes it."""
     if triage.get("social_fit") == "intrusive":
         return False
     screening = triage.get("rkb_screening")
@@ -439,27 +439,23 @@ def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
         status = screening.get("status")
         if status in {"not_searchable", "partial", "not_found_in_checked_queries"}:
             return False
-        if status == "supported":
-            return (
-                triage.get("decision") in {"keep", "maybe"}
-                and triage.get("history_relevance") in {"strong", "plausible"}
-                and triage.get("regional_relevance") in {"explicit", "implicit", "comparison"}
-                and triage.get("media_unverified") is False
-                and screening.get("basis") == "supported"
-                and screening.get("anchor_strength") == "strong"
-                and screening.get("commentability") == "high"
-                and isinstance(screening.get("supporting_passage_ids"), list)
-                and bool(screening.get("supporting_passage_ids"))
-            )
-        # A reader outage is not proof that RKB lacks a source. Preserve the
+        if status == "supported" and not (
+            screening.get("basis") == "supported"
+            and screening.get("anchor_strength") == "strong"
+            and screening.get("commentability") == "high"
+            and isinstance(screening.get("supporting_passage_ids"), list)
+            and bool(screening.get("supporting_passage_ids"))
+        ):
+            return False
+        # A reader outage is not proof that RKB lacks a source. Keep the
         # original strict text gate and let scheduled ChatGPT search RKB itself.
-        if status not in {"unavailable", "not_checked", "not_applicable"}:
+        if status not in {"supported", "unavailable", "not_checked", "not_applicable"}:
             return False
     return (
         triage.get("decision") == "keep"
         and triage.get("history_relevance") == "strong"
-        and triage.get("regional_relevance") in {"explicit", "implicit", "comparison"}
         and triage.get("historical_anchor") == "strong"
+        and triage.get("regional_relevance") in {"explicit", "implicit", "comparison"}
         and triage.get("commentability") == "high"
         and triage.get("media_unverified") is False
     )

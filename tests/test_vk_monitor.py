@@ -152,7 +152,7 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(should_request_visual_review(post, {**triage, "commentability": "low"}))
         self.assertFalse(should_request_visual_review(post, {**triage, "social_fit": "intrusive"}))
 
-    def test_shortlist_gate_requires_post_anchor_or_source_supported_rkb_anchor(self):
+    def test_shortlist_gate_always_enforces_strict_ur025_with_supported_rkb(self):
         base = {
             "decision": "keep", "history_relevance": "strong",
             "regional_relevance": "explicit", "historical_anchor": "strong",
@@ -163,16 +163,21 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(high_confidence_comment_candidate({**base, "commentability": "medium"}))
         self.assertFalse(high_confidence_comment_candidate({**base, "media_unverified": True}))
         self.assertFalse(high_confidence_comment_candidate({**base, "decision": "maybe"}))
+        self.assertFalse(high_confidence_comment_candidate({**base, "history_relevance": "plausible"}))
         self.assertFalse(high_confidence_comment_candidate({**base, "social_fit": "intrusive"}))
         self.assertTrue(high_confidence_comment_candidate({**base, "social_fit": "sensitive"}))
         self.assertTrue(high_confidence_comment_candidate({**base, "social_fit": "appropriate"}))
-        supported_maybe = {
-            **base, "decision": "maybe", "history_relevance": "plausible",
-            "historical_anchor": "none", "commentability": "medium",
+        supported = {
+            **base,
             "rkb_screening": {"status": "supported", "basis": "supported",
                 "supporting_passage_ids": ["passage-1"], "anchor_strength": "strong", "commentability": "high"},
         }
-        self.assertTrue(high_confidence_comment_candidate(supported_maybe))
+        self.assertTrue(high_confidence_comment_candidate(supported))
+        supported_maybe = {
+            **supported, "decision": "maybe", "history_relevance": "plausible",
+            "historical_anchor": "none", "commentability": "medium",
+        }
+        self.assertFalse(high_confidence_comment_candidate(supported_maybe))
         self.assertFalse(high_confidence_comment_candidate({**supported_maybe, "social_fit": "intrusive"}))
         for status in ("partial", "not_found_in_checked_queries", "not_searchable"):
             self.assertFalse(high_confidence_comment_candidate({**base, "rkb_screening": {"status": status}}))
