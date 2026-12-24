@@ -55,3 +55,13 @@ Goal: `rkb-comments`; lane: `comments`; chat: https://chatgpt.com/c/6b2ceac0-32a
 - **Changed:** PR metadata body only. No source, Notebook, runtime, VK, SQLite or branch ref changes.
 - **Verification:** GitHub update accepted; post-update PR body readback is the next explicit verification.
 - **Next:** read back the PR body and this append-only entry; retain lane incomplete pending an actual current-code test, verified v18 checkpoint bytes and the real multi-run acceptance window.
+
+
+## 2026-12-24T10:05:10Z — PR description remote readback — window c6ca578c-0638-4f5e-9faa-f9cde5945c10
+
+- **Observation:** The PR body update was read back from GitHub after saving.
+- **Evidence:** PR #1 remains open/unmerged at code branch head `cfee739c185447f6d3669b4ae45b97d4e9db6b4b`; the body now contains the new untested metric-summary commits, explicitly says the regression test has not been executed, and says prior Actions runs are not evidence for the new change.
+- **Decision:** Treat metadata synchronization as complete. Do not equate stored test code or historical CI with a passing current-code test.
+- **Changed:** No further PR or source mutation in this verification step.
+- **Verification:** PR body readback PASS for all three assertions above; main chronological checkpoint remains present at blob `9c32fe06328539ecd6e654949b4cffa6259f972f`.
+- **Next:** preserve the explicit incomplete status until a real current-code test, exact v18 checkpoint recovery, a fresh live kernel reconciliation and the five-run acceptance criteria are proven.
