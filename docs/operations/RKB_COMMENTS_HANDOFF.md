@@ -1,5 +1,15 @@
 # RKB Comments — canonical live handoff
 
+## Current execution override — latest window receipt/head reconciled (2026-12-24T21:20:16.337Z)
+
+This newest per-window checkpoint supersedes earlier dated pointers where they differ. No code, Notebook, Kaggle state, Dataset, RKB database or VK state was mutated in this window.
+
+- **PR #1:** OPEN / unmerged; latest observed branch HEAD `bbea9e992442ad5b4045ae57d66cfcc5eec28b06`. Re-fetch live HEAD before future branch-dependent actions. Notebook/test blobs remain `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. Isolated full suite 129/129, compileall PASS, focused model-pool tests 3/3 PASS; no GitHub Actions run on the exact current HEAD, so no CI claim.
+- **Latest provider:** v26 / attempt 8 of 8 is final. Its launcher receipt records TIMEOUT, empty downloaded-file list and five missing required outputs; official output manifest is empty. A prior exact-version official SDK read recorded provider terminal ERROR. No ninth push/retry/run is allowed.
+- **Latest valid checkpoint:** v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner partial, SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; existing attestation op `op_ac7fdd5f4f92d13cfccd6d7c` passed 11/11.
+- **Worklog:** appended this window at 2026-12-24T21:20:16.337Z. Latest Worklog commit `ef4663e76c99bd9896f60c2a9369247647aa7fb2`, blob `0673ba64c2fa104308f6438964bc3fb444fd7f5f`. Root Worklog remains the append-only per-window evidence source.
+- **Next:** offline-only profile intake/assessment and source/audit work; do not tune caps from the one valid v25 backlog observation, promote v26 diagnostics, relax UR-025, or attempt another Kaggle push. VK writes remain 0. No merge/deploy. Goal stays active, `goal_done=false`.
+
 Updated: 24 December 2026 — v25 checkpoint re-attested; model-pool tests 3/3 PASS; v26 config readback reconciled; v26 terminal ERROR; attempt 8/8 exhausted
 Goal ID: `rkb-comments`  
 Lane: `comments`  
