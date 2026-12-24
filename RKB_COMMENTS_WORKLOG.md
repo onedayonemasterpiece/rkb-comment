@@ -1811,3 +1811,20 @@ Goal: `rkb-comments`; lane: `comments`; current window job: `50193905-5b19-4de1-
 
 - No VK writes/comments/posts/replies; no RKB DB writes; no PR merge or deploy; no Kaggle push/run/retry. Shared RKB checkout HEAD and unrelated dirty workspace were not modified.
 - Goal remains active/incomplete (`goal_done=false`). Next safe work is offline tracing and regression verification of the primary-text-model configuration precedence (legacy secret-Dataset `opencode_model` versus `opencode_primary_text_model`) and timeout-to-next-model path, using the existing source/tests only. Do not spend or simulate a ninth Kaggle attempt.
+
+
+## 2026-12-24T21:04:55.393Z — focused OpenCode primary/rotation regression tests passed
+
+### Exact live source binding and tests
+
+- Re-read PR #1 current branch code blobs at pre-documentation HEAD  d6f416bcf4b57c237c58c723eaa5c4ba012c4916; all eight remain unchanged from the previously tested snapshot: Notebook 017242bf2eb9b3e6da96149b34ede5f3d3496f32, wiring tests 8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e, monitor module/tests cb3b4adc4fcb490d499471805ca4bd54d5441c25 / ecaab67c025f68cd41f8071b2e66659b86bc072d, RKB module/tests 776cbe83e07dc191e2dcae5fdda57f48ebacb086 / 38e024e4ead0ca9185d609b2b459f2390c8c8f14, comment-quality module/tests 1c4f5d842e6fa4de1e649f6aaa7389a6264b7896 / dc7e7ab475ee0436956f58a8d883531876feda7b.
+- Executed three targeted unittest cases in the existing isolated source snapshot artifacts/codex/kaggle/rkb-comment/pr-validation-d03ee291, outside the shared tracked checkout, with PYTHONDONTWRITEBYTECODE=1: primary + seven verified alternatives; timeout advances to the next model without repeating the same context; round-robin skips only the model that returned its own free-limit. 3/3 passed, exit 0, 0.382 seconds, operation op_f96baffb1fe1ff0e85d44834.
+- The first attempt op_0735f0d035040f6c39c2c77f used the wrong unittest class for two selectors (the primary test passed; two selectors produced loader AttributeErrors). This was a test invocation error, not a code/test assertion failure; the class mapping was corrected and all three cases passed together in the successful operation above.
+- Code inspection confirms OPENCODE_MODEL now reads config.opencode_primary_text_model or defaults to opencode/big-pickle, rather than the legacy config.opencode_model. Runtime _run_opencode_json advances on an unpinned text/source timeout, while explicit vision calls remain pinned; provider_free_limit exhausts only the affected model. The successful focused tests cover the corresponding behaviors. This is offline/source evidence, not live Kaggle validation.
+- Current branch code snapshot has no GitHub Actions workflow runs or combined status. The previously saved full exact-code suite remains 129/129 PASS; the three targeted tests add focused regression evidence, not CI.
+
+### Workspace and run boundary
+
+- Shared RKB checkout remains at main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked-workspace digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581; staged files remain empty and existing unrelated dirty tracked files src/regional_knowledge/server.py / tests/test_rkb_contour_import_mcp_contract_20261023.py were untouched. Tests ran from the isolated artifact directory only.
+- Kaggle remains exhausted at v26 / 8 of 8; v25 remains the only valid checkpoint (1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d). No Kaggle push/run/retry. VK writes/comments/posts/replies =0; no RKB DB writes, PR merge or deploy.
+- Goal remains active/incomplete (goal_done=false). Next safe task is inspect only the already-retained v26 launch/config evidence for whether the corrected opencode_primary_text_model value was actually supplied, and preserve the distinction between intent and the old Notebook blob that was pushed. Do not retry or create another Kaggle run.
