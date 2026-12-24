@@ -364,7 +364,7 @@ For every addition, state the observed failure, who notices/how often, the exist
 | Pending 4 | — | — | — | — | — | — | — |
 | Pending 5 | — | — | — | — | — | — | — |
 
-**Next action:** reconcile current PR #1 HEAD and exact Notebook/source embedding; then run the first current-code calibration cycle through the existing DevCoveer RKB launcher from the v18 checkpoint. Do not run until active kernel/session state is reconciled.
+**Current next action (supersedes historical first-cycle notes):** restore the newest Worklog and Handoff first, then reconcile the exact number of new Kaggle run attempts since `rkb-comments` goal registration from the append-only launch ledger and exact launcher intents/receipts. The v18 SQLite checkpoint bytes are already present and independently verified; do not repeat checkpoint retrieval or SDK/API discovery. Kernel version labels v11–v18 do not by themselves prove attempts after goal registration. Do not launch v19 (or any new Kaggle attempt) until the post-registration count is proven and is below the hard maximum of eight, and the active kernel/session is confirmed safe. If the cap is exhausted, stop and report blocked with the exact unmet acceptance criteria and concrete owner/engineering decision; never make a ninth attempt.
 ## Continuous memory rule — persist learnings during every window
 
 The project handoff is persistent working memory, not a one-time checklist. Each window must save learning while work is happening.
