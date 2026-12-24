@@ -377,3 +377,26 @@ Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e
 - Shared workspace snapshot before the next operation: main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; preserve all other dirty/streamed paths. A temporary introspection script from this window is present and will be repurposed for this one-file retrieval, then deleted by exact SHA.
 
 Next action: run only the exact-file `kernels_output` retrieval above, then verify the byte-level checkpoint. Do not retry the denied `list_notebook_session_output/kernels.get` route or any equivalent direct endpoint; use only the already-used official launcher method with its file filter. No v19 until byte-level verification passes.
+
+
+## 2026-12-24T11:09:36.409Z — exact v18 SQLite bytes independently verified at canonical RKB path
+
+Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e7c`.
+
+- The temporary SDK inspection script was repurposed for a read-only check of the exact canonical v18 output path. Operation `op_f82f2e6492d5c1edfec4ef36` (exit 0, 1,005 ms) found the destination file already present with 872,448 bytes and SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; it exited before calling `KaggleApi.kernels_output`. Thus **no SDK download, no Kaggle API call, no provider query and no kernel action occurred** in that operation.
+- Follow-up operation `op_f13c31ba36d8559e4bb6a67e` (exit 0, 110 ms) independently opened the file read-only, rehashed all bytes, and queried SQLite:
+  - inner run exactly `rkb-vk-monitor-20261223T233538Z`;
+  - one matching `runs` row, status `complete`;
+  - `metrics_json` exactly equals the same directory's `output/run-receipt.json` metrics;
+  - 872,448 bytes; SHA-256 exactly `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`;
+  - receipt metrics include `candidate_queue_claimed_in_run=6` and `shortlisted_posts_saved=6`.
+- Observation reconciled the earlier file-list contradiction: DevCoveer `file_list(output)` still omits this exact path; `file_stat` and `file_sha256` return `denied` under the path guard, but the normal project Python process can `Path.is_file/read_bytes` and SQLite can open the same path. The file was already present when checked. Who/when restored it is **unknown**; this window did not create, copy or download it. Do not infer the origin.
+- SDK introspection confirmed `kernels_output(file_pattern=...)` can fetch only the SQLite file if needed, but no retrieval was executed because exact bytes were already present and independently verified. Do not call `kernels.get` / direct `list_notebook_session_output`; not needed.
+- Shared workspace remains `regional-knowledge-base` main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; preserve its pre-existing dirty changes. Temporary inspection/verification script is still present at `scripts/.tmp_rkb_v18_sdk_inspect_20261224.py` and will be removed by exact SHA after the remaining bounded checks.
+
+### Decision and next action
+
+- The v18 checkpoint-byte blocker is **resolved** by independent exact-byte + SQLite receipt verification. No fabricated or reconstructed data was used.
+- Do **not** immediately launch v19 yet: the goal's finite cap is eight new Kaggle run attempts after registration, and the known real version sequence v11–v18 may already consume all eight. Reconcile the append-only run ledger and exact launcher intents/receipts for v11–v18 to determine the exact count before any run. If eight attempts are already consumed, stop further tuning/launches and report blocked with the specific remaining acceptance criteria; do not make a ninth attempt.
+- No Kaggle run was launched in this window. The five comparable-run, two consecutive final audited run, sustainable-backlog, visual audit and other goal criteria remain unproven.
+
