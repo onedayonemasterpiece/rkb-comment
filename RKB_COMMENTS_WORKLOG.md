@@ -1992,3 +1992,33 @@ Goal: rkb-comments; lane: comments; Launcher job: 2877fb7d-cb31-441f-9fb2-c9c7a8
 ### Next executable step
 
 Implement the minimal persistent root-discovery relation rotation and a multi-run, one-page regression test on the PR branch, then run the exact full unit suite and Notebook wiring checks on the resulting live HEAD. Do not start a Kaggle run or push: the eight-attempt budget is exhausted. No PR merge/deploy.
+
+
+## 2026-12-25T00:58+02:00 — root-discovery fairness fix implemented and verified; Kaggle commissioning budget exhausted
+
+Goal: rkb-comments; lane: comments; Launcher job: 5b67b350-628e-440e-b40c-de4a8f652133.
+
+### Live PR change and readback
+
+- PR #1 remains OPEN / unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`; exact current HEAD is `5c69c3627b96604d0cddfee98b517febf9e87e61`. Two commits were added by fast-forward with expected-HEAD checks: module+test commit `90fd3803f726d712de68e76627a3afd388b68a20` and Notebook sync commit `5c69c3627b96604d0cddfee98b517febf9e87e61`.
+- Root-discovery starvation identified in §9.30 is fixed minimally. The existing `state_meta` store now retains `discovery_last_relation`; each run rotates the selection order after the last accepted relation across members, followers, friends and subscriptions. The pointer is persisted only after `discover_one_page` returns an accepted result, including a persisted privacy-blocked result. VK rate-limit and request-budget exceptions occur before the pointer write, so interrupted work is retried at the same relation in a later run. No new table, migration, queue, cap or service was introduced.
+- Exact GitHub blob readback at HEAD `5c69c3627b96604d0cddfee98b517febf9e87e61`: `prototype/vk_monitor.py` = `cdbf09bc661f274c821fd1f15d4f397b76f7ef7e`; `tests/test_vk_monitor.py` = `65b1c4b12afd63cd6f84ad16868ca1d1a603c864`; `notebooks/vk-monitor-prototype.ipynb` = `bc172b662a69fbe61405f46f04f712f4699ac463`. Notebook `SOURCE_COMMIT` points to `90fd3803f726d712de68e76627a3afd388b68a20` and its embedded `VK_MONITOR_SOURCE` contains the exact patched module.
+- New sequential regression `test_discovery_relation_cursor_rotates_across_single_page_runs_and_retries_interruptions` exercises four successive `discovery_pages=1` runs and confirms members → followers → friends → subscriptions fairness while pages remain incomplete. It then verifies VK rate-limit and request-budget interruptions do not advance the cursor and later calls resume the exact pending relation.
+
+### Offline verification
+
+- Focused new regression: 1/1 PASS; DevCoveer job `job_d4dc33a49e25058acf18b1a8`, operation `op_2bb2c883964b60e82153129c`.
+- Exact final isolated source/Notebook snapshot full suite: **130/130 PASS**, exit 0; job `job_0c1af39a1909f8c8572b972e`, operation `op_7b510088fbdff54cbcebbf17`. The same snapshot included the final `SOURCE_COMMIT=90fd3803f726d712de68e76627a3afd388b68a20` marker and embedded-module SHA readback; Notebook runtime API loaded. A preceding full run on the identical code with placeholder marker also passed 130/130; it is superseded by the final-marker run.
+- The tested source and test artifacts were created in isolated project artifact path `artifacts/codex/kaggle/rkb-comment/pr-validation-discovery-fairness-a7bb7cf3/`; shared RKB workspace tracked HEAD/digest were guarded and unchanged. GitHub readback confirms their source/test/Notebook blobs are the ones committed above.
+- Workflow `.github/workflows/unit-tests.yml` is active, but GitHub returned **no pull_request workflow runs** for exact HEAD `5c69c3627b96604d0cddfee98b517febf9e87e61`; do not claim CI success. The 130/130 result is offline test evidence only.
+
+### Kaggle checkpoint and hard stop
+
+- Latest valid data checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed 11/11.
+- v26 remains attempt **8/8**, official provider terminal ERROR, outer launcher observer TIMEOUT, official manifest empty and required outputs missing. Recovered SQLite is diagnostic only. No retry, v27, ninth push, new Dataset or alternate kernel.
+- Consequently no post-fix live Kaggle run exists. The five comparable valid-run acceptance series, two consecutive post-fix audited runs, final-five community/profile backlog non-growth, live proof of the repaired model-pool rotation and post-fix source isolation remain unmet/unverified. Historical profile backlog is +86 over five retained intervals (253→339), community backlog −18 (106→88); do not infer acceptance from the offline regression.
+- No new Kaggle operation/run/version, no RKB MCP request, no RKB database write, no VK API write/comment/post/reply. VK write actions = **0**. No PR merge or deployment.
+
+### Status and one continuation condition
+
+The finite commissioning gate in `SHORTLIST_GOAL.md` is exhausted at 8/8 without full acceptance. This goal window is therefore `status=blocked`, `goal_done=false`; the code defect itself is fixed and preserved in PR #1. Resume live commissioning only after an explicit new owner decision authorizes a fresh bounded Kaggle-attempt budget or changes the live-validation condition. No owner-side access repair, credential re-entry or manual diagnosis is needed; the previously working RKB launcher route remains the documented route.
