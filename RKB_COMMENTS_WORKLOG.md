@@ -45,3 +45,13 @@ Goal: `rkb-comments`; lane: `comments`; chat: https://chatgpt.com/c/6b2ceac0-32a
 - Current live Kaggle kernel/run identity: NOT REVERIFIED.
 - v18 SQLite bytes in retained output directory: NOT PRESENT at the expected path.
 - Next: reconcile the original Task Launcher job and live Kaggle state through the existing DevCoveer RKB launcher; recover and verify the exact v18 SQLite checkpoint bytes; then obtain a real test result for the exact current PR code before any v19 launch. Do not alter the shortlist gate, start a parallel run, merge or deploy.
+
+
+## 2026-12-24T10:04:41Z — PR description synchronization — window c6ca578c-0638-4f5e-9faa-f9cde5945c10
+
+- **Observation:** PR #1 description still said `6610577...` was the latest tested code and that later commits were documentation-only, although this window had added the unexecuted module/Notebook/test commits `7fd7cb4...`, `440fb66...`, and `e8f45fa...`.
+- **Evidence:** Fresh read of PR #1 at head `39f695831f87d3798239aa5475c20d1c70e9d4d7`; fresh `main/RESTORE_CONTEXT.md` blob `9c32fe06328539ecd6e654949b4cffa6259f972f`.
+- **Decision:** Updated only the stale "Code, CI and durable handoff" section of the PR description. Preserved all other PR body content. It now distinguishes baseline CI success from the new unexecuted test and links the current worklog, handoff and §13 checkpoint.
+- **Changed:** PR metadata body only. No source, Notebook, runtime, VK, SQLite or branch ref changes.
+- **Verification:** GitHub update accepted; post-update PR body readback is the next explicit verification.
+- **Next:** read back the PR body and this append-only entry; retain lane incomplete pending an actual current-code test, verified v18 checkpoint bytes and the real multi-run acceptance window.
