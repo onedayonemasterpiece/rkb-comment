@@ -238,3 +238,19 @@ The missing v18 SQLite can be fetched through the same established official SDK 
 - SDK introspection operation: `op_64a6e7524d3443d0acc0d35e`. Worklog records the signature, free-space observation and selected filter.
 - **This exact-file retrieval has not yet run.** After it, record operation receipt, hash/SQLite result and delete the one temporary SDK-inspection script owned by the current window.
 
+
+
+## Current checkpoint status — v18 bytes verified; attempt budget is the launch gate
+
+As of 2026-12-24T11:09:58.046Z UTC:
+
+- Exact v18 checkpoint bytes are now available at the canonical RKB path `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/output/vk-monitor.sqlite3`. DevCoveer file listing and metadata tools still hide/deny that path, but direct read-only Python access from the established RKB workspace independently read the bytes and SQLite row.
+- Verified evidence: operation `op_f13c31ba36d8559e4bb6a67e` exited 0; exact inner run `rkb-vk-monitor-20261223T233538Z`; SQLite status `complete`; exactly one matching `runs` row; stored `metrics_json` exactly equals `output/run-receipt.json`; size 872,448 bytes; SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; six claimed/shortlisted candidates. The file was already present when checked. No Kaggle API download was executed and no kernel state changed.
+- The previous exact-byte checkpoint blocker is resolved. Do not retry the denied `kernels.get` / `list_notebook_session_output` route; it is no longer needed.
+- **Before any v19 launch, count the real Kaggle run attempts since goal registration against SHORTLIST_GOAL §6's hard maximum of eight.** Known monitor kernel versions include v11–v18, which may represent all eight attempts; the Worklog/RESTORE_CONTEXT launch-intent and launcher receipts must establish the exact count, including failed/quota-limited attempts. No ninth attempt is allowed. Until the count is reconciled, launch permission is withheld.
+- If the eight-attempt cap is exhausted, stop run tuning and report `status=blocked`, `goal_done=false`, with the exact unmet acceptance criteria and the concrete owner/engineering decision needed to resume. Do not start v19 simply because the checkpoint is now available.
+- Current code-bearing PR commit remains `b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2` (focused 28-test pass); no exact-head GitHub Actions run is recorded. PR #1 remains open/unmerged. The code-bearing Notebook/module commits and blobs are listed in the latest Worklog.
+- No v19 run, kernel mutation, provider inference, VK write, comment, merge or deployment occurred in this window. The RKB workspace is unchanged on main; preserve its other dirty/streaming work.
+- One temporary script owned by this window remains: `scripts/.tmp_rkb_v18_sdk_inspect_20261224.py`. Remove only this exact script with its current SHA guard after attempt-count reconciliation.
+
+**Next single action:** reconcile v11–v18 launch intents/launcher receipts and the finite eight-attempt ceiling. Do not perform general status discovery or a Kaggle launch before that arithmetic is settled.
