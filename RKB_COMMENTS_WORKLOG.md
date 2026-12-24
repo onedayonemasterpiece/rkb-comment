@@ -1964,3 +1964,31 @@ Goal: rkb-comments; lane: comments; Launcher job: 2877fb7d-cb31-441f-9fb2-c9c7a8
 ### Next executable step
 
 Continue offline review/verification of the current profile FIFO relation-rotation and crawler sampling/stop behavior against the saved receipts and current tests. Do not change caps based on this historical series. No more Kaggle pushes/runs are permitted in the exhausted 8/8 budget. Goal remains active/incomplete: goal_done=false.
+
+
+## 2026-12-24T22:59:57.062Z — root-discovery relation fairness audit
+
+Goal: rkb-comments; lane: comments; Launcher job: 2877fb7d-cb31-441f-9fb2-c9c7a844a3c2.
+
+### Current source and receipt evidence
+
+- PR #1 was OPEN / unmerged at live HEAD 76ffc9e0f71e93d789472a2a221ce5625c2cc39a. No source or tests changed in this window. Code blobs read from the live branch: Notebook 017242bf2eb9b3e6da96149b34ede5f3d3496f32, prototype/vk_monitor.py cb3b4adc4fcb490d499471805ca4bd54d5441c25, tests/test_vk_monitor.py ecaab67c025f68cd41f8071b2e66659b86bc072d.
+- Current root discovery builds relation queues in fixed order members → followers → friends → subscriptions. It then selects pages in that order. There is no persisted discovery relation cursor. With discovery_pages=1 and at least one pending members page, the first available job is always a community members page; profile roots (followers/friends/subscriptions) are postponed. This is separate from Portfolio.pending_profiles(), whose profile-sample queue does persist profile_sample_last_relation and round-robins across the four relation types.
+- Portfolio.sources() deliberately alternates community and profile roots. Portfolio.discovery_state() treats a missing root/relation row as offset 0, incomplete and unblocked. Therefore the source code is structurally capable of scheduling profile roots, but the fixed relation-order selection can still starve them when the community members queue remains pending.
+- Receipts independently confirm the one-page selection pattern: v21, v22, v23 and v25 each ran with discovery_pages=1; each recorded community root pages attempted/scanned=1/1 and profile root pages=0/0. v18 used discovery_pages=4 and recorded community root pages=1 and profile root pages=3. This is consistent with the fixed-priority defect, but the exact v25 SQLite discovery cursor rows were not readable through the available read-only artifact surface; do not claim that a profile-root row was definitely pending in every one-page run.
+- Existing test test_discovery_round_robin_visits_members_followers_friends_and_subscriptions covers all four relation types in one run with discovery_pages=4. It does not cover fairness across consecutive runs when the budget is one page. Existing test test_pending_profile_samples_rotate_across_discovery_relations covers sample queue rotation only, not discovery root rotation.
+- The concrete missing regression is persistent root-relation rotation across consecutive one-page cycles while the members queue remains incomplete: expected order members, followers, friends, subscriptions, then repeat. Pointer should advance after a successfully handled discovery result (including a persisted blocked result), and should not advance on rate-limit/request-budget interruption before a page result is accepted.
+- Minimal proposed repair, not implemented in this window: reuse existing state_meta via Portfolio.get_meta/set_meta; store discovery_last_relation; rotate the relation order before selection; persist the pointer after a completed or blocked page outcome. Add one unit test that executes four successive run_preview_cycle calls with discovery_pages=1 and an intentionally still-incomplete members page, asserting that a personal profile's followers/friends/subscriptions roots are each visited without losing the members cursor.
+- No code, tests, Notebook, config, Kaggle SQLite/Dataset/kernel or shared workspace were modified. This is an analysis-backed next step only.
+
+### Data checkpoint and boundary
+
+- Latest valid data checkpoint remains v25, run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d. Existing byte/hash/receipt/output attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11.
+- v26 remains attempt 8/8 / provider ERROR, official manifest empty; its recovered SQLite is diagnostic only. No retries, new push, v27 or ninth attempt.
+- The six-candidate v18 RKB search backfill is documented in docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md: 12 actual authorized MCP search requests, 12/12 status=ok. The separate historical profile capacity audit is docs/research/RKB_PROFILE_CAPACITY_AUDIT_20261225.md.
+- Shared regional-knowledge-base workspace contains unrelated dirty changes and was not modified. No local rkb-comment checkout. No RKB DB writes, VK writes/comments/posts/replies, PR merge or deploy. VK write actions = 0.
+- Goal remains active/incomplete: goal_done=false.
+
+### Next executable step
+
+Implement the minimal persistent root-discovery relation rotation and a multi-run, one-page regression test on the PR branch, then run the exact full unit suite and Notebook wiring checks on the resulting live HEAD. Do not start a Kaggle run or push: the eight-attempt budget is exhausted. No PR merge/deploy.
