@@ -535,3 +535,41 @@ This override supersedes the v24/v23 starting-state notes above. Selection/UR-02
 - PR #1 remains open/unmerged. Code/test HEAD at final exact-suite run: `b8e8ba8873d7d5a08f61d1b9d9bde098a4dd5f12`; Notebook blob `6364e246db39b9574d4e9aa313262ed46ebbb8dd`, tests blob `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`. Exact-head full suite **128/128 passed**, operation `op_7a45254a3b2cf376c2574de1`. The current branch HEAD may later move due documentation updates; fetch live HEAD before any branch-dependent action.
 - One Kaggle push remains: **v26 / attempt 8 of 8**. First create version 2 of the existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` with the v25 SQLite; verify SDK readback bytes/SHA exactly. Rebuild the v26 launcher pinned to current live PR HEAD and the v25 checkpoint. Do not create another Dataset or kernel. Never reuse v23 after the verified v25 checkpoint. Do not push unless exact current Notebook/test blobs and suite pass, and the v25 Dataset version 2 is ready and byte-verified.
 - Goal remains active/incomplete; no merge/deploy. No change to UR-025, RKB MCP evidence requirements, source isolation or read-only VK boundary. VK writes/comments/posts/replies = 0.
+
+
+## Current execution override — v26 launcher TIMEOUT; provider RUNNING; final attempt 8/8 (2026-12-24T19:27Z)
+
+Selection rules, UR-025, RKB evidence requirements and all full acceptance criteria above are unchanged. This is only a mutable run-state update.
+
+- The only real v26 push is run `rkb-vk-comments-monitor-2612243623c2a6v8`, existing kernel ID `154177798`, attempt 8/8, launcher job `job_019b5e04e875f130eab3729c`, operation `op_77c48928ccbd492f8482a4cb`. Launcher receipt reached `TIMEOUT` at 19:23:53.286906Z after its 1,800-second wait. This is not a Kaggle provider terminal status.
+- Official Kaggle SDK recheck after launcher timeout still returned provider `RUNNING`, empty failure message, session log 0 bytes and no output files. Launcher receipt lists all five required outputs missing; Preview/SQLite do not exist; inner run ID/status/metrics are null. v26 is not a checkpoint and has no metrics to add to the five-run ledger.
+- Latest valid checkpoint remains v25 SQLite, 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Attempt 8/8 is consumed; no further Kaggle push is allowed. Continue read-only provider reconciliation and, if provider becomes terminal, SDK output readback; retain v25 if v26 fails any required artifact/SQLite/receipt check.
+- Current PR HEAD observed `fe38893f13d3707a7f024baca19e633afc94fe55`, open/unmerged. Notebook/test blobs remain `6364e246db39b9574d4e9aa313262ed46ebbb8dd` / `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`; exact-code suite 128/128 PASS (operation `op_7a45254a3b2cf376c2574de1`). No merge/deploy; VK writes remain 0.
+
+
+### Последний пригодный owner-visible scoreboard: v25 (provider COMPLETE, inner monitor PARTIAL); v26 не дал метрик
+
+v26 не включается в таблицу: у него отсутствуют run receipt, audit и SQLite. Сравнение ниже — последний реальный run v25 против предыдущего реального monitor run v23. Нулевые значения v25 подтверждаются receipt там, где monitor path не выполнялся; это не доказывает полноценный cycle.
+
+| Показатель | v23 | v25 | Δ v25−v23 |
+|---|---:|---:|---:|
+| Сообщества в постоянном мониторинге после запуска | 113 | **113** | **0** |
+| Профили в постоянном мониторинге после запуска | 98 | **98** | **0** |
+| Сообщества всего в crawler после запуска | 112 | **112** | **0** |
+| Профили всего в crawler после запуска | 372 | **393** | **+21** |
+| Сообщества мониторинга реально просмотрено | 10 | **0** | **−10** |
+| Профили мониторинга реально просмотрено | 9 | **0** | **−9** |
+| Публикаций на стенах мониторинга просмотрено | 1,596 | **0** | **−1,596** |
+| Публикаций прошло deterministic prefilter | 19 | **0** | **−19** |
+| Публикаций оценено OpenCode | 19 | **0** | **−19** |
+| Публикаций отобрано OpenCode (keep) | 3 | **0** | **−3** |
+| Сообществ добавлено в будущий анализ crawler | 0 | **0** | **0** |
+| Профилей добавлено в будущий анализ crawler | 25 | **21** | **−4** |
+| Сообществ проанализировано crawler (triage_assessed) | 7 | **1** | **−6** |
+| Профилей проанализировано crawler (triage_assessed) | 8 | **3** | **−5** |
+| Сообществ выбрано crawler в постоянный мониторинг | 1 | **0** | **−1** |
+| Профилей выбрано crawler в постоянный мониторинг | 0 | **0** | **0** |
+
+Дополнительный контекст v25: monitor selected 14 communities +14 profiles, scanned 0/0, blocked 0/0; wall pages/items/skipped/new posts 0/0/0/0. Crawler community roots 1 attempted /1 scanned /0 blocked; profile roots 0/0/0. Samples: communities 2/2 and 10 posts; profiles 3/3 and 14 posts. Crawler pending backlog: communities 89→88 (−1); profiles 321→339 (+18). OpenCode source requests 6 physical =4 success +1 provider_free_limit +1 timeout; logical source triage 5 attempted/4 assessed/1 error. Preview 0, UR-025 candidates 0, candidate queue 12 pending /0 claimed in this run /0 enqueued; actual RKB MCP queries/calls 0 because no Preview. VK reads 11, VK writes/comments/posts/replies 0. Do not interpret v25 as monitor cycle success: wall monitoring did not run. Source isolation and the corrected eight-model timeout fallback have not yet been live-validated by v26 because no Notebook outputs arrived.
+
+Goal remains active/incomplete (`goal_done=false`).
