@@ -1,36 +1,109 @@
-# RKB Comments — Task Launcher entry point
+# RKB Comments — canonical live handoff
 
-**Persistent goal ID:** rkb-comments  
-**Repository:** [onedayonemasterpiece/rkb-comment](https://github.com/onedayonemasterpiece/rkb-comment)  
-**Goal contract:** [SHORTLIST_GOAL.md](SHORTLIST_GOAL.md)  
-**Shared current context:** [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md)  
-**Chronological evidence log:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md)
+Updated: 24 December 2026  
+Goal ID: rkb-comments  
+Repository: onedayonemasterpiece/rkb-comment  
+Branch: chatgpt/restore-kaggle-control-plane-20261222  
+PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
-This file is the launcher entry point for every autonomous window. The task is exclusively the rkb-comments project. Read the goal contract and the shared current context before acting. The context note records prior work, measurements, accepted decisions, failed approaches and the next action. Continue from that state; do not reconstruct the project from scratch or treat this as a first-time task.
+This file is the canonical live project memory for every Task Launcher window. Update it continuously during work, not only read it at startup or summarize it at the end. Owner requirements remain in docs/requirements/USER_REQUIREMENTS.md; exact scope and finite acceptance criteria remain in SHORTLIST_GOAL.md; detailed chronological evidence remains in RESTORE_CONTEXT.md; per-window decision memory is append-only in RKB_COMMENTS_WORKLOG.md.
 
-## What the recurring windows must do
+## Goal boundary
 
-Each window must inspect the latest real Notebook source and live outputs, visually review the actual available candidate/audit material, analyze every required monitor/crawler metric, and make evidence-backed engineering decisions. When a change is justified, modify the smallest relevant part of the existing Notebook or its existing launcher/configuration path, test it, launch the next real run through the existing DevCoveer RKB route when safe, inspect the result and update the shared context and evidence log before ending.
+Prepare a reliable, growing, deduplicated shortlist of suitable VK posts using two coordinated streams:
+1. permanent monitoring of active guide communities and personal profiles;
+2. crawler discovery, source sampling and source inclusion into the permanent monitor.
 
-This is an iterative engineering/control task, not a request for a status report or documentation-only exercise. Do not repeat work already recorded in the shared context.
+The goal ends when exact high-confidence candidate post records are durably handed off to the downstream ChatGPT workflow. It does not write final comments, research the full bibliography for comments, publish comments or enable VibePublish. Do not let unrelated project context change this scope.
 
-## Scope
+## Current verified baseline
 
-Build and tune a durable, balanced pipeline that:
-- monitors active guide communities and personal profiles;
-- discovers and evaluates new public communities/profiles through the crawler;
-- reads new posts, runs deterministic prefilter and OpenCode triage;
-- stores only posts that satisfy all UR-025 conditions in the high-confidence shortlist;
-- preserves state and produces fully comparable per-run receipts.
+Latest real monitor run is Kaggle kernel v18:
+- Kernel: zigomaro/rkb-vk-comments-monitor, kernel ID 154177798, version 18.
+- Kaggle run: rkb-vk-comments-monitor-2612232330a63dfc.
+- Inner monitor run: rkb-vk-monitor-20261223T233538Z.
+- Kernel and inner monitor: COMPLETE / complete, stop_reason=completed, stop_stage=cycle_complete.
+- Monitor: 28 wall sources scanned, 27 new wall posts, 26 successful OpenCode post assessments.
+- Crawler: 8 completed source samples, 39 sample posts fetched.
+- OpenCode physical: 35 requests = 34 successes + 1 provider_free_limit; zero triage errors. The model ledger is in the exact run output.
+- Shortlist: 6 posts passed the high-confidence gate and were saved.
+- VK: 52 API requests, no rate limit, zero writes.
+- SQLite independent readback: 872,448 bytes, SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364. Final runs.metrics_json exactly matched final run-receipt.json metrics after Preview claim.
+- Exact outputs and previous checkpoint lineage: [RESTORE_CONTEXT.md §9.18](../../RESTORE_CONTEXT.md#918-live-kaggle-monitor-v18-clean-signed-out-opencode-fallback---24122026).
 
-The goal ends at the exact shortlist handoff. **Do not write final comments, perform downstream comment research/drafting or publish anything in VK.** Do not enable the VibePublish writer.
+The last confirmed roster baseline was 209 active guide identities: 110 communities and 99 personal profiles. This is historical context, not a hard-coded target. Reload the live canonical roster on every run.
 
-## Source of truth and continuity
+## Current operating decisions
 
-- [SHORTLIST_GOAL.md](SHORTLIST_GOAL.md) is the authoritative acceptance contract.
-- [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md) is the shared working memory: every window must read it first and update it at the end.
-- [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md) is the append-only detailed evidence history.
-- [USER_REQUIREMENTS.md](../requirements/USER_REQUIREMENTS.md) contains owner requirements. Do not invent or silently relax them.
-- [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md) is mandatory before engineering changes.
+- One private multi-source Kaggle Notebook: zigomaro/rkb-vk-comments-monitor.
+- Use the existing DevCoveer RKB workspace/launcher and its existing Kaggle SDK/CLI path. Never use another launch route or create a second scheduler/service.
+- VK access remains read-only in this goal, through the dedicated VK_USER_TOKEN_RKB_COMMENTS input. Do not write to VK.
+- Keep communities and personal profiles separately identified and separately measured.
+- Current phase order: crawler discovery → crawler source sampling/triage → monitored wall triage. The old monitor-first order starved crawler sampling in v13 and is no longer current.
+- Initial caps are experimental, not a guaranteed provider quota: 4 discovery pages, 10 crawler source samples, 28 monitored wall-source slots, at most one new post per monitored source, 60 VK requests/run.
+- Logical OpenCode decisions and physical model requests must be reported separately. Fallback attempts and optional vision are physical requests too; vision is a separate task type.
+- OpenCode keep is not a shortlist entry. Only the complete UR-025 six-condition gate may save a candidate.
+- Full audit remains enabled during calibration for keep/maybe/exclude/prefilter and crawler source samples. Do not persist rejected post text in the long-term SQLite checkpoint.
+- Every run must report all UR-029 metrics as numeric fields including zeros, before/after totals, queue sizes, stop reason/stage and retry metadata. Every zero must be interpretable. Do not manufacture activity or loosen filters to improve counts.
+- Each window must inspect real receipts, logs, SQLite readback and actual visual output, compare metrics with previous runs, decide on the smallest evidence-backed adjustment, and validate it with a new run when the provider/kernel state allows it.
+- Do not use CI or Kaggle kernel COMPLETE alone as product proof.
 
-Never use conversation history, a different goal, or an unrelated project as a substitute for these files. If the context note conflicts with the original requirements or goal contract, the original requirements/goal contract take precedence and the conflict must be recorded and resolved.
+## Empirical balance history
+
+| Run | Monitor post decisions | Crawler source decisions/samples | OpenCode physical result | Finding |
+|---|---:|---:|---:|---|
+| v11 | 28 | 7 decisions; 10 sample attempts | 35 successes, 0 quota rejects | Both streams progressed. |
+| v12 | 28 | 9 decisions; 10 attempts, 9 completed | 38 successes incl. one optional vision request | Both streams progressed; 2 shortlist candidates. |
+| v13 | 25 | 0 samples attempted | 25 successes then quota rejection | Old monitor-first ordering starved crawler; reason for changing phase order. |
+| v14 | 0 | 1 sample attempted, 0 decisions | First crawler inference quota-rejected | Provider remained exhausted after v13; not a capacity measurement. |
+| v18 | 26 | 8 completed source samples | 34 successes, 1 quota rejection | Both streams progressed; 6 shortlist candidates. |
+
+Do not infer a fixed free limit or quota reset interval from these runs. v11/v12/v18 show some successful windows around the mid-30s; v13/v14 show provider availability can stop early.
+
+## Current source state and first next action
+
+- PR #1 current code/test baseline at the goal setup: tested code/test commit 6610577008888c6bfc7586eb6c4b3964756f483c; later PR changes up to the docs handoff are documentation-only. Always reread current PR head before working.
+- The latest known live monitor output/checkpoint is v18. Do not rerun an old kernel version or restore v15; use the v18 SQLite checkpoint lineage.
+- The mistaken initial registration rkb-shortlist / lane main is paused. Its first task was sent to a different chat and must not be used as the RKB working identity.
+- Correct goal is rkb-comments / lane comments. First RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10, chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last confirmed status sent / model_status=started. Its progress note mentioned checking lane main, which is incorrect. Treat this as a stale/cross-project context clue and re-anchor strictly to this handoff before any write or Kaggle action.
+- The current cadence is being changed from 30 to 20 minutes. A tick is an opportunity for independent work, not an instruction to start a duplicate Kaggle run.
+
+## How every window updates this context
+
+Before acting, reread this file and the latest sections of RESTORE_CONTEXT.md. Determine what actually changed since the previous window; do not repeat already completed analysis.
+
+At the end of each window, update this file with:
+1. latest verified code commit, Notebook blob/version and exact Kaggle run/checkpoint;
+2. metrics for both streams, with zeros, deltas and exact stop reason;
+3. visual inspection findings and representative original post IDs/links (without guessing unseen media);
+4. what change was made, why the evidence justified it, tests and live result;
+5. important decisions/failed approaches that future windows must not repeat;
+6. unresolved risks and the next single concrete action.
+
+Append detailed run receipts, artifacts, DB readbacks, diffs, visual review evidence and hashes to RESTORE_CONTEXT.md. This file is the concise state/decision handoff; RESTORE_CONTEXT.md remains the chronological evidence log. The goal contract remains the sole acceptance source.
+
+## Mandatory reading
+
+- [SHORTLIST_GOAL.md](SHORTLIST_GOAL.md) — scope, metric contract, tuning policy and finite completion criteria.
+- [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md) — detailed continuity record and run evidence.
+- [USER_REQUIREMENTS.md](../requirements/USER_REQUIREMENTS.md) — immutable owner requirements, especially UR-019 and UR-024–UR-029.
+- [CHATGPT_SCHEDULED_TASK.md](CHATGPT_SCHEDULED_TASK.md) — current Notebook/run behavior; downstream drafting sections are outside this goal.
+- [AGENTS.md](../../AGENTS.md) — repository operating rules.
+- [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md) — mandatory before code, prompt, routing, budget or test changes.
+## Continuous project memory — mandatory during the work
+
+RKB_COMMENTS_WORKLOG.md is the append-only memory of decisions and learning across windows. This handoff is the current state; the worklog preserves how the project reached that state. Both are part of the task contract.
+
+Write memory while work is happening. The sequence is: observe → decide what matters → append a worklog entry → refresh this handoff when current state/next action changed → continue.
+
+Record immediately when a window discovers a fact about code/Notebook/runtime/data; interprets a metric trend; spots an FP/FN or visual-selection issue; accepts or rejects a hypothesis; chooses a code/prompt/budget change; runs a test or Notebook and learns the outcome; identifies a blocker or overlap risk; or decides what the next window must remember or avoid.
+
+Each entry must include UTC timestamp, goal/window/job/chat identity, observation and evidence pointer, fact vs hypothesis, interpretation, decision and alternatives rejected, what changed or was deliberately not changed, verification status, and next action. Append corrections as new entries; never rewrite history. Never leave important reasoning only in the chat.
+
+After every important entry, remote-read back the worklog. If the current state or next action changed, update and read back this handoff before doing dependent risky work. The end-of-window report is an index/checkpoint, not the first time knowledge is saved.
+
+## Prompt-level overlap safety
+
+The goal runs every 20 minutes. Windows are independent; there is no project mutex/lease, and none should be added for this purpose. Before any shared Notebook/config/code write or Kaggle launch, check the last RKB window recorded above and the actual kernel/run state through the existing DevCoveer RKB launcher. If another window/run is active or uncertain, do read-only inspection, visual/audit review and metric analysis; append useful findings to the worklog; do not race the active operation. A missing visible tab is not proof of completion. A 20-minute tick is an opportunity to progress, not a demand to launch Kaggle every 20 minutes.
+
+Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last known status sent / started; progress note incorrectly referred to main. Verify its actual state before shared writes or runs.
