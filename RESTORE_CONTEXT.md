@@ -935,3 +935,36 @@ Source notebook blob: `74e70549a8f45a71f60bd95007dc06fa42c8e818`; embedded modul
 - Unit and Notebook wiring tests were added/updated. They have not yet been executed against the PR CI at the time of this note.
 - **Not yet live-bound:** current Notebook still has no `RKB_LOCAL_SEARCH` callable. The next step is to reuse the existing RKB read-only local query runtime (not custom SQL) and attach the already working Dataset/PG/BGE reader. This branch patch must not be described as a completed live RKB filter until that binding and positive/negative runtime tests pass.
 - Kernel v18 remains the last live monitor run; do not rerun it. Last SQLite checkpoint SHA256: `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`. VK writes: 0. Production/schedule and VK writer activation remain disabled. PR #1 stays open and unmerged.
+
+## 9.20. RKB gold cases, reader boundary and CI correction — 24.12.2026
+
+### Evidence alignment gold set
+
+Added docs/approaches/RKB_EVIDENCE_GOLD_SET_20261224.md from the v18 candidate subjects and actual RKB search outputs:
+- direct subject support: posts 398 (Rominten), 124 (Hoffmann), 837 (Friedland church);
+- context only: post 3183 (a different fire station at another address), post 503 (general Amalienau villa history; general Königsberg cinema history);
+- incidental/unrelated: post 1497 (different films returned for the named film query).
+
+The labels are not keyword matches. Same-city/general-topic results cannot support a named building, named film or individual property. Post 837 also shows that historical evidence and social appropriateness are distinct: a donation appeal may still call for ChatGPT to abstain.
+
+### Existing RKB local reader contract
+
+Current RKB main (2fe836d741b45c821fbc4ebca245c6e269e0855f) contains kaggle_search.fused_search, a reusable Kaggle-local hybrid retrieval core. It returns SearchResult / SearchEvidence with passage_id, source_id, revision, locator, body, bibliography and optional source_provenance. Its bounded ANN result is marked incomplete=True, limitation=bounded_ann_recall_unverified.
+
+The current rkb-comment normalizer still expects the higher-level QueryResult wire shape (status/mode/evidence.id/kind/text/dependencies) and has no explicit adapter for SearchResult. The current RKB_LOCAL_SEARCH callable is also unbound. Thus this remains design/test groundwork, not a live local reader.
+
+Do not transplant KaggleWorkerQuery into rkb-comment and invent its TrustedActorContext or compute_claim: those are constructed and verified by the RKB controller for its WSS path. For a local offline copy, any adapter must use only the fixed accepted-source search functions with the actual read-only rkb_reader role, source-only filters and exact resident BGE contract. The caller must own DB readiness/frontier freshness, tokenizer limit, model residency, connection lease and serialized access. No arbitrary SQL over corpus tables, no second service, no fabricated user authority.
+
+The RKB controller journal currently records rkb-bge-m3-cpu provider version 457 as RUNNING, while the controller's provider-session field is unknown. No action was taken against that session. No separate Kaggle version was launched.
+
+### CI and branch state
+
+- First CI on db4a44e failed because the Notebook embed had fallen out of sync during patch assembly.
+- Corrective commit 07a425324f1d34374a3535954ccff52a9fc95e86 rebuilt the embedded modules from canonical prototype/vk_monitor.py and prototype/rkb_screening.py.
+- Pull-request workflow 51477965481, test job 159083247108, passed compile checks and unit tests on 07a425.
+- The RKB local reader is still unbound; this CI pass does not test PG restore, BGE inference or live RKB screening inside the rkb-comment Notebook.
+- PR #1 remains open and unmerged. No Kaggle v18 re-run or VK write occurred.
+
+### Owner requirement ledger correction
+
+The prior patch accidentally added implementer-authored UR-032 to docs/requirements/USER_REQUIREMENTS.md. This was not an explicit new owner requirement. The file is restored exactly to the last owner-authoritative version at parent dbe3dcc. The RKB-stage design remains in the approach and handoff documents only.
