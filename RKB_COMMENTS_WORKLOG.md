@@ -425,3 +425,10 @@ Goal/lane: `rkb-comments` / `comments`. Active Task Launcher job: `fe2b32d7-a24c
 - The eight-attempt hard cap applies; no v19 launch before the count is proven and is below eight. If the cap is exhausted, report blocked with exact unmet acceptance criteria and the concrete owner/engineering decision; do not launch a ninth attempt.
 - No other generic launcher/Kaggle SDK/API exploration is useful or permitted. The next window must inherit the Worklog/Handoff state above and act on the attempt-count gate.
 
+
+
+## 2026-12-24T11:12:19.913Z — stale first-run instruction replaced by attempt-count gate
+
+- A final consistency check found the historical `SHORTLIST_GOAL.md` tail still said to launch the first current-code calibration run from v18. That instruction was obsolete and contradicted the newer checkpoint/attempt-budget evidence.
+- Replaced it in commit `a96e1b36af810d9dbdf86280b649b015cc36362f`: the next action is now to count new Kaggle attempts since goal registration from exact launch intents/receipts. No v19 or other new attempt is allowed until the count is proven below eight and active kernel/session state is safe. If the cap is exhausted, stop blocked; no ninth attempt.
+- The v18 SQLite bytes are already independently verified in `op_f13c31ba36d8559e4bb6a67e`; do not repeat retrieval or Kaggle SDK/API exploration.
