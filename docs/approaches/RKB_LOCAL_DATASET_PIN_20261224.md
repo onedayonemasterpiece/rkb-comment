@@ -6,6 +6,8 @@ The production RKB PostgreSQL Dataset was found by inspecting the running RKB pr
 
 RKB uses a dedicated Kaggle credential pair, not the generic Kaggle connector identity. The existing authenticated_service_api() implementation reads KAGGLE_RKB_USERNAME and KAGGLE_RKB_KEY from /home/dev/.env, maps them into the official Kaggle SDK environment and authenticates. The username is zigomaro; it matches the controller's zigomaro/rkb-bge-m3-cpu provider reference and the PG Dataset owner. Secret values were never printed, copied or stored in this repository.
 
+The existing rkb-comment monitor receipts independently confirm the same Kaggle owner: the 23 Dec 2026 run receipt records kernel_ref=zigomaro/rkb-vk-comments-monitor and private checkpoint input zigomaro/rkb-vk-comments-state-2612232330a63dfc; the earlier 21:05 run records the same kernel owner and its private secret/key/state inputs under zigomaro. The latter state Dataset is the monitor's SQLite checkpoint, **not** the PG corpus. The PG corpus is separately zigomaro/rkb-pg-checkpoints. Thus the RKB publisher account and the existing rkb-comment monitor account are the same Kaggle user zigomaro, while the two Datasets have distinct roles.
+
 ## Exact PG Dataset
 
 | Field | Value |
