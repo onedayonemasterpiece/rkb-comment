@@ -124,3 +124,13 @@ Append every material observation, decision, test, launch, result or blocker imm
 - Worklog append was saved and read back at blob `21ce81efd642676b26421b7532af7c355f8ae49a`, commit `eff21b68f802c195881615acc4379d935ae82208`.
 
 **Next action:** continue the exact DevCoveer job `job_b2271f2b65ede66854e8428e` with bounded progress/terminal readback. Do not retry the push or start another run while v19 is queued/running. At terminal completion, inspect the full launcher receipt, inner metrics, model-ledger reconciliation, audit, Preview, SQLite continuity/hash/metrics match and per-type community/profile queue deltas; preserve partial outputs if quota-limited. No VK write/comment/post, merge or deploy. The lane remains active and incomplete (`goal_done=false`).
+
+
+## Latest v19 observation — 2026-12-24T11:29:45.160Z
+
+- v19 push remains confirmed as attempt **1/8**: run ID `rkb-vk-comments-monitor-26122411272456c2`, private kernel version 19, same slug and ID 154177798. Do not retry or create another run.
+- The same DevCoveer job `job_b2271f2b65ede66854e8428e` remains `running`. Its latest returned kernel-status event is 2026-12-24T11:29:18Z, `QUEUED`, failure message empty. The launcher job has progress and is not timed out.
+- No terminal Kaggle status or run outputs have been returned yet. There is no inner complete/partial receipt, metric ledger, Preview, triage audit or v19 SQLite checkpoint to inspect yet; do not treat the run as comparable/complete.
+- The latest progress observation is saved in root Worklog blob `0ecb94a97455055ddff97ecbb64fbe36d43243af`, commit `1f33c364f267b730fc1b04dfbc79b97c459869d9`.
+
+**Next action:** continue the same job/run with a bounded read of its output; when terminal, inspect full metrics, per-type backlog deltas, OpenCode grouped/raw reconciliation, audit, Preview, and exact SQLite continuity/metrics match. No duplicate push, no new slug, no VK writes/comments/posts, no merge/deploy. Goal remains active/incomplete (`goal_done=false`).
