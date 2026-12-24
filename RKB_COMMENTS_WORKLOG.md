@@ -65,3 +65,13 @@ Goal: `rkb-comments`; lane: `comments`; chat: https://chatgpt.com/c/6b2ceac0-32a
 - **Changed:** No further PR or source mutation in this verification step.
 - **Verification:** PR body readback PASS for all three assertions above; main chronological checkpoint remains present at blob `9c32fe06328539ecd6e654949b4cffa6259f972f`.
 - **Next:** preserve the explicit incomplete status until a real current-code test, exact v18 checkpoint recovery, a fresh live kernel reconciliation and the five-run acceptance criteria are proven.
+
+
+## 2026-12-24T10:05:56.483Z — handoff stale-baseline correction — window c6ca578c-0638-4f5e-9faa-f9cde5945c10
+
+- **Observation:** The live handoff still contained an earlier setup-time statement that later PR changes were documentation-only and listed an obsolete branch HEAD. The PR had since acquired the metric helper, embedded Notebook summary, regression test and append-only documentation updates.
+- **Evidence:** Main checkpoint blob `9c32fe06328539ecd6e654949b4cffa6259f972f`; handoff correction commit `07e9cea0f5239007e4abe16f8950699d6c2cdc4d`; PR #1 was read back after description synchronization.
+- **Decision:** Preserve setup-time baseline as historical context, but explicitly identify the later code-bearing commits and direct future windows to resolve the live PR/branch HEAD before shared writes.
+- **Changed:** Updated only the corresponding live-handoff statements; no source, Notebook, runtime or VK state changed.
+- **Verification:** Handoff remote readback is performed after this append.
+- **Next:** keep the lane incomplete until the new test actually runs, the exact v18 SQLite bytes are recovered, live kernel state is reconciled, and the five-run acceptance criteria are met.
