@@ -331,3 +331,34 @@ Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e
 - Post-cleanup `git_state` confirms the shared `regional-knowledge-base` workspace remains on main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest remains `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`, and the same two pre-existing tracked edits remain. No pre-existing dirty or untracked RKB files were cleaned, reset or altered by this window.
 - Current PR code-bearing commit remains `b481d47...`; worklog-only head is now `d47119d3c7d853601b7147aa3c98c6a64abd69ac`. No Kaggle operation was started and no current kernel/provider status was changed.
 - Next: inspect only the exact existing v18 launcher/artifact path relevant to retrieving the missing reloadable `vk-monitor.sqlite3` bytes. Reuse existing receipts; no repeat of the denied `kernels.get` endpoint. If exact bytes cannot be obtained through the existing supported path, preserve the v18 checksum evidence and state the specific capability/owner action. No v19 launch from filename/hash/empty substitute.
+
+
+## 2026-12-24T11:04:33.758Z — v18 receipt proves prior official SDK download and SQLite verification
+
+Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e7c`.
+
+### Exact v18 artifact evidence
+
+- The complete bounded listing of `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc` is available and confirms that the current `output/` directory contains the run receipt, Preview, triage audit, logs, OpenCode inventory and OpenCode runtime binaries, but **does not currently list** `output/vk-monitor.sqlite3`. The output listing is complete and not truncated.
+- The saved `launcher-receipt.json` for v18 records:
+  - `download_error=null`;
+  - `downloaded_files` includes the exact `output/vk-monitor.sqlite3` path;
+  - `missing_required_files=[]`;
+  - `sqlite.exists=true`, `bytes=872448`, `sha256=47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, `run_rows=1`, `readback_status=exact_receipt_match`;
+  - terminal `status=COMPLETE`.
+- `launcher-events.jsonl` corroborates `kernel_outputs_downloaded` at 2026-12-23T23:48:22.725Z with `count=10`, including the SQLite path; `run_finished` at 23:48:22.753Z says `status=COMPLETE`, inner monitor `complete`, `missing_required_files=[]`.
+- The same run's `output-manifest.json` has nine blank `name/size/content_type` rows. The v18 source code shows why: the manifest reads `item.name/size/content_type` from `list_kernel_session_output`; this metadata artifact does not override the separately saved successful file-download and SQLite readback evidence.
+- The exact v18 launcher source (artifact file, lines 645–650) shows the existing supported download mechanism: `api.kernels_output(kernel_ref, path=str(output_dir), force=True, quiet=True)`. Immediately afterwards it verifies the five required files, reads SQLite bytes, hashes them, checks the exact run row and receipt metrics, and records the SQLite summary. This is the already-used official Kaggle SDK/DevCoveer launcher path, not a new service or connector.
+- Recent `operation_list` (through seq 77406) shows only this window's test-harness operations plus other RKB work; no later rkb-comments Kaggle launch is recorded. The prior v18 state therefore remains the last known run. The saved `op_b535...` and `op_b880...` receipts remain reused, not rerun.
+
+### Interpretation and decision
+
+- Fact: the existing official SDK download path previously retrieved and independently verified the v18 database; the exact file is missing from the current bounded local listing despite the saved success receipt.
+- Unknown: whether the file disappeared later from the local artifact directory or is being hidden by a narrower filesystem guard. Do not infer the cause or bypass the path guard.
+- Rejected: treating `downloaded_files` by itself as proof that bytes exist now; treating blank manifest entries as proof the download failed; using the v18 input dataset as if it were the v18 output checkpoint (it is the checkpoint input, hash `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`, sourced from the prior run); repeating `list_notebook_session_output` or any `kernels.get` equivalent.
+- Chosen bounded unblock attempt: invoke only the same `KaggleApi.kernels_output(kernel_ref, path=existing_v18_output_dir, force=True, quiet=True)` used by the completed v18 launcher, through the established RKB workspace. This is output retrieval only: no kernel push, run, status probe, new dataset, or provider call. Then verify the restored SQLite file matches the recorded 872,448-byte SHA-256 and exact run-receipt metrics. If it cannot be restored through this existing path, stop and record the precise capability/owner action; do not broaden the search or launch v19.
+
+### Verification status and next action
+
+- Receipt/event/code readbacks above are confirmed. The retrieval attempt itself has **not yet run**.
+- Next: perform that one read-only v18 output download through the official SDK path, then read/hash the resulting local file and reconcile its SQLite metrics. The eight-attempt Kaggle budget is unchanged because no kernel run was started.
