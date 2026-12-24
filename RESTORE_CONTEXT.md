@@ -1193,34 +1193,17 @@ The owner's observation of updates in the Kaggle Dataset interface is consistent
 
 
 
-## 9.29. Active durable goal: balanced shortlist preparation — 24.12.2026
+## 9.29. Task Launcher goal setup — corrected project identity and shared context — 24.12.2026
 
-The active Task Launcher goal is **rkb-shortlist**. Its exact scope, every required per-run metric, calibration method, finite acceptance criteria and cross-window continuity protocol are defined in [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md).
+The original registration mistakenly used goal ID **rkb-shortlist**. It was disabled/paused after the owner corrected the required ID to **rkb-comments**. Its first start job 39695959-2c1c-4026-924f-c0d65dbd98a7 was delivered to chat https://chatgpt.com/c/6b2ce67b-a3bc-83eb-a63d-149e6dd8ab9b and reported started; its terminal state must be reconciled before another window operates on the same Notebook/checkpoint. The mistaken goal must remain paused and must not be resumed.
 
-### Scope correction
+The launcher handoff and explicit shared context are now separated from the detailed chronological evidence:
 
-This goal ends at preparing and handing off high-confidence VK post candidates. It does not write or publish comments, perform final comment fact-checking in RKB, or enable VibePublish. The final comment workflow is a downstream consumer of the shortlist. Local PG/BGE reader activation is therefore not a blocker for this goal.
+- [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md) — entry point passed as the goal reference to Task Launcher; it links both the authoritative goal and the shared context.
+- [RKB_COMMENTS_CONTEXT.md](docs/operations/RKB_COMMENTS_CONTEXT.md) — required first read for every window; concise shared working memory for accepted decisions, measured results, failed approaches, visual inspection findings and next action.
+- [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md) — goal ID rkb-comments, exact scope, all per-run metrics, tuning loop, finite acceptance criteria and window duties.
+- This RESTORE_CONTEXT.md — detailed append-only technical and live-evidence history.
 
-### Existing evidence / start baseline
+The shared context is not optional and must be updated after each material window. Each window must inspect the latest Notebook and actual run outputs visually, compare all monitor/crawler metrics, make evidence-backed engineering decisions, apply the smallest justified existing-path change, and verify via the next real run when safe. The scope ends at shortlist preparation; final comment writing, comment research and publication remain downstream.
 
-- Last live monitor remains v18: kernel run rkb-vk-comments-monitor-2612232330a63dfc, inner run rkb-vk-monitor-20261223T233538Z.
-- v18: 28 monitored walls scanned, 27 new wall posts, 26 OpenCode post assessments, 8 completed crawler source samples, 39 crawler sample posts fetched, 35 physical OpenCode attempts (34 successful, one provider_free_limit), six high-confidence shortlist candidates, 52 VK requests, no VK rate limit, zero VK writes.
-- v18 SQLite independent readback matched the final receipt metrics_json exactly. The exact checkpoint and artifact hashes/paths remain in §9.18.
-- Last known guide registry snapshot is 209 identities: 110 communities and 99 profiles. Reload the current active guide_source roster each run; 209 is not a hard-coded target.
-- Initial caps remain experimental: 4 crawler discovery pages, 10 source samples and 28 monitored wall-source slots; crawler-first execution order. Historical successful throughput varies (v11/v12/v18); no fixed free OpenCode quota has been proven.
-
-### Metric and implementation inspection
-
-- UR-029 already contains the owner's broad metric contract. The current monitor code tracks the monitored roster, crawler totals/backlogs, source-type splits, wall/post funnel, source-sample funnel, candidate queue and VK request counters.
-- The Notebook records physical OpenCode attempts in opencode_model_usage with model, context, status and retry metadata, and separately records logical decisions. The new goal requires checking that the receipt also provides a grouped model × task × status summary including non-quota errors; add only this derived summary if it is absent.
-- Receipt/SQLite equality must be checked after Preview claim updates metrics_json, not only before the claim phase.
-- A zero must be explained by absent eligible work, empty queue, blocked source, provider limit or exact stop stage. Never manufacture non-zero activity or weaken UR-025.
-- The former monitor-first description in APPROACH_VARIANTS.md §11 was stale; the current crawler-first order is documented in §14 and the operation runbook.
-
-### Continuation state
-
-- PR #1 remains open/unmerged on branch chatgpt/restore-kaggle-control-plane-20261222. Do not merge or deploy.
-- Latest tested code/test commit at goal setup: 6610577008888c6bfc7586eb6c4b3964756f483c. Latest PR head before these documentation commits: fb46024325109bbbb93817103fe9b1eaf326a3b9.
-- No new Kaggle run was launched while defining this goal. The first goal window must reconcile current PR/Notebook source embedding and current kernel/session state, then run one new version from the v18 SQLite checkpoint through the existing DevCoveer RKB launcher.
-- One goal lane only; never run two windows against the same private Kaggle kernel/checkpoint.
-- Update SHORTLIST_GOAL.md's five-run ledger and this file after every material result. If eight new run attempts are exhausted without acceptance, pause the goal and report the exact blocker instead of continuing indefinitely.
+No new Kaggle run was launched while correcting the goal identity/context. The most recent live monitor baseline remains v18 / run rkb-vk-comments-monitor-2612232330a63dfc; see §9.18. Do not start a parallel task until the previously delivered mistaken start is reconciled.
