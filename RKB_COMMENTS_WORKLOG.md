@@ -891,3 +891,29 @@ Continue observing **the same** DevCoveer job `job_d56e7973f56275502349488d` and
 ### Next executable action
 
 Continue observing only job `job_d0a68c205fdf537a39ca3301` and Kaggle run `rkb-vk-comments-monitor-2612241401c76239`. At terminal state, read the launcher receipt, provider log/status history, monitor run receipt, Preview, triage audit, model inventory and SQLite. Reconcile all required counters (including zeros), model usage/error ledger, queue/outbox/claim state and exact SQLite `runs.metrics_json` equality. Confirm live Web Search/Web Fetch isolation; preserve local RKB reader `unavailable`. Do not launch another push while v21 is active/unknown; do not repeat a quota-rejected inference/model request. Lane acceptance remains incomplete: goal_done=false.
+
+
+## 2026-12-24T14:09:05Z — v21 live reconciliation: still running on patched Notebook
+
+### Exact state and evidence
+
+- Window/job: Task Launcher job `926c5fea-a123-49bb-9a4e-6cdf31b7d127`; lane `rkb-comments/comments`. The user prompt described v19 as the latest post-registration push, but the canonical saved Worklog/Handoff and a fresh live read of the existing DevCoveer operation prove that v20 and v21 already followed. This is an evidence reconciliation, not a new run.
+- Existing launcher operation `op_231ece3d36c7448857f9c261` resolves to the same job `job_d0a68c205fdf537a39ca3301`; operation_get reports the original job_start completed and result state running. Do not start a replacement.
+- Exact Kaggle identity: run `rkb-vk-comments-monitor-2612241401c76239`, private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version `21`. This was the single push for attempt **3/8**, at 2026-12-24T14:01:43.731208Z. Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`, module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`. v19 (1/8) and v20 (2/8) remain terminal ERROR; neither is repeated.
+- Exact prior checkpoint accepted and reused: Dataset `zigomaro/rkb-vk-comments-state-26122411272456c2`, source kernel version 18, source monitor run `rkb-vk-monitor-20261223T233538Z`, **872,448 bytes**, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; preflight says complete source run, SQLite `runs.metrics_json` equals its receipt, Preview=6, queue_pending=26. v21 receipt events independently show `checkpoint_pin_verified` and `checkpoint_input_reused`, `new_state_dataset_created=false`.
+- Read-only guide registry at v21 preflight: **209 total = 110 communities + 99 profiles**. This is a registry count only, not wall monitor or crawler sample activity.
+- Last live provider/status history observation in this window: v21 `RUNNING`, empty failure message, at **2026-12-24T14:09:00.284092Z**. DevCoveer job unit is active/running. Local artifact directory currently contains only `launch-intent.json`, `launcher-events.jsonl`, and `status-history.jsonl`; no terminal `launcher-receipt.json`, `run-receipt.json`, `preview-outbox.json`, `triage-audit.json`, model inventory or output SQLite was present at the observed time. Therefore all v21 monitor/crawler/model/queue metrics remain **PENDING / NOT OBSERVED**, not zero; v21 is not yet a comparable completed run.
+- Exact v21 launch intent records `comments_or_posts_sent=false`, and no VK write action was requested. Keep VK writes at **0**.
+
+### Regression and runtime checks
+
+- The patched Notebook's exact runtime cell `rkb-opencode-runtime` contains `websearch=false`, Web Fetch permission deny for `*`, and provider/tool policies denying `websearch.use:*`, `tool.use:websearch:*`, and `tool.use:webfetch:*`. It writes this config under `OPENCODE_CONFIG_DIR` before CLI installation/start; `_run_opencode_json` passes `dict(OPENCODE_ENV or {})` to the child process.
+- Exact code/test commit `9901705263de1bac0296a393bec8d479a9cb593d`; test blob `c35088db281ae53f59fb853401f7e208769a9ed9`. Existing focused operation `op_9a087447f3219ce269380e54` recorded **30 tests, 30 passed, 0 failed, 0 errors**, including external Web Search/Web Fetch denial wiring and malformed `regional_relevance` fail-closed classification. The full repository suite/CI was not run. These are source/test checks, not live v21 source-isolation acceptance.
+- v19's observed Web Search request explains why the prior `websearch=false` plus Web Fetch permission was insufficient. The hard-deny policy change is the minimal existing-configuration correction. Do not retry the quota-rejected inference; preserve any unprocessed post for a later eligible run. Local RKB reader remains unbound/unavailable; no web fallback.
+- Kaggle warm-debugging skill was read from the existing project at `.agents/skills/kaggle-warm-debugging/SKILL.md`, with RKB profile, lifecycle and evidence references. Devserver-simplicity instructions and both repository AGENTS files were read. No code change was made in this window.
+
+### Decision and next action
+
+- Keep the existing v21 job as the only active Kaggle run. Do not push another version, re-run v19/v20, or use the ChatGPT Kaggle connector. Do not interpret one failed artifact-listing route as evidence the artifacts or run do not exist; use the existing launcher/job and exact local artifact paths.
+- At terminal state, reconcile the same run's launcher receipt, provider log/status history, monitor run receipt, Preview, triage audit, model inventory/raw physical usage ledger, SQLite, and exact `runs.metrics_json` equality. Separate communities/profiles and monitor-wall/crawler-sample metrics; fill explicit zeros only from the complete run receipt/audit/DB. Verify live search isolation from the actual patched run before claiming acceptance.
+- No new Kaggle push, VK write, PR merge or deployment occurred. The persistent goal remains active; `goal_done=false`.
