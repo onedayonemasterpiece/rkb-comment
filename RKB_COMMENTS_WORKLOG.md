@@ -590,3 +590,30 @@ Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a906
 - Kernel v19 status observations advanced from 11:28:17 through 11:29:18 UTC and all remained `QUEUED`, with empty `failure_message`. The push was already confirmed; no further `kernels_push` call was made.
 - No terminal Kaggle status, inner monitor receipt, run metrics, Preview, triage audit or v19 SQLite output is yet available. No provider inference or VK write has been observed. The installed Kaggle SDK emitted an outdated-version warning (2.2.4 vs 2.2.6); no action taken because the existing push succeeded and no concrete SDK defect is evidenced.
 - Attempt budget remains **1/8**, and this run does not yet count as a comparable completed run. Continue following the exact same job/run in the next recurring window; no duplicate push or new slug.
+
+
+## 2026-12-24T11:32:00Z — v19 still queued; v18 visual-evidence boundary confirmed
+
+Goal/lane: `rkb-comments` / `comments`; current Task Launcher job: `ad40db7c-02d7-4dd9-9ae0-47ba836a5b98`.
+
+### Same-run reconciliation
+
+- Continued only the already-started DevCoveer job `job_b2271f2b65ede66854e8428e`, operation `op_f77854e495a1d3f87feda538`; no replacement launcher job or Kaggle push was created.
+- The bounded read returned job status `running`, unit `ActiveState=active` / `SubState=running`, not timed out. Its latest returned kernel event was `QUEUED` at 2026-12-24T11:30:44Z for version 19; `failure_message` remained empty. No terminal provider status or v19 receipt/metrics/Preview/audit/SQLite output was present in that output tail.
+- The actual `notebook_pushed` event remains the one at 2026-12-24T11:28:16.850218Z: same private kernel `zigomaro/rkb-vk-comments-monitor`, ID 154177798, version 19; run `rkb-vk-comments-monitor-26122411272456c2`. This remains post-registration attempt **1/8**. Never repeat the push.
+- The launcher verified the v18 input checkpoint before push: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, source inner run `rkb-vk-monitor-20261223T233538Z`. The only tuning delta remains `discovery_pages_per_run=1`; monitor cap, sample cap, execution order, Notebook/module revision and UR-025 remain unchanged.
+
+### Saved v18 candidate media audit boundary
+
+- Read the complete saved directory listing for `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc` (depth 5, complete, not truncated). The output contains `preview-outbox.json`, `triage-audit.json`, `run-receipt.json`, logs, model inventory and launcher artifacts, but no original candidate image/video payload files.
+- Read all 587 lines of `output/preview-outbox.json` in three bounded pieces and parsed it as one JSON document: six candidate rows for inner run `rkb-vk-monitor-20261223T233538Z`. Attachment fields are metadata (type/owner/id/title/duration), not image/video bytes. All six candidate triage rows have `visual_review=none` and empty visual anchor/reason.
+- Exact six IDs: `vk:-212130668:1497` (photo + video metadata); `vk:-212917964:124` (video); `vk:143652664:3183` (one photo in repost copy history); `vk:148334123:503` (nine media entries in repost copy history); `vk:-213111974:837` (two photos in repost copy history); `vk:-212819188:398` (ten media entries: photos and short videos). Their source post text/permalinks and decision reasons remain available in the JSON; no media pixels were available in this retained run tree.
+- The exact six original VK post URLs could not be opened through the current web-reading route. This is a bounded access finding, not proof that the existing authorized RKB reader cannot retrieve them. Do not infer media contents or mark visual review complete.
+- The previous full text-only audit in RESTORE_CONTEXT §9.33 remains useful, but it does not close the visual/manual portion of calibration acceptance. No confirmed classification error was established by this pass; do not alter shortlist rows, candidate queue or UR-025 on the basis of missing pixels.
+
+### Decision and next action
+
+- This window made no source, Notebook, runtime, gate, candidate, or VK mutation. No comment/post was published; no PR merge/deploy occurred.
+- Follow the same v19 job/run at the next meaningful state change; when terminal, inspect its exact run receipt, metrics/model ledger, audit, Preview, queue deltas, SQLite readback and checkpoint lineage. No second push while v19 is queued/running.
+- Continue the outstanding manual/visual review only through the already-authorized RKB read path if original media becomes available. Otherwise record the exact missing media/access boundary; do not treat attachment metadata as evidence of image contents.
+- Acceptance remains incomplete: attempt 1/8 is active, with no comparable terminal run yet; the five-run throughput/backlog window, two consecutive final clean audited runs, full visual audit and final operational handoff remain unproven. `goal_done=false`.
