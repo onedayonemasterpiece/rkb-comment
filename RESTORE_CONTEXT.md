@@ -1018,3 +1018,33 @@ Until steps 1–4 pass, `RKB_LOCAL_SEARCH` remains intentionally unbound and ret
 ### Separate RKB workspace isolation
 
 The RKB main worktree's recovery snapshot shows another active owner request, `rkb-source-url-start-20261224`, with uncommitted edits in `regional-knowledge-base`. This rkb-comment task did not touch those files. Do not clean, reset, merge or otherwise modify that RKB worktree as part of this branch.
+
+
+## 9.23. Async bridge for the existing RKB search core — 24.12.2026
+
+### Observed contract mismatch
+
+- The monitor callback path (`collect_wall` / `run_preview_cycle`) is synchronous.
+- The existing RKB local core `kaggle_search.fused_search` is async: it awaits both the async BGE encoder and PG query operations. Passing it directly to the synchronous `RKB_LOCAL_SEARCH(query)` hook returns a coroutine, not a `SearchResult`; the normalizer cannot treat that as a successful search.
+- This is a real compatibility defect in the proposed binding, not a hypothetical concurrency enhancement. Refactoring the whole monitor/candidate pipeline to async would widen the change unnecessarily.
+
+### Minimal correction
+
+- Added `AsyncSearchBridge` in `prototype/rkb_screening.py`: one persistent event loop in one daemon thread, serial search calls, finite timeout, cancellation on timeout, and fail-closed behavior after an outer timeout. It rejects reentrant calls, non-awaitables and use after close.
+- Notebook exposes `bind_rkb_local_search(async_search, initialize, close_runtime)`. The initialization callback is awaited on the bridge loop so the async PG pool and resident BGE encoder are created on the loop that will use them. Search and shutdown callbacks run on that same loop. The synchronous monitor API remains unchanged.
+- The bridge timeout defaults to 3 seconds, slightly outside the current RKB fused-search internal deadline; initialization has a bounded 120-second window. This does not claim that 120 seconds is the final BGE loading time—it's only the current binder limit for the pinned model loader.
+- Tests cover stable loop/thread reuse, timeout cancellation and fail-closed behavior, reentrant call rejection, non-awaitable rejection and closed bridge rejection; Notebook wiring verifies that initialization/search/shutdown use the bridge.
+
+### Still not live-bound
+
+- The exact version-pinned production PG Dataset reference is still not available through the current authorized Kaggle metadata connector. No slug/version was guessed.
+- `RKB_LOCAL_SEARCH` remains `None` until the existing local Dataset/PG/BGE runtime is created using the exact owner-controlled pin. No Kaggle run, Dataset restore, BGE load or VK operation occurred.
+- Next: use the existing RKB Dataset pin/restore inputs; in `initialize`, create one async PG read pool and load the pinned BGE encoder on the bridge loop; define `async_search(query)` as a call to existing `fused_search` with source-only filters and `rkb_reader`; verify the v18 gold set and resource peak before enabling the filter.
+
+### Simplicity rationale
+
+- Who notices/how often: every post that reaches the optional RKB second stage, in a normal monitor cycle.
+- Observed failure: async `fused_search` cannot be consumed by the monitor's synchronous callback.
+- Root: different sync/async contracts. The existing PG pool and encoder require one persistent async loop.
+- Kept one in-process loop bridge instead of converting the existing monitor pipeline or introducing a service/queue.
+- Distinguished test: repeated async searches execute on the same loop/thread; timeout cancels and marks the bridge unusable.

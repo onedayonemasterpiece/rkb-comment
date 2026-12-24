@@ -334,6 +334,16 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
         expected = (ROOT / "prototype/rkb_screening.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("RKB_SCREENING_SOURCE"), expected)
 
+    def test_sync_monitor_binds_async_rkb_reader_to_one_persistent_loop(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn("from rkb_screening import (", runtime)
+        self.assertIn("AsyncSearchBridge()", runtime)
+        self.assertIn("bridge.run(initialize(), timeout_seconds=120.0)", runtime)
+        self.assertIn("bridge.run(async_search(query)", runtime)
+        self.assertIn("bridge.run(close_runtime(), timeout_seconds=10.0)", runtime)
+        self.assertIn("RKB_LOCAL_SEARCH = None", runtime)
+
     def test_first_triage_plans_queries_without_claiming_search_results(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))

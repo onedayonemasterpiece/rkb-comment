@@ -255,3 +255,10 @@ V14 SQLite checkpoint: 819,200 bytes, SHA256 5dcf608ebb7cfa1d1a3207877d8dff731d3
 Gate сохраняет строгий прежний `keep` при недоступности reader, но разрешает подходящему `maybe` пройти только при `supported`, сильном RKB-якоре и высокой комментируемости. `partial`, `not_found_in_checked_queries` и `not_searchable` отклоняются. Неуспешный поиск никогда не превращается в «источников нет».
 
 **Граница текущего состояния:** orchestration, bounded result contract, gate и тесты подготовлены; `RKB_LOCAL_SEARCH` пока не подключён к уже работающему локальному PG/BGE runtime. Поэтому новый этап пока не является live-фильтром. До привязки и проверки reader он возвращает `unavailable`; никакой новый Kaggle run этой правкой не выполнялся.
+
+
+## Синхронный monitor и асинхронный RKB fused_search — 24.12.2026
+
+Наблюдаемый стык: `run_preview_cycle()/collect_wall()` синхронны, а штатный RKB `kaggle_search.fused_search` асинхронен и должен выполнять PG-pool lease и BGE encode на одном event loop. Передача напрямую возвращает coroutine вместо SearchResult и фильтр никогда не срабатывает. В `prototype/rkb_screening.py` добавлен компактный in-process `AsyncSearchBridge`: один постоянный loop/thread, сериализованные вызовы, bounded timeout, отмена и fail-closed после внешнего timeout. Notebook binder создаёт PG/model runtime внутри того же loop и закрывает там же. Никакой новый сервис, очередь или async-переделка всего monitor не добавляется.
+
+Точный PG Dataset pin пока не получен; reader остаётся unbound. Bridge contract/unit tests доказывают только async execution/lifecycle, не live PG/BGE integration. Раздел требований владельца не меняется.

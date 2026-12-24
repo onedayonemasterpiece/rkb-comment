@@ -6,8 +6,113 @@ that boundary and OpenCode's assessment before it can affect the shortlist.
 """
 from __future__ import annotations
 
+import asyncio
+import inspect
+import math
+import threading
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from collections.abc import Mapping
 from typing import Any
+
+class AsyncSearchBridge:
+    """Run async PG/BGE searches on one persistent loop from the sync monitor."""
+
+    def __init__(self, *, startup_timeout_seconds: float = 5.0) -> None:
+        self._loop = asyncio.new_event_loop()
+        self._ready = threading.Event()
+        self._run_lock = threading.Lock()
+        self._state_lock = threading.Lock()
+        self._thread_ident: int | None = None
+        self._closed = False
+        self._failed = False
+        self._thread = threading.Thread(
+            target=self._serve, name="rkb-local-search-loop", daemon=True
+        )
+        self._thread.start()
+        if not self._ready.wait(startup_timeout_seconds):
+            self.close(timeout_seconds=startup_timeout_seconds)
+            raise TimeoutError("RKB async search loop did not start")
+        if not self._thread.is_alive():
+            raise RuntimeError("RKB async search loop stopped during startup")
+
+    def _serve(self) -> None:
+        asyncio.set_event_loop(self._loop)
+        self._thread_ident = threading.get_ident()
+        self._ready.set()
+        try:
+            self._loop.run_forever()
+        finally:
+            pending = asyncio.all_tasks(self._loop)
+            for task in pending:
+                task.cancel()
+            if pending:
+                self._loop.run_until_complete(
+                    asyncio.gather(*pending, return_exceptions=True)
+                )
+            self._loop.run_until_complete(self._loop.shutdown_asyncgens())
+            self._loop.run_until_complete(self._loop.shutdown_default_executor())
+            self._loop.close()
+
+    @staticmethod
+    def _discard(awaitable: Any) -> None:
+        close = getattr(awaitable, "close", None)
+        if callable(close):
+            close()
+
+    @property
+    def failed(self) -> bool:
+        return self._failed
+
+    def run(self, awaitable: Any, *, timeout_seconds: float = 3.0) -> Any:
+        if not inspect.isawaitable(awaitable):
+            raise TypeError("RKB search bridge requires an awaitable")
+        if threading.get_ident() == self._thread_ident:
+            self._discard(awaitable)
+            raise RuntimeError("RKB search bridge cannot be called from its own loop")
+
+        timeout = float(timeout_seconds)
+        if not math.isfinite(timeout) or timeout <= 0:
+            self._discard(awaitable)
+            raise ValueError("timeout_seconds must be finite and positive")
+        if not self._run_lock.acquire(timeout=timeout):
+            self._discard(awaitable)
+            raise TimeoutError("another RKB search is still running")
+        try:
+            with self._state_lock:
+                if self._closed or self._failed or not self._loop.is_running():
+                    self._discard(awaitable)
+                    raise RuntimeError("RKB search bridge is closed or failed")
+
+            async def resolve() -> Any:
+                return await awaitable
+
+            future = asyncio.run_coroutine_threadsafe(resolve(), self._loop)
+            try:
+                return future.result(timeout=timeout)
+            except FutureTimeoutError:
+                if future.done():
+                    raise
+                future.cancel()
+                with self._state_lock:
+                    self._failed = True
+                raise TimeoutError("RKB async search exceeded its bridge deadline") from None
+        finally:
+            self._run_lock.release()
+
+    def close(self, *, timeout_seconds: float = 5.0) -> None:
+        if threading.get_ident() == self._thread_ident:
+            raise RuntimeError("RKB search bridge cannot close its own loop")
+        with self._state_lock:
+            if self._closed:
+                return
+            self._closed = True
+            if self._loop.is_running():
+                self._loop.call_soon_threadsafe(self._loop.stop)
+        self._thread.join(timeout_seconds)
+        if self._thread.is_alive():
+            raise TimeoutError("RKB async search loop did not stop")
+
+
 
 MAX_QUERIES = 2
 MAX_QUERY_CHARS = 240

@@ -131,3 +131,10 @@ PR #1 остаётся открытым, не merged; production/schedule и VK 
 - [Кандидаты из индекса TeleMax — не подтверждённые оригиналы VK](docs/research/2026-12-22-telemax-post-index.md)
 
 Каждый существенный шаг фиксировать в рабочем журнале и обновлять [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md), не изменяя требования владельца.
+
+
+## RKB second-stage screening — current engineering status
+
+The monitor has a two-stage historical-basis filter: OpenCode proposes up to two precise RKB queries, the existing RKB hybrid result is compared to the exact post subject, and only direct same-subject support can promote a suitable `maybe`. Context-only matches (another building in the same city/district, generic district history, another film) cannot be marked `supported`.
+
+The local search contract now includes the native RKB `fused_search` result and a persistent async-loop bridge for the sync monitor. **The bridge is code/test groundwork; the exact version-pinned PG Dataset/restore inputs are not yet bound in this Notebook, so `RKB_LOCAL_SEARCH` remains disabled.** The last live monitor is still v18; no new Kaggle run or VK write occurred. PR #1 remains open and unmerged.

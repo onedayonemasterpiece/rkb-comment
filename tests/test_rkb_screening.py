@@ -1,3 +1,5 @@
+import asyncio
+import threading
 import unittest
 from types import SimpleNamespace
 
@@ -155,6 +157,78 @@ class RKBSearchOutcomeTests(unittest.TestCase):
         self.assertEqual(validate_assessment(value, available_passage_ids={"p1"})["relation"], "incidental_overlap")
         with self.assertRaises(ValueError):
             validate_assessment({**value, "relation": "contextual_only"}, available_passage_ids={"p1"})
+
+
+class AsyncSearchBridgeTests(unittest.TestCase):
+    def test_runs_multiple_searches_on_one_persistent_loop_thread(self):
+        bridge = AsyncSearchBridge()
+        try:
+            async def identify():
+                return id(asyncio.get_running_loop()), threading.get_ident()
+
+            first = bridge.run(identify())
+            second = bridge.run(identify())
+            self.assertEqual(first, second)
+            self.assertNotEqual(first[1], threading.get_ident())
+        finally:
+            bridge.close()
+
+    def test_rejects_non_awaitables(self):
+        bridge = AsyncSearchBridge()
+        try:
+            with self.assertRaises(TypeError):
+                bridge.run("not an awaitable")
+        finally:
+            bridge.close()
+
+    def test_rejects_reentrant_calls_from_the_search_loop(self):
+        bridge = AsyncSearchBridge()
+        try:
+            async def reenter():
+                async def nested():
+                    return None
+
+                with self.assertRaises(RuntimeError):
+                    bridge.run(nested())
+                return "rejected"
+
+            self.assertEqual(bridge.run(reenter()), "rejected")
+        finally:
+            bridge.close()
+
+    def test_timeout_cancels_the_search_and_fails_the_bridge_closed(self):
+        bridge = AsyncSearchBridge()
+        cancelled = threading.Event()
+        try:
+            async def slow_search():
+                try:
+                    await asyncio.sleep(10)
+                except asyncio.CancelledError:
+                    cancelled.set()
+                    raise
+
+            with self.assertRaises(TimeoutError):
+                bridge.run(slow_search(), timeout_seconds=0.05)
+            self.assertTrue(cancelled.wait(1.0))
+            self.assertTrue(bridge.failed)
+
+            async def another_search():
+                return None
+
+            with self.assertRaises(RuntimeError):
+                bridge.run(another_search())
+        finally:
+            bridge.close()
+
+    def test_closed_bridge_rejects_new_searches(self):
+        bridge = AsyncSearchBridge()
+        bridge.close()
+
+        async def search():
+            return None
+
+        with self.assertRaises(RuntimeError):
+            bridge.run(search())
 
 
 if __name__ == "__main__":
