@@ -1753,3 +1753,15 @@ The code-bearing snapshot remains commit `e12397a70cecffdfbe42b8d84f4944a6a157e7
 - PR #1 remains OPEN / unmerged. At the start of this documentation sync, live PR HEAD was `056a0e908bd64eca26798817b3d0d5cf952b566b`. Notebook/test blobs remain `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e` and `ecaab67c025f68cd41f8071b2e66659b86bc072d`; no code/test blob changed. Previously recorded offline suite 129/129, focused model-pool 3/3 and compileall exit 0 remain applicable to those unchanged blobs. GitHub Actions for the exact latest docs HEAD are not claimed.
 - No Kaggle push/run/retry, Dataset/kernel mutation, VK write, RKB database write, PR merge/deploy or shared-workspace mutation. The eight-push limit is exhausted; unrelated dirty workspace content was left intact.
 - Next: backfill the exact MCP request counts and opaque passage IDs for the v18 six-candidate gold set and v23 three-candidate evidence, then continue the read-only profile intake/assessment-capacity audit. Preserve UR-025 and `goal_done=false`.
+
+
+## 9.51 — exact v23 Preview candidate RKB MCP receipts refreshed (2026-12-25)
+
+The current comments window re-executed all six saved query strings from the v23 Preview outbox through the existing authorized Kalinigrad_base.search MCP path. Results are ChatGPT-side evidence only and are not Kaggle run metrics.
+
+- Actual calls: 6; status=ok: 6; failed/unavailable: 0; top_k=3; result slots: 18; all returned passages complete. Every call reported hybrid mode, bge_lexical retrieval, observed_data_seq=66155 and observed_projection_seq=66155.
+- Exact passage UUIDs, source titles/authors/publication years, page locators, excerpts and classifications are appended in docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md (blob 7201562a7f82832a08a62763de7a40b7030c1878).
+- Candidate outcomes: Astronomical Bastion (vk:-231606395:373) has a direct 1853 historical anchor plus contextual fortress drainage material, but the exact restored pipe/well/tunnel network is not proven; Svetlogorsk/Rauschen route (vk:896241201:47) has contextual 1906 station and 1907–1908 sanatorium/water-tower chronology but no direct identification of Villa Mignon/Kessler; Immanuel Kant/Kant Island (vk:225151:712) has direct support for his 1740–1746 university study and grave on the lower island/Kneiphof.
+- No claims were promoted on lexical overlap alone. No generic Web Search/Web Fetch, RKB write, VK write, comment or publication.
+- v25 remains the latest valid data checkpoint: provider COMPLETE / inner monitor PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d, attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11. v26 remains attempt 8/8, official provider ERROR, missing five required outputs; no further Kaggle push/run.
+- PR #1 remains open/unmerged. No code/test changes, RKB DB writes, VK writes, merge or deployment. The v18 six-post evidence receipt gap and independent profile-backlog/assessment-capacity audit remain open. Goal active, goal_done=false.
