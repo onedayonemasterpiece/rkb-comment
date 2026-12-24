@@ -1610,3 +1610,31 @@ The code-bearing snapshot remains commit `e12397a70cecffdfbe42b8d84f4944a6a157e7
 - PR #1 was re-fetched live and remains open/unmerged at `3623c2a63059c809ca89f104c37064dc687710cb`; Notebook/test blobs `6364e246db39b9574d4e9aa313262ed46ebbb8dd` and `ced2e53e7a84ef8bd0a39b3360313b20674c40d0` unchanged. The 128-test full suite result on these exact code/test blobs remains reusable.
 - Safety remains intact: launch intent says `comments_or_posts_sent=false`; VK writes/comments/posts/replies = 0. No Preview was available for RKB MCP enrichment at this readback; execute all prepared queries via Kalinigrad_base.search for every Preview candidate once outputs arrive. Do not use generic Web Search.
 - Next: resume the same DevCoveer job/operation to terminal, then verify every required output and SQLite bytes/SHA/metrics equality. No ninth attempt, no replacement kernel, no merge/deploy. If v26 fails validation, continue from v25 SQLite without pushing again. Goal remains `goal_done=false`.
+
+
+## 9.43 v26 launcher TIMEOUT; provider still RUNNING; no valid v26 checkpoint — 2026-12-24T19:27Z
+
+## 2026-12-24T19:27Z — v26 launcher TIMEOUT; Kaggle provider still RUNNING; v25 remains the only valid checkpoint
+
+### Exact launch and terminal launcher receipt
+
+- The single real final launch is Kaggle kernel `zigomaro/rkb-vk-comments-monitor` (ID `154177798`), version **26 / attempt 8 of 8**. Run `rkb-vk-comments-monitor-2612243623c2a6v8`; launcher job `job_019b5e04e875f130eab3729c`; operation `op_77c48928ccbd492f8482a4cb`; stable request key `rkb-comments-v26-3623c2a6`. The real push was accepted once. No ninth attempt exists or is allowed.
+- Launcher receipt at `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612243623c2a6v8/launcher-receipt.json` records local launcher status **TIMEOUT**, `completed_at=2026-12-24T19:23:53.286906Z`, after its configured 1,800-second exact-version wait. It is not a provider terminal status.
+- Receipt has `missing_required_files` = `preview-outbox.json`, `run-receipt.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`; `downloaded_files=[]`; `sqlite.exists=false`; Preview does not exist; inner monitor `run_id/status/metrics` are null/empty. `kaggle-session.log` is 0 bytes; `output-manifest.json` is `{"files":[]}`.
+- An independent post-timeout read through the official Kaggle SDK revalidated the exact private kernel identity and version label v26. Provider status was still **RUNNING**, failure message empty, session log 0 bytes, output file list empty. A subsequent read-only SDK check in this window again returned **RUNNING**, 0 bytes and no output files. Therefore the only proven facts are: launcher TIMEOUT; provider still RUNNING at the latest SDK observation; inner monitor outcome and outputs UNKNOWN. Do not equate launcher timeout with Kaggle ERROR or infer Notebook completion.
+- The provider may still reach a terminal state after the launcher has exited. Continue read-only status reconciliation for this exact v26 and, only after provider terminal status, use official SDK output download/readback against the existing kernel version. Do not restart, cancel, duplicate or push again.
+
+### Checkpoint and launch boundary
+
+- Latest valid SQLite remains v25: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v25 integrity, exact receipt metrics equality and required outputs passed. The v26 input was the exact v25 bytes read from existing state Dataset version 2. v26 has no candidate, metrics or SQLite evidence and cannot supersede v25.
+- v26 reused only existing private secret/key/state Datasets (versions 1/1/2), configured 209 active sources (110 communities / 99 profiles), and recorded `comments_or_posts_sent=false`. VK writes/comments/posts/replies remain **0**. Since no Preview exists, actual RKB MCP calls for v26 are **0/not yet applicable**; every candidate must still receive its prepared queries through authorized Kalinigrad_base.search if a Preview later becomes available.
+- A separate v26 builder prepared in this window stopped before `kernels_push` after the SDK observed current kernel version 26 rather than 25. It had no launch intent and made no Kaggle side effect; it did not consume another attempt. The only real v26 push is the run above.
+- PR #1 remains open/unmerged. Latest live HEAD fetched during this window was `fe38893f13d3707a7f024baca19e633afc94fe55`; Notebook and wiring-test blobs remained `6364e246db39b9574d4e9aa313262ed46ebbb8dd` and `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`. The existing exact-code suite result is **128/128 PASS**, operation `op_7a45254a3b2cf376c2574de1`; code blobs were unchanged at this HEAD. No PR merge/deploy.
+- Existing main workspace HEAD/digest and unrelated dirty files were left untouched. No new Dataset, kernel, service, queue, scheduler or control plane was created.
+
+### Next executable step
+
+1. Reconcile only the existing provider v26 with the official Kaggle SDK until it reaches a provider terminal status; do not rely on the local launcher job status.
+2. On provider terminal status, perform read-only output download for exact current version v26 and inspect the complete manifest. Accept v26 only if all required outputs exist and SQLite integrity, unique run row, exact `runs.metrics_json` ↔ run-receipt equality, byte count and SHA all pass. Otherwise retain v25.
+3. No more Kaggle pushes: attempt 8/8 is consumed. Continue code/tests and safe engineering without a new kernel run. Any Preview candidates must be screened by RKB MCP before handoff.
+4. Goal remains active/incomplete (`goal_done=false`); no VK writes, comments, posts, replies, PR merge or deployment.
