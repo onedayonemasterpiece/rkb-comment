@@ -458,6 +458,78 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual([row["user_id"] for row in store.pending_profiles(10)], [101, 104, 102, 103])
         store.close()
 
+    def test_discovery_relation_cursor_rotates_across_single_page_runs_and_retries_interruptions(self):
+        calls = []
+        fail_next = [False]
+
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if fail_next[0]:
+                fail_next[0] = False
+                return {"error": {"error_code": 6, "error_msg": "Too many requests"}}
+            offset = params.get("offset", 0)
+            if method == "groups.getMembers":
+                return {"response": {"count": 100, "items": [1000 + offset]}}
+            if method == "users.getFollowers":
+                return {"response": {"count": 100, "items": [2000 + offset]}}
+            if method == "friends.get":
+                return {"response": {"count": 100, "items": [3000 + offset]}}
+            if method == "users.getSubscriptions":
+                return {"response": {"count": 100, "items": [
+                    {"id": 4000 + offset, "type": "profile"},
+                ]}}
+            raise AssertionError((method, params))
+
+        reader = VKReader("fixture", transport=transport)
+        store = Portfolio()
+        store.add_source(-10, "Community")
+        store.add_source(20, "Personal profile")
+
+        def run(run_id):
+            return run_preview_cycle(
+                reader, store, run_id,
+                wall_sources=0, discovery_pages=1, profile_samples=0,
+                triage_post=lambda *_: {}, triage_source=lambda *_: {},
+            )
+
+        expected_relations = [
+            "groups.getMembers", "users.getFollowers",
+            "friends.get", "users.getSubscriptions",
+        ]
+        for index, expected_method in enumerate(expected_relations):
+            result = run(f"single-discovery-page-{index}")
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(calls[-1][0], expected_method)
+
+        self.assertEqual(store.get_meta("discovery_last_relation"), "subscriptions")
+        fail_next[0] = True
+        limited = run("discovery-rate-limited")
+        self.assertEqual(limited["status"], "partial")
+        self.assertEqual(limited["metrics"]["stop_reason"], "vk_rate_limit_6")
+        self.assertEqual(calls[-1][0], "groups.getMembers")
+        self.assertEqual(store.get_meta("discovery_last_relation"), "subscriptions")
+
+        # A fresh reader represents the next run. The same relation is selected again
+        # because the interrupted attempt did not produce an accepted page result.
+        reader = VKReader("fixture", transport=transport, max_requests=1)
+        resumed = run("discovery-after-rate-limit")
+        self.assertEqual(resumed["status"], "complete")
+        self.assertEqual(calls[-1][0], "groups.getMembers")
+        self.assertEqual(store.get_meta("discovery_last_relation"), "members")
+
+        # Exhaust the next reader's own request budget before another page is accepted.
+        budget_limited = run("discovery-budget-limited")
+        self.assertEqual(budget_limited["status"], "partial")
+        self.assertEqual(budget_limited["metrics"]["stop_reason"], "vk_request_budget_exhausted")
+        self.assertEqual(store.get_meta("discovery_last_relation"), "members")
+
+        reader = VKReader("fixture", transport=transport)
+        next_result = run("discovery-after-budget")
+        self.assertEqual(next_result["status"], "complete")
+        self.assertEqual(calls[-1][0], "users.getFollowers")
+        self.assertEqual(store.get_meta("discovery_last_relation"), "followers")
+        store.close()
+
     def test_discovery_registry_keeps_every_root_relation_for_a_seen_profile(self):
         store = Portfolio()
         store.save_discovery_page(-10, "members", offset=0, total=1, user_ids=[22], scanned=1)

@@ -2181,13 +2181,19 @@ def run_preview_cycle(
                         relation_queues[relation].append(
                             (state.get("updated_at") or "", source["owner_id"], relation)
                         )
-            jobs = []
             relation_order = ("members", "followers", "friends", "subscriptions")
+            last_relation = store.get_meta("discovery_last_relation") or relation_order[-1]
+            relation_start = (
+                relation_order.index(last_relation) + 1
+                if last_relation in relation_order else 0
+            )
+            rotated_relation_order = relation_order[relation_start:] + relation_order[:relation_start]
+            jobs = []
             position = 0
             while len(jobs) < discovery_pages and any(
-                position < len(relation_queues[relation]) for relation in relation_order
+                position < len(relation_queues[relation]) for relation in rotated_relation_order
             ):
-                for relation in relation_order:
+                for relation in rotated_relation_order:
                     if position < len(relation_queues[relation]) and len(jobs) < discovery_pages:
                         jobs.append(relation_queues[relation][position])
                 position += 1
@@ -2196,6 +2202,10 @@ def run_preview_cycle(
                 metrics[f"crawler_{root_kind}_root_pages_attempted"] += 1
                 try:
                     result = discover_one_page(reader, store, root_id, relation, count=25)
+                    # Advance only after a page result is accepted. A persisted privacy-blocked
+                    # result is terminal for this root/relation; rate limits and request-budget
+                    # interruptions raise before this point and leave the cursor unchanged.
+                    store.set_meta("discovery_last_relation", relation)
                     metrics["discovery_pages"] += 1
                     if result["status"] == "blocked":
                         metrics["blocked"] += 1
