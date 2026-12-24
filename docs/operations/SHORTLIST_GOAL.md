@@ -1,0 +1,273 @@
+# Durable goal: stable monitoring, crawler and post shortlist
+
+Updated: 24 December 2026  
+Goal ID: rkb-shortlist  
+Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
+
+## 1. Result this goal must deliver
+
+One existing private Kaggle Notebook, launched and controlled through the existing DevCoveer RKB workspace, must repeatedly:
+
+1. read the complete active VK guide-source roster (communities and personal profiles);
+2. rotate through monitored walls and discover new public communities/profiles from the allowed public connections;
+3. sample and assess discovered sources before they can enter permanent monitoring;
+4. read new wall posts, run the deterministic prefilter and OpenCode triage, and retain only posts that pass the existing high-confidence shortlist gate;
+5. preserve its source roster, discovery cursors, queues, candidate IDs and run history across Notebook versions and ChatGPT windows;
+6. emit a complete, comparable run receipt on every run, so the two work streams and the shared OpenCode budget can be tuned from evidence.
+
+The deliverable is an accurate, durable, deduplicated queue and an exact shortlist handoff. A successful Kaggle kernel launch without progress in the inner monitor, or without a complete receipt, is not success.
+
+## 2. Scope boundary
+
+### Included
+
+- The permanent monitor roster and its read-only synchronization from all active Events Bot guide_source rows where platform='vk' and enabled=1.
+- Community and personal-profile monitoring as separate populations.
+- Public-connection discovery, per-type discovery backlog, source sampling, source decisions and inclusion in the permanent roster.
+- Post retrieval, deterministic prefilter, OpenCode post triage, the UR-025 high-confidence gate and the existing candidate queue/outbox.
+- The existing Kaggle Notebook, its existing DevCoveer launcher/control path, run/checkpoint continuity, metrics, receipt and audit.
+- Calibration of the relative work allotted to monitored posts and crawler source analysis, based on several real run receipts.
+- Social-fit as a shortlist suitability signal. Optional vision may help when eligible, but vision availability must never block text triage.
+
+### Explicitly excluded from this goal
+
+- Writing, editing or evaluating the final public comment.
+- Final RKB source research/fact-checking for the comment, bibliography preparation or drafting strategy.
+- Publishing comments/posts, replies, VibePublish writer integration, publish-rate limits and production writer activation.
+- Comment style-guide tuning and comment-text quality criteria.
+- Building a local PostgreSQL/BGE RKB reader for the downstream comment fact-checking stage.
+- A new service, scheduler, broker, database, durable inbox, second queue or alternate launcher.
+
+Do not expand this goal into end-to-end comment production. The downstream ChatGPT workflow receives the shortlist and decides what to write and publish. This Notebook only discovers, filters, selects and hands off posts.
+
+## 3. Selection rules that must not be weakened
+
+The shortlist gate remains the owner-defined UR-025 rule. A post enters the candidate queue only when all six conditions hold:
+
+- decision = keep;
+- history_relevance = strong;
+- historical_anchor = strong;
+- regional_relevance is explicit, implicit or comparison;
+- commentability = high;
+- media_unverified = false.
+
+An OpenCode keep is not itself a shortlist entry. The receipt must distinguish the model decision from the high-confidence gate. The literal model exclude count is opencode_decision_excluded. The downstream opencode_excluded count can also include a model keep rejected by the high-confidence gate; do not conflate them.
+
+An intrusive social-fit result cannot enter the shortlist. Do not loosen a criterion to improve a counter. A zero shortlist count is acceptable only when the full audit confirms that no post met the gate; it must never be manufactured into a positive count.
+
+The deterministic prefilter remains recall-first. A post that failed inference is not marked as scanned/excluded. Keep the existing ID-level deduplication by owner_id + post_id and the existing storage rule: rejected post text is a temporary calibration audit artifact, not durable SQLite content.
+
+## 4. Required metrics in every Notebook run
+
+Every receipt must contain all applicable metrics below. Counts must be numeric, including zero. Do not hide zeros, replace them with null, or report only percentages. Persistent totals and queue sizes must show before, after and delta. Per-run flow metrics must show the exact count for that run.
+
+### A. Population and backlog snapshots
+
+| What is measured | Required counters |
+|---|---|
+| Active guide registry loaded for this run | guide_registry_sources_configured, guide_registry_communities_configured, guide_registry_profiles_configured |
+| Permanent monitor roster | monitored_communities_total, monitored_profiles_total, monitored_communities_total_after, monitored_profiles_total_after |
+| Unique crawler registry | crawler_communities_total, crawler_profiles_total, crawler_communities_total_after, crawler_profiles_total_after |
+| Crawler queue by entity type | crawler_communities_pending_before/after, crawler_profiles_pending_before/after |
+| Candidate shortlist queue lifecycle | candidate_queue_pending_before, candidate_rows_enqueued, candidate_queue_claimed_in_run, candidate_queue_pending_after, candidate_queue_pending_after_claim, candidate_queue_claim_status and outbox candidate_count |
+
+A source included in the permanent monitor can also remain in crawler history. These are separate populations; never subtract one from the other or combine them into one total. A crawler total means unique discovered owner IDs in the crawler registry, not the number of roots/pages read.
+
+### B. Permanent monitoring flow
+
+Report communities and profiles separately:
+
+- selected for this run: monitor_communities_selected, monitor_profiles_selected;
+- successfully scanned: monitor_communities_scanned, monitor_profiles_scanned;
+- blocked/unavailable: monitor_communities_blocked, monitor_profiles_blocked;
+- wall retrieval: wall_pages, wall_items_fetched, wall_items_skipped and new_posts_seen;
+- deterministic prefilter: prefilter_passed and prefilter_excluded;
+- OpenCode post triage: opencode_attempted, opencode_assessed, opencode_triage_errors;
+- exact model decisions: opencode_keep, opencode_maybe and opencode_decision_excluded;
+- final shortlist gate: high_confidence_gate_passed, high_confidence_gate_rejected, shortlisted_posts_saved and candidate_rows_enqueued.
+
+opencode_assessed is the number of successful model decisions, not the number of attempts. Wall posts fetched from monitored sources must remain separate from sample posts fetched during crawler source assessment.
+
+### C. Crawler flow
+
+Report communities and profiles separately:
+
+- root discovery pages attempted, successfully scanned and blocked:
+  crawler_community_root_pages_attempted/scanned/blocked and
+  crawler_profile_root_pages_attempted/scanned/blocked;
+- unique IDs newly discovered and queued for future analysis:
+  new_sources_discovered, crawler_communities_added and crawler_profiles_added;
+- sample attempts, completed samples and posts fetched:
+  crawler_community_sample_attempts, crawler_profile_sample_attempts,
+  crawler_community_samples_completed, crawler_profile_samples_completed,
+  crawler_community_sample_posts_fetched and crawler_profile_sample_posts_fetched;
+- OpenCode source decisions:
+  crawler_community_triage_attempted/assessed/errors and
+  crawler_profile_triage_attempted/assessed/errors;
+- source decisions by type:
+  crawler_community_sources_included/reviewed/excluded/blocked and
+  crawler_profile_sources_included/reviewed/excluded/blocked;
+- actual additions to permanent monitoring:
+  crawler_communities_selected_for_monitoring and
+  crawler_profiles_selected_for_monitoring.
+
+A fetched sample is not an analyzed source. A source is counted as analyzed only after its OpenCode decision succeeds. An include is not counted as a permanent-monitoring addition until it is actually saved to the included roster.
+
+If crawler_*_added does not exactly mean a new unique row entered the future-analysis queue, add an explicit queue-insert counter; do not label discovered IDs as queued when they were only observed or were duplicates.
+
+### D. Shared OpenCode budget
+
+Logical decisions and physical model requests are different measures and must never be merged:
+
+- logical monitor decisions: opencode_attempted and opencode_assessed;
+- logical crawler decisions: source_triage_attempted and source_triage_assessed;
+- physical attempts: opencode_model_request_attempts, opencode_model_successful_requests, opencode_model_quota_rejections;
+- physical attempts by task type: opencode_post_model_request_attempts, opencode_source_model_request_attempts and opencode_vision_model_request_attempts;
+- the full opencode_model_usage ledger, with model_id, task/context, status and retry_after_ms.
+
+The receipt must also provide a compact grouped summary by model_id × task type × status, including successful responses, provider_free_limit rejections and all other errors. Raw rows in opencode_model_usage remain the evidence; the grouped summary is derived from those same rows and must reconcile to their total. Vision is a separate optional task type and must not be presented as text-triage capacity.
+
+This grouped error summary is the one additional aggregation to verify/add if the existing receipt only exposes the raw model ledger and overall success/quota totals.
+
+### E. Run and provider outcome
+
+Every run must include:
+
+- exact run_id, kernel version, Notebook blob/source revision and checkpoint identity;
+- terminal Kaggle status and separate inner monitor status;
+- complete/partial/failed, stop_reason and stop_stage;
+- retry_after_ms and available retry metadata;
+- blocked and error counts;
+- vk_requests_count as an integer, vk_requests_made as a separate boolean, and vk_rate_limited as a separate boolean;
+- links/paths to run-receipt.json, preview-outbox.json, triage-audit.json, SQLite checkpoint and exact launcher receipt.
+
+Use posts_fetched_total only as an explicitly labeled aggregate of monitor wall items and crawler sample posts; keep its two components visible.
+
+### F. Derived indicators for balancing
+
+Calculate these from the raw counts; do not store a second competing source of truth:
+
+- monitor source coverage = scanned / selected, by community/profile;
+- monitor post funnel: new posts → prefilter pass → OpenCode assessed → high-confidence gate pass → shortlist saved;
+- crawler sample completion = completed / attempts, by community/profile;
+- crawler triage completion = assessed / attempts, by community/profile;
+- crawler discovery yield = unique new IDs / successfully scanned discovery pages, by community/profile;
+- source-queue delta = pending_after - pending_before, by community/profile;
+- candidate queue delta and claim/outbox reconciliation;
+- successful physical OpenCode requests per model and task type, plus quota/error share;
+- monitor and crawler successful logical decisions per run and over a rolling five-run window.
+
+All denominators must be shown. When a denominator is zero, show the ratio as unavailable/not applicable, not as zero performance.
+
+### Zero-value rule
+
+Not every counter must be positive in every individual run. Each zero must be interpretable: no eligible work, empty queue, no new IDs, source blocked, no eligible posts, stage not reached, model quota exhausted or another exact stop reason. When work was eligible and the provider was available, a zero in one stream is a starvation signal to investigate.
+
+## 5. Initial budget and the tuning method
+
+The current initial caps are an experiment, not a guaranteed OpenCode quota:
+
+- up to 4 crawler discovery pages per run;
+- up to 10 crawler source samples/decisions;
+- up to 28 monitored wall-source slots, at most one new post per source;
+- up to 60 VK API requests per run, with the current 2.0–4.5 second pacing;
+- execution order: crawler discovery → crawler source sampling/triage → monitored wall triage.
+
+The 4/10/28 values are ceilings to start from, not a promise that 38 free model decisions will always be available. The two work streams use the same dynamic provider pool; there is no isolated quota reservation.
+
+Historical observations are useful starting evidence, not a hard provider limit:
+
+- v11: 35 successful text inferences (28 post + 7 source decisions);
+- v12: 37 successful text inferences plus one optional vision request, without quota rejection;
+- v13: 25 successful post inferences followed by quota rejection; crawler sampling was starved by the then monitor-first phase order;
+- v14: the first crawler source request was quota-rejected after the preceding exhausted run; it is not a capacity measurement;
+- v18: 35 physical requests, 34 successful and one provider_free_limit; 26 post assessments, 8 completed source samples/decisions and 6 shortlist candidates.
+
+These runs show observed throughput around the mid-30s in some available windows, but also demonstrate that provider availability changes between runs and may be consumed outside this Notebook. Do not declare a fixed “free limit” from these observations.
+
+Tuning procedure:
+
+1. Start from the latest preserved SQLite checkpoint and the current tested Notebook/code revision. Do not replay old v18 as a new run.
+2. Keep the crawler-first ordering unless a receipt demonstrates a different starvation problem.
+3. For each run, compare the actual source-analysis backlog and its growth with successful source triage, separately for communities and profiles. If backlog grows faster than it is analyzed, reduce discovery intake or allocate more of the existing decision budget to source samples. If the monitor is starved, rebalance the same existing caps/order. Do not add a scheduler or a second queue.
+4. Change only the smallest relevant existing parameter(s) per iteration. Compare receipts with the same code revision/checkpoint semantics and record each change.
+5. Do not probe a model repeatedly after provider_free_limit. Use the existing tested fallback behavior, respect retry metadata when returned, preserve partial results and leave unfinished work eligible for a later run.
+6. Review the full calibration audit for every post decision (keep/maybe/exclude/prefilter reject) and every source sample. Every confirmed false positive/false negative must lead to a concrete correction and regression test. Never relax UR-025 merely to increase shortlist volume.
+
+The purpose of budget tuning is not to maximize raw counts. It is to give both flows a dependable opportunity, grow useful monitored sources, analyze crawler backlog at a sustainable rate, and produce a non-empty shortlist when genuinely suitable posts exist.
+
+## 6. Finite acceptance criteria
+
+The goal is complete only when all criteria below are proven from real receipts and durable state, not inferred from code or CI.
+
+1. **Metric contract:** every required metric above is present on every run (including zeros); community/profile and monitor/crawler splits are correct; before/after/delta counters reconcile; the model ledger and grouped summary reconcile; SQLite runs.metrics_json exactly matches the final receipt after the candidate claim phase.
+2. **Registry and continuity:** all active canonical guide_source identities are loaded read-only; community/profile types and signed IDs are preserved; no duplicates; existing crawler cursors, discovery paths, scan marks and candidate keys survive successive runs/checkpoints.
+3. **Shortlist integrity:** 100% of rows inserted into candidate_queue pass all six UR-025 conditions; no maybe/exclude/prefilter reject enters the queue; preview-outbox IDs exactly equal the rows claimed for that run; no lost or duplicate owner_id + post_id keys.
+4. **Calibration audit:** every decision is present in the full per-run audit. Every confirmed classification error has a correction and regression test. The final two consecutive audited runs after the last tuning change have no unresolved confirmed false positives or false negatives.
+5. **Balanced throughput:** collect five comparable real runs on the current accepted code path. In at least four of the five, both monitor post triage and crawler source triage must complete at least one logical decision when each had eligible work and OpenCode capacity was available. Communities and profiles must each receive real discovery/sample coverage during the five-run window when their respective queues are non-empty. A stream may not be silently skipped while its eligible queue is non-empty.
+6. **Sustainable crawler intake:** over the final five-run window, crawler pending backlog at the end must not exceed the starting backlog for either communities or profiles. If the observed discovery yield exceeds analysis capacity, tune the existing discovery/sample caps until the queue is stable; do not hide the backlog or auto-include unreviewed sources.
+7. **Real progress:** the five-run window must show successful monitor decisions, successful crawler source decisions and unique discovery activity. A shortlist candidate or crawler include is counted only when the existing gate/audit supports it. If no candidate or include is justified, preserve the zero and the audit explaining why; do not weaken the gate to satisfy a quota.
+8. **Operational handoff:** the existing runner launches one run at a time, reconciles active/unknown runs before another launch, downloads the exact artifacts, and leaves one exact current checkpoint plus a clear next action for the next ChatGPT window.
+
+A **comparable run** uses the accepted current code/Notebook revision and a known checkpoint lineage, has a terminal provider result and complete metric receipt, and has enough eligible inputs to evaluate both streams. A quota-limited partial run remains a useful measurement but does not count as a balanced-throughput run unless both streams actually completed work.
+
+### Hard stop — no endless tuning
+
+- Maximum: 8 new Kaggle run attempts after this goal is registered.
+- The acceptance target is five comparable runs within those attempts. Quota-limited attempts still count toward the maximum; do not spin retries to manufacture a clean sample.
+- If all criteria pass earlier, report goal_done=true immediately.
+- If eight attempts are exhausted and acceptance is still unmet, stop tuning, pause this goal and report status=blocked with the exact unmet criteria, receipts and the specific external/engineering decision needed. Do not report success and do not leave the goal launching indefinitely. Resume only after a concrete new decision or changed condition.
+
+The five-run window is the stability test; the eight-attempt ceiling makes the commissioning effort finite. A later long-term operating schedule is a separate decision after this goal is accepted.
+
+## 7. Required continuity between ChatGPT windows
+
+This file is the active goal contract. RESTORE_CONTEXT.md is the chronological evidence log. Never rely on chat memory alone.
+
+At the start of every window:
+
+1. Read RESTORE_CONTEXT.md, this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and the relevant runbook sections.
+2. Read the Devserver simplicity skill before any code, prompt, routing, budget or test change: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+3. Read the current PR #1 handoff and reconcile the latest commit, tested code commit, Notebook blob and latest real run. Do not repeat an investigation whose exact result is already recorded.
+4. Read the latest run's exact receipt, checkpoint lineage and next action before deciding what to do.
+
+At the end of every window that establishes a result:
+
+- append the exact run/change evidence to RESTORE_CONTEXT.md without rewriting historical facts;
+- update the Current handoff and compact five-run comparison table in this file;
+- record what changed, what was live-verified, what remains unverified and the next single concrete action;
+- link the exact receipt and artifact location; include zero metrics and stop reason;
+- do not call a docs update, CI pass, queued launch or Kaggle kernel COMPLETE a product success without the inner receipt and state readback.
+
+Only one lane may operate this project goal. Do not launch parallel windows against the same Kaggle kernel/checkpoint.
+
+## 8. Devserver simplicity is mandatory
+
+Before planning or modifying code, prompts, model routing, budgets, or tests, read and obey:
+
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+For every addition, state the observed failure, who notices/how often, the existing mechanism and why it is insufficient. Prefer reuse or deletion. Do not add a new service, queue, scheduler, state field, mode, retry or recovery path without measured evidence and explicit justification.
+
+## 9. Starting state and current handoff — 24 December 2026
+
+- Repository: onedayonemasterpiece/rkb-comment; work on existing PR #1 branch chatgpt/restore-kaggle-control-plane-20261222. Do not merge or deploy.
+- Latest PR head at goal setup: fb46024325109bbbb93817103fe9b1eaf326a3b9. Latest tested code/test commit recorded in RESTORE_CONTEXT: 6610577008888c6bfc7586eb6c4b3964756f483c.
+- Latest real Notebook run: v18, run rkb-vk-comments-monitor-2612232330a63dfc; inner monitor run rkb-vk-monitor-20261223T233538Z; kernel COMPLETE, inner receipt complete.
+- v18 baseline: 28 monitored walls scanned, 27 new wall posts, 26 post assessments, 8 completed crawler source samples, 39 crawler sample posts fetched, 35 physical OpenCode attempts (34 successful, 1 provider_free_limit), 6 candidates passed the high-confidence gate, 52 VK requests, no rate limit, zero VK writes. The SQLite metrics_json matched the exact run receipt; checkpoint SHA-256 is recorded in RESTORE_CONTEXT.md §9.18.
+- Last known canonical roster snapshot: 209 identities (110 communities, 99 profiles). This is a historical baseline, not a permanent constant; reload the current active registry every run.
+- Current execution order is crawler discovery → crawler source sampling/triage → monitored walls. Initial experimental caps are 4/10/28 and VK ceiling 60.
+- Local RKB reader remains unbound; this is outside this goal. No comment writing or VK publishing is enabled.
+- No new Kaggle run was launched while creating this goal contract.
+
+### Five-run comparison ledger
+
+| Run | Code/config | Monitor: selected/scanned/posts triaged/shortlist | Crawler: IDs added/samples triaged/includes | OpenCode physical: success/quota/error | Queue delta by type | Receipt / checkpoint | Notes |
+|---|---|---|---|---|---|---|---|
+| Pending 1 | — | — | — | — | — | — | First run must use the current tested Notebook and latest v18 checkpoint lineage. |
+| Pending 2 | — | — | — | — | — | — | Compare same metric semantics; record any single tuning change. |
+| Pending 3 | — | — | — | — | — | — | — |
+| Pending 4 | — | — | — | — | — | — | — |
+| Pending 5 | — | — | — | — | — | — | — |
+
+**Next action:** reconcile current PR #1 HEAD and exact Notebook/source embedding; then run the first current-code calibration cycle through the existing DevCoveer RKB launcher from the v18 checkpoint. Do not run until active kernel/session state is reconciled.
