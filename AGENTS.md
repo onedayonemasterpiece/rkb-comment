@@ -4,15 +4,17 @@ These instructions apply to every human or AI agent working in this repository.
 
 ## 1. Restore context before acting
 
-1. Read [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md) first. It is the continuity record and must be kept current during work, not only at the end.
-2. Read [docs/requirements/USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md). This is the owner-requirements source of truth. Do not silently reinterpret or weaken an UR.
-3. Read [docs/approaches/APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) for recorded approaches and open decisions. It is not a requirements document.
-4. For the persistent RKB Comments goal, read [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md) and newest entries in [RKB_COMMENTS_WORKLOG.md](docs/operations/RKB_COMMENTS_WORKLOG.md) first. Append the worklog immediately after each material discovery/decision/test/blocker and update the live handoff during the work; do not defer memory until the end. Then read [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md). Read the operation-specific runbook before using Kaggle/OpenCode: [CHATGPT_SCHEDULED_TASK.md](docs/operations/CHATGPT_SCHEDULED_TASK.md) and [OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
-5. Before modifying code, prompts, model routing, budgets, or tests, read the [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md). For Kaggle operations, also read the current RKB DevCoveer workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, and its rkb-profile.md, lifecycle.md, and evidence.md references.
+For the recurring RKB Comments goal, follow the same bootstrap order as its canonical Handoff. Do not start from the oldest context file.
 
-**Current-state precedence — mandatory for every recurring window:** use the newest exact provider/launcher receipt and byte/SHA-verified SQLite checkpoint to establish what actually ran; use the newest entry in the root `RKB_COMMENTS_WORKLOG.md` for the latest decisions and next action; use the first/current override in `RKB_COMMENTS_HANDOFF.md` as the operational pointer; use `RESTORE_CONTEXT.md` for chronological evidence and `SHORTLIST_GOAL.md` for acceptance criteria. README and PR body are summaries only. Historical sections, old job IDs and the recurring `goal_prompt` snapshot never override newer receipts or the newest Worklog/Handoff. A pushed kernel version is not a valid data checkpoint unless all required outputs and exact SQLite bytes/hash were verified. If sources disagree, reconcile the newest evidence and correct every stale summary before continuing; never restart from the oldest version just because it is repeated in a prompt. Task Launcher lane `run_count` counts recurring ChatGPT windows, not Kaggle kernel versions or push attempts.
+1. Read the newest entry at the end of the repository-root [RKB_COMMENTS_WORKLOG.md](RKB_COMMENTS_WORKLOG.md). Continue backward only far enough to identify the last completed action, current operation/job/run, exact receipt/checkpoint, blocker and next action.
+2. Read [docs/operations/RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md), beginning with its first/current execution override. Reconcile it with the newest Worklog entry; do not treat historical sections below the override as current state.
+3. Read [docs/operations/SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md) for acceptance criteria and scope.
+4. Read only the exact [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md) sections and saved receipts linked by the newest Worklog/Handoff entry. Do not begin with a full historical reread.
+5. Read [docs/requirements/USER_REQUIREMENTS.md](docs/requirements/USER_REQUIREMENTS.md) before changing any requirement-sensitive logic; never silently reinterpret or weaken an UR.
+6. Read [docs/approaches/APPROACH_VARIANTS.md](docs/approaches/APPROACH_VARIANTS.md) only for the specific open design decision being handled; it is not a requirements document.
+7. Before modifying code, prompts, model routing, budgets, or tests, read the [Devserver simplicity skill](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md). For Kaggle operations, also read the current RKB DevCoveer workspace AGENTS.md, .agents/skills/kaggle-warm-debugging/SKILL.md, and its rkb-profile.md, lifecycle.md, and evidence.md references.
 
-
+For every new window, use the current-state precedence below; the goal_prompt is not a frozen latest-run pointer.
 ## 2. Keep the continuity record live
 
 Update RESTORE_CONTEXT.md as soon as a material fact has been established, a run has completed, a code change has landed, a decision has been made, or a blocker has been resolved. Do not postpone all context writing until the end of a task.
