@@ -467,3 +467,28 @@ Concurrent same-lane Task Launcher job observed: fe2b32d7-a24c-492a-8240-971f02a
 - Next: one window should start exactly one real v19 monitor/crawler cycle from the verified v18 checkpoint using code-bearing PR revision b481d47... / Notebook blob dea26f59f45e76dcc1daf2b76680dbf2ded8caf6 / module blob 1d304210321fcc5f7f9e8645c2b1697356dfe143, with the existing private kernel slug and existing RKB launcher. Count v19 as attempt 1 even if quota-limited. No new slug, no parallel run, no smoke-only launch, no gate relaxation.
 - This window did not launch v19 because the second same-lane Task Launcher job was still started; this avoids racing a concurrent launch. No owner decision is needed for the budget: 0/8 is proven.
 - After launch, save exact operation/job/run identity immediately, allow long Kaggle execution to continue across windows, then inspect complete/partial receipts, all required metrics, grouped OpenCode ledger, audit, Preview, SQLite continuity and queue deltas. The five-run, two-consecutive-audit, backlog, real-progress and visual/manual audit criteria remain unproven; lane and overall goal remain incomplete (goal_done=false).
+
+
+## 2026-12-24T11:19:43.988Z — post-registration attempt count reconciled; v19 crawler intake tuning selected
+
+Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a90626`.
+
+### Exact eight-attempt budget reconciliation
+
+- Task Launcher `chatgpt_goal_status(rkb-comments)` records goal registration `created_at=2026-12-24T09:41:21.550Z`, lane `comments`, active; this timestamp is the origin for the §6 cap.
+- The complete depth-1 listing of the established `artifacts/codex/kaggle/rkb-comment` run root contains 19 monitor run directories. Every directory timestamp is earlier than registration. The latest is `rkb-vk-comments-monitor-2612232330a63dfc`, mtime `2026-12-23T23:55:49.825Z`; **zero directories are dated after 2026-12-24T09:41:21.550Z**.
+- The existing launcher status receipt `op_b535dc8dacc6cdfdeabc5652` (seq 77385) confirms the stable private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, current version 18, `v18_status=COMPLETE`, no failure message. No subsequent monitor run directory or launcher push has been recorded.
+- Therefore real Kaggle run attempts after goal registration are **0 of 8**. Historical kernel labels v11–v18 are not counted as post-registration attempts. The v18 SQLite checkpoint remains independently verified by `op_f13c31ba36d8559e4bb6a67e`: 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`, inner run `rkb-vk-monitor-20261223T233538Z`, one complete runs row and exact `metrics_json`/receipt match.
+
+### Evidence-backed v19 tuning decision
+
+- v18 receipt metrics: discovery pages=4; newly discovered profiles=32; community/profile root pages attempted=1/3; source sample attempts=10; completed source samples=8 (4 communities, 4 profiles); two profile samples blocked; source triage assessed=8; monitor post triage=26; physical OpenCode attempts=35 (34 success, 1 provider quota rejection).
+- Queue movement: communities pending 106→102 (−4); profiles pending 253→279 (+26). Thus four discovery pages added 32 profiles while only four profile samples completed; the profile queue grew far faster than it was analyzed.
+- Changed only the existing launcher config value for v19: `discovery_pages_per_run: 4 → 1`. The current module/Notebook logic, `wall_sources_per_run=28`, `discovered_sources_per_run=10`, ordering and UR-025 gate remain unchanged. The observed mean yield is about eight IDs per page, close to the eight completed source decisions in v18. This is one bounded intake-reduction trial, not a claim that the backlog is already stable. Review v19 community/profile root coverage and queue deltas before choosing the next iteration.
+- The current PR source and embedded Notebook are unchanged: module blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`, module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`; Notebook blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`, embedded `SOURCE_COMMIT` matches. Focused test evidence remains 28 passed on code-bearing commit `b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2`; no exact-head GitHub Actions run is recorded.
+
+### Decision and next action
+
+- Launch gate is clear: count 0/8, latest v18 is terminal COMPLETE, and the exact v18 checkpoint bytes and receipt are verified. No prior run is active/uncertain.
+- Prepare one v19 launch using the existing v18 launcher path, but bind it to current module/Notebook revision and exact v18 SQLite checkpoint. Record one real attempt only when the existing push path is invoked; no diagnostic/smoke run, no second slug, no new launcher service, no VK writes/comments/posts, no merge/deploy.
+- Save the exact v19 launch intent, run ID and partial receipt, then let the run continue across windows. Goal remains incomplete until all eight §6 acceptance criteria are proven.
