@@ -1840,3 +1840,30 @@ The offline FIFO/sample-retry audit following §9.31 found a concrete avoidable 
 No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes. No shared workspace tracked-source edits, merge, or deploy. Only fixture SQLite in the offline test was mutated.
 
 Goal remains BLOCKED / incomplete; `goal_done=false`. The finite Kaggle attempt budget is exhausted at 8/8. No v27/retry/ninth push. Live commissioning may resume only after an explicit new bounded owner-authorized attempt budget or changed live-validation condition. Until then continue only safe offline audits and regression work; do not ask for routine diagnostics, credential re-entry or access repair.
+
+
+## §9.33 OpenCode provider_free_limit fallback regression — 2026-12-25
+
+### Finding
+
+An offline audit of the model-pool tests found that the existing coverage separately checked (a) the candidate-order helper skipping an exhausted ID and (b) timeout fallback inside `_run_opencode_json`. It did not execute the actual `provider_free_limit` branch through the runner and prove that only the rejecting model is exhausted while another verified model handles the same text decision.
+
+### Test correction and exact identity
+
+- Added `test_opencode_provider_free_limit_exhausts_only_one_text_model_and_falls_back` to `tests/test_notebook_wiring.py`. The test extracts the real runtime helpers from the current Notebook AST and executes the real `_run_opencode_json` function with deterministic subprocess responses: `primary` returns `provider.free-limit`, then `fallback` returns a valid keep decision.
+- Assertions cover two calls only, model order `primary → fallback`, physical usage statuses `provider_free_limit / inference_ok`, per-run exhaustion of primary only, retry-after value, last-used model, rotation index, and the next candidate sequence. The production 8-ID pool and explicit vision pinning are unchanged.
+- PR #1 remains OPEN / unmerged. Test-only commit and latest tested PR HEAD: `802d7298b82405dca8a36908d46e516c6314bb28`; tree `a8f197a6f77c9657607c4630362f85f21f136dbe`. New wiring-test blob `62eddbd8e4e839a6c87e433a8091f861001d5457`. Unchanged source blobs: `prototype/vk_monitor.py` `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, `tests/test_vk_monitor.py` `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, Notebook `134599830c487c7b317a9667843951cd692ac268`. The test file was fetched from GitHub by exact blob and mirrored into the isolated test snapshot before the final test run.
+
+### Verification
+
+- Focused quota-fallback regression: **1/1 PASS**, operation `op_22b0c68851ec177458bae33d`.
+- Full isolated unit + Notebook wiring suite after exact test-blob mirror: **131/131 PASS**, exit 0, operation `op_64be33e9a14593930b04b167`. Snapshot path: `artifacts/codex/kaggle/rkb-comment/pr-validation-profile-replay-3d107a1/`; shared RKB workspace tracked HEAD/digest were guarded at `2fe836d741b45c821fbc4ebca245c6e269e0855f` / `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; only the untracked test snapshot was changed.
+- GitHub Actions lookup for `pull_request` at exact tested HEAD returned no runs. CI remains UNKNOWN / not run. The 131/131 result is offline test evidence only.
+- v25 remains the latest valid data checkpoint: run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL, SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation `op_ac7fdd5f4f92d13cfccd6d7c` **11/11**.
+- v26 remains attempt **8/8** and official provider terminal ERROR; outer launcher receipt TIMEOUT, `downloaded_files=[]`, empty manifest, and five required outputs missing. Recovered SQLite is diagnostic only and is not an accepted checkpoint or an official Preview outbox. No v27, retry, ninth push, new Dataset or alternate kernel.
+
+### Acceptance and safety boundary
+
+- This test does not provide live inference evidence for the 8-ID pool. Runtime round-robin distribution, live post-fix Web Search/Web Fetch isolation, five comparable accepted runs, two consecutive final audits and separate community/profile final-five backlog non-growth remain unverified.
+- No Kaggle operation/run/version, no RKB MCP request (v25 Preview count was 0; v26 had no official Preview output), no RKB database write, no VK API write/comment/post/reply. VK write actions = **0**. No PR merge or deployment.
+- Goal remains BLOCKED / incomplete; `goal_done=false`. The finite Kaggle attempt budget is exhausted at 8/8. Continue bounded offline verification only unless an explicit new finite owner-authorized live-run budget or changed live-validation condition is supplied.

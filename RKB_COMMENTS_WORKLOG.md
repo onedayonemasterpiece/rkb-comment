@@ -2060,3 +2060,29 @@ Goal: `rkb-comments`; lane: `comments`.
 - No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes, no Dataset/kernel operation, no PR merge/deploy. Only fixture SQLite used by offline unit tests was mutated.
 - Goal remains BLOCKED / incomplete; `goal_done=false`. The finite Kaggle attempt gate is exhausted at 8/8. No v27/retry/ninth push; live commissioning may resume only after an explicit new bounded owner-authorized attempt budget or a changed live-validation condition. Routine credential/access repair is not required.
 - Next safe continuation while that gate remains closed: continue bounded offline audits of existing model-pool/source-isolation and error-path regressions; do not make a Kaggle operation.
+
+
+## 2026-12-25 — OpenCode provider quota fallback regression added and verified
+
+Goal: `rkb-comments`; lane: `comments`.
+
+### Audit finding and regression
+
+- The exact current PR Notebook had a primary-plus-seven verified model pool, an explicit `provider_free_limit` branch in `_run_opencode_json`, helper-level round-robin/exhaustion coverage, and a timeout-to-fallback integration test. The gap was specific: no test executed the real runner's provider-free-limit branch and proved a second verified text model handles the same logical decision after only the first model is exhausted.
+- Added `test_opencode_provider_free_limit_exhausts_only_one_text_model_and_falls_back` to `tests/test_notebook_wiring.py`. It extracts the actual Notebook AST helpers and calls the real `_run_opencode_json` with a deterministic provider-free-limit response from `primary`, followed by a successful `fallback` response. It asserts exactly two model invocations, ordered model IDs, the physical usage ledger, exhaustion of `primary` only, retry-after, last-used model and the next rotation position. No Notebook runtime, model list, queue, schema, cap or UR-025 changes.
+- The new test-only PR commit is `802d7298b82405dca8a36908d46e516c6314bb28`; tree `a8f197a6f77c9657607c4630362f85f21f136dbe`; new `tests/test_notebook_wiring.py` blob `62eddbd8e4e839a6c87e433a8091f861001d5457`. PR #1 remains OPEN / unmerged. The source-bearing module and Notebook remain at source-bearing commit `3d107a1dc1a20eb0d9936c2d1d7e5d9af4c5c1c1`; unchanged blobs are module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, `tests/test_vk_monitor.py` `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, Notebook `134599830c487c7b317a9667843951cd692ac268`.
+
+### Verification
+
+- Focused new regression **1/1 PASS**, operation `op_22b0c68851ec177458bae33d`.
+- Fetched the exact new GitHub test blob and replaced the test file inside the isolated snapshot, then re-ran the complete unit + Notebook wiring suite: **131/131 PASS**, exit 0, operation `op_64be33e9a14593930b04b167`. The prior 130/130 pass is superseded for the current PR head.
+- GitHub Actions `pull_request` workflow lookup for exact tested HEAD `802d7298b82405dca8a36908d46e516c6314bb28` returned no runs; CI is UNKNOWN / not run. This is offline proof only.
+- The isolated snapshot is `artifacts/codex/kaggle/rkb-comment/pr-validation-profile-replay-3d107a1/`; the shared `regional-knowledge-base` tracked workspace was guarded at HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f` and tracked digest `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`. No tracked workspace changes were made.
+
+### Live state and remaining acceptance
+
+- Latest valid data checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` **11/11**.
+- v26 remains final attempt **8/8**, official provider terminal ERROR, outer launcher observer TIMEOUT, `downloaded_files=[]`, empty manifest and required outputs missing. Supplemental recovered SQLite is diagnostic only. No Kaggle push, run, Dataset, kernel version or input mutation in this window; no ninth push or v27.
+- The new fixture regression does not prove live distribution over all eight model IDs or a live post-fix runtime source-isolation run. Five comparable accepted runs, two consecutive post-fix audits, final-five community/profile backlog non-growth and complete per-Preview RKB MCP evidence remain outstanding. v25 Preview count is 0; v26 has no official Preview outbox; no RKB MCP request was applicable this window.
+- No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes, no PR merge/deploy.
+- Goal remains BLOCKED / incomplete, `goal_done=false`; the finite live Kaggle attempt gate is exhausted at 8/8. Continue bounded offline auditing while the gate is closed; live commissioning requires explicit authorization for a fresh bounded attempt budget or a changed live-validation condition.
