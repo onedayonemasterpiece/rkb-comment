@@ -722,3 +722,29 @@ Goal/lane/job: `rkb-comments` / `comments` / `85feb2b1-eba1-4670-b97a-475a1b5b61
 - `chatgpt_task_status` for that latest job returned `Job not found` after queue compaction; PR #148 contains an independent archived-receipt lookup fix for this symptom. Do not mark the lane done from the missing job lookup.
 - After root reconciles release ancestry and merges/installs the plain-text prompt change, refresh the ChatGPT plugin tools, verify `chatgpt_goal_set(goal_prompt)` in the actual exposed schema, then update the existing `rkb-comments` goal with its plain-text task and accept the next ordinary recurring window. The goal update itself starts a new chat; do not call it before the new schema is live. Do not create a manual test window.
 - No Relay restart, service mutation, goal mutation, Kaggle push, VK write, comment or post occurred in this inspection.
+
+
+## 2026-12-24T12:04:00Z — v19 terminal failure reconciled; exact-head test route restored through PR CI
+
+Goal/lane/job: `rkb-comments` / `comments` / `0ba42fe4-2c0d-4d9b-9092-fbf350499490`.
+
+### Live run and Task Launcher reconciliation
+
+- The durable goal status still reports `rkb-comments` enabled/active, lane `comments`, 20-minute cadence, `run_count=7`; `last_job_id` is this window's job `0ba42fe4-2c0d-4d9b-9092-fbf350499490`. No goal settings or prompt were changed.
+- The previous Handoff job `85feb2b1-eba1-4670-b97a-475a1b5b612d` returns `Job not found` after Launcher compaction. Preserve that as an unavailable archived job result; do not infer completion or resend its prompt.
+- Read the exact existing v19 operation `op_f77854e495a1d3f87feda538` and bounded `job_wait` for `job_b2271f2b65ede66854e8428e`. The output is terminal: kernel version 19 transitioned from `RUNNING` to `ERROR`; last status event is `2026-12-24T11:40:32.462083Z`. The run remains `rkb-vk-comments-monitor-26122411272456c2`, the single post-registration push and attempt **1/8**. No second push was made.
+- The terminal run still has no complete run receipt, Preview or triage audit and cannot count among the five comparable runs. The exact Papermill/OpenCode failure is already recorded above in this Worklog: Web Search was attempted in `triage_post`; do not repeat or fabricate the missing receipt.
+
+### Exact main/PR source reconciliation
+
+- Current `main` ref is `201ba5c602c4b400cbea2d86c3d6652ba1e0172e`; current PR branch head is `e2686f537fcf568e52d666955281ecaada4079da`; merge base is `0328adca94e0947a089d6993a1c79e01f69dc223`.
+- Comparing main with the PR branch gives 548 commits ahead / 3 behind. The three commits added to main since the merge base modify only `RESTORE_CONTEXT.md` (+85 lines). Main still has no monitor module, Notebook, tests or unit-test workflow; these remain branch-only. PR #1 remains open and GitHub reports `mergeable=false`. No rebase, merge or deployment was attempted.
+- Current branch code identities read back from GitHub: module `prototype/vk_monitor.py` blob `1d304210321fcc5f7f9e8645c2b1697356dfe143`; Notebook `notebooks/vk-monitor-prototype.ipynb` blob `d85ebd09e2a6706e863933edcab2323f930e7b40`; regression test `tests/test_notebook_wiring.py` blob `7fb0d72e5c8109e20343c24a887ec4e62bb668ee`.
+- Notebook readback confirms the OpenCode V2 config sets `websearch=false`, denies `webfetch` for `*`, writes the existing `OPENCODE_CONFIG_DIR/opencode.json` before CLI installation, and rejects an OpenCode API key in the clean runtime environment. The focused test `test_opencode_runtime_disables_external_web_search_and_fetch` asserts those exact settings and ordering. The RKB binder remains unbound (`RKB_LOCAL_SEARCH = None`); the existing unavailable behavior must remain, with no external-search fallback.
+- Exact-head Actions lookup returned no runs for either `pull_request` or `push`. The branch workflow `.github/workflows/unit-tests.yml` is configured for `pull_request` and runs `compileall` plus `python -m unittest discover -s tests -v`. DevCoveer project resolution for `rkb-comment` returns `not_found`; the established `regional-knowledge-base` project is the runtime/launcher workspace, not a local code checkout. No test has been claimed as executed.
+
+### Decision and next action
+
+- No source/code change is justified by this reconciliation. Save this evidence and the updated handoff on the existing PR branch; the resulting normal PR synchronization should cause its already-defined unit-test workflow to run against the exact updated branch head. Read the resulting run by exact head before treating the regression test as passed.
+- Only after that test passes, re-attest/reuse the exact v18 checkpoint through the existing permitted launcher path and consider one post-fix full run as attempt 2/8. Never repeat v19, never launch from the failed v19 partial DB, and do not bypass the checkpoint guard.
+- No Kaggle push, VK write, comment/post, source edit, merge or deployment occurred in this window. Acceptance remains incomplete: post-fix real run, five comparable balanced runs and queue stability, full visual/manual audit, calibration correction closure, and two consecutive final clean audited runs are all still unproven.
