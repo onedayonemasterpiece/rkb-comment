@@ -295,3 +295,28 @@ Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e
 
 - Fresh document reconciliation is complete. Test diagnosis is verified by the exact-head execution failure and Git diff/history.
 - Next: reconstruct `tests/test_notebook_wiring.py` from blob `4a83dac...` plus one complete grouped-summary regression test; commit against the live branch head, read the saved file back, run the focused test in the existing isolated RKB workspace, and remove the temporary harness. Start exact-head CI once only after the focused test passes. Then return to the still-missing exact v18 SQLite file-byte retrieval via the established RKB launcher/artifact path; do not start v19 until that input is available and verified.
+
+
+## 2026-12-24T11:00:40.186Z — exact PR-head grouped-summary regression suite passes
+
+Goal/lane/job: `rkb-comments` / `comments` / `ae15dfba-8fe6-43c9-a1cb-d9e180595e7c`.
+
+### Change and exact saved source
+
+- Rebuilt `tests/test_notebook_wiring.py` from the last clean baseline blob `4a83dac801a64994b1f7bc1ffdad970f5b779bed` (380 lines) and inserted one complete regression test by explicit string slicing. This removed the malformed/repeated test tail introduced by `e8f45fa...` and by the earlier unsuccessful repair commits; no source module or Notebook logic was changed.
+- Saved test commit: `b481d47b25eacdd37b5c1b3d2764aa1dd1fcb1c2`; test blob `71b669a9d0981c41dba02fde9fbf0bc58d75de40`; exact remote readback is 26,881 bytes / 414 lines. Structural readback: one `RKBScreeningNotebookWiringTests` class, one `unittest.main()`, no orphan `,)`, and a closed 75-character `assertRegex` line.
+- Tested the exact PR branch snapshot by copying the branch files into a temporary directory, not by switching or cleaning the shared RKB checkout. Input blobs: test `71b669a...`, Notebook `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`, module `1d304210321fcc5f7f9e8645c2b1697356dfe143`, comment guard `1c4f5d842e6fa4de1e649f6aaa7389a6264b7896`, RKB screening module `776cbe83e07dc191e2dcae5fdda57f48ebacb086`, kernel metadata `b556522f9bf50de3bb2e91c40f04634c309e652a`.
+
+### Test result — verified
+
+- Existing focused command: `python -m unittest discover -s tests -p test_notebook_wiring.py -v`.
+- DevCoveer run_tool receipt: `op_05e5d411a058dd5f62c7b30b`; status `ok`, exit code 0, duration 1,275 ms. Test runner: `Ran 28 tests in 0.771s — OK`.
+- The new grouped usage test passed across six synthetic physical attempts, with five expected buckets and exact reconciliation of `total_attempts` and bucket attempts to six raw rows. The Notebook wiring assertions passed for the source revision, unchanged raw `opencode_model_usage`, and derived `opencode_model_usage_summary`.
+- Embedded runtime independently printed source commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`, all three embedded-module SHA-256 values, `runtime_api_loaded=true`, and included `summarize_opencode_model_usage` in the loaded API. Two non-fatal Python warnings (namespace-package ImportWarning and HTTPError ResourceWarning) did not affect the 28 passing tests.
+- This is a focused exact-PR-head test receipt, not a GitHub Actions result and not product/live Kaggle acceptance. No CI run for `b481d47...` has yet been confirmed.
+
+### Runtime/workspace safety and next action
+
+- The RKB shared workspace remains on its existing `main` HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`; prior tracked edits to `src/regional_knowledge/server.py` and `tests/test_rkb_contour_import_mcp_contract_20261023.py` remain untouched. Existing untracked RKB work remains untouched except the exact temporary test harness created by this window at `scripts/.tmp_rkb_comments_exact_head_test_20261224.py` (refreshed SHA-256 `7a1b7e14f1824baf044ffdd666a3ede561d1cea79f11b418ba83fff1c4956f37`, 555,953 bytes); remove that one owned file after any remaining evidence retrieval.
+- No Kaggle run, provider probe, VK read/write, comment, kernel mutation, merge or deployment occurred. Saved v18 operation receipts `op_b535...` and `op_b880...` remain the current authoritative readback; exact reloadable v18 SQLite bytes are still not in the retained artifact tree. The previously denied `kernels.get` route remains prohibited from retry.
+- Next: check once for an Actions run tied exactly to `b481d47...` (do not duplicate or dispatch an unsupported workflow); then return to the one unresolved exact-v18-byte retrieval route through the existing RKB launcher/artifact path. No v19 until the exact checkpoint bytes are available and verified.
