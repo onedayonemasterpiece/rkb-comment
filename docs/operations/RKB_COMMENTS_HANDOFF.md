@@ -109,7 +109,7 @@ After every important entry, remote-read back the worklog. If the current state 
 
 The goal runs every 20 minutes. Windows are independent; there is no project mutex/lease, and none should be added for this purpose. Before any shared Notebook/config/code write or Kaggle launch, check the last RKB window recorded above and the actual kernel/run state through the existing DevCoveer RKB launcher. If another window/run is active or uncertain, do read-only inspection, visual/audit review and metric analysis; append useful findings to the worklog; do not race the active operation. A missing visible tab is not proof of completion. A 20-minute tick is an opportunity to progress, not a demand to launch Kaggle every 20 minutes.
 
-Current first RKB job: c6ca578c-0638-4f5e-9faa-f9cde5945c10; chat https://chatgpt.com/c/6b2ceac0-32ac-83eb-9520-0c3b2ecd8605; last known status sent / started; progress note incorrectly referred to main. The owner also observed Hippel content in this chat; the exact full prompt could not yet be read back through the launcher. Verify its actual state before shared writes or runs.
+Historical prior job c6ca578c-0638-4f5e-9faa-f9cde5945c10 is no longer present in the Launcher job registry. Its read-only read-reply produced no readable messages because one frame was inaccessible; this does not establish delivery or non-delivery. Do not resend it or infer a goal from unreadable chat content. The current comments-lane job is 8b671b39-50ec-4ea0-8f22-b21222f6c470 in chat https://chatgpt.com/c/6b2cf1bb-f660-83eb-a0b1-76f718a5ffcb. Before shared writes or runs, reconcile only jobs that still exist and read the actual kernel/run state.
 
 ## Latest window result — 24 December 2026, 10:01 UTC
 
