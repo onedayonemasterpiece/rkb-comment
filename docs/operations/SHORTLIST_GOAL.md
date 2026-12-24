@@ -486,3 +486,35 @@ For this table, show after-run persistent-monitor totals, after-run crawler regi
 Definitions: monitor wall items (wall_items_fetched) are not crawler sample posts; keep them separate. Use monitored_*_total_after and crawler_*_total_after for current persistent totals. Use monitor_*_scanned (not selected) for viewed sources. Use crawler_*_added for future-analysis intake, crawler_*_triage_assessed for completed source analysis, and crawler_*_selected_for_monitoring for the permanent roster transition. Deterministic filter counts must come from persisted counters or a full audit; label derived values and use UNKNOWN when evidence is incomplete.
 
 v23 is the first owner-visible baseline recorded here: 113/98 monitor roster; 112/372 crawler registries; 10/9 monitor sources scanned; 1,596 wall items; 19 deterministic passes; 19 OpenCode assessments / 3 keeps; crawler future-analysis adds 0 communities /25 profiles; crawler analysis 7 communities /8 profiles; permanent-monitor selections 1 community /0 profiles. Full comparison and caveats are in the canonical Handoff and root Worklog. The goal is not complete.
+
+
+## Current execution override — v24 failure, RKB evidence funnel and model rotation (2026-12-24T18:35Z)
+
+This entry supersedes the earlier v23-only execution snapshot and all earlier instructions to prepare/push v24. Historical entries remain unchanged.
+
+### Kaggle state and attempt ledger
+
+- Latest pushed attempt: **v24 / 6 of 8**, terminal provider **ERROR**. Latest valid monitor checkpoint remains v23 output SQLite: **1,200,128 bytes**, SHA-256 `5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc`.
+- Exact v24 failure was a Notebook JSON serialization defect: the 15 KB source array for `rkb-filter-and-opencode` collapsed into one physical line without newline separators; because the line began with a Python comment, the entire monitor body became a comment and never bound `run_result`. The later handoff/claim cell then failed with `NameError`. v24 did not start the monitor and produced no inner run receipt, Preview, triage audit or SQLite. All v24 monitor metrics are UNKNOWN / not run, not zero. Do not rerun v24.
+- The known-good v23 monitor cell has been restored with `max_requests=80` and line-per-source serialization. Current PR #1 HEAD: `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3`; wiring tests blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`. The monitor cell contains 295 JSON source-line entries / 296 physical lines and assigns `run_result` before the claim cell uses it.
+- Regression tests now assert line serialization, AST assignment-before-use, Preview dependency, and multi-model rotation/exhaustion. **No workflow run or commit status exists for exact HEAD e12397a**; these tests have not yet been executed on that head. The older 99/99 suite result is from prior HEAD `7ca0734...`, not current code.
+- v21 and v22 remain the two fully completed `cycle_complete` monitor runs (**2/5**). v23 remains provider COMPLETE / inner partial (`vk_request_budget_exhausted`, `monitor_wall_triage`) and contains the last real monitor metrics. No v24 metrics may be added to the 16-metric scoreboard.
+
+### Required RKB evidence stage
+
+- ChatGPT-side RKB MCP enrichment is a required funnel step for **each claimed Preview candidate**, not an optional add-on and not the Kaggle-local reader.
+- v23 Preview: **6/6** authorized RKB MCP searches succeeded (two targeted queries for each of three candidates), returning **18 passages**. Saved evidence: `docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md`. Outcomes: Kant — direct source support; Svetlogorsk route — contextual support; Astronomical Bastion — contextual-only/partial, not proof of the specific drainage layout.
+- Record candidate ID/permalink, queries, request count, passage IDs, bibliographic locator and evidence classification. Direct, contextual-only, incidental/unrelated, not-found-in-checked-queries and unavailable are separate outcomes. If MCP fails, leave that candidate pending/unavailable; do not substitute Web Search or claim RKB screening complete.
+- The Notebook's local RKB reader remains intentionally unbound because a standalone consumer cannot manufacture the real controller-issued restore capability. Do not bypass that boundary. This does not cancel the separate authorized ChatGPT RKB MCP stage.
+
+### OpenCode model-pool change
+
+- v23 sent all 34 successful text requests to DeepSeek because the previous dispatcher only rotated after quota refusal. Code now round-robins ordinary text/source decisions across the configured primary plus seven experimentally verified alternatives (up to eight deduplicated IDs), advancing after every success. An explicit `provider_free_limit` exhausts only that model for the current run; continue to the next verified model and never repeat the same model/context. Vision calls remain pinned and separately accounted.
+- Pool/rotation receipt metrics and regression coverage are present. This is **code-level only so far**: v24 failed before inference, so no live run has validated multi-model distribution yet. Model catalogue HTTP 403 is informational and does not invalidate signed-out CLI smoke evidence.
+
+### Next executable step
+
+1. Run the focused Notebook-wiring regression and full suite against exact current PR HEAD `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; inspect the result for that exact SHA. Do not count prior 99/99 as current-head validation.
+2. If exact-head tests pass, recheck the existing kernel's terminal version and the v23 checkpoint's exact bytes/SHA through the existing DevCoveer/RKB launcher.
+3. Only then consider one v25 push, attempt **7/8**, from the v23 checkpoint. Do not replay v24 or start a fresh smoke run. Keep one active/unknown Kaggle run maximum.
+4. Keep UR-025, read-only VK, source isolation and the separate ChatGPT RKB MCP evidence stage unchanged. No VK writes, new infrastructure, merge/deploy. The goal remains incomplete.
