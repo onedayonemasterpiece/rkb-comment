@@ -158,3 +158,40 @@ Rejected: making CI, document edits, status reconciliation, old receipt review o
 
 In the next safe RKB window, reconcile the authoritative current Kaggle state, perform one focused retrieval of the exact v18 SQLite checkpoint through the existing supported launcher/artifact path, execute the relevant test against the live PR head, and launch v19 in that same window as soon as the checkpoint/run/provider preconditions are satisfied. If exact checkpoint recovery fails after that bounded supported attempt, record the precise missing capability/decision rather than repeating the search.
 
+## 2026-12-24T10:37:07.698Z — execution-cycle pacing correction
+
+Goal/lane: rkb-comments / comments. Prompt source: docs/operations/RKB_COMMENTS_HANDOFF.md. Goal contract: docs/operations/SHORTLIST_GOAL.md.
+
+### Owner correction
+
+The owner agreed with stronger execution pressure and the tune/run/debug loop, but warned that requiring an entire 10–30+ minute Kaggle run, a long CI workflow and all result inspection to finish inside one ChatGPT window would create impossible conditions. The cycle must remain persistent and result-oriented without artificial synchronous waiting.
+
+### Decision
+
+The cycle is continuous across windows:
+
+**TUNE OR IMPROVE → TEST → LAUNCH A REAL KAGGLE RUN → FOLLOW ITS EXECUTION → DEBUG THE ACTUAL RESULT → SAVE METRICS/DECISIONS → TUNE AGAIN.**
+
+A window must complete a meaningful next step and leave durable state, not necessarily finish the whole run. It is valid progress to launch a real run, save its exact identity and partial evidence, then let later windows follow it to terminal state. If the run remains active, subsequent windows do not launch duplicates; they inspect meaningful progress and perform independent product-relevant work. A static status read with no follow-up is not progress.
+
+CI is similar: start the normal workflow once for the exact code-bearing commit, save its run ID, and allow it to finish asynchronously. Do not idle the main product cycle solely for a long CI run when focused tests pass and no known failure exists. If a specific result is a genuine correctness prerequisite, do independent useful work while it runs; inspect its result when available.
+
+Rejected: the previous overly strict reading that tuning, tests, Kaggle launch, terminal run inspection and documentation must all finish within one ChatGPT window. Also rejected: softening the owner requirement back into a sequence of status-only or preparation-only windows.
+
+### Changes
+
+- Rewrote §7 of SHORTLIST_GOAL.md: the tune/run/debug loop spans windows; each window advances the current stage. Added explicit long-running Kaggle and asynchronous CI rules, active-run continuation and no-duplicate behavior. The five-run ledger is updated only when a comparable run is terminal, not when merely launched.
+- Updated the canonical live handoff with the same rule and changed the v19 next action: launch when checkpoint/run preconditions are safe, save the identity and partial output, allow continuation across windows, then inspect terminal results before the next run.
+- No source code, Notebook, Kaggle run/kernel, database, VK state, credentials, goal interval or lane configuration changed.
+
+### Verification
+
+- SHORTLIST_GOAL.md saved and read back. Commit 6f04e240392e2a1a6ab4b7f3eeb9b84781cbfbe4; blob a42946cee7a6e4afddab97b20437e208a74bd943.
+- RKB_COMMENTS_HANDOFF.md saved and read back. Commit 70b6781656ceffa46f5bd1668b42bd604a1783b9; blob c18d6f234ba80cb63b7d64fbf46d773a19d96a55.
+- Goal remains configured to read the same live handoff URL; no goal_set call or immediate launch was triggered.
+- Existing one-active-run rule, eight-attempt ceiling, checkpoint integrity, UR-025 and no-VK-write boundary remain unchanged.
+
+### Next action
+
+The next rkb-comments/comments window should continue the v18 checkpoint recovery + exact-head focused test/CI start + v19 launch sequence. It must not wait for Kaggle or CI to become terminal in one window; it must save exact operation IDs and continue across windows, with no duplicate run. If a current run is active, follow that run and do independent metric/audit/tuning work.
+
