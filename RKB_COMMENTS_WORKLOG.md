@@ -536,3 +536,22 @@ Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a906
 ### Next action
 
 Before push, perform one last narrow read: reconcile the queued recurring job and confirm no newer run directory/launcher operation exists, then use the exact staged launcher once through the existing DevCoveer RKB job route. Its own preflight must confirm the same private kernel ID/slug, current version 18, v18 COMPLETE, and the exact v18 checkpoint identity; only then should it create the private input datasets and issue its one `kernels_push` expecting v19. Count the push as attempt 1/8 even if quota-limited. If a v19 push/run already appears, do not push again; follow its receipt. Leave the long run active across windows rather than waiting synchronously.
+
+
+## 2026-12-24T11:28:07.976Z — v19 launcher preflight passed; private inputs being prepared
+
+Goal/lane/job: `rkb-comments` / `comments` / `fe2b32d7-a24c-492a-8240-971f02a90626`.
+
+### Live execution evidence
+
+- Existing RKB launcher is running as DevCoveer job `job_b2271f2b65ede66854e8428e`, started by operation `op_f77854e495a1d3f87feda538`, script `scripts/.tmp_rkb_comments_v19_launcher_20261224.py`. The launcher-generated run ID is `rkb-vk-comments-monitor-26122411272456c2`.
+- First bounded `job_wait` returned status `running`, progress_changed=true, not timed out. Its exact events show:
+  - `checkpoint_pin_verified`: source run `rkb-vk-comments-monitor-2612232330a63dfc`, inner run `rkb-vk-monitor-20261223T233538Z`, version 18, complete/cycle_complete; SQLite bytes 872,448; SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; six shortlisted candidates; checkpoint queue pending 26.
+  - `preflight_ok`: exact private kernel `zigomaro/rkb-vk-comments-monitor`, ID 154177798; prior version 18 and prior status `COMPLETE`; live roster 209 sources = 110 communities + 99 profiles; module commit `7fd7cb4ca5c166109a17856ad027dc5e6ce32dcc`; Notebook blob `dea26f59f45e76dcc1daf2b76680dbf2ded8caf6`; existing VK token key name only; `opencode_auth_mode=clean_signed_out`, no OpenCode API key and no host auth.json read.
+  - `private_secret_dataset_created`: `zigomaro/rkb-vk-comments-secret-26122411272456c2`.
+- Last returned output ends immediately after creation of the private secret dataset. **No `notebook_pushed` event has yet been observed**, therefore the §6 eight-attempt counter remains 0/8 until the push is confirmed. Do not start another launcher job; follow this exact job.
+- No inference, VK write, comment or post has occurred. The current launcher is still in the existing pre-push private-input preparation sequence.
+
+### Decision and next action
+
+Continue `job_b2271f2b65ede66854e8428e` with bounded status/progress readback only. As soon as `notebook_pushed` is observed, record version 19 and count attempt 1/8; save the launch intent, dataset refs and next available terminal/partial outputs. If the launcher errors before push, record that exact failure and reconcile whether any input datasets were created; never repeat the push blindly or start a duplicate. Allow the long Kaggle run to continue across windows.
