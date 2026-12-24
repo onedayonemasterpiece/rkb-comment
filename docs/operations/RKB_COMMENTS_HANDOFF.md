@@ -1,5 +1,17 @@
 # RKB Comments — canonical live handoff
 
+## Current execution override — RKB candidate evidence backfill complete for v13/v21/v22 (2026-12-24)
+
+This override supersedes older next-step text where it conflicts. The current window performed read-only RKB search/audit and documentation synchronization only. No source, test, Notebook, Kaggle state, SQLite, Dataset, RKB database or VK state was mutated.
+
+- **PR #1:** OPEN / unmerged; latest live head read after the Worklog append is `87e309967ece0f6ae491a1b87cd5e8d5e21e085e`. Fetch the live PR HEAD again before any future branch-dependent action. Current branch code blobs remain the previously tested Notebook `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, wiring `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`, module tests `ecaab67c025f68cd41f8071b2e66659b86bc072d`; no code/test blob changed. Offline suite 129/129, focused model-pool 3/3, compileall exit 0 remain the evidence; no Actions run on the exact latest docs head and no CI claim.
+- **RKB evidence:** real authorized `Kalinigrad_base.search` completed v13 5/5, v21 18/18 and v22 6/6; all 29 calls status=ok, top_k=3, 87 returned result slots. Candidate IDs/permalinks, exact query text, selected passage UUIDs, citations/pages/excerpts and classifications are saved in [`docs/research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md`](../research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md). This is separate from Kaggle `runs.metrics_json`.
+- **Evidence conclusion:** direct support in this batch for Brachert's Otradnoye house-museum, Julchenthal/early cinema subclaim, Tapiau castle and Preussisch-Eylau/forburg. Other results remain contextual-only/partial or `not_found_in_checked_queries`; the file explicitly prevents overclaiming (e.g. campaign context does not identify Benckendorff; Grollman engineering context does not prove a specific rainwater restoration). v18's six gold-set rows and v23's three candidate rows are not yet full passage-ID/request-count receipt complete; their exact RKB receipts remain the next evidence gap.
+- **Latest valid Kaggle checkpoint:** unchanged v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner partial; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; `op_ac7fdd5f4f92d13cfccd6d7c` attestation **11/11**. v26 remains attempt 8/8 provider ERROR, required outputs absent, empty output manifest and invalid diagnostic DB. Do not retry or create v27; all eight pushes are exhausted.
+- **Queue audit:** 57 rows total: 37 active (25 claimed, 12 pending) plus 20 historical abstained; active UR-025 failures 0; duplicate `owner_id + post_id` pairs 0. v25 itself had zero Preview candidates and therefore zero RKB queries.
+- **Next:** finish exact passage IDs/request receipts for the six v18 and three v23 candidates without modifying Kaggle metrics, then continue read-only profile intake versus assessment-capacity audit. Preserve UR-025. No VK writes, no RKB DB writes, no Kaggle push/run/retry, no merge/deploy. Goal remains `goal_done=false`.
+
+
 ## Current execution override — latest window receipt/head reconciled (2026-12-24T21:20:16.337Z)
 
 This newest per-window checkpoint supersedes earlier dated pointers where they differ. No code, Notebook, Kaggle state, Dataset, RKB database or VK state was mutated in this window.
