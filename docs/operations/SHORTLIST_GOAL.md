@@ -226,48 +226,57 @@ The five-run window is the stability test; the eight-attempt ceiling makes the c
 
 ### Owner's execution-first instruction
 
-This is a live tuning and measurement goal, not an open-ended analysis, documentation or readiness-review project. Its purpose is to improve the monitor/crawler system using real metric feedback and to complete the finite acceptance criteria in §6.
+This is a live tuning and measurement goal, not an open-ended analysis, documentation or readiness-review project. Its purpose is to improve balanced monitor/crawler throughput and shortlist quality using real run evidence and to complete the finite acceptance criteria in §6.
 
-The required cycle is:
+The required continuous cycle is:
 
-**TUNE OR IMPROVE → TEST THE CHANGE → LAUNCH A REAL KAGGLE RUN → DEBUG THE ACTUAL RESULT → SAVE THE METRICS/DECISION → REPEAT.**
+**TUNE OR IMPROVE → TEST → LAUNCH A REAL KAGGLE RUN → FOLLOW ITS EXECUTION → DEBUG THE ACTUAL RESULT → SAVE METRICS/DECISIONS → TUNE AGAIN.**
 
-A complete real run is the default unit of progress. Do not split routine tuning, its relevant test and its validating Kaggle run across several 20-minute windows. Batch related work into one meaningful iteration. A no-change run is valid and required when the evidence does not justify another code/config change: preserve the current revision and launch the next comparable measurement.
+This is a persistent cycle across scheduled windows, **not a requirement to finish a 10–30+ minute Kaggle run, a long CI workflow, or every downstream inspection inside one ChatGPT window**. A window must advance the cycle concretely and leave a durable continuation point. It must not be forced to wait for a long operation to finish merely to satisfy the end of a prompt.
 
-### Default rule: run in every safe window
+A no-change run is valid when evidence does not justify another code/config change: preserve the current revision and launch the next comparable measurement. Do not invent a diff merely to appear busy.
 
-For each scheduled window, after checking the authoritative current run/kernel state:
+### Work progression across windows
 
-1. If no Kaggle run is active or uncertain and the required checkpoint is available, make at most one evidence-backed, high-leverage adjustment to the existing code, prompt, Notebook wiring or current budget; or explicitly choose **no change** because the last result supports the current settings.
-2. Run the relevant existing regression/wiring tests for any code or prompt change. Do not create a new test project or wait for a separate documentation/CI window. Trigger the normal CI workflow when appropriate, but CI is supporting evidence, never a substitute for the live run.
-3. Launch **one real, full monitor/crawler run** through the existing DevCoveer RKB launcher in that same window. Use the current accepted code/Notebook and the latest valid checkpoint. Do not run a metadata-only, smoke or artificial activity run.
-4. Inspect the actual partial/complete run: receipt, all UR-029 metrics, model ledger by model × task × status, audit, logs, persisted SQLite readback, queue deltas, shortlist and available original post/attachment output. Debug unexpected results and identify the next smallest adjustment.
-5. Immediately append the result and decision to RKB_COMMENTS_WORKLOG.md; update this file's five-run ledger and the live handoff with the current checkpoint, code/Notebook identity, attempt number, metrics and next action.
+Each window must identify the current stage of the cycle and complete the most useful next step that can reasonably be completed in that window. Examples of real progress include:
 
-A window is **not** productive merely because it read files, checked statuses, reconciled old receipts, wrote documentation, created a test, triggered CI, or described a future run. Those activities are supporting steps inside the execution cycle; they do not replace the real Kaggle attempt.
+1. Make one evidence-backed, high-leverage adjustment to existing code, prompt, Notebook wiring or budget; run focused tests and start the relevant CI workflow if appropriate.
+2. Launch one real, full monitor/crawler Kaggle run through the existing DevCoveer RKB launcher using the current accepted code/Notebook and latest valid checkpoint. Save the exact run/job identity and start evidence.
+3. When a Kaggle run is still active, do not launch another. Inspect its actual progress once per meaningful state change/window, preserve available partial results, and do independent product-relevant work that does not conflict with the active run (for example: analyze previous metrics/audit, review source/candidate quality, prepare the next evidence-backed tuning decision, inspect a completed CI result, or fix an independent verified defect).
+4. When a run becomes terminal, inspect its complete/partial receipt, all UR-029 metrics, model ledger by model × task × status, audit, logs, persisted SQLite readback, queue deltas, shortlist and available original post/attachment output. Debug unexpected results and select the next smallest adjustment.
+5. Append findings immediately and update the live handoff with the active/terminal operation identity, exact current state, outputs saved, and next concrete action. Continue the same cycle in the next window; do not restart from generic status checks.
 
-### Narrow exceptions to launching
+A window is **not** productive merely because it read files, checked static statuses, reconciled old receipts, rewrote documentation, or described a future step. These activities count only when they enable or record a concrete stage of the live cycle. A real launch, an actual code/prompt correction with a relevant test, a meaningful inspection/debug of a running/finished job, or a verified tuning decision is progress.
+
+### Long-running Kaggle and CI operations
+
+- Kaggle execution may take 10–30 minutes or longer. Start it through the existing launcher, save the exact run identity and whatever live/partial evidence is available, and let it continue. Do not wait synchronously for terminal completion merely to close the current ChatGPT window.
+- The next scheduled window may arrive while Kaggle is still running. It must recognize the same active run, continue observing/debugging it, and must not start a duplicate. The one-active-run rule applies across windows, not just within one chat.
+- If the run remains active, do not spend the window repeatedly polling unchanged status. Perform one useful read at the beginning, then use the remaining work time for independent review or tuning analysis that does not alter shared run inputs. Save that work and identify the next expected event/readback.
+- CI can also be long-running. Start the normal workflow once for the exact current code-bearing revision and save its URL/run ID. Do not hold the entire product cycle idle waiting for CI when the relevant focused test passes and no known failure exists. Continue with the real Kaggle cycle while CI runs when the existing execution path is safe. If a specific test is a genuine safety/correctness prerequisite and has not produced a result, do focused independent work while it runs; do not repeat submissions or create CI-only windows.
+- When CI completes, inspect the result for the exact commit. A pass is supporting code evidence, not product acceptance; a failure must be diagnosed and corrected before relying on the affected code path.
+
+### Launch discipline and narrow exceptions
 
 Do not start a second run while another Kaggle run is active or its state is genuinely uncertain. Do not launch from a fabricated/empty checkpoint. Do not repeatedly call a provider after a current provider_free_limit or ignore an explicit retry_after_ms.
 
-These are operational exceptions, not permission for indefinite preparation:
+A window may have no new Kaggle launch because the existing run is still active; **that is a continuation of the cycle, not a failed window**, provided the window performs meaningful follow-up work and saves its result. Other valid launch blockers are current provider retry metadata or an exact required checkpoint/input that cannot be obtained through the existing supported path.
 
-- A window may end without a new run only when a specific current blocker is evidenced: an active/uncertain run, a presently unavailable provider with applicable retry metadata, or an exact required checkpoint/input that cannot be obtained through the existing supported path.
-- When a blocker prevents launch, do only the focused work that removes that blocker; record the exact evidence and one concrete unblock action. Do not repeat broad status checks, artifact searches, CI reviews or the same failed retrieval in later windows without new evidence.
-- The next window must begin by resolving that recorded blocker and launch as soon as it is removed. Do not restart general analysis or choose an unrelated documentation task.
-- Never let the same unchanged blocker produce a chain of runless windows. After one bounded, supported unblock attempt, either use an existing valid alternative that preserves checkpoint integrity, or report the exact capability/owner decision that is required and stop the goal as blocked. Do not fabricate a successful run or keep the schedule spinning.
-- A historical quota rejection is not proof that the provider is unavailable now. Use current runtime evidence, and respect its actual retry metadata.
+When a hard blocker prevents starting or continuing the run:
+- do only focused work that can remove or accurately characterize that exact blocker;
+- save the evidence and one concrete unblock action;
+- the next window begins with that action, not with broad repeated analysis;
+- never let the same unchanged blocker generate endless status-only windows. After one bounded supported unblock attempt, either use an existing valid alternative that preserves checkpoint integrity, or record the exact missing capability/owner decision and stop as blocked.
 
-Only one shared code/Notebook/config write or Kaggle run may be active at a time. If another window/run is active, the other window may perform useful read-only audit/debug work and save it immediately, but it must not duplicate or race the operation. As soon as that operation becomes terminal, continue the cycle; do not wait for another scheduled tick merely to begin the next safe step.
+A historical quota rejection or stale status note is not proof of present unavailability. Use current runtime evidence. A quota-limited partial attempt still counts toward the eight-attempt ceiling; preserve partial outputs and metrics. Do not fabricate activity or force a run from an empty substitute checkpoint.
 
 ### Tuning and debugging discipline
 
-- Start with the latest known-good checkpoint and the current source/Notebook revision. Never replay v18 as a new run.
+- Start from the latest known-good checkpoint and current source/Notebook revision. Never replay v18 as a new run.
 - Keep crawler-first ordering unless a current receipt demonstrates a different starvation problem.
 - Compare monitor and crawler independently, with communities and profiles separate. Base tuning on actual source backlog, successful triage, discovery yield, shortlist quality, provider usage and stop reasons.
 - Change the smallest relevant existing parameter(s), normally one meaningful tuning dimension per run. Do not change unrelated knobs together.
 - If the previous run demonstrates that the current settings are balanced, do not invent a change to appear busy; launch another comparable run unchanged.
-- A partial/quota-limited attempt is still a real measurement and counts toward the eight-attempt ceiling. Preserve partial outputs and all numeric metrics; do not spend further attempts probing after an explicit provider limit.
 - Never relax the UR-025 gate, invent source activity, or optimize only for raw counts. A useful zero remains zero when the audit supports it.
 - Inspect actual rendered Notebook output and available original VK post/attachment material. Confirm that shortlist candidates correspond to the real posts; review keep/maybe/exclude/prefilter examples for classification errors. Do not infer unseen media. No final comment writing or VK publishing is part of this goal.
 
@@ -282,7 +291,7 @@ Save learning while work is happening, not only at the end. Immediately after ea
 3. Include the job/chat identity, evidence pointer, fact-versus-hypothesis distinction, interpretation, decision and rejected alternatives, what changed or deliberately did not change, verification status and next action.
 4. Read back the saved worklog/handoff before dependent risky work. Never leave important reasoning only in chat.
 
-At window completion, save exact receipt/artifact paths, checkpoint identity, source and Notebook revision, complete numeric metrics (including zeros), stop reason, visual/audit findings, test result, one next tuning decision and the next run number. Update the five-run ledger in this file. End-of-window reporting is an index to durable evidence, not the first time that evidence is saved.
+At window completion, save exact receipt/artifact paths, checkpoint identity, source and Notebook revision, complete numeric metrics (including zeros), stop reason, visual/audit findings, test/CI status and run identity, one next tuning decision and the next expected observation. Update the five-run ledger here when a terminal comparable run exists; do not falsely count an active/incomplete run as complete. End-of-window reporting is an index to durable evidence, not the first time that evidence is saved.
 
 The goal may be marked complete only when every finite acceptance criterion in §6 is satisfied. Count every new Kaggle attempt against the maximum of eight. If the limit is exhausted without acceptance, stop and report the exact unmet criteria; do not extend the loop indefinitely.
 
