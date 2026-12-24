@@ -1780,3 +1780,34 @@ Goal: `rkb-comments`; lane: `comments`; current window job: `21739f69-e3e3-41a4-
 
 - No VK writes/comments/posts/replies; no RKB DB writes; no PR merge/deploy. Shared RKB tracked-workspace digest remained `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; unrelated changes/worktrees were left intact.
 - Goal remains active/incomplete (`goal_done=false`). Continue from v25 and the current live PR blobs. The next safe step is offline comparison of retained full audit evidence for the last accepted valid runs and the profile crawler's intake/assessment balance; do not infer acceptance from the v26 diagnostic DB, alter caps without a comparable series, or attempt a ninth Kaggle push.
+
+
+## 2026-12-24T21:01:53.899Z — v25 audit readback and exact live PR binding refreshed
+
+Goal: `rkb-comments`; lane: `comments`; current window job: `50193905-5b19-4de1-b553-36d4fabff552`.
+
+### Latest valid checkpoint and audit readback
+
+- Reconciled the existing v25 attestation operation `op_ac7fdd5f4f92d13cfccd6d7c`; no new Kaggle push or run was started. Its command exited 0 and all 11/11 assertions passed: provider COMPLETE / inner partial; exact run ID; SQLite bytes and SHA match; exact SQLite readback; one run row; SQLite integrity `ok`; exact `runs.metrics_json` ↔ run receipt and launcher metrics equality; all required outputs present; VK write flag false.
+- Latest valid data checkpoint remains run `rkb-vk-monitor-20261224T181807Z`, v25, **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v26 does not supersede it.
+- Read the complete v25 `triage-audit.json` in three bounded ranges and parsed the 577-line JSON. It records `posts=[]` / 0 post decisions and five source samples: 2 communities and 3 profiles. Source decisions reconcile to the receipt: community 1 exclude / 1 triage_error (`opencode_timeout`); profile 1 exclude / 2 review; total 2 exclude / 2 review / 1 error. This is a genuine audit of crawler samples, not evidence of monitor-wall coverage.
+- The v25 `preview-outbox.json` independently reads `candidate_count=0`, `candidates=[]`, status completed for the exact run. Candidate queue remained 12 pending, with 0 rows enqueued and 0 claimed in this run. Therefore RKB MCP query plan/calls are 0 because there was no Preview candidate; no candidate is described as comment-ready.
+- v25 wall monitoring did not execute: 14 community +14 profile sources selected, scanned 0/0, wall pages/items/new posts 0/0. Crawler remained productive but incomplete: community samples 2/2 (10 posts), profiles 3/3 (14 posts), source triage 2 attempted/1 assessed/1 error for communities and 3/3/0 for profiles; 21 new profiles. Pending queues: communities 89→88 (−1), profiles 321→339 (+18). This single valid run is insufficient to justify changing caps or weakening UR-025.
+- Physical OpenCode source usage in v25 was six attempts: four successes, one provider_free_limit, one timeout; seven distinct model IDs were actually used. The configured `opencode/big-pickle` primary was still overridden by the legacy `opencode_model` value from the existing secret Dataset. The later v26 intent carried the corrected primary configuration, but v26 produced no valid run receipt/model ledger, so corrected eight-model rotation is not live-validated.
+
+### v26 boundary
+
+- v26 remains the final Kaggle attempt, **8/8**: run `rkb-vk-comments-monitor-2612243623c2a6v8`, kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, launcher job `job_019b5e04e875f130eab3729c`, dispatch op `op_77c48928ccbd492f8482a4cb`, request key `rkb-comments-v26-3623c2a6`.
+- Its launcher receipt records TIMEOUT, five missing required outputs, zero downloaded files, no Preview and no inner run ID/metrics; official output manifest is exactly `{"files":[]}`. The subsequent official SDK version-qualified reconciliation recorded provider terminal ERROR. A recovered SQLite/log bundle is diagnostic only (failed run row, no required official receipt/outbox/audit) and is not promoted. All eight pushes are consumed; no retry, v27, replacement kernel, or additional Dataset is permitted.
+
+### Current PR/code/test binding
+
+- Re-fetched PR #1 immediately before this checkpoint: OPEN / unmerged, live HEAD `5d5043048cb453e05aa672999ce1595f2a762eda`.
+- Eight live code/test blobs were re-read at the current branch and match the exact tested snapshot: Notebook `017242bf2eb9b3e6da96149b34ede5f3d3496f32`; wiring tests `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`; monitor module `cb3b4adc4fcb490d499471805ca4bd54d5441c25`; monitor tests `ecaab67c025f68cd41f8071b2e66659b86bc072d`; RKB screening module/tests `776cbe83e07dc191e2dcae5fdda57f48ebacb086` / `38e024e4ead0ca9185d609b2b459f2390c8c8f14`; comment-quality module/tests `1c4f5d842e6fa4de1e649f6aaa7389a6264b7896` / `dc7e7ab475ee0436956f58a8d883531876feda7b`.
+- Therefore the saved exact-code isolated suite remains applicable: **129/129 tests passed**, job `job_9fa06ffa67a25912c57818e3`, op `op_8fd91db731560ffcacba2ec5`; compileall exited 0, op `op_624c18bd098742b14614cbea`. Current HEAD has no GitHub Actions workflow runs and no combined status; CI is not claimed.
+- The current Notebook source still enforces `websearch=false` and denies Web Search/Fetch tools in code, with the corresponding wiring test. This remains source/test evidence only; v26 never reached a valid post-fix monitor receipt.
+
+### Window boundary and next executable step
+
+- No VK writes/comments/posts/replies; no RKB DB writes; no PR merge or deploy; no Kaggle push/run/retry. Shared RKB checkout HEAD and unrelated dirty workspace were not modified.
+- Goal remains active/incomplete (`goal_done=false`). Next safe work is offline tracing and regression verification of the primary-text-model configuration precedence (legacy secret-Dataset `opencode_model` versus `opencode_primary_text_model`) and timeout-to-next-model path, using the existing source/tests only. Do not spend or simulate a ninth Kaggle attempt.
