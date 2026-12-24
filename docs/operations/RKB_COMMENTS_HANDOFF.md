@@ -1,6 +1,6 @@
 # RKB Comments — canonical live handoff
 
-Updated: 24 December 2026 — v26 provider terminal ERROR; attempt 8/8 exhausted
+Updated: 24 December 2026 — v26 failure diagnosed; exact-head tests 129/129; attempt 8/8 exhausted
 Goal ID: `rkb-comments`  
 Lane: `comments`  
 Repository: `onedayonemasterpiece/rkb-comment`  
@@ -8,6 +8,19 @@ Branch: `chatgpt/restore-kaggle-control-plane-20261222`
 PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
 This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text
+
+## Current execution override — v26 failure diagnosed; parser repaired; exact-head suite passed (24 December 2026)
+
+This entry supersedes the earlier v26 no-output/no-diagnostic-recovery and test-pending statements where applicable. It does **not** change the data checkpoint or push budget.
+
+- **Provider/run:** same single v26 attempt 8/8 on private kernel `zigomaro/rkb-vk-comments-monitor` (154177798), run `rkb-vk-comments-monitor-2612243623c2a6v8`, launcher job `job_019b5e04e875f130eab3729c`, operation `op_77c48928ccbd492f8482a4cb`, request `rkb-comments-v26-3623c2a6`. Launcher receipt TIMEOUT; later official SDK provider terminal ERROR. No retry/ninth push.
+- **Checkpoint:** v25 remains the only valid checkpoint: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. The official v26 output manifest remains empty and lacks `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`.
+- **Supplemental recovery:** a local diagnostic SQLite was recovered outside the official manifest, 1,261,568 bytes, SHA-256 `9aefa96e7e26fb175878e231963c04315cadd1a85d0257b639dd405292c3f7d`, integrity_check=ok, but run `rkb-vk-monitor-20261224T185710Z` is failed and has no official receipt/Preview/audit. This file is not a checkpoint and is not promoted.
+- **Diagnostic progress before failure:** 1,308 wall items / 14 new posts; 12 logical post assessments (3 keep, 2 maybe, 7 exclude); UR-025 3 pass / 0 reject. Crawler community: 7/7 samples, 35 posts, triage 7/7; profiles: 13/10/3 sample attempts/completed/blocked, 50 posts, triage 10/10, 20 new queued profile IDs. Pending snapshots 88 communities /339 profiles. Queue 12 pending /25 claimed /20 abstained. The raw physical OpenCode usage ledger is empty, so model attempts/rotation cannot be reconciled. These are supplemental diagnostics, not receipt metrics.
+- **Exact failure:** non-vision JSON parse ValueError escaped because `_run_opencode_json` used bare `raise`; the existing cycle catches `TriageUnavailable`. Notebook now raises `TriageUnavailable("invalid_json", context=context)` for that path. The unfinished post remains unscanned; existing partial/error/export machinery is reused. Vision, quota handling, rotation and UR-025 are unchanged.
+- **Code:** Notebook commit `4600d60a18291b10a3dc8a25ef45924f3b003e4d` (blob `017242bf2eb9b3e6da96149b34ede5f3d3496f32`); regression test commit / current PR HEAD `9b2b7821e992387711679a71da4963673010010b` (test blob `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`). PR #1 is still open/unmerged.
+- **Verification:** exact-head isolated full unittest suite 129/129 pass (0 failures/errors/skips), job `job_9fa06ffa67a25912c57818e3`; compileall exit 0, operation `op_624c18bd098742b14614cbea`. GitHub Actions API reports no workflow run and no commit status for this SHA; do not call this CI.
+- **Next:** no Kaggle push is permitted: v26 exhausted 8/8. Continue offline exact-source testing/audit only. Three diagnostic gate rows are not Preview candidates; v26 RKB MCP calls 0. VK writes/comments/posts/replies 0. Goal active/incomplete (`goal_done=false`); no merge/deploy.
 
 ## Current execution override — v26 provider terminal ERROR; attempt 8/8 exhausted (24 December 2026)
 
