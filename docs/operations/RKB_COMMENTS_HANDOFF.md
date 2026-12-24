@@ -1,30 +1,30 @@
 # RKB Comments — canonical live handoff
 
-Updated: 24 December 2026 — v26 launcher TIMEOUT / provider reconciliation
+Updated: 24 December 2026 — v26 provider terminal ERROR; attempt 8/8 exhausted
 Goal ID: `rkb-comments`  
 Lane: `comments`  
 Repository: `onedayonemasterpiece/rkb-comment`  
 Branch: `chatgpt/restore-kaggle-control-plane-20261222`  
 PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
-This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text.
+This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text## Current execution override — v26 provider terminal ERROR; attempt 8/8 exhausted (24 December 2026)
 
+This current override supersedes every earlier v26 RUNNING/UNKNOWN observation below. The local launcher wait and the later Kaggle provider terminal status are different evidence. v25 remains the latest valid monitor/checkpoint state.
 
-## Current execution override — v26 launcher TIMEOUT; provider still RUNNING; final attempt 8/8 (24 December 2026)
-
-This current override supersedes the earlier "RUNNING with no launcher receipt" state. It distinguishes the completed local launcher wait from the still-running external Kaggle provider. v25 remains the latest validated data checkpoint.
-
-- **Actual pushed run:** private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; v26 / attempt 8 of 8; run `rkb-vk-comments-monitor-2612243623c2a6v8`; launcher job `job_019b5e04e875f130eab3729c`; operation `op_77c48928ccbd492f8482a4cb`; request key `rkb-comments-v26-3623c2a6`. One push accepted. Never repeat or dispatch a ninth attempt.
-- **Launcher terminal receipt:** `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612243623c2a6v8/launcher-receipt.json` says local status `TIMEOUT`, completed `2026-12-24T19:23:53.286906Z` after the 1,800-second wait. It lists five missing required outputs: Preview, run receipt, SQLite, OpenCode model inventory and triage audit. Downloaded files are empty; SQLite and Preview do not exist; inner monitor run ID/status/metrics are null; session log 0 bytes; output manifest has zero files.
-- **Provider status is separate:** a fresh independent read through official Kaggle SDK after launcher timeout verified the same private kernel/version v26 still `RUNNING`, failure message empty, session log 0 bytes and output files empty. A later repeat in this window again returned `RUNNING`, 0 bytes, no output files. Thus launcher TIMEOUT is not provider ERROR. The inner monitor state remains UNKNOWN; no v26 metrics or checkpoint may be inferred.
-- **Latest valid checkpoint:** v25 output SQLite, **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Required artifacts, SQLite integrity and exact receipt/SQLite metrics equality were validated for v25. The v26 state Dataset version 2 input was byte-identical to this checkpoint. v25 remains the continuation checkpoint unless v26 later yields all required outputs and exact validation.
-- **Inputs and safety:** v26 reused only existing private Datasets secret/key/state version 1/1/2; 209 active sources (110 communities/99 profiles). Intent and receipt record `comments_or_posts_sent=false`; VK writes/comments/posts/replies 0. No Preview was retrieved, so v26 RKB MCP enrichment is not yet possible; do not claim RKB checks complete. For any eventual Preview, execute all prepared queries via authorized `Kalinigrad_base.search`; no generic Web Search/Web Fetch.
-- **No extra launch:** this window's separate builder observed official SDK kernel version 26 when it expected 25 and stopped before `kernels_push`; no launch intent or side effect was created by that builder. It did not consume an attempt. The only real v26 push is the run above.
-- **PR/test binding:** PR #1 remains open/unmerged. Live HEAD fetched in this window: `fe38893f13d3707a7f024baca19e633afc94fe55`; Notebook/test blobs remain `6364e246db39b9574d4e9aa313262ed46ebbb8dd` / `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`. These match the snapshot whose exact-code full unit suite passed **128/128** (operation `op_7a45254a3b2cf376c2574de1`). No merge/deploy.
-- **Next action:** continue read-only provider status reconciliation for this exact v26. Once provider terminal, download output for exact current version with official Kaggle SDK and validate full manifest, SQLite integrity, unique run row, receipt metrics equality and exact bytes/SHA. If any required artifact is missing or check fails, v25 remains latest valid. No more Kaggle pushes; attempt 8/8 is consumed. Continue safe engineering/tests only.
+- **Actual pushed run:** existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; v26 / attempt 8 of 8; run `rkb-vk-comments-monitor-2612243623c2a6v8`; launcher job `job_019b5e04e875f130eab3729c`; dispatch operation `op_77c48928ccbd492f8482a4cb`; request key `rkb-comments-v26-3623c2a6`. One push accepted. Never repeat or dispatch a ninth attempt.
+- **Launcher result:** `launcher-receipt.json` records local wait status `TIMEOUT` at `2026-12-24T19:23:53.286906Z`; the original job finished failed with exit code 2. This does not itself describe provider status.
+- **Provider terminal result:** independent official Kaggle SDK read for the exact private kernel/version returned `provider_status=ERROR`, empty failure message, and null session ID. Independent output inspection (job `job_862b0705ef558b5d3662d338`, operation `op_33d25bc20858470bf684d02d`) returned six unnamed zero-byte output entries. Version-qualified session log is 0 bytes. The provider does not expose a more specific cause; do not attribute this to OpenCode, notebook code or quota without evidence.
+- **v26 is invalid:** receipt `downloaded_files=[]`; required outputs missing: `preview-outbox.json`, `run-receipt.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`; output manifest is `{"files":[]}`; SQLite and Preview absent; inner run ID/status/metrics empty. No candidate can be handed off and no RKB MCP requests were applicable. Do not treat missing metrics as zeros.
+- **Latest valid checkpoint:** v25 SQLite, **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Required artifacts, SQLite integrity and exact receipt/SQLite metric equality passed. The v26 input state Dataset version 2 was byte-identical to this checkpoint. v25 remains the only continuation checkpoint.
+- **Last valid cycle:** v25 provider COMPLETE / inner monitor PARTIAL at crawler source sampling (`opencode_timeout`). Registry 209 (110 communities/99 profiles); permanent monitor roster 113/98; crawler registry 112/393; profile crawler pending backlog grew 321→339 (+18), while community backlog fell 89→88 (−1). v25 monitor selected 14/14, scanned 0/0, wall items 0, prefilter 0/0, post triage 0, UR-025 0/0; queue pending 12, Preview 0. Crawler samples: community 2/2 (10 posts), profiles 3/3 (14 posts); source triage 2/1/1 community and 3/3/0 profile. Physical OpenCode source calls 6/4/1/1; only 7 actual model IDs, with configured primary missing because the legacy secret Dataset setting overrode it. v26 did not live-validate the corrected eight-model pool.
+- **Safety:** v26 intent records `comments_or_posts_sent=false`; VK writes/comments/posts/replies remain **0**. v25 made 11 VK reads and no writes. v25 Preview count 0, so no RKB queries/calls; the earlier v23 Preview evidence receipt remains 6/6 successful authorized RKB searches / 18 passages. Never replace candidate evidence with generic Web Search.
+- **Current PR/test binding:** PR #1 remains open/unmerged. Latest live HEAD fetched from GitHub: `a9de86cb7a16f1322a482c9890731ce8fb4d2f98`. Current Notebook/wiring-test blobs remain `6364e246db39b9574d4e9aa313262ed46ebbb8dd` / `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`; monitor module is `cb3b4adc4fcb490d499471805ca4bd54d5441c25`. An isolated snapshot with matching current code/test Git blobs passed compileall and **128/128 unit tests**, operation `op_2e22eea502c51efcc4768c8d`, exit 0. No workflow run exists for this HEAD; this is local validation, not CI.
+- **Next action:** no more Kaggle pushes; attempt 8/8 is consumed. Continue safe local code/test review, prioritizing the v25 profile-crawler backlog growth without relaxing UR-025 or changing unrelated workspace state. Preserve v25. Any future Preview candidate must receive actual authorized `Kalinigrad_base.search` enrichment before comment-ready handoff.
 - Goal remains active/incomplete (`goal_done=false`). No VK writes/comments/posts/replies, PR merge or deployment.
 
-## Current execution override — RKB funnel and v24 failure (24 December 2026)
+t.
+
+## Historical execution override — RKB funnel and v24 failure (superseded by v25/v26)
 
 This override supersedes older v23-only next-action notes below.
 
@@ -39,7 +39,7 @@ This override supersedes older v23-only next-action notes below.
 
 For each candidate, run all prepared rkb_queries through the connected RKB MCP; record candidate ID/permalink, queries, actual request count, status, passage IDs, source title/authors/year/locator/citation and concise assessment as direct support, contextual-only, incidental/unrelated, not found in checked queries or unavailable. A useful outcome may be a grounded factual supplement or a question that opens a well-supported discussion; do not force a comment or inflate direct-support counts. Keep this ChatGPT-side receipt separate from Kaggle runs.metrics_json.
 
-## Current data checkpoint pointer — v23 is the latest valid monitor state; v24 failed before the monitor cycle
+## Historical v23 data checkpoint (superseded by v25)
 
 - **Current provider:** existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, **Version #23 — Successful / COMPLETE**, attempt **5/8**. Run `rkb-vk-comments-monitor-261224155214ffe0`; launcher job `job_06f6a501d974bc2c3547e2e7`. Do not repeat v23.
 - **Inner monitor:** `rkb-vk-monitor-20261224T155747Z`, status `partial`; stop `vk_request_budget_exhausted` at `monitor_wall_triage` after exactly 60 VK read requests; `vk_rate_limited=false`. This was the v23 runtime cap `max_requests=60`, not a Kaggle failure or provider/model quota issue.
@@ -51,38 +51,36 @@ For each candidate, run all prepared rkb_queries through the connected RKB MCP; 
 
 ## Обязательный owner-visible dashboard — каждый запуск и каждое окно
 
-**Это обязательный пользовательский вывод, а не необязательная заметка в Worklog.** При каждом 20-минутном старте окна показывай в первом содержательном ответе полный срез последнего реального Kaggle run по 16 показателям ниже. Если нового run ещё нет, повторяй последний сохранённый срез и явно пиши «нового запуска нет»; не подменяй его статусным обзором. После терминального состояния нового run показывай новую таблицу и сравнение с непосредственно предыдущим реальным run: значение, предыдущее значение и дельту. Это обязательно и для partial/failed runs, если receipt/audit сохранили метрики.
+**Последний валидный monitor run — v25.** v26 / attempt 8 of 8 завершился provider `ERROR` без output и monitor receipt; v24 также не дал monitor metrics. Поэтому сравнение ниже — v25 с предыдущим запуском, у которого есть валидный monitor receipt, v23. Для v24/v26 отсутствующие показатели не считаются нулями.
 
-### Последняя пригодная точка данных: v23 (provider COMPLETE, inner monitor partial); последняя попытка v24 ERROR до monitor execution
-
-| Показатель | v22 | v23 | Δ v23−v22 |
+| Показатель | v23 | v25 | Δ v25−v23 |
 |---|---:|---:|---:|
-| Сообщества в постоянном мониторинге, после запуска | 112 | **113** | **+1** |
-| Профили в постоянном мониторинге, после запуска | 98 | **98** | **0** |
-| Сообщества всего в crawler, после запуска | 112 | **112** | **0** |
-| Профили всего в crawler, после запуска | 347 | **372** | **+25** |
-| Сообщества постоянного мониторинга реально просмотрено | 14 | **10** | **−4** |
-| Профили постоянного мониторинга реально просмотрено | 14 | **9** | **−5** |
-| Публикаций на стенах мониторинга просмотрено (wall_items_fetched) | 2 390 | **1 596** | **−794** |
-| Публикаций прошло детерминистический фильтр | 27 | **19** | **−8** |
-| Публикаций оценено OpenCode (opencode_assessed) | 27 | **19** | **−8** |
-| Публикаций отобрано OpenCode (keep) | 3 | **3** | **0** |
+| Сообщества в постоянном мониторинге после запуска | 113 | **113** | **0** |
+| Профили в постоянном мониторинге после запуска | 98 | **98** | **0** |
+| Сообщества всего в crawler после запуска | 112 | **112** | **0** |
+| Профили всего в crawler после запуска | 372 | **393** | **+21** |
+| Сообщества постоянного мониторинга реально просмотрено | 10 | **0** | **−10** |
+| Профили постоянного мониторинга реально просмотрено | 9 | **0** | **−9** |
+| Публикаций на стенах мониторинга просмотрено (`wall_items_fetched`) | 1 596 | **0** | **−1 596** |
+| Публикаций прошло детерминистический фильтр | 19 | **0** | **−19** |
+| Публикаций оценено OpenCode (`opencode_assessed`) | 19 | **0** | **−19** |
+| Публикаций отобрано OpenCode (`keep`) | 3 | **0** | **−3** |
 | Сообществ добавлено в будущий анализ crawler | 0 | **0** | **0** |
-| Профилей добавлено в будущий анализ crawler | 24 | **25** | **+1** |
-| Сообществ проанализировано crawler (triage_assessed) | 3 | **7** | **+4** |
-| Профилей проанализировано crawler (triage_assessed) | 7 | **8** | **+1** |
-| Сообществ отобрано crawler в постоянный мониторинг | 0 | **1** | **+1** |
+| Профилей добавлено в будущий анализ crawler | 25 | **21** | **−4** |
+| Сообществ проанализировано crawler (`triage_assessed`) | 7 | **1** | **−6** |
+| Профилей проанализировано crawler (`triage_assessed`) | 8 | **3** | **−5** |
+| Сообществ отобрано crawler в постоянный мониторинг | 1 | **0** | **−1** |
 | Профилей отобрано crawler в постоянный мониторинг | 0 | **0** | **0** |
 
-Дополнительная детализация v23, которую обязательно показывать рядом с таблицей:
+### Детализация последнего валидного run v25
 
-- Monitor: выбрано 14 сообществ и 14 профилей; просмотрено 10/14 и 9/14; blocked 0/0; 19 страниц стен; 1 596 wall items; 33 пропущено; 19 новых публикаций.
-- Deterministic filter: **19 pass / 0 reject**. В v23 это проверено по triage audit и потоку 19 новых публикаций → 19 OpenCode attempts; в текущем receipt отдельные persisted counters prefilter_passed/prefilter_excluded отсутствуют. Не выдавай derived значение за отдельное поле receipt; если audit не позволяет его подтвердить, показывай UNKNOWN и фиксируй gap.
-- OpenCode post decisions: **3 keep / 3 maybe / 13 exclude**, 19 assessed, 0 triage errors; final high-confidence gate **3 pass / 0 reject**. Физические model requests показывай отдельно: **34 attempts / 34 success / 0 quota rejection**, model opencode/deepseek-v4.1-flash-free.
-- Crawler: discovered **25** unique IDs; community root **1/1/0**, samples **7/7**, sample posts **35**, source decisions **7 assessed / 1 include / 0 review / 6 exclude / 0 blocked**; profile root **0/0/0**, samples **13 attempted / 8 completed / 5 blocked**, sample posts **32**, source decisions **8 assessed / 0 include / 2 review / 6 exclude / 5 blocked**. Всего crawler sample posts **67** — отдельно от 1 596 wall items мониторинга.
-- Backlog: communities **96→89 (−7)**; profiles **309→321 (+12)**. Показывай обе величины и дельты отдельно.
-- Shortlist: Preview **3**, все 3 проходят UR-025 и совпадают с текущими claimed rows; active queue **37** = 12 pending +25 claimed; 20 legacy abstained показываются отдельно.
-- Safety: VK reads **60**, rate-limited **false**, VK writes/comments/posts/replies **0**; Kaggle-local RKB reader unavailable (Notebook metric 0), while ChatGPT RKB MCP completed **6/6** searches / **18** passages for the v23 Preview; Web Search off/Web Fetch denied, actual calls **0**.
+- **Реестр / roster:** guide registry 209 = 110 communities + 99 personal profiles; permanent monitor roster after run 113 communities / 98 profiles. Crawler registry after run 112 communities / 393 profiles.
+- **Monitor:** selected 14 communities / 14 profiles; scanned 0 / 0; blocked 0 / 0. Wall pages/items/skipped/new posts: 0 / 0 / 0 / 0. Deterministic prefilter 0 pass / 0 reject. OpenCode post decisions 0 attempted / 0 assessed / 0 errors; keep/maybe/exclude 0 / 0 / 0; high-confidence gate 0 pass / 0 reject.
+- **Crawler (separate from monitor wall posts):** community roots 1 attempted / 1 scanned / 0 blocked; profile roots 0 / 0 / 0. Community samples 2 attempted / 2 completed / 10 posts; profile samples 3 attempted / 3 completed / 14 posts; crawler sample posts total 24. Community source triage 2 attempted / 1 assessed / 1 error; profile 3 / 3 / 0. Included/reviewed/excluded/blocked: communities 0 / 0 / 1 / 0; profiles 0 / 2 / 1 / 0. New crawler IDs: 0 communities / 21 profiles; permanent monitor additions 0 / 0.
+- **Backlog:** communities 89→88 (−1); profiles 321→339 (+18). This profile backlog growth is an explicit acceptance gap; do not hide it by combining populations or reducing discovery.
+- **Candidate queue:** pending before 12; enqueued 0; claimed in v25 0; pending after 12; Preview 0; RKB queries planned 0 / actual RKB MCP calls 0. The previously saved v23 Preview has its own separate RKB evidence receipt (6/6 successful searches, 18 passages); do not attribute those calls to v25.
+- **OpenCode physical source usage (not logical post decisions):** 6 attempts / 4 successes / 1 `provider_free_limit` / 1 timeout; 7 distinct IDs used, with `opencode/big-pickle` missing from the actual v25 run because the legacy `opencode_model` in the old private secret Dataset overrode launcher configuration. The v26 intent carried corrected primary + seven verified alternatives, but provider ERROR occurred before monitor execution; live eight-model rotation and timeout failover remain unverified.
+- **Safety:** Kaggle provider v25 COMPLETE; inner monitor PARTIAL at `opencode_timeout` / crawler source sampling. VK reads 11; `vk_rate_limited=false`; VK writes/comments/posts/replies 0. Web Search is disabled and Web Fetch denied by the tested notebook configuration. No v26 monitor/web/RKB inference metrics exist.
 
 ### Правила определения и публикации показателей
 
