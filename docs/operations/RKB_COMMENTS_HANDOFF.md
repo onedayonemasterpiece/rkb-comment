@@ -1,5 +1,19 @@
 # RKB Comments — canonical live handoff
 
+## Current execution override — v23 RKB MCP receipts refreshed; v25/v26 unchanged (2026-12-25)
+
+This newest per-window state supersedes older operational next steps below where they conflict.
+
+- PR #1 remains OPEN / unmerged; the live HEAD at start of this window was 1f05115b7a8b75cc591f894c2f6c17793f374325. Re-fetch before any later branch-dependent action. No code/test blobs changed in this window.
+- Latest valid data checkpoint remains v25, run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner monitor PARTIAL, SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; byte/SHA and receipt equality attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11.
+- v26 remains attempt 8/8, launcher observer TIMEOUT, official provider terminal ERROR, five required outputs missing, official manifest empty. No retry, v27 or ninth push.
+- The six exact v23 query-plan searches were re-executed through authorized Kalinigrad_base.search: 6 actual MCP calls, 6 successful, 0 failed, 18 result slots, all complete, observed data/projection seq 66155. New passage UUIDs, citations/pages and per-candidate relationship classifications are saved in docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md. Bastion remains contextual-only/partial for its specific drainage network; Rauschen route has contextual chronology but no direct Villa Mignon/Kessler identification; Kant has direct support for university timeline and burial location. No general Web Search.
+- v25 RKB MCP calls remain 0 because v25 produced no Preview candidates. The v23 MCP calls are ChatGPT-side evidence and are not written into Kaggle metrics.
+- Outstanding v18 six-post gold-set receipt gap remains: this predates persisted rkb_queries, so no exact old query plan can be claimed. Continue bounded searches from recorded post topics and record actual MCP calls; after that, perform separate read-only profile intake/assessment-capacity audit.
+- Preserve current metrics and scope: v25 guide roster 209 (110 communities/99 profiles), permanent monitor 113/98, crawler 112/393; monitor scanned 0/0; crawler pending communities 89→88 and profiles 321→339 (+18); queue active UR-025 failures 0 and duplicate owner_id+post_id pairs 0; VK writes/comments/posts/replies 0.
+- No Kaggle push/run/retry, RKB DB write, VK write, PR merge/deploy or shared-workspace mutation. Goal remains active/incomplete (goal_done=false).
+
+
 ## Final documentation readback — append-only records synchronized (2026-12-24)
 
 - The last pre-refresh live GitHub readback showed PR #1 OPEN / unmerged at `b102138034ca0a5e6937d2a8712b389143feae04`. This Handoff update itself creates another documentation-only commit; **fetch the actual live PR HEAD before any next branch-dependent action**, never reuse that SHA as a permanent pointer.
