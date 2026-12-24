@@ -573,3 +573,17 @@ v26 не включается в таблицу: у него отсутству�
 Дополнительный контекст v25: monitor selected 14 communities +14 profiles, scanned 0/0, blocked 0/0; wall pages/items/skipped/new posts 0/0/0/0. Crawler community roots 1 attempted /1 scanned /0 blocked; profile roots 0/0/0. Samples: communities 2/2 and 10 posts; profiles 3/3 and 14 posts. Crawler pending backlog: communities 89→88 (−1); profiles 321→339 (+18). OpenCode source requests 6 physical =4 success +1 provider_free_limit +1 timeout; logical source triage 5 attempted/4 assessed/1 error. Preview 0, UR-025 candidates 0, candidate queue 12 pending /0 claimed in this run /0 enqueued; actual RKB MCP queries/calls 0 because no Preview. VK reads 11, VK writes/comments/posts/replies 0. Do not interpret v25 as monitor cycle success: wall monitoring did not run. Source isolation and the corrected eight-model timeout fallback have not yet been live-validated by v26 because no Notebook outputs arrived.
 
 Goal remains active/incomplete (`goal_done=false`).
+
+
+## Current execution override — v26 final attempt exhausted (2026-12-24T19:38:10.762Z)
+
+This override supersedes the earlier v25/v26 preparation notes. UR-025 and all other shortlist rules remain unchanged.
+
+- The only remaining Kaggle push was consumed: v26 / attempt 8 of 8, existing private kernel ID 154177798. Its single push succeeded, but official SDK later confirmed provider terminal `ERROR`; outer launcher receipt is `TIMEOUT` because its 30-minute polling window ended first. No retry.
+- Output recovery produced a SQLite file (1,261,568 bytes; SHA prefix `9aefa96e`, exact full hash in `v26-recovery-analysis.json`) and OpenCode/monitor logs. Its run row `rkb-vk-monitor-20261224T185710Z` is `failed`, with error `ValueError: OpenCode output did not contain a JSON object`.
+- v26 required outputs `run-receipt.json`, `preview-outbox.json`, `triage-audit.json` are missing. Thus the recovered SQLite is diagnostic only; it is not an accepted checkpoint and was not promoted to Dataset.
+- v26 had reached three UR-025 candidate decisions in the recovered DB; without Preview, audit and required per-candidate RKB MCP receipts, these are not comment-ready and actual RKB MCP request count remains 0. No generic Web Search. VK writes/comments/posts/replies = 0.
+- Latest valid SQLite remains v25, **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, retained in existing state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` version 2 (ready, exact byte/SHA readback verified).
+- PR #1 remains open/unmerged. The code-bearing Notebook/test blobs remain the versions used for the 128/128 exact-head suite; no merge or deploy. Do not start v27, retry v26, or create another kernel. Push budget is exhausted.
+- Goal remains active/incomplete: five comparable accepted real runs, two consecutive clean audit runs, steady monitor wall coverage, non-growing separate community/profile crawler backlog, complete RKB enrichment for every Preview candidate, and accepted full metrics/evidence have not been achieved.
+
