@@ -401,3 +401,15 @@ This section supersedes the stale initial v19/0-of-8 launch note in §9 and any 
 - The v18 checkpoint Dataset remains byte-verified at 872,448 bytes / SHA-256 47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364, with metrics matched and six-candidate Preview. Reuse this exact lineage; never continue from v19/v20 partial SQLite.
 
 **Next action:** run the exact-head regression/full unit suite through an allowed branch route, fix the model-output validation failure from available evidence without relaxing UR-025, and re-attest v18 before considering v21 (attempt 3/8). Do not push another Kaggle version now, repeat v20, or claim acceptance. Lane remains active and goal_done=false.
+
+
+## Current execution override — 2026-12-24T14:09:05Z
+
+This update supersedes earlier §9/§9.35 next-action notes that predate the v21 launch and focused regression result.
+
+- Post-registration pushes: v19 = attempt 1/8 ERROR; v20 = attempt 2/8 ERROR; v21 = attempt **3/8**, now active. Do not repeat v19/v20 or create another run.
+- Current single job/operation: `job_d0a68c205fdf537a39ca3301` / `op_231ece3d36c7448857f9c261`; run `rkb-vk-comments-monitor-2612241401c76239`; kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798, version 21; patched Notebook blob `f9d57ce2126e0fbf7cda44038c50eec090682a7b`. Last recorded provider state: RUNNING at 2026-12-24T14:09:00.284092Z. No terminal artifacts/metrics are available; v21 is not counted as a comparable complete run.
+- v21 reuses the byte/SHA-verified v18 checkpoint Dataset `zigomaro/rkb-vk-comments-state-26122411272456c2` (872,448 bytes; SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`), not v19/v20 partial state. Guide registry read-only preflight count: 209 = 110 communities + 99 profiles.
+- Exact focused Notebook wiring suite on the patched code: 30/30 PASS, operation `op_9a087447f3219ce269380e54`. Full repo test/CI remains NOT RUN. Live external-search isolation still requires the actual v21 runtime logs/receipt.
+
+**Next action:** continue the same v21 job and reconcile every required artifact/metric/SQLite equality at terminal state. No additional push while active/unknown; preserve UR-025. Goal remains incomplete (`goal_done=false`).
