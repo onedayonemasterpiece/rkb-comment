@@ -224,20 +224,22 @@ The five-run window is the stability test; the eight-attempt ceiling makes the c
 
 ## 7. Required continuity and execution-first work cycle
 
-### Mandatory warm start — goal, journals, memory, then tools
+### Mandatory warm start — restore journal and shared memory first
 
-**This is the first action of every new window. Do not start with general tool discovery, project searches, Kaggle connector checks, workspace exploration or a fresh investigation of how this project launches.** The project identity and standard route are already established and must be inherited from the records below.
+**This is the first action of every new window. Restore the saved project context before reasoning about the task. Do not begin with tool discovery, project searches, Kaggle connector checks, workspace exploration, SDK introspection or a fresh investigation of how to launch the Notebook.** The project identity and execution route are already established below and in the current handoff.
 
 Read in this exact order, before changing files or starting runtime work:
 
-1. **Goal and acceptance:** read `docs/operations/SHORTLIST_GOAL.md` sections 1–6 and this section 7. Establish the exact objective, boundaries, finite acceptance criteria, attempt ceiling and current execution-cycle rule. The purpose is to produce a growing, high-quality VK shortlist through the monitor and crawler; it is not to write comments or publish.
-2. **Action / operation journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to identify the latest completed action, current active/uncertain job, saved operation IDs, exact failures, rejected routes and next action. This append-only journal is the history of what windows actually did. Do not rediscover or repeat a completed operation merely because a new chat started.
-3. **Live handoff / shared memory:** read `docs/operations/RKB_COMMENTS_HANDOFF.md` next. It is the compact current truth: project identity, standard runtime route, active operation, latest checkpoint, current blocker, decisions and immediate next action. Reconcile it against the most recent Worklog entry; append a correction if they disagree rather than silently reverting to an older state.
-4. **Evidence ledger:** open only the exact `RESTORE_CONTEXT.md` sections and durable operation receipts linked from that handoff/worklog entry. Do not reread the entire chronology or start broad artifact searches when an exact receipt and evidence pointer already exist.
-5. **Project and runtime instructions:** only now read any not-yet-read or changed project `AGENTS.md`, the applicable runbook, and the Kaggle warm-debugging skill references. Reuse the already recorded read/version evidence while the checkout and pinned skill source are unchanged; reread only when the source/version changed or the next operation genuinely requires it.
-6. **One targeted live reconciliation:** after inheriting the saved state, perform only the narrow read needed to establish what may have changed since that evidence (for example, whether the recorded Kaggle job is still active). Do not re-probe stable project identity, credentials, connector availability or the standard launch route.
+1. **Action / operation journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to recover the last completed action, active/uncertain job, exact saved operation IDs and receipts, concrete findings, rejected routes, current blocker and next action. This is the record of what actually happened; do not substitute chat memory, an old Launcher status or a stale prompt.
+2. **Live handoff / shared memory:** read the current execution-state and next-action sections of `docs/operations/RKB_COMMENTS_HANDOFF.md`. Reconcile them with the newest Worklog entry. If they conflict, prefer the newest exact evidence, append a correction and refresh the handoff before dependent work. This step restores the shared memory and continuation point.
+3. **Goal and acceptance:** now read `docs/operations/SHORTLIST_GOAL.md` sections 1–7. Establish scope, exclusions, finite acceptance criteria, the eight-attempt ceiling and the continuous tune → test → run → debug cycle. The goal is the VK shortlist through monitor and crawler; it is not to write comments or publish.
+4. **Evidence ledger:** open only the exact `RESTORE_CONTEXT.md` sections and saved operation receipts linked from the Worklog/Handoff. Reuse exact operation IDs. Do not reconstruct history, repeat completed analysis or search broadly when a precise evidence pointer is already saved.
+5. **Project/runtime instructions:** read `AGENTS.md`, the runbook or Kaggle warm-debugging skill only if the relevant source changed, has not yet been read, or the next concrete operation requires it. Reuse prior read/version evidence while unchanged.
+6. **One targeted live reconciliation:** only after restoring the journal, handoff and goal, perform the narrow live read needed for the next action. Never rediscover the established launcher, generic Kaggle SDK/API methods, kernel identity or credentials. Do not perform SDK introspection or study how to launch a Notebook when the saved route and exact next operation are already documented.
 
-If a window has only time for one preparation step, it must read the goal, latest Worklog entries and current handoff—not spend that time searching tools or rediscovering the environment. Save a newly discovered fact in the Worklog immediately, then refresh the handoff if the current state or next action changed.
+**Fixed execution route:** the existing RKB launcher in DevCoveer workspace `regional-knowledge-base`, using its official Kaggle Python SDK/CLI path and the existing private kernel `zigomaro/rkb-vk-comments-monitor`. This is a settled project fact, not a research task. A new window must follow the exact next action recorded in Worklog/Handoff; it must not spend its run discovering or re-proving this route.
+
+If a window has time for only one preparation step, read the newest Worklog and current Handoff first. Preserve their active operation IDs and checkpoint boundary. Save each new material fact in the Worklog immediately, then refresh the handoff if state or next action changes.
 
 ### Known project identity and standard execution route — do not rediscover
 
