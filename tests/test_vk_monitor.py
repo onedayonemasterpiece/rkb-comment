@@ -149,6 +149,7 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(should_request_visual_review(post, {**triage, "history_relevance": "none"}))
         self.assertFalse(should_request_visual_review(post, {**triage, "historical_anchor": "uncertain"}))
         self.assertFalse(should_request_visual_review(post, {**triage, "commentability": "low"}))
+        self.assertFalse(should_request_visual_review(post, {**triage, "social_fit": "intrusive"}))
 
     def test_shortlist_gate_requires_post_anchor_or_source_supported_rkb_anchor(self):
         base = {
@@ -161,6 +162,9 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(high_confidence_comment_candidate({**base, "commentability": "medium"}))
         self.assertFalse(high_confidence_comment_candidate({**base, "media_unverified": True}))
         self.assertFalse(high_confidence_comment_candidate({**base, "decision": "maybe"}))
+        self.assertFalse(high_confidence_comment_candidate({**base, "social_fit": "intrusive"}))
+        self.assertTrue(high_confidence_comment_candidate({**base, "social_fit": "sensitive"}))
+        self.assertTrue(high_confidence_comment_candidate({**base, "social_fit": "appropriate"}))
         supported_maybe = {
             **base, "decision": "maybe", "history_relevance": "plausible",
             "historical_anchor": "none", "commentability": "medium",
@@ -168,6 +172,7 @@ class VKMonitorTests(unittest.TestCase):
                 "supporting_passage_ids": ["passage-1"], "anchor_strength": "strong", "commentability": "high"},
         }
         self.assertTrue(high_confidence_comment_candidate(supported_maybe))
+        self.assertFalse(high_confidence_comment_candidate({**supported_maybe, "social_fit": "intrusive"}))
         for status in ("partial", "not_found_in_checked_queries", "not_searchable"):
             self.assertFalse(high_confidence_comment_candidate({**base, "rkb_screening": {"status": status}}))
         self.assertTrue(high_confidence_comment_candidate({**base, "rkb_screening": {"status": "unavailable"}}))
@@ -284,7 +289,9 @@ class VKMonitorTests(unittest.TestCase):
         answer = {
             "post_id": 905, "decision": "maybe", "history_relevance": "plausible",
             "regional_relevance": "implicit", "historical_anchor": "plausible",
-            "commentability": "medium", "media_unverified": False, "score": 54,
+            "commentability": "medium", "social_fit": "appropriate",
+            "social_fit_reason": "Пост образовательный и приглашает к разговору об истории.",
+            "media_unverified": False, "score": 54,
             "reason": "Местный контекст вероятен, хотя в тексте нет названия города.",
             "signals": ["implicit_local_context"],
         }
@@ -296,6 +303,19 @@ class VKMonitorTests(unittest.TestCase):
         checked = validate_opencode_triage(parsed, expected_post_id=905)
         self.assertEqual(checked["decision"], "maybe")
         self.assertEqual(checked["regional_relevance"], "implicit")
+        self.assertEqual(checked["social_fit"], "appropriate")
+        self.assertTrue(checked["social_fit_reason"])
+
+    def test_opencode_triage_rejects_invalid_social_fit(self):
+        value = {
+            "post_id": 905, "decision": "keep", "history_relevance": "strong",
+            "regional_relevance": "explicit", "historical_anchor": "strong",
+            "commentability": "high", "social_fit": "maybe",
+            "social_fit_reason": "Неопределённое поле.",
+            "media_unverified": False, "score": 90, "reason": "Историческая тема.",
+        }
+        with self.assertRaisesRegex(ValueError, "social_fit"):
+            validate_opencode_triage(value, expected_post_id=905)
 
     def test_opencode_triage_rejects_mismatched_post_identity(self):
         with self.assertRaises(ValueError):
@@ -312,7 +332,9 @@ class VKMonitorTests(unittest.TestCase):
             "opencode": {
                 "post_id": 907, "decision": "keep", "history_relevance": "strong",
                 "regional_relevance": "implicit", "historical_anchor": "strong",
-                "commentability": "high", "media_unverified": False, "score": 91,
+                "commentability": "high", "social_fit": "sensitive",
+                "social_fit_reason": "Пост о восстановлении объекта наследия; уместность потребует осторожной проверки.",
+                "media_unverified": False, "score": 91,
                 "reason": "The local context is implied.", "signals": ["implicit_context"],
             },
             "opencode_cli_version": "2.6.4", "opencode_model": "opencode/big-pickle",

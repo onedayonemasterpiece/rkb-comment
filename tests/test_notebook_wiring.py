@@ -214,6 +214,9 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('"opencode_cli_version"', cells)
         self.assertIn("historical_anchor", cells)
         self.assertIn("commentability", cells)
+        self.assertIn("social_fit", cells)
+        self.assertIn("social_fit_reason", cells)
+        self.assertIn("срочная помощь", cells) 
         self.assertIn("maybe", cells)
 
     def test_vk_reader_has_conservative_pacing_and_stops_on_rate_limit(self):
@@ -351,6 +354,8 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
         self.assertIn("run_opencode_rkb_screening", runtime)
         self.assertIn("local_rkb_reader_not_bound", runtime)
         self.assertIn("validate_assessment", runtime)
+        self.assertIn('if triage.get("social_fit") == "intrusive"', runtime)
+        self.assertIn('refined["social_fit"] = initial_triage["social_fit"]', runtime)
 
     def test_rkb_screen_runs_after_optional_visual_refinement(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))

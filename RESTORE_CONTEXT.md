@@ -1128,3 +1128,17 @@ The prior statements in §§9.22–9.24 that the exact Dataset reference was unk
 - Current branch head for this handoff: dc7f9606837d1c41d4a9e88cab69498a3880ecbc. The associated PR body was deduplicated and now contains one current handoff section.
 - Latest code/test commit remains 1ad974d7254887384f6b35e7454d8425f6a44a07; GitHub Actions workflow 51481425833 / job 159094672702 passed compile and unit tests. Commits after that code/test head, including this Dataset-pin handoff, are documentation-only. No claim is made that this docs-only HEAD itself ran the code CI.
 - This pin-finding update changed project documentation only; the Notebook, monitor code, kernel metadata and runtime were not changed. No Kaggle run, Dataset restore, PostgreSQL startup, BGE load, VK post or VK comment was triggered.
+
+
+## 9.26. Social-fit signal separated from historical commentability — 24.12.2026
+
+The first OpenCode triage now emits two additional fields:
+
+- \`social_fit\`: \`appropriate\`, \`sensitive\`, \`intrusive\`, or \`uncertain\`;
+- \`social_fit_reason\`: a bounded explanation tied to the primary purpose of the current post and original repost context.
+
+This is separate from \`historical_anchor\` and \`commentability\`: a post may have a strong, source-verifiable historical fact but still be a poor place to insert it. An explicitly \`intrusive\` assessment is excluded before visual review and local RKB search, and the high-confidence shortlist gate rejects it. \`sensitive\` remains reviewable; it is not an automatic rejection. Historical preservation/restoration appeals are not treated as intrusive merely because they ask for donations when the historical context directly supports the same purpose. Explicit appeals for unrelated urgent personal help, treatment, family emergencies, or condolences are the typical intrusive cases when a history aside would distract.
+
+The optional vision pass preserves the original text-derived \`social_fit\` fields unchanged; an image cannot reclassify the social purpose of a post. The scheduled ChatGPT task remains the final full-context decision-maker and may still abstain on a sensitive candidate.
+
+This change does not add a VK write path, a publish capability, a new service, or a new Kaggle run. The social fields are persisted inside the existing triage JSON / audit payload. Unit and Notebook-wiring tests are added; see the CI receipt recorded after the code commit.

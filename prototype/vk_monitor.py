@@ -311,6 +311,12 @@ def validate_opencode_triage(
         raise ValueError("OpenCode historical_anchor is invalid")
     if commentability not in {"high", "medium", "low"}:
         raise ValueError("OpenCode commentability is invalid")
+    social_fit = result.get("social_fit")
+    if social_fit not in {"appropriate", "sensitive", "intrusive", "uncertain"}:
+        raise ValueError("OpenCode social_fit is invalid")
+    social_fit_reason = result.get("social_fit_reason")
+    if not isinstance(social_fit_reason, str) or not social_fit_reason.strip():
+        raise ValueError("OpenCode social_fit_reason is required")
     media_unverified = result.get("media_unverified")
     if type(media_unverified) is not bool:
         raise ValueError("OpenCode media_unverified must be boolean")
@@ -345,6 +351,8 @@ def validate_opencode_triage(
         "regional_relevance": region,
         "historical_anchor": historical_anchor,
         "commentability": commentability,
+        "social_fit": social_fit,
+        "social_fit_reason": social_fit_reason.strip()[:300],
         "media_unverified": media_unverified,
         "score": score,
         "reason": reason.strip()[:500],
@@ -359,6 +367,8 @@ def validate_opencode_triage(
 
 def should_request_visual_review(post: Mapping[str, Any], triage: Mapping[str, Any]) -> bool:
     """Vision is optional and only useful after text already establishes local history context."""
+    if triage.get("social_fit") == "intrusive":
+        return False
     if triage.get("visual_review") == "none":
         return False
     if triage.get("visual_review") not in {
@@ -421,7 +431,9 @@ def accept_visual_triage_refinement(
 
 
 def high_confidence_comment_candidate(triage: Mapping[str, Any]) -> bool:
-    """Require a strong post anchor or a strong source-backed RKB anchor."""
+    """Require a strong historical anchor and no explicitly intrusive social fit."""
+    if triage.get("social_fit") == "intrusive":
+        return False
     screening = triage.get("rkb_screening")
     if isinstance(screening, Mapping):
         status = screening.get("status")

@@ -197,6 +197,8 @@ ChatGPT отвечает за полную фактологическую про
 
 The Notebook shortlist is a routing aid, not permission to comment. For every candidate selected for a scheduled ChatGPT review:
 
+The triage JSON also carries `social_fit` (`appropriate`, `sensitive`, `intrusive`, `uncertain`) and `social_fit_reason`. Treat this as a routing signal, not as historical evidence: an `intrusive` personal-appeal context normally means abstain; `sensitive` requires closer reading; an appeal to preserve/restore the exact heritage object may still be directly relevant. Re-evaluate from the full post, source thread and actual purpose; do not blindly copy the model label.
+
 1. Read the full current VK post and its original repost/source context. Preserve the exact publication timestamp; resolve relative dates such as “today”, “last year” or “on this day” against that timestamp, not the review date.
 2. Search RKB using the planned queries and inspect the actual returned source passages. Confirm the identity of the exact building, person, event, institution or object. A different building in the same district, a general city history passage or a similar-sounding title is context only, not direct support. Record real source/passage references; do not cite passage IDs that were not returned.
 3. Treat retrieval states precisely: direct same-subject evidence may support a draft; context-only/incidental overlap cannot support a factual claim about the target; an empty bounded top-k result means only “not found in the checked queries”; failed/incomplete retrieval means “unavailable/partial”, never “RKB has no material”. If the local reader is unbound, use the existing full RKB search route rather than accepting an empty local result.

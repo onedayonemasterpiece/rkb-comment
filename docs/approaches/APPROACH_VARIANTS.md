@@ -269,3 +269,8 @@ Gate сохраняет строгий прежний `keep` при недост
 The old uncertainty about the PG Dataset slug/version is resolved by a read-only check through the RKB publisher's own dedicated Kaggle identity: zigomaro/rkb-pg-checkpoints@1164, base_sequence=62462, database generation rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50, schema 49, PG 17.11, pgvector 0.8.4. Manifest and source-control bytes were verified by the publisher; the 8.29 GB archive itself was not downloaded.
 
 The RKB current/successor controller targets v458/v459 had already frozen Dataset v1163, so those targets were not changed. The new reader must pin v1164 independently to the exact rkb-comment consumer notebook version/run using the existing Stage0 version-qualified Dataset mechanism; a floating slug is not acceptable. The tested async bridge remains unbound until the actual run attestation, native PG restore, pinned BGE runtime, gold-set comparison and RSS/disk/latency acceptance pass. See [RKB_LOCAL_DATASET_PIN_20261224.md](RKB_LOCAL_DATASET_PIN_20261224.md) for hashes and the exact implementation boundary.
+
+
+## 17. Social suitability as a separate pre-search triage axis — 24.12.2026
+
+The first OpenCode pass now emits a validated \`social_fit\` / \`social_fit_reason\` independently from historical anchor and commentability. Explicitly intrusive personal-help/emergency/condolence contexts are stopped before optional vision review and RKB search, saving model/search work and keeping the candidate funnel socially appropriate. \`sensitive\` is not auto-rejected; it remains a final ChatGPT decision. Heritage-restoration appeals are not automatically intrusive when the historical context is directly tied to the appeal. No publisher or VK writer is added.
