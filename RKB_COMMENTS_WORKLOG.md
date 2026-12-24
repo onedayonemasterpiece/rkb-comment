@@ -748,3 +748,11 @@ Goal/lane/job: `rkb-comments` / `comments` / `0ba42fe4-2c0d-4d9b-9092-fbf3504994
 - No source/code change is justified by this reconciliation. Save this evidence and the updated handoff on the existing PR branch; the resulting normal PR synchronization should cause its already-defined unit-test workflow to run against the exact updated branch head. Read the resulting run by exact head before treating the regression test as passed.
 - Only after that test passes, re-attest/reuse the exact v18 checkpoint through the existing permitted launcher path and consider one post-fix full run as attempt 2/8. Never repeat v19, never launch from the failed v19 partial DB, and do not bypass the checkpoint guard.
 - No Kaggle push, VK write, comment/post, source edit, merge or deployment occurred in this window. Acceptance remains incomplete: post-fix real run, five comparable balanced runs and queue stability, full visual/manual audit, calibration correction closure, and two consecutive final clean audited runs are all still unproven.
+
+
+## 2026-12-24T12:06:00Z — final branch-head CI state checked after checkpoint writes
+
+- After the Worklog and Handoff writes, the current PR branch head is 49620308657a7fa8e22043e11fbf2a0ebc7d4789. Exact commit workflow lookup returned no runs for events pull_request or push; combined status for this SHA also returned an empty statuses array. PR #1 remains open/unmerged, and the head matches the latest handoff checkpoint commit.
+- Therefore the repository's configured PR unit-test workflow has **not** produced a run for the final branch head. The existing regression test is present in the branch but remains NOT EXECUTED / NOT PASSED. No substitute test was run in regional-knowledge-base because it is not the rkb-comment source checkout.
+- No workflow was manually dispatched: the checked-in unit-tests.yml exposes pull_request and push-to-main triggers, not a workflow_dispatch trigger, and no existing run/job exists to rerun. No workflow configuration change was made just to manufacture a trigger.
+- Next: use the normal PR synchronization/Actions route when available and inspect exact-head run results. Only after tests pass and v18 checkpoint bytes are re-attested may the next full Kaggle run be considered as attempt 2/8. v19 remains terminal ERROR, attempt 1/8; lane acceptance remains incomplete.
