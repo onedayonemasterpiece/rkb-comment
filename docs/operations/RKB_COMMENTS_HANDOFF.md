@@ -1,6 +1,6 @@
 # RKB Comments — canonical live handoff
 
-Updated: 24 December 2026 — v26 failure diagnosed; exact-head tests 129/129; attempt 8/8 exhausted
+Updated: 24 December 2026 — v25 checkpoint re-attested; v26 terminal ERROR; attempt 8/8 exhausted
 Goal ID: `rkb-comments`  
 Lane: `comments`  
 Repository: `onedayonemasterpiece/rkb-comment`  
@@ -8,6 +8,19 @@ Branch: `chatgpt/restore-kaggle-control-plane-20261222`
 PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/pull/1)
 
 This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text
+
+## Current execution override — v25 checkpoint byte-re-attested; source-isolation/profile queue reviewed (24 December 2026)
+
+This newest window re-attests the existing v25 checkpoint and refreshes the branch/code pointer. It does not create a new monitor run or change the eight-attempt Kaggle budget.
+
+- **PR/code binding:** PR #1 was open/unmerged at code-inspection HEAD `74221f6f3e235bdd6a84dac3bea9edf9d61a63a8`. Live Notebook/test/module blobs were `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`, `cb3b4adc4fcb490d499471805ca4bd54d5441c25`; monitor tests blob `ecaab67c025f68cd41f8071b2e66659b86bc072d`. These Notebook/test blobs are unchanged from the exact code revision covered by the saved isolated suite **129/129 PASS** (job `job_9fa06ffa67a25912c57818e3`, op `op_8fd91db731560ffcacba2ec5`); compileall previously exited 0 (op `op_624c18bd098742b14614cbea`). Intervening branch movement is documentation-only; no new CI result is claimed.
+- **Durable worklog:** this window's append is in root `RKB_COMMENTS_WORKLOG.md`, commit `e73d12628af800f7cb3d94b44db09a016ba2ea56`, new blob `17a690ba6c57554696563a3de18f96c1fb2613c6`; remote readback contains the complete entry.
+- **v25 checkpoint re-attestation:** existing read-only `attest-v25.py` completed exit 0 in 70 ms, operation `op_ac7fdd5f4f92d13cfccd6d7c`; all 11/11 assertions passed. Latest valid run remains `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner partial, SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Exact SQLite receipt/readback, integrity, unique run row, `runs.metrics_json` ↔ run receipt/launcher metrics and all required outputs match.
+- **v26:** still final attempt **8/8**, provider terminal ERROR after the original launcher TIMEOUT. Official manifest is empty; required outputs are absent. Recovered diagnostic SQLite is failed/non-checkpoint and cannot replace v25. No v27, retry, second kernel or new Dataset.
+- **Source isolation:** current Notebook sets `websearch=false` and denies `webfetch`, `websearch.use`, `tool.use:websearch:*` and `tool.use:webfetch:*`; wiring test `test_opencode_runtime_disables_external_web_search_and_fetch` asserts these settings. This is source/test evidence, not proof from a post-fix live Kaggle execution. The separate RKB MCP stage previously completed 6/6 searches / 18 passages for three v23 Preview candidates. v25 Preview count is 0 (RKB calls 0); v26 diagnostic gate rows are not valid Preview candidates.
+- **Profile crawler:** the current FIFO/round-robin implementation rotates `members`, `followers`, `friends`, `subscriptions` using persisted `profile_sample_last_relation`; existing tests cover relation discovery, rotation and retry-after-interruption. v25 profile backlog is 321→339 (+18), with 21 profiles added and 3 triaged. A single valid run does not justify cap changes; do not tune caps or weaken UR-025.
+- **No side effects:** no Kaggle push/run/retry, VK writes/comments/posts/replies, RKB database writes, PR merge or deploy. Shared tracked-workspace digest and unrelated dirty files/worktrees remain untouched.
+- Goal remains active/incomplete (`goal_done=false`). Continue with offline comparison of retained full audits and crawler intake/assessment balance. Fetch PR HEAD live in the next window; do not rely on the code-inspection SHA above as a permanent head.
 
 ## Current execution override — invalid-JSON partial/export path verified offline (24 December 2026)
 
