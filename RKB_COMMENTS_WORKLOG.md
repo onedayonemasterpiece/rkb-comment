@@ -104,3 +104,16 @@ Goal: rkb-comments; lane: comments; chat: https://chatgpt.com/c/6b2cf1bb-f660-83
 ### Next action
 
 - Carry main's §13 into the PR branch RESTORE_CONTEXT without dropping the branch-only §§9.18–9.31; then record this v18 reconciliation in RESTORE_CONTEXT and refresh the live handoff. Trigger/inspect the normal PR unit-test workflow on the resulting exact branch HEAD. Keep goal_done=false.
+
+
+## 2026-12-24T10:31:29.397Z — owner-directed progress-first launch cycle
+
+- **Window / identity:** interactive owner-directed prompt revision for goal rkb-comments, lane comments; not a scheduled Kaggle execution window.
+- **Observation (fact):** the owner reports that scheduled windows are spending too much time on small status/checklist tasks and can complete many windows without a productive Kaggle run. The current goal contract already calls this an execution goal, but its wording still permits separate analysis, test, audit and readiness windows and says to launch only "when ... allow it" without making the next real run the default outcome.
+- **Evidence:** owner-provided latest window report; current SHORTLIST_GOAL.md §7 and its phrase "when the provider and kernel state allow it"; current handoff's 20-minute policy; latest v18 / pre-v19 state recorded in the handoff and recent Worklog entries.
+- **Interpretation:** the execution prompt is too permissive about preparatory work becoming the deliverable. That can fragment one calibration iteration across many scheduled windows and lose the primary objective: tune or improve the monitor/crawler, run the real workload, debug its metrics and output, then tune again.
+- **Decision:** change the operating contract to a progress-first tune → test → real Kaggle run → inspect/debug → tune loop. A window should normally produce one launched and inspected real run; when no code/config change is justified, run the next comparable measurement using the current configuration. Batch tests and launch in the same window where safe. Do not duplicate an active/uncertain run. Permit a no-run window only to remove a specific real blocker or inspect an already active run; do not repeat the same blocker/status investigation in later ticks. If a blocker survives one focused recovery iteration, record the exact failed route/evidence and report blocked/pause rather than continuing status-only windows.
+- **Alternatives rejected:** making a code diff every window; launching a smoke/empty run just to create activity; forcing a new Kaggle launch while another run is active/uncertain; adding new scheduler/queue/lock/recovery services; treating CI, documentation or a status read as the product result.
+- **Changed:** this decision is being recorded first; the corresponding launch contract is now being updated in SHORTLIST_GOAL.md and the canonical RKB_COMMENTS_HANDOFF.md. No Notebook/source code, Kaggle state, launcher interval, PR merge/deploy or VK state is changed.
+- **Verification:** pending remote readback of all three updated documents and confirmation that the goal_ref still points at the same live handoff.
+- **Next action:** next rkb-comments/comments window must execute the integrated current-code test + exact v18 checkpoint/kernel reconciliation + v19 run when safe, then inspect the terminal receipt and metrics. It must not split those steps into repeated status-only windows.
