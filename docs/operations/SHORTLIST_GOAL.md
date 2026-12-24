@@ -224,6 +224,44 @@ The five-run window is the stability test; the eight-attempt ceiling makes the c
 
 ## 7. Required continuity and execution-first work cycle
 
+### Mandatory warm start — goal, journals, memory, then tools
+
+**This is the first action of every new window. Do not start with general tool discovery, project searches, Kaggle connector checks, workspace exploration or a fresh investigation of how this project launches.** The project identity and standard route are already established and must be inherited from the records below.
+
+Read in this exact order, before changing files or starting runtime work:
+
+1. **Goal and acceptance:** read `docs/operations/SHORTLIST_GOAL.md` sections 1–6 and this section 7. Establish the exact objective, boundaries, finite acceptance criteria, attempt ceiling and current execution-cycle rule. The purpose is to produce a growing, high-quality VK shortlist through the monitor and crawler; it is not to write comments or publish.
+2. **Action / operation journal:** read the newest entries of `RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to identify the latest completed action, current active/uncertain job, saved operation IDs, exact failures, rejected routes and next action. This append-only journal is the history of what windows actually did. Do not rediscover or repeat a completed operation merely because a new chat started.
+3. **Live handoff / shared memory:** read `docs/operations/RKB_COMMENTS_HANDOFF.md` next. It is the compact current truth: project identity, standard runtime route, active operation, latest checkpoint, current blocker, decisions and immediate next action. Reconcile it against the most recent Worklog entry; append a correction if they disagree rather than silently reverting to an older state.
+4. **Evidence ledger:** open only the exact `RESTORE_CONTEXT.md` sections and durable operation receipts linked from that handoff/worklog entry. Do not reread the entire chronology or start broad artifact searches when an exact receipt and evidence pointer already exist.
+5. **Project and runtime instructions:** only now read any not-yet-read or changed project `AGENTS.md`, the applicable runbook, and the Kaggle warm-debugging skill references. Reuse the already recorded read/version evidence while the checkout and pinned skill source are unchanged; reread only when the source/version changed or the next operation genuinely requires it.
+6. **One targeted live reconciliation:** after inheriting the saved state, perform only the narrow read needed to establish what may have changed since that evidence (for example, whether the recorded Kaggle job is still active). Do not re-probe stable project identity, credentials, connector availability or the standard launch route.
+
+If a window has only time for one preparation step, it must read the goal, latest Worklog entries and current handoff—not spend that time searching tools or rediscovering the environment. Save a newly discovered fact in the Worklog immediately, then refresh the handoff if the current state or next action changed.
+
+### Known project identity and standard execution route — do not rediscover
+
+- **Goal / lane:** `rkb-comments` / `comments`.
+- **Code repository:** `onedayonemasterpiece/rkb-comment`; current work stays on PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`. Never merge or deploy as part of this goal.
+- **Execution workspace:** DevCoveer project `regional-knowledge-base`, physical workspace `/home/dev/projects/regional-knowledge-base`. It is the established RKB runtime/launcher workspace, even though it is not a local clone of the `rkb-comment` code repository.
+- **Kaggle route:** the existing RKB launcher in that DevCoveer workspace, using its official Kaggle Python SDK/CLI path. **Do not use the ChatGPT Kaggle connector, invent another launcher, or spend a window searching for a generic Kaggle route.**
+- **Stable private monitor kernel:** owner `zigomaro`, slug `rkb-vk-comments-monitor`, kernel ID `154177798`. Run versions belong to this same slug; do not create a new slug per iteration.
+- **Runtime instructions:** workspace `AGENTS.md`; `.agents/skills/kaggle-warm-debugging/SKILL.md`; applicable references `rkb-profile.md`, `lifecycle.md`, `evidence.md`. These locations and their purpose are known. The project AGENTS directs agents to its canonical RKB handoff §0; follow that instead of searching from scratch.
+- **Previously saved authoritative operations:** operation sequence `77385` / `op_b535dc8dacc6cdfdeabc5652` is the recorded read-only v18 kernel identity/status receipt; `op_b880db7c69871b0a86507dba` is the recorded successful independent SQLite readback. Their exact findings and limitations are in the latest Worklog and `RESTORE_CONTEXT.md` §§9.32–9.33.
+- **Known exact limitation:** the one recorded direct `list_notebook_session_output(owner=zigomaro, kernel=rkb-vk-comments-monitor, version=v18)` attempt returned `Permission 'kernels.get' was denied`. Do not repeat that exact denied route or equivalent endpoint probes. The open question is the specifically supported existing RKB launcher/artifact path for the exact checkpoint bytes—not how this project generally accesses Kaggle.
+- **Latest saved checkpoint:** v18, inner run `rkb-vk-monitor-20261223T233538Z`; historical SQLite readback was 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`. A hash/readback receipt is not the database bytes; do not fabricate or substitute an empty DB. Read the current Worklog/handoff before treating this historical state as current.
+
+### Shared-workspace and dirty-checkout rule
+
+A dirty Git worktree is **not** by itself evidence that the workspace is unrelated, contaminated, unsafe, or unusable. `regional-knowledge-base` is the known RKB execution workspace; ongoing RKB windows and other streaming RKB work may leave legitimate in-progress changes there.
+
+- Do not reject the standard workspace, search for a different launcher, or label the entire checkout "unrelated" merely because `git status` is dirty or the repository name differs from `rkb-comment`.
+- First compare the exact changed paths and diffs with the newest Worklog/handoff, active task identities, launcher operation receipts and known workspace responsibilities. Classify ownership **per path**, not per checkout. A shared workspace may contain multiple concurrent RKB workstreams.
+- Treat changes with uncertain provenance as inherited in-progress work: preserve them and avoid destructive or conflicting writes until ownership is clear. Never run `git clean`, `git reset --hard`, restore/discard, stash, branch switch, or delete files as a "cleanup" for this goal.
+- The `rkb-comment` repository branch remains the source-code/PR home for this monitor. The `regional-knowledge-base` workspace remains the established RKB runtime/launcher and may contain runtime-side streaming work. Do not confuse these roles; do not edit unrelated files in the runtime repository, but do use its already established read-only and launcher operations.
+- Earlier blanket descriptions of this workspace as "unrelated dirty changes" are superseded by the owner's correction. They are historical observations, not a current ownership verdict. Do not repeat that classification without path-level evidence.
+
+
 ### Owner's execution-first instruction
 
 This is a live tuning and measurement goal, not an open-ended analysis, documentation or readiness-review project. Its purpose is to improve balanced monitor/crawler throughput and shortlist quality using real run evidence and to complete the finite acceptance criteria in §6.
