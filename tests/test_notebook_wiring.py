@@ -369,6 +369,24 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('relations = ["members"]', module)
         self.assertIn("count=25", module)
 
+    def test_opencode_runtime_disables_external_web_search_and_fetch(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+        config_assignment = next(
+            node for node in tree.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_TOOL_CONFIG" for target in node.targets)
+        )
+        config = ast.literal_eval(config_assignment.value)
+        self.assertIs(config["websearch"], False)
+        self.assertEqual(config["policies"], [
+            {"action": "tool.use", "resource": "webfetch:*", "effect": "deny"},
+        ])
+        self.assertIn('OPENCODE_CONFIG_DIR = Path(OPENCODE_ENV["OPENCODE_CONFIG_DIR"])', runtime)
+        write_config = '(OPENCODE_CONFIG_DIR / "opencode.json").write_text('
+        self.assertIn(write_config, runtime)
+        self.assertLess(runtime.index(write_config), runtime.index("install_result = subprocess.run("))
     def test_notebook_does_not_fetch_private_github_sources_at_runtime(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
