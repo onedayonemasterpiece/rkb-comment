@@ -46,6 +46,8 @@
 
 > **Входной checkpoint:** v15 SQLite 819 200 bytes, SHA256 `413e3dbfb6ae7af57a1495bff3f005909b56bb1d6d45766857335612b26cd1f4`. Использовался ровно этот файл. Smoke v16/v17 были отдельными диагностическими versions того же kernel slug; v18 восстановил мониторинг на исходном checkpoint.
 
+RKB-stage groundwork is now present in the branch: the first triage can prepare up to two targeted RKB queries, returned hybrid passages are validated against exact passage IDs, and a source-backed `maybe` can pass the shortlist gate. The local `RKB_LOCAL_SEARCH` runtime is **not bound yet**; an unavailable reader falls back to the existing strict textual gate. This is not a live acceptance of the RKB filter. v18 remains the latest live monitor run; no new Kaggle version was started.
+
 PR #1 остаётся открытым, не merged; production/schedule и VK write path остаются выключенными. Полные receipts и per-model ledger: [RESTORE_CONTEXT §9.18](RESTORE_CONTEXT.md#918-live-kaggle-monitor-v18-clean-signed-out-opencode--24122026), [OpenCode free-model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
 ### Новый live Kaggle triage — 22.12.2026

@@ -246,3 +246,12 @@ Metric contract live accepted in v14:
 - Preview candidate_count=0 and no VK comments/posts were sent. The four v13 claimed candidates remain in SQLite.
 
 V14 SQLite checkpoint: 819,200 bytes, SHA256 5dcf608ebb7cfa1d1a3207877d8dff731d31ff54ccb6d67035396a1dcce8e626. This is the latest saved state. Do not revert to v13 or older; however, defer the next live run until there is evidence that provider capacity is available. Full receipts and database reconciliation: RESTORE_CONTEXT.md §9.15.
+
+
+## Двухэтапная историческая опора через РКБ
+
+Первый OpenCode triage формирует не более двух адресных `rkb_queries`; отдельный запрос к модели для планирования не нужен. При наличии результата локального hybrid search OpenCode получает до шести source-bound passages (до 1200 символов каждый) и классифицирует прямую связь с сюжетом, силу опоры и комментируемость. Ответ валидируется по точным passage ID: модель не может сослаться на passage, которого не было в выдаче.
+
+Gate сохраняет строгий прежний `keep` при недоступности reader, но разрешает подходящему `maybe` пройти только при `supported`, сильном RKB-якоре и высокой комментируемости. `partial`, `not_found_in_checked_queries` и `not_searchable` отклоняются. Неуспешный поиск никогда не превращается в «источников нет».
+
+**Граница текущего состояния:** orchestration, bounded result contract, gate и тесты подготовлены; `RKB_LOCAL_SEARCH` пока не подключён к уже работающему локальному PG/BGE runtime. Поэтому новый этап пока не является live-фильтром. До привязки и проверки reader он возвращает `unavailable`; никакой новый Kaggle run этой правкой не выполнялся.

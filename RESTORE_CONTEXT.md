@@ -909,3 +909,29 @@ Source notebook blob: `74e70549a8f45a71f60bd95007dc06fa42c8e818`; embedded modul
 - The six candidates are Preview-only and claimed until lease expiry. Do not send comments/posts from this monitor; VibePublish remains the only provider writer.
 - PR #1 remains open and unmerged. Production scheduling and VK writer activation remain disabled.
 - The next controlled step is review of the six Preview candidates and their audit evidence; no new Kaggle run is needed just to inspect them.
+
+
+## 9.19. RKB historical-basis screening — 24.12.2026
+
+### Funnel decision
+
+- First-stage OpenCode triage remains thematic. It now prepares up to two precise `rkb_queries` from explicit places, people, objects, events or historical subjects in the post/repost; it does not claim that RKB has or lacks evidence.
+- The second stage executes those queries via an injected local RKB hybrid-search callable and asks OpenCode to assess returned source passages. Only source-bound evidence is retained; excerpt cap 1200 chars, up to 4 hits per query and 6 total.
+- The assessment must cite exact passage IDs returned by RKB. `supported` requires at least one such ID; invented IDs, duplicates and references outside the actual result are rejected.
+- Strong RKB support can promote a thematically plausible `maybe` into Preview if the region is relevant, the anchor is strong, commentability is high and media is verified. `partial`, `not_found_in_checked_queries` and `not_searchable` do not pass.
+- A failed/incomplete reader is `unavailable`, never an empty hit set. The existing strict textual gate remains as a temporary fallback; ChatGPT still performs its scheduled independent RKB search and full-source review.
+
+### Live RKB calibration examples
+
+- v18 post 398 (Rominten Forest): actual RKB hybrid results included passages about visits by Prussian/German rulers and Wilhelm II's first hunt in autumn 1890. Positive example of a direct historical basis.
+- v18 post 1497 (film “Воскресный день в аду”): the tested query returned material about other films, not direct support for the named film/actor. Negative example for that checked query only; not a claim that the complete RKB corpus contains nothing.
+- Additional actual searches returned source material about E. T. A. Hoffmann's Königsberg biography, first Königsberg cinema showings in 1901–1902 and permanent cinemas in 1903, and the Friedland church dating to 1313.
+
+### Code and current verification boundary
+
+- New pure boundary: `prototype/rkb_screening.py`; exact Notebook embed and source-sync test are included.
+- Updated `prototype/vk_monitor.py` gate: `supported` with strong source evidence can admit a suitable `maybe`; `partial`/checked-query no-result/unsearchable are rejected; reader outage preserves the old strict gate.
+- Notebook first-triage prompt now asks for `rkb_queries`; after optional visual review it invokes the RKB screen hook. Run receipt metrics include query-plan count, search attempts and outcome counts.
+- Unit and Notebook wiring tests were added/updated. They have not yet been executed against the PR CI at the time of this note.
+- **Not yet live-bound:** current Notebook still has no `RKB_LOCAL_SEARCH` callable. The next step is to reuse the existing RKB read-only local query runtime (not custom SQL) and attach the already working Dataset/PG/BGE reader. This branch patch must not be described as a completed live RKB filter until that binding and positive/negative runtime tests pass.
+- Kernel v18 remains the last live monitor run; do not rerun it. Last SQLite checkpoint SHA256: `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`. VK writes: 0. Production/schedule and VK writer activation remain disabled. PR #1 stays open and unmerged.

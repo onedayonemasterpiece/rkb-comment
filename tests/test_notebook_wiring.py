@@ -328,5 +328,26 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertNotIn("urllib.request.urlopen", cells)
 
 
+
+class RKBScreeningNotebookWiringTests(unittest.TestCase):
+    def test_notebook_embeds_exact_rkb_screening_module(self):
+        expected = (ROOT / "prototype/rkb_screening.py").read_text(encoding="utf-8")
+        self.assertEqual(embedded_source("RKB_SCREENING_SOURCE"), expected)
+
+    def test_first_triage_plans_queries_without_claiming_search_results(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn('"rkb_queries"', runtime)
+        self.assertIn("run_opencode_rkb_screening", runtime)
+        self.assertIn("local_rkb_reader_not_bound", runtime)
+        self.assertIn("validate_assessment", runtime)
+
+    def test_rkb_screen_runs_after_optional_visual_refinement(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
+        self.assertIn('result["rkb_screening"] = run_opencode_rkb_screening(post, result)', cycle)
+        self.assertIn('refined["rkb_queries"] = list(result.get("rkb_queries") or [])', cycle)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -180,3 +180,14 @@ This run confirms that the existing Kaggle monitor and clean signed-out OpenCode
 - Outputs: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612232330a63dfc/`. Detailed ledger and hashes: [RESTORE_CONTEXT §9.18](../../RESTORE_CONTEXT.md#918-live-kaggle-monitor-v18-clean-signed-out-opencode-fallback---24122026) and [OpenCode inventory §16](OPENCODE_FREE_MODEL_INVENTORY.md#16-live-monitor-v18-fallback-executed-in-the-full-clean-signed-out-kaggle-cycle--24122026).
 
 **Boundary remains unchanged:** this is a read-only VK monitor and a Preview handoff. Do not send comments/posts from this monitor; VibePublish remains the only provider writer. Production scheduling and writer activation remain disabled.
+
+
+## Проверка РКБ перед подготовкой комментария
+
+`rkb_screening.status=supported` — это только предварительный фильтр. Открой полные passages по source/passage ID в РКБ и проверь прямую связь с постом, страницу и библиографию, даты, имена и контекст вокруг цитаты. Не делай окончательный вывод по короткому excerpt.
+
+`not_found_in_checked_queries` означает только неудачу до двух предварительных запросов. Выполни собственный адресный поиск по вариантам названия, написания, исторического имени и смежным формулировкам. Если прямой опоры нет, не подменяй её общим региональным фоном — abstain.
+
+При `partial` проверь конкретные неподтверждённые утверждения; при `unavailable`, `not_searchable` или отсутствии RKB-данных выполни собственный поиск. Ошибка локального reader не является доказательством отсутствия материала.
+
+ChatGPT отвечает за полную фактологическую проверку, актуальность текущей темы и социальную уместность ответа автору. Notebook не пишет финальный комментарий и не публикует его в VK.

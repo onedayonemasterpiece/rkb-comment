@@ -150,7 +150,7 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(should_request_visual_review(post, {**triage, "historical_anchor": "uncertain"}))
         self.assertFalse(should_request_visual_review(post, {**triage, "commentability": "low"}))
 
-    def test_shortlist_gate_requires_historical_anchor_and_commentability(self):
+    def test_shortlist_gate_requires_post_anchor_or_source_supported_rkb_anchor(self):
         base = {
             "decision": "keep", "history_relevance": "strong",
             "regional_relevance": "explicit", "historical_anchor": "strong",
@@ -161,6 +161,16 @@ class VKMonitorTests(unittest.TestCase):
         self.assertFalse(high_confidence_comment_candidate({**base, "commentability": "medium"}))
         self.assertFalse(high_confidence_comment_candidate({**base, "media_unverified": True}))
         self.assertFalse(high_confidence_comment_candidate({**base, "decision": "maybe"}))
+        supported_maybe = {
+            **base, "decision": "maybe", "history_relevance": "plausible",
+            "historical_anchor": "none", "commentability": "medium",
+            "rkb_screening": {"status": "supported", "basis": "supported",
+                "supporting_passage_ids": ["passage-1"], "anchor_strength": "strong", "commentability": "high"},
+        }
+        self.assertTrue(high_confidence_comment_candidate(supported_maybe))
+        for status in ("partial", "not_found_in_checked_queries", "not_searchable"):
+            self.assertFalse(high_confidence_comment_candidate({**base, "rkb_screening": {"status": status}}))
+        self.assertTrue(high_confidence_comment_candidate({**base, "rkb_screening": {"status": "unavailable"}}))
 
     def test_prefilter_does_not_use_source_name_as_historical_evidence(self):
         post = {"id": 914, "text": "Рил Кёниг. Ратсхоф", "attachments": [{"type": "photo", "photo": {"id": 1}}]}
