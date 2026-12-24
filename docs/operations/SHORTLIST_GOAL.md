@@ -6,6 +6,13 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
+## Current operational status — 24 December 2026
+
+- v25 remains the latest valid data checkpoint (1,220,608 bytes; SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`). v26 is attempt 8/8 and provider terminal ERROR; its supplemental SQLite is diagnostic only and does not satisfy the required output/receipt contract. No further Kaggle pushes or runs.
+- The invalid-JSON repair is covered by the exact Notebook/test blobs `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`. Full isolated suite: 129/129; compileall passes. An additional offline end-to-end check drove `TriageUnavailable("invalid_json")` through the monitor and the actual Notebook output cell: partial run, audit row, retryable failed post, zero Preview candidates, all four required output files, SQLite integrity `ok`, exact run-metrics/receipt equality, VK writes 0. This is not a live Kaggle run.
+- Profile sampling is already round-robin across members/followers/friends/subscriptions and interrupted items remain retryable; tests cover rotation and retry. Do not change sampling caps from one valid backlog observation and invalid v26 diagnostics. Preserve strict UR-025 and crawler-first ordering.
+- PR #1 remains open/unmerged; no GitHub Actions run/status for the tested source revision. No VK write, no publication and no downstream comment task. Acceptance remains incomplete; keep `goal_done=false`.
+
 ## 1. Result this goal must deliver
 
 One existing private Kaggle Notebook, launched and controlled through the existing DevCoveer RKB workspace, must repeatedly:

@@ -1726,3 +1726,29 @@ No new Kaggle push or code change was made in this documentation update.
 - All eight Kaggle push attempts are consumed. Do not retry v26, push v27, create another kernel or dispatch another run. No post-fix live Kaggle run can be performed under the current attempt budget; the model-pool and graceful partial-export behavior remain not live-validated.
 - Do not claim that the three recovered diagnostic UR-025 rows were handed off. Every actual Preview candidate still requires its prepared queries through authorized `Kalinigrad_base.search`; absent Preview means no v26 MCP calls.
 - Keep goal active/incomplete (`goal_done=false`). Continue only with safe source/test/audit work from already retained evidence; next focus is validating the whole partial-stop/export path offline and auditing the profile crawler backlog without relaxing UR-025. VK writes/comments/posts/replies = 0; no PR merge/deploy.
+
+
+## 2026-12-24T20:26:22.475Z — offline invalid-JSON partial-stop/export verification; profile backlog review
+
+### Exact code revision and test evidence
+
+- Re-fetched PR #1 from GitHub at the start of this window. The observed head was `4cc2f2da8483c690e3eea7898e9954e167111854`; PR remained open and unmerged. Since the previously tested code-bearing revision `9b2b7821e992387711679a71da4963673010010b`, the branch advanced only through documentation files. At the observed head the live Notebook and wiring-test blobs remained `017242bf2eb9b3e6da96149b34ede5f3d3496f32` and `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`; the monitor module blob was `cb3b4adc4fcb490d499471805ca4bd54d5441c25`.
+- The existing isolated full-suite result is still applicable to those unchanged code/test blobs: **129/129 tests passed**, 0 failures/errors/skips; durable job `job_9fa06ffa67a25912c57818e3`, start operation `op_8fd91db731560ffcacba2ec5`. `compileall` exited 0, operation `op_624c18bd098742b14614cbea`. GitHub Actions still has no workflow run or combined status for the tested code-bearing SHA; these are isolated local validation receipts, not CI.
+
+### Additional end-to-end offline partial/export proof
+
+- Added one isolated validation script only under the existing untracked artifact directory (no tracked source or project checkout changes): `artifacts/codex/kaggle/rkb-comment/pr-validation-d03ee291/validate_invalid_json_partial_export.py`, SHA-256 `6ebe0161e5e4486aed9e922827bd4755419ec83f1099703303b055f172ef6fab`. Write operation: `op_1e6465e39da8ec6524d03dff`.
+- Run operation `op_d80d94c42a4e5509c07adedc` completed exit 0 in 535 ms. It drove the actual `run_preview_cycle` with `TriageUnavailable("invalid_json")`, then executed the exact current Notebook cell `rkb-preview-output` against the returned result.
+- Readback assertions passed: run status `partial`; stop reason `invalid_json`; stop stage `monitor_wall_triage`; one triage-error audit row; the failed post had **zero** scan marks and remains retryable; UR-025 did not admit it; Preview count 0. The output cell created `vk-monitor.sqlite3`, `run-receipt.json`, `preview-outbox.json` and `triage-audit.json`.
+- SQLite `PRAGMA integrity_check=ok`; persisted `runs.metrics_json` exactly equaled `run-receipt.json.metrics`. Only VK method called was read-only `wall.get`; VK writes/comments/posts/replies = **0**. This verifies the offline partial/export path, not a live Kaggle provider run and not a new checkpoint.
+
+### Profile crawler backlog review
+
+- Current `pending_profiles()` selects pending IDs per relation in FIFO order and interleaves `members`, `followers`, `friends` and `subscriptions` round-robin, beginning after persisted `profile_sample_last_relation`. `assess_profile` advances the relation pointer after a completed include/review/exclude decision; a triage interruption leaves the item in `new` so it can be revisited rather than silently discarded.
+- Existing passing tests cover relation rotation and revisiting an interrupted source decision. v25 is still the latest valid data checkpoint and showed a one-run profile backlog increase of 18; v26's supplemental profile counters are from a failed, non-checkpoint run. There is not yet a five-run comparable valid series to justify changing the existing sampling/discovery caps. **No cap or UR-025 change was made.** Preserve crawler-first ordering and continue collecting comparable metrics only from already-authorized evidence; no Kaggle attempt remains.
+
+### Durable boundary
+
+- Latest valid data checkpoint remains v25: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v26 remains provider terminal ERROR, attempt 8/8, with supplemental diagnostic DB only; it is not promoted.
+- No Kaggle push/run/retry, no new kernel, no RKB MCP calls (no valid Preview candidate), no VK writes, no PR merge or deployment. The DevCoveer tracked workspace digest remained `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; existing unrelated dirty files and worktrees were not touched.
+- Goal remains active/incomplete (`goal_done=false`). Next safe work: continue offline inspection of profile backlog and source-isolation/regression coverage; do not infer a live run or relax the acceptance criteria.

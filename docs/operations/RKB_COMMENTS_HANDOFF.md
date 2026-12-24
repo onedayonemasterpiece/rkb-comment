@@ -9,6 +9,19 @@ PR: [#1 — open, unmerged](https://github.com/onedayonemasterpiece/rkb-comment/
 
 This file is the exact `goal_ref` of the persistent Task Launcher goal. It is the authoritative current state and next action for every recurring window. Do not create a replacement one-off window or re-register the goal to change prompt text
 
+## Current execution override — invalid-JSON partial/export path verified offline (24 December 2026)
+
+This newest override completes the previously listed offline partial/export verification. It does not change the data checkpoint or Kaggle attempt budget.
+
+- **PR/code binding:** PR #1 was re-fetched at window start with observed head `4cc2f2da8483c690e3eea7898e9954e167111854` (open, unmerged). Since tested code-bearing commit `9b2b7821e992387711679a71da4963673010010b`, only docs changed. Live Notebook/test blobs remained `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`; monitor module blob `cb3b4adc4fcb490d499471805ca4bd54d5441c25`.
+- **Full suite:** 129/129 passed, 0 failures/errors/skips; job `job_9fa06ffa67a25912c57818e3`, launch op `op_8fd91db731560ffcacba2ec5`. Compileall exit 0, op `op_624c18bd098742b14614cbea`. No GitHub Actions run/status exists for the tested code-bearing SHA.
+- **New offline proof:** script `artifacts/codex/kaggle/rkb-comment/pr-validation-d03ee291/validate_invalid_json_partial_export.py`, SHA-256 `6ebe0161e5e4486aed9e922827bd4755419ec83f1099703303b055f172ef6fab`; write op `op_1e6465e39da8ec6524d03dff`; execution op `op_d80d94c42a4e5509c07adedc`, exit 0 / 535 ms. The script drove the actual monitor cycle through `TriageUnavailable("invalid_json")` and then ran the exact Notebook `rkb-preview-output` cell.
+- **Assertions:** status `partial`; stop `invalid_json` at `monitor_wall_triage`; one persisted `triage_error` audit row; failed post remains unscanned/retryable; zero Preview candidates; output files `vk-monitor.sqlite3`, `run-receipt.json`, `preview-outbox.json`, `triage-audit.json` all created. SQLite integrity `ok`; persisted metrics exactly equal receipt metrics. Only VK read `wall.get` occurred; VK writes = 0. This is offline proof only, not a Kaggle run.
+- **Profile backlog:** `pending_profiles()` already round-robins FIFO queues across `members/followers/friends/subscriptions` with persistent last-relation rotation. Interrupted triage leaves the sampled item pending for retry. Existing tests cover rotation/revisit. Do not tune caps from the single valid v25 +18 profile backlog delta or invalid v26 diagnostic counters; the required comparable valid-run series is incomplete.
+- **Checkpoint/budget:** v25 remains latest valid checkpoint (1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`). v26 remains provider ERROR / attempt 8 of 8 and diagnostic only. No further Kaggle push/run/retry.
+- **No side effects:** no RKB MCP searches were applicable because no valid new Preview candidate exists; no VK writes/comments/posts/replies, PR merge or deploy. Shared DevCoveer tracked digest unchanged; unrelated dirty files/worktrees untouched.
+- Goal remains active/incomplete (`goal_done=false`). Continue with offline source-isolation/profile-backlog review only.
+
 ## Current execution override — v26 failure diagnosed; parser repaired; exact-head suite passed (24 December 2026)
 
 This entry supersedes the earlier v26 no-output/no-diagnostic-recovery and test-pending statements where applicable. It does **not** change the data checkpoint or push budget.
