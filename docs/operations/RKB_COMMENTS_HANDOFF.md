@@ -241,3 +241,8 @@ This entry supersedes the older 12:25Z kernel-permission/checkpoint statements a
 - No VK comment/post/write, merge, deployment, or second simultaneous run was executed.
 
 **Next action:** continue observing only job `job_d56e7973f56275502349488d` / Kaggle run `rkb-vk-comments-monitor-2612241305012721`. On terminal state, read the launcher receipt, provider log/status history, monitor run receipt, Preview, triage audit, model inventory and SQLite. Reconcile all required counters (including zeros), queue/outbox/claim state and exact `runs.metrics_json` equality; record any failure and next bounded action before another push. Do not push while this run is active/unknown. Keep `goal_done=false`.
+
+
+## v20 queue state at window close — 2026-12-24T13:08:31Z
+
+Latest observation supersedes the earlier 13:06Z poll timestamp: Kaggle v20 for run rkb-vk-comments-monitor-2612241305012721 remains QUEUED, last sample 2026-12-24T13:08:31.528750Z, failure message empty; DevCoveer job job_d56e7973f56275502349488d remains active. No terminal run receipt or monitor/crawler metrics are available yet. Continue the same job; no retry or next push until it is terminal and all artifacts are inspected. Keep goal_done=false.
