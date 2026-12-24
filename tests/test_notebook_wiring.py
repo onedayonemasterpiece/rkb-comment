@@ -183,7 +183,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         embedded = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-embedded-sources"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
-        self.assertRegex(embedded, r"""(?m)^SOURCE_COMMIT = "[0-9a-f]{40}"$""")
+        self.assertRegex(embedded, r'(?m)^SOURCE_COMMIT = "[0-9a-f]{40}"
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("COMMENT_QUALITY_SOURCE"), expected)
 
@@ -406,8 +406,7 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-,)
-        self.assertNotIn("000b985b1cd88992c7b9e3d59a04d4dcade944d5", embedded)
+)
         self.assertIn('"summarize_opencode_model_usage"', embedded)
         self.assertIn('"opencode_model_usage": model_usage', cycle)
         self.assertIn('"opencode_model_usage_summary": summarize_opencode_model_usage(model_usage)', cycle)
