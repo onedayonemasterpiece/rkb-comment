@@ -533,7 +533,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         cycle = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode")
         source_lines = cycle.get("source", [])
         self.assertGreater(len(source_lines), 250)
-        self.assertTrue(all(line.endswith("\\n") for line in source_lines[:-1]))
+        self.assertTrue(all(line.endswith("\n") for line in source_lines[:-1]))
         source = "".join(source_lines)
         tree = ast.parse(source)
         assignments = [
