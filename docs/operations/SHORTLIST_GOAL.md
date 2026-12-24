@@ -222,6 +222,22 @@ The five-run window is the stability test; the eight-attempt ceiling makes the c
 
 ## 7. Required continuity between ChatGPT windows
 
+This is an execution goal, not a documentation-only review. Every launched window must move the implementation or its live verification forward. Do not spend a window merely repeating the plan, printing status, rewriting the same handoff, or proposing another future step.
+
+### Work cycle for every window
+
+1. Recover the exact current state from the project files and latest launcher/Kaggle receipts. Determine whether the previous run actually finished, whether its checkpoint and outputs were saved, and whether a kernel/session is still active. Never duplicate an active or uncertain run.
+2. Open and inspect the actual Notebook source and the actual outputs from the latest run. Read the receipt, model ledger, audit, logs and SQLite readback. Visually inspect rendered Notebook outputs and the available post/attachment material for the selected shortlist and audited decisions; do not rely only on metric summaries or generated prose.
+3. Compare every metric with the prior run and the rolling window. Explain changes in both streams: monitor posts, crawler discovery, source samples/decisions, include rate, per-type backlog, shortlist yield and OpenCode usage by model/task/status. Identify starvation, wasted capacity, skew between communities/profiles, and misleading counters.
+4. Make a concrete engineering decision. When evidence shows a defect or imbalance, change the smallest relevant existing Notebook code, prompt, existing launcher input/configuration or budget. Do not change several unrelated variables at once. If no change is warranted, state why and run the next comparable measurement when safe; do not manufacture a code diff.
+5. Verify the change with the relevant tests and Notebook/source wiring checks, then launch the next real run through the existing DevCoveer RKB launcher when the provider and kernel state allow it. Inspect the complete/partial run, its visible output, model ledger, audit and persisted state before accepting it.
+6. Save the evidence and exact next action in RESTORE_CONTEXT.md and update the five-run ledger here. The next window must be able to identify the exact last checkpoint, code/Notebook revision, last parameter change, result, unresolved issue and next action without reconstructing the conversation.
+
+At least one concrete implementation, runtime, or verified acceptance step is expected per window. A quota stop or external outage is not a reason to run empty status-only windows: preserve partial outputs, respect provider retry metadata, and either make an independently justified improvement or pause pending a genuine change in provider availability. Never probe repeatedly just to obtain a non-zero metric.
+
+The visual review is about the monitor's candidate selection and evidence: check that shortlisted items correspond to the real original VK posts and their available text/attachments, and that rejected/maybe/prefilter examples in the calibration audit were classified consistently. Do not infer the contents of media that was not actually viewed. No final comment writing or publishing is part of this visual review.
+
+
 This file is the active goal contract. RESTORE_CONTEXT.md is the chronological evidence log. Never rely on chat memory alone.
 
 At the start of every window:
