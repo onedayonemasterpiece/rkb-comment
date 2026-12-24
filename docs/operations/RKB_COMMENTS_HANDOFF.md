@@ -225,3 +225,16 @@ Goal/job: `rkb-comments` / lane `comments` / job `ae15dfba-8fe6-43c9-a1cb-d9e180
 **Next single action:** inspect only the exact existing v18 launcher/artifact download path to determine whether it can yield the actual `vk-monitor.sqlite3` bytes using the established RKB route. Reuse existing receipts and do not repeat broad searches or the denied API call. If no supported path can supply those exact bytes after this focused attempt, record the precise missing capability/owner action. Do not launch v19 from a filename, historical hash or empty/reconstructed database.
 
 Lane remains active; `goal_done=false`. The five comparable real runs, two consecutive final audited runs, final-five-run backlog balance, full visual audit and product acceptance criteria are still outstanding.
+
+
+## Immediate v18 output retrieval — exact-file SDK method available
+
+The missing v18 SQLite can be fetched through the same established official SDK method used by the completed v18 launcher, without re-downloading all ten outputs:
+
+- `KaggleApi.kernels_output(kernel, path, file_pattern=None, force=False, quiet=True, page_token=None, page_size=20)` was confirmed by read-only SDK introspection; `file_pattern` is a regex against each output filename.
+- RKB artifact mount had 2,846.3 MiB free at inspection. The same v18 directory already has the 271,288,496-byte OpenCode binary, so restrict the download to `file_pattern=r"^vk-monitor\.sqlite3$"`, `force=False`, quiet mode, page size 20. This avoids overwriting/re-downloading unrelated output files.
+- Invoke only for `zigomaro/rkb-vk-comments-monitor` and the existing output path under `rkb-vk-comments-monitor-2612232330a63dfc/output`. This is a read-only artifact retrieval, not a kernel launch, push, status probe, new dataset, OpenCode inference or VK operation. Do not retry the denied `kernels.get` / direct `list_notebook_session_output` route.
+- Require the restored SQLite to be exactly 872,448 bytes, SHA-256 `47fefc0b55bc22afc6b2a7ca9643e7ba783c96d0ffbabca771a74babe6e42364`; its `runs` row must be inner run `rkb-vk-monitor-20261223T233538Z`, and stored metrics must exactly equal the same directory's `output/run-receipt.json`. If latest provider output is not this exact v18 run, stop and do not treat it as the checkpoint.
+- SDK introspection operation: `op_64a6e7524d3443d0acc0d35e`. Worklog records the signature, free-space observation and selected filter.
+- **This exact-file retrieval has not yet run.** After it, record operation receipt, hash/SQLite result and delete the one temporary SDK-inspection script owned by the current window.
+
