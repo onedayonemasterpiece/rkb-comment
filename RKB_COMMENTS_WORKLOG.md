@@ -1752,3 +1752,31 @@ No new Kaggle push or code change was made in this documentation update.
 - Latest valid data checkpoint remains v25: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v26 remains provider terminal ERROR, attempt 8/8, with supplemental diagnostic DB only; it is not promoted.
 - No Kaggle push/run/retry, no new kernel, no RKB MCP calls (no valid Preview candidate), no VK writes, no PR merge or deployment. The DevCoveer tracked workspace digest remained `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; existing unrelated dirty files and worktrees were not touched.
 - Goal remains active/incomplete (`goal_done=false`). Next safe work: continue offline inspection of profile backlog and source-isolation/regression coverage; do not infer a live run or relax the acceptance criteria.
+
+
+## 2026-12-24T20:48:00Z — v25 checkpoint re-attestation; live source-isolation and profile-queue review
+
+Goal: `rkb-comments`; lane: `comments`; current window job: `21739f69-e3e3-41a4-ab6c-bf6b22de3301`.
+
+### Durable run/checkpoint evidence
+
+- Reconciled the current operational records rather than the prompt's older v23/v24 snapshot. v26 remains the final pushed attempt, **8/8**, on the existing private kernel `zigomaro/rkb-vk-comments-monitor` (ID `154177798`): run `rkb-vk-comments-monitor-2612243623c2a6v8`, launcher job `job_019b5e04e875f130eab3729c`, dispatch op `op_77c48928ccbd492f8482a4cb`, request key `rkb-comments-v26-3623c2a6`. The outer launcher receipt says TIMEOUT; the later exact-version official SDK read says provider terminal ERROR. Its official `output-manifest.json` is `{"files":[]}`; all five required outputs are absent. The supplemental recovered SQLite remains diagnostic only (failed run row, no official receipt/Preview/audit), not a checkpoint.
+- Re-ran the existing sanctioned read-only checkpoint attester `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261224a93d0edda7/attest-v25.py` through the RKB workspace. Operation `op_ac7fdd5f4f92d13cfccd6d7c`, exit 0, 70 ms. All **11/11** assertions passed: provider COMPLETE; inner monitor PARTIAL; exact run ID; SQLite bytes and SHA match launcher receipt; readback status `exact_receipt_match`; SQLite integrity `ok`; one exact run row; SQLite `runs.metrics_json` equals run receipt metrics and launcher metrics; all required outputs exist; VK write flag false.
+- The retained v25 checkpoint is therefore reaffirmed as the latest valid data state: run `rkb-vk-monitor-20261224T181807Z`, **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. v26 does not supersede it. No new Kaggle push/run/retry is allowed; the attempt budget is exhausted.
+
+### Exact live PR/code binding
+
+- Re-fetched PR #1: open, unmerged, live HEAD `74221f6f3e235bdd6a84dac3bea9edf9d61a63a8`. Current Notebook blob `017242bf2eb9b3e6da96149b34ede5f3d3496f32`, wiring-test blob `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`, monitor module blob `cb3b4adc4fcb490d499471805ca4bd54d5441c25`, and monitor-test blob `ecaab67c025f68cd41f8071b2e66659b86bc072d`.
+- Those Notebook and test blobs are unchanged from the exact code-bearing revision already covered by the isolated **129/129** unittest result (job `job_9fa06ffa67a25912c57818e3`, op `op_8fd91db731560ffcacba2ec5`); compileall previously exited 0 (op `op_624c18bd098742b14614cbea`). Intervening branch movement is documentation-only. No new test run was needed for unchanged code blobs; this is not GitHub Actions CI (no Actions run/status is recorded).
+
+### Independent offline audit conclusions
+
+- Source-isolation wiring in the live Notebook has `websearch=false` and explicit deny rules for `webfetch`, `websearch.use`, `tool.use:websearch:*` and `tool.use:webfetch:*`; wiring test `test_opencode_runtime_disables_external_web_search_and_fetch` asserts these settings. This establishes source/config and unit-test coverage only, **not** post-fix live Kaggle enforcement. No live run is possible under the exhausted 8/8 budget.
+- The separate authorized RKB MCP evidence stage remains distinct from OpenCode web tools. The saved v23 evidence stage previously completed 6/6 searches for three real Preview candidates and returned 18 passages. v25 has Preview count 0, so its planned/actual RKB MCP requests are both 0; v26 has no valid Preview artifact, and its diagnostic gate rows must not be presented as candidates or comment-ready.
+- Profile queue implementation already uses FIFO relation queues with persistent round-robin rotation across `members`, `followers`, `friends` and `subscriptions` (`pending_profiles` / `profile_sample_last_relation`); assessment advances the stored relation pointer, while interrupted work remains `new`. Existing tests cover relation discovery, rotation, revisiting after interruption, crawler-first execution and split per-type metrics.
+- v25 profile backlog moved **321→339 (+18)** while the crawler added 21 profiles and assessed 3; this is one comparable valid run, not the required five-run trend. The failed v26 diagnostic counters are not an accepted run. No cap, ordering, UR-025 or model budget was changed.
+
+### Window boundary and next step
+
+- No VK writes/comments/posts/replies; no RKB DB writes; no PR merge/deploy. Shared RKB tracked-workspace digest remained `ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581`; unrelated changes/worktrees were left intact.
+- Goal remains active/incomplete (`goal_done=false`). Continue from v25 and the current live PR blobs. The next safe step is offline comparison of retained full audit evidence for the last accepted valid runs and the profile crawler's intake/assessment balance; do not infer acceptance from the v26 diagnostic DB, alter caps without a comparable series, or attempt a ninth Kaggle push.
