@@ -1,8 +1,10 @@
 # Durable goal: stable monitoring, crawler and post shortlist
 
 Updated: 24 December 2026  
-Goal ID: rkb-shortlist  
+Goal ID: rkb-comments  
 Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
+
+**Shared working context (mandatory every window):** [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md). **Launcher entry point:** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md).
 
 ## 1. Result this goal must deliver
 
@@ -242,14 +244,15 @@ This file is the active goal contract. RESTORE_CONTEXT.md is the chronological e
 
 At the start of every window:
 
-1. Read RESTORE_CONTEXT.md, this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and the relevant runbook sections.
+1. Read [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md) first, then [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md), this file, AGENTS.md, USER_REQUIREMENTS.md (UR-019 and UR-024–UR-029) and the relevant runbook sections. The shared context is mandatory input, not an optional summary.
 2. Read the Devserver simplicity skill before any code, prompt, routing, budget or test change: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 3. Read the current PR #1 handoff and reconcile the latest commit, tested code commit, Notebook blob and latest real run. Do not repeat an investigation whose exact result is already recorded.
 4. Read the latest run's exact receipt, checkpoint lineage and next action before deciding what to do.
 
 At the end of every window that establishes a result:
 
-- append the exact run/change evidence to RESTORE_CONTEXT.md without rewriting historical facts;
+- update [RKB_COMMENTS_CONTEXT.md](RKB_COMMENTS_CONTEXT.md) with the latest state, what was learned, accepted/rejected decisions, important failed approaches and next action;
+- append exact run/change evidence to RESTORE_CONTEXT.md without rewriting historical facts;
 - update the Current handoff and compact five-run comparison table in this file;
 - record what changed, what was live-verified, what remains unverified and the next single concrete action;
 - link the exact receipt and artifact location; include zero metrics and stop reason;
