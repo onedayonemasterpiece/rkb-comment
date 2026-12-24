@@ -617,3 +617,26 @@ Goal/lane: `rkb-comments` / `comments`; current Task Launcher job: `ad40db7c-02d
 - Follow the same v19 job/run at the next meaningful state change; when terminal, inspect its exact run receipt, metrics/model ledger, audit, Preview, queue deltas, SQLite readback and checkpoint lineage. No second push while v19 is queued/running.
 - Continue the outstanding manual/visual review only through the already-authorized RKB read path if original media becomes available. Otherwise record the exact missing media/access boundary; do not treat attachment metadata as evidence of image contents.
 - Acceptance remains incomplete: attempt 1/8 is active, with no comparable terminal run yet; the five-run throughput/backlog window, two consecutive final clean audited runs, full visual audit and final operational handoff remain unproven. `goal_done=false`.
+
+## 2026-12-24T11:38:00Z — shared Task Launcher goal-prompt defect located and fixed in source PR
+
+Goal/lane context: `rkb-comments` / `comments`. This is a shared Launcher defect affecting every configured persistent goal, not an RKB-only scheduling limitation.
+
+### Observed root cause
+- The persistent goal scheduler accepts per-goal `goal_id`, `goal_ref`, interval and lane configuration. Different goals are supported by the same goal runner.
+- The one shared prompt builder, `relay/queue.mjs#goalPrompt(goal, lane)`, nevertheless hard-coded a particular project's translation workflow: `main`, `progress.yaml` and saved translation parts. It appended these instructions to every goal's opening prompt after the dynamic `goal_ref`.
+- Thus the scheduler was multi-goal, but the shared startup prompt was not project-agnostic. This caused foreign instructions to contaminate any unrelated configured goal.
+
+### Source correction and verification
+- Launcher PR: https://github.com/onedayonemasterpiece/chatgpt-mcp-launcher/pull/149
+- Branch: `chatgpt/fix-goal-bootstrap-prompt-20261224`
+- Current head: `b456a193451a7f2c65756bca1113350b10bf6aec`
+- The common prompt is now project-agnostic and delegates startup reading order, memory sources, project boundaries, execution route and acceptance criteria to each goal's own `goal_ref`. It does not impose a universal Worklog/Handoff scheme or assume a repository/branch/runtime.
+- Regression test reads the actual generated goal-start prompt for an independent goal and checks that it follows its supplied `goal_ref` while excluding foreign project paths/branch assumptions.
+- CI: Windows installer acceptance workflow run `51576749439` succeeded. Its `npm test` step reported **252 passed, 0 failed**; the Windows installation step is skipped for pull_request by workflow design.
+
+### Deployment boundary and next action
+- PR #149 is open and unmerged. This is source+test acceptance only; the currently installed Relay has not yet been updated, and no live recurring prompt has yet been confirmed against the replacement.
+- Do not change/re-register `rkb-comments` to update prompt text. Goal registration has no prompt-body field and calling goal_set starts a new chat immediately.
+- Next: use the existing root/coordinator release path to merge/install the accepted Launcher revision, then verify the next ordinarily scheduled window's delivered startup prompt. Do not create a manual one-off test window. The unchanged active goal configuration should consume the new generic generator after the Relay release.
+- No Kaggle push/run, RKB data write, VK operation, goal re-registration, Relay installation or production restart occurred in this work.
