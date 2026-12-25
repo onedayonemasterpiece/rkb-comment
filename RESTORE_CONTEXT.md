@@ -1998,3 +1998,14 @@ Task Launcher job 1b36d966-eae7-482a-b444-00e0f71dd758; lane comments.
 - No new Kaggle push/run/Dataset/kernel mutation; no VK reads/writes; no RKB MCP or database write; no merge/deploy. This offline window does not add a monitor/crawler metrics row. Goal remains active/incomplete, goal_done=false.
 - Next action: offline cross-check the 25 persisted claimed candidate IDs against historical Preview/RKB reports and candidate_claims lease state, without changing queue status. Any future live run remains outside the exhausted 8/8 budget unless a materially changed validation condition and new finite owner-authorized budget are established.
 
+
+## §9.44 — Launcher window 53 continuation: claim/evidence/lease concordance (2026-12-25)
+
+- Current PR #1 before this docs update: 1d7dfd29e08968087bc60be08538a60a10ed94ae, OPEN / unmerged, 34 ahead / 0 behind tested code anchor 802d7298b82405dca8a36908d46e516c6314bb28. Runtime module/Notebook unchanged. This section adds continuity evidence only.
+- Compared v25's five active candidate_claims batches with RKB evidence report IDs. All 25 claimed IDs are unique and match the 25 historical Preview evidence IDs exactly; zero missing and zero extras. The reports document 47/47 successful authorised RKB searches, while no current v25 Preview candidate exists.
+- All 25 rows remain queue status=claimed and have effects.stage=preview_reserved; no local candidate_reviews decision is recorded for these 25 rows. The external evidence receipt set does not automatically make these records comment-ready.
+- At 2026-12-25T04:31:38Z, two active claim batches had expired leases: v13 4 IDs / expiry 2026-12-24T21:04:46Z and v18 6 IDs / expiry 2026-12-24T23:45:28Z. Three batches (15 IDs) had unexpired leases through 14:18:08Z, 15:30:25Z and 16:08:04Z on 25 Dec.
+- Existing claim_pending_candidates() (module blob a9006ea98ca6226d3985d61ba0c15857c6841c3c, lines 1406-1476) expires stale leases at the next claim request, moves old claimed queue rows to pending, then selects only candidates without an existing effect. Since all 25 have effects.stage=preview_reserved, they remain outside future selection. Do not manually mutate the immutable v25 DB or its audit records.
+- Evidence: v25-claim-lease-state.json SHA-256 not copied to the PR; local report is preserved at the path above in the RKB worktree. Run operation op_5f1fde9c74756a2405b8ff81 / exit 0; script SHA-256 e902890484c143a6274f9d2b494619207cbf8521aaef4110541a7c7c6c226057. The source SQLite bytes/hash still matched the attested v25 checkpoint and were read-only.
+- No Kaggle, VK, RKB MCP or database write, no new run, merge or deployment. Goal remains active/incomplete.
+
