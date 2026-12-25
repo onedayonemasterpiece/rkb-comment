@@ -2289,3 +2289,11 @@ Use the single canonical Slack thread with [FREE-INFERENCE ROLE CLAIM], [FREE-IN
 Detailed charter: [docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md](docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md). Model inventory and current technical state: [docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md). The role is NOT complete until all current free candidates are classified, all compatible verified zero-cost models are fairly scheduled with no fixed pool ceiling, local PG tasks use the same appropriate free pool, five comparable real run ledgers reconcile and two audited post-tuning runs preserve existing quality gates.
 
 Documentation/coordination updates only in this checkpoint. No executable source, Notebook, model inference, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed. Do not treat this role setup as technical acceptance.
+
+
+### Final scope/goal readback — Free Inference role (25.12.2026)
+
+- Reconciled the SHORTLIST_GOAL legacy exclusion: only an independent parallel PG/BGE reader or a restore/identity bypass remains excluded. The supported run-attested local PG→OpenCode path in the same Kaggle Notebook remains in-scope and primary. External ChatGPT MCP is not counted as local PG execution.
+- Final current docs/operations/SHORTLIST_GOAL.md blob: 60a9d2deecd6c306f0f06b2395fee73f850d5b55.
+- Persistent Task Launcher goal rkb-comments readback: active, enabled, existing lane comments, interval 15 minutes, prompt 27,572 characters. It contains independent Free Inference role liveness, [FREE-INFERENCE ROLE …] tags, mandatory takeover after >5-minute stale/absent holder, a claim plus progress/review at least once per rolling three starts, mandatory third-window primary focus when the previous two starts omitted it, max three consecutive starts per holder, and a model pool with no hard-coded max-eight. It also includes PG tool/query/result inference as workload only after PG READY, with price/capability/runtime/quality evidence separated.
+- This remains role setup, not its technical delivery: no live model catalog/runtime discovery, no inference calls, no pool expansion, no local PG execution, no Kaggle launch, no code/test, no Dataset, no VK or production side effects. Keep the temporary role active until its actual acceptance criteria pass.
