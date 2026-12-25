@@ -1017,6 +1017,23 @@ class VKMonitorTests(unittest.TestCase):
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.add_source(-10, "Discovery root", 1000)
 
+        def assert_metrics_persisted(result):
+            row = store.db.execute(
+                "SELECT status,metrics_json FROM runs WHERE run_id=?",
+                (result["run_id"],),
+            ).fetchone()
+            self.assertIsNotNone(row)
+            self.assertEqual(row["status"], result["status"])
+            persisted = json.loads(row["metrics_json"])
+            self.assertEqual(persisted, result["metrics"])
+            for key in (
+                "crawler_communities_review_pending_before",
+                "crawler_profiles_review_pending_before",
+                "crawler_communities_review_pending_after",
+                "crawler_profiles_review_pending_after",
+            ):
+                self.assertIn(key, persisted)
+
         def interrupted_triage(sample):
             self.assertEqual(sample["user_id"], 22)
             self.assertEqual(sample["posts"][0]["text_sample"], "A public local-history sample")
@@ -1030,6 +1047,7 @@ class VKMonitorTests(unittest.TestCase):
             triage_post=lambda *_: {},
             triage_source=interrupted_triage,
         )
+        assert_metrics_persisted(first)
         self.assertEqual(first["status"], "partial")
         self.assertEqual(first["metrics"]["stop_stage"], "crawler_source_sampling")
         self.assertEqual(first["metrics"]["source_sample_attempts"], 1)
@@ -1064,6 +1082,7 @@ class VKMonitorTests(unittest.TestCase):
             triage_post=lambda *_: {},
             triage_source=review_with_real_text,
         )
+        assert_metrics_persisted(second)
         self.assertEqual([method for method, _ in calls], [
             "groups.getMembers", "users.get", "wall.get",
             "users.get", "wall.get",
@@ -1102,6 +1121,7 @@ class VKMonitorTests(unittest.TestCase):
             triage_post=lambda *_: {},
             triage_source=include_on_repeat,
         )
+        assert_metrics_persisted(third)
         self.assertEqual([method for method, _ in calls], [
             "groups.getMembers", "users.get", "wall.get",
             "users.get", "wall.get", "users.get", "wall.get",
