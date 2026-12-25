@@ -765,10 +765,25 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(first["opencode_triage_errors"], 0)
         self.assertEqual(first["shortlisted_posts_saved"], 1)
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 1)
-        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM scan_marks").fetchone()[0], 2)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM scan_marks").fetchone()[0], 5)
+        first_mark_counts = {
+            row["decision"]: row["count"] for row in store.db.execute(
+                "SELECT decision,COUNT(*) AS count FROM scan_marks GROUP BY decision"
+            ).fetchall()
+        }
+        self.assertEqual(first_mark_counts, {"kept": 1, "maybe": 1, "new_pending": 3})
+        self.assertEqual(first["pending_new_posts_deferred"], 3)
         second = collect_wall(reader, store, store.sources()[0], pages=1, max_new_posts=2, triage_post=triage)
-        self.assertEqual(second["new_posts_seen"], 2)
-        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 3)
+        self.assertEqual(second["new_posts_seen"], 1)
+        self.assertEqual(second["posts_rechecked"], 1)
+        self.assertEqual(second["pending_new_posts_resumed"], 1)
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 2)
+        second_mark_counts = {
+            row["decision"]: row["count"] for row in store.db.execute(
+                "SELECT decision,COUNT(*) AS count FROM scan_marks GROUP BY decision"
+            ).fetchall()
+        }
+        self.assertEqual(second_mark_counts, {"kept": 2, "maybe_reviewed": 1, "new_pending": 2})
         store.close()
 
     def test_visual_pending_scan_marks_resume_after_database_reopen(self):
