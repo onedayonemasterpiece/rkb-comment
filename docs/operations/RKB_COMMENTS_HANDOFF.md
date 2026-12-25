@@ -1,3 +1,32 @@
+# CURRENT OVERRIDE — monitor retry reachability/fairness fix committed and exact-head CI green; v30 remains latest data checkpoint (25 December 2026 ~23:05 EET)
+
+## Current window and ownership
+
+Window `53c2bd2d-825e-453a-8097-7b0b0ab278b7` fully read the canonical Slack root before project access, took over global driver after a stale heartbeat, and performed monitor/crawler source/test work. A separate live peer window `c5737d0d-39d6-4d5a-b10f-7f1506814a98` currently holds PG steward and Free Inference Owner; do not duplicate their writes. The next window must re-read the Slack root fully and independently reassess all three ownership signals.
+
+## Exact PR/source pins and verification
+
+- PR #1 is **OPEN / unmerged** on `chatgpt/restore-kaggle-control-plane-20261222`; latest code/test HEAD: `d765ad9a3cc465d8a29bb4cb7d4dcc7702652575`. Do not merge or deploy. Fetch the live GitHub PR/ref SHA before any further branch-dependent work.
+- Standalone `prototype/vk_monitor.py` blob `0d97e1bca22528d1eab809afc4a44b8b05c123fb`; `tests/test_vk_monitor.py` blob `9d45db5342b0ce42816e92e7406195b23a3acc66`; Notebook `notebooks/vk-monitor-prototype.ipynb` blob `c8a23123e2f3350f1668af2af9bf09038a1a11ad`; `tests/test_notebook_wiring.py` blob `03d52bfbbdc48dd588140094c95de1e39460f177`. Notebook source pin: `SOURCE_COMMIT=59d2ffe1b3f8c0083f12cc4e3e63d7e43ae108cd`. Exact parsed Notebook readback confirms embedded `VK_MONITOR_SOURCE` equals the standalone module byte-for-byte.
+- Retry path now uses explicit read-only `wall.getById` with owner/post identity validation; existing `scan_marks` persists retries (`maybe`, `visual_pending`) and new deferred intake (`new_pending`); existing `state_meta` stores owner-scoped alternation. New-pending and retry metrics stay separate; UR-025, dedupe identity and VK write restriction are unchanged. No new table, queue or service.
+- Exact-head push workflow `51846525119`, job `160289229899`, HEAD `d765ad9...`: compile step SUCCESS; unit test step SUCCESS; `Ran 140 tests in 0.702s`, `OK`. The earlier exact-head runs 51846046760 and 51846362786 isolated and drove corrections for durable deferred-new state and terminal maybe semantics. This is CI only, not Kaggle/runtime/VK API proof.
+
+## Latest real data/runtime checkpoint — unchanged
+
+v30 / state Dataset v6 remains latest accepted data: outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`, kernel `zigomaro/rkb-vk-comments-monitor` ID `154177798`; provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`. Observer job `job_07df84b87ae16e8daea1d552` succeeded. Receipt SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; four Preview rows pending/unavailable. v30 is not a full comparable cycle.
+
+The peer-owned staged v31 helper was last seen pinned to older code/Notebook artifacts with no launch intent. This window did not edit or launch it. It must not be used until its single writer is identified/handed off, its Notebook/module/source marker and validator are refreshed to exact PR HEAD, operation state is reconciled, and the newest state Dataset is read back with exact bytes/SHA.
+
+## PG / FIOO / remaining acceptance
+
+- PG **NOT READY**: controller→WSS→prepare still lacks independent provider-originated same-run attached Dataset ref+version observation. Local OpenCode calls=0, PG executions=0, passages=0; four Preview rows pending/unavailable. Respect the native restore-owner contract; do not self-attest, synthesize a WSS capability or claim not_found.
+- FIOO **NOT GRADUATED**: v30 catalogue response HTTP403; only the historical fallback pool8 served workload (49 physical requests: 37 success, 8 quota, 2 timeout, 2 invalid JSON). All-current zero-cost runtime/cost/tool/vision/context/quality compatibility remains unproven. No paid models, credentials, quota probes or quality-gate weakening.
+- Full acceptance remains open: staged v31 and real runs; five comparable cycles; backlog trend/crawler coverage; two clean audited post-tuning runs; PG restore + v18 gold set; source isolation; complete FIOO pool; exact receipt reconciliation and Preview delivery recovery.
+
+No Kaggle push/run, Dataset write, OpenCode inference, PG/SQL, VK API read/write, ACL/credential change, merge or deployment in this window; VK writes0. Goal active/incomplete, `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — PG producer-chain has no same-run mounted Dataset observation; FIOO pool review recorded (25 December 2026 ~22:55 EET)
 
 ## Latest window and exact evidence
