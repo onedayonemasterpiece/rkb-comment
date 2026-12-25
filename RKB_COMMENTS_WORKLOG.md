@@ -3051,10 +3051,13 @@ Required workload groups: monitor post triage; crawler/source triage; eligible v
 - Role charter docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md: blob d3bf870add6f09b2c8732237c7202cf7311c6778.
 - AGENTS.md: blob ed122e648c105cdb089e613d5b70ec4f2f0d192c — separate temporary Free Inference role, independent liveness, 5-minute takeover, rolling three-window selection/handoff, no cap=8.
 - docs/operations/RKB_COMMENTS_HANDOFF.md: blob 4fa59dc417683414963afce840c3e85e288fa87e — current active role, v29 baseline and static discovery gap.
-- docs/operations/SHORTLIST_GOAL.md: blob 7dbfd39082d69429657b9d19ea98fa4c139807a3 — role outcome/rotation/acceptance plus task-aware unbounded pool and resumable backlog.
+- docs/operations/SHORTLIST_GOAL.md: blob 60a9d2deecd6c306f0f06b2395fee73f850d5b55 (includes explicit correction of the prior out-of-scope/local-MCP wording to the local PG primary evidence path) — role outcome/rotation/acceptance plus task-aware unbounded pool and resumable backlog.
 - docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md: blob 18f0a74c08ad28b47cd6b83eeb28ce5aa62b648b — exact code-level limitation, v29 quantitative baseline, discovery/cost safety and graduation criteria.
 - README.md: blob 690b65142bad8da7405a249939b8b2f969593067 — direct role charter link.
 - The role was claimed in the existing canonical Slack thread at message 1798216335.316009; progress heartbeat at 1798216522.438289.
 - PR #1 was OPEN/unmerged at pre-Worklog docs HEAD ed1dfdef64c71556cc4d5e04343ca171a10ba088; branch: chatgpt/restore-kaggle-control-plane-20261222.
 
 No executable code, Notebook, model call, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed in this role-setup window. Tests were not run because only documentation and coordination instructions changed. The actual free-inference optimization, dynamic discovery, implementation and live acceptance remain **NOT YET DONE**; keep the role active. Existing PG→OpenCode integration remains a separate permanent accountability and NOT READY until its own live acceptance passes.
+
+
+A final scope reconciliation updated SHORTLIST_GOAL.md after this section's initial write: the old paragraph excluding any local PG reader is now explicitly limited to independent readers/bypass; the supported run-attested local PG→OpenCode path remains in-scope, and external ChatGPT MCP is not counted as local execution. Final current blob: `60a9d2deecd6c306f0f06b2395fee73f850d5b55`. Task Launcher `rkb-comments` is verified active/enabled on the existing `comments` lane at 15 minutes; the prompt is 27,572 characters and independently requires Free Inference role checks, immediate stale/no-holder takeover, selection in every third start and handoff after at most three starts. No code, tests, inference, Kaggle, PG, Dataset or VK effects were performed.
