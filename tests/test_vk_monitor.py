@@ -1047,13 +1047,18 @@ class VKMonitorTests(unittest.TestCase):
     def test_retry_and_fresh_intake_alternate_under_sustained_one_item_budget(self):
         retry={"owner_id":-10,"id":1500,"date":100,"text":"Дом построен в 1905 году в Славске.","attachments":[{"type":"photo","photo":{"id":77}}]}
         next_id=2000
+        fresh_posts={}
         triaged=[]
         def transport(method,params):
             nonlocal next_id
             if method=="wall.get":
                 post_id=next_id; next_id+=1
-                return {"response":{"count":1,"items":[{"owner_id":-10,"id":post_id,"date":200+post_id,"text":"Музей открыт в 1910 году в Гусеве."}]}}
-            if method=="wall.getById": return {"response":[retry]}
+                post={"owner_id":-10,"id":post_id,"date":200+post_id,"text":"Музей открыт в 1910 году в Гусеве."}
+                fresh_posts[post_id]=post
+                return {"response":{"count":1,"items":[post]}}
+            if method=="wall.getById":
+                requested=[int(value.rsplit("_",1)[1]) for value in params["posts"].split(",")]
+                return {"response":[retry if post_id==1500 else fresh_posts[post_id] for post_id in requested if post_id==1500 or post_id in fresh_posts]}
             raise AssertionError((method,params))
         reader,store=VKReader("fixture",transport=transport),Portfolio()
         store.add_source(-10,"Continuous intake source",1000)
@@ -1065,7 +1070,7 @@ class VKMonitorTests(unittest.TestCase):
             return {"post_id":post_id,"decision":"keep","history_relevance":"strong","regional_relevance":"explicit","historical_anchor":"strong","commentability":"high","media_unverified":False,"score":96,"reason":"Concrete local historical fact.","signals":["named_historical_anchor"]}
         results=[collect_wall(reader,store,store.sources()[0],pages=1,max_new_posts=1,page_size=5,triage_post=triage) for _ in range(4)]
         self.assertEqual(triaged,[("new",2000),("retry",1500),("new",2001),("retry",1500)])
-        self.assertEqual([x["new_posts_seen"] for x in results],[1,1,1,1])
+        self.assertEqual([x["new_posts_seen"] for x in results],[1,0,1,0])
         self.assertEqual([x["posts_rechecked"] for x in results],[0,1,0,1])
         self.assertEqual([x["retry_posts_fetched"] for x in results],[1,1,1,1])
         self.assertEqual([x["pending_new_posts_fetched"] for x in results],[0,0,1,1])
@@ -1263,8 +1268,8 @@ class VKMonitorTests(unittest.TestCase):
             "partial",
         )
         self.assertEqual(
-            store.db.execute("SELECT COUNT(*) FROM scan_marks WHERE owner_id=22 AND post_id=700").fetchone()[0],
-            0,
+            store.db.execute("SELECT decision FROM scan_marks WHERE owner_id=22 AND post_id=700").fetchone()["decision"],
+            "new_pending",
         )
         store.close()
 

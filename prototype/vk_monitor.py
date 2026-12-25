@@ -2115,6 +2115,7 @@ def collect_wall(
                     processed_pending_ids.add(post_id)
                     store.touch_wall_work(owner, [post_id])
                     metrics["pending_new_posts_resumed"] += 1
+                    metrics["new_posts_seen"] += 1
                 else:
                     metrics["new_posts_seen"] += 1
                 store.mark_scanned(owner, post_id, published_at, "new_pending")
@@ -2182,7 +2183,6 @@ def collect_wall(
                 store.touch_wall_work(owner, [post_id])
             else:
                 store.mark_scanned(owner, post_id, _count(item, "date"), "new_pending")
-                metrics["new_posts_seen"] += 1
                 metrics["pending_new_posts_deferred"] += 1
 
         # Persist only a numeric wall offset and IDs already considered. Leave the
