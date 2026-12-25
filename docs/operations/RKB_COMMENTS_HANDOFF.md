@@ -1,3 +1,21 @@
+## Current execution override — Launcher window 47 offline audit and PR pointer reconciliation (2026-12-25T01:47:43.548Z)
+
+This override is current. The acceptance contract and safety boundary below remain unchanged.
+
+- **Goal:** active but incomplete; `goal_done=false`. The existing Kaggle commissioning budget is exhausted at 8/8. Continue bounded offline verification only; no v27, retry, ninth push, alternate kernel or replacement launcher.
+- **Latest valid checkpoint:** v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` 11/11; independent official SDK Dataset v2 readback `op_df2cb3d1f9ae9ef14441eeb8` matched bytes/hash and SQLite integrity.
+- **v26:** final attempt 8/8, provider terminal ERROR / outer observer TIMEOUT; official manifest/downloads empty and required outputs absent. Its recovered SQLite is diagnostic only.
+- **Current PR #1:** OPEN / unmerged, branch `chatgpt/restore-kaggle-control-plane-20261222`, live HEAD `dc457ed05da1afb0743509dc6ccb71bb357d7ea9`. It is 17 commits ahead of tested code commit `802d7298b82405dca8a36908d46e516c6314bb28`; all intervening changes are five documentation-only paths. Exact code blobs are unchanged: module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, monitor tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, Notebook wiring tests `62eddbd8e4e839a6c87e433a8091f861001d5457`, Notebook `134599830c487c7b317a9667843951cd692ac268`. The previously recorded isolated suite 131/131 PASS remains applicable to these unchanged blobs; no GitHub Actions CI pass is claimed.
+- **Offline review:** current sample-reuse, per-relation FIFO/round-robin and root-discovery fairness mechanisms are present; strict UR-025 and intrusive social-fit exclusion remain intact. No newly demonstrated code defect. The retained five-run intake review is profiles 253→339 (+86) and communities 106→88 (−18); intake exceeded profile assessments, but v25 stopped well before its 20 source-decision budget, so no cap adjustment is justified.
+- **RKB screening:** historical authorized evidence receipts 47/47 calls succeeded. v25 Preview=0; v26 has no official Preview outbox; no current RKB MCP request was applicable.
+- **Acceptance still missing:** post-fix live run, five comparable accepted cycles, two consecutive final audits, final-five per-kind backlog non-growth, live eight-model distribution and live Web Search/Web Fetch source-isolation proof. Future Preview candidates still require same-window RKB MCP searches.
+- **Safety:** no Kaggle operation/run/Dataset/kernel mutation; no RKB DB write or MCP request; no VK API write/comment/post/reply (**VK writes=0**); no merge/deploy. Shared `regional-knowledge-base` tracked workspace unchanged.
+- **Next executable step:** continue bounded offline audit only; live commissioning may resume after a new finite owner-authorized Kaggle attempt budget or a materially changed live-validation condition.
+
+**Durable evidence:** root Worklog entry dated 2026-12-25T01:47:43.548Z for Launcher job `56fdb46d-115e-4876-bb1d-0614e185f655`; Restore Context §9.37.
+
+---
+
 ## Current execution override — v25 profile FIFO and discovery relation-rotation audit (2026-12-25)
 
 This override supersedes the older operational next steps below where they conflict. The acceptance contract and safety boundary are unchanged.

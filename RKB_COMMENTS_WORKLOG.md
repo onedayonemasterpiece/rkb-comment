@@ -2225,3 +2225,29 @@ Launcher job: `ec082956-8f72-42ba-85cb-c170751f07ea`; lane: `comments`.
 
 - This window performed no Kaggle push/run/version or Dataset/kernel mutation; no VK API write/comment/post/reply (**VK writes = 0**); no RKB MCP search or RKB database write; no merge or deployment.
 - Goal remains BLOCKED / incomplete; `goal_done=false`. Continue bounded offline verification only. Live commissioning requires an explicit new finite owner-authorized Kaggle attempt budget or a materially changed live-validation condition; routine credentials/access repair is not required.
+
+
+## 2026-12-25T01:47:43.548Z — comments lane: post-checkpoint offline review and exact PR state reconciliation
+
+Goal: `rkb-comments`; lane: `comments`; Launcher job: `56fdb46d-115e-4876-bb1d-0614e185f655`.
+
+### Authoritative provider/checkpoint state
+
+- PR #1 was fetched live at HEAD `dc457ed05da1afb0743509dc6ccb71bb357d7ea9`, OPEN / unmerged, on `chatgpt/restore-kaggle-control-plane-20261222`. Compare against the last fully tested code-bearing commit `802d7298b82405dca8a36908d46e516c6314bb28`: 17 commits ahead / 0 behind, with exactly five changed paths, all documentation (README, RESTORE_CONTEXT, root Worklog, Handoff and Shortlist). No module, test or Notebook blob changed.
+- Current exact code blobs remain: module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`; monitor tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`; Notebook wiring tests `62eddbd8e4e839a6c87e433a8091f861001d5457`; Notebook `134599830c487c7b317a9667843951cd692ac268`. Notebook `SOURCE_COMMIT=25320dbc1a1f634a1f132e17a61c45d540dc3dc5`. The recorded exact-blob offline suite **131/131 PASS** (`op_64be33e9a14593930b04b167`) remains applicable because all code/test/Notebook blobs are unchanged. GitHub Actions has no pull_request run/status for the latest observed PR HEAD; CI is not claimed.
+- The latest valid data checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Existing byte/readback/required-output/metrics-equality attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed **11/11**; official Kaggle SDK readback operation `op_df2cb3d1f9ae9ef14441eeb8` matched bytes/hash and `PRAGMA integrity_check=ok`.
+- v26 remains final attempt **8/8**, official provider terminal ERROR / outer launcher observer TIMEOUT. Its official manifest/downloads are empty and required official outputs are absent; recovered SQLite remains diagnostic only. This window created no Kaggle push/run/version or Dataset/kernel mutation. No v27, retry or ninth push.
+
+### Bounded offline review in this window
+
+- Re-read the exact current module paths for profile selection, sample persistence/replay, discovery-page acceptance, preview-cycle sequencing and UR-025. Existing sample replay avoids another profile/wall read after interrupted source triage; relation sampling remains per-relation FIFO with round-robin interleaving; root-discovery fairness cursor advances only after an accepted page; intrusive social-fit is excluded and all six UR-025 fields remain required. No new source-level defect was demonstrated, so no code or test mutation was justified.
+- Read the retained five-run capacity analysis: profiles pending 253→339 (**+86**), 122 new profile IDs against 36 sample attempts (27 complete / 9 blocked); communities pending 106→88 (**−18**) across v18/v21/v22/v23/v25. v25 itself had 339 pending profiles and 88 pending communities. Its source triage stopped before exhausting the configured 20-decision budget; the data does not justify changing caps. Keep community/profile queues separate and preserve crawler-first ordering.
+- Existing authorized ChatGPT-side RKB evidence receipts remain 47/47 successful searches across v13/v18/v21/v22/v23. v25 Preview count is 0 and v26 has no official Preview outbox; therefore no current candidate required a new RKB MCP request in this window.
+- Current PR review and tests were read-only. No owner diagnostics or credentials were requested. Shared `regional-knowledge-base` tracked workspace was not changed.
+
+### Remaining acceptance gaps and continuation
+
+- Still missing: a post-fix valid live Kaggle run; five comparable accepted cycles; two consecutive final audited runs without confirmed unresolved FP/FN; final-five backlog non-growth independently for communities and profiles; live eight-model round-robin usage ledger; post-fix runtime proof that Web Search is off and Web Fetch denied; and same-window RKB evidence receipts for every future Preview candidate.
+- The finite Kaggle attempt budget is exhausted at 8/8. Continue bounded offline verification only unless a new finite owner-authorized live-run budget or changed live-validation condition is established. Do not treat this as a credential/access issue; do not retry v26 or start v27.
+- No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP or RKB database writes, no Dataset/kernel mutation, no PR merge/deployment. Goal remains active/incomplete: `goal_done=false`.
+
