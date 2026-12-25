@@ -2643,3 +2643,9 @@ Task Launcher job: `9c12f95a-5a08-4cd5-a04f-0db0e21bbdb1`; lane `comments`.
 - PR #1 remains OPEN / unmerged; branch head after documentation-only synchronization is `abd2fbf5bfa1eb3b2426494ca74b54c4ac150977`. Its description was corrected to remove the obsolete eight-launch ceiling / no-v27 claim and now distinguishes the valid v25 checkpoint from the active v27 execution. No merge/deploy.
 - The active-run state, exact identities, v25 metrics, and continuation are saved in the current Handoff and Restore Context. Goal remains `goal_done=false`.
 
+
+
+### Final observation before window handoff — 2026-12-25T10:47:48Z
+
+- The same v27 job `job_fee6eedde782a38cc34978f7` remained active; the latest version-qualified provider poll at 10:47:48 UTC was `RUNNING` with an empty failure message. No terminal output download or new run metrics exist yet.
+- Do not interpret the long RUNNING interval as success or failure. Continue the exact existing run and preserve v25 as the latest valid checkpoint. No repush, new run, VK write, RKB write, merge or deployment.
