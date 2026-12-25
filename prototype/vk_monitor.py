@@ -1910,7 +1910,7 @@ def collect_wall(
     older_offset = int(cursor["offset"]) if cursor and cursor["active"] else 0
     metrics = {
         "pages": 0, "wall_items_fetched": 0, "wall_items_skipped": 0,
-        "new_posts_seen": 0, "prefilter_passed": 0, "prefilter_excluded": 0,
+        "new_posts_seen": 0, "posts_rechecked": 0, "prefilter_passed": 0, "prefilter_excluded": 0,
         "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
         "opencode_excluded": 0, "opencode_maybe": 0,
         "opencode_decision_excluded": 0,
@@ -1970,7 +1970,10 @@ def collect_wall(
                 break
             post_id = int(item["id"])
             published_at = _count(item, "date")
-            metrics["new_posts_seen"] += 1
+            if post_id in retry_ids:
+                metrics["posts_rechecked"] += 1
+            else:
+                metrics["new_posts_seen"] += 1
             prefilter = deterministic_post_prefilter(
                 item,
                 source_context=" ".join(str(source.get(key) or "") for key in (
@@ -2146,7 +2149,7 @@ def run_preview_cycle(
     }
     metrics = {
         "sources_scanned": 0, "wall_pages": 0, "wall_items_fetched": 0,
-        "wall_items_skipped": 0, "new_posts_seen": 0,
+        "wall_items_skipped": 0, "new_posts_seen": 0, "posts_rechecked": 0,
         "prefilter_passed": 0, "prefilter_excluded": 0,
         "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
         "opencode_excluded": 0, "opencode_maybe": 0,
@@ -2383,7 +2386,7 @@ def run_preview_cycle(
                 if kind in {"community", "profile"} and result.get("pages", 0) > 0:
                     metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_scanned"] += 1
                 for key in (
-                    "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen",
+                    "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen", "posts_rechecked",
                     "prefilter_passed", "prefilter_excluded", "opencode_attempted",
                     "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
                     "opencode_decision_excluded", "high_confidence_gate_passed",

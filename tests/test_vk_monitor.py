@@ -827,7 +827,8 @@ class VKMonitorTests(unittest.TestCase):
                         reader, resumed_store, resumed_store.sources()[0],
                         pages=1, max_new_posts=2, page_size=5, triage_post=completed_triage,
                     )
-                    self.assertEqual(second["new_posts_seen"], 1)
+                    self.assertEqual(second["new_posts_seen"], 0)
+                    self.assertEqual(second["posts_rechecked"], 1)
                     self.assertEqual(second["visual_review_pending"], 0)
                     self.assertEqual(second["shortlisted_posts_saved"], 1)
                     self.assertTrue(resumed_store.was_scanned(-10, 1500))
@@ -887,6 +888,8 @@ class VKMonitorTests(unittest.TestCase):
                 pages=1, max_new_posts=1, page_size=5, triage_post=maybe_triage,
             )
             self.assertEqual(triaged, [1500])
+            self.assertEqual(first["new_posts_seen"], 0)
+            self.assertEqual(first["posts_rechecked"], 1)
             self.assertEqual(first["opencode_maybe"], 1)
             self.assertEqual(first["opencode_assessed"], 1)
             self.assertEqual(
@@ -905,6 +908,7 @@ class VKMonitorTests(unittest.TestCase):
                 pages=1, max_new_posts=1, page_size=5, triage_post=maybe_triage,
             )
             self.assertEqual(second["new_posts_seen"], 0)
+            self.assertEqual(second["posts_rechecked"], 0)
             self.assertEqual(triaged, [1500])
             self.assertEqual(
                 final_store.db.execute(
@@ -959,6 +963,7 @@ class VKMonitorTests(unittest.TestCase):
             )
             self.assertEqual(triaged, [1501])
             self.assertEqual(first["new_posts_seen"], 1)
+            self.assertEqual(first["posts_rechecked"], 0)
             self.assertFalse(store.was_scanned(-10, 1500))
             self.assertFalse(store.was_scanned(-10, 1502))
             self.assertTrue(store.was_scanned(-10, 1501))
@@ -969,7 +974,8 @@ class VKMonitorTests(unittest.TestCase):
                 max_new_posts=1, page_size=5, triage_post=triage,
             )
             self.assertEqual(triaged, [1500])
-            self.assertEqual(second["new_posts_seen"], 1)
+            self.assertEqual(second["new_posts_seen"], 0)
+            self.assertEqual(second["posts_rechecked"], 1)
             self.assertEqual(
                 store.db.execute(
                     "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
@@ -984,7 +990,8 @@ class VKMonitorTests(unittest.TestCase):
                 max_new_posts=1, page_size=5, triage_post=triage,
             )
             self.assertEqual(triaged, [1502])
-            self.assertEqual(third["new_posts_seen"], 1)
+            self.assertEqual(third["new_posts_seen"], 0)
+            self.assertEqual(third["posts_rechecked"], 1)
             self.assertTrue(store.was_scanned(-10, 1502))
             self.assertEqual(
                 store.db.execute(

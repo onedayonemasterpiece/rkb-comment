@@ -210,6 +210,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
             "crawler_communities_pending_after", "crawler_profiles_pending_after",
             "crawler_communities_review_pending_before", "crawler_profiles_review_pending_before",
             "crawler_communities_review_pending_after", "crawler_profiles_review_pending_after",
+            "new_posts_seen", "posts_rechecked",
             "prefilter_passed", "opencode_attempted", "opencode_keep",
             "opencode_maybe", "opencode_excluded", "opencode_decision_excluded",
             "high_confidence_gate_passed", "high_confidence_gate_rejected",
