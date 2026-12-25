@@ -2297,3 +2297,26 @@ Documentation/coordination updates only in this checkpoint. No executable source
 - Final current docs/operations/SHORTLIST_GOAL.md blob: 60a9d2deecd6c306f0f06b2395fee73f850d5b55.
 - Persistent Task Launcher goal rkb-comments readback: active, enabled, existing lane comments, interval 15 minutes, prompt 27,572 characters. It contains independent Free Inference role liveness, [FREE-INFERENCE ROLE …] tags, mandatory takeover after >5-minute stale/absent holder, a claim plus progress/review at least once per rolling three starts, mandatory third-window primary focus when the previous two starts omitted it, max three consecutive starts per holder, and a model pool with no hard-coded max-eight. It also includes PG tool/query/result inference as workload only after PG READY, with price/capability/runtime/quality evidence separated.
 - This remains role setup, not its technical delivery: no live model catalog/runtime discovery, no inference calls, no pool expansion, no local PG execution, no Kaggle launch, no code/test, no Dataset, no VK or production side effects. Keep the temporary role active until its actual acceptance criteria pass.
+
+
+## 9.62. v30 active execution and FIOO takeover — 25 December 2026
+
+### Active Kaggle run
+
+- Kernel `zigomaro/rkb-vk-comments-monitor`, ID 154177798, version **30**; outer run `rkb-vk-comments-monitor-261225v30bfc620`.
+- DevCoveer observer job `job_07df84b87ae16e8daea1d552`, operation `op_3112d6a273d5a9f0e7be40dd`; a single official SDK `kernels_push` was accepted at `2026-12-25T16:25:16.338075Z`.
+- Latest exact observer poll at `2026-12-25T16:42:33.939341Z`: provider `RUNNING`, failure_message empty. This is not a terminal result/checkpoint. Observe the same job; no second dispatch.
+- v30 input state Dataset v5 is exact: 1,503,232 bytes, SHA-256 `b7dacfc2f0da953e406566d3e4bdc7177f048257872180fa23182d89123f271e`. Preflight: guide registry209 (110 communities/99 profiles), active UR-025 rows46, same-run Preview claims3, source isolation config verified, existing private inputs reused, VK writes0.
+- Launch executable pins: PR HEAD `777f270f92224ba206495942115c403936a51eb8`, Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, embedded module commit `3a779ec8763de4817d858eb56359342bbc691260`. Current docs-only branch HEAD after FIOO setup/Handoff update is `9522fa79ced47b14b7a1ef155c830a2a3e45a75c`, PR #1 OPEN/unmerged; executable files did not change.
+- Two preflight-only failures occurred before launch intent/push: the v29 Preview status was `active`, not `completed`; the v5 receipt had `from_version=4`, not 3. Both predicates were corrected; only one v30 push succeeded.
+- Inner run metrics, final model usage, Preview/audit outputs and SQLite checkpoint remain UNKNOWN until provider terminal, all five required outputs and exact bytes/SHA/metrics readback.
+
+### FIOO takeover and continuation
+
+- The owner-requested temporary OpenCode Free Inference Utilization Owner (FIOO) is documented in `docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md` and linked from the current goal/project docs.
+- This window accepted the prior setup window's explicit handoff with `[FREE-INFERENCE ROLE TAKEOVER]` at Slack message `1798216884.499359`. FIOO is separate from global driver and PG steward. Canonical tags: `[FREE-INFERENCE ROLE CLAIM/HEARTBEAT/REVIEW/HANDOFF/TAKEOVER/RESULT]`; heartbeat ≤5m, mandatory takeover after >5m stale/unowned. Guaranteed substantive FIOO progress/review at least once per rolling three 15-minute window starts (45m); third window takes FIOO primary focus if the prior two skipped it. No separate role counter/registry/queue/timer.
+- Task Launcher goal `rkb-comments` readback: active/enabled, lane comments, 15 minutes, prompt 27,572 chars. Its FIOO block and dynamic model-pool/no-hard-cap instructions are present.
+- v29 baseline: 53 physical model attempts = 44 inference_ok + 8 provider_free_limit + 1 invalid_json (vision); text pool8, all IDs used/exhausted. Local Kaggle PG/RKB counters: 14 planned queries / 0 actual local calls. These do not include external ChatGPT RKB MCP; planned strings are not executed PG searches.
+- Concrete next technical target after v30 terminal: fix the static discovery ceiling in the actual Notebook. Current runtime reads model inventory but filters against a static verified-ID allowlist and resets the pool to that same allowlist. FIOO must verify zero-cost, clean signed-out availability and per-task text/JSON/tool/vision capabilities; only then dynamically route all compatible models. No catalogue-only IDs, paid models, blind quota probes or repeated same-context quota calls.
+- Local PG work remains dependent on the existing PG steward's supported, run-attested read-only consumer path becoming READY. Separate model inference, OpenCode tool invocation, actual PG execution and passages. No Web Search/Fetch fallback or PG authority bypass.
+- Preserve UR-025, quality/audit, backlog/cursor continuity, read-only VK, source isolation and VK writes0. No merge/deploy. FIOO role setup is not technical acceptance; overall `goal_done=false`.
