@@ -6,13 +6,16 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Latest operational status — 25 December 2026, 23:25 EET
+## Latest operational status — 25 December 2026, 23:42 EET
 
-The latest monitor checkpoint remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at monitor_wall_triage/provider_free_limit; exact SQLite and launcher receipt hashes remain as recorded below. Four UR-025-valid Preview rows remain pending/unavailable for local PG evidence. This window independently confirmed that the live BGE controller release and current upstream RKB main have identical inspected controller/WSS/dispatch/native-consumer code, but the producer still sends no mounted Dataset observation to prepare.
+The latest monitor checkpoint remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; exact SQLite and launcher receipt hashes remain unchanged. Four UR-025-valid Preview rows remain pending/unavailable for the mandatory local PG stage.
 
-KaggleHub source exposes a provider-returned Dataset version through its internal tracker, but the Docker requirements specify only kagglehub>=0.4.2. The installed package version and deployed image digest are absent from the complete v30 receipt and safe service metadata. Exact runtime compatibility is therefore UNKNOWN. No local OpenCode tool calls, PG executions or passages were made; PG remains NOT READY and candidates remain pending/unavailable. FIOO remains NOT GRADUATED on the v30 workload ledger. No UR-025 rule, quality gate or finite acceptance criterion was changed.
+Independent current-upstream source review confirms the production recovery dispatcher stores `dataset_checkpoint` but never reads it; prepare dispatch adds only a signed exact-version `download_ticket`. The current WSS test explicitly asserts `dataset_base` and `dataset_observation` are absent, while the native consumer requires them. Live BGE service remains active (PID 287062, NRestarts=0), but safe host metadata does not expose the Kaggle worker image digest or installed KaggleHub version; the protected EnvironmentFile was not read. Local PG remains NOT READY (0 local OpenCode calls / 0 PG executions / 0 passages); four candidates remain pending/unavailable, not not_found.
+
+The host OpenCode catalogue refresh returns 96 records and nine marked-free candidates, but all nine remain runtimeStatus=unknown, verifiedAt=null, with no inference-verification receipt. This is not Kaggle runtime/cost/tool/vision/quality proof. FIOO remains NOT GRADUATED. No acceptance criterion is weakened; the goal remains incomplete.
 
 This is an operational status update only; acceptance criteria below remain unchanged.
+
 
 ## Latest operational status — 25 December 2026, 20:31 EET
 

@@ -36,6 +36,12 @@
 
 ## Статус на 25 декабря 2026 (Kaggle run timestamps in UTC)
 
+## Current PG→OpenCode / Free Inference checkpoint — 25 December 2026, 23:42 EET
+
+Latest data remains v30 / Dataset v6; v30 was partial. Four UR-025-valid Preview rows remain pending/unavailable because the current upstream WSS dispatcher sends only a signed `download_ticket`, while the native consumer requires an independent run-bound mounted Dataset observation. The dispatcher stores but never uses `dataset_checkpoint`; no supported attestation is wired. Local OpenCode calls, PG executions and passages remain 0. Keep PG NOT READY until a trusted exact-version observation and native restore are proven.
+
+The host OpenCode catalogue currently shows 96 models / nine marked free, but runtime status is unknown for all nine and there is no inference-verification receipt; none is thereby qualified for the Kaggle runtime. FIOO remains NOT GRADUATED. See the latest [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and [Worklog §9.82](RKB_COMMENTS_WORKLOG.md).
+
 ## Current status — 25 December 2026
 
 PG to OpenCode current evidence (25 December 2026, 23:25 EET): the active BGE controller release and current RKB main have identical inspected controller/WSS/dispatch/native code. KaggleHub source exposes provider-resolved Dataset version through an internal tracker, but Docker requirements are only kagglehub>=0.4.2; the installed package version and image digest are absent from the full v30 receipt and safe service metadata. The current WSS ATTACH still carries no mounted Dataset observation. PG remains NOT READY: 0 local OpenCode tool calls, 0 PG executions, 0 passages; four Preview rows remain pending/unavailable. No restore or query was attempted.

@@ -2642,3 +2642,25 @@ This entry supplements section 9.80; it does not change the v30 data checkpoint 
 - The proposal in Slack 1798233770.608969 retains fail-closed semantics and existing WSS/native machinery. Positive acceptance requires exact provider-resolved Dataset identity/path/version, a server-derived authenticated run binding and saved Notebook-version binding. Wrong/missing/non-numeric versions, wrong Dataset/run/nonce/incarnation/Notebook version, missing tracker observation, path outside the trusted mount or symlink escape must reject before any file/PG/restore action. Mounted-byte SHA and native pg_verifybackup remain mandatory. No new services, queue, registry, lease, second pool or alternate restore route.
 - v30 remains the latest data checkpoint: provider COMPLETE / inner PARTIAL, state Dataset v6, four Preview rows pending/unavailable; local OpenCode tools=0, local PG executions=0, passages=0. FIOO remains not graduated; last workload ledger 49 physical requests = 37 success / 8 quota / 2 timeout / 2 invalid JSON. No new probes.
 - No Kaggle push/run, Dataset write, OpenCode inference, PG/SQL/restore, VK API request/write, ACL/credential change, merge or deployment. VK writes=0. The shared RKB checkout was not modified; current goal remains incomplete.
+
+## 9.82 — Window e08651f4: dispatcher handoff and refreshed model-catalogue evidence — 2026-12-25T21:42:00Z
+
+The canonical Slack thread was fully read before tools. This window took over global driver, PG stewardship and FIOO independently after stale evidence heartbeats (claim 1798234359.883629; review/heartbeat 1798234606.408359). No competing claim followed the post-claim read.
+
+PR #1 remains OPEN/unmerged at 5c2d15fd88dc40dd04fe69707430dee898d5de5e. The latest comments data checkpoint remains v30 / state Dataset v6; provider COMPLETE / inner monitor PARTIAL, SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4, receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. Four Preview rows remain pending/unavailable; no local PG evidence is counted.
+
+### Exact upstream evidence
+
+Current upstream RKB main is 3094559c08d260266079f854112a73fc498547aa, while the shared local checkout is dirty/stale and was not modified. Exact source blobs: controller bbe5bcd16afda8c1ea38c9946d7e374af7211d8e; WSS 4116cd844cf92949d0277a6433cf6f7961fb42e6; dispatch 80d929d88bab96e22359730eb8ceaf73675fe96a; native consumer ee205dccc8b87e8af0dd51130dd89330cb600cf2; Dataset verifier e4fb5152a43d2950dcee45dc62b9f9527aaef4b6.
+
+Full 408-line dispatch read finds dataset_checkpoint only in the constructor signature/assignment (lines 26 and 35), not used by dispatch. Prepare dispatch at lines 226–257 issues only a signed exact-version download_ticket. Its current test explicitly asserts dataset_base and dataset_observation are absent (test blob d347bc52aa3756bfdf270344ae3ebe20df02db21). Native prepare_dataset_base requires independently observed ref/version, Notebook version and run ID before mounted byte/SHA verification and native restore. Controller notebook_snapshot returns run_id + current Notebook version only; ATTACH adds nonce/incarnation and bounded OS/Python environment, not Dataset identity.
+
+Live host BGE controller remains PID 287062, NRestarts=0, release 9f879963396b2f069ecbda1695d3c42351283f26. Safe service metadata has no container/image/package inventory; protected EnvironmentFile was not read. Installed KaggleHub version and deployed image digest remain UNKNOWN. The internal KaggleHub tracker is unpinned/private and is not accepted as a stable attestation source. PG remains NOT READY: 0 local OpenCode calls, 0 PG executions, 0 passages; four previews pending/unavailable.
+
+### Current host OpenCode catalogue boundary
+
+The connected host catalogue currently returns 96 entries and nine rows marked free. Eight IDs appear in suggestedSelections; one additional row is nemotron-3.5-super-vl-free. All nine marked-free rows have currentRuntimeStatus unknown, verifiedAt null; provider lastObservedAt null; probesPerformed false. verified_only=true still returns all 96 alongside the warning that an inference-verification receipt is unavailable. This refresh is not proof of Kaggle runtime, cost/variant, tool/vision capability or quality. v30's separate Kaggle ledger remains 49 requests = 37 success / 8 quota / 2 timeout / 2 invalid JSON; its in-run inventory returned HTTP403. FIOO remains NOT GRADUATED.
+
+### Non-actions and next work
+
+Recovery snapshot had uncertain_operations=[] and safe_to_start_new_side_effect=true; no new run was required. No Kaggle push/run, Dataset write, OpenCode inference, PG/SQL/restore, RKB source mutation, VK API request/write, credentials/ACL change, merge or deploy. VK requests=0; writes=0. Next: prove supported exact-version provider observation + server-bound run/Notebook identity; otherwise retain pending/unavailable. Any later change must use existing WSS/native consumer and positive/mismatch tests, with no weaker mount verification. Goal remains active, goal_done=false.
