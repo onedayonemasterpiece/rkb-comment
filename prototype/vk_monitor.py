@@ -984,11 +984,12 @@ class Portfolio:
 
     def was_scanned(self, owner_id: int, post_id: int) -> bool:
         return self.db.execute(
-            "SELECT 1 FROM scan_marks WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+            "SELECT 1 FROM scan_marks WHERE owner_id=? AND post_id=? AND decision!='visual_pending'",
+            (owner_id, post_id),
         ).fetchone() is not None
 
     def mark_scanned(self, owner_id: int, post_id: int, published_at: int, decision: str):
-        if decision not in {"kept", "maybe", "excluded", "prefilter_excluded", "source_only"}:
+        if decision not in {"kept", "maybe", "excluded", "prefilter_excluded", "source_only", "visual_pending"}:
             raise ValueError("invalid scan decision")
         with self.db:
             self.db.execute("""
@@ -1889,9 +1890,10 @@ def collect_wall(
 ):
     """Read a small slice of a public wall; persist only high-confidence historical candidates.
 
-    Every considered post gets an ID-only scan mark, including excludes/maybe. The
-    mark prevents repeated model calls but does not archive text or media from VK.
-    A provider/VK limit stops this source cleanly; already processed posts remain saved.
+    Every considered post gets an ID-only scan mark. A visual_pending mark is
+    resumable and remains eligible for a later wall pass; terminal marks prevent
+    repeated model calls without archiving text or media from VK. Provider/VK limits
+    stop this source cleanly; already processed posts remain saved.
     """
     owner = int(source["owner_id"])
     if triage_post is None:
@@ -1912,7 +1914,7 @@ def collect_wall(
         "opencode_excluded": 0, "opencode_maybe": 0,
         "opencode_decision_excluded": 0,
         "high_confidence_gate_passed": 0, "high_confidence_gate_rejected": 0,
-        "opencode_triage_errors": 0,
+        "opencode_triage_errors": 0, "visual_review_pending": 0,
         "shortlisted_posts_saved": 0, "caught_up": False,
     }
     for page_index in range(pages):
@@ -2001,6 +2003,27 @@ def collect_wall(
             decision = str(triage.get("decision") or "")
             if decision == "keep":
                 metrics["opencode_keep"] += 1
+            visual_status = str(triage.get("visual_status") or "")
+            if (
+                decision in {"keep", "maybe"}
+                and triage.get("media_unverified") is True
+                and (
+                    visual_status == "unavailable"
+                    or visual_status.startswith("unavailable_")
+                    or visual_status == "run_budget_exhausted"
+                )
+            ):
+                # Keep the existing ID-only scan mark, but let the next cycle retry
+                # unresolved media instead of converting a transient visual failure
+                # into a terminal maybe/excluded decision.
+                store.mark_scanned(owner, post_id, published_at, "visual_pending")
+                metrics["visual_review_pending"] += 1
+                if decision == "maybe":
+                    metrics["opencode_maybe"] += 1
+                metrics["opencode_assessed"] += 1
+                processed_indexes.add(index)
+                remaining_budget -= 1
+                continue
             if high_confidence_comment_candidate(triage):
                 metrics["high_confidence_gate_passed"] += 1
                 selected = dict(item)
@@ -2115,7 +2138,7 @@ def run_preview_cycle(
         "opencode_excluded": 0, "opencode_maybe": 0,
         "opencode_decision_excluded": 0,
         "high_confidence_gate_passed": 0, "high_confidence_gate_rejected": 0,
-        "opencode_triage_errors": 0,
+        "opencode_triage_errors": 0, "visual_review_pending": 0,
         "candidate_queue_ur025_legacy_abstained": queue_reconciliation["count"],
         "shortlisted_posts_saved": 0,
         "discovery_pages": 0, "new_sources_discovered": 0, "source_samples": 0,
@@ -2351,7 +2374,7 @@ def run_preview_cycle(
                     "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
                     "opencode_decision_excluded", "high_confidence_gate_passed",
                     "high_confidence_gate_rejected",
-                    "opencode_triage_errors", "shortlisted_posts_saved",
+                    "opencode_triage_errors", "visual_review_pending", "shortlisted_posts_saved",
                 ):
                     target = "wall_pages" if key == "pages" else key
                     metrics[target] += result.get(key, 0)

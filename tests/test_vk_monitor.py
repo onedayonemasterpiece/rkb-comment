@@ -752,6 +752,99 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts").fetchone()[0], 3)
         store.close()
 
+    def test_visual_pending_scan_marks_resume_after_database_reopen(self):
+        import tempfile
+        from pathlib import Path
+
+        for visual_status in ("unavailable", "unavailable_invalid_json", "run_budget_exhausted"):
+            with self.subTest(visual_status=visual_status):
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    path = str(Path(temp_dir) / "state.sqlite3")
+                    post = {
+                        "id": 1500,
+                        "date": 100,
+                        "text": "Дом построен в 1905 году в Славске.",
+                    }
+                    reader = VKReader(
+                        "fixture",
+                        transport=lambda method, params: {
+                            "response": {"count": 1, "items": [post]}
+                        },
+                    )
+                    first_store = Portfolio(path)
+                    first_store.add_source(-10, "Visual review source", 1000)
+
+                    initial_decision = "keep" if visual_status == "run_budget_exhausted" else "maybe"
+
+                    def pending_triage(item, source, prefilter):
+                        return {
+                            "post_id": item["id"],
+                            "decision": initial_decision,
+                            "history_relevance": "strong",
+                            "regional_relevance": "explicit",
+                            "historical_anchor": "strong",
+                            "commentability": "high",
+                            "media_unverified": True,
+                            "visual_status": visual_status,
+                            "score": 90,
+                            "reason": "The text needs a completed visual review.",
+                            "signals": ["named_historical_anchor"],
+                        }
+
+                    first = collect_wall(
+                        reader, first_store, first_store.sources()[0],
+                        pages=1, max_new_posts=2, page_size=5, triage_post=pending_triage,
+                    )
+                    self.assertEqual(first["visual_review_pending"], 1)
+                    self.assertEqual(first["opencode_assessed"], 1)
+                    self.assertEqual(first["high_confidence_gate_rejected"], 0)
+                    self.assertEqual(
+                        first_store.db.execute(
+                            "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                        ).fetchone()["decision"],
+                        "visual_pending",
+                    )
+                    first_store.close()
+
+                    resumed_store = Portfolio(path)
+                    self.assertFalse(resumed_store.was_scanned(-10, 1500))
+
+                    def completed_triage(item, source, prefilter):
+                        return {
+                            "post_id": item["id"],
+                            "decision": "keep",
+                            "history_relevance": "strong",
+                            "regional_relevance": "explicit",
+                            "historical_anchor": "strong",
+                            "commentability": "high",
+                            "media_unverified": False,
+                            "score": 96,
+                            "reason": "A verified historical anchor for the named town.",
+                            "signals": ["named_historical_anchor"],
+                        }
+
+                    second = collect_wall(
+                        reader, resumed_store, resumed_store.sources()[0],
+                        pages=1, max_new_posts=2, page_size=5, triage_post=completed_triage,
+                    )
+                    self.assertEqual(second["new_posts_seen"], 1)
+                    self.assertEqual(second["visual_review_pending"], 0)
+                    self.assertEqual(second["shortlisted_posts_saved"], 1)
+                    self.assertTrue(resumed_store.was_scanned(-10, 1500))
+                    self.assertEqual(
+                        resumed_store.db.execute(
+                            "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                        ).fetchone()["decision"],
+                        "kept",
+                    )
+                    self.assertEqual(
+                        resumed_store.db.execute(
+                            "SELECT COUNT(*) FROM posts WHERE owner_id=-10 AND post_id=1500"
+                        ).fetchone()[0],
+                        1,
+                    )
+                    resumed_store.close()
+
     def test_read_only_run_outputs_high_confidence_posts_and_discovers_profiles(self):
         def transport(method, params):
             if method == "wall.get" and params["owner_id"] == -10:
