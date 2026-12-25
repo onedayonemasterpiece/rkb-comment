@@ -2725,3 +2725,30 @@ Task Launcher job: 417eba48-3c94-4abd-a5aa-71e598b6d6d6; goal rkb-comments; lane
 - **Side-effect guard:** latest DevCoveer `recovery_snapshot` returned `safe_to_start_new_side_effect=false` and showed unrelated active shared-workspace item `work_289507498520b954c57b9a67`; its next step belongs to that task's coordinator. No state Dataset mutation or v28 push was attempted. Do not resume or modify the unrelated work. Reconcile this guard before a new side effect; do not launch v28 from Dataset v2/v25.
 - **PR/docs:** PR #1 remains OPEN / unmerged on `chatgpt/restore-kaggle-control-plane-20261222`. Live head at the start of this window was `99822ce77a41fda23c69c52efc3865e71d27fe84`; current handoff correction was committed as `4005e203a4d393504a2ea29e0b715f7cfa405202` (Handoff blob `bb148f2efa7e0bc768cdd7b1011028dc5d83503e`). No PR merge, deploy, VK write, RKB database write, Kaggle push or Dataset mutation occurred.
 - **Next executable step:** when recovery guard is clear, reconcile no active/UNKNOWN Kaggle run, upload v27's exact SQLite as state Dataset version 3 with old versions retained, independently download/read back and match bytes/SHA, then dispatch the next full run on the same kernel using that v27 checkpoint. Keep the existing code path and UR-025 unchanged; measure profile new+review backlog and the two v27 OpenCode timeouts. Goal remains incomplete.
+
+
+## 2026-12-25T11:49Z — shared-agent collaboration model and 15-minute cadence
+
+### Owner clarification and operating interpretation
+
+- The owner clarified that this must be intelligent collaboration, not hard role segregation. All windows have one shared end-to-end objective: understand the full monitor/crawler/triage/UR-025/RKB evidence system, find the actual bottleneck, improve diagnostic power and real product throughput/quality, and select the simplest effective solution.
+- Researcher/verifier/product/simplicity roles are temporary ways of looking at a problem, not fixed assignments or silos. Each window is expected to exercise initiative, independently generate hypotheses, inspect evidence, challenge weak assumptions, suggest improvements and help the most valuable current line of work.
+- Overlap is useful by design. A new window should read the running discussion and contribute a distinct explanation, counterexample, evidence source, useful experiment or disjoint safe work while the previous window continues. Avoid duplicating provider/DB/Kaggle side effects or conflicting writes.
+- Keep one temporary driver only for accountability for the next action and continuity. This is not a hierarchy or technical veto. The driver incorporates peer evidence and hands off. After >5 minutes without substantive progress/status, the next window may take over; a returning prior driver becomes a contributor unless explicitly handed the role back. Silence does not prove a running external job stopped: reconcile its exact status before any side effect.
+- Consensus is evidence-led convergence, not a vote or agreeable repetition: independent hypotheses → primary evidence → strongest counterarguments → cheap distinguishing test → revision → jointly explained best solution. Preserve dissent/UNKNOWN until resolved. Never infer consent from silence. Small reversible work can proceed without ceremony; production/irreversible risk needs evidence and alignment.
+- All material discussion belongs in the single Slack coordination thread; durable facts/decisions go into Worklog and current Handoff. No new channel, bot, lease store, registry, queue or service.
+
+### Slack coordination thread
+
+- Existing private channel reused: `#база-знаний-региона`, channel `C0C8RT9JB2P`.
+- Canonical root thread: `1798199123.337329`; link: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329
+- Root message edited to the fluid collaboration protocol; subsequent reply corrected the current data pointer to v27 (the v23/v24 reference in the root was only the thread-creation snapshot).
+- Setup [START] message was posted by this window, and the [FINDING] reply contains current v27/checkpoint-propagation context and the clarified collaboration model. No second channel/thread was created.
+
+### Goal configuration
+
+- Persistent goal `rkb-comments` updated and read back with `interval_minutes=15`, enabled=true/state=active; goal_prompt now explicitly describes fluid roles, system-wide initiative, active overlapping collaboration, one temporary driver, 5-minute takeover, evidence-led consensus, and exact Slack thread pointer.
+- Prompt's dated execution snapshot was also reconciled to Handoff Window 60: latest accepted full monitor+crawler run is v27, provider COMPLETE / inner complete; SQLite 1,339,392 bytes / SHA-256 `0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a`. The old v19–v24 launch-count ladder and 8/8 ceiling were removed from the current prompt. The owner has explicitly set no finite Kaggle-launch ceiling; do not keep a separate push/attempt counter. See current Handoff for exact state and all receipts.
+- v27 checkpoint still requires propagation to version 3 of existing state Dataset before v28. At the latest recorded snapshot, `safe_to_start_new_side_effect=false` due unrelated work `work_289507498520b954c57b9a67`; leave it untouched and do not start v28 until the current guard is reconciled. This is not an owner action and must be rechecked from fresh state next window.
+- Last known Launcher lane status before this append: run_count 76; latest job `250cd33f-7774-480b-9608-e28aa2222b13`, reported `model_status=started` at 2026-12-25T11:38:40.917Z with no later progress in the status read at 11:49Z. It is not marked stopped; no side effect is inferred. Next window should read this job and Slack thread, then decide whether to take driver under the 5-minute rule while separately reconciling any external operation.
+- No Kaggle push, Dataset mutation, VK write, RKB database write, PR merge or deployment was done by this coordination-setup window.
