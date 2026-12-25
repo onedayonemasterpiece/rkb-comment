@@ -1,3 +1,44 @@
+# CURRENT OVERRIDE — PG `dataset_verify` observation proposal; FIOO raw-ledger audit; v30/Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** `adbce011-46de-41d8-bfbe-c55450f48f6b`, lane `comments`. **PR #1:** OPEN/unmerged; current docs-only checkpoint is a descendant of `65fdbffe1e3407cc39983e354d1d3fcfe7c3c62a`; fetch the live PR/branch HEAD before any later branch-dependent action. **Accepted code/test anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (workflow `51864760873`, job `160347774925`, compileall + 142/142 tests pass). **Latest real data checkpoint:** v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; no new run in this window.
+
+## Ownership and current Slack coordination
+
+- Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read before project tools and repeatedly reread to `has_more=false`. This window claimed PG and FIOO after their prior holder released both without successors, then took global driver after the prior global evidence heartbeat was 611 seconds old. Claims/takeover and evidence are in the same root thread at `1798241795.984769` and `1798242198.907519`.
+- Primary focus: PG producer→consumer; FIOO received independent receipt review. Bounded PG proposal at `1798242282.596119` remains unreviewed/unimplemented. Do not duplicate source/test changes or touch peer-owned v31 staging.
+- Shared DevCoveer checkout stays dirty on `main` at `2fe836d741b45c821fbc4ebca245c6e269e0855f`; no switch/cleanup/reset/stash or unrelated worktree changes. Recovery `uncertain_operations=[]`; unrelated source-URL intake is not this lane.
+
+## PG: exact gap and proposed use of existing path — NOT READY
+
+Upstream `regional-knowledge-base/main` was read at `3094559c08d260266079f854112a73fc498547aa`. Current `RecoveryPhaseDispatch` sends only a signed `download_ticket`; `_dataset_verify()` returns checkpoint-declared ref/version, not the provider's independently returned attached Dataset version/path. The native consumer requires `DatasetBasePin` plus exact observed Dataset ref/version, Notebook version and run ID; it hashes mounted manifest/control/archive and follows the existing journal/`pg_verifybackup`/system-ID/prefix/native restore path. Existing test explicitly asserts `dataset_base` and `dataset_observation` are absent in current `prepare` dispatch.
+
+The controller already owns the exact run ID and provider `notebook_version`: `notebook_snapshot()` matches the source `RUN_CONFIG.run_id` with Kaggle API `current_version_number`, `reconcile_launch()` persists it, and authenticated WSS attach binds it to the active run. Official KaggleHub v0.4.2 source shows a version-qualified `dataset_download()` can obtain provider-returned `versionNumber` and `mountSlug` via `ATTACH_DATASOURCE` and tracker. However, the installed runtime package version is unknown and `mountSlug` is not proven to equal `/kaggle/input/<dataset_slug>`.
+
+**Proposal only, no approval or implementation yet:** reuse the existing `dataset_verify` maintenance job/result to perform exact provider attach and return actual ref/version/mount path; controller validates same run/checkpoint and saved provider version, constructs the pin itself, then existing `prepare` passes the observation into the sole native consumer. No new queue/service/state/capability. Must prove mount path direct-child/no-symlink under `/kaggle/input` and same path is used by mounted byte verifier; wrong version/notebook/run/path must fail before PG side effects. If that path does not match, reject or design a bounded strict mount-path contract. No generic ticket fallback counts as attestation. No-change alternative is to keep PG NOT READY.
+
+PG remains NOT READY: 16 planned intents / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not `not_found`. No PG restore/SQL/BGE/local search was performed.
+
+## FIOO: v30 ledger reconciliation — NOT GRADUATED
+
+v30 raw ledger has 49 physical rows: 37 success, 8 provider quota, 2 timeout, 2 invalid JSON; rollup total 49 across 20 groups (source25/post22/vision2). **All 49 v30 raw rows lack `task_type`**; the task split is not independently auditable per physical call because v30 predates the accepted telemetry fix. Code/test anchor `a3d8e0d...` now explicitly writes per-call `task_type` at all four dispatch sites/six terminal branches and `variant=null`; exact workflow `51864760873` passed 142 tests. A post-fix real workload receipt is still required. v30 inventory HTTP403 with seven fallback text candidates, no output/variant prices or runtime proof; the host catalogue's nine free-marked entries remain unverified. No inference/quota probes or paid calls; FIOO NOT GRADUATED.
+
+## Monitor / safety / acceptance
+
+Latest input remains `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`, SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; v30 provider COMPLETE, inner PARTIAL at `provider_free_limit`. Metrics and metrics_json match remain previously verified; no new run this window. v30 monitor: registry209; roster communities122→123/profiles98→99; wall19 pages/1900 items/19 first-seen; triage19/18/1; keep/maybe/exclude4/4/10; gate4/0; Preview4. Crawler: 20 samples/19 complete/1 blocked/90 posts; source triage19/19 with include/review/exclude/blocked2/10/7/1; effective backlog communities+14, profiles-6, net+8.
+
+No Kaggle/Dataset/inference/PG/SQL/VK/ACL/credential/merge/deployment side effects. VK writes/comments/posts/replies=0. UR-025 and all acceptance criteria remain unchanged; `goal_done=false`.
+
+## Next
+
+1. Seek independent review of the PG `dataset_verify` proposal; prove actual KaggleHub package/mount path and controller result binding before implementation.
+2. Require a real post-fix workload receipt for raw task attribution and ordinary-workload runtime/cost/capability/quality evidence; no probe/quota/paid calls.
+3. After exact operation/Dataset v6/code and owner reconciliation, run the next full monitor+crawler cycle through the existing launcher; leave peer-owned v31 staging untouched.
+
+At closure this window releases global-driver, PG and FIOO roles; no successor is named. The next Launcher window must perform its full Slack read and claim stale roles as required.
+
+---
+
+## Historical override — d5d2cce3 telemetry attribution patch CI-passed; v30/Dataset v6 remains latest; PG NOT READY (26 December 2026)
 # CURRENT OVERRIDE — PR #1 telemetry attribution patch CI-passed at a3d8e0d; v30/Dataset v6 remains latest; PG NOT READY (26 December 2026)
 
 **Current window:** Launcher job/window `d5d2cce3-b4da-417d-ace9-20cf106d17f9`, comments lane. **Latest code HEAD:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (PR #1 OPEN/unmerged). **Latest real data checkpoint:** v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`. This is a new top/current override; older state below is historical.

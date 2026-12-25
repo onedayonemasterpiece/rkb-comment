@@ -34,7 +34,17 @@
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
-## Current monitor/PG/FIOO checkpoint — 26 December 2026 (window d5d2cce3; telemetry code CI-passed)
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window adbce011)
+
+PR #1 remains OPEN/unmerged. Accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` (GitHub Actions run `51864760873`, job `160347774925`, compileall +142/142 tests). The code now writes per-call `task_type` and `variant=null` to raw OpenCode attempts; **v30 is a pre-fix receipt** and all 49 historical raw rows lack task_type. Its 49-attempt rollup totals 37 success / 8 quota / 2 timeout / 2 invalid JSON with aggregate task split source25/post22/vision2. Post-fix raw-row behavior still needs a real workload receipt.
+
+Latest actual monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. No new monitor/crawler run this window.
+
+PG is NOT READY: upstream main `3094559c08d260266079f854112a73fc498547aa` still lacks a provider-originated mounted Dataset observation for the run-bound native consumer; 16 intents planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four candidates pending/unavailable. A bounded proposal reuses the existing `dataset_verify` maintenance job/result for version-qualified KaggleHub attach, but it is unreviewed and unimplemented. The actual installed KaggleHub version and `mountSlug`/`/kaggle/input/<dataset_slug>` equivalence remain UNKNOWN. FIOO is NOT GRADUATED: v30 inventory HTTP403, fallback candidates lack full price/runtime evidence; no probes/paid calls.
+
+No Kaggle, inference, PG/SQL/restore, VK API/write, ACL, merge or deployment action occurred; VK writes=0. Shared dirty DevCoveer state and peer-owned v31 staging were not touched. UR-025/acceptance unchanged; `goal_done=false`. See [Worklog §9.90](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [Restore Context §9.90](RESTORE_CONTEXT.md) and [Shortlist status](docs/operations/SHORTLIST_GOAL.md).
+
+## Historical monitor/PG/FIOO checkpoint — window d5d2cce3 (superseded by current status above)
 
 PR #1 remains OPEN/unmerged at exact HEAD `a3d8e0ddef6b981fad541b50e0be34990b088b99`. Raw OpenCode attempts now retain explicit per-call task_type and `variant=null` at all physical terminal branches; aggregation uses model×variant×task×status and Notebook request counters use explicit task_type. Exact module/Notebook/wiring-test blobs: `325771531ec6f5e9f41788ce3adca4b0a50cc31a` / `4c69ab07bfb22883e31ec7257807f3d79a98e264` / `1020bc206975c73f2420905be0e3d6fe8f071f58`; Notebook SOURCE_COMMIT `3aae0a0afa5bdf6b84bf93676e442d354ddd6069`. Exact-head GitHub Actions run `51864760873` / job `160347774925`: terminal success, compileall success and 142/142 unit tests passed.
 
