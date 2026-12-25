@@ -996,7 +996,7 @@ class VKMonitorTests(unittest.TestCase):
         ])
         store.close()
 
-    def test_pending_source_sample_is_reused_after_interrupted_triage(self):
+    def test_pending_source_sample_is_refetched_with_text_and_review_is_reassessed(self):
         calls = []
 
         def transport(method, params):
@@ -1019,6 +1019,7 @@ class VKMonitorTests(unittest.TestCase):
 
         def interrupted_triage(sample):
             self.assertEqual(sample["user_id"], 22)
+            self.assertEqual(sample["posts"][0]["text_sample"], "A public local-history sample")
             raise TriageUnavailable(
                 "provider_free_limit", context="source 22", retry_after_ms=60000
             )
@@ -1037,24 +1038,32 @@ class VKMonitorTests(unittest.TestCase):
             "SELECT state,sample_json FROM seen_profiles WHERE user_id=22"
         ).fetchone()
         self.assertEqual(saved["state"], "new")
-        self.assertTrue(saved["sample_json"])
-        first_calls = list(calls)
-        self.assertEqual([method for method, _ in first_calls], [
+        saved_sample = json.loads(saved["sample_json"])
+        self.assertNotIn("text_sample", json.dumps(saved_sample))
+        self.assertEqual([method for method, _ in calls], [
             "groups.getMembers", "users.get", "wall.get",
         ])
+
+        def review_with_real_text(sample):
+            self.assertEqual(sample["user_id"], 22)
+            self.assertEqual(sample["posts"][0]["text_sample"], "A public local-history sample")
+            return {
+                "decision": "review",
+                "reason": "The current public sample remains borderline; reassess after new evidence.",
+            }
 
         second = run_preview_cycle(
             reader, store, "sample-retry-second",
             wall_sources=0, discovery_pages=0, profile_samples=1,
             triage_post=lambda *_: {},
-            triage_source=lambda sample: {
-                "decision": "review",
-                "reason": "The persisted public sample is sufficient for source review.",
-            },
+            triage_source=review_with_real_text,
         )
-        self.assertEqual(calls, first_calls)
-        self.assertEqual(second["metrics"]["source_sample_attempts"], 0)
-        self.assertEqual(second["metrics"]["crawler_profile_sample_attempts"], 0)
+        self.assertEqual([method for method, _ in calls], [
+            "groups.getMembers", "users.get", "wall.get",
+            "users.get", "wall.get",
+        ])
+        self.assertEqual(second["metrics"]["source_sample_attempts"], 1)
+        self.assertEqual(second["metrics"]["source_samples"], 1)
         self.assertEqual(second["metrics"]["source_triage_attempted"], 1)
         self.assertEqual(second["metrics"]["source_triage_assessed"], 1)
         self.assertEqual(second["metrics"]["sources_reviewed"], 1)
@@ -1064,7 +1073,43 @@ class VKMonitorTests(unittest.TestCase):
             ).fetchone()["state"],
             "review",
         )
+        self.assertEqual([row["user_id"] for row in store.pending_profiles(1)], [22])
+        self.assertEqual(len(store.profile_review_queue(1)), 1)
         self.assertEqual(store.get_meta("profile_sample_last_relation"), "members")
+
+        def include_on_repeat(sample):
+            self.assertEqual(sample["posts"][0]["text_sample"], "A public local-history sample")
+            return {
+                "decision": "include",
+                "reason": "The refreshed sample supplies sufficient regional historical relevance.",
+            }
+
+        third = run_preview_cycle(
+            reader, store, "sample-review-third",
+            wall_sources=0, discovery_pages=0, profile_samples=1,
+            triage_post=lambda *_: {},
+            triage_source=include_on_repeat,
+        )
+        self.assertEqual([method for method, _ in calls], [
+            "groups.getMembers", "users.get", "wall.get",
+            "users.get", "wall.get", "users.get", "wall.get",
+        ])
+        self.assertEqual(third["metrics"]["source_sample_attempts"], 1)
+        self.assertEqual(third["metrics"]["source_triage_attempted"], 1)
+        self.assertEqual(third["metrics"]["source_triage_assessed"], 1)
+        self.assertEqual(third["metrics"]["sources_included"], 1)
+        self.assertEqual(
+            store.db.execute(
+                "SELECT state FROM seen_profiles WHERE user_id=22"
+            ).fetchone()["state"],
+            "included",
+        )
+        self.assertEqual(store.pending_profiles(1), [])
+        self.assertEqual(store.profile_review_queue(1), [])
+        self.assertEqual(
+            store.db.execute("SELECT COUNT(*) FROM sources WHERE owner_id=22").fetchone()[0],
+            1,
+        )
         store.close()
 
     def test_diversity_rotation_can_select_personal_profile_after_top_community(self):

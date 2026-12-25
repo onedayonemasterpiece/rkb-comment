@@ -1055,14 +1055,14 @@ class Portfolio:
         queues = {}
         for relation in order:
             rows = self.db.execute("""
-              SELECT * FROM seen_profiles WHERE state='new' AND relation=?
-              ORDER BY seen_at,user_id LIMIT ?
+              SELECT * FROM seen_profiles WHERE state IN ('new','review') AND relation=?
+              ORDER BY COALESCE(reviewed_at,seen_at),seen_at,user_id LIMIT ?
             """, (relation, limit)).fetchall()
             queues[relation] = [dict(row) for row in rows]
         unknown = self.db.execute("""
           SELECT * FROM seen_profiles
-          WHERE state='new' AND relation NOT IN ('members','followers','friends','subscriptions')
-          ORDER BY seen_at,user_id LIMIT ?
+          WHERE state IN ('new','review') AND relation NOT IN ('members','followers','friends','subscriptions')
+          ORDER BY COALESCE(reviewed_at,seen_at),seen_at,user_id LIMIT ?
         """, (limit,)).fetchall()
         if unknown:
             queues["__other__"] = [dict(row) for row in unknown]
@@ -1081,12 +1081,12 @@ class Portfolio:
         if len(raw.encode()) > 32768:
             raise ValueError("profile sample too large")
         with self.db:
-            cur = self.db.execute("UPDATE seen_profiles SET sample_json=? WHERE user_id=? AND state='new'", (raw, user_id))
+            cur = self.db.execute("UPDATE seen_profiles SET sample_json=? WHERE user_id=? AND state IN ('new','review')", (raw, user_id))
             if cur.rowcount != 1:
                 raise ValueError("profile is not awaiting a sample")
 
     def profile_review_queue(self, limit: int = 20) -> list[dict[str, Any]]:
-        rows = self.db.execute("SELECT * FROM seen_profiles WHERE state='new' AND sample_json IS NOT NULL ORDER BY seen_at,user_id LIMIT ?", (limit,)).fetchall()
+        rows = self.db.execute("SELECT * FROM seen_profiles WHERE state IN ('new','review') AND sample_json IS NOT NULL ORDER BY COALESCE(reviewed_at,seen_at),seen_at,user_id LIMIT ?", (limit,)).fetchall()
         result = []
         for row in rows:
             item = dict(row); item["sample"] = json.loads(item.pop("sample_json")); result.append(item)
@@ -1097,7 +1097,7 @@ class Portfolio:
             raise ValueError("invalid source decision")
         now = now_utc()
         with self.db:
-            row = self.db.execute("SELECT sample_json,relation FROM seen_profiles WHERE user_id=? AND state='new'", (user_id,)).fetchone()
+            row = self.db.execute("SELECT sample_json,relation FROM seen_profiles WHERE user_id=? AND state IN ('new','review')", (user_id,)).fetchone()
             if not row:
                 raise ValueError("profile is not awaiting review")
             sample = json.loads(row["sample_json"] or "{}")
@@ -1820,7 +1820,7 @@ def sample_profile(reader: VKReader, store: Portfolio, user_id: int, posts: int 
         if exc.code in PRIVACY_ERRORS:
             with store.db:
                 relation = store.db.execute(
-                    "SELECT relation FROM seen_profiles WHERE user_id=? AND state='new'", (owner_id,)
+                    "SELECT relation FROM seen_profiles WHERE user_id=? AND state IN ('new','review')", (owner_id,)
                 ).fetchone()
                 store.db.execute(
                     "UPDATE seen_profiles SET state='blocked',reviewed_at=?,reason=? WHERE user_id=?",
@@ -2238,17 +2238,14 @@ def run_preview_cycle(
                 user_id = int(discovered["user_id"])
                 kind = "community" if user_id < 0 else "profile"
                 key = "community" if kind == "community" else "profile"
-                persisted_sample = discovered.get("sample_json")
-                sampled_now = not bool(persisted_sample)
+                # SQLite intentionally retains only metadata; a persisted sample is not
+                # sufficient input for source inference. Re-read a bounded current sample
+                # so the model always receives the actual public post text in memory.
+                sampled_now = True
                 try:
-                    if persisted_sample:
-                        # Reuse the already-read public sample after an interrupted model decision.
-                        # Re-fetching the same profile and wall wastes VK budget without adding evidence.
-                        sampled = {"status": "sampled", "sample": json.loads(persisted_sample)}
-                    else:
-                        metrics[f"crawler_{key}_sample_attempts"] += 1
-                        metrics["source_sample_attempts"] += 1
-                        sampled = sample_profile(reader, store, user_id, posts=5)
+                    metrics[f"crawler_{key}_sample_attempts"] += 1
+                    metrics["source_sample_attempts"] += 1
+                    sampled = sample_profile(reader, store, user_id, posts=5)
                     if sampled["status"] != "sampled":
                         if sampled["status"] == "blocked":
                             metrics["blocked"] += 1
