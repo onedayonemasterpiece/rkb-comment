@@ -1,6 +1,15 @@
-# CURRENT OVERRIDE — FIOO repository CI PASS; RKB mounted Dataset attestation is not wired in current controller (25 December 2026 ~20:56 EET)
+# CURRENT OVERRIDE — visual-pending retry/fairness fix exact-head CI PASS; Kaggle runtime pending (25 December 2026 ~21:00 EET)
 
-Goal remains active, `goal_done=false`. PR #1 is OPEN/unmerged. Latest comments data checkpoint is v30 provider COMPLETE / inner PARTIAL; exact state Dataset v6 remains the continuation input. This window's exact-head CI and PG controller audit are complete; no new Kaggle or PG side effects occurred.
+Goal remains active, `goal_done=false`. PR #1 is OPEN/unmerged at exact executable HEAD `cab66a28e60712b216012c31c9c2c217ead32be5`; exact-head CI run #272 passed 135 tests. The latest comments data checkpoint remains v30 provider COMPLETE / inner PARTIAL, with exact state Dataset v6 as the only continuation input. This window made no Kaggle, Dataset, inference, PG, SQL or VK side effects; runtime acceptance of the new monitor code is still pending.
+
+## Monitor/crawler — durable visual retry and wall-slice fairness fix
+
+- Current PR #1 exact HEAD: `cab66a28e60712b216012c31c9c2c217ead32be5`, OPEN/unmerged. Exact-head Unit tests workflow run #272 / `51832716578` / job `160245030746` succeeded: compileall + full suite, 135 tests in 1.631s, OK.
+- Final executable blobs: module `e773943f9042f3493bb57fb5d086344bc817aa70`; monitor tests `e1be6924b12ef8663f7464f9eb07dd9f6731da37`; Notebook `223149458c7f8e2cc448ce6b3e785a2d8308244c`; wiring tests `e69ba3f4b308db9281c6202afb3c35b264420eb0`. Notebook SOURCE_COMMIT pins `f49a88807fc7a1f52891a93dd0c634f1dcd9bafa`; embedded VK_MONITOR_SOURCE readback equals standalone module exactly.
+- `visual_pending` is a resumable state in the existing ID-only `scan_marks`, and `was_scanned()` treats it as nonterminal. Visual `unavailable`, `unavailable_*`, and `run_budget_exhausted` for `keep/maybe` + `media_unverified=true` remain pending. A numeric `visual_review_pending` metric is aggregated. Never-reviewed wall IDs are ordered before pending retries so the one-post-per-source slice is not blocked; original VK ordering remains within each group.
+- Tests verify DB close/reopen and later successful terminal resolution for all three transient visual statuses, plus a two-call case where a never-reviewed post gets serviced before a prior pending row and the pending row is still processed next.
+- Historical v30 wall IDs `wall24145166_2397` and `wall41501067_3480` had already been terminally marked maybe/unavailable. They are **not** automatically reclassified by the new logic; do not claim their old rows were recovered.
+- Run #271 `51832316167` on intermediate HEAD `f115a549…` failed solely on the old hard-coded SOURCE_COMMIT assertion; the assertion was updated to module commit `f49a888…`. Final exact-head run #272 is the accepted CI proof. CI is not Kaggle runtime evidence.
 
 ## Latest real comments checkpoint
 
@@ -27,7 +36,7 @@ Goal remains active, `goal_done=false`. PR #1 is OPEN/unmerged. Latest comments 
 
 ## Coordination / next action
 
-- Canonical Slack root: `C0C8RT9JB2P/1798199123.337329`. This window fully read the thread before tools, completed its review and handed evidence to the newer global/PG/FIOO driver window `b9294baa-b4ab-40cd-b9d7-8616089da0a6` at Slack msg `1798224245.418749`; no competing ownership claim remains from this window.
+- Canonical Slack root: `C0C8RT9JB2P/1798199123.337329`; the current window `b9294baa-b4ab-40cd-b9d7-8616089da0a6` fully read all 286 replies through `There are no more messages in this thread` and retains global-driver, PG-role and FIOO ownership. Latest evidence-bearing heartbeat/result is Slack message `1798225056.982629`. No newer competing claim or handoff was present in the completed read.
 - Newer driver's primary focus is monitor/crawler durability. This handoff is an evidence-bearing PG review; the next PG owner can decide whether to prepare a controller-level proposal or continue an independent read-only review.
 - No monitor acceptance criteria changed. Five comparable full runs, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, runtime Web Search/Web Fetch source-isolation post-fix run, local PG restore/tool/passages/v18 gold set and FIOO graduation remain outstanding. VK writes0; no merge/deploy; `goal_done=false`.
 

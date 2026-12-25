@@ -2478,3 +2478,28 @@ No new Kaggle launch, model inference, PG/SQL call, VK write, ACL/credential cha
 - The cheapest distinguishing evidence is now exact and decisive: the current test intentionally expects the ticket path and absence of mounted attestation. Do not weaken that test, forge observation fields from the pin, or route around the native restore owner.
 - A valid resolution needs a controller-level proposal and independent review for a real attestation producer, a WSS frame contract carrying independently sourced observation + run-scoped pin, integration tests against actual saved kernel/run identity, mounted byte/SHA readback, and the same existing native restore + single `rkb_reader` pool. This crosses the RKB controller boundary; no RKB main code or runtime was changed in this comments-only window.
 - Comments lane remains at v30/Dataset v6; local PG calls/executions/passages remain 0; four Preview candidates pending/unavailable. No Kaggle run, Dataset publication, OpenCode inference, PG/SQL, VK write, ACL/credential change, merge or deploy. `goal_done=false`.
+
+
+
+## 2026-12-25 — Monitor visual retry and wall-slice fairness repair
+
+Current exact PR #1 head: `cab66a28e60712b216012c31c9c2c217ead32be5` (OPEN/unmerged). Final exact-head GitHub Actions run #272 (`51832716578`), job `160245030746`, passed compileall and all 135 tests (`Ran 135 tests in 1.631s`, `OK`).
+
+The v30 audit had two concrete posts (`wall24145166_2397`, `wall41501067_3480`) with visual status unavailable, `media_unverified=true`, and terminal maybe scan marks. Before this repair, any scan mark caused `Portfolio.was_scanned()` to suppress subsequent wall triage. The Notebook visual budget also emits `run_budget_exhausted` as a normal triage result, so unresolved visual work could become permanently terminal.
+
+The repair uses the existing SQLite `scan_marks` table with decision `visual_pending`; `was_scanned()` ignores only that mark as terminal. `collect_wall()` marks unresolved visual cases for keep/maybe decisions as pending and increments numeric `visual_review_pending`. Persisted pending IDs are placed behind never-reviewed IDs in each current wall slice, preserving order within both groups; this avoids blocking a source whose configured per-run post budget is one. No new SQLite table, queue, timer, service or registry was created; UR-025 was not weakened.
+
+The two new tests validate:
+1. `unavailable`, `unavailable_invalid_json`, and `run_budget_exhausted` survive DB close/reopen and become terminal only after a successful later review.
+2. With a pending row preceding a new wall post and `max_new_posts=1`, the never-reviewed row is processed first; the pending row is then processed on the next wall call.
+
+Final blobs: module `e773943f9042f3493bb57fb5d086344bc817aa70`; monitor tests `e1be6924b12ef8663f7464f9eb07dd9f6731da37`; Notebook `223149458c7f8e2cc448ce6b3e785a2d8308244c`; wiring tests `e69ba3f4b308db9281c6202afb3c35b264420eb0`. Notebook embedded source matches module exactly and pins `SOURCE_COMMIT=f49a88807fc7a1f52891a93dd0c634f1dcd9bafa`.
+
+The intermediate exact-head run #271 failed only because the existing wiring assertion still expected old source commit `3a779…`; its compile step and first retry regression passed. Wiring pin was then changed to `f49a888…`; final run #272 passed all 135 tests. No test retry was issued for #271.
+
+Important limitation: the two historical v30 rows had already been marked terminal maybe and are not retroactively converted by this code path. Their historical state remains unresolved; a subsequent run or explicit receipt-backed recovery must handle those IDs. This exact-head CI is repository test evidence, not Kaggle runtime evidence.
+
+No Kaggle run, Dataset mutation, OpenCode inference, PG/SQL execution, VK write, PR merge or deployment occurred in this window. Latest valid data remains v30 provider COMPLETE / inner PARTIAL on state Dataset v6. Local PG is still NOT READY; FIOO runtime qualification is pending. Goal remains active, `goal_done=false`.
+
+Next action: load `kaggle-warm-debugging` and project simplicity instructions; reconcile latest operation/recovery guard and actual Kaggle kernel version; revalidate exact Dataset v6 bytes/SHA and prepare one full v31 monitor+crawler cycle using the exact PR branch/Notebook/module pins. Do not repeat an active/unknown operation.
+

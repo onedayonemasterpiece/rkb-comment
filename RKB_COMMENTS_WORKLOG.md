@@ -3327,3 +3327,41 @@ The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33
 - The cheapest distinguishing evidence is now exact and decisive: the current test intentionally expects the ticket path and absence of mounted attestation. Do not weaken that test, forge observation fields from the pin, or route around the native restore owner.
 - A valid resolution needs a controller-level proposal and independent review for a real attestation producer, a WSS frame contract carrying independently sourced observation + run-scoped pin, integration tests against actual saved kernel/run identity, mounted byte/SHA readback, and the same existing native restore + single `rkb_reader` pool. This crosses the RKB controller boundary; no RKB main code or runtime was changed in this comments-only window.
 - Comments lane remains at v30/Dataset v6; local PG calls/executions/passages remain 0; four Preview candidates pending/unavailable. No Kaggle run, Dataset publication, OpenCode inference, PG/SQL, VK write, ACL/credential change, merge or deploy. `goal_done=false`.
+
+
+## 9.70 — Monitor visual-review retry persistence and wall fairness — 2026-12-25
+
+### Coordination and exact branch state
+
+- Launcher job/window: `b9294baa-b4ab-40cd-b9d7-8616089da0a6`; lane `comments`, 15-minute cadence. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read through all 286 replies. This window is the current global driver, PG steward and Free Inference Owner after the prior evidence-bearing heartbeat aged beyond five minutes; all three roles are independent and are still active.
+- PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222` is OPEN/unmerged at exact HEAD `cab66a28e60712b216012c31c9c2c217ead32be5`. The branch advanced from `832ee30e3da5e7cf4a6976f10615d5ce8dd1b53f` through three fast-forward commits: `f49a88807fc7a1f52891a93dd0c634f1dcd9bafa` (monitor module + monitor regression tests), `b0aeca7390b37618120849c3ffef3c3b86161980` (exact embedded Notebook source sync), and `cab66a28e60712b216012c31c9c2c217ead32be5` (exact Notebook provenance wiring pin). No force update, merge or deployment.
+- Exact final blobs: `prototype/vk_monitor.py=e773943f9042f3493bb57fb5d086344bc817aa70`; `tests/test_vk_monitor.py=e1be6924b12ef8663f7464f9eb07dd9f6731da37`; `notebooks/vk-monitor-prototype.ipynb=223149458c7f8e2cc448ce6b3e785a2d8308244c`; `tests/test_notebook_wiring.py=e69ba3f4b308db9281c6202afb3c35b264420eb0`. Notebook `SOURCE_COMMIT=f49a88807fc7a1f52891a93dd0c634f1dcd9bafa`; independently read back that `VK_MONITOR_SOURCE` is byte-for-byte identical to the standalone module blob.
+
+### Problem and evidence
+
+- The v30 audit contains two real wall posts, `wall24145166_2397` and `wall41501067_3480`, whose triage stayed `maybe`, `media_unverified=true`, and visual review status `unavailable`. The Notebook returns `unavailable` / `unavailable_*` and `run_budget_exhausted` as ordinary triage results. Before this change, `collect_wall()` wrote a terminal scan mark for such a maybe/failed gate; `Portfolio.was_scanned()` treated any scan mark as terminal, preventing a later wall pass from retrying the visual review.
+- A second consequence was fairness: `posts_per_source=1` means a persisted unresolved visual row at the front of a wall slice could consume the source's only daily/run slice repeatedly and prevent never-reviewed post IDs from being triaged.
+- The prior v30 posts above already have terminal `maybe` marks; this code change does **not** retroactively reclassify those historical SQLite rows. Do not claim those two rows have been automatically recovered. Recovery of their exact IDs requires explicit audit/receipt-backed handling in a subsequent run.
+
+### Minimal implementation
+
+- Reused the existing `scan_marks` table: the decision `visual_pending` is accepted, but `was_scanned()` excludes only that decision from its terminal lookup. The mark still stores only `owner_id`, `post_id`, timestamp and decision; no post text/media is archived and no new SQLite table, queue, timer, service or registry was introduced.
+- `collect_wall()` classifies only `decision in {keep, maybe}` with `media_unverified=true` and `visual_status` equal to `unavailable`, prefixed `unavailable_*`, or `run_budget_exhausted` as retryable. It preserves an ID-only `visual_pending` mark, increments numeric `visual_review_pending`, consumes the same configured triage budget, and leaves UR-025 untouched. Other decisions and successful visual reviews keep their existing terminal behavior.
+- Before processing the current wall slice, never-reviewed IDs are ordered before the persisted `visual_pending` retry IDs; original VK order is preserved within each group. This avoids a single unresolved visual item blocking the source's one-post slice. It does not claim an unlimited/strictly fair scheduler under sustained intake; backlog/fairness still needs to be measured on real runs.
+- The aggregate `run_preview_cycle` metric now includes `visual_review_pending`, so run-receipt metrics remain numeric and are not limited to per-source return values.
+
+### Regression and exact-head CI
+
+- `test_visual_pending_scan_marks_resume_after_database_reopen` covers `unavailable`, `unavailable_invalid_json`, and `run_budget_exhausted`: mark survives database close/reopen, remains eligible for triage, and becomes terminal `kept` after a successful review; only one posts row is retained.
+- `test_visual_pending_rows_do_not_block_never_reviewed_posts` seeds an unresolved visual mark before a never-reviewed wall ID, uses `max_new_posts=1`, verifies that the new ID is processed first, then that the pending ID is processed on the next call.
+- Intermediate workflow run #271 (`51832316167`) on predecessor HEAD `f115a54958aa365bcf6afbd668b8c346dd7068f4` failed with one expected stale provenance assertion: `tests/test_notebook_wiring.py` still pinned the old `SOURCE_COMMIT=3a779…`. Compile passed and the first new retry regression passed. The assertion was corrected to the exact module source commit `f49a888…` in commit `cab66a2…`; the failed run was not retried.
+- Final exact-head GitHub Actions Unit tests run #272 (`51832716578`), job `unit-tests` ID `160245030746`, ran on exact HEAD `cab66a28e60712b216012c31c9c2c217ead32be5`, terminal **success**. Both `Compile source and tests` and `Run unit tests` passed; log: `Ran 135 tests in 1.631s`, `OK`. The embedded runtime loader reported the expected source commit `f49a888…`.
+
+### Data checkpoint and remaining acceptance
+
+- No Kaggle push, state Dataset mutation, OpenCode inference, local PG/SQL call, VK write, PR merge or deployment was performed in this window. Latest verified data checkpoint remains v30: provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, state Dataset v6 exact; use its existing byte/SHA-verified receipt, do not fall back to v5. v30 counts only as a partial run, not as one of the five comparable full cycles.
+- Local PG remains NOT READY: mounted run-scoped Dataset attestation is not produced by the current RKB WSS dispatcher; actual local OpenCode tool calls=0, PG executions=0, passages=0, and four Preview rows remain pending/unavailable. External ChatGPT MCP evidence does not substitute.
+- Free Inference Owner remains active but not graduated: runtime-verified zero-cost model pool/cost/task/tool/vision proof and five-run ledger reconciliation remain outstanding; no paid inference or quota probes.
+- Goal remains active, `goal_done=false`. UR-025, source isolation, five-run/crawler backlog, two clean audited post-tuning runs, local PG/v18 gold set and FIOO acceptance criteria are unchanged.
+- Next: load the current `kaggle-warm-debugging` instructions and re-read DevCoveer simplicity/project instructions; reconcile latest operation/recovery guard and current official Kaggle SDK kernel version; pin the exact Notebook/module blobs above and exact state Dataset v6 bytes/SHA in the existing launcher; only then dispatch/observe one real full monitor+crawler cycle. Do not repeat an active/unknown operation. The old v30 visual IDs need explicit audit-backed treatment; do not pretend the generic fix rewrites history. After the real run, inspect the separate Preview-reserved/outbox delivery failure hypothesis with a distinguishing crash/resume test.
+
