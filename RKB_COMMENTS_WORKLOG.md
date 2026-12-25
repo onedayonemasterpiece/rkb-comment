@@ -2114,3 +2114,28 @@ Goal: `rkb-comments`; lane: `comments`.
 
 - While the finite Kaggle budget remains exhausted, continue bounded offline audits only. Live commissioning resumes only after an explicit new finite owner-authorized Kaggle attempt budget or a changed live-validation condition. Routine owner diagnostics, access repair and credential re-entry are not needed.
 - Goal remains BLOCKED / incomplete; goal_done=false.
+
+
+## 2026-12-25 — current-state reconciliation and historical Preview RKB evidence complete
+
+Launcher job: `ec082956-8f72-42ba-85cb-c170751f07ea`; lane: `comments`.
+
+### Live PR and offline verification
+
+- PR #1 was re-fetched at window start: OPEN / unmerged, branch `chatgpt/restore-kaggle-control-plane-20261222`, HEAD `438d02f401e077b2cb93c610a3c79b272805bbf5`. This window adds only state/evidence documentation. The code-bearing blobs remain Notebook `134599830c487c7b317a9667843951cd692ac268`, module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, monitor tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, and Notebook wiring tests `62eddbd8e4e839a6c87e433a8091f861001d5457`.
+- The four commits between exact tested-code HEAD `802d7298b82405dca8a36908d46e516c6314bb28` and live HEAD `438d02f401e077b2cb93c610a3c79b272805bbf5` are documentation-only. Therefore the exact-blob isolated unit + Notebook wiring result **131/131 PASS**, operation `op_64be33e9a14593930b04b167`, remains applicable to unchanged code/test blobs. Focused provider-free-limit fallback regression is 1/1 PASS, operation `op_22b0c68851ec177458bae33d`. GitHub Actions pull_request runs and combined commit statuses for the live HEAD were empty; CI is not claimed.
+- Static Notebook inspection confirms `websearch=false` and deny policies for Web Search/Web Fetch (global and tool-level). The existing wiring test checks the split source serialization and AST assignment of `run_result` before the claim cell uses it. These are offline/static checks, not a live post-fix runtime proof or live eight-model distribution.
+
+### Historical Preview RKB evidence reconciliation
+
+- The saved authorized `Kalinigrad_base.search` receipts cover all retained Preview batches v13/v18/v21/v22/v23: v13 **5/5**, v18 **12/12**, v21 **18/18**, v22 **6/6**, v23 **6/6** — **47/47 actual search calls returned status=ok; 0 search failures**. This is ChatGPT-side evidence, separate from Kaggle `runs.metrics_json`.
+- Exact queries, candidate IDs/permalinks, passage UUIDs, bibliographies, years/pages, excerpts and classifications are saved in `docs/research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md` (blob `78f5443197e057f7fc4de648c1a84d5eb4a76d09`), `docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md` (blob `23172a1624ac81a499db3b5c5bb9a9573df3b33d`), and `docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md` (blob `7a566025b071899f0a41569b60f5391a4af1fee0`).
+- v18 predates persisted `rkb_queries`; its 12 searches were a newly composed bounded two-query plan from the six saved posts, not a recovered/replayed original plan. Four additional `fetch` attempts used the wrong native identifier shape and failed `invalid_query/invalid_input`; they returned no passages and are separate from the 12 successful searches. v23 returned 18 result slots / 15 distinct passage UUIDs. Candidate classifications remain constrained: direct support, contextual-only/partial and not-found-in-checked-queries are not interchangeable, and evidence receipts alone do not mark a candidate comment-ready.
+- v25 Preview count was 0; v26 has no official Preview outbox. No additional current candidate needed screening in this window. No new RKB MCP request or RKB database write was made.
+
+### Checkpoint and operating boundary
+
+- Latest valid data checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; saved byte/SHA, output and metrics-equality attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed **11/11**. This window relied on that saved attestation and did not independently redownload/re-hash the SQLite bytes.
+- v26 remains attempt **8/8**, official provider terminal ERROR, outer observer TIMEOUT; official manifest empty and required official outputs absent. Its recovered SQLite remains diagnostic only, never a checkpoint. No retry, v27, ninth push, new Dataset, alternate kernel or replacement launcher.
+- No Kaggle push/run/version/Dataset/kernel mutation; no VK API writes/comments/posts/replies (VK write actions **0**); no RKB database write; no PR merge/deploy. The shared `regional-knowledge-base` tracked workspace was not modified.
+- Goal remains active/incomplete, `goal_done=false`. Next safe work while the finite Kaggle budget is exhausted is bounded offline audit/regression work only; live commissioning requires a new explicit bounded owner-authorized attempt budget or changed live-validation condition.
