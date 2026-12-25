@@ -6,13 +6,17 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Latest operational status — 25 December 2026, 19:47 EET
+## Latest operational status — 25 December 2026, 20:31 EET
 
 Latest exact persisted input is state Dataset v6 READY. v30 provider completed but inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; its exact SQLite is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. The detailed run metrics remain in `RKB_COMMENTS_WORKLOG.md` §9.64.
 
 Mandatory local PG evidence remains incomplete: 16 query intents planned, 0 actual local OpenCode tool calls, 0 PG executions, 0 passages. Four UR-025-valid Preview candidates remain unavailable/pending. Source review confirms that Stage0 metadata preflight alone does not provide the independent consumer-run pin/observation required by the existing WSS restore owner. The `TargetRuntime` reader pool must be reused under a real controller-issued binding. No criteria below are weakened; the goal remains incomplete.
 
 This status note updates operational state only; it does not change UR-025 or any acceptance criterion.
+### Current FIOO implementation progress — 25 December 2026 20:31 EET
+
+PR #1 remains OPEN/unmerged at exact HEAD `81027d35f3693e6f62adadfed86e25c0ab3e752b`; two commits (`03a8c9e6932e3faf8c52feaf9ef43f2539d7e079`, `81027d35f3693e6f62adadfed86e25c0ab3e752b`) remove the fixed catalogue allowlist ceiling and classify zero text/cache/variant cost plus text input/output modality. Notebook blob `8c9be40b9b2eddbacd61f7526da76fa1412b7cbc`, wiring-test blob `5431d1060e925165a7ad1968f1583d612c8288d3`. The classifier fixture admits 13 of 19 synthetic catalogue chat rows and excludes six paid/unknown/non-text/cache/variant cases. This is helper-level evidence only; full repository unittest/CI and live Kaggle runtime remain unverified. GitHub workflow `Unit tests` is active but no run or commit status was visible for this HEAD. No UR-025 or acceptance criterion changed; goal remains incomplete.
+
 ## Permanent PG→OpenCode accountability and rotating window selection — owner decision 25 December 2026
 
 The local RKB PG→OpenCode path is explicitly **in scope** and is a permanent team accountability, not an optional side investigation and not a permanent assignment to one agent identity. The rotating steward owns the complete result: architecture and safe restore composition; implementation coordination; unit/contract/wiring/integration tests; real consumer-run attestation and native restore; PostgreSQL/schema/extensions/migrations and read-only access; actual OpenCode tool discovery/calls and executed SQL/passages; v18 gold set; performance/resource/recovery tests; repeatable operation and proven READY. After READY, this same workstream owns recurring health and regression checks. Delegating coding never delegates away end-to-end accountability.

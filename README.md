@@ -50,6 +50,8 @@
 
 > **Mandatory local RKB evidence:** 16 intents planned / **0 actual local OpenCode tool calls** / **0 PG searches** / 0 passages. Four Preview rows pass UR-025 but remain `unavailable/local_rkb_reader_not_bound`; do not mark `not_found` or evidence-complete. External ChatGPT MCP is supplementary only and does not replace the required same-Notebook local PG/OpenCode stage.
 
+> **FIOO engineering update (25 December 2026 20:31 EET):** PR #1 exact HEAD `81027d35f3693e6f62adadfed86e25c0ab3e752b` (OPEN/unmerged) removes the static-eight catalogue filter and adds conservative text/cache/variant zero-cost + modality classification. Notebook/test blobs `8c9be40b9b2eddbacd61f7526da76fa1412b7cbc` / `5431d1060e925165a7ad1968f1583d612c8288d3`. Fixture-level helper check found 13 candidates among 19 synthetic chat entries; full unittest/CI is unverified (workflow active, but no run/status visible), and no new Kaggle/model inference was made. Details: [inventory §22](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md) and [Worklog §9.67](RKB_COMMENTS_WORKLOG.md).
+
 > **Safety and acceptance:** VK requests60; VK writes/comments/posts/replies0. v30 is partial and not counted as a comparable full run. Five comparable accepted runs, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, runtime Web Search/Web Fetch isolation audit and real local PG restore/query acceptance remain outstanding. PR #1 open/unmerged; no merge/deployment; `goal_done=false`.
 ## Рабочие принципы
 
