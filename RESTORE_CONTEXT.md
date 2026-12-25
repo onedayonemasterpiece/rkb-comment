@@ -2046,3 +2046,33 @@ Task Launcher job 1556b048-3646-42a8-bd52-9306bf445d07; lane comments.
 - No new real-run metric row. v25 remains last real-run metrics; Preview 0 and RKB searches due 0. No Kaggle, VK API, RKB MCP, database write, merge or deployment occurred in this window. goal_done=false.
 - Next: offline-only design/test for interrupted sample replay and repeated review assessment without raw-content SQLite storage, duplicate VK reads or new ad-hoc state/queues/timers.
 
+
+
+## §9.48 — Launcher window 56: crawler replay and UR-026 review reassessment fix (2026-12-25)
+
+## Launcher window 56 — UR-026 crawler replay and review reassessment fix (2026-12-25)
+
+Goal: rkb-comments; lane: comments; Task Launcher job: d73f9352-725d-40fd-8664-04c8a3e4bbb3.
+
+### Provider, checkpoint and PR state
+
+- DevCoveer recovery_snapshot returned uncertain_operations=[]. No Kaggle operation/run/Dataset/kernel mutation exists after v26. Attempt budget is exhausted at 8/8. v26 operation op_77c48928ccbd492f8482a4cb / job job_019b5e04e875f130eab3729c remains terminal provider ERROR / outer TIMEOUT, with an empty official manifest and five required outputs absent. No retry, v27 or ninth push.
+- Latest valid data checkpoint remains v25 run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner monitor PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d. Attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11; official SDK Dataset v2 readback op_df2cb3d1f9ae9ef14441eeb8 matched exact bytes/hash/integrity and receipt metrics. No checkpoint/cursor/SQLite mutation occurred.
+- PR #1 remains OPEN / unmerged on branch chatgpt/restore-kaggle-control-plane-20261222. Source HEAD before this docs-only sync: 91b8abc0a876629feda7fd4ce008d6816de13dc0. Exact executable blobs: prototype/vk_monitor.py e6761dd08cd0d43c164585ab88581f8cd19584e; tests/test_vk_monitor.py 9912f46ba302427fc4d4e22ef670d56958ea49a0; notebooks/vk-monitor-prototype.ipynb 07c309077c25ad07404ea06be3a451e3d67c665f. Notebook embeds the exact module source. No PR merge or deployment.
+- Final code diff is narrow: module 15 additions / 18 deletions; monitor test 56 additions / 11 deletions; Notebook one hunk, 1 addition / 1 deletion. Only crawler sample replay, existing profile/review queue selectors and reassessment eligibility, plus their regression changed. Monitor-wall selection, UR-025, RKB screening, model inventory/rotation, and VK write behavior are unchanged.
+
+### Fix and regression evidence
+
+- The prior defect was coupled: interrupted triage replay sent metadata-only sample_json (no text_sample) to source inference, and decision=review became stranded because pending_profiles(), profile_review_queue() and assess_profile() only accepted state=new.
+- The corrected cycle always obtains a fresh bounded five-post public sample before source triage, so actual text is present in memory; SQLite continues to persist only post IDs, dates, text lengths and attachment counts. No raw VK text was added to durable SQLite and no old v25 wall was reread.
+- Existing source state is reused: new and review rows can enter the current bounded profile-sampling/review pass; a review decision remains eligible for a later pass, while include/exclude/blocked outcomes leave that review path. The regression exercises interrupted triage → review → a second fresh text sample → include and verifies queue transitions, model-input text, and physical sample-read counters.
+- Focused regression passed 1/1, operation op_0581c4d2e2e049ff72f0cd33, exit 0. Full offline pytest -q tests passed 132/132, operation op_690de8b102695d2e8bfee261, exit 0 / 2,353 ms, after the final minimal Notebook serialization. These are unit/wiring checks on exact candidate source and Notebook blobs, not CI or Kaggle runtime proof; GitHub reported no status checks.
+- No live OpenCode inference, model quota, VK source isolation, or runtime acceptance was demonstrated. A finite per-run profile_samples bound is retained; the final five-run acceptance still must measure review/backlog behavior on future eligible commissioning runs.
+
+### Metrics, evidence and safety
+
+- No new real-run monitor/crawler metrics were produced. Last real metrics remain v25: 11 VK requests; monitor walls scanned 0/0 and new posts 0; one community root page; 21 new profile discoveries; source samples 5 attempts / 4 assessments / 1 error; community pending 89→88; profile pending 321→339; candidate queue pending 12→12; Preview 0; RKB searches due 0. OpenCode physical usage on v25 was 6 requests (4 successes, 1 provider_free_limit, 1 timeout) with the recorded seven-model pool.
+- Preview candidates in v25=0; therefore RKB MCP calls due this window=0 and actual calls=0. Historical evidence remains 25 candidates / 47 of 47 successful authorized Kalinigrad_base.search calls. Every future Preview candidate still requires all prepared rkb_queries in the same window.
+- New Kaggle pushes/runs/Dataset/kernel mutations=0; VK API reads=0; VK writes/comments/posts/replies=0; RKB MCP calls=0; RKB/production DB writes=0; PR merges/deployments=0. No new run.metrics_json row or fabricated monitor/crawler counters.
+- Acceptance remains incomplete: valid post-fix live cycle cannot be commissioned under the exhausted 8/8 budget; five comparable accepted cycles, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, post-fix runtime Web Search/Web Fetch isolation, live eight-model distribution and every future same-window RKB receipt remain unproven. Keep goal_done=false.
+- Next executable step: offline-only audit of the corrected review lifecycle against UR-026 and its per-run bound, plus exact-HEAD source/wiring checks. Preserve v25 bytes/cursors and do not attempt Kaggle until a new explicit finite commissioning budget exists.
