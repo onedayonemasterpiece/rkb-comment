@@ -1,3 +1,36 @@
+# CURRENT OVERRIDE — KaggleHub provider observation remains an unverified candidate; deployed image/package pin is UNKNOWN (25 December 2026 ~23:25 EET)
+
+## Current window, ownership and branch
+
+- Launcher job/window: 905e61e2-d735-418a-b2ae-964b730e431b. This window fully read the canonical Slack thread before project tools, took over global driver, PG stewardship and FIOO independently after stale evidence heartbeats, and re-read after claiming. Latest claim 1798233413.427929; PG source proposal 1798233770.608969; evidence heartbeat 1798233826.914299. No later peer claim/review appeared in the terminal read.
+- PR #1 is OPEN/unmerged on chatgpt/restore-kaggle-control-plane-20261222. Exact pre-write HEAD was 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8. This update is documentation-only; no merge/deploy. Last code-tested anchor is d765ad9a3cc465d8a29bb4cb7d4dcc7702652575, Actions run 51846525119 / job 160289229699 (compile + 140 tests PASS); this docs commit is not new code-test evidence.
+- Latest real data remains v30 / state Dataset v6: provider COMPLETE / inner PARTIAL monitor_wall_triage/provider_free_limit; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. Four Preview rows are pending/unavailable; v30 is not a full comparable run.
+
+## Deployed BGE controller and package-version evidence
+
+- Live bge_controller is active, PID 287062, NRestarts=0, from release SHA 9f879963396b2f069ecbda1695d3c42351283f26. Current upstream RKB main is 3094559c08d260266079f854112a73fc498547aa; compare is 61 commits ahead / 0 behind and only the incident documentation path differs. Controller, WSS, dispatch, native snapshot and Dataset-base code blobs are identical at release and main: bbe5bcd16afda8c1ea38c9946d7e374af7211d8e, 4116cd844cf92949d0277a6433cf6f7961fb42e6, 80d929d88bab96e22359730eb8ceaf73675fe96a, ee205dccc8b87e8af0dd51130dd89330cb600cf2, e4fb5152a43d2950dcee45dc62b9f9527aaef4b6.
+- Official KaggleHub source proves the resolver records provider-returned version via internal tracker; public dataset_download returns mount path only. Docker Python's current requirements file (blob ef15eed772a866f510959f7b81d618ebbc7bc098, line 72) says kagglehub>=0.4.2, not an exact pin. GitHub searches in that repository found no exact version/lock entry. Upstream package source version 1.0.4 is not deployed-image evidence.
+- Exact v30 602-line run receipt (SHA-256 3b4135fe81ad7481859c67c414891b4dca08bd1571671d464075205aa4acc036) was read completely; it contains no package/environment inventory. Safe host config reports safe_environment={} and no image metadata source is registered. The protected service EnvironmentFile was not read. Targeted journal logs had incomplete coverage. Therefore actual deployed Docker digest and KaggleHub package version are UNKNOWN.
+- Until that pin is established, the internal KaggleHub tracker is not an accepted stable contract and no worker-supplied Dataset observation can establish server identity. Current RKB WSS/prepare producer still omits dataset_base / dataset_observation; native consumer remains strict and local PG is NOT READY.
+
+## PG to OpenCode proposal and acceptance boundary
+
+Reuse only the existing version-qualified provider attach, authenticated WSS ATTACH, prepare dispatch, DatasetBasePin/native byte verifier, native pg_verifybackup and existing read-only rkb_reader pool. Worker may send only sanitized observed Dataset ref/version/path. Server derives run/nonce/runtime incarnation from authenticated WSS and Notebook version from saved provider receipt; it never trusts worker-supplied run_id/notebook_version. Pass exact dataset_base and dataset_observation into the existing prepare contract. Reject wrong/missing/non-numeric ref/version, absent observation, wrong run/nonce/incarnation, wrong Notebook version and outside-root/symlink path before any file/PG/restore work. Keep exact mounted bytes, manifest/archive/control size+SHA and native restore checks.
+
+The source-based proposal and evidence are in the canonical Slack thread (proposal 1798233770.608969) and root Worklog section 9.81. Independent review is requested. No new service, queue, registry, lease, timer, retry infrastructure, second PG pool, alternate restore route or direct DB credentials.
+
+No-change remains the safe current decision: PG NOT READY; 0 actual local OpenCode tool calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable. Do not mark not_found, do not restore or execute SQL, and do not treat external ChatGPT MCP or Python-fetched results as local model tool evidence.
+
+## FIOO and full-goal boundary
+
+v30 remains 49 physical requests = 37 success / 8 quota / 2 timeout / 2 invalid JSON (source25/post22/RKB0/vision2); catalogue GET HTTP403, historical fallback pool8 only. No all-zero-cost runtime/cost/tool/vision/context/quality qualification; no probes or paid inference. FIOO NOT GRADUATED.
+
+No Kaggle push/run, Dataset mutation, OpenCode inference, PG/SQL/restore, VK API read/write, ACL/credential change, PR merge or deployment in this window. VK writes0. Five comparable runs, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, source-isolation post-fix run, local PG v18 gold set acceptance and full FIOO proof remain open. goal_done=false.
+
+Next executable step: obtain the actual pinned image digest and installed KaggleHub package version from an already-authorized non-secret metadata/receipt path; if unavailable, stop relying on tracker and keep candidates pending. Then create the minimal existing WSS to prepare producer/consumer contract in an isolated worktree with exact positive/mismatch tests. Reconcile live Slack ownership, PR HEAD, operation state and Dataset v6 bytes before any risky action.
+
+---
+
 # CURRENT OVERRIDE — official KaggleHub attach provides a same-run Dataset observation candidate; native PG acceptance still NOT READY (25 December 2026 ~23:10 EET)
 
 ## Active window, ownership and exact branch

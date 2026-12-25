@@ -38,6 +38,8 @@
 
 ## Current status — 25 December 2026
 
+PG to OpenCode current evidence (25 December 2026, 23:25 EET): the active BGE controller release and current RKB main have identical inspected controller/WSS/dispatch/native code. KaggleHub source exposes provider-resolved Dataset version through an internal tracker, but Docker requirements are only kagglehub>=0.4.2; the installed package version and image digest are absent from the full v30 receipt and safe service metadata. The current WSS ATTACH still carries no mounted Dataset observation. PG remains NOT READY: 0 local OpenCode tool calls, 0 PG executions, 0 passages; four Preview rows remain pending/unavailable. No restore or query was attempted.
+
 **Latest real run:** existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID 154177798, Kaggle version **30**; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider **COMPLETE**; inner monitor **PARTIAL** at `monitor_wall_triage/provider_free_limit`. Observer job `job_07df84b87ae16e8daea1d552` succeeded.
 
 > **Latest persisted checkpoint:** SQLite **1,572,864 bytes**, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. All five required outputs exist; launcher receipt has no missing files/download error, exact receipt match and one matching SQLite run row. This DB is state Dataset **v6 READY**, published/read back through official Kaggle SDK with byte/hash exactness, `sqlite_integrity=ok`, `runs_metrics_exact=true`, `delete_old_versions=false`. Publisher job `job_9303a0420faf03213032478a`. v30 is partial, not complete; use v6 as next input.

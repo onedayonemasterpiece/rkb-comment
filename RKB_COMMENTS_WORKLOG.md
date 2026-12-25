@@ -3711,3 +3711,50 @@ The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33
 - DevCoveer host catalogue contained 96 OpenCode records; `list_models(verified_only=true)` returned the same catalogue with an explicit warning that inference-verification receipt is unavailable. This is catalogue evidence, not Kaggle-runtime or clean signed-out inference evidence. v30 remains the only recent workload ledger: 49 physical requests = 37 success, 8 quota, 2 timeout, 2 invalid JSON (source25/post22/RKB0/vision2); catalogue GET was HTTP403, so only historical fallback pool8 ran. No model probes, paid inference, credentials or quota traffic.
 - No Kaggle push/run, Dataset upload/publish, OpenCode inference, local PG/SQL/restore, VK API request/write, ACL/credential change, PR merge or deployment occurred in this window. VK writes/comments/posts/replies=0. UR-025 and acceptance criteria are unchanged. PG NOT READY, FIOO NOT GRADUATED, goal remains active; `goal_done=false`.
 - Next: verify the exact pinned image's KaggleHub package/version and resolver selection; then implement the minimal authenticated ATTACH→existing prepare wiring and positive/mismatch tests on an isolated exact-HEAD RKB worktree. Only after code/test acceptance, refreshed monitor Notebook pins, exact SQLite v6 bytes/readback and provider operation reconciliation may one full run test the integration. No run is authorized by this source-only discovery.
+
+
+## 9.81 — Window 905e61e2: deployed image/package evidence boundary for KaggleHub Dataset attach — 2026-12-25T21:25:00Z
+
+### Window protocol and live ownership
+
+- Launcher job/window: 905e61e2-d735-418a-b2ae-964b730e431b. The canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before project tools; all 347 replies were drained through terminal pagination. Before claim, the last global-driver heartbeat was 23:09:51 EET and PG/FIOO evidence heartbeats were 23:07:17 EET. This window claimed global driver, PG stewardship and FIOO independently, then re-read the thread; no earlier live claim or later peer takeover was present.
+- Claim message: 1798233413.427929. PG source proposal: 1798233770.608969. Latest evidence heartbeat: 1798233826.914299. A further full paginated reread ended with "There are no more messages in this thread"; no peer review/claim followed the proposal by the read cutoff.
+- PR #1 was OPEN/unmerged at pre-write HEAD 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8 on branch chatgpt/restore-kaggle-control-plane-20261222. This window's planned changes are documentation-only. Last code-tested anchor remains d765ad9a3cc465d8a29bb4cb7d4dcc7702652575; exact Actions run 51846525119 / job 160289229699 passed compile + 140 tests. This documentation update is not new code-test evidence.
+
+### Current runtime checkpoint
+
+- Latest accepted monitor data remains v30 / state Dataset v6: provider COMPLETE, inner monitor PARTIAL at monitor_wall_triage/provider_free_limit; observer job job_07df84b87ae16e8daea1d552.
+- SQLite: 1,572,864 bytes, SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4. Launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. State Dataset v6 is READY with exact SDK readback per the prior accepted receipt. Four Preview rows remain pending/unavailable for the local PG stage. v30 is not a full comparable cycle.
+
+### Provider and running-controller evidence
+
+- The exact v30 run receipt at artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v30bfc620/output/run-receipt.json was read across all 602 lines to EOF. It is 18,604 bytes, SHA-256 3b4135fe81ad7481859c67c414891b4dca08bd1571671d464075205aa4acc036. It contains no installed-package list, Python/environment report or KaggleHub version; it cannot establish the package in the actual runtime image.
+- Active bge_controller service is running, PID 287062, NRestarts=0, from release checkout 9f879963396b2f069ecbda1695d3c42351283f26/source. Comparing that release with current upstream RKB main 3094559c08d260266079f854112a73fc498547aa gives 61 commits ahead, 0 behind, with the sole changed path docs/incidents/rkb-bge-startup-stall-20261225.md. The inspected controller/runtime code is identical at release and main:
+  - scripts/production/bge_kaggle_controller.py: bbe5bcd16afda8c1ea38c9946d7e374af7211d8e
+  - scripts/production/bge_wss_transport.py: 4116cd844cf92949d0277a6433cf6f7961fb42e6
+  - src/regional_knowledge/kaggle_recovery_dispatch.py: 80d929d88bab96e22359730eb8ceaf73675fe96a
+  - src/regional_knowledge/kaggle_pg_snapshot_native.py: ee205dccc8b87e8af0dd51130dd89330cb600cf2
+  - src/regional_knowledge/kaggle_dataset_base.py: e4fb5152a43d2950dcee45dc62b9f9527aaef4b6
+- Host safe service config exposed safe_environment={} and did not expose image metadata. The protected service EnvironmentFile was not read. A targeted 24-hour log search found zero matching lines in its covered interval but explicitly reported incomplete coverage; no absence conclusion follows.
+- Current RKB producer/consumer gap remains: controller notebook snapshot records source run_id and Notebook current_version; WSS ATTACH carries run/nonce/incarnation and bounded OS/Python environment but no mounted Dataset observation; prepare dispatch sends the signed exact-version download_ticket but no dataset_base/dataset_observation; native prepare correctly requires the bound DatasetBasePin, independently observed Dataset ref/version, Notebook version, run ID and mounted-byte verification.
+
+### KaggleHub and Docker dependency evidence
+
+- Official KaggleHub source HEAD reviewed: be1b6b32908836744696ef3ac73ca6070d2f72ad. Cache resolver blob 073d222f93e094d487b504755bd68fe1ef1974d2 sends the version-qualified Dataset VersionNumber, consumes provider-returned mountSlug and versionNumber, and mounts under the default /kaggle/input root. Base resolver blob 4be7b7fec23320cb52c8d8cecea1c31024ab23fb records the resolved version in tracker; tracker blob 3d439ccd790de49de68921726731d4cd05ab6e6a exposes get_accessed_datasources(). Public dataset_download returns the path only.
+- get_accessed_datasources() is an internal, non-re-exported module API, not a documented stable contract. Upstream package source currently says version 1.0.4, but that is not evidence of the installed runtime version.
+- Latest Kaggle/docker-python HEAD reviewed: 4ebc24efd6890a2c24d63a644c01a18187e15ad7. kaggle_requirements.txt blob ef15eed772a866f510959f7b81d618ebbc7bc098 line 72 specifies only kagglehub[pandas-datasets,hf-datasets,signing]>=0.4.2. This is a floating lower bound. Searches in that repository for an exact version/lock entry returned no results.
+- Therefore exact deployed image digest, installed KaggleHub package version and resolver selection remain UNKNOWN. The v30 receipt and safe host config do not fill this gap. The provider-returned version/path is a candidate source for an observation, but not accepted run-bound attestation yet.
+
+### Decision, proposal and tests
+
+- The canonical Slack proposal 1798233770.608969 recommends reusing only the existing version-qualified attach, authenticated WSS ATTACH, prepare dispatch, DatasetBasePin/native byte verifier, native pg_verifybackup and existing read-only rkb_reader pool. Worker may provide only sanitized observed Dataset ref/version/path. Server derives run/nonce/runtime incarnation from authenticated WSS and Notebook version from the saved provider receipt; never trust worker-supplied run_id/notebook_version. Compose the existing dataset_base/dataset_observation into prepare. No new service, queue, registry, lease, retry loop, credentials, second PG pool or alternate restore route.
+- Positive and mismatch contract tests must prove exact provider attachment, exact version, correct authenticated run and Notebook binding, expected mount path and matching bytes. Wrong or missing ref/version, nonnumeric version, absent tracker observation, wrong run/nonce/incarnation, wrong saved Notebook version and outside-root/symlink mount must fail closed before file, PG or restore work.
+- Simpler no-change alternative remains the only currently accepted safe behavior: keep local PG disabled and all four candidates pending/unavailable until a supported source/attestation contract exists. Do not mark not_found.
+- PG remains NOT READY: 0 actual local OpenCode tool calls, 0 PG executions, 0 passages. Python-prefetched passages or external ChatGPT MCP do not satisfy model-originated local tool invocation.
+
+### FIOO, scope and non-actions
+
+- Existing v30 workload ledger remains 49 physical requests = 37 success, 8 quota, 2 timeout, 2 invalid JSON (source25/post22/RKB0/vision2); model catalogue GET was HTTP403, so only historical fallback pool8 served workload. No fresh runtime/cost/tool/vision/quality qualification exists. FIOO remains NOT GRADUATED. No model probes, quota probes or paid inference.
+- Recovery snapshot returned uncertain_operations=[] and safe_to_start_new_side_effect=true; this is not itself a launch instruction. No active/unknown Kaggle operation was observed and no launch was needed for this read-only source review.
+- No Kaggle push/run, Dataset write/publish, OpenCode inference, local PG/SQL/restore, VK API request or VK write, ACL/credential change, PR merge or deployment occurred. VK writes/comments/posts/replies=0. UR-025 and all acceptance criteria are unchanged. Shared dirty RKB worktree was not edited.
+- Next: independently review the proposal; establish the actual pinned image digest/package version from an already-safe, non-secret metadata or receipt surface, or leave the internal tracker path rejected. Then use an isolated exact-HEAD RKB worktree for minimal WSS/prepare contract wiring and positive/mismatch tests. Only after code/test acceptance, refreshed monitor Notebook pins, exact SQLite v6 bytes/readback and provider-operation reconciliation may a new real cycle validate it. Goal remains active/incomplete; goal_done=false.

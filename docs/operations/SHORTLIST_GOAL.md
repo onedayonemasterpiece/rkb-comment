@@ -6,6 +6,14 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
+## Latest operational status — 25 December 2026, 23:25 EET
+
+The latest monitor checkpoint remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at monitor_wall_triage/provider_free_limit; exact SQLite and launcher receipt hashes remain as recorded below. Four UR-025-valid Preview rows remain pending/unavailable for local PG evidence. This window independently confirmed that the live BGE controller release and current upstream RKB main have identical inspected controller/WSS/dispatch/native-consumer code, but the producer still sends no mounted Dataset observation to prepare.
+
+KaggleHub source exposes a provider-returned Dataset version through its internal tracker, but the Docker requirements specify only kagglehub>=0.4.2. The installed package version and deployed image digest are absent from the complete v30 receipt and safe service metadata. Exact runtime compatibility is therefore UNKNOWN. No local OpenCode tool calls, PG executions or passages were made; PG remains NOT READY and candidates remain pending/unavailable. FIOO remains NOT GRADUATED on the v30 workload ledger. No UR-025 rule, quality gate or finite acceptance criterion was changed.
+
+This is an operational status update only; acceptance criteria below remain unchanged.
+
 ## Latest operational status — 25 December 2026, 20:31 EET
 
 Latest exact persisted input is state Dataset v6 READY. v30 provider completed but inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; its exact SQLite is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. The detailed run metrics remain in `RKB_COMMENTS_WORKLOG.md` §9.64.
