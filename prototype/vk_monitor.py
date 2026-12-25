@@ -1980,6 +1980,7 @@ def collect_wall(
                     audit_post(item, source, prefilter, {
                         "decision": "triage_error",
                         "reason": exc.reason,
+                        "diagnostic": exc.context,
                         "retry_after_ms": exc.retry_after_ms,
                     })
                 metrics["opencode_triage_errors"] += 1
@@ -2276,6 +2277,7 @@ def run_preview_cycle(
                         audit_source_sample(sampled["sample"], {
                             "decision": "triage_error",
                             "reason": exc.reason,
+                            "diagnostic": exc.context,
                             "retry_after_ms": exc.retry_after_ms,
                         })
                     metrics["source_triage_errors"] += 1
