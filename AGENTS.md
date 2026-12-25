@@ -26,6 +26,18 @@ For every new window, use the current-state precedence below; the goal_prompt is
 
 If these disagree, reconcile the newest receipts, preserve the correct valid checkpoint, and align the current documents before risky work. Historical paragraphs and static prompt snapshots never override newer evidence. A pushed kernel version alone is not a checkpoint. Launcher lane run_count counts recurring ChatGPT windows, not Kaggle kernel versions or push attempts.
 
+## 1a. Collaborative multi-window operating model
+
+The RKB Comments goal uses one shared Slack thread: [RKB Comments coordination](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329). Every window must read recent replies before acting and share meaningful evidence/hypotheses/decisions/handoffs there.
+
+All executors share the same end-to-end objective. Do not enforce fixed agent roles or isolate work by model. Each window is expected to independently understand the system, identify the most valuable bottleneck, contribute new hypotheses or counterevidence, and initiate useful read-only investigation or a minimal improvement. Role labels such as implementer, verifier, product critic and simplicity reviewer are optional, temporary lenses; any executor may combine or change them. An overlapping window should help the active work with a distinct perspective, not merely wait or duplicate its side effects.
+
+One temporary driver is required only to keep the next action and handoff clear; the driver is not the arbiter of truth. During sustained work, share substantive progress about every five minutes. After more than five minutes without a substantive status, the next window may take over; the previous executor returns as a contributor if it reappears. Always distinguish a silent ChatGPT window from a still-active external job/provider operation. Reconcile exact operation/run status before repeating side effects. One active/unknown Kaggle run maximum; one writer per overlapping shared file/branch area. Parallel read-only investigation and disjoint tasks are encouraged.
+
+Aim for evidence-led consensus rather than agreement: form independent hypotheses, exchange primary evidence and the strongest counterarguments, run the cheapest discriminating test, revise beliefs, then jointly explain why the chosen path beats alternatives. Peer review must add independent evidence or a meaningful counterexample. Preserve unresolved dissent/UNKNOWN and test it; silence is not consent. The simplicity skill remains mandatory. Small reversible improvements need not wait for ceremony; significant risky changes require adequate evidence and explicit technical alignment. Coordination never expands authorization.
+
+Every material Slack finding/decision is copied to Worklog and current Handoff; Slack is the live discussion layer, not a substitute for durable project evidence. Do not add a bot, new channel, role registry, lease-store, queue, service or other coordination infrastructure.
+
 ## 2. Keep the continuity record live
 
 Update RESTORE_CONTEXT.md as soon as a material fact has been established, a run has completed, a code change has landed, a decision has been made, or a blocker has been resolved. Do not postpone all context writing until the end of a task.
