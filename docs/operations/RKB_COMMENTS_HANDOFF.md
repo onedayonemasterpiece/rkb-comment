@@ -26,6 +26,21 @@ The Task Launcher cadence is **15 minutes**; overlapping windows and even three 
 - UR-029's workload and model request counters remain required: e.g. crawler sample attempts and physical OpenCode model requests are real metrics. The prohibited counter is specifically a separate count of Kaggle launches/push attempts.
 - **Latest valid checkpoint: v27** — inner run rkb-vk-monitor-20261225T101400Z; outer kernel run rkb-vk-comments-monitor-2612251200bfee60; provider COMPLETE / inner complete; SQLite **1,339,392 bytes** / SHA-256 **0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a**. Trusted launcher receipt verifies all five required outputs, one exact runs row, `readback_status=exact_receipt_match` and `missing_required_files=[]`; observer job exited 0. The exact output is now also the content of version 3 of the existing private state Dataset; official SDK readback is byte/hash exact, SQLite integrity is ok, and the stored run metrics match the receipt. v25 is now the prior checkpoint; v26 remains invalid historical failure.
 
+## Active run — v28 dispatched from verified v27 state v3 (2026-12-25T12:13:35Z)
+
+The launch is real and active; v27 remains the latest accepted checkpoint until the v28 provider is terminal and all five required outputs plus exact SQLite receipt/DB metrics match are independently verified.
+
+- **Kernel/run:** zigomaro/rkb-vk-comments-monitor / ID 154177798 / target version28; outer run rkb-vk-comments-monitor-261225v28a91c6d.
+- **DevCoveer:** observer job job_56369bbb04b7cb327e771078; launcher operation op_4d9baca23933f3b6ee744e9f; request key rkb-comments-launch-v28-ur025-preflight-fixed-261225; internal idempotency key rkb-comments-v28-v27checkpoint-261225.
+- **Launch pins:** live PR HEAD before push 9ff88fc804e34ee38e2f4acb0a92d956a98cb74c; Notebook blob 00a8ed076e7de27814335a70dd9d05b2a5b057e0; module blob b6807078bf7a7164a0415b0b95db5bb59ae1a4f5; module source commit 25320dbc1a1f634a1f132e17a61c45d540dc3dc5.
+- **Input:** existing state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e version3 READY, readback exact 1,339,392 bytes / SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a; this is v27's exact SQLite. Existing secret/key v1 and state v3 reused; new Dataset creations=0.
+- **Preflight:** 43/43 active candidate_queue rows pass exactly the six UR-025 predicates; 0 fail; no duplicate owner_id+post_id. Social-fit is separately recorded: 20 appropriate, 1 sensitive (review), 22 legacy missing, 0 intrusive. The earlier helper's seventh-field requirement caused one pre-push failure; corrected helper now checks formal UR-025 only, separately rejects intrusive/unrecognized social_fit and counts sensitive/missing. No criteria weakened.
+- **Static validation:** job job_65f65affdd49afedd0e6e607, operation op_252aef51719914268099bd93, succeeded; 23/23 assertions PASS and Python AST/compile clean. One exact kernels_push, no Dataset writes.
+- **Provider:** notebook_pushed at 2026-12-25T12:11:13.385233Z; version28. Version-qualified polls show provider QUEUED through 12:13:34.622034Z, empty failure_message; DevCoveer job remains running. Do not retry or create another run. Continue polling the exact job/run to a terminal state, then verify all five outputs, SQLite bytes/hash/integrity and exact runs.metrics_json against the run receipt.
+- **Safety:** comments_or_posts_sent=false; VK writes/comments/posts/replies=0. No production/RKB DB writes, no merge/deploy. goal_done=false.
+
+**Recent correction:** the first v28 job job_ead4c66e36812d430087d3b1 failed locally before push and left no run directory/intent; it is not an active provider run. The one live v28 dispatch is the job and operation listed above.
+
 ## Latest terminal run — v27 (2026-12-25T10:47:58Z)
 
 The previously active v27 execution is now terminal and its result is accepted as the latest valid data checkpoint. This supersedes all active/RUNNING notes in the dated sections below.
