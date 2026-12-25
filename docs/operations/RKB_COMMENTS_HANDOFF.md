@@ -2,6 +2,18 @@
 
 This current block supersedes the older v28/v4-only latest-run statements below. Keep all older sections as historical evidence. The latest provider receipt and byte-verified Dataset state are authoritative.
 
+## Temporary result-owner role — maximize free OpenCode inference (active)
+
+The temporary **OpenCode Free Inference Utilization Owner** is now active inside the same `comments` lane. Current holder is the window that posted the latest `[FREE-INFERENCE ROLE CLAIM]` in the canonical Slack thread: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798216335316009>. This role is separate from the global driver and the permanent PG→OpenCode steward; it owns model capacity discovery, zero-cost/task-capability classification, removal of static pool ceilings, fair routing, quota handling, end-to-end inference throughput and acceptance. It is temporary until the role charter's criteria pass.
+
+**v29 evidence baseline:** 53 physical requests = 44 `inference_ok`, 8 `provider_free_limit`, 1 `invalid_json` (vision). Text pool=8; all eight configured IDs were used and all exhausted by the end of the run. Monitor triage 27/26/1, source triage 18/18/0; stop at post34667. The local PG funnel was 14 planned strings / 0 actual local searches, so PG inference workload has not yet been measured.
+
+**Static-pool defect to resolve:** Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e` declares seven fallback text models plus the primary. `OPENCODE_TEXT_MODEL_POOL` therefore has eight IDs. Although `_refresh_opencode_free_model_inventory()` reads `/inference/v1/models`, it filters the result against the existing `verified_ids` allowlist and later resets `OPENCODE_FREE_TEXT_MODELS` to that fixed list. New free models cannot enter dispatch automatically. The next code work must discover all current candidates, prove clean signed-out availability and per-task capabilities, then route all verified compatible zero-cost models without a hard-coded cap. A catalogue entry or an older smoke test alone is not current runtime proof.
+
+**Mandatory selection/rotation:** every rolling three Launcher window starts (45 minutes) must include an explicit Free Inference role claim/takeover and evidence-backed progress/review. If two starts omit it, the third window MUST select it as its primary `[FOCUS PICK]`. A single holder hands off to another available executor after at most three consecutive starts. Missing/stale (>5 min) role heartbeat or handoff without successor requires immediate takeover. Tags: `[FREE-INFERENCE ROLE CLAIM/HEARTBEAT/REVIEW/HANDOFF/TAKEOVER/RESULT]`. The Slack thread, AGENTS, this Handoff, Worklog and role charter are the coverage record; no role registry or new coordination infrastructure.
+
+Detailed charter and graduation criteria: [OPENCODE_FREE_INFERENCE_ROLE.md](OPENCODE_FREE_INFERENCE_ROLE.md). Model candidate/runtime history: [OPENCODE_FREE_MODEL_INVENTORY.md](OPENCODE_FREE_MODEL_INVENTORY.md). No code, Kaggle, model inference, PG, Dataset or VK side effect is claimed by this documentation decision.
+
 ## Latest real execution and continuation checkpoint
 
 - Existing private kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version **29**. Outer run `rkb-vk-comments-monitor-261225v29bfc620`; inner run `rkb-vk-monitor-20261225T144813Z`.
