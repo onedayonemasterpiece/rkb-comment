@@ -2097,6 +2097,7 @@ def run_preview_cycle(
     monitored_before = monitored_counts()
     crawler_before = crawler_counts()
     crawler_pending_before = crawler_counts("new")
+    crawler_review_before = crawler_counts("review")
     candidate_queue_pending_before = int(store.db.execute(
         "SELECT COUNT(*) FROM candidate_queue WHERE status='pending'"
     ).fetchone()[0])
@@ -2146,6 +2147,8 @@ def run_preview_cycle(
         "crawler_profiles_total": crawler_before["profile"],
         "crawler_communities_pending_before": crawler_pending_before["community"],
         "crawler_profiles_pending_before": crawler_pending_before["profile"],
+        "crawler_communities_review_pending_before": crawler_review_before["community"],
+        "crawler_profiles_review_pending_before": crawler_review_before["profile"],
         "crawler_community_root_pages_attempted": 0,
         "crawler_profile_root_pages_attempted": 0,
         "crawler_community_root_pages_scanned": 0,
@@ -2392,6 +2395,7 @@ def run_preview_cycle(
         monitored_after = monitored_counts()
         crawler_after = crawler_counts()
         crawler_pending_after = crawler_counts("new")
+        crawler_review_after = crawler_counts("review")
         metrics.update({
             "monitored_communities_total_after": monitored_after["community"],
             "monitored_profiles_total_after": monitored_after["profile"],
@@ -2399,6 +2403,8 @@ def run_preview_cycle(
             "crawler_profiles_total_after": crawler_after["profile"],
             "crawler_communities_pending_after": crawler_pending_after["community"],
             "crawler_profiles_pending_after": crawler_pending_after["profile"],
+            "crawler_communities_review_pending_after": crawler_review_after["community"],
+            "crawler_profiles_review_pending_after": crawler_review_after["profile"],
             "candidate_queue_pending_after": int(store.db.execute(
                 "SELECT COUNT(*) FROM candidate_queue WHERE status='pending'"
             ).fetchone()[0]),

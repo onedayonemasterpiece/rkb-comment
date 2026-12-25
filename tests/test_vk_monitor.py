@@ -1034,6 +1034,12 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(first["metrics"]["stop_stage"], "crawler_source_sampling")
         self.assertEqual(first["metrics"]["source_sample_attempts"], 1)
         self.assertEqual(first["metrics"]["source_triage_errors"], 1)
+        self.assertEqual(first["metrics"]["crawler_profiles_pending_before"], 0)
+        self.assertEqual(first["metrics"]["crawler_profiles_pending_after"], 1)
+        self.assertEqual(first["metrics"]["crawler_profiles_review_pending_before"], 0)
+        self.assertEqual(first["metrics"]["crawler_profiles_review_pending_after"], 0)
+        self.assertEqual(first["metrics"]["crawler_communities_review_pending_before"], 0)
+        self.assertEqual(first["metrics"]["crawler_communities_review_pending_after"], 0)
         saved = store.db.execute(
             "SELECT state,sample_json FROM seen_profiles WHERE user_id=22"
         ).fetchone()
@@ -1067,6 +1073,12 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(second["metrics"]["source_triage_attempted"], 1)
         self.assertEqual(second["metrics"]["source_triage_assessed"], 1)
         self.assertEqual(second["metrics"]["sources_reviewed"], 1)
+        self.assertEqual(second["metrics"]["crawler_profiles_pending_before"], 1)
+        self.assertEqual(second["metrics"]["crawler_profiles_pending_after"], 0)
+        self.assertEqual(second["metrics"]["crawler_profiles_review_pending_before"], 0)
+        self.assertEqual(second["metrics"]["crawler_profiles_review_pending_after"], 1)
+        self.assertEqual(second["metrics"]["crawler_communities_review_pending_before"], 0)
+        self.assertEqual(second["metrics"]["crawler_communities_review_pending_after"], 0)
         self.assertEqual(
             store.db.execute(
                 "SELECT state FROM seen_profiles WHERE user_id=22"
@@ -1098,6 +1110,12 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(third["metrics"]["source_triage_attempted"], 1)
         self.assertEqual(third["metrics"]["source_triage_assessed"], 1)
         self.assertEqual(third["metrics"]["sources_included"], 1)
+        self.assertEqual(third["metrics"]["crawler_profiles_pending_before"], 0)
+        self.assertEqual(third["metrics"]["crawler_profiles_pending_after"], 0)
+        self.assertEqual(third["metrics"]["crawler_profiles_review_pending_before"], 1)
+        self.assertEqual(third["metrics"]["crawler_profiles_review_pending_after"], 0)
+        self.assertEqual(third["metrics"]["crawler_communities_review_pending_before"], 0)
+        self.assertEqual(third["metrics"]["crawler_communities_review_pending_after"], 0)
         self.assertEqual(
             store.db.execute(
                 "SELECT state FROM seen_profiles WHERE user_id=22"
