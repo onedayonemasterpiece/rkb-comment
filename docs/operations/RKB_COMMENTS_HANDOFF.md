@@ -25,6 +25,8 @@ The existing DevCoveer RKB launcher already submitted one real full Notebook run
 - Launcher script wait limit is 5,400 seconds; the DevCoveer observer job was started with a 3,600-second timeout. This timeout mismatch is an open recovery consideration, not evidence that Kaggle stopped. If the observer exits first, reconcile the same version-27 execution and recover its outputs through the existing SDK/controller without another `kernels_push`.
 - Next action: continue observing the same `job_fee6eedde782a38cc34978f7` / run ID to provider terminal status; then validate all five required outputs, exact SQLite bytes/SHA/integrity and `runs.metrics_json` equality to the run receipt. Run the separate authorized RKB MCP searches in this same window for every actual Preview candidate. Keep one active run maximum.
 
+- **Additional recovery reconciliation (10:43 UTC):** operation `op_56ead2e51c8064c639147917` was marked outcome-unknown by the recovery ledger, but exact `operation_get` returned `error_category=invalid_input` and no child job ID. Project job inventory shows only the already-known v27 observer as running; read-only Git state remains at pre-existing main HEAD/dirty workspace, with no staged changes. This was a rejected diagnostic invocation, not a Kaggle action. v27 remains the only active execution.
+
 ### Последний реальный Kaggle run — v25 (24.12.2026 UTC)
 
 - Run: rkb-vk-monitor-20261224T181807Z; kernel zigomaro/rkb-vk-comments-monitor / ID 154177798, version 25; provider COMPLETE, inner monitor PARTIAL; stop stage crawler_source_sampling, reason opencode_timeout.
