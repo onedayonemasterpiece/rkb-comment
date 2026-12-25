@@ -1,3 +1,45 @@
+
+# CURRENT OVERRIDE — v28 partial checkpoint, exact v4 propagation and diagnostic PR HEAD (25 December 2026)
+
+This block supersedes the older v27-only latest-checkpoint text and the stale statement that v28 is still running below. Keep all older sections as historical evidence; do not use them as the current pointer.
+
+## Latest real execution and continuation checkpoint
+
+- v28 outer run: rkb-vk-comments-monitor-261225v28a91c6d; inner run: rkb-vk-monitor-20261225T121608Z; existing private kernel zigomaro/rkb-vk-comments-monitor / ID154177798 / version28.
+- Provider COMPLETE at 2026-12-25T12:30:10Z, inner status partial, stop_stage=monitor_wall_triage, stop_reason=opencode_invalid_output, context post 203. Observer job job_56369bbb04b7cb327e771078; operation op_4d9baca23933f3b6ee744e9f. This is NOT a full comparable cycle; v27 remains the latest full cycle.
+- All five required outputs exist, missing_required_files=[], download_error=null. Exact SQLite is 1,376,256 bytes / SHA-256 647d3c9456cb09cc5cee24dd2193748fe14b22fdd2e87b156b00aa515f24cc89; trusted launcher receipt has readback_status=exact_receipt_match and run_rows=1, with SQLite mode=ro/query_only metrics_json comparison. Exact run receipt SHA b7dac7bf244942a39cc09d3a15088ac96698a0be8513b854b5a951f1ab733339; audit SHA 9ada05c8d78fc4b37080c34cbf1f5f60efd441a7bbb698f1b7b34b410482d6a2.
+- **Latest valid continuation checkpoint (new input; do not fall back to v27):** existing state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e v4 READY. Operation op_79b98b8c1fe1157cdfc0558a / job job_097a78394e7f39d39ed99105; official SDK download/readback exactly 1,376,256 bytes / the same SHA; integrity_check=ok; runs_metrics_exact=true; readback_exact=true; delete_old_versions=false. Prior versions retained. Intent path artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v28a91c6d/state-dataset-v4-intent.json status=verified.
+- No active/unknown Kaggle run remains from v28. Fresh recovery snapshot at window close: uncertain_operations=[], safe_to_start_new_side_effect=true. Other unrelated shared DevCoveer works are active; do not touch/reconcile by mutation or stop them.
+- No v29 launch yet. Do not copy launcher-v28.py and change only version numbers: its validated preconditions hard-code v27 COMPLETE, six prior Preview rows and their exact metrics, state Dataset v3, and kernel v28. Adapt that SAME established launcher source to the exact v28 partial receipt and Dataset v4, preserve one-push intent/SDK readback/SQLite/metrics checks, then launch through the existing DevCoveer RKB launcher and official Kaggle SDK/CLI. No new scheduler/service/database/launcher.
+
+## Last-run v28 metrics (must be shown before any new run)
+
+- Guide registry: 209 total = 110 communities / 99 profiles. Monitor roster: communities 115→119 (+4), profiles 98→98.
+- Monitor: selected/scanned/blocked communities 14/2/0, profiles 14/1/0; wall pages3, wall items223, skipped2, new posts3; deterministic prefilter3 passed/0 rejected; OpenCode triage3 attempts/2 assessed/1 error; decisions keep0/maybe0/exclude2; UR-025 gate0 pass/0 reject; queue pending22→22, enqueued0, claimed0, Preview0.
+- Crawler: community registry112→112; profile registry413→436 (+23). Community root pages0/0/0; profile root pages1/1/0. Unique IDs discovered/queued0 communities/23 profiles. Community samples7/7 completed/35 posts/0 blocked; source triage7/7/0, included4/review1/excluded2. Profile samples13 attempts/9 complete/45 posts/4 blocked; source triage9/9/0, included0/review4/excluded5, plus blocked4. New backlog communities81→74 (-7), profiles347→357 (+10); review backlog communities3→4 (+1), profiles18→22 (+4); effective new+review communities84→78 (-6), profiles365→379 (+14).
+- OpenCode logical source triage16 attempts/16 assessed/0 errors. Physical model requests20 attempts/19 successes/1 provider_free_limit; eight-model pool configured, successful requests continue on other models when one is exhausted. Keep raw ledger separate from logical decisions.
+- RKB Preview funnel0 candidates / 0 planned queries / 0 actual RKB MCP calls / 0 passages, because this v28 Preview is empty; not a search success. VK API44 requests; VK comments/posts/replies/writes0.
+- Run-level privacy detail: four v28 blocked profile samples all reason privacy/API boundary 30, split followers2/members2. DB persists state/reason/time; triage-audit omits per-profile blocked source samples. Do not blindly retry blocked profiles; improve bounded audit visibility.
+- Root failure: post203 had inference_ok and parseable JSON, then ValueError from triage/query-plan validation. Previous bare catch lost field/message; cursor is intentionally not advanced for the failed post, so it remains eligible for next run.
+
+## Current PR and test result
+
+- PR #1 OPEN / unmerged; branch chatgpt/restore-kaggle-control-plane-20261222; live HEAD 86cd073fc4d07a82b0aef180992065cb58c3c46f.
+- Exact blobs: prototype/vk_monitor.py 6e08cec98dffe1f14515762962c2d703478f51fe; Notebook 72fc2190c7f26814335a70dd9d05b2a5b057e0 (full SHA: 72fc2190c7f26814335a70dd9d05b2a5b057e0); tests/test_vk_monitor.py 22837f12e0e7720e57ce2f21f1fce0c2d5eaab28; tests/test_notebook_wiring.py f812c39ab5c2a40357dd4d17c9541e821b4e01a2.
+- Module monitor and crawler audit catches now include diagnostic=exc.context. Notebook catches ValueError as exc and stores only selected model ID and validator error message truncated to 100 characters; no raw model output or post text. Embedded module byte-equals standalone module. No UR-025/social-fit/gate/prompt/retry/budget/cursor changes.
+- Regression tests cover audit diagnostic and failed post remaining unscanned, and precise validator/model context. Exact isolated bundle path artifacts/codex/kaggle/rkb-comment/pr-validation-diagnostic-20261225/; successful job job_18dec35d088ab4d6572a4625 / op_6983dc89ebc64bd1225367b9; compileall0 and all 132 unittest PASS in 1.326s. First serialization attempt collapsed the runtime source lines; fixed before the passing run, final Notebook runtime cell is 852 lines.
+- GitHub Actions has not exposed a pull_request workflow run or combined status for current HEAD; do not claim hosted CI pass.
+- Do not merge/deploy. No VK write, no RKB/production DB writes. Goal remains active/incomplete.
+
+## Next executable step
+
+1. Re-fetch live PR HEAD and the four executable blobs; re-run focused validation if any blob changes.
+2. Adapt the existing launcher-v28.py preflight to validate v28's exact provider COMPLETE + inner partial receipt, exact v28 metrics and state Dataset v4 READY/readback; remove only invalid v27 fixed assumptions and keep all exact safety/integrity assertions.
+3. Reconcile current recovery_snapshot/active/unknown operation, then use that same launcher and existing kernel for one full v29 monitor+crawler run from Dataset v4. No duplicate push, no new infrastructure, no VK writes.
+4. After v29, publish its exact SQLite as next version of the same state Dataset and read back SHA/bytes; inspect the newly surfaced post203 validator diagnostic and add the blocked profile sample audit gap only if the real receipt still shows it.
+5. Keep UR-025 exactly six predicates; social_fit separate. Five comparable full runs and two consecutive post-tuning clean audits remain outstanding; profile effective backlog trend needs tuning only after comparable evidence. goal_done=false.
+
+Durable detail: root RKB_COMMENTS_WORKLOG.md §9.56; RESTORE_CONTEXT.md §9.56.
 # Owner correction — Kaggle launch cadence and mandatory metric visibility (25 December 2026)
 
 ## Cross-window collaboration — shared intelligence, not role silos (2026-12-25)
