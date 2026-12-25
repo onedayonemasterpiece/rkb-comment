@@ -378,3 +378,35 @@ New receipt fields: opencode_text_model_pool_size, opencode_text_model_pool_ids 
 The round-robin dispatcher described in §18 is implemented in the code-bearing PR snapshot `e12397a70cecffdfbe42b8d84f4944a6a157e78d` (Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3`; wiring tests blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`). Later PR commits in this documentation repair may change README/Handoff/Worklog but not these code blobs; every window must fetch the live PR HEAD and confirm the blobs before branch-dependent work.
 
 The v24 Kaggle attempt failed before the monitor and before any inference because the main Notebook code cell was serialized into one line and commented out. Therefore v24 provides **no live evidence** for round-robin or the 80-request cap. The repair preserves newline-per-source serialization and tests assignment-before-use for `run_result`, plus model rotation/exhaustion. Exact-current-PR-HEAD unit tests remain pending: no GitHub Actions run or commit status was returned for the verified latest PR HEAD at the time of this note. Do not claim prior 99/99 tests on an older commit as proof for the current branch. The next live monitor proof, if exact-head tests pass and v23 checkpoint is re-attested, is v25 / attempt 7/8 only. HTTP 403 from the informational model-catalog endpoint remains unrelated to signed-out CLI inference availability.
+
+
+
+## 20. Temporary result-owner role — maximize useful free inference (25.12.2026)
+
+The project now has a temporary **OpenCode Free Inference Utilization Owner** inside the existing rkb-comments lane. The canonical role, deliverables, anti-orphan rotation, metrics and graduation criteria are defined in [OPENCODE_FREE_INFERENCE_ROLE.md](OPENCODE_FREE_INFERENCE_ROLE.md). This is a result-owner role, not just model inventory maintenance. It covers monitor post triage, crawler/source triage, eligible vision and—once local PG is ready—OpenCode query planning, direct PG tool calls and passage interpretation.
+
+### Exact current implementation gap
+
+On the reviewed Notebook blob bfc620cd946bee8a0556ba7d194ecc0f5bf6869e:
+- VERIFIED_FREE_TEXT_MODELS is a fixed list of **seven** fallback IDs; opencode/big-pickle is the configured primary. OPENCODE_TEXT_MODEL_POOL is therefore fixed at **eight** deduplicated IDs.
+- The round-robin dispatcher advances after successful ordinary text/source responses and marks a model exhausted for the run after explicit provider_free_limit. That is a useful existing mechanism; it is not the final result.
+- _refresh_opencode_free_model_inventory() reads /inference/v1/models if possible but filters discovered records through verified_ids from the fixed list. OPENCODE_FREE_TEXT_MODELS is then reset to VERIFIED_FREE_TEXT_MODELS. Thus even a successful catalogue response cannot add a newly listed free model to runtime dispatch.
+- The current Notebook config has no OpenCode MCP/custom-tool registry for the RKB PG path. PG inference tasks cannot be counted as available tool work until the PG steward's supported restore + real OpenCode tool path is operational.
+- Vision models and PG tool-capable models must be classified by their actual modality/tool support; a successful text-only smoke test does not qualify them for those tasks.
+
+### v29 quantitative baseline
+
+The verified v29 receipt reports **53 physical attempts: 44 inference_ok, 8 provider_free_limit, 1 invalid_json (vision)**. All eight configured text IDs were used; all eight had been marked exhausted by run end. Logical monitor triage was 27 attempted / 26 assessed / 1 error; crawler/source triage was 18/18/0. The run stopped partial at post34667. The local PG funnel reported 14 planned query strings but **0 actual local search/tool calls**. The baseline is evidence for one run only, not a fixed quota or guaranteed future throughput.
+
+Historical clean signed-out tests in §§15–17 proved eight model IDs at a previous point. The documented unavailable/rate-limited public candidates are historical evidence, not permanent exclusions; retest in the current Kaggle runtime only when a safe, useful smoke test is justified. Never retry a known quota/no-route model repeatedly in the same run.
+
+### Free-model discovery sources and cost safety
+
+- [OpenCode model list API](https://opencode.ai/docs/console/api/models/) describes the Console workspace list and public OpenCode inference list. The /inference/v1/models endpoint may be unavailable (historical HTTP 403) and remains informational, not a launch blocker.
+- [OpenCode free models](https://opencode.ai/docs/models/) documents the no-input-price free-model definition. When price metadata is available, check input/output/variant/multipliers rather than assuming a model is zero-cost from its name.
+- The Console model list endpoint requires a key with Models: Read. Do not copy host auth, add OPENCODE_API_KEY to Kaggle, request ACL changes or create a credential workaround just to enumerate models. Use the existing clean signed-out Kaggle boundary and only the permitted runtime-discovery methods.
+- Maintain separate evidence flags for catalogued, zero-cost confirmed, clean signed-out runtime verified, capability verified (text/JSON/vision/tool call), and quality qualified. Do not collapse these into one “available” boolean.
+
+### Role exit criteria (summary)
+
+The role stays active until every discoverable candidate is classified, every runtime-verified zero-cost model is in the appropriate task-capability pool without a fixed count ceiling, compatible models receive fair traffic when relevant work is pending, local PG tool/result reasoning uses free compatible models, five comparable real run ledgers reconcile and show no unexplained idle compatible models, and two audited post-tuning runs preserve existing quality gates. The remaining queue must be resumable after quota exhaustion. The role then closes through a Slack RESULT; accepted routing remains ordinary project behavior.
