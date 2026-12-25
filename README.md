@@ -13,6 +13,7 @@
 **Калибровка triage и краулер источников:** [исторический отбор + guide registry crawler](docs/approaches/2026-12-22-triage-calibration-and-guide-crawler.md).
 
 **Бесплатные OpenCode-модели и проверка fallback:** [inventory и статус доступности](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
+**Временный владелец результата по бесплатному inference:** [OpenCode Free Inference Utilization Owner](docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md) — обязательная ротация каждые три окна до приёмки.
 
 **Правила для всех агентов:** [AGENTS.md](AGENTS.md) — контекст, DevCoveer/Kaggle control plane, метрики и handoff.
 
