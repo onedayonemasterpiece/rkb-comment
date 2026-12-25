@@ -2633,3 +2633,13 @@ Task Launcher job: `9c12f95a-5a08-4cd5-a04f-0db0e21bbdb1`; lane `comments`.
 - Native-state reconciliation: the project job registry shows the already-known v27 observer as running and no child job associated with `op_56ead2e51c8064c639147917`; the project Git snapshot remains on main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, with the same pre-existing dirty/untracked shared-workspace material and no staged changes. The unknown operation is therefore a rejected diagnostic invocation, not a Kaggle push or a change to the shared checkout.
 - The active v27 job `job_fee6eedde782a38cc34978f7` still reports Kaggle version 27 `RUNNING` (latest poll 10:42:54 UTC). No second run was started. Continue to hold the one-active-run boundary and reconcile the same job.
 
+
+
+## 2026-12-25T10:46:32Z — Window 58 final state reconciliation
+
+- Same v27 observer job `job_fee6eedde782a38cc34978f7` polled again through 10:45:06 UTC; kernel version 27 still `RUNNING`, failure message empty. No terminal output artifacts or v27 metrics were available. Keep v25 as the latest valid data checkpoint and scoreboard.
+- Recovery operation `op_56ead2e51c8064c639147917` was read through both `operation_get` and the complete `operation_result`: exact payload reports `error_category=invalid_input`, with no native child job or execution ID. The project job inventory and read-only Git/worktree checks found no child job or tracked/staged change attributable to it; the pre-existing unrelated dirty/untracked workspace remains untouched. The recovery ledger still retains the diagnostic operation as `outcome_unknown`; do not replay its request key. It is not the Kaggle launch or a second run.
+- Recovery snapshot continues to report `safe_to_start_new_side_effect=false`; v27 itself is active, so no additional run/push or other project mutation is appropriate. The only continuation is to resume the same observer job and reconcile its existing run.
+- PR #1 remains OPEN / unmerged; branch head after documentation-only synchronization is `abd2fbf5bfa1eb3b2426494ca74b54c4ac150977`. Its description was corrected to remove the obsolete eight-launch ceiling / no-v27 claim and now distinguishes the valid v25 checkpoint from the active v27 execution. No merge/deploy.
+- The active-run state, exact identities, v25 metrics, and continuation are saved in the current Handoff and Restore Context. Goal remains `goal_done=false`.
+
