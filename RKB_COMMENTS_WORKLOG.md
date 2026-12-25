@@ -2896,3 +2896,42 @@ Task Launcher job: 250cd33f-7774-480b-9608-e28aa2222b13; goal rkb-comments; lane
 - AGENTS.md and the current override in docs/operations/RKB_COMMENTS_HANDOFF.md updated on branch chatgpt/restore-kaggle-control-plane-20261222 to make the same rule mandatory.
 - No new queue, timer, watchdog, lease, role registry, service, bot or other coordination infrastructure was introduced. The five-minute rule uses the existing Slack heartbeat and 15-minute Task Launcher overlap.
 - This entry records a process correction, not product acceptance or a Kaggle run. goal_done=false.
+
+
+## §9.57 — Launcher window: v29 dispatched and running from exact v28/v4 checkpoint (2026-12-25T14:55Z)
+
+Task Launcher window/job: `c1f74991-fd22-4aa8-ae1f-f9f45592d30d`; goal `rkb-comments`; lane `comments`; canonical Slack thread `C0C8RT9JB2P / 1798199123.337329`. This window entered via mandatory Slack full-read and took over after Window85's substantive driver heartbeat aged beyond five minutes. It posted the takeover and subsequent heartbeats in the same root thread; no parallel role/coordination infrastructure was created.
+
+### Current provider execution — v29 (not terminal; not an accepted checkpoint)
+
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; Kaggle version `29`.
+- Outer/run ID: `rkb-vk-comments-monitor-261225v29bfc620`.
+- DevCoveer observer job: `job_c2f4cce98a7953f99c909658`; outer operation: `op_dcb872b3c887ed9aabf417dd`; wrapper request key: `rkb-comments-v29-launcher-dispatch-20261225`; internal launch intent request key: `rkb-comments-v29-v28checkpoint-261225`.
+- One `kernels_push` occurred at `2026-12-25T14:45:10.007768Z`; `notebook_pushed` receipt records kernel ID154177798/version29 and run ID above. No second push or alternate API was used.
+- Pre-push intent was saved at `2026-12-25T14:45:08.492314Z`, status submitted, expected version29 / previous version28, correct v28 inner source run `rkb-vk-monitor-20261225T121608Z`, exact Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, module commit `3a779ec8763de4817d858eb56359342bbc691260`, PR launch-time HEAD `011542c9663ebeeabd9c9046f5f5fba12a44ed3b`. Intent says `comments_or_posts_sent=false`, `host_auth_json_read=false`, `open_code_api_key_supplied=false`.
+- Input: existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` version4, exact SQLite 1,376,256 bytes / SHA-256 `647d3c9456cb09cc5cee24dd2193748fe14b22fdd2e87b156b00aa515f24cc89`, official Kaggle SDK download/readback exact. Existing secret/key/state private inputs versions 1/1/4 reused; new Dataset creations=0. Prior v28 inner run is the source of v4.
+- Preflight: guide registry209 (110 communities / 99 profiles); active UR-025 queue rows43, all 43 pass the unchanged six predicates; duplicate owner_id+post_id pairs0. Input queue state counts abstained20 / claimed21 / pending22; same-run claim rows0; social_fit sensitive-review rows1; legacy missing social_fit rows22 (not assumed appropriate); preflight Preview candidates0. VK write counters0.
+- Source/identity validation: official Kaggle SDK authenticated; exact live PR executable blobs independently re-read on current branch and matched the run pins. At launch-time PR HEAD `011542c9663ebeeabd9c9046f5f5fba12a44ed3b`: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`; module `6e08cec98dffe1f14515762962c2d703478f51fe`; `test_vk_monitor.py` `22837f12e0e7720e57ce2f21f1fce0c2d5eaab28`; `test_notebook_wiring.py` `ddca3b0162d6774bba39c4a42641a6243aba0e89`. The current PR HEAD later moved documentation-only to `77619c4ad6c4e925b909aaaab738dc9676291089`; all four executable blobs above remained byte-identical.
+- Local isolated compile/unit suite: `132/132 PASS` on exact executable blobs; this is DevCoveer offline validation only. GitHub Actions pull_request workflow runs and combined commit status for launch-time HEAD `011542c...` were both empty; do not claim hosted CI PASS.
+- Provider history: QUEUED from push until `2026-12-25T14:47:47.734Z`; first RUNNING at `14:47:52.790033Z`. Latest poll when this entry was written: `2026-12-25T14:54:43.084442Z`, status RUNNING, `failure_message=""`. Observer job is `running`, systemd ActiveState=active/SubState=running/ExecMainStatus=0. The execution has not yet reached a provider terminal state.
+- Live run directory: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v29bfc620/`. `launch-intent.json` exists and matches the identities above; `status-history.jsonl` and `launcher-events.jsonl` are accumulating RUNNING polls. At last read, `launcher-receipt.json` and `output/run-receipt.json` did not yet exist. Therefore no required-output verification, final metrics, SQLite bytes/hash/integrity readback or checkpoint acceptance is claimed yet.
+- **Only valid next action while v29 is active:** continue observing this exact outer job/run until terminal. Do not start a second run, push, Dataset mutation, or replay. At terminal require all five mandatory files (`run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`), no missing files/download errors, exact SQLite bytes + SHA-256, read-only integrity check, exactly one matching `runs` row, and exact equality of SQLite `runs.metrics_json` with full run receipt. Then run same-window authorized RKB MCP searches for each actual Preview candidate (or record 0 due if there are none); only after validation publish the exact SQLite bytes as version5 of the SAME state Dataset with `delete_old_versions=false` and official SDK readback exact.
+
+### Latest finished-run metric context before v29
+
+v28 remains the latest finished provider run and latest valid continuation checkpoint, but it was partial, not a full comparable cycle. Its accepted output and state Dataset v4 are documented in §9.56 and the current Handoff; v27 remains the latest full comparable run. v28 provider COMPLETE / inner partial, stop stage `monitor_wall_triage`, stop reason `opencode_invalid_output` at post203. It used the same state Dataset v3 input and its partial SQLite output is the Dataset v4 checkpoint above.
+
+- v28 guide registry209 (110 communities/99 profiles); monitor roster communities115→119 (+4), profiles98→98.
+- Monitor selected/scanned/blocked: communities14/2/0, profiles14/1/0; 3 wall pages /223 wall items /2 skipped /3 new posts; prefilter3 pass/0 reject; OpenCode3 attempts/2 assessed/1 error; keep/maybe/exclude0/0/2; UR-025 pass/reject0/0; candidate queue pending22→22, enqueued0, claimed0, Preview0.
+- Crawler: community registry112→112, profile registry413→436 (+23); root pages communities0/0/0, profiles1/1/0; unique discovered/queued0 communities/23 profiles. Community samples7 attempts/7 complete/35 sample posts/0 blocked; source triage7/7/0, included4/review1/excluded2. Profile samples13/9 complete/45 posts/4 blocked; source triage9/9/0, included0/review4/excluded5, plus blocked4. New backlog communities81→74 (-7), profiles347→357 (+10); review backlog communities3→4 (+1), profiles18→22 (+4); effective new+review communities84→78 (-6), profiles365→379 (+14).
+- OpenCode logical source triage16 attempts/16 assessed/0 errors; physical model requests20 attempts/19 successes/1 provider_free_limit; verified pool size8. Do not conflate logical and physical counts.
+- RKB funnel: 0 Preview candidates / 0 planned queries / 0 actual ChatGPT RKB MCP calls / 0 passages, because this v28 Preview was empty. VK API44 requests; VK writes/comments/posts/replies0.
+- v28 checkpoint: SQLite1,376,256 bytes / SHA `647d3c9456cb09cc5cee24dd2193748fe14b22fdd2e87b156b00aa515f24cc89`; all five required outputs and exact metrics readback accepted; state Dataset v4 official SDK readback exact, integrity ok, old versions retained.
+- Goal remains active/incomplete: v27 is one full comparable accepted run; v28 partial; v29 running. Still need five comparable full runs, per-type backlog stability over final five, two clean post-tuning audits, candidate-level RKB receipts, and complete source-isolation/model-pool evidence.
+
+### Safety and non-actions
+
+- VK API writes/comments/posts/replies:0; this window sent no VK action.
+- No RKB/production DB writes; no PR merge/deploy; no new kernel, Dataset, scheduler, service, queue or coordination system.
+- Shared RKB worktree HEAD/digest were pinned for the run; unrelated active work was not modified.
+- PR #1 remains OPEN / unmerged. `goal_done=false`.
