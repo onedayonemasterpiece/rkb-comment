@@ -37,7 +37,7 @@
 
 ## Current status — 25 December 2026
 
-**Live execution pointer:** version 27 (`rkb-vk-comments-monitor-2612251200bfee60`, kernel ID 154177798) is still RUNNING as of 2026-12-25T10:41:28Z, observed through DevCoveer job `job_fee6eedde782a38cc34978f7`. No v27 terminal receipt/required outputs have been validated; v25 remains the last valid checkpoint and scoreboard. Do not start a parallel run; reconcile the same job and version first.
+**Live execution pointer:** version 27 (`rkb-vk-comments-monitor-2612251200bfee60`, kernel ID 154177798) is still RUNNING as of 2026-12-25T10:45:06Z, observed through DevCoveer job `job_fee6eedde782a38cc34978f7`. No v27 terminal receipt/required outputs have been validated; v25 remains the last valid checkpoint and scoreboard. Do not start a parallel run; reconcile the same job and version first.
 
 > **Owner correction:** Kaggle launches are unlimited until acceptance. There is no push/attempt ceiling and no launch counter. Keep one active/unknown run at a time; when terminal and the last valid checkpoint is available, launch the next full monitor+crawler Notebook run. Show the previous real run's UR-029 metrics before every window action and the new metrics plus deltas after every run. See the current handoff.
 
