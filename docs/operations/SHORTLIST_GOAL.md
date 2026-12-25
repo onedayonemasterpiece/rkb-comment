@@ -18,6 +18,24 @@ If the PG steward is live, an incoming window avoids duplicate writes and select
 
 This rotation uses only the existing 15-minute Launcher, canonical Slack thread, current Handoff and append-only Worklog. Do not create a role registry, assignment database, scheduler, lease, queue, bot, timer or coordination service.
 
+## Temporary OpenCode Free Inference Utilization Owner — owner decision 25 December 2026
+
+This additional temporary result-owner role runs alongside (not instead of) the permanent PG→OpenCode steward and rotating global driver. The role is accountable for maximizing **useful successful zero-cost OpenCode inference** in the existing Kaggle runtime across monitor wall posts, crawler/source analysis, eligible vision, and local RKB PG query/tool/result interpretation. It must deliver implementation, tests, live run evidence, throughput metrics and reproducible operation—not just a model list or design.
+
+The current code baseline is a static primary + seven fallback IDs (eight-model pool). The inventory reader filters catalog entries to that existing allowlist, so new models cannot enter dispatch automatically. v29 measured 53 physical requests = 44 successes, 8 provider quota rejections and 1 invalid-JSON vision failure; all eight configured models were used and exhausted. This is the baseline, not a permanent quota. The current public catalog, older smoke receipts, runtime accessibility and task quality are distinct states.
+
+Role requirements:
+- Discover all candidate free models from current available catalog/runtime surfaces and classify each as catalogued, zero-cost confirmed, clean signed-out runtime verified, task-capability verified, quality-qualified, quota-limited, no-route/unavailable or unknown. A catalog entry or old smoke test alone is not current availability proof.
+- Remove any hard-coded maximum of eight models. Build task-compatible pools across every runtime-verified zero-cost model; check text/structured output, vision and tool-calling support separately. Verify zero-cost pricing for input/output/variants wherever metadata is available. No paid models, new credentials, host auth, ACL changes or OPENCODE_API_KEY.
+- Route ordinary inference fairly across all compatible verified free models; exhaust only a model that explicitly returns provider_free_limit for the current run, respect retry metadata and continue with other models. No blind retries or repeated failed probes. Use multi-model adjudication selectively, where ambiguity/contradiction justifies the extra inference; do not burn calls redundantly just to increase counters.
+- Use this same pool for local OpenCode→PG query planning/tool invocation and evidence interpretation once the PG steward's safe local path is READY. Separate planned queries, actual tool calls, actual PG executions and returned passages. External ChatGPT MCP is not local PG inference.
+- Preserve all unfinished work through durable checkpoint/cursor/resume when capacity is exhausted. No artificial total limit on models, posts or queries; per-run batch slices are acceptable only if they do not strand/drop backlog or leave compatible free inference idle while eligible work is pending.
+- Preserve UR-025, social-fit, evidence and abstention quality. Runtime smoke availability does not qualify a model's triage quality; use the same calibration/gold-set and UR-027 audit before promoting it.
+
+**Role anti-orphaning and rotation:** every rolling three 15-minute window starts (45 minutes) must include a FREE-INFERENCE ROLE CLAIM/TAKEOVER and substantive evidence-backed progress or independent FREE-INFERENCE ROLE REVIEW. If two starts in a row omit it, the third window MUST select Free Inference as its primary FOCUS PICK. No holder may keep the role beyond three consecutive starts without handing it to another available executor. No holder or >5-minute stale role heartbeat/handoff without successor requires immediate takeover, independently of global-driver and PG-steward liveness. Use the Slack tags and the detailed [role charter](OPENCODE_FREE_INFERENCE_ROLE.md); no role registry or extra coordination infrastructure.
+
+The role closes only after the charter's model discovery, capability-aware unbounded pool, local PG workload integration, five comparable reconciled real runs and two clean post-tuning quality audits are verified. Accepted model routing then becomes normal system behaviour; the temporary role retires.
+
 ## Current owner correction and operational status — 25 December 2026
 
 The owner's explicit correction supersedes the earlier finite eight-launch rule in §6, all old 8/8 / no-v27 operating instructions, and matching dated handoff summaries. The earlier ceiling was not an owner requirement and was not part of UR-029.
@@ -201,7 +219,7 @@ Logical decisions and physical model requests are different measures and must ne
 - physical attempts by task type: opencode_post_model_request_attempts, opencode_source_model_request_attempts and opencode_vision_model_request_attempts;
 - the full opencode_model_usage ledger, with model_id, task/context, status and retry_after_ms.
 
-The receipt must also provide a compact grouped summary by model_id × task type × status, including successful responses, provider_free_limit rejections and all other errors. Ordinary text/source decisions rotate across the configured primary plus every experimentally verified free text model (currently seven verified alternatives, up to eight distinct IDs including the primary); each model's explicit free-limit rejection exhausts only that model for the current run, after which the next verified model is used. Do not spend the entire run on one model merely because it has not yet returned a quota error. Raw rows in opencode_model_usage remain the evidence; the grouped summary is derived from those same rows and must reconcile to their total. Vision is a separate optional task type and must not be presented as text-triage capacity.
+The receipt must provide a grouped summary by model_id × variant × task type × status, reconciling to the raw physical request ledger. Dispatch ordinary text/source work across all task-compatible runtime-verified zero-cost models with no hard-coded pool-size ceiling; a provider_free_limit exhausts only that model for the current run. Record tool-call/vision capabilities separately; vision is not text-triage capacity. Catalogue presence, runtime availability and reasoning quality remain separate.
 
 This grouped error summary is the one additional aggregation to verify/add if the existing receipt only exposes the raw model ledger and overall success/quota totals.
 
@@ -249,7 +267,7 @@ The current initial caps are an experiment, not a guaranteed OpenCode quota:
 - up to 60 VK API requests per run, with the current 2.0–4.5 second pacing;
 - execution order: crawler discovery → crawler source sampling/triage → monitored wall triage.
 
-The 4/10/28 values are ceilings to start from, not a promise that 38 free model decisions will always be available. The two work streams use the same dynamic provider pool; there is no isolated quota reservation.
+The 4/10/28 values are temporary per-run batch settings, not the desired total throughput or permanent ceilings. The Free Inference Owner must measure whether they leave verified free capacity idle while eligible backlog exists, then increase/remove only the binding per-run limits when the VK request budget, quality and recovery evidence allow. A batch slice may limit one run only when cursors/queues preserve every remaining item for automatic continuation; no backlog may be silently dropped or stranded. Monitor and crawler share one dynamic free-model pool; no isolated quota reservation is assumed.
 
 Historical observations are useful starting evidence, not a hard provider limit:
 
