@@ -3503,3 +3503,40 @@ The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33
 - No source/module/test/Notebook code was edited in this review. No Kaggle push/run, Dataset publication, OpenCode inference, PG/SQL request, VK API call/write, ACL/credential change, PR merge or deployment occurred. VK writes/comments/posts/replies remain 0.
 - v30 remains the latest historical data checkpoint: provider COMPLETE, inner monitor PARTIAL at `provider_free_limit`; exact continuation remains state Dataset v6. PG remains NOT READY (local model-originated calls=0, PG executions=0, passages=0; four Preview candidates pending/unavailable). FIOO remains ungraduated. These constraints are unchanged.
 - Next monitor writer should separately implement and test: (a) passed-frontier retry reachability; (b) distinct first-seen versus rechecked metrics; (c) bounded retry progress under sustained fresh intake. Keep the diffs minimal and run full exact-HEAD CI; only then validate with a guarded real Kaggle cycle. `goal_done=false`.
+
+
+## 9.75 — v30 exact checkpoint preflight and v31 stale executable rejection — 2026-12-25
+
+### Window and ownership
+
+- Launcher job/window: `3548d2d9-9bbf-4521-a17a-7e2f92960fd0`, lane `comments`. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read before any project/GitHub tools (311 replies across the paginated read); latest evidence heartbeat at entry was 21:27 EET, so this window took independent global-driver, PG-steward and FIOO roles. Follow-up root reads found no newer competing live claim. Evidence was posted to the same thread at 21:46 and 21:49 EET.
+- No source/module/test/Notebook/launcher mutation was performed by this window. Existing v31 build/preflight artifacts remain peer-owned; this window only read them and executed the existing read-only static preflight.
+
+### Latest repository and exact-head CI
+
+- PR #1 was re-read from GitHub after review: current HEAD `e8cea21b89e31c0160df7d5a4f9b5bfe9691d41d`, branch `chatgpt/restore-kaggle-control-plane-20261222`, OPEN/unmerged.
+- Exact current code/test blobs: module `prototype/vk_monitor.py` = `1d88735fca8745b788b4a42b8d7b10a199261381`; Notebook `notebooks/vk-monitor-prototype.ipynb` = `b0dce8402a76b6be28b6e9b1d4019e6e14eac24f`; monitor tests `tests/test_vk_monitor.py` = `f14dede693f21f0a32ff2d5fe03c7ad9778f891c`.
+- Exact-head push workflow run `51836808805`, job `160258124939`, terminal SUCCESS; compile source/tests passed and full suite reported `Ran 136 tests in 0.620s`, `OK`. This is hosted CI evidence only, not a Kaggle runtime run.
+- v31's embedded executable was built against ancestor PR commit `abc54b7860ef0196dca6190d461e3d600fd2ffdb`. GitHub compare `abc54b...` → `e8cea21...` is `ahead_by=8`, `behind_by=0`. At that old commit the module blob was `e773943f9042f3493bb57fb5d086344bc817aa70` and Notebook blob `223149458c7f8e2cc448ce6b3e785a2d8308244c`; current HEAD has the different blobs above.
+- Source diff check is material: old staged module does not contain `maybe_reviewed` (or retry-mark handling); current module does. Thus the prepared v31 Notebook would execute stale monitor logic and omit the current accepted one-time legacy-`maybe` terminal transition. The old launcher also hardcodes `PR_HEAD=abc54b...`, `MODULE_COMMIT=f49a88807fc7a1f52891a93dd0c634f1dcd9bafa`, `NOTEBOOK_BLOB_SHA=223149...`; these are not current-head pins.
+
+### v30 receipt/checkpoint: independently revalidated
+
+- Existing read-only preflight `artifacts/codex/kaggle/rkb-comment/preflight-v31-static.py` was executed once via DevCoveer operation `op_19682850b24f4ac2191e7e59`: exit 0, 116 ms, result `preflight_static_pass`.
+- The validator read back outer v30 run `rkb-vk-comments-monitor-261225v30bfc620`, kernel v30, provider COMPLETE, inner run `rkb-vk-monitor-20261225T162847Z` PARTIAL at `monitor_wall_triage/provider_free_limit`.
+- It rehashed exact SQLite bytes: `1,572,864` bytes, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; `PRAGMA integrity_check=ok`; exact `runs.metrics_json` matched run receipt. Exact checkpoint is existing state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`, not a new output.
+- Four Preview candidates equal the four same-run claim rows; 50 active queue rows all pass the six UR-025 predicates; candidate owner/post dedupe check passed; VK write effects = 0. The v30 outbox is active, not a completed comment handoff.
+- v31 directory contains its launcher and staged Notebook only. Validator states `new_launch_intent_exists=false`; no v31 `launch-intent.json`, `launcher-receipt.json`, output directory or provider run was created by this window. The planned launcher contains one existing `kernels_push` call but that call was not executed.
+
+### Decision and remaining gaps
+
+- **Reject launching v31 as staged.** The static validator checks the helper's hardcoded historical blob pins and predecessor state but does not assert that its PR HEAD/Notebook/module pins equal the live PR branch HEAD. Its PASS proves v30 checkpoint lineage and internal helper consistency, not current-code identity. A v31 run from these inputs would regress from current code to the old ancestor. This is a technical stale-input guard, not an owner permission/ACL issue.
+- Keep the byte-verified v30/v6 checkpoint unchanged. Before any new push, refresh the staged Notebook, source marker and launcher/preflight pins from the exact live PR HEAD, then re-run static preflight and reconcile Kaggle run/session state. Do not reuse the prepared v31 helper unchanged.
+- Previously reviewed monitor correctness gaps remain open in §§9.73–9.74: passed-wall-frontier legacy-`maybe` reachability is not proven; `new_posts_seen` still counts retry IDs instead of separating first-seen intake from `posts_rechecked`; retry-after-fresh ordering can starve retries under sustained intake. Keep UR-025 unchanged; exact-head CI does not close these runtime/correctness gaps.
+- PG remains NOT READY: RKB main `3094559c08d260266079f854112a73fc498547aa` has the strict DatasetBasePin/native prepare path, but the inspected controller→WSS→prepare dispatch sends only a version-qualified download ticket and no independent run-scoped mounted Dataset observation. Local OpenCode calls=0, PG executions=0, passages=0; four Preview candidates remain pending/unavailable.
+- FIOO remains NOT GRADUATED: v30 physical OpenCode attempts=49, successes=37, quota rejections=8; the free-model inventory file reports HTTP 403/unavailable and uses the fixed historical fallback list. This does not prove exhaustive zero-cost model discovery or justify paid models/credentials/quota probing.
+- No Kaggle push/run, Dataset publish, inference probe, PG/SQL, VK API/write, ACL/credential change, PR merge or deployment occurred. VK writes=0; `goal_done=false`.
+
+### Next executable action
+
+- A single owner of the prepared v31 staging area should refresh all executable inputs/pins against the exact live PR HEAD, verify source marker and code/Notebook identity, and rerun `preflight-v31-static.py` only after it has itself been updated to compare against the live branch SHA. Then close the three documented retry correctness gaps and repeat exact-head CI before deciding on a real monitor+crawler run from the verified v30/v6 state. PG and FIOO workstreams continue independently; do not fabricate attestation, evidence calls, model capability or completion.
