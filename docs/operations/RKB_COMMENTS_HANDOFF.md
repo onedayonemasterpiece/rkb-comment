@@ -1,4 +1,53 @@
-# CURRENT OVERRIDE — v30/Dataset v6 remains latest; FIOO raw-ledger gap measured; PG producer contract still NOT READY (26 December 2026)
+# CURRENT OVERRIDE — PR #1 telemetry attribution patch CI-passed at a3d8e0d; v30/Dataset v6 remains latest; PG NOT READY (26 December 2026)
+
+**Current window:** Launcher job/window `d5d2cce3-b4da-417d-ace9-20cf106d17f9`, comments lane. **Latest code HEAD:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (PR #1 OPEN/unmerged). **Latest real data checkpoint:** v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`. This is a new top/current override; older state below is historical.
+
+## Window continuity and collaboration
+
+Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read before project tools (`ok=true`, `has_more=false`, empty cursor) and reread after claim. Prior handoff `cc9b5f7d-a380-4aa5-b398-05ed98adb38e` released global driver, PG and FIOO without successor; claim ts `1798240824.407499`. Independent FIOO review ts `1798241055.675719`; bounded patch proposal ts `1798241189.793269`; evidence heartbeat and CI results are in the same root thread. This window releases all three responsibilities at close; next window must repeat the Slack gate and take stale roles as required.
+
+## Executable pins and CI
+
+| Item | Exact ref |
+|---|---|
+| PR branch | `chatgpt/restore-kaggle-control-plane-20261222` |
+| PR #1 HEAD | `a3d8e0ddef6b981fad541b50e0be34990b088b99` |
+| Source commit / Notebook SOURCE_COMMIT | `3aae0a0afa5bdf6b84bf93676e442d354ddd6069` |
+| `prototype/vk_monitor.py` blob | `325771531ec6f5e9f41788ce3adca4b0a50cc31a` |
+| `notebooks/vk-monitor-prototype.ipynb` blob | `4c69ab07bfb22883e31ec7257807f3d79a98e264` |
+| `tests/test_notebook_wiring.py` blob | `1020bc206975c73f2420905be0e3d6fe8f071f58` |
+| GitHub Actions run / job | `51864760873` / `160347774925` |
+| CI outcome | `completed/success`, compileall SUCCESS, 142/142 tests SUCCESS, `OK` |
+
+The Notebook embedded `VK_MONITOR_SOURCE` is byte-identical to `prototype/vk_monitor.py`; test runner logged embedded module SHA-256 `f10e10769c4e7c0f24c5b8302d811ae65acc7ea08ff95ae0f771eb93877cce6a`. Both new telemetry tests passed. Earlier failed CI attempts and exact repair history are in Worklog §9.89 and Restore Context §9.89; final acceptance applies only to exact HEAD above.
+
+## What changed
+
+Four OpenCode dispatch call-sites now pass explicit task_type: post/source/vision/rkb_evidence. All six raw physical-attempt terminal branches save model_id, task_type, variant=null, context and status; quota branches retain provider-returned retry_after_ms. Rollup is model×variant×task×status; missing task_type remains UNKNOWN rather than being inferred from context. Cycle task counters use the explicit task_type. The CLI does not currently request a variant and parser has no trusted token/cost/provider latency fields; those remain UNKNOWN, not synthetic zeroes.
+
+No changes to model pool/selection/routing/quota/retries/budgets, UR-025, PG path, Notebook run control or VK behavior. This is telemetry instrumentation only, not FIOO graduation.
+
+## Latest real monitor and data state
+
+v30 / Dataset v6 remains the latest. SQLite `vk-monitor.sqlite3` = 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; official SDK readback, SQLite integrity and runs.metrics_json matching remain verified. Provider COMPLETE; inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`.
+
+v30 metrics (see Worklog §9.89 and §9.88): guide registry 209 (110 communities/99 profiles); monitored roster communities 122→123, profiles 98→99; selected 14/14, scanned 10/9; wall 19 pages/1,900 items/19 first-seen; prefilter 19/0; logical post triage 19 requested/18 assessed/1 incomplete; keep/maybe/exclude 4/4/10; UR-025 gate 4 pass/0 reject; Preview 4. Crawler communities 112→130 (+18), profiles 436→436; 20 sample attempts/19 complete/1 blocked/90 posts; source triage 19/19 with include/review/exclude/blocked 2/10/7/1. Effective pending backlog: communities 72→86 (+14), profiles 374→368 (-6), net +8. Physical OpenCode 49 attempts: 37 success/8 quota/2 timeout/2 invalid_json; task source25/post22/vision2. VK API requests 60 and writes 0 in v30. No new monitor/crawler run occurred in this window.
+
+## PG and FIOO remain fail-closed / incomplete
+
+PG NOT READY: upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` still lacks controller-authored run-bound mounted Dataset ref/version + Notebook version + run ID observation in producer dispatch/WSS attach. Local funnel: 16 planned / 0 actual local model-originated OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not not_found.
+
+FIOO NOT GRADUATED: host catalogue 96 entries / 9 free-marked, all nine still runtime UNKNOWN and unverified, no price evidence. Raw attempt attribution is now improved, but no runtime/cost/vision/tool/quality qualification was performed. No inference/quota probes or paid calls.
+
+## Non-actions and next step
+
+No Kaggle push/run, Dataset upload/publish, model inference, PG/SQL/restore/BGE, VK API request/write, ACL/credential change, PR merge or deploy in this window. VK requests=0; VK writes/comments/posts/replies=0. Shared dirty DevCoveer workspace and peer-owned v31 staging were not touched. UR-025 and all SHORTLIST_GOAL acceptance criteria remain unchanged; `goal_done=false`.
+
+Next: (1) resolve PG producer/consumer using an existing supported controller-issued observation, then native restore and real local tool executions; (2) qualify every free inference candidate from ordinary in-runtime evidence; (3) after ownership/operation/receipt/Dataset v6 reconciliation, proceed with a full monitor+crawler run and preserve all UR-029 metrics. No alternate launch plane or new coordination infrastructure.
+
+---
+
+## Historical snapshot — previous current override from Window 9.88 (26 December 2026)
 
 
 **Detailed evidence:** root Worklog §9.88 and Restore Context §9.88. This first/current override is the continuation pointer; historical overrides below are not current.
