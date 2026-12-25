@@ -1,3 +1,17 @@
+# Owner correction — mandatory full-run cadence and owner-visible metrics (25 December 2026)
+
+This current rule supersedes any static prompt snapshot or handoff that says Kaggle run attempts are capped at eight, that v26/8-of-8 prohibits v27, that a new finite attempt budget is required, or that a runless offline window is the default.
+
+- Kaggle launches/pushes are **unlimited** until the shortlist goal's acceptance criteria pass. Do not maintain an attempt counter. Kernel versions and run/operation IDs identify executions; they are not quota accounting.
+- Preserve exactly one active/unknown run at a time. Once the previous run is terminal and the last valid checkpoint is available, the next full monitor+crawler Notebook run is the default action through the existing DevCoveer RKB launcher and official Kaggle SDK/CLI.
+- Before any new action in every window, print the previous real run's full UR-029 metric snapshot for the owner. After each run, print its full metric snapshot and comparison/deltas against the prior run. Show zeros, keep monitor/crawler and community/profile separate, distinguish logical OpenCode decisions from physical per-model/task requests, and mark missing legacy fields as unknown.
+- A failed/partial run is not a reason to spend multiple windows in code-only debugging. Identify its actual cause, preserve the last byte/SHA-verified checkpoint, make only the minimum necessary fix, and run the Notebook again. A no-change full run is valid when the code is ready to measure.
+- Run-level sampling/model request counters required by UR-029 remain; only a separate count of Kaggle launches is prohibited. Real rate limits, explicit retry metadata, valid checkpoint integrity, read-only VK, strict UR-025 and same-window RKB MCP candidate screening remain unchanged.
+- v25 is the latest valid checkpoint at this correction; v26's terminal error is historical, not a ceiling. Latest run metrics and exact IDs are in the canonical Handoff and README. Update them before the next dispatch.
+- goal_done remains false until the existing quality, audit, balanced-backlog and source-isolation acceptance criteria pass. No merge/deploy or VK writes.
+
+---
+
 # One-off Preview: RKB VK source monitor
 
 > **Scope boundary:** this runbook also contains the downstream ChatGPT evidence-review/comment-drafting procedure. That downstream work is not part of the rkb-shortlist engineering goal. The goal prepares, measures and hands off the candidate shortlist only; it does not write or publish comments.

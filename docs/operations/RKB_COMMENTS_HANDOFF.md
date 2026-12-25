@@ -1,3 +1,31 @@
+# Owner correction — Kaggle launch cadence and mandatory metric visibility (25 December 2026)
+
+**This is the current operating rule and supersedes every older statement in this file, in SHORTLIST_GOAL.md, README.md, task prompts and historical handoffs that imposes a maximum number of Kaggle launches, an 8/8 ceiling, a required new finite push budget, or a stop/no-v27 rule.**
+
+- There is **no maximum count** for real Kaggle Notebook launches/pushes in this goal. Launches continue as needed until the stated product acceptance criteria are met. Do not calculate, maintain, expose or enforce a separate Kaggle push/attempt counter. A kernel version and exact run/operation IDs are identities for traceability, not an attempts quota or product metric.
+- Keep the existing safety rule: only one run may be active at a time. Reconcile an active/unknown operation before dispatching another. A terminal failed/partial run does not consume a quota and does not prohibit the next valid full run. Continue from the latest byte/SHA-verified valid SQLite checkpoint; never use a failed run's diagnostic database as the checkpoint.
+- Do not turn provider/API errors, an invalid prior run, absent outputs, local reader unavailability, CI gaps or a failed separate ChatGPT Kaggle connector into a reason to stop launching indefinitely. Classify and fix the actual cause, retain the last valid checkpoint, then run the Notebook again through the established DevCoveer RKB launcher and official Kaggle SDK/CLI. Respect real current per-model free limits, explicit retry metadata, VK rate limits, exact checkpoint integrity and genuine active/unknown operation boundaries.
+- The next full monitor+crawler Notebook run is the default progress action whenever no run is active/unknown and the valid checkpoint/inputs are available. Do not substitute status-only windows, metadata-only/synthetic runs, a long sequence of code-only windows, or documentation work for real monitor/crawler execution. Make only the minimum useful correction; a no-change run is valid and required when the existing code is ready to measure.
+- **Before every new run/window action**, show the owner the latest real run's complete metric readout from its receipt, with zeros, separate monitor/crawler and community/profile figures, queue before→after/delta, logical versus physical OpenCode usage by model/task/status, stop stage/reason, provider versus inner status, checkpoint identity, Preview and RKB MCP funnel. Explicitly label missing legacy fields as unknown, not zero. This last-run snapshot is a required owner-facing status, not merely a hidden receipt path.
+- **After every new run**, show the same complete metric groups for that run and compare them with the previous real run: values, deltas, backlog direction by type, errors/stop reason, model pool usage and outputs/checkpoint validity. Save exact receipts and persist the complete metric object in SQLite; never fabricate run metrics for a window without a run.
+- UR-029's workload and model request counters remain required: e.g. crawler sample attempts and physical OpenCode model requests are real metrics. The prohibited counter is specifically a separate count of Kaggle launches/push attempts.
+- The latest valid checkpoint remains v25 until a newer run independently passes required-output, exact SQLite byte/SHA and receipt/DB metrics equality checks. v26's recorded failure is historical evidence only; it is not an operational ceiling.
+
+### Последний реальный Kaggle run — v25 (24.12.2026 UTC)
+
+- Run: rkb-vk-monitor-20261224T181807Z; kernel zigomaro/rkb-vk-comments-monitor / ID 154177798, version 25; provider COMPLETE, inner monitor PARTIAL; stop stage crawler_source_sampling, reason opencode_timeout.
+- Checkpoint: SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11; official SDK Dataset v2 readback op_df2cb3d1f9ae9ef14441eeb8 matched bytes/hash and SQLite integrity. v26's official provider result was ERROR with an empty manifest and five required outputs absent; its recovered SQLite is diagnostic, not a checkpoint.
+- Guide registry: 209 total = 110 communities / 99 profiles. Permanent monitor roster: 113 communities / 98 profiles before and after.
+- Monitor: selected 14 communities + 14 profiles; scanned 0 + 0, blocked 0 + 0; wall pages/items 0/0, skipped 0, new posts 0; prefilter pass/reject 0/0; post triage attempted/assessed/errors 0/0/0; keep/maybe/model-exclude 0/0/0; high-confidence gate pass/reject 0/0; shortlisted/enqueued 0/0.
+- Crawler registry: communities 112→112, profiles 372→393; new-state pending: communities 89→88, profiles 321→339. v25 predates the four review-backlog fields; those values are unknown, not zero, and must not be reconstructed from old counters.
+- Discovery: community roots attempted/scanned/blocked 1/1/0; profile roots 0/0/0. Unique new IDs: 21 profiles, 0 communities.
+- Community samples 2 attempted / 2 completed / 10 posts; source triage 2 attempted / 1 assessed / 1 error, decisions 0 include / 0 review / 1 exclude / 0 blocked.
+- Profile samples 3 attempted / 3 completed / 14 posts; source triage 3 attempted / 3 assessed / 0 errors, decisions 0 include / 2 review / 1 exclude / 0 blocked.
+- Candidate queue pending 12→12; claimed in run 0; Preview candidates 0. RKB queries planned / actual MCP calls / passages 0/0/0 (no Preview candidate was due for screening). Active UR-025 rows previously audited 37/37 compliant; 20 legacy rows are closed abstentions, not active shortlist entries.
+- OpenCode physical requests 6: 4 success, 1 provider_free_limit, 1 timeout; all 6 were crawler-source requests, post 0, vision 0. Verified text pool size 7; raw ledger and derived model×task×status summary both total 6. Inventory endpoint status was unavailable/HTTP 403, not a Kaggle CLI authorization failure.
+- VK API requests 11, vk_requests_made=true; errors 0, blocked 0; VK writes/comments/posts/replies 0. No RKB/database writes, PR merge or deployment.
+
+---
 ## Current execution override — Launcher window 57: crawler review-backlog observability (2026-12-25)
 
 This override supersedes Window56. The permanent goal, strict UR-025 gate, read-only VK boundary, required same-window RKB MCP evidence stage and downstream exclusions remain unchanged.

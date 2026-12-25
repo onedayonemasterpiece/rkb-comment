@@ -6,17 +6,24 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Current operational status — 25 December 2026
+## Current owner correction and operational status — 25 December 2026
 
-- **Window57 code update:** PR #1 is OPEN / unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`; current HEAD `71c7619e4109167a1d8e1c6f37eed2263eca8c6e` (test-only follow-up after the review-backlog metrics code commit). Exact blobs: module `b6807078bf7a7164a0415b0b95db5bb59ae1a4f5`; monitor tests `19ead6a578325e4f99ebf82ecd8b41b72fdd0e27`; Notebook wiring tests `f37da9b99d4e348fc9111875afae6990e0fe9036`; Notebook `00a8ed076e7de27814335a70dd9d05b2a5b057e0`. No merge/deploy.
-- **UR-026 source replay/review:** every bounded retry obtains a fresh five-post sample, actual text stays in memory and SQLite remains metadata-only. Review rows remain eligible for a later bounded reassessment. This window preserves the `new` pending counters and adds separate numeric before/after `review` counters by source type; no UR-025 or RKB-screening change.
-- **Backlog interpretation:** legacy `crawler_*_pending_before/after` fields remain state=`new`; `crawler_*_review_pending_before/after` capture state=`review`. For sustainability, calculate effective reassessable backlog as `new + review` separately for communities and profiles, while displaying both components.
-- **SQLite persistence:** after each `new → review → included` test cycle, `runs.metrics_json` now reads back exactly equal to the full returned metrics mapping; the four review counters are present in all three persisted snapshots. The existing Notebook post-claim cell serializes that complete mapping again after adding claim counters.
-- **Offline validation:** focused SQLite-persistence/reassessment regression 1/1 PASS (op `op_0d82f8aa6f968de2c586e4da`, exit 0); full offline `pytest -q tests` **132/132 PASS** (op `op_8c384bad52f5f3ed78278e85`, exit 0 / 2,860 ms). The regression reads back all run metrics from SQLite and compares them exactly with the returned metrics object across all three lifecycle transitions. Unit/wiring only; no GitHub Actions run/status and no live Kaggle proof.
-- **Latest valid checkpoint:** v25 run `rkb-vk-monitor-20261224T181807Z`; provider COMPLETE / inner monitor PARTIAL; SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; attestation `op_ac7fdd5f4f92d13cfccd6d7c` 11/11; SDK Dataset v2 readback `op_df2cb3d1f9ae9ef14441eeb8` matched. v26 remains terminal ERROR / outer TIMEOUT, attempt 8/8, required outputs absent. No v27/retry/ninth push.
-- **Last real-run metrics remain v25:** 11 VK requests; monitor walls scanned 0/0 and new posts 0; one community root page; 21 new profiles; source sample attempts/completions/assessed/errors 5/5/4/1; pending `new` communities 89→88, profiles 321→339; candidate queue pending 12→12; Preview 0; RKB searches due 0; OpenCode physical 6 (4 success / 1 free-limit / 1 timeout), seven-model pool. v25 predates the new review counters: its values are not complete effective `new + review` backlog.
-- **RKB/shortlist evidence:** Preview=0 means no same-window candidate RKB MCP search was due; actual calls 0. Historical evidence remains 25 candidates / 47 of 47 successful authorized searches. Active UR-025 queue audit remains 37/37 active rows compliant, with 20 closed legacy abstentions; do not describe the physical 57-row table as 57/57 pass.
-- **Acceptance remains incomplete:** five comparable accepted runs, two consecutive clean audits, final-five effective per-type `new + review` backlog non-growth, post-fix runtime Web Search/Web Fetch isolation, live eight-model request distribution and same-window RKB receipts for every future Preview remain unproven. No Kaggle/VK/RKB/production DB writes, no PR merge/deploy; `goal_done=false`. Continue offline-only.
+The owner's explicit correction supersedes the earlier finite eight-launch rule in §6, all old 8/8 / no-v27 operating instructions, and matching dated handoff summaries. The earlier ceiling was not an owner requirement and was not part of UR-029.
+
+- **Kaggle launch count:** unlimited as required to achieve acceptance. Do not keep or enforce a separate launch/push/attempt counter. Kernel version, run ID and operation ID remain provenance identifiers only. One-active-run and unknown-operation reconciliation still apply.
+- **Default next step:** start the next full monitor+crawler Notebook run through the existing DevCoveer RKB launcher and official Kaggle SDK/CLI when the previous run is terminal and the latest valid checkpoint is available. A prior error means diagnose its actual cause, preserve the last valid checkpoint and run again; it is not a permanent ban on further launches. No synthetic/metadata-only run substitutes for real execution.
+- **Owner-visible metrics:** before any new action in every recurring window, show the complete metric readout from the latest real run. After each run, show the same groups and deltas against the previous real run. Keep zeros visible; mark fields absent from an old receipt as unknown, never zero. UR-029 remains the source of the required metric contract.
+- **PR #1:** OPEN / unmerged on chatgpt/restore-kaggle-control-plane-20261222; live HEAD at this update is recorded in the root worklog/handoff. No merge/deploy was requested.
+- **Latest valid checkpoint:** v25 run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11; SDK Dataset v2 readback op_df2cb3d1f9ae9ef14441eeb8 matched. v26 is a historical terminal provider ERROR with no official required outputs. This does not restrict new runs.
+- **Last-run metric snapshot:**
+  - Registry: 209 guide sources (110 communities / 99 profiles); permanent monitor 113 communities / 98 profiles.
+  - Monitor: selected 14+14; scanned 0+0; blocked 0+0; wall pages/items/skipped/new posts 0/0/0/0; prefilter pass/reject 0/0; post triage attempts/assessed/errors 0/0/0; keep/maybe/model-exclude 0/0/0; high-confidence pass/reject 0/0; shortlisted/enqueued 0/0.
+  - Crawler registry: communities 112→112, profiles 372→393; pending state=new: communities 89→88, profiles 321→339. The v25 receipt predates review-pending fields; review backlog values are unknown.
+  - Discovery: community roots 1 attempted / 1 scanned / 0 blocked; profile roots 0/0/0; new unique IDs 0 communities / 21 profiles. Community samples 2/2 completed / 10 posts; source triage 2 attempted / 1 assessed / 1 error, decisions 0 included / 0 review / 1 excluded / 0 blocked. Profile samples 3/3 completed / 14 posts; source triage 3/3/0, decisions 0 included / 2 review / 1 excluded / 0 blocked.
+  - Candidate pending 12→12, claimed 0, Preview 0; prepared RKB queries / actual MCP calls / passages 0/0/0.
+  - OpenCode: 6 physical model requests, 4 success / 1 provider_free_limit / 1 timeout; post 0 / source 6 / vision 0; verified text pool size 7; raw and derived model×task×status groups both total 6. Inventory endpoint unavailable/HTTP 403; Kaggle CLI inference still ran.
+  - VK API requests 11; errors 0; blocked 0; VK writes 0. Stop: crawler_source_sampling / opencode_timeout; provider COMPLETE / inner PARTIAL.
+- **Acceptance remains incomplete:** five comparable accepted runs, two consecutive clean post-tuning audits, final-five effective per-type new+review backlog non-growth, runtime Web Search/Web Fetch isolation, live eight-model distribution and same-window RKB receipts for every future Preview remain to be demonstrated. Keep goal_done=false and continue real runs until the criteria pass.
 
 ## 1. Result this goal must deliver
 
@@ -249,15 +256,13 @@ The goal is complete only when all criteria below are proven from real receipts 
 
 A **comparable run** uses the accepted current code/Notebook revision and a known checkpoint lineage, has a terminal provider result and complete metric receipt, and has enough eligible inputs to evaluate both streams. A quota-limited partial run remains a useful measurement but does not count as a balanced-throughput run unless both streams actually completed work.
 
-### Hard stop — no endless tuning
+### Continuous commissioning — no launch ceiling
 
-- Maximum: 8 new Kaggle run attempts after this goal is registered.
-- The acceptance target is five comparable runs within those attempts. Quota-limited attempts still count toward the maximum; do not spin retries to manufacture a clean sample.
-- If all criteria pass earlier, report goal_done=true immediately.
-- If eight attempts are exhausted and acceptance is still unmet, stop tuning, pause this goal and report status=blocked with the exact unmet criteria, receipts and the specific external/engineering decision needed. Do not report success and do not leave the goal launching indefinitely. Resume only after a concrete new decision or changed condition.
-
-The five-run window is the stability test; the eight-attempt ceiling makes the commissioning effort finite. A later long-term operating schedule is a separate decision after this goal is accepted.
-
+- There is no maximum count for Kaggle runs or pushes. Keep launching full, comparable monitor+crawler runs until every §6 acceptance criterion is satisfied. Do not create a separate launch-attempt counter or stop because a kernel version/launch ordinal reaches a number.
+- The five-comparable-run and two-consecutive-clean-audit criteria are quality/stability evidence, not a maximum number of launches. Continue beyond five when backlog, audit, model-pool or other acceptance conditions remain unmet.
+- A terminal failed/partial run is an observed outcome, not a depleted launch budget. Diagnose its exact stop stage/cause, retain the last byte/SHA-verified checkpoint, make the smallest justified correction, and launch the next real Notebook run. A no-change run is valid when no tuning change is justified.
+- Keep one active/unknown Kaggle run maximum. Never duplicate a queued/running/uncertain operation; reconcile the same identity first. Continue honoring real provider retry metadata, per-model free limits, VK rate limits, exact checkpoint integrity and source/security boundaries.
+- A ChatGPT window without a launch is valid only when a specific run is already active/unknown or an evidenced external/current retry/checkpoint/authorization condition prevents launching. Work directly on that condition and then resume the cycle; tests, documentation, status checks or audits do not substitute for the next real run.
 ## 7. Required continuity and execution-first work cycle
 
 ### Mandatory warm start — restore journal and shared memory first
@@ -268,7 +273,7 @@ Read in this exact order, before changing files or starting runtime work:
 
 1. **Action / operation journal:** read the newest entries of `../../RKB_COMMENTS_WORKLOG.md` first. Continue backward only far enough to recover the last completed action, active/uncertain job, exact saved operation IDs and receipts, concrete findings, rejected routes, current blocker and next action. This is the record of what actually happened; do not substitute chat memory, an old Launcher status or a stale prompt.
 2. **Live handoff / shared memory:** read the current execution-state and next-action sections of `docs/operations/RKB_COMMENTS_HANDOFF.md`. Reconcile them with the newest Worklog entry. If they conflict, prefer the newest exact evidence, append a correction and refresh the handoff before dependent work. This step restores the shared memory and continuation point.
-3. **Goal and acceptance:** now read `docs/operations/SHORTLIST_GOAL.md` sections 1–7. Establish scope, exclusions, finite acceptance criteria, the eight-attempt ceiling and the continuous tune → test → run → debug cycle. The goal is the VK shortlist through monitor and crawler; it is not to write comments or publish.
+3. **Goal and acceptance:** now read `docs/operations/SHORTLIST_GOAL.md` sections 1–7. Establish scope, exclusions, acceptance criteria and the continuous tune → test → run → debug cycle. There is no maximum launch count. The goal is the VK shortlist through monitor and crawler; it is not to write comments or publish.
 4. **Evidence ledger:** open only the exact `RESTORE_CONTEXT.md` sections and saved operation receipts linked from the Worklog/Handoff. Reuse exact operation IDs. Do not reconstruct history, repeat completed analysis or search broadly when a precise evidence pointer is already saved.
 5. **Project/runtime instructions:** read `AGENTS.md`, the runbook or Kaggle warm-debugging skill only if the relevant source changed, has not yet been read, or the next concrete operation requires it. Reuse prior read/version evidence while unchanged.
 6. **One targeted live reconciliation:** only after restoring the journal, handoff and goal, perform the narrow live read needed for the next action. Never rediscover the established launcher, generic Kaggle SDK/API methods, kernel identity or credentials. Do not perform SDK introspection or study how to launch a Notebook when the saved route and exact next operation are already documented.
@@ -336,7 +341,7 @@ A window is **not** productive merely because it read files, checked static stat
 
 Do not start a second run while another Kaggle run is active or its state is genuinely uncertain. Do not launch from a fabricated/empty checkpoint. Do not repeatedly call a provider after a current provider_free_limit or ignore an explicit retry_after_ms.
 
-A window may have no new Kaggle launch because the existing run is still active; **that is a continuation of the cycle, not a failed window**, provided the window performs meaningful follow-up work and saves its result. Other valid launch blockers are current provider retry metadata or an exact required checkpoint/input that cannot be obtained through the existing supported path.
+A window may have no new Kaggle launch only because the existing run is still active/unknown, a real current provider retry interval has not elapsed, or the exact required valid checkpoint/input is currently unavailable through the supported path. Resolve that condition and then launch; there is no cumulative attempt ceiling.
 
 When a hard blocker prevents starting or continuing the run:
 - do only focused work that can remove or accurately characterize that exact blocker;
@@ -344,7 +349,7 @@ When a hard blocker prevents starting or continuing the run:
 - the next window begins with that action, not with broad repeated analysis;
 - never let the same unchanged blocker generate endless status-only windows. After one bounded supported unblock attempt, either use an existing valid alternative that preserves checkpoint integrity, or record the exact missing capability/owner decision and stop as blocked.
 
-A historical quota rejection or stale status note is not proof of present unavailability. Use current runtime evidence. A quota-limited partial attempt still counts toward the eight-attempt ceiling; preserve partial outputs and metrics. Do not fabricate activity or force a run from an empty substitute checkpoint.
+A historical quota rejection or stale status note is not proof of present unavailability. Use current runtime evidence. A quota-limited partial run is retained as a measurement; do not retry an exhausted model/context, but continue the existing verified model pool where possible and launch a subsequent real run after a terminal state. Do not fabricate activity or force a run from an empty substitute checkpoint.
 
 ### Tuning and debugging discipline
 
@@ -369,7 +374,7 @@ Save learning while work is happening, not only at the end. Immediately after ea
 
 At window completion, save exact receipt/artifact paths, checkpoint identity, source and Notebook revision, complete numeric metrics (including zeros), stop reason, visual/audit findings, test/CI status and run identity, one next tuning decision and the next expected observation. Update the five-run ledger here when a terminal comparable run exists; do not falsely count an active/incomplete run as complete. End-of-window reporting is an index to durable evidence, not the first time that evidence is saved.
 
-The goal may be marked complete only when every finite acceptance criterion in §6 is satisfied. Count every new Kaggle attempt against the maximum of eight. If the limit is exhausted without acceptance, stop and report the exact unmet criteria; do not extend the loop indefinitely.
+The goal may be marked complete only when every acceptance criterion in §6 is satisfied. There is no Kaggle launch maximum and no attempt counter. Continue real runs until acceptance is established.
 
 ## 8. Devserver simplicity is mandatory
 

@@ -56,9 +56,11 @@ Before a new launch, inspect the exact existing kernel/run state and reconcile a
 
 Never print, copy into committed files, or expose credential values, private keys, authorization headers, cookies, or decrypted payloads. Safe receipts may include credential key names and configured/not-configured flags, never values. VK actions remain read-only in this stage: do not send comments or posts.
 
-## 4. Metrics and budget discipline
+## 4. Metrics and launch discipline
 
-Every Kaggle run must expose the full integer metric contract for both work streams: permanent monitoring and crawler/discovery. See UR-029 and [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md) for the exact field groups, before/after snapshots, zero semantics and finite balance criteria.
+Every Kaggle run must expose the full integer metric contract for both work streams: permanent monitoring and crawler/discovery. See UR-029 and SHORTLIST_GOAL.md for the exact field groups, before/after snapshots, zero semantics and final-five-run backlog/quality criteria. There is no maximum number of Kaggle launches and no Kaggle-attempt counter: never add or enforce one. Kernel version/run IDs are traceability identities only.
+
+At the start of every recurring window, before the next action, show the owner the latest real run's complete UR-029 metric readout (including zeros and explicit unknowns). After every new run, show that run's metrics and the comparison/delta from the previous real run. Do not count status-only/code-only/offline work as a substitute for the real monitor+crawler execution cycle.
 
 Keep these categories separate:
 - configured live guide-registry roster;
