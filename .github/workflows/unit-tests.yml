@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - chatgpt/restore-kaggle-control-plane-20261222
 
 permissions:
   contents: read
