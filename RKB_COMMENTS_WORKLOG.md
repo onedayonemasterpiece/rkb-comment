@@ -2815,3 +2815,41 @@ Task Launcher job: 417eba48-3c94-4abd-a5aa-71e598b6d6d6; goal rkb-comments; lane
 - There is exactly one active v28 run. No second push or alternate API was used. Continue polling the same observer job and exact run/version until provider terminal, then reconcile required outputs and exact SQLite bytes/SHA/metrics before accepting it.
 - VK writes/comments/posts/replies remain 0. No merge/deploy. goal_done=false.
 
+
+
+## §9.55 — Launcher window: v28 active; v27 blocked-profile causes reconciled (2026-12-25T12:21:05Z)
+
+Task Launcher job: 250cd33f-7774-480b-9608-e28aa2222b13; goal rkb-comments; lane comments; current Handoff cadence 15 minutes. Slack coordination thread: C0C8RT9JB2P / 1798199123.337329.
+
+### Latest accepted real-run metric baseline — v27 (still authoritative until v28 terminal reconciliation)
+
+- Checkpoint: outer run rkb-vk-comments-monitor-2612251200bfee60, inner rkb-vk-monitor-20261225T101400Z, provider COMPLETE / inner complete. SQLite 1,339,392 bytes, SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a; existing private state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e version 3 is READY, exact official SDK readback, SQLite integrity ok, stored runs.metrics_json equals receipt. Do not accept v28 until terminal output and all required checks are independently reconciled.
+- Guide registry 209 (110 communities / 99 profiles); permanent monitor roster communities 113→115 (+2), profiles 98→98.
+- Monitor: selected/scanned/blocked 14/14/0 communities and 14/14/0 profiles; 28 wall pages, 2,680 items fetched, 48 skipped, 28 new posts; prefilter 26 pass / 2 reject; OpenCode triage 26 attempted / 26 assessed / 0 errors; keep/maybe/exclude 6/6/14; strict UR-025 6 pass / 0 reject; 6 enqueued and Preview rows.
+- Queue: pending before 12 → 22 after claim → 18 after processing; claimed 6; outbox 6.
+- Crawler: community registry 112→112, profile registry 393→413 (+20); effective new+review backlog communities 90→84 (−6), profiles 354→365 (+11). Discovery 0 community / 20 profile IDs. Samples: community 7 attempts / 7 complete / 35 posts / 0 blocked; profiles 13 attempts / 10 complete / 50 posts / 3 blocked; total 20 attempts / 17 complete / 85 sample posts. Source triage 17 attempted / 17 assessed / 0 errors; 2 include / 5 review / 10 exclude, plus 3 blocked profile samples. Profile roots 0; community roots 1 scanned / 0 blocked.
+- OpenCode physical usage: 45 attempts, 43 successes, 2 timeouts, 0 provider_free_limit; logical 26 post + 17 source decisions; all eight verified text model IDs used; raw ledger and grouped model/task/status counts both 45. Kaggle-local RKB planned 22, local calls 0. External authorized ChatGPT RKB MCP for v27 Preview: 27 actual calls across 6 candidates; 3 direct support, 3 insufficient/contextual-only, with query receipts saved at docs/research/RKB_PREVIEW_EVIDENCE_v27_20261225.md.
+- VK: 69 requests, 0 errors, 3 blocked, rate_limited=false; VK comments/posts/replies/writes 0.
+
+### Confirmed v27 profile sampling blocks — SQLite readback, not inference
+
+- Read-only audit job job_8991b7f7ff3c232fcee3f7ed, operation op_2e6e5491114a9eb7b2755103, completed exit 0. It read the exact v27 SQLite bytes (1,339,392 / SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a) using SQLite read-only URI + PRAGMA query_only=ON; no DB write.
+- Exact blocked rows in seen_profiles: user IDs 292542, 301728, 366008; all relation members; all reason privacy/API boundary 30; timestamps 2026-12-25T10:15:50Z, 10:20:19Z, 10:25:02Z. These were member-list-discovered profiles whose VK API read hit the privacy/API boundary. The records do not indicate rate-limit (6/9/429), global session/auth failure, or OpenCode failure. Do not retry these blocked IDs blindly.
+- Code inspection of the exact v27 prototype/vk_monitor.py blob c79d28d8963039e57b49b4e19f85c9d5c339668ee3dece9b3f942b56b39547dd: sample_profile() catches PRIVACY_ERRORS={7,15,18,30,203}, persists privacy/API boundary <code> plus reviewed_at and returns only status=blocked,user_id. The top-level audit/logger does not serialize the blocked record details. This explains why receipt/audit reports 3 blocked but has no corresponding source rows: diagnostic observability gap, not lost SQLite evidence.
+- The one-off read-only inspector artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612251200bfee60/inspect-v27-active-queue.py was minimally extended to emit these blocked rows; new SHA-256 caeb7a0b549967189f295d67ce873024c81bc4411e62d46fa216a9b8e75d5dd1. No production code, checkpoint or database changed.
+- Throughput interpretation remains cautious: 20 profile IDs discovered, 13 sample attempts, 10 completed, 3 privacy-blocked; 7 newly discovered profiles were not sampled in that run. Effective profile backlog rose +11. Three privacy blocks explain 3 incomplete attempts, but do not alone explain the entire +11 backlog. Profile root discovery itself was 0 pages. No cap tuning is justified from this single run; retain crawler-first ordering and collect comparable runs.
+
+### Strict shortlist gate audit and v28 social-fit correction
+
+- Read-only active queue audit on v27: 43 active candidate_queue rows (21 claimed, 22 pending), 43/43 satisfy exactly the six UR-025 predicates; 0 fail; unique owner_id+post_id pairs. Separate social-fit values: appropriate 20, sensitive 1, legacy missing 22, intrusive 0.
+- UR-025 remains six fields only. Sensitive must remain careful-review; legacy missing social_fit remains a visible review gap, not an assumed appropriate. Intrusive excludes. The corrected v28 preflight does not reinterpret or weaken UR-025.
+- v28 static validation job job_65f65affdd49afedd0e6e607, operation op_252aef51719914268099bd93, PASS 23/23; exact PR executable blobs remain those documented in current Handoff and previously reported offline unit suite 132/132. Static validator pins live PR HEAD 9ff88fc804e34ee38e2f4acb0a92d956a98cb74c before the push, Notebook 00a8ed076e7de27814335a70dd9d05b2a5b057e0, module b6807078bf7a7164a0415b0b95db5bb59ae1a4f5. PR #1 remains open/unmerged.
+
+### v28 exact active run — continue same operation, no retry
+
+- Kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle version 28; outer run rkb-vk-comments-monitor-261225v28a91c6d.
+- Existing observer job job_56369bbb04b7cb327e771078; launcher operation op_4d9baca23933f3b6ee744e9f; wrapper request key rkb-comments-launch-v28-ur025-preflight-fixed-261225; internal idempotency key rkb-comments-v28-v27checkpoint-261225.
+- One notebook_pushed event at 2026-12-25T12:11:13.385233Z; exact input was state Dataset v3 and v27 SQLite 1,339,392 bytes / SHA above. Private secret/key/state inputs reused; new Dataset creations 0. Notebook blob 00a8ed076e7de27814335a70dd9d05b2a5b057e0; module source commit 25320dbc1a1f634a1f132e17a61c45d540dc3dc5.
+- Provider status version-qualified progressed QUEUED→RUNNING; latest poll 2026-12-25T12:21:05.820520Z, failure_message empty. Observer job active/succeeded systemd unit; no terminal provider status, launcher receipt or downloaded outputs yet. Do not duplicate the push. Continue the exact same observer job and run until terminal.
+- No v28 run metrics are available yet. Do not copy v27 figures into v28. After terminal, require all five outputs (run-receipt.json, preview-outbox.json, vk-monitor.sqlite3, opencode-model-inventory.json, triage-audit.json), exact SQLite size/SHA, integrity check, equality of stored runs.metrics_json to the complete receipt, and VK writes=0 before accepting the checkpoint. Then execute same-window authorized RKB MCP searches for every v28 Preview candidate; no generic Web Search.
+- VK writes/comments/posts/replies remain 0. No production/RKB DB writes, PR merge or deployment. Goal remains goal_done=false.
