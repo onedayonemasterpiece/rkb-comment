@@ -2086,3 +2086,31 @@ Goal: `rkb-comments`; lane: `comments`.
 - The new fixture regression does not prove live distribution over all eight model IDs or a live post-fix runtime source-isolation run. Five comparable accepted runs, two consecutive post-fix audits, final-five community/profile backlog non-growth and complete per-Preview RKB MCP evidence remain outstanding. v25 Preview count is 0; v26 has no official Preview outbox; no RKB MCP request was applicable this window.
 - No VK API writes/comments/posts/replies; VK write actions = **0**. No RKB MCP calls or RKB database writes, no PR merge/deploy.
 - Goal remains BLOCKED / incomplete, `goal_done=false`; the finite live Kaggle attempt gate is exhausted at 8/8. Continue bounded offline auditing while the gate is closed; live commissioning requires explicit authorization for a fresh bounded attempt budget or a changed live-validation condition.
+
+
+## 2026-12-25 — live PR and terminal receipt reconciliation (Launcher job ced3f600-215c-486d-ba8d-5b89569be118)
+
+### Current state recovered
+
+- Launcher job ced3f600-215c-486d-ba8d-5b89569be118 was already SENT and model_status=started; it was not resent. This window completed read-only reconciliation and did not open a parallel Kaggle operation.
+- The authoritative Handoff current override and last Worklog entries supersede the dated prompt snapshot: v25 is the latest valid data checkpoint and v26 consumed attempt 8/8. v25 run rkb-vk-monitor-20261224T181807Z is provider COMPLETE / inner monitor PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; recorded attestation op_ac7fdd5f4f92d13cfccd6d7c passed 11/11. This window did not independently redownload/re-hash the SQLite bytes.
+- The retained v26 launcher receipt was inspected in the existing DevCoveer workspace: kernel zigomaro/rkb-vk-comments-monitor, ID 154177798; attempt 8/8; request key rkb-comments-v26-3623c2a6; official output manifest files=[]; downloaded_files=[]; inner run_id/status=null. The required official receipt, Preview, SQLite, model inventory and audit outputs are missing. Existing Handoff/Worklog provider readback records Kaggle provider terminal ERROR while the outer launcher observer timed out. The supplemental recovered SQLite remains diagnostic only, never a checkpoint. Do not retry, create v27, push a ninth version or create a substitute Dataset/kernel.
+
+### Exact PR and offline audit
+
+- PR #1 was re-fetched live at window start: OPEN / unmerged, branch chatgpt/restore-kaggle-control-plane-20261222, HEAD e6b9c4a3552bf3783d3a40b66f93054ab0e0db85. Compare with tested code HEAD 802d7298b82405dca8a36908d46e516c6314bb28: exactly one intervening commit, only five documentation files changed; no Notebook/module/test changes.
+- Exact blobs at the live HEAD: Notebook 134599830c487c7b317a9667843951cd692ac268; module a9006ea98ca6226d3985d61ba0c15857c6841c3c; monitor tests 7947a8c2f8802b66c056653582b6ae5daa5ea9d5; wiring tests 62eddbd8e4e839a6c87e433a8091f861001d5457. The existing exact-blob offline suite 131/131 PASS remains valid because the changed commit touched only documentation. Actions pull_request runs=[] and combined statuses=[] for observed live HEAD; CI is not claimed.
+- The source-isolation test statically inspects the runtime configuration: websearch=false and deny rules for Web Search and Web Fetch. The provider_free_limit regression executes the actual AST-extracted _run_opencode_json and checks primary rejection, fallback success for the same decision, exhaustion of only the rejecting model and physical usage/rotation evidence. The invalid-JSON regression executes that runner and asserts TriageUnavailable(reason=invalid_json). These are offline checks; no live Kaggle source-isolation or full eight-model distribution has been proven.
+- The v25 retained run directory contains run-receipt.json, triage-audit.json, preview-outbox.json and model inventory. v25 Preview count is 0, so no RKB MCP call was applicable. Historical backlog and acceptance gaps are unchanged: no post-fix live run, fewer than five comparable accepted cycles, no two consecutive final audited runs, final-five community/profile backlog non-growth not proven, live eight-model distribution/source-isolation not proven. Preserve strict UR-025.
+
+### Durable documentation and safety
+
+- Updated current Handoff with the live PR pointer comparison: commit 905baee3e2113dec8dc7f1cc4b1d825673fdd239 (blob 384c6d443138f88ee18ea9575af8378556355fd1).
+- Appended Restore Context §9.34 with receipt/test/source-isolation reconciliation: commit 5943dfbf4bf0b1a7520f3f540a42cda4cfb35206 (blob b9bcaa7559caec5a000ec5d15720b2613056a899).
+- This Worklog entry is appended on the same PR branch. These are required durable state-record commits, not CI-triggering source changes; fetch the live PR HEAD again next window because documentation sync advances it.
+- No source, test, Notebook, Kaggle, Dataset, kernel or runtime change; no RKB MCP request/database write; no VK API write/comment/post/reply; no merge or deployment. VK write actions = 0. Shared RKB tracked workspace was not modified.
+
+### Continuation
+
+- While the finite Kaggle budget remains exhausted, continue bounded offline audits only. Live commissioning resumes only after an explicit new finite owner-authorized Kaggle attempt budget or a changed live-validation condition. Routine owner diagnostics, access repair and credential re-entry are not needed.
+- Goal remains BLOCKED / incomplete; goal_done=false.
