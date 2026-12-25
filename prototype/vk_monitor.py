@@ -1942,6 +1942,17 @@ def collect_wall(
             and not store.was_scanned(owner, int(item["id"]))
         ]
         metrics["wall_items_skipped"] += len(items) - len(unseen)
+        if unseen:
+            # Retry terminally unresolved visual rows after never-reviewed rows. This
+            # prevents a single unavailable image review from consuming the source's
+            # one-post slice forever while keeping the retry in the durable wall scan.
+            visual_pending_ids = {
+                int(row["post_id"]) for row in store.db.execute(
+                    "SELECT post_id FROM scan_marks WHERE owner_id=? AND decision='visual_pending'",
+                    (owner,),
+                ).fetchall()
+            }
+            unseen.sort(key=lambda entry: (int(entry[1]["id"]) in visual_pending_ids, entry[0]))
         if not unseen:
             if len(items) == page_size:
                 older_offset = page_size if offset == 0 else offset + page_size

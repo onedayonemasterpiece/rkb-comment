@@ -845,6 +845,67 @@ class VKMonitorTests(unittest.TestCase):
                     )
                     resumed_store.close()
 
+    def test_visual_pending_rows_do_not_block_never_reviewed_posts(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = str(Path(temp_dir) / "state.sqlite3")
+            posts = [
+                {"id": 1500, "date": 100, "text": "Дом построен в 1905 году в Славске."},
+                {"id": 1501, "date": 101, "text": "В 1910 году открыт музей в Гусеве."},
+            ]
+            reader = VKReader(
+                "fixture",
+                transport=lambda method, params: {
+                    "response": {"count": len(posts), "items": posts}
+                },
+            )
+            store = Portfolio(path)
+            store.add_source(-10, "Visual review source", 1000)
+            store.mark_scanned(-10, 1500, 100, "visual_pending")
+            triaged = []
+
+            def triage(post, source, prefilter):
+                triaged.append(int(post["id"]))
+                return {
+                    "post_id": post["id"],
+                    "decision": "keep",
+                    "history_relevance": "strong",
+                    "regional_relevance": "explicit",
+                    "historical_anchor": "strong",
+                    "commentability": "high",
+                    "media_unverified": False,
+                    "score": 96,
+                    "reason": "A verified historical anchor for the named town.",
+                    "signals": ["named_historical_anchor"],
+                }
+
+            first = collect_wall(
+                reader, store, store.sources()[0], pages=1,
+                max_new_posts=1, page_size=5, triage_post=triage,
+            )
+            self.assertEqual(triaged, [1501])
+            self.assertEqual(first["new_posts_seen"], 1)
+            self.assertFalse(store.was_scanned(-10, 1500))
+            self.assertTrue(store.was_scanned(-10, 1501))
+
+            triaged.clear()
+            second = collect_wall(
+                reader, store, store.sources()[0], pages=1,
+                max_new_posts=1, page_size=5, triage_post=triage,
+            )
+            self.assertEqual(triaged, [1500])
+            self.assertEqual(second["new_posts_seen"], 1)
+            self.assertTrue(store.was_scanned(-10, 1500))
+            self.assertEqual(
+                store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                ).fetchone()["decision"],
+                "kept",
+            )
+            store.close()
+
     def test_read_only_run_outputs_high_confidence_posts_and_discovers_profiles(self):
         def transport(method, params):
             if method == "wall.get" and params["owner_id"] == -10:
