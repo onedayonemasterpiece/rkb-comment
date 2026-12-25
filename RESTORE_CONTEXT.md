@@ -2503,3 +2503,25 @@ No Kaggle run, Dataset mutation, OpenCode inference, PG/SQL execution, VK write,
 
 Next action: load `kaggle-warm-debugging` and project simplicity instructions; reconcile latest operation/recovery guard and actual Kaggle kernel version; revalidate exact Dataset v6 bytes/SHA and prepare one full v31 monitor+crawler cycle using the exact PR branch/Notebook/module pins. Do not repeat an active/unknown operation.
 
+
+
+## 2026-12-25 — Independent wall-cursor, candidate backlog and Preview delivery recovery review
+
+Window `ca0e70af-bdc0-4391-9234-6423b3ee376d` independently read the current PR #1 code and test blobs without changing them. Current PR docs HEAD at review time was `abc54b7860ef0196dca6190d461e3d600fd2ffdb` (OPEN/unmerged); executable blobs were module `e773943f9042f3493bb57fb5d086344bc817aa70`, monitor tests `e1be6924b12ef8663f7464f9eb07dd9f6731da37`, Notebook `223149458c7f8e2cc448ce6b3e785a2d8308244c`, wiring tests `e69ba3f4b308db9281c6202afb3c35b264420eb0`. CI #272 on code-bearing `cab66a28` and docs-only descendant #273 on `abc54b7` both reported 135 passing tests; neither is Kaggle runtime acceptance.
+
+### Wall cursor continuity
+
+The `wall_cursors` table stores `anchor`, `offset`, `max_seen` and `active`, and the Portfolio methods read/write all four. But `collect_wall()` resumes from numeric `offset` only and every save passes `anchor=0,max_seen=0` (module lines around 1908, 1959, 1961, 2064, 2068, 2071 and 2073). A new post changes the meaning of an old VK wall offset. No wall-cursor drift test was found in the exact monitor test blob; discovery relation cursor tests do not cover this. This shows a pagination continuity risk, not a confirmed missing post. Test by inserting more than one page of new items between saved older-page continuation and subsequent repeated `max_new_posts=1` runs; prove every original ID is considered once and the old frontier progresses. Retain independent newest-intake and anchored backfill state.
+
+### Candidate backlog visibility and fairness
+
+`pending_posts()`, `list_pending_candidates()` and `claim_pending_candidates()` all use `ORDER BY p.published_at DESC` (newest first; module around lines 1285, 1403 and 1462); enqueue is bounded at 100 and claim at 30. Notebook cell 5 reports only the number of already-enqueued `candidate_queue.status='pending'` rows, not high-confidence/UR-025-eligible `posts` rows that have not yet entered the queue. The counter can understate eligible work, while newest-first order may delay old rows if new intake exceeds claims. This is an observability/fairness risk, not measured starvation. Add eligible-unenqueued, oldest pending age and cumulative throughput, preserve community/profile queue splits and exercise sustained intake above capacity with an ageing/FIFO assertion. Do not weaken UR-025.
+
+### Preview reservation and delivery recovery
+
+`reserve_claim_for_preview()` commits `effects.stage='preview_reserved'` before Notebook cell 5 writes `preview-outbox.json`. The claim persists `candidates_json`; existing test `test_preview_outbox_reservation_survives_expired_claim_and_prevents_reissue` deliberately blocks re-issue after reservation, which protects exactly-once behavior. No explicit delivery ACK or deterministic re-export transition was found in the inspected module/Notebook. The immutable exact-run outbox and launcher retrieval may still recover it, so data loss is not established; post-reservation/pre-export recovery remains UNKNOWN. Inject a crash after reservation but before output write, restore from the last accepted checkpoint and/or exact run output, then verify the exact candidate batch is idempotently recoverable exactly once without a new claim.
+
+### Baseline / status
+
+Latest data remains v30 provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, state Dataset v6 exact. Effective crawler backlog changed communities 72→86 (+14), profiles 374→368 (−6), combined +8; candidate queue pending 31→35. These are historical v30 values, not measurements from this read-only review. Local PG remains NOT READY with 0 local OpenCode calls, 0 SQL executions, 0 passages and four Preview candidates pending/unavailable; FIOO live zero-cost runtime/capability qualification remains pending. The visual-pending retry/fairness fix remains repository-CI verified only; old v30 visual IDs are not retroactively converted. No Kaggle, Dataset, inference, PG/SQL, VK, ACL/credential, merge or deployment side effect occurred; VK writes0 and `goal_done=false`.
+

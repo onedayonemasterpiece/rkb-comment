@@ -1,6 +1,14 @@
-# CURRENT OVERRIDE — visual-pending retry/fairness fix exact-head CI PASS; Kaggle runtime pending (25 December 2026 ~21:00 EET)
+# CURRENT OVERRIDE — visual retry CI PASS; wall cursor/backlog/outbox recovery review open (25 December 2026 ~21:17 EET)
 
-Goal remains active, `goal_done=false`. PR #1 is OPEN/unmerged at exact executable HEAD `cab66a28e60712b216012c31c9c2c217ead32be5`; exact-head CI run #272 passed 135 tests. The latest comments data checkpoint remains v30 provider COMPLETE / inner PARTIAL, with exact state Dataset v6 as the only continuation input. This window made no Kaggle, Dataset, inference, PG, SQL or VK side effects; runtime acceptance of the new monitor code is still pending.
+Goal remains active, `goal_done=false`. PR #1 is OPEN/unmerged at current docs HEAD `abc54b7860ef0196dca6190d461e3d600fd2ffdb`; code-bearing parent `cab66a28e60712b216012c31c9c2c217ead32be5` retains the tested executable blobs. Exact-head Unit tests #272 on code HEAD and #273 on docs HEAD both passed 135 tests; this is CI only, not Kaggle runtime acceptance. Latest real data checkpoint remains v30 provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, with state Dataset v6 as the sole continuation input. At the last peer heartbeat (21:12 EET), global driver was repairing a v31 launcher draft after a stale predecessor-run-ID static check; no launch-intent or `kernels_push` had occurred. This window made no Kaggle, Dataset, inference, PG, SQL or VK side effects.
+
+## New monitor/crawler review — outstanding continuity and handoff checks
+
+- Wall traversal still persists only a mutable numeric offset: the schema's `anchor/max_seen` fields are always saved as zero and never used by `collect_wall()`. Inserting new posts can shift an older-page continuation; this is a code-path risk, not a proven v30 loss. Add the insert-between-pages / repeated one-post-slice regression before changing pagination.
+- Candidate queues are queried newest-first; the published pending metric counts queued rows only and omits eligible `posts` rows not yet enqueued. Under sustained intake, old work can be delayed and total eligible tail can be understated. Add eligible-unenqueued, oldest-age, cumulative throughput and a sustained-intake ageing test; preserve community/profile splits.
+- `preview_reserved` is persisted before Notebook writes `preview-outbox.json`. Existing tests prove non-reissue after reservation (duplicate protection), but no explicit delivery ACK/re-export recovery path was found in the inspected code. Exact-run artifact recovery may still be available; delivery-resume remains UNKNOWN, not a proven loss. Add a crash-after-reserve/before-export recovery test.
+- Exact source/test pins and line-level evidence, limitations and acceptance probes are preserved in Worklog §9.71 / Restore Context review. No source, module, Notebook or test changes were made in this review. Shortlist criteria and UR-025 are unchanged.
+- v30 / Dataset v6 remains the latest checkpoint. PG NOT READY (0 local OpenCode calls / 0 PG executions / 0 passages; four previews pending); FIOO runtime qualification remains pending. VK writes0; no merge/deploy; `goal_done=false`.
 
 ## Monitor/crawler — durable visual retry and wall-slice fairness fix
 
