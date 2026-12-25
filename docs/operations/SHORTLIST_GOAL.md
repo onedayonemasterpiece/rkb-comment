@@ -662,3 +662,22 @@ An already-submitted real full Notebook run is still active; do not dispatch ano
 
 It starts from the exact accepted v25 SQLite checkpoint: 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, existing private Dataset state v2. Preflight confirmed the 209-source read-only guide registry, authenticated official Kaggle SDK, eight configured/verified text models, `max_requests=80`, Web Search disabled and Web Fetch denied. Five required terminal outputs have not yet been verified, so v25 remains the last accepted data checkpoint and v27 run metrics are UNKNOWN (not zero). Continue the same job/run to terminal, validate all outputs and SQLite/receipt equality, then perform same-window RKB MCP searches for each actual Preview candidate. Keep `goal_done=false` until the full acceptance contract passes.
 
+
+## Latest real-run observation — v29 partial monitor/crawler cycle; state Dataset v5 (25 December 2026)
+
+This is a real provider-complete run with an inner partial result. Record the metrics for comparison, but do **not** count it as a full comparable cycle in the five-run acceptance ledger.
+
+- Identity: kernel `zigomaro/rkb-vk-comments-monitor` / ID154177798 / version29; outer `rkb-vk-comments-monitor-261225v29bfc620`; inner `rkb-vk-monitor-20261225T144813Z`; observer job `job_c2f4cce98a7953f99c909658`; provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post34667.
+- Checkpoint: SQLite **1,503,232 bytes**, SHA-256 `b7dacfc2f0da953e406566d3e4bdc7177f048257872180fa23182d89123f271e`; all five mandatory outputs present; exact run-row/metrics receipt equality; integrity ok. Same private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` **v5 READY**, official SDK download/readback exact, `delete_old_versions=false`; publisher job `job_70a31e587b5667eb268fe37d`. Use v5 next.
+- Registry: 209 guide sources (110 communities/99 profiles); monitor roster communities119→122, profiles98→98. Monitor selected/scanned/blocked 14/14/0 communities and 14/14/0 profiles. Wall pages28, wall items2,786, skipped35, new posts28; prefilter27/1 pass/reject; post triage27/26/1 attempted/assessed/error; keep/maybe/exclude3/7/16; UR-0253/0; candidates saved/enqueued3.
+- Queue: pending22 before, 31 after claim/enqueue snapshot, 25 after; claimed3; Preview3; claim status active. Three Preview IDs are unique and match SQLite `candidate_queue` rows with exact v29 claim key.
+- Crawler: registries communities112→112, profiles436→436; roots communities0/0/0, profiles1/1/0. Unique new IDs0. Community samples6 attempts/6 complete/30 posts/0 blocked; triage6/6/0, included3/review0/excluded3. Profile samples14/12/36/2; triage12/12/0, included0/review9/excluded3/blocked2. Total sample attempts20, complete18, posts66. Community new/review backlog74→69 and4→3, effective78→72 (−6). Profile new/review backlog357→343 and22→31, effective379→374 (−5).
+- OpenCode: physical attempts53, inference_ok44, provider_free_limit8, invalid_json1 (vision); logical monitor 27/26/1 and source18/18/0. Pool8, all IDs used; all exhausted in this run; next rotation index5. Raw ledger and grouped summary both total53. Vision1; visual_reviews_completed0, unavailable1. Stop context post34667.
+- Kaggle-local RKB: queries planned14; local calls0; unavailable8, not_searchable2, not_recorded2, not_applicable16. This is not the ChatGPT MCP evidence stage.
+- ChatGPT RKB MCP: 5 actual authorized searches, all status=ok, for all 3 Preview candidates. Outcomes: 2 direct support, 1 contextual-only. Candidate evidence:
+  - `vk:-43714477:1174` contextual-only; Kulakov (2000) p.146, `urn:rkb:passage:2136073d-9063-57e8-9100-f43c4cda8132`.
+  - `vk:15628854:3041` direct; Bakhtin et al. (2011) pp.216–217, `urn:rkb:passage:7f8eaf93-bfae-5ba3-bc91-a7408603eb43`.
+  - `vk:16830151:23748` direct; Bakhtin et al. (2011) pp.182–183, `urn:rkb:passage:d06c0752-040b-5e14-abcd-8e8bd33bcc1b`.
+- VK requests69, rate_limited=false, comments/posts/replies/writes0. `posts_fetched_total=2852`, with monitor wall and crawler sample counts kept separate.
+
+**Acceptance status:** v29 is partial and is not one of the five full comparable cycles. Continue from v5; do not weaken UR-025. Five comparable runs, two consecutive post-tuning clean audits, final-five backlog non-growth by type and runtime invocation-level Search/Fetch isolation remain outstanding. VK writes0; no merge/deploy; goal_done=false.
