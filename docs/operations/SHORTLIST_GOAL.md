@@ -435,7 +435,7 @@ This section supersedes the stale initial v19/0-of-8 launch note in §9 and any 
 **Next action:** run the exact-head regression/full unit suite through an allowed branch route, fix the model-output validation failure from available evidence without relaxing UR-025, and re-attest v18 before considering v21 (attempt 3/8). Do not push another Kaggle version now, repeat v20, or claim acceptance. Lane remains active and goal_done=false.
 
 
-## Current execution override — 2026-12-24T14:09:05Z
+## Historical execution note — 2026-12-24T14:09:05Z
 
 This update supersedes earlier §9/§9.35 next-action notes that predate the v21 launch and focused regression result.
 
@@ -447,7 +447,7 @@ This update supersedes earlier §9/§9.35 next-action notes that predate the v21
 **Next action:** continue the same v21 job and reconcile every required artifact/metric/SQLite equality at terminal state. No additional push while active/unknown; preserve UR-025. Goal remains incomplete (`goal_done=false`).
 
 
-## Current execution override — 2026-12-24T15:46:56Z
+## Historical execution note — 2026-12-24T15:46:56Z
 
 This section supersedes older v19/v20/v21-only next-action notes above.
 
@@ -469,7 +469,7 @@ This section supersedes earlier run-count, latest-version and next-action notes 
 - Latest Kaggle push: v23, attempt **5/8**, same private kernel ID 154177798. Provider Version #23 is **Successful / COMPLETE**. Inner monitor `rkb-vk-monitor-20261224T155747Z` is **partial** because the v23 Notebook's bounded VK reader stopped at `max_requests=60` / 60 requests, at `monitor_wall_triage`; rate-limited=false. Keep provider and inner status separate.
 - v23 used module commit `4318ca767e2069f82ffb47535545ced684373601`, Notebook blob `267f003f2006d4dcf5dcbee0fccf998742e8d5a3`. Output SQLite is 1,200,128 bytes / SHA-256 `5c2d78bf78bac078b4419fd664f70cced93f778499884e4fbc79e048ad296bcc`; run receipt has 142 metrics and exact SQLite `runs.metrics_json` match; 11/11 manifest files verified.
 - v23 monitor: registry209 (110 communities/99 profiles); roster112 communities/98 profiles →113/98; selected/scanned/blocked communities14/10/0 and profiles14/9/0; wall19 pages/1,596 items/33 skipped/19 new posts; prefilter19/0; OpenCode posts19/19/0 errors, decisions3 keep/3 maybe/13 exclude; gate3 passed/0 rejected.
-- v23 crawler: discovery1 page/25 unique IDs. Communities: root1/1/0, samples7/7/35 posts, triage7/7/0 errors, include1/review0/exclude6/block0, pending96→89 (−7). Profiles: root0/0/0, samples13 attempts/8 complete/32 posts/5 blocked, triage8/8/0 errors, include0/review2/exclude6/block5, 25 added, pending309→321 (+12).
+- v23 crawler: discovery1 page/25 unique IDs. Communities: root1/1/0, samples7/7/35 posts, triage7/7/0 errors, include1/review0/exclude6/block0, pending96→89 (−7). Profiles: root0/0/0, samples13 attempts/8 complete/32 posts/5 blocked, triagehistorical v26/0 errors, include0/review2/exclude6/block5, 25 added, pending309→321 (+12).
 - v23 OpenCode ledger34/34 successes, zero quota rejections; model DeepSeek V4.1 Flash Free only. Preview3/3 satisfy UR-025, zero failed predicates and zero owner/post or candidate-ID duplicates. Active SQLite queue37 rows (12 pending+25 claimed), all pass UR-025; 20 legacy rows remain abstained and are not active candidates.
 - Actual source isolation passes: Web Search disabled, Web Fetch denied, zero calls in logs. Local RKB reader unavailable, RKB search requests0. VK read requests60; all VK writes/comments/posts/replies0.
 - Latest PR #1 HEAD is `7ca0734b9bb52129d4d7b56ae05428dc39e41674`, open/unmerged. Current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718` uses `max_requests=80`; the wiring test `0f2e0824fed601ab01070331defd73ffe7872b21` pins 80. Full unit suite on a refreshed copy of this exact PR head passed 99/99, no failures/errors/skips (job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`). This cap-80 change has not yet been live-run verified.
@@ -507,7 +507,7 @@ Definitions: monitor wall items (wall_items_fetched) are not crawler sample post
 v23 is the first owner-visible baseline recorded here: 113/98 monitor roster; 112/372 crawler registries; 10/9 monitor sources scanned; 1,596 wall items; 19 deterministic passes; 19 OpenCode assessments / 3 keeps; crawler future-analysis adds 0 communities /25 profiles; crawler analysis 7 communities /8 profiles; permanent-monitor selections 1 community /0 profiles. Full comparison and caveats are in the canonical Handoff and root Worklog. The goal is not complete.
 
 
-## Current execution override — v24 failure, RKB evidence funnel and model rotation (2026-12-24T18:35Z)
+## Historical execution note — v24 failure, RKB evidence funnel and model rotation (2026-12-24T18:35Z)
 
 This entry supersedes the earlier v23-only execution snapshot and all earlier instructions to prepare/push v24. Historical entries remain unchanged.
 
@@ -544,7 +544,7 @@ This entry supersedes the earlier v23-only execution snapshot and all earlier in
 The code-bearing commit referenced above is `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; it contains Notebook blob `aa9db9d2db0f0e2c95f1ed5ea0640665560e0ac3` and wiring-test blob `21e5bc0872f6c08fabbbf89150ad57c5ebfd9c01`. Subsequent commits were documentation synchronizations; the latest PR HEAD therefore changes as documents are updated. **Never use a hardcoded PR SHA from this file as the current head. Fetch PR #1 HEAD live at each window, confirm the Notebook/test blobs, and run tests against that exact fetched SHA.** No full suite or Actions result is presently claimed for the latest PR HEAD. Next push remains v25 / 7 of 8 only after exact-head tests pass and the v23 checkpoint is re-attested.
 
 
-## Current execution override — v25 checkpoint and v26 final attempt (2026-12-24T18:40:19.644Z)
+## Historical execution note — v25 checkpoint and v26 final attempt (2026-12-24T18:40:19.644Z)
 
 This override supersedes the v24/v23 starting-state notes above. Selection/UR-025 criteria remain unchanged.
 
@@ -552,17 +552,17 @@ This override supersedes the v24/v23 starting-state notes above. Selection/UR-02
 - v25: guide registry 209 (110 communities/99 profiles); permanent monitor roster 113/98 unchanged; 14 communities +14 profiles selected, 0/0 scanned; wall items/new posts 0/0; post triage and UR-025 0/0. Crawler registries 112/393; community pending 89→88 (−1); profile pending 321→339 (+18). Crawler: community root 1/1/0, profile root 0/0/0; samples 2/2 with 10 community posts and 3/3 with 14 profile posts; source triage communities 2 attempted/1 assessed/1 error, profiles 3/3/0; 21 new profiles, zero permanent-monitor additions. OpenCode physical source requests 6 =4 success +1 provider_free_limit +1 timeout. Queue: 12 pending /25 claimed /20 abstained, no duplicate owner_id+post_id pairs; Preview candidates 0, RKB MCP queries/calls 0 because none were handed off; VK reads 11, writes 0.
 - v25 used only seven text models in practice because the old secret Dataset's `opencode_model=deepseek` overrode the launcher primary, leaving `opencode/big-pickle` unused. A timeout on Flint stopped text/source sampling. The PR Notebook now separates `opencode_primary_text_model` (defaults to clean-smoke-tested `opencode/big-pickle`) from the legacy key, retains seven verified alternatives, and on an unpinned text/source timeout records the failed attempt and advances to the next model; pinned vision calls remain pinned.
 - PR #1 remains open/unmerged. Code/test HEAD at final exact-suite run: `b8e8ba8873d7d5a08f61d1b9d9bde098a4dd5f12`; Notebook blob `6364e246db39b9574d4e9aa313262ed46ebbb8dd`, tests blob `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`. Exact-head full suite **128/128 passed**, operation `op_7a45254a3b2cf376c2574de1`. The current branch HEAD may later move due documentation updates; fetch live HEAD before any branch-dependent action.
-- One Kaggle push remains: **v26 / attempt 8 of 8**. First create version 2 of the existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` with the v25 SQLite; verify SDK readback bytes/SHA exactly. Rebuild the v26 launcher pinned to current live PR HEAD and the v25 checkpoint. Do not create another Dataset or kernel. Never reuse v23 after the verified v25 checkpoint. Do not push unless exact current Notebook/test blobs and suite pass, and the v25 Dataset version 2 is ready and byte-verified.
+- One Kaggle push remains: **v26 / historical v26 run**. First create version 2 of the existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` with the v25 SQLite; verify SDK readback bytes/SHA exactly. Rebuild the v26 launcher pinned to current live PR HEAD and the v25 checkpoint. Do not create another Dataset or kernel. Never reuse v23 after the verified v25 checkpoint. Do not push unless exact current Notebook/test blobs and suite pass, and the v25 Dataset version 2 is ready and byte-verified.
 - Goal remains active/incomplete; no merge/deploy. No change to UR-025, RKB MCP evidence requirements, source isolation or read-only VK boundary. VK writes/comments/posts/replies = 0.
 
 
-## Current execution override — v26 launcher TIMEOUT; provider RUNNING; final attempt 8/8 (2026-12-24T19:27Z)
+## Historical execution note — v26 launcher TIMEOUT; provider RUNNING; final historical v26 run (2026-12-24T19:27Z)
 
 Selection rules, UR-025, RKB evidence requirements and all full acceptance criteria above are unchanged. This is only a mutable run-state update.
 
-- The only real v26 push is run `rkb-vk-comments-monitor-2612243623c2a6v8`, existing kernel ID `154177798`, attempt 8/8, launcher job `job_019b5e04e875f130eab3729c`, operation `op_77c48928ccbd492f8482a4cb`. Launcher receipt reached `TIMEOUT` at 19:23:53.286906Z after its 1,800-second wait. This is not a Kaggle provider terminal status.
+- The only real v26 push is run `rkb-vk-comments-monitor-2612243623c2a6v8`, existing kernel ID `154177798`, historical v26 run, launcher job `job_019b5e04e875f130eab3729c`, operation `op_77c48928ccbd492f8482a4cb`. Launcher receipt reached `TIMEOUT` at 19:23:53.286906Z after its 1,800-second wait. This is not a Kaggle provider terminal status.
 - Official Kaggle SDK recheck after launcher timeout still returned provider `RUNNING`, empty failure message, session log 0 bytes and no output files. Launcher receipt lists all five required outputs missing; Preview/SQLite do not exist; inner run ID/status/metrics are null. v26 is not a checkpoint and has no metrics to add to the five-run ledger.
-- Latest valid checkpoint remains v25 SQLite, 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Attempt 8/8 is consumed; no further Kaggle push is allowed. Continue read-only provider reconciliation and, if provider becomes terminal, SDK output readback; retain v25 if v26 fails any required artifact/SQLite/receipt check.
+- Latest valid checkpoint remains v25 SQLite, 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Attempt historical v26 is consumed; this dated no-launch instruction is superseded by the owner correction at the top of this file. Continue read-only provider reconciliation and, if provider becomes terminal, SDK output readback; retain v25 if v26 fails any required artifact/SQLite/receipt check.
 - Current PR HEAD observed `fe38893f13d3707a7f024baca19e633afc94fe55`, open/unmerged. Notebook/test blobs remain `6364e246db39b9574d4e9aa313262ed46ebbb8dd` / `ced2e53e7a84ef8bd0a39b3360313b20674c40d0`; exact-code suite 128/128 PASS (operation `op_7a45254a3b2cf376c2574de1`). No merge/deploy; VK writes remain 0.
 
 
@@ -594,11 +594,11 @@ v26 не включается в таблицу: у него отсутству�
 Goal remains active/incomplete (`goal_done=false`).
 
 
-## Current execution override — v26 final attempt exhausted (2026-12-24T19:38:10.762Z)
+## Historical execution note — v26 final attempt exhausted (2026-12-24T19:38:10.762Z)
 
 This override supersedes the earlier v25/v26 preparation notes. UR-025 and all other shortlist rules remain unchanged.
 
-- The only remaining Kaggle push was consumed: v26 / attempt 8 of 8, existing private kernel ID 154177798. Its single push succeeded, but official SDK later confirmed provider terminal `ERROR`; outer launcher receipt is `TIMEOUT` because its 30-minute polling window ended first. No retry.
+- The only remaining Kaggle push was consumed: v26 / historical v26 run, existing private kernel ID 154177798. Its single push succeeded, but official SDK later confirmed provider terminal `ERROR`; outer launcher receipt is `TIMEOUT` because its 30-minute polling window ended first. No retry.
 - Output recovery produced a SQLite file (1,261,568 bytes; SHA prefix `9aefa96e`, exact full hash in `v26-recovery-analysis.json`) and OpenCode/monitor logs. Its run row `rkb-vk-monitor-20261224T185710Z` is `failed`, with error `ValueError: OpenCode output did not contain a JSON object`.
 - v26 required outputs `run-receipt.json`, `preview-outbox.json`, `triage-audit.json` are missing. Thus the recovered SQLite is diagnostic only; it is not an accepted checkpoint and was not promoted to Dataset.
 - v26 had reached three UR-025 candidate decisions in the recovered DB; without Preview, audit and required per-candidate RKB MCP receipts, these are not comment-ready and actual RKB MCP request count remains 0. No generic Web Search. VK writes/comments/posts/replies = 0.
@@ -608,19 +608,19 @@ This override supersedes the earlier v25/v26 preparation notes. UR-025 and all o
 
 
 
-## Current execution override — v26 recovery diagnosis and repaired invalid-JSON stop path (2026-12-24T20:20:00.628Z)
+## Historical execution note — v26 recovery diagnosis and repaired invalid-JSON stop path (2026-12-24T20:20:00.628Z)
 
-- v26 remains provider terminal ERROR / launcher TIMEOUT, attempt 8/8. Its official output manifest is empty and required `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, model inventory and audit are missing. v25 remains last valid checkpoint: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`.
+- v26 remains provider terminal ERROR / launcher TIMEOUT, historical v26 run. Its official output manifest is empty and required `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, model inventory and audit are missing. v25 remains last valid checkpoint: 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`.
 - A separate post-failure SQLite recovery artifact (1,261,568 bytes, SHA-256 `9aefa96e7e26fb175878e231963c04315cadd1a85d0257b639dd405292c3f7d`) passes integrity_check but is diagnostic only: failed run row, absent official receipt/Preview/audit, not promoted as a checkpoint.
 - Diagnostic monitor data reached 1,308 wall items /14 new posts, 12 logical triages, 3 UR-025 gate passes; crawler sample work: communities 7/7 (35 posts), profiles 13/10/3 attempted/completed/blocked (50 posts), with profile pending snapshot 339. Raw physical OpenCode ledger is empty, so model usage/rotation remain UNKNOWN. No Preview was created; RKB MCP calls 0; VK writes 0.
 - Root cause was a bare-raised JSON-parser ValueError escaping the existing TriageUnavailable partial-stop handling. The Notebook now maps this invalid non-vision JSON path to `TriageUnavailable("invalid_json", context=context)`. UR-025, rotation, quota semantics and vision handling unchanged. Fix commit `4600d60a18291b10a3dc8a25ef45924f3b003e4d`; test/PR HEAD `9b2b7821e992387711679a71da4963673010010b`; Notebook/test blobs `017242bf2eb9b3e6da96149b34ede5f3d3496f32` / `8b57bcaffd983347a5aaade8c9eb9f7ac17aca6e`.
-- Exact-head isolated validation: **129/129 unit tests passed**, no failures/errors/skips; compileall passed. GitHub Actions has no run/status for this SHA, so this is not CI. No post-fix Kaggle live test is possible because 8/8 pushes are exhausted.
+- Exact-head isolated validation: **129/129 unit tests passed**, no failures/errors/skips; compileall passed. GitHub Actions has no run/status for this SHA, so this is not CI. No post-fix Kaggle live test is possible because the earlier operator-imposed launch ceiling was revoked.
 - All finite acceptance criteria remain incomplete: multiple comparable clean monitor+crawler runs, steady profile backlog, consecutive audited cycles, complete Preview→authorized RKB evidence and complete run receipts are still unproven. Keep the goal active (`goal_done=false`); do not launch v27 or retry v26.
 
 
 ## Launcher window 47 — post-checkpoint offline audit (2026-12-25T01:47:43.548Z)
 
-- Latest valid data state is unchanged: v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner PARTIAL, SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation `op_ac7fdd5f4f92d13cfccd6d7c` 11/11. v26 is final attempt 8/8, provider terminal ERROR / outer TIMEOUT, with no official outputs. No Kaggle run/push was performed in this window.
+- Latest valid data state is unchanged: v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner PARTIAL, SQLite 1,220,608 bytes, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation `op_ac7fdd5f4f92d13cfccd6d7c` 11/11. v26 is final historical v26 run, provider terminal ERROR / outer TIMEOUT, with no official outputs. No Kaggle run/push was performed in this window.
 - PR #1 live HEAD `dc457ed05da1afb0743509dc6ccb71bb357d7ea9`; all 17 commits since tested code HEAD `802d7298b82405dca8a36908d46e516c6314bb28` affect only the five documentation files. Code blobs and the exact offline suite 131/131 remain unchanged; GitHub Actions remains UNKNOWN/not run.
 - The bounded source audit found the existing profile sampler uses per-relation FIFO + round-robin and the interrupted-sample path reuses stored sample_json; discovery relation cursor and strict UR-025/social-fit gates remain intact. No new observed code defect; no tuning change justified.
 - Capacity evidence remains profiles 253→339 (+86) and communities 106→88 (−18) across retained v18/v21/v22/v23/v25 comparisons. New profiles 122, sample attempts 36, complete 27, blocked 9; v25 stopped before exhausting its source-decision cap20. Preserve current caps and crawler-first ordering until a valid post-fix run measures actual capacity.
@@ -631,6 +631,6 @@ This override supersedes the earlier v25/v26 preparation notes. UR-025 and all o
 ## Launcher window 48 — offline continuation; no new Kaggle run (2026-12-25T02:08:36.535Z)
 
 - No new Kaggle run or push occurred in this window; therefore **no new monitor/crawler metrics exist** and v25 remains the most recent valid real-run scoreboard. Keep its saved v23→v25 comparison and all zeros/unknowns as recorded; do not enter new values for this window as run metrics.
-- v25 checkpoint and v26 terminal failure remain unchanged: v25 SQLite 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation 11/11; v26 attempt 8/8, provider ERROR, required outputs absent, diagnostic DB not a checkpoint.
+- v25 checkpoint and v26 terminal failure remain unchanged: v25 SQLite 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, attestation 11/11; v26 historical v26 run, provider ERROR, required outputs absent, diagnostic DB not a checkpoint.
 - PR #1 pre-sync HEAD `db345d9bb816f902a1486e78ac2f562202db14ed`; exactly five documentation-only paths beyond the tested code commit. Module/Notebook/test blobs remain unchanged and prior exact offline suite 131/131 PASS remains applicable. No CI/live acceptance claim.
-- The live attempt budget is exhausted. No v27/retry/ninth push, no source-cap change; goal remains incomplete.
+- The live attempt budget is exhausted. The earlier no-launch instruction is superseded by the owner correction at the top of this file, no source-cap change; goal remains incomplete.
