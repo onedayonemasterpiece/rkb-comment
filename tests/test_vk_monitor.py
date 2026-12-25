@@ -771,7 +771,7 @@ class VKMonitorTests(unittest.TestCase):
                 "SELECT decision,COUNT(*) AS count FROM scan_marks GROUP BY decision"
             ).fetchall()
         }
-        self.assertEqual(first_mark_counts, {"kept": 1, "maybe": 1, "new_pending": 3})
+        self.assertEqual(first_mark_counts, {"kept": 1, "maybe_reviewed": 1, "new_pending": 3})
         self.assertEqual(first["pending_new_posts_deferred"], 3)
         second = collect_wall(reader, store, store.sources()[0], pages=1, max_new_posts=2, triage_post=triage)
         self.assertEqual(second["new_posts_seen"], 1)
