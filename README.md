@@ -36,11 +36,11 @@
 
 ## Статус на 25 декабря 2026 (Kaggle run timestamps in UTC)
 
-## Current PG→OpenCode / Free Inference checkpoint — 25 December 2026, 23:42 EET
+## Current PG→OpenCode / Free Inference checkpoint — 25 December 2026, 23:54 EET
 
-Latest data remains v30 / Dataset v6; v30 was partial. Four UR-025-valid Preview rows remain pending/unavailable because the current upstream WSS dispatcher sends only a signed `download_ticket`, while the native consumer requires an independent run-bound mounted Dataset observation. The dispatcher stores but never uses `dataset_checkpoint`; no supported attestation is wired. Local OpenCode calls, PG executions and passages remain 0. Keep PG NOT READY until a trusted exact-version observation and native restore are proven.
+Latest data remains v30 / state Dataset v6 READY. The provider completed, but the inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; v30 is not a full comparable cycle. Exact SQLite readback: 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. Four UR-025-valid Preview rows remain pending/unavailable because the current upstream WSS dispatcher sends only a signed `download_ticket`, while the native consumer requires an independent run-bound mounted Dataset observation. Local model-originated OpenCode calls, PG executions and passages remain 0. Keep PG NOT READY until trusted exact-version observation and native restore are proven.
 
-The host OpenCode catalogue currently shows 96 models / nine marked free, but runtime status is unknown for all nine and there is no inference-verification receipt; none is thereby qualified for the Kaggle runtime. FIOO remains NOT GRADUATED. See the latest [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and [Worklog §9.82](RKB_COMMENTS_WORKLOG.md).
+The host OpenCode catalogue shows 96 models / nine marked free, but all 96 runtime states are unknown and all nine free candidates have no verification receipt. The host router's eight suggestions include `iceman-free`, while v30's fallback pool includes `nemotron-3.5-super-vl-free` and omits Iceman; v30's in-Notebook model catalogue request returned HTTP403. This is a discovery/pool divergence, not Kaggle runtime, all-zero cost, task-capability or quality proof. FIOO remains NOT GRADUATED. See the latest [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [Worklog §9.83](RKB_COMMENTS_WORKLOG.md) and [Restore Context §9.83](RESTORE_CONTEXT.md).
 
 ## Current status — 25 December 2026
 
