@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — visual retry CI PASS; legacy maybe recheck is partial until passed-cursor retrieval is proven; PG Dataset attestation wiring gap open (25 December 2026 ~21:31 EET)
+# CURRENT OVERRIDE — legacy maybe retry remains partial (passed-cursor reachability, intake metrics and sustained-intake fairness open); PG Dataset attestation wiring gap open (25 December 2026 ~21:31 EET)
 
 Goal remains active, goal_done=false. PR #1 is OPEN/unmerged on branch chatgpt/restore-kaggle-control-plane-20261222 at last verified exact HEAD ce76ece1a0132aaf8ab619c12bc5a6de0fe0eafa. Every new window MUST fetch the live PR HEAD from GitHub before branch-dependent work. Exact-head Unit tests #277 / run 51836298602 / job 160256478441 on ce76ece completed SUCCESS: compileall + 136 tests / 4.428s / OK. Previous exact-head #276 failed one stale expectation only; peer fixed the assertion and re-ran all 136. Exact-head repository CI does not establish Kaggle runtime acceptance.
 
@@ -945,3 +945,13 @@ This section supersedes earlier queued/next-v23 notes above. The canonical detai
 - **Crawler/monitor gap:** registry 209 (110 communities/99 profiles); monitor selected14 communities +14 profiles, scanned10 +9; wall19 pages/1,596 items/19 new posts; crawler discovered25 IDs, community samples7/7 and profiles13/8 (5 blocked), sample posts67. Community pending96→89 (−7); profile pending309→321 (+12). This confirms remaining profile-backlog growth. v23 is a real partial result, not a successful full cycle.
 - **Current PR/test state:** PR #1 remains open/unmerged. Latest HEAD `7ca0734b9bb52129d4d7b56ae05428dc39e41674`; current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718`, current reader budget `max_requests=80`. Unit test on an isolated copy refreshed from current HEAD: **99/99 PASS**, job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`. This is not live Kaggle acceptance: v23 used earlier blob `267f003f2006d4dcf5dcbee0fccf998742e8d5a3` and budget60. Cap80 must be validated on the next real run.
 - **Next action:** resume the existing v24 preparation/inspection work only; don't duplicate it. Before any single v24 push, confirm latest kernel version23 and reconcile operations; create/read back one input Dataset from the exact v23 output SQLite (1,200,128 bytes/SHA above); verify current PR HEAD and the max_requests80 assertion; preserve v23 partial-run cursors, queues and candidate state. Do not use ChatGPT Kaggle connector, create another kernel/launcher, or exceed historical run. No merge/deploy. `goal_done=false`.
+
+
+## Additional independent review — retry metric semantics and sustained-intake fairness
+
+At PR #1 HEAD `d0d84dbcc3b27e4cf1275c01d9f50ca9c7c60d21` (OPEN/unmerged; exact push Unit tests run `51836539570` terminal success), module blob `1d88735fca8745b788b4a42b8d7b10a199261381` has two additional unaccepted risks beyond the passed-frontier reachability documented above:
+
+- `new_posts_seen` increments for every `unseen` item, including prior `maybe`/`visual_pending` retries. This overstates new intake. Track first-seen intake separately from a numeric `posts_rechecked` metric and aggregate both in receipts/tests.
+- Fresh IDs are sorted before every retry ID on every call. With `max_new_posts=1` and continuous fresh intake, durable retries can starve. Existing finite fixture does not test this. Add a sustained-intake test that proves bounded retry service while preserving first-time service and no duplicate triage; use persisted alternation/ageing rather than new infrastructure.
+
+The terminal `maybe_reviewed` transition is useful only when the old ID reaches the fetched page; §9.73's passed-cursor reachability regression remains mandatory. No code, Notebook, tests, SQLite, Kaggle, PG, SQL or VK action was taken here. UR-025 unchanged; VK writes=0; goal_done=false. Full evidence: Worklog §9.74 and Restore Context, 2026-12-25 retry metrics/fairness review.

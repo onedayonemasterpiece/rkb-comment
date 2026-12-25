@@ -2549,3 +2549,17 @@ The legacy maybe patch now implements correct one-time terminal semantics and fa
 The public Kaggle API/CLI contract check on 2026-12-25 found GetKernel metadata.dataset_data_sources as repeated strings and current_version_number for the Notebook, while get_notebook_session_status provides status/failure_message only. Official CLI metadata stores dataset_sources as username/dataset-slug without Dataset version. No documented public API observed here yields the exact attached Dataset version for a specific Notebook run. This does not rule out an undocumented/private endpoint. The strict DatasetBasePin and native restore implementation remains unwired through the inspected controller→WSS prepare path; exact-version download-ticket transfer is not the same as a mounted run-scoped attestation. PG remains NOT READY, with no local calls / SQL / passages and four Preview candidates pending.
 
 Latest data remains v30 partial / state Dataset v6. No new Kaggle push/run, Dataset publish, inference, PG/SQL or VK side effect was performed; VK writes0, no merge/deploy, goal_done=false.
+
+
+## 2026-12-25 — Legacy retry metric semantics and sustained-intake fairness review
+
+PR #1 was re-read at exact HEAD `d0d84dbcc3b27e4cf1275c01d9f50ca9c7c60d21` (OPEN/unmerged); hosted push Unit tests run `51836539570` was terminal success. Executable module blob `1d88735fca8745b788b4a42b8d7b10a199261381` and monitor tests `f14dede693f21f0a32ff2d5fe03c7ad9778f891c` were reviewed without edits.
+
+The existing legacy-maybe patch correctly persists a terminal `maybe_reviewed` after a successful recheck and leaves unresolved visual checks as `visual_pending`, but only after an ID is returned by the current wall page. §9.73 already records the passed-frontier retrieval gap; no by-ID reader method or anchored backfill exists.
+
+Two further risks were independently found:
+
+1. `collect_wall()` increments `new_posts_seen` for all rows in `unseen`, including previously marked `maybe` and `visual_pending` retries. This misclassifies retries as new intake. Add an explicit prior-mark check, count only first-seen rows in `new_posts_seen`, and add a numeric `posts_rechecked` field carried through aggregation/run receipt. The existing fairness test presently asserts the ambiguous retry-as-new value and must be corrected.
+2. Retry items are always sorted after all never-reviewed rows. With a one-post triage allowance and a stream of at least one fresh item on every revisit, a retry present in the fetched page can be deferred indefinitely. The finite static fairness test does not distinguish this. Add a sustained-intake regression (one new item per call, `max_new_posts=1`) proving that pending retry receives service within a bounded number of calls; implement persisted alternation/ageing without a new queue/table/service.
+
+These are code-path risks, not observed data loss. Preserve ID/provenance and UR-025; no v30 SQLite mutation, VK request, Notebook change, Kaggle/Dataset/OpenCode/PG/SQL action, ACL/credential mutation, merge or deployment occurred. v30 remains PARTIAL / Dataset v6; PG NOT READY, FIOO not graduated, VK writes=0, goal_done=false. Full window evidence is Worklog §9.74 and Slack review in the canonical thread (21:28 EET).

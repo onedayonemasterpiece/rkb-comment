@@ -3469,3 +3469,37 @@ The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33
 - In the existing RKB source at origin/main 3094559c08d260266079f854112a73fc498547aa, DatasetBasePin validation/native restore exist but controller→WSS→recovery-prepare remains ticket-only (Worklog §9.72 exact blob evidence). The SDK exact-version download ticket is not a mounted run-scoped attestation. PG remains NOT READY; do not fabricate Dataset observation or WSS capability.
 - Overall data checkpoint still v30 provider COMPLETE / inner PARTIAL at provider_free_limit, state Dataset v6 exact. Local PG calls=0, PG executions=0, passages=0, four preview rows pending/unavailable. Free Inference Owner runtime/model/tool/vision acceptance and five-run ledger remain unproven. No Kaggle, Dataset, inference, PG, SQL or VK side effect; VK writes0, no merge/deploy, goal_done=false.
 
+
+
+
+## 9.74 — Independent review: legacy retry metrics and sustained-intake fairness — 2026-12-25
+
+### Window and exact source state
+
+- Launcher job/window: `929d93ed-59c3-4448-8281-891da11f8f76`, lane `comments`. Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was completely read before project/GitHub tools. Latest substantive global/PG/FIOO heartbeat at entry was 21:22:26 EET; the current window remained contributor and did not claim overlapping driver/PG/FIOO ownership.
+- Independent review posted to the same canonical thread at 21:28 EET: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798226963873809?thread_ts=1798199123.337329&cid=C0C8RT9JB2P.
+- PR #1 live HEAD at review: `d0d84dbcc3b27e4cf1275c01d9f50ca9c7c60d21`, OPEN/unmerged. The current push Unit tests workflow run `51836539570` was terminal `success`. Executable module remained blob `1d88735fca8745b788b4a42b8d7b10a199261381`; monitor tests `f14dede693f21f0a32ff2d5fe03c7ad9778f891c`; Notebook `b0dce8402a76b6be28b6e9b1d4019e6e14eac24f`. This is hosted CI evidence only, not a Kaggle runtime run.
+- Existing §9.73 already records the passed-frontier reachability counterexample: `collect_wall()` only retrieves from the current `wall.get` page and sorts persisted retry IDs only after they are present in that page; there is no `wall.getById` reader method or anchored old-page backfill. This independent window did not duplicate the primary finding or edit overlapping code.
+
+### Additional independent findings
+
+1. **The `new_posts_seen` metric counts retries as new intake.**
+   - In exact module blob `1d88735fca8745b788b4a42b8d7b10a199261381`, `collect_wall()` builds `unseen` using `was_scanned()`; by design this includes old `maybe` and `visual_pending` rows. The loop then increments `metrics["new_posts_seen"]` unconditionally before prefilter/triage, without distinguishing an existing retry mark from a never-seen ID.
+   - Consequently a retry of an old post is recorded as newly seen intake, inflating the run's new-post funnel and undermining cross-run comparison. The new fairness test currently asserts `new_posts_seen == 1` for a rechecked legacy maybe row, so it encodes the ambiguous semantics rather than detecting it.
+   - Minimal correction at the owning code boundary: determine whether the ID had a prior `maybe`/`visual_pending` mark before replacing it; increment `new_posts_seen` only for first-seen intake and add a separate numeric `posts_rechecked` (or equivalent) counter. Aggregate it into monitor/run metrics and receipt, then test both first-seen and retry cases. No acceptance criterion or UR-025 predicate changes.
+
+2. **Always putting every retry behind fresh IDs can starve retries under continuous intake.**
+   - The current ordering sorts all never-reviewed posts ahead of all `maybe`/`visual_pending` IDs on every fetched page. With an effective per-source triage allowance of one and at least one new ID arriving on each revisit, the first fresh item can consume the allowance every time. A retry already present in the fetched page can then remain pending indefinitely.
+   - Existing `test_legacy_and_visual_pending_rows_do_not_block_never_reviewed_posts` checks a finite static fixture: one fresh ID is processed, then retry IDs are handled on later calls. It does not add a fresh item on each call and therefore does not demonstrate bounded retry progress under sustained intake.
+   - Cheapest differentiating regression: keep a pending retry on the fetched page, add one new wall item before each successive invocation, run with `max_new_posts=1`, and assert both fresh intake and the retry receive service within a bounded number of calls while IDs are triaged at most once. A persistent alternation/ageing decision can satisfy this without a new queue/table/service. Keep never-reviewed priority on initial service but do not allow it to starve durable retries forever.
+
+3. **Scope of accepted behavior remains limited.**
+   - The patch's `maybe → maybe_reviewed` terminal transition and `visual_pending` persistence are correct once the ID is actually returned by a fetched wall page. Exact CI success does not prove passed-frontier reachability or sustained-intake fairness, and neither is Kaggle-runtime accepted yet.
+   - The reachability test described in §9.73 remains mandatory. If using VK `wall.getById`, it must be explicitly added to `READ_METHODS`, retain exact owner/post provenance, validate request boundaries and use bounded durable continuation; alternatively use a separately persisted anchored backfill that also handles wall offset drift.
+   - Do not mutate accepted v30 SQLite to force these legacy transitions. Preserve all original audit/provenance; unresolved and inaccessible rows remain resumable/pending, never silently dropped or marked fact-checked.
+
+### Guardrails and next step
+
+- No source/module/test/Notebook code was edited in this review. No Kaggle push/run, Dataset publication, OpenCode inference, PG/SQL request, VK API call/write, ACL/credential change, PR merge or deployment occurred. VK writes/comments/posts/replies remain 0.
+- v30 remains the latest historical data checkpoint: provider COMPLETE, inner monitor PARTIAL at `provider_free_limit`; exact continuation remains state Dataset v6. PG remains NOT READY (local model-originated calls=0, PG executions=0, passages=0; four Preview candidates pending/unavailable). FIOO remains ungraduated. These constraints are unchanged.
+- Next monitor writer should separately implement and test: (a) passed-frontier retry reachability; (b) distinct first-seen versus rechecked metrics; (c) bounded retry progress under sustained fresh intake. Keep the diffs minimal and run full exact-HEAD CI; only then validate with a guarded real Kaggle cycle. `goal_done=false`.
