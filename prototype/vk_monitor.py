@@ -472,33 +472,33 @@ def owner_kind(owner_id: int) -> str:
 
 
 def summarize_opencode_model_usage(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Group physical OpenCode attempts by model, task type and result status."""
-    grouped: dict[tuple[str, str, str], int] = {}
+    """Group physical OpenCode attempts by model, requested variant, dispatch task and status."""
+    grouped: dict[tuple[str, str | None, str, str], int] = {}
     for row in rows:
         model_id = str(row.get("model_id") or "unknown")
-        context = str(row.get("context") or "")
-        if context.startswith("RKB evidence review post "):
-            task_type = "rkb_evidence"
-        elif context.startswith("visual post "):
-            task_type = "vision"
-        elif context.startswith("new source "):
-            task_type = "source"
-        elif context.startswith("post "):
-            task_type = "post"
-        else:
-            task_type = "other"
+        raw_variant = row.get("variant")
+        variant = str(raw_variant) if isinstance(raw_variant, str) and raw_variant else None
+        raw_task_type = row.get("task_type")
+        task_type = (
+            raw_task_type
+            if isinstance(raw_task_type, str) and raw_task_type
+            else "unknown"
+        )
         status = str(row.get("status") or "unknown")
-        key = (model_id, task_type, status)
+        key = (model_id, variant, task_type, status)
         grouped[key] = grouped.get(key, 0) + 1
 
     groups = [
         {
             "model_id": model_id,
+            "variant": variant,
             "task_type": task_type,
             "status": status,
             "attempts": attempts,
         }
-        for (model_id, task_type, status), attempts in sorted(grouped.items())
+        for (model_id, variant, task_type, status) in sorted(
+            grouped, key=lambda item: (item[0], item[1] or "", item[2], item[3])
+        )
     ]
     return {"total_attempts": sum(grouped.values()), "groups": groups}
 
