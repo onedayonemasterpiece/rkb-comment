@@ -33,7 +33,7 @@ The previously active v27 execution is now terminal and its result is accepted a
 
 **Durable detail:** root Worklog §9.53; Restore Context §9.53; RKB Preview evidence file above.
 
-### Последний реальный Kaggle run — v25 (24.12.2026 UTC)
+### Previous accepted real Kaggle run — v25 (24.12.2026 UTC)
 
 - Run: rkb-vk-monitor-20261224T181807Z; kernel zigomaro/rkb-vk-comments-monitor / ID 154177798, version 25; provider COMPLETE, inner monitor PARTIAL; stop stage crawler_source_sampling, reason opencode_timeout.
 - Checkpoint: SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11; official SDK Dataset v2 readback op_df2cb3d1f9ae9ef14441eeb8 matched bytes/hash and SQLite integrity. v26's official provider result was ERROR with an empty manifest and five required outputs absent; its recovered SQLite is diagnostic, not a checkpoint.
