@@ -1065,9 +1065,12 @@ class VKMonitorTests(unittest.TestCase):
             return {"post_id":post_id,"decision":"keep","history_relevance":"strong","regional_relevance":"explicit","historical_anchor":"strong","commentability":"high","media_unverified":False,"score":96,"reason":"Concrete local historical fact.","signals":["named_historical_anchor"]}
         results=[collect_wall(reader,store,store.sources()[0],pages=1,max_new_posts=1,page_size=5,triage_post=triage) for _ in range(4)]
         self.assertEqual(triaged,[("new",2000),("retry",1500),("new",2001),("retry",1500)])
-        self.assertEqual([x["new_posts_seen"] for x in results],[1,0,1,0])
+        self.assertEqual([x["new_posts_seen"] for x in results],[1,1,1,1])
         self.assertEqual([x["posts_rechecked"] for x in results],[0,1,0,1])
         self.assertEqual([x["retry_posts_fetched"] for x in results],[1,1,1,1])
+        self.assertEqual([x["pending_new_posts_fetched"] for x in results],[0,0,1,1])
+        self.assertEqual([x["pending_new_posts_deferred"] for x in results],[0,1,1,1])
+        self.assertEqual([x["pending_new_posts_resumed"] for x in results],[0,0,1,0])
         self.assertEqual(store.db.execute("SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500").fetchone()["decision"],"visual_pending")
         self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=-10").fetchone()[0],2)
         store.close()
