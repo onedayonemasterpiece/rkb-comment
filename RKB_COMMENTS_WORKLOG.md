@@ -2935,3 +2935,49 @@ v28 remains the latest finished provider run and latest valid continuation check
 - No RKB/production DB writes; no PR merge/deploy; no new kernel, Dataset, scheduler, service, queue or coordination system.
 - Shared RKB worktree HEAD/digest were pinned for the run; unrelated active work was not modified.
 - PR #1 remains OPEN / unmerged. `goal_done=false`.
+
+
+## §9.58 — Window 86: v29 terminal result, v5 checkpoint publication and candidate RKB evidence (2026-12-25T15:43:20.497Z)
+
+Task Launcher job `14e4e628-a034-4d24-8928-1c81c19a7897`; goal `rkb-comments`; lane `comments`; interval 15 minutes. Canonical Slack thread `C0C8RT9JB2P / 1798199123.337329`. This window completed a full paginated Slack read (all 147 then-current replies) before project tools, took over after the substantive driver heartbeat exceeded five minutes, and published evidence/handoffs in the same thread.
+
+### Terminal v29 run — provider success, inner partial
+
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version **29**. Outer run `rkb-vk-comments-monitor-261225v29bfc620`; inner run `rkb-vk-monitor-20261225T144813Z`.
+- DevCoveer observer job `job_c2f4cce98a7953f99c909658`, operation `op_dcb872b3c887ed9aabf417dd`. Provider **COMPLETE**; official launcher receipt completed at `2026-12-25T15:11:51.668825Z`; inner monitor **PARTIAL**, `stop_stage=monitor_wall_triage`, `stop_reason=provider_free_limit`, `stop_context=post 34667`. Do not describe this as an active run or as a full cycle.
+- All five mandatory outputs exist: `output/run-receipt.json`, `output/preview-outbox.json`, `output/vk-monitor.sqlite3`, `output/opencode-model-inventory.json`, `output/triage-audit.json`; launcher receipt says `missing_required_files=[]`, `download_error=null`, `readback_status=exact_receipt_match`, `run_rows=1`, `comments_or_posts_sent=false`.
+- Exact SQLite: **1,503,232 bytes**, SHA-256 `b7dacfc2f0da953e406566d3e4bdc7177f048257872180fa23182d89123f271e`. Read-only SQLite check passed; the sole row for `rkb-vk-monitor-20261225T144813Z` has `status=partial` and `runs.metrics_json` exactly equal to the full `run-receipt.json`. All three Preview records match unique SQLite candidate IDs and their exact current-run claim key `chatgpt:rkb-vk-monitor-20261225T144813Z`; queue rows are claimed, not duplicated. Source inspection/receipt confirms VK write actions=0.
+- Launch-time PR code identity: `011542c9663ebeeabd9c9046f5f5fba12a44ed3b`; Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`; module `6e08cec98dffe1f14515762962c2d703478f51fe`; monitor tests `22837f12e0e7720e57ce2f21f1fce0c2d5eaab28`; wiring tests `ddca3b0162d6774bba39c4a42641a6243aba0e89`. Current PR #1 HEAD at this checkpoint is documentation-only descendant `981491356883ee5535466ab5fa6fa3c604a6b44a`; PR remains OPEN/unmerged. The isolated local suite passed 132/132 for the corresponding executable blobs; this is not GitHub Actions evidence.
+
+### Full v29 metric snapshot (receipt values; all counts numeric)
+
+- Registry: guide sources **209** = 110 communities + 99 profiles. Monitor roster communities **119→122 (+3)**; profiles **98→98 (0)**. Selected/scanned/blocked: communities **14/14/0**; profiles **14/14/0**. Wall: **28** pages, **2,786** wall items fetched, **35** skipped, **28** new posts; prefilter **27 pass / 1 reject**.
+- Monitor triage: OpenCode **27 attempted / 26 assessed / 1 error**; decisions **3 keep / 7 maybe / 16 exclude**; UR-025 **3 pass / 0 reject**; **3** rows enqueued and claimed for this run. Queue pending **22 before**, **31 after claim/enqueue snapshot**, **25 after run**; claim status `active`; Preview/outbox **3**.
+- Crawler registry: communities **112→112**, profiles **436→436**. Root pages: community **0/0/0**, profile **1/1/0** attempted/scanned/blocked. Unique new source IDs **0**. Community samples **6 attempts / 6 complete / 30 posts / 0 blocked**; source triage **6/6/0**, decisions **3 included / 0 review / 3 excluded**. Profile samples **14 attempts / 12 complete / 36 posts / 2 blocked**; source triage **12/12/0**, decisions **0 included / 9 review / 3 excluded / 2 blocked**. Combined source sampling **20 attempts / 18 completed / 66 sample posts**, source triage **18/18/0**. Communities new backlog **74→69 (−5)** and review **4→3 (−1)**, effective **78→72 (−6)**. Profiles new backlog **357→343 (−14)** and review **22→31 (+9)**, effective **379→374 (−5)**. Monitor roster additions are distinct from crawler discovery IDs.
+- OpenCode physical ledger: **53 attempts = 44 inference successes + 8 provider_free_limit + 1 invalid_json (vision)**; ordinary logical decisions: monitor **27 attempts / 26 assessed / 1 error**, crawler source **18/18/0**. Text pool size **8**, all eight configured IDs actually used; all eight are listed exhausted in this run after provider quota rejections; next rotation index **5**. Raw ledger and derived model×task×status summary both total **53**. Vision requests **1**, vision model `opencode/nemotron-3.5-super-vl-free`; no change to model pool/prompt/budget in this window. Run stopped at post **34667** with `provider_free_limit`.
+- Kaggle-local RKB metrics remain separate: **14** planned queries; **0** local MCP search requests; screening status counts: not_applicable **16**, not_recorded **2**, not_searchable **2**, unavailable **8**. This does not replace ChatGPT-side RKB searches.
+- VK: **69** requests; rate_limited=false; no comments/posts/replies/writes. `posts_fetched_total=2852` (wall items and crawler sample posts remain separately reported).
+
+### Mandatory same-window ChatGPT RKB evidence — 5 successful MCP searches
+
+All five prepared `rkb_queries` were executed using the authorized `Kalinigrad_base.search` MCP in this same window; every request returned `status=ok`. This is not included in Kaggle `runs.metrics_json`.
+
+1. `vk:-43714477:1174` — https://vk.com/wall-43714477_1174. Query: «Хранители руин Калининградской области сохранение кирх и замков памятников». Contextual-only support: Kulakov (2000), p.146, passage `urn:rkb:passage:2136073d-9063-57e8-9100-f43c4cda8132`, on preservation of castle/church ruins; it does not directly document the group described in the post.
+2. `vk:15628854:3041` — https://vk.com/wall15628854_3041. Queries: «кирха Правдинска история»; «Фридландская кирха». Direct support: Bakhtin et al. (2011), pp.216–217, passage `urn:rkb:passage:7f8eaf93-bfae-5ba3-bc91-a7408603eb43`, identifies the former St George church in Pravdinsk and its 1313 foundation.
+3. `vk:16830151:23748` — https://vk.com/wall16830151_23748. Queries: «Даркемен Озёрск история города Восточная Пруссия»; «Озёрск первый электрический фонарь Восточной Пруссии». Direct support: Bakhtin et al. (2011), pp.182–183, passage `urn:rkb:passage:d06c0752-040b-5e14-abcd-8e8bd33bcc1b`, documents 1886 street electrification / the first city in East Prussia and a 2006 replica gift.
+- Outcomes across three candidates: **2 direct support, 1 contextual-only**; incidental/unrelated returned material was not promoted as support. Preserve the distinctions; no generic Web Search substituted for the RKB MCP.
+
+### State Dataset v5 — exact publication/readback
+
+- Existing Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e`: version **5**, status **READY**, prior version **4**, `delete_old_versions=false`.
+- Publisher job `job_70a31e587b5667eb268fe37d`; start operation `op_343fa9a457a842c4a4e52f70`. Saved intent `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v29bfc620/state-dataset-v5-intent.json`, status `verified`, current version 5, readback exact.
+- Official Kaggle Python SDK method `dataset_download_file` read back **1,503,232 bytes** / the same SHA-256 `b7dacfc2…`; `readback_exact=true`, `runs_metrics_exact=true`, `sqlite_integrity=ok`, listed file `vk-monitor.sqlite3`, VK writes=0. This is the latest valid continuation checkpoint; use v5, not v4, as the next input.
+- Historical first v5 publisher attempt `job_ab4ac0e7c4ba17c366eb1944` / `op_a95f30ffa786ed95e5fc6ada` failed at the local aggregate attestation before Kaggle SDK authentication and before `dataset_create_version`; no Dataset mutation occurred in that attempt. The later successful job above is the sole v5 publication.
+- Metadata nuance: the successful job's stdout/version-notes text showed stale `kernel_version=28` / `opencode_invalid_output`, while the authoritative v29 launcher/run receipt and the subsequently corrected saved intent show kernel version **29** / `provider_free_limit`. The exact published SQLite bytes, v29 run ID, official SDK readback and metrics equality all match v29. Preserve this free-text metadata discrepancy as a note; do not create another Dataset version to rewrite notes or imply that the data bytes are uncertain.
+
+### Continuation and remaining acceptance
+
+- Latest accepted continuation checkpoint: state Dataset v5 exact. The v29 run is a valid partial data point, **not** a full comparable monitor+crawler cycle.
+- Effective crawler backlog decreased in both types during v29 (communities −6; profiles −5), but this is one comparison only; final-five backlog non-growth is not yet proven. This run had zero unique newly discovered source IDs.
+- Outstanding: five comparable real monitor+crawler runs, two consecutive post-tuning clean audits, final-five community/profile backlog non-growth, runtime invocation-level Web Search/Web Fetch isolation evidence, and full source/monitor coverage across both communities and profiles. Do not loosen UR-025 or change model budget solely from this partial run.
+- Next: use the exact Dataset v5 checkpoint for the next single run after a fresh recovery snapshot; reconcile all active/unknown operations and current PR code pins first. Preserve one active/unknown Kaggle run, existing kernel slug, official RKB DevCoveer launcher/SDK, and VK writes=0. PR #1 stays open/unmerged. `goal_done=false`.
