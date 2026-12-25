@@ -1,4 +1,28 @@
-# CURRENT OVERRIDE — v30 receipt revalidated; PG NOT READY; FIOO NOT GRADUATED (25 December 2026 ~23:54 EET)
+
+# CURRENT OVERRIDE — wall page budget/backfill fix CI-green; v30/v6 still latest run; PG NOT READY; FIOO NOT GRADUATED (26 December 2026 ~00:18 EET)
+
+## Current window, ownership and branch
+
+- Launcher job/window aaae0306-f6d9-4808-9b4f-59e9294149af, lane comments. The canonical Slack root C0C8RT9JB2P/1798199123.337329 was fully read through terminal pagination before project tools. The prior combined global/PG/FIOO heartbeat at 1798235997.511899 had aged beyond five minutes, so this window took over all three roles at 1798236439.527419; the post-claim read found no later competing claim. The latest evidence heartbeat and result are recorded at 1798236599.233579 and 1798236766.873109.
+- PR #1 remains OPEN/unmerged on chatgpt/restore-kaggle-control-plane-20261222 at exact HEAD 8c4ba8682e832eb1ce9d637ceda17c36e256a107. Code commit eb0cffb574ad1d4b0c19a43766f8c16cc795ad22 and Notebook sync commit 8c4ba8682e832eb1ce9d637ceda17c36e256a107 changed exactly four files: prototype/vk_monitor.py, tests/test_vk_monitor.py, notebooks/vk-monitor-prototype.ipynb and tests/test_notebook_wiring.py. The embedded VK module equals the standalone module; Notebook SOURCE_COMMIT pins to the code commit. No merge or deploy.
+- Monitor correction: max_new_posts is now a per-source budget across the complete multi-page collect_wall() call, rather than resetting per page. Deferred fresh IDs remain in existing new_pending scan marks; traversal can advance older-page cursor after those IDs are durable. New regression proves pages=2/page_size=5/max_new_posts=1 gives one triage, a durable deferred second post and cursor offset10. No new state/schema/queue/service.
+- Exact final-head GitHub Actions Unit tests run 51855637865 (#311), job 160318497449: compileall PASS and 141/141 tests PASS in 0.717 s. Intermediate code-only commit run 51855547064 (#310) had only the expected stale-Notebook sync failure; all other 140 tests passed. Final synchronized HEAD is green.
+- Latest actual monitor run/checkpoint remains outer rkb-vk-comments-monitor-261225v30bfc620, inner rkb-vk-monitor-20261225T162847Z, kernel zigomaro/rkb-vk-comments-monitor / ID154177798 / version30. Provider COMPLETE but inner PARTIAL at monitor_wall_triage/provider_free_limit. Latest state input remains Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@6, SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4. Exact launcher receipt and SDK readback remain verified; v30 is not a full comparable cycle. No Kaggle push/run or Dataset write in this window.
+- The shared regional-knowledge-base workspace was inspected read-only: main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581, 93 commits behind origin/main, dirty with unrelated tracked changes and numerous untracked artifacts. The existing v31 launcher script/staging directory are peer-owned; this window did not modify, clean, replace or push them. Preserve them until an explicit writer handoff and guarded revalidation.
+- PG remains NOT READY: v30 had 16 intents planned but 0 local model-originated OpenCode tool calls, 0 PG executions, 0 passages. Four UR-025 Preview candidates remain pending/unavailable, not not_found. FIOO remains NOT GRADUATED: host catalogue 96 models/nine free=true, all runtime unknown and no verification receipt; no inference/quota probes or paid calls. Do not fabricate PG identity or promote catalogue flags to runtime proof.
+- Safety this window: VK API requests0, VK writes/comments/posts/replies0; no Dataset publication, OpenCode inference, PG/SQL/restore, ACL/credential change, PR merge or deployment. goal_done=false.
+
+## Next executable step and scope
+
+1. Reconcile the newest operation/recovery receipts, exact PR HEAD and the exact v30/v6 Dataset bytes/SHA before any push/run. Keep the one-active-run guard.
+2. Do not touch or launch the peer-owned v31 workspace staging. Continue through the existing DevCoveer/Kaggle route only after a clear non-overlapping writer handoff, current source pins and a newly prepared guarded payload; do not ask the owner to repeat the working Kaggle credentials.
+3. PG stays fail-closed until a provider/controller-issued same-run mounted Dataset observation is bound server-side to the authenticated WSS run and saved Notebook version, followed by mounted-byte checks, native restore, pg_verifybackup and read-only reader readiness.
+4. FIOO remains ungraduated until ordinary in-runtime receipts establish zero input/output/variant cost, runtime access, modality/tool compatibility and quality across the compatible free pool. No inference/quota probes, paid calls or catalogue-only promotion.
+5. Keep all SHORTLIST_GOAL acceptance criteria, UR-025 and crawler-first ordering unchanged. v30 remains partial, five comparable full cycles/two clean audits/final-five backlog stability remain open.
+
+No merge, deploy, schedule activation, VK write or external permission request is authorized by this handoff. See Worklog §9.84 and Restore Context §9.84 for exact evidence.
+
+## Previous operational override — v30 receipt revalidated; superseded by current §9.84 (25 December 2026 ~23:54 EET)
 
 ## Current window, ownership and branch
 

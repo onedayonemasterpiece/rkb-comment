@@ -34,6 +34,10 @@
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
+## Current monitor correctness update — 26 December 2026
+
+PR #1 exact HEAD: 8c4ba8682e832eb1ce9d637ceda17c36e256a107 (OPEN/unmerged). The wall collector now applies the one-post-per-source budget across all pages and advances backfill after persisting deferred IDs in the existing new_pending marks. Exact-head GitHub Actions run 51855637865/job 160318497449 passed compileall and 141/141 tests; the embedded Notebook module was verified byte-equal to the standalone source. This is CI/code evidence only: the latest live data remains v30 / Dataset v6, provider COMPLETE but inner monitor PARTIAL. No Kaggle run was launched in this window. PG remains NOT READY and FIOO NOT GRADUATED. The shared Launcher workspace contains dirty peer-owned v31 staging and was left untouched. See [Worklog §9.84](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and [Restore Context §9.84](RESTORE_CONTEXT.md).
+
 ## Статус на 25 декабря 2026 (Kaggle run timestamps in UTC)
 
 ## Current PG→OpenCode / Free Inference checkpoint — 25 December 2026, 23:54 EET

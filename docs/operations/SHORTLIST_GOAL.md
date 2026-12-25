@@ -6,6 +6,12 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
+## Latest operational status — 26 December 2026, 00:18 EET
+
+The monitor wall-page budget/backfill correction is now on PR #1 exact HEAD 8c4ba8682e832eb1ce9d637ceda17c36e256a107. The per-source budget applies across all pages in a source call, and deferred first-seen IDs remain in the existing new_pending marks while the cursor advances. The new two-page regression passes; exact-head CI run 51855637865/job 160318497449 passed compileall and all 141 tests in 0.717 seconds. The Notebook embedded module was remotely read back byte-equal to prototype/vk_monitor.py, with SOURCE_COMMIT pinned to eb0cffb574ad1d4b0c19a43766f8c16cc795ad22.
+
+This does not change monitor runtime state: the latest real data remains v30 / Dataset v6; provider COMPLETE but inner monitor PARTIAL at provider_free_limit. No Kaggle push/run or Dataset write occurred in this window. The shared Launcher workspace contains peer-owned dirty v31 staging and was inspected read-only only; do not overwrite or run it absent a clear handoff. PG remains NOT READY (local calls0/executions0/passages0; four Preview candidates pending/unavailable); FIOO remains NOT GRADUATED (nine catalogue free candidates, none runtime verified). No criteria below are changed. See [Worklog §9.84](../../RKB_COMMENTS_WORKLOG.md), [current handoff](RKB_COMMENTS_HANDOFF.md) and [Restore Context §9.84](../../RESTORE_CONTEXT.md).
+
 ## Latest operational status — 25 December 2026, 23:54 EET
 
 The latest monitor checkpoint remains v30 / state Dataset v6 READY. The provider completed, but the inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; v30 is not a full comparable cycle. Exact SQLite readback is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; the official Kaggle SDK readback, SQLite integrity and receipt metrics match are verified. Four UR-025-valid Preview rows remain pending/unavailable for the mandatory local PG stage.
