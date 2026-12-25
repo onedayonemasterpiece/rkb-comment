@@ -3020,3 +3020,41 @@ Follow-up to §9.59: the anti-orphan rules specified least-recently-covered work
 - Task Launcher goal `rkb-comments` was updated and read back again: active/enabled, same `comments` lane, interval 15 minutes, prompt 27,740 chars, explicit `[FOCUS PICK]`, PG role takeover and 45-minute cadence present.
 - PR #1 current HEAD at this update: `cfc00ae0b59ce49f885023e657b838779ed87ec4`, OPEN/unmerged.
 - No executable code, Notebook, Kaggle run, Dataset, PostgreSQL, VK, merge or deployment was changed/performed. No tests were run: only operating instructions/documentation changed. Local PG→OpenCode remains NOT READY pending actual end-to-end consumer-run acceptance.
+
+
+## §9.61 — Owner decision: temporary OpenCode Free Inference Utilization Owner + mandatory rotation (2026-12-25)
+
+The owner asked for a temporary result-owner role whose outcome is **maximum useful utilization of all free OpenCode inference** available in the existing Kaggle runtime, including monitor wall posts, crawler/source analysis and, once local PG is ready, OpenCode query/tool/result reasoning against local RKB PostgreSQL. The role is distinct from the permanent PG→OpenCode steward and the temporary global coordination driver. It must remain visible as an active objective, be selected by recurring windows every few runs and never become an orphan.
+
+### Evidence that motivates the role
+
+- Verified v29 receipt baseline: **53 physical attempts = 44 inference_ok + 8 provider_free_limit + 1 invalid_json (vision)**. Text pool size=8; all eight configured models were used and all exhausted by end of run. Monitor decisions 27 attempted / 26 assessed / 1 error; crawler/source decisions 18/18/0; stop at post34667.
+- Kaggle-local RKB metrics were 14 planned query strings / **0 actual local PG search calls**. These planned strings do not count as inference-completed RKB searches.
+- Exact reviewed Notebook blob bfc620cd946bee8a0556ba7d194ecc0f5bf6869e: fixed VERIFIED_FREE_TEXT_MODELS array has seven fallbacks; primary Big Pickle yields an eight-ID pool. _refresh_opencode_free_model_inventory() filters catalogue results through the pre-existing verified_ids, then restores the static allowlist. Therefore new catalogue models cannot enter dispatch automatically. This is a real static-pool discovery gap even though round-robin and per-run quota exhaustion already exist.
+- PG local tool work is still separate/not-ready; the temporary owner must coordinate with PG steward and use only actual PG-ready tool tasks, never count planned query strings or external ChatGPT MCP as local PG inference.
+
+### Role and result contract
+
+The role's complete charter is docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md, created with commit 69619848490751570b625af6e1cdb8d11ce0fc8e, blob d3bf870add6f09b2c8732237c7202cf7311c6778. It owns the full design → inventory/discovery → task-capability verification → model routing/failover → implementation/tests → real Kaggle runs/receipts → reproducible READY chain. It maximizes successful *useful zero-cost* inference, not raw failed attempts; no paid models, no new credentials/ACL, no host auth/API key, no quality-gate weakening, no repeated quota probes, and no loss of backlog. The model pool must have no hard-coded ceiling of eight; it must separate catalogue presence, zero-cost evidence, clean signed-out runtime availability, task/tool/vision capability and reasoning quality.
+
+Required workload groups: monitor post triage; crawler/source triage; eligible vision; local PG query planning/refinement; OpenCode tool invocation; and passage/result interpretation. PG tool calls are only eligible after the PG steward's supported restore/tool path is genuinely READY. Every model×variant×task×status physical attempt must reconcile with grouped rollups. Record successes, quota, timeout/no-route, invalid JSON, tool-call failures, latency/token data when actually available, logical decisions, posts/sources processed, actual PG invocations/executions/passages and remaining backlog. Do not equate requests_planned with executed calls. Multi-model adjudication should be selective where it improves quality; do not waste inference by sending every item to every model without evidence.
+
+### Mandatory role anti-orphan rotation
+
+- Separate Slack tags: [FREE-INFERENCE ROLE CLAIM], [FREE-INFERENCE ROLE HEARTBEAT], [FREE-INFERENCE ROLE REVIEW], [FREE-INFERENCE ROLE HANDOFF], [FREE-INFERENCE ROLE TAKEOVER], [FREE-INFERENCE ROLE RESULT].
+- After the complete Slack read, every window independently checks Free Inference role liveness, not just global-driver or PG-steward status. No holder, role heartbeat older than five minutes or handoff without successor => next arriving window MUST take the role immediately.
+- **Guaranteed selection:** at least one role claim/takeover plus substantive evidence-backed progress/review in every rolling block of three consecutive 15-minute Launcher window starts (45 minutes). If two starts in a row omit it, the third window MUST select it as its primary FOCUS PICK. A holder hands off to another available executor after no more than three consecutive starts. First still-live claim owns the next overlapping role write; later claimants shift to independent review/disjoint work.
+- The Slack thread, AGENTS, current Handoff, Worklog and role charter are the only coverage record. No role registry, assignment database, queue, lease, scheduler, timer, watchdog, bot or coordination service.
+
+### Durable documentation commits and evidence
+
+- Role charter docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md: blob d3bf870add6f09b2c8732237c7202cf7311c6778.
+- AGENTS.md: blob ed122e648c105cdb089e613d5b70ec4f2f0d192c — separate temporary Free Inference role, independent liveness, 5-minute takeover, rolling three-window selection/handoff, no cap=8.
+- docs/operations/RKB_COMMENTS_HANDOFF.md: blob 4fa59dc417683414963afce840c3e85e288fa87e — current active role, v29 baseline and static discovery gap.
+- docs/operations/SHORTLIST_GOAL.md: blob 7dbfd39082d69429657b9d19ea98fa4c139807a3 — role outcome/rotation/acceptance plus task-aware unbounded pool and resumable backlog.
+- docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md: blob 18f0a74c08ad28b47cd6b83eeb28ce5aa62b648b — exact code-level limitation, v29 quantitative baseline, discovery/cost safety and graduation criteria.
+- README.md: blob 690b65142bad8da7405a249939b8b2f969593067 — direct role charter link.
+- The role was claimed in the existing canonical Slack thread at message 1798216335.316009; progress heartbeat at 1798216522.438289.
+- PR #1 was OPEN/unmerged at pre-Worklog docs HEAD ed1dfdef64c71556cc4d5e04343ca171a10ba088; branch: chatgpt/restore-kaggle-control-plane-20261222.
+
+No executable code, Notebook, model call, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed in this role-setup window. Tests were not run because only documentation and coordination instructions changed. The actual free-inference optimization, dynamic discovery, implementation and live acceptance remain **NOT YET DONE**; keep the role active. Existing PG→OpenCode integration remains a separate permanent accountability and NOT READY until its own live acceptance passes.
