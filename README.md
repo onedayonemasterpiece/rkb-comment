@@ -47,6 +47,9 @@
 
 > **Acceptance remains incomplete.** Five comparable accepted cycles, two consecutive clean audits, final-five backlog non-growth by source type, post-fix runtime Web Search/Web Fetch isolation, live eight-model distribution and same-window RKB receipts for every future Preview remain unproven. Historical RKB evidence covers 25 candidates / 47 of 47 successful authorized searches. Kaggle attempt budget is exhausted at 8/8; continue offline-only. VK writes=0; no RKB/VK write, merge or deploy; `goal_done=false`.
 
+
+> **Window55 offline validation and crawler contract finding:** PR #1 live HEAD at window start was 0b9aa9eb79862f6998004d4828ae003b573355f3 (OPEN / unmerged). A fresh snapshot of exact-ref files passed full pytest -q tests **132/132** (operation op_b18af864ee232dedfd3d076e); focused replay regression 1/1 (op_3c39c2f0f05a394155374ebe). Exact-module experiment op_201f66dfed53500d59b5f346 proved resumed source triage receives metadata without text_sample and that a review decision is not requeued for reassessment. No runtime code was changed; the defect needs a single policy-compatible fix that preserves metadata-only SQLite and UR-026. No new run metrics; v25 remains latest valid data, v26 exhausted 8/8, no Kaggle/VK/RKB writes or deployment.
+
 ## Рабочие принципы
 
 1. Сначала оригинальная публикация и её точные утверждения; поисковые сниппеты и агрегаторы — только подсказки для поиска.

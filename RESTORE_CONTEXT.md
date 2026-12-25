@@ -2030,3 +2030,19 @@ Task Launcher job `6bcb5122-e3dd-4a56-9e10-9aba0d91e7e1`; lane `comments`.
 - No VK read/write, no RKB MCP/DB write, no Kaggle push/run/Dataset/kernel mutation, no PR merge/deploy. Attempt budget remains exhausted at 8/8; `goal_done=false`.
 - Next continuation: offline-only design/check whether metadata-only replay can be handled conservatively without storing raw post text or re-reading VK. Any policy-compatible change needs focused regression coverage. No live run or checkpoint mutation.
 
+
+
+## §9.47 — Launcher window 55: exact-head validation and crawler review-reassessment gap (2026-12-25)
+
+Task Launcher job 1556b048-3646-42a8-bd52-9306bf445d07; lane comments.
+
+- PR #1 was read live at HEAD 0b9aa9eb79862f6998004d4828ae003b573355f3, OPEN / unmerged, branch chatgpt/restore-kaggle-control-plane-20261222. Exact relevant blobs: module a9006ea98ca6226d3985d61ba0c15857c6841c3c; comment_quality 1c4f5d842e6fa4de1e649f6aaa7389a6264b7896; Notebook 134599830c487c7b317a9667843951cd692ac268; monitor tests 7947a8c2f8802b66c056653582b6ae5daa5ea9d5; wiring tests 7d845781a0d9f61edfb49cffb5259b1fadb1d52e.
+- Full exact-ref offline snapshot test operation op_b18af864ee232dedfd3d076e: pytest -q tests, 132/132 PASS, exit 0, 4,066 ms. Snapshot includes the matching live kernel-metadata.template.json fixture (blob b556522f9bf50de3bb2e91c40f04634c309e652a). Focused test op_3c39c2f0f05a394155374ebe passed 1/1. This is unit/wiring evidence only, not CI or runtime proof.
+- Prior validation directory pr-validation-head-469b932 had a stale/nonmatching module Git blob aed519ad951f3f5846832d2e34c91633114711d0, so its earlier suite result is not used as exact-HEAD proof.
+- In-memory audit script SHA f0408b34be832cfab866e34ba62642e5d25a31c01174325539d53fcda05f3eb9; exact-module audit operation op_201f66dfed53500d59b5f346 exited 0. It proves metadata-only persisted replay passed text_sample=false with text_length=33; cycle 1 assessed a source and marked it review; no VK transport calls; next cycle selected nothing and had zero triage callbacks.
+- This is rooted in current code: sample_profile persists only IDs/date/text length/attachment count; run_preview_cycle resumes from sample_json and calls triage anyway. pending_profiles and profile_review_queue select only state=new; assess_profile also requires state=new and transitions review to state=review. Therefore review is terminal rather than eligible for a subsequent limited reassessment, contrary to UR-026.
+- No runtime patch was made: a simplistic metadata-only fail-closed review would itself be stranded by the current queue semantics. Keep SQLite metadata-only; do not re-read the v25 wall, alter checkpoint/cursors or change the strict shortlist gate. Need an integrated existing-state design and one distinguishing test before any code change.
+- Authoritative data checkpoint remains v25 SQLite 1,220,608 bytes / SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d, attested 11/11 and SDK Dataset v2 readback matched. v26 attempt 8/8 remains invalid: operation op_77c48928ccbd492f8482a4cb, job job_019b5e04e875f130eab3729c; manifest files=[]; five required outputs absent; official provider ERROR / outer launcher TIMEOUT. recovery_snapshot uncertain_operations=[].
+- No new real-run metric row. v25 remains last real-run metrics; Preview 0 and RKB searches due 0. No Kaggle, VK API, RKB MCP, database write, merge or deployment occurred in this window. goal_done=false.
+- Next: offline-only design/test for interrupted sample replay and repeated review assessment without raw-content SQLite storage, duplicate VK reads or new ad-hoc state/queues/timers.
+
