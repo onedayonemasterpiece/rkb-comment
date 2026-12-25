@@ -711,3 +711,13 @@ This is a real provider-complete run with an inner partial result. Record the me
 - VK requests69, rate_limited=false, comments/posts/replies/writes0. `posts_fetched_total=2852`, with monitor wall and crawler sample counts kept separate.
 
 **Acceptance status:** v29 is partial and is not one of the five full comparable cycles. Continue from v5; do not weaken UR-025. Five comparable runs, two consecutive post-tuning clean audits, final-five backlog non-growth by type and runtime invocation-level Search/Fetch isolation remain outstanding. VK writes0; no merge/deploy; goal_done=false.
+
+
+## Engineering verification note — exact-head FIOO CI (25 December 2026)
+
+This is a repository code-verification event, NOT a monitor/crawler run and must not be counted among the five comparable live cycles.
+
+- PR #1 exact HEAD 37561cf2d8a990fcdd264071814c420fb0d18b4e; Unit tests workflow run 51829961400 (#267), event push; job unit-tests 160236249885 completed success.
+- Existing compileall and full unittest steps both passed. Exact log: Ran 133 tests in 0.580s, OK; dynamic zero-cost catalogue and fallback tests both passed.
+- The one-line workflow change adds the current feature branch to the existing push branch filter. No monitor, crawler, VK, model inference, Dataset or PG action was performed.
+- Live model runtime/cost/capabilities and all monitor acceptance criteria remain unchanged and open; see Worklog §9.68 and current Handoff.

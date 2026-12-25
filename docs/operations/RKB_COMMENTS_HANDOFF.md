@@ -1,33 +1,34 @@
-# CURRENT OVERRIDE — Dynamic OpenCode catalogue classifier committed; exact-head CI unverified (25 December 2026 20:31 EET)
+# CURRENT OVERRIDE — Exact-head FIOO unittest CI passes; PG consumer attestation remains NOT READY (25 December 2026 20:47 EET)
 
-The goal remains active and `goal_done=false`. Latest valid data checkpoint is v30 provider COMPLETE / inner PARTIAL; exact persistent input checkpoint is state Dataset v6 READY. This window owns global driver, PG stewardship and FIOO under the canonical Slack protocol. No new Kaggle/PG/VK side effect occurred.
+The goal remains active and goal_done=false. Latest valid data checkpoint is still v30 provider COMPLETE / inner PARTIAL; state Dataset v6 remains the exact READY continuation input. This window owns global driver, PG stewardship and FIOO under the canonical Slack protocol. No new Kaggle run or Dataset operation occurred.
 
-## Latest durable data checkpoint
+## Latest real data checkpoint
 
-- Existing kernel `zigomaro/rkb-vk-comments-monitor`, ID 154177798, Kaggle v30; outer `rkb-vk-comments-monitor-261225v30bfc620`; inner `rkb-vk-monitor-20261225T162847Z`.
-- Provider COMPLETE; inner PARTIAL at `monitor_wall_triage/provider_free_limit`; operation `op_3112d6a273d5a9f0e7be40dd`, observer job `job_07df84b87ae16e8daea1d552`; `recovery_snapshot.uncertain_operations=[]`.
-- Five required outputs verified; launcher receipt SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; exact receipt/run-row/metrics equality and SQLite integrity passed.
-- Existing state Dataset v6 `zigomaro/rkb-vk-comments-state-26122416448f1c3e` is READY with byte/SHA readback. This is the next input checkpoint; do not fall back to v5. No new run or Dataset operation was started.
-- v30: registry 209 (110 communities/99 profiles); 19 wall pages/1,900 items/21 skipped/19 new; triage 19/18/1; keep/maybe/exclude 4/4/10; UR-025 pass 4. Crawler 20 samples/19 complete/1 blocked/90 posts; source triage 19; effective backlog communities +14, profiles −6, combined +8. Candidate queue 31 before, 4 enqueued/claimed, 37 after claim, 35 after run; Preview4.
-- OpenCode 49 physical requests (37 success/8 quota/2 timeout/2 invalid JSON), original pool8 all exhausted; vision2/0 complete/2 unavailable. Local RKB 16 planned / 0 actual OpenCode tool calls / 0 PG executions / 0 passages. Four Preview rows are pending/unavailable, not not_found. VK requests60 / writes0.
+- Existing kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, Kaggle v30; outer rkb-vk-comments-monitor-261225v30bfc620; inner rkb-vk-monitor-20261225T162847Z.
+- Provider COMPLETE; inner PARTIAL at monitor_wall_triage/provider_free_limit; operation op_3112d6a273d5a9f0e7be40dd, observer job job_07df84b87ae16e8daea1d552; no active/unknown run in latest recovery reconciliation.
+- Five required outputs verified; launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; exact receipt/run-row/metrics equality and SQLite integrity passed.
+- State Dataset v6 zigomaro/rkb-vk-comments-state-26122416448f1c3e is READY with byte/SHA readback. This is the continuation input; do not fall back to v5. No newer data run was launched.
+- v30: registry 209 (110 communities/99 profiles); wall 19 pages/1,900 items/21 skipped/19 new; monitor triage 19/18/1; keep/maybe/exclude 4/4/10; UR-025 pass 4. Crawler 20 samples/19 complete/1 blocked/90 posts; source triage 19/19; effective backlog communities +14, profiles −6, combined +8. Candidate queue31 before, 4 enqueued/claimed,37 after claim,35 after run; Preview4.
+- OpenCode v30 49 physical requests (37 success/8 quota/2 timeout/2 invalid JSON), original text pool8 all exhausted; vision2/0 complete/2 unavailable. Local RKB 16 planned / 0 actual OpenCode tool calls / 0 PG executions / 0 passages. Four Preview rows remain pending/unavailable, not not_found. VK requests60 / writes0.
 
-## Current FIOO state — implementation committed, runtime acceptance pending
+## FIOO — exact-head repository tests PASS, runtime acceptance pending
 
-- PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; exact current HEAD `81027d35f3693e6f62adadfed86e25c0ab3e752b`. Commits: `03a8c9e6932e3faf8c52feaf9ef43f2539d7e079` and `81027d35f3693e6f62adadfed86e25c0ab3e752b`. Notebook blob `8c9be40b9b2eddbacd61f7526da76fa1412b7cbc`; test blob `5431d1060e925165a7ad1968f1583d612c8288d3`. The two commits change only the Notebook and `tests/test_notebook_wiring.py`.
-- The fixed eight-model allowlist no longer constrains a successful catalogue parse. Complete zero-cost text candidates require explicit zero input/output text prices, explicit cache/variant prices all zero, and text input/output modalities; unknown or paid text/cache/variant prices fail closed. Catalogue failure keeps the known primary-plus-seven fallback. Catalogue candidates are not yet runtime- or quality-qualified until ordinary per-model task receipts exist.
-- Helper fixture check: 19 chat entries -> 13 zero-text-cost/text-compatible candidates; six paid/unknown/non-text/cache/variant exclusions. The test file also covers fallback on catalogue unavailability. This was an isolated helper fixture check, not a full unittest/CI pass.
-- Workflow `Unit tests` ID `464226357` is active. GitHub readback for exact HEAD returned no Actions run and no commit statuses; CI/unittest result remains UNKNOWN. Inventory GET v30 returned HTTP403; official public-list docs and signed-out provider docs are in tension. No key/ACL/credential action.
+- PR #1 remains OPEN/unmerged on branch chatgpt/restore-kaggle-control-plane-20261222; current HEAD 37561cf2d8a990fcdd264071814c420fb0d18b4e. The dynamic catalogue classifier source remains exact Notebook blob 8c9be40b9b2eddbacd61f7526da76fa1412b7cbc; wiring tests 5431d1060e925165a7ad1968f1583d612c8288d3.
+- One-line CI trigger change added this feature branch to the existing push.branches filter in .github/workflows/unit-tests.yml; workflow blob 150c2f6cdfb095dc1bc2b77d0a9bfef434657ea3; code commit 37561cf2d8a990fcdd264071814c420fb0d18b4e. The original pull_request + push:main config did not cover feature pushes, and this PR has mergeable=false / mergeable_state=dirty, so pull_request actions are suppressed. Earlier suggestion that absence of workflow file from main caused pull_request suppression was explicitly withdrawn/corrected.
+- GitHub Actions workflow Unit tests ID 464226357, run #267 / run ID 51829961400, event push, exact HEAD above. Job unit-tests ID 160236249885 completed success. Both compileall and unittest steps succeeded; job log says Ran 133 tests in 0.580s, OK. Both new dynamic-catalogue/fallback tests passed.
+- This is full repository unittest CI evidence for that exact code/test SHA, not model runtime qualification. v30 catalogue fetch had HTTP403 and runtime still used the old pool8; no new model was run or validated here. Do not equate catalogue candidates with runtime-/task-/quality-qualified models. No quota probes or paid inference.
 
-## Current PG→OpenCode status — NOT READY
+## PG→OpenCode — NOT READY; clarify Stage0 observation
 
-- No model-originated OpenCode MCP tool invocation is wired; no controller-issued run-scoped `dataset_base` + independent `dataset_observation` pair was found in the bounded current source review. External controller capability remains UNKNOWN, not impossible.
-- No new local PG execution/passages this window. Four Preview candidates remain unavailable/pending. Keep the existing single `rkb_reader` owner/pool and WSS restore contract; do not fabricate binding, open another pool or call Python prefetch/external ChatGPT MCP local evidence.
+- Current RKB main Stage0 implementation observes Dataset version/private flag and checks listed file names/sizes before launch. The dataset_observation string in test_stage0_dataset_controller.py is only a fake SDK get_dataset() event in the ordering test; it is not the independent native recovery wire field.
+- Current source does not produce a separate comments consumer tuple (dataset_ref,dataset_version,notebook_version,run_id) or controller-issued DatasetBasePin. The observed native consumer remains authenticated WSS WorkerRecoveryPhases.prepare, which accepts both dataset_base and independent dataset_observation, then calls NativeSnapshotFactory.prepare_dataset_base(). The current bounded source search found only inbound parsing/passing of these wire fields, not a separate consumer producer. External provider/controller remains UNKNOWN.
+- PG local actual tool calls/executions/passages remain 0. Four Preview items stay pending/unavailable. No fabricated WSS frame, second controller/pool, SQL or restore.
 
 ## Coordination and exact next step
 
-- Window/job `55b159b4-05fa-430d-8f6f-8cd2cbea705d`; Slack canonical thread root `C0C8RT9JB2P/1798199123.337329`; complete read and takeover before tools. START/TAKEOVER `1798222088.784399`, latest evidence heartbeat `1798222923.573339`.
-- Next: verify exact-head full unittest execution; resolve the non-secret model-list 403 provenance; maintain separate catalogue/runtime/task/quality status; prove controller-issued PG consumer binding and actual OpenCode MCP/PG calls; only then run a full monitor+crawler cycle from Dataset v6. Continue visual-pending and outbox-resume regressions without overlapping writers.
-- No change to acceptance criteria, UR-025, permissions, credentials, production data or VK; PR remains unmerged; `goal_done=false`.
+- Current window/job f66d2507-3290-494a-9b94-39f6515c44e0; canonical Slack root C0C8RT9JB2P/1798199123.337329; complete read, START and separate global/PG/FIOO takeover recorded in that thread.
+- Next: locate a real external controller-issued comments-run attestation; prove OpenCode 2.6.7 MCP server discovery and an actual model-originated tool call through the single native rkb_reader pool; separately verify free model runtime/task/cost/data-handling via ordinary workload; then run one real monitor+crawler cycle from Dataset v6 after reconciling operation/checkpoint guards.
+- No acceptance criteria changed. Five comparable full runs, two post-tuning clean audits, final-five per-type backlog non-growth, real local-PG evidence, source isolation and FIOO graduation remain outstanding. PR stays unmerged; VK writes0; goal_done=false.
 
 ---
 

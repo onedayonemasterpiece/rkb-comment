@@ -1,6 +1,6 @@
 # RESTORE_CONTEXT — rkb-comment
 
-## Current execution override — 25 December 2026, 19:47 EET
+## Historical execution override — superseded by 20:47 EET on 25 December 2026
 
 The latest real monitor result remains Kaggle v30: provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; exact persistent input is existing state Dataset v6 READY. Run `rkb-vk-comments-monitor-261225v30bfc620` / inner `rkb-vk-monitor-20261225T162847Z`; SQLite 1,572,864 bytes, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; launcher receipt `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`. See `RKB_COMMENTS_WORKLOG.md` §9.64 for full counters and §9.65 for this window's integration findings.
 
@@ -2426,3 +2426,32 @@ This window did not change code, tests, notebook, models, run, Dataset, PG, VK, 
 - PG: identify the real existing controller-issued same-run `dataset_base` + independent `dataset_observation` consumer binding; prove OpenCode 2.6.7 MCP discovery and model-originated calls to the same restored `rkb_reader` pool. No fake WSS identity, second pool, Python prefetch, or external ChatGPT MCP substitution. Until real SQL/tool/passages and v18 gold-set acceptance, PG remains NOT READY and all four Preview candidates pending/unavailable.
 - Do not launch the next full monitor+crawler run until code readiness and exact operation/checkpoint guards are reconciled. When run, continue from Dataset v6, one active/unknown Kaggle run maximum. Continue visual retry-resumability and outbox-resume regressions at their designated writer boundary.
 - Acceptance criteria and UR-025 are unchanged. Five comparable accepted runs, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, real local-PG evidence path, source isolation, and FIOO graduation remain unproven. `goal_done=false`.
+
+
+## 9.68 — Exact-head FIOO CI and Stage0 attestation re-review — 2026-12-25
+
+Launcher window f66d2507-3290-494a-9b94-39f6515c44e0 completed a full read of canonical Slack thread C0C8RT9JB2P/1798199123.337329 before project tools, then took global driver, PG role and Free Inference Owner separately after the >5-minute peer heartbeat threshold. START 1798223203.823759; TAKEOVER 1798223406.898149; final substantive evidence heartbeat 1798223759.650049.
+
+### Exact-head FIOO CI evidence
+
+PR #1 latest exact HEAD is 37561cf2d8a990fcdd264071814c420fb0d18b4e, still open/unmerged. The only commit in this window changed one line in .github/workflows/unit-tests.yml to include the feature branch in the existing push filter. New workflow blob 150c2f6cdfb095dc1bc2b77d0a9bfef434657ea3. Workflow run #267 / ID 51829961400 on exact SHA completed successfully; job ID 160236249885; compileall success; unittest success; log reports Ran 133 tests in 0.580s and OK. Both dynamic catalogue and unavailable-catalogue fallback tests pass. This closes repository unittest CI verification at that exact code/test state only.
+
+The causal correction is important: PR API reports mergeable=false / mergeable_state=dirty, which suppresses pull_request workflow events per GitHub's documented behavior; separately, push.branches matched only main and excluded the feature branch. An earlier proposal statement that absence of the workflow file from main caused PR suppression was explicitly withdrawn. The added branch filter allowed the normal push workflow to execute; no merge conflict was bypassed and the PR was not merged.
+
+FIOO implementation blobs remain Notebook 8c9be40b9b2eddbacd61f7526da76fa1412b7cbc and wiring tests 5431d1060e925165a7ad1968f1583d612c8288d3. Current candidate catalogue logic remains static-eight-free on a successful catalogue response and conservative on text input/output/cache/variant cost. It has not yet been live-tested in Kaggle; v30's previous catalogue GET was HTTP403, and no new model dispatch was performed. CI green is not runtime/capability/quality proof.
+
+### Stage0 Dataset metadata observation versus native consumer attestation
+
+Fresh read-only project_probe on current RKB main source 2fe836d741b45c821fbc4ebca245c6e269e0855f produced a precise counterexample to an overly broad earlier statement. src/regional_knowledge/kaggle_stage0_dataset.py (SHA-256 c8ca4786f6da8d7b2f892d5a468832196a77ef9dada75d98ba2fa31b439f970d) calls Kaggle SDK get_dataset() to observe current version and private flag; it lists selected file names/sizes and re-observes metadata to detect a version transition. Its return type is Stage0DatasetReadiness(ready, reason, dataset_count, file_count). This is a legitimate provider metadata observation before launch.
+
+It is not the native run-scoped consumer attestation: the Stage0 probe does not supply a controller-issued DatasetBasePin or the independent tuple (dataset_ref,dataset_version,notebook_version,run_id); it does not bind that observation to the comments kernel run and does not attest the mounted PG Dataset bytes. The exact mount byte/SHA verification lives in the later native restore path.
+
+tests/test_stage0_dataset_controller.py (SHA-256 2d33c50c49334e6bd7f3ee5b94819160ad2965022b364636f8057597501ceb96) uses the string dataset_observation merely as an event recorded when fake SDK get_dataset() runs; it proves observation-before-claim-before-push order, not creation of the WSS wire field. Search of the current RKB src/ for the wire key finds only kaggle_recovery_phases.py parsing/passing an inbound pair dataset_base + dataset_observation, and a Stage0 error reason. A separate producer for comments consumer run binding was not found in current RKB source; external provider/controller remains UNKNOWN.
+
+The prior PG blocker therefore remains but is stated narrowly: metadata readiness observation exists; separate run-scoped WSS attestation producer remains unlocated. No fake identity, fabricated frame, second restore owner/pool, PG startup, query or SQL was performed. Local PG calls/executions/passages remain 0; four Preview candidates pending/unavailable.
+
+### Data checkpoint and acceptance
+
+The latest valid data checkpoint remains v30 / state Dataset v6; provider COMPLETE, inner monitor PARTIAL at provider_free_limit. Outer run rkb-vk-comments-monitor-261225v30bfc620, inner rkb-vk-monitor-20261225T162847Z; operation op_3112d6a273d5a9f0e7be40dd; observer job_07df84b87ae16e8daea1d552. Launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; state Dataset v6 READY. No new data run or Dataset operation.
+
+No new Kaggle launch, model inference, PG/SQL call, VK write, ACL/credential change, merge or deployment. The goal remains active; five comparable full runs, two clean post-tuning audits, final-five type-wise backlog non-growth, live source-isolation audit, local PG native restore/tool/passages/gold set and FIOO role acceptance remain unproven. goal_done=false.
