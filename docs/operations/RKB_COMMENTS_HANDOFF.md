@@ -1,5 +1,7 @@
 # CURRENT OVERRIDE — v30/Dataset v6 remains latest; FIOO raw-ledger gap measured; PG producer contract still NOT READY (26 December 2026)
 
+
+**Detailed evidence:** root Worklog §9.88 and Restore Context §9.88. This first/current override is the continuation pointer; historical overrides below are not current.
 ## Current window, ownership and branch
 
 - Launcher job/window cc9b5f7d-a380-4aa5-b398-05ed98adb38e, lane comments. The canonical Slack root C0C8RT9JB2P/1798199123.337329 was read to terminal pagination before project tools and re-read after role claims; no competing claimant appeared. The previous substantive combined heartbeat was Window 24ebbd63-51a4-401d-b87d-7e58d5a675a4 at 00:59:16 EET and more than five minutes old at entry. This window took global driver, PG stewardship and FIOO independently. Claim ts 1798239943.617409; review/heartbeat ts 1798240088.311829 and 1798240198.957689; telemetry proposal ts 1798240324.033329.
