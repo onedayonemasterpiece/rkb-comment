@@ -636,9 +636,9 @@ This override supersedes the earlier v25/v26 preparation notes. UR-025 and all o
 - The earlier operator-imposed launch counter is revoked. The earlier no-launch instruction is superseded by the owner correction at the top of this file, no source-cap change; goal remains incomplete.
 
 
-## Current live execution pointer — v27 active (2026-12-25T10:41:28Z)
+## Current live execution pointer — v27 active (2026-12-25T10:45:06Z)
 
-An already-submitted real full Notebook run is still active; do not dispatch another run while it is active/unknown. Exact identity: kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version 27; run `rkb-vk-comments-monitor-2612251200bfee60`; request key `rkb-comments-v27-bfee6051-261225`; DevCoveer operation `op_7df14bb7069e2e7af659c9df`; job `job_fee6eedde782a38cc34978f7`. Latest version-qualified poll at 2026-12-25T10:41:28Z: RUNNING, no provider failure message.
+An already-submitted real full Notebook run is still active; do not dispatch another run while it is active/unknown. Exact identity: kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version 27; run `rkb-vk-comments-monitor-2612251200bfee60`; request key `rkb-comments-v27-bfee6051-261225`; DevCoveer operation `op_7df14bb7069e2e7af659c9df`; job `job_fee6eedde782a38cc34978f7`. Latest version-qualified poll at 2026-12-25T10:45:06Z: RUNNING, no provider failure message.
 
 It starts from the exact accepted v25 SQLite checkpoint: 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, existing private Dataset state v2. Preflight confirmed the 209-source read-only guide registry, authenticated official Kaggle SDK, eight configured/verified text models, `max_requests=80`, Web Search disabled and Web Fetch denied. Five required terminal outputs have not yet been verified, so v25 remains the last accepted data checkpoint and v27 run metrics are UNKNOWN (not zero). Continue the same job/run to terminal, validate all outputs and SQLite/receipt equality, then perform same-window RKB MCP searches for each actual Preview candidate. Keep `goal_done=false` until the full acceptance contract passes.
 
