@@ -33,6 +33,18 @@ The owner's explicit correction supersedes the earlier finite eight-launch rule 
 - **Current code identity before this docs-only sync:** PR #1 is OPEN / unmerged. Live HEAD `f5a6aaecd36c761b8f99906ed903bd47660806e1`; exact blobs remain module `b6807078bf7a7164a0415b0b95db5bb59ae1a4f5`, monitor tests `19ead6a578325e4f99ebf82ecd8b41b72fdd0e27`, Notebook wiring tests `f37da9b99d4e348fc9111875afae6990e0fe9036`, Notebook `00a8ed076e7de27814335a70dd9d05b2a5b057e0`. No executable blob changed in this window. Re-fetch the live PR HEAD and these exact blobs before the next build/run; after this docs commit the branch HEAD will advance.
 - **Next executable step:** after the fresh shared-workspace guard permits a side effect, reconcile the exact v28 builder file and any active/unknown operation, regenerate/validate it against the then-current PR HEAD and exact Dataset v3 checkpoint, and run one full monitor+crawler cycle on the existing kernel. Keep one active/unknown run maximum, keep UR-025 unchanged, and measure the profile backlog without sacrificing shortlist quality.
 
+## Active execution — Kaggle v28 (25 December 2026)
+
+One full monitor+crawler run is currently active. Do not start another run or treat v28 as a checkpoint until its provider is terminal and all five required outputs plus SQLite byte/SHA and runs.metrics_json receipt equality are verified.
+
+- Existing kernel zigomaro/rkb-vk-comments-monitor / ID 154177798; v28 outer run rkb-vk-comments-monitor-261225v28a91c6d.
+- Launcher observer job job_56369bbb04b7cb327e771078; operation op_4d9baca23933f3b6ee744e9f. notebook_pushed at 2026-12-25T12:11:13.385233Z; successive provider polls report QUEUED through 12:14:45.637463Z, no failure_message, local job remains running.
+- v27 remains the latest accepted checkpoint: 1,339,392-byte SQLite / SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a, propagated and byte-readback-verified as existing state Dataset v3.
+- Before dispatch, read-only SQLite audit established 43/43 active candidate_queue rows pass exactly the six UR-025 predicates; no duplicate owner_id+post_id. Social-fit separate counts: 20 appropriate, 1 sensitive, 22 legacy missing, 0 intrusive. Do not coerce the legacy-missing values or the sensitive case to appropriate.
+- v28's static validator passed 23/23 against PR HEAD 9ff88fc804e34ee38e2f4acb0a92d956a98cb74c. Notebook blob remains 00a8ed076e7de27814335a70dd9d05b2a5b057e0, module blob b6807078bf7a7164a0415b0b95db5bb59ae1a4f5; state input is exact Dataset v3. Existing private inputs only; no new Dataset.
+- A previous v28 local-preflight job failed before kernels_push and left no run intent or provider run. It is not the active execution. The one live run is the job/operation above.
+- VK writes/comments/posts/replies=0. PR #1 remains open/unmerged. goal_done=false.
+
 ## 1. Result this goal must deliver
 
 One existing private Kaggle Notebook, launched and controlled through the existing DevCoveer RKB workspace, must repeatedly:
