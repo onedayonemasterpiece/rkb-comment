@@ -423,9 +423,9 @@ After every material observation, metric comparison, visual review, engineering 
 
 Do not defer all notes to the end. Do not leave an important finding only in chat. The next window must inherit accumulated work memory even if the previous chat is no longer visible.
 
-## 20-minute independent-window policy
+## 15-minute collaborative-window policy
 
-At each window, check the last RKB job and actual Kaggle kernel/run state before shared writes or launches. If another window/run is active or uncertain, do read-only source inspection, visual/audit review, metric analysis and append findings to the worklog; do not race writes or start another run. A missing browser tab is not proof a task ended. No mutex, lease or separate scheduler is to be introduced; this is a prompt-level decision. A 20-minute tick is an opportunity for progress, not a demand to launch Kaggle every 20 minutes.
+The Task Launcher cadence is 15 minutes; overlap is intentional and may produce two or three active windows. Every window shares the same end-to-end objective and reads/writes the canonical RKB Comments Slack thread at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329. Do not assign fixed silos: executors independently investigate the whole system, bring different hypotheses/evidence, challenge each other and propose useful improvements. Keep one temporary driver only for the next action/handoff, not as an authority on truth. Use substantive progress about every five minutes; after >5 minutes without it, a new window may take over. Returning executors become contributors. Before any side effect, reconcile actual external job/provider operation status; a quiet chat or missing browser tab does not prove that operation stopped. Keep one active/unknown Kaggle run and one writer per overlapping shared file/branch area; parallel read-only and disjoint work are encouraged. Consensus must emerge from primary evidence, counterarguments and discriminating tests, not voting or agreement rituals. Preserve dissent/UNKNOWN; no silence-as-consent. No new mutex, lease, scheduler, role registry or coordination service: Slack thread plus Worklog/Handoff and existing receipts are sufficient.
 
 ## Current status override — 2026-12-24T13:28:25Z
 
