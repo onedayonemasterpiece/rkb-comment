@@ -2263,3 +2263,29 @@ Five prepared queries were actually executed through `Kalinigrad_base.search`; a
 - PR #1 remains OPEN/unmerged on branch `chatgpt/restore-kaggle-control-plane-20261222`; current HEAD before this docs update `f25e27f4976e3c395c5104b482319a7442f14f46`. v29 executable blobs used at launch: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, module `6e08cec98dffe1f14515762962c2d703478f51fe`, monitor tests `22837f12e0e7720e57ce2f21f1fce0c2d5eaab28`, wiring tests `ddca3b0162d6774bba39c4a42641a6243aba0e89`. Isolated local tests 132/132 PASS; no hosted CI claim.
 - v29 is a valid partial continuation point, not a full comparable cycle. Outstanding: five comparable accepted cycles, two consecutive post-tuning clean audits, final-five per-type backlog non-growth, runtime invocation-level Web Search/Web Fetch isolation, and continued discovery/coverage on both communities and profiles. Effective backlog decreased in both types in this one partial run; this is not final-five acceptance.
 - Next run must start from exact Dataset v5, after fresh recovery snapshot and live PR/blob recheck. Keep one active/unknown Kaggle run, existing kernel slug and official DevCoveer/RKB launcher/SDK. No new infrastructure, no UR-025 weakening, VK writes=0, no merge/deploy. `goal_done=false`.
+
+
+## 9.61. Temporary OpenCode Free Inference Utilization Owner — 25.12.2026
+
+A temporary result-owner responsibility is active in the existing rkb-comments/comments lane. Its purpose is to maximize useful zero-cost OpenCode inference inside the current Kaggle runtime across monitor wall-post triage, crawler/source triage, eligible vision and local RKB PG query/tool/result interpretation. It is separate from the permanent PG→OpenCode steward and global coordination driver; it rotates between recurring windows until its evidence-based graduation criteria pass.
+
+### Measured baseline and implementation gap
+
+- v29: 53 physical model attempts, 44 inference_ok, 8 provider_free_limit, 1 invalid_json (vision). Text pool size eight; all eight configured IDs were used and all exhausted by the end of the run. Monitor triage 27/26/1, source triage 18/18/0; partial stop at post34667.
+- Kaggle-local RKB counters: 14 query strings planned, zero local PG search/tool executions. Planned query count is not actual local inference/search usage.
+- Notebook blob bfc620cd946bee8a0556ba7d194ecc0f5bf6869e hardcodes seven fallback text IDs plus the primary model. The catalogue reader filters returned model records against this same verified-ID allowlist and then restores the static allowlist; newly listed free models are not eligible for automatic dispatch. Existing round-robin and per-run quota handling are useful, but the fixed pool and non-expanding discovery are unresolved.
+- Tool/vision/task support must be verified separately. A successful text smoke does not prove a model can perform OpenCode MCP tool calls or multimodal review. Actual local PG use remains dependent on the PG steward's supported, run-attested restore and OpenCode tool path.
+
+### Role operating contract
+
+The role owns discovery, zero-cost/capability classification, removal of hard-coded pool-size ceilings, fair per-task routing across all runtime-verified free models, quota-aware fallback/continuation, quality/regression tests, per-model/per-task receipts, real Kaggle acceptance and reproducible operations. It must not use paid models, alter credentials/ACLs, copy host auth, pass OPENCODE_API_KEY, weaken UR-025, repeat known quota probes, lose work at provider stops or count external ChatGPT MCP as local PG inference.
+
+Track catalogue candidates, zero-cost proof, signed-out runtime availability, task capabilities, quality qualification, each model×variant×task×status attempt, successes/quota/timeouts/errors, latency/token data when available, completed logical tasks, posts/source samples assessed, actual PG invocations/executions/passages and persisted backlog. Raw ledger and rollups reconcile. Optimize useful successful inference and throughput, not failed attempts or redundant calls.
+
+### Rotation
+
+Use the single canonical Slack thread with [FREE-INFERENCE ROLE CLAIM], [FREE-INFERENCE ROLE HEARTBEAT], [FREE-INFERENCE ROLE REVIEW], [FREE-INFERENCE ROLE HANDOFF], [FREE-INFERENCE ROLE TAKEOVER] and [FREE-INFERENCE ROLE RESULT]. No holder, stale heartbeat >5 minutes or handoff without successor requires immediate takeover by the next arriving window, independently of global-driver and PG-steward liveness. At least one claim/takeover and substantive evidence-backed progress/review must occur in every rolling block of three 15-minute window starts (45 minutes); after at most three consecutive starts the current holder hands the role to another available executor. The role and its rotation live only in existing Slack, AGENTS, current Handoff, Worklog and role charter; no registry, queue, lease, scheduler or bot is added.
+
+Detailed charter: [docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md](docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md). Model inventory and current technical state: [docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md). The role is NOT complete until all current free candidates are classified, all compatible verified zero-cost models are fairly scheduled with no fixed pool ceiling, local PG tasks use the same appropriate free pool, five comparable real run ledgers reconcile and two audited post-tuning runs preserve existing quality gates.
+
+Documentation/coordination updates only in this checkpoint. No executable source, Notebook, model inference, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed. Do not treat this role setup as technical acceptance.
