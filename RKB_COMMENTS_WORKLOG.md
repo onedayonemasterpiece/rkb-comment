@@ -2355,3 +2355,41 @@ Goal: `rkb-comments`; lane: `comments`; Launcher job: `f1b403d5-f6e0-495f-b154-f
 ### Next executable step
 
 Continue bounded offline verification only, selecting one remaining acceptance gap and keeping strict UR-025. Reconcile any newer provider receipt before further action. Live commissioning cannot resume within the exhausted 8/8 budget; it requires a materially changed validation condition and a new finite owner-authorized Kaggle attempt budget. Do not treat this as an access or credential failure.
+
+
+## Window 52 — historical RKB Preview receipt audit and current-state reconciliation (2026-12-25)
+
+Goal: `rkb-comments`; lane: `comments`; Task Launcher job: `fa60cb37-c2fa-407c-9d81-31780ef6672d`.
+
+### Authoritative provider and code state
+
+- PR #1 was fetched live at HEAD `449aafe184d55238a7de765e8c4fabd9e89b14c1`, OPEN / unmerged, branch `chatgpt/restore-kaggle-control-plane-20261222`. Compare with tested code anchor `802d7298b82405dca8a36908d46e516c6314bb28`: **31 ahead / 0 behind**. Six changed paths are README, RESTORE_CONTEXT, root Worklog, Handoff, SHORTLIST_GOAL and `tests/test_notebook_wiring.py`; no runtime module or Notebook source path changed.
+- Exact executable blobs remain module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`, Notebook `134599830c487c7b317a9667843951cd692ac268`, monitor tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`, wiring tests `7d845781a0d9f61edfb49cffb5259b1fadb1d52e`. The current wiring test blob is the one covered by Window 51's exact-snapshot suite **132/132 PASS** (job `job_00118974386e5ed8272c565e`, operation `op_e247f0c7541a811a39e61098`). No executable blob changed since that run; this window did not rerun tests. Offline tests are not Kaggle/runtime inference and no GitHub Actions CI pass is claimed.
+- DevCoveer `recovery_snapshot` for `regional-knowledge-base` returned `uncertain_operations=[]`; the recent operation inventory contains only the saved validation-snapshot/test activity after v26, no later Kaggle push/run/Dataset/kernel mutation. Shared `regional-knowledge-base` tracked workspace was not changed in this window.
+
+### Checkpoint and failed-attempt reconciliation
+
+- Latest valid checkpoint remains v25 run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Attestation `op_ac7fdd5f4f92d13cfccd6d7c` still reports **11/11 true**, including exact byte/hash/readback, SQLite integrity, required outputs and exact `runs.metrics_json` / run-receipt equality; official SDK Dataset v2 readback `op_df2cb3d1f9ae9ef14441eeb8` matches.
+- v26 remains final attempt **8/8**, provider terminal ERROR / outer observer TIMEOUT; operation `op_77c48928ccbd492f8482a4cb`, job `job_019b5e04e875f130eab3729c` terminal failed. Official manifest is empty and five required outputs are absent. Recovered SQLite remains diagnostic only, not a checkpoint. No retry, v27 or ninth push.
+- No new Kaggle run occurred, so this window has no new monitor/crawler metric row. Keep v25 as the latest real-run scoreboard: 11 VK requests; monitor walls 0/0; one community root page; 21 new profile IDs; source samples 5 attempts / 4 assessed / 1 error; community backlog 89→88; profile backlog 321→339; Preview 0; candidate queue pending 12→12; no current RKB search was due. Preserve the 660-byte interrupted sample `-216591354`, root `14434964`, relation `subscriptions`.
+
+### Historical Preview RKB evidence reconciliation
+
+- Audited the three persisted ChatGPT-side evidence reports at the current PR branch. Together they cover **25 distinct Preview candidates with 25 candidate-level permalink/query sections and 47 actual authorized `Kalinigrad_base.search` calls; 47/47 returned `status=ok`, 0 search failures**:
+  - v13: 4 candidates / 5 calls;
+  - v21: 9 candidates / 18 calls;
+  - v22: 3 candidates / 6 calls;
+  - v18: 6 candidates / 12 calls;
+  - v23: 3 candidates / 6 calls.
+- Exact evidence files and current blob SHAs: `docs/research/RKB_PREVIEW_EVIDENCE_v13_v21_v22_20261224.md` — `78f5443197e057f7fc4de648c1a84d5eb4a76d09` (16 candidate IDs, 16 permalinks, 29 calls); `docs/research/RKB_PREVIEW_EVIDENCE_v18_20261225.md` — `23172a1624ac81a499db3b5c5bb9a9573df3b33d` (6 candidates, 12 calls); `docs/research/RKB_PREVIEW_EVIDENCE_v23_20261224.md` — `7a566025b071899f0a41569b60f5391a4af1fee0` (3 candidates, 6 calls).
+- Older v13 and v18 Notebooks predate persisted `rkb_queries`; the reports explicitly identify their query plans as reconstructed from the saved posts, not as recovered original plans. v21/v22/v23 report the prepared query strings and returned passage/source/page classifications. The evidence reports preserve direct, contextual-only, incidental and not-found outcomes; none relaxes UR-025 or makes a candidate comment-ready automatically.
+- The v18 report documents four subsequent read-only `fetch` attempts rejected with `invalid_query / invalid_input` because a search-result URN was supplied instead of the native search `id`. These are **not** counted as search calls or successful fetches; the original search requests all succeeded and their returned excerpts/bibliographic locators remain the cited evidence. No generic Web Search/Web Fetch, RKB database write, VK write or candidate-status mutation occurred.
+- v25 Preview count is 0 and v26 has no official Preview outbox; therefore no new candidate-specific RKB search was due in this window. Every future Preview still requires all prepared `rkb_queries` to be executed in the same ChatGPT window and recorded before comment-ready handoff.
+
+### Safety and continuation
+
+- No VK API writes/comments/posts/replies (**VK write actions = 0**); no RKB database write; no Kaggle push/run/Dataset/kernel mutation; no PR merge or deployment.
+- Acceptance remains incomplete: post-fix valid live run; five comparable accepted cycles; two consecutive clean post-tuning audits; final-five backlog non-growth separately for communities/profiles; live eight-model request distribution; runtime Web Search/Web Fetch isolation; and same-window RKB receipts for every future Preview remain unproven.
+- The finite Kaggle attempt budget is exhausted at **8/8**. Continue bounded offline verification only; do not retry v26, launch v27 or exceed the budget. This is not a credential/access blocker and requires no owner troubleshooting. `goal_done=false`.
+- Next step: continue a narrow offline audit of one remaining acceptance gap, retaining strict UR-025 and the saved interrupted sample. Live commissioning requires a materially changed validation condition and a new finite owner-authorized attempt budget.
+
