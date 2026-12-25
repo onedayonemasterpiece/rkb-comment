@@ -88,13 +88,13 @@ class NotebookSourceSyncTests(unittest.TestCase):
         exec(compile(ast.Module(body=helpers, type_ignores=[]), "opencode-catalog-helpers", "exec"), namespace)
 
         def model(model_id, *, input_price=0, output_price=0, input_modalities=None,
-                  output_modalities=None, variants=None):
+                  output_modalities=None, variants=None, cost=None):
             return {
                 "id": model_id,
                 "name": model_id,
                 "owned_by": "opencode",
                 "type": "chat",
-                "cost": {"text": {
+                "cost": cost if cost is not None else {"text": {
                     "input": {"price": input_price},
                     "output": {"price": output_price},
                 }},
@@ -112,16 +112,29 @@ class NotebookSourceSyncTests(unittest.TestCase):
             model("unknown-output", output_price=None),
             model("non-text-output", output_modalities=["image"]),
             model("paid-variant", variants={"fast": {"cost": {"text": {"output": {"price": 0.02}}}}}),
+            model("paid-cache", cost={"text": {
+                "input": {"price": 0, "cache": {"read": 0.001}},
+                "output": {"price": 0},
+            }}),
+            model("unknown-cache", cost={"text": {
+                "input": {"price": 0, "cache": {"write": None}},
+                "output": {"price": 0},
+            }}),
         ]
-        catalog = namespace["_opencode_catalog_models"]({"data": free_models + excluded_models})
-        self.assertEqual(len(catalog), 16)
+        paid_image_only = model("paid-image", cost={
+            "text": {"input": {"price": 0}, "output": {"price": 0}},
+            "image": {"input": {"price": 0.2}},
+        })
+        catalog = namespace["_opencode_catalog_models"]({"data": free_models + excluded_models + [paid_image_only]})
+        self.assertEqual(len(catalog), 19)
         candidates = [item for item in catalog if item["free_text_candidate"]]
         pool = namespace["_opencode_text_model_pool"](candidates)
-        self.assertEqual(len(pool), 12)
-        self.assertEqual(pool, [f"opencode/catalog-free-{index}" for index in range(12)])
+        self.assertEqual(len(pool), 13)
+        self.assertEqual(pool, [f"opencode/catalog-free-{index}" for index in range(12)] + ["opencode/paid-image"])
         by_id = {item["model_id"]: item for item in catalog}
-        for model_id in ("paid-output", "unknown-output", "non-text-output", "paid-variant"):
+        for model_id in ("paid-output", "unknown-output", "non-text-output", "paid-variant", "paid-cache", "unknown-cache"):
             self.assertFalse(by_id[f"opencode/{model_id}"]["free_text_candidate"])
+        self.assertTrue(by_id["opencode/paid-image"]["free_text_candidate"])
         self.assertEqual(by_id["opencode/catalog-free-0"]["cost"], free_models[0]["cost"])
         self.assertEqual(by_id["opencode/catalog-free-0"]["capabilities"], {"tools": False})
         self.assertIn(
