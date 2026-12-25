@@ -2272,3 +2272,34 @@ Goal: `rkb-comments`; lane: `comments`; Launcher job: `8e77822d-d78e-44c9-af95-2
 - No VK API writes/comments/posts/replies (**VK write actions = 0**); no RKB MCP/DB writes; no Dataset/kernel mutation; no PR merge or deployment. Shared `regional-knowledge-base` tracked workspace was not changed by this window.
 - Acceptance remains incomplete: post-fix valid live run, five comparable accepted cycles, two consecutive final audits, final-five community/profile backlog non-growth, live eight-model distribution and post-fix runtime Web Search/Web Fetch isolation remain unproven. Goal remains `goal_done=false`.
 - This documentation sync records the pre-sync PR pointer only; the new docs commit advances the branch HEAD. The next window must fetch PR #1 HEAD live again before branch-dependent work.
+
+## Window 49 — eight-model text runner regression and v26 terminal reconciliation (2026-12-25T02:38:21.253Z)
+
+Goal: `rkb-comments`; lane: `comments`; Launcher job: `330dc010-b6b3-41e5-8e8a-32c3292d46a1`.
+
+### Authoritative provider state and checkpoint
+
+- Current PR #1 was fetched live at pre-documentation HEAD `b8f7452e7b2480a71082420e49986b36305663b2`, OPEN / unmerged, branch `chatgpt/restore-kaggle-control-plane-20261222`. Compare with tested code-bearing commit `802d7298b82405dca8a36908d46e516c6314bb28`: **20 ahead / 0 behind**. Exactly six paths are changed relative to that code anchor: the five continuity/status documents plus `tests/test_notebook_wiring.py`. No runtime module or Notebook code changed in this window.
+- Latest valid data checkpoint remains v25, run `rkb-vk-monitor-20261224T181807Z`, provider COMPLETE / inner monitor PARTIAL; SQLite **1,220,608 bytes**, SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`. Attestation `op_ac7fdd5f4f92d13cfccd6d7c` passed **11/11**; official Kaggle SDK readback `op_df2cb3d1f9ae9ef14441eeb8` independently matched Dataset v2 bytes/hash and `PRAGMA integrity_check=ok`.
+- v26 remains attempt **8/8** and invalid: kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798), run `rkb-vk-comments-monitor-2612243623c2a6v8`, request key `rkb-comments-v26-3623c2a6`; official provider terminal ERROR, outer launcher observer TIMEOUT. Operation `op_77c48928ccbd492f8482a4cb` was reconciled to DevCoveer job `job_019b5e04e875f130eab3729c`, whose terminal state is `failed`. Official manifest is empty and all five required outputs are absent: Preview outbox, run receipt, SQLite, model inventory and triage audit. Recovered SQLite (1,261,568 bytes; SHA-256 `9aefa96e7e26fb175878e231963c04315cadd1a85d0257b639dd405292c3f7d`) remains diagnostic only and is not a checkpoint.
+- No current active/UNKNOWN v26 job remains. No retry, v27 or ninth Kaggle push is permitted; the finite budget is exhausted at 8/8. No credentials/access intervention is required.
+
+### Bounded technical progress
+
+- Current Notebook runtime code configures primary `opencode/big-pickle` plus seven experimentally verified alternatives, deduplicated to eight IDs. Existing tests checked pool composition and rotation helper behaviour on a small fixture, but did not exercise the actual `_run_opencode_json` success path across all eight configured models.
+- Added one focused regression to `tests/test_notebook_wiring.py`: it extracts the real Notebook AST assignments and `_run_opencode_json` helpers, executes eight sequential text decisions, and asserts one physical `inference_ok` call per configured model in pool order, exact raw usage-ledger reconciliation, rotation wrap to index 0, correct last-used model, and no exhausted models.
+- New test commit: `b8f7452e7b2480a71082420e49986b36305663b2`; new exact test-file blob: `7d845781a0d9f61edfb49cffb5259b1fadb1d52e`. Unchanged executable blobs: Notebook `134599830c487c7b317a9667843951cd692ac268`; runtime module `a9006ea98ca6226d3985d61ba0c15857c6841c3c`; monitor tests `7947a8c2f8802b66c056653582b6ae5daa5ea9d5`.
+- Focused new regression: **1/1 PASS**, job `job_907760404e19e603dc88cc1e`, operation `op_781f05faaec5a672787160bb`. Full isolated unit + Notebook wiring suite: **132/132 PASS**, exit code 0, duration 8.063 s, job `job_a9c65b7dc782465274b11178`, operation `op_14ddf917835aeb6ab9866e90`. Test ran from the retained untracked validation snapshot under the shared workspace; only that untracked test snapshot was edited, with guarded expected HEAD/workspace digest. No tracked `regional-knowledge-base` file changed.
+- This is offline code-level regression evidence only. v25's actual run recorded pool size 7 and does not prove a live eight-model request distribution. No new Kaggle run was created.
+- GitHub pull_request workflow lookup and combined commit status for the current PR head returned no run/status. **CI is not claimed.** PR #1 remains OPEN / unmerged. The compare shows only five docs and the new test file changed; no Notebook/module implementation change.
+
+### Existing evidence and acceptance gaps
+
+- Historical authorised ChatGPT-side RKB searches remain **47/47 successful** across v13/v18/v21/v22/v23. v25 Preview count is 0 and v26 has no official Preview outbox, so no RKB MCP search was due in this window. Future Preview candidates still require same-window searches for every prepared `rkb_queries`.
+- v25 crawler backlog remains 339 pending profiles and 88 pending communities; cumulative five-run profile backlog was 253→339 (+86), communities 106→88 (−18). No new run means no backlog delta and no basis for cap tuning.
+- Still unproven: a post-fix valid live run; five comparable accepted cycles; two consecutive final audited runs without confirmed unresolved FP/FN; final-five backlog non-growth independently by communities/profiles; live eight-model physical distribution and post-fix runtime Web Search/Web Fetch isolation; candidate-specific RKB MCP receipts for every future Preview.
+- No Kaggle push/run/version or Dataset/kernel mutation; no VK API writes/comments/posts/replies (**VK write actions = 0**); no RKB MCP call or database write; no merge/deploy. Shared `regional-knowledge-base` tracked workspace was preserved. Goal remains active/incomplete: `goal_done=false`.
+
+### Next executable step
+
+Continue bounded offline verification only, using the new eight-model runner regression as a durable code-level baseline. Reconcile any newly appearing provider receipt before further work; do not start a Kaggle run without a materially changed live-validation condition and a new finite owner-authorized attempt budget.
