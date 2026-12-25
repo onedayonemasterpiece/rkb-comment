@@ -106,7 +106,7 @@ The deliverable is an accurate, durable, deduplicated queue and an exact shortli
 - Full downstream comment drafting and bibliography preparation remain outside the monitor/crawler lane; bounded RKB evidence screening for every shortlisted candidate is included and mandatory.
 - Publishing comments/posts, replies, VibePublish writer integration, publish-rate limits and production writer activation.
 - Comment style-guide tuning and comment-text quality criteria.
-- Building a separate local PostgreSQL/BGE RKB reader or bypassing the existing controller-issued restore/identity boundary.
+- Building an independent/parallel PostgreSQL-BGE reader or bypassing the existing controller-issued restore/identity boundary remains excluded. The owner's later decision explicitly brings the supported local PG→OpenCode path in the same Kaggle Notebook into scope; see the PG accountability and evidence sections above.
 - A new service, scheduler, broker, database, durable inbox, second queue or alternate launcher.
 
 Do not expand this goal into end-to-end comment production. The downstream ChatGPT workflow receives the shortlist and decides what to write and publish. This Notebook only discovers, filters, selects and hands off posts.
@@ -115,7 +115,7 @@ Do not expand this goal into end-to-end comment production. The downstream ChatG
 
 - Исходные посты и сведения о сообществах/профилях поступают через read-only VK API.
 - Первичная triage-модель анализирует переданные ей данные; самостоятельный интернет-поиск не входит в цикл. OpenCode Web Search/Web Fetch остаются запрещены.
-- Исторические свидетельства для shortlist-кандидатов обязательно проверяются через существующий авторизованный RKB MCP Kalinigrad_base.search на этапе ChatGPT handoff. Для каждого кандидата выполняются все подготовленные rkb_queries (обычно не более двух), сохраняются реальные passages, source title/year/locator/citation и оценка связи с темой поста.
+- Основной evidence path для shortlist-кандидатов — OpenCode tools непосредственно к run-attested локальному PostgreSQL РКБ в том же Kaggle Notebook; фиксируются tool invocation, фактическое исполнение, passages/source IDs, source title/year/locator/citation и связь с темой. Пока local PG не READY, кандидаты остаются pending/unavailable для локального evidence. Внешний ChatGPT MCP допустим только как отдельный вспомогательный источник и не засчитывается как local PG execution.
 - Локальный RKB reader внутри Kaggle используется только при фактической доступности через существующий controller-issued read-only путь. Его unavailable не отменяет обязательный отдельный RKB MCP этап и не может считаться выполненной проверкой.
 - Если RKB MCP сам недоступен, кандидат остаётся pending/unavailable; не выдавать его за fact-checked и не подменять generic Web Search. OpenCode Web Search должен быть отключён, Web Fetch запрещён. Промпт сам по себе не считается техническим ограничением.
 
