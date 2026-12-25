@@ -905,11 +905,13 @@ class VKMonitorTests(unittest.TestCase):
             triage_order.append(f"source:{sample['user_id']}")
             return {"decision": "include", "reason": "fixture"}
 
+        audit_rows = []
         result = run_preview_cycle(
             reader, store, "partial-opencode-run",
             wall_sources=2, wall_pages=1, discovery_pages=1,
             profile_samples=1, posts_per_source=1,
             triage_post=triage_post, triage_source=triage_source,
+            audit_post=lambda post, source, prefilter, triage: audit_rows.append((post["id"], dict(triage))),
         )
         self.assertEqual(result["status"], "partial")
         self.assertEqual(result["metrics"]["stop_reason"], "provider_free_limit")
@@ -931,6 +933,8 @@ class VKMonitorTests(unittest.TestCase):
             "groups.getMembers", "users.get", "wall.get", "wall.get", "wall.get"
         ])
         self.assertEqual(triage_order, ["source:101", "post:500", "post:700"])
+        self.assertEqual(audit_rows[-1][0], 700)
+        self.assertEqual(audit_rows[-1][1]["diagnostic"], "post 700")
         self.assertEqual(
             store.db.execute("SELECT status FROM runs WHERE run_id='partial-opencode-run'").fetchone()["status"],
             "partial",
