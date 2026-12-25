@@ -26,7 +26,7 @@ The existing DevCoveer RKB launcher already submitted one real full Notebook run
 - Next action: continue observing the same `job_fee6eedde782a38cc34978f7` / run ID to provider terminal status; then validate all five required outputs, exact SQLite bytes/SHA/integrity and `runs.metrics_json` equality to the run receipt. Run the separate authorized RKB MCP searches in this same window for every actual Preview candidate. Keep one active run maximum.
 
 - **Additional recovery reconciliation (10:43 UTC):** operation `op_56ead2e51c8064c639147917` was marked outcome-unknown by the recovery ledger, but exact `operation_get` returned `error_category=invalid_input` and no child job ID. Project job inventory shows only the already-known v27 observer as running; read-only Git state remains at pre-existing main HEAD/dirty workspace, with no staged changes. This was a rejected diagnostic invocation, not a Kaggle action. v27 remains the only active execution.
-- Latest confirmed poll at 10:45:06 UTC: version 27 remains `RUNNING`, with no failure message; no terminal run outputs have been validated.
+- Latest confirmed poll at 10:47:48 UTC: version 27 remains `RUNNING`, with no failure message; no terminal run outputs have been validated.
 
 ### Последний реальный Kaggle run — v25 (24.12.2026 UTC)
 
