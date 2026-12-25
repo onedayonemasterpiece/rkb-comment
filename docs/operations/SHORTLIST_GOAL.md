@@ -721,3 +721,17 @@ This is a repository code-verification event, NOT a monitor/crawler run and must
 - Existing compileall and full unittest steps both passed. Exact log: Ran 133 tests in 0.580s, OK; dynamic zero-cost catalogue and fallback tests both passed.
 - The one-line workflow change adds the current feature branch to the existing push branch filter. No monitor, crawler, VK, model inference, Dataset or PG action was performed.
 - Live model runtime/cost/capabilities and all monitor acceptance criteria remain unchanged and open; see Worklog §9.68 and current Handoff.
+
+
+## Latest real-run observation — v30 partial monitor/crawler cycle; state Dataset v6 (25 December 2026)
+
+This section supersedes the older v29 live-run pointer above. v30 is a verified partial run, not a fully accepted comparable cycle.
+
+- Kernel: existing private zigomaro/rkb-vk-comments-monitor (ID 154177798), Kaggle version 30; outer run rkb-vk-comments-monitor-261225v30bfc620, inner run rkb-vk-monitor-20261225T162847Z. Provider COMPLETE; inner monitor PARTIAL at monitor_wall_triage/provider_free_limit. Observer operation op_3112d6a273d5a9f0e7be40dd, job job_07df84b87ae16e8daea1d552.
+- Five required outputs exist. Launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. SQLite is 1,572,864 bytes, SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; receipt-to-run-row metrics match exactly and SQLite integrity is OK. The exact continuation input is state Dataset v6 zigomaro/rkb-vk-comments-state-26122416448f1c3e (READY/readback verified).
+- Guide registry: 209 identities (110 communities, 99 profiles). Monitor roster communities 122→123, profiles 98→99. Wall scan: 19 pages, 1,900 items, 21 skipped, 19 new; prefilter 19/0; OpenCode triage 19 attempted/18 assessed/1 error; keep/maybe/exclude 4/4/10; UR-025 gate 4 pass/0 reject.
+- Crawler: registry communities 112→130 (+18), profiles 436→436. Community roots 0; profile roots 1. Sample processing 20 attempts/19 complete/1 blocked/90 posts; source triage 19/19, included/reviewed/excluded/blocked 2/10/7/1. Effective pending backlog: communities 72→86 (+14), profiles 374→368 (−6), combined +8. Candidate queue 31 before, 4 enqueued/claimed, 37 after claim, 35 after run; Preview 4.
+- OpenCode physical requests 49: 37 success, 8 provider quota, 2 timeout, 2 invalid JSON. Legacy text pool8 all exhausted; vision2 attempted/0 complete/2 unavailable. Local RKB had 16 planned intents but 0 actual OpenCode local-tool invocations, 0 PG executions and 0 passages. All four Preview candidates remain pending/unavailable, not not_found.
+- VK requests 60; VK writes/comments/posts/replies 0.
+
+Acceptance: v30 is partial and is NOT counted as one of the five comparable full cycles. Backlog increased by 8 combined and community backlog by 14; the required final-five non-growth test is not satisfied. Two clean post-tuning audits, local PG tool/passages, Web Search/Web Fetch source-isolation post-fix run, and FIOO runtime graduation remain outstanding. Use Dataset v6 for the next executable cycle; do not fall back to v5. No merge/deploy; goal_done=false.
