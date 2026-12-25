@@ -1,3 +1,21 @@
+# CURRENT OVERRIDE — PG producer-chain has no same-run mounted Dataset observation; FIOO pool review recorded (25 December 2026 ~22:55 EET)
+
+## Latest window and exact evidence
+
+Window c5737d0d-39d6-4d5a-b10f-7f1506814a98 fully read the canonical Slack root before other project tools and independently took over PG steward + Free Inference Owner after both evidence heartbeats exceeded five minutes. Global driver was live at entry and this window remained contributor. Evidence-bearing review and role heartbeat are in the same root thread (message 1798231801.798859).
+
+- **PR #1:** OPEN/unmerged; exact live HEAD c62d58f73b9f6a8e964115f74387b7322d5822ea; current executable blobs module 0d97e1bca22528d1eab809afc4a44b8b05c123fb, monitor tests 29f10ae40698592ebeb2a814fe8179a660e9741e, Notebook wiring tests 03d52bfbbdc48dd588140094c95de1e39460f177, Notebook c8a23123e2f3350f1668af2af9bf09038a1a11ad. This window did not edit the peer-owned monitor implementation.
+- **Data checkpoint:** v30 / state Dataset v6 remains the latest accepted SQLite checkpoint. Provider COMPLETE / inner PARTIAL at provider_free_limit; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. v30 is not a full comparable cycle; four Preview rows remain pending/unavailable for local PG evidence.
+- **PG→OpenCode:** upstream RKB main 3094559c08d260266079f854112a73fc498547aa. Controller/Stage0 observe saved Notebook source and prelaunch Dataset metadata, not same-run mounted Dataset version. WSS ATTACH contains no Dataset observation; dispatch sends a signed exact-version download_ticket but no dataset_base/dataset_observation. Native consumer requires independently observed mounted ref/version + Notebook version + run_id; exact test asserts current dispatch omits both fields. PG remains NOT READY (local model-originated calls0, PG executions0, passages0). Do not self-attest or bypass native restore.
+- **Free inference:** dynamic text catalogue pool is unbounded when catalogue retrieval succeeds; v30 catalogue GET was 403, so only historical fallback8 was used/exhausted (49 attempts = 37 success / 8 quota / 2 timeout / 2 invalid JSON). Text price/modalities do not qualify tool/vision/context or quality. Vision is configured for at most two IDs; extra vision coverage remains UNKNOWN. FIOO NOT GRADUATED; no probes/paid inference.
+- No Kaggle push/run, Dataset publication, inference, PG/SQL, VK API/write, ACL/credential change, merge or deployment. VK writes0. goal_done=false.
+
+## Next PG action
+
+Identify whether the official Kaggle API/SDK exposes provider-originated same-run attached Dataset ref+version that can be bound to the saved Notebook version and run_id. If so, wire only that supported observation through the existing controller→WSS→native prepare path with positive and mismatch tests. If not, retain NOT READY and produce a reviewed boundary proposal; never infer version from Stage0 intent or mount path.
+
+---
+
 # CURRENT OVERRIDE — metric split is committed and exact-head CI is green; staged v31 runtime inputs remain stale and must not be pushed until rebuilt (25 December 2026 ~22:25 EET)
 
 ## Current window evidence — retry liveness review and PG/FIOO checkpoints (25 December 2026)
