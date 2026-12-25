@@ -245,39 +245,74 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertIn('config.get("wall_sources_per_run", 28)', cycle)
         self.assertIn('config.get("discovered_sources_per_run", 20)', cycle)
 
-    def test_notebook_groups_physical_opencode_usage_by_model_task_and_status(self):
+    def test_notebook_groups_physical_opencode_usage_by_model_variant_task_and_status(self):
         from prototype.vk_monitor import summarize_opencode_model_usage
 
         rows = [
-            {"model_id": "opencode/deepseek-v4.1-flash-free", "context": "post 10", "status": "inference_ok"},
-            {"model_id": "opencode/deepseek-v4.1-flash-free", "context": "post 11", "status": "inference_ok"},
-            {"model_id": "opencode/deepseek-v4.1-flash-free", "context": "post 12", "status": "provider_free_limit"},
-            {"model_id": "opencode/big-pickle", "context": "new source -4", "status": "inference_error"},
-            {"model_id": "opencode/mimo-v2.6-flash-free", "context": "visual post 9", "status": "timeout"},
-            {"model_id": "opencode/big-pickle", "context": "RKB evidence review post 1", "status": "invalid_json"},
+            {"model_id": "opencode/deepseek-v4.1-flash-free", "variant": None, "task_type": "post", "context": "post 10", "status": "inference_ok"},
+            {"model_id": "opencode/deepseek-v4.1-flash-free", "variant": None, "task_type": "post", "context": "post 11", "status": "inference_ok"},
+            {"model_id": "opencode/deepseek-v4.1-flash-free", "variant": "fast", "task_type": "post", "context": "post 12", "status": "inference_ok"},
+            {"model_id": "opencode/deepseek-v4.1-flash-free", "variant": None, "task_type": "post", "context": "post 13", "status": "provider_free_limit", "retry_after_ms": 2100},
+            {"model_id": "opencode/big-pickle", "variant": None, "task_type": "source", "context": "new source -4", "status": "inference_error"},
+            {"model_id": "opencode/mimo-v2.6-flash-free", "variant": None, "task_type": "vision", "context": "visual post 9", "status": "timeout"},
+            {"model_id": "opencode/big-pickle", "variant": None, "task_type": "rkb_evidence", "context": "RKB evidence review post 1", "status": "invalid_json"},
+            {"model_id": "opencode/unknown", "context": "post 99", "status": "invalid_json"},
         ]
         summary = summarize_opencode_model_usage(rows)
         grouped = {
-            (row["model_id"], row["task_type"], row["status"]): row["attempts"]
+            (row["model_id"], row["variant"], row["task_type"], row["status"]): row["attempts"]
             for row in summary["groups"]
         }
         self.assertEqual(summary["total_attempts"], len(rows))
         self.assertEqual(sum(grouped.values()), len(rows))
+        self.assertEqual(rows[3]["retry_after_ms"], 2100)
         self.assertEqual(grouped, {
-            ("opencode/big-pickle", "rkb_evidence", "invalid_json"): 1,
-            ("opencode/big-pickle", "source", "inference_error"): 1,
-            ("opencode/deepseek-v4.1-flash-free", "post", "inference_ok"): 2,
-            ("opencode/deepseek-v4.1-flash-free", "post", "provider_free_limit"): 1,
-            ("opencode/mimo-v2.6-flash-free", "vision", "timeout"): 1,
+            ("opencode/big-pickle", None, "rkb_evidence", "invalid_json"): 1,
+            ("opencode/big-pickle", None, "source", "inference_error"): 1,
+            ("opencode/deepseek-v4.1-flash-free", None, "post", "inference_ok"): 2,
+            ("opencode/deepseek-v4.1-flash-free", "fast", "post", "inference_ok"): 1,
+            ("opencode/deepseek-v4.1-flash-free", None, "post", "provider_free_limit"): 1,
+            ("opencode/mimo-v2.6-flash-free", None, "vision", "timeout"): 1,
+            ("opencode/unknown", None, "unknown", "invalid_json"): 1,
         })
+        embedded = "".join(next(cell["source"] for cell in json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))["cells"] if cell.get("id") == "rkb-embedded-sources"))
+        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["42421eaf1df61c370783bd9c8803e181bccd975f"])
 
+    def test_notebook_records_explicit_opencode_dimensions_for_every_cli_attempt(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
-        embedded = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-embedded-sources"))
-        cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
-        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["eb0cffb574ad1d4b0c19a43766f8c16cc795ad22"])
-        self.assertIn('"summarize_opencode_model_usage"', embedded)
-        self.assertIn('"opencode_model_usage": model_usage', cycle)
-        self.assertIn('"opencode_model_usage_summary": summarize_opencode_model_usage(model_usage)', cycle)
+        cells = {cell.get("id"): "".join(cell.get("source", [])) for cell in notebook["cells"]}
+        runtime, cycle = cells["rkb-opencode-runtime"], cells["rkb-filter-and-opencode"]
+        tree = ast.parse(runtime)
+        run = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_run_opencode_json")
+        appends = [
+            node for node in ast.walk(run)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "append" and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "OPENCODE_MODEL_USAGE"
+        ]
+        self.assertEqual(len(appends), 6)
+        fields_by_call = [
+            {key.value: value for key, value in zip(call.args[0].keys, call.args[0].values) if isinstance(key, ast.Constant)}
+            for call in appends
+        ]
+        for fields in fields_by_call:
+            self.assertTrue({"model_id", "task_type", "variant", "context", "status"} <= set(fields))
+            self.assertIsNone(fields["variant"].value)
+            self.assertEqual(fields["task_type"].id, "task_type")
+        quota_rows = [fields for fields in fields_by_call if "retry_after_ms" in fields]
+        self.assertEqual(len(quota_rows), 2)
+        self.assertTrue(all(isinstance(row["retry_after_ms"], ast.Name) and row["retry_after_ms"].id == "retry_after_ms" for row in quota_rows))
+        dispatches = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_run_opencode_json"
+        ]
+        task_types = [
+            next((keyword.value.value for keyword in call.keywords if keyword.arg == "task_type"), None)
+            for call in dispatches
+        ]
+        self.assertCountEqual(task_types, ["post", "source", "vision", "rkb_evidence"])
+        for task in ("post", "source", "vision", "rkb_evidence"):
+            self.assertIn(f'row.get("task_type") == "{task}"', cycle)
 
     def test_notebook_embeds_exact_editor_guard_source(self):
         expected = (ROOT / "prototype/comment_quality.py").read_text(encoding="utf-8")
