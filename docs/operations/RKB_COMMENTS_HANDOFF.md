@@ -11,7 +11,7 @@
 - UR-029's workload and model request counters remain required: e.g. crawler sample attempts and physical OpenCode model requests are real metrics. The prohibited counter is specifically a separate count of Kaggle launches/push attempts.
 - The latest valid checkpoint remains v25 until a newer run independently passes required-output, exact SQLite byte/SHA and receipt/DB metrics equality checks. v26's recorded failure is historical evidence only; it is not an operational ceiling.
 
-## Active Kaggle run — v27 (observed 2026-12-25T10:41:28Z)
+## Active Kaggle run — v27 (observed 2026-12-25T10:45:06Z)
 
 The existing DevCoveer RKB launcher already submitted one real full Notebook run before this window; this window adopted and reconciled that exact run and did not dispatch another push.
 
@@ -20,12 +20,13 @@ The existing DevCoveer RKB launcher already submitted one real full Notebook run
 - Exact launch source: PR #1 HEAD `bfee605133ed862ffe55b4ca717feac5c25fc797`; Notebook Git blob `00a8ed076e7de27814335a70dd9d05b2a5b057e0`; module commit embedded by the launcher `25320dbc1a1f634a1f132e17a61c45d540dc3dc5`.
 - Input continuity: the only checkpoint input is the accepted v25 SQLite, 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`, carried by existing private Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` version 2. Existing private secret/key inputs v1 and state v2 were reused; launcher records `new_datasets_created=0`. SDK Dataset readback matched the exact checkpoint bytes/hash. The normal `KAGGLE_RKB_USERNAME` / `KAGGLE_RKB_KEY` path authenticated; credentials were not disclosed.
 - Preflight verified the read-only active guide roster: 209 sources (110 communities / 99 profiles); clean signed-out OpenCode; primary plus seven previously verified text alternatives (pool size 8); notebook request budget `max_requests=80`; Web Search disabled and Web Fetch denied. No OpenCode API key was supplied.
-- Provider history: `QUEUED` from 10:08:04 UTC, `RUNNING` from 10:13:39 UTC. Latest exact v27 poll at 2026-12-25T10:41:28Z: provider `RUNNING`, empty failure message; DevCoveer job remains `running`. This is a live execution, not a terminal result.
+- Provider history: `QUEUED` from 10:08:04 UTC, `RUNNING` from 10:13:39 UTC. Latest exact v27 poll at 2026-12-25T10:45:06Z: provider `RUNNING`, empty failure message; DevCoveer job remains `running`. This is a live execution, not a terminal result.
 - Required outputs have not yet been downloaded or independently verified: `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`. Therefore **v25 remains the latest valid data checkpoint**. No v27 run metrics, candidate count, OpenCode usage, VK request count or SQLite result is accepted or inferred yet; these fields are UNKNOWN, not zero.
 - Launcher script wait limit is 5,400 seconds; the DevCoveer observer job was started with a 3,600-second timeout. This timeout mismatch is an open recovery consideration, not evidence that Kaggle stopped. If the observer exits first, reconcile the same version-27 execution and recover its outputs through the existing SDK/controller without another `kernels_push`.
 - Next action: continue observing the same `job_fee6eedde782a38cc34978f7` / run ID to provider terminal status; then validate all five required outputs, exact SQLite bytes/SHA/integrity and `runs.metrics_json` equality to the run receipt. Run the separate authorized RKB MCP searches in this same window for every actual Preview candidate. Keep one active run maximum.
 
 - **Additional recovery reconciliation (10:43 UTC):** operation `op_56ead2e51c8064c639147917` was marked outcome-unknown by the recovery ledger, but exact `operation_get` returned `error_category=invalid_input` and no child job ID. Project job inventory shows only the already-known v27 observer as running; read-only Git state remains at pre-existing main HEAD/dirty workspace, with no staged changes. This was a rejected diagnostic invocation, not a Kaggle action. v27 remains the only active execution.
+- Latest confirmed poll at 10:45:06 UTC: version 27 remains `RUNNING`, with no failure message; no terminal run outputs have been validated.
 
 ### Последний реальный Kaggle run — v25 (24.12.2026 UTC)
 
