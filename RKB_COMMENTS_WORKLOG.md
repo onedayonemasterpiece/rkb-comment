@@ -3005,3 +3005,18 @@ The owner asked to verify that the permanent local RKB PostgreSQL→OpenCode res
 - PR #1 remains open/unmerged. The changes above are documentation/coordination instructions only; no source code, Notebook, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed. No tests were run because no executable code changed.
 
 The local PG integration remains NOT READY until the actual consumer-run acceptance path passes; this process correction is not technical completion.
+
+
+## §9.60 — Explicit fair-focus selection on every window start (2026-12-25)
+
+Follow-up to §9.59: the anti-orphan rules specified least-recently-covered work, but the start of each window did not have an explicit short marker showing which focus it selected. Added `[FOCUS PICK]` to make distribution observable in the existing Slack thread without introducing a role registry.
+
+- Every `[START]` now records one primary `[FOCUS PICK]` selected from the least-recently covered active focuses across the last three window starts; a change of focus is also recorded. This provides a compact rolling fairness signal while preserving flexible roles and allowing windows to cover multiple focuses.
+- The PG steward is still selected independently from the global driver. The PG-specific 5-minute claim/heartbeat/takeover rule and 45-minute / three-window evidence advance or independent-review cadence are unchanged.
+- Latest readback blobs superseding the earlier §9.59 pre-focus hashes:
+  - `AGENTS.md`: `eee0c86eb7267b9f3b1199ba8ca41ec8a0237225`.
+  - `docs/operations/RKB_COMMENTS_HANDOFF.md`: `ded17c26624967c48dcb2a4189f6ac343387720f`.
+  - `docs/operations/SHORTLIST_GOAL.md`: `dd9dd6db4c73f3ec6c6e055002c78e4e7ce5abd9`.
+- Task Launcher goal `rkb-comments` was updated and read back again: active/enabled, same `comments` lane, interval 15 minutes, prompt 27,740 chars, explicit `[FOCUS PICK]`, PG role takeover and 45-minute cadence present.
+- PR #1 current HEAD at this update: `cfc00ae0b59ce49f885023e657b838779ed87ec4`, OPEN/unmerged.
+- No executable code, Notebook, Kaggle run, Dataset, PostgreSQL, VK, merge or deployment was changed/performed. No tests were run: only operating instructions/documentation changed. Local PG→OpenCode remains NOT READY pending actual end-to-end consumer-run acceptance.
