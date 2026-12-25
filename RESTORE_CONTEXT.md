@@ -2136,3 +2136,9 @@ This is a live-operation checkpoint, not a terminal run receipt. The latest owne
 - PR #1 OPEN / unmerged, docs-only current branch HEAD `abd2fbf5bfa1eb3b2426494ca74b54c4ac150977`; PR summary corrected to state the active v27 run and remove the superseded finite-launch ceiling. No merge/deploy.
 - Continue the same `job_fee6eedde782a38cc34978f7`; only after its terminal status download the five required outputs, verify SQLite bytes/SHA/integrity and receipt-to-DB metric equality, then perform the mandatory same-window RKB MCP searches for actual Preview candidates. Goal remains active/incomplete.
 
+
+
+## §9.52 — Last v27 status before window handoff (2026-12-25T10:47:48Z)
+
+The existing provider execution `rkb-vk-comments-monitor-2612251200bfee60` / kernel v27 remains `RUNNING` at the latest version-qualified poll, 10:47:48 UTC, with an empty failure message. DevCoveer observer job `job_fee6eedde782a38cc34978f7` remains active. No terminal outputs or v27 metrics have been validated; v25 remains the latest accepted SQLite checkpoint. Continue the same job/run, never repush. All safety boundaries remain unchanged; `goal_done=false`.
+
