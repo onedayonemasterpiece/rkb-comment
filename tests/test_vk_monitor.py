@@ -1035,6 +1035,71 @@ class VKMonitorTests(unittest.TestCase):
             )
             store.close()
 
+    def test_wall_page_budget_is_per_source_and_backfill_advances_with_deferred_ids(self):
+        calls = []
+        pages = {
+            0: [
+                {"id": 2000, "date": 300, "text": "В 1910 году открыт музей в Гусеве."},
+                *[{"id": 1900 - i, "date": 290 - i, "text": "Already checked %s" % i} for i in range(4)],
+            ],
+            5: [
+                {"id": 1800, "date": 200, "text": "В 1905 году построено здание в Славске."},
+                *[{"id": 1700 - i, "date": 190 - i, "text": "Already checked older %s" % i} for i in range(4)],
+            ],
+        }
+
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            self.assertEqual(method, "wall.get")
+            self.assertEqual(params.get("filter"), "owner")
+            offset = int(params.get("offset", 0))
+            return {"response": {"count": 10, "items": pages[offset]}}
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Two-page source", 1000)
+        for offset in (0, 5):
+            for item in pages[offset][1:]:
+                store.mark_scanned(-10, item["id"], item["date"], "excluded")
+
+        triaged = []
+
+        def triage(item, source, prefilter):
+            triaged.append(int(item["id"]))
+            return {
+                "post_id": item["id"],
+                "decision": "keep",
+                "history_relevance": "strong",
+                "regional_relevance": "explicit",
+                "historical_anchor": "strong",
+                "commentability": "high",
+                "social_fit": "appropriate",
+                "social_fit_reason": "A concise historical fact fits the source context.",
+                "media_unverified": False,
+                "score": 96,
+                "reason": "A concrete dated fact about a local historical place.",
+                "signals": ["named_historical_anchor"],
+            }
+
+        result = collect_wall(
+            reader, store, store.sources()[0], pages=2,
+            max_new_posts=1, page_size=5, triage_post=triage,
+        )
+
+        self.assertEqual([params.get("offset", 0) for method, params in calls], [0, 5])
+        self.assertEqual(triaged, [2000])
+        self.assertEqual(result["new_posts_seen"], 1)
+        self.assertEqual(result["posts_rechecked"], 0)
+        self.assertEqual(result["pending_new_posts_deferred"], 1)
+        self.assertEqual(
+            store.db.execute(
+                "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1800"
+            ).fetchone()["decision"],
+            "new_pending",
+        )
+        cursor = store.wall_cursor(-10)
+        self.assertEqual(cursor["offset"], 10)
+        self.assertTrue(cursor["active"])
+        store.close()
     def test_retry_behind_saved_wall_cursor_is_recovered_by_post_id(self):
         calls=[]
         post={"owner_id":-10,"id":1500,"date":100,"text":"Дом построен в 1905 году в Славске."}

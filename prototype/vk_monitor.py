@@ -1991,6 +1991,7 @@ def collect_wall(
     processed_pending_ids: set[int] = set()
     last_work_key = f"wall_last_work_kind:{owner}"
     last_work_kind = store.get_meta(last_work_key) or "retry"
+    remaining_budget = max_new_posts
 
     for page_index in range(pages):
         offset = 0 if page_index == 0 else older_offset
@@ -2086,8 +2087,6 @@ def collect_wall(
             metrics["caught_up"] = True
             break
 
-        remaining_budget = max_new_posts
-        processed_indexes = set()
         new_queue = [(None, item) for item in pending_new_items] + list(unseen)
         retry_queue = list(retry_items)
         while remaining_budget > 0 and (new_queue or retry_queue):
@@ -2126,7 +2125,6 @@ def collect_wall(
                 if audit_post is not None: audit_post(item, source, prefilter, {"decision": "prefilter_excluded"})
                 store.mark_scanned(owner, post_id, published_at, "prefilter_excluded")
                 metrics["prefilter_excluded"] += 1
-                if index is not None: processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
             metrics["prefilter_passed"] += 1
@@ -2154,7 +2152,6 @@ def collect_wall(
                 metrics["visual_review_pending"] += 1
                 if decision == "maybe": metrics["opencode_maybe"] += 1
                 metrics["opencode_assessed"] += 1
-                if index is not None: processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
             if high_confidence_comment_candidate(triage):
@@ -2173,7 +2170,6 @@ def collect_wall(
                 elif decision == "keep": metrics["high_confidence_gate_rejected"] += 1
                 store.mark_scanned(owner, post_id, published_at, "excluded")
             metrics["opencode_assessed"] += 1
-            if index is not None: processed_indexes.add(index)
             remaining_budget -= 1
 
         # Preserve every first-seen wall row not selected in this slice.
@@ -2185,13 +2181,8 @@ def collect_wall(
                 store.mark_scanned(owner, post_id, _count(item, "date"), "new_pending")
                 metrics["pending_new_posts_deferred"] += 1
 
-        # Persist only a numeric wall offset and IDs already considered. Leave the
-        # cursor on the current page until its unscanned posts have been handled.
-        more_unseen = [index for index, _ in unseen if index not in processed_indexes]
-        if more_unseen:
-            if offset > 0:
-                store.save_wall_cursor(owner, 0, offset, 0, True)
-            break
+        # Unprocessed first-seen rows were persisted as new_pending above. They can be
+        # resumed by ID, so backfill may advance independently of triage capacity.
         if len(items) == page_size and offset == 0:
             older_offset = page_size
             store.save_wall_cursor(owner, 0, older_offset, 0, True)
