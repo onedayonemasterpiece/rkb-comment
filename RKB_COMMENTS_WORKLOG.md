@@ -2871,3 +2871,28 @@ Task Launcher job: 250cd33f-7774-480b-9608-e28aa2222b13; goal rkb-comments; lane
 - Existing shared project worktree remains on main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581. Existing unrelated tracked edits and untracked artifacts remain untouched. Latest recovery snapshot: uncertain_operations=[], safe_to_start_new_side_effect=true; unrelated active works remain and were not touched. v28 is terminal; no v29 dispatch was made.
 - Why no blind v29 reuse: existing launcher-v28.py explicitly pins v27 COMPLETE, six saved Preview candidates, old v27 model/VK counters, state Dataset v3 and version28. Changing only its version constants would reject v28's real partial checkpoint or bypass required guards. Next step is to adapt this existing launcher implementation (not create infrastructure) to v28's exact receipt/partial run and Dataset v4, update only current PR HEAD/blob pins, retain all read-only SQLite/receipt/SDK guard checks, validate exact script, then dispatch one real v29 monitor+crawler run when a fresh recovery snapshot still permits it.
 - Remaining acceptance gaps: v28 is partial and not one of the required five full comparable cycles; two consecutive clean post-tuning audits remain outstanding; profile effective backlog grew by14; four blocked profile rows still absent from audit; no Preview candidates so no v28 RKB MCP searches were due; per-inference proof of websearch/webfetch isolation still narrower than the runtime config evidence. Latest v27 full run and its six candidate RKB receipt remain historical evidence, not v28 evidence. VK writes0, RKB/production DB writes0, PR merge/deploy0. goal_done=false.
+
+
+## 2026-12-25T13:44:43Z — mandatory five-minute takeover / orphan prevention
+
+### Trigger and evidence
+
+- Owner reported that the RKB Comments lane had gone more than an hour without a new Kaggle launch while windows kept deferring to a supposedly active driver. The coordination contract used “may take over”, so an old driver assignment could survive after the window stopped responding; subsequent windows treated that stale assignment as a reason to wait.
+- Fresh Slack read of the canonical thread C0C8RT9JB2P / root 1798199123.337329 still showed the prior Window 63 builder ownership and no explicit completed handoff. This does not establish that the earlier executor is dead; it does establish that a stale ownership statement is not current proof of liveness.
+- Launcher job b432f59a-d980-4928-8987-cedf97bcf08a (#82) is sent, model_status=started, but its last model report/progress is 2026-12-25T13:36:46.029Z. At this entry’s observation time (13:44:43Z), that report was 7m57s old.
+- Current scheduled job 730d658a-0ad7-4c30-bd70-9c74c01dbf74 (#83) was claimed at 13:43:42.041Z, but still had execution=not_started and no chat_id. A Launcher queued/claimed/started status alone cannot prove that the agent is actively coordinating in Slack.
+- Latest accepted continuation checkpoint remains v28 partial / state Dataset v4 (see current Handoff); no v29 dispatch was made by this window. No Kaggle, VK, SQLite or production side effects were performed while correcting the coordination contract.
+
+### Decision and rule change
+
+- Five minutes without a substantive driver update now triggers mandatory takeover by the next arriving window, not optional permission. It must post [TAKEOVER], become driver immediately, and continue the next safe step without waiting for acknowledgement, the old window, or the owner.
+- Driver liveness is evidenced by a recent substantive Slack update (progress/evidence, current action, exact IDs, next step), not a bare start notice, old assignment, Launcher queued/claimed/started, or an external provider job remaining active.
+- External operation status is separate: takeover transfers coordination ownership, not permission to duplicate a side effect. The new driver reconciles and observes the same exact active/unknown operation, does not reissue it, and advances safe read-only/disjoint work meanwhile. Existing one-active/unknown Kaggle-run and one-writer rules remain unchanged.
+- An unanswered peer question/subtask older than five minutes is not left orphaned; the next available window resolves it or takes it over. A returning previous driver rejoins as contributor; driver role returns only by explicit handoff.
+
+### Changed and verified
+
+- Task Launcher goal prompt updated and read back at 2026-12-25T13:44:06.866Z; interval_minutes=15, device_id=desktop, enabled=true, lane run_count=83 and next_launch_at unchanged at 2026-12-25T13:48:23.358Z. Prompt readback includes mandatory takeover and no longer contains “next window may take driver”.
+- AGENTS.md and the current override in docs/operations/RKB_COMMENTS_HANDOFF.md updated on branch chatgpt/restore-kaggle-control-plane-20261222 to make the same rule mandatory.
+- No new queue, timer, watchdog, lease, role registry, service, bot or other coordination infrastructure was introduced. The five-minute rule uses the existing Slack heartbeat and 15-minute Task Launcher overlap.
+- This entry records a process correction, not product acceptance or a Kaggle run. goal_done=false.
