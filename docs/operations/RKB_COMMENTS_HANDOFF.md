@@ -3,7 +3,7 @@
 ## Current window, ownership and branch
 
 - Launcher job/window: 905e61e2-d735-418a-b2ae-964b730e431b. This window fully read the canonical Slack thread before project tools, took over global driver, PG stewardship and FIOO independently after stale evidence heartbeats, and re-read after claiming. Latest claim 1798233413.427929; PG source proposal 1798233770.608969; evidence heartbeat 1798233826.914299. No later peer claim/review appeared in the terminal read.
-- PR #1 is OPEN/unmerged on chatgpt/restore-kaggle-control-plane-20261222. Exact pre-write HEAD was 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8. This update is documentation-only; no merge/deploy. Last code-tested anchor is d765ad9a3cc465d8a29bb4cb7d4dcc7702652575, Actions run 51846525119 / job 160289229699 (compile + 140 tests PASS); this docs commit is not new code-test evidence.
+- PR #1 is OPEN/unmerged on chatgpt/restore-kaggle-control-plane-20261222. Exact pre-write HEAD was 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8. This update is documentation-only; no merge/deploy. Last code-tested anchor is d765ad9a3cc465d8a29bb4cb7d4dcc7702652575, Actions run 51846525119 / job 160289229899 (compile + 140 tests PASS); this docs commit is not new code-test evidence.
 - Latest real data remains v30 / state Dataset v6: provider COMPLETE / inner PARTIAL monitor_wall_triage/provider_free_limit; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; launcher receipt SHA-256 ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936. Four Preview rows are pending/unavailable; v30 is not a full comparable run.
 
 ## Deployed BGE controller and package-version evidence
