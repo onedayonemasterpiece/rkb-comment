@@ -496,8 +496,9 @@ def summarize_opencode_model_usage(rows: Sequence[Mapping[str, Any]]) -> dict[st
             "status": status,
             "attempts": attempts,
         }
-        for (model_id, variant, task_type, status) in sorted(
-            grouped, key=lambda item: (item[0], item[1] or "", item[2], item[3])
+        for (model_id, variant, task_type, status), attempts in sorted(
+            grouped.items(),
+            key=lambda item: (item[0][0], item[0][1] or "", item[0][2], item[0][3])
         )
     ]
     return {"total_attempts": sum(grouped.values()), "groups": groups}
