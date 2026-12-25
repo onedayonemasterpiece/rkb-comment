@@ -1,3 +1,32 @@
+# CURRENT OVERRIDE — official KaggleHub attach provides a same-run Dataset observation candidate; native PG acceptance still NOT READY (25 December 2026 ~23:10 EET)
+
+## Active window, ownership and exact branch
+
+- Launcher job/window `165f3927-a0f1-4117-9be9-3fa625241468` currently holds global driver, PG stewardship and Free Inference Owner after evidence-based stale-heartbeat takeovers. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read, including terminal pagination, before project tools and after claims. Latest global takeover message `1798232991.785619`; no newer competing claim was present.
+- PR #1 remains OPEN/unmerged at exact HEAD `f52b77443d0f9d31e7f5fd3bdd3c1c1dbaa0c175`. Last code-tested HEAD `d765ad9a3cc465d8a29bb4cb7d4dcc7702652575`, exact CI `51846525119` / job `160289229899` passed compile + 140 tests. Code blobs and Notebook embedding remain those recorded in §9.79.
+- Latest accepted data checkpoint remains v30 / state Dataset v6: provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; receipt SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`. Four Preview rows remain pending/unavailable; v30 is not a full comparable cycle.
+
+## PG→OpenCode — revised provider-observation hypothesis
+
+Official `Kaggle/kagglehub` resolver source (`kaggle_cache_resolver.py` blob `073d222f93e094d487b504755bd68fe1ef1974d2`) supports version-qualified Dataset attach inside the Kaggle Notebook: it sends `VersionNumber`, consumes provider-returned `mountSlug` and actual `versionNumber`, and defaults the shared mount root to `/kaggle/input`. Its base Resolver (blob `4be7b7fec23320cb52c8d8cecea1c31024ab23fb`) records the actual version in tracker (`tracker.py` blob `3d439ccd790de49de68921726731d4cd05ab6e6a`); `dataset_download()` itself returns only the path. Official README, tracker test and JWT stub: `15c006846c9e92c9f5e84cfffe41d94ebd1d9bf7`, `c70378e74250ab302efb2b97f5943bb3b3030ad7`, `321851cd4d36930c35e4c26b9ceb6995f015f916`. Kaggle docker-python requirements list `kagglehub>=0.4.2` (blob `ef15eed772a866f510959f7b81d618ebbc7bc098`).
+
+The stub models `mountSlug=DatasetSlug`, consistent with the existing consumer's `/kaggle/input/<dataset_slug>` path; actual live mount equality still needs a runtime test. `get_accessed_datasources()` is an internal module API, not a documented stable public contract; verify the exact version in the pinned image and contract-test it. Numeric string versions must be normalized losslessly and compared exactly; missing/nonnumeric versions fail closed.
+
+Minimal design: worker attaches the pinned `owner/slug/versions/N` and sends only observed Dataset ref/version/resolved path in existing authenticated ATTACH. Server derives `run_id` from authenticated channel binding and `notebook_version` from saved provider-version receipt for the same run; it must not trust worker self-reported identity. Server composes existing DatasetBasePin + observed ref/version and forwards already-supported `dataset_base`/`dataset_observation` to prepare. Consumer still validates the trusted mount path, manifest/archive/control bytes and native restore. No new service, queue, registry, lease, retry or alternate restore route.
+
+Positive and mismatch contract tests must prove exact attach succeeds and wrong Dataset ref/version, wrong authenticated run, wrong saved Notebook version, missing tracker entry, invalid version type or outside-root/symlink path rejects before PG/file/restore work. No live integration test or runtime package check has run yet.
+
+Current state: **PG NOT READY** — local OpenCode calls 0, PG executions 0, passages 0, four Preview rows pending/unavailable. Next step is verify the exact pinned image's KaggleHub package and attach resolver selection, then implement the minimal existing WSS/prepare wiring and contract tests on an isolated current-HEAD RKB worktree. Only after tests, v30/v6 exact byte guard and operation reconciliation may a new full run validate this integration.
+
+## FIOO — not graduated
+
+DevCoveer host model catalogue contained 96 records but `verified_only=true` returned no inference-verification receipt; it cannot establish Kaggle runtime access/cost/tool/vision/quality. Latest real v30 workload remains 49 physical calls = 37 success / 8 quota / 2 timeout / 2 invalid JSON; task split source25/post22/RKB0/vision2; catalogue GET HTTP403 forced historical fallback8. No quota probes or paid inference. FIOO remains NOT GRADUATED.
+
+## Guardrails
+
+No Kaggle push/run, Dataset write, OpenCode inference, PG/SQL/restore, VK API read/write, ACL/credential change, merge or deployment in this window; VK writes0. PR #1 remains OPEN/unmerged and goal_done=false. Keep monitor retry/crawler source area with its current writer. Before next risky step re-read Slack root, check operation and recovery snapshot, exact PR HEAD, image digest/package version and current Handoff.
+
+---
 # CURRENT OVERRIDE — monitor retry reachability/fairness fix committed and exact-head CI green; v30 remains latest data checkpoint (25 December 2026 ~23:05 EET)
 
 ## Current window and ownership
