@@ -37,6 +37,8 @@
 
 ## Current status — 25 December 2026
 
+**Live execution pointer:** version 27 (`rkb-vk-comments-monitor-2612251200bfee60`, kernel ID 154177798) is still RUNNING as of 2026-12-25T10:41:28Z, observed through DevCoveer job `job_fee6eedde782a38cc34978f7`. No v27 terminal receipt/required outputs have been validated; v25 remains the last valid checkpoint and scoreboard. Do not start a parallel run; reconcile the same job and version first.
+
 > **Owner correction:** Kaggle launches are unlimited until acceptance. There is no push/attempt ceiling and no launch counter. Keep one active/unknown run at a time; when terminal and the last valid checkpoint is available, launch the next full monitor+crawler Notebook run. Show the previous real run's UR-029 metrics before every window action and the new metrics plus deltas after every run. See the current handoff.
 
 > **Latest valid checkpoint:** v25 run rkb-vk-monitor-20261224T181807Z, provider COMPLETE / inner monitor PARTIAL; SQLite 1,220,608 bytes, SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d; attestation op_ac7fdd5f4f92d13cfccd6d7c 11/11; official SDK Dataset v2 readback op_df2cb3d1f9ae9ef14441eeb8 matched. v26 was terminal provider ERROR with empty official manifest and five required outputs absent; it is a failed historical run, not a launch ceiling.
