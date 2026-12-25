@@ -1,10 +1,24 @@
-# CURRENT OVERRIDE — v29 partial checkpoint, state Dataset v5 verified, three Preview evidence receipts (25 December 2026)
+# CURRENT OVERRIDE — v30 RUNNING from exact v29/v5 checkpoint; FIOO active (25 December 2026)
 
-This current block supersedes the older v28/v4-only latest-run statements below. Keep all older sections as historical evidence. The latest provider receipt and byte-verified Dataset state are authoritative.
+This current block supersedes older v28/v4-only pointers. The latest valid continuation checkpoint remains **v29 / state Dataset v5**; v30 is an active execution, not a checkpoint. Preserve dated history below.
+
+## Current execution — v30 RUNNING
+
+- Kernel: existing private `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, **version 30**. Outer run `rkb-vk-comments-monitor-261225v30bfc620`.
+- DevCoveer observer job `job_07df84b87ae16e8daea1d552`; operation `op_3112d6a273d5a9f0e7be40dd`. One `kernels_push` accepted at `2026-12-25T16:25:16.338075Z`; no duplicate push.
+- Latest exact observer poll: `2026-12-25T16:42:33.939341Z`, provider **RUNNING**, failure_message empty. Continue observing this exact job/version. Provider terminal status and all final outputs/metrics remain UNKNOWN until received.
+- Input checkpoint: existing state Dataset v5, `zigomaro/rkb-vk-comments-state-26122416448f1c3e`; official Kaggle SDK readback exact **1,503,232 bytes**, SHA-256 `b7dacfc2f0da953e406566d3e4bdc7177f048257872180fa23182d89123f271e`. Preflight: guide registry **209** (110 communities/99 profiles), active UR-025 rows **46**, same-run Preview claims **3**, source-isolation configuration verified, existing private input datasets reused, VK writes=0.
+- Executable pins at launch: PR HEAD `777f270f92224ba206495942115c403936a51eb8`, Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, embedded module commit `3a779ec8763de4817d858eb56359342bbc691260`. PR #1 is currently newer docs-only HEAD `f1286ca54e9897900ade0547a4c6299c6c48e1a2`, OPEN/unmerged; executable blobs were not changed by role documentation.
+- Two pre-dispatch launcher validations failed locally before intent/push and did not create provider runs: first the v29 Preview receipt's real status was `active` rather than the assumed `completed`; second the v5 receipt's real `from_version=4` was not reflected in a duplicate main() check. Both predicates were corrected; only the third job performed the single v30 push.
+- Do not mark v30 complete/partial or promote its outputs until provider terminal, five mandatory outputs, exact SQLite bytes/SHA and one-row `runs.metrics_json` equality/readback are verified.
+
+## FIOO — current holder and next technical result
+
+The temporary OpenCode Free Inference Utilization Owner is independently active alongside the global driver and PG steward. Current holder is this window, which posted `[FREE-INFERENCE ROLE TAKEOVER]` at Slack message `1798216884.499359`. Its next read-only result is to review the static model-pool discovery/capability gap against the exact launched Notebook; no code/model changes while v30 is active. The current Task Launcher goal is active on `comments` at 15 minutes; the durable prompt is 27,572 characters and contains the FIOO anti-orphan and rolling-three-window selection rules. No separate role counter/registry exists.
 
 ## Temporary result-owner role — maximize free OpenCode inference (active)
 
-The temporary **OpenCode Free Inference Utilization Owner** is now active inside the same `comments` lane. Current holder is the window that posted the latest `[FREE-INFERENCE ROLE CLAIM]` in the canonical Slack thread: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798216335316009>. This role is separate from the global driver and the permanent PG→OpenCode steward; it owns model capacity discovery, zero-cost/task-capability classification, removal of static pool ceilings, fair routing, quota handling, end-to-end inference throughput and acceptance. It is temporary until the role charter's criteria pass.
+The temporary **OpenCode Free Inference Utilization Owner** is now active inside the same `comments` lane. Current holder is the window that posted the latest `[FREE-INFERENCE ROLE TAKEOVER]` in the canonical Slack thread: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798216884499359>. This role is separate from the global driver and the permanent PG→OpenCode steward; it owns model capacity discovery, zero-cost/task-capability classification, removal of static pool ceilings, fair routing, quota handling, end-to-end inference throughput and acceptance. It is temporary until the role charter's criteria pass.
 
 **v29 evidence baseline:** 53 physical requests = 44 `inference_ok`, 8 `provider_free_limit`, 1 `invalid_json` (vision). Text pool=8; all eight configured IDs were used and all exhausted by the end of the run. Monitor triage 27/26/1, source triage 18/18/0; stop at post34667. The local PG funnel was 14 planned strings / 0 actual local searches, so PG inference workload has not yet been measured.
 
