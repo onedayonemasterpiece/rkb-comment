@@ -274,7 +274,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         embedded = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-embedded-sources"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
-        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["59d2ffe1b3f8c0083f12cc4e3e63d7e43ae108cd"])
+        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["eb0cffb574ad1d4b0c19a43766f8c16cc795ad22"])
         self.assertIn('"summarize_opencode_model_usage"', embedded)
         self.assertIn('"opencode_model_usage": model_usage', cycle)
         self.assertIn('"opencode_model_usage_summary": summarize_opencode_model_usage(model_usage)', cycle)
