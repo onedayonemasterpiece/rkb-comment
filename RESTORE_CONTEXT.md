@@ -2126,3 +2126,13 @@ This is a live-operation checkpoint, not a terminal run receipt. The latest owne
 - Safety this window: no Kaggle push, no VK writes/comments/posts/replies, no DB writes, no merge/deploy; no code change or new test. Exact previous code/test blob validation remains offline evidence only.
 - Continuation: resume `job_fee6eedde782a38cc34978f7`; wait for terminal provider status; download/verify every required artifact; validate SQLite exact bytes/SHA/integrity and receipt/DB metrics match; run all prepared RKB MCP queries for every Preview candidate in the same window. Goal remains `goal_done=false`.
 
+
+
+## §9.51 — Window 58 continuation and recovery readback (2026-12-25T10:46:32Z)
+
+- Latest v27 poll at 10:45:06 UTC remains provider `RUNNING`, no failure message; existing observer job `job_fee6eedde782a38cc34978f7` has not terminated. No required terminal output or accepted metric row exists. v25 remains the last byte/SHA-verified checkpoint.
+- Separate diagnostic operation `op_56ead2e51c8064c639147917` was read with both `operation_get` and complete `operation_result`; both establish `error_category=invalid_input` and no child job/execution ID. Job inventory shows the active v27 observer only; read-only project Git state/worktree check shows the prior main HEAD and pre-existing unrelated dirty/untracked state, with no staged change. Its request key is not replayed.
+- Recovery snapshot still retains the diagnostic row as `outcome_unknown` and reports `safe_to_start_new_side_effect=false`; this does not change the already-active v27 run identity. No additional push or run is allowed while it remains active.
+- PR #1 OPEN / unmerged, docs-only current branch HEAD `abd2fbf5bfa1eb3b2426494ca74b54c4ac150977`; PR summary corrected to state the active v27 run and remove the superseded finite-launch ceiling. No merge/deploy.
+- Continue the same `job_fee6eedde782a38cc34978f7`; only after its terminal status download the five required outputs, verify SQLite bytes/SHA/integrity and receipt-to-DB metric equality, then perform the mandatory same-window RKB MCP searches for actual Preview candidates. Goal remains active/incomplete.
+
