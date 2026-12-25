@@ -1,3 +1,29 @@
+# CURRENT OVERRIDE — v30 still RUNNING; FIOO catalogue/vision audit complete (25 December 2026)
+
+This current override supersedes the older current-run snapshots below. The goal remains active and `goal_done=false`.
+
+## Live execution — do not duplicate
+
+- Existing kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`; v30 outer run `rkb-vk-comments-monitor-261225v30bfc620`.
+- Observer `job_07df84b87ae16e8daea1d552`; operation `op_3112d6a273d5a9f0e7be40dd`.
+- Latest same-job observer log in this window: `2026-12-25T16:54:33.928060Z`, provider `RUNNING`, empty failure_message, unit active/running. No terminal receipt or verified output checkpoint exists at that observation. Keep observing this exact job/operation; do not push or launch another run.
+- Current PR #1 remains OPEN/unmerged at `936b0a3ad0115c7103b0b699484b85f88cb5caa5`. v30 launch source pins: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`; embedded `prototype/vk_monitor.py` `6e08cec98dffe1f14515762962c2d703478f51fe`. The shared DevCoveer main workspace is dirty; this window made no local edits.
+
+## FIOO takeover and evidence
+
+Window/job `75b55273-8491-43e4-893e-bcc2a97b072c` took over FIOO after the prior heartbeat exceeded five minutes. Claim and detailed findings are in the canonical Slack thread at `1798217398.337899` and `1798217663.928739`.
+
+- DevCoveer OpenCode host registry: 96 models / 9 tagged free. IDs: Big Pickle, DeepSeek V4.1 Flash Free, Flint 1.1 Free, Hy4 Flash Free, Iceman Free, MiMo V2.6 Flash Free, Muse Ember 1.1 Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free. Eight align with primary+seven fallback; Iceman is the additional catalogue ID but historical signed-out Kaggle v17 returned 429 then 75-second timeout. Big Pickle alone has current host `available_recent_success`; other eight runtime statuses unknown. This is not Kaggle runtime verification.
+- `verified_only=true` still returned 96 rows with an unavailable-verification-receipt warning. Registry lacks explicit input/output/variant pricing and vision-specific capability evidence. Notebook discovery filters catalogue candidates through the fixed eight-ID set and checks only input price zero, so it cannot produce an unbounded cost-safe pool today.
+- Independent exact-blob review confirms a second FIOO loss path: visual review is capped at two posts/run. An eligible third post receives `run_budget_exhausted`, retains `media_unverified=true`, and is still marked `excluded` (keep failing the gate) or `maybe`; any scan mark suppresses future triage. Visual unavailability/quota has the same unresolved-evidence risk. This is a confirmed code-path defect, not proof that a particular v30 post was lost.
+- Exact detailed audit and next acceptance test are appended to `RKB_COMMENTS_WORKLOG.md §9.63`, `RESTORE_CONTEXT.md §9.63` and `OPENCODE_FREE_MODEL_INVENTORY.md §21`.
+
+## Next action
+
+Continue observation of the exact v30 job through provider terminal and five required outputs plus SQLite byte/SHA and metrics-receipt equality. After terminal, coordinate with the live global driver/PG steward before a minimal code proposal: preserve unresolved visual work as resumable, then test three eligible posts under the current cap plus vision-unavailable/quota. Separately design dynamic model discovery only from complete zero-cost price metadata and per-task signed-out verification; do not add models on catalogue `free=true` alone. Read the mandatory Kaggle debugging skill before any Kaggle code/debug action. Do not weaken UR-025, use paid models/credentials, mutate PG/Dataset/VK, or merge/deploy PR #1.
+
+---
+
 # CURRENT OVERRIDE — v30 RUNNING from exact v29/v5 checkpoint; FIOO active (25 December 2026)
 
 This current block supersedes older v28/v4-only pointers. The latest valid continuation checkpoint remains **v29 / state Dataset v5**; v30 is an active execution, not a checkpoint. Preserve dated history below.

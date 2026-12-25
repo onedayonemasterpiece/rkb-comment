@@ -3082,3 +3082,52 @@ A final scope reconciliation updated SHORTLIST_GOAL.md after this section's init
 - Technical target: remove the static eight-model discovery ceiling only after v30 terminal and exact code/test readback. The Notebook's current discovery code reads the OpenCode inventory but filters against a fixed `verified_ids` allowlist and later resets to that same static pool. New candidates require zero-cost evidence, clean signed-out runtime availability, task-specific text/JSON/tool/vision capability and quality qualification; a catalogue entry is not enough.
 - PG scope remains tied to the existing authorized local consumer path and permanent PG steward. v29's local Kaggle PG/RKB counters were 14 planned query strings / 0 actual local calls; separate external ChatGPT RKB MCP calls are not local PG usage. A PG plan is not a PG execution; record model inference, OpenCode tool invocation, actual SQL/search and passages separately. No Web Search/Fetch fallback, no PG boundary bypass.
 - FIOO objective is useful completed zero-cost inference, not raw request count. Preserve UR-025, audit quality, resumable backlog, provider quota semantics, source isolation and VK writes=0. Role setup is not technical acceptance; the role remains active until its actual graduation criteria pass. Overall goal remains `goal_done=false`.
+
+
+## §9.63 — FIOO live catalogue and vision-tail audit (25.12.2026)
+
+### Execution state and ownership
+
+- FIOO takeover belongs to Launcher window/job `75b55273-8491-43e4-893e-bcc2a97b072c`; canonical Slack claim `1798217398.337899`, evidence heartbeat `1798217663.928739`, documentation-sync heartbeat `1798217698.905059` in thread `C0C8RT9JB2P/1798199123.337329`. Global driver and PG steward remain separate/live.
+- Existing kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`; v30 outer run `rkb-vk-comments-monitor-261225v30bfc620`; observer job `job_07df84b87ae16e8daea1d552`; operation `op_3112d6a273d5a9f0e7be40dd`.
+- Latest same-job observer log in this window: `2026-12-25T16:54:33.928060Z` (18:54:33.9 EET), provider `RUNNING`, empty failure_message, unit active/running. There is no terminal provider receipt or accepted output checkpoint at this observation. Do not start another run or treat v30 as complete.
+- Current executable pins reviewed at exact PR HEAD `936b0a3ad0115c7103b0b699484b85f88cb5caa5`: Notebook blob `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, embedded `prototype/vk_monitor.py` blob `6e08cec98dffe1f14515762962c2d703478f51fe`. PR #1 remains OPEN/unmerged. The shared DevCoveer workspace is dirty; no local workspace edit was made.
+
+### Current model registry snapshot — catalogue is not runtime verification
+
+A read-only DevCoveer OpenCode registry snapshot returned 96 model entries and 9 with `free=true`:
+
+- `opencode/big-pickle`
+- `opencode/deepseek-v4.1-flash-free`
+- `opencode/flint-v1.1-free`
+- `opencode/hy4-flash-free`
+- `opencode/iceman-free`
+- `opencode/mimo-v2.6-flash-free`
+- `opencode/muse-ember-1.1-free`
+- `opencode/nemotron-3.5-lightning-free`
+- `opencode/nemotron-3.5-super-vl-free`
+
+Eight match the existing Notebook primary plus seven-model fallback; `iceman-free` is the one additional catalogue candidate. Historical clean signed-out Kaggle v17 evidence for `iceman-free` is rate-limit/HTTP 429 followed by a 75-second timeout, so it remains excluded from automatic dispatch pending a justified new-run test; do not blindly retry it.
+
+This DevCoveer registry is not the clean signed-out Kaggle runtime. Only Big Pickle had host-side `available_recent_success`; the other eight entries reported `runtimeStatus=unknown`. Both `verified_only=false` and `verified_only=true` returned 96 entries; the latter also emitted `Inference-verification receipt is unavailable; live catalogs remain visible`. Therefore that option is not evidence that 96 models (or all 9 free candidates) have been runtime-verified. Registry records expose a `free` boolean, variant names and generic reasoning/toolcall flags, but no explicit input/output/variant price fields or vision-specific capability fields. The generic `toolcall=true` value does not prove a Kaggle model can execute the required RKB tool protocol.
+
+### Exact implementation findings
+
+- Notebook cell 3 hard-codes seven entries in `VERIFIED_FREE_TEXT_MODELS` (cell lines 128–171) and constructs the fixed primary-plus-fallback `OPENCODE_TEXT_MODEL_POOL` from that list (179–182).
+- `_refresh_opencode_free_model_inventory()` filters catalogue rows through `verified_ids` derived from the fixed allowlist (242–269), then unconditionally resets `OPENCODE_FREE_TEXT_MODELS = list(VERIFIED_FREE_TEXT_MODELS)` (285). A newly published free ID therefore cannot enter the pool from discovery.
+- The same function checks only `cost.text.input.price == 0` (250–258); output and variant/multiplier pricing is not checked. A catalogue free flag alone is insufficient to admit a model into the zero-cost runtime pool. The inventory endpoint has historical HTTP 403 evidence and remains informational, not an auth blocker.
+- The model registry has no model-specific vision capability evidence. Text inference success, generic reasoning/toolcall flags and a `-vl` suffix must not qualify a model for image review or local PG tools.
+
+### Confirmed visual-cap false-negative path
+
+Independent review confirmed the visual-budget concern from the global-driver window against the exact Notebook/module blobs:
+
+1. Notebook cell 4 clamps `visual_post_budget` to at most 2 (line 109). For another post that satisfies `should_request_visual_review()`, it sets `visual_status="run_budget_exhausted"` without performing a visual call (123–145); `media_unverified` remains true. A failed/unavailable visual call also returns the original text triage with an unavailable status (cell 3, lines 787–792).
+2. `collect_wall()` applies the normal high-confidence gate to that unchanged triage. A text `keep` that still has `media_unverified=true` fails the gate and is written as `excluded`; a `maybe` is written as `maybe` (module around lines 2004–2019).
+3. `Portfolio.was_scanned()` checks only whether any `scan_marks` row exists for `(owner_id,post_id)` (985–988), while `mark_scanned()` persists terminal `excluded`/`maybe` decisions. The next wall pass excludes every such ID regardless of decision. There is no durable visual retry task in this path.
+
+Thus a promising post whose requested visual review was not actually completed can become permanently un-retriable; this is a confirmed code-path defect with potential false negatives, not evidence that a specific v30 post has already been lost. The same unresolved status issue applies to unavailable vision inference, not only the numeric budget.
+
+### Next distinguishing acceptance test
+
+After v30 is terminal and the global writer has coordinated the minimal patch, add/run an exact-head regression with three visual-eligible posts and the current two-review budget. The third post must remain durably resumable and must not receive terminal `excluded`/`maybe` scan marks solely because visual capacity was unavailable; retry it when capacity returns. Exercise an explicit vision-unavailable/quota outcome too. Preserve UR-025 and the intrusive social-fit exclusion. Do not merely raise the numeric cap or weaken the gate. No code, test, model inference, Kaggle, PG, Dataset or VK mutation was made in this window.
