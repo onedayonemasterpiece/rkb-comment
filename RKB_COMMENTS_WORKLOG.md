@@ -2775,3 +2775,43 @@ Task Launcher job: 417eba48-3c94-4abd-a5aa-71e598b6d6d6; goal rkb-comments; lane
 - **v28 build status:** two observed builder attempts failed before a new launcher/push: `job_49633449749fece8507453df` failed because the `previous_version` fragment occurred 3 times, not 1; `job_2ad6a3c21bd06046acf94ac9` failed because the state-version fragment occurred 4 times, not 1. Current helper path `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-2612251200bfee60/build-v28-launcher.py` now reads SHA-256 `e09ea4f14722a30a85259bab93275ee29b04ddb30a7a839fc5929bcc5bbf3e92` and contains the corresponding expected counts 3 and 4, but no successful post-edit generation/validation receipt exists. Its embedded `PR_HEAD` is stale (`2bf31f98bdbd25a5d33c2813a29634585a236ec9`) versus live PR HEAD before this docs sync (`f5a6aaecd36c761b8f99906ed903bd47660806e1)); do not run the helper as-is.
 - **Guard / continuation:** fresh DevCoveer `recovery_snapshot` still reports `safe_to_start_new_side_effect=false`; multiple unrelated shared-workspace works remain active. Do not read/write/stop/restart or take over those tasks. The retained `op_56ead2e51c8064c639147917` remains in the uncertainty list, but both `operation_get` and `operation_result` classify it `invalid_input` with no child job/effect; do not replay its request key. Next step, only after the guard permits: re-fetch current PR HEAD and exact executable blob SHAs, reconcile the changed helper file, regenerate and locally validate the v28 launcher against the accepted Dataset v3 checkpoint, then run one full monitor+crawler Notebook cycle.
 - **PR/code/safety:** PR #1 remained OPEN / unmerged. Immediately before this documentation-only sync, live HEAD was `f5a6aaecd36c761b8f99906ed903bd47660806e1`; executable blobs were module `b6807078bf7a7164a0415b0b95db5bb59ae1a4f5`, monitor tests `19ead6a578325e4f99ebf82ecd8b41b72fdd0e27`, wiring tests `f37da9b99d4e348fc9111875afae6990e0fe9036`, Notebook `00a8ed076e7de27814335a70dd9d05b2a5b057e0`. No source code, Notebook, model, prompt, test, budget or acceptance criterion changed in this window. No VK write, RKB/production DB write, PR merge or deployment. Goal remains `goal_done=false`.
+
+
+## §9.54 — Launcher window 60: exact v28 dispatch from v27 state v3; live provider queued (2026-12-25T12:13:35Z)
+
+Task Launcher job: 417eba48-3c94-4abd-a5aa-71e598b6d6d6; goal rkb-comments; lane comments; recurring cadence is 15 minutes per current owner Handoff.
+
+### Latest prior-run metrics (v27, unchanged until v28 terminal receipt)
+
+- v27 remains the latest accepted data run: outer rkb-vk-comments-monitor-2612251200bfee60, inner rkb-vk-monitor-20261225T101400Z, provider COMPLETE / inner complete, cycle_complete/completed.
+- Input checkpoint now in existing private state Dataset v3: 1,339,392 bytes, SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a; exact official SDK readback, SQLite integrity ok, run row and metrics_json exact. v25 prior input 1,220,608 bytes / SHA-256 6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d.
+- Guide sources 209 (110 communities/99 profiles); monitor roster communities 113→115 (+2), profiles 98→98. Monitor selected/scanned/blocked 14/14/0 communities and profiles; wall pages 28, items 2,680, skipped 48, 28 new posts, prefilter 26 pass/2 reject; triage 26 attempted/26 assessed/0 errors; keep/maybe/exclude 6/6/14; UR-025 6/0; 6 saved/enqueued. Queue pending 12→22 after claim→18, claimed 6.
+- Crawler registry communities112→112, profiles393→413 (+20). New backlog communities88→81 (−7), profiles339→347 (+8); review communities2→3 (+1), profiles15→18 (+3); effective new+review communities90→84 (−6), profiles354→365 (+11). Discovery 0 community /20 profile IDs. Samples: communities7 attempts/7 completed/35 posts; profiles13/10/50/3 blocked; total20 attempts/17 completed/85 crawler posts. Source triage17/17/0, decisions2 include/5 review/10 exclude.
+- OpenCode physical45 attempts,43 successes,2 timeouts,0 quota; 26 logical post +17 source decisions; all eight verified models used, raw and grouped ledger=45. Kaggle-local RKB planned22, local calls0. External same-window RKB searches for v27 Preview: 27 actual calls, six candidates; 3 direct support, 3 insufficient/contextual-only, all query-level records saved to docs/research/RKB_PREVIEW_EVIDENCE_v27_20261225.md.
+- VK API69 requests, errors0, blocked3, rate_limited=false; VK writes/comments/posts/replies0.
+
+### UR-025 queue audit and v28 preflight correction
+
+- First v28 launcher job job_ead4c66e36812d430087d3b1, operation op_e4b12ead6e2ded5dea1b89af, failed before kernels_push and before creating a v28 run directory or launch intent. Exact issue: helper accidentally required social_fit=appropriate as a seventh UR-025 predicate. This is not part of the six formal UR-025 conditions.
+- Independent read-only SQLite audit, job job_e20dc91d42f9cbfcf1ce25c4, operation op_8995c6e5f660a79b7460b0f2, exit0. Every active pending/claimed candidate_queue row was checked: 43/43 pass all six UR-025 predicates; 0 fail; no duplicate owner_id+post_id pairs; zero intrusive social-fit. Separate social_fit distribution: appropriate20, sensitive1, legacy missing22, intrusive0. The sensitive row remains a separate review case; missing legacy values are not rewritten or assumed appropriate.
+- Corrected v28 helper checks exactly six UR-025 fields, independently rejects intrusive/unrecognized social_fit, and logs sensitive and legacy-missing counts. It does not weaken UR-025 or fabricate social-fit values. Saved v27 Preview outbox remains six UR-025-valid candidates (all social_fit=appropriate); these have already received their separate 27-call RKB MCP screen in the same window that generated them.
+- Current v28 static validator, job job_65f65affdd49afedd0e6e607, operation op_252aef51719914268099bd93, succeeded: 23/23 assertions PASS, Python AST/compile clean. It pins live PR HEAD 9ff88fc804e34ee38e2f4acb0a92d956a98cb74c; Notebook blob 00a8ed076e7de27814335a70dd9d05b2a5b057e0; module blob b6807078bf7a7164a0415b0b95db5bb59ae1a4f5; state Dataset v3 / exact v27 hash; one kernels_push, no Dataset writes, all eight model IDs, raw timeout ledger and source-isolation configuration.
+- Docs-only update before launch advanced PR HEAD to 9ff88fc804e34ee38e2f4acb0a92d956a98cb74c; Notebook/module executable blobs did not change. Final v28 launcher/validator/builder were synced and static-tested against this live HEAD before push.
+
+### v28 exact dispatch and live status
+
+- Kernel zigomaro/rkb-vk-comments-monitor, ID 154177798; target version28, prior version27.
+- Outer run ID rkb-vk-comments-monitor-261225v28a91c6d; inner monitor run ID will be assigned by Notebook at runtime.
+- DevCoveer observer job job_56369bbb04b7cb327e771078; launcher operation op_4d9baca23933f3b6ee744e9f; wrapper request key rkb-comments-launch-v28-ur025-preflight-fixed-261225.
+- Launcher internal idempotency request key rkb-comments-v28-v27checkpoint-261225.
+- Live event sequence confirms:
+  - checkpoint_v27_verified: 43 active queue rows pass strict UR-025, 1 sensitive review, 22 missing legacy social_fit, state v3 exact.
+  - preflight_ok: Kaggle SDK authenticated; source registry 209; communities110/profiles99; prior version27 COMPLETE; clean signed-out OpenCode auth; correct notebook/module pins.
+  - private_inputs_reused: existing secret/key v1 and state v3; new Dataset creations=0.
+  - checkpoint_input_ready: exact state v3 readback 1,339,392 bytes / SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a.
+  - launch_intent_saved: expected version28; state input version3; comments_or_posts_sent=false.
+  - notebook_pushed at 2026-12-25T12:11:13.385233Z; kernel ID154177798; version28; Notebook blob 00a8ed076e7de27814335a70dd9d05b2a5b057e0.
+  - Provider version-qualified status remained QUEUED on successive polls through 2026-12-25T12:13:34.622034Z, with empty failure_message. Observer job remains running; no provider terminal result or downloadable output receipt yet. This is not a reason to duplicate the push.
+- There is exactly one active v28 run. No second push or alternate API was used. Continue polling the same observer job and exact run/version until provider terminal, then reconcile required outputs and exact SQLite bytes/SHA/metrics before accepting it.
+- VK writes/comments/posts/replies remain 0. No merge/deploy. goal_done=false.
+
