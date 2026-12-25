@@ -336,7 +336,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertLess(source.index("deterministic_post_prefilter("), source.index("triage_post("))
         self.assertLess(source.index("triage_post("), source.index("store.save_wall_page("))
         self.assertIn("high_confidence_comment_candidate(triage)", source)
-        self.assertIn('store.mark_scanned(owner, post_id, published_at, "maybe")', source)
+        self.assertIn('store.mark_scanned(owner, post_id, published_at, "maybe_reviewed")', source)
         self.assertNotIn("store.save_wall_page(owner, items)", source)
         self.assertIn("scan_marks", module)
 
