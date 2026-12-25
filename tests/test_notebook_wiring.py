@@ -547,6 +547,8 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
             "_attachment_references": lambda attachments: [],
             "_copy_history_context": lambda post: [],
             "_run_opencode_json": fake_inference,
+            "OPENCODE_LAST_USED_MODEL": "opencode/test-free",
+            "OPENCODE_MODEL": "opencode/primary-free",
         })
         exec(compile(
             ast.Module(body=[post_triage], type_ignores=[]),
@@ -562,7 +564,10 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
             )
 
         self.assertEqual(raised.exception.reason, "opencode_invalid_output")
-        self.assertEqual(raised.exception.context, "post 7301")
+        self.assertEqual(
+            raised.exception.context,
+            "post 7301; model=opencode/test-free; OpenCode regional_relevance is invalid",
+        )
         self.assertEqual(calls["inference"], 1)
 
 
