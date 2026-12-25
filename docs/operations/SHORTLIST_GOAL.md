@@ -6,16 +6,15 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Latest operational status — 25 December 2026, 23:42 EET
+## Latest operational status — 25 December 2026, 23:54 EET
 
-The latest monitor checkpoint remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; exact SQLite and launcher receipt hashes remain unchanged. Four UR-025-valid Preview rows remain pending/unavailable for the mandatory local PG stage.
+The latest monitor checkpoint remains v30 / state Dataset v6 READY. The provider completed, but the inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; v30 is not a full comparable cycle. Exact SQLite readback is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; the official Kaggle SDK readback, SQLite integrity and receipt metrics match are verified. Four UR-025-valid Preview rows remain pending/unavailable for the mandatory local PG stage.
 
-Independent current-upstream source review confirms the production recovery dispatcher stores `dataset_checkpoint` but never reads it; prepare dispatch adds only a signed exact-version `download_ticket`. The current WSS test explicitly asserts `dataset_base` and `dataset_observation` are absent, while the native consumer requires them. Live BGE service remains active (PID 287062, NRestarts=0), but safe host metadata does not expose the Kaggle worker image digest or installed KaggleHub version; the protected EnvironmentFile was not read. Local PG remains NOT READY (0 local OpenCode calls / 0 PG executions / 0 passages); four candidates remain pending/unavailable, not not_found.
+The current upstream WSS dispatcher still sends only a signed exact-version `download_ticket` and no independent run-bound mounted Dataset observation/pin required by the native consumer. Local model-originated OpenCode calls, PG executions and passages remain 0. Keep PG NOT READY; do not infer missing evidence as `not_found`.
 
-The host OpenCode catalogue refresh returns 96 records and nine marked-free candidates, but all nine remain runtimeStatus=unknown, verifiedAt=null, with no inference-verification receipt. This is not Kaggle runtime/cost/tool/vision/quality proof. FIOO remains NOT GRADUATED. No acceptance criterion is weakened; the goal remains incomplete.
+The host OpenCode catalogue now shows 96 models / nine `free=true`, but all 96 runtime states are unknown, all nine free candidates have `verifiedAt=null`, and the provider has no `lastObservedAt` or inference-verification receipt. Its eight router suggestions include `iceman-free`, while v30's fallback pool included `nemotron-3.5-super-vl-free` and omitted Iceman; the v30 in-Notebook models request returned HTTP403. This is a catalogue/pool divergence, not Kaggle runtime, all-zero cost, task-capability or quality proof. FIOO remains NOT GRADUATED.
 
-This is an operational status update only; acceptance criteria below remain unchanged.
-
+This is an operational status update only; acceptance criteria below remain unchanged. See [Worklog §9.83](../../RKB_COMMENTS_WORKLOG.md), [current handoff](RKB_COMMENTS_HANDOFF.md) and [Restore Context §9.83](../../RESTORE_CONTEXT.md).
 
 ## Latest operational status — 25 December 2026, 20:31 EET
 
