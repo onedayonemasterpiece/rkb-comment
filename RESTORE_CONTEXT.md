@@ -2090,3 +2090,13 @@ Task Launcher job `08bdb227-7e5e-426b-82aa-51d9218b4d76`; lane `comments`.
 - Window57 safety: Kaggle mutations 0; VK reads 0/writes 0; RKB MCP calls 0/writes 0; production DB writes 0; PR merges/deployments 0. Goal remains active/incomplete.
 - Next: assert exact persistence of the four counters in SQLite `runs.metrics_json` and retain current live PR HEAD tracking. No live run without a new authorised, finite push budget; no checkpoint or UR-025 change.
 
+
+## Launcher window57 follow-up — exact SQLite metrics persistence (2026-12-25)
+
+Task Launcher job: `a1b68fa7-0e2a-47b0-901f-2fc79d6a144d`; lane: `comments`.
+
+- PR #1 remains OPEN / unmerged. At the start of this follow-up its HEAD was `71c7619e4109167a1d8e1c6f37eed2263eca8c6e`; latest code blobs: module `b6807078bf7a7164a0415b0b95db5bb59ae1a4f5`, monitor tests `19ead6a578325e4f99ebf82ecd8b41b72fdd0e27`, wiring `f37da9b99d4e348fc9111875afae6990e0fe9036`, Notebook `00a8ed076e7de27814335a70dd9d05b2a5b057e0`.
+- The same three-cycle source regression now reads the persisted run row after each cycle and asserts `json.loads(metrics_json) == result["metrics"]`, status equality and presence of each of the four review-state fields. Focused test `op_0d82f8aa6f968de2c586e4da` 1/1 PASS; full suite `op_8c384bad52f5f3ed78278e85` 132/132 PASS (exit 0).
+- The Notebook's post-claim output cell serializes the full `run_result["metrics"]` mapping into `runs.metrics_json`; the same mapping already contains the new fields. No new persistence mechanism was introduced.
+- No new monitor/crawler data. v25 remains the only valid byte/hash-attested checkpoint; v26 consumed attempt 8/8 and failed with required outputs absent. No Kaggle, VK, RKB MCP, production DB, merge or deployment writes/actions occurred.
+- Goal remains active/incomplete. Next: offline audit of bounded reassessment and receipt aggregation; no further Kaggle push under exhausted budget.
