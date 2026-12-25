@@ -2,9 +2,21 @@
 
 Updated: 25 December 2026  
 Goal ID: rkb-comments  
-Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts. ChatGPT handles comment writing and publishing later; this goal ends at the shortlist handoff.
+Owner scope: prepare a reliable, continuously growing shortlist of suitable VK posts and bring the local RKB PostgreSQL→OpenCode evidence path in the same Kaggle Notebook to reproducible operational readiness. ChatGPT handles comment writing and publishing later; VK publication remains outside this goal.
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
+
+## Permanent PG→OpenCode accountability and rotating window selection — owner decision 25 December 2026
+
+The local RKB PG→OpenCode path is explicitly **in scope** and is a permanent team accountability, not an optional side investigation and not a permanent assignment to one agent identity. The rotating steward owns the complete result: architecture and safe restore composition; implementation coordination; unit/contract/wiring/integration tests; real consumer-run attestation and native restore; PostgreSQL/schema/extensions/migrations and read-only access; actual OpenCode tool discovery/calls and executed SQL/passages; v18 gold set; performance/resource/recovery tests; repeatable operation and proven READY. After READY, this same workstream owns recurring health and regression checks. Delegating coding never delegates away end-to-end accountability.
+
+Every scheduled window first completes the canonical Slack read, then evaluates both general-driver liveness and PG-role liveness separately. Record the PG workstream in the existing Slack thread using `[PG-ROLE CLAIM]`, evidence-bearing `[PG-ROLE HEARTBEAT]`, `[PG-ROLE HANDOFF]`, `[PG-ROLE TAKEOVER]` and `[PG-ROLE REVIEW]`; copy durable decisions/evidence to this goal's current Handoff and root Worklog. A PG heartbeat includes concrete evidence/progress (or exact blocker and next discriminating test), current action and next step. Generic project heartbeats or “working” do not renew PG ownership.
+
+If no PG steward is recorded, the last substantive PG heartbeat is older than five minutes, or a handoff has no successor, the next arriving window **must take the PG role immediately**, even when a different window remains the general driver. This role takeover does not imply a global coordination takeover. After posting a claim, re-read the thread: the earliest still-live claim owns the next PG write; a simultaneous later claimant shifts to independent review or another focus. Keep one writer per overlapping source area.
+
+If the PG steward is live, an incoming window avoids duplicate writes and selects the least-recently covered open focus: monitor/crawler and backlog; UR-025/candidate quality/RKB evidence; OpenCode/runtime/source isolation/model pool/performance; independent tests/acceptance; or a distinct PG review. These are flexible work lenses, not agent silos. The PG workstream must receive an evidence-backed advance or independent review at least once per **45 minutes (three 15-minute Launcher intervals)**. If that interval passes without one, the next window prioritizes PG even if a steward is still live; a blocked steward gets an independent review/next safe action rather than passive waiting. The post-READY health/regression check follows the same cadence.
+
+This rotation uses only the existing 15-minute Launcher, canonical Slack thread, current Handoff and append-only Worklog. Do not create a role registry, assignment database, scheduler, lease, queue, bot, timer or coordination service.
 
 ## Current owner correction and operational status — 25 December 2026
 
@@ -412,7 +424,7 @@ For every addition, state the observed failure, who notices/how often, the exist
 - v18 baseline: 28 monitored walls scanned, 27 new wall posts, 26 post assessments, 8 completed crawler source samples, 39 crawler sample posts fetched, 35 physical OpenCode attempts (34 successful, 1 provider_free_limit), 6 candidates passed the high-confidence gate, 52 VK requests, no rate limit, zero VK writes. The SQLite metrics_json matched the exact run receipt; checkpoint SHA-256 is recorded in RESTORE_CONTEXT.md §9.18.
 - Last known canonical roster snapshot: 209 identities (110 communities, 99 profiles). This is a historical baseline, not a permanent constant; reload the current active registry every run.
 - Current execution order is crawler discovery → crawler source sampling/triage → monitored walls. Initial experimental caps are 4/10/28 and VK ceiling 60.
-- Local RKB reader remains unbound; this is outside this goal. No comment writing or VK publishing is enabled.
+- Historical state at the original 24 December goal setup: the Local RKB reader was unbound and was treated as outside scope. The owner's 25 December decision above explicitly supersedes that scope exclusion; the reader remains NOT READY until end-to-end acceptance. No comment writing or VK publishing is enabled.
 - No new Kaggle run was launched while creating this goal contract.
 
 ### Five-run comparison ledger
