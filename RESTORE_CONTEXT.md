@@ -2009,3 +2009,8 @@ Task Launcher job 1b36d966-eae7-482a-b444-00e0f71dd758; lane comments.
 - Evidence: v25-claim-lease-state.json SHA-256 not copied to the PR; local report is preserved at the path above in the RKB worktree. Run operation op_5f1fde9c74756a2405b8ff81 / exit 0; script SHA-256 e902890484c143a6274f9d2b494619207cbf8521aaef4110541a7c7c6c226057. The source SQLite bytes/hash still matched the attested v25 checkpoint and were read-only.
 - No Kaggle, VK, RKB MCP or database write, no new run, merge or deployment. Goal remains active/incomplete.
 
+
+## §9.45 — Window 53 next continuation point (2026-12-25)
+
+The claimed-ID/RKB evidence and lease cross-check in §9.44 is complete. The next offline task is to inspect the preserved 660-byte interrupted community sample for source ID -216591354, root 14434964, relation subscriptions. Verify sample replay and its existing regression test against the v25 crawler receipt. Do not repeat the VK read, advance discovery cursors, or mutate the saved v25 SQLite. This is not a new monitor/crawler run. Live commissioning remains outside the exhausted 8/8 Kaggle budget.
+
