@@ -31,7 +31,7 @@ DAILY_PRODUCTION_CAP = 40
 READ_METHODS = {
     "groups.getById", "groups.getMembers", "users.get",
     "users.getFollowers", "friends.get", "users.getSubscriptions", "utils.resolveScreenName",
-    "wall.get", "wall.getComments",
+    "wall.get", "wall.getById", "wall.getComments",
 }
 PRIVACY_ERRORS = {7, 15, 18, 30, 203}
 RATE_LIMIT_ERRORS = {6, 9, 429}
@@ -715,6 +715,26 @@ class VKReader:
             raise VKAPIError("wall.get")
         return {"count": _count(data), "items": data["items"]}
 
+    def wall_posts_by_ids(self, owner_id: int, post_ids: Sequence[int]) -> list[dict[str, Any]]:
+        """Fetch pending posts by stable IDs without relying on a shifting wall offset."""
+        owner_kind(owner_id)
+        ids = list(dict.fromkeys(post_ids))
+        if not ids:
+            return []
+        if len(ids) > PAGE_SIZE or any(type(post_id) is not int or post_id <= 0 for post_id in ids):
+            raise ValueError("post_ids must contain 1..100 positive integers")
+        data = self.call("wall.getById", {"posts": ",".join(f"{owner_id}_{post_id}" for post_id in ids)})
+        if not isinstance(data, list) or any(not isinstance(item, Mapping) for item in data):
+            raise VKAPIError("wall.getById", message="unexpected posts response shape")
+        posts, seen = [], set()
+        for item in data:
+            post_id = item.get("id")
+            if (type(item.get("owner_id")) is not int or item.get("owner_id") != owner_id
+                or type(post_id) is not int or post_id not in ids or post_id in seen):
+                raise VKAPIError("wall.getById", message="response contains an unexpected post identity")
+            posts.append(dict(item)); seen.add(post_id)
+        return posts
+
     def comment_replies(
         self, owner_id: int, post_id: int, comment_id: int, *, offset: int = 0, count: int = 100
     ) -> dict[str, Any]:
@@ -997,6 +1017,42 @@ class Portfolio:
               VALUES(?,?,?,?,?) ON CONFLICT(owner_id,post_id) DO UPDATE SET
                 decision=excluded.decision,checked_at=excluded.checked_at
             """, (owner_id, post_id, published_at, decision, now_utc()))
+
+    def pending_wall_retries(self, owner_id: int, *, limit: int = PAGE_SIZE) -> list[dict[str, Any]]:
+        if type(limit) is not int or not 1 <= limit <= PAGE_SIZE:
+            raise ValueError("retry limit must be 1..100")
+        rows = self.db.execute(
+            "SELECT owner_id,post_id,published_at,decision,checked_at FROM scan_marks "
+            "WHERE owner_id=? AND decision IN ('maybe','visual_pending') ORDER BY checked_at,post_id LIMIT ?",
+            (owner_id, limit),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def wall_retry_marks(self, owner_id: int, post_ids: Sequence[int]) -> list[dict[str, Any]]:
+        ids = list(dict.fromkeys(post_ids))
+        if not ids: return []
+        if any(type(post_id) is not int or post_id <= 0 for post_id in ids):
+            raise ValueError("post_ids must contain positive integers")
+        placeholders = ",".join("?" for _ in ids)
+        rows = self.db.execute(
+            "SELECT owner_id,post_id,published_at,decision,checked_at FROM scan_marks "
+            f"WHERE owner_id=? AND post_id IN ({placeholders}) AND decision IN ('maybe','visual_pending') "
+            "ORDER BY checked_at,post_id", (owner_id, *ids),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def touch_wall_retries(self, owner_id: int, post_ids: Sequence[int]) -> int:
+        ids = list(dict.fromkeys(post_ids))
+        if not ids: return 0
+        if any(type(post_id) is not int or post_id <= 0 for post_id in ids):
+            raise ValueError("post_ids must contain positive integers")
+        placeholders = ",".join("?" for _ in ids)
+        with self.db:
+            cursor = self.db.execute(
+                f"UPDATE scan_marks SET checked_at=? WHERE owner_id=? AND post_id IN ({placeholders}) "
+                "AND decision IN ('maybe','visual_pending')", (now_utc(), owner_id, *ids),
+            )
+        return int(cursor.rowcount)
 
     def discovery_state(self, root_id: int, relation: str) -> dict[str, Any]:
         row = self.db.execute("SELECT * FROM discovery WHERE root_id=? AND relation=?", (root_id, relation)).fetchone()
@@ -1910,7 +1966,9 @@ def collect_wall(
     older_offset = int(cursor["offset"]) if cursor and cursor["active"] else 0
     metrics = {
         "pages": 0, "wall_items_fetched": 0, "wall_items_skipped": 0,
-        "new_posts_seen": 0, "posts_rechecked": 0, "prefilter_passed": 0, "prefilter_excluded": 0,
+        "new_posts_seen": 0, "posts_rechecked": 0,
+        "retry_posts_fetched": 0, "retry_posts_missing": 0,
+        "prefilter_passed": 0, "prefilter_excluded": 0,
         "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
         "opencode_excluded": 0, "opencode_maybe": 0,
         "opencode_decision_excluded": 0,
@@ -1918,6 +1976,15 @@ def collect_wall(
         "opencode_triage_errors": 0, "visual_review_pending": 0,
         "shortlisted_posts_saved": 0, "caught_up": False,
     }
+    retry_rows = store.pending_wall_retries(owner, limit=page_size)
+    retry_row_by_id = {int(row["post_id"]): row for row in retry_rows}
+    retry_posts_by_id: dict[int, dict[str, Any]] = {}
+    retry_fetch_done = False
+    missing_retry_ids: set[int] = set()
+    processed_retry_ids: set[int] = set()
+    last_work_key = f"wall_last_work_kind:{owner}"
+    last_work_kind = store.get_meta(last_work_key) or "retry"
+
     for page_index in range(pages):
         # Always inspect the newest page first, so new posts are not hidden by a
         # persisted older-page offset. Scan marks make this safe to repeat.
@@ -1935,26 +2002,61 @@ def collect_wall(
         items = page["items"]
         metrics["pages"] += 1
         metrics["wall_items_fetched"] += len(items)
+        page_ids = [int(item["id"]) for item in items if isinstance(item, Mapping) and type(item.get("id")) is int and item["id"] > 0]
+        page_retry_rows = store.wall_retry_marks(owner, page_ids)
+        page_retry_ids = {int(row["post_id"]) for row in page_retry_rows}
+        for row in page_retry_rows:
+            post_id = int(row["post_id"])
+            retry_row_by_id[post_id] = row
+            page_item = next((item for item in items if isinstance(item, Mapping) and item.get("id") == post_id), None)
+            if page_item is not None and page_item.get("is_pinned") not in (True, 1, "1"):
+                retry_posts_by_id.setdefault(post_id, dict(page_item))
+            elif page_item is not None:
+                store.touch_wall_retries(owner, [post_id])
+            missing_retry_ids.discard(post_id)
+
+        if not retry_fetch_done:
+            retry_fetch_done = True
+            by_id_rows = [row for row in retry_rows if int(row["post_id"]) not in page_retry_ids]
+            if by_id_rows:
+                try:
+                    fetched_retries = reader.wall_posts_by_ids(owner, [int(row["post_id"]) for row in by_id_rows])
+                except VKAPIError as exc:
+                    if exc.code not in RATE_LIMIT_ERRORS and exc.code not in PRIVACY_ERRORS:
+                        raise
+                    fetched_retries = []
+                    missing_retry_ids.update(int(row["post_id"]) for row in by_id_rows)
+                    if exc.code in RATE_LIMIT_ERRORS:
+                        metrics["stop_reason"] = f"vk_rate_limit_{exc.code}"
+                except VKRequestBudgetExceeded:
+                    fetched_retries = []
+                    missing_retry_ids.update(int(row["post_id"]) for row in by_id_rows)
+                    metrics["stop_reason"] = "vk_request_budget_exhausted"
+                else:
+                    metrics["retry_posts_fetched"] += len(fetched_retries)
+                    fetched_ids = {int(item["id"]) for item in fetched_retries}
+                    for item in fetched_retries:
+                        post_id = int(item["id"])
+                        if item.get("is_pinned") in (True, 1, "1"):
+                            store.touch_wall_retries(owner, [post_id])
+                            processed_retry_ids.add(post_id)
+                        else:
+                            retry_posts_by_id.setdefault(post_id, item)
+                    missing_retry_ids.update(int(row["post_id"]) for row in by_id_rows if int(row["post_id"]) not in fetched_ids)
+
         unseen = [
             (index, item) for index, item in enumerate(items)
-            if isinstance(item, Mapping)
-            and type(item.get("id")) is int
+            if isinstance(item, Mapping) and type(item.get("id")) is int
             and item.get("is_pinned") not in (True, 1, "1")
+            and int(item["id"]) not in page_retry_ids
             and not store.was_scanned(owner, int(item["id"]))
         ]
-        metrics["wall_items_skipped"] += len(items) - len(unseen)
-        if unseen:
-            # Revisit both legacy maybe marks and unresolved visual rows only after
-            # never-reviewed posts. A maybe recheck is terminally marked once complete,
-            # while visual_pending remains resumable without monopolising the slice.
-            retry_ids = {
-                int(row["post_id"]) for row in store.db.execute(
-                    "SELECT post_id FROM scan_marks WHERE owner_id=? AND decision IN ('maybe','visual_pending')",
-                    (owner,),
-                ).fetchall()
-            }
-            unseen.sort(key=lambda entry: (int(entry[1]["id"]) in retry_ids, entry[0]))
-        if not unseen:
+        pinned_retry_count = sum(1 for item in items if isinstance(item, Mapping) and type(item.get("id")) is int
+            and item.get("is_pinned") in (True, 1, "1") and int(item["id"]) in page_retry_ids)
+        metrics["wall_items_skipped"] += len(items) - len(unseen) - len(page_retry_ids) + pinned_retry_count
+        retry_items = [item for post_id, item in retry_posts_by_id.items() if post_id not in processed_retry_ids]
+        retry_items.sort(key=lambda item: (str(retry_row_by_id.get(int(item["id"]), {}).get("checked_at") or ""), int(item["id"])))
+        if not unseen and not retry_items:
             if len(items) == page_size:
                 older_offset = page_size if offset == 0 else offset + page_size
                 store.save_wall_cursor(owner, 0, older_offset, 0, True)
@@ -1965,27 +2067,37 @@ def collect_wall(
 
         remaining_budget = max_new_posts
         processed_indexes = set()
-        for index, item in unseen:
-            if remaining_budget <= 0:
-                break
+        new_queue, retry_queue = list(unseen), list(retry_items)
+        while remaining_budget > 0 and (new_queue or retry_queue):
+            preferred_kind = "retry" if last_work_kind == "new" else "new"
+            if preferred_kind == "retry" and retry_queue:
+                work_kind, index, item = "retry", None, retry_queue.pop(0)
+            elif preferred_kind == "new" and new_queue:
+                work_kind, (index, item) = "new", new_queue.pop(0)
+            elif retry_queue:
+                work_kind, index, item = "retry", None, retry_queue.pop(0)
+            else:
+                work_kind, (index, item) = "new", new_queue.pop(0)
             post_id = int(item["id"])
-            published_at = _count(item, "date")
-            if post_id in retry_ids:
+            last_work_kind = work_kind
+            store.set_meta(last_work_key, work_kind)
+            if work_kind == "retry":
+                processed_retry_ids.add(post_id)
+                store.touch_wall_retries(owner, [post_id])
                 metrics["posts_rechecked"] += 1
             else:
                 metrics["new_posts_seen"] += 1
-            prefilter = deterministic_post_prefilter(
-                item,
-                source_context=" ".join(str(source.get(key) or "") for key in (
-                    "title", "source_kind", "base_region", "source_origin",
-                )),
-            )
+            retry_row = retry_row_by_id.get(post_id)
+            published_at = _count(item, "date") or (int(retry_row["published_at"]) if retry_row else 0)
+            prefilter = deterministic_post_prefilter(item, source_context=" ".join(str(source.get(key) or "") for key in (
+                "title", "source_kind", "base_region", "source_origin",
+            )))
             if not prefilter["send_to_opencode"]:
                 if audit_post is not None:
                     audit_post(item, source, prefilter, {"decision": "prefilter_excluded"})
                 store.mark_scanned(owner, post_id, published_at, "prefilter_excluded")
                 metrics["prefilter_excluded"] += 1
-                processed_indexes.add(index)
+                if index is not None: processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
             metrics["prefilter_passed"] += 1
@@ -1994,49 +2106,25 @@ def collect_wall(
                 triage = dict(triage_post(item, source, prefilter))
             except TriageUnavailable as exc:
                 if audit_post is not None:
-                    audit_post(item, source, prefilter, {
-                        "decision": "triage_error",
-                        "reason": exc.reason,
-                        "diagnostic": exc.context,
-                        "retry_after_ms": exc.retry_after_ms,
-                    })
+                    audit_post(item, source, prefilter, {"decision":"triage_error","reason":exc.reason,"diagnostic":exc.context,"retry_after_ms":exc.retry_after_ms})
                 metrics["opencode_triage_errors"] += 1
                 metrics["stop_reason"] = exc.reason
-                if exc.retry_after_ms is not None:
-                    metrics["retry_after_ms"] = exc.retry_after_ms
-                if exc.context:
-                    metrics["stop_context"] = exc.context
+                if exc.retry_after_ms is not None: metrics["retry_after_ms"] = exc.retry_after_ms
+                if exc.context: metrics["stop_context"] = exc.context
                 break
-            if audit_post is not None:
-                audit_post(item, source, prefilter, triage)
-            copy_history = _copy_history_context(item)
-            triage_bundle = {
-                "deterministic_prefilter": prefilter,
-                "opencode": triage,
-                "copy_history": copy_history,
-            }
+            if audit_post is not None: audit_post(item, source, prefilter, triage)
+            triage_bundle = {"deterministic_prefilter":prefilter,"opencode":triage,"copy_history":_copy_history_context(item)}
             decision = str(triage.get("decision") or "")
-            if decision == "keep":
-                metrics["opencode_keep"] += 1
+            if decision == "keep": metrics["opencode_keep"] += 1
             visual_status = str(triage.get("visual_status") or "")
-            if (
-                decision in {"keep", "maybe"}
-                and triage.get("media_unverified") is True
-                and (
-                    visual_status == "unavailable"
-                    or visual_status.startswith("unavailable_")
-                    or visual_status == "run_budget_exhausted"
-                )
+            if decision in {"keep","maybe"} and triage.get("media_unverified") is True and (
+                visual_status == "unavailable" or visual_status.startswith("unavailable_") or visual_status == "run_budget_exhausted"
             ):
-                # Keep the existing ID-only scan mark, but let the next cycle retry
-                # unresolved media instead of converting a transient visual failure
-                # into a terminal maybe/excluded decision.
                 store.mark_scanned(owner, post_id, published_at, "visual_pending")
                 metrics["visual_review_pending"] += 1
-                if decision == "maybe":
-                    metrics["opencode_maybe"] += 1
+                if decision == "maybe": metrics["opencode_maybe"] += 1
                 metrics["opencode_assessed"] += 1
-                processed_indexes.add(index)
+                if index is not None: processed_indexes.add(index)
                 remaining_budget -= 1
                 continue
             if high_confidence_comment_candidate(triage):
@@ -2048,18 +2136,14 @@ def collect_wall(
                 store.mark_scanned(owner, post_id, published_at, "kept")
             elif decision == "maybe":
                 metrics["opencode_maybe"] += 1
-                # A legacy maybe is reviewed once more; persist a distinct terminal
-                # marker so it does not become an endless retry after this recheck.
                 store.mark_scanned(owner, post_id, published_at, "maybe_reviewed")
             else:
                 metrics["opencode_excluded"] += 1
-                if decision == "exclude":
-                    metrics["opencode_decision_excluded"] += 1
-                elif decision == "keep":
-                    metrics["high_confidence_gate_rejected"] += 1
+                if decision == "exclude": metrics["opencode_decision_excluded"] += 1
+                elif decision == "keep": metrics["high_confidence_gate_rejected"] += 1
                 store.mark_scanned(owner, post_id, published_at, "excluded")
             metrics["opencode_assessed"] += 1
-            processed_indexes.add(index)
+            if index is not None: processed_indexes.add(index)
             remaining_budget -= 1
 
         # Persist only a numeric wall offset and IDs already considered. Leave the
@@ -2081,6 +2165,10 @@ def collect_wall(
             break
         if metrics.get("stop_reason"):
             break
+
+    if missing_retry_ids:
+        metrics["retry_posts_missing"] += len(missing_retry_ids)
+        store.touch_wall_retries(owner, sorted(missing_retry_ids))
 
     with store.db:
         store.db.execute(
@@ -2150,6 +2238,7 @@ def run_preview_cycle(
     metrics = {
         "sources_scanned": 0, "wall_pages": 0, "wall_items_fetched": 0,
         "wall_items_skipped": 0, "new_posts_seen": 0, "posts_rechecked": 0,
+        "retry_posts_fetched": 0, "retry_posts_missing": 0,
         "prefilter_passed": 0, "prefilter_excluded": 0,
         "opencode_attempted": 0, "opencode_assessed": 0, "opencode_keep": 0,
         "opencode_excluded": 0, "opencode_maybe": 0,
@@ -2387,6 +2476,7 @@ def run_preview_cycle(
                     metrics[f"monitor_{'communities' if kind == 'community' else 'profiles'}_scanned"] += 1
                 for key in (
                     "pages", "wall_items_fetched", "wall_items_skipped", "new_posts_seen", "posts_rechecked",
+                    "retry_posts_fetched", "retry_posts_missing",
                     "prefilter_passed", "prefilter_excluded", "opencode_attempted",
                     "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
                     "opencode_decision_excluded", "high_confidence_gate_passed",

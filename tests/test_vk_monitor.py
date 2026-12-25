@@ -252,6 +252,25 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(calls, ["wall.get"])
         self.assertEqual(reader.request_count, 1)
 
+    def test_wall_posts_by_ids_uses_read_only_owner_scoped_vk_method(self):
+        calls=[]
+        posts=[{"owner_id":-10,"id":1500,"date":100,"text":"Stored post"},{"owner_id":-10,"id":1501,"date":99,"text":"Another post"}]
+        def transport(method,params):
+            calls.append((method,dict(params)))
+            return {"response":posts}
+        reader=VKReader("fixture",transport=transport)
+        self.assertEqual(reader.wall_posts_by_ids(-10,[1500,1501,1500]),posts)
+        self.assertEqual(calls,[("wall.getById",{"posts":"-10_1500,-10_1501"})])
+        self.assertEqual(reader.request_count,1)
+        for invalid in ([True],[0]):
+            with self.assertRaises(ValueError): reader.wall_posts_by_ids(-10,invalid)
+        with self.assertRaises(ValueError): reader.wall_posts_by_ids(0,[1500])
+        self.assertEqual(len(calls),1)
+
+    def test_wall_posts_by_ids_rejects_cross_owner_or_unrequested_results(self):
+        reader=VKReader("fixture",transport=lambda method,params:{"response":[{"owner_id":11,"id":1500,"date":100,"text":"Wrong owner"}]})
+        with self.assertRaises(VKAPIError): reader.wall_posts_by_ids(-10,[1500])
+
     def test_subscriptions_discovery_normalizes_profiles_and_communities(self):
         def transport(method, params):
             self.assertEqual(method, "users.getSubscriptions")
@@ -1000,6 +1019,58 @@ class VKMonitorTests(unittest.TestCase):
                 "kept",
             )
             store.close()
+
+    def test_retry_behind_saved_wall_cursor_is_recovered_by_post_id(self):
+        calls=[]
+        post={"owner_id":-10,"id":1500,"date":100,"text":"Дом построен в 1905 году в Славске."}
+        def transport(method,params):
+            calls.append((method,dict(params)))
+            if method=="wall.get": return {"response":{"count":0,"items":[]}}
+            if method=="wall.getById": return {"response":[post]}
+            raise AssertionError((method,params))
+        reader,store=VKReader("fixture",transport=transport),Portfolio()
+        store.add_source(-10,"Legacy retry source",1000)
+        store.mark_scanned(-10,1500,100,"maybe")
+        store.save_wall_cursor(-10,0,500,0,True)
+        triaged=[]
+        def triage(item,source,prefilter):
+            triaged.append(int(item["id"]))
+            return {"post_id":item["id"],"decision":"maybe","history_relevance":"strong","regional_relevance":"explicit","historical_anchor":"strong","commentability":"medium","media_unverified":False,"score":55,"reason":"Saved retry recovered by stable identity.","signals":["named_historical_anchor"]}
+        result=collect_wall(reader,store,store.sources()[0],pages=1,max_new_posts=1,page_size=5,triage_post=triage)
+        self.assertEqual([x[0] for x in calls],["wall.get","wall.getById"])
+        self.assertEqual(triaged,[1500])
+        self.assertEqual((result["new_posts_seen"],result["posts_rechecked"],result["retry_posts_fetched"],result["retry_posts_missing"]),(0,1,1,0))
+        self.assertEqual(store.db.execute("SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500").fetchone()["decision"],"maybe_reviewed")
+        self.assertFalse(any(x[0] in {"wall.post","wall.createComment"} for x in calls))
+        store.close()
+
+    def test_retry_and_fresh_intake_alternate_under_sustained_one_item_budget(self):
+        retry={"owner_id":-10,"id":1500,"date":100,"text":"Дом построен в 1905 году в Славске.","attachments":[{"type":"photo","photo":{"id":77}}]}
+        next_id=2000
+        triaged=[]
+        def transport(method,params):
+            nonlocal next_id
+            if method=="wall.get":
+                post_id=next_id; next_id+=1
+                return {"response":{"count":1,"items":[{"owner_id":-10,"id":post_id,"date":200+post_id,"text":"Музей открыт в 1910 году в Гусеве."}]}}
+            if method=="wall.getById": return {"response":[retry]}
+            raise AssertionError((method,params))
+        reader,store=VKReader("fixture",transport=transport),Portfolio()
+        store.add_source(-10,"Continuous intake source",1000)
+        store.mark_scanned(-10,1500,100,"visual_pending")
+        def triage(item,source,prefilter):
+            post_id=int(item["id"]); kind="retry" if post_id==1500 else "new"; triaged.append((kind,post_id))
+            if kind=="retry":
+                return {"post_id":post_id,"decision":"maybe","history_relevance":"strong","regional_relevance":"explicit","historical_anchor":"strong","commentability":"high","media_unverified":True,"visual_status":"unavailable","score":60,"reason":"Visual review remains unavailable.","signals":["named_historical_anchor"]}
+            return {"post_id":post_id,"decision":"keep","history_relevance":"strong","regional_relevance":"explicit","historical_anchor":"strong","commentability":"high","media_unverified":False,"score":96,"reason":"Concrete local historical fact.","signals":["named_historical_anchor"]}
+        results=[collect_wall(reader,store,store.sources()[0],pages=1,max_new_posts=1,page_size=5,triage_post=triage) for _ in range(4)]
+        self.assertEqual(triaged,[("new",2000),("retry",1500),("new",2001),("retry",1500)])
+        self.assertEqual([x["new_posts_seen"] for x in results],[1,0,1,0])
+        self.assertEqual([x["posts_rechecked"] for x in results],[0,1,0,1])
+        self.assertEqual([x["retry_posts_fetched"] for x in results],[1,1,1,1])
+        self.assertEqual(store.db.execute("SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500").fetchone()["decision"],"visual_pending")
+        self.assertEqual(store.db.execute("SELECT COUNT(*) FROM posts WHERE owner_id=-10").fetchone()[0],2)
+        store.close()
 
     def test_read_only_run_outputs_high_confidence_posts_and_discovers_profiles(self):
         def transport(method, params):
