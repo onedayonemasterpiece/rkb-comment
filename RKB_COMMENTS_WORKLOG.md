@@ -2981,3 +2981,27 @@ All five prepared `rkb_queries` were executed using the authorized `Kalinigrad_b
 - Effective crawler backlog decreased in both types during v29 (communities −6; profiles −5), but this is one comparison only; final-five backlog non-growth is not yet proven. This run had zero unique newly discovered source IDs.
 - Outstanding: five comparable real monitor+crawler runs, two consecutive post-tuning clean audits, final-five community/profile backlog non-growth, runtime invocation-level Web Search/Web Fetch isolation evidence, and full source/monitor coverage across both communities and profiles. Do not loosen UR-025 or change model budget solely from this partial run.
 - Next: use the exact Dataset v5 checkpoint for the next single run after a fresh recovery snapshot; reconcile all active/unknown operations and current PR code pins first. Preserve one active/unknown Kaggle run, existing kernel slug, official RKB DevCoveer launcher/SDK, and VK writes=0. PR #1 stays open/unmerged. `goal_done=false`.
+
+
+## §9.59 — Owner decision: PG→OpenCode workstream cannot become orphaned (2026-12-25)
+
+The owner asked to verify that the permanent local RKB PostgreSQL→OpenCode responsibility is actually selected across recurring 15-minute windows, fairly shared between overlapping executors, and never left without a steward. Review found a real instruction gap: AGENTS.md and the current Handoff prohibited permanent roles in general, while the Launcher goal only told the current driver to advance PG reliability. Neither source defined independent PG-steward liveness, role-specific takeover, fair focus allocation or a maximum interval between PG-specific work.
+
+### Owner-directed operating model
+
+- Keep one permanent *workstream accountability*, not a permanent agent identity or silo: rotating windows collectively own local PG→OpenCode from safe design through implementation, tests, real consumer-run attestation/restore/SQL/OpenCode/v18 acceptance, reproducible operation and verified READY; after READY, recurring health/regression checks continue.
+- Each window checks general-driver liveness and PG-steward liveness independently after the mandatory full Slack read. The PG steward posts `[PG-ROLE CLAIM]`, evidence-bearing `[PG-ROLE HEARTBEAT]`, `[PG-ROLE HANDOFF]`, `[PG-ROLE TAKEOVER]`, or `[PG-ROLE REVIEW]` in the same canonical thread. Generic project heartbeat/START is not a PG heartbeat.
+- A PG heartbeat older than five minutes, absent steward, or handoff without successor requires the next arriving window to take PG responsibility immediately, even if a different window remains global driver. The claimant re-reads the thread; the first still-live claim owns the next overlapping PG write, later concurrent claimants change to independent review/another focus. One writer per overlapping source area remains.
+- When PG steward is live, other windows do not duplicate code/side effects; they select the least-recently covered active bottleneck: monitor/crawler/backlog; UR-025/candidate quality/RKB evidence; OpenCode/runtime/source isolation/model pool/performance; tests/acceptance; or independent PG review.
+- There must be an evidence-backed PG advance or independent review at least once per 45 minutes (three 15-minute Launcher intervals); if absent, PG becomes the next window's priority even if the steward is live. A heartbeat without new evidence does not count. After READY the same cadence applies to health/regression review.
+- No role registry, assignment database, queue, lease, timer, watchdog, bot or coordination service is added. Existing Slack thread + Worklog + current Handoff are the record.
+
+### Durable instruction updates and readback
+
+- `AGENTS.md` blob: `454699ff2b0ac7611dafdfa962b2cf66391b5179`.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md` blob: `7732e58d42c6e276dbe40b78e4fb5939c026f32e`.
+- `docs/operations/SHORTLIST_GOAL.md` blob: `0035637b4f4c8cc1e0f085ed3ad4193a71029006`. Its owner scope now includes local PG→OpenCode readiness; the earlier §9 statement that the local reader was outside scope is explicitly marked historical/superseded.
+- Task Launcher goal `rkb-comments` was updated and read back: enabled/active, same `comments` lane, same 15-minute interval, prompt 27,576 characters. It now contains the separate PG-role claim/heartbeat/takeover rule, 5-minute orphan prevention, least-recently-covered focus allocation and 45-minute/three-window progress-or-review cadence.
+- PR #1 remains open/unmerged. The changes above are documentation/coordination instructions only; no source code, Notebook, Kaggle run, Dataset, PG, VK, merge or deployment was changed/performed. No tests were run because no executable code changed.
+
+The local PG integration remains NOT READY until the actual consumer-run acceptance path passes; this process correction is not technical completion.
