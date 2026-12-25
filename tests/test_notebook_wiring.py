@@ -69,42 +69,80 @@ class NotebookSourceSyncTests(unittest.TestCase):
             {"error_type": "RuntimeError"},
         )
 
-    def test_opencode_text_pool_uses_primary_plus_seven_distinct_verified_alternatives(self):
+    def test_opencode_catalog_uses_all_zero_cost_text_models_without_a_pool_ceiling(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
         tree = ast.parse(runtime)
+        helper_names = {
+            "_opencode_price_is_zero",
+            "_opencode_all_explicit_prices_zero",
+            "_opencode_catalog_models",
+            "_opencode_text_model_pool",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in helper_names
+        ]
+        self.assertEqual({node.name for node in helpers}, helper_names)
+        namespace = {}
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "opencode-catalog-helpers", "exec"), namespace)
 
-        primary_assignment = next(
-            node for node in ast.walk(tree)
-            if isinstance(node, ast.Assign)
-            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_MODEL" for target in node.targets)
-            and 'config.get("opencode_primary_text_model")' in ast.get_source_segment(runtime, node)
-        )
-        namespace = {"config": {"opencode_model": "opencode/deepseek-v4.1-flash-free"}}
-        exec(compile(ast.Module(body=[primary_assignment], type_ignores=[]), "text-primary", "exec"), namespace)
-        primary = namespace["OPENCODE_MODEL"]
-        self.assertEqual(primary, "opencode/big-pickle")
+        def model(model_id, *, input_price=0, output_price=0, input_modalities=None,
+                  output_modalities=None, variants=None):
+            return {
+                "id": model_id,
+                "name": model_id,
+                "owned_by": "opencode",
+                "type": "chat",
+                "cost": {"text": {
+                    "input": {"price": input_price},
+                    "output": {"price": output_price},
+                }},
+                "modalities": {
+                    "input": input_modalities if input_modalities is not None else ["text"],
+                    "output": output_modalities if output_modalities is not None else ["text"],
+                },
+                "capabilities": {"tools": False},
+                "variants": variants if variants is not None else [],
+            }
 
-        alternatives_assignment = next(
-            node for node in ast.walk(tree)
-            if isinstance(node, ast.Assign)
-            and any(isinstance(target, ast.Name) and target.id == "VERIFIED_FREE_TEXT_MODELS" for target in node.targets)
+        free_models = [model(f"catalog-free-{index}") for index in range(12)]
+        excluded_models = [
+            model("paid-output", output_price=0.01),
+            model("unknown-output", output_price=None),
+            model("non-text-output", output_modalities=["image"]),
+            model("paid-variant", variants={"fast": {"cost": {"text": {"output": {"price": 0.02}}}}}),
+        ]
+        catalog = namespace["_opencode_catalog_models"]({"data": free_models + excluded_models})
+        self.assertEqual(len(catalog), 16)
+        candidates = [item for item in catalog if item["free_text_candidate"]]
+        pool = namespace["_opencode_text_model_pool"](candidates)
+        self.assertEqual(len(pool), 12)
+        self.assertEqual(pool, [f"opencode/catalog-free-{index}" for index in range(12)])
+        by_id = {item["model_id"]: item for item in catalog}
+        for model_id in ("paid-output", "unknown-output", "non-text-output", "paid-variant"):
+            self.assertFalse(by_id[f"opencode/{model_id}"]["free_text_candidate"])
+        self.assertEqual(by_id["opencode/catalog-free-0"]["cost"], free_models[0]["cost"])
+        self.assertEqual(by_id["opencode/catalog-free-0"]["capabilities"], {"tools": False})
+        self.assertIn(
+            'OPENCODE_TEXT_MODEL_POOL = _opencode_text_model_pool(OPENCODE_FREE_TEXT_MODELS)',
+            runtime,
         )
-        alternatives = ast.literal_eval(alternatives_assignment.value)
-        alternative_ids = [item["model_id"] for item in alternatives]
-        self.assertEqual(len(alternative_ids), 7)
-        self.assertEqual(len(set(alternative_ids)), 7)
-        self.assertNotIn(primary, alternative_ids)
+        self.assertIn('if inventory["status"] == "ok":', runtime)
 
-        pool_assignment = next(
-            node for node in ast.walk(tree)
-            if isinstance(node, ast.Assign)
-            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_TEXT_MODEL_POOL" for target in node.targets)
+    def test_unavailable_opencode_catalog_keeps_the_existing_runtime_tested_fallback(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        self.assertIn("OPENCODE_TEXT_MODEL_POOL = list(dict.fromkeys(", runtime)
+        self.assertIn("OPENCODE_FREE_TEXT_MODELS = list(VERIFIED_FREE_TEXT_MODELS)", runtime)
+        refresh = next(
+            node for node in ast.parse(runtime).body
+            if isinstance(node, ast.FunctionDef) and node.name == "_refresh_opencode_free_model_inventory"
         )
-        pool_namespace = {"OPENCODE_MODEL": primary, "VERIFIED_FREE_TEXT_MODELS": alternatives}
-        exec(compile(ast.Module(body=[pool_assignment], type_ignores=[]), "text-model-pool", "exec"), pool_namespace)
-        self.assertEqual(pool_namespace["OPENCODE_TEXT_MODEL_POOL"], [primary, *alternative_ids])
-        self.assertEqual(len(pool_namespace["OPENCODE_TEXT_MODEL_POOL"]), 8)
+        refresh_source = ast.get_source_segment(runtime, refresh)
+        self.assertIn('if inventory["status"] == "ok":', refresh_source)
+        self.assertNotIn("verified_ids", refresh_source)
+        self.assertNotIn("OPENCODE_FREE_TEXT_MODELS = list(VERIFIED_FREE_TEXT_MODELS)", refresh_source)
 
     def test_opencode_runtime_uses_clean_signed_out_kaggle_and_verified_free_fallbacks(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
