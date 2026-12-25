@@ -2625,3 +2625,11 @@ Task Launcher job: `9c12f95a-5a08-4cd5-a04f-0db0e21bbdb1`; lane `comments`.
 - Next executable step: resume the same observer job and wait for the version-27 provider terminal result; validate every required output, exact SQLite bytes/SHA/integrity and DB `metrics_json` equality to the run receipt. Then perform every prepared RKB MCP search for each Preview candidate within this same window. If v27 is invalid, preserve v25 and repair only the demonstrated cause before another full run.
 - Goal remains active/incomplete: `goal_done=false`.
 
+
+
+### Reconciliation of a separate invalid-input operation — 2026-12-25T10:43Z
+
+- The recovery snapshot surfaced operation `op_56ead2e51c8064c639147917` as `outcome_unknown`. Exact `operation_get` returned `error_category=invalid_input`, with no job ID or action result; the key will not be replayed.
+- Native-state reconciliation: the project job registry shows the already-known v27 observer as running and no child job associated with `op_56ead2e51c8064c639147917`; the project Git snapshot remains on main HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, with the same pre-existing dirty/untracked shared-workspace material and no staged changes. The unknown operation is therefore a rejected diagnostic invocation, not a Kaggle push or a change to the shared checkout.
+- The active v27 job `job_fee6eedde782a38cc34978f7` still reports Kaggle version 27 `RUNNING` (latest poll 10:42:54 UTC). No second run was started. Continue to hold the one-active-run boundary and reconcile the same job.
+
