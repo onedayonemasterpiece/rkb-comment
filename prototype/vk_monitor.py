@@ -984,12 +984,12 @@ class Portfolio:
 
     def was_scanned(self, owner_id: int, post_id: int) -> bool:
         return self.db.execute(
-            "SELECT 1 FROM scan_marks WHERE owner_id=? AND post_id=? AND decision!='visual_pending'",
+            "SELECT 1 FROM scan_marks WHERE owner_id=? AND post_id=? AND decision NOT IN ('visual_pending','maybe')",
             (owner_id, post_id),
         ).fetchone() is not None
 
     def mark_scanned(self, owner_id: int, post_id: int, published_at: int, decision: str):
-        if decision not in {"kept", "maybe", "excluded", "prefilter_excluded", "source_only", "visual_pending"}:
+        if decision not in {"kept", "maybe", "maybe_reviewed", "excluded", "prefilter_excluded", "source_only", "visual_pending"}:
             raise ValueError("invalid scan decision")
         with self.db:
             self.db.execute("""
@@ -1890,8 +1890,9 @@ def collect_wall(
 ):
     """Read a small slice of a public wall; persist only high-confidence historical candidates.
 
-    Every considered post gets an ID-only scan mark. A visual_pending mark is
-    resumable and remains eligible for a later wall pass; terminal marks prevent
+    Every considered post gets an ID-only scan mark. Legacy maybe and visual_pending
+    marks are resumable; a completed recheck of maybe becomes maybe_reviewed and
+    terminal, while unresolved visual review remains pending. Terminal marks prevent
     repeated model calls without archiving text or media from VK. Provider/VK limits
     stop this source cleanly; already processed posts remain saved.
     """
@@ -1943,16 +1944,16 @@ def collect_wall(
         ]
         metrics["wall_items_skipped"] += len(items) - len(unseen)
         if unseen:
-            # Retry terminally unresolved visual rows after never-reviewed rows. This
-            # prevents a single unavailable image review from consuming the source's
-            # one-post slice forever while keeping the retry in the durable wall scan.
-            visual_pending_ids = {
+            # Revisit both legacy maybe marks and unresolved visual rows only after
+            # never-reviewed posts. A maybe recheck is terminally marked once complete,
+            # while visual_pending remains resumable without monopolising the slice.
+            retry_ids = {
                 int(row["post_id"]) for row in store.db.execute(
-                    "SELECT post_id FROM scan_marks WHERE owner_id=? AND decision='visual_pending'",
+                    "SELECT post_id FROM scan_marks WHERE owner_id=? AND decision IN ('maybe','visual_pending')",
                     (owner,),
                 ).fetchall()
             }
-            unseen.sort(key=lambda entry: (int(entry[1]["id"]) in visual_pending_ids, entry[0]))
+            unseen.sort(key=lambda entry: (int(entry[1]["id"]) in retry_ids, entry[0]))
         if not unseen:
             if len(items) == page_size:
                 older_offset = page_size if offset == 0 else offset + page_size
@@ -2044,7 +2045,9 @@ def collect_wall(
                 store.mark_scanned(owner, post_id, published_at, "kept")
             elif decision == "maybe":
                 metrics["opencode_maybe"] += 1
-                store.mark_scanned(owner, post_id, published_at, "maybe")
+                # A legacy maybe is reviewed once more; persist a distinct terminal
+                # marker so it does not become an endless retry after this recheck.
+                store.mark_scanned(owner, post_id, published_at, "maybe_reviewed")
             else:
                 metrics["opencode_excluded"] += 1
                 if decision == "exclude":

@@ -845,7 +845,76 @@ class VKMonitorTests(unittest.TestCase):
                     )
                     resumed_store.close()
 
-    def test_visual_pending_rows_do_not_block_never_reviewed_posts(self):
+    def test_legacy_maybe_marks_resume_once_after_database_reopen(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = str(Path(temp_dir) / "state.sqlite3")
+            post = {"id": 1500, "date": 100, "text": "Дом построен в 1905 году в Славске."}
+            reader = VKReader(
+                "fixture",
+                transport=lambda method, params: {
+                    "response": {"count": 1, "items": [post]}
+                },
+            )
+            first_store = Portfolio(path)
+            first_store.add_source(-10, "Legacy maybe source", 1000)
+            first_store.mark_scanned(-10, 1500, 100, "maybe")
+            first_store.close()
+
+            resumed_store = Portfolio(path)
+            self.assertFalse(resumed_store.was_scanned(-10, 1500))
+            triaged = []
+
+            def maybe_triage(item, source, prefilter):
+                triaged.append(int(item["id"]))
+                return {
+                    "post_id": item["id"],
+                    "decision": "maybe",
+                    "history_relevance": "strong",
+                    "regional_relevance": "implicit",
+                    "historical_anchor": "strong",
+                    "commentability": "medium",
+                    "media_unverified": False,
+                    "score": 55,
+                    "reason": "Rechecked once; evidence remains insufficient for keep.",
+                    "signals": ["named_historical_anchor"],
+                }
+
+            first = collect_wall(
+                reader, resumed_store, resumed_store.sources()[0],
+                pages=1, max_new_posts=1, page_size=5, triage_post=maybe_triage,
+            )
+            self.assertEqual(triaged, [1500])
+            self.assertEqual(first["opencode_maybe"], 1)
+            self.assertEqual(first["opencode_assessed"], 1)
+            self.assertEqual(
+                resumed_store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                ).fetchone()["decision"],
+                "maybe_reviewed",
+            )
+            self.assertTrue(resumed_store.was_scanned(-10, 1500))
+            resumed_store.close()
+
+            final_store = Portfolio(path)
+            self.assertTrue(final_store.was_scanned(-10, 1500))
+            second = collect_wall(
+                reader, final_store, final_store.sources()[0],
+                pages=1, max_new_posts=1, page_size=5, triage_post=maybe_triage,
+            )
+            self.assertEqual(second["new_posts_seen"], 0)
+            self.assertEqual(triaged, [1500])
+            self.assertEqual(
+                final_store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                ).fetchone()["decision"],
+                "maybe_reviewed",
+            )
+            final_store.close()
+
+    def test_legacy_and_visual_pending_rows_do_not_block_never_reviewed_posts(self):
         import tempfile
         from pathlib import Path
 
@@ -853,6 +922,7 @@ class VKMonitorTests(unittest.TestCase):
             path = str(Path(temp_dir) / "state.sqlite3")
             posts = [
                 {"id": 1500, "date": 100, "text": "Дом построен в 1905 году в Славске."},
+                {"id": 1502, "date": 99, "text": "История здания на старой площади."},
                 {"id": 1501, "date": 101, "text": "В 1910 году открыт музей в Гусеве."},
             ]
             reader = VKReader(
@@ -863,21 +933,23 @@ class VKMonitorTests(unittest.TestCase):
             )
             store = Portfolio(path)
             store.add_source(-10, "Visual review source", 1000)
-            store.mark_scanned(-10, 1500, 100, "visual_pending")
+            store.mark_scanned(-10, 1500, 100, "maybe")
+            store.mark_scanned(-10, 1502, 99, "visual_pending")
             triaged = []
 
             def triage(post, source, prefilter):
-                triaged.append(int(post["id"]))
+                post_id = int(post["id"])
+                triaged.append(post_id)
                 return {
-                    "post_id": post["id"],
-                    "decision": "keep",
+                    "post_id": post_id,
+                    "decision": "maybe" if post_id == 1500 else "keep",
                     "history_relevance": "strong",
-                    "regional_relevance": "explicit",
+                    "regional_relevance": "implicit" if post_id == 1500 else "explicit",
                     "historical_anchor": "strong",
-                    "commentability": "high",
+                    "commentability": "medium" if post_id == 1500 else "high",
                     "media_unverified": False,
-                    "score": 96,
-                    "reason": "A verified historical anchor for the named town.",
+                    "score": 55 if post_id == 1500 else 96,
+                    "reason": "Rechecked legacy maybe." if post_id == 1500 else "A verified historical anchor for the named town.",
                     "signals": ["named_historical_anchor"],
                 }
 
@@ -888,6 +960,7 @@ class VKMonitorTests(unittest.TestCase):
             self.assertEqual(triaged, [1501])
             self.assertEqual(first["new_posts_seen"], 1)
             self.assertFalse(store.was_scanned(-10, 1500))
+            self.assertFalse(store.was_scanned(-10, 1502))
             self.assertTrue(store.was_scanned(-10, 1501))
 
             triaged.clear()
@@ -897,10 +970,25 @@ class VKMonitorTests(unittest.TestCase):
             )
             self.assertEqual(triaged, [1500])
             self.assertEqual(second["new_posts_seen"], 1)
-            self.assertTrue(store.was_scanned(-10, 1500))
             self.assertEqual(
                 store.db.execute(
                     "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1500"
+                ).fetchone()["decision"],
+                "maybe_reviewed",
+            )
+            self.assertTrue(store.was_scanned(-10, 1500))
+
+            triaged.clear()
+            third = collect_wall(
+                reader, store, store.sources()[0], pages=1,
+                max_new_posts=1, page_size=5, triage_post=triage,
+            )
+            self.assertEqual(triaged, [1502])
+            self.assertEqual(third["new_posts_seen"], 1)
+            self.assertTrue(store.was_scanned(-10, 1502))
+            self.assertEqual(
+                store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=1502"
                 ).fetchone()["decision"],
                 "kept",
             )
