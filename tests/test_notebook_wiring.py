@@ -651,6 +651,94 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         self.assertEqual(namespace["OPENCODE_LAST_USED_MODEL"], "fallback")
         self.assertEqual(namespace["OPENCODE_MODEL_ROTATION_INDEX"], 0)
 
+    def test_opencode_runner_round_robins_all_eight_configured_text_models(self):
+        import subprocess
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        tree = ast.parse(runtime)
+
+        primary_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_MODEL" for target in node.targets)
+            and 'config.get("opencode_primary_text_model")' in ast.get_source_segment(runtime, node)
+        )
+        alternatives_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "VERIFIED_FREE_TEXT_MODELS" for target in node.targets)
+        )
+        pool_assignment = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPENCODE_TEXT_MODEL_POOL" for target in node.targets)
+        )
+        wanted = {
+            "_opencode_text_model_candidates",
+            "_advance_opencode_text_model",
+            "_run_opencode_json",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in wanted
+        ]
+        self.assertEqual({node.name for node in helpers}, wanted)
+
+        calls = Mock(side_effect=[
+            SimpleNamespace(returncode=0, stdout='{"decision":"keep"}', stderr="")
+            for _ in range(8)
+        ])
+        fake_subprocess = SimpleNamespace(TimeoutExpired=subprocess.TimeoutExpired, run=calls)
+        namespace = {
+            "config": {"opencode_primary_text_model": "opencode/big-pickle"},
+            "Path": Path,
+            "subprocess": fake_subprocess,
+            "OPENCODE_BIN": "opencode",
+            "OPENCODE_WORKDIR": ROOT,
+            "OPENCODE_ENV": {},
+            "OPENCODE_TIMEOUT_SECONDS": 180,
+            "OPENCODE_MODEL_USAGE": [],
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+            "OPENCODE_MODEL_LIMITS": {},
+            "OPENCODE_LAST_USED_MODEL": None,
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "TriageUnavailable": RuntimeError,
+            "VisionUnavailable": RuntimeError,
+            "_opencode_provider_limit": lambda raw: (None, None),
+            "parse_opencode_json_events": lambda raw: {"decision": "keep"},
+        }
+        assignments_and_helpers = [
+            primary_assignment, alternatives_assignment, pool_assignment, *helpers
+        ]
+        exec(
+            compile(ast.Module(body=assignments_and_helpers, type_ignores=[]), "eight-model-round-robin", "exec"),
+            namespace,
+        )
+
+        pool = namespace["OPENCODE_TEXT_MODEL_POOL"]
+        self.assertEqual(len(pool), 8)
+        results = [
+            namespace["_run_opencode_json"]("source prompt", context=f"new source {index}")
+            for index in range(8)
+        ]
+        called_models = [
+            call.args[0][call.args[0].index("--model") + 1]
+            for call in calls.call_args_list
+        ]
+        self.assertEqual(results, [{"decision": "keep"}] * 8)
+        self.assertEqual(called_models, pool)
+        self.assertEqual(
+            [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
+            [(model_id, "inference_ok") for model_id in pool],
+        )
+        self.assertEqual(namespace["OPENCODE_MODEL_ROTATION_INDEX"], 0)
+        self.assertEqual(namespace["OPENCODE_LAST_USED_MODEL"], pool[-1])
+        self.assertEqual(namespace["OPENCODE_EXHAUSTED_MODELS"], set())
+
+
     def test_opencode_text_models_rotate_and_skip_a_model_after_its_own_free_limit(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
