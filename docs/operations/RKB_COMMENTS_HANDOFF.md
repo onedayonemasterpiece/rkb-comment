@@ -6,7 +6,7 @@ This current override supersedes the older current-run snapshots below. The goal
 
 - Existing kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`; v30 outer run `rkb-vk-comments-monitor-261225v30bfc620`.
 - Observer `job_07df84b87ae16e8daea1d552`; operation `op_3112d6a273d5a9f0e7be40dd`.
-- Latest same-job observer log in this window: `2026-12-25T16:54:33.928060Z`, provider `RUNNING`, empty failure_message, unit active/running. No terminal receipt or verified output checkpoint exists at that observation. Keep observing this exact job/operation; do not push or launch another run.
+- Latest same-job observer log in this window: `2026-12-25T16:57:06.225121Z`, provider `RUNNING`, empty failure_message, unit active/running. Same-job `job_wait` receipt `e3d2d9dee94af0306e4089f4` at `2026-12-25T16:56:15.370063Z` also reports `running`. No terminal receipt or verified output checkpoint exists at that observation. No new run/side effect was issued. Keep observing this exact job/operation; do not push or launch another run.
 - Current PR #1 remains OPEN/unmerged at `936b0a3ad0115c7103b0b699484b85f88cb5caa5`. v30 launch source pins: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`; embedded `prototype/vk_monitor.py` `6e08cec98dffe1f14515762962c2d703478f51fe`. The shared DevCoveer main workspace is dirty; this window made no local edits.
 
 ## FIOO takeover and evidence

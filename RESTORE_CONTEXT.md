@@ -2333,3 +2333,8 @@ Window `75b55273-8491-43e4-893e-bcc2a97b072c` took over FIOO and completed read-
 - No model inference, Kaggle execution, code/test changes, PG or Dataset mutation, VK write, PR merge or deployment occurred in this window. Exact details and distinguishing regression test are in `docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md §21` and `RKB_COMMENTS_WORKLOG.md §9.63`.
 
 Next: keep observing the same v30 job; once terminal, coordinate the minimal resumable-visual correction with the live driver and run the exact-head regression before dispatching a subsequent full cycle. Preserve zero-cost/capability verification as separate gates; UR-025 and all no-write boundaries remain unchanged.
+
+
+### Observer refresh — 2026-12-25T16:57:06.225121Z
+
+The existing v30 observer `job_07df84b87ae16e8daea1d552` continued to report provider `RUNNING` at `2026-12-25T16:57:06.225121Z`, empty failure_message and active/running unit. The same-job `job_wait` receipt `e3d2d9dee94af0306e4089f4` at 16:56:15.370063Z was also `running`. No terminal artifacts or accepted SQLite checkpoint were present. This remains the same operation `op_3112d6a273d5a9f0e7be40dd`; do not launch another run.

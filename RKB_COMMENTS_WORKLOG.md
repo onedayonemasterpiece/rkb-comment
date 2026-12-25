@@ -3131,3 +3131,8 @@ Thus a promising post whose requested visual review was not actually completed c
 ### Next distinguishing acceptance test
 
 After v30 is terminal and the global writer has coordinated the minimal patch, add/run an exact-head regression with three visual-eligible posts and the current two-review budget. The third post must remain durably resumable and must not receive terminal `excluded`/`maybe` scan marks solely because visual capacity was unavailable; retry it when capacity returns. Exercise an explicit vision-unavailable/quota outcome too. Preserve UR-025 and the intrusive social-fit exclusion. Do not merely raise the numeric cap or weaken the gate. No code, test, model inference, Kaggle, PG, Dataset or VK mutation was made in this window.
+
+
+### Observer refresh — 2026-12-25T16:57:06.225121Z (18:57:06 EET)
+
+After the documentation commit `be52cfea018715a28c1d758be0bdb84053d9e875`, the same existing observer job `job_07df84b87ae16e8daea1d552` was polled again. Its latest provider log line is `2026-12-25T16:57:06.225121Z`: kernel version 30, run `rkb-vk-comments-monitor-261225v30bfc620`, provider `RUNNING`, empty `failure_message`; systemd unit remains active/running. Recent-direct-ops also recorded same-job `job_wait` receipt `e3d2d9dee94af0306e4089f4` at `2026-12-25T16:56:15.370063Z`, status `running`. This is continued observation of the same operation `op_3112d6a273d5a9f0e7be40dd`, not a new side effect. No terminal status, required-output set, run receipt, SQLite bytes/hash or exact runs.metrics_json readback is available; v30 is still NOT a checkpoint. Preserve the one-active-run guard and continue this same-job reconciliation only.
