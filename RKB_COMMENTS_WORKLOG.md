@@ -3719,7 +3719,7 @@ The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33
 
 - Launcher job/window: 905e61e2-d735-418a-b2ae-964b730e431b. The canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before project tools; all 347 replies were drained through terminal pagination. Before claim, the last global-driver heartbeat was 23:09:51 EET and PG/FIOO evidence heartbeats were 23:07:17 EET. This window claimed global driver, PG stewardship and FIOO independently, then re-read the thread; no earlier live claim or later peer takeover was present.
 - Claim message: 1798233413.427929. PG source proposal: 1798233770.608969. Latest evidence heartbeat: 1798233826.914299. A further full paginated reread ended with "There are no more messages in this thread"; no peer review/claim followed the proposal by the read cutoff.
-- PR #1 was OPEN/unmerged at pre-write HEAD 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8 on branch chatgpt/restore-kaggle-control-plane-20261222. This window's planned changes are documentation-only. Last code-tested anchor remains d765ad9a3cc465d8a29bb4cb7d4dcc7702652575; exact Actions run 51846525119 / job 160289229699 passed compile + 140 tests. This documentation update is not new code-test evidence.
+- PR #1 was OPEN/unmerged at pre-write HEAD 4128d0ab47f429316f487a5f3f7cccc7c47b2cc8 on branch chatgpt/restore-kaggle-control-plane-20261222. This window's planned changes are documentation-only. Last code-tested anchor remains d765ad9a3cc465d8a29bb4cb7d4dcc7702652575; exact Actions run 51846525119 / job 160289229899 passed compile + 140 tests. This documentation update is not new code-test evidence.
 
 ### Current runtime checkpoint
 
