@@ -2811,7 +2811,7 @@ Task Launcher job: 417eba48-3c94-4abd-a5aa-71e598b6d6d6; goal rkb-comments; lane
   - checkpoint_input_ready: exact state v3 readback 1,339,392 bytes / SHA-256 0dcffe54842f86e8259abc45c4b65f34cd4c01997735fa16ada4c9745041111a.
   - launch_intent_saved: expected version28; state input version3; comments_or_posts_sent=false.
   - notebook_pushed at 2026-12-25T12:11:13.385233Z; kernel ID154177798; version28; Notebook blob 00a8ed076e7de27814335a70dd9d05b2a5b057e0.
-  - Provider version-qualified status progressed QUEUED → RUNNING; latest poll 2026-12-25T12:17:37.968229Z, empty failure_message. Observer job remains running; no provider terminal result or downloadable output receipt yet. This is not a reason to duplicate the push.
+  - Provider version-qualified status progressed QUEUED → RUNNING; latest poll 2026-12-25T12:18:08.407715Z, empty failure_message. Observer job remains running; no provider terminal result or downloadable output receipt yet. This is not a reason to duplicate the push.
 - There is exactly one active v28 run. No second push or alternate API was used. Continue polling the same observer job and exact run/version until provider terminal, then reconcile required outputs and exact SQLite bytes/SHA/metrics before accepting it.
 - VK writes/comments/posts/replies remain 0. No merge/deploy. goal_done=false.
 
