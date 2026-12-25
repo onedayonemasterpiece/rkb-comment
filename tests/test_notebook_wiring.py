@@ -619,9 +619,10 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
             "regional_relevance": "not-a-supported-region",
         }
 
-        def fake_inference(prompt, *, context):
+        def fake_inference(prompt, *, context, task_type):
             calls["inference"] += 1
             self.assertEqual(context, "post 7301")
+            self.assertEqual(task_type, "post")
             return invalid_model_result
 
         runtime_tree = ast.parse(runtime)
@@ -732,7 +733,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         }
         exec(compile(ast.Module(body=helpers, type_ignores=[]), "opencode-timeout-fallback", "exec"), namespace)
 
-        result = namespace["_run_opencode_json"]("source prompt", context="new source 1")
+        result = namespace["_run_opencode_json"]("source prompt", context="new source 1", task_type="source")
 
         self.assertEqual(result, {"decision": "review"})
         self.assertEqual(calls.call_count, 2)
@@ -815,7 +816,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         pool = namespace["OPENCODE_TEXT_MODEL_POOL"]
         self.assertEqual(len(pool), 8)
         results = [
-            namespace["_run_opencode_json"]("source prompt", context=f"new source {index}")
+            namespace["_run_opencode_json"]("source prompt", context=f"new source {index}", task_type="source")
             for index in range(8)
         ]
         called_models = [
@@ -919,7 +920,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         }
         exec(compile(ast.Module(body=helpers, type_ignores=[]), "provider-free-limit-fallback", "exec"), namespace)
 
-        result = namespace["_run_opencode_json"]("source prompt", context="new source 101")
+        result = namespace["_run_opencode_json"]("source prompt", context="new source 101", task_type="source")
 
         model_args = [
             call.args[0][call.args[0].index("--model") + 1]
@@ -996,7 +997,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         exec(compile(ast.Module(body=helpers, type_ignores=[]), "invalid-json-triage", "exec"), namespace)
 
         with self.assertRaises(FakeTriageUnavailable) as raised:
-            namespace["_run_opencode_json"]("post prompt", context="post 7302")
+            namespace["_run_opencode_json"]("post prompt", context="post 7302", task_type="post")
 
         self.assertEqual(raised.exception.reason, "invalid_json")
         self.assertEqual(raised.exception.context, "post 7302")
