@@ -2713,3 +2713,14 @@ This is a read-only operational review plus a documentation-only pointer correct
 - Shared RKB checkout remains dirty `main` 93 commits behind origin, with peer-owned v31 staging. One unrelated active work item is not this lane; no Kaggle active/unknown operation was identified. No staging, Kaggle, Dataset, inference, PG/SQL, VK, ACL, merge or deployment side effects. VK requests/writes=0.
 - This document update is a single documentation-only checkpoint. Acceptance criteria and UR-025 are unchanged; `goal_done=false`. See Worklog §9.85 and current Handoff for exact continuation.
 
+
+
+## 9.86 — Window f3d3e83e: provider/branch reconciliation and current operational checkpoint — 26 December 2026
+
+See root `RKB_COMMENTS_WORKLOG.md` §9.86 and the first/current override in `docs/operations/RKB_COMMENTS_HANDOFF.md` for the detailed evidence and continuation.
+
+- The canonical Slack root was fully read to terminal pagination before project tools (all 369 replies); this window claimed global driver, PG steward and FIOO after a >5-minute stale heartbeat and posted evidence in the same root thread.
+- PR #1 was OPEN/unmerged at pre-checkpoint HEAD `9f1407030827bf589636bbcb8e70d33c6f42dabf`. Compare from source/Notebook sync anchor `8c4ba8682e832eb1ce9d637ceda17c36e256a107` shows two docs-only commits/five docs paths; executable source, Notebook and tests remain unchanged. Exact blob pins and the 141/141 CI result on the sync anchor are in Worklog §9.86. No CI is inferred for documentation-only descendants.
+- DevCoveer recovery has `uncertain_operations=[]`; v30 observer and state Dataset v6 publisher are terminal succeeded. No newer monitor push/run intent found. Latest real data remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact SDK readback and integrity/metrics checks.
+- PG remains NOT READY (16 intents / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable). FIOO remains NOT GRADUATED (96 catalogue rows / nine free-marked, none runtime/cost/task verified). Peer-owned v31 staging and unrelated intake work were left untouched.
+- No Kaggle/Dataset run/write, inference, PG/SQL/restore, VK API request/write, ACL/credential change, merge or deployment. VK writes0. Acceptance and UR-025 unchanged; `goal_done=false`.
