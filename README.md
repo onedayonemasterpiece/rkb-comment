@@ -110,3 +110,11 @@ At v30, `RKB_LOCAL_SEARCH` is still not bound: 16 intents planned, but actual lo
 ChatGPT-side MCP searches may be supplementary context only. They are never a substitute for, or count toward, the required Kaggle-local OpenCode→PG stage. The PG steward must complete supported controller-issued attestation/restore/read-only reader composition and exercise actual SQL/search against v18 gold set before marking the path READY. Until then, preserve each candidate as pending/unavailable.
 
 The first OpenCode triage records social fit separately from historical value (`appropriate` / `sensitive` / `intrusive` / `uncertain`). Explicitly intrusive personal-help contexts are not shortlisted or sent to RKB/vision review; sensitive cases remain reviewable, and heritage-restoration appeals are not automatically blocked.
+
+## Current PG→OpenCode integration status — 25 December 2026
+
+The latest checkpoint is still v30 (provider COMPLETE, inner PARTIAL) with existing state Dataset v6 READY. Four UR-025-valid Preview rows remain `unavailable/local_rkb_reader_not_bound`; v30 had 16 planned RKB query intents but **0 actual local OpenCode tool calls, 0 PG executions and 0 passages**.
+
+The current RKB source architecture requires run-scoped Dataset attestation, mounted byte/SHA verification and the existing authenticated WSS native restore owner before `TargetRuntime` exposes its single `rkb_reader` pool. A read-only source audit did not find a producer of that consumer attestation pair for this separate comments kernel. OpenCode V2 officially documents `mcp.servers` with local stdio and remote Streamable HTTP; a same-process Notebook loopback endpoint is only a candidate, pending exact OpenCode 2.6.7 discovery and model-originated invocation testing. Do not count Python prefetch or external ChatGPT MCP as local PG evidence.
+
+The full dated source trace and next checks are in [RKB_COMMENTS_WORKLOG.md §9.65](RKB_COMMENTS_WORKLOG.md). The goal remains active; no PG/VK writes, new Kaggle run, merge or deploy.

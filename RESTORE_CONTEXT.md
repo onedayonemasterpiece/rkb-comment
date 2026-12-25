@@ -1,5 +1,17 @@
 # RESTORE_CONTEXT — rkb-comment
 
+## Current execution override — 25 December 2026, 19:47 EET
+
+The latest real monitor result remains Kaggle v30: provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; exact persistent input is existing state Dataset v6 READY. Run `rkb-vk-comments-monitor-261225v30bfc620` / inner `rkb-vk-monitor-20261225T162847Z`; SQLite 1,572,864 bytes, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; launcher receipt `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`. See `RKB_COMMENTS_WORKLOG.md` §9.64 for full counters and §9.65 for this window's integration findings.
+
+PG→OpenCode is NOT READY: Stage0 only establishes the version-qualified Dataset dependency and metadata preflight. Actual mount-byte verification and DatasetBasePin require independent `(dataset_ref, version, notebook_version, run_id)` attestation, delivered through the authenticated existing WSS recovery owner. Current inspected RKB source `main@2fe836d741b45c821fbc4ebca245c6e269e0855f` did not reveal a producer for that attestation pair for this comments kernel. Existing `TargetRuntime` owns one `rkb_reader` pool; do not fake a WSS binding or create another pool.
+
+The `rkb-comment` `AsyncSearchBridge` is not an OpenCode tool server. OpenCode V2 docs support local stdio and remote Streamable HTTP MCP under `mcp.servers`; loopback Streamable HTTP hosted in the same Notebook process is a candidate, not an accepted implementation. Exact OpenCode 2.6.7 standalone config/discovery/model tool invocation and real PG execution remain unverified. Four active Preview rows are UR-025-valid but unavailable/pending, never `not_found`.
+
+This window/job `5c4850a7-17f9-4430-9031-43c2fdd787eb` made no executable code or test change, no Kaggle run/Dataset publication, no PG/SQL or VK write. PR #1 remains OPEN/unmerged. Global driver, PG steward and FIOO claims/evidence are recorded in the canonical Slack thread. Goal remains active; `goal_done=false`.
+
+## Prior context (historical v18 snapshot follows)
+
 Последнее обновление: **25 декабря 2026**.
 
 > **Последний мониторинговый run — Kaggle kernel v18, COMPLETE.** Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`; run `rkb-vk-comments-monitor-2612232330a63dfc`. Push принят `2026-12-23T23:31:06Z`; Kaggle перешёл в `RUNNING` в `23:35:19Z`, завершился `COMPLETE` в `23:45:50Z`; launcher закончил скачивание/readback в `23:48:22Z`. Inner monitor run `rkb-vk-monitor-20261223T233538Z`, `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`. Это первый после v15 полноценный мониторинговый цикл с clean signed-out OpenCode.

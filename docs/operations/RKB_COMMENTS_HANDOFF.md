@@ -1,32 +1,36 @@
-# CURRENT OVERRIDE — v30 terminal PARTIAL; exact state Dataset v6 verified (25 December 2026)
+# CURRENT OVERRIDE — PG consumer attestation and OpenCode tool path reviewed (25 December 2026 19:47 EET)
 
-The goal remains active and `goal_done=false`. This override supersedes older RUNNING/unknown v30 notes below it. v30 is a valid persisted partial checkpoint, not a complete monitor cycle or final acceptance.
+The goal remains active and `goal_done=false`. Latest real data checkpoint is still v30 terminal provider COMPLETE / inner PARTIAL; latest exact persistent input checkpoint is state Dataset v6 READY. This window made no source/Notebook/test change and launched no Kaggle run.
 
-## Latest run and persisted checkpoint
+## Latest durable data checkpoint
 
-- Run: `rkb-vk-comments-monitor-261225v30bfc620`; inner `rkb-vk-monitor-20261225T162847Z`; kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798, Kaggle v30.
-- Provider `COMPLETE`; inner monitor `partial`, stopped at `monitor_wall_triage/provider_free_limit`. Observer job `job_07df84b87ae16e8daea1d552` and operation `op_3112d6a273d5a9f0e7be40dd` succeeded; recovery snapshot `uncertain_operations=[]`.
-- All five required outputs are present. Launcher receipt SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`; `missing_required_files=[]`, `download_error=null`, SQLite readback `exact_receipt_match`, one matching run row.
-- SQLite: **1,572,864 bytes**, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; `integrity_check=ok`, `runs.metrics_json` exactly equals run receipt metrics and launcher inner metrics.
-- Exact SQLite published as version **6 READY** of existing private Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e`, from v5. Publisher operation `op_12aa0a9ca6dffc2d87f838e3`, job `job_9303a0420faf03213032478a`; SDK readback bytes/SHA exact, `runs_metrics_exact=true`, `delete_old_versions=false`, VK writes 0. Intent `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v30bfc620/state-dataset-v6-intent.json`, SHA-256 `45115162698798abbb3197a4b2d21ec9c584c2935c286014b6c54d8084720989`.
-- Registry/rosters: guide sources 209 (110 communities/99 profiles); permanent monitor roster communities 122→123 (+1), profiles 98→99 (+1). Monitor selected/scanned/blocked: communities 14/10/0, profiles 14/9/0; 19 wall pages, 1,900 wall items, 21 skipped, 19 new; deterministic prefilter 19 pass/0 reject; post triage 19 attempted/18 assessed/1 error; keep/maybe/exclude 4/4/10; high-confidence gate 4 pass/0 reject; four shortlisted/saved.
-- Crawler registry: communities 112→130 (+18), profiles 436→436 (0); 18 community IDs added, 0 profile IDs added; one community and one profile selected for permanent monitoring. Roots: communities 0 attempted/0 scanned/0 blocked; profiles 1/1/0. Community sampling 7 attempts/7 complete/0 blocked/35 posts; community-source triage 7/7/0, outcomes 1 included/3 review/3 excluded/0 blocked. Profile sampling 13 attempts/12 complete/1 blocked/55 posts; profile-source triage 12/12/0, outcomes 1 included/7 review/4 excluded/1 blocked. Total samples 20 attempts/19 complete/1 blocked/90 posts; total source triage 19/19/0, outcomes 2 included/10 review/7 excluded/1 blocked. `discovery_pages=1`, `discovery_pages_per_run_limit=1`, `discovered_sources_per_run_limit=20`, `posts_per_source_limit=1`. Backlog new/review: communities 69→80 (+11), 3→6 (+3), effective 72→86 (+14); profiles 343→333 (−10), 31→35 (+4), effective 374→368 (−6); combined effective backlog +8.
-- OpenCode physical calls: 49 = 37 inference_ok / 8 provider_free_limit / 2 timeout / 2 invalid_json; split by task: 25 source, 22 post, 0 RKB, 2 vision. Logical post/source triage: 19 attempts/18 assessed/1 error and 19/19/0. Configured text pool8, all eight used/exhausted; inventory status unavailable (HTTP403); raw usage groups sum to 49. Visual: 2 considered/2 attempted/0 completed/2 unavailable, configured review cap2. Execution slices in this run: monitor decision budget28, crawler decision budget20, total logical decision budget48; wall source batch28. These are observed per-run limits, not accepted lifetime caps; preserve every unprocessed item durably.
-- Local RKB: 16 query intents planned, **0 actual local OpenCode tool calls / 0 PG searches / 0 passages**; `opencode_rkb_model_request_attempts=0`, `rkb_search_requests=0`, supported/partial/not-found/non-searchable/incomplete all 0. Status counts: 10 not_applicable, 1 not_recorded, 8 unavailable. Four Preview rows pass UR-025 but all remain `unavailable/local_rkb_reader_not_bound`; they are not `not_found` or evidence-complete. External ChatGPT MCP is supplementary only, never a substitute or count for the mandatory same-Notebook local PG/OpenCode stage.
-- VK API 60 requests, not rate limited; VK writes/comments/posts/replies 0.
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID 154177798, Kaggle v30; outer `rkb-vk-comments-monitor-261225v30bfc620`; inner `rkb-vk-monitor-20261225T162847Z`.
+- Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; operation `op_3112d6a273d5a9f0e7be40dd`, observer job `job_07df84b87ae16e8daea1d552`; `uncertain_operations=[]`.
+- Five mandatory outputs verified; launcher receipt SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; exact receipt/run-row/metrics equality.
+- Exact state Dataset v6 `zigomaro/rkb-vk-comments-state-26122416448f1c3e` is READY with exact SDK bytes/SHA readback. No newer checkpoint/receipt or active/unknown operation was found.
+- v30 local RKB funnel: 16 planned query intents, 0 actual OpenCode tool invocations, 0 PG executions, 0 passages. Four UR-025-valid Preview rows remain pending/unavailable, never `not_found`. Full v30 counters remain in Worklog §9.64.
 
-## Roles, code identity and next actions
+## Current PG→OpenCode finding
 
-- Launcher job/window `995e68e9-3785-4801-8eda-b76808844b1e` took over global driver, PG stewardship and Free Inference Owner after stale heartbeats. Claims, evidence and review were posted in the canonical [Slack thread](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329). Roles remain active; heartbeat must carry fresh evidence/progress.
-- PR #1 was OPEN/unmerged at pre-docs-sync HEAD `941dbe67bd37750796b46da104b6e40a0721b951`; branch `chatgpt/restore-kaggle-control-plane-20261222`. Executable blobs: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`, module `6e08cec98dffe1f14515762962c2d703478f51fe`, monitor tests `22837f12e0e7720e57ce2f21f1fce0c2d5eaab28`, wiring tests `ddca3b0162d6774bba39c4a42641a6243aba0e89`. Re-fetch live HEAD and blob pins after this docs commit; no CI run/status or tests were verified at the prior SHA.
-- Independent source review confirmed visual retry false-negative risk: Notebook visual cap is 2; `Portfolio.was_scanned()` treats any scan mark as terminal; unavailable/over-budget vision may leave `media_unverified` unresolved while writing `maybe`/`excluded`, which future passes skip. This is a code-path defect, not proof a specific v30 candidate was already lost. Add a three-eligible-post/two-slot/unavailable-or-quota regression; unresolved work must remain durable/resumable. Do not just raise the cap or weaken UR-025.
-- Separately test the `preview_reserved` effect committed before outbox export/consumer acknowledgement: inject failure between reserve and export/ack, resume by exact claim request key and prove idempotent delivery before changing that path.
-- PG→OpenCode remains NOT READY: obtain supported controller-issued run-scoped Dataset attestation/restore composition and read-only `rkb_reader`, then exercise real local OpenCode calls and PG SQL/search against v18 gold set. Do not fabricate WSS identity/capability or count external MCP.
-- Free Inference Owner: remove static max-8 only after verifying complete zero-cost input/output/variant pricing, clean signed-out runtime and separate text/vision/tool-call capability; preserve fair routing and receipts. No paid inference or new credentials.
-- Next full run: first patch and test visual retry durability and validate outbox recovery against current exact PR HEAD. Then use state Dataset v6 through existing launcher for one real monitor+crawler run. One active/unknown Kaggle run maximum.
-- Shared `/home/dev/projects/regional-knowledge-base` remains a dirty `main` checkout with unrelated work; no tracked edits, cleanup, branch switch or reset. PR #1 must not be merged/deployed without owner instruction.
+Read-only trace of the existing RKB source at main `2fe836d741b45c821fbc4ebca245c6e269e0855f` shows Stage0 validates version-qualified Dataset metadata and file sizes but does not produce the consumer run attestation or mounted-byte receipt. The native `DatasetBasePin`/restore path is reachable only through the existing authenticated WSS owner and requires the exact pair `dataset_base` + independent `dataset_observation` plus same-run binding. `TargetRuntime` then owns exactly one `rkb_reader` pool. A bounded search of current `src/` and `tests/` did not find a producer of that pair for `rkb-comments`; external controller capability remains UNKNOWN and must be checked before declaring impossible.
+
+The PR's `AsyncSearchBridge` is not a tool server. Official OpenCode V2 docs describe local stdio and remote Streamable HTTP MCP configuration under `mcp.servers`, and `--standalone` means a private OpenCode server. An in-process Notebook loopback Streamable-HTTP handler is the current transport candidate because it could reuse the same async reader pool; exact OpenCode 2.6.7 tool discovery/model invocation is NOT YET VERIFIED. Do not instantiate a second PG pool or fabricate WSS owner identity.
+
+## Current coordination and code identity
+
+- Window/job `5c4850a7-17f9-4430-9031-43c2fdd787eb` owns global driver, PG steward and FIOO for this interval; role claims and evidence are in the canonical Slack thread. Latest source finding message `1798220644.524319`; transport proposal `1798220719.357289`.
+- PR #1 is OPEN/unmerged at HEAD `c88da510f3f23d4d8f1b5deb19a21d7f2a0bf404`; executable blobs were not changed. No CI or test run was triggered by this documentation checkpoint.
+- Shared RKB main checkout remains dirty with unrelated work and was only read. VK writes=0, PG writes=0, no credentials/ACL change, no new Dataset, no new Kaggle run, no merge/deploy.
+
+## Next executable work
+
+1. Verify the supported existing controller route for a true consumer-run WSS/restore binding. Do not ask the owner to restore access; do not fake a capability.
+2. Test the exact installed OpenCode 2.6.7 standalone config with a loopback Streamable-HTTP MCP tool, first discovery/list then a real model-originated call when a verified free compatible model is available.
+3. Expose one narrow `rkb_search` through the same restored `TargetRuntime`/`rkb_reader` pool, with actual call/SQL/passages/locator receipts and durable pagination; keep incomplete work pending.
+4. In parallel at the rightful writer boundary, address visual retry resumability and separately fault-inject preview-outbox resume; preserve the FIOO unbounded-by-count free model discovery/compatibility work.
 
 ---
+
 
 # CURRENT OVERRIDE — v30 RUNNING from exact v29/v5 checkpoint; FIOO active (25 December 2026)
 
