@@ -6,9 +6,12 @@ This current override supersedes the older current-run snapshots below. The goal
 
 - Existing kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`; v30 outer run `rkb-vk-comments-monitor-261225v30bfc620`.
 - Observer `job_07df84b87ae16e8daea1d552`; operation `op_3112d6a273d5a9f0e7be40dd`.
-- Latest same-job observer log in this window: `2026-12-25T16:57:06.225121Z`, provider `RUNNING`, empty failure_message, unit active/running. Same-job `job_wait` receipt `e3d2d9dee94af0306e4089f4` at `2026-12-25T16:56:15.370063Z` also reports `running`. No terminal receipt or verified output checkpoint exists at that observation. No new run/side effect was issued. Keep observing this exact job/operation; do not push or launch another run.
+- Latest same-job observer log in this window: `2026-12-25T16:58:32.448306Z`, provider `RUNNING`, empty failure_message, unit active/running. Same-job `job_wait` receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33.783850Z` also reports `running`. No terminal receipt or verified output checkpoint exists at that observation. No new run/side effect was issued. Keep observing this exact job/operation; do not push or launch another run.
 - Current PR #1 remains OPEN/unmerged at `936b0a3ad0115c7103b0b699484b85f88cb5caa5`. v30 launch source pins: Notebook `bfc620cd946bee8a0556ba7d194ecc0f5bf6869e`; embedded `prototype/vk_monitor.py` `6e08cec98dffe1f14515762962c2d703478f51fe`. The shared DevCoveer main workspace is dirty; this window made no local edits.
 
+## Latest output inventory — still no checkpoint (18:58:43 EET)
+
+Complete, read-only exact directory listing receipt `79d81f9bb6ccfda59b0e50d0` contains only `launcher-events.jsonl` (94,457 B), `status-history.jsonl` (33,545 B), `build-v30-launcher.py` (12,146 B), `launcher-v30.py` (55,631 B) and `launch-intent.json` (1,731 B). `launcher-receipt.json` SHA/read returned `not_found` (receipt `427f7b75d939dd93a455eb11`). No provider manifest, run receipt, preview outbox, triage audit or SQLite output checkpoint exists in the directory. Same-job observer receipt `b7ee72f995bf62aa816299f2` at 16:58:33.783850Z and provider tail through 16:58:32.448306Z still show `running`. Provider polling is live, but inner monitor progress remains unproven. Continue observation of the exact operation only.
 ## FIOO takeover and evidence
 
 Window/job `75b55273-8491-43e4-893e-bcc2a97b072c` took over FIOO after the prior heartbeat exceeded five minutes. Claim and detailed findings are in the canonical Slack thread at `1798217398.337899` and `1798217663.928739`.

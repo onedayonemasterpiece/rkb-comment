@@ -2338,3 +2338,9 @@ Next: keep observing the same v30 job; once terminal, coordinate the minimal res
 ### Observer refresh — 2026-12-25T16:57:06.225121Z
 
 The existing v30 observer `job_07df84b87ae16e8daea1d552` continued to report provider `RUNNING` at `2026-12-25T16:57:06.225121Z`, empty failure_message and active/running unit. The same-job `job_wait` receipt `e3d2d9dee94af0306e4089f4` at 16:56:15.370063Z was also `running`. No terminal artifacts or accepted SQLite checkpoint were present. This remains the same operation `op_3112d6a273d5a9f0e7be40dd`; do not launch another run.
+
+### Observer and output inventory refresh — 2026-12-25T16:58:43Z (18:58:43 EET)
+
+The exact v30 run directory was checked read-only and completely (project_probe file_list, receipt `79d81f9bb6ccfda59b0e50d0`): it contains exactly five local launcher-side files — `launcher-events.jsonl` (94,457 bytes), `status-history.jsonl` (33,545 bytes), `build-v30-launcher.py` (12,146 bytes), `launcher-v30.py` (55,631 bytes), and `launch-intent.json` (1,731 bytes). No terminal launcher receipt, provider output manifest, `run-receipt.json`, `preview-outbox.json`, `triage-audit.json`, or SQLite checkpoint is present in this run directory. The explicit `file_sha256` for `launcher-receipt.json` returned `not_found`, receipt `427f7b75d939dd93a455eb11`.
+
+The same-job observer receipt `b7ee72f995bf62aa816299f2` at `2026-12-25T16:58:33.783850Z` returned `running`; the latest provider line in its log tail is `2026-12-25T16:58:32.448306Z`, v30 `RUNNING`, empty failure_message, unit active/running. This is provider liveness/polling, not proof of inner monitor progress. No terminal timeout/error evidence is present. The run is still the same `job_07df84b87ae16e8daea1d552` / `op_3112d6a273d5a9f0e7be40dd`; do not cancel, duplicate, or claim checkpoint.
