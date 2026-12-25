@@ -2592,3 +2592,36 @@ The owner explicitly corrected the operating rule in this window. The previous e
 - Code/PR state at the documentation correction: PR #1 remains OPEN/unmerged on chatgpt/restore-kaggle-control-plane-20261222; source module, tests and Notebook were not changed by this correction. No VK write, RKB/production DB write, merge or deployment.
 
 This is a documentation/policy correction only; it is not a claim that the next live run has already happened. Next action is the next real full monitor+crawler Notebook launch using exact current PR Notebook/code and the v25 verified checkpoint, after one active-operation reconciliation. goal_done=false.
+
+## 2026-12-25T10:41:28Z — Launcher window 58: reconcile existing v27 execution
+
+Task Launcher job: `9c12f95a-5a08-4cd5-a04f-0db0e21bbdb1`; lane `comments`.
+
+### Authoritative state and action
+
+- Re-read the current owner correction, root Worklog, current Handoff, Restore Context and Shortlist Goal. The latest owner correction explicitly removes the operator-invented eight-launch ceiling: launches are unlimited until product acceptance, with one active/unknown run at a time. The old v23/v24 prompt baseline is superseded by the accepted v25 checkpoint.
+- PR #1 was read at live HEAD `bfee605133ed862ffe55b4ca717feac5c25fc797`, OPEN / unmerged. No code, tests, Notebook, merge, deployment or CI action was performed in this window.
+- The active Kaggle run v27 had already been submitted by the existing launcher before this window. This window reconciled that same operation and did not issue another push/run.
+
+### Exact execution identity and continuity
+
+- Existing kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version `27`; run `rkb-vk-comments-monitor-2612251200bfee60`.
+- Request key `rkb-comments-v27-bfee6051-261225`; DevCoveer launcher operation `op_7df14bb7069e2e7af659c9df`; observer job `job_fee6eedde782a38cc34978f7`.
+- Launch-time PR HEAD `bfee605133ed862ffe55b4ca717feac5c25fc797`; Notebook Git blob `00a8ed076e7de27814335a70dd9d05b2a5b057e0`; module commit `25320dbc1a1f634a1f132e17a61c45d540dc3dc5`.
+- Exact input checkpoint: accepted v25 SQLite 1,220,608 bytes / SHA-256 `6666976f1edab41b29f94b9036c39516ecc3abdfa39fd1b54bfb95f2164f289d`; existing private Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` version 2; official Kaggle SDK readback matched bytes and hash. Existing secret/key v1 and state v2 inputs were reused; no new input Dataset was created.
+- Launcher preflight: Kaggle SDK authenticated via the RKB `.env` credentials; read-only guide registry 209 (110 communities / 99 profiles); clean signed-out OpenCode; primary + seven verified free text models, expected pool size 8; `max_requests=80`; Web Search disabled and Web Fetch denied. No OpenCode API key supplied. No credential value was printed or saved here.
+
+### Observed runtime result
+
+- Kaggle version-qualified history: QUEUED at 10:08:04 UTC, RUNNING at 10:13:39 UTC; latest observation at 10:41:28 UTC remains RUNNING with no failure message. The DevCoveer observer job is still running.
+- No terminal receipt or required run outputs have been observed yet. Required outputs awaiting terminal download/validation: `run-receipt.json`, `preview-outbox.json`, `vk-monitor.sqlite3`, `opencode-model-inventory.json`, `triage-audit.json`.
+- Hence v27 metrics are UNKNOWN (not zero), no candidate-level RKB search is due/confirmed from v27 yet, and v25 remains the latest valid checkpoint/last real-run scoreboard. The complete v25 metric snapshot remains at the top of the current Handoff and in Shortlist Goal; no v27 metric is fabricated.
+- A recovery consideration was found in the launcher settings: Python's provider polling window is 5,400s, while the DevCoveer observer job has a 3,600s timeout. This does not imply provider termination. If the observer exits first, reconcile the same v27 version and recover output through the existing SDK/controller; never push the same execution again.
+
+### Safety and continuation
+
+- This window performed no new Kaggle push, VK API write, comment/post/reply, production DB write, RKB database write, PR merge or deployment. `comments_or_posts_sent=false` was recorded in the existing launch intent.
+- No source/test/Notebook changes or test claims were made; prior exact-code offline validation remains separate from live runtime acceptance.
+- Next executable step: resume the same observer job and wait for the version-27 provider terminal result; validate every required output, exact SQLite bytes/SHA/integrity and DB `metrics_json` equality to the run receipt. Then perform every prepared RKB MCP search for each Preview candidate within this same window. If v27 is invalid, preserve v25 and repair only the demonstrated cause before another full run.
+- Goal remains active/incomplete: `goal_done=false`.
+
