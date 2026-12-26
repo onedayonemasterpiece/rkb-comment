@@ -5842,3 +5842,19 @@ The owner asked to make next-version assembly accountability explicit without ad
 - Dataset version1188/private=true is authenticated via official SDK. Manifest/source-control hashes and archive expected SHA/bytes remain in §9.139/§9.140. The lab notebook is attached to the Dataset and will verify runtime hashes/inventory before native restore.
 - Main monitor/BGE last confirmed before Kaggle 429: monitor QUEUED, BGE RUNNING. Current status after 429 = UNKNOWN. No new main push/run by this window.
 - Overall RKB-comments goal remains active/incomplete: monitor v32 inner PARTIAL, valid state checkpoint v8, local PG calls/passages0; no candidate-level local OpenCode evidence. VK requests0, VK writes0. PR #1 remains unmerged; `goal_done=false`.
+## 9.143 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: lab v1 RUNNING; Stage C current OpenCode API contract — 26 December 2026
+
+### Kaggle lab execution
+- After provider 429 backoff, one official CLI status read of exact existing kernel `zigomaro/rkb-pg-opencode-lab` returned `KernelWorkerStatus.RUNNING`. This supersedes prior QUEUED state; version1 remains the only push. Do not duplicate-push while RUNNING.
+- No provider output bundle or terminal status had been read yet. Dataset/archive/control hashes, TAR extraction, `pg_verifybackup`, PG start and OpenCode tool remain UNKNOWN/not executed. No 8.67GB local download or journal replay.
+- A separate lab version1 was syntax-validated before push; exact metadata/notebook hashes and Dataset1188 content pins are preserved in §9.140. Main monitor and BGE were not queried again after rate-limiting, and their current statuses are not inferred.
+
+### Stage A
+- Synthetic PG retrieval/provenance fixture is ACCEPTED in `onedayonemasterpiece/regional-knowledge-base` PR #975 exact SHA `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`, workflow `51999878271`, both jobs success. Python3.13: 4608 passed/42 skipped/5 warnings/622.98s; Python3.12: 4608 passed/42 skipped/5 warnings/639.89s. Live OpenCode consumer validation remains separate.
+
+### Stage C — current OpenCode API versioning
+- Revalidated current official docs: `https://opencode.ai/docs/build/plugins/server/` (Tools section). V2 server plugin tools are registered with `Plugin.define({ id, setup(ctx) })` and `ctx.tool.transform(editor => editor.add({ name, description, input: JSON Schema, execute }))`; tool executor returns `{content: ...}` and gets `context.signal`. Old file-based `.opencode/tools/*.ts` + `@opencode-ai/plugin` helper examples are an older interface, not assumed for the lab.
+- No plugin/tool has been implemented yet. First record exact installed OpenCode CLI/package version in the lab; then use the matching local plugin API to wrap the local Python RKB CLI with a subprocess call. No MCP server/HTTP endpoint and no Python prefetch. Require actual model tool invocation ID, query/SQL, result counts, passage/source IDs and limitations.
+
+### Safety and goal
+- No VK requests/writes, no Dataset mutation, no PG restore/start, no main monitor push, no PR merge/deploy, no paid inference or ACL/credential change. VK requests0, VK writes0. Overall goal remains active, `goal_done=false`.
