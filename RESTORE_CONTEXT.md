@@ -1,3 +1,19 @@
+## Current execution override — 26 December 2026 (window d4e1e9c2-07fe-41af-bc5b-7aad163d1e54; v31 partial / Dataset v7 verified / Direct Ops recovery guard unresolved)
+
+This window performed the mandatory full Slack read first, paginated canonical root `C0C8RT9JB2P/1798199123.337329` to terminal exhaustion (566 replies), and took over global driver, PG steward and FIOO after a 16:23:51 EET handoff without successor. Post-claim reread confirmed no competing earlier claim. Slack takeover `1798295542.365039`; latest evidence heartbeat `1798296950.377919`.
+
+The newest valid monitor checkpoint remains private kernel `zigomaro/rkb-vk-comments-monitor` v31, outer `rkb-vk-comments-monitor-261226v31p251bfe`, inner `rkb-vk-monitor-20261226T131118Z`. Provider COMPLETE does not override inner PARTIAL at `monitor_wall_triage/provider_free_limit`. The latest valid durable state is existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@7`, READY, exact SQLite 1,839,104 bytes / SHA-256 `bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7`; SDK readback exact, SQLite integrity OK and runs.metrics_json exact. No new run or Dataset mutation in this window.
+
+At PR HEAD `8f81030e748aa62f6bbcf6bf045d721adf6b5346`, module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f2b2e3d90bebc4cdb9ef88`, and wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c` are unchanged. Existing v31 launcher is pinned to predecessor v30 / Dataset v6; next helper must verify v31/v7 and target v32.
+
+Read-only OpenCode host catalogue:96 records, nine free-marked; all nine verifiedAt null / runtime unknown, provider lastObservedAt null, probesPerformed false. Notebook dynamic parser already includes all eligible free text candidates without an eight-model ceiling after successful inventory response; v31 in-notebook inventory returned HTTP403 and used the eight-ID tested fallback. Host-only Iceman and missing Nemotron-3 Ultra default are not verified candidates for fallback; no model-list edits/probes/paid inference.
+
+**Unresolved recovery boundary:** Direct Ops operation `op_7951ee631a9d480e0a8bfadc` seq85099 is recorded as `run_tool`, `invalid_input`, 60ms, without job_id/work_id. `operation_get` and `operation_result` confirm the invalid-input outcome; native `job_list(limit=50)` found no corresponding job, and no new Kaggle run appears. Nevertheless `recovery_snapshot` continues `safe_to_start_new_side_effect=false`; the current schema lists no operation-resolve mutation. Do not replay the same request or use a new key/equivalent API to bypass this record. No v32 helper/push is performed until system-supported reconciliation clears the guard. This is not an owner ACL/credential request.
+
+PG remains NOT READY (21 planned intents, zero actual local OpenCode calls/PG executions/passages); four UR-025 candidates remain unavailable/pending. FIOO remains NOT GRADUATED. Current window did not perform PG/SQL/BGE, Kaggle push/run, Dataset writes, VK API or VK writes (zero). The complete evidence and exact next step are in Worklog §9.122 and current Handoff. Goal remains active, `goal_done=false`.
+
+---
+
 ## Current execution override — 26 December 2026 (window 37bbd09b-de47-4383-b326-7576eca81ebd; v31 provider COMPLETE / inner PARTIAL; state Dataset v7 exact-readback verified; PG NOT READY; FIOO NOT GRADUATED)
 
 The full canonical Slack root `C0C8RT9JB2P/1798199123.337329` was the first tool call, read to terminal pagination (561 messages, `ok=true`, `has_more=false`). At 16:00 EET, prior substantive heartbeat (~15:54) was stale; global driver, PG steward and FIOO were independently taken over. Post-claim reread found no later competing holder. Slack evidence: START/TAKEOVER `1798293665.377739`, v31 checkpoint heartbeat `1798294333.767599`, redaction failure `1798294496.328819`, v7 verified `1798294758.785309`.
