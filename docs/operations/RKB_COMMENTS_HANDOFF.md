@@ -1,60 +1,41 @@
-# CURRENT OVERRIDE — no PG/OpenCode lab kernel/run or Stage A acceptance; Stage B mount producer missing; Stage C OpenCode PG tool bridge missing; main v32 PARTIAL; Dataset v8 READY; v33 builder NOT RUN-READY (26 December 2026, Launcher job 421a3514-7d4e-4fae-8c71-986a6961117d)
+# CURRENT OVERRIDE — v32 PARTIAL; last verified state Dataset v8; SQLite output from v32 is not re-verified; PG Stage A draft PR #975/CI pending; Stage B/C NOT READY; FIOO NOT GRADUATED (26 December 2026 ~21:31 EET, Launcher job bd7af01b-ea3b-4d0d-a48b-92ebfa5d7636)
 
-**Ownership:** This window holds Global Driver (Slack claim 1798310887.269299) and PG steward (PG claim 1798311160.326669). The previous PG/FIOO holder explicitly released both roles without successor at 1798311085.281969. Later job 786bed8f-fcf8-4021-ba9c-e6ec786a967d entered as contributor and took FIOO at 1798311685.480369, then explicitly released it at 1798311892.975719 without successor. FIOO has no named live successor; the next start must claim FIOO unless an earlier live claim appears. This does not supersede this window's Global Driver or PG roles. FQO remains separate. Slack root C0C8RT9JB2P/1798199123.337329 was fully paginated before project tools; all subsequent coordination remains in that one thread. Latest combined heartbeat/finding from this job: 1798311871.571359.
+**Ownership and coordination.** This job holds Global Driver, FIOO and FQO independently. PG steward is window/job `4bca0fb8-6b96-42ab-9d27-f6978cde013c`, whose claim is Slack message `1798313136.266479`; this job handed PG role to it at `1798313246.412329`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination: 722 messages, latest `1798313246.412329`, `has_more=false`. All coordination stays in that thread.
 
-## Target monitor and exact resumable checkpoint
+## Main monitor and checkpoint
 
-- Official Kaggle CLI last observed target `zigomaro/rkb-vk-comments-monitor` / kernel ID154177798 as `KernelWorkerStatus.COMPLETE`.
-- Latest real run remains v32: outer `rkb-vk-comments-monitor-261226v32p3dbbd1`, inner `rkb-vk-monitor-20261226T152934Z`. Provider COMPLETE; inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` because post3184 returned mismatched `post_id`. It is not a comparable full cycle.
-- Latest valid checkpoint is private Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY; exact bytes 1,949,696 / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`; SQLite integrity and metrics/receipt equality were previously verified. Preserve v8.
-- One UR-025 Preview `vk:-182466768:1390` remains pending/unavailable. Latest query intents=2; actual local OpenCode→PG tool calls=0, PG executions=0, passages=0. Do not mark not_found.
+- Official Kaggle CLI: existing `zigomaro/rkb-vk-comments-monitor` (kernel ID154177798) = provider `KernelWorkerStatus.COMPLETE`. Latest actual run outer `rkb-vk-comments-monitor-261226v32p3dbbd1`, inner `rkb-vk-monitor-20261226T152934Z`; inner `PARTIAL`, stop stage `monitor_wall_triage`, stop reason `opencode_invalid_output` after model `opencode/flint-v1.1-free` returned mismatched `post_id` for post3184. Not a comparable full cycle.
+- Last accepted, hash-verified input checkpoint remains `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY, 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`. Preserve v8.
+- Fresh official CLI bundle downloaded under `artifacts/codex/kaggle/rkb-comment/kaggle-output-readback-20261226-2114/`: run receipt 15,540 bytes/SHA `30903fef2e06d2714c6be0d7ad19dbd1c768339ae777f48d51ce6addf9b7a537`; Preview 9,151 bytes/SHA `703cdf043f011f16cdf5ddc986955e41d5c3490550bfa5191a1754fa322c65bd`; triage audit 172,552 bytes/SHA `92995c1ebfeeeb3fe57775dd2370aea0624c98fa1547e8456f096a892c4b3094`; model inventory 2,119 bytes/SHA `3a212960188a9abf3a933d04b6de66264fb7ef5d8348c1dfcbfd3af3dc53b1bd`. SQLite was downloaded, but approved stat/hash returned `secret_path`; exact bytes/SHA, integrity and equality remain UNKNOWN. This bundle is diagnostic only and is not promoted as a checkpoint.
+- Candidate `vk:-182466768:1390` passes UR-025 but `rkb_screening=unavailable` (`local_rkb_reader_not_bound`); 2 local RKB intents planned, actual OpenCode→PG tool calls0, PG executions0, passages0. Keep pending/unavailable, never `not_found`.
+- Complete run receipt: guide registry209 (110 communities/99 profiles); monitor selected14 communities/14 profiles, scanned3/3, blocked0/0; 532 wall items, 8 skipped, 6 new; post triage 5 attempted/4 assessed/1 error, keep/maybe/exclude1/1/2, UR-025 gate1 pass/0 reject. Candidate queue pending43 before,46 after claim, one claimed/enqueued,44 after.
+- Crawler: community roots attempted/scanned/blocked0/0/0; profile roots1/1/0; 20 unique sources discovered, one discovery page. Samples20 attempts/17 completed/3 blocked,85 posts (communities6/6/0 with30 posts; profiles14/11/3 with55 posts). Community source triage6/6/0 with include/review/exclude/block2/1/3/0; community pending73→67, review8→9. Profile source triage11/11/0 with include/review/exclude/block0/6/5/3; profile pending345→351, review39→45. Keep community/profile deltas separate.
+- OpenCode physical calls23=22 success+1 timeout, quota rejections0; tasks source17/post6/local RKB0/vision0. Catalogue unavailable (HTTP403); fallback text pool8, not a fully qualified zero-cost pool. Pending posts deferred517, fetched/resumed0.
+- Separate `zigomaro/rkb-bge-m3-cpu` kernel was RUNNING in owner-scoped official CLI. Do not stop/repurpose it or start a parallel main/lab run. v33 builder remains stale/not RUN-READY.
 
-## Exact PR code and CI
+## PG→OpenCode Stage A/B/C
 
-- PR #1 remains OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`, branch HEAD immediately before this Handoff/Restore synchronization was `1f0e924e97d9ee37ea5c8a67690502fd8e5b5722`; this Handoff refresh itself advances the docs-only HEAD, so re-fetch PR HEAD before any branch-dependent action. Do not merge/deploy.
-- Executable code HEAD remains `645394b05d58a99c16b8bd900d9bb6baa6409925`: module `37eaad06663283fe23b84a3819eb2fcbd5ce509e`, monitor tests `ffd998d3128bf22238ac1e00b86e8031f7da287a`, wiring tests `93ab51018d68569f6b0c7974f86c33cd54304e52`, Notebook `0f2259d0b86f746b7fc47736ae754f2c4fc54a5e`, anchor/SOURCE_COMMIT `ab90bdd2365033c964fc0a3f2cc7de4e9593bc9b`. Embedded source equals standalone module.
-- Exact code CI run `51992055056`, job `160752337334`: compile PASS, 146/146 PASS. Docs-only exact HEAD run `51992652467`, job `160754236896`: success, 146 tests PASS.
-- Existing queue expiry revalidation and stale same-key Preview reservation guard are in executable HEAD; do not redo that work absent new counterexample.
+- Stage A proposal independent review `1798312362.331459` required separation between SQL retrieval verification and semantic adjudication.
+- This window created branch `chatgpt/rkb-pg-stage-a-gold-20261226` in `onedayonemasterpiece/regional-knowledge-base`, from upstream main `6baac843d78c26001c670147131c5e77495e1aac`, and Draft PR #975: https://github.com/onedayonemasterpiece/regional-knowledge-base/pull/975. Head `c6077cbd862cf46d868b118dbe540ab5a899f37a`. Two new files only: manifest blob `ec053460ccb4391f49f901d740077ae30ff55403`; test blob `17a1f23a6b460df104a96270c23d833abc3cac11`. Manifest: 2 synthetic sources, 6 passages, 6 cases (direct/grounded, contextual-only, incidental/abstain, unrelated/abstain, contradictory/ambiguous, no-support/abstain). Test uses existing guarded PG17/pgvector disposable CI fixture and actual `fused_search()`, asserting exact IDs/provenance/source scope/read-only/IDLE/bounded-recall limitation. No production SQL/code changed; semantic labels remain manifest-only pending actual OpenCode adjudication.
+- CI run `51996940449` had Python3.12 job `160767886788` and Python3.13 job `160767886584` in `pytest` at last read; no terminal pass/fail yet. PG stewardship is with window `4bca0fb8-6b96-42ab-9d27-f6978cde013c`; do not edit their branch or claim Stage A accepted.
+- Stage B NO-GO: current upstream producer emits `download_ticket` only; no authenticated same-run Dataset mount observation/pin. Native consumer requires paired `dataset_base + dataset_observation`. No fake identity/capability or Python-prefetched evidence.
+- Stage C NOT READY: monitor Notebook has no OpenCode MCP PG tool registration; existing path performs Python `RKB_LOCAL_SEARCH` prefetch and separately asks OpenCode to assess passages. Preserve controller-owned WSS search authority; do not fabricate `compute_claim` or introduce a second DB/controller/service.
 
-## PG/OpenCode isolated-lab existence: no kernel, Dataset, Stage A artifact or run receipt found
+## Global Driver, FIOO and FQO
 
-- Charter `docs/operations/RKB_PG_OPENCODE_LAB.md` blob `a190349230de01aa674ecbcc65081675f23e12f9` was added by docs-only commit `01bf59b2d44968dbc2293385bc8a2b4489c50085` at 17:41:04 EET on 26 Dec. That commit changed only the charter; it did not create a Notebook, Dataset, test fixture, tests or run.
-- Official owner-scoped Kaggle CLI did not list provisional `zigomaro/rkb-pg-opencode-lab` in `kernels list --mine` or `datasets list --mine`; complete local Kaggle artifact listing (643 entries, not truncated) has no lab kernel/launch/receipt/fixture. Slack exact-slug search had no messages.
-- Complete `rkb-comment` tree at prior docs HEAD `f204a35625b582d7ce070ca9c6cd83dad1c85ab2` had 56 entries, only Notebook `notebooks/vk-monitor-prototype.ipynb`, and only monitor/wiring/screening tests; there is no separate lab Notebook or Stage A PG gold fixture/tests.
-- Thus there is no evidence of a separate PG/OpenCode lab push/run or Stage A acceptance in the inspected three-hour window. The absence is not explained only by the Stage B block: Stage A synthetic gold fixture work was also not done. The record does not establish why that work was omitted; do not invent an ACL/owner blocker.
-- Current CLI statuses: target monitor COMPLETE; `zigomaro/rkb-bge-m3-cpu` RUNNING; `zigomaro/rkb-pg-backup-20261226` ERROR. The BGE CPU worker is unrelated; do not stop or repurpose it. The backup kernel is not the lab: peer evidence in Slack 1798311540.378079 says its purpose was four-file backup/hash/upload/readback, with failed KaggleHub `dataset_download(..., quiet=...)` call and no OpenCode/PG query path.
+- FIOO NOT GRADUATED: monitor catalogue HTTP403/unavailable; fallback pool8 used for text tasks, but complete runtime/cost/variant/task/capability/quality qualification unknown. No paid inference/probes; no vision cap/routing change.
+- FQO no-change: previous selected baseline 76 routed rows (39 community/37 profile), 12 UR-025 passes, 2 media-only hard exclusions with no textual anchor; not a population holdout. Raw audit retention/cleanup remains UNKNOWN. No hard filters, UR-025 changes or raw-text copies.
+- Existing PR #1 in `onedayonemasterpiece/rkb-comment` remains OPEN/unmerged. Pre-document-sync HEAD `84a2dca2551e3ea34ba142433cf98aa90022e911`; executable pins unchanged: module `37eaad06663283fe23b84a3819eb2fcbd5ce509e`, monitor tests `ffd998d3128bf22238ac1e00b86e8031f7da287a`, Notebook `0f2259d0b86f746b7fc47736ae754f2c4fc54a5e`, wiring tests `93ab51018d68569f6b0c7974f86c33cd54304e52`. Exact code CI `51992055056` / job `160752337334`: compile +146/146 PASS. This synchronization is docs-only; re-fetch branch HEAD before later branch-dependent work.
+- No merge, deployment, monitor push/run, Dataset write, VK request/write, production PG/SQL/restore/BGE action or credential/ACL change occurred. VK requests0, writes0. Goal incomplete: `goal_done=false`.
 
-## Stage B — same-run Dataset observation: hard NO-GO
+## Next concrete actions
 
-- Latest GitHub `regional-knowledge-base/main` is `6baac843d78c26001c670147131c5e77495e1aac`.
-- Dispatcher `kaggle_recovery_dispatch.py` blob `9db3b1a0c56dcc37c797e832f92085302ff8da7c` still constructs only `download_ticket` and contains no `dataset_base`/`dataset_observation`.
-- Consumer `kaggle_recovery_phases.py` blob `0dcaf302d0690f339aab585f4ffbaeba0647a81f` requires `dataset_base` and `dataset_observation` together for prepare and passes them to native preparation. Test blob `d347bc52aa3756bfdf270344ae3ebe20df02db21` confirms ticket transfer without mount attestation only.
-- WSS transport `4116cd844cf92949d0277a6433cf6f7961fb42e6` and environment observer `e3328985722d5d1acb65e68e9c6d7f0aabfbb034` do not supply Dataset mount identity. Do not substitute Stage0, ATTACH, path, ticket, current metadata or repeated attach for authentic exact same-run `(dataset_ref, version, notebook_version, run_id)`.
-- Stage B stays NOT READY until an existing supported provider-native same-run observation producer is found/implemented and composition tests prove exact acceptance plus missing/mismatched rejection.
+1. Observe PR #975 CI run `51996940449` to terminal and report it to PG steward `4bca0fb8-6b96-42ab-9d27-f6978cde013c`; do not edit that branch without handoff.
+2. Keep Stage B fail-closed and Stage C pending real OpenCode-originated local-PG tool calls.
+3. No main/lab Kaggle run while any run is active/unknown; resolve BGE worker, exact SQLite/hash and v33 builder gates first.
+4. Continue FIOO only with catalogue/runtime receipts; continue FQO backtest without weakening UR-025 or retaining raw text outside policy.
+5. Keep goal active and all updates in the canonical Slack thread.
 
-## Stage A — safe fixture foundation exists, required gold set does not
-
-- Existing `tests/test_kaggle_pg_driver.py` blob `6ad5751e578b2cdd04f36bcc5e47446b209c5bab` supplies guarded disposable PG17/pgvector 0.8.2 with synthetic source/passage, actual `fused_search`, lock/cancel and connection-reuse tests. `tests/test_kaggle_query_roundtrip.py` blob `5d8f6158b3a375926f3834bad3d905a8197476cc` tests the shared-worker SQL roundtrip on that disposable DB.
-- `tests/test_kaggle_pg_search.py` blob `6282bb7bc7edfc65c63544744072ad91129f1c6d` and `tests/test_kaggle_query.py` blob `2926b67a83be6c315b5726cb7c43f6d9727bec4b` offer query/result/provenance input contracts. `tests/test_live_retrieval_fixture.py` blob `173a4f8c711f66e972e75ba1480f3e27378f1028` tests private fixture loading, not passage relations.
-- Missing: a versioned multi-passage synthetic gold set with explicit direct, contextual-only, incidental, unrelated, ambiguous, no-support and abstention expectations. Next smallest Stage A is to extend the existing guarded PG fixture; do not create a second PG service or database. A peer stale-checkout unit run (20 passed / 24 skipped, Slack 1798311740.111899) is not Stage A acceptance.
-- Stage A exit requires deterministic tests and versioned fixture manifest; it may proceed offline without BGE, production corpus or Kaggle run.
-
-## Stage C — no direct OpenCode→local-PG tools in current monitor Notebook
-
-- Notebook blob `0f2259d0b86f746b7fc47736ae754f2c4fc54a5e` OpenCode config only disables Web Search and denies Web Fetch; it has no `mcpServers` or local PG server registration. OpenCode runs via `opencode run --standalone --format json --model ...`.
-- `run_opencode_rkb_screening()` invokes Python global `RKB_LOCAL_SEARCH`; `bind_rkb_local_search()` bridges a Python async_search callback via `AsyncSearchBridge` and passes normalized PG passages to a separate OpenCode assessment prompt. That's Python-side retrieval/prefetch, explicitly not a model tool call under charter §3 step 6.
-- Backend `server.py` blob `8e62cb32a86e4b4c660d9828ef9626cc6117d158` offers general app MCP tools but `main()` serves stateless Streamable HTTP on `127.0.0.1:8000`; nothing registers it in the monitor's OpenCode config. The dependency `mcp>=2.2,<3` is not a local tool composition.
-- Stage C needs a test-only direct MCP/tool bridge invoking the real PG search executor per tool call, with invocation/SQL/PG/result passage ledger reconciliation. No Python prefetch, external MCP, Web Search or Web Fetch substitution.
-
-## Safe next actions
-
-1. Preserve one-active/unknown Kaggle run across monitor+lab. Main monitor is COMPLETE, but separate `rkb-bge-m3-cpu` is RUNNING; do not start a lab kernel/run or stop/repurpose the worker.
-2. Stage A: produce the minimal deterministic synthetic gold fixture/tests on the existing disposable PG fixture, with independent review. This is the next actionable PG deliverable and does not require Kaggle.
-3. Stage B: continue only after a supported same-run mount observation producer exists; keep the consumer fail-closed.
-4. Stage C: design/register the smallest isolated local OpenCode MCP tool bridge and per-call evidence ledger; test it against synthetic PG before Stage B/C Kaggle work.
-5. The separate v33 builder remains stale/NOT RUN-READY until the assigned contributor returns exact new pins and deterministic offline dry-run. Global Driver owns later RUN-READY decision and push.
-
-No Kaggle push/run, Dataset upload/create/attach, inference, PG/SQL/restore/BGE action, VK API request/write, credential/ACL change, PR merge or deployment was performed by this window. VK requests=0, VK writes=0. Goal active/incomplete: `goal_done=false`.
 
 ---
 
