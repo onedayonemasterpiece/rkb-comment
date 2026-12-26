@@ -5993,3 +5993,32 @@ The owner separately complained about the RKB mass-book importer: registered boo
 ### Safety/scope
 
 VK writes/comments/posts/replies=0; paid inference=0; no ACL/credential change; no production PG mutation; no Dataset mutation in this audit; no PR merge/deploy. Goal remains active/incomplete.
+
+
+## 9.149 — Recurring prompt corrected for actual role death and takeover — 27 December 2026
+
+At 23:06:25 UTC the exact role/liveness audit showed that window #217 was stale, despite Task Launcher still reporting model_status=progress:
+- #217 START/last Slack evidence is 1798326007.910229 (23:00:07 UTC); more than five minutes elapsed by 23:05:07. Launcher last model report remained 23:00:10 UTC. No later Slack result/heartbeat exists in the complete thread snapshot (886 messages).
+- PG last evidence 1798325861.430619 (22:57:41 UTC), more than five minutes stale by the snapshot.
+- FIOO latest result/HANDOFF 1798325629.289769 (22:53:49 UTC), more than five minutes stale already at #217 START (23:00:07) by 6m18s. #217 incorrectly called FIOO live due to incorrect timestamp arithmetic.
+- FQO was explicitly relinquished with no successor at 1798325531.415139 (22:52:11 UTC), so it was unowned immediately.
+Thus all four roles are available at this snapshot; a successor must take any still-relevant role unless a newer role-specific evidence claim has appeared. Use Slack ts epoch UTC, not the written time in the message body.
+
+### Durable recurring prompt amendment
+
+Updated the existing rkb-comments goal prompt through Task Launcher at 23:06:24 UTC; interval remains 12 minutes, enabled/active, four roles and five independent kernel slots retained. Prompt expanded 10,883 → 15,553 chars. It now:
+- requires reading the new Window Lifecycle document and current Handoff after the full Slack read;
+- enforces per-role age calculations from numeric Slack ts in UTC and immediate reclaim of unowned/stale/handoff-without-successor roles;
+- distinguishes launcher delivery, ChatGPT model progress, Slack role ownership and Kaggle operation/version;
+- requires chatgpt_report(started/progress/done) plus Slack result/handoff;
+- defines per-window ACTIVE/UNKNOWN / RUN-READY / BLOCKED decision and exact Notebook build/validate/push/versioned-readback chain;
+- requires delivering run receipt data to Global, PG, FIOO and FQO, with UNKNOWN explicit when evidence is absent.
+Old window #217 chat URL is now set as the lane initial_chat_url so the relay closes it after a real successor is delivered. As of this update goal run_count is still 217, last job #217, and next scheduled launch is 2026-12-26 23:09:23 UTC. No successor job has been delivered yet; do not claim the takeover has already happened.
+
+### Exact main kernel state
+
+v35 watcher job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39 remains active. Poll20 at 23:06:25 UTC: kernel ID154177798/version35 RUNNING, failure_present=false. No terminal output receipt or version-qualified output bundle exists yet. The already-pushed v35 predates executable fix 79f4010c; do not push a duplicate v35/v36 to the same kernel until v35 reaches terminal and its exact outputs/checkpoint are reconciled.
+
+No successor was created by this prompt amendment; the next scheduled comments launch remains the existing 12-minute slot. Other recent Launcher windows shown in the device list were book-next import tasks, not rkb-comments, and are not counted as successors/role coverage for this goal.
+
+No VK writes, paid inference, ACL/credential change, production PG mutation, Dataset mutation, PR merge or deployment. Product goal stays active/incomplete.
