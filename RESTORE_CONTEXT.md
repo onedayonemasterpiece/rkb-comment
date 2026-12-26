@@ -3621,3 +3621,26 @@ Latest upstream `regional-knowledge-base/main` at audit time is `6baac843d78c260
 5. The main monitor remains v32 provider COMPLETE / inner PARTIAL at `monitor_wall_triage/opencode_invalid_output`; Dataset v8 remains the last verified input checkpoint, 1,949,696 bytes / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`. One Preview `vk:-182466768:1390` remains pending/unavailable; actual local PG calls/executions/passages remain 0. Preserve v8.
 6. No code change, Kaggle side effect, Dataset mutation, inference, PG/SQL/restore/BGE operation, VK API request/write, PR merge or deployment occurred in this window. The PR #1 remains OPEN/unmerged. VK writes=0; goal_done=false.
 
+
+
+## 9.135 — Launcher job bd7af01b-ea3b-4d0d-a48b-92ebfa5d7636: fresh v32 receipt audit and PG Stage A handoff — 26 December 2026
+
+The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination (722 messages at final check). This job holds Global Driver, FIOO and FQO; PG stewardship was yielded to earlier live takeover `4bca0fb8-6b96-42ab-9d27-f6978cde013c` (claim `1798313136.266479`, our handoff `1798313246.412329`).
+
+### Main monitor
+- Official Kaggle CLI reports existing `zigomaro/rkb-vk-comments-monitor` COMPLETE; latest inner run `rkb-vk-monitor-20261226T152934Z` remains PARTIAL at `monitor_wall_triage/opencode_invalid_output` for mismatched post_id on post3184.
+- Output bundle downloaded under `artifacts/codex/kaggle/rkb-comment/kaggle-output-readback-20261226-2114/`: run receipt 15,540 bytes/SHA `30903fef...`, Preview 9,151 bytes/SHA `703cdf04...`, audit 172,552 bytes/SHA `92995c1e...`, model inventory 2,119 bytes/SHA `3a212960...`. SQLite download exists but exact bytes/SHA readback is UNKNOWN because approved file stat/hash returned `secret_path`; do not promote as checkpoint.
+- Last valid state remains Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY, 1,949,696 bytes/SHA `1d70448d...`.
+- Receipt metrics: registry209; wall532 items/8 skipped/6 new; post triage5 attempted/4 assessed/1 error, keep/maybe/exclude1/1/2, UR-025 one pass; queue43→46→44 with one enqueued/claimed. Crawler discovered20 sources, 85 sample posts; community pending73→67, profile pending345→351; community roots0, profile roots1; OpenCode physical23=22 success+1 timeout; local RKB planned2, executed0, PG calls0, passages0; pending posts517 deferred, fetched/resumed0. Candidate `vk:-182466768:1390` remains pending/unavailable due local reader not bound.
+- `zigomaro/rkb-bge-m3-cpu` remained RUNNING; no overlapping main/lab Kaggle run was started.
+
+### PG Stage A and owner handoff
+- Upstream `regional-knowledge-base/main@6baac843d78c26001c670147131c5e77495e1aac`; created branch `chatgpt/rkb-pg-stage-a-gold-20261226`, commit `c6077cbd862cf46d868b118dbe540ab5a899f37a`, Draft PR #975. Two files, synthetic 2-source/6-passage/6-case gold manifest plus guarded PG17/pgvector test using actual `fused_search()`; exact retrieval provenance and read-only/transaction-IDLE asserted; semantic labels remain manifest-only pending actual OpenCode adjudication.
+- PR #975 CI run `51996940449`, Python 3.12/3.13 jobs `160767886788`/`160767886584`, was in pytest at last observation; no CI pass claimed. PG steward successor `4bca0fb8-6b96-42ab-9d27-f6978cde013c` owns further review/change.
+- Stage B still lacks authentic same-run Dataset mount observation; Stage C still lacks direct OpenCode→local-PG tools. No identity/capability fabricated.
+
+### Roles and status
+- FIOO not graduated: model catalogue HTTP403, fallback pool8, no full runtime/cost/task/capability/quality qualification; no paid probes/routing changes.
+- FQO no filter change: prior selected baseline 76 rows/12 UR-025 passes/2 media-only exclusions, not population recall evidence; raw audit retention remains UNKNOWN. No hard rejects/UR-025 change.
+- PR #1 remains OPEN/unmerged; exact executable pins unchanged and code CI 146/146 PASS. Current Handoff/Worklog/Restore synchronization is documentation-only. No VK requests/writes, production PG/SQL/restore/BGE operation, Dataset write, monitor run, merge or deployment. `goal_done=false`.
+
