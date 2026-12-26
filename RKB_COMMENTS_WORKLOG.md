@@ -5814,3 +5814,16 @@ The owner asked to make next-version assembly accountability explicit without ad
 - onedayonemasterpiece/regional-knowledge-base PR #975 current head 262b451d6b3a97fb5ed58420e72aa3a20ebe2458, test blob c1efff832f05518595ae41ddc23b2ba7c1c58bfc.
 - Workflow run 51999878271, both jobs 160777347275 (Python3.13) and 160777347515 (Python3.12) are still in pytest in_progress at last observation; no terminal results yet. Both runtime setup/dependency/container steps completed. Stage A not accepted until both pass.
 
+## 9.141 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A Python3.13 PASS — 26 December 2026
+
+### Stage A PR #975
+- Exact current Stage A head: `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`; workflow `51999878271`.
+- Python3.13 job `160777347275` terminal conclusion `success`. Full job log includes pytest summary: `4608 passed, 42 skipped, 5 warnings in 622.98s (0:10:22)`. Prior base suite was 4,607 tests; the +1 pass is the new gold retrieval test. This SHA therefore passes the synthetic gold test and the full suite on Python3.13.
+- Python3.12 job `160777347515` was still in_progress at last observation (pytest active); no 3.12 conclusion/log summary yet. Stage A remains partially accepted only; both supported runtimes must pass before it is accepted.
+- Earlier CI failures are resolved in sequence: missing pytest fixture registration on initial SHA, then absent singleton read-fence init on SHA `7365606...`. Current SHA seeds only a disposable writer generation/recovery_state; no production SQL or trigger changes.
+
+### Kaggle provider rate limit
+- A parallel official CLI status read of lab, monitor, and BGE returned HTTP429 Too Many Requests for `GetKernelSessionStatus` on all three. This is a provider throttling response, not a kernel terminal status. Do not retry immediately or translate 429 into FAILED/STOPPED.
+- Last previously confirmed statuses remain: lab v1 exact status QUEUED; monitor pre-push QUEUED; BGE pre-push RUNNING. Current states after 429 are UNKNOWN pending a later single status retry. No duplicate push or stop/cancel was issued.
+- Lab kernel v1 has no output bundle/readback at last confirmed status. Its notebook is syntactically valid and expects Dataset v1188 content hashes; no actual archive hash/extract/PG startup has been proven.
+- VK requests0, VK writes0; main PR #1 remains unmerged; overall goal remains incomplete.
