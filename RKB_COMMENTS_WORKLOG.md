@@ -5552,3 +5552,10 @@ The owner asked to make next-version assembly accountability explicit without ad
 
 - No filter/prompt/UR-025/model-pool change; no raw-text holdout; no Kaggle/Dataset, inference, PG/SQL/restore/BGE, VK API or write side effect. VK writes remain zero.
 - Global Driver/PG stewardship remain with window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f; this window retains FQO/FIOO. Continue role evidence in the same Slack thread. Full acceptance remains active and goal_done=false.
+
+
+## 9.132 — Window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed: FIOO handoff after fresh successor claim — 26 December 2026
+
+- After the §9.131 result, a fresh complete Slack read returned 644 messages, terminal. Window/job `1d5627f6-9c04-4ee5-afcc-b5d06c7b4046` claimed Global Driver, PG steward and FIOO at Slack `1798305508.869549`; the claim identifies its FIOO predecessor heartbeat `1798305102.983609` as >5 minutes old. The current window retains FQO only; it explicitly handed off FIOO in message `1798305538.243409`.
+- No new FIOO probes, routing change, Kaggle operation or other side effect occurred during handoff. Existing FIOO evidence and NOT GRADUATED status from §9.131 remain current until the new holder obtains stronger runtime/cost/capability receipts.
+- This update corrects current Handoff and Restore ownership labels. PR #1 remains OPEN/unmerged; no executable code, Notebook, tests, filter, model pool, route, budget or runtime settings changed. `goal_done=false`.
