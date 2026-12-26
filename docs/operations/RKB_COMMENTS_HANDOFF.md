@@ -1,4 +1,40 @@
-# CURRENT OVERRIDE — no supported single-attach comments-run restore composition; PG remains NOT READY; v30 / Dataset v6 remains latest (26 December 2026)
+# CURRENT OVERRIDE — crawler review: fresh-vs-review sampler telemetry proposed; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026)
+
+**Current Launcher window:** `2e632866-3c52-4859-8851-4f67b45e583d`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `9c0798635c029c76aee7660fdc4069b93fdc0706`; this checkpoint is documentation-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
+
+## Coordination and recovery
+
+- Launcher job/window `2e632866-3c52-4859-8851-4f67b45e583d`; lane `comments`; date 2026-12-26 03:35 EET. Full Slack root read completed before project tools with all cursor pages exhausted; START/TAKEOVER is Slack `1798248388.732929`, latest evidence proposal/heartbeat is `1798248800.494269`. The latter remains the newest reply; no independent review of the crawler telemetry proposal or competing live claimant appeared in the latest page read.
+- Recovery snapshot: `uncertain_operations=[]`; unrelated active intake work `work_289507498520b954c57b9a67` untouched. Post-claim read found no competing owner. The window independently assumed global driver, PG stewardship and FIOO responsibility.
+- The only later v31 artifacts are peer-owned staging `rkb-vk-comments-monitor-261225v31abc54b` plus build/preflight operations `op_af7dd6524072c7b4acace122` and `op_19682850b24f4ac2191e7e59`. Preflight `preflight_static_pass` explicitly reports `new_launch_intent_exists=false`; launch receipt/events/provider history and required run outputs are absent. Its embedded `kernels_push_calls=1` is not a provider push/run receipt. Do not touch staging or infer a v31 run. Recovery snapshot: `uncertain_operations=[]`; only unrelated active source-intake work `work_289507498520b954c57b9a67` remains untouched.
+- Shared project workspace remains dirty and 108 commits behind verified `origin/main@3094559c08d260266079f854112a73fc498547aa`; no local checkout/worktree mutation occurred.
+
+## Latest real monitor checkpoint
+
+Latest real monitor checkpoint remains Notebook v30 / outer `rkb-vk-comments-monitor-261225v30bfc620` / inner `rkb-vk-monitor-20261225T162847Z`; provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`. Existing state Dataset v6 `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`, SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; prior verified receipt/SQLite/integrity/metrics equality remains the last accepted checkpoint. Observer operation `op_3112d6a273d5a9f0e7be40dd`, job `job_07df84b87ae16e8daea1d552`, terminal observer succeeded/provider COMPLETE. Inner partial is not a comparable full cycle.
+v30 crawler evidence: 20 sample attempts / 19 completed / 1 blocked / 90 sample posts; communities 7 attempts / 7 completed / 35 posts, profiles 13 attempts / 12 completed / 1 blocked / 55 posts. Source triage 19 attempted / 19 assessed / 0 errors; include/review/exclude/blocked = 2/10/7/1. Effective pending backlog: communities 72→86 (+14), profiles 374→368 (−6), combined +8. Candidate queue pending 31 before; 4 enqueued/claimed; 37 after claim; 35 after run.
+
+## Monitor/crawler finding — additive telemetry proposal pending review
+
+Code/test readback confirms discovery rotates the four relation classes (members/followers/friends/subscriptions), advances relation cursors only after an accepted page, and preserves cursors across VK rate-limit/request-budget interruption. Crawler sampling intentionally reselects both `new` and `review` source rows; review is refreshed against a current in-memory sample, while SQLite retains only metadata. Current run metrics split sample attempts by entity kind (community/profile) but do not distinguish the selected row's pre-sample state (`new` vs `review`). Consequently the v30 community +14/profile −6 backlog delta cannot be decomposed into first-pass intake versus repeated review work.
+
+A telemetry-only proposal was posted to the Slack root at `1798248800.494269`, pending independent review; it is NOT implemented. Proposed additive counters: `crawler_community_new_sample_attempts`, `crawler_community_review_sample_attempts`, `crawler_profile_new_sample_attempts`, `crawler_profile_review_sample_attempts`. Increment by the selected row's state before sampling; preserve existing aggregate and per-kind counters. Add tests proving new+review counters reconcile to per-kind sample attempts, including blocked and `TriageUnavailable` paths. No change to ordering, queue transitions, batch limits, budgets, candidate selection or UR-025.
+
+No monitor budget, queue ordering, crawler-first preference, UR-025 predicate or source-quality rule is changed. Do not attribute observed backlog growth to review churn until the proposed state-specific counters are recorded by a future real receipt.
+
+## PG — NOT READY
+
+PG remains NOT READY: exact upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` is unchanged. Current recovery dispatch sends a signed download ticket, not a same-run mounted-Dataset observation + pin pair. KaggleHub resolver performs POST attach and is not a read-only peek; RKB restore authority is bound to its own current run. Comments Notebook still has `RKB_LOCAL_SEARCH=None`; local funnel remains 16 intents planned / 0 actual OpenCode local calls / 0 PG executions / 0 passages; four Preview candidates remain pending/unavailable, never `not_found`. FIOO remains NOT GRADUATED: host catalogue 96 / 9 free-marked is not runtime/cost/capability/quality proof; effective image/default-variant cost remains UNKNOWN; no inference probes were made.
+
+## Safety and next action
+
+No code, Notebook, test, model, prompt, routing, budget or runtime changes were made. No Kaggle push/run, Dataset upload/publish/download/attach, OpenCode inference/quota probe, PG/SQL/restore/BGE, VK API request/write, credentials/ACL change, PR merge or deployment occurred in this window. VK requests=0; VK writes/comments/posts/replies=0. UR-025 and all acceptance criteria remain unchanged; `goal_done=false`.
+
+Next step: obtain an independent review of the four additive crawler state counters. If supported, implement the smallest telemetry-only diff with source↔Notebook synchronization and exact-HEAD regression tests; preserve crawler-first ordering and all queue/quality semantics. Then continue the owner-supported run-attested local PG composition work. Do not touch peer-owned v31 staging or launch a run without its owner handoff and a fresh exact input/readback guard.
+
+---
+
+# HISTORICAL HANDOFF — no supported single-attach comments-run restore composition; superseded by window 2e632866 (26 December 2026)
 
 **Current Launcher window:** `dce67579-0d48-4666-a57d-31f2777a421d`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `c578b68e54fe14ce25269e79bfb6b4f924ed75fe`; this checkpoint is documentation-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
 
