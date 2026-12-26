@@ -1,24 +1,25 @@
-# CURRENT OVERRIDE — v32 pushed to the existing private kernel and remains QUEUED; v31→v7 input exact; one active run only; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 9f00331c-e43f-428d-b00f-4a63c4add2e4)
+# CURRENT OVERRIDE — v32 is RUNNING on the existing private kernel; latest poll 15:37:05Z; one active job only; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 9f00331c-e43f-428d-b00f-4a63c4add2e4)
 
-**Launcher job/window:** 9f00331c-e43f-428d-b00f-4a63c4add2e4, lane comments. Canonical Slack root C0C8RT9JB2P/1798199123.337329 was fully read before tools and re-read after takeover. START 1798296407.178529; global/PG/FIOO TAKEOVER 1798296648.101579; evidence heartbeats through 1798298936.126079. Current Direct Ops recovery_snapshot is safe: uncertain_operations=[] and safe_to_start_new_side_effect=true; historical op_7951... remains outcome_unknown/invalid_input, but was not replayed.
+**Launcher window:** 9f00331c-e43f-428d-b00f-4a63c4add2e4, lane comments. Mandatory Slack read and post-claim reread completed. Current recovery_snapshot was safe before launch: uncertain_operations=[]; safe_to_start_new_side_effect=true. Historical op_7951 remains an old outcome_unknown/invalid_input receipt; not replayed. Peer window 48729d90-fa76-436c-b7bd-378dc16ef565 contributes independent FIOO/acceptance review and does not hold a competing driver claim.
 
-## One active monitor run — do not duplicate
+## One active run — observe only, do not duplicate
 
-- PR #1 OPEN/unmerged at launch HEAD 3dbbd15f21c34a3b239e730ecfcf444b5252a81c. Module blob 853d20fd826cf2a970fe6ec32e77196cc279052f; Notebook blob 257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commit f189cef96ac76d80c3ff96902f88a9be078c6f99. No executable source changed.
-- Existing kernel zigomaro/rkb-vk-comments-monitor ID154177798, version32; outer run rkb-vk-comments-monitor-261226v32p3dbbd1. DevCoveer job job_e5cb4e010390c6c6dc42a92c, operation op_f522b33b146dc87489078635, runner request key rkb-comments-v32-launcher-job-3dbbd15, Kaggle launch key rkb-comments-v32-v7checkpoint-20261226-3dbbd15.
-- Exact prior run v31 inner PARTIAL / provider COMPLETE; current input state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@7, SQLite1,839,104 bytes SHA256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Official SDK readback exact. Guide209; secret/key/state versions1/1/7; reused, no new Dataset. Target launcher SHA256 64084a49099f88f7da9a43665c29cce1c5b93e54b9fb7266a05d9d5bf40cd0c1; AST+compile; exactly one kernels_push.
-- Last observed Kaggle status QUEUED at 2026-12-26T15:28:27.920083Z; repeated every5s from15:26:06Z, no failure message, no inner output. Approx142 seconds queued. MAX_WAIT_SECONDS5400 / POLL_SECONDS5. Continue only the same job/run to terminal. Do not create another push, status worker, helper or run. On terminal collect required receipts and output/SQLite SHA; publish state Dataset v8 only after exact validation.
-- Telemetry field checkpoint_v31_verified.state_dataset_version=6 is wrong; later event checkpoint_input_ready, private_inputs_reused and launch intent confirm exact Dataset v7. Do not mutate active run. Fix only in subsequent source version.
+- PR #1 OPEN/unmerged; current docs HEAD 7537dcb2c7610af199f5d6036cbce535a88f0bc1. v32 was pinned to executable launch HEAD 3dbbd15f21c34a3b239e730ecfcf444b5252a81c. Module blob853d20fd826cf2a970fe6ec32e77196cc279052f; Notebook blob257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commitf189cef96ac76d80c3ff96902f88a9be078c6f99. Executable blobs unchanged.
+- Existing kernel zigomaro/rkb-vk-comments-monitor ID154177798/version32; outer run rkb-vk-comments-monitor-261226v32p3dbbd1. Sole DevCoveer job job_e5cb4e010390c6c6dc42a92c / operation op_f522b33b146dc87489078635; runner key rkb-comments-v32-launcher-job-3dbbd15; Kaggle intent key rkb-comments-v32-v7checkpoint-20261226-3dbbd15.
+- Input checkpoint: prior v31 provider COMPLETE / inner PARTIAL; Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@7 exact SDK readback, SQLite1,839,104 bytes SHA256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Private inputs secret/key/state1/1/7; guide209; no new Dataset created.
+- Provider QUEUED from15:26:06.065951Z to ~15:29:08Z, then RUNNING from15:29:13.548250Z through latest poll15:37:05.000202Z. 5-second polls, blank failure_message, runner active / ExecMainStatus0. No inner logs/receipt/metrics/SQLite v32 yet. MAX_WAIT_SECONDS5400. Continue observing this exact job only; no cancel, push, helper or duplicate. On terminal validate five mandatory outputs, exact SQLite bytes/hash and receipt↔metrics equality before any state Dataset publication.
+- Telemetry-only checkpoint_v31_verified.state_dataset_version=6 mismatch; subsequent checkpoint_input_ready/private_inputs_reused/launch_intent_saved confirm state7 and exact bytes. Fix in later launcher, not active run.
 
 ## PG / FIOO / quality gates
 
-- PG NOT READY. Notebook currently has RKB_LOCAL_SEARCH=None, binder uninvoked, no mcp.servers/tool.execute; 21 prior intents/0 actual calls/0 passages. Four Preview rows remain unavailable/pending. Keep native run-bound DatasetBasePin+observation contract fail-closed.
-- FIOO NOT GRADUATED; v32 launch intent still reports expected_text_model_pool_size=8, runtime verified complete zero-cost model pool/capability/quality outstanding.
-- Prior source-isolation criterion9 remains PASS on v30 per Worklog §9.113; v32 preflight confirms source_isolation_config_verified=true, but v32 post-run log scan not yet available.
-- Installed Kaggle warm-debugging skill exists and was read; Worklog §9.124 has hashes. Earlier §9.122 not_found note is superseded.
-- VK writes/comments/posts/replies0. No paid inference, PG/SQL/restore/BGE, ACL/credential, PR merge or deployment. Goal remains active; goal_done=false.
+- PG NOT READY: RKB_LOCAL_SEARCH=None, binder uninvoked, no OpenCode tool registration; v31 21 intents /0 actual local calls /0 passages; four Preview rows pending/unavailable.
+- FIOO NOT GRADUATED; v32 expected_text_model_pool_size8 is not a full compatible zero-cost pool proof. Peer 48729 is conducting independent FIOO review; do not duplicate its work.
+- Peer acceptance review found potential UR-025 expired-claim bypass: expired claimed legacy invalid rows can be requeued and claimed without rerunning UR-025 predicate. Occurrence in v31 not proven; four actual v31 Preview rows pass. No code change. Requires composition regression + peer review before fix.
+- Preview outbox reservation crash window is fail-closed by outer required-output check; only cross-layer fault-injection coverage gap, not proven stranded candidate. Do not change reservation order/effects.
+- Source-isolation criterion9 remains PASS on v30 per §9.113; v32 preflight config true, post-run log scan awaits terminal.
+- VK writes/comments/posts/replies0. No paid inference, PG/SQL/restore/BGE, ACL/credential change, PR merge or deploy. goal_done=false.
 
-See Worklog §9.124 and Restore Context current override. The next contributor must reclaim global/PG/FIOO only if no live role-bearing heartbeat exceeds five minutes, and should observe this job, not launch another.
+See Worklog §9.125, Restore Context current override and peer review messages in the canonical thread. Next contributor should observe this job, not launch another.
 
 ---
 
