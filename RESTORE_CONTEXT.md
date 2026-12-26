@@ -3650,3 +3650,30 @@ The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read thr
 - FQO no filter change: prior selected baseline 76 rows/12 UR-025 passes/2 media-only exclusions, not population recall evidence; raw audit retention remains UNKNOWN. No hard rejects/UR-025 change.
 - PR #1 remains OPEN/unmerged; exact executable pins unchanged and code CI 146/146 PASS. Current Handoff/Worklog/Restore synchronization is documentation-only. No VK requests/writes, production PG/SQL/restore/BGE operation, Dataset write, monitor run, merge or deployment. `goal_done=false`.
 
+## 9.138 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A fixture wiring and base-snapshot evidence — 26 December 2026
+
+This restore note records the newest evidence. It supersedes any older Stage A SHA/CI status and old Stage B same-run mount-attestation / Stage C MCP-server conclusions in historical sections below.
+
+### Coordination
+- Full canonical Slack root `C0C8RT9JB2P/1798199123.337329` read through terminal pagination before project tools. This window independently claimed Global Driver, PG, FIOO and FQO after their evidence heartbeats were >5m stale; claim `1798313655.113479`, PG heartbeat/result `1798314531.822019`. All coordination remained in that root thread.
+- Durable Worklog entry: [§9.138](RKB_COMMENTS_WORKLOG.md). Current override: [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md).
+
+### Stage A — PR #975
+- Repository `onedayonemasterpiece/regional-knowledge-base`, branch `chatgpt/rkb-pg-stage-a-gold-20261226`, current repaired HEAD `7365606d883fea21c04faccbd5553fcdbf186f63`; updated test blob `0c32bfcae4851c72d91f55ce29a1885a438a6540`.
+- Initial run `51996940449` failed in Python3.13 at fixture setup: `database` not registered while resolving imported `catalog_database`; 4607 passed/42 skipped/1 error. Python3.12 sibling cancelled by fail-fast. Exact one-line import repair adds `database` to `from test_kaggle_pg_driver import catalog_database, connect, database`.
+- No push/PR workflow or combined check was observed on repaired HEAD at last read. No local exact-commit test was possible because managed-worktree creation was denied with a project capacity error. The dirty shared main checkout was not modified. Stage A is **not CI-verified / not accepted**.
+
+### Stage B — Dataset snapshot
+- Owner-approved architecture: official Kaggle Dataset read → local PostgreSQL/pgvector from the physical base snapshot → full local RKB CLI. No operation-journal replay and no same-run Dataset mount-attestation prerequisite for this test-only lab. BGE RUNNING does not block a different lab kernel under the five-slot policy.
+- Official CLI Dataset status `ready`; lastUpdated `2026-12-25T04:27:16.873000Z`; numeric Dataset version not exposed and remains UNKNOWN.
+- Downloaded and read back only control files: base manifest 2,769 bytes, SHA-256 `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`; source control 17,798 bytes, SHA-256 `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`.
+- Manifest pins base blob SHA-256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`, 8,666,624,000 bytes; PG17.11, pgvector0.8.4, schema49, file_count1766, applied sequence66843, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, system identifier `7698857692079288380`. Source-control matches generation/schema/sequence and has 140 heads (range568–66843) and 24 routes. Later pages remain NOT IN SNAPSHOT/UNKNOWN.
+- The large base blob has not been downloaded or hash-verified; `pg_verifybackup`, restore, PG startup, CLI and OpenCode tool wiring have not run. Lab kernel `zigomaro/rkb-pg-opencode-lab` not found in owner kernel list; no lab push/run exists.
+
+### Main monitor
+- Official status monitor kernel `zigomaro/rkb-vk-comments-monitor` ID154177798 = COMPLETE; BGE `zigomaro/rkb-bge-m3-cpu` = RUNNING. Current latest inner monitor is still v32 PARTIAL at `monitor_wall_triage/opencode_invalid_output`; provider COMPLETE does not make it a comparable full cycle.
+- Last accepted input remains state Dataset v8, 1,949,696 bytes/SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`. v32 diagnostic SQLite exact bytes/hash remains UNKNOWN; do not promote. Local PG calls/executions/passages remain 0; candidate `vk:-182466768:1390` remains pending/unavailable, not `not_found`.
+
+### Safety and next action
+- No VK API requests/writes, inference, Dataset write, large blob transfer, PG restore/start, credential/ACL change, PR merge or deployment. VK requests0/writes0; goal_done=false.
+- Next: obtain new CI on repaired Stage A SHA, then continue base-blob download/hash/pg_verifybackup and independent local restore; build the full RKB CLI and OpenCode custom local tool. Do not revive superseded mount-attestation or MCP-in-Notebook blockers.
