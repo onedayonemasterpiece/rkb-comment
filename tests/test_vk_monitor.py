@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from prototype.vk_monitor import (
     DAILY_PRODUCTION_CAP,
@@ -1749,7 +1749,11 @@ class VKMonitorTests(unittest.TestCase):
             {invalid_id, valid_id},
         )
 
-        # Model a claim persisted by the pre-fix code, where both rows were leased before expiry.
+        # Model a claim persisted by the pre-fix code, using the same clock as reserve_claim_for_preview.
+        start = datetime.now(timezone.utc).replace(microsecond=0)
+        lease_until = start + timedelta(seconds=60)
+        expired_at = start + timedelta(minutes=5)
+        stamp = lambda value: value.isoformat(timespec="seconds").replace("+00:00", "Z")
         with store.db:
             store.db.execute("""
               INSERT INTO candidate_claims(request_key,candidates_json,created_at,lease_until,status)
@@ -1757,19 +1761,19 @@ class VKMonitorTests(unittest.TestCase):
             """, (
                 "legacy-claim",
                 json.dumps(persisted_candidates, ensure_ascii=False, sort_keys=True),
-                "2026-12-22T12:00:00Z",
-                "2026-12-22T12:01:00Z",
+                stamp(start),
+                stamp(lease_until),
             ))
             store.db.execute("""
               UPDATE candidate_queue
               SET status='claimed',claim_request_key='legacy-claim',
-                  lease_until='2026-12-22T12:01:00Z',updated_at='2026-12-22T12:00:00Z'
+                  lease_until=?,updated_at=?
               WHERE candidate_id IN (?,?)
-            """, (invalid_id, valid_id))
+            """, (stamp(lease_until), stamp(start), invalid_id, valid_id))
 
         expired = store.claim_pending_candidates(
             "legacy-claim", limit=2,
-            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+            now=expired_at,
         )
         self.assertEqual((expired["status"], expired["candidates"]), ("expired", []))
         stale_reservation = store.reserve_claim_for_preview("legacy-claim")
@@ -1780,9 +1784,14 @@ class VKMonitorTests(unittest.TestCase):
 
         second = store.claim_pending_candidates(
             "new-run", limit=2,
-            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+            now=expired_at,
         )
         self.assertEqual([row["candidate_id"] for row in second["candidates"]], [valid_id])
+        stale_after_reclaim = store.reserve_claim_for_preview("legacy-claim")
+        self.assertEqual(stale_after_reclaim, [])
+        self.assertIsNone(store.db.execute(
+            "SELECT 1 FROM effects WHERE owner_id=-99 AND post_id=336"
+        ).fetchone())
         queue_row = store.db.execute(
             "SELECT status FROM candidate_queue WHERE candidate_id=?", (invalid_id,)
         ).fetchone()
@@ -1882,19 +1891,19 @@ class VKMonitorTests(unittest.TestCase):
             }},
         }])
         store.enqueue_candidates()
-        start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        start = datetime.now(timezone.utc).replace(microsecond=0)
         batch = store.claim_pending_candidates("chatgpt-run-1", limit=1, lease_seconds=60, now=start)
-        store.reserve_claim_for_preview("chatgpt-run-1")
+        self.assertEqual(store.reserve_claim_for_preview("chatgpt-run-1"), batch["candidates"])
         expired = store.claim_pending_candidates(
             "chatgpt-run-1", limit=1, lease_seconds=60,
-            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+            now=start + timedelta(minutes=2),
         )
         self.assertEqual(expired["status"], "expired")
         self.assertEqual(store.reserve_claim_for_preview("chatgpt-run-1"), batch["candidates"])
         self.assertEqual(store.list_pending_candidates(10), [])
         next_batch = store.claim_pending_candidates(
             "chatgpt-run-2", limit=1,
-            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+            now=start + timedelta(minutes=2),
         )
         self.assertEqual(next_batch["candidates"], [])
         effect = store.db.execute("SELECT stage,mode FROM effects WHERE owner_id=-99 AND post_id=338").fetchone()
