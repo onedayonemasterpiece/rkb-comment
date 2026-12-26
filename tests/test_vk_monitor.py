@@ -1767,6 +1767,17 @@ class VKMonitorTests(unittest.TestCase):
               WHERE candidate_id IN (?,?)
             """, (invalid_id, valid_id))
 
+        expired = store.claim_pending_candidates(
+            "legacy-claim", limit=2,
+            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual((expired["status"], expired["candidates"]), ("expired", []))
+        stale_reservation = store.reserve_claim_for_preview("legacy-claim")
+        self.assertEqual(stale_reservation, [])
+        self.assertIsNone(store.db.execute(
+            "SELECT 1 FROM effects WHERE owner_id=-99 AND post_id IN (335,336)"
+        ).fetchone())
+
         second = store.claim_pending_candidates(
             "new-run", limit=2,
             now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
@@ -1796,6 +1807,8 @@ class VKMonitorTests(unittest.TestCase):
         ).fetchone()
         self.assertIsNone(invalid_effect)
         self.assertEqual((valid_effect["stage"], valid_effect["mode"]), ("preview_reserved", "preview"))
+        self.assertEqual(store.reserve_claim_for_preview("new-run"), reserved)
+        self.assertEqual(store.reserve_claim_for_preview("legacy-claim"), [])
         store.close()
 
 
@@ -1877,6 +1890,7 @@ class VKMonitorTests(unittest.TestCase):
             now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
         )
         self.assertEqual(expired["status"], "expired")
+        self.assertEqual(store.reserve_claim_for_preview("chatgpt-run-1"), batch["candidates"])
         self.assertEqual(store.list_pending_candidates(10), [])
         next_batch = store.claim_pending_candidates(
             "chatgpt-run-2", limit=1,
