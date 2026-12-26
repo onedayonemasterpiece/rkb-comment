@@ -1,4 +1,17 @@
-## Latest operational status — 26 December 2026 (window c0ea5ab7-f9f8-4fce-8532-1002085b1692; standard Kaggle GET schemas do not expose same-run mounted Dataset version)
+## Latest operational status — 26 December 2026 (window `2d902362-8739-4cac-adac-ece215f703e2`; current PR/executable reconciliation and monitor/crawler risk review)
+
+PR #1 remains OPEN/unmerged at exact HEAD `aa1c4e1f8601e6ff4a2475f21ed4527752aeed94`. Thirty-three commits since executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` modify only the five canonical docs paths. Executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Exact executable CI #352 passed 144/144 on `dc0820e...`; no CI is claimed for the docs HEAD.
+
+Latest actual monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; not one of five comparable full cycles. SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; integrity and run-receipt↔metrics exact. v30 Preview↔SQLite exact claimed-row identity is verified for four rows only. Four candidates remain pending/unavailable until same-run local PG evidence.
+
+v30 guide registry209; wall19 pages/1,900 items/19 first-seen; triage19/18/1; keep/maybe/exclude4/4/10; UR-0254/0. Crawler20 samples/19 complete/1 blocked/90 posts; source decisions2/10/7/1; effective pending backlog communities+14/profiles−6/net+8. OpenCode49=37 success/8 quota/2 timeout/2 invalid JSON. Local PG16 planned/0 actual OpenCode calls/0 executions/0 passages. VK writes0.
+
+Current source/test pins already include the four crawler pre-sample state counters and the source isolation configuration. Independent source review notes (not confirmed data-loss defects): wall backfill remains offset-only; candidate list/claim are newest-first without eligible-but-unqueued/oldest-age metrics; preview reservation precedes outbox write without crash/re-export proof. No source or budget change is made; do not weaken UR-025. See Worklog §9.116.
+
+PG NOT READY; FIOO NOT GRADUATED. Peer v31 stage is stale, has no launch intent or provider receipt and remains untransferred/untouched; the original builder used stale PR/Notebook pins. No Kaggle/provider/inference/PG/VK action this window. All acceptance criteria remain unchanged and open; `goal_done=false`.
+
+---
+## Superseded operational status — 26 December 2026 (window c0ea5ab7-f9f8-4fce-8532-1002085b1692; standard Kaggle GET schemas do not expose same-run mounted Dataset version)
 
 Official `Kaggle/kaggle-sdk-python@0d773843bd91f26f34d1f61636ce4dec2f5a98c6` schemas: kernel metadata exposes Dataset source strings and Notebook version only; Dataset metadata GET returns current Dataset info even when a requested version selects the download notice. Neither proves which Dataset version is mounted by this Notebook run. The exact source blobs are `2eefbe26a8215b03fed9b9034cc27969b7c08dea` and `826cf2656cb3ace7760109eb2662ceebccbd6842`; detailed review is in [Worklog §9.115](../../RKB_COMMENTS_WORKLOG.md). KaggleHub v0.4.2 resolver remains attach-only and calling it would risk a prohibited second attach. No provider API call was made.
 

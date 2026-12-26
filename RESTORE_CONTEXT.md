@@ -1,6 +1,26 @@
 # RESTORE_CONTEXT — rkb-comment
 
-## Current execution override — 26 December 2026, 08:44 EET (window `c0ea5ab7-f9f8-4fce-8532-1002085b1692`)
+## Current execution override — 26 December 2026 (window `2d902362-8739-4cac-adac-ece215f703e2`)
+
+Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully paged before project tools and reread after claims. Previous window `c0ea5ab7-f9f8-4fce-8532-1002085b1692` explicitly released global driver, PG steward and FIOO at `1798267265.090419`. This window claimed all three at `1798267493.222029`; heartbeat `1798267791.600629`; monitor/crawler review `1798267954.407639`. Last full read had 506 messages and no pagination cursor. The explicit v31 staging transfer request to `U0C8C1QKWAG` remains unacknowledged; no ownership was inferred.
+
+PR #1 remains OPEN/unmerged at exact branch/PR HEAD `aa1c4e1f8601e6ff4a2475f21ed4527752aeed94`. Compare from executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` = 33 ahead / 0 behind, exactly five documentation files. Executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. CI #352 / `51893663014` / job `160440709982` applies only to exact executable anchor `dc0820e...` (144/144); no CI claimed for docs HEAD.
+
+Latest accepted data remains v30 / Dataset v6 READY; provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, not one of five comparable full cycles. SQLite exact size 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; official SDK readback exact, SQLite integrity and runs.metrics_json receipt equality verified. v30 metrics: guide registry209 (110 communities/99 profiles), wall19 pages/1,900 items/19 first seen, triage19 attempts/18 assessed/1 error, keep/maybe/exclude4/4/10, UR-0254 pass/0 reject; crawler20 samples/19 complete/1 blocked/90 posts, source triage19/19/0, include/review/exclude/blocked2/10/7/1; pending backlog communities+14/profiles−6/net+8; OpenCode49 physical (37 success/8 quota/2 timeout/2 invalid JSON); PG16 planned/0 actual local OpenCode calls/0 PG executions/0 passages; VK requests60/writes0.
+
+v30 Preview↔SQLite exact claimed-row ID/claim-key equality PASS for four rows only; all four still pending/unavailable for the mandatory local PG stage. Four pre-sample crawler counters are already implemented/tested; v30 source-isolation review is PASS based on the launch-bound config and complete log scan, with zero Web Search/Web Fetch marker matches. These facts do not convert the partial run to complete.
+
+Current monitor/crawler source review leaves three bounded questions, not proven failures: offset-only wall backfill frontier (`anchor/max_seen` zero); newest-first candidate queue without eligible-but-unqueued/oldest-age metrics; preview reservation before outbox export without a crash/re-export test. No code change or metric/budget/UR-025 adjustment is warranted absent a distinguishing test or comparable runtime receipt. Full reasoning in Worklog §9.116.
+
+Peer v31 stage build op `op_af7dd6524072c7b4acace122` used stale PR `abc54b...`/Notebook `223149...`; preflight `op_19682850b24f4ac2191e7e59` says `new_launch_intent_exists=false`. No provider push/run evidence. The path remains peer-owned, not inspected/modified/executed; a direct Slack transfer request was sent and is unacknowledged.
+
+Recovery snapshot `uncertain_operations=[]`, `safe_to_start_new_side_effect=true`; historical `op_228ff3d05bdba8fd65c6a2d2` is outcome_unknown/invalid_input with no child job/run and not retried. PG NOT READY (16 planned/0 actual/0 executions/0 passages); FIOO NOT GRADUATED (catalogue96/9 free-marked remains unverified). No Kaggle/Dataset/inference/PG/SQL/VK side effect this window; VK writes0. `goal_done=false`.
+
+---
+
+# RESTORE_CONTEXT — rkb-comment
+
+## Superseded execution override — window c0ea5ab7 (superseded by window 2d902362)
 
 The previous current override and §9.114 preserve the run-bound PG attestation findings and the five-file docs checkpoint `2a06c29266ad74c31841e70257df960540f4c371`. A further official Kaggle SDK schema check at `Kaggle/kaggle-sdk-python@0d773843bd91f26f34d1f61636ce4dec2f5a98c6` (Kernel schema blob `2eefbe26a8215b03fed9b9034cc27969b7c08dea`, Dataset schema blob `826cf2656cb3ace7760109eb2662ceebccbd6842`) found:
 - `ApiGetKernelResponse.metadata` exposes `dataset_data_sources: List[str]` plus Notebook `current_version_number`, but no mounted Dataset version/ref/path.

@@ -1,4 +1,38 @@
-# CURRENT OVERRIDE — v30/Dataset v6 remains latest; KaggleHub resolver is an attach operation, not a read-only attestation; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window c0ea5ab7-f9f8-4fce-8532-1002085b1692)
+# CURRENT OVERRIDE — PR #1 HEAD aa1c4e1f8601e6ff4a2475f21ed4527752aeed94; v30/Dataset v6 latest partial; v31 peer staging not transferred; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 2d902362-8739-4cac-adac-ece215f703e2)
+
+**Launcher job/window:** `2d902362-8739-4cac-adac-ece215f703e2`, lane `comments`, 26 December 2026. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read before project tools and reread after claim. The previous window `c0ea5ab7-f9f8-4fce-8532-1002085b1692` released global driver, PG steward and FIOO at `1798267265.090419`; this window claimed all three independently at `1798267493.222029`. Evidence heartbeat `1798267791.600629`; monitor/crawler independent review `1798267954.407639`. Latest post-review thread read: 506 messages, no more pages; no response to the v31 staging handoff request yet.
+
+**PR #1:** OPEN/unmerged, no merge/deploy. Current branch and PR HEAD both read as `aa1c4e1f8601e6ff4a2475f21ed4527752aeed94`. Compare from tested executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`: 33 commits ahead / 0 behind, exactly five documentation paths changed. Executable blobs are unchanged: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Exact executable CI #352 / workflow `51893663014` / job `160440709982` passed compileall and 144/144 tests on `dc0820e...`; it is not CI for docs HEAD. This window changes docs only.
+
+## Latest monitor checkpoint — v30 / Dataset v6
+
+Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID154177798, Notebook v30; outer run `rkb-vk-comments-monitor-261225v30bfc620`, inner run `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE; inner PARTIAL at `monitor_wall_triage/provider_free_limit`, not one of five comparable full cycles. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` remains READY: SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; official SDK readback exact, integrity OK and runs.metrics_json receipt match exact.
+
+v30 metrics: registry209 (110 communities/99 profiles); wall19 pages/1,900 items/21 skipped/19 first-seen; post triage19/18/1 error, keep/maybe/exclude4/4/10; UR-0254/0. Crawler20 samples/19 completed/1 blocked/90 posts; source triage19/19/0; decisions2/10/7/1. Pending backlog communities72→86 (+14), profiles374→368 (−6), net +8. OpenCode49 physical=37 success/8 quota/2 timeout/2 invalid JSON. Local RKB16 planned/0 actual local calls/0 PG executions/0 passages. VK requests60; writes0.
+
+v30 Preview↔SQLite claimed-row identity is **PASS for v30 only**: builder `job_9303a0420faf03213032478a` verified exact four candidate IDs, same-run claim key and SQLite claimed rows. Four candidates remain pending/unavailable because local PG evidence is not present. The four crawler pre-sample owner-kind/state counters are already implemented/tested in current executable pins. v30 source isolation criterion 9 is independently PASS (launch-bound config plus complete runtime-log scan, zero Web Search/Web Fetch marker matches). None of these facts upgrades v30 from PARTIAL or satisfies PG/five-run acceptance.
+
+## Monitor/crawler review and continuation
+
+Current module review identified three bounded unresolved test questions, not proven data-loss defects: (1) wall backfill uses numeric offset while `anchor/max_seen` remain zero, so head insertions can reduce older-frontier progress; (2) candidate selection is newest-first and metrics lack eligible-but-unqueued count/oldest age; (3) preview reservation precedes outbox write and no failure-injection re-export test is present. No source modification, budget change, retry, queue-order change, outbox state or UR-025 weakening is justified without the corresponding distinguishing test/live evidence. Details and proposed tests are in Worklog §9.116.
+
+## v31 staging ownership — NOT TRANSFERRED
+
+Peer build operation `op_af7dd6524072c7b4acace122` created the v31 staging path `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v31abc54b` from old PR pin `abc54b7860ef0196dca6190d461e3d600fd2ffdb`, Notebook blob `223149458c7f8e2cc448ce6b3e785a2d8308244c`. Preflight `op_19682850b24f4ac2191e7e59` returned `new_launch_intent_exists=false`; no provider push/run receipt exists. The build's `kernels_push_calls=1` field is not a push receipt. This path remains peer-owned; it was not inspected, changed or executed here. A same-thread release/transfer request to `U0C8C1QKWAG` is sent but unacknowledged as of the latest read. Do not run that stale staging. Next use a distinct fresh build from the exact live pins or an explicitly transferred stage.
+
+## PG — NOT READY; FIOO — NOT GRADUATED
+
+PG producer still lacks independent same-run mounted-Dataset observation + DatasetBasePin. Local funnel16 planned/0 actual OpenCode local calls/0 PG executions/0 passages; four candidates pending/unavailable, never `not_found`. Do not repeat attach, invent receipt, restore, or use external MCP as local PG evidence.
+
+FIOO catalogue96 / nine `free=true` is discovery only; runtime, true zero-cost variant pricing, task capabilities, tool/vision compatibility and quality are not verified. No synthetic probes, quota spend, paid calls or routing change.
+
+Recovery snapshot: `uncertain_operations=[]`, `safe_to_start_new_side_effect=true`. Historical `op_228ff3d05bdba8fd65c6a2d2` remains outcome_unknown/invalid_input without child job/run and is not retried. No Kaggle/Dataset/inference/PG/SQL/VK API/write or ACL/credential/merge/deployment action this window. VK requests0, writes/comments/posts/replies0. UR-025/acceptance unchanged; `goal_done=false`.
+
+**Next:** reconcile explicit v31 staging release/transfer, then clean rebuild from current exact PR executable pins with Dataset v6 byte/SHA and active-operation guards before one real monitor+crawler cycle. Keep PG and FIOO fail-closed.
+
+---
+
+# SUPERSEDED OVERRIDE — v30/Dataset v6 remains latest; KaggleHub resolver is an attach operation, not a read-only attestation; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window c0ea5ab7-f9f8-4fce-8532-1002085b1692)
 
 **Launcher job/window:** `c0ea5ab7-f9f8-4fce-8532-1002085b1692`, lane `comments`, 26 December 2026, 08:27–08:36 EET. Canonical Slack root was fully read before project tools at entry (496 replies, terminal pagination); predecessor `a8773343-846a-47c7-a94b-5881b841afae` released global driver, PG steward and FIOO at 08:20:47 EET without successors. This window claimed all three independently; evidence/proposal messages are Slack `1798266788.638059`, `1798266898.164129` and second-attach correction `1798266962.953569`. Peer review is requested, not yet received.
 
