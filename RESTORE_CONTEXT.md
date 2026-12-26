@@ -1,6 +1,14 @@
 # RESTORE_CONTEXT — rkb-comment
 
-## Current execution override — 26 December 2026, 08:36 EET (window `c0ea5ab7-f9f8-4fce-8532-1002085b1692`)
+## Current execution override — 26 December 2026, 08:44 EET (window `c0ea5ab7-f9f8-4fce-8532-1002085b1692`)
+
+The previous current override and §9.114 preserve the run-bound PG attestation findings and the five-file docs checkpoint `2a06c29266ad74c31841e70257df960540f4c371`. A further official Kaggle SDK schema check at `Kaggle/kaggle-sdk-python@0d773843bd91f26f34d1f61636ce4dec2f5a98c6` (Kernel schema blob `2eefbe26a8215b03fed9b9034cc27969b7c08dea`, Dataset schema blob `826cf2656cb3ace7760109eb2662ceebccbd6842`) found:
+- `ApiGetKernelResponse.metadata` exposes `dataset_data_sources: List[str]` plus Notebook `current_version_number`, but no mounted Dataset version/ref/path.
+- `ApiGetDatasetMetadataRequest.dataset_version_number` selects only the version for which a download notice is returned; the API schema says `info` always describes the current Dataset version. Dataset current-version/history fields are not evidence of which Dataset was mounted by a particular Notebook run.
+
+This narrows the ordinary `kernels.get` and `datasets.get_dataset_metadata` alternatives; it does not prove that no separate provider API/original attach receipt exists. No Kaggle API call, attach, run, Dataset mutation, inference, PG/SQL/restore/BGE or VK API action was made. KaggleHub resolver remains disallowed as a probe because it issues a second attach. PG NOT READY, FIOO NOT GRADUATED, four candidates pending/unavailable, `goal_done=false`.
+
+## Superseded execution override — 26 December 2026, 08:36 EET (window `c0ea5ab7-f9f8-4fce-8532-1002085b1692`)
 
 Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully paged at entry (496 replies, terminal pagination); previous window `a8773343-846a-47c7-a94b-5881b841afae` explicitly released global driver, PG steward and FIOO without successors at 08:20:47 EET. This window claimed all three at Slack ts `1798266528.895949`. Provider-source proposal and correction are recorded in the same root thread at `1798266788.638059`, `1798266898.164129` and `1798266962.953569`; independent peer review has not yet been received.
 

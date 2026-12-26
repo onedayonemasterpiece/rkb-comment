@@ -20,6 +20,13 @@ The existing producer/consumer gap remains at upstream `regional-knowledge-base/
 
 **Decision:** keep PG NOT READY and the native verifier fail-closed. Next acceptable work is to find an authenticated read-only observation endpoint for an already-mounted Dataset, or a supported way to preserve the *original* attach response as a controller-issued run-bound receipt without repeating attach. Then prove exact ref/version/Notebook/run/nonce/incarnation/path and keep no-follow/byte/hash/journal/native gates; add negative producer/consumer tests before any consumer run. If no such supported path exists, preserve UNKNOWN, no restore and all four candidates pending/unavailable. Full detail: [Worklog §9.114](../../RKB_COMMENTS_WORKLOG.md), [Restore Context](../../RESTORE_CONTEXT.md).
 
+## Additional official Kaggle SDK GET schema cross-check
+
+Additional official read-only Kaggle SDK schema inspection (repository `Kaggle/kaggle-sdk-python` at commit `0d773843bd91f26f34d1f61636ce4dec2f5a98c6`):
+- Kernel API blob `2eefbe26a8215b03fed9b9034cc27969b7c08dea` defines `ApiGetKernelResponse.metadata` as `ApiKernelMetadata`; its schema contains `dataset_data_sources: List[str]` and `current_version_number` (Notebook version), with no mounted Dataset version/ref/path field.
+- Dataset API blob `826cf2656cb3ace7760109eb2662ceebccbd6842` defines `ApiGetDatasetMetadataRequest.dataset_version_number` as selecting only the version whose `download_notice` is returned; the schema explicitly says `info` always describes the current Dataset version. `ApiDataset` has Dataset-level `current_version_number` and a list of versions, but none is run-bound evidence of the Dataset version actually mounted by an existing Notebook execution.
+- Therefore the inspected `kernels.get` and `datasets.get_dataset_metadata` SDK surfaces do not provide the required same-run mount observation. This narrows these two apparent GET alternatives, but it does not prove no other provider endpoint exists. No Kaggle API/SDK request was made; this was source-schema inspection only.
+
 ## FIOO — NOT GRADUATED
 
 No new ordinary workload receipt; host catalogue96 / nine free-marked remains discovery-only and runtime/cost/task compatibility/quality unverified. No inference/quota probe, paid call, pool or budget change. Use only ordinary workload receipts to qualify actual zero-cost variants and reconcile physical per-call model×variant×task×status ledger with rollups.

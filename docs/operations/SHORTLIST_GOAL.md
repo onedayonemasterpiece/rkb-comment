@@ -1,4 +1,12 @@
-## Latest operational status — 26 December 2026 (window c0ea5ab7-f9f8-4fce-8532-1002085b1692; KaggleHub resolver is attach-only and does not close PG attestation; goal active)
+## Latest operational status — 26 December 2026 (window c0ea5ab7-f9f8-4fce-8532-1002085b1692; standard Kaggle GET schemas do not expose same-run mounted Dataset version)
+
+Official `Kaggle/kaggle-sdk-python@0d773843bd91f26f34d1f61636ce4dec2f5a98c6` schemas: kernel metadata exposes Dataset source strings and Notebook version only; Dataset metadata GET returns current Dataset info even when a requested version selects the download notice. Neither proves which Dataset version is mounted by this Notebook run. The exact source blobs are `2eefbe26a8215b03fed9b9034cc27969b7c08dea` and `826cf2656cb3ace7760109eb2662ceebccbd6842`; detailed review is in [Worklog §9.115](../../RKB_COMMENTS_WORKLOG.md). KaggleHub v0.4.2 resolver remains attach-only and calling it would risk a prohibited second attach. No provider API call was made.
+
+PG remains **NOT READY**, and native mounted-byte verification remains fail-closed. Next acceptable path is an authenticated read-only observation of the existing mount or a controller-owned receipt of the original attach, bound to run/nonce/incarnation/Notebook version and canonical path. v30/Dataset v6 remains latest; four local-PG candidates pending/unavailable; 16 planned local queries, 0 actual OpenCode calls, 0 PG executions, 0 passages. FIOO NOT GRADUATED. No Kaggle/Dataset/inference/PG/SQL/VK side effect. UR-025 and acceptance criteria unchanged; `goal_done=false`.
+
+---
+
+## Superseded operational status — 26 December 2026 (window c0ea5ab7-f9f8-4fce-8532-1002085b1692; KaggleHub resolver is attach-only; superseded by SDK schema review)
 
 PR #1 remains OPEN/unmerged. Documentation-only checkpoint from entry HEAD `cbd86bc62339a0ae0c5f7fc116069cbeea075c13`; executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. No source/test/Notebook change and no new CI claim.
 
