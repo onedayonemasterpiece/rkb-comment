@@ -6022,3 +6022,46 @@ v35 watcher job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39
 No successor was created by this prompt amendment; the next scheduled comments launch remains the existing 12-minute slot. Other recent Launcher windows shown in the device list were book-next import tasks, not rkb-comments, and are not counted as successors/role coverage for this goal.
 
 No VK writes, paid inference, ACL/credential change, production PG mutation, Dataset mutation, PR merge or deployment. Product goal stays active/incomplete.
+
+## 9.150 — v35 terminal checkpoint, zero local-RKB calls, source/CI alignment — 27 December 2026
+
+Launcher job/window: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. This is a verified partial result and handoff, not goal completion. Full canonical Slack thread C0C8RT9JB2P / 1798199123.337329 was re-read through terminal cursor (897 messages, has_more=false); latest observed message at read was 1798327962.279259. Current snapshot generated 2026-12-26T23:33:54Z (27/12/2026, 01:33:54 Europe/Tallinn).
+
+### Main monitor v35 — exact terminal and checkpoint
+
+- Existing watcher only: job `job_95633f4d3ed01a634296b07a`, operation `op_60186a8ef8cea719e0491a39`, kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798 / version 35. Outer run `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner run `rkb-vk-monitor-20261226T225025Z`.
+- Provider terminal status COMPLETE at 2026-12-26 23:16:26.420 UTC. Version-qualified outputs downloaded at 23:16:31.104 UTC, exit 0; `missing_files=[]`; watcher finished 23:16:31.361 UTC. No duplicate push or rerun.
+- Inner monitor outcome is **PARTIAL**, stop stage `monitor_wall_triage`, stop reason `provider_free_limit`, stop context `post 1290`. Provider COMPLETE is not inner completion.
+- Exact SQLite artifact path: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v35p8d4dbb/provider-v35-versioned-readback/vk-monitor.sqlite3`; 2,654,208 bytes; SHA256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`. Existing read-only auditor `audit-v35-receipts.py` completed exit 0: SQLite `PRAGMA integrity_check=ok`, exact run row present, `runs.metrics_json` exactly equals receipt (163 metric keys). No write performed by the audit.
+- Run receipt SHA256 `55efcedd97fd366b7b9172078de57d5c129717a5fb999bed3c53a5c20e654372`; triage audit SHA256 `58fbfd4997b788b9336ae971fda209a4fa8098723cc450973ac11d118275378b`; preview SHA256 `1d0d6c1d593e89626a1d045fdd33a7c16835de55b89d0f46bbd6956b6b4654ad`; OpenCode model inventory SHA256 `de73d58cd7664efc7f898763302f0905e9c63d62ceb04c9b941619386ccbac05`.
+- State input was existing Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@10`, 2,433,024 bytes / SHA256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`. This window did not mutate a Dataset or re-publish v10. The verified v35 SQLite remains in the exact versioned readback artifact path above; it has not been published as the next input Dataset.
+
+### Product and queue metrics
+
+- Wall crawler: 21 pages / 1,963 items / 21 new posts; 11 communities scanned (14 selected) and 10 profiles scanned (14 selected). OpenCode post tasks: 21 attempted / 20 assessed; keep 2, maybe 7, exclude 11, triage error 1. No comments/posts were sent.
+- Source crawler: 20 samples attempted / 20 assessed / 0 triage errors; community samples 6/6 completed (30 posts), profile samples 14/14 completed (64 posts), 94 sample posts total; 22 new sources discovered. Community pending fell 66→60; profile pending grew 325→333 after 22 profiles added. Bounded five-run profile backlog non-growth is not established.
+- Queue audit: 85 total rows; pending 50, claimed 15, legacy abstained 20; 65 active pending/claimed rows all pass UR-025 (65/65), zero active failures, zero duplicate owner/post pairs. Run metrics separately report pending_before 50 → pending_after 52, 2 rows enqueued and 2 claimed in-run; preserve this distinction from the final queue status counts.
+- Preview has 2 exact-claimed candidates: `vk:-139220187:1269` and `vk:-212130668:1495`. This claim/preview evidence does not establish local RKB support.
+
+### FIOO — raw model×task attempt evidence
+
+- Exact 49-row `opencode_model_usage` ledger: 40 `inference_ok` + 9 `provider_free_limit`; 20 source-task successes and 20 post-task successes, then exactly one quota rejection for each of the 9 models at `post 1290`. All variants are null; this run has no variant-specific cost evidence. The nine attempted models were Big Pickle, MiMo V2.6 Flash Free, DeepSeek V4.1 Flash Free, Iceman Free, Nemotron 3.5 Super VL Free, Nemotron 3.5 Lightning Free, Hy4 Flash Free, Muse Ember 1.1 Free and Flint 1.1 Free.
+- Catalogue inventory: 93 chat models, 9 explicit-zero-cost text candidates. The independent read-only audit found all nine inventory records declare zero input/output text cost, text-task compatibility and tools.supported=true. This is catalogue metadata; the raw run records inference status only. Runtime JSON parse/tool-call success and refreshed quota/capacity are not established. `opencode_free_text_model_count` remains UNKNOWN in watcher summary; FIOO is not graduated.
+- OpenCode physical requests 49; RKB model requests 0. No paid inference or additional quota probes.
+
+### PG Steward — actual blocker and code seam
+
+- PG Lab v7 exact outputs were reconciled in the earlier PG result. Runtime image Ubuntu 24.04.5 had no PostgreSQL 17 packages/server binaries/tools and no pgvector files; only `pg_config` 16.15 was present. Stage B dataset restore/extraction is not Stage C native PostgreSQL verification/start. PG remains NOT READY; no `pg_verifybackup`, PostgreSQL server, local tool, SQL search or passage retrieval was executed by this window.
+- Read-only review of `regional-knowledge-base` `origin/main` commit `ec8bb825211a0d644b8a4ee90bbcc2ce7b1ec041` and `src/regional_knowledge/kaggle_search.py` blob `bbb6b2ed5154836e51de86fa47c6fc5e5d88991a`: existing `fused_search(connection, query, *, encode, top_k=3, candidate_budget=100, timeout_seconds=2.0, filters=None, snapshot_guard=None, snapshot_finish=None, stage_timings=None)` is the correct sole retrieval backend (lexical + dense SQL, RRF60, passage hydration). It expects an open idle async psycopg connection with `tuple_row`, a repeatable-read read-only transaction and injected 1024-d BGE-M3 encoder. It returns exact passage/source IDs but marks bounded retrieval incomplete; empty evidence is not corpus-wide not_found. Existing `kaggle_query.execute_query` is controller-bound; `pyproject.toml` exposes no local search CLI. Minimal future seam is a thin read-only CLI adapter around this existing function once PG17.11+pgvector0.8.4 is available; no duplicate retrieval backend.
+
+### Source/CI and main monitor decision
+
+- PR #1 remains OPEN/unmerged at HEAD `e2d06475b30b36b51493e216c3646242bdee0d38`, 17 commits ahead / 0 behind the v35 source pin `8d4dbb3a1394cdc66b5fe672482bbf3254564ad1`. Its ancestry contains the item-local quota continuation fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier-cost exclusion fix `11eb5494f500684895ce7a565a664efd778be1a4`. Exact current-head GitHub Actions run `52022659867` (#497) is SUCCESS. These are source/CI results, not Kaggle/live retrieval acceptance.
+- Main monitor state for next same-kernel push: **BLOCKED**. v35 is reconciled and preserved, but the current first Handoff override carried a no-Dataset-mutation restriction. v35 SQLite has not been promoted to a new input Dataset; reusing v10 would discard the v35 state delta. This window therefore did not publish a Dataset, did not build/push v36 and did not repeat v35. Reconsider only after a permitted, exact checkpoint-promotion path exists; then build from exact PR source pins containing both fixes and attach a version-specific watcher.
+
+### FQO and role continuity
+
+- FQO window `eb6e34d8-fae5-48f5-8102-93247bcec17b` explicitly took FQO at Slack `1798327439.905839`. v35 terminal audit input was delivered at `1798327782.553699`; an unsupported source-decision breakdown was explicitly corrected at `1798327962.279259`. Confirmed v35 audit counts are 21 post records +20 source samples; post decisions keep2/maybe7/exclude11/error1; source sample decision breakdown remains UNKNOWN pending direct extraction from the 20 source rows. No filter change, no UR-025 change.
+- This window temporarily held Global Driver, PG Steward and FIOO after exact stale-owner takeover at `1798327251.324239`; latest combined role result `1798327987.654259`. Role liveness for every role must be recalculated from message ts at the next delivered window; no window/job status or open tab substitutes for role evidence.
+
+Safety: VK write rows 0, comments/replies/posts sent false, paid inference false, ACL/credential changes 0, production PG mutation 0, Dataset mutation 0, PR merge/deploy 0. Goal remains active/incomplete: `goal_done=false`.

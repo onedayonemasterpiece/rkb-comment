@@ -3896,3 +3896,15 @@ The existing Task Launcher goal was updated at 23:06:24 UTC, interval 12m, activ
 Main monitor v35 remains RUNNING at exact poll20 / 23:06:25 UTC; watcher job job_95633f4d3ed01a634296b07a, operation op_60186a8ef8cea719e0491a39; no terminal output receipt. Do not duplicate-push the same kernel. The item-local provider_free_limit fix is CI green but is not in this run.
 
 Worklog §9.149 and the leading CURRENT OVERRIDE in Handoff carry the exact snapshot and next takeover. PR #1 remains open/unmerged. No VK writes, paid inference, ACL/credential changes, production PG mutations, Dataset mutations, merge or deployment.
+
+## 9.150 — 27 December 2026 — current recovery context
+
+Launcher window/job: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. Canonical thread C0C8RT9JB2P / 1798199123.337329; latest full read at 23:31:53 UTC returned 897 messages, terminal cursor.
+
+**Main monitor:** kernel `zigomaro/rkb-vk-comments-monitor` ID154177798 / v35; watcher `job_95633f4d3ed01a634296b07a`, operation `op_60186a8ef8cea719e0491a39`; outer `rkb-vk-comments-monitor-261227v35p8d4dbb`, inner `rkb-vk-monitor-20261226T225025Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post1290. SQLite 2,654,208 B / SHA256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; integrity OK, exact run row and 163 metrics match. Run-receipt SHA256 `55efcedd97fd366b7b9172078de57d5c129717a5fb999bed3c53a5c20e654372`. Required outputs present; version-qualified download exit0.
+
+**Next monitor:** current Handoff override prohibits Dataset mutation; v35 SQLite is preserved only in `provider-v35-versioned-readback`, not published as new input. Do not re-publish v10 or rerun v35. Main state BLOCKED for v36 until exact v35 checkpoint promotion is permitted. PR #1 HEAD `e2d06475b30b36b51493e216c3646242bdee0d38`, OPEN/unmerged; exact CI run52022659867 (#497) SUCCESS and includes fixes79f4010/11eb5494. No v36 push.
+
+**PG:** v7 runtime lacked PG17/pgvector; PG NOT READY. Existing source contract `kaggle_search.fused_search` is reusable; no local search CLI, actual local SQL or passage IDs in this window. **FIOO:** raw 49 attempts =40 inference_ok +9 provider_free_limit; every variant null; runtime parse/tool acceptance UNKNOWN. **FQO:** holder window `eb6e34d8-fae5-48f5-8102-93247bcec17b`; v35 triage audit 21 posts +20 source samples; source decision breakdown still UNKNOWN until direct row audit.
+
+Safety boundary unchanged: VK writes0, paid inference0, no ACL/credential change, no production PG mutation, no Dataset mutation, no PR merge/deploy. `goal_done=false`.

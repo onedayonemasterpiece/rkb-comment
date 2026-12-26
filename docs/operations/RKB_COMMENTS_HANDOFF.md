@@ -1,3 +1,24 @@
+
+# CURRENT OVERRIDE — 27 December 2026, 01:33 EET (Launcher job 29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7)
+
+## Live snapshot — 2026-12-26T23:33:54Z
+
+- Canonical Slack thread C0C8RT9JB2P / root 1798199123.337329 was fully read through terminal cursor (897 messages, has_more=false). Latest exact thread snapshot includes Global/PG/FIOO result `1798327987.654259`; current project work and handoff are recorded in Worklog §9.150 and Restore Context §9.150.
+- **Global Driver / PG Steward / FIOO:** temporarily held by Launcher window `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`, takeover `1798327251.324239`, latest separate-role result `1798327987.654259`. The current window closes with explicit relinquish; next incoming comments window must recompute each role's age independently and take any unowned/stale role.
+- **FQO:** window `eb6e34d8-fae5-48f5-8102-93247bcec17b` declared FQO takeover at `1798327439.905839`. v35 audit evidence was delivered at `1798327782.553699`; source-label count correction is `1798327962.279259`. The next window must verify FQO liveness from its latest role-bearing UTC message; do not assume the START or an incoming data message keeps ownership alive.
+- Main kernel `zigomaro/rkb-vk-comments-monitor` ID154177798 / version35 is **provider COMPLETE / inner PARTIAL**, not cycle_complete. Outer run `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner run `rkb-vk-monitor-20261226T225025Z`; watcher job `job_95633f4d3ed01a634296b07a`, operation `op_60186a8ef8cea719e0491a39`. Stop `monitor_wall_triage/provider_free_limit` at post1290. Version-qualified outputs are present, missing_files empty; no duplicate run.
+- Exact SQLite checkpoint: 2,654,208 B, SHA256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; `PRAGMA integrity_check=ok`, exact run row and all163 `runs.metrics_json` fields match receipt. v35 output SHA/paths are in Worklog §9.150. Input was state Dataset v10 (2,433,024 B / `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`). No new Dataset mutation occurred.
+- v35 product metrics: 21 new posts, 1,963 wall items / 21 pages; 20 source samples assessed, 22 new sources; OpenCode 49 attempts, 40 inference_ok / 9 provider_free_limit; 17 RKB queries planned but actual RKB search requests 0. Queue 85 rows, 65 active UR-025 passes /0 failures, duplicates0; Preview2 exact claims; VK writes0.
+- FIOO raw 49-row ledger shows variant=null on every row; 20 source successes, 20 post successes then one quota rejection for each of 9 models at post1290. Catalogue metadata says 9 zero-text-cost/text-compatible/tool-capable; runtime parse/tool acceptance remains UNKNOWN. The next Notebook source candidate includes quota fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier-cost fix `11eb5494f500684895ce7a565a664efd778be1a4`.
+- PR #1 remains OPEN/unmerged at `e2d06475b30b36b51493e216c3646242bdee0d38`; current exact-head CI run `52022659867` (#497) SUCCESS; no merge or deploy. This CI result does not imply live Kaggle or PG acceptance.
+- **Main monitor state BLOCKED for next version:** the current operating override prohibits Dataset mutation. v35 output is a verified partial checkpoint but is not published as a next input Dataset; reusing Dataset v10 would discard v35 state. Do not push v36 or republish v10 under this restriction. Resume only after an authorized exact checkpoint-promotion path is available; then use current tested PR pins and attach an exact version watcher.
+- **PG remains NOT READY:** PG Lab v7 runtime had no PG17 packages/server binaries/pgvector; only pg_config16.15. Existing RKB `kaggle_search.fused_search` is the one retrieval backend; a thin read-only local CLI adapter is missing. No local OpenCode tool→SQL→passages evidence exists.
+- **FQO audit:** use the exact v35 `triage-audit.json` (21 post records /20 source samples, SHA in Worklog §9.150); post decision counts keep2/maybe7/exclude11/error1. Source sample labels/strata are UNKNOWN until holder extracts them directly. Do not change filters or UR-025.
+
+Safety: VK writes0, paid inference0, no ACL/credential change, no production PG mutation, no Dataset mutation, no PR merge/deploy. Overall goal remains active/incomplete: `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026, 01:06 EET (Task Launcher prompt update; comments job #217 still stale)
 
 ## Live snapshot — 23:06:25 UTC
