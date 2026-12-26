@@ -1,4 +1,30 @@
-# CURRENT OVERRIDE — provider-side Dataset observation path still unproven; PG NOT READY; v30/Dataset v6 latest; FIOO NOT GRADUATED (26 December 2026, window f8c6ddd2)
+# CURRENT OVERRIDE — crawler pre-sample state telemetry source-synced; latest monitor v30/Dataset v6 remains PARTIAL; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 7dbf1f09)
+
+**Launcher job/window:** `7dbf1f09-4d4b-4b7d-a25c-6be27fadcd53`, lane `comments`. **PR #1:** OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`; entry HEAD `4b90ef49b08acfe56f4e20e1f86f99663c327243`. Source commit / Notebook `SOURCE_COMMIT`: `f189cef96ac76d80c3ff96902f88a9be078c6f99`. Exact executable blobs: module `853d20fd826cf2a970fe6ec32e77196cc279052f`; monitor tests `ea5f354981271bee80f2b0e3d90bebc4cdb9ef88`; Notebook `786e41d24854531d9e525a8443f6e45067126750`; wiring tests `5741f7698e0f959fd832344a081987e8010a9425`. CI for this new source-synchronized head is pending exact Actions readback; previous 142/142 result belongs only to the earlier accepted anchor.
+
+## Current monitor/crawler change
+
+Four additive counters now partition crawler sample attempts by pre-sample queue state (`new` vs `review`) and owner kind (community vs profile). The state is captured immediately before `sample_profile()`, so privacy transitions to `blocked` and later triage outcomes cannot rewrite the recorded attempt cohort. Production module change is 3 lines; no database/schema, queue, cursor, order, budget, retry, model, UR-025 or shortlist behavior changed. The new/review partitions are covered by the expanded privacy-blocked owner-kind fixture and a new successful-sample-then-`TriageUnavailable` regression. Notebook embedded source matches module blob and its wiring test pins the exact source commit. Full evidence is Worklog §9.104 / Restore Context §9.104.
+
+## Latest actual monitor checkpoint — unchanged v30 / Dataset v6
+
+Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, v30; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; not one of five comparable full cycles. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` remains latest READY input. Trusted launcher receipt records SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact SDK readback, one run row and `missing_required_files=[]`. No new run or Dataset version was created here.
+
+The v30 run has 209 guide identities (110 communities/99 profiles); monitor roster 122→123 communities and 98→99 profiles; wall 19 pages/1,900 items/21 skipped/19 first-seen; triage 19/18/1; keep/maybe/exclude 4/4/10; UR-025 gate 4/0; crawler samples community 7/7/35 posts and profile 13/12/55 posts, one profile privacy block; source triage 19/19/0 errors. New backlog community69→80 and profile343→333; review backlog community3→6 and profile31→35. Effective backlog +8 total. OpenCode 49 physical requests (37 success/8 quota/2 timeout/2 invalid JSON). Local RKB 16 planned/0 actual OpenCode calls/0 PG executions/0 passages.
+
+## UR-025 audit and mandatory PG gate
+
+The independent §9.103 audit directly matched all four Preview IDs to audit rows and verified each six-predicate UR-025 pass; owner_id+post_id pairs are unique. All four still have `local_rkb_reader_not_bound`, so remain pending/unavailable, not evidence-complete. A 2025-04-18 candidate (617 days old) is a manual freshness/utility review risk, not a confirmed UR-025 violation; no freshness cutoff or automatic rejection was introduced. The receipt exposes four claimed rows but not their IDs, so exact Preview↔SQLite claim-key equality is still UNKNOWN.
+
+PG remains **NOT READY**. Local evidence stage remains 16 planned / 0 actual OpenCode tool invocations / 0 PostgreSQL executions / 0 passages; no fabricated pin, Python adapter, external MCP substitution or Web fallback. FIOO remains **NOT GRADUATED**; host catalogue/free labels are not runtime/cost/task/quality proof, and no inference/quota probes were made.
+
+## Safety and next executable action
+
+Recovery snapshot `uncertain_operations=[]`; the historic `op_228ff3d05bdba8fd65c6a2d2` remains `outcome_unknown/invalid_input`, not retried. Peer-owned v31 staging `rkb-vk-comments-monitor-261225v31abc54b` remains untouched. No Kaggle push/run, Dataset mutation, inference, PG/SQL/restore/BGE, VK API request/write, credential/ACL change, PR merge or deployment occurred; current-window VK requests/comments/posts/replies/writes = 0. Do not rebuild/run v31 without explicit non-overlapping owner handoff and current exact source pins. Next: read exact Actions status for the new PR HEAD, finish SQLite Preview↔claim ID verification, and keep PG/FIOO gates closed until real evidence. Goal active/incomplete; `goal_done=false`.
+
+---
+
+# SUPERSEDED HANDOFF — provider-side Dataset observation path still unproven; PG NOT READY; v30/Dataset v6 latest; FIOO NOT GRADUATED (26 December 2026, window f8c6ddd2)
 
 **Current Launcher job/window:** `f8c6ddd2-f5ba-4a9c-9848-af11612b8686`, lane `comments`. **PR #1:** OPEN/unmerged; entry HEAD `27b2e4cb55d70a7a71c001a4c4c4d06f931ee326`. Executable blobs unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Accepted test/CI anchor only `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests on that exact anchor; no CI is claimed for this docs checkpoint.
 

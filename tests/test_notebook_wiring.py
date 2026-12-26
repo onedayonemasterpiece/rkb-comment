@@ -203,6 +203,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
             "crawler_community_samples_blocked", "crawler_profile_samples_blocked",
             "crawler_community_sample_errors", "crawler_profile_sample_errors",
             "crawler_community_sample_posts_fetched", "crawler_profile_sample_posts_fetched",
+            "crawler_community_new_sample_attempts", "crawler_community_review_sample_attempts",
+            "crawler_profile_new_sample_attempts", "crawler_profile_review_sample_attempts",
             "crawler_community_root_pages_attempted", "crawler_profile_root_pages_attempted",
             "crawler_community_root_pages_blocked", "crawler_profile_root_pages_blocked",
             "crawler_communities_selected_for_monitoring",
@@ -233,6 +235,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         run_cycle = module[run_cycle_start:module.index("\ndef sync_comment_replies(", run_cycle_start)]
         self.assertLess(run_cycle.index('current_stage = "crawler_discovery"'), run_cycle.index('current_stage = "crawler_source_sampling"'))
         self.assertLess(run_cycle.index('current_stage = "crawler_source_sampling"'), run_cycle.index('current_stage = "monitor_wall_triage"'))
+        state_metric = 'metrics[f"crawler_{key}_{discovered[\'state\']}_sample_attempts"] += 1'
+        self.assertLess(run_cycle.index(state_metric), run_cycle.index("sampled = sample_profile(reader, store, user_id, posts=5)"))
         aggregate_start = run_cycle.index("for key in (")
         aggregate = run_cycle[aggregate_start:run_cycle.index('if result.get("stop_reason")', aggregate_start)]
         for field in ("opencode_decision_excluded", "high_confidence_gate_passed", "high_confidence_gate_rejected"):
@@ -276,7 +280,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
             ("opencode/unknown", None, "unknown", "invalid_json"): 1,
         })
         embedded = "".join(next(cell["source"] for cell in json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))["cells"] if cell.get("id") == "rkb-embedded-sources"))
-        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["3aae0a0afa5bdf6b84bf93676e442d354ddd6069"])
+        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["f189cef96ac76d80c3ff96902f88a9be078c6f99"])
 
     def test_notebook_records_explicit_opencode_dimensions_for_every_cli_attempt(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
