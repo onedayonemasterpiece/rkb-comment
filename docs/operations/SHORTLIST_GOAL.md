@@ -1,3 +1,17 @@
+## Latest operational status — 26 December 2026 (window d4e1e9c2-07fe-41af-bc5b-7aad163d1e54; v31 partial / Dataset v7 verified / Direct Ops recovery guard unresolved)
+
+PR #1 remains OPEN/unmerged. Latest real run remains v31: provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; valid state is existing Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@7`, READY and exact-readback verified (SQLite1,839,104 bytes, SHA-256 `bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7`). v31 remains a partial checkpoint, not a comparable full cycle.
+
+Latest known funnel: guide209 (110 communities/99 profiles); wall23 pages/2,283 items/23 new; triage23/22/1, keep/maybe/exclude4/10/8; UR-0254 pass; crawler91 sample posts, source triage19/19/0; combined crawler pending backlog +5. OpenCode physical51=41 success/8 quota/2 timeout. Four Preview rows remain pending local PG. PG21 planned intents/0 actual local OpenCode calls/0 PG executions/0 passages. VK requests64/writes0.
+
+Read-only host OpenCode catalogue contains96 models /nine free-marked, but all candidate runtime statuses remain unknown, verifiedAt null and no probes were performed. Notebook already has an uncapped live dynamic candidate parser; v31 Kaggle inventory returned HTTP403 and used its tested fallback8. No host-only model was added to fallback.
+
+**Current side-effect gate:** Direct Ops operation `op_7951ee631a9d480e0a8bfadc` is recorded as `run_tool/invalid_input`, elapsed60ms, no job_id/work_id. Exact operation_get/result plus native job_list show no process/job was created, yet recovery_snapshot still returns `safe_to_start_new_side_effect=false`. No v32 helper/push was started; do not bypass by retrying or changing the request key. Resolve this exact uncertainty only through system-supported recovery. Next run, once guard clears, must use v31/v7 and target v32.
+
+Acceptance remains active: five comparable full cycles, two consecutive post-tuning clean audits, final-five backlog non-growth, source-isolation post-fix live evidence, same-run native PG restore/readiness and local OpenCode passage evidence, complete zero-cost pool verification remain outstanding. UR-025 predicates unchanged. See Worklog §9.122, current Handoff and Restore Context. `goal_done=false`.
+
+---
+
 ## Latest operational status — 26 December 2026 (window 37bbd09b-de47-4383-b326-7576eca81ebd; v31 provider COMPLETE / inner PARTIAL; Dataset v7 READY; PG NOT READY; FIOO NOT GRADUATED)
 
 PR #1 remains OPEN/unmerged. Window-entry docs HEAD `8293644ded468e4b3acff45bb594a1e211312a9e`; executable module/Notebook/test blobs are unchanged. Existing kernel154177798 Notebook v31 provider COMPLETE, but inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; stop context `post 977`. Outer receipt proves all required artifacts and one exact SQLite run row. Inner run receipt has 163 metrics fields. Exact state SQLite is 1,839,104 bytes / SHA-256 `bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7`; existing private state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@7` is READY. Publisher job `job_3d567ace8ab305b2eadfcf2c` / operation `op_d267dbad1852e052501ae6aa` verified official SDK byte-exact download, `sqlite_integrity=ok` and receipt↔metrics exactness. Prior Dataset v6 retained. v31 remains a partial checkpoint, not a full comparable cycle.
