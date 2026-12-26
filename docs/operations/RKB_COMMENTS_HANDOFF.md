@@ -1,4 +1,14 @@
-# CURRENT OVERRIDE — v32 PARTIAL; last verified state Dataset v8; SQLite output from v32 is not re-verified; PG Stage A draft PR #975/CI pending; Stage B/C NOT READY; FIOO NOT GRADUATED (26 December 2026 ~21:31 EET, Launcher job bd7af01b-ea3b-4d0d-a48b-92ebfa5d7636)
+# CURRENT OVERRIDE — owner correction: five parallel Kaggle slots; local PG snapshot + OpenCode CLI tool; no MCP-in-Notebook or mount-attestation gate (26 December 2026)
+
+## Owner correction — supersedes older serial-run and mount-attestation conclusions
+
+The previous statement “one active/unknown Kaggle run maximum” and the lab/main serial-run rule were incorrect. The owner confirms **five Kaggle slots** and permits parallel runs. Independent kernels may run simultaneously within those slots, subject to real resource capacity and non-conflicting writes. An active `zigomaro/rkb-bge-m3-cpu` run is not a global blocker. Reconcile an UNKNOWN outcome before retrying the same kernel/version/side effect only; do not use it to block another kernel.
+
+The existing Dataset `zigomaro/rkb-pg-checkpoints` is READY according to the official Kaggle CLI. File inventory observed on 26 Dec 2026: `base-manifest.json` 2,769 bytes; `pg-f804c16bc7bf6e73e969117f6a64d00fc5e342f502ad704af49d1a3cf20ff3dd.blob` 8,666,624,000 bytes; `source-control.json` 17,798 bytes; `journal-control.json` 1,769,038,278 bytes. Lab reads the manifest and downloads only files needed to open the base snapshot. Full operation-journal download/replay is **not required**; record snapshot time/coverage and keep newer missing pages UNKNOWN/NOT IN SNAPSHOT, not `not_found`.
+
+The lab architecture is now: ordinary Kaggle Dataset download → local PostgreSQL/pgvector from the base snapshot → full RKB-compatible local search CLI → OpenCode invokes that CLI as a **local custom tool**. No MCP server/endpoint inside the Notebook, no Python prefetch before OpenCode, no same-run mount-attestation/native controller restore prerequisite for this read-only snapshot experiment. Use OpenCode's in-process custom tools (e.g. `.opencode/tools/`) to call the CLI. Keep Web Search disabled and Web Fetch denied.
+
+The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller provides run-bound mount observation” and prior Stage C “same-process MCPServer” findings are superseded by this owner correction. Main PG remains NOT READY until the main Notebook itself uses the same validated local CLI/tool path and produces candidate-level passage receipts.
 
 **Ownership and coordination.** This job holds Global Driver, FIOO and FQO independently. PG steward is window/job `4bca0fb8-6b96-42ab-9d27-f6978cde013c`, whose claim is Slack message `1798313136.266479`; this job handed PG role to it at `1798313246.412329`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination: 722 messages, latest `1798313246.412329`, `has_more=false`. All coordination stays in that thread.
 
