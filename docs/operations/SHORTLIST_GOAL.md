@@ -1,3 +1,17 @@
+## Latest operational status — 26 December 2026 (window 64489f44; FIOO vision-pool review)
+
+PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 remains unchanged; its exact Actions run 51864760873 / job 160347774925 passed compileall and 142/142 unit tests. This window changed only status/evidence documentation; no new CI or live-run claim.
+
+Latest real run remains v30 / state Dataset v6 READY; provider COMPLETE / inner monitor PARTIAL at monitor_wall_triage/provider_free_limit. No newer monitor/crawler receipt or metrics. Peer-owned v31 is staging only and untouched.
+
+PG remains NOT READY: 16 local query intents planned / 0 actual local OpenCode tool calls / 0 PG executions / 0 passages; four UR-025 candidates remain pending/unavailable, not not_found. The run-bound mounted-Dataset producer/consumer gap is unchanged.
+
+FIOO remains NOT GRADUATED. Fresh host catalogue: 96 OpenCode models / 9 free-marked; all nine verifiedAt=null, runtime unknown, lastObservedAt=null, and no inference-verification receipt. The host response has no pricing or modality evidence. Text discovery is unbounded on successful in-Notebook catalogue refresh; v30's catalogue fetch returned HTTP403 and used the eight-entry fallback. Vision remains statically capped to two explicit model IDs, with no image-cost/task pool or quota failover. Current raw v30 ledger 49 attempts = 37 success / 8 quota / 2 timeout / 2 invalid JSON is pre-task_type-fix and does not prove post-fix per-task usage.
+
+A minimal vision proposal (unbounded zero-image-cost/modality-qualified pool, fair rotation and per-run quota failover) is posted for independent review in the canonical Slack thread at 1798245844.383889. The two-post-per-run visual batch slice is retained because visual_pending is resumable across SQLite reopen and the regression test passed. No code/model/prompt/budget change or inference probe was made.
+
+No Kaggle/Dataset/inference/PG/SQL/restore/BGE/VK API/write/ACL/credential/merge/deploy action; current-window VK requests=0/writes=0. UR-025 and all acceptance criteria unchanged; goal_done=false. See Worklog §9.94 and current Handoff.
+
 ## Latest operational status — 26 December 2026 (window 96b2950c; KaggleHub provider observation + FIOO pool review)
 
 PR #1 remains OPEN/unmerged; this is a guarded docs-only checkpoint from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. The accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` with its earlier compileall + 142/142 tests; this window did not change code, Notebook or tests and claims no new CI.

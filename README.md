@@ -1,3 +1,10 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 64489f44)
+
+PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 and exact workflow 51864760873 / job 160347774925 remain unchanged (compileall + 142/142 tests); this window makes only docs/evidence updates. Latest real data remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run or metrics.
+
+PG NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable. FIOO NOT GRADUATED: fresh host OpenCode catalogue 96 / 9 free-marked, all unverified and runtime unknown with no price/modality evidence; text pool is dynamic on successful catalogue refresh, but vision remains hard-capped at two with no quota failover. A bounded vision-pool proposal awaits independent review (Slack 1798245844.383889); no code or inference probe this window. visual_pending remains resumable. Peer-owned v31 staging untouched. VK requests0/writes0; no Kaggle, PG, ACL, merge or deploy action. Goal active; goal_done=false. See Worklog §9.94 and current Handoff.
+
+
 ## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 96b2950c)
 
 PR #1 remains OPEN/unmerged; this docs-only checkpoint descends from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. Executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` remains unchanged; no new tests or CI are claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit. Peer v31 artifacts have no launch intent/receipt and remain untouched staging.

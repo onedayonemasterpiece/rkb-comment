@@ -1,4 +1,33 @@
-# CURRENT OVERRIDE — KaggleHub provider attach boundary clarified; FIOO text/vision pool corrected; v30/Dataset v6 remains latest (26 December 2026)
+# CURRENT OVERRIDE — FIOO vision-pool review and fresh host catalogue evidence; v30 / Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** 64489f44-d21b-44a8-9e24-f6c1e3b99d80, lane comments. **PR #1:** OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404; this checkpoint is docs-only. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99; workflow 51864760873 / job 160347774925, compileall and 142/142 tests pass on that exact executable head. Exact unchanged pins: module 325771531ec6f5e9f41788ce3adca4b0a50cc31a; Notebook 4c69ab07bfb22883e31ec7257807f3d79a98e264; monitor tests a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242; wiring tests 1020bc206975c73f2420905be0e3d6fe8f071f58.
+
+## Coordination and recovery
+
+- Canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before project tools. The prior substantive HANDOFF 1798245169.636239 released global driver, PG and FIOO without successors; this window claimed all three independently. FIOO proposal is posted at 1798245844.383889; fresh host catalogue evidence at 1798245887.589149. A subsequent full thread read returned 415 messages, has_more=false and no cursor; no independent peer review or competing claim appeared.
+- DevCoveer recovery_snapshot: uncertain_operations=[]; safe_to_start_new_side_effect=true. Only active work was unrelated source intake work_289507498520b954c57b9a67, untouched. Provider inventory surface returned a gateway error; no access/credential conclusion is inferred. Peer-owned physical v31 staging contains only launcher source and Notebook input, no launch-intent/receipt/events/status history; it remains untouched staging, not a run/checkpoint. Shared regional-knowledge-base workspace is dirty; no switch, cleanup or write.
+
+## FIOO — NOT GRADUATED; bounded vision proposal pending review
+
+- Fresh read-only DevCoveer OpenCode catalogue: 96 models / nine free-marked. All nine have verifiedAt=null; OpenCode runtime currentRuntimeStatus=unknown and lastObservedAt=null; inference-verification receipt unavailable. Response has no explicit input/output/image prices or modality fields. Host catalogue membership, free=true and generic toolcall metadata do not prove zero-cost signed-out Kaggle access, vision/JSON/tool capability or quality. No inference or quota probe was made.
+- Exact Notebook review confirms successful catalogue refresh dynamically builds an uncapped zero-text-cost/text-compatible pool; catalogue failure retains the old primary+seven fallback (v30 catalog request returned HTTP403). Vision remains a distinct fixed two-ID pool cut by [:2]. Image calls pin model and files, bypass text round-robin, and explicit provider_free_limit returns unavailable rather than trying the next compatible model. There is no independent image/variant-cost or vision-modality classifier.
+- Keep the visual post slice of two/run: existing collect_wall persists unresolved vision as visual_pending and resumes it from SQLite; test_visual_pending_scan_marks_resume_after_database_reopen passed in the 142-test exact-anchor suite. This window did not change it or UR-025.
+- A minimal proposal for an uncapped, modality- and zero-image-cost-qualified vision pool with separate fair rotation and per-run quota-aware failover is awaiting independent review in the canonical Slack thread (proposal ts 1798245844.383889). No code, tests, Notebook, prompt, budget or runtime change was made; do not treat proposal as accepted.
+- v30 raw ledger 49 = 37 success / 8 quota / 2 timeout / 2 invalid JSON (historic source25/post22/vision2) predates task_type telemetry. No post-fix ordinary workload receipt exists. FIOO remains active until the role charter acceptance is demonstrated.
+
+## Latest run, PG and safety
+
+- Latest real run remains v30 / state Dataset v6 READY; provider COMPLETE / inner monitor PARTIAL at monitor_wall_triage/provider_free_limit. SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4. No newer run/checkpoint or new metrics.
+- PG remains NOT READY: 16 planned local query intents / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable, not not_found. Upstream mounted Dataset attestation producer gap remains unchanged.
+- No Kaggle, Dataset, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, PR merge or deployment side effect. Current-window VK requests0/writes0. UR-025 and all acceptance criteria unchanged; goal_done=false.
+
+## Next
+
+Obtain independent review of the vision pool's image-price/modality boundary. If accepted, implement only the minimal tested dynamic vision discovery, fair routing and quota failover on exact current branch pins; preserve fallback and all pending work. Then obtain a real post-fix in-runtime receipt once active-run and peer-owned v31 staging guards permit. Keep PG fail-closed. All roles are released at this checkpoint; the next window must full-read Slack and claim any stale/unowned role.
+
+---
+
+# Previous override (superseded by window 64489f44) — KaggleHub provider attach boundary clarified; FIOO text/vision pool corrected; v30 / Dataset v6 remains latest (26 December 2026)
 
 **Current Launcher window:** `96b2950c-0dbf-44bb-bb56-1ce453ef968c`, lane `comments`. **PR #1:** OPEN/unmerged; docs checkpoint is a guarded descendant of entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (workflow `51864760873`, job `160347774925`, compileall + 142/142 tests on that exact code head). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; no newer run receipt.
 
