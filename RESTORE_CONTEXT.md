@@ -3517,3 +3517,12 @@ This entry records a scheduling/process decision only; it does not change monito
 - Existing `launch-intent.json` creation is the snapshot cutoff. Freeze tested source commit, exact Notebook/module/test SHAs, input Dataset ref/version and SQLite bytes/SHA; build/push from those pins. Post-cutoff commits belong to the next run. Do not wait for branch-wide quiet or create a release branch, lock or registry.
 - PG advance/review remains 45 minutes absolute; use the 36-minute window when the next 12-minute start would exceed the deadline. FIOO/FQO three-start cadence equals 36 minutes; five-minute heartbeats remain unchanged.
 - No Kaggle/provider side effect, Dataset write, VK write, inference, credential/ACL change, merge or deployment was performed for this decision. v32 remains provider COMPLETE / inner PARTIAL; Dataset v8 remains the last verified resumable state; PG NOT READY; FIOO NOT GRADUATED.
+
+## 9.129 — Next-version assembly assigned to the existing Global Driver — 26 December 2026
+
+This process decision is recorded in root Worklog §9.129 and `docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md`.
+
+- The active Global Driver owns the next tested snapshot as part of the existing role; no new role, form, sign-off or coordination mechanism is introduced.
+- Contributors retain technical ownership and send the exact change/commit, relevant test result and known dependency/compatibility issue in the existing Slack/Handoff.
+- The driver selects the smallest ready, compatible set, defers unfinished/unknown/conflicting changes without waiting for every workstream, checks only touched integration seams and existing mandatory gates, then pins/builds via the existing `launch-intent.json` and follows the result.
+- Merge/deployment remain separate and require the owner's explicit request. Documentation only; no runtime/build state changed.

@@ -23,6 +23,14 @@ The driver does not own every technical implementation. The PG steward remains a
 
 The driver may delegate a technical action, but remains responsible for ensuring that it has a concrete next step, an observable result, and a handoff.
 
+### Next-version assembly is part of the same responsibility
+
+The active Global Driver is the single accountable owner for assembling the next tested snapshot. This is not a new role and does not take technical ownership away from contributors: workstream owners remain accountable for the correctness of their changes and report the exact change/commit, relevant test result, intended effect and known dependency or compatibility issue in the existing Slack/Handoff. No separate template or sign-off.
+
+The driver selects the smallest ready, compatible set. Unfinished, unknown or conflicting changes are deferred; they do not hold up unrelated ready work. Check only the integration seams touched by the selected changes, while preserving all existing applicable safety and product requirements. Use the existing `launch-intent.json` cutoff to pin and build/push that exact snapshot, then follow the existing CI/build/provider/inner-run/checkpoint evidence to a verifiable result. Changes after the cutoff belong to a later snapshot.
+
+This covers assembly and delivery verification, not merge or deployment. Those remain separate and require the owner's explicit request.
+
 ## 3. Mandatory decision in every Launcher window
 
 After the mandatory full Slack read and current-state restoration, explicitly classify the main monitor stream into one of these states:

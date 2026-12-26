@@ -8,6 +8,12 @@
 - PG evidence advance/review remains an absolute 45-minute SLA; FIOO/FQO rolling three-start coverage is 36 minutes. Five-minute evidence heartbeats and >5-minute takeover remain unchanged.
 - At any RUN-READY cutoff, freeze the selected source commit, executable blob pins, input Dataset ref/version and exact SQLite bytes/SHA in the existing `launch-intent.json`; later docs-only commits belong to the next run. Do not wait for global branch quiet.
 
+## Next-version assembly — owned by the existing Global Driver
+
+- The active Global Driver is the single owner of the next tested snapshot; this is not a separate integrator role. Contributors share the exact change/commit, relevant test result and known dependency/compatibility concern in the existing Slack/Handoff.
+- Take the smallest ready, compatible set. Defer unfinished, unknown or conflicting changes rather than waiting for every workstream. Check only touched integration seams and preserve existing applicable safety/product requirements.
+- Build/push from the pinned existing `launch-intent.json` snapshot and follow its CI/build/run/checkpoint result. Merge and deployment remain separate and require the owner's explicit request.
+
 ## Current monitor state — v32 terminal PARTIAL; Dataset v8 valid and resumable
 
 - PR #1 remains OPEN/unmerged; current docs HEAD at this update is `0c4b0b50ae4b45ff0ce6cdb4867ad44b38c48c32`; re-fetch live HEAD on every window.
