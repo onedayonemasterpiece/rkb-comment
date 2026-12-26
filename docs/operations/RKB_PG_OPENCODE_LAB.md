@@ -12,71 +12,67 @@ The lab isolates the PG/OpenCode consumer path so that each small iteration test
 
 ## 2. Kernel and data boundary
 
-Use one separate, private Kaggle Notebook/kernel for the lab. Provisional slug: `zigomaro/rkb-pg-opencode-lab` (confirm availability/ownership before creation). The existing monitor kernel remains unchanged.
+Use one separate, private Kaggle Notebook/kernel for the lab: `zigomaro/rkb-pg-opencode-lab`. The existing monitor kernel remains unchanged. The account has five parallel Kaggle slots: independent kernels may run simultaneously within that capacity. An active BGE or monitor run is not by itself a blocker for the lab.
+
+The existing Dataset `zigomaro/rkb-pg-checkpoints` is the input source (Kaggle CLI currently reports it READY). Its inventory includes `base-manifest.json`, `pg-<sha>.blob`, `source-control.json`, and a separate large `journal-control.json`. Read the manifest first and download only the files needed to open the base PostgreSQL snapshot. Do not download or replay the operation journal merely to make the lab start; include it only if the manifest proves it is required to make the base backup readable. Record the Dataset version, chosen file names, byte sizes and SHA-256 values.
 
 The lab Notebook must contain **no** VK API client, monitor, crawler, profile/community roster, posting/commenting path, Preview/outbox side effect, or production monitor SQLite. It is not a second production pipeline.
 
-Initial fixture:
-- a small, version-qualified private Kaggle Dataset containing a reproducible synthetic PostgreSQL backup and a compact corpus fixture;
-- known document/source IDs, pages/locators, regions, dates and expected relationships;
-- direct-support, contextual-only, incidental, unrelated, ambiguous and no-support cases;
-- expected answers and explicit abstention cases (a synthetic v18-like gold subset may be used).
+Create the synthetic gold corpus inside the disposable local PostgreSQL fixture (or use the existing guarded PG17 fixture in CI); do not publish another Dataset just for Stage A. Include fixed source/passage IDs and labels for direct support, contextual-only, incidental, unrelated, contradictory/ambiguous and no-support/abstention. Then query the downloadable RKB snapshot as a separately labelled retrospective corpus. If the snapshot predates recent imports, state its timestamp/coverage and keep newer pages UNKNOWN/NOT IN SNAPSHOT, never `not_found`.
 
-After synthetic acceptance, add a separate read-only/retrospective fixture derived from a deliberately small, authorized RKB sample. Do not start by repeatedly downloading the full multi-gigabyte production corpus. The actual `zigomaro/rkb-pg-checkpoints` Dataset may be tested only after its exact version, size, manifest, restore format, access and resource budget have been verified. Historical mention of a Dataset version is not proof of an actual mount in a given run.
-
-Restore may write only into the Notebook's disposable local PostgreSQL data directory. The source Dataset and production RKB database remain read-only; use a read-only `rkb_reader`-equivalent role for query execution.
+Restore or unpack only into the Notebook's disposable local PostgreSQL data directory. The downloaded Dataset and any production RKB source remain read-only. Query the local snapshot using a read-only DB role.
 
 ## 3. Required end-to-end path
 
-The lab succeeds only when the following path works **inside the same lab Notebook run**:
+The lab succeeds only when this path works inside one lab Notebook run:
 
-1. Resolve and attach the exact version-qualified private Dataset input.
-2. Record an authentic observation of the Dataset actually mounted in this kernel/run, bound to Dataset ref, version, Notebook version and run ID. A download ticket, current Dataset metadata, a path alone or an inferred version is not mount attestation.
-3. Verify the downloaded/mounted bytes against the exact manifest/size/SHA-256. Run the native PostgreSQL backup verification (including `pg_verifybackup` where the format requires it); record version, cluster identity, schema/journal readiness and restore logs.
-4. Restore the backup to disposable local PostgreSQL, start the pinned server/pgvector build and verify it is ready. Keep the corpus/query role read-only.
-5. Load the pinned BGE-M3 model and dependencies required by the real consumer; verify model identity, dimensions, device, memory/disk cost and deterministic embedding/query behavior.
-6. Expose actual PostgreSQL search/query tools directly to OpenCode running in this Notebook. A Python wrapper that prefetches passages and merely returns them to the model is **not** evidence that OpenCode called local PG tools.
-7. Invoke OpenCode with Web Search disabled and Web Fetch denied. Capture every real tool invocation, tool name, invocation ID, SQL/query, PG execution, returned passage/source IDs, locator/page, relevant excerpt, score components, latency and error.
-8. Produce a grounded answer that distinguishes direct support, contextual-only support, incidental overlap, unrelated evidence, insufficient evidence and unavailable/incomplete retrieval. For each factual claim cite the returned source/passage ID and locator. Abstain when the fixture does not support a claim.
-9. Persist a compact, reproducible run receipt and full call ledger, plus exact fixture/Notebook/module/model pins.
+1. Use the official Kaggle CLI/API to inspect Dataset `zigomaro/rkb-pg-checkpoints`, read `base-manifest.json`, select the base snapshot files and download those files to the Notebook. Do not require a separate native mount-observation capability: this is an ordinary Dataset download, not a controller restore handoff.
+2. Verify downloaded byte counts and SHA-256 against the manifest/provider file inventory. Record exact Dataset version, snapshot time, schema/database generation if present, and coverage. Skip `journal-control.json` unless the base manifest explicitly requires it for opening the base snapshot; do not replay recent operation journals as a lab prerequisite.
+3. Inspect the declared backup format and use its matching local restore procedure. Verify backup integrity (`pg_verifybackup` when it is a physical base backup and the format supports it), start disposable PostgreSQL/pgvector, and record PG version, cluster identity, schema readiness, restore result and resource use. If the published base is not independently startable without journal replay, report the exact missing file/format dependency; do not invent a successful restore.
+4. Create and run the versioned synthetic gold fixture against the real existing RKB search SQL/driver. Assert exact retrieval candidate IDs, source IDs, locators, scope and completeness separately from semantic labels. The DB retrieval test does not itself assign semantic relevance.
+5. Load the pinned BGE-M3 model/dependencies required for dense retrieval; verify model identity, dimensions, device, memory/disk cost and deterministic query encoding. Keep a lexical-only diagnostic path distinct from a full hybrid-search PASS.
+6. Implement a full local RKB search CLI over the downloaded PostgreSQL snapshot. Match the existing RKB search contract: lexical + dense/BGE retrieval and fusion, filters/source scope, ranking and top-k/candidate budget, exact provenance, source/passage IDs, bibliography/locators, bounded excerpts/continuations, incomplete status and abstention, plus useful readiness/error diagnostics. Reuse existing SQL/search code and query semantics; do not create an alternate toy search implementation.
+7. Expose that CLI to OpenCode as a **local custom tool**, not MCP. Use OpenCode's in-process custom-tool/plugin mechanism (for example a tool under `.opencode/tools/`) to validate arguments and invoke the local CLI with bounded input/output and timeouts. No MCP server, loopback HTTP endpoint, remote transport or second DB connection layer inside the Notebook. OpenCode itself must decide when to call the tool; Python prefetch before `opencode run` does not count.
+8. Run OpenCode with Web Search disabled and Web Fetch denied. Capture each model tool-call ID, query/arguments, CLI invocation/exit, PG SQL execution, returned passage/source IDs, locator, excerpt, relation, completeness, latency and errors. The call ledger must reconcile end-to-end.
+9. Produce grounded answers with source/passage citations; distinguish direct, contextual-only, incidental overlap, unrelated, ambiguous and insufficient support. Abstain when the available snapshot or returned evidence cannot support the claim. Persist a compact reproducible receipt and full call ledger with all source/tool/model/fixture pins.
 
-No invented mount identity, no fabricated controller capability, no mocked success represented as a live tool call, no external ChatGPT MCP substitute, and no Web Search/Web Fetch fallback.
+No invented Dataset state, mocked success represented as a live tool call, Python-prefetched evidence, external ChatGPT MCP substitute or Web Search/Web Fetch fallback.
 
 ## 4. Staged implementation and acceptance
 
-### Stage A — deterministic retrieval contract
+### Stage A — deterministic retrieval and judgement fixture
 
-Build the minimal synthetic corpus and gold cases. Verify schema, pgvector indexes, expected source/page IDs, direct/contextual/incidental/no-support classifications and explicit abstention. Add unit tests for query/result contracts before using Kaggle resources.
+Extend the existing guarded disposable PG17/pgvector fixture with a small deterministic synthetic corpus and versioned gold manifest. The DB regression asserts candidate-set/source/page IDs, scope, provenance, read-only transaction and completeness. Semantic labels (direct, contextual, incidental, unrelated, ambiguous, no-support) and expected actions (grounded, contextual-only, ambiguous, abstain) live in the manifest and are adjudicated at the later OpenCode stage, not inferred from similarity by SQL. Use a fixed test vector/encoder stub for Stage A only; make no BGE claim.
 
-**Exit:** deterministic tests pass; fixture manifest and expected results are versioned.
+**Exit:** current-head PG fixture tests pass; manifest and expected cases are versioned; at least one incidental/unrelated-only query abstains; bounded/incomplete retrieval is never promoted to corpus-wide `not_found`.
 
-### Stage B — Dataset attach, provenance and native restore
+### Stage B — download and open the published PG snapshot
 
-Create/publish the small versioned synthetic backup Dataset and the isolated lab kernel. From a real lab run, obtain the true same-run mounted-Dataset observation; bind it to the exact Dataset ref/version, Notebook version and run ID. Verify bytes and native backup integrity; restore it locally.
+Download `zigomaro/rkb-pg-checkpoints` through the authenticated official Kaggle CLI/API from inside the lab Notebook. Inspect the base manifest and exact file inventory; fetch only the base snapshot files needed for local PG startup. Do not require `journal-control.json` replay or same-run Dataset mount attestation for this read-only lab. Validate the selected bytes and open the database locally.
 
-**Exit:** run-bound pin is accepted by the existing native verifier; no fabricated capability or substitute observation; PostgreSQL/pgvector is query-ready and read-only.
+**Exit:** a disposable local PostgreSQL/pgvector instance starts from the downloaded base snapshot; its DB/schema identity, snapshot time, source coverage, read-only query path, backup validation and resource usage are recorded. Recent imports missing from the base snapshot remain explicitly outside its coverage.
 
-If the same-run observation/restore contract cannot be obtained through the existing supported controller/consumer interface, stop at this precise boundary and fix that shared contract. Do not work around it by relabeling a native download or inventing a capability.
+If the base manifest reveals a genuine dependency on another artifact, download that artifact only and explain why it is required. Do not turn the full recent operation-journal replay into a default prerequisite.
 
-### Stage C — BGE + direct OpenCode tools
+### Stage C — full local CLI and direct OpenCode tool use
 
-Load the pinned BGE-M3 build and use it to create/query embeddings against local PG. Register the actual PG tools in OpenCode and prove real SQL/search executions, not a Python-prefetched adapter. Exercise retries, timeouts, unavailable DB, malformed tool arguments and read-only denial.
+Implement the local RKB CLI by reusing the existing RKB query/SQL implementation. Add a local OpenCode custom tool that invokes this CLI; no MCP server or network endpoint. Exercise real CLI calls against the restored PostgreSQL, including filters, direct/contextual/no-support queries, bounded results, unavailable DB, malformed arguments, timeouts and read-only denial.
 
-**Exit:** the raw OpenCode tool ledger reconciles with PostgreSQL execution logs and result passage IDs; all write attempts are denied; no web tools are used.
+**Exit:** the OpenCode tool-call ledger reconciles to exact CLI invocations, executed SQL and returned source/passage IDs. A Python-side search before OpenCode is not accepted as a tool call. All write attempts are denied and no web tools are used.
 
 ### Stage D — evidence quality and weighted answer
 
-Use the synthetic and retrospective gold cases to evaluate retrieval and answer quality. Report the ranking transparently: preserve retrieval score components (e.g. lexical, vector and supported metadata signals) rather than inventing an opaque confidence number. The answer must weigh relevance and evidence strength, distinguish direct from contextual support, cite sources, identify limitations and abstain on unsupported claims. A high similarity score alone is not proof.
+Use synthetic and retrospective gold cases to evaluate retrieval and answer quality. Preserve ranking score components (lexical, vector and supported metadata); do not invent an opaque confidence score. The answer weighs evidence, distinguishes direct from contextual support, identifies incidental/unrelated passages, cites sources and abstains when unsupported.
 
-Measure cold/warm query latency, BGE load time, PG restore time, peak RSS, CPU, disk use, query count, passages returned and gold-set outcomes. Avoid paid inference; test only currently permitted zero-cost models in the clean runtime.
+Measure Dataset download time/bytes, PG startup time, BGE load time, peak RSS, CPU, disk, query latency, SQL count, passages returned and gold-set outcomes. Avoid paid inference; use permitted zero-cost models in the clean runtime.
 
-**Exit:** all required positive, negative and abstention cases pass; resource costs are measured; run is reproducible from pinned inputs.
+**Exit:** positive, negative, ambiguity and abstention cases pass; resource costs are measured; the run is reproducible from pinned inputs.
 
 ### Stage E — minimal integration into the main monitor Notebook
 
-Port only the smallest validated adapter/wiring/config/test pieces. Do not copy the whole lab Notebook or introduce a second search architecture. The main monitor Notebook must independently pass its own same-run Dataset observation/pin, native restore, BGE, actual OpenCode→local-PG tools, source-isolation and candidate-level passage receipt gates.
+Port only the validated local CLI and custom-tool wiring/config/tests into the main monitor Notebook. The main Notebook must independently download/validate its chosen snapshot, start its local read-only PG, invoke the local CLI through OpenCode tools, and record candidate-level passage receipts. Lab success alone never marks main PG READY.
 
-**Exit:** the main Notebook produces real candidate-level local PG evidence during an ordinary monitor run. Lab success alone never marks production PG READY.
+**Exit:** an ordinary main monitor run produces real OpenCode→local CLI→PostgreSQL evidence for eligible candidates, with explicit snapshot freshness/coverage.
 
 ## 5. Ownership and cadence
 
