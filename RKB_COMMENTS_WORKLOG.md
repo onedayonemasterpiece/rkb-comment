@@ -5858,3 +5858,12 @@ The owner asked to make next-version assembly accountability explicit without ad
 
 ### Safety and goal
 - No VK requests/writes, no Dataset mutation, no PG restore/start, no main monitor push, no PR merge/deploy, no paid inference or ACL/credential change. VK requests0, VK writes0. Overall goal remains active, `goal_done=false`.
+
+
+## 9.144 — Launcher job bcdb2336-9e97-4933-a0f9-5ecf2c80ea96: main v33 and PG lab v1 running; Stage A accepted; Stage B source audit — 26 December 2026
+
+- Main private kernel zigomaro/rkb-vk-comments-monitor (ID154177798), version33, launch identity rkb-vk-comments-monitor-261226v33p3aa4; push operation op_e7ef1951fd76d6f44c344d1e, job job_808e71483d6e7dac5d17c39e; notebook_pushed at 2026-12-26T19:59:40.790550Z. Notebook blob 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e; code source HEAD 3aa4c2b0aba41236262409e299758afe5ffa2091.
+- Input state Dataset v8 exact bytes/hash 1,949,696 / 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; official SDK readback exact; no new Dataset created. Reused 60s watcher job job_c69c8e000124f0e1a5fde9e9 last polled exact v33 RUNNING/no failure at 2026-12-26T20:07:36.976Z. No terminal output, inner receipt, v33 SQLite or checkpoint yet; v8 remains accepted state. No duplicate push.
+- Separate private lab kernel zigomaro/rkb-pg-opencode-lab ID155273942/version1 is RUNNING by official CLI; input Dataset zigomaro/rkb-pg-checkpoints@1188. Notebook 14,232 bytes / SHA-256 2ba21fed008120a917d0b4191a03a8ea3975a23a2c6289245a6db899381526dc; four cells total (one Markdown + three Python). It accesses /kaggle/temp for disk usage before creating it; hashes the base blob and safe-extracts/inventories the TAR; reports native binary presence only and does not invoke pg_verifybackup or start PG. This is a code audit, not a provider output claim. Await v1 output before a next same-slug iteration; Stage B remains incomplete.
+- Upstream Stage A PR #975 exact SHA 262b451d6b3a97fb5ed58420e72aa3a20ebe2458, run51999878271, both Python3.12/3.13 success: each 4,608 passed /42 skipped /5 warnings. Synthetic PG17/pgvector retrieval/provenance fixture accepted; no live OpenCode or real snapshot restore implied.
+- This window owns Global Driver, PG steward (handoff Slack 1798315408.736359), FIOO and FQO independently. FIOO not graduated pending v33 physical model ledger; FQO no tuning pending v33 triage/exclusion audit; PG NOT READY pending restore, CLI and actual local OpenCode calls/passages. UR-025 unchanged. No VK writes, no merge/deploy; goal_done=false.

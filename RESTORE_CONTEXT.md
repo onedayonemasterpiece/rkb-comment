@@ -4,7 +4,38 @@ The former global one-active-run restriction across the monitor and PG/OpenCode 
 
 A RUNNING or UNKNOWN result blocks only another dispatch/retry for that **same kernel identity / same target side effect** until its exact run has been reconciled through the official Kaggle CLI/SDK. It does not block a different kernel. Never duplicate an uncertain same-kernel operation; never stop or repurpose an unrelated kernel just to free capacity. Each kernel still has its own source pins, checkpoint, attestation, no-write and quality gates. Historical entries below that describe the former global serialization rule are superseded by this correction.
 
-## Current execution override — 26 December 2026 (Launcher job 863072ed-9f19-4ff5-9932-c8bb3e3a55db; v32 PARTIAL; Dataset v8 READY; exact PR CI 146/146 PASS; v33 builder not RUN-READY)
+## Latest execution override — 26 December 2026, 22:08 EET (Launcher job bcdb2336-9e97-4933-a0f9-5ecf2c80ea96; main v33 RUNNING; PG lab v1 RUNNING; Stage A ACCEPTED)
+
+PR #1 remains OPEN and unmerged. Documentation HEAD at entry: efef49fb36194abe71c6219ba5ad985a80f517db. This window changes only evidence/status docs; no executable code, Notebook, model, prompt, routing, budget or runtime configuration. Current executable blob pins: module 37eaad06663283fe23b84a3819eb2fcbd5ce509e; main Notebook 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e; monitor tests ffd998d3128bf22238ac1e00b86e8031f7da287a; Notebook wiring tests 93ab51018d68569f6b0c7974f86c33cd54304e52.
+
+### Main monitor v33 — pushed and still running
+- Existing private kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, latest version33; launch identity rkb-vk-comments-monitor-261226v33p3aa4. Exactly one notebook_pushed at 2026-12-26T19:59:40.790550Z; operation op_e7ef1951fd76d6f44c344d1e; launcher job job_808e71483d6e7dac5d17c39e. Notebook blob 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e; build PR source HEAD 3aa4c2b0aba41236262409e299758afe5ffa2091.
+- Existing input state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@8: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; exact official SDK readback, no new Dataset created.
+- Provider reached QUEUED→RUNNING by 20:02:08Z. The first 5-second observer stopped on HTTP429, which is observer throttling, not kernel failure. Reused 60-second observer job job_c69c8e000124f0e1a5fde9e9 last confirmed exact kernel version33 RUNNING / failure_present=false at 20:07:36.976Z. No terminal output bundle, inner monitor status, v33 SQLite or new checkpoint is yet verified. Dataset v8 remains the last accepted checkpoint; no duplicate push/watcher.
+- v32 remains inner PARTIAL and does not count as a comparable full cycle. Provider RUNNING/COMPLETE alone is not inner completion.
+
+### Separate PG/OpenCode lab — version1 RUNNING
+- Private kernel zigomaro/rkb-pg-opencode-lab, ID155273942, version1. A fresh official Kaggle CLI status read returned KernelWorkerStatus.RUNNING at approximately 22:06 EET. This is a separate slot; no global one-run gate and no duplicate push.
+- Input private Dataset zigomaro/rkb-pg-checkpoints@1188. Pushed Notebook is 14,232 bytes, SHA-256 2ba21fed008120a917d0b4191a03a8ea3975a23a2c6289245a6db899381526dc; private CPU-only, internet-enabled, only this Dataset attached.
+- Full Notebook JSON parsed as 4 cells total: one Markdown plus three Python cells. Code1 checks control/manifest, but calls shutil.disk_usage(/kaggle/temp) before creating that directory. Code2 hashes the 8,666,624,000-byte archive. Code3 safely extracts and checks the 1,766-file / 8,663,897,447-byte inventory and backup_manifest SHA; it only reports whether pg_verifybackup/postgres/pg_ctl/psql exist. It does NOT run pg_verifybackup or start PostgreSQL. These are source-code findings, not claims about the still-running v1 result.
+- Wait for exact v1 terminal output/readback before revising the same kernel. The temp-root precondition is a potential failure to distinguish from actual output; Stage B remains incomplete. No full journal, no DevCoveer host-side 8.67GB download, no local PG startup and no OpenCode tool call yet.
+
+### PG Stage A — synthetic fixture accepted
+- Upstream RKB PR #975 exact SHA 262b451d6b3a97fb5ed58420e72aa3a20ebe2458; workflow 51999878271, terminal success on both jobs. Python3.13 job 160777347275: 4,608 passed /42 skipped /5 warnings in 622.98s. Python3.12 job 160777347515: 4,608 passed /42 skipped /5 warnings in 639.89s.
+- Six internal synthetic retrieval/provenance cases run actual fused_search() against disposable PG17/pgvector fixtures. Stage A is ACCEPTED; this does not prove a real snapshot restore, live OpenCode call or Stage C local custom-tool execution.
+
+### Ownership, quality gates and next actions
+- This window holds Global Driver, accepted PG stewardship via explicit handoff at Slack 1798315408.736359, FIOO and FQO independently. All role coordination remains in C0C8RT9JB2P/1798199123.337329.
+- FIOO NOT GRADUATED: v33 physical model×variant×task×status ledger is unavailable until terminal output transfer; no inference probes or paid calls. Reconcile raw rows against grouped totals from this run only.
+- FQO no-change: v33 triage audit is not available until terminal output transfer. Then compare assessed/excluded rows to unchanged UR-025 predicates and retained exclusion evidence. No regex/score/hard-reject changes.
+- PG NOT READY until native backup verification, local PostgreSQL/pgvector startup, RKB CLI and real OpenCode→local tool→SQL→passage IDs are evidenced; main monitor must then produce candidate-level local passages.
+- No VK writes/comments/posts/replies; no PR merge/deploy, paid inference, ACL or credential changes. Goal remains active: goal_done=false.
+
+---
+
+
+
+## Superseded execution override — 26 December 2026 (window 863072ed-9f19-4ff5-9932-c8bb3e3a55db; v32 PARTIAL; Dataset v8 READY; exact PR CI 146/146 PASS; v33 builder not RUN-READY)
 
 Canonical Slack root C0C8RT9JB2P/1798199123.337329 was the first tool call and all pages were read to terminal. This window holds Global Driver only; PG steward/FIOO were explicitly handed to successor 24b62ce9-a571-4cab-8d02-a3da05f7a150; FQO remains independent. Do not duplicate specialized ownership.
 
@@ -3760,3 +3791,11 @@ This entry supersedes the older §9.139 statement that the lab kernel had not be
 ### Overall goal remains incomplete
 - Main monitor v32 remains inner PARTIAL; state Dataset v8 remains the last accepted monitor checkpoint; diagnostic SQLite exact byte/SHA still UNKNOWN. Main monitor and BGE were not queried again after rate limiting; last confirmed pre-429 were monitor QUEUED and BGE RUNNING. Do not infer more.
 - No VK requests/writes, Dataset mutation, PG restore/start, main monitor push, PR #1 merge/deploy, paid inference, ACL or credential changes. VK requests0, writes0; `goal_done=false`.
+
+
+## 9.144 — Launcher job bcdb2336-9e97-4933-a0f9-5ecf2c80ea96: v33 and lab v1 running; Stage A accepted; Stage B source audit — 26 December 2026
+
+- Main kernel154177942? No: main kernel ID154177942 not used. Main kernel ID154177?? Correction: exact main kernel ID is 154177798. Existing version33 run identity rkb-vk-comments-monitor-261226v33p3aa4 is RUNNING; 60-second watcher last observed RUNNING/no failure at 20:07:36.976Z. State Dataset v8 exact bytes/hash remains the accepted continuation input; no new checkpoint yet.
+- Separate lab kernel ID155273942/version1 is RUNNING. Notebook blob 2ba21fed008120a917d0b4191a03a8ea3975a23a2c6289245a6db899381526dc has four cells: one Markdown + three code. Source review found /kaggle/temp used before creation; archive hash + safe extract/inventory implemented; pg_verifybackup and PostgreSQL startup are not invoked. Treat this as a source finding until v1 terminal output arrives; Stage B incomplete.
+- Stage A exact upstream PR #975 SHA 262b451d6b3a97fb5ed58420e72aa3a20ebe2458 / run51999878271: both Python3.12 and3.13 terminal success, each 4,608 passed /42 skipped /5 warnings. Synthetic SQL/provenance fixture accepted only; no live OpenCode or corpus restore claim.
+- FIOO/FQO audits await v33 terminal output; PG NOT READY; UR-025 unchanged; no VK writes/PR merge/deploy; goal_done=false.

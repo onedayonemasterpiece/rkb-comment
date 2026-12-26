@@ -8,11 +8,40 @@ The existing Dataset `zigomaro/rkb-pg-checkpoints` is READY according to the off
 
 The lab architecture is now: ordinary Kaggle Dataset download → local PostgreSQL/pgvector from the base snapshot → full RKB-compatible local search CLI → OpenCode invokes that CLI as a **local custom tool**. No MCP server/endpoint inside the Notebook, no Python prefetch before OpenCode, no same-run mount-attestation/native controller restore prerequisite for this read-only snapshot experiment. Use OpenCode's in-process custom tools (e.g. `.opencode/tools/`) to call the CLI. Keep Web Search disabled and Web Fetch denied.
 
-The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller provides run-bound mount observation” and prior Stage C “same-process MCPServer” findings are superseded by this owner correction. Main PG remains NOT READY until the main Notebook itself uses the same validated local CLI/tool path and produces candidate-level passage receipts.
+Historical pre-lab-launch statement, superseded by the latest execution override above: the lab had not yet been implemented or run. Prior Stage B “NO-GO until controller provides run-bound mount observation” and prior Stage C “same-process MCPServer” findings are superseded by this owner correction. Main PG remains NOT READY until the main Notebook itself uses the same validated local CLI/tool path and produces candidate-level passage receipts.
 
-**Ownership and coordination — current window 9.138.** Launcher job `d6ec56ba-3890-4a73-a468-f8fd75fd4a08` holds Global Driver, PG steward, FIOO and FQO independently after stale evidence heartbeats. Claims were posted at Slack message `1798313655.113479`; post-claim thread reread found no later competing claim. Evidence/proposal heartbeat `1798313903.537879`; PG Dataset base-control advance `1798314531.822019`. The canonical root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination before any project or GitHub/Kaggle action; all coordination remains there.
+## Latest execution override — 26 December 2026, 22:08 EET (Launcher job bcdb2336-9e97-4933-a0f9-5ecf2c80ea96; main v33 RUNNING; PG lab v1 RUNNING; Stage A ACCEPTED)
 
-## Main monitor and checkpoint
+PR #1 remains OPEN and unmerged. Documentation HEAD at entry: efef49fb36194abe71c6219ba5ad985a80f517db. This window changes only evidence/status docs; no executable code, Notebook, model, prompt, routing, budget or runtime configuration. Current executable blob pins: module 37eaad06663283fe23b84a3819eb2fcbd5ce509e; main Notebook 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e; monitor tests ffd998d3128bf22238ac1e00b86e8031f7da287a; Notebook wiring tests 93ab51018d68569f6b0c7974f86c33cd54304e52.
+
+### Main monitor v33 — pushed and still running
+- Existing private kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, latest version33; launch identity rkb-vk-comments-monitor-261226v33p3aa4. Exactly one notebook_pushed at 2026-12-26T19:59:40.790550Z; operation op_e7ef1951fd76d6f44c344d1e; launcher job job_808e71483d6e7dac5d17c39e. Notebook blob 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e; build PR source HEAD 3aa4c2b0aba41236262409e299758afe5ffa2091.
+- Existing input state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@8: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; exact official SDK readback, no new Dataset created.
+- Provider reached QUEUED→RUNNING by 20:02:08Z. The first 5-second observer stopped on HTTP429, which is observer throttling, not kernel failure. Reused 60-second observer job job_c69c8e000124f0e1a5fde9e9 last confirmed exact kernel version33 RUNNING / failure_present=false at 20:07:36.976Z. No terminal output bundle, inner monitor status, v33 SQLite or new checkpoint is yet verified. Dataset v8 remains the last accepted checkpoint; no duplicate push/watcher.
+- v32 remains inner PARTIAL and does not count as a comparable full cycle. Provider RUNNING/COMPLETE alone is not inner completion.
+
+### Separate PG/OpenCode lab — version1 RUNNING
+- Private kernel zigomaro/rkb-pg-opencode-lab, ID155273942, version1. A fresh official Kaggle CLI status read returned KernelWorkerStatus.RUNNING at approximately 22:06 EET. This is a separate slot; no global one-run gate and no duplicate push.
+- Input private Dataset zigomaro/rkb-pg-checkpoints@1188. Pushed Notebook is 14,232 bytes, SHA-256 2ba21fed008120a917d0b4191a03a8ea3975a23a2c6289245a6db899381526dc; private CPU-only, internet-enabled, only this Dataset attached.
+- Full Notebook JSON parsed as 4 cells total: one Markdown plus three Python cells. Code1 checks control/manifest, but calls shutil.disk_usage(/kaggle/temp) before creating that directory. Code2 hashes the 8,666,624,000-byte archive. Code3 safely extracts and checks the 1,766-file / 8,663,897,447-byte inventory and backup_manifest SHA; it only reports whether pg_verifybackup/postgres/pg_ctl/psql exist. It does NOT run pg_verifybackup or start PostgreSQL. These are source-code findings, not claims about the still-running v1 result.
+- Wait for exact v1 terminal output/readback before revising the same kernel. The temp-root precondition is a potential failure to distinguish from actual output; Stage B remains incomplete. No full journal, no DevCoveer host-side 8.67GB download, no local PG startup and no OpenCode tool call yet.
+
+### PG Stage A — synthetic fixture accepted
+- Upstream RKB PR #975 exact SHA 262b451d6b3a97fb5ed58420e72aa3a20ebe2458; workflow 51999878271, terminal success on both jobs. Python3.13 job 160777347275: 4,608 passed /42 skipped /5 warnings in 622.98s. Python3.12 job 160777347515: 4,608 passed /42 skipped /5 warnings in 639.89s.
+- Six internal synthetic retrieval/provenance cases run actual fused_search() against disposable PG17/pgvector fixtures. Stage A is ACCEPTED; this does not prove a real snapshot restore, live OpenCode call or Stage C local custom-tool execution.
+
+### Ownership, quality gates and next actions
+- This window holds Global Driver, accepted PG stewardship via explicit handoff at Slack 1798315408.736359, FIOO and FQO independently. All role coordination remains in C0C8RT9JB2P/1798199123.337329.
+- FIOO NOT GRADUATED: v33 physical model×variant×task×status ledger is unavailable until terminal output transfer; no inference probes or paid calls. Reconcile raw rows against grouped totals from this run only.
+- FQO no-change: v33 triage audit is not available until terminal output transfer. Then compare assessed/excluded rows to unchanged UR-025 predicates and retained exclusion evidence. No regex/score/hard-reject changes.
+- PG NOT READY until native backup verification, local PostgreSQL/pgvector startup, RKB CLI and real OpenCode→local tool→SQL→passage IDs are evidenced; main monitor must then produce candidate-level local passages.
+- No VK writes/comments/posts/replies; no PR merge/deploy, paid inference, ACL or credential changes. Goal remains active: goal_done=false.
+
+---
+
+**Historical ownership and coordination — window 9.138 (superseded by latest execution override above).** Launcher job `d6ec56ba-3890-4a73-a468-f8fd75fd4a08` holds Global Driver, PG steward, FIOO and FQO independently after stale evidence heartbeats. Claims were posted at Slack message `1798313655.113479`; post-claim thread reread found no later competing claim. Evidence/proposal heartbeat `1798313903.537879`; PG Dataset base-control advance `1798314531.822019`. The canonical root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination before any project or GitHub/Kaggle action; all coordination remains there.
+
+## Superseded main-monitor baseline — v32 PARTIAL
 
 - Official Kaggle CLI: existing `zigomaro/rkb-vk-comments-monitor` (kernel ID154177798) = provider `KernelWorkerStatus.COMPLETE`. Latest actual run outer `rkb-vk-comments-monitor-261226v32p3dbbd1`, inner `rkb-vk-monitor-20261226T152934Z`; inner `PARTIAL`, stop stage `monitor_wall_triage`, stop reason `opencode_invalid_output` after model `opencode/flint-v1.1-free` returned mismatched `post_id` for post3184. Not a comparable full cycle.
 - Last accepted, hash-verified input checkpoint remains `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY, 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`. Preserve v8.
@@ -40,6 +69,7 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 - Local exact-commit execution was not performed: DevCoveer denied `managed_worktree create` with capacity limit (operation `op_14b5133e9f9bc837dd33294a`). The dirty shared main checkout remained at `2fe836d741b45c821fbc4ebca245c6e269e0855f`; no switch/reset/stash/clean or test on the stale checkout was attempted.
 
 ### Stage B — base-snapshot download and restore
+- Latest state supersedes older QUEUED/HTTP429 text below: lab version1 is now confirmed RUNNING. Its source uses /kaggle/temp before creation and does not execute pg_verifybackup or start PostgreSQL; see the latest execution override above. No native restore is accepted yet.
 - Owner correction supersedes historical Stage B mount-attestation/controller-restore blockers for this isolated read-only experiment. Use the existing private Dataset `zigomaro/rkb-pg-checkpoints`; pin the observed Dataset version and verify content by exact manifest/control/archive bytes and SHA. Do **not** download/replay `journal-control.json` or the full operation journal. Record snapshot time and source/sequence coverage; anything newer than the base snapshot stays NOT IN SNAPSHOT/UNKNOWN, never `not_found`.
 - Official Kaggle CLI status is `ready`, lastUpdated `2026-12-25T04:27:16.873000Z`. An authenticated official `kagglesdk` GetDataset call verified `current_version_number=1188`, `is_private=true` (probe operation `op_7e4509136cec5381e940759c`). Kaggle kernel metadata schema allows `dataset_sources` refs only as `owner/dataset`, without a version suffix; preserve version1188 as the pre-push provider receipt and require manifest/control/archive hashes to match these exact bytes at notebook runtime.
 - Only small control files downloaded through official Kaggle CLI so far: `base-manifest.json` 2,769 bytes, SHA-256 `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`; `source-control.json` 17,798 bytes, SHA-256 `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`.
@@ -65,13 +95,12 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 
 ## Next concrete actions
 
-1. Stage A synthetic SQL/provenance fixture is green on Python3.12 and Python3.13; preserve its six-case gold fixture as a regression gate. Semantic adjudication by live OpenCode remains a later consumer acceptance step after the local RKB CLI/custom tool is available.
-2. Stage B: observe the already-pushed lab kernel version1 until terminal; read its output bundle. Verify archive SHA and safe TAR inventory, install/validate the pinned native PG17.11+pgvector0.8.4 tools, run `pg_verifybackup`, restore/start local PG17/pgvector and record snapshot coverage. No journal replay and no duplicate push while version1 is queued/active.
-3. Stage C: implement the full local RKB CLI over restored PG, then register it as an OpenCode local custom tool and demonstrate actual model→tool→CLI→SQL→passage IDs. No MCP-in-Notebook and no Python prefetch.
-4. Main monitor: preserve v8; v32 remains inner PARTIAL and diagnostic SQLite exact bytes/hash UNKNOWN. Rebuild only from refreshed PR #1 HEAD/module/Notebook pins; do not reuse stale v33 builder. No provider push until target-specific gates are green.
-5. FIOO: qualify zero-cost models by runtime/cost/variant/task/capability/quality receipts, without paid inference; FQO: keep UR-025 unchanged and perform labelled backtest/holdout evidence before any filter tuning.
-6. Continue five-minute evidence heartbeats, PG 45-minute progress/review, and all coordination in the same Slack root. PR #1 stays OPEN/unmerged; no deployment. Goal remains `goal_done=false`.
-
+1. Observe only existing monitor v33 via watcher job_c69c8e000124f0e1a5fde9e9; verify terminal provider status, all mandatory outputs, exact SQLite bytes/SHA/readback, integrity and receipt↔metrics equality before any checkpoint is accepted. No second push.
+2. Observe only existing PG lab v1 until terminal; read its provider output/logs. Do not push while v1 is active. If its output supports continuation, repair the temp-root precondition and add real pg_verifybackup + PostgreSQL/pgvector startup/readiness in the next same-slug iteration.
+3. Stage A synthetic retrieval/provenance is accepted on both Python versions at exact PR #975 SHA 262b451d...; complete Stage B restore, then Stage C local CLI/OpenCode tool.
+4. Capture exact installed OpenCode version before implementing the V2-compatible local plugin. Require actual model tool call→CLI→SQL→passage IDs, no MCP server/Python prefetch, Web Search off/Web Fetch denied.
+5. After v33 terminal, reconcile FIOO raw physical model ledger and FQO triage/exclusion audit from that same receipt. No probes/paid models, hard rejects or UR-025 changes.
+6. Continue same-thread 5-minute evidence heartbeats and PG 45-minute progress/review. PR #1 remains open/unmerged; no deploy or VK writes. Goal remains goal_done=false.
 ---
 
 # SUPERSEDED OVERRIDE — v32 PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed)
