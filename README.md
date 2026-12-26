@@ -1,3 +1,17 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 365c20d7)
+
+PR #1 remains OPEN/unmerged; entry HEAD was `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`. This is a documentation-only evidence checkpoint; no executable code, Notebook, tests, model, prompt, routing, budget or runtime configuration changed. Exact executable pins remain module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, and Notebook wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. The accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` still has its existing exact-anchor CI evidence (compileall + 142/142 tests); no new CI is claimed.
+
+Latest actual monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; SQLite remains 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. No new full monitor cycle or valid checkpoint. Peer-owned v31 is staging only and remains untouched.
+
+**PG remains NOT READY**, now independently re-reviewed against live upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`: current dispatcher sends only a signed `download_ticket`, not the `dataset_base` + `dataset_observation` pair; the exact test `test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation` asserts this. The consumer's pair is bound to its own configured factory run/nonce/incarnation and DB/writer generation; the source restore owner is bound to its own `writer.run_id`. Notebook fields, checkpoint metadata or a second KaggleHub attach cannot substitute for controller-issued identity/provider observation. Local PG funnel remains 16 intents planned / 0 actual OpenCode local calls / 0 PG executions / 0 passages; four UR-025 candidates remain pending/unavailable, never `not_found`. A controller-owner proposal is awaiting independent peer review; no implementation is authorized or claimed.
+
+FIOO remains NOT GRADUATED: 96 host catalogue entries / nine free-marked are not runtime, price, task-capability or quality proof; v30's in-Notebook inventory was HTTP403 and used the strict fallback. No model or quota probe was performed. Crawler new-vs-review telemetry proposal remains pending independent review. No Kaggle, Dataset, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, merge or deployment side effect. VK requests=0; VK writes/comments/posts/replies=0. UR-025 and all acceptance criteria remain unchanged; `goal_done=false`.
+
+Details: [Worklog §9.99](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [Restore Context](RESTORE_CONTEXT.md), and [Shortlist acceptance](docs/operations/SHORTLIST_GOAL.md).
+
+---
+
 ## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 3fc28806)
 
 PR #1 remains OPEN/unmerged; this documentation-only checkpoint descends from entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`. Executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`, its exact 142/142 CI evidence, and all Notebook/module/test pins are unchanged. Latest real monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; no new Kaggle run. Peer-owned v31 staging remains untouched and has no valid launch receipt.

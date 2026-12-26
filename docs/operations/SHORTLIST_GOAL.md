@@ -1,3 +1,13 @@
+## Latest operational status — 26 December 2026 (window `365c20d7-6d9e-4911-ad82-56b18c213554`; independent PG producer/consumer review)
+
+PR #1 was OPEN/unmerged at entry HEAD `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`; this is documentation-only. Executable Notebook/module/test pins remain unchanged at `4c69ab07bfb22883e31ec7257807f3d79a98e264` / `325771531ec6f5e9f41788ce3adca4b0a50cc31a` / `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242` / `1020bc206975c73f2420905be0e3d6fe8f071f58`; prior 142/142 CI applies only to accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`.
+
+Latest real monitor remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; it is not a complete comparable run. Peer-owned v31 remains untouched staging only.
+
+Independent upstream source/test review on `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` confirms the dispatcher sends only a signed `download_ticket`; test `test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation` explicitly asserts there is no `dataset_base` or `dataset_observation` in that dispatch frame. Existing native consumer verifies exact Dataset ref/version, Notebook version, run ID and mounted bytes, and its test rejects mismatch before PG. Current restore coordinator/target runtime bind to their own run identity. A Notebook-only patch cannot supply this missing owner-issued attestation. Conditional proposal to reuse the existing controller owner is pending peer review; no code or runtime change is implemented.
+
+PG remains NOT READY: 16 intents planned / 0 actual local OpenCode tool calls / 0 PG executions / 0 passages. Four UR-025-valid Preview rows remain pending/unavailable, never `not_found`. FIOO remains NOT GRADUATED; no probes. No Kaggle, Dataset, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, merge or deployment side effect. VK requests0/writes0. UR-025 and every shortlist acceptance predicate remain unchanged; `goal_done=false`. See [Worklog §9.99](RKB_COMMENTS_WORKLOG.md), [current Handoff](RKB_COMMENTS_HANDOFF.md), and [Restore Context](../../RESTORE_CONTEXT.md).
+
 ## Latest operational status — 26 December 2026 (window `3fc28806-7f73-4582-b3c1-08143ed84a8a`; FIOO host-catalogue reconciliation)
 
 PR #1 was read OPEN/unmerged at entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`; this is documentation-only. Executable anchor `a3d8e0ddef6b981fad541b50e0e34990b088b99` and exact 142/142 CI evidence on that anchor are unchanged. Latest real monitor remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; v31 remains peer-owned staging only.
