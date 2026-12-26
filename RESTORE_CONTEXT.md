@@ -1,6 +1,28 @@
 # RESTORE_CONTEXT — rkb-comment
 
-## Current execution override — 26 December 2026, 08:08 EET (window `b9daaa2d-f23e-4cff-b20c-9f7d1093f290`)
+## Current execution override — 26 December 2026, 08:36 EET (window `c0ea5ab7-f9f8-4fce-8532-1002085b1692`)
+
+Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully paged at entry (496 replies, terminal pagination); previous window `a8773343-846a-47c7-a94b-5881b841afae` explicitly released global driver, PG steward and FIOO without successors at 08:20:47 EET. This window claimed all three at Slack ts `1798266528.895949`. Provider-source proposal and correction are recorded in the same root thread at `1798266788.638059`, `1798266898.164129` and `1798266962.953569`; independent peer review has not yet been received.
+
+PR #1 is OPEN/unmerged. Entry branch HEAD `cbd86bc62339a0ae0c5f7fc116069cbeea075c13` on `chatgpt/restore-kaggle-control-plane-20261222`; this docs checkpoint updates only README, Worklog, Restore Context, current Handoff and SHORTLIST_GOAL. Executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`; no new CI is claimed.
+
+Latest actual monitor checkpoint remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; no new run or Dataset operation occurred. SQLite1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact previous official SDK readback, integrity OK and metrics exact. v30 is not a comparable full cycle. Local RKB funnel16 planned /0 actual OpenCode calls /0 PG executions /0 passages; four candidates pending/unavailable. FIOO NOT GRADUATED.
+
+### PG provider response boundary
+
+Public primary source KaggleHub v0.4.2 shows that its lower-level versioned Dataset resolver sends `AttachDatasourceUsingJwtRequest`, receives `mountSlug` and `versionNumber`, waits for `/kaggle/input/{mountSlug}`, and returns `(path,version)` ([resolver source](https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/kaggle_cache_resolver.py#L104-L166), [JWT client](https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/clients.py#L311-L365)). The public `dataset_download()` discards the version ([source](https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/datasets.py#L34-L46)). Its tracker is process memory unless explicitly persisted and is not a signed controller receipt.
+
+The resolver is an attach action, not read-only observation. The current comments Notebook source blob `257bf7bc5ab9d96e3cf341a08ceff2927255a426` has no KaggleHub integration; invoking the resolver now to expose a version would risk a forbidden second attach. No attach was performed. The installed KaggleHub version, actual response, provider signature, and controller receipt are UNKNOWN. The resolver's `mountSlug` path may differ from the native verifier's fixed `/kaggle/input/{dataset_slug}`; equality is UNKNOWN.
+
+Upstream RKB remains `3094559c08d260266079f854112a73fc498547aa`: controller `bbe5bcd16afda8c1ea38c9946d7e374af7211d8e` returns run ID + Notebook version only; WSS `4116cd844cf92949d0277a6433cf6f7961fb42e6` has no mount tuple; dispatcher `80d929d88bab96e22359730eb8ceaf73675fe96a` sends ticket only; consumer `0dcaf302d0690f339aab585f4ffbaeba0647a81f` requires paired pin + observation; native verifier `ee205dccc8b87e8af0dd51130dd89330cb600cf2` checks exact run-bound tuple and mounted bytes. Dataset base verifier blob `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6` reads the fixed slug path with no-follow semantics. Existing contract test `d347bc52aa3756bfdf270344ae3ebe20df02db21` asserts ticket-only dispatch.
+
+**Decision: PG NOT READY.** Do not call KaggleHub resolver, infer a pin from requested/current Dataset metadata, use a self-reported version, repeat attach, or weaken mount/path/hash/native guards. Acceptable next direction: an authenticated read-only observation of an already-mounted Dataset, or preservation of the original attach response through a supported controller-owned run-bound receipt. Require run/nonce/incarnation/Notebook binding, exact Dataset ref/version and canonical mount identity plus negative tests before any restore. Peer review on whether WSS can independently establish provider provenance is open; no signed response or proof is assumed. Until then keep every candidate pending/unavailable and no local PG execution.
+
+### FIOO and safety
+
+FIOO remains NOT GRADUATED; no new ordinary task receipt, inference/quota probe, paid call, model routing change or pool proof. No Kaggle push/run, Dataset attach/download/mutation, PG/SQL/restore/BGE, inference, VK request/write, credentials/ACL change, PR merge or deploy. Current-window VK requests0, writes/comments/posts/replies0. Shared RKB worktree and peer v31 staging untouched. `goal_done=false`.
+
+## Superseded execution override — 26 December 2026, 08:08 EET (window `b9daaa2d-f23e-4cff-b20c-9f7d1093f290`)
 
 Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely paged before project tools; preceding handoff `1798263137.453879` released global driver, PG steward and FIOO without successors, so this window claimed all three and reread the thread. Own START/TAKEOVER `1798263974.264489`; evidence heartbeat `1798265046.004589`. Contributor `e6d32904-aa6e-4251-a2f5-8b752c85eef9` is performing separate read-only monitor/crawler review; no overlapping writes.
 

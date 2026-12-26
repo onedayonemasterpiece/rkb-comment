@@ -4884,3 +4884,62 @@ PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`, 
 No Kaggle push/run, Dataset mutation/attach, inference/quota call, PG/SQL/restore/BGE action, VK API request, credential/ACL change, PR merge or deployment occurred in this window. Peer v31 staging and shared dirty worktree were left untouched. Current-window VK requests0; comments/posts/replies/writes0. No code change; no test/CI claim. Global driver, PG steward and FIOO remain independently held until the closing handoff. Full acceptance remains active/incomplete; `goal_done=false`.
 
 **Next step:** continue authoritative provider API capability discovery for a same-run mounted-Dataset observation; do not weaken the native verifier or start a run while PG cannot be bound. Preserve v30/Dataset v6 as the latest valid checkpoint and keep the four candidates pending.
+
+
+## 9.114 — Window c0ea5ab7-f9f8-4fce-8532-1002085b1692: KaggleHub provider-response source review; no second attach or runtime action — 26.12.2026, 08:27–08:36 EET
+
+### Coordination and current ownership
+
+- The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read before project tools at window entry: 496 replies, all pagination pages, terminal no-more-messages response. The last substantive heartbeat was `1798265926.286209` (08:18:46 EET); window `a8773343-846a-47c7-a94b-5881b841afae` released global driver, PG steward and FIOO at `1798266047.415999` (08:20:47 EET) without successors. This window claimed all three independently at `1798266528.895949` and reread the thread. After this window's proposal and heartbeat, the thread showed 499 replies; no later competing claim/review was present in the latest page.
+- Evidence-bearing PG/FIOO heartbeat and provider candidate review were posted in the same canonical thread: proposal/review request `1798266788.638059`; follow-up exact native mount/path check `1798266898.164129`; second-attach correction `1798266962.953569`. Peer review remains requested, not received. No separate channel, role registry or coordination infrastructure was created.
+
+### Current receipt / checkpoint reconciliation
+
+- Recovery snapshot from the existing DevCoveer `regional-knowledge-base` project returned `uncertain_operations=[]`. Latest v30 observer op `op_3112d6a273d5a9f0e7be40dd` / job `job_07df84b87ae16e8daea1d552` is terminal succeeded; v6 publisher/builder job `job_9303a0420faf03213032478a` is terminal succeeded. No new monitor operation was created.
+- The latest valid data checkpoint remains the existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID154177798, Notebook v30, outer run `rkb-vk-comments-monitor-261225v30bfc620`, inner run `rkb-vk-monitor-20261225T162847Z`. Provider status COMPLETE is distinct from inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; v30 is not one of five comparable full cycles.
+- State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` remains READY. Trusted previous official-SDK readback: SQLite1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact byte/hash readback, SQLite integrity OK and `runs.metrics_json` exactly matches the run receipt. No new bytes, run, Dataset, or provider checkpoint was produced this window.
+- Carried v30 metrics are unchanged: guide registry209 (110 communities/99 profiles); monitor roster communities122→123, profiles98→99; wall19 pages/1,900 items/21 skipped/19 first-seen; prefilter19 pass/0 reject; OpenCode post triage19 attempted/18 assessed/1 error, keep/maybe/exclude4/4/10; UR-0254 pass/0 reject. Crawler20 attempts/19 completed/1 blocked/90 posts; communities7/7/35, profiles13/12/55/1 blocked; source triage19/19/0 errors, decisions include/review/exclude/blocked2/10/7/1. Effective pending backlog communities72→86 (+14), profiles374→368 (−6), combined +8. OpenCode physical49=37 success/8 quota/2 timeout/2 invalid JSON; local RKB16 planned intents/0 actual local OpenCode calls/0 PG executions/0 passages. Four Preview candidates remain pending/unavailable. v30 VK requests60; comments/posts/replies/writes0.
+
+### KaggleHub v0.4.2 provider-response review — candidate narrowed, not accepted
+
+Primary source inspected from the tagged public repository `Kaggle/kagglehub@v0.4.2`:
+
+- `src/kagglehub/kaggle_cache_resolver.py`, exact lines104–166: `DatasetKaggleCacheResolver._resolve()` constructs a `datasetRef` and includes `VersionNumber=str(handle.version)` for a versioned Dataset handle; it calls `KaggleJwtClient.post("AttachDatasourceUsingJwtRequest", ...)`; the provider result must contain `mountSlug`; it reads `versionNumber`; it builds the cache path from `KAGGLE_CACHE_MOUNT_FOLDER` (default `/kaggle/input`) plus `mountSlug`, waits until that mount path exists, and returns `(cached_path, version)`.
+  - Source: https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/kaggle_cache_resolver.py#L104-L166
+- `src/kagglehub/clients.py`, lines311–365: `KaggleJwtClient` uses the in-Notebook `KAGGLE_USER_SECRETS_TOKEN` and `KAGGLE_DATA_PROXY_TOKEN`, calls the Kaggle data-proxy `/kaggle-jwt-handler/AttachDatasourceUsingJwtRequest` endpoint, checks `wasSuccessful` and `result`, and returns the provider JSON result.
+  - Source: https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/clients.py#L311-L365
+- `src/kagglehub/resolver.py`, lines15–34: the resolver's internal `__call__` returns the `(path, version)` pair and records it in the package tracker.
+  - Source: https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/resolver.py#L15-L34
+- Public `src/kagglehub/datasets.py`, lines34–46: `dataset_download()` executes `path, _ = registry.dataset_resolver(...)` and returns only `path`, discarding the provider-resolved version.
+  - Source: https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/datasets.py#L34-L46
+- `tracker.py` keeps `_accessed_datasources` in process memory; `write_file()` persists YAML only when explicitly called. This is not a signed controller receipt.
+  - Source: https://github.com/Kaggle/kagglehub/blob/v0.4.2/src/kagglehub/tracker.py
+
+**Important restrictions and unknowns:**
+
+1. The resolver path is not a read-only observation API. It performs `AttachDatasourceUsingJwtRequest`. The current comments Notebook source blob `257bf7bc5ab9d96e3cf341a08ceff2927255a426` contains no `kagglehub`/`dataset_download` integration. Calling the resolver now to obtain `versionNumber` would risk a second Dataset attach. The user explicitly prohibits a second attach; no resolver/attach was called. Do not use this as a runtime probe or side channel.
+2. The public API drops the version; the lower-level return value is an internal package surface. The source does not establish a provider signature, signed receipt, controller delivery, or cryptographic proof that a returned tuple is bound to the existing comments run. This tagged source does not establish the KaggleHub version installed in the current comments Notebook or the actual result values from a real existing attach. Both remain UNKNOWN.
+3. KaggleHub constructs `/kaggle/input/{mountSlug}`; the current RKB verifier constructs the fixed `/kaggle/input/{pin.dataset_slug}`. Whether provider `mountSlug` equals the Dataset slug is UNKNOWN. A version number alone cannot authorize a different mount path. Any future integration must prove exact fixed-path identity or provide a narrowly authorized controller-derived mount root while preserving canonical-root checks, no-symlink/`O_NOFOLLOW`, file identity, SHA-256, journal, run binding and native PG checks. Do not weaken the verifier.
+4. This is therefore a source-level candidate contract only, not a provider-runtime observation and not a solution to the producer gap.
+
+### RKB producer/consumer boundary independently cross-checked
+
+Upstream `onedayonemasterpiece/regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` was re-read at the exact current main SHA. Relevant blobs:
+
+- Controller `scripts/production/bge_kaggle_controller.py`: `bbe5bcd16afda8c1ea38c9946d7e374af7211d8e`; `notebook_snapshot()` returns source run_id + Notebook `current_version_number`, not Dataset mount ref/version.
+- WSS `scripts/production/bge_wss_transport.py`: `4116cd844cf92949d0277a6433cf6f7961fb42e6`; ATTACH includes run_id/launch_nonce/runtime_incarnation and bounded OS/Python/process metadata, but no Dataset mount tuple.
+- Dispatcher `src/regional_knowledge/kaggle_recovery_dispatch.py`: `80d929d88bab96e22359730eb8ceaf73675fe96a`; prepare/`dataset_verify` dispatch adds a signed exact-version `download_ticket` only. It explicitly avoids claiming the downloaded version is the mounted version.
+- Consumer `src/regional_knowledge/kaggle_recovery_phases.py`: `0dcaf302d0690f339aab585f4ffbaeba0647a81f`; accepts `dataset_base` + `dataset_observation` only as a pair on prepare; `dataset_verify` verifies ticketed archive bytes and returns checkpoint-declared metadata, not an actual mount observation.
+- Dataset base verifier `src/regional_knowledge/kaggle_dataset_base.py`: `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6`; `DatasetBasePin` binds ref/version/Notebook version/run ID/database generation/base sequence/file hashes. `verify_mounted_dataset_base()` requires the exact observed tuple and reads fixed `/kaggle/input/{pin.dataset_slug}` with no-follow semantics and byte/hash/manifest validation.
+- Native owner `src/regional_knowledge/kaggle_pg_snapshot_native.py`: `ee205dccc8b87e8af0dd51130dd89330cb600cf2`; `prepare_dataset_base()` is restricted to the trusted already-attached owner and performs the bound mount verification before existing native PG preparation.
+- Existing contract test `tests/test_kaggle_recovery_phases.py`: `d347bc52aa3756bfdf270344ae3ebe20df02db21`, `test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation`, explicitly verifies the ticket-only path omits both observation/pin fields.
+
+### Decision, dissent and next step
+
+- **PG remains NOT READY.** The inspected KaggleHub resolver exposes a provider response shape, but it does not meet the current constraints: it would make another attach if called now; the public wrapper drops the version; the internal tuple is not a signed/controller receipt; actual installed runtime/response is unknown; and `mountSlug` equality with the verifier's fixed path is unknown. This evidence does not justify a code change, attach, restore, PG startup, SQL, or candidate status transition.
+- Acceptable next direction: identify an authenticated read-only observation endpoint for an already-mounted Dataset, or a supported way for the existing original attach operation/launch controller to preserve the original provider response as a run-bound receipt without repeating attach. Bind that receipt to the existing owner-controlled run_id/launch_nonce/runtime_incarnation and Notebook version; prove exact Dataset ref/version and exact canonical mount path; then add producer/consumer tests for mismatch, replay, expired runtime, different run/Notebook and forged/mismatched path before any filesystem/PG effect. If no supported observation path exists, preserve UNKNOWN and PG NOT READY.
+- The strongest counterargument remains whether an authenticated provider response returned over the current runtime's Kaggle JWT client could be trusted by the nonce-bound WSS owner without a provider signature. No evidence in the inspected source establishes how the existing controller can independently verify that provenance. This remains an open peer-review question, not an inferred YES.
+- FIOO remains NOT GRADUATED: no new ordinary eligible workload receipt or inference/quality evidence; host catalogue96/9 free-marked remains discovery-only, runtime unknown. No quota probes/paid calls or pool changes.
+- No Kaggle push/run, Dataset upload/publish/download/attach, inference/quota, PG/SQL/restore/BGE, VK API request, credentials/ACL change, PR merge or deployment occurred in this window. Current-window VK requests0 and comments/posts/replies/writes0. Peer v31 staging and the dirty shared RKB workspace were left untouched. No source/test/Notebook code changed; no test/CI result is claimed. Full acceptance remains active, `goal_done=false`.
+
+**Next:** seek peer review of provider-response provenance and locate only a supported read-only or original-attach receipt path; keep v30/Dataset v6 as the data baseline and all four candidates pending/unavailable until genuine local PG evidence exists.
