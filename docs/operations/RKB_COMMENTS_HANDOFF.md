@@ -1061,7 +1061,7 @@ Five authorized `Kalinigrad_base.search` MCP requests completed with status=ok f
 
 ## Next executable step and acceptance gaps
 
-1. Use state Dataset v5 as the exact input for the next single real monitor+crawler run. Before dispatch, refresh current PR HEAD/blob pins and recovery snapshot; reconcile any active/unknown operation; keep one active/unknown Kaggle run maximum.
+1. This superseded historical next-step record used state Dataset v5. Under the current owner correction, independent kernels may run in up to five slots; reconcile an active/unknown operation only before retrying that same kernel/target side effect.
 2. Inspect the v29 post-34667 quota-stop and the separate profile/community backlog trends from the verified receipt. Do not change UR-025, prompt, source access, or budget from this one partial run without a measured reason.
 3. Five comparable full runs and two consecutive post-tuning clean audits remain outstanding. Final-five backlog non-growth by community/profile is not proven. v29 improved effective backlog by 6 communities / 5 profiles, but produced zero new unique crawler IDs and is still partial. Runtime invocation-level Web Search/Web Fetch isolation remains open.
 4. Continue every Preview candidate's same-window authorized RKB search; no generic Web Search. A contextual-only result remains labelled contextual-only.
