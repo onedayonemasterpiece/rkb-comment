@@ -1,4 +1,36 @@
-# CURRENT OVERRIDE — crawler review: fresh-vs-review sampler telemetry proposed; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026)
+# CURRENT OVERRIDE — host OpenCode catalogue cross-check; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 03:48 EET)
+
+**Current Launcher window:** `3fc28806-7f73-4582-b3c1-08143ed84a8a`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`; this checkpoint is documentation-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
+
+## Coordination and recovery
+
+- Full Slack root `C0C8RT9JB2P/1798199123.337329` read before tools, all 426 replies and cursor pages exhausted. Prior handoff `1798248993.923569` released global, PG and FIOO without successor; this window claimed all three. START/TAKEOVER `1798249338.731139`; substantive FIOO/PG heartbeat `1798249568.693209`; FIOO independent source/receipt review `1798249627.692169`.
+- Recovery snapshot: `uncertain_operations=[]`; unrelated active work `work_289507498520b954c57b9a67` remains untouched. Peer-owned v31 staging `rkb-vk-comments-monitor-261225v31abc54b` is untouched and has no valid launch receipt/required outputs. Shared RKB worktree remains dirty/108 commits behind verified upstream; no workspace mutation.
+- No new valid comments monitor run. Do not infer a v31 provider run from staging or a builder's embedded push counter.
+
+## Latest real monitor checkpoint
+
+Latest checkpoint remains Notebook v30 / outer `rkb-vk-comments-monitor-261225v30bfc620` / inner `rkb-vk-monitor-20261225T162847Z`; provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`. State Dataset v6 `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`, SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. v30 is not a complete comparable cycle.
+
+## FIOO — fresh discovery, still NOT GRADUATED
+
+Unfiltered DevCoveer catalogue shows 96 OpenCode entries / nine free-marked; all nine advertise reasoning+tool-call but runtime is unknown, verification null and no cost/modalities fields exist. The provider-filtered catalogue request alone returned `catalog_unavailable`; the OpenCode user service is running. The nine host entries are discovery only; do not confuse `free=true` with effective zero cost or use host records as Kaggle model inventory.
+
+Exact Notebook source proves the successful Kaggle inventory branch has no fixed model-count ceiling and strictly requires complete zero text/cache/variant prices plus text input/output modalities. v30's Kaggle endpoint returned HTTP403 and therefore used the deliberately conservative primary+seven fallback (eight total); v30 raw ledger 49 = 37 success / 8 quota / 2 timeout / 2 invalid JSON. Historical Iceman was 429 then timeout, no success. Do not add it based on a catalogue label. Vision remains separate, configured/default IDs only, statically sliced to two; the host response gives no image modalities or price evidence. Do not remove this limit or route more models until authoritative image/default-variant price, modality, runtime and quality proof exists. No inference/probe/quota call was made.
+
+## PG — NOT READY
+
+The upstream producer still does not deliver the same-run mounted-Dataset observation + pin required by the existing native verifier. The comments Notebook binder remains unbound. Local funnel: 16 intents planned / 0 actual local OpenCode tool calls / 0 PG executions / 0 passages. Four Preview rows remain pending/unavailable, never `not_found`.
+
+## Safety and next action
+
+No Kaggle/Dataset/model/PG/SQL/restore/BGE/VK/ACL/credential/merge/deployment side effect. VK API requests=0; VK writes/comments/posts/replies=0. UR-025 and acceptance criteria remain unchanged; `goal_done=false`.
+
+Next: continue using ordinary workload receipts to qualify any candidates once peer-owned v31 staging has a clean handoff and a fresh exact run/checkpoint guard. Keep strict dynamic text pricing; do not infer price from the host catalogue. Vision remains pending until effective image/variant billing and capability are evidenced. PG remains fail-closed until actual controller-issued mount observation + pin are present. See Worklog §9.98, Restore Context §9.98 and Free Model Inventory §24.
+
+---
+
+# HISTORICAL HANDOFF — window 2e632866-3c52-4859-8851-4f67b45e583d (superseded by current window 3fc28806)
 
 **Current Launcher window:** `2e632866-3c52-4859-8851-4f67b45e583d`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `9c0798635c029c76aee7660fdc4069b93fdc0706`; this checkpoint is documentation-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
 
@@ -33,6 +65,7 @@ No code, Notebook, test, model, prompt, routing, budget or runtime changes were 
 Next step: obtain an independent review of the four additive crawler state counters. If supported, implement the smallest telemetry-only diff with source↔Notebook synchronization and exact-HEAD regression tests; preserve crawler-first ordering and all queue/quality semantics. Then continue the owner-supported run-attested local PG composition work. Do not touch peer-owned v31 staging or launch a run without its owner handoff and a fresh exact input/readback guard.
 
 See root Worklog §9.97 and Restore Context §9.97 for this window's complete evidence, metrics, source review and exact IDs.
+
 
 ---
 

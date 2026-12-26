@@ -1,3 +1,11 @@
+## Latest operational status — 26 December 2026 (window `3fc28806-7f73-4582-b3c1-08143ed84a8a`; FIOO host-catalogue reconciliation)
+
+PR #1 was read OPEN/unmerged at entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`; this is documentation-only. Executable anchor `a3d8e0ddef6b981fad541b50e0e34990b088b99` and exact 142/142 CI evidence on that anchor are unchanged. Latest real monitor remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; v31 remains peer-owned staging only.
+
+Fresh DevCoveer general OpenCode catalogue: 96 records / nine marked `free=true`; all nine advertise reasoning/tool-call, but all have runtime unknown, `verifiedAt=null`, and no cost or modality fields. The provider-filtered list surface returned `catalog_unavailable`; the service remains active and the general list succeeded. A free label is not a zero-cost receipt. Exact Kaggle v30 inventory was HTTP403 and used its strict historical eight-model fallback; its raw ledger was 49 = 37 success / 8 quota / 2 timeout / 2 invalid JSON. Current source has an uncapped strict-priced dynamic text branch on successful Kaggle catalogue responses; do not widen fallback based on host metadata. Vision remains a static two-ID path and cannot be widened without image/variant pricing, modality and runtime/quality evidence. FIOO NOT GRADUATED.
+
+PG NOT READY: local funnel remains 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four UR-025 candidates pending/unavailable. All UR-025 predicates and shortlist rules remain unchanged. No Kaggle, inference, PG, VK API/write, ACL, merge or deployment side effect; VK requests0/writes0; `goal_done=false`. See Worklog §9.98, Restore Context §9.98 and Free Model Inventory §24.
+
 ## Latest operational status — 26 December 2026 (window 2e632866-3c52-4859-8851-4f67b45e583d; monitor/crawler telemetry review)
 
 PR #1 OPEN/unmerged at entry HEAD `9c0798635c029c76aee7660fdc4069b93fdc0706`; documentation-only checkpoint. Executable Notebook/module/test pins remain unchanged at the accepted anchor; 142/142 CI evidence applies only to that exact anchor, not as a new CI or runtime claim.
