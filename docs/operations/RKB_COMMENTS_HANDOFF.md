@@ -32,6 +32,8 @@ No code, Notebook, test, model, prompt, routing, budget or runtime changes were 
 
 Next step: obtain an independent review of the four additive crawler state counters. If supported, implement the smallest telemetry-only diff with source↔Notebook synchronization and exact-HEAD regression tests; preserve crawler-first ordering and all queue/quality semantics. Then continue the owner-supported run-attested local PG composition work. Do not touch peer-owned v31 staging or launch a run without its owner handoff and a fresh exact input/readback guard.
 
+See root Worklog §9.97 and Restore Context §9.97 for this window's complete evidence, metrics, source review and exact IDs.
+
 ---
 
 # HISTORICAL HANDOFF — no supported single-attach comments-run restore composition; superseded by window 2e632866 (26 December 2026)
