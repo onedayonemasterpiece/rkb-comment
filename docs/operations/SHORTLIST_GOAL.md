@@ -1,6 +1,6 @@
 ## Latest operational status — 26 December 2026 (window 9196104a-c436-431e-b1ec-222bc5ed2b74; target v32 PARTIAL; Dataset v8 READY; exact PR CI 145/145 PASS; generic op_af is not target-monitor evidence; PG NOT READY; FIOO NOT GRADUATED)
 
-PR #1 remains OPEN/unmerged at exact HEAD `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`. Exact push CI #427 / run `51985088781` / job `160730208636` passed compileall and 145/145 tests. Current module/Notebook/monitor-test/wiring-test blobs: `6cb51cb80aa1ff883c328888e2a02a49ed2f7620` / `741d09330e42bb71bc37dba424f98cce65e3e6ab` / `afe0abd323ed0b5d73a4169a83cff68de90c0484` / `5d6a2d3327e519aec763e2979297439c6ebccf62`. The new item-local continuation for `opencode_invalid_output` without retry metadata is implemented and its regression passed; other failures keep their prior fail-stop behavior.
+PR #1 remains OPEN/unmerged. The exact source/test HEAD used by CI #427 is `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`; the current PR branch has advanced by this documentation-only checkpoint. Exact push CI #427 / run `51985088781` / job `160730208636` passed compileall and 145/145 tests. Current module/Notebook/monitor-test/wiring-test blobs: `6cb51cb80aa1ff883c328888e2a02a49ed2f7620` / `741d09330e42bb71bc37dba424f98cce65e3e6ab` / `afe0abd323ed0b5d73a4169a83cff68de90c0484` / `5d6a2d3327e519aec763e2979297439c6ebccf62`. The new item-local continuation for `opencode_invalid_output` without retry metadata is implemented and its regression passed; other failures keep their prior fail-stop behavior.
 
 Official Kaggle CLI reports the exact comments-monitor kernel `zigomaro/rkb-vk-comments-monitor` (ID154177798) COMPLETE. Latest target run remains v32: provider COMPLETE, inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` on mismatched post_id for post3184; not a full comparable cycle. Latest valid input checkpoint for the next run is Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY; exact SQLite 1,949,696 bytes / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`, integrity OK and metrics exact.
 
@@ -9,8 +9,6 @@ Official Kaggle CLI reports the exact comments-monitor kernel `zigomaro/rkb-vk-c
 PG remains NOT READY: no authenticated same-run mounted Dataset observation reaches the native consumer; local OpenCode/PG calls, executions and passages remain 0, eligible candidates pending/unavailable. FIOO remains NOT GRADUATED: 96 host catalog models / nine free-marked, no runtime/cost/task verification receipt; no inference probes or paid calls. FQO is separately held by window `a506cb79-4694-4865-931f-d721bdfca1a8`.
 
 All original UR-025 predicates and full acceptance criteria below remain unchanged. No Kaggle v33 run has been launched in this update; the next increment must use exact PR source pins and Dataset v8 SQLite bytes/SHA through the existing RKB launcher, with full outputs and readback. `goal_done=false`.
----
-
 ---
 
 ## Superseded operational status — v32 RUNNING snapshot at 15:37Z (superseded by terminal PARTIAL result below)

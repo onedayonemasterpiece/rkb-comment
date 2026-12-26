@@ -16,7 +16,7 @@
 
 ## Exact PR code and CI
 
-- PR #1 OPEN/unmerged at exact HEAD `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`.
+- PR #1 remains OPEN/unmerged. The exact source/test HEAD used by CI #427 is `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`; the current PR branch has advanced by this documentation-only checkpoint. No executable files changed.
 - Exact push workflow #427 / run `51985088781`, job `160730208636`: success; compileall and all **145/145** unit tests passed (0.900s).
 - Current blobs: module `6cb51cb80aa1ff883c328888e2a02a49ed2f7620`; Notebook `741d09330e42bb71bc37dba424f98cce65e3e6ab`; monitor tests `afe0abd323ed0b5d73a4169a83cff68de90c0484`; wiring tests `5d6a2d3327e519aec763e2979297439c6ebccf62`.
 - Item-local triage error recovery is IMPLEMENTED and tested: only `opencode_invalid_output` without retry metadata continues; affected post remains pending/audited, attempt budget is charged, run stays PARTIAL. Other quota/timeout/transport/VK stop paths remain fail-closed. Test `test_invalid_post_triage_output_does_not_stop_later_wall_work` passed in #427.
@@ -33,8 +33,6 @@
 Build the next monitor increment from exact current PR/module/Notebook/test pins and Dataset v8 SQLite bytes/SHA, using the existing launcher and its persisted `launch-intent.json`. First reconcile only the target comments-kernel operation/run lineage; keep the unrelated `op_af...` operation separate. Do not claim a new launch or checkpoint until the existing launcher/provider receipt and all required outputs plus exact SQLite readback are present. No PR merge/deployment without the owner's explicit instruction.
 
 This window made no source/Notebook/test edit, Kaggle push/run, Dataset write, inference, PG/SQL/restore/BGE action, VK request/write, credential/ACL change, merge or deployment. VK requests/writes=0. Full goal remains active; `goal_done=false`.
-
----
 
 ---
 
