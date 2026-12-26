@@ -6,7 +6,7 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Latest operational status — 26 December 2026 (window adbce011; PG producer proposal, v30 ledger audit)
+## Previous operational status — 26 December 2026 (window adbce011; superseded by ffbd3eb2)
 
 PR #1 remains OPEN/unmerged. The accepted code/test anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`; workflow `51864760873` / job `160347774925` passed compileall and 142/142 tests on that exact code HEAD. The telemetry implementation records `task_type` at all six raw-attempt terminal branches and `variant=null`; however, **the historical v30 receipt predates that change and all 49 raw rows lack task_type**. Its rollup has 49 attempts across 20 groups: 37 success / 8 quota / 2 timeout / 2 invalid JSON, task groups source25/post22/vision2. A post-fix real run is required; no runtime claim is made from the old rollup.
 
@@ -17,6 +17,13 @@ PG source review on upstream `regional-knowledge-base/main@3094559c08d260266079f
 FIOO remains NOT GRADUATED. v30 in-Notebook inventory returned HTTP403 and the seven fallback candidates lack runtime verification and output/variant price evidence; host-catalogue free flags are not runtime/cost proof. No inference/quota probes or paid calls were made. A real post-fix receipt and ordinary workload evidence across model candidates remain required.
 
 No Kaggle/Dataset/inference/PG/SQL/VK/ACL/merge/deployment side effect in this window; VK writes=0. Shared dirty DevCoveer workspace and peer-owned v31 staging were left untouched. UR-025 and every acceptance criterion below remain unchanged; `goal_done=false`. See Worklog §9.90, current handoff and Restore Context §9.90.
+
+## Latest operational status — 26 December 2026 (window ffbd3eb2; monitor/crawler, PG and FIOO review)
+
+PR #1 remains OPEN/unmerged; executable code/test/Notebook pins are unchanged since a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873 / job 160347774925, compileall and 142/142 tests). Independent exact-source review found no new monitor/crawler cursor/retry/fairness defect. Latest data remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit. Monitor: registry209; rosters communities122→123, profiles98→99; 19 wall pages/1,900 items/19 first-seen; 19 triage attempts/18 assessed/1 incomplete; gate4/0; Preview4. Crawler: communities112→130 (+18), profiles436→436; 20 attempts/19 completed/1 blocked/90 posts; source triage19/19, 0 errors; community effective pending72→86 (+14), profile374→368 (−6), net+8. The community rise reconciles to 18 discoveries and seven sample assessments, leaving 11 new + 3 review; this is visible intake/capacity pressure, not queue loss. Keep crawler-first and do not tune a single partial run.
+
+PG NOT READY: reuse current dataset_verify path only after actual same-run provider Dataset ref/version/mount path is bound to run_id/notebook_version and proven identical to native verifier input. Funnel16 planned/0 actual local calls/0 PG calls/0 passages; four Preview candidates pending/unavailable. FIOO NOT GRADUATED: v30 raw49 rows predate task_type telemetry; post-fix code/tests pass, but post-fix live receipt plus runtime/cost/capability evidence remain required. No Kaggle/inference/PG/VK/ACL/credential/merge/deploy side effects; VK requests0/writes0. Shared dirty workspace and peer v31 staging untouched. UR-025 acceptance unchanged; goal_done=false. See Worklog §9.91, current Handoff and Restore Context §9.91.
+
 
 ## Historical operational status — window d5d2cce3 (superseded by current status above)
 

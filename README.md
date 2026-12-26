@@ -148,3 +148,10 @@ The latest checkpoint is still v30 (provider COMPLETE, inner PARTIAL) with exist
 The current RKB source architecture requires run-scoped Dataset attestation, mounted byte/SHA verification and the existing authenticated WSS native restore owner before `TargetRuntime` exposes its single `rkb_reader` pool. Stage0 does observe Dataset metadata before launch and the lower-level worker can verify a mounted DatasetBasePin, but the current production WSS dispatcher intentionally sends a signed download_ticket instead; test_kaggle_recovery_phases.py explicitly asserts dataset_base/dataset_observation are absent. The controller does not produce the separate run-scoped mounted attestation required by comments acceptance. OpenCode V2 officially documents `mcp.servers` with local stdio and remote Streamable HTTP; a same-process Notebook loopback endpoint is only a candidate, pending exact OpenCode 2.6.7 discovery and model-originated invocation testing. Do not count Python prefetch or external ChatGPT MCP as local PG evidence.
 
 The full dated source trace and next checks are in [RKB_COMMENTS_WORKLOG.md §9.65](RKB_COMMENTS_WORKLOG.md). The goal remains active; no PG/VK writes, new Kaggle run, merge or deploy.
+
+
+## Latest continuation checkpoint — 26 December 2026
+
+Latest real monitor remains v30 / Dataset v6 (provider COMPLETE, inner monitor PARTIAL at provider_free_limit). Exact-source review found no new cursor/retry/fairness defect; current stable-ID resume and source/relationship rotation tests remain in place. V30 crawler effective pending backlog rose by 8 because 18 new community sources were discovered while seven community samples were assessed; profile backlog fell by 6. Preserve crawler-first scheduling and resumable queues; do not tune from one partial run.
+
+PG remains NOT READY pending actual same-run provider Dataset mount observation via existing dataset_verify. FIOO remains NOT GRADUATED pending a post-fix raw-call receipt and runtime/cost/capability evidence. See Worklog §9.91, current handoff and Restore Context §9.91. Goal active; goal_done=false.

@@ -1,4 +1,42 @@
-# CURRENT OVERRIDE — PG `dataset_verify` observation proposal; FIOO raw-ledger audit; v30/Dataset v6 remains latest (26 December 2026)
+
+# CURRENT OVERRIDE — monitor/crawler review; PG/FIOO cross-review; v30/Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** ffbd3eb2-e27a-49a4-848d-d29bdc722c9c, lane comments. **PR #1:** OPEN/unmerged; entry HEAD 841e8a442a4345a8a76b93ac6b76172178cc7ec6; docs checkpoint below is a guarded fast-forward descendant. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873, job 160347774925, compileall + 142/142 tests pass). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run.
+
+## Coordination and workspace
+
+- Slack root C0C8RT9JB2P/1798199123.337329 was completely read: latest 401 replies / 8 pages, terminal no-more-messages. Global heartbeat was fresh at entry; this window did not take global driver. PG/FIOO were released without successors and independently claimed here; claim 1798242808.941319, review/heartbeats 1798243213.335559.
+- Primary focus monitor/crawler correctness. Exact review found no new cursor/retry/fairness bug; do not duplicate mechanisms or add budget/queue/retry without comparable evidence.
+- Shared workspace remains dirty at main@2fe836d741b45c821fbc4ebca245c6e269e0855f, digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581; peer-owned v31 staging untouched. Recovery uncertain_operations=[].
+
+## Latest v30 run and metrics
+
+- Outer rkb-vk-comments-monitor-261225v30bfc620; inner rkb-vk-monitor-20261225T162847Z; provider COMPLETE / inner PARTIAL at monitor_wall_triage/provider_free_limit. Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@6 READY.
+- Launcher receipt SHA ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936 / 68,683 bytes; run receipt SHA 3b4135fe81ad7481859c67c414891b4dca08bd1571671d464075205aa4acc036 / 18,604 bytes / 602 lines. Observer job_07df84b87ae16e8daea1d552 and state publisher job_9303a0420faf03213032478a succeeded. SQLite 1,572,864 bytes / SHA 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; official SDK publisher receipt verified exact bytes/integrity/metrics equality. Local project-probe DB stat/hash returned protected secret_path; no retry via equivalent path.
+- Monitor: registry209; roster communities122→123 / profiles98→99; selected14/14, scanned10/9; wall19 pages/1,900 items/19 first-seen; post triage19 attempted/18 assessed/1 incomplete; keep/maybe/exclude4/4/10; UR-025 gate4/0; Preview4.
+- Crawler: communities112→130 (+18), profiles436→436; 20 sample attempts/19 completed/1 blocked/90 posts; source triage19/19, 0 errors. Community effective pending72→86 (+14), profiles374→368 (−6), net+8. Eighteen new community discoveries and seven sample assessments (1 included/3 review/3 excluded) leave 11 new + 3 review community rows; this is visible intake/capacity pressure, not queue loss. Physical OpenCode requests49 (source25/post22/vision2): 37 success/8 quota/2 timeout/2 invalid JSON. No budget change on one partial run; preserve crawler-first and pending rows.
+
+## Exact monitor/crawler review
+
+Module 325771531ec6f5e9f41788ce3adca4b0a50cc31a, tests a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242, Notebook 4c69ab07bfb22883e31ec7257807f3d79a98e264, wiring tests 1020bc206975c73f2420905be0e3d6fe8f071f58. Existing collect_wall resumes pending IDs behind cursor via owner-scoped wall.getById, persists deferred first-seen rows and alternates retry/fresh. Tests cover behind-cursor recovery, one-item alternation and per-source wall budgets. Source selection interleaves communities/profiles; pending profile sampling rotates relations; crawler precedes wall triage. No new defect or code diff proposed.
+
+## PG — NOT READY
+
+Reuse of current dataset_verify job/result plus authenticated WSS is the minimal plausible path. Require actual same-run provider-attached Dataset ref/version/mount path bound to exact run_id and saved notebook_version. Checkpoint-declared values/download_ticket are not independent observation. Prove actual KaggleHub version and exact native verifier mount path under /kaggle/input (direct child, no symlink) or reject. No code/restore. Funnel16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four candidates pending/unavailable.
+
+## FIOO — NOT GRADUATED
+
+V30 raw49 records predate task_type attribution. Exact post-fix a3d8e0d code records task_type at dispatch and terminal branches, variant=null, with 142/142 tests passing. New post-fix ordinary receipt needed. Catalogue96/nine free-marked does not prove runtime/cost/capabilities; no price proof, probes or paid inference.
+
+## Next and status
+
+No Kaggle/provider/Dataset/inference/PG/SQL/restore/BGE/VK API/ACL/credential/merge/deploy side effects; VK requests0, writes0. Next: wait for peer-owned v31 handoff, retain v30/v6, observe comparable full cycles, prove PG mount identity through existing dataset_verify, obtain post-fix FIOO receipt. This window releases PG and FIOO without successor; next window must full-read Slack and reclaim if stale. Goal active/incomplete; goal_done=false.
+
+---
+
+## Previous override (superseded by this checkpoint)
+
+## Previous override — PG dataset_verify observation proposal; FIOO raw-ledger audit; v30/Dataset v6 remains latest (superseded)
 
 **Current Launcher window:** `adbce011-46de-41d8-bfbe-c55450f48f6b`, lane `comments`. **PR #1:** OPEN/unmerged; current docs-only checkpoint is a descendant of `65fdbffe1e3407cc39983e354d1d3fcfe7c3c62a`; fetch the live PR/branch HEAD before any later branch-dependent action. **Accepted code/test anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (workflow `51864760873`, job `160347774925`, compileall + 142/142 tests pass). **Latest real data checkpoint:** v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; no new run in this window.
 
