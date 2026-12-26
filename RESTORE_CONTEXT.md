@@ -3885,3 +3885,14 @@ Canonical Slack thread C0C8RT9JB2P / 1798199123.337329 fully read (885 messages,
 - Current Handoff refreshed in commit d28fce9668943f671df2598b53305bca3afdccd7.
 
 No VK writes, paid inference, ACL/credential change, production PG mutation, Dataset mutation, PR merge or deployment. Goal remains active/incomplete.
+
+
+## 9.149 — Role expiration and recurring prompt amendment — 27 December 2026
+
+At 2026-12-26 23:06:25 UTC, full Slack thread snapshot contained 886 messages and no message newer than #217 START 1798326007.910229 (23:00:07 UTC). This means Global Driver had no role-specific evidence for more than five minutes; PG last evidence 1798325861.430619 (22:57:41 UTC) was stale; FIOO handoff 1798325629.289769 (22:53:49 UTC) was already 6m18s old at #217 START but was incorrectly called live; FQO had explicitly relinquished 1798325531.415139 without successor. All four roles are therefore stale/unowned at this snapshot unless newer claims appear. Use Slack timestamp epoch UTC, not body timestamps.
+
+The existing Task Launcher goal was updated at 23:06:24 UTC, interval 12m, active/enabled, prompt length 15,553 chars vs 10,883. It now explicitly requires UTC ts age calculation; immediate takeover of every relevant unowned/stale/handoff role; distinguishing delivery/model/role/provider liveness; launcher started/progress/done reporting; an explicit ACTIVE/UNKNOWN / RUN-READY / BLOCKED main monitor action each window; exact source-pinned Notebook build/validation/push/watcher/output flow; and role-specific data feeds after each run. Old #217 chat URL is the goal lane initial_chat_url, to close only after real successor delivery. At snapshot, run_count=217, last job #217, next scheduled launch=23:09:23 UTC; no successor is yet confirmed.
+
+Main monitor v35 remains RUNNING at exact poll20 / 23:06:25 UTC; watcher job job_95633f4d3ed01a634296b07a, operation op_60186a8ef8cea719e0491a39; no terminal output receipt. Do not duplicate-push the same kernel. The item-local provider_free_limit fix is CI green but is not in this run.
+
+Worklog §9.149 and the leading CURRENT OVERRIDE in Handoff carry the exact snapshot and next takeover. PR #1 remains open/unmerged. No VK writes, paid inference, ACL/credential changes, production PG mutations, Dataset mutations, merge or deployment.
