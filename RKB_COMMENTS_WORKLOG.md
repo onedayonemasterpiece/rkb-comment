@@ -5746,3 +5746,39 @@ The owner asked to make next-version assembly accountability explicit without ad
 - No Kaggle action, Dataset mutation, inference, PG/SQL/restore/BGE operation, VK API request/write, code change, PR merge or deployment was performed for this documentation correction. VK requests=0; VK writes=0.
 - PR #1 stays OPEN/unmerged and goal_done=false.
 
+## 9.138 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A fixture-wiring repair and PG base-snapshot manifest receipt — 26 December 2026
+
+### Coordination and role ownership
+- The canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read through terminal pagination before any project/GitHub/Kaggle action; the terminal response explicitly said there were no more messages. The first page was reread, and a second read followed the role claims. All coordination stayed in this root thread.
+- At entry the last global-driver heartbeat was older than five minutes; PG steward had no evidence-bearing heartbeat newer than five minutes; FIOO/FQO heartbeat was also stale. This window independently claimed Global Driver, PG, FIOO and FQO at Slack message 1798313655.113479. A post-claim thread reread found no later competing claim. Evidence/proposal heartbeat was posted at 1798313903.537879; the PG base-control result and next step at 1798314531.822019.
+- No new coordination infrastructure or channel was created.
+
+### Main monitor / checkpoint
+- Official Kaggle CLI: existing monitor `zigomaro/rkb-vk-comments-monitor` (ID154177798) = `KernelWorkerStatus.COMPLETE`; separate `zigomaro/rkb-bge-m3-cpu` = `RUNNING`. The latter does not block an independent lab kernel under the owner-approved five-slot rule.
+- The latest run remains outer `rkb-vk-comments-monitor-261226v32p3dbbd1`, inner `rkb-vk-monitor-20261226T152934Z`; provider COMPLETE but inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` (mismatched `post_id` for post3184). It is not a comparable full cycle.
+- Last accepted checkpoint remains state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY, 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`. The newly fetched v32 diagnostic SQLite has no approved exact byte/SHA readback; keep it unpromoted. Local RKB/OpenCode calls, PG executions and passages remain 0; eligible candidate `vk:-182466768:1390` remains pending/unavailable, not `not_found`.
+
+### PG/OpenCode Stage A — exact failure and minimal repair
+- Upstream repository `onedayonemasterpiece/regional-knowledge-base`, base main `6baac843d78c26001c670147131c5e77495e1aac`; Stage A branch `chatgpt/rkb-pg-stage-a-gold-20261226`, Draft PR #975.
+- Initial Stage A commit `c6077cbd862cf46d868b118dbe540ab5a899f37a` added only the two-source/six-passage/six-case synthetic gold manifest and a disposable-PG17/pgvector test that invokes the real `fused_search()`.
+- Initial CI run `51996940449`: Python3.13 job `160767886584` failed at pytest fixture setup with exact error `fixture 'database' not found`; summary `4607 passed, 42 skipped, 1 error`. Python3.12 job `160767886788` was cancelled by fail-fast; it did not independently fail. The test module imported `catalog_database` and `connect` but omitted the base `database` fixture that `catalog_database(database)` depends on.
+- Minimal one-line repair only: import `database` alongside `catalog_database, connect`. Current repaired PR #975 HEAD is `7365606d883fea21c04faccbd5553fcdbf186f63`; changed test blob is `0c32bfcae4851c72d91f55ce29a1885a438a6540`; readback confirms `from test_kaggle_pg_driver import catalog_database, connect, database`. No SQL, production code, extra DB/service, or second fixture implementation changed.
+- GitHub Actions run/status lookup on repaired HEAD returned no push run, no pull_request run, and no combined status at the time checked. Therefore the repair is authored/read back but **not CI-verified**; Stage A is not accepted. The initial failing run is not evidence for the repaired SHA.
+- Exact-commit local test was not run: DevCoveer `managed_worktree create` denied with `capacity: too many active managed worktrees for this project` (operation `op_14b5133e9f9bc837dd33294a`). The dirty shared main checkout at `2fe836d741b45c821fbc4ebca245c6e269e0855f` was not switched, reset, cleaned or modified. A Git fetch of the Stage A branch succeeded without updating checkout (operation `op_f1ec80a3801b75ac43080902`).
+
+### PG/OpenCode Stage B — official Dataset base metadata read
+- Official Kaggle CLI reports private Dataset `zigomaro/rkb-pg-checkpoints` status `ready`, lastUpdated `2026-12-25T04:27:16.873000Z`. The CLI metadata does not expose a numeric Dataset version; version remains UNKNOWN and must not be inferred from lastUpdated.
+- Only small control files were downloaded with official Kaggle CLI; no full journal and no large blob:
+  - `base-manifest.json`: 2,769 bytes, SHA-256 `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`.
+  - `source-control.json`: 17,798 bytes, SHA-256 `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`.
+- Manifest pins base blob `pg-f804c16bc7bf6e73e969117f6a64d00fc5e342f502ad704af49d1a3cf20ff3dd.blob`, 8,666,624,000 bytes, SHA-256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`; PG 17.11, pgvector 0.8.4, schema version49, 1,766 files, database generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, system identifier `7698857692079288380`, applied sequence 66,843.
+- Source control matches generation/schema/sequence; 140 source heads, sequences range568–66843, 24 routes. Newer missing pages are NOT IN SNAPSHOT/UNKNOWN, never `not_found`.
+- The 8.67GB blob has not been downloaded or verified; `pg_verifybackup` has not been run; PostgreSQL/pgvector have not been restored or started; no local RKB CLI/custom OpenCode tool exists yet. The provisional lab kernel slug `zigomaro/rkb-pg-opencode-lab` is absent from owner-scoped `kernels list --mine --search`; no lab push/run exists. The owner correction supersedes the older same-run mount-attestation and serial-run blockers: the independent lab may proceed alongside BGE, uses base snapshot → local PG/pgvector → full local RKB CLI → OpenCode local custom tool; no MCP server/HTTP endpoint in Notebook and no Python prefetch. Stage B/C remain incomplete, but not blocked by another kernel's RUNNING status.
+- Downloaded local control artifacts are untracked under `artifacts/codex/kaggle/rkb-comment/pg-opencode-lab-20261226/`; no tracked file, Dataset, production DB, or source was changed.
+
+### FIOO/FQO, safety and completion
+- FIOO remains NOT GRADUATED: monitor catalogue had HTTP403 and fallback text pool8; runtime/cost/variant/task/capability/quality proof and raw-ledger reconciliation remain outstanding. No inference probe or paid call.
+- FQO made no filter/UR-025 change. Baseline remains a selected sample, not population recall evidence; raw audit retention remains UNKNOWN.
+- Main PR #1 in `onedayonemasterpiece/rkb-comment` was OPEN/unmerged at docs HEAD `376d80fa750596e921c350a569bfda0fa5032a44`; executable pins remained module `37eaad06663283fe23b84a3819eb2fcbd5ce509e`, monitor tests `ffd998d3128bf22238ac1e00b86e8031f7da287a`, Notebook `0f2259d0b86f746b7fc47736ae754f2c4fc54a5e`, wiring tests `93ab51018d68569f6b0c7974f86c33cd54304e52`; Notebook SOURCE_COMMIT `ab90bdd2365033c964fc0a3f2cc7de4e9593bc9b`. This entry records current state; documentation synchronization does not alter executable pins.
+- This window made no monitor push/run, Dataset upload/version, full blob download, model inference, PG restore/start, VK API request/write, credential/ACL change, PR merge or deployment. VK requests0, VK writes0. Overall goal remains active/incomplete: `goal_done=false`.
+
