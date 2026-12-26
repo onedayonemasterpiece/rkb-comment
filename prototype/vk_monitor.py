@@ -1387,10 +1387,11 @@ class Portfolio:
                 inserted += cur.rowcount
         return inserted
 
-    def reconcile_noncompliant_pending_candidates(self) -> dict[str, Any]:
-        """Quarantine legacy pending rows that cannot pass UR-025 without losing provenance."""
+    def _reconcile_noncompliant_pending_candidates_in_transaction(
+        self, now: str
+    ) -> dict[str, Any]:
+        """Quarantine non-UR-025 pending rows within the caller's transaction."""
         request_key = "system:ur025-legacy-reconcile:v1"
-        now = now_utc()
         rows = self.db.execute("""
           SELECT q.candidate_id,q.owner_id,q.post_id,p.triage_json,e.stage AS effect_stage
           FROM candidate_queue q
@@ -1400,52 +1401,56 @@ class Portfolio:
           ORDER BY q.created_at,q.candidate_id
         """).fetchall()
         reconciled = []
-        with self.db:
-            for row in rows:
-                original_triage_json = row["triage_json"] or "{}"
-                try:
-                    wrapper = json.loads(original_triage_json)
-                except (TypeError, ValueError):
-                    wrapper = {}
-                triage = (
-                    wrapper.get("opencode")
-                    if isinstance(wrapper, Mapping) and isinstance(wrapper.get("opencode"), Mapping)
-                    else wrapper
-                )
-                if high_confidence_comment_candidate(triage if isinstance(triage, Mapping) else {}):
-                    continue
+        for row in rows:
+            original_triage_json = row["triage_json"] or "{}"
+            try:
+                wrapper = json.loads(original_triage_json)
+            except (TypeError, ValueError):
+                wrapper = {}
+            triage = (
+                wrapper.get("opencode")
+                if isinstance(wrapper, Mapping) and isinstance(wrapper.get("opencode"), Mapping)
+                else wrapper
+            )
+            if high_confidence_comment_candidate(triage if isinstance(triage, Mapping) else {}):
+                continue
 
-                existing = self.db.execute(
-                    "SELECT decision FROM candidate_reviews WHERE candidate_id=?",
-                    (row["candidate_id"],),
-                ).fetchone()
-                if existing:
-                    queue_status = "reviewed" if existing["decision"] == "draft" else "abstained"
-                else:
-                    review = {
-                        "decision": "abstain",
-                        "abstain_reason": "legacy_pending_candidate_does_not_pass_UR-025",
-                        "gate": "UR-025",
-                        "original_triage_json": original_triage_json,
-                        "effect_stage": row["effect_stage"],
-                    }
-                    self.db.execute("""
-                      INSERT INTO candidate_reviews(candidate_id,request_key,decision,result_json,reviewed_at)
-                      VALUES(?,?,?,?,?)
-                    """, (
-                        row["candidate_id"], request_key, "abstain",
-                        json.dumps(review, ensure_ascii=False, sort_keys=True), now,
-                    ))
-                    queue_status = "abstained"
+            existing = self.db.execute(
+                "SELECT decision FROM candidate_reviews WHERE candidate_id=?",
+                (row["candidate_id"],),
+            ).fetchone()
+            if existing:
+                queue_status = "reviewed" if existing["decision"] == "draft" else "abstained"
+            else:
+                review = {
+                    "decision": "abstain",
+                    "abstain_reason": "legacy_pending_candidate_does_not_pass_UR-025",
+                    "gate": "UR-025",
+                    "original_triage_json": original_triage_json,
+                    "effect_stage": row["effect_stage"],
+                }
+                self.db.execute("""
+                  INSERT INTO candidate_reviews(candidate_id,request_key,decision,result_json,reviewed_at)
+                  VALUES(?,?,?,?,?)
+                """, (
+                    row["candidate_id"], request_key, "abstain",
+                    json.dumps(review, ensure_ascii=False, sort_keys=True), now,
+                ))
+                queue_status = "abstained"
 
-                updated = self.db.execute("""
-                  UPDATE candidate_queue
-                  SET status=?,claim_request_key=NULL,lease_until=NULL,updated_at=?
-                  WHERE candidate_id=? AND status='pending'
-                """, (queue_status, now, row["candidate_id"]))
-                if updated.rowcount:
-                    reconciled.append(str(row["candidate_id"]))
+            updated = self.db.execute("""
+              UPDATE candidate_queue
+              SET status=?,claim_request_key=NULL,lease_until=NULL,updated_at=?
+              WHERE candidate_id=? AND status='pending'
+            """, (queue_status, now, row["candidate_id"]))
+            if updated.rowcount:
+                reconciled.append(str(row["candidate_id"]))
         return {"count": len(reconciled), "candidate_ids": reconciled}
+
+    def reconcile_noncompliant_pending_candidates(self) -> dict[str, Any]:
+        """Quarantine legacy pending rows that cannot pass UR-025 without losing provenance."""
+        with self.db:
+            return self._reconcile_noncompliant_pending_candidates_in_transaction(now_utc())
 
     def list_pending_candidates(self, limit: int = 30) -> list[dict[str, Any]]:
         if type(limit) is not int or not 1 <= limit <= 100:
@@ -1488,6 +1493,7 @@ class Portfolio:
                       WHERE status='claimed' AND claim_request_key=?
                     """, (stamp, request_key))
                     self.db.execute("UPDATE candidate_claims SET status='expired' WHERE request_key=?", (request_key,))
+                    self._reconcile_noncompliant_pending_candidates_in_transaction(stamp)
                     self.db.commit()
                     return {"request_key": request_key, "status": "expired", "lease_until": existing["lease_until"], "candidates": []}
                 self.db.commit()
@@ -1508,6 +1514,8 @@ class Portfolio:
             """, (stamp, stamp))
             for row in expired:
                 self.db.execute("UPDATE candidate_claims SET status='expired' WHERE request_key=? AND status='active'", (row[0],))
+            # Reapply the same UR-025 gate after expired claims are requeued and before a new claim is formed.
+            self._reconcile_noncompliant_pending_candidates_in_transaction(stamp)
 
             rows = self.db.execute("""
               SELECT q.candidate_id,p.*,s.title AS source_title,s.audience,s.last_contact,
