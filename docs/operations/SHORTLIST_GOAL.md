@@ -8,7 +8,7 @@ Read-only official Kaggle CLI authentication is confirmed on DevCoveer: the sepa
 
 Current side-effect gate: Direct Ops operation op_7951ee631a9d480e0a8bfadc is recorded as run_tool/invalid_input after60ms, no job_id/work_id, exact state outcome_unknown. operation_get/result agree, native job_list shows no corresponding job, yet recovery_snapshot returns safe_to_start_new_side_effect=false. Exposed project_probe/project_action operations have no resolution mutation. Do not retry, change request keys or start a v32 helper/run until system-native recovery clears this exact uncertainty.
 
-Acceptance remains active: five comparable full cycles, two consecutive post-tuning clean audits, final-five backlog non-growth, source-isolation post-fix runtime evidence, same-run native PG restore/readiness and local OpenCode passage evidence, complete zero-cost pool verification remain outstanding. UR-025 predicates unchanged. See Worklog §9.123, current Handoff and Restore Context. goal_done=false.
+Acceptance remains active: five comparable full cycles, two consecutive post-tuning clean audits, final-five backlog non-growth, same-run native PG restore/readiness and local OpenCode passage evidence, and complete zero-cost pool verification remain outstanding. Source-isolation criterion 9 remains PASS based on the v30 post-run evidence in Worklog §9.113; this window made no new runtime claim. UR-025 predicates unchanged. See Worklog §9.123, current Handoff and Restore Context. goal_done=false.
 
 ## Latest operational status — 26 December 2026 (window 37bbd09b-de47-4383-b326-7576eca81ebd; v31 provider COMPLETE / inner PARTIAL; Dataset v7 READY; PG NOT READY; FIOO NOT GRADUATED)
 
