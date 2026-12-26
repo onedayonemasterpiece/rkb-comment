@@ -3714,3 +3714,19 @@ This entry supersedes the older §9.139 statement that the lab kernel had not be
 - Observe exact lab kernel v1 until terminal; read provider output files/logs and distinguish complete/partial/failure. Do not retry while QUEUED/active. If it passes content verification/extraction, proceed to native PG17.11+pgvector0.8.4 tools, `pg_verifybackup`, isolated restore/start, then the full RKB CLI and OpenCode local custom tool.
 - Observe GitHub workflow `51999878271` on exact SHA `262b451d...`; record terminal outcomes for both runtimes before declaring Stage A acceptance.
 - Do not merge PR #1, deploy, publish to VK or issue VK writes. Goal remains incomplete (`goal_done=false`).
+## 9.141 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A Python3.13 PASS — 26 December 2026
+
+### Stage A exact-head CI
+- PR #975 current head remains `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`; workflow `51999878271`.
+- Python3.13 job `160777347275` terminal `success`; full GitHub job log reports pytest summary `4608 passed, 42 skipped, 5 warnings in 622.98s (0:10:22)`. This is one new passed test over the previous 4,607-test base suite; the new synthetic PG gold test is therefore included and passing.
+- Python3.12 job `160777347515` remained in progress at last read (pytest active); no terminal summary yet. Stage A remains incomplete until both Python versions pass on the same SHA.
+
+### Kaggle rate-limited status observation
+- Parallel official CLI status calls for lab/monitor/BGE returned HTTP429 Too Many Requests from `GetKernelSessionStatus`. This is provider throttling, not a terminal status. Do not retry immediately, mark kernels failed/stopped, or duplicate the side effect.
+- Last confirmed lab v1 provider state before 429 was `KernelWorkerStatus.QUEUED`; later exact state is UNKNOWN pending a rate-limit-respecting status read. Main monitor was QUEUED and BGE RUNNING before 429. No stop/cancel/push was issued.
+- Worklog/Handoff carry the current same-window facts; no new channel or coordination infrastructure.
+
+### Next
+- Resume by checking the remaining Python3.12 job first; if it passes, Stage A synthetic PG retrieval gate is green on both supported Python versions.
+- When Kaggle status rate-limit recovers, inspect the existing lab kernel v1 provider state/output bundle; do not repush. It must prove manifest/control/archive hashes, safe TAR inventory and native PG tools before continuing to pg_verifybackup and PG startup.
+- Overall RKB-comments acceptance is still incomplete; PR #1 remains unmerged; VK writes0; `goal_done=false`.
