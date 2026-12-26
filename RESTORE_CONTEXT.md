@@ -1,6 +1,18 @@
+## Current execution override — 26 December 2026 (window `118c30a2-8a49-43df-af6e-1f390880665c`; v31 still RUNNING through 13:26:06 UTC; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED)
+
+This window completed the full canonical Slack read before project tools, independently took global driver/PG/FIOO after explicit handoff, and posted evidence in the same root thread. START/TAKEOVER and heartbeats: `1798291296.928769`, `1798291454.030129`, `1798291587.003799`. No code/test/Notebook/model/prompt/routing/budget changes were made.
+
+Exact active provider run remains `job_6bba636dd447611ef0e27cbd` / `op_3e040f85cc310bf14a6b906c`, run `rkb-vk-comments-monitor-261226v31p251bfe`, kernel ID154177798/version31. Recovery snapshot has `uncertain_operations=[]`; operation result maps to this same running job. Launcher events/status logs through 13:26:06 UTC are still `RUNNING`, `failure_message=''`; no terminal output bundle, inner monitor receipt, new SQLite, Preview outbox or triage audit exists. Exact current logs are events 63,938 bytes / SHA `c29374a370bcd2097523431635a9b7cda38d23dcc8d2f67b9e7adf8c02a92f90`, status 21,851 bytes / SHA `e990f8f20f6412ca2157ee8cd49c89e8233b51aa3b68601b7a8db7eb84840352`; launch intent SHA `c846c3693a9e7ddd2b94219189dc76b7764c3a49c1a08af94893de70d128e850`. Do not duplicate the active run. v30/Dataset v6 remains latest valid checkpoint: 1,572,864 bytes / SHA `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; inner monitor PARTIAL at provider_free_limit.
+
+PG review is pinned to fresh upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`: dispatcher `80d929d88bab96e22359730eb8ceaf73675fe96a` (lines215–265) only emits the exact-version `download_ticket`; consumer `0dcaf302d0690f339aab585f4ffbaeba0647a81f` (lines231–250) requires `dataset_base` and `dataset_observation` as a pair on prepare and binds exact run/nonce/incarnation+generation; WSS `4116cd844cf92949d0277a6433cf6f7961fb42e6` forwards bound frames but does not create mount proof; verifier `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6` (lines221–257) requires exact actual mount tuple and secure bytes; test `d347bc52aa3756bfdf270344ae3ebe20df02db21` (lines261–286) confirms the dispatcher omits that pair. PG NOT READY; 16 intents /0 OpenCode local PG calls /0 PG executions /0 passages; four candidates pending/unavailable. No attach/restore/SQL/BGE.
+
+FIOO NOT GRADUATED: v31 intent declares expected pool size8 but only seven static verified-free IDs; this is neither runtime nor pricing/task proof. No physical inference receipts. Catalogue96/nine free-marked remains discovery only; no paid/quota probes. VK writes0; PR #1 open/unmerged; goal_done=false.
+
+---
+
 # RESTORE_CONTEXT — rkb-comment
 
-## Current execution override — 26 December 2026 (window `ece7dfe0-6d19-441f-93b2-db195a76cfa4`; frozen registry repaired; v31 RUNNING)
+## Superseded execution override — 26 December 2026 (window `ece7dfe0-6d19-441f-93b2-db195a76cfa4`; frozen registry repaired; v31 RUNNING)
 
 The documentation updates for this window are docs-only on the PR branch and do not change executable blobs. The executable-source/Notebook HEAD used for the v31 push is `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; resolve the current documentation branch HEAD live from GitHub in each later window. The complete canonical Slack root `C0C8RT9JB2P/1798199123.337329` was read before project operations. This window explicitly took global driver, PG steward and FIOO after stale heartbeats and kept all material evidence in that same thread. See Slack messages `1798289450.649659`, `1798289874.516749`, `1798289980.927849`, `1798290214.577719`, `1798290283.351509` and `1798290481.316999`.
 

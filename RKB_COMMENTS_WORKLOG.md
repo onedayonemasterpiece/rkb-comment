@@ -5089,3 +5089,57 @@ The five-file documentation update and subsequent status-alignment updates are c
 ### Provider status transition — v31 entered RUNNING (26-Dec-2026 13:11:00–13:15:48 UTC)
 
 The same provider execution `job_6bba636dd447611ef0e27cbd` / `op_3e040f85cc310bf14a6b906c` changed from QUEUED to RUNNING at 13:11:00 UTC. The latest exact launcher status event through 13:15:48 UTC remained RUNNING with no failure_message. This proves provider execution has begun, but there is still no inner monitor terminal receipt, required output bundle or new checkpoint. Continue observing this exact job; do not issue another push. PG remains NOT READY and FIOO remains NOT GRADUATED.
+
+
+## 9.119 — Window 118c30a2-8a49-43df-af6e-1f390880665c: v31 active-run reconciliation and independent PG producer→consumer review — 26 December 2026
+
+### Coordination
+
+- Completed the mandatory full Slack pagination for `C0C8RT9JB2P/1798199123.337329` before any GitHub/project tool; 544 replies at entry and terminal page reached. The prior global driver explicitly released global/PG/FIOO ownership at 15:18:20 EET. This window independently claimed global driver, PG steward and FIOO; the post-claim reread found no later competing claim.
+- Published START/TAKEOVER at `1798291296.928769`, evidence heartbeat at `1798291454.030129`, and detailed heartbeat/PG review at `1798291587.003799`. Claims and evidence remain in the canonical root thread only.
+- No code, Notebook, test, model, prompt, routing, budget or runtime mutation was made in this window.
+
+### Exact active operation and checkpoint reconciliation
+
+- PR #1 was read live at HEAD `b0d029000cc46230b7e3950722b0cb2dbef31ee1`, OPEN/unmerged. The current docs-only branch HEAD is retrieved live per window; no merge or deployment.
+- `recovery_snapshot` returned `uncertain_operations=[]`. Exact `operation_get` for `op_3e040f85cc310bf14a6b906c` (sequence85029) confirms the operation itself completed successfully as `job_start`, returning active job `job_6bba636dd447611ef0e27cbd`. This was reconciled as one live run, not two operations.
+- Existing kernel `zigomaro/rkb-vk-comments-monitor` ID154177798, version31; RUN_ID `rkb-vk-comments-monitor-261226v31p251bfe`; request key `rkb-comments-v31-v6checkpoint-20261226-251bfe095537`. It was pushed at 13:04:43 UTC; provider transitioned QUEUED→RUNNING at 13:11:00 UTC. Fresh logs through 13:26:06 UTC still report RUNNING with blank failure_message. Job unit state is active/running, ExecMainStatus0. The job has not reached provider terminal status.
+- Exact current run folder `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261226v31p251bfe` contains:
+  - `launcher-events.jsonl`: 63,938 bytes, SHA-256 `c29374a370bcd2097523431635a9b7cda38d23dcc8d2f67b9e7adf8c02a92f90`.
+  - `status-history.jsonl`: 21,851 bytes, SHA-256 `e990f8f20f6412ca2157ee8cd49c89e8233b51aa3b68601b7a8db7eb84840352`.
+  - `launch-intent.json`: 1,745 bytes, SHA-256 `c846c3693a9e7ddd2b94219189dc76b7764c3a49c1a08af94893de70d128e850`.
+  - `launcher-v31.py`: 52,912 bytes, SHA-256 `b7a6c2b2026e06e148d2d04aa4f41ba9dceecdbd7f8d19aaf7e7a686c1bc99fa`.
+  - the carried input Notebook and input Dataset mount refs; no new monitor output folder or mandatory output bundle.
+- In particular, no inner `run-receipt.json`, `preview-outbox.json`, `triage-audit.json`, new SQLite state, or new final output/metrics receipt is present. The folder's only SQLite provenance is the carried input v30 Dataset v6. Therefore v31 has not been accepted and is not a checkpoint; provider RUNNING is not monitor completion.
+- The valid carried input remains `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`, 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, official Kaggle SDK byte-exact readback. v30 provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; v30 remains latest valid checkpoint and not a full comparable cycle. No second launch, cancellation, retry, Dataset creation or Dataset attach was performed.
+
+### Independent PG→OpenCode producer/consumer review
+
+Fresh upstream `regional-knowledge-base/main` pointer resolved to `3094559c08d260266079f854112a73fc498547aa`, tree `1d63c0e572e8741f869b92f5ac050c08c3c3f1a4`. Exact blobs fetched and read:
+- `src/regional_knowledge/kaggle_recovery_dispatch.py` SHA `80d929d88bab96e22359730eb8ceaf73675fe96a`. In `dispatch_payload()`, lines215–223 authorize the existing job identity and construct the payload. Lines226–257 add a signed exact-version `download_ticket` for prepare/verify phases, but do not add `dataset_base` or `dataset_observation`.
+- `src/regional_knowledge/kaggle_recovery_phases.py` SHA `0dcaf302d0690f339aab585f4ffbaeba0647a81f`. Lines231–250 allow `dataset_base` and `dataset_observation` as a strict pair only on `prepare`; an unmatched field is rejected, and run_id/launch_nonce/runtime_incarnation plus database/writer generations must match the authenticated native identity.
+- `scripts/production/bge_wss_transport.py` SHA `4116cd844cf92949d0277a6433cf6f7961fb42e6`. The WSS layer binds each assigned frame to run/runtime identity and forwards the assigned recovery work; it does not originate provider mount observation or fabricate a Dataset base.
+- `src/regional_knowledge/kaggle_dataset_base.py` SHA `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6`. Lines221–257 require an actual DatasetBasePin, exact observed (Dataset ref, version, Notebook version, run ID) equality with the pin, then a secure fixed mount root and exact file readback.
+- `tests/test_kaggle_recovery_phases.py` SHA `d347bc52aa3756bfdf270344ae3ebe20df02db21`. Lines261–286, test `test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation`, explicitly asserts the current dispatch has the `download_ticket` but neither `dataset_base` nor `dataset_observation`.
+
+This is a reproduced, pinned producer→consumer contract gap, not a generic provider error or a lack of credentials. The consumer/native verifier correctly fail closed; an isolated consumer patch, Python-prefetched result, external MCP call, intended Dataset version, or second attach cannot establish the exact same-run mounted observation. No safe change to the consumer alone can fix the missing provenance source. PG remains NOT READY until the producer supplies a genuine controller-issued, run-bound observation + pin and the real native restore/readiness gates pass. No attach, restore, PG startup, BGE load or SQL was executed. Four Preview candidates remain pending/unavailable, not `not_found`.
+
+### Free Inference Owner review
+
+- v31 `launch-intent.json` records `expected_text_model_pool_size=8` and seven static `verified_free_text_model_ids`: DeepSeek V4.1 Flash Free, MiMo V2.6 Flash Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free, Muse Ember 1.1 Free, Flint 1.1 Free and Hy4 Flash Free. It separately records `primary_text_model=opencode/big-pickle`. These are static launch intent fields, not proof of runtime calls, variant-level zero pricing, clean signed-out access or task capability.
+- Existing model catalogue knowledge is 96 model entries / nine free-marked candidates, but runtime state, effective zero-cost variants, schema/tool-call/vision ability and reasoning quality are not verified. v31 logs contain only kernel status polling and have no inference usage records. The expected size8 / seven IDs is a discrepancy worth resolving from future actual ordinary-workload receipts; it is not evidence that eight models were used or an inference failure.
+- No paid inference, quota probes, synthetic model tasks or pool/budget changes.
+
+### Metrics and safety
+
+- Latest carried local-PG funnel: 16 intents planned / 0 actual OpenCode-originated local PG tool invocations / 0 PG executions / 0 passages. Four Preview candidates pending/unavailable.
+- Current v31 metrics are UNKNOWN until the inner run receipt and output bundle exist. Do not copy v30 metrics as v31 metrics.
+- Current-window VK requests0, comments/posts/replies/writes0. No connector Kaggle action, additional provider run, Dataset mutation/attach, inference/quota probe, PG/SQL/restore/BGE, credential/ACL change, PR merge or deployment.
+- UR-025 and all full acceptance criteria remain unchanged. Two post-tuning clean audited runs, five comparable full cycles, crawler backlog behavior, exact candidate funnel, source isolation, local PG evidence, FIOO pool and readiness metrics remain outstanding. `goal_done=false`.
+
+### Durable continuation
+
+1. Observe only `job_6bba636dd447611ef0e27cbd` / `op_3e040f85cc310bf14a6b906c` until terminal. Do not duplicate/abort/re-push while active/unknown.
+2. On terminal, require all mandatory outputs; exact SQLite bytes+SHA readback; `runs.metrics_json` equal to final run receipt; full metrics including zeros; Preview↔claimed row identity; exact candidate queue persistence. Only then update accepted checkpoint.
+3. Keep PG fail-closed until a supported producer-owned same-run Dataset mount tuple + pin reaches the existing consumer and passes native mounted-byte/PG identity/read-only reader/BGE/gold-set tests.
+4. Keep FIOO not graduated until zero-cost variants, runtime/task capability and real ordinary workload receipts prove fair routing without an unexplained cap. Do not infer execution from intent or catalog labels.

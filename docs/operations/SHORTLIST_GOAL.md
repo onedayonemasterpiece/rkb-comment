@@ -1,4 +1,13 @@
-## Latest operational status — 26 December 2026 (window `ece7dfe0-6d19-441f-93b2-db195a76cfa4`; frozen guide registry and real v31 push)
+## Latest operational status — 26 December 2026 (window `118c30a2-8a49-43df-af6e-1f390880665c`; v31 provider still RUNNING; no new checkpoint)
+
+PR #1 remains OPEN/unmerged; executable code/Notebook/test blobs are unchanged from the v31 payload anchor. The only valid monitor checkpoint remains v30 / Dataset v6 (1,572,864 bytes; SHA `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`), provider COMPLETE but inner monitor PARTIAL at provider_free_limit. Current v31 exact job `job_6bba636dd447611ef0e27cbd` / operation `op_3e040f85cc310bf14a6b906c`, run `rkb-vk-comments-monitor-261226v31p251bfe`, kernel154177798/version31, remains provider RUNNING with empty failure through 13:26:06 UTC. No inner receipt, required output bundle, new SQLite, Preview or triage audit exists. Do not start a second run.
+
+Fresh PG source review confirms dispatcher passes only a download ticket, consumer requires the paired run-bound Dataset base + observation, and native verifier checks the actual mounted ref/version/Notebook/run plus exact bytes. Contract test explicitly asserts omission in current producer. PG remains NOT READY; 16 intents planned /0 actual local OpenCode calls /0 PG executions /0 passages; four Preview rows pending/unavailable. FIOO remains NOT GRADUATED: intent size8 versus seven static model IDs is not runtime/cost/capability evidence; no physical inference receipt. UR-025 and all acceptance criteria are unchanged. VK writes/comments/posts/replies0; `goal_done=false`. See [Worklog §9.119](../../RKB_COMMENTS_WORKLOG.md), [Restore Context](../../RESTORE_CONTEXT.md), and current [Handoff](RKB_COMMENTS_HANDOFF.md).
+
+
+---
+
+## Superseded operational status — 26 December 2026 (window `ece7dfe0-6d19-441f-93b2-db195a76cfa4`; frozen guide registry and real v31 push)
 
 PR #1 remains OPEN/unmerged; resolve live documentation branch HEAD from GitHub. The v31 payload was built against executable source HEAD `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; subsequent branch changes are docs-only, and executable Notebook/module/test pins are unchanged. The original host-side guide loader was architecturally wrong: it SSH-read RunCoveer SQLite before Kaggle auth even though the one-time DevCoveer snapshot already existed. Snapshot now repaired (SHA `ac2eec34950cc81619d6e2d49384a09b0e79634da305bbcf675cc6fdf32ca65b`), strict JSON verified, 209 enabled sources = 99 profiles + 110 communities, no duplicate owner IDs. Corrected v31 launcher reads only this local frozen snapshot and has no SSH/RunCoveer path. Compile/isolated loader test PASS. No further RunCoveer access; preserve production audit logs. The observed v31 read-only SQLite `disk I/O error` is not evidence that these reads caused RunCoveer disk exhaustion.
 

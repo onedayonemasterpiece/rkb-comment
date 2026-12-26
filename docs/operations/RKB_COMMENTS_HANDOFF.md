@@ -1,4 +1,41 @@
-# CURRENT OVERRIDE — PR #1 OPEN/unmerged; current docs-only branch HEAD is resolved live from GitHub; v31 executable source/Notebook baseline was validated at HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9; frozen DevCoveer guide registry; Kaggle v31 RUNNING; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
+# CURRENT OVERRIDE — PR #1 OPEN/unmerged; v31 provider RUNNING through 13:26:06 UTC; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 118c30a2-8a49-43df-af6e-1f390880665c)
+
+**Launcher job/window:** `118c30a2-8a49-43df-af6e-1f390880665c`, lane `comments`, 26 December 2026. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely paged through terminal pagination before any project/GitHub operation (544 replies at entry). This window independently claimed global driver, PG steward and Free Inference Owner after the prior holder's explicit handoff; the post-claim reread confirmed no competing later claim. Evidence/heartbeats: START/TAKEOVER `1798291296.928769`; v31/PG/FIOO heartbeat `1798291454.030129`; exact producer→consumer PG review and latest status heartbeat `1798291587.003799`.
+
+## Current v31 provider operation — observe only; no duplicate
+
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, Notebook version `31`; RUN_ID `rkb-vk-comments-monitor-261226v31p251bfe`; request key `rkb-comments-v31-v6checkpoint-20261226-251bfe095537`.
+- Exact DevCoveer job `job_6bba636dd447611ef0e27cbd` / operation `op_3e040f85cc310bf14a6b906c`. `recovery_snapshot.uncertain_operations=[]`; `operation_get` confirms the completed job-start operation returned this same active job. No second comments run is active. The provider transitioned QUEUED→RUNNING at 13:11:00 UTC and latest launcher events through 13:26:06 UTC remain RUNNING with empty `failure_message`. The process remains active; this is not a terminal provider result.
+- Current local run-folder readback: `launcher-events.jsonl` 63,938 bytes, SHA-256 `c29374a370bcd2097523431635a9b7cda38d23dcc8d2f67b9e7adf8c02a92f90`; `status-history.jsonl` 21,851 bytes, SHA-256 `e990f8f20f6412ca2157ee8cd49c89e8233b51aa3b68601b7a8db7eb84840352`; `launch-intent.json` 1,745 bytes, SHA-256 `c846c3693a9e7ddd2b94219189dc76b7764c3a49c1a08af94893de70d128e850`; staged launcher `launcher-v31.py` 52,912 bytes, SHA-256 `b7a6c2b2026e06e148d2d04aa4f41ba9dceecdbd7f8d19aaf7e7a686c1bc99fa`.
+- The current run directory contains only those launcher files, the launch intent, and the input Notebook; it has no new SQLite checkpoint, inner run receipt, `preview-outbox.json`, `triage-audit.json`, or complete mandatory output bundle. The only SQLite in the run folder is the carried v30 input Dataset v6. Therefore v31 remains RUNNING but has produced no accepted monitor checkpoint yet.
+- Exact input Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6`: 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact prior official Kaggle SDK readback. The v30 predecessor is provider COMPLETE but inner monitor PARTIAL at `provider_free_limit`; it remains the latest valid data checkpoint and not one of five comparable full cycles.
+- Do not cancel, re-push, restart or launch another run while this job is active/unknown. Accept v31 only after provider terminal status, inner monitor status, every mandatory output, exact SQLite byte/SHA readback, and equality of SQLite `runs.metrics_json` to the final run receipt.
+
+## PG→OpenCode producer/consumer review — NOT READY
+
+Fresh live upstream pointer: `onedayonemasterpiece/regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` (tree `1d63c0e572e8741f869b92f5ac050c08c3c3f1a4`). Exact current source pins independently re-read:
+- dispatcher `src/regional_knowledge/kaggle_recovery_dispatch.py`: `80d929d88bab96e22359730eb8ceaf73675fe96a`; lines 215–265 construct the authorized job payload and issue/pass only `download_ticket` for prepare/verify phases; no Dataset mount observation or pin is added.
+- consumer `src/regional_knowledge/kaggle_recovery_phases.py`: `0dcaf302d0690f339aab585f4ffbaeba0647a81f`; lines 231–250 allow `dataset_base` and `dataset_observation` only as a pair, allow Dataset base only on `prepare`, and verify exact run/nonce/runtime incarnation plus generation binding.
+- WSS transport `scripts/production/bge_wss_transport.py`: `4116cd844cf92949d0277a6433cf6f7961fb42e6`; it pins and forwards the authenticated assigned frame; it does not construct provider-originated Dataset mount evidence.
+- verifier `src/regional_knowledge/kaggle_dataset_base.py`: `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6`; lines 221–257 require an actual `DatasetBasePin`, exact equality of observed Dataset ref/version, Notebook version and run ID with the pin, and secure fixed-root mounted bytes.
+- contract test `tests/test_kaggle_recovery_phases.py`: `d347bc52aa3756bfdf270344ae3ebe20df02db21`; lines 261–286 explicitly assert that current exact-version prepare dispatch sends `download_ticket` while omitting both `dataset_base` and `dataset_observation`.
+
+This is a demonstrated producer→consumer wiring gap, not a speculative access denial. Consumer-only changes, Python prefetch, external MCP evidence or a second Dataset attach cannot satisfy it. No fabricated identity/capability, KaggleHub attach, restore, PG startup, BGE load or SQL was performed. Keep PG NOT READY and every affected candidate pending/unavailable, not `not_found`.
+
+## Free Inference Owner — NOT GRADUATED
+
+The v31 launch intent carries `expected_text_model_pool_size=8` and seven static `verified_free_text_model_ids`; this is configuration data only, not a runtime, effective-zero-cost, variant-price, task-compatibility or quality receipt. The latest host catalogue knowledge remains 96 model records / nine `free=true` candidates, but no verified runtime pool or per-model cost/task evidence establishes those labels as usable free inference. Current v31 logs contain only status polling, not physical OpenCode inference call receipts. Do not infer executed traffic from a planned list; no paid calls, quota probes or synthetic inference attempts were made.
+
+## Persistent funnel / safety / acceptance
+
+The latest carried v30 local-PG funnel remains 16 intents planned / 0 actual OpenCode local-PG tool calls / 0 PG executions / 0 passages. Four Preview candidates remain pending/unavailable. UR-025 is unchanged. v30 carried figures are historical only; no v31 metrics are available until its actual run receipt and SQLite outputs exist. Current-window VK requests/writes were not used for a new run action; comments/posts/replies/writes remain 0. PR #1 remains OPEN/unmerged. No code, tests, Notebook, model, prompt, routing or budget was changed in this window; no merge or deployment. Full goal remains active; `goal_done=false`.
+
+**Next:** continue observing only `job_6bba636dd447611ef0e27cbd` until a terminal provider result; then validate the full output/checkpoint contract before treating v31 as data. Independently keep PG and FIOO fail-closed until their exact acceptance evidence exists.
+
+
+---
+
+# SUPERSEDED OVERRIDE — PR #1 OPEN/unmerged; current docs-only branch HEAD is resolved live from GitHub; v31 executable source/Notebook baseline was validated at HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9; frozen DevCoveer guide registry; Kaggle v31 RUNNING; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
 
 **Launcher job/window:** `ece7dfe0-6d19-441f-93b2-db195a76cfa4`, lane `comments`, 26 December 2026. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read through terminal pagination before project tools; all material findings and heartbeats were posted in this same root thread.
 
