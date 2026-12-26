@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — PR #1 OPEN/unmerged; latest docs-only branch HEAD 115577258e0fa667958100629a0e3454a73900b1 (parent/executable source HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9); frozen DevCoveer guide registry; Kaggle v31 RUNNING; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
+# CURRENT OVERRIDE — PR #1 OPEN/unmerged; current docs-only branch HEAD is resolved live from GitHub; v31 executable source/Notebook baseline was validated at HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9; frozen DevCoveer guide registry; Kaggle v31 RUNNING; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
 
 **Launcher job/window:** `ece7dfe0-6d19-441f-93b2-db195a76cfa4`, lane `comments`, 26 December 2026. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read through terminal pagination before project tools; all material findings and heartbeats were posted in this same root thread.
 
@@ -17,7 +17,7 @@ Do not connect to RunCoveer again for this project. The observed prior command w
 
 ## PR and validation
 
-PR #1 remains OPEN/unmerged; no merge/deploy. Latest branch HEAD `115577258e0fa667958100629a0e3454a73900b1` is a documentation-only commit with parent `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; executable pins are unchanged: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f2b0e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. The v31 payload was built/tested against executable HEAD `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; the subsequent documentation-only checkpoint `115577258e0fa667958100629a0e3454a73900b1` changes no executable blobs. Compare from executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` is docs-only / five canonical docs paths; no fresh CI claim.
+PR #1 remains OPEN/unmerged; no merge/deploy. Resolve the live branch HEAD from GitHub each window. The v31 payload used executable source HEAD `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; subsequent changes on the branch are documentation-only. Executable pins are unchanged: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f2b0e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. The v31 payload was built/tested against executable HEAD `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; later documentation-only commits change no executable blobs. Compare from executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` is docs-only / five canonical docs paths; no fresh CI claim.
 
 ## PG / FIOO / acceptance
 

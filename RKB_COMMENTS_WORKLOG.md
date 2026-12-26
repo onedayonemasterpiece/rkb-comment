@@ -5083,7 +5083,7 @@ Decision and constraints from §9.114 are unchanged: do not call KaggleHub resol
 
 ### Documentation checkpoint readback
 
-The five-file documentation update containing this section was committed as `115577258e0fa667958100629a0e3454a73900b1`, parent `2f7a4349d81813615398c6cffcff2c3538d4cfb9`. Thus `2f7a4349d81813615398c6cffcff2c3538d4cfb9` is the exact executable-source/Notebook validation HEAD used for the v31 push; the current branch HEAD after the docs-only commit is `115577258e0fa667958100629a0e3454a73900b1`. No executable blob changed in this documentation commit.
+The five-file documentation update and subsequent status-alignment updates are committed to the PR branch as docs-only changes. The executable-source/Notebook validation HEAD used for the v31 push is `2f7a4349d81813615398c6cffcff2c3538d4cfb9`; the later commits change only the five canonical documentation paths. Resolve the current branch HEAD from GitHub in every subsequent window; never treat a captured documentation commit as the executable source pin. No executable blob changed in these documentation commits.
 
 
 ### Provider status transition — v31 entered RUNNING (26-Dec-2026 13:11:00–13:15:48 UTC)
