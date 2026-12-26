@@ -1387,19 +1387,11 @@ class Portfolio:
                 inserted += cur.rowcount
         return inserted
 
-    def _reconcile_noncompliant_pending_candidates_in_transaction(
-        self, now: str
+    def _reconcile_noncompliant_candidate_rows_in_transaction(
+        self, rows: Sequence[Mapping[str, Any]], now: str
     ) -> dict[str, Any]:
-        """Quarantine non-UR-025 pending rows within the caller's transaction."""
+        """Quarantine the supplied non-UR-025 rows inside the caller's transaction."""
         request_key = "system:ur025-legacy-reconcile:v1"
-        rows = self.db.execute("""
-          SELECT q.candidate_id,q.owner_id,q.post_id,p.triage_json,e.stage AS effect_stage
-          FROM candidate_queue q
-          LEFT JOIN posts p ON p.owner_id=q.owner_id AND p.post_id=q.post_id
-          LEFT JOIN effects e ON e.owner_id=q.owner_id AND e.post_id=q.post_id
-          WHERE q.status='pending'
-          ORDER BY q.created_at,q.candidate_id
-        """).fetchall()
         reconciled = []
         for row in rows:
             original_triage_json = row["triage_json"] or "{}"
@@ -1449,8 +1441,17 @@ class Portfolio:
 
     def reconcile_noncompliant_pending_candidates(self) -> dict[str, Any]:
         """Quarantine legacy pending rows that cannot pass UR-025 without losing provenance."""
+        now = now_utc()
         with self.db:
-            return self._reconcile_noncompliant_pending_candidates_in_transaction(now_utc())
+            rows = self.db.execute("""
+              SELECT q.candidate_id,q.owner_id,q.post_id,p.triage_json,e.stage AS effect_stage
+              FROM candidate_queue q
+              LEFT JOIN posts p ON p.owner_id=q.owner_id AND p.post_id=q.post_id
+              LEFT JOIN effects e ON e.owner_id=q.owner_id AND e.post_id=q.post_id
+              WHERE q.status='pending'
+              ORDER BY q.created_at,q.candidate_id
+            """).fetchall()
+            return self._reconcile_noncompliant_candidate_rows_in_transaction(rows, now)
 
     def list_pending_candidates(self, limit: int = 30) -> list[dict[str, Any]]:
         if type(limit) is not int or not 1 <= limit <= 100:
@@ -1488,12 +1489,20 @@ class Portfolio:
             existing = self.db.execute("SELECT * FROM candidate_claims WHERE request_key=?", (request_key,)).fetchone()
             if existing:
                 if existing["status"] == "active" and existing["lease_until"] <= stamp:
+                    expired_rows = self.db.execute("""
+                      SELECT q.candidate_id,q.owner_id,q.post_id,p.triage_json,e.stage AS effect_stage
+                      FROM candidate_queue q
+                      LEFT JOIN posts p ON p.owner_id=q.owner_id AND p.post_id=q.post_id
+                      LEFT JOIN effects e ON e.owner_id=q.owner_id AND e.post_id=q.post_id
+                      WHERE q.status='claimed' AND q.claim_request_key=?
+                      ORDER BY q.created_at,q.candidate_id
+                    """, (request_key,)).fetchall()
                     self.db.execute("""
                       UPDATE candidate_queue SET status='pending',claim_request_key=NULL,lease_until=NULL,updated_at=?
                       WHERE status='claimed' AND claim_request_key=?
                     """, (stamp, request_key))
                     self.db.execute("UPDATE candidate_claims SET status='expired' WHERE request_key=?", (request_key,))
-                    self._reconcile_noncompliant_pending_candidates_in_transaction(stamp)
+                    self._reconcile_noncompliant_candidate_rows_in_transaction(expired_rows, stamp)
                     self.db.commit()
                     return {"request_key": request_key, "status": "expired", "lease_until": existing["lease_until"], "candidates": []}
                 self.db.commit()
@@ -1504,18 +1513,23 @@ class Portfolio:
                     "candidates": json.loads(existing["candidates_json"]) if existing["status"] != "expired" else [],
                 }
 
-            expired = self.db.execute("""
-              SELECT DISTINCT claim_request_key FROM candidate_queue
-              WHERE status='claimed' AND lease_until IS NOT NULL AND lease_until<=?
+            expired_rows = self.db.execute("""
+              SELECT q.candidate_id,q.owner_id,q.post_id,q.claim_request_key,p.triage_json,e.stage AS effect_stage
+              FROM candidate_queue q
+              LEFT JOIN posts p ON p.owner_id=q.owner_id AND p.post_id=q.post_id
+              LEFT JOIN effects e ON e.owner_id=q.owner_id AND e.post_id=q.post_id
+              WHERE q.status='claimed' AND q.lease_until IS NOT NULL AND q.lease_until<=?
+              ORDER BY q.created_at,q.candidate_id
             """, (stamp,)).fetchall()
+            expired_keys = sorted({row["claim_request_key"] for row in expired_rows if row["claim_request_key"]})
             self.db.execute("""
               UPDATE candidate_queue SET status='pending',claim_request_key=NULL,lease_until=NULL,updated_at=?
               WHERE status='claimed' AND lease_until IS NOT NULL AND lease_until<=?
             """, (stamp, stamp))
-            for row in expired:
-                self.db.execute("UPDATE candidate_claims SET status='expired' WHERE request_key=? AND status='active'", (row[0],))
-            # Reapply the same UR-025 gate after expired claims are requeued and before a new claim is formed.
-            self._reconcile_noncompliant_pending_candidates_in_transaction(stamp)
+            for expired_key in expired_keys:
+                self.db.execute("UPDATE candidate_claims SET status='expired' WHERE request_key=? AND status='active'", (expired_key,))
+            # Revalidate only the rows whose expired claim was just returned to pending.
+            self._reconcile_noncompliant_candidate_rows_in_transaction(expired_rows, stamp)
 
             rows = self.db.execute("""
               SELECT q.candidate_id,p.*,s.title AS source_title,s.audience,s.last_contact,
