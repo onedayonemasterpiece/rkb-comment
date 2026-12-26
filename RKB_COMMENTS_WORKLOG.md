@@ -5084,3 +5084,8 @@ Decision and constraints from §9.114 are unchanged: do not call KaggleHub resol
 ### Documentation checkpoint readback
 
 The five-file documentation update containing this section was committed as `115577258e0fa667958100629a0e3454a73900b1`, parent `2f7a4349d81813615398c6cffcff2c3538d4cfb9`. Thus `2f7a4349d81813615398c6cffcff2c3538d4cfb9` is the exact executable-source/Notebook validation HEAD used for the v31 push; the current branch HEAD after the docs-only commit is `115577258e0fa667958100629a0e3454a73900b1`. No executable blob changed in this documentation commit.
+
+
+### Provider status transition — v31 entered RUNNING (26-Dec-2026 13:11:00–13:15:48 UTC)
+
+The same provider execution `job_6bba636dd447611ef0e27cbd` / `op_3e040f85cc310bf14a6b906c` changed from QUEUED to RUNNING at 13:11:00 UTC. The latest exact launcher status event through 13:15:48 UTC remained RUNNING with no failure_message. This proves provider execution has begun, but there is still no inner monitor terminal receipt, required output bundle or new checkpoint. Continue observing this exact job; do not issue another push. PG remains NOT READY and FIOO remains NOT GRADUATED.

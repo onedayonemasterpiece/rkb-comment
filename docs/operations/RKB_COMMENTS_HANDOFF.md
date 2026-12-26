@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — PR #1 OPEN/unmerged; latest docs-only branch HEAD 115577258e0fa667958100629a0e3454a73900b1 (parent/executable source HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9); frozen DevCoveer guide registry; Kaggle v31 pushed/QUEUED; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
+# CURRENT OVERRIDE — PR #1 OPEN/unmerged; latest docs-only branch HEAD 115577258e0fa667958100629a0e3454a73900b1 (parent/executable source HEAD 2f7a4349d81813615398c6cffcff2c3538d4cfb9); frozen DevCoveer guide registry; Kaggle v31 RUNNING; v30/Dataset v6 remains latest valid checkpoint; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window ece7dfe0-6d19-441f-93b2-db195a76cfa4)
 
 **Launcher job/window:** `ece7dfe0-6d19-441f-93b2-db195a76cfa4`, lane `comments`, 26 December 2026. Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read through terminal pagination before project tools; all material findings and heartbeats were posted in this same root thread.
 
@@ -11,9 +11,9 @@ Do not connect to RunCoveer again for this project. The observed prior command w
 ## Current Kaggle operation
 
 - Existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID154177798, v31. RUN_ID `rkb-vk-comments-monitor-261226v31p251bfe`; request key `rkb-comments-v31-v6checkpoint-20261226-251bfe095537`.
-- DevCoveer job `job_6bba636dd447611ef0e27cbd` / operation `op_3e040f85cc310bf14a6b906c`; launcher saved exact launch intent and logged `notebook_pushed` at 13:04:43 UTC. Latest provider observation 13:10:45 UTC was `QUEUED`, blank failure_message; job remains active. No second launch.
+- DevCoveer job `job_6bba636dd447611ef0e27cbd` / operation `op_3e040f85cc310bf14a6b906c`; launcher saved exact launch intent and logged `notebook_pushed` at 13:04:43 UTC. Provider transitioned QUEUED→RUNNING at 13:11:00 UTC; latest observation 13:15:48 UTC remains RUNNING with no failure_message; job remains active. No second launch.
 - Kaggle SDK authenticated; v30 provider predecessor COMPLETE; Dataset v6 exact input readback 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; three existing private inputs reused at versions secret1/key1/state6; new Dataset creations0. Notebook blob `257bf7bc5ab9d96e3cf341a08ceff2927255a426`; module `f189cef96ac76d80c3ff96902f88a9be078c6f99`.
-- v30 / Dataset v6 is still the latest valid checkpoint: provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; not one of five full comparable cycles. v31 is pushed/queued only, not a checkpoint. Do not accept until terminal status, all mandatory outputs, exact SQLite bytes/SHA/readback, and `runs.metrics_json` ↔ final run receipt match.
+- v30 / Dataset v6 is still the latest valid checkpoint: provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; not one of five full comparable cycles. v31 is executing but is not a checkpoint. Do not accept until terminal status, all mandatory outputs, exact SQLite bytes/SHA/readback, and `runs.metrics_json` ↔ final run receipt match.
 
 ## PR and validation
 
