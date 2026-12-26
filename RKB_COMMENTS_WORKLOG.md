@@ -5723,3 +5723,26 @@ The owner asked to make next-version assembly accountability explicit without ad
 - No monitor push/run, Dataset write, model inference, production PG/SQL/restore/BGE operation, VK API request/write, credential/ACL change, merge or deployment occurred in this window. VK requests0, VK writes0.
 - Full acceptance remains active/incomplete: v32 inner PARTIAL, Dataset v8 remains the last validated checkpoint, local OpenCode→PG calls/passages0, Stage B mount observation and Stage C direct OpenCode tool invocation absent, five comparable full cycles and clean final audits outstanding, FIOO not graduated. goal_done=false.
 
+
+
+## 9.137 — Owner correction: remove the global one-active-Kaggle-run gate — 26 December 2026
+
+### Decision and evidence
+- The owner explicitly rejected the rule that any active/unknown Kaggle run blocks launches for all other kernels.
+- The live rkb-comments Task Launcher goal (read through goal status on 26 Dec 2026) permits up to five independent Kaggle slots. It states that a prior UNKNOWN must be reconciled only before repeating the same kernel/side effect, and must not block a different kernel.
+- The PG/OpenCode Lab charter on the current PR branch has already been updated to state five parallel slots, independent lab/monitor/BGE execution and no artificial global serialization.
+
+### Correct operational policy
+- Up to five distinct Kaggle kernel executions may be active account-wide, subject to real slot availability and actual provider/CPU/RAM/disk/network limits.
+- A RUNNING/UNKNOWN operation blocks only another dispatch/retry for the same kernel identity and target side effect. Reconcile that exact run via the official Kaggle CLI/SDK before repeating it.
+- A RUNNING BGE kernel is not, by itself, a reason to block the separate monitor or PG/OpenCode lab kernel. Do not stop or repurpose unrelated kernels to free capacity.
+- Per-kernel requirements remain unchanged: correct source and test pins, valid exact input checkpoint/bytes/SHA, actual Dataset/restore contract required by that kernel, no-write/security constraints, provider limits and quality acceptance. Real contention, exhausted slots or overlapping writes remain valid blockers; mere activity in another kernel is not.
+
+### Documentation synchronization
+- Corrected Experiment Flow's duplicate-run metric and global monitor/lab gate.
+- Corrected the current Handoff's BGE and next-action statements that had still prohibited a main/lab run while another kernel was active.
+- Corrected the normative concurrency statements in Shortlist Goal and placed the owner correction at the top of Restore Context.
+- The Task Launcher live goal already had the five-slot policy; it was not reset or relaunched.
+- No Kaggle action, Dataset mutation, inference, PG/SQL/restore/BGE operation, VK API request/write, code change, PR merge or deployment was performed for this documentation correction. VK requests=0; VK writes=0.
+- PR #1 stays OPEN/unmerged and goal_done=false.
+
