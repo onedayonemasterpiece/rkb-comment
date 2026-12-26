@@ -5602,3 +5602,39 @@ The owner asked to make next-version assembly accountability explicit without ad
 - This window performed read-only Slack/GitHub/DevCoveer/Kaggle-status/catalogue checks and Slack coordination posts. No source/Notebook/test edit, Kaggle push/run, Dataset write, model inference, PG/SQL/restore/BGE operation, VK API request/write, credential/ACL change, PR merge or deployment occurred. VK requests/writes in this window: 0.
 - Next: use current PR HEAD and Dataset v8 exact bytes/SHA as the input pins for the next monitor iteration; inspect the existing launcher’s preflight/launch-intent against those exact target identities. Keep the unrelated `op_af...` record separate and unresolved; do not infer target-run activity from the generic project snapshot. If the launcher blocks because its guard is project-wide, identify that exact blocking condition and smallest safe scope correction rather than repeating an unrelated status-only investigation.
 - Goal remains active/incomplete: `goal_done=false`.
+
+
+## 9.134 — Launcher job 863072ed-9f19-4ff5-9932-c8bb3e3a55db: UR-025 expiry recovery and Preview reservation guards; exact CI green — 26 December 2026
+
+### Coordination and role ownership
+
+- Mandatory first-tool Slack read of C0C8RT9JB2P/1798199123.337329 followed every cursor to terminal. At entry, latest substantive heartbeat was 20:14:15 EET (>5 minutes old); this window posted global-driver takeover in the same root thread. No additional channels or coordination infrastructure were created.
+- Global Driver remains with Launcher job 863072ed-9f19-4ff5-9932-c8bb3e3a55db. PG steward and FIOO were handed off to first-live successor 24b62ce9-a571-4cab-8d02-a3da05f7a150; FQO remains separately owned. This window does not duplicate their specialized work.
+- User correction followed: generic DevCoveer operation journals/recovery snapshots are not routine Kaggle gates. Target run classification uses official Kaggle CLI/SDK and exact target receipts; unrelated op_af... was not re-probed or promoted to a monitor blocker.
+
+### Main monitor and checkpoint — unchanged v32 / Dataset v8
+
+- Official Kaggle CLI read-only status at window entry returned KernelWorkerStatus.COMPLETE for the sole target zigomaro/rkb-vk-comments-monitor (ID154177798).
+- Latest run remains outer rkb-vk-comments-monitor-261226v32p3dbbd1, inner rkb-vk-monitor-20261226T152934Z: provider COMPLETE but inner monitor PARTIAL at monitor_wall_triage/opencode_invalid_output, caused by mismatched post_id for post3184. It is not a comparable full cycle.
+- v32 outer launcher receipt SHA-256 e7a2c29c68537a788c7915dd18b40beb05fef19eecf7fbd0c37c1984184b06f5 (47,661 bytes); inner run receipt SHA-256 30903fef2e06d2714c6be0d7ad19dbd1c768339ae777f48d51ce6addf9b7a537 (15,540 bytes). Exact SQLite checkpoint: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; readback exact, PRAGMA integrity_check=ok, and runs.metrics_json equals run receipt. State Dataset v8 READY.
+- v32 planned two local RKB query intents but made zero local OpenCode→PG invocations, zero PG executions and zero passages. Single Preview candidate vk:-182466768:1390 remains pending/unavailable, not not_found. No local PG acceptance is implied by repository CI.
+
+### Failure review and code correction
+
+- FQO independently identified two queue-boundary bypasses: (1) after an expired claimed batch is requeued, a new request key could claim legacy non-UR-025 rows without rerunning the strict predicate; (2) Notebook invokes reserve_claim_for_preview() unconditionally after claim, while old reserve trusted stale candidates_json without checking claim status/lease or current row ownership.
+- First attempted implementation screened all fresh pending rows on every new claim. Exact CI on 522f19c disproved this: 146 tests, 5 failures/3 errors. It was narrowed to only rows actually requeued from expired claims, preserving the existing public pending reconciler and same UR-025 predicate.
+- Second guard requires a live active claim and exact candidate_queue ownership/lease for new Preview effects. A stale request key cannot reserve a row claimed/reviewed by another key. Existing matching Preview effects remain idempotent for original claimant when no conflicting owner/review exists.
+- Another CI attempt at b2c6f55 failed because expiry fixtures used 22-Dec timestamps while reserve_claim_for_preview() correctly compares against real UTC 26-Dec time. This was a test-fixture error, not a reason to weaken the guard; tests now anchor to current UTC and apply explicit offsets.
+- Current regression covers the old persisted invalid+valid claimed batch, expiry, invalid abstention with exact original triage_json, valid reclaim, stale reservation blocked before and after new ownership, valid reserve idempotence, and idempotence for an already-created matching Preview effect after its lease expires.
+
+### Exact source, Notebook and CI evidence
+
+- PR #1 current executable HEAD at this chronological checkpoint is 645394b05d58a99c16b8bd900d9bb6baa6409925, OPEN/unmerged. Exact blobs: module 37eaad06663283fe23b84a3819eb2fcbd5ce509e; monitor tests ffd998d3128bf22238ac1e00b86e8031f7da287a; wiring tests 93ab51018d68569f6b0c7974f86c33cd54304e52; Notebook 0f2259d0b86f746b7fc47736ae754f2c4fc54a5e.
+- Module-only anchor and Notebook SOURCE_COMMIT: ab90bdd2365033c964fc0a3f2cc7de4e9593bc9b. Remote readback confirmed Notebook-embedded VK_MONITOR_SOURCE is byte-identical to standalone module and wiring test pins the same anchor.
+- Exact push workflow run 51992055056, job 160752337334, completed success: compile source/tests PASS; Ran 146 tests in 0.637s; all 146 tests PASS. This is repository unit/wiring evidence only, not a live Kaggle cycle or PG acceptance.
+
+### v33 preparation and next action
+
+- Existing v33 builder build-v33-from-v32-e3c266.py and staged rkb-vk-comments-monitor-261226v33e3c266/launcher-v33.py are stale: old PR/module/Notebook pins remain, and script contains predecessor/replace anchors from prior versions. They must not be executed or used as current payload.
+- Contributor was asked to refresh only builder and staged v33 input Notebook to exact pins above, keep Dataset v8 as input, verify v32 predecessor IDs/inner stop reason/Preview count1, and provide deterministic dry-run/AST/compile results with no Kaggle network or side effect. Global Driver retains RUN-READY decision and push accountability.
+- No Kaggle push/run, Dataset upload/create, OpenCode inference, PG/SQL/restore/BGE, VK API request or write occurred in this window. VK writes remain zero. Goal remains active; goal_done=false.
