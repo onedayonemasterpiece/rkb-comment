@@ -1,4 +1,10 @@
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 365c20d7)
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 58991a6e)
+
+PR #1 is OPEN/unmerged at HEAD `e0b26a5dbb5ff28e93636991686931f7374f8f6f`. The latest valid run remains v30 / state Dataset v6: provider COMPLETE, inner monitor PARTIAL at provider_free_limit; exact SQLite is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. v30 is not a full comparable cycle. Peer v31 staging is stale by 69 PR commits: its Notebook/module blobs differ from current executable pins, and it has no launch intent or provider receipt. Do not push it.
+
+The four source-state crawler telemetry counters are supported by independent review, with pre-sample state capture and blocked/TriageUnavailable reconciliation tests. No code or runtime change was made. PG remains NOT READY (16 planned local queries, 0 actual calls/PG executions/passages); FIOO NOT GRADUATED. VK writes0; no merge/deployment. See Worklog §9.100 and current Handoff.
+
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window 365c20d7)
 
 PR #1 remains OPEN/unmerged; entry HEAD was `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`. This is a documentation-only evidence checkpoint; no executable code, Notebook, tests, model, prompt, routing, budget or runtime configuration changed. Exact executable pins remain module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, and Notebook wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. The accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` still has its existing exact-anchor CI evidence (compileall + 142/142 tests); no new CI is claimed.
 
@@ -12,7 +18,7 @@ Details: [Worklog §9.99](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/opera
 
 ---
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 3fc28806)
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window 3fc28806)
 
 PR #1 remains OPEN/unmerged; this documentation-only checkpoint descends from entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`. Executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`, its exact 142/142 CI evidence, and all Notebook/module/test pins are unchanged. Latest real monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; no new Kaggle run. Peer-owned v31 staging remains untouched and has no valid launch receipt.
 
@@ -22,7 +28,7 @@ PG remains NOT READY: producer still lacks actual same-run mounted Dataset obser
 
 Details: [Worklog §9.98](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [Restore Context §9.98](RESTORE_CONTEXT.md), [Free Model Inventory §24](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md).
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 9366d89e)
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window 9366d89e)
 
 PR #1 remains OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`; the six commits after the accepted executable anchor are docs-only. Executable Notebook/module/test pins are unchanged; no new CI or run acceptance is claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; v31 is peer-owned staging with no launch intent/receipt.
 
@@ -30,14 +36,14 @@ FIOO independent review: the two-model vision cap and missing quota failover are
 
 PG NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable. No Kaggle/Dataset/inference/PG/VK API/write/ACL/merge/deploy action; VK requests0/writes0. Goal active; `goal_done=false`. See [Worklog §9.95](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), and [Restore Context §9.95](RESTORE_CONTEXT.md).
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 64489f44)
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window 64489f44)
 
 PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 and exact workflow 51864760873 / job 160347774925 remain unchanged (compileall + 142/142 tests); this window makes only docs/evidence updates. Latest real data remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run or metrics.
 
 PG NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable. FIOO NOT GRADUATED: fresh host OpenCode catalogue 96 / 9 free-marked, all unverified and runtime unknown with no price/modality evidence; text pool is dynamic on successful catalogue refresh, but vision remains hard-capped at two with no quota failover. A bounded vision-pool proposal awaits independent review (Slack 1798245844.383889); no code or inference probe this window. visual_pending remains resumable. Peer-owned v31 staging untouched. VK requests0/writes0; no Kaggle, PG, ACL, merge or deploy action. Goal active; goal_done=false. See Worklog §9.94 and current Handoff.
 
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 96b2950c)
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window 96b2950c)
 
 PR #1 remains OPEN/unmerged; this docs-only checkpoint descends from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. Executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` remains unchanged; no new tests or CI are claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit. Peer v31 artifacts have no launch intent/receipt and remain untouched staging.
 
@@ -45,7 +51,7 @@ PG NOT READY: public KaggleHub dataset_download discards resolver version; lower
 
 FIOO NOT GRADUATED: Notebook text-pool code is dynamically unbounded when catalogue retrieval succeeds, with primary+seven historical models only as fallback; latest v30 catalogue HTTP403 retained fallback. Vision is still a static max-two explicit-model pool without fair fallback. Catalogue inventory is not runtime/capability/quality proof; post-fix ordinary receipts and PG tool calls remain absent. No Kaggle, inference, PG/SQL, VK API/write, ACL/credential, merge or deploy side effects; VK requests0/writes0. Goal active; goal_done=false. See Worklog §9.93 and current Handoff.
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window f96aefb1)
+## Historical monitor / PG / FIOO checkpoint (superseded by window 58991a6e) — 26 December 2026 (window f96aefb1)
 
 PR #1 remains OPEN/unmerged; executable code anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 (142/142 tests on exact code head). Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run. Monitor/crawler metrics and queue decisions are unchanged from the prior checkpoint.
 

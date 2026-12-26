@@ -1,4 +1,16 @@
-## Latest operational status — 26 December 2026 (window `365c20d7-6d9e-4911-ad82-56b18c213554`; independent PG producer/consumer review)
+## Latest operational status — 26 December 2026 (window 58991a6e; monitor/crawler review and v31 source-pin reconciliation)
+
+PR #1 remains OPEN/unmerged at exact HEAD `e0b26a5dbb5ff28e93636991686931f7374f8f6f`. Current executable blobs are module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Exact CI evidence remains anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests; no new CI or live-run claim.
+
+Latest real checkpoint remains v30 / Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`. SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. v30 is not one of five comparable full cycles. Four Preview candidates remain pending/unavailable for the mandatory local PG stage.
+
+Peer v31 staging is **not a run**: only staged Notebook and launcher exist, no launch intent/launcher receipt/status history. It is stale: builder pins PR HEAD `abc54b7...` and Notebook/module blobs `223149...`/`e773943...`; live PR HEAD is 69 commits ahead and exact current blobs are `4c69ab...`/`325771...`. Do not push this staging; obtain its owner's handoff and regenerate from the current code.
+
+Independent monitor/crawler review supports the four additive new-vs-review sample-attempt counters if the pre-sample row state is captured before sampling and tests cover privacy-blocked and post-sample TriageUnavailable paths. No code change this window. Existing queue/cursor/UR-025 semantics remain unchanged.
+
+PG remains NOT READY: 16 local intents planned / 0 actual OpenCode local tool calls / 0 PG executions / 0 passages. FIOO remains NOT GRADUATED. No Kaggle, Dataset, inference, PG, VK API/write, ACL, merge or deployment action; VK requests0/writes0. See Worklog §9.100 and current Handoff. Goal active; `goal_done=false`.
+
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window `365c20d7-6d9e-4911-ad82-56b18c213554`; independent PG producer/consumer review)
 
 PR #1 was OPEN/unmerged at entry HEAD `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`; this is documentation-only. Executable Notebook/module/test pins remain unchanged at `4c69ab07bfb22883e31ec7257807f3d79a98e264` / `325771531ec6f5e9f41788ce3adca4b0a50cc31a` / `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242` / `1020bc206975c73f2420905be0e3d6fe8f071f58`; prior 142/142 CI applies only to accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`.
 
@@ -8,7 +20,7 @@ Independent upstream source/test review on `regional-knowledge-base/main@3094559
 
 PG remains NOT READY: 16 intents planned / 0 actual local OpenCode tool calls / 0 PG executions / 0 passages. Four UR-025-valid Preview rows remain pending/unavailable, never `not_found`. FIOO remains NOT GRADUATED; no probes. No Kaggle, Dataset, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, merge or deployment side effect. VK requests0/writes0. UR-025 and every shortlist acceptance predicate remain unchanged; `goal_done=false`. See [Worklog §9.99](RKB_COMMENTS_WORKLOG.md), [current Handoff](RKB_COMMENTS_HANDOFF.md), and [Restore Context](../../RESTORE_CONTEXT.md).
 
-## Latest operational status — 26 December 2026 (window `3fc28806-7f73-4582-b3c1-08143ed84a8a`; FIOO host-catalogue reconciliation)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window `3fc28806-7f73-4582-b3c1-08143ed84a8a`; FIOO host-catalogue reconciliation)
 
 PR #1 was read OPEN/unmerged at entry HEAD `c6b7e3035db23925784fa84ce74b16b106e0bcc3`; this is documentation-only. Executable anchor `a3d8e0ddef6b981fad541b50e0e34990b088b99` and exact 142/142 CI evidence on that anchor are unchanged. Latest real monitor remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; v31 remains peer-owned staging only.
 
@@ -16,7 +28,7 @@ Fresh DevCoveer general OpenCode catalogue: 96 records / nine marked `free=true`
 
 PG NOT READY: local funnel remains 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four UR-025 candidates pending/unavailable. All UR-025 predicates and shortlist rules remain unchanged. No Kaggle, inference, PG, VK API/write, ACL, merge or deployment side effect; VK requests0/writes0; `goal_done=false`. See Worklog §9.98, Restore Context §9.98 and Free Model Inventory §24.
 
-## Latest operational status — 26 December 2026 (window 2e632866-3c52-4859-8851-4f67b45e583d; monitor/crawler telemetry review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window 2e632866-3c52-4859-8851-4f67b45e583d; monitor/crawler telemetry review)
 
 PR #1 OPEN/unmerged at entry HEAD `9c0798635c029c76aee7660fdc4069b93fdc0706`; documentation-only checkpoint. Executable Notebook/module/test pins remain unchanged at the accepted anchor; 142/142 CI evidence applies only to that exact anchor, not as a new CI or runtime claim.
 
@@ -40,7 +52,7 @@ PG remains NOT READY. Existing native consumer correctly requires an independent
 
 FIOO remains NOT GRADUATED: runtime and effective zero-cost image/default-variant evidence missing; v30 raw ledger predates task_type telemetry. No inference probes or paid calls. No Kaggle/PG/VK API/write/ACL/merge/deploy side effects; current-window VK requests0/writes0. UR-025 and acceptance criteria unchanged; `goal_done=false`. See Worklog §9.96 and current Handoff.
 
-## Latest operational status — 26 December 2026 (window 9366d89e; independent FIOO vision review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window 9366d89e; independent FIOO vision review)
 
 PR #1 remains OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`. Compare from accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`: six documentation-only commits ahead, no executable-file changes. Notebook/module/test pins and the anchor's 142/142 CI evidence are unchanged; no new CI/live-run claim.
 
@@ -50,7 +62,7 @@ Independent review confirms a hard-coded two-model vision pool and no image quot
 
 PG remains NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not not_found. No Kaggle/Dataset/inference/PG/VK API/write/ACL/merge/deploy side effects; VK requests0/writes0. Goal active/incomplete; `goal_done=false`. See Worklog §9.95, current Handoff and Restore Context §9.95.
 
-## Latest operational status — 26 December 2026 (window 64489f44; FIOO vision-pool review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window 64489f44; FIOO vision-pool review)
 
 PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 remains unchanged; its exact Actions run 51864760873 / job 160347774925 passed compileall and 142/142 unit tests. This window changed only status/evidence documentation; no new CI or live-run claim.
 
@@ -64,7 +76,7 @@ A minimal vision proposal (unbounded zero-image-cost/modality-qualified pool, fa
 
 No Kaggle/Dataset/inference/PG/SQL/restore/BGE/VK API/write/ACL/credential/merge/deploy action; current-window VK requests=0/writes=0. UR-025 and all acceptance criteria unchanged; goal_done=false. See Worklog §9.94 and current Handoff.
 
-## Latest operational status — 26 December 2026 (window 96b2950c; KaggleHub provider observation + FIOO pool review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window 96b2950c; KaggleHub provider observation + FIOO pool review)
 
 PR #1 remains OPEN/unmerged; this is a guarded docs-only checkpoint from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. The accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` with its earlier compileall + 142/142 tests; this window did not change code, Notebook or tests and claims no new CI.
 
@@ -76,7 +88,7 @@ FIOO remains NOT GRADUATED. The current Notebook's text pool is dynamic and unca
 
 No Kaggle/provider attach, Dataset mutation, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, merge or deploy side effects; VK requests0/writes0. Shared dirty workspace and peer v31 staging untouched. UR-025 and all acceptance predicates unchanged; `goal_done=false`. See Worklog §9.93 and current Handoff.
 
-## Latest operational status — 26 December 2026 (window f96aefb1; PG producer/consumer and provider-mount review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window f96aefb1; PG producer/consumer and provider-mount review)
 
 PR #1 remains OPEN/unmerged; exact entry head was b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor is a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873 / job 160347774925, compileall and 142/142 tests on that exact executable head); this window did not change code, Notebook or tests and claims no CI for its docs checkpoint.
 
@@ -108,7 +120,7 @@ FIOO remains NOT GRADUATED. v30 in-Notebook inventory returned HTTP403 and the s
 
 No Kaggle/Dataset/inference/PG/SQL/VK/ACL/merge/deployment side effect in this window; VK writes=0. Shared dirty DevCoveer workspace and peer-owned v31 staging were left untouched. UR-025 and every acceptance criterion below remain unchanged; `goal_done=false`. See Worklog §9.90, current handoff and Restore Context §9.90.
 
-## Latest operational status — 26 December 2026 (window ffbd3eb2; monitor/crawler, PG and FIOO review)
+## Historical operational status (superseded by window 58991a6e) — 26 December 2026 (window ffbd3eb2; monitor/crawler, PG and FIOO review)
 
 PR #1 remains OPEN/unmerged; executable code/test/Notebook pins are unchanged since a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873 / job 160347774925, compileall and 142/142 tests). Independent exact-source review found no new monitor/crawler cursor/retry/fairness defect. Latest data remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit. Monitor: registry209; rosters communities122→123, profiles98→99; 19 wall pages/1,900 items/19 first-seen; 19 triage attempts/18 assessed/1 incomplete; gate4/0; Preview4. Crawler: communities112→130 (+18), profiles436→436; 20 attempts/19 completed/1 blocked/90 posts; source triage19/19, 0 errors; community effective pending72→86 (+14), profile374→368 (−6), net+8. The community rise reconciles to 18 discoveries and seven sample assessments, leaving 11 new + 3 review; this is visible intake/capacity pressure, not queue loss. Keep crawler-first and do not tune a single partial run.
 
@@ -127,7 +139,7 @@ PG remains NOT READY: upstream `regional-knowledge-base/main@3094559c08d26026607
 
 UR-025 and every acceptance criterion below remain unchanged; goal_done=false. See [Worklog §9.89](../../RKB_COMMENTS_WORKLOG.md), [current handoff](RKB_COMMENTS_HANDOFF.md) and [Restore Context §9.89](../../RESTORE_CONTEXT.md).
 
-## Latest operational status — 25 December 2026, 23:54 EET
+## Historical operational status (superseded by window 58991a6e) — 25 December 2026, 23:54 EET
 
 The latest monitor checkpoint remains v30 / state Dataset v6 READY. The provider completed, but the inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; v30 is not a full comparable cycle. Exact SQLite readback is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; the official Kaggle SDK readback, SQLite integrity and receipt metrics match are verified. Four UR-025-valid Preview rows remain pending/unavailable for the mandatory local PG stage.
 
@@ -137,7 +149,7 @@ The host OpenCode catalogue now shows 96 models / nine `free=true`, but all 96 r
 
 This is an operational status update only; acceptance criteria below remain unchanged. See [Worklog §9.83](../../RKB_COMMENTS_WORKLOG.md), [current handoff](RKB_COMMENTS_HANDOFF.md) and [Restore Context §9.83](../../RESTORE_CONTEXT.md).
 
-## Latest operational status — 25 December 2026, 20:31 EET
+## Historical operational status (superseded by window 58991a6e) — 25 December 2026, 20:31 EET
 
 Latest exact persisted input is state Dataset v6 READY. v30 provider completed but inner monitor stopped PARTIAL at `monitor_wall_triage/provider_free_limit`; its exact SQLite is 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. The detailed run metrics remain in `RKB_COMMENTS_WORKLOG.md` §9.64.
 
