@@ -21,7 +21,7 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 - Complete run receipt: guide registry209 (110 communities/99 profiles); monitor selected14 communities/14 profiles, scanned3/3, blocked0/0; 532 wall items, 8 skipped, 6 new; post triage 5 attempted/4 assessed/1 error, keep/maybe/exclude1/1/2, UR-025 gate1 pass/0 reject. Candidate queue pending43 before,46 after claim, one claimed/enqueued,44 after.
 - Crawler: community roots attempted/scanned/blocked0/0/0; profile roots1/1/0; 20 unique sources discovered, one discovery page. Samples20 attempts/17 completed/3 blocked,85 posts (communities6/6/0 with30 posts; profiles14/11/3 with55 posts). Community source triage6/6/0 with include/review/exclude/block2/1/3/0; community pending73→67, review8→9. Profile source triage11/11/0 with include/review/exclude/block0/6/5/3; profile pending345→351, review39→45. Keep community/profile deltas separate.
 - OpenCode physical calls23=22 success+1 timeout, quota rejections0; tasks source17/post6/local RKB0/vision0. Catalogue unavailable (HTTP403); fallback text pool8, not a fully qualified zero-cost pool. Pending posts deferred517, fetched/resumed0.
-- Separate `zigomaro/rkb-bge-m3-cpu` kernel was RUNNING in owner-scoped official CLI. Do not stop/repurpose it or start a parallel main/lab run. v33 builder remains stale/not RUN-READY.
+- Separate `zigomaro/rkb-bge-m3-cpu` kernel was RUNNING in owner-scoped official CLI. Do not stop or repurpose it, but its RUNNING status does not block an independent main-monitor or lab kernel. Up to five distinct kernels may run concurrently; reconcile only before retrying the same kernel/target side effect. v33 builder remains stale/not RUN-READY.
 
 ## PG→OpenCode Stage A/B/C
 
@@ -42,7 +42,7 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 
 1. Observe PR #975 CI run `51996940449` to terminal and report it to PG steward `4bca0fb8-6b96-42ab-9d27-f6978cde013c`; do not edit that branch without handoff.
 2. Keep Stage B fail-closed and Stage C pending real OpenCode-originated local-PG tool calls.
-3. No main/lab Kaggle run while any run is active/unknown; resolve BGE worker, exact SQLite/hash and v33 builder gates first.
+3. Main monitor and PG/OpenCode lab may run in separate kernels concurrently within the five account-wide slots. A RUNNING/UNKNOWN BGE or other unrelated kernel is not a global blocker. Reconcile the exact target kernel before retrying that same kernel/side effect; preserve its own checkpoint/source/attestation gates and the v33 builder's exact pins.
 4. Continue FIOO only with catalogue/runtime receipts; continue FQO backtest without weakening UR-025 or retaining raw text outside policy.
 5. Keep goal active and all updates in the canonical Slack thread.
 
