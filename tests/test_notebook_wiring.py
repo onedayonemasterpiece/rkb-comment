@@ -280,7 +280,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
             ("opencode/unknown", None, "unknown", "invalid_json"): 1,
         })
         embedded = "".join(next(cell["source"] for cell in json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))["cells"] if cell.get("id") == "rkb-embedded-sources"))
-        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["f189cef96ac76d80c3ff96902f88a9be078c6f99"])
+        self.assertEqual(re.findall(r'(?m)^SOURCE_COMMIT = "([0-9a-f]{40})"$', embedded), ["cdd1a28d0de5977d3859413d0ed00034d45cf7e4"])
 
     def test_notebook_records_explicit_opencode_dimensions_for_every_cli_attempt(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
