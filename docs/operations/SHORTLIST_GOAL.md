@@ -1,4 +1,17 @@
-## Latest operational status — 26 December 2026 (window c616227f; FIOO catalogue re-check; no runtime acceptance)
+## Latest operational status — 26 December 2026 (window e53c912b; exact source review; goal active)
+
+PR #1 remains OPEN/unmerged; live entry HEAD 6fde05249a4b3ecf5338aa6e894cf754167a1ed1. Compared with executable anchor dc0820e00b0dc2c72bccfdb8f1695782bd949f77, 14 commits are docs-only; live executable pins remain module 853d20fd826cf2a970fe6ec32e77196cc279052f, Notebook 257bf7bc5ab9d96e3cf341a08ceff2927255a426, tests ea5f354981271bee80f2b0e3d90bebc4cdb9ef88 / ffd240f66464bad847d8a40bec7c4dd97e55980c. Existing exact CI #361 / job 160450982394 is 144/144 on prior docs HEAD 789de2a1366f5f934f6813f0eae00e4855d332fa; no new CI claim.
+
+Latest real run remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at provider_free_limit; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4, exact official SDK readback, integrity OK and metrics exact. Observer job job_07df84b87ae16e8daea1d552 succeeded. No new monitor run. v30 is not one of five comparable full cycles.
+
+PG remains NOT READY: current upstream dispatcher provides signed download_ticket only; exact run-bound DatasetBasePin + provider mounted-version observation are absent from prepare dispatch. Notebook leaves RKB_LOCAL_SEARCH unbound and has no OpenCode MCP/tool registration; local funnel16 planned /0 actual tool calls /0 PG executions /0 passages. Four Preview candidates remain pending/unavailable, never not_found. FIOO remains NOT GRADUATED: host catalogue96 /9 free-marked, all nine runtime unknown and unverified, no inference probes. Static websearch/webfetch denial is tested, but runtime source-isolation evidence remains due.
+
+Crawler review confirms pending new rows are durably deferred before cursor movement and retries recover by post ID behind saved wall cursors; nevertheless v30 combined effective backlog grew +8. Do not tune from this one partial run. Peer v31 is staging only and stale; untouched. No Kaggle/Dataset/inference/PG/VK API side effect this window; VK writes0. See [Worklog §9.110](../../RKB_COMMENTS_WORKLOG.md), [Restore Context §9.110](../../RESTORE_CONTEXT.md), and [current Handoff](RKB_COMMENTS_HANDOFF.md). goal_done=false.
+
+---
+
+## Superseded status — window c616227f
+
 
 PR #1 remains OPEN/unmerged at window-entry HEAD `638991e357ab709b200842919413faa969850ae1`; executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`. Thirteen commits from that anchor modify only README, RESTORE_CONTEXT, Worklog, current Handoff and this status/criteria file. Current executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Prior exact code CI #361 / job `160450982394` passed 144/144 on prior docs HEAD `789de2a1366f5f934f6813f0eae00e4855d332fa`; this docs-only update is not a new CI or live-run claim.
 
