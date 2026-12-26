@@ -1961,6 +1961,8 @@ class VKMonitorTests(unittest.TestCase):
         store.save_discovery_page(
             30, "followers", offset=0, total=2, user_ids=[201, 202], scanned=2,
         )
+        with store.db:
+            store.db.execute("UPDATE seen_profiles SET state='review' WHERE user_id IN (-102, 202)")
         decisions = {-102: "include", 201: "review", 202: "exclude"}
         result = run_preview_cycle(
             reader, store, "crawler-kind-metrics",
@@ -1975,6 +1977,18 @@ class VKMonitorTests(unittest.TestCase):
         metrics = result["metrics"]
         self.assertEqual(metrics["crawler_community_sample_attempts"], 2)
         self.assertEqual(metrics["crawler_profile_sample_attempts"], 2)
+        self.assertEqual(metrics["crawler_community_new_sample_attempts"], 1)
+        self.assertEqual(metrics["crawler_community_review_sample_attempts"], 1)
+        self.assertEqual(metrics["crawler_profile_new_sample_attempts"], 1)
+        self.assertEqual(metrics["crawler_profile_review_sample_attempts"], 1)
+        self.assertEqual(
+            metrics["crawler_community_new_sample_attempts"] + metrics["crawler_community_review_sample_attempts"],
+            metrics["crawler_community_sample_attempts"],
+        )
+        self.assertEqual(
+            metrics["crawler_profile_new_sample_attempts"] + metrics["crawler_profile_review_sample_attempts"],
+            metrics["crawler_profile_sample_attempts"],
+        )
         self.assertEqual(metrics["crawler_community_samples_completed"], 1)
         self.assertEqual(metrics["crawler_profile_samples_completed"], 2)
         self.assertEqual(metrics["crawler_community_samples_blocked"], 1)
@@ -1998,6 +2012,55 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual(metrics["stop_stage"], "cycle_complete")
         store.close()
 
+
+
+    def test_crawler_sample_attempt_state_is_captured_before_triage_unavailable(self):
+        def transport(method, params):
+            if method == "users.get":
+                user_id = int(params["user_ids"])
+                return {"response": [{
+                    "id": user_id, "first_name": "Candidate",
+                    "last_name": str(user_id), "counters": {"followers": 100},
+                }]}
+            if method == "wall.get":
+                return {"response": {"count": 1, "items": [
+                    {"id": 910201, "date": 501, "text": "Public profile sample"}
+                ]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(30, "Monitored profile root", 1000)
+        store.save_discovery_page(
+            30, "followers", offset=0, total=1, user_ids=[201], scanned=1,
+        )
+        with store.db:
+            store.db.execute("UPDATE seen_profiles SET state='review' WHERE user_id=201")
+
+        def unavailable(_sample):
+            raise TriageUnavailable("provider_free_limit", context="source sampling fixture")
+
+        try:
+            result = run_preview_cycle(
+                reader, store, "crawler-state-triage-stop",
+                wall_sources=1, wall_pages=1, discovery_pages=0, profile_samples=1,
+                posts_per_source=1,
+                triage_post=lambda *_: self.fail("monitor wall must be skipped after crawler triage stops"),
+                triage_source=unavailable,
+            )
+            metrics = result["metrics"]
+            self.assertEqual(metrics["crawler_profile_sample_attempts"], 1)
+            self.assertEqual(metrics["crawler_profile_new_sample_attempts"], 0)
+            self.assertEqual(metrics["crawler_profile_review_sample_attempts"], 1)
+            self.assertEqual(
+                metrics["crawler_profile_new_sample_attempts"] + metrics["crawler_profile_review_sample_attempts"],
+                metrics["crawler_profile_sample_attempts"],
+            )
+            self.assertEqual(metrics["source_triage_errors"], 1)
+            self.assertEqual(metrics["crawler_profile_triage_errors"], 1)
+            self.assertEqual(metrics["stop_reason"], "provider_free_limit")
+            self.assertEqual(metrics["stop_stage"], "crawler_source_sampling")
+        finally:
+            store.close()
 
 
     def test_collect_wall_separates_model_exclude_from_high_confidence_gate_rejection(self):

@@ -2321,6 +2321,8 @@ def run_preview_cycle(
         "crawler_profile_root_pages_blocked": 0,
         "crawler_communities_added": 0, "crawler_profiles_added": 0,
         "crawler_community_sample_attempts": 0, "crawler_profile_sample_attempts": 0,
+        "crawler_community_new_sample_attempts": 0, "crawler_community_review_sample_attempts": 0,
+        "crawler_profile_new_sample_attempts": 0, "crawler_profile_review_sample_attempts": 0,
         "crawler_community_samples_completed": 0, "crawler_profile_samples_completed": 0,
         "crawler_community_triage_attempted": 0, "crawler_profile_triage_attempted": 0,
         "crawler_community_triage_assessed": 0, "crawler_profile_triage_assessed": 0,
@@ -2411,6 +2413,7 @@ def run_preview_cycle(
                 sampled_now = True
                 try:
                     metrics[f"crawler_{key}_sample_attempts"] += 1
+                    metrics[f"crawler_{key}_{discovered['state']}_sample_attempts"] += 1
                     metrics["source_sample_attempts"] += 1
                     sampled = sample_profile(reader, store, user_id, posts=5)
                     if sampled["status"] != "sampled":
