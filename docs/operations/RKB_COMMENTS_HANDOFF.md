@@ -1,4 +1,43 @@
-# CURRENT OVERRIDE — monitor/crawler review; peer v31 executable staging is stale; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:19 EET)
+# CURRENT OVERRIDE — FIOO catalogue evidence + controller-side PG contract review; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:47 EET)
+
+**Current Launcher job/window:** `7bb3e925-2765-4a35-b721-f4ea514b5a01`, lane `comments`. **PR #1:** OPEN/unmerged; PR HEAD at entry to this documentation checkpoint `c2fb673542dd8ae720ec090862adb501b486dd7a`. Executable blobs re-fetched at that HEAD and unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Last accepted executable CI anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall +142/142 tests on that exact anchor only. No CI is claimed for this docs checkpoint.
+
+## Coordination / durable record
+
+- Canonical Slack root was completely read through terminal pagination before project tools and reread after claim. Previous substantive handoff `1798251670.441259` at 04:21:10 EET released global driver, PG steward and FIOO without successors. This window claimed all three; START/TAKEOVER `1798252718.169919`, FIOO heartbeat `1798252967.526829`, PG primary-source review `1798253035.780069`.
+- Full current-window evidence is in Worklog §9.101 and RESTORE_CONTEXT §9.101. Root Worklog commit `beb868c5fb28ee8df8470df7ef36726893728c84`; Restore Context commit `c2fb673542dd8ae720ec090862adb501b486dd7a`.
+- Recovery snapshot: `uncertain_operations=[]`. The shared `regional-knowledge-base` workspace remains local `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, dirty (tracked `server.py` and import-contract test plus unrelated untracked artifacts), origin/main `3094559c08d260266079f854112a73fc498547aa`. It was not switched, edited, stashed, reset or cleaned. Unrelated active RKB works remain untouched.
+
+## Latest real monitor checkpoint — v30 / Dataset v6; no new run
+
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version30; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; not one of five comparable full cycles. Observer op `op_3112d6a273d5a9f0e7be40dd`, job `job_07df84b87ae16e8daea1d552`. Launcher receipt SHA `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`, `missing_required_files=[]`, Preview4, final event confirms 13 outputs downloaded.
+- Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` READY; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; prior official SDK readback exact; SQLite integrity OK; runs.metrics_json equals receipt exactly. No newer verified monitor/checkpoint exists. Use v6, not v5.
+- v30: guide209 (110 communities/99 profiles); wall19 pages/1,900 items/21 skipped/19 first-seen; triage19 attempted/18 assessed/1 error; keep/maybe/exclude4/4/10; UR-025 gate4 pass/0 reject; Preview4. Crawler20 attempts/19 complete/1 blocked/90 posts; source triage19/19/0 errors, include/review/exclude/blocked2/10/7/1. Effective pending backlog communities72→86 (+14), profiles374→368 (−6), combined +8. OpenCode49 physical =37 success/8 quota/2 timeout/2 invalid JSON, raw ledger predates `task_type`. Local RKB16 planned/0 actual calls/0 PG executions/0 passages. Four Preview rows pending/unavailable.
+
+## FIOO — live host catalogue review; still NOT GRADUATED
+
+- Read-only live host list: 96 models (94 active/2 beta), 9 marked `free=true`; all 96 runtime states `unknown`, all 9 free-marked entries `verifiedAt=null`, warning says inference-verification receipt unavailable. Free labels, capability flags and routing suggestions are not Kaggle runtime, exact selected-variant zero-cost, tool/vision compatibility or quality evidence.
+- Host suggested selections include `iceman-free`, absent from v30 Notebook's fallback; v30's in-Notebook model catalogue HTTP endpoint was HTTP403. This is discovery-source divergence, not a basis to route unverified IDs.
+- No inference/quota/vision/tool probe in this window. Next proof must come from ordinary authorized post-fix workload receipts with raw physical `model×variant×task×status` rows reconciled to rollups; don't create synthetic probes or use paid calls.
+
+## PG — independent primary-source review; controller owns the fix
+
+Read exact source at `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`:
+- Recovery dispatcher `80d929d88bab96e22359730eb8ceaf73675fe96a`: prepare-family dispatch issues only signed `download_ticket`, not `dataset_base` + `dataset_observation`.
+- Recovery phase consumer `0dcaf302d0690f339aab585f4ffbaeba0647a81f`: checkpoint-backed prepare accepts the paired pin/observation path and rejects the ticket there; absent the pair it follows the ticket/archive `factory.prepare()` path.
+- Dataset pin `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6` binds ref/version/Notebook/run/DB/file hashes; native PG restore `ee205dccc8b87e8af0dd51130dd89330cb600cf2` validates that exact run and independent observed mount tuple/bytes; SourceRestoreCoordinator `0c46f8c3cf0d5e6b543840e89ec1075057ba65e0` is bound to the authenticated existing source writer's current run/runtime/incarnation.
+- Conclusion: producer/consumer controller-wiring gap, not a missing comments-side slug/version. Smallest valid fix must issue an independent actual mounted Dataset observation plus genuine run-scoped pin from the authenticated controller, while retaining one attachment and native fail-closed checks. No Notebook workaround, synthetic pin, repeated attach or external MCP substitution. PG remains NOT READY; 16 planned /0 actual local calls /0 PG executions /0 passages; four candidates pending/unavailable, never `not_found`.
+
+## Safety and next action
+
+- Peer-owned v31 staging `rkb-vk-comments-monitor-261225v31abc54b` remains NOT A RUN and stale. No handoff was obtained; no access/edit/regeneration/deletion/push/execution.
+- No code, tests, Notebook, model, prompt, routing or budget changed. No Kaggle/Dataset/OpenCode inference/PG/SQL/restore/BGE/VK API side effects. Current-window VK requests0, comments/posts/replies/writes0; no ACL/credential/merge/deployment change. UR-025 unchanged; `goal_done=false`.
+- Next: controller-owned PG contract design + fail-closed regression and genuine live consumer acceptance; FIOO ordinary post-fix ledger/runtime/cost/task qualification; wait for explicit non-overlapping owner handoff before rebuilding peer v31 staging; then guarded ordinary Kaggle cycle from Dataset v6 after current PR/operation reconciliation.
+- At close, global driver, PG steward and FIOO are released without successors; next window must full-read the canonical Slack thread and reacquire orphaned roles.
+
+---
+
+# SUPERSEDED HANDOFF — monitor/crawler review; peer v31 executable staging is stale; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:19 EET)
 
 **Current Launcher job/window:** `58991a6e-423d-4c98-9234-24486f5d0c2e`, lane `comments`. **PR #1:** OPEN/unmerged at exact HEAD `e0b26a5dbb5ff28e93636991686931f7374f8f6f`. Exact current executable pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Accepted test anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable anchor only. No CI is claimed for this documentation update or the later docs-only head.
 
