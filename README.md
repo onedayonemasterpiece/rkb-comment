@@ -87,7 +87,7 @@ FIOO NOT GRADUATED: host catalogue96 / nine free-marked, but runtime/cost/capabi
 
 # rkb-comment
 
-> **Active Task Launcher goal:** `rkb-comments`. Read and continuously update the [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and append discoveries/decisions to the [worklog](docs/operations/RKB_COMMENTS_WORKLOG.md); read the [goal contract](docs/operations/SHORTLIST_GOAL.md) each window. Task Launcher interval: 15 minutes; overlapping windows and shared-thread handoff are intentional. The goal prepares the shortlist only; final comment writing and publishing are downstream.
+> **Active Task Launcher goal:** `rkb-comments`. Read and continuously update the [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and append discoveries/decisions to the [worklog](docs/operations/RKB_COMMENTS_WORKLOG.md); read the [goal contract](docs/operations/SHORTLIST_GOAL.md) each window. Task Launcher interval: 12 minutes for the owner-approved 15-start pilot; overlapping windows and shared-thread handoff are intentional. The pilot is evaluated against the preceding 15 starts; restore 15 minutes if useful flow does not improve without coordination/conflict cost. The goal prepares the shortlist only; final comment writing and publishing are downstream.
 
 
 > **Active engineering goal:** prepare and balance the durable VK post shortlist only. Scope, required per-run metrics and acceptance criteria: [SHORTLIST_GOAL.md](docs/operations/SHORTLIST_GOAL.md). Live context and continuously saved decisions: [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md) and [RKB_COMMENTS_WORKLOG.md](docs/operations/RKB_COMMENTS_WORKLOG.md). Final comment writing and publishing are downstream and out of scope.

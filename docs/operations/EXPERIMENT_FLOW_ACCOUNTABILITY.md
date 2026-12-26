@@ -35,9 +35,10 @@ The window must record the decision and why. A window that only reports status w
 
 ## 4. Readiness-aware cadence objective
 
-The normal Task Launcher cadence remains 15 minutes. It is the decision/continuity rhythm, not a command to push blindly every 15 minutes.
+The Task Launcher cadence is a 12-minute owner-approved pilot for the next 15 window starts (about three hours). It is the decision/continuity rhythm, not a command to push blindly every 12 minutes.
 
-- When the main monitor is RUN-READY, the expected action is to launch the next meaningful increment in that 15-minute window, not to leave it in preparation for another day.
+- When the main monitor is RUN-READY, the expected action is to launch the next meaningful increment in that 12-minute window, not to leave it in preparation for another day.
+- **Pilot evaluation after 15 starts:** compare the 15 pilot starts with the immediately preceding 15 starts using existing Slack-thread, launcher and run receipts: RUN-READY→confirmed `notebook_pushed` latency; evidence-backed useful result per start; full/partial cycles and source-discovery plus community/profile backlog deltas; concurrent unfinished windows; stale-snapshot conflicts and time spent waiting for a quiet branch. Builds, tests, docs commits and status polls are not value results; duplicate Kaggle runs must remain zero. Keep 12 minutes only if useful flow improves without increased coordination/conflict cost; otherwise restore 15 minutes. Do not reduce to 10 minutes without a separate owner decision.
 - **Four-hour eligible-idle guardrail:** while there is no active/unknown main-kernel execution and all launch prerequisites are satisfied, do not allow more than four hours between confirmed `notebook_pushed` events. At two hours, surface a substantive flow heartbeat and make the launch decision explicit. At four hours, mark a flow breach and prioritize the exact remaining reason/action in the next window.
 - The four-hour guardrail is conditional, not an authorization to bypass a safety gate. If the run is active/unknown, the checkpoint is not valid, the recovery guard is not clear, or a required quality/security contract fails, do not launch merely to satisfy the clock. Continue the exact blocker work and state why the guardrail is paused.
 - Do not count builds, tests, docs commits, metadata probes, kernel-version increments without a push receipt, or provider status polls as launches. Derive event times from existing `notebook_pushed` / launch receipts; do not add a counter or scheduler.
@@ -67,6 +68,10 @@ A pushed Notebook is an experiment attempt, not a success. Keep these stages dis
 Only an inner `COMPLETE` with `stop_stage=cycle_complete`, all required artifacts and exact checkpoint acceptance counts as a comparable full monitor cycle. Provider `COMPLETE` with inner `PARTIAL` remains a partial result. Partial runs may still deliver useful incremental data; record that value without relabeling the run complete.
 
 Repeated partials caused by the same known bottleneck require a changed experiment or a clear explanation of why another run can still add value. In particular, do not repeatedly accept `provider_free_limit` without progressing the compatible zero-cost pool, quota-aware continuation, or another evidence-backed mitigation.
+
+### Snapshot cutoff at existing launch-intent creation
+
+When RUN-READY, select the last fully committed and tested snapshot, then persist its exact source commit, Notebook/module/test blob SHAs, input Dataset ref/version and SQLite byte-count/SHA in the existing `launch-intent.json`. Creation of that intent is the cutoff: build and push from that exact tuple. Commits made after the cutoff belong to the next run; never wait for the entire branch to become quiet or for unrelated/peer documentation changes. Hold only when the selected snapshot itself fails its required safety, correctness, source/test or input-checkpoint gate. Reuse the existing pins and intent; do not add a release branch, lock, registry or other coordination mechanism.
 
 ## 6. Flow scorecard — derived from existing evidence
 
@@ -98,7 +103,7 @@ All launch/cadence values must be reconstructed from current provider/launcher r
 ## 8. Definition of healthy flow
 
 Flow is healthy when:
-1. Every 15-minute window makes an evidence-backed RUN ACTIVE/UNKNOWN, RUN-READY, or BLOCKED decision.
+1. Every 12-minute window during the pilot makes an evidence-backed RUN ACTIVE/UNKNOWN, RUN-READY, or BLOCKED decision.
 2. No eligible idle gap exceeds four hours without a documented, evidence-backed exception.
 3. Each launch tests a bounded hypothesis and is observed to terminal; it is not abandoned after push.
 4. Provider completion is not confused with monitor-cycle completion or a valid checkpoint.

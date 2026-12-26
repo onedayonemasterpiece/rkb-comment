@@ -1,6 +1,6 @@
 # Filter Quality Owner (FQO)
 
-**Status:** временная ответственность за качество deterministic prefilter внутри существующей цели rkb-comments. Это не отдельная lane, команда, scheduler, очередь, реестр, service или инфраструктурный компонент. Ответственность ротируется между окнами существующей 15-минутной lane.
+**Status:** временная ответственность за качество deterministic prefilter внутри существующей цели rkb-comments. Это не отдельная lane, команда, scheduler, очередь, реестр, service или инфраструктурный компонент. Ответственность ротируется между окнами существующей 12-минутной pilot lane.
 
 ## 1. Результат
 
@@ -114,7 +114,7 @@ Slack маркеры:
 После mandatory full Slack read каждое окно проверяет liveness роли независимо от global driver, PG steward и Free Inference Owner:
 - нет holder, heartbeat старше 5 минут или handoff без successor — следующее окно берёт ownership;
 - holder даёт evidence-bearing heartbeat не реже раза в 5 минут; общий heartbeat не продлевает FQO;
-- хотя бы один explicit claim/takeover и substantive evidence-backed progress/review в каждом rolling block из трёх Launcher starts; если два starts подряд роль не покрывали, третье окно обязано выбрать её primary focus;
+- хотя бы один explicit claim/takeover и substantive evidence-backed progress/review в каждом rolling block из трёх Launcher starts (36 минут при интервале 12 минут); если два starts подряд роль не покрывали, третье окно обязано выбрать её primary focus;
 - один holder — не более трёх последовательных starts, затем handoff другому executor; первый live claim управляет пересекающейся записью, остальные делают независимый review;
 - PG, FIOO и global-driver liveness остаются самостоятельными; не подменять и не снимать эти обязанности.
 

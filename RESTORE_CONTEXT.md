@@ -3503,3 +3503,14 @@ This entry supplements Worklog §9.123 and supersedes the older state pointers i
 - No Kaggle push/run, Dataset mutation, inference, PG/SQL/restore/BGE, VK API, credentials/ACL, merge or deploy action in this window; VK requests0/writes0. Full acceptance remains active; goal_done=false.
 
 Next action: obtain system-native resolution for op_7951ee631a9d480e0a8bfadc and verify the guard is safe before any helper or v32 launch. Then continue from v31/v7 under the exact one-active-operation and executable-pin guards.
+
+
+## 9.127 — Owner-approved 12-minute Launcher pilot and snapshot cutoff — 26 December 2026
+
+This entry records a scheduling/process decision only; it does not change monitor runtime state or product acceptance.
+
+- PR #1 was OPEN/unmerged at the live entry HEAD `9b8392c45afed544a96694771e9a3c89fc8ec14d`. The existing `rkb-comments` goal was enabled at 15 minutes with `run_count=186`; the owner approved a 12-minute pilot for the next 15 starts, evaluated against the preceding 15 starts. Retain 12 only if useful flow improves without additional coordination/conflict costs; otherwise restore 15. No move to 10 without a separate decision.
+- Evaluate existing evidence only: RUN-READY→push latency; evidence-backed useful outcome per start; full/partial monitor cycles; source discovery and community/profile backlog deltas; unfinished overlap; stale-snapshot/branch-quiet delays; duplicate Kaggle runs must remain zero.
+- Existing `launch-intent.json` creation is the snapshot cutoff. Freeze tested source commit, exact Notebook/module/test SHAs, input Dataset ref/version and SQLite bytes/SHA; build/push from those pins. Post-cutoff commits belong to the next run. Do not wait for branch-wide quiet or create a release branch, lock or registry.
+- PG advance/review remains 45 minutes absolute; use the 36-minute window when the next 12-minute start would exceed the deadline. FIOO/FQO three-start cadence equals 36 minutes; five-minute heartbeats remain unchanged.
+- No Kaggle/provider side effect, Dataset write, VK write, inference, credential/ACL change, merge or deployment was performed for this decision. v32 remains provider COMPLETE / inner PARTIAL; Dataset v8 remains the last verified resumable state; PG NOT READY; FIOO NOT GRADUATED.

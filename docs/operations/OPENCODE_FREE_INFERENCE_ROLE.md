@@ -45,7 +45,7 @@
 
 ## 4. Обязательная ротация и защита от сиротства
 
-Роль существует в той же lane `comments`, интервал Launcher **15 минут**. Её держатель не совпадает обязательно с global driver или PG steward.
+Роль существует в той же lane `comments`, интервал Launcher **12 минут** в период 15-start pilot. Её держатель не совпадает обязательно с global driver или PG steward.
 
 Slack-маркеры в едином каноническом треде:
 - `[FREE-INFERENCE ROLE CLAIM]` — взять полный ownership;
@@ -58,7 +58,7 @@ Slack-маркеры в едином каноническом треде:
 После обязательного полного Slack read каждое окно проверяет Free Inference Owner независимо от global driver и PG steward:
 - Нет holder, heartbeat старше 5 минут или handoff без successor — следующее окно **ОБЯЗАНО** сразу взять роль, даже если global driver и PG steward живы.
 - Активный holder пишет evidence-bearing heartbeat не реже раза в 5 минут. Пустой heartbeat не продлевает ownership.
-- **Гарантированная ротация:** в каждом скользящем блоке из трёх последовательных Launcher window starts (45 минут) должен быть хотя бы один явный Free Inference claim/takeover и substantive evidence-backed progress/review. Если два старта подряд прошли без такого выбора, третье входящее окно обязано взять роль как primary focus. Один holder не остаётся единственным steward дольше трёх последовательных window starts: к следующему трёхоконному интервалу он передаёт роль другому доступному исполнителю или следующий window делает takeover.
+- **Гарантированная ротация:** в каждом скользящем блоке из трёх последовательных Launcher window starts (36 минут при интервале 12 минут) должен быть хотя бы один явный Free Inference claim/takeover и substantive evidence-backed progress/review. Если два старта подряд прошли без такого выбора, третье входящее окно обязано взять роль как primary focus. Один holder не остаётся единственным steward дольше трёх последовательных window starts: к следующему трёхоконному интервалу он передаёт роль другому доступному исполнителю или следующий window делает takeover.
 - При одновременных claims первый ещё live claim владеет следующим overlapping write; остальные переходят к независимому review/непересекающейся работе. Один writer на конкретный shared file/code area.
 - Роль фиксируется только в существующих Slack, AGENTS, current Handoff, Worklog и этой role spec. Не создавать role registry, таблицу назначений, lease, очередь, бота, scheduler, таймер или сервис.
 
