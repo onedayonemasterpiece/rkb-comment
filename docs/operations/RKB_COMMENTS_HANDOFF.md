@@ -1,3 +1,37 @@
+# CURRENT OVERRIDE — no supported single-attach comments-run restore composition; PG remains NOT READY; v30 / Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** `dce67579-0d48-4666-a57d-31f2777a421d`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `c578b68e54fe14ce25269e79bfb6b4f924ed75fe`; this checkpoint is documentation-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
+
+## Coordination and recovery
+
+- Canonical Slack root was fully read before project tools (`ok=true`, terminal pagination). Prior checkpoint `9366d89e` released global driver, PG steward and FIOO >5 minutes before START; this window claimed all three independently. Slack START `1798247417.244769`, PG/FIOO evidence heartbeat `1798247557.712539`, provider-boundary decision `1798247784.977759`; post-claim read found no competing owner.
+- Recovery snapshot: `uncertain_operations=[]`. One unrelated active work item `work_289507498520b954c57b9a67` was preserved. The shared RKB workspace is dirty and 108 commits behind verified `origin/main@3094559c08d260266079f854112a73fc498547aa`; no local checkout/worktree mutation occurred.
+- Peer-owned v31 staging `rkb-vk-comments-monitor-261225v31abc54b` contains source and Notebook only; launch intent/receipt/events/status history are absent. It remains untouched and is not a provider run.
+- Latest real monitor remains v30 / Dataset v6 READY: outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`. SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; receipt/SQLite/integrity/metrics equality was verified earlier. No newer valid run/checkpoint.
+
+## PG — NOT READY; provider observation and trusted owner composition both missing
+
+Current dispatcher sends only signed exact-version `download_ticket`; `_dataset_verify()` verifies a ticketed archive in private workspace and echoes checkpoint ref/version, not a mounted Dataset observation. The existing native consumer is fail-closed and already accepts a paired run-scoped `DatasetBasePin` + independent `dataset_observation` during `prepare`; it checks exact Dataset ref/version, saved Notebook version, run ID, direct-child mount path, mounted bytes, permissions and journal before native restore.
+
+Official KaggleHub v0.4.2 obtains `mountSlug` + optional `versionNumber` through POST `AttachDatasourceUsingJwtRequest`; public `dataset_download()` discards the version. This POST is an attach, not a read-only lookup: invoking it after metadata auto-attach would duplicate attachment. A single explicit runtime attach could be considered only as a replacement for auto-attach, and only if a genuine RKB controller-issued pin/restore capability is available for that comments run.
+
+The RKB `SourceRestoreCoordinator` only authorizes its own `writer.run_id`, current run, live authenticated WSS channel, runtime incarnation, connection generation, provider version and database/writer generations. `TargetRuntime.configure_recovery()` is likewise own-run-bound. No supported external comments restore composition/capability was found. Do not synthesize WSS bindings, pins or observations and do not call the resolver a second time. Comments Notebook still has `RKB_LOCAL_SEARCH=None`; the binder exists but is not called. Local PG funnel remains 16 intents planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable, never `not_found`.
+
+## FIOO — NOT GRADUATED
+
+The host catalogue remains 96 models / nine free-marked without runtime or billing evidence. v30's in-Notebook catalogue returned HTTP403; raw49 physical attempts predate explicit task_type telemetry. Vision remains static max-two, and effective image/default-variant pricing is UNKNOWN (the published schema does not document `cost.image.input.price`). Do not invoke unqualified models; retain `visual_pending` and the two-post batch slice.
+
+## Safety and next action
+
+No Kaggle/Dataset attach or mutation, OpenCode inference, PG/SQL/restore/BGE, VK API, credential/ACL, merge or deployment action this window. VK requests0 / writes0. UR-025 and acceptance criteria unchanged; `goal_done=false`.
+
+Next: establish a supported controller-owned composition for one actual provider attach bound to the exact comments run + saved Notebook version + Dataset version, and reuse the existing native verifier; otherwise candidates remain pending/unavailable. No duplicate attach, no fabricated capability, no v31 staging writes. See Worklog §9.96 and Restore Context current override.
+
+
+---
+
+## Historical handoffs (newest first)
+
 # CURRENT OVERRIDE — FIOO independent vision review; image-price semantics unresolved; v30 / Dataset v6 remains latest (26 December 2026)
 
 **Current Launcher window:** `9366d89e-a2a3-45e2-b2da-ddb6ef4aa2fc`, lane `comments`. **PR #1:** OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`; this checkpoint is docs-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.

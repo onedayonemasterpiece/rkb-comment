@@ -1,5 +1,23 @@
 # RESTORE_CONTEXT — rkb-comment
 
+## Current execution override — 26 December 2026 (window dce67579-0d48-4666-a57d-31f2777a421d)
+
+Launcher job/window `dce67579-0d48-4666-a57d-31f2777a421d`, lane `comments`. The canonical Slack root was fully read before project tools; START/TAKEOVER at `1798247417.244769`, PG/FIOO evidence heartbeat at `1798247557.712539`, provider-boundary decision at `1798247784.977759`. Full read was terminal with no cursor. Global driver, PG steward and FIOO were independently claimed after the prior checkpoint released them.
+
+PR #1 remains OPEN/unmerged at entry HEAD `c578b68e54fe14ce25269e79bfb6b4f924ed75fe`; no executable code, Notebook, tests, model, prompt, routing or budget changed. Accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` and its previous compileall + 142/142 evidence applies only to that exact anchor.
+
+Latest real monitor checkpoint remains v30 / state Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`. Outer run `rkb-vk-comments-monitor-261225v30bfc620`, inner run `rkb-vk-monitor-20261225T162847Z`. SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. No newer valid run/SQLite checkpoint; peer v31 is staging only, no launch receipt. Shared RKB worktree stays dirty and remote-ahead; unrelated work and staging were not modified.
+
+Exact upstream source `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` proves that recovery dispatch issues a signed `download_ticket` but not the native consumer's paired `dataset_base` + `dataset_observation`. The consumer already checks controller-bound Dataset ref/version, saved Notebook version, run ID, exact direct-child `/kaggle/input/<slug>`, exact bytes, file permissions and journal before native restore. The current `dataset_verify` returns ticketed archive verification and checkpoint-declared metadata, not actual mount evidence.
+
+Official KaggleHub v0.4.2 source commit `bd2e2c4678288f01f90de102b1a8608a5aaccaf5` confirms the lower-level Dataset cache resolver obtains `mountSlug` and optional `versionNumber` via POST `AttachDatasourceUsingJwtRequest`; public `dataset_download()` discards the version. It is not a read-only observation, so calling it after metadata auto-attach would duplicate the attachment. RKB SourceRestoreCoordinator only recognizes its own current authenticated run and writer; no supported external comments-run restore composition/capability was found. Do not fabricate a pin or WSS binding. A single runtime attach replacing auto-attach is a possible design only after a real controller-issued run-bound capability is established.
+
+Comments Notebook blob `4c69ab07bfb22883e31ec7257807f3d79a98e264` defines but never calls `bind_rkb_local_search`; `RKB_LOCAL_SEARCH=None`. PG remains NOT READY: 16 planned intents / 0 actual local OpenCode invocations / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, never not_found. FIOO remains NOT GRADUATED; no inference probes or paid calls.
+
+No Kaggle push/run or Dataset attach/mutation, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential change, PR merge or deployment. VK requests0/writes0. UR-025 and acceptance unchanged; `goal_done=false`. Full source hashes, tests and no-change decision are in root Worklog §9.96 and current Handoff.
+ 
+## Previous execution override — 26 December 2026 (window f96aefb1; superseded by this window)
+
 ## Current execution override — 26 December 2026 (window f96aefb1, 02:07–02:20 EET)
 
 Latest real monitor checkpoint remains v30 / state Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at provider_free_limit. PR #1 is OPEN/unmerged; exact entry head read from GitHub is b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99; no source/Notebook/test change or CI claim in this window.

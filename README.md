@@ -1,3 +1,11 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window dce67579-0d48-4666-a57d-31f2777a421d)
+
+PR #1 remains OPEN/unmerged at entry HEAD `c578b68e54fe14ce25269e79bfb6b4f924ed75fe`; this checkpoint is docs-only. Latest valid monitor checkpoint remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; SQLite remains 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`. Peer-owned v31 is staging only, without launch receipt.
+
+PG NOT READY: current recovery dispatcher sends only a signed archive download ticket; it does not send the mounted-Dataset observation + run-scoped pin required by the existing native verifier. Official KaggleHub obtains mountSlug/version through a POST attach, so calling it atop metadata auto-attach would duplicate attachment. The RKB restore owner is bound to its own authenticated current run; no separate comments consumer capability/composition was found. Comments Notebook still leaves `RKB_LOCAL_SEARCH=None`. Funnel 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable.
+
+FIOO remains NOT GRADUATED: runtime/zero-cost evidence absent, old v30 raw ledger predates task_type telemetry, image/default-variant pricing is unresolved. No inference probes, paid calls, Kaggle run, Dataset attach, PG, VK API/write, ACL, merge or deployment occurred. VK requests0/writes0. Goal active; `goal_done=false`. See [Worklog §9.96](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), [Restore Context](RESTORE_CONTEXT.md).
+ 
 ## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 9366d89e)
 
 PR #1 remains OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`; the six commits after the accepted executable anchor are docs-only. Executable Notebook/module/test pins are unchanged; no new CI or run acceptance is claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; v31 is peer-owned staging with no launch intent/receipt.
