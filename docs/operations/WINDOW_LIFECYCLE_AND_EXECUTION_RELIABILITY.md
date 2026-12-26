@@ -1,0 +1,70 @@
+# RKB Comments — window lifecycle and execution reliability
+
+**Status snapshot:** 27 Dec 2026, 00:57 EET. This document consolidates the recurring-window, role-ownership and Notebook-delivery rules. The canonical Slack thread remains the live coordination record; Worklog and current Handoff remain the durable execution history. This adds no scheduler, registry, queue, lease, watchdog or service.
+
+## 1. A window, a role and an external run are different lifecycles
+
+Never infer one lifecycle from another.
+
+| Signal | What it proves | What it does not prove |
+|---|---|---|
+| Launcher queued/claimed | Delivery is pending/in progress | A ChatGPT window exists or started |
+| Launcher sent + chat_id | Prompt was delivered to a chat | Work started or a role was claimed |
+| model_status=started/progress | The chat reported model work | A role is still owned, or an external run is alive |
+| Slack CLAIM/HEARTBEAT with evidence | The named role has an active owner | The owner's browser/job will remain alive |
+| Slack HANDOFF/relinquish | That role is released or transferred as stated | The launcher job has reached done |
+| Provider RUNNING/COMPLETE | The exact external kernel state | Outputs were transferred or inner work completed |
+| Exact output receipt + checkpoint readback | Required artifacts were received and verified | The product objective is complete unless its acceptance criteria pass |
+
+A claimed job without a chat_id is transitional, not a dead window. A tab marked closed is not proof of task completion. model_status=progress is not proof of a live role. blocked/expired/failed/needs_review must be reconciled using exact job/chat delivery evidence; do not blindly resend a possibly delivered task.
+
+### Window entry and exit
+
+1. **Entry:** the first project tool call is a full read of canonical Slack thread C0C8RT9JB2P/1798199123.337329, through the terminal pagination cursor. Only then read current Worklog/Handoff and exact receipts.
+2. **Reconcile:** list the four role holders independently; check the last role-specific, evidence-bearing update, not generic chat progress. Reconcile any provider operation by exact kernel/version/run/operation ID before touching it.
+3. **Claim:** no holder, evidence older than 5 minutes, or a handoff without successor makes that role available to the next arriving window. Take only the roles needed; do not bundle all roles when other windows can hold them. Post a primary focus and why it is disjoint from live work.
+4. **Work:** keep a substantive role heartbeat at most 5 minutes apart (about 4 minutes target), with evidence, current action and next test. A status-only message does not renew ownership.
+5. **Exit:** post a result/handoff that states what changed, exact artifacts/SHAs/run IDs, what remains UNKNOWN, next action, and whether the role is relinquished or transferred. Also call Launcher chatgpt_report(done) for that job. If the role is relinquished, it is free immediately even if the Launcher still says progress. A returning former holder rejoins as contributor until explicitly re-assigned.
+
+An external run may outlive its originating window. The successor owns observation and reconciliation of that same operation; it must not repeat the push. Conversely, an active provider run does not keep a silent ChatGPT window as role owner.
+
+## 2. Four independent result owners and their evidence feeds
+
+- **Global Driver:** main monitor/crawler progress, compatible Notebook assembly, launch/readback and checkpoint progression. Feed: run receipts, SQLite, monitor/crawler metrics, page/source counts, pending/review backlog, stop reason, exact source and Notebook pins.
+- **PG Steward:** native PG restore/readiness and real OpenCode → local RKB tool → SQL → passage/source IDs, followed by main-monitor integration. Feed: exact Dataset/version/manifest/sequence, archive and package hashes, kernel receipt, PG tool discovery, SQL call evidence and passage IDs. A binary inventory or lab-only success is not PG READY.
+- **FIOO:** useful zero-cost model capacity, cost semantics, runtime qualification, task capability, fair routing and failover. Feed: catalogue candidates separately from runtime-verified models; model × task × variant physical attempts; parse/tool success, quota/timeout/invalid-JSON, latency and logical tasks completed. Raw attempts must reconcile to grouped totals. A zero base price does not prove zero cost when multipliers exist.
+- **FQO:** recall-first prefilter and triage quality. Feed: denominator-backed exclusion audit, stratified holdout/replay, exclusion reason and source IDs, especially attachment-only/media-only candidates; readable/missing counts and labelled outcomes. No hard filter/UR-025 change without a holdout-backed result. FQO is subordinate to the main product path.
+
+These are rotating accountability areas, not permanent agent identities. PG and Global are independent; FIOO and FQO are independent while needed. The 12-minute Launcher goal is active until the verified product outcome or an owner change. It is not a command to push blindly every 12 minutes.
+
+## 3. Repeatable Notebook value loop
+
+1. Classify the main monitor as **ACTIVE/UNKNOWN**, **RUN-READY**, or **BLOCKED**. ACTIVE/UNKNOWN means observe the same run and work on a disjoint task. RUN-READY means assemble and launch one bounded value increment in that eligible window. BLOCKED means fix the proven failure with the smallest distinguishing test.
+2. Integrate only completed, compatible changes. One writer per shared branch/file/kernel. The Global Driver need not wait for unrelated PG/FIOO/FQO work: include only ready changes whose integration seams can be verified; leave unfinished changes staged.
+3. Build from the exact current PR/source pins and existing launch-intent. Verify embedded module equals standalone module, Notebook/source commit markers, metadata, input Dataset/version, byte/hash pins and validators/tests. Record expected metric or capability gain.
+4. Push once to the existing kernel slug. Keep exact request key, push receipt, kernel ID/version and launch nonce. Attach/continue observation of that exact version. Up to **five independent Kaggle kernels** may run concurrently; an ACTIVE/UNKNOWN run blocks only a duplicate action on that same kernel/operation.
+5. Observe the exact provider version to terminal, then retrieve the version-qualified output bundle. Verify every required file, size/hash, run ID and semantic checks. Distinguish provider COMPLETE, inner monitor COMPLETE/PARTIAL, successful artifact transfer, and accepted checkpoint.
+6. Only a verified checkpoint becomes the next input. Preserve partial state and resumable queues; do not publish the same state twice. A missing output is a delivery/readback problem, not permission to repeat the run.
+7. Send each role the resulting evidence feed above and a concrete next action. No synthetic green status, planned query, catalogue count, code-only change or CI pass substitutes for a real kernel result or local PG search.
+
+## 4. Confirmed failure patterns and current work
+
+- **Role orphaning:** the original one-driver model left PG→OpenCode without an independent owner; this was why PG Steward, then FIOO and FQO, were added. Later windows sometimes claimed every role, creating concentration rather than coverage. The final owner correction restored four independent holders and separate liveness.
+- **Launcher/status mismatch:** window #216 explicitly relinquished FQO in Slack (1798325531.415139) while its Launcher job still reported model_status=progress. This is not a role-liveness signal. Its FQO evidence (1798325467.920929) must survive in Worklog/Handoff; Launcher completion should still be reported separately.
+- **Main monitor v34 stop:** provider_free_limit incorrectly aborted unrelated crawler/monitor stages. Minimal item-local continuation fix is PR commit 79f4010ca709f190078fbb9fc2dd221c2682c672; exact CI run 52020517906, job 160843558131, compileall and 150/150 tests passed. This is source/CI acceptance only, not live runtime acceptance.
+- **v35 is pre-fix:** main kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, version 35, was built from pre-fix source 8d4dbb3a..., pushed once, and must not be duplicated. At the snapshot its exact provider state was RUNNING; watcher job job_95633f4d3ed01a634296b07a was active and had not yet downloaded the required version-qualified outputs. Next Global action: finish this exact v35 readback; then build the next monitor Notebook from the tested 79f4010c source before another push.
+- **FIOO candidate-price bug:** staged test proved a catalogue model with zero base text price and non-empty cost.multipliers was incorrectly admitted (RED pool 14 vs expected 13); a one-line staged fix made the same test GREEN, and 125 staged tests passed. Notebook SHA 42de341d...; this remains staged, not current PR or live Kaggle. Integrate minimally, then verify the exact live model-attempt ledger. Catalogue discovery (93 OpenCode models / 9 explicit-zero base-price candidates) is not runtime qualification.
+- **PG lab is not product readiness:** v6 returned stale v5 source/output; v7 now has exact versioned outputs and confirms the image lacks PG17/server/pgvector packages. The Dataset/archive inventory is complete, but providing a compatible PG17.11 + pgvector0.8.4 runtime and proving the actual local tool→SQL→passages path remain open. No v6 retry or v7 duplicate push.
+- **FQO recall UNKNOWN:** attachment-only posts without textual anchors may be dropped before vision triage; existing audit does not contain media itself/descriptions. No holdout-backed false-negative rate exists. Review actual IDs from a completed run; do not infer a false negative or tighten filters yet.
+- **Earlier monitor regressions:** a v28 preflight conflated social-fit review with the six exact UR-025 fields and falsely blocked otherwise valid rows; a partial invalid OpenCode output stopped a cycle; both require keeping the predicates and error handling distinct. v27/v28 crawler observations also showed a 20-sample aggregate source cap being fully consumed; discovery/backlog must be judged by completed samples and backlog deltas, not discovery counts alone.
+- **Scope drift:** the owner explicitly removed privacy/scrubbing work from this goal. Do not revive it without a direct request or a demonstrated incident. Do not invent a separate operation journal as a prerequisite for read-only PG snapshot search.
+- **Separate RKB mass-book importer complaint (not this PR/goal):** user has reported launcher windows stopping/appearing late, registered books not being claimed, weak productive parallelism (a prior sample showed 7 active reader slots but only 4 progressing), underused Фрегат, and the loss of auto-resume when the Kaggle notebook becomes ready. That work must measure page deltas per book over a rolling 10-minute window, count only productive non-error streams, preserve persistent registrations, and explain queued/claimed/zero-progress. Do not merge this separate import queue into RKB Comments.
+
+## 5. Current role-ready next actions
+
+- **Global:** reconcile v35 terminal status and all required /35 outputs; then assemble the smallest exact-source Notebook containing 79f4010c (and FIOO's multiplier fix only if merged/tested on the same pins), validate, push one new version, and attach its exact watcher.
+- **PG:** continue from exact v7 output receipt; solve the missing compatible PG17.11/pgvector0.8.4 runtime and then prove OpenCode's direct local tool call, SQL and passages. Keep lab and main monitor readiness separate.
+- **FIOO:** inspect v35 per-model raw attempt/parse/tool ledger; qualify candidates individually, integrate the multiplier correction, and preserve unfinished work when a model quota is exhausted.
+- **FQO:** wait for a completed run's exclusion audit, then stratify media_only_without_textual_anchor IDs and label readable/missing evidence. Keep UR-025 and routing recall-first until there is holdout evidence.
+
+**Safety and scope remain unchanged:** VK writes=0; paid inference=0; no ACL/credential change; no production PG mutation; no PR merge/deploy. PR #1 remains OPEN.
