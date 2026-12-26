@@ -161,7 +161,10 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
-        self.assertIn('Path("/kaggle/working/opencode-clean-home")', runtime)
+        self.assertIn('Path("/tmp/rkb-opencode-clean-home")', runtime)
+        self.assertIn('Path("/tmp/rkb-opencode-triage")', runtime)
+        self.assertNotIn('Path("/kaggle/working/opencode-clean-home")', runtime)
+        self.assertNotIn('Path("/kaggle/working/opencode-triage")', runtime)
         self.assertIn('if key.startswith("OPENCODE_"):', runtime)
         self.assertIn('"opencode_api_key_supplied": False', runtime)
         self.assertNotIn('secret_payload.get("OPENCODE_API_KEY")', runtime)
@@ -356,7 +359,8 @@ class NotebookSourceSyncTests(unittest.TestCase):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         cells = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
         self.assertIn("https://opencode.ai/v2/install", cells)
-        self.assertIn('OPENCODE_HOME = Path("/kaggle/working/opencode-clean-home")', cells)
+        self.assertIn('OPENCODE_HOME = Path("/tmp/rkb-opencode-clean-home")', cells)
+        self.assertIn('OPENCODE_WORKDIR = Path("/tmp/rkb-opencode-triage")', cells)
         self.assertIn('"HOME": str(OPENCODE_HOME)', cells)
         self.assertIn('["bash", "-c", "curl -fsSL https://opencode.ai/v2/install | bash"]', cells)
         self.assertNotIn('secret_payload.get("OPENCODE_API_KEY")', cells)
@@ -1170,3 +1174,63 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TriageAuditPrivacyTests(unittest.TestCase):
+    def _sanitizer(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        cell = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-preview-output")
+        source = "".join(cell.get("source", []))
+        tree = ast.parse(source)
+        function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "sanitize_triage_audit_payload")
+        namespace = {}
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "triage-audit-sanitizer", "exec"), namespace)
+        self.assertIn("sanitize_triage_audit_payload(triage_audit_rows)", source)
+        return namespace["sanitize_triage_audit_payload"]
+
+    def test_triage_audit_recursively_omits_raw_text_and_media_copy(self):
+        sanitize = self._sanitizer()
+        audit = {
+            "posts": [{
+                "owner_id": -10, "post_id": 700, "source_title": "Source title retained",
+                "original_text": "RAW_POST", "effective_text_with_reposts": "RAW_EFFECTIVE",
+                "copy_history": [{
+                    "owner_id": -20, "text": "RAW_REPOST", "attachment_text": "RAW_REPOST_ATTACHMENT",
+                    "attachments": [{"type": "photo", "title": "RAW_REPOST_TITLE", "description": "RAW_REPOST_DESC", "caption": "RAW_REPOST_CAPTION", "date": 456}],
+                }],
+                "attachments": [{"type": "video", "title": "RAW_TITLE", "description": "RAW_DESC", "caption": "RAW_CAPTION", "duration": 12}],
+                "opencode": {"decision": "keep", "reason": "history anchor", "historical_anchor": "strong"},
+            }],
+            "source_samples": [{
+                "title": "Guide source title retained",
+                "posts": [{"post_id": 701, "text_sample": "RAW_SAMPLE", "attachments": [{"type": "link", "title": "RAW_SAMPLE_TITLE", "description": "RAW_SAMPLE_DESC", "caption": "RAW_SAMPLE_CAPTION"}]}],
+                "opencode": {"decision": "include"},
+            }],
+        }
+        sanitized = sanitize(audit)
+        serialized = json.dumps(sanitized, ensure_ascii=False)
+        for raw in ("RAW_POST", "RAW_EFFECTIVE", "RAW_REPOST", "RAW_REPOST_ATTACHMENT", "RAW_REPOST_TITLE",
+                    "RAW_REPOST_DESC", "RAW_REPOST_CAPTION", "RAW_TITLE", "RAW_DESC", "RAW_CAPTION",
+                    "RAW_SAMPLE", "RAW_SAMPLE_TITLE", "RAW_SAMPLE_DESC", "RAW_SAMPLE_CAPTION"):
+            self.assertNotIn(raw, serialized)
+        post = sanitized["posts"][0]
+        self.assertEqual((post["owner_id"], post["post_id"]), (-10, 700))
+        self.assertEqual(post["source_title"], "Source title retained")
+        self.assertEqual(post["opencode"]["decision"], "keep")
+        self.assertEqual(post["opencode"]["historical_anchor"], "strong")
+        self.assertEqual(post["attachments"][0], {"type": "video", "duration": 12})
+        self.assertEqual(post["copy_history"][0]["owner_id"], -20)
+        self.assertEqual(post["copy_history"][0]["attachments"][0], {"type": "photo", "date": 456})
+        sample = sanitized["source_samples"][0]
+        self.assertEqual(sample["title"], "Guide source title retained")
+        self.assertEqual(sample["posts"][0]["post_id"], 701)
+        self.assertEqual(sample["opencode"]["decision"], "include")
+
+    def test_opencode_home_and_workdir_are_ephemeral_outside_kaggle_working(self):
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
+        home, workdir, working = Path("/tmp/rkb-opencode-clean-home"), Path("/tmp/rkb-opencode-triage"), Path("/kaggle/working")
+        self.assertIn('OPENCODE_HOME = Path("/tmp/rkb-opencode-clean-home")', runtime)
+        self.assertIn('OPENCODE_WORKDIR = Path("/tmp/rkb-opencode-triage")', runtime)
+        self.assertFalse(home.is_relative_to(working))
+        self.assertFalse(workdir.is_relative_to(working))
