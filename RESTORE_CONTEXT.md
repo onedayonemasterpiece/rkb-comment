@@ -3854,3 +3854,34 @@ Canonical Slack: C0C8RT9JB2P/1798199123.337329. Full thread read through termina
 PR #1 executable quota-fix commit: 79f4010ca709f190078fbb9fc2dd221c2682c672; exact CI run 52020517906/job160843558131 SUCCESS; compileall succeeded; all 150 unit tests passed (0.853s). A docs-only follow-up commit 0e381bad2f5b02b7b82487a40b29d5ae7f676f76 began updating the existing Worklog/Handoff/Restore Context; later handoff-alignment commits changed only these three documentation files. The executable blobs were not changed after the tested code commit. Consult live PR metadata for the current branch tip (PR remains OPEN/unmerged). Production change in prototype/vk_monitor.py: provider_free_limit is item-local in both post triage and crawler-source triage. Existing new_pending post marks and new/review source states preserve resumability; other posts/sources and monitor-wall processing continue; cycle remains PARTIAL when quota errors occur. Notebook embedded source and source marker synchronized. UR-025 and provider/VK rate-limit and timeout handling unchanged. Net +4 production lines, +49 test lines; no additional queues, state, flags or retry mechanisms.
 
 Live boundary: main monitor v35 was already pushed once from the pre-fix Notebook and remained QUEUED at latest exact observation (watcher job job_95633f4d3ed01a634296b07a, operation op_60186a8ef8cea719e0491a39). The new fix is not in that run. Do not duplicate-push; wait for its exact terminal/output receipt, then assemble the next minimal compatible Notebook. v34 partial checkpoint is preserved at Dataset v10 (2,433,024 bytes; SHA256 e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56), not republished. PG Steward's v6/v7 output collision remains separate; FIOO has an active review; this window held Global Driver only. PG remains NOT READY; actual main monitor OpenCode→local RKB tool→SQL→passages is not yet proven. VK writes=0, paid inference=0, merge/deploy=0. Overall goal remains active: goal_done=false.
+
+
+
+## 9.148 — Window lifecycle reliability and role continuity — 27 December 2026
+
+Canonical Slack thread C0C8RT9JB2P / 1798199123.337329 fully read (885 messages, terminal cursor). The current operating contract and known failure patterns are in docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md; the current exact execution state is in the first override of docs/operations/RKB_COMMENTS_HANDOFF.md. Root Worklog §9.148 contains the fuller evidence trail.
+
+### Window/role/run separation
+
+- Launcher job #216 (770d42e8-f718-4eef-8fbc-b4f6bfecd232) was sent to chat 6b30444d-9c08-83eb-9935-fd42b17b6319 and explicitly relinquished FQO at Slack 1798325531.415139 while model_status remained progress. Role ownership follows evidence-bearing role claims/handoffs, not model_status.
+- Launcher job #217 (7585f1eb-e4e8-4941-9eac-5ade3a39ece9) was sent to chat 6b304687-70cc-83eb-b84a-8e5c771aeda9; its START/Global takeover is Slack 1798326007.910229. Global was >5m stale; PG Steward and FIOO were initially retained by the new window. The role state must be refreshed independently for each owner, not inferred from task status.
+- At 23:00:24 UTC, PG had fresh evidence from 1798325861.430619; FIOO's latest evidence 1798325629.289769 was >5m old; FQO had no holder since explicit relinquish 1798325531.415139. Thus PG was live, FIOO stale/available, and FQO unowned/available. The next eligible window must take stale/unowned relevant roles.
+
+### Product execution state
+
+- Main monitor v35 (kernel ID154177798, run rkb-vk-comments-monitor-261227v35p8d4dbb) is still RUNNING under exact observer job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39. Poll14 at 23:00:24 UTC had no provider failure. No terminal output receipt or version-qualified required artifact bundle is yet accepted. Do not retry/duplicate this same-kernel push.
+- v35 uses pre-fix source 8d4dbb3a. The item-local provider_free_limit continuation fix is PR commit 79f4010ca709f190078fbb9fc2dd221c2682c672; exact CI run52020517906/job160843558131, compileall and 150/150 tests passed. It is not live until a later source-synced Notebook is built and its exact kernel outputs are read back.
+- PG Lab v7 provider COMPLETE; version-qualified receipts and Dataset v1188/archive/manifest inventory are exact. Its runtime image lacks PG17/server tooling/pgvector; PG remains NOT READY, awaiting a compatible PG17.11+pgvector0.8.4 runtime and real OpenCode→local RKB tool→SQL→passages evidence.
+- FIOO staged cost-multiplier correction passed 125 staged tests after a RED/ GREEN adversarial regression, but has not reached PR or live Kaggle. Verify actual model × task × variant inference/parse/tool receipts; catalogue metadata is not runtime qualification.
+- FQO's media-only exclusion risk remains UNKNOWN: no denominator-backed prefilter holdout yet. The next work is a read-only stratified audit of actual attachment-only IDs from a completed run, not a filter change.
+- Historical local PG telemetry still does not prove a local search: planned=14, unavailable=8, not-searchable=2, actual local requests=0; 14 is unexplained telemetry, not a cap.
+
+### Documentation/source alignment
+
+- Reliability contract added in commit ee6be3238029141870a04cdde7ebcacb31cd4b8a.
+- AGENTS.md aligned to first-tool Slack read, four independent roles, per-role liveness, five independent Kaggle slots and ongoing 12-minute cadence in commit 55c4a26b0453071724ef2bc9b4c1b95d6d47f653.
+- Experiment Flow aligned to standing 12-minute cadence (not expiring 15-start pilot) in commit 801fb2f77f2f70bd352303f01daf8b420a3d11fa.
+- Worklog §9.148 appended in commit c701f5e52509ccdf478238ba29a0920c02d659b8.
+- Current Handoff refreshed in commit d28fce9668943f671df2598b53305bca3afdccd7.
+
+No VK writes, paid inference, ACL/credential change, production PG mutation, Dataset mutation, PR merge or deployment. Goal remains active/incomplete.
