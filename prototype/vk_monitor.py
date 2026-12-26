@@ -2192,7 +2192,7 @@ def collect_wall(
                     audit_post(item, source, prefilter, {"decision":"triage_error","reason":exc.reason,
                         "diagnostic":exc.context,"retry_after_ms":exc.retry_after_ms})
                 metrics["opencode_triage_errors"] += 1
-                if exc.reason == "opencode_invalid_output" and exc.retry_after_ms is None:
+                if exc.reason in {"opencode_invalid_output", "invalid_json"} and exc.retry_after_ms is None:
                     metrics["errors"] += 1
                     remaining_budget -= 1
                     continue

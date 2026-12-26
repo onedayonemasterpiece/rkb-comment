@@ -1345,6 +1345,88 @@ class VKMonitorTests(unittest.TestCase):
         finally:
             store.close()
 
+
+    def test_invalid_json_post_triage_error_does_not_stop_later_wall_work(self):
+        calls = []
+        triage_order = []
+        audit_rows = []
+
+        posts = {
+            -10: [
+                {"id": 700, "date": 300, "text": "В старой кирхе Гвардейска обнаружили историческую табличку."},
+                {"id": 701, "date": 299, "text": "В бывшем здании школы Зеленоградска сохранились детали старой архитектуры."},
+                {"id": 702, "date": 298, "text": "Историческая улица Пруссии в Калининградской области сохранила старую застройку."},
+            ],
+            22: [
+                {"id": 800, "date": 250, "text": "В старом квартале Калининграда нашли исторический снимок довоенного дома."},
+            ],
+        }
+
+        def transport(method, params):
+            calls.append((method, dict(params)))
+            if method == "wall.get":
+                owner_id = int(params["owner_id"])
+                return {"response": {"count": len(posts[owner_id]), "items": posts[owner_id]}}
+            raise AssertionError((method, params))
+
+        reader, store = VKReader("fixture", transport=transport), Portfolio()
+        store.add_source(-10, "Community", 1000)
+        store.add_source(22, "Personal profile", 1000)
+
+        def triage_post(post, source, prefilter):
+            triage_order.append((int(source["owner_id"]), int(post["id"])))
+            if post["id"] == 700:
+                raise TriageUnavailable("invalid_json", context="post 700 returned mismatched post_id")
+            return {
+                "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "media_unverified": False, "score": 95,
+                "reason": "A specific regional historical anchor supports a useful addition.",
+                "signals": ["named_historical_anchor"],
+            }
+
+        try:
+            result = run_preview_cycle(
+                reader, store, "invalid-json-continues",
+                wall_sources=2, wall_pages=1, discovery_pages=0, profile_samples=0,
+                posts_per_source=2, triage_post=triage_post,
+                triage_source=lambda _sample: {"decision": "include", "reason": "unused fixture"},
+                audit_post=lambda post, source, prefilter, triage: audit_rows.append(
+                    (int(source["owner_id"]), int(post["id"]), dict(triage))
+                ),
+            )
+            metrics = result["metrics"]
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(metrics["stop_reason"], "completed_with_errors")
+            self.assertEqual(metrics["stop_stage"], "cycle_finished_with_errors")
+            self.assertEqual(metrics["errors"], 1)
+            self.assertEqual(metrics["opencode_triage_errors"], 1)
+            self.assertEqual(metrics["opencode_attempted"], 3)
+            self.assertEqual(metrics["opencode_assessed"], 2)
+            self.assertEqual(metrics["high_confidence_gate_passed"], 2)
+            self.assertEqual(metrics["pending_new_posts_deferred"], 1)
+            self.assertEqual(triage_order, [(-10, 700), (-10, 701), (22, 800)])
+            self.assertEqual([row[1] for row in audit_rows], [700, 701, 800])
+            self.assertEqual(audit_rows[0][2]["decision"], "triage_error")
+            self.assertEqual(audit_rows[0][2]["reason"], "invalid_json")
+            self.assertEqual(
+                store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=700"
+                ).fetchone()["decision"],
+                "new_pending",
+            )
+            self.assertEqual(
+                store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=702"
+                ).fetchone()["decision"],
+                "new_pending",
+            )
+            candidate_ids = {row["candidate_id"] for row in result["candidate_queue"]}
+            self.assertEqual(candidate_ids, {"vk:-10:701", "vk:22:800"})
+            self.assertEqual([params["owner_id"] for method, params in calls if method == "wall.get"], [-10, 22])
+        finally:
+            store.close()
+
     def test_preview_cycle_prioritizes_crawler_samples_and_keeps_candidates_on_monitor_quota_limit(self):
         calls = []
         triage_order = []

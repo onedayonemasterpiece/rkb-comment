@@ -942,7 +942,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         advance("m2")
         self.assertEqual(candidates(), ["m3", "m1"])
         self.assertIn("candidate_models = _opencode_text_model_candidates()", runtime)
-        self.assertEqual(runtime.count("_advance_opencode_text_model(candidate_model)"), 4)
+        self.assertEqual(runtime.count("_advance_opencode_text_model(candidate_model)"), 5)
         cycle = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode"))
         self.assertIn('"opencode_text_model_pool_ids": list(OPENCODE_TEXT_MODEL_POOL)', cycle)
 
@@ -1023,6 +1023,84 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
         self.assertEqual(namespace["_opencode_text_model_candidates"](), ["third", "fallback"])
 
 
+    def test_invalid_json_output_falls_back_to_next_free_text_model(self):
+        import subprocess
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = "".join(next(
+            cell["source"] for cell in notebook["cells"]
+            if cell.get("id") == "rkb-opencode-runtime"
+        ))
+        tree = ast.parse(runtime)
+        wanted = {
+            "_opencode_text_model_candidates",
+            "_advance_opencode_text_model",
+            "_run_opencode_json",
+        }
+        helpers = [
+            node for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name in wanted
+        ]
+        self.assertEqual({node.name for node in helpers}, wanted)
+        calls = Mock(side_effect=[
+            SimpleNamespace(returncode=0, stdout="first model returned no JSON", stderr=""),
+            SimpleNamespace(returncode=0, stdout="fallback returned JSON", stderr=""),
+        ])
+        fake_subprocess = SimpleNamespace(TimeoutExpired=subprocess.TimeoutExpired, run=calls)
+
+        class FakeTriageUnavailable(RuntimeError):
+            def __init__(self, reason, *, context=None, retry_after_ms=None):
+                super().__init__(reason)
+                self.reason = reason
+                self.context = context
+                self.retry_after_ms = retry_after_ms
+
+        def parse_output(raw):
+            if raw == "fallback returned JSON":
+                return {"decision": "keep"}
+            raise ValueError("OpenCode output did not contain a JSON object")
+
+        namespace = {
+            "Path": Path,
+            "subprocess": fake_subprocess,
+            "OPENCODE_BIN": "opencode",
+            "OPENCODE_MODEL": "primary",
+            "OPENCODE_WORKDIR": ROOT,
+            "OPENCODE_ENV": {},
+            "OPENCODE_TIMEOUT_SECONDS": 180,
+            "OPENCODE_TEXT_MODEL_POOL": ["primary", "fallback"],
+            "OPENCODE_MODEL_ROTATION_INDEX": 0,
+            "OPENCODE_EXHAUSTED_MODELS": set(),
+            "OPENCODE_MODEL_LIMITS": {},
+            "OPENCODE_MODEL_USAGE": [],
+            "OPENCODE_LAST_USED_MODEL": None,
+            "TriageUnavailable": FakeTriageUnavailable,
+            "VisionUnavailable": RuntimeError,
+            "_opencode_provider_limit": lambda raw: (None, None),
+            "parse_opencode_json_events": parse_output,
+        }
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), "invalid-json-fallback", "exec"), namespace)
+
+        result = namespace["_run_opencode_json"](
+            "post prompt", context="post 7303", task_type="post"
+        )
+        model_args = [
+            call.args[0][call.args[0].index("--model") + 1]
+            for call in calls.call_args_list
+        ]
+        self.assertEqual(result, {"decision": "keep"})
+        self.assertEqual(model_args, ["primary", "fallback"])
+        self.assertEqual(calls.call_count, 2)
+        self.assertEqual(
+            [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
+            [("primary", "invalid_json"), ("fallback", "inference_ok")],
+        )
+        self.assertEqual(namespace["OPENCODE_LAST_USED_MODEL"], "fallback")
+        self.assertEqual(namespace["OPENCODE_MODEL_ROTATION_INDEX"], 0)
+
+
     def test_invalid_json_output_becomes_a_partial_triage_error(self):
         import subprocess
         from types import SimpleNamespace
@@ -1064,7 +1142,7 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
             "OPENCODE_WORKDIR": ROOT,
             "OPENCODE_ENV": {},
             "OPENCODE_TIMEOUT_SECONDS": 180,
-            "OPENCODE_TEXT_MODEL_POOL": ["primary"],
+            "OPENCODE_TEXT_MODEL_POOL": ["primary", "fallback"],
             "OPENCODE_MODEL_ROTATION_INDEX": 0,
             "OPENCODE_EXHAUSTED_MODELS": set(),
             "OPENCODE_MODEL_LIMITS": {},
@@ -1084,10 +1162,10 @@ class OpenCodeInvalidPostOutputTests(unittest.TestCase):
 
         self.assertEqual(raised.exception.reason, "invalid_json")
         self.assertEqual(raised.exception.context, "post 7302")
-        self.assertEqual(calls.call_count, 1)
+        self.assertEqual(calls.call_count, 2)
         self.assertEqual(
             [(row["model_id"], row["status"]) for row in namespace["OPENCODE_MODEL_USAGE"]],
-            [("primary", "invalid_json")],
+            [("primary", "invalid_json"), ("fallback", "invalid_json")],
         )
 
 if __name__ == "__main__":
