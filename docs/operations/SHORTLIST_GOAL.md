@@ -1,3 +1,13 @@
+## Latest operational status — 26 December 2026 (window 9366d89e; independent FIOO vision review)
+
+PR #1 remains OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`. Compare from accepted executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`: six documentation-only commits ahead, no executable-file changes. Notebook/module/test pins and the anchor's 142/142 CI evidence are unchanged; no new CI/live-run claim.
+
+Latest real run remains v30 / state Dataset v6 READY; provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`. Exact SQLite remains 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, integrity OK and metrics exact. v31 remains peer-owned build-only staging, no launch intent/receipt/run.
+
+Independent review confirms a hard-coded two-model vision pool and no image quota failover. A separate uncapped vision pool is a sound direction, but current proposal is not implementation-ready: official OpenCode pricing schema documents text input/output/cache prices and multipliers, and image input via MIME modalities; it does not document `cost.image.input.price`. Missing image billing evidence is UNKNOWN, not zero. Effective image meter and default-variant semantics must be established; only proven zero-cost/runtime/capability/quality models may enter the vision pool. The current two fallback IDs are not so proven; when inventory/pricing is unavailable, retain `visual_pending` without attempting unqualified models. Preserve the two-post visual batch slice and UR-025.
+
+PG remains NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not not_found. No Kaggle/Dataset/inference/PG/VK API/write/ACL/merge/deploy side effects; VK requests0/writes0. Goal active/incomplete; `goal_done=false`. See Worklog §9.95, current Handoff and Restore Context §9.95.
+
 ## Latest operational status — 26 December 2026 (window 64489f44; FIOO vision-pool review)
 
 PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 remains unchanged; its exact Actions run 51864760873 / job 160347774925 passed compileall and 142/142 unit tests. This window changed only status/evidence documentation; no new CI or live-run claim.

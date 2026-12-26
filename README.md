@@ -1,3 +1,11 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 9366d89e)
+
+PR #1 remains OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`; the six commits after the accepted executable anchor are docs-only. Executable Notebook/module/test pins are unchanged; no new CI or run acceptance is claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner PARTIAL at `provider_free_limit`; v31 is peer-owned staging with no launch intent/receipt.
+
+FIOO independent review: the two-model vision cap and missing quota failover are confirmed, but the current proposal needs a billing-schema correction before implementation. Published OpenCode model-list docs show text input/output/cache prices and multipliers, plus image MIME modalities; they do not document `cost.image.input.price`. Missing image price is UNKNOWN, not free. Establish effective image input/default-variant cost, then require zero-cost and runtime/capability/quality receipts. Current fallback IDs are unverified; when price/catalog evidence is missing, preserve `visual_pending`. Keep the two-post batch slice and all UR-025 gates.
+
+PG NOT READY: 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable. No Kaggle/Dataset/inference/PG/VK API/write/ACL/merge/deploy action; VK requests0/writes0. Goal active; `goal_done=false`. See [Worklog §9.95](RKB_COMMENTS_WORKLOG.md), [current handoff](docs/operations/RKB_COMMENTS_HANDOFF.md), and [Restore Context §9.95](RESTORE_CONTEXT.md).
+
 ## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 64489f44)
 
 PR #1 remains OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404. Executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 and exact workflow 51864760873 / job 160347774925 remain unchanged (compileall + 142/142 tests); this window makes only docs/evidence updates. Latest real data remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run or metrics.

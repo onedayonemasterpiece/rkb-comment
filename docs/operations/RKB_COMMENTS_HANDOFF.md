@@ -1,4 +1,36 @@
-# CURRENT OVERRIDE — FIOO vision-pool review and fresh host catalogue evidence; v30 / Dataset v6 remains latest (26 December 2026)
+# CURRENT OVERRIDE — FIOO independent vision review; image-price semantics unresolved; v30 / Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** `9366d89e-a2a3-45e2-b2da-ddb6ef4aa2fc`, lane `comments`. **PR #1:** OPEN/unmerged at exact HEAD `a4d8df892cc5a16f7eabc5635968cc8316e32e0f`; this checkpoint is docs-only. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall + 142/142 tests on that exact executable head only. Exact unchanged pins: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`; Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`; monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`; wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`.
+
+## Coordination and recovery
+
+- Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read before project tools (`ok=true`, terminal pagination). Prior substantive handoff `1798246031.763729` released global driver, PG and FIOO with no successors and was >5 minutes old; this window claimed all three independently at `1798246521.560769`. FIOO review + PG heartbeat posted at `1798246783.914549`; a complete post-review reread returned 419 messages, no cursor and no competing claimant.
+- Recovery: `uncertain_operations=[]`. Only active work is unrelated source URL intake `work_289507498520b954c57b9a67`, untouched. Physical v31 staging remains peer-owned and contains no launch intent/launcher receipt/events/status history; it is not a launched run/checkpoint. Static preflight `op_19682850b24f4ac2191e7e59` reported `new_launch_intent_exists=false`; do not infer a provider push/run from its embedded `kernels_push_calls=1`.
+- Latest exact real run/checkpoint remains v30 / state Dataset v6 READY; provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`. SQLite: 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, integrity OK, `runs.metrics_json` exact. No new run/metrics.
+
+## FIOO — review conclusion; NOT GRADUATED
+
+The exact Notebook source confirms the two-entry vision ceiling and quota failover gap: image calls pin a model and file, so text round-robin is bypassed; explicit provider-free quota currently returns unavailable on the first model. A separate uncapped vision pool and fair rotation are justified in principle. Keep the two-post visual batch slice because `visual_pending` is persisted and resumes across SQLite reopen.
+
+**Do not implement the current proposal unchanged.** Official OpenCode model-list documentation records text input/output/cache pricing and possible `cost.multipliers`, while image acceptance is expressed as MIME types such as `image/jpeg` and `image/png`; it does not document `cost.image.input.price`. Absence of that field is UNKNOWN, not zero. Resolve whether image tokens use the model's zero text-input meter or a separate authoritative meter. Parse multiplier costs explicitly; record the effective default variant (current `variant=null` only means no explicit CLI variant); require `type=chat`, text + image-MIME input, text output, and zero effective cost for the actual request. Treat missing/ambiguous prices as ineligible. Sources: https://opencode.ai/docs/console/api/models/ and https://opencode.ai/docs/models.
+
+The current default/configured vision IDs are not proven by a post-fix ordinary vision receipt to be runtime-, price-, capability- and quality-qualified; host catalogue 96 / 9 free-marked is unverified, and v30 vision was 2 considered / 0 completed / 2 unavailable. Do not use a `*-free` name or `free=true` as price evidence. Only a previously proven same-runtime fallback is eligible; current proven vision fallback set is empty. When catalogue/price evidence is unavailable, preserve `visual_pending` and make no vision call.
+
+After billing/variant semantics are resolved, a minimal implementation may use an uncapped separate pool and fair cursor, with only explicit `provider_free_limit` causing run-scoped model exhaustion and failover to the next eligible model (preserve `retry_after_ms`). No speculative failover on timeout/no-route/invalid JSON. Add tests for >=12 candidates, MIME, paid/missing/ambiguous prices, multipliers, default variant, quota→next-model success, no failover on unknown failures, fairness, raw/grouped ledger reconciliation and SQLite-reopen pending recovery. Preserve UR-025 and all current budgets until receipts justify tuning.
+
+## PG — NOT READY
+
+Local funnel: 16 query intents planned / 0 actual model-originated local OpenCode tool calls / 0 PG executions / 0 passages. Four UR-025 Preview candidates remain pending/unavailable, not `not_found`. The producer still lacks actual same-run mounted-Dataset observation for the fail-closed native consumer. No restore or SQL was executed.
+
+## Safety and next
+
+This window made no Kaggle push/run, Dataset operation, inference/quota probe, PG/SQL/restore/BGE, VK API request/write, ACL/credential change, merge or deployment. VK requests=0 and VK writes/comments/posts/replies=0. Shared DevCoveer state, peer v31 staging and unrelated intake work were untouched. UR-025 and goal acceptance unchanged; `goal_done=false`.
+
+Next: establish authoritative image-input cost/default-variant semantics; revise and independently review the proposal; only then make the smallest tested code change on the exact current branch. Keep PG NOT READY, four candidates pending, FIOO NOT GRADUATED, and do not touch peer-owned staging absent explicit handoff.
+
+---
+
+# PREVIOUS OVERRIDE (superseded by window 9366d89e) — FIOO vision-pool review and fresh host catalogue evidence; v30 / Dataset v6 remains latest (26 December 2026)
 
 **Current Launcher window:** 64489f44-d21b-44a8-9e24-f6c1e3b99d80, lane comments. **PR #1:** OPEN/unmerged at entry HEAD 38853712b0b7eae78058cb621cabba38c312d404; this checkpoint is docs-only. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99; workflow 51864760873 / job 160347774925, compileall and 142/142 tests pass on that exact executable head. Exact unchanged pins: module 325771531ec6f5e9f41788ce3adca4b0a50cc31a; Notebook 4c69ab07bfb22883e31ec7257807f3d79a98e264; monitor tests a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242; wiring tests 1020bc206975c73f2420905be0e3d6fe8f071f58.
 
