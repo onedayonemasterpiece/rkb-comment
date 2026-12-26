@@ -4,7 +4,7 @@ Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was repeatedly read in full
 
 ### FQO/FIOO role state — Worklog §9.131
 
-Window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed retains FQO/FIOO by first-live claim; window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f retains Global Driver/PG.
+Window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed retains FQO. FIOO was handed off by that window to 1d5627f6-9c04-4ee5-afcc-b5d06c7b4046 at Slack 1798305508.869549; that window also owns Global Driver/PG.
 
 FQO shadow screen: a candidate rule requiring absence of both history and region markers flags 21 incremental routed rows across v29-v32. Temporal development/holdout splits have zero strict UR-025 positives, but four holdout maybe cases are video-only and uninspected, so media/history value is UNKNOWN. No filter change or hard-reject release. Current post invalid-output stop proposal is supported only for exact opencode_invalid_output, with pending/audit preservation and budget accounting; quota, timeout, transport and VK failures remain fail-stop. Global Driver owns the code/test change.
 
