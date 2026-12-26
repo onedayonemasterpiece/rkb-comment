@@ -1743,12 +1743,29 @@ class VKMonitorTests(unittest.TestCase):
         original = store.db.execute(
             "SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=335"
         ).fetchone()["triage_json"]
-        start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
-        first = store.claim_pending_candidates("abandoned-run", limit=2, lease_seconds=60, now=start)
+        persisted_candidates = store.list_pending_candidates(10)
         self.assertEqual(
-            {row["candidate_id"] for row in first["candidates"]},
+            {row["candidate_id"] for row in persisted_candidates},
             {invalid_id, valid_id},
         )
+
+        # Model a claim persisted by the pre-fix code, where both rows were leased before expiry.
+        with store.db:
+            store.db.execute("""
+              INSERT INTO candidate_claims(request_key,candidates_json,created_at,lease_until,status)
+              VALUES(?,?,?,?, 'active')
+            """, (
+                "legacy-claim",
+                json.dumps(persisted_candidates, ensure_ascii=False, sort_keys=True),
+                "2026-12-22T12:00:00Z",
+                "2026-12-22T12:01:00Z",
+            ))
+            store.db.execute("""
+              UPDATE candidate_queue
+              SET status='claimed',claim_request_key='legacy-claim',
+                  lease_until='2026-12-22T12:01:00Z',updated_at='2026-12-22T12:00:00Z'
+              WHERE candidate_id IN (?,?)
+            """, (invalid_id, valid_id))
 
         second = store.claim_pending_candidates(
             "new-run", limit=2,
@@ -1764,6 +1781,10 @@ class VKMonitorTests(unittest.TestCase):
         ).fetchone()
         self.assertEqual(review["decision"], "abstain")
         self.assertEqual(json.loads(review["result_json"])["original_triage_json"], original)
+        expired_claim = store.db.execute(
+            "SELECT status FROM candidate_claims WHERE request_key='legacy-claim'"
+        ).fetchone()
+        self.assertEqual(expired_claim["status"], "expired")
 
         reserved = store.reserve_claim_for_preview("new-run")
         self.assertEqual([row["candidate_id"] for row in reserved], [valid_id])
@@ -1838,7 +1859,15 @@ class VKMonitorTests(unittest.TestCase):
     def test_preview_outbox_reservation_survives_expired_claim_and_prevents_reissue(self):
         store = Portfolio()
         store.add_source(-99, "Seed community", 1000)
-        store.save_wall_page(-99, [{"id": 338, "date": 100, "text": "Historic post"}])
+        store.save_wall_page(-99, [{
+            "id": 338, "date": 100, "text": "Historic post",
+            "_rkb_triage": {"deterministic_prefilter": {}, "opencode": {
+                "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "social_fit": "appropriate",
+                "media_unverified": False,
+            }},
+        }])
         store.enqueue_candidates()
         start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
         batch = store.claim_pending_candidates("chatgpt-run-1", limit=1, lease_seconds=60, now=start)
