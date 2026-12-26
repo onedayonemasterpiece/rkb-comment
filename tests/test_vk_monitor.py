@@ -1690,7 +1690,15 @@ class VKMonitorTests(unittest.TestCase):
     def test_expired_candidate_claim_requeues_without_creating_preview_effect(self):
         store = Portfolio()
         store.add_source(-99, "Seed community", 1000)
-        store.save_wall_page(-99, [{"id": 334, "date": 100, "text": "Historic post"}])
+        store.save_wall_page(-99, [{
+            "id": 334, "date": 100, "text": "Historic post",
+            "_rkb_triage": {"deterministic_prefilter": {}, "opencode": {
+                "decision": "keep", "history_relevance": "strong",
+                "regional_relevance": "explicit", "historical_anchor": "strong",
+                "commentability": "high", "social_fit": "appropriate",
+                "media_unverified": False,
+            }},
+        }])
         store.enqueue_candidates()
         start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
         first = store.claim_pending_candidates("abandoned-run", limit=1, lease_seconds=60, now=start)
@@ -1707,6 +1715,68 @@ class VKMonitorTests(unittest.TestCase):
         self.assertEqual([x["candidate_id"] for x in next_task["candidates"]], ["vk:-99:334"])
         self.assertIsNone(store.db.execute("SELECT 1 FROM effects WHERE owner_id=-99 AND post_id=334").fetchone())
         store.close()
+
+    def test_expired_invalid_candidate_is_abstained_before_new_claim_and_preview(self):
+        store = Portfolio()
+        store.add_source(-99, "Seed community", 1000)
+        invalid_triage = {
+            "decision": "maybe", "history_relevance": "plausible",
+            "regional_relevance": "explicit", "historical_anchor": "plausible",
+            "commentability": "medium", "social_fit": "appropriate",
+            "media_unverified": False,
+        }
+        valid_triage = {
+            "decision": "keep", "history_relevance": "strong",
+            "regional_relevance": "explicit", "historical_anchor": "strong",
+            "commentability": "high", "social_fit": "appropriate",
+            "media_unverified": False,
+        }
+        store.save_wall_page(-99, [
+            {"id": 335, "date": 100, "text": "Legacy maybe post",
+             "_rkb_triage": {"deterministic_prefilter": {}, "opencode": invalid_triage}},
+            {"id": 336, "date": 200, "text": "Current high-confidence post",
+             "_rkb_triage": {"deterministic_prefilter": {}, "opencode": valid_triage}},
+        ])
+        self.assertEqual(store.enqueue_candidates(), 2)
+        invalid_id = candidate_id(-99, 335)
+        valid_id = candidate_id(-99, 336)
+        original = store.db.execute(
+            "SELECT triage_json FROM posts WHERE owner_id=-99 AND post_id=335"
+        ).fetchone()["triage_json"]
+        start = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)
+        first = store.claim_pending_candidates("abandoned-run", limit=2, lease_seconds=60, now=start)
+        self.assertEqual(
+            {row["candidate_id"] for row in first["candidates"]},
+            {invalid_id, valid_id},
+        )
+
+        second = store.claim_pending_candidates(
+            "new-run", limit=2,
+            now=datetime(2026, 12, 22, 12, 2, tzinfo=timezone.utc),
+        )
+        self.assertEqual([row["candidate_id"] for row in second["candidates"]], [valid_id])
+        queue_row = store.db.execute(
+            "SELECT status FROM candidate_queue WHERE candidate_id=?", (invalid_id,)
+        ).fetchone()
+        self.assertEqual(queue_row["status"], "abstained")
+        review = store.db.execute(
+            "SELECT decision,result_json FROM candidate_reviews WHERE candidate_id=?", (invalid_id,)
+        ).fetchone()
+        self.assertEqual(review["decision"], "abstain")
+        self.assertEqual(json.loads(review["result_json"])["original_triage_json"], original)
+
+        reserved = store.reserve_claim_for_preview("new-run")
+        self.assertEqual([row["candidate_id"] for row in reserved], [valid_id])
+        invalid_effect = store.db.execute(
+            "SELECT * FROM effects WHERE owner_id=-99 AND post_id=335"
+        ).fetchone()
+        valid_effect = store.db.execute(
+            "SELECT stage,mode FROM effects WHERE owner_id=-99 AND post_id=336"
+        ).fetchone()
+        self.assertIsNone(invalid_effect)
+        self.assertEqual((valid_effect["stage"], valid_effect["mode"]), ("preview_reserved", "preview"))
+        store.close()
+
 
     def test_record_candidate_review_writes_evidence_and_preview_effect_atomically(self):
         store = Portfolio()
