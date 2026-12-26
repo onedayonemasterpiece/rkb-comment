@@ -1,3 +1,28 @@
+# CURRENT OVERRIDE — 27 December 2026, 01:06 EET (Task Launcher prompt update; comments job #217 still stale)
+
+## Live snapshot — 23:06:25 UTC
+
+- Canonical Slack thread C0C8RT9JB2P / root 1798199123.337329 last fully read at 886 messages, terminal cursor. No Slack message newer than #217 START 1798326007.910229 (23:00:07 UTC) is present in that snapshot.
+- **All four role ownership clocks have expired or are unassigned at this snapshot.** Global Driver: #217 START/evidence 1798326007.910229, more than five minutes old by 23:05:07; Launcher job still says model_status=progress, last model report 23:00:10 UTC, but this does not keep role ownership. PG Steward: last evidence 1798325861.430619 (22:57:41 UTC), more than five minutes old. FIOO: latest handoff 1798325629.289769 (22:53:49 UTC), already 6m18s old at #217 START; #217 made an arithmetic error when it called FIOO live. FQO: relinquished without successor at 1798325531.415139 (22:52:11 UTC), hence unowned immediately. Next delivered comments window must take each still-relevant free/stale role unless a newer role-specific claim is seen.
+- Calculate liveness using Slack numeric ts as UTC epoch. Do not use prose times/EET labels for age decisions.
+- Task Launcher goal rkb-comments remains enabled/active at 12-minute cadence. Durable prompt updated 23:06:24 UTC, 15,553 chars (was 10,883). Run count remains217; last job is 7585f1eb-e4e8-4941-9eac-5ade3a39ece9; next scheduled window is 23:09:23 UTC. Job #217 chat 6b304687-70cc-83eb-b84a-8e5c771aeda9 is assigned as initial_chat_url; relay should close it after a real successor is delivered. No comments successor has been delivered yet. Other latest device jobs book-next belong to separate mass-book ingestion and are NOT comments-role successors.
+- Prompt amendment requires first full Slack read; then read this Handoff + Window Lifecycle doc; compute every role's heartbeat age from UTC ts; take every unowned/stale/handoff role; post role-specific Slack START; report started/progress/done through Launcher; and send per-role runtime evidence after each run. It distinguishes Launcher delivery, ChatGPT model status, Slack role ownership, provider run/version and outputs/checkpoint.
+- Main monitor v35 remains active under watcher job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39. Poll20 at 23:06:25 UTC: kernel ID154177798/version35 RUNNING, failure_present=false. No terminal output receipt/version-qualified bundle yet. Do not repeat v35 push; do not push v36 on the same kernel until exact v35 terminal + output/checkpoint readback.
+- The item-local quota fix 79f4010ca709f190078fbb9fc2dd221c2682c672 is CI accepted (run52020517906/job160843558131; compileall and 150 tests pass) but not live in v35. Build the next monitor Notebook with this fix only after reconciling v35 and its exact input/output checkpoint.
+
+## Next successor's immediate takeovers
+
+1. Re-read full canonical Slack thread; refresh timestamps because newer messages may supersede this snapshot.
+2. Take Global Driver, PG Steward, FIOO and FQO independently if their clocks are still stale/unowned. Do not take a role with a newer evidence-bearing claim.
+3. Global: continue the existing v35 watcher; no duplicate same-kernel push. After terminal/readback, build the smallest exact-source Notebook containing 79f4010c, validate, push one new version and attach its exact watcher.
+4. PG: solve missing PG17.11 + pgvector0.8.4 runtime; then prove OpenCode local tool→SQL→passages, not an inventory-only result.
+5. FIOO: inspect v35 raw model×task×variant attempts and integrate the staged cost-multiplier correction through exact source pins; no catalogue-only graduation.
+6. FQO: prepare a stratified audit of actual attachment-only/media-only excluded IDs from terminal output; no filter or UR-025 changes without holdout evidence.
+
+See Worklog §9.149 for this snapshot and the full reliability document for the lifecycle contract. Safety remains VK writes=0, paid inference=0, no ACL/credential change, no production PG mutation, no Dataset mutation, no merge/deploy. PR #1 remains OPEN/unmerged; goal_done=false.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026, 01:00 EET (Launcher job 7585f1eb-e4e8-4941-9eac-5ade3a39ece9)
 
 ## Live execution and role state — exact observation through 23:00:24 UTC
