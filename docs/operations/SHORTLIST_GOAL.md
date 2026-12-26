@@ -1,3 +1,17 @@
+## Latest operational status — 26 December 2026 (window 7bb3e925; FIOO + PG controller-contract review)
+
+PR #1 remains OPEN/unmerged at checkpoint entry HEAD `197d9e80ef30bdde96171c8418b834cf9ed14334`. Executable blobs are unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Last accepted executable CI anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests on that exact anchor only. No tests or CI were run/claimed for this docs checkpoint.
+
+Latest real monitor checkpoint remains v30 / Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`. SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, official SDK readback exact, Integrity OK and run-receipt↔runs.metrics_json exact. v30 remains not one of five comparable full cycles. Four Preview candidates remain pending/unavailable for the mandatory local PG stage. Local funnel 16 planned intents / 0 actual OpenCode local tool calls / 0 PG executions / 0 passages.
+
+FIOO live host inventory: 96 models (94 active/2 beta), 9 marked free; all 96 runtime states are unknown and all nine free-marked entries have `verifiedAt=null`. The catalog explicitly warns that inference-verification receipt is unavailable. Host free labels/suggested selections are not proof of clean signed-out Kaggle runtime, zero-cost variants, tool/vision compatibility or quality. No synthetic inference/quota probe; FIOO remains NOT GRADUATED.
+
+Independent source read at `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` confirms the PG controller gap: dispatcher blob `80d929d88bab96e22359730eb8ceaf73675fe96a` supplies only a signed `download_ticket`; phase consumer blob `0dcaf302d0690f339aab585f4ffbaeba0647a81f` requires `dataset_base` + `dataset_observation` for the pinned native consumer path and rejects the ticket there. Dataset pin/native verifier remain strictly run- and mount-bound. PG stays NOT READY; no Notebook workaround or fabricated pin.
+
+Peer-owned v31 staging remains NOT A RUN and stale; no handoff, push or edit. No code/tests/Notebook/model/prompt/routing/budget changes and no Kaggle, inference, PG/SQL, Dataset, VK or credential/ACL side effect occurred in this window. UR-025 and all acceptance criteria remain unchanged; VK requests/writes this window0; `goal_done=false`. Full durable evidence: root Worklog §9.101, RESTORE_CONTEXT §9.101 and current Handoff.
+
+---
+
 ## Latest operational status — 26 December 2026 (window 58991a6e; monitor/crawler review and v31 source-pin reconciliation)
 
 PR #1 remains OPEN/unmerged at exact HEAD `e0b26a5dbb5ff28e93636991686931f7374f8f6f`. Current executable blobs are module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Exact CI evidence remains anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests; no new CI or live-run claim.
