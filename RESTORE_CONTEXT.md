@@ -2,6 +2,14 @@
 
 Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was repeatedly read in full; final read after role-claim collision returned 638 messages, terminal `has_more=false`, empty cursor. This window holds Global Driver and PG steward independently. PG claim/heartbeat `1798304602.339749` / `1798304714.899029`; Global Driver takeover `1798304753.984529`. Window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` retains FQO/FIOO through earlier first-live claim `1798304927.603959`; this window withdrew its later overlapping claim.
 
+### FQO/FIOO role state — Worklog §9.131
+
+Window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed retains FQO/FIOO by first-live claim; window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f retains Global Driver/PG.
+
+FQO shadow screen: a candidate rule requiring absence of both history and region markers flags 21 incremental routed rows across v29-v32. Temporal development/holdout splits have zero strict UR-025 positives, but four holdout maybe cases are video-only and uninspected, so media/history value is UNKNOWN. No filter change or hard-reject release. Current post invalid-output stop proposal is supported only for exact opencode_invalid_output, with pending/audit preservation and budget accounting; quota, timeout, transport and VK failures remain fail-stop. Global Driver owns the code/test change.
+
+FIOO: the saved host catalogue has 96 records / nine free-marked, but runtime is unknown and verifiedAt is null for all; live catalogue is unavailable. v32 in-Notebook inventory returned HTTP403 and used seven historical text fallbacks plus big-pickle (pool8). No routing/pool mutation; FIOO NOT GRADUATED.
+
 ### Main monitor and guard
 
 v32 remains provider COMPLETE / inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` for a mismatched post_id on post3184. Latest valid input remains Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`: 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`, exact SDK readback and integrity/metrics reconciliation. No newer monitor run or checkpoint was created in this window.
