@@ -3620,7 +3620,7 @@ Latest upstream `regional-knowledge-base/main` at audit time is `6baac843d78c260
 
 ### Current decision and next actions
 
-1. No lab push/run, Dataset upload or attach now. The BGE CPU worker remains RUNNING, and Stage B has no authenticated same-run mount observation producer. Keep at most one active/unknown Kaggle execution across main+lab.
+1. Historical note: no lab run was started in that window. The old global main/lab serialization and BGE-RUNNING blocker are superseded; distinct kernels may now run concurrently within five account-wide slots. Any remaining lab blocker must be a lab-specific prerequisite, not another kernel's RUNNING status.
 2. Advance Stage A offline by building/reviewing the minimal multi-passage synthetic relation/abstention gold set on the existing disposable fixture.
 3. Investigate and implement the supported upstream Stage B observation producer only at the existing controller/consumer boundary; retain fail-closed native verification.
 4. Implement the smallest Stage C local OpenCode MCP tool bridge after Stage A, with per-call ledger and read-only/write-denial regression; don't repurpose the general web-facing HTTP server without proving same-run local PG semantics and security.
