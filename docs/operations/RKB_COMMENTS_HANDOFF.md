@@ -1,42 +1,45 @@
-# CURRENT OVERRIDE — v32 terminal PARTIAL; state Dataset v8 READY; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window e4b63396-aa82-451f-8c64-97c1513c9808)
+# CURRENT OVERRIDE — v32 PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed)
 
-**Launcher window/job:** e4b63396-aa82-451f-8c64-97c1513c9808, lane comments. Mandatory canonical Slack root C0C8RT9JB2P/1798199123.337329 read first (610 messages, terminal); global driver, PG steward and FIOO were independently taken over after stale >5-minute heartbeats, then the thread was reread and no successor claim existed. Result/heartbeat posted in the same root thread at 1798302469.409219; latest heartbeat 1798302527.250649.
+**Launcher window/job:** `91c8648a-bf9e-4ac9-b976-bee6a0f061ed`, lane `comments`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read (628 messages, terminal) before project tools; the resulting heartbeat is `1798303969.575869`. Global driver, PG steward and FIOO were independently taken over after stale >5-minute heartbeats; e4 explicitly handed those roles to this window. This window also owns FQO independently.
 
-## Owner-approved 12-minute Launcher pilot and snapshot cutoff — 26 December 2026
+## Current cadence — owner-approved pilot
 
-- At approval, the existing `rkb-comments` goal was enabled on lane `comments`, interval 15 minutes, `run_count=186`. Apply a 12-minute interval for the next 15 starts (about three hours); compare with the preceding 15 starts. Keep 12 only if evidence-backed useful flow improves without added coordination/conflict cost; otherwise restore 15. Do not move to 10 without a separate owner decision.
-- Pilot scorecard: RUN-READY→confirmed `notebook_pushed` latency; evidence-backed useful result per start; full/partial cycle and source-discovery/per-type backlog deltas; unfinished-window overlap; stale-snapshot conflicts and branch-quiet waiting; duplicate Kaggle run count (must remain zero). Builds, tests, documentation commits and status polls are not value outcomes.
-- **Snapshot cutoff:** at RUN-READY, freeze the selected tested source commit, exact Notebook/module/test blob SHAs, input Dataset ref/version and SQLite byte-count/SHA in the existing `launch-intent.json`. That intent creation is the cutoff. Build/push that exact tuple; later commits are for the next run. Do not wait for global branch quiet. Block only when the selected snapshot itself fails a required safety/correctness/test/input gate. No release branch, lock or new coordination infrastructure.
-- Timing semantics: PG evidence advance/review remains an absolute 45-minute SLA; with 12-minute windows, prioritize in the 36-minute window if waiting for the following start would cross the deadline. Three-start FIOO/FQO coverage and holder rotation are 36 minutes. Existing five-minute heartbeat/takeover rules are unchanged.
+- Live Task Launcher goal readback is `interval_minutes=12` for the owner-approved next 15 starts. This supersedes the prior 15-minute default only for the pilot; compare against the preceding 15 starts using the §9.127 scorecard. Do not move to 10 without separate owner approval; restore 15 if useful flow does not improve without added conflict cost.
+- PG evidence advance/review remains an absolute 45-minute SLA; FIOO/FQO rolling three-start coverage is 36 minutes. Five-minute evidence heartbeats and >5-minute takeover remain unchanged.
+- At any RUN-READY cutoff, freeze the selected source commit, executable blob pins, input Dataset ref/version and exact SQLite bytes/SHA in the existing `launch-intent.json`; later docs-only commits belong to the next run. Do not wait for global branch quiet.
 
-## Current monitor state — v32 terminal PARTIAL, no active/unknown run
+## Current monitor state — v32 terminal PARTIAL; Dataset v8 valid and resumable
 
-- PR #1 remains OPEN/unmerged; resolve the live docs HEAD from GitHub on each window because documentation-only commits advance it. v32 executable launch pins: Notebook blob 257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commit f189cef96ac76d80c3ff96902f88a9be078c6f99.
-- Existing private kernel zigomaro/rkb-vk-comments-monitor ID154177798/version32; outer run rkb-vk-comments-monitor-261226v32p3dbbd1; inner run rkb-vk-monitor-20261226T152934Z; DevCoveer job job_e5cb4e010390c6c6dc42a92c / operation op_f522b33b146dc87489078635. Job succeeded/exit0; provider COMPLETE; all mandatory outputs present (missing_required_files=[]). Inner monitor is PARTIAL at monitor_wall_triage/opencode_invalid_output because post3184 from opencode/flint-v1.1-free returned a different post_id. No active/unknown main Kaggle run.
-- Input state Dataset v7 was exact SDK readback: 1,839,104 bytes / SHA-256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. v32 SQLite output was exact-receipt matched: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; one matching runs row; decoded runs.metrics_json exactly equals inner receipt metrics.
-- Monitor: registry209 (communities110/profiles99); communities/profiles selected14/14, scanned3/3; wall6 pages/532 items/8 skipped/6 new. Prefilter5 pass/1 reject; OpenCode triage5 attempted/4 assessed/1 invalid output; keep/maybe/exclude1/1/2; UR-025 gate1 pass/0 reject; one claimed Preview candidate.
-- Crawler: unique source discovery20; sample attempts20, completions17, posts85; source triage17/17/0 errors. Communities sample6/6/30 posts, profiles14/11/3 blocked/55 posts, profile root1 scanned, community roots0. Profiles460→480, profile pending345→351 (+6); community pending73→67 (-6); review community8→9 and profile39→45.
-- OpenCode: 23 physical text requests,22 successes,1 timeout,0 quota. Runtime model inventory unavailable/HTTP403; fallback pool8, so FIOO not graduated. Local RKB 2 planned query intents / 0 actual OpenCode local tool calls / 0 PG executions / 0 passages. VK requests47; VK writes/comments/posts/replies0.
+- PR #1 remains OPEN/unmerged; current docs HEAD at this update is `0c4b0b50ae4b45ff0ce6cdb4867ad44b38c48c32`; re-fetch live HEAD on every window.
+- Main kernel `zigomaro/rkb-vk-comments-monitor` ID154177798/version32; outer `rkb-vk-comments-monitor-261226v32p3dbbd1`; inner `rkb-vk-monitor-20261226T152934Z`; job `job_e5cb4e010390c6c6dc42a92c` / operation `op_f522b33b146dc87489078635`. Provider COMPLETE/job succeeded, but inner monitor PARTIAL at `monitor_wall_triage/opencode_invalid_output` because the Flint response for post3184 returned a mismatched `post_id`. This is not a comparable full cycle.
+- Latest valid resumable state is existing Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8` READY. Official SDK readback is exact: 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`; SQLite integrity `ok`, run metrics exact. Publisher job `job_7c99771a6dfda6834c8a35e6` / op `op_4f53f9658f181078eb781b2e` succeeded; v7 preserved.
+- Preview candidate `vk:-182466768:1390` remains local PG unavailable/pending; v32 planned two RKB queries but executed zero local PG tool calls/searches and returned zero passages. Keep pending, not `not_found`. No duplicate monitor or publisher action was made in this window.
 
-## Latest resumable state — Dataset v8 VERIFIED
+## FQO — baseline, no filter change
 
-- Same private Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@8 READY, published from v7 by official Kaggle SDK. Publisher job job_7c99771a6dfda6834c8a35e6 / operation op_4f53f9658f181078eb781b2e, request key rkb-comments-state-v8-publish-v32-e4b63396-attempt2, exit0/succeeded.
-- Durable intent artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261226v32p3dbbd1/state-dataset-v8-intent.json: status=verified; official SDK dataset_download_file readback exact; 1,949,696 bytes, SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; sqlite_integrity=ok; runs_metrics_exact=true; VK writes0. Version7 preserved; delete_old_versions=false. This is a valid resumable state checkpoint, not a fully accepted run.
-- The only Preview candidate vk:-182466768:1390 passes UR-025 and is claimed, but remains local-RKB-unavailable/pending until real OpenCode→local-PG tools produce passages/source IDs. Never mark it not_found based on current unavailable PG.
+| Run | Audit rows | Community/profile | UR-025 passes | hard excludes |
+|---|---:|---:|---:|---:|
+| v29 | 28 | 14/14 | 3 | 1 |
+| v30 | 19 | 10/9 | 4 | 0 |
+| v31 | 23 | 12/11 | 4 | 0 |
+| v32 | 6 | 3/3 | 1 | 1 |
+| **Total** | **76** | **39/37** | **12** | **2** |
 
-## PG→OpenCode — NOT READY
+The two exclusions are both media-only/no textual anchor (v29 community `-62489595/17335`, v32 profile `104323785/5376`); they were not triaged or inspected by vision and remain UNKNOWN. The 74 routed rows are a selected sample, not a population holdout; no recall or false-negative-rate claim is supported. The exact prefilter function body is byte-identical across v29/v30 and v31/v32 module blobs (4,365 characters); no filter/prompt/routing/score/UR-025 change is warranted.
 
-- Latest inspected upstream regional-knowledge-base/main SHA 3094559c08d260266079f854112a73fc498547aa. Consumer requires dataset_base and dataset_observation together for prepare and then invokes native prepare_dataset_base(). Existing WSS/controller producer path does not emit a supported authenticated same-run mount observation; fallback download_ticket path is transfer-only, and test test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation explicitly asserts no attestation fields.
-- Do not synthesize WSS identity/capability, use ticket-only download as mount proof, or relax native verifier. Keep PG fail-closed. Next step: identify supported provider/controller mount-version observation, then smallest producer/consumer contract and integration test. No PG SQL/restore/BGE/local search was performed in this window.
+**Raw-audit retention is UNKNOWN.** Searches of checked source/tests/docs found no TTL/deletion policy for downloaded `triage-audit.json`. Do not create a raw-text calibration manifest or increase retention until the existing cleanup contract is established. State Dataset v8 contains SQLite only, not raw audit.
 
-## FIOO, source isolation and remaining acceptance
+## PG and FIOO
 
-- FIOO NOT GRADUATED: runtime inventory HTTP403/unavailable; pool8 is not full unbounded zero-cost catalog/task/cost/vision/tool-call/quality proof. No paid inference, paid credential, ACL change or quota-spam.
-- v32 source-isolation post-run log audit was not newly completed in this window; preserve the prior v30 criterion9 PASS as historical only. Run acceptance still needs current post-fix evidence.
-- Five comparable complete cycles, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, real local-PG evidence for every eligible candidate and FIOO graduation remain outstanding. No PR merge/deploy. Full goal active; goal_done=false.
+- **PG NOT READY:** upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` dispatcher supports ticket-only transfer but does not produce authenticated same-run `dataset_base + dataset_observation`; native consumer requires that pair. No ticket/Python-prefetch/external-MCP substitution, no fabricated capability, no restore/SQL/BGE/local PG call.
+- **FIOO NOT GRADUATED:** host discovery 96 models/nine free-marked is not runtime proof; in-Notebook inventory returned HTTP403, v32 used fallback pool8. Full runtime/cost/task/tool/vision/quality qualification outstanding; no paid or quota probes.
 
-**Next:** continue from Dataset v8 and fix the invalid post_id handling with the smallest regression at current executable pins; in parallel, advance/review the upstream authenticated mount-observation producer contract. Reconcile all operations before any next monitor/lab run; max one active/unknown Kaggle run.
+## Immediate continuation
 
+1. Establish existing `triage-audit.json` retention/deletion mechanism before any ephemeral source-pinned holdout.
+2. Continue the RKB controller/WSS same-run mount-observation producer/consumer contract and integration test; keep PG fail-closed.
+3. Preserve Dataset v8; before any next Kaggle run, reconcile operation/recovery guard and freeze exact launch intent.
+4. Track the 12-minute pilot through all 15 starts, then compare the evidence-only scorecard against the prior 15. Full goal remains active; `goal_done=false`. VK writes remain 0.
 ---
 
 # SUPERSEDED OVERRIDE — v32 was RUNNING at 15:37Z on the existing private kernel; latest poll 15:37:05Z; one active job only; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 9f00331c-e43f-428d-b00f-4a63c4add2e4)
