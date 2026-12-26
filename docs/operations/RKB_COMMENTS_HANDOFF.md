@@ -1,4 +1,33 @@
-# CURRENT OVERRIDE — current host catalogue re-read: 96 models / nine free-marked, all runtime-unknown; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window c616227f-536d-472d-ba52-fe216d25ae95)
+# CURRENT OVERRIDE — exact controller/source review; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window e53c912b-0380-4890-93ef-e69cc79377ab)
+
+**Launcher job/window:** e53c912b-0380-4890-93ef-e69cc79377ab, lane comments. Canonical Slack root was fully paged through terminal pagination before project tools; last pre-claim heartbeat older than five minutes. This window independently claimed global driver, PG steward and FIOO, reread the thread after claims, and posted START/TAKEOVER plus evidence heartbeat in the same root thread.
+
+**PR #1:** OPEN/unmerged, no merge/deploy. Live entry HEAD 6fde05249a4b3ecf5338aa6e894cf754167a1ed1; comparison from executable anchor dc0820e00b0dc2c72bccfdb8f1695782bd949f77 is 14 commits ahead, only five docs changed. Executable blobs: module 853d20fd826cf2a970fe6ec32e77196cc279052f; Notebook 257bf7bc5ab9d96e3cf341a08ceff2927255a426; monitor tests ea5f354981271bee80f2b0e3d90bebc4cdb9ef88; wiring tests ffd240f66464bad847d8a40bec7c4dd97e55980c. Prior CI #361 / job 160450982394 passed 144/144 on prior docs HEAD 789de2a1366f5f934f6813f0eae00e4855d332fa; no fresh CI claim for this docs-only HEAD.
+
+## PG — NOT READY
+
+Upstream regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa: dispatcher blob 80d929d88bab96e22359730eb8ceaf73675fe96a dispatches a signed download_ticket but not dataset_base + dataset_observation. Consumer blob 0dcaf302d0690f339aab585f4ffbaeba0647a81f requires that pair for exact run-bound native restore. Test blob d347bc52aa3756bfdf270344ae3ebe20df02db21, test test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation (line262), explicitly confirms ticket-only prepare behavior.
+
+Comments Notebook 257bf7bc5ab9d96e3cf341a08ceff2927255a426 leaves RKB_LOCAL_SEARCH=None until explicit async bind and contains no mcp.servers / tool.execute registration. v30 local funnel16 intents planned /0 actual OpenCode local calls /0 PG executions /0 passages. Four Preview rows remain pending/unavailable, not not_found. No fabricated pin, Notebook self-report, repeat attach, weakened native verifier or external-MCP substitution.
+
+## Latest actual monitor checkpoint — v30 / Dataset v6
+
+Existing private kernel zigomaro/rkb-vk-comments-monitor / ID154177798, v30; outer rkb-vk-comments-monitor-261225v30bfc620, inner rkb-vk-monitor-20261225T162847Z. Provider COMPLETE, inner PARTIAL at monitor_wall_triage/provider_free_limit; not one of five comparable full cycles. Observer op op_3112d6a273d5a9f0e7be40dd, job job_07df84b87ae16e8daea1d552 succeeded. State Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@6 READY; SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e, exact official SDK readback, SQLite integrity OK and runs.metrics_json exact. v30 backlog combined +8 (communities +14, profiles -6); full metrics in Worklog §9.110. Preview↔SQLite identity PASS for v30 only; four candidates still require local PG evidence.
+
+## FIOO — NOT GRADUATED
+
+Fresh host catalogue96 models / nine free-marked, all nine runtime-unknown, verifiedAt=null, probesPerformed=false. No probes/quota calls or routing change. Static Notebook source isolation is tested (websearch=False, webfetch/search deny policies), but post-fix runtime proof remains outstanding.
+
+## v31 and safety
+
+Peer staging rkb-vk-comments-monitor-261225v31abc54b contains only launcher source + input Notebook, no launch-intent/receipt/outputs. Builder pins stale PR HEAD abc54b7860ef0196dca6190d461e3d600fd2ffdb, Notebook 223149458c7f8e2cc448ce6b3e785a2d8308244c, module f49a88807fc7a1f52891a93dd0c634f1dcd9bafa; untouched. This window performed no Kaggle/Dataset/inference/PG/SQL/VK API side effects; current VK requests0 and comments/posts/replies/writes0. UR-025 and all acceptance criteria unchanged; goal_done=false.
+
+Next: continue provider-side mount-observation/consumer-contract work, preserve pending candidates, use only ordinary workload for FIOO and wait for an explicit separate handoff before modifying v31 staging. This window releases global driver, PG steward and FIOO without named successors.
+
+---
+
+# SUPERSEDED HANDOFF — previous catalogue-only checkpoint (window c616227f)
+
 
 **Launcher job/window:** `c616227f-536d-472d-ba52-fe216d25ae95`, lane `comments`. **PR #1:** OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; window-entry HEAD `638991e357ab709b200842919413faa969850ae1`. Executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`; exact live executable blobs: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Compare from executable anchor: 13 docs-only commits, exactly README, RESTORE_CONTEXT, Worklog, current Handoff and SHORTLIST_GOAL. Prior exact executable-head CI #361 (`51896868178`) / job `160450982394` passed compile plus 144/144 tests on prior docs HEAD `789de2a1366f5f934f6813f0eae00e4855d332fa`; no CI is claimed for this docs-only checkpoint. No merge or deploy.
 
