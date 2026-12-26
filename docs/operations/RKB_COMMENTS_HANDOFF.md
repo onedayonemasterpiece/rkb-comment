@@ -10,7 +10,7 @@ The lab architecture is now: ordinary Kaggle Dataset download → local PostgreS
 
 The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller provides run-bound mount observation” and prior Stage C “same-process MCPServer” findings are superseded by this owner correction. Main PG remains NOT READY until the main Notebook itself uses the same validated local CLI/tool path and produces candidate-level passage receipts.
 
-**Ownership and coordination.** This job holds Global Driver, FIOO and FQO independently. PG steward is window/job `4bca0fb8-6b96-42ab-9d27-f6978cde013c`, whose claim is Slack message `1798313136.266479`; this job handed PG role to it at `1798313246.412329`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination: 722 messages, latest `1798313246.412329`, `has_more=false`. All coordination stays in that thread.
+**Ownership and coordination — current window 9.138.** Launcher job `d6ec56ba-3890-4a73-a468-f8fd75fd4a08` holds Global Driver, PG steward, FIOO and FQO independently after stale evidence heartbeats. Claims were posted at Slack message `1798313655.113479`; post-claim thread reread found no later competing claim. Evidence/proposal heartbeat `1798313903.537879`; PG Dataset base-control advance `1798314531.822019`. The canonical root `C0C8RT9JB2P/1798199123.337329` was completely read through terminal pagination before any project or GitHub/Kaggle action; all coordination remains there.
 
 ## Main monitor and checkpoint
 
@@ -23,13 +23,35 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 - OpenCode physical calls23=22 success+1 timeout, quota rejections0; tasks source17/post6/local RKB0/vision0. Catalogue unavailable (HTTP403); fallback text pool8, not a fully qualified zero-cost pool. Pending posts deferred517, fetched/resumed0.
 - Separate `zigomaro/rkb-bge-m3-cpu` kernel was RUNNING in owner-scoped official CLI. Do not stop or repurpose it, but its RUNNING status does not block an independent main-monitor or lab kernel. Up to five distinct kernels may run concurrently; reconcile only before retrying the same kernel/target side effect. v33 builder remains stale/not RUN-READY.
 
-## PG→OpenCode Stage A/B/C
+### Dataset base-control receipt — launcher window 9.138
+- In addition to the current file inventory above, official Kaggle CLI download/readback yielded base-manifest 2,769 bytes/SHA `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43` and source-control 17,798 bytes/SHA `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`.
+- Manifest confirms expected base blob SHA `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e` and size 8,666,624,000; source-control reports 140 heads, sequence66843, 24 routes. Numeric Kaggle Dataset version is not exposed by the checked CLI metadata and remains UNKNOWN. No base blob download, restore or PG startup yet.
 
-- Stage A proposal independent review `1798312362.331459` required separation between SQL retrieval verification and semantic adjudication.
-- This window created branch `chatgpt/rkb-pg-stage-a-gold-20261226` in `onedayonemasterpiece/regional-knowledge-base`, from upstream main `6baac843d78c26001c670147131c5e77495e1aac`, and Draft PR #975: https://github.com/onedayonemasterpiece/regional-knowledge-base/pull/975. Head `c6077cbd862cf46d868b118dbe540ab5a899f37a`. Two new files only: manifest blob `ec053460ccb4391f49f901d740077ae30ff55403`; test blob `17a1f23a6b460df104a96270c23d833abc3cac11`. Manifest: 2 synthetic sources, 6 passages, 6 cases (direct/grounded, contextual-only, incidental/abstain, unrelated/abstain, contradictory/ambiguous, no-support/abstain). Test uses existing guarded PG17/pgvector disposable CI fixture and actual `fused_search()`, asserting exact IDs/provenance/source scope/read-only/IDLE/bounded-recall limitation. No production SQL/code changed; semantic labels remain manifest-only pending actual OpenCode adjudication.
-- CI run `51996940449` had Python3.12 job `160767886788` and Python3.13 job `160767886584` in `pytest` at last read; no terminal pass/fail yet. PG stewardship is with window `4bca0fb8-6b96-42ab-9d27-f6978cde013c`; do not edit their branch or claim Stage A accepted.
-- Stage B NO-GO: current upstream producer emits `download_ticket` only; no authenticated same-run Dataset mount observation/pin. Native consumer requires paired `dataset_base + dataset_observation`. No fake identity/capability or Python-prefetched evidence.
-- Stage C NOT READY: monitor Notebook has no OpenCode MCP PG tool registration; existing path performs Python `RKB_LOCAL_SEARCH` prefetch and separately asks OpenCode to assess passages. Preserve controller-owned WSS search authority; do not fabricate `compute_claim` or introduce a second DB/controller/service.
+
+## PG→OpenCode Stage A/B/C — current evidence and owner-corrected architecture
+
+### Stage A — synthetic retrieval fixture and current CI
+- Draft PR #975 in `onedayonemasterpiece/regional-knowledge-base`, branch `chatgpt/rkb-pg-stage-a-gold-20261226`, current HEAD `7365606d883fea21c04faccbd5553fcdbf186f63`; base main at branch creation `6baac843d78c26001c670147131c5e77495e1aac`.
+- Gold manifest remains two synthetic sources, six passages and six cases (direct/grounded, contextual-only, incidental/abstain, unrelated/abstain, contradictory/ambiguous, no-support/abstain). Test uses the existing guarded PG17/pgvector disposable CI fixture and actual `fused_search()`; asserts exact passage/source/revision/locator/body/bibliography, source scope, read-only transaction and IDLE state. Semantic labels remain manifest-only pending actual OpenCode adjudication.
+- Initial CI run `51996940449`: Python3.13 job `160767886584` failed at fixture setup (`fixture 'database' not found`); 4,607 passed /42 skipped /1 error. Python3.12 `160767886788` was cancelled by fail-fast, not independently failed. Root cause: importing `catalog_database` did not register its base fixture dependency `database`.
+- One-line repair is committed and read back: `from test_kaggle_pg_driver import catalog_database, connect, database`; changed test blob `0c32bfcae4851c72d91f55ce29a1885a438a6540`, repaired PR head above. No SQL, production code, second PG service, or new fixture implementation changed.
+- GitHub Actions run/status lookup on repaired HEAD returned no push run, no pull_request run, and no combined status at time of observation. Therefore the repair is **not CI-verified** and Stage A is not accepted. The initial failing run cannot be applied to repaired HEAD.
+- Local exact-commit execution was not performed: DevCoveer denied `managed_worktree create` with `capacity: too many active managed worktrees for this project` (operation `op_14b5133e9f9bc837dd33294a`). The dirty shared main checkout remained at `2fe836d741b45c821fbc4ebca245c6e269e0855f`; no switch/reset/stash/clean or test on the stale checkout was attempted.
+
+### Stage B — base-snapshot download and restore
+- Owner correction supersedes all historical Stage B mount-attestation/controller-restore blockers for this isolated read-only experiment. Use the existing private Dataset `zigomaro/rkb-pg-checkpoints`, download its base manifest/source-control and the referenced physical base blob, verify exact bytes/SHA/manifest inventory, run `pg_verifybackup`, then restore/start local PostgreSQL/pgvector. Do **not** download/replay `journal-control.json` or the full operation journal. Record snapshot time and source/sequence coverage; anything newer than the base snapshot stays NOT IN SNAPSHOT/UNKNOWN, never `not_found`.
+- Official CLI currently reports Dataset status `ready`, lastUpdated `2026-12-25T04:27:16.873000Z`; it does not expose a numeric Dataset version, which remains UNKNOWN. Only two small control files were downloaded:
+  - `base-manifest.json`: 2,769 bytes, SHA-256 `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`.
+  - `source-control.json`: 17,798 bytes, SHA-256 `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`.
+- Manifest base blob: `pg-f804c16bc7bf6e73e969117f6a64d00fc5e342f502ad704af49d1a3cf20ff3dd.blob`, 8,666,624,000 bytes, expected SHA-256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`; PostgreSQL17.11, pgvector0.8.4, schema49, file_count1766, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, system_identifier `7698857692079288380`, applied sequence66843. Source control matches generation/schema/sequence and reports 140 source heads (range568–66843) and 24 routes.
+- The 8.67GB blob is **not yet downloaded/verified**; `pg_verifybackup` and PG startup have not run. Lab kernel `zigomaro/rkb-pg-opencode-lab` is absent from owner-scoped `kernels list --mine`; no lab kernel push/run has occurred. This is unfinished implementation, not a blocker from the BGE kernel.
+- The owner-approved five-slot concurrency applies: main/lab/BGE may run in distinct kernels simultaneously, subject to true slot/resource availability and non-conflicting writes. `zigomaro/rkb-bge-m3-cpu` RUNNING is not a global gate.
+
+### Stage C — local OpenCode custom tool, not MCP or Python prefetch
+- Implement a full local RKB search CLI over restored PG: lexical+dense/BGE, filters/scope, ranking/top-k, provenance/IDs/locators, excerpts/continuation, incomplete/abstain. Register it as an OpenCode in-process local custom tool (e.g. `.opencode/tools/`) and have the model invoke it.
+- Do not use a MCP server/HTTP endpoint inside the Kaggle Notebook; do not prefetch passages in Python before OpenCode; neither counts as an OpenCode-originated tool invocation. Keep Web Search technically off and Web Fetch denied.
+- Stage C is not implemented. Acceptance requires a real OpenCode call → local CLI → SQL execution → actual passage/source IDs, with per-call invocation IDs/query or SQL/result counts/provenance/limitations and a grounded answer or abstention. Main monitor PG remains NOT READY until its own candidate-level receipts prove this path.
+
 
 ## Global Driver, FIOO and FQO
 
@@ -40,12 +62,12 @@ The lab remains NOT YET IMPLEMENTED/RUN. Prior Stage B “NO-GO until controller
 
 ## Next concrete actions
 
-1. Observe PR #975 CI run `51996940449` to terminal and report it to PG steward `4bca0fb8-6b96-42ab-9d27-f6978cde013c`; do not edit that branch without handoff.
-2. Keep Stage B fail-closed and Stage C pending real OpenCode-originated local-PG tool calls.
-3. Main monitor and PG/OpenCode lab may run in separate kernels concurrently within the five account-wide slots. A RUNNING/UNKNOWN BGE or other unrelated kernel is not a global blocker. Reconcile the exact target kernel before retrying that same kernel/side effect; preserve its own checkpoint/source/attestation gates and the v33 builder's exact pins.
-4. Continue FIOO only with catalogue/runtime receipts; continue FQO backtest without weakening UR-025 or retaining raw text outside policy.
-5. Keep goal active and all updates in the canonical Slack thread.
-
+1. Stage A: obtain a CI execution for repaired commit `7365606d883fea21c04faccbd5553fcdbf186f63` and require both Python3.12/3.13 jobs to pass. The initial run `51996940449` is failed/cancelled and does not verify the repair; no run currently exists on the repaired SHA. Do not retry the old failed job as a proxy for the new commit.
+2. Stage B: continue the independent lab implementation from the already downloaded manifest and source-control. Resolve exact Dataset version via an authoritative Kaggle API/SDK field; then download the pinned 8.67GB base blob using official Kaggle CLI/API, verify hash/inventory and `pg_verifybackup`, restore/start local PG/pgvector, record snapshot coverage, and build the local RKB CLI. No journal replay.
+3. Stage C: add the local OpenCode custom tool over that CLI, then demonstrate real OpenCode→CLI→SQL→passage IDs. No MCP-in-Notebook and no Python prefetch.
+4. Main monitor: preserve v8; v32 remains inner PARTIAL and diagnostic SQLite exact bytes/hash UNKNOWN. Rebuild only from refreshed PR #1 HEAD/module/Notebook pins; do not reuse stale v33 builder. No provider push until target-specific gates are green.
+5. FIOO: qualify zero-cost models by runtime/cost/variant/task/capability/quality receipts, without paid inference; FQO: keep UR-025 unchanged and perform labelled backtest/holdout evidence before any filter tuning.
+6. Continue five-minute evidence heartbeats, PG 45-minute progress/review, and all coordination in the same Slack root. PR #1 stays OPEN/unmerged; no deployment. Goal remains `goal_done=false`.
 
 ---
 
