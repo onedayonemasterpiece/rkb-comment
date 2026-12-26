@@ -1,6 +1,6 @@
 ## Latest operational status — 26 December 2026 (window `af1b1f7a-d47d-410f-9d1d-1687284c4c9e`; v31 pre-provider failure traced to RunCoveer disk exhaustion)
 
-PR #1 remains OPEN/unmerged at exact HEAD `251bfe0955376562f0a33d1eee8017de31a9f52e`; executable blobs unchanged (module `853d20f...`, Notebook `257bf7b...`, monitor tests `ea5f354...`, wiring tests `ffd240f...`). No merge/deploy; this is a docs-only update, with no new CI claim.
+PR #1 remains OPEN/unmerged; window-entry HEAD `251bfe0955376562f0a33d1eee8017de31a9f52e`, docs checkpoint commit `ccf4120b80d4040143729fc21ea31d7e494796b5`; executable blobs unchanged (module `853d20f...`, Notebook `257bf7b...`, monitor tests `ea5f354...`, wiring tests `ffd240f...`). No merge/deploy; this is a docs-only update, with no new CI claim.
 
 v31 operation `op_2f4556ab2eed5a6d6a704640` / job `job_767aca5ba30d3c8bc9100065` is terminal FAILED before Kaggle SDK/auth/push/run: the read-only Events Bot `guide_source` SQLite SELECT in `load_guide_registry()` returned `sqlite3.OperationalError: disk I/O error`. No launch intent, provider receipt or required outputs; not a Kaggle run/checkpoint. No retry.
 

@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — PR #1 HEAD 251bfe0955376562f0a33d1eee8017de31a9f52e; v30/Dataset v6 latest partial; v31 failed pre-Kaggle on RunCoveer disk exhaustion; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window af1b1f7a-d47d-410f-9d1d-1687284c4c9e)
+# CURRENT OVERRIDE — PR #1 open/unmerged; window-entry HEAD 251bfe0955376562f0a33d1eee8017de31a9f52e; docs checkpoint commit ccf4120b80d4040143729fc21ea31d7e494796b5; v30/Dataset v6 latest partial; v31 failed pre-Kaggle on RunCoveer disk exhaustion; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window af1b1f7a-d47d-410f-9d1d-1687284c4c9e)
 
 **Launcher job/window:** `af1b1f7a-d47d-410f-9d1d-1687284c4c9e`, lane `comments`, 26 December 2026. Mandatory Slack root `C0C8RT9JB2P/1798199123.337329` read through terminal pagination (522 replies); START/TAKEOVER and PG/FIOO role claims at `1798288108.483979`, post-claim reread complete. Evidence heartbeat/findings at `1798288279.018949`, `1798288487.718299`, `1798288576.929529`, `1798288623.444579`, `1798288730.144149`; peer-scope review `1798289047.830179`.
 
