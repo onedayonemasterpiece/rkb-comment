@@ -1,7 +1,20 @@
 # RESTORE_CONTEXT — rkb-comment
 
+## Current execution override — 26 December 2026 (window `ece7dfe0-6d19-441f-93b2-db195a76cfa4`; frozen registry repaired; v31 pushed/QUEUED)
 
-## Current execution override — 26 December 2026 (window `af1b1f7a-d47d-410f-9d1d-1687284c4c9e`)
+The complete canonical Slack root `C0C8RT9JB2P/1798199123.337329` was read before project operations. This window explicitly took global driver, PG steward and FIOO after stale heartbeats and kept all material evidence in that same thread. See Slack messages `1798289450.649659`, `1798289874.516749`, `1798289980.927849`, `1798290214.577719`, `1798290283.351509` and `1798290481.316999`.
+
+**The prior RunCoveer dependency was a design error.** Original v31 launcher SSH-read `/var/lib/runcoveer/events/data/db.sqlite` and SELECT-ed the guide registry before Kaggle SDK authentication. The one-time local snapshot already existed from 22-Dec. The snapshot had a trailing literal `\\n` that broke strict JSON parsing; fixed only on DevCoveer. Corrected snapshot SHA `ac2eec34950cc81619d6e2d49384a09b0e79634da305bbcf675cc6fdf32ca65b`, 93,409 bytes, 209/209 enabled VK sources, profiles99/communities110, duplicate IDs0. Staged v31 launcher is now snapshot-only, exact-SHA bound and has no SSH/RunCoveer path. Test PASS. No further RunCoveer access is permitted for this project.
+
+Historical local logs show at least seven redundant RunCoveer SSH SELECT executions after the one-time snapshot (v13/v14/v15/v29/v30 twice/v31 once); this is a bounded-search lower bound, not a complete total. The inline remote program had only SQLite `mode=ro` + `PRAGMA query_only=ON` + SELECT and stdout JSON; no DML/DDL, remote file write, SCP or transfer. SSH/sudo audit logging/metadata side effects remain UNKNOWN; preserve production audit records and do not delete or tamper with them. The v31 SQLite disk-I/O failure does not prove this query caused production disk exhaustion. No production cleanup or follow-up connection occurred.
+
+**Actual v31 launch:** existing private kernel `zigomaro/rkb-vk-comments-monitor` ID154177798, version31; job `job_6bba636dd447611ef0e27cbd`, operation `op_3e040f85cc310bf14a6b906c`, RUN_ID `rkb-vk-comments-monitor-261226v31p251bfe`, request key `rkb-comments-v31-v6checkpoint-20261226-251bfe095537`. The launcher verified v30 COMPLETE, exact v30 Dataset v6 bytes/hash (1,572,864 / `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`), existing secret/key/state datasets 1/1/6 with no new datasets, exact PR executable blobs, and cached registry SHA. It saved intent and logged `notebook_pushed` 13:04:43Z. Latest provider observation 13:10:45Z: `QUEUED`, no failure_message; job active. No terminal output artifacts or v31 checkpoint yet. v30/Dataset v6 remains latest valid checkpoint until all required outputs, SQLite exact bytes/hash and receipt↔metrics equality are verified.
+
+PG remains NOT READY (16 intents / 0 actual local PG calls / 0 PG exec / 0 passages; four candidates pending/unavailable); FIOO NOT GRADUATED; VK writes0. Next action: observe the exact existing v31 job only. `goal_done=false`.
+
+### Superseded prior execution override
+
+## Superseded execution override — 26 December 2026 (window `af1b1f7a-d47d-410f-9d1d-1687284c4c9e`)
 
 Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was read through terminal pagination before project state/receipt/GitHub/host actions (522 replies); START/TAKEOVER and separate PG/FIOO claims were posted at `1798288108.483979`, and post-claim reread confirmed first-live ownership. This window's evidence messages are `1798288279.018949`, `1798288487.718299`, `1798288576.929529`, `1798288623.444579`, `1798288730.144149`, and peer-boundary review `1798289047.830179`.
 
