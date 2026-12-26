@@ -3694,3 +3694,23 @@ This entry supersedes the earlier §9.138 Stage A HEAD and Dataset version UNKNO
 - Manifest pins TAR archive size8,666,624,000 bytes/SHA256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`; PG17.11, pgvector0.8.4, schema49, file_count1766, unpacked_bytes8,663,897,447, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, system ID7698857692079288380, sequence66843. Source control matches generation/schema/sequence, 140 source heads, 24 routes.
 - Upstream native restore code verifies safe TAR inventory and calls `pg_verifybackup` before PG startup. Design inspection only; large blob has not been downloaded and verified; no restore/start or lab kernel push/run yet. Version1188 confirmed at pre-push time; Kaggle kernel metadata schema allows owner/dataset source but not explicit version suffix, so runtime content SHA checks remain mandatory.
 - Continue from these exact receipts; do not download/replay journal-control or use BGE RUNNING as an independent lab gate.
+## 9.140 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: private PG lab kernel v1 pushed — 26 December 2026
+
+This entry supersedes the older §9.139 statement that the lab kernel had not been pushed.
+
+### Exact kernel artifact and provider receipt
+- Private CPU-only, internet-enabled lab Notebook folder: `artifacts/codex/kaggle/rkb-comment/pg-opencode-lab-20261226/lab-kernel/`; it has only `zigomaro/rkb-pg-checkpoints` as Dataset input, no VK/monitor inputs, no MCP endpoint/server and no journal replay.
+- Metadata 413 bytes/SHA-256 `13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232`; Notebook 14,232 bytes/SHA-256 `2ba21fed008120a917d0b4191a03a8ea3975a23a2c6289245a6db899381526dc`; validator 962 bytes/SHA-256 `0d038b56f9a526daa7440e3152f9ea384e236fd353987c7cbfb2dfd9edff080c`. Python AST validation passed for all three code cells, local operation `op_4521f1d515f95ca3d4df772b`.
+- Official Kaggle CLI push exited0 and returned `Kernel version 1 successfully pushed`; exact URL `https://www.kaggle.com/code/zigomaro/rkb-pg-opencode-lab`. Post-push exact `kernels status` returned `KernelWorkerStatus.QUEUED`. `kernels list --mine --search` still returned Not found despite the exact status resolving; do not duplicate this push.
+- Version1188 for the private Dataset was verified through authenticated official Kaggle SDK just before push. Kernel metadata schema has no explicit version suffix, so the Notebook checks exact manifest/control/archive content SHA values at runtime. Expected archive 8,666,624,000 bytes/SHA256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`; expected unpacked inventory 1,766 files/8,663,897,447 bytes.
+- Run1 has not produced a readable output bundle yet; no inner-stage result, archive hash, extraction inventory, `pg_verifybackup` or PG startup is proven. First cell checks manifest/control; next cells hash the archive and perform bounded safe extraction only if disk guard permits, then report native PG tool availability.
+- Pre-push statuses: main monitor QUEUED; BGE RUNNING; Dataset ready. These are independent kernels under the five-slot allowance; no other kernel was touched. No full blob downloaded into DevCoveer. VK requests0/writes0.
+
+### Stage A exact-head CI
+- PR #975 current repaired head `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`, updated test blob `c1efff832f05518595ae41ddc23b2ba7c1c58bfc`.
+- Workflow `51999878271`, jobs Python3.13 `160777347275` and Python3.12 `160777347515` were still both in pytest/in_progress at the last observation. Both setup/container/dependencies passed; no terminal summary yet. Stage A not accepted until both are green.
+
+### Next
+- Observe exact lab kernel v1 until terminal; read provider output files/logs and distinguish complete/partial/failure. Do not retry while QUEUED/active. If it passes content verification/extraction, proceed to native PG17.11+pgvector0.8.4 tools, `pg_verifybackup`, isolated restore/start, then the full RKB CLI and OpenCode local custom tool.
+- Observe GitHub workflow `51999878271` on exact SHA `262b451d...`; record terminal outcomes for both runtimes before declaring Stage A acceptance.
+- Do not merge PR #1, deploy, publish to VK or issue VK writes. Goal remains incomplete (`goal_done=false`).
