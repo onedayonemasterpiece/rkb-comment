@@ -11,7 +11,7 @@
 
 ## Exact PR code and CI
 
-- PR #1 remains OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`, latest docs HEAD `7ad2ebd27acd04c9515681be2d3b987debb1778c`. Do not merge/deploy.
+- PR #1 remains OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`, branch HEAD immediately before this Handoff/Restore synchronization was `1f0e924e97d9ee37ea5c8a67690502fd8e5b5722`; this Handoff refresh itself advances the docs-only HEAD, so re-fetch PR HEAD before any branch-dependent action. Do not merge/deploy.
 - Executable code HEAD remains `645394b05d58a99c16b8bd900d9bb6baa6409925`: module `37eaad06663283fe23b84a3819eb2fcbd5ce509e`, monitor tests `ffd998d3128bf22238ac1e00b86e8031f7da287a`, wiring tests `93ab51018d68569f6b0c7974f86c33cd54304e52`, Notebook `0f2259d0b86f746b7fc47736ae754f2c4fc54a5e`, anchor/SOURCE_COMMIT `ab90bdd2365033c964fc0a3f2cc7de4e9593bc9b`. Embedded source equals standalone module.
 - Exact code CI run `51992055056`, job `160752337334`: compile PASS, 146/146 PASS. Docs-only exact HEAD run `51992652467`, job `160754236896`: success, 146 tests PASS.
 - Existing queue expiry revalidation and stale same-key Preview reservation guard are in executable HEAD; do not redo that work absent new counterexample.
