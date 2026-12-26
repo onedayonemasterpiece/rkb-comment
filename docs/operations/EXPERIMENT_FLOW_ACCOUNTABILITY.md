@@ -1,5 +1,11 @@
 # Experiment Flow Accountability
 
+## Owner correction — independent Kaggle kernel concurrency (26 December 2026)
+
+The former global one-active-run restriction across the monitor and PG/OpenCode lab is withdrawn. The live rkb-comments Task Launcher goal and the current PG/OpenCode Lab charter permit up to **five independent Kaggle kernel executions account-wide**. Different kernel identities may run concurrently, including the main monitor, the separate PG/OpenCode lab, and independent BGE/backup kernels, subject to available slots and genuine provider/resource limits.
+
+A RUNNING or UNKNOWN result blocks only another dispatch/retry for that **same kernel identity / same target side effect** until its exact run has been reconciled through the official Kaggle CLI/SDK. It does not block a different kernel. Never duplicate an uncertain same-kernel operation; never stop or repurpose an unrelated kernel just to free capacity. Each kernel still has its own source pins, checkpoint, attestation, no-write and quality gates. Historical entries below that describe the former global serialization rule are superseded by this correction.
+
 **Status:** standing accountability inside the existing `rkb-comments` goal. This is not a new agent role, team, lane, scheduler, service, watchdog, queue, registry, timer, or launch counter.
 
 ## 1. Why this accountability exists
@@ -46,7 +52,7 @@ The window must record the decision and why. A window that only reports status w
 The Task Launcher cadence is a 12-minute owner-approved pilot for the next 15 window starts (about three hours). It is the decision/continuity rhythm, not a command to push blindly every 12 minutes.
 
 - When the main monitor is RUN-READY, the expected action is to launch the next meaningful increment in that 12-minute window, not to leave it in preparation for another day.
-- **Pilot evaluation after 15 starts:** compare the 15 pilot starts with the immediately preceding 15 starts using existing Slack-thread, launcher and run receipts: RUN-READY→confirmed `notebook_pushed` latency; evidence-backed useful result per start; full/partial cycles and source-discovery plus community/profile backlog deltas; concurrent unfinished windows; stale-snapshot conflicts and time spent waiting for a quiet branch. Builds, tests, docs commits and status polls are not value results; duplicate Kaggle runs must remain zero. Keep 12 minutes only if useful flow improves without increased coordination/conflict cost; otherwise restore 15 minutes. Do not reduce to 10 minutes without a separate owner decision.
+- **Pilot evaluation after 15 starts:** compare the 15 pilot starts with the immediately preceding 15 starts using existing Slack-thread, launcher and run receipts: RUN-READY→confirmed `notebook_pushed` latency; evidence-backed useful result per start; full/partial cycles and source-discovery plus community/profile backlog deltas; concurrent unfinished windows; stale-snapshot conflicts and time spent waiting for a quiet branch. Builds, tests, docs commits and status polls are not value results; duplicate pushes/runs for the same kernel identity and target side effect must remain zero. Distinct kernels may run concurrently within the five account-wide slots. Keep 12 minutes only if useful flow improves without increased coordination/conflict cost; otherwise restore 15 minutes. Do not reduce to 10 minutes without a separate owner decision.
 - **Four-hour eligible-idle guardrail:** while there is no active/unknown main-kernel execution and all launch prerequisites are satisfied, do not allow more than four hours between confirmed `notebook_pushed` events. At two hours, surface a substantive flow heartbeat and make the launch decision explicit. At four hours, mark a flow breach and prioritize the exact remaining reason/action in the next window.
 - The four-hour guardrail is conditional, not an authorization to bypass a safety gate. If the run is active/unknown, the checkpoint is not valid, the recovery guard is not clear, or a required quality/security contract fails, do not launch merely to satisfy the clock. Continue the exact blocker work and state why the guardrail is paused.
 - Do not count builds, tests, docs commits, metadata probes, kernel-version increments without a push receipt, or provider status polls as launches. Derive event times from existing `notebook_pushed` / launch receipts; do not add a counter or scheduler.
@@ -103,7 +109,7 @@ All launch/cadence values must be reconstructed from current provider/launcher r
 ## 7. Scope and safety
 
 - Existing main kernel remains `zigomaro/rkb-vk-comments-monitor` (ID 154177798). Do not create a second monitor kernel.
-- Keep at most one active/unknown Kaggle execution across the RKB Comments monitor and the approved PG/OpenCode lab. A lab run may use its own kernel identity, but it must not overlap an active/unknown monitor or lab run.
+- Permit up to five independent active Kaggle kernel executions account-wide. The main monitor and approved PG/OpenCode lab use distinct kernel identities and may overlap; other distinct kernels (including BGE workers) also consume slots but do not become blockers solely because they are RUNNING. Reconcile the exact target kernel through the official Kaggle CLI/SDK before repeating a dispatch. An active/unknown run blocks only a duplicate/retry against that same kernel identity until its outcome is known. A different kernel may start whenever a slot and its own prerequisites/resources are available.
 - Never repeat an unknown operation, launch a duplicate, bypass exact checkpoint verification, weaken UR-025, use paid inference, or perform VK writes.
 - Do not let a cadence target authorize a side effect that current safety/authorization rules prohibit.
 - Do not build a parallel scheduler, role registry, lease, watchdog, queue, coordination service, or permanent agile department.
