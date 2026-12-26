@@ -5827,3 +5827,18 @@ The owner asked to make next-version assembly accountability explicit without ad
 - Last previously confirmed statuses remain: lab v1 exact status QUEUED; monitor pre-push QUEUED; BGE pre-push RUNNING. Current states after 429 are UNKNOWN pending a later single status retry. No duplicate push or stop/cancel was issued.
 - Lab kernel v1 has no output bundle/readback at last confirmed status. Its notebook is syntactically valid and expects Dataset v1188 content hashes; no actual archive hash/extract/PG startup has been proven.
 - VK requests0, VK writes0; main PR #1 remains unmerged; overall goal remains incomplete.
+## 9.142 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A synthetic PG gold accepted — 26 December 2026
+
+### Stage A PR #975 — both CI runtimes PASS
+- Exact Stage A branch head: `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`; workflow run `51999878271`, terminal `completed/success` on this SHA.
+- Python3.13 job `160777347275`: `4608 passed, 42 skipped, 5 warnings in 622.98s (0:10:22)`.
+- Python3.12 job `160777347515`: `4608 passed, 42 skipped, 5 warnings in 639.89s (0:10:39)`.
+- Both jobs show all setup/dependency/container steps and pytest completed success. The prior base suite was 4,607 tests; +1 test confirms the Stage A evidence-gold test joined the suite and passed on both runtimes. The test exercises actual `fused_search()` against disposable PG17/pgvector with two synthetic sources, six passages and six internal direct/contextual/incidental/unrelated/contradictory/no-support cases; verifies passage/source/revision/locator/body/bibliography, scope, read-only transaction and IDLE state.
+- The two exact test-only failures were resolved with narrow repairs: import/register `database` fixture; explicitly initialize the fixture-only writer generation + singleton recovery_state (`applied_seq=0`) so production read-fence triggers stay enabled. No production SQL, trigger, or runtime behavior was changed.
+- Stage A synthetic SQL/provenance fixture is now ACCEPTED on Python3.12 and Python3.13. This does not claim live OpenCode semantic adjudication, local PG snapshot restore, or Stage C local custom-tool execution; those are separate incomplete stages. PR #975 remains Draft/open, no merge.
+
+### Remaining work and status
+- Independent private lab Notebook `zigomaro/rkb-pg-opencode-lab` version1 was pushed, provider status QUEUED at last exact check; subsequent status reads got Kaggle HTTP429. Therefore current lab run state after 429 = UNKNOWN, not failure; no duplicate push/cancel. No output bundle or archive verification/restore is proven yet.
+- Dataset version1188/private=true is authenticated via official SDK. Manifest/source-control hashes and archive expected SHA/bytes remain in §9.139/§9.140. The lab notebook is attached to the Dataset and will verify runtime hashes/inventory before native restore.
+- Main monitor/BGE last confirmed before Kaggle 429: monitor QUEUED, BGE RUNNING. Current status after 429 = UNKNOWN. No new main push/run by this window.
+- Overall RKB-comments goal remains active/incomplete: monitor v32 inner PARTIAL, valid state checkpoint v8, local PG calls/passages0; no candidate-level local OpenCode evidence. VK requests0, VK writes0. PR #1 remains unmerged; `goal_done=false`.
