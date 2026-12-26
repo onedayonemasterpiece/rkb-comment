@@ -1,3 +1,12 @@
+# Current owner correction — Kaggle kernel concurrency
+
+## Owner correction — independent Kaggle kernel concurrency (26 December 2026)
+
+The former global one-active-run restriction across the monitor and PG/OpenCode lab is withdrawn. The live rkb-comments Task Launcher goal and the current PG/OpenCode Lab charter permit up to **five independent Kaggle kernel executions account-wide**. Different kernel identities may run concurrently, including the main monitor, the separate PG/OpenCode lab, and independent BGE/backup kernels, subject to available slots and genuine provider/resource limits.
+
+A RUNNING or UNKNOWN result blocks only another dispatch/retry for that **same kernel identity / same target side effect** until its exact run has been reconciled through the official Kaggle CLI/SDK. It does not block a different kernel. Never duplicate an uncertain same-kernel operation; never stop or repurpose an unrelated kernel just to free capacity. Each kernel still has its own source pins, checkpoint, attestation, no-write and quality gates. Historical entries below that describe the former global serialization rule are superseded by this correction.
+
+
 ## Latest operational status — 26 December 2026 (Launcher job 863072ed-9f19-4ff5-9932-c8bb3e3a55db; v32 PARTIAL; Dataset v8 READY; PR CI 146/146 PASS; queue/Preview recovery guarded; v33 builder not RUN-READY)
 
 PR #1 remains OPEN/unmerged at executable HEAD 645394b05d58a99c16b8bd900d9bb6baa6409925. Exact push CI run 51992055056 / job 160752337334: compile PASS and 146/146 tests PASS. Notebook embedded module exactly matches standalone source; module anchor ab90bdd2365033c964fc0a3f2cc7de4e9593bc9b. Queue recovery now revalidates only rows returned from expired claims using the unchanged strict UR-025 predicate; Preview reservation requires a live claim and exact queue ownership, with uncontested matching-effect idempotence.
@@ -312,7 +321,7 @@ The role closes only after the charter's model discovery, capability-aware unbou
 
 ## Current owner correction and operational status — 25 December 2026 (superseding v30 state)
 
-The owner's explicit correction supersedes the finite launch ceiling and stale dated run pointers. Launch/version IDs are provenance only; there is no lifetime launch cap. Maintain at most one active/unknown Kaggle run and reconcile exact receipts before every side effect.
+The owner's explicit correction supersedes the finite launch ceiling and stale dated run pointers. Launch/version IDs are provenance only; there is no lifetime launch cap. Up to five independent Kaggle kernels may run concurrently. Reconcile the target kernel before repeating that same kernel/side effect; another kernel's RUNNING/UNKNOWN state is not a global launch gate.
 
 - **Latest real run:** kernel `zigomaro/rkb-vk-comments-monitor` / ID 154177798, version 30; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE; inner partial at `monitor_wall_triage/provider_free_limit`; observer job `job_07df84b87ae16e8daea1d552` succeeded.
 - **Latest persisted checkpoint:** SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; five outputs and exact receipt verified; published as version **6 READY** of existing state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e`, SDK readback exact; `delete_old_versions=false`; job `job_9303a0420faf03213032478a`. v30 is partial, not a completed comparable cycle. Use v6 next, not v5.
@@ -575,7 +584,7 @@ A **comparable run** uses the accepted current code/Notebook revision and a know
 - There is no maximum count for Kaggle runs or pushes. Keep launching full, comparable monitor+crawler runs until every §6 acceptance criterion is satisfied. Do not create a separate launch-attempt counter or stop because a kernel version/launch ordinal reaches a number.
 - The five-comparable-run and two-consecutive-clean-audit criteria are quality/stability evidence, not a maximum number of launches. Continue beyond five when backlog, audit, model-pool or other acceptance conditions remain unmet.
 - A terminal failed/partial run is an observed outcome, not a depleted launch budget. Diagnose its exact stop stage/cause, retain the last byte/SHA-verified checkpoint, make the smallest justified correction, and launch the next real Notebook run. A no-change run is valid when no tuning change is justified.
-- Keep one active/unknown Kaggle run maximum. Never duplicate a queued/running/uncertain operation; reconcile the same identity first. Continue honoring real provider retry metadata, per-model free limits, VK rate limits, exact checkpoint integrity and source/security boundaries.
+- Permit up to five independent active Kaggle kernel executions account-wide. Never duplicate a queued/running/uncertain operation for the same kernel identity; reconcile that exact identity first. A different kernel may run concurrently when a slot and its own prerequisites/resources are available. Continue honoring real provider retry metadata, per-model free limits, VK rate limits, exact checkpoint integrity and source/security boundaries.
 - A ChatGPT window without a launch is valid only when a specific run is already active/unknown or an evidenced external/current retry/checkpoint/authorization condition prevents launching. Work directly on that condition and then resume the cycle; tests, documentation, status checks or audits do not substitute for the next real run.
 ## 7. Required continuity and execution-first work cycle
 
@@ -646,14 +655,14 @@ A window is **not** productive merely because it read files, checked static stat
 ### Long-running Kaggle and CI operations
 
 - Kaggle execution may take 10–30 minutes or longer. Start it through the existing launcher, save the exact run identity and whatever live/partial evidence is available, and let it continue. Do not wait synchronously for terminal completion merely to close the current ChatGPT window.
-- The next scheduled window may arrive while Kaggle is still running. It must recognize the same active run, continue observing/debugging it, and must not start a duplicate. The one-active-run rule applies across windows, not just within one chat.
+- The next scheduled window may arrive while a kernel is still running. It must recognize and observe that exact run and must not start a duplicate against the same kernel identity. This same-kernel rule applies across windows, not just within one chat; independent kernels may run concurrently within the five account-wide slots.
 - If the run remains active, do not spend the window repeatedly polling unchanged status. Perform one useful read at the beginning, then use the remaining work time for independent review or tuning analysis that does not alter shared run inputs. Save that work and identify the next expected event/readback.
 - CI can also be long-running. Start the normal workflow once for the exact current code-bearing revision and save its URL/run ID. Do not hold the entire product cycle idle waiting for CI when the relevant focused test passes and no known failure exists. Continue with the real Kaggle cycle while CI runs when the existing execution path is safe. If a specific test is a genuine safety/correctness prerequisite and has not produced a result, do focused independent work while it runs; do not repeat submissions or create CI-only windows.
 - When CI completes, inspect the result for the exact commit. A pass is supporting code evidence, not product acceptance; a failure must be diagnosed and corrected before relying on the affected code path.
 
 ### Launch discipline and narrow exceptions
 
-Do not start a second run while another Kaggle run is active or its state is genuinely uncertain. Do not launch from a fabricated/empty checkpoint. Do not repeatedly call a provider after a current provider_free_limit or ignore an explicit retry_after_ms.
+Do not start a duplicate run against a kernel whose prior run is active or genuinely uncertain. This restriction is per kernel identity, not global: a distinct kernel may run concurrently within the five account-wide slots when its own checkpoint and launch gates pass. Do not launch from a fabricated/empty checkpoint. Do not repeatedly call a provider after a current provider_free_limit or ignore an explicit retry_after_ms.
 
 A window may have no new Kaggle launch only because the existing run is still active/unknown, a real current provider retry interval has not elapsed, or the exact required valid checkpoint/input is currently unavailable through the supported path. Resolve that condition and then launch; there is no cumulative attempt ceiling.
 
@@ -736,7 +745,7 @@ Do not defer all notes to the end. Do not leave an important finding only in cha
 
 ## 12-minute collaborative-window pilot
 
-The Task Launcher cadence is 12 minutes for the owner-approved 15-start pilot; overlap is intentional and may produce two or three active windows. Every window shares the same end-to-end objective and reads/writes the canonical RKB Comments Slack thread at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329. Do not assign fixed silos: executors independently investigate the whole system, bring different hypotheses/evidence, challenge each other and propose useful improvements. Keep one temporary driver only for the next action/handoff, not as an authority on truth. Use substantive progress about every five minutes; after >5 minutes without it, a new window may take over. Returning executors become contributors. Before any side effect, reconcile actual external job/provider operation status; a quiet chat or missing browser tab does not prove that operation stopped. Keep one active/unknown Kaggle run and one writer per overlapping shared file/branch area; parallel read-only and disjoint work are encouraged. Consensus must emerge from primary evidence, counterarguments and discriminating tests, not voting or agreement rituals. Preserve dissent/UNKNOWN; no silence-as-consent. No new mutex, lease, scheduler, role registry or coordination service: Slack thread plus Worklog/Handoff and existing receipts are sufficient.
+The Task Launcher cadence is 12 minutes for the owner-approved 15-start pilot; overlap is intentional and may produce two or three active windows. Every window shares the same end-to-end objective and reads/writes the canonical RKB Comments Slack thread at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329. Do not assign fixed silos: executors independently investigate the whole system, bring different hypotheses/evidence, challenge each other and propose useful improvements. Keep one temporary driver only for the next action/handoff, not as an authority on truth. Use substantive progress about every five minutes; after >5 minutes without it, a new window may take over. Returning executors become contributors. Before any side effect, reconcile actual external job/provider operation status; a quiet chat or missing browser tab does not prove that operation stopped. Allow up to five independent active Kaggle kernels; reconcile only the same kernel/target side effect before retry. Keep one writer per overlapping shared file/branch area; parallel read-only and disjoint work are encouraged. Consensus must emerge from primary evidence, counterarguments and discriminating tests, not voting or agreement rituals. Preserve dissent/UNKNOWN; no silence-as-consent. No new mutex, lease, scheduler, role registry or coordination service: Slack thread plus Worklog/Handoff and existing receipts are sufficient.
 
 ## Current status override — 2026-12-24T13:28:25Z
 
@@ -790,7 +799,7 @@ This section supersedes earlier run-count, latest-version and next-action notes 
 - Latest PR #1 HEAD is `7ca0734b9bb52129d4d7b56ae05428dc39e41674`, open/unmerged. Current Notebook blob `a74db64a37caee72f2ea8a20ca3447b897260718` uses `max_requests=80`; the wiring test `0f2e0824fed601ab01070331defd73ffe7872b21` pins 80. Full unit suite on a refreshed copy of this exact PR head passed 99/99, no failures/errors/skips (job `job_bfebcd580ff4ff2d87ba7536`, operation `op_f6bf3a09bfa4d6d9bebb5187`). This cap-80 change has not yet been live-run verified.
 - v21 and v22 remain the two last fully completed `cycle_complete` runs; v23 adds a real provider-successful monitor+crawler data point but remains internally partial. Community pending decreased by7; profile pending grew by12. The profile backlog remains the main throughput gap; do not weaken source triage or UR-025.
 
-**Next action:** start from the byte-verified v23 output SQLite, not v18/v19/v22. Reconcile the current private kernel v23 terminal receipt and output checkpoint, then build one v24 from exact current PR HEAD/Notebook blob `a74db64...` with the tested 80-request budget. Run the exact v24 preflight against the v23 checkpoint before any push. Keep one active run maximum, no quota-pair retries, no VK writes and no PR merge/deploy.
+**Next action:** start from the byte-verified v23 output SQLite, not v18/v19/v22. Reconcile the current private kernel v23 terminal receipt and output checkpoint, then build one v24 from exact current PR HEAD/Notebook blob `a74db64...` with the tested 80-request budget. Run the exact v24 preflight against the v23 checkpoint before any push. Do not duplicate a run against the same active/unknown kernel; independent kernels may overlap within five slots. No quota-pair retries, no VK writes and no PR merge/deploy.
 
 ## Mandatory owner-visible metrics dashboard for every window (2026-12-24T16:31:00Z)
 
@@ -850,7 +859,7 @@ This entry supersedes the earlier v23-only execution snapshot and all earlier in
 
 1. Run the focused Notebook-wiring regression and full suite against exact current PR HEAD `e12397a70cecffdfbe42b8d84f4944a6a157e78d`; inspect the result for that exact SHA. Do not count prior 99/99 as current-head validation.
 2. If exact-head tests pass, recheck the existing kernel's terminal version and the v23 checkpoint's exact bytes/SHA through the existing DevCoveer/RKB launcher.
-3. Only then consider one v25 push, attempt **7/8**, from the v23 checkpoint. Do not replay v24 or start a fresh smoke run. Keep one active/unknown Kaggle run maximum.
+3. Only then consider one v25 push, attempt **7/8**, from the v23 checkpoint. Do not replay v24 or start a fresh smoke run. Keep same-kernel duplicate/unknown-outcome protection; independent kernels may run concurrently within five account-wide slots.
 4. Keep UR-025, read-only VK, source isolation and the separate ChatGPT RKB MCP evidence stage unchanged. No VK writes, new infrastructure, merge/deploy. The goal remains incomplete.
 
 
