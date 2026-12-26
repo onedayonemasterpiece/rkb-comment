@@ -1,3 +1,11 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window 96b2950c)
+
+PR #1 remains OPEN/unmerged; this docs-only checkpoint descends from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. Executable anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` remains unchanged; no new tests or CI are claimed. Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit. Peer v31 artifacts have no launch intent/receipt and remain untouched staging.
+
+PG NOT READY: public KaggleHub dataset_download discards resolver version; lower-level resolver has a possible version+mount response but installed runtime package, non-null response version and exact native-verifier path remain unproven. Current dispatcher still omits actual run-bound Dataset observation and the existing consumer's pin+observation pair. Local funnel 16 planned / 0 actual local calls / 0 PG executions / 0 passages; four UR-025 Preview rows remain pending/unavailable.
+
+FIOO NOT GRADUATED: Notebook text-pool code is dynamically unbounded when catalogue retrieval succeeds, with primary+seven historical models only as fallback; latest v30 catalogue HTTP403 retained fallback. Vision is still a static max-two explicit-model pool without fair fallback. Catalogue inventory is not runtime/capability/quality proof; post-fix ordinary receipts and PG tool calls remain absent. No Kaggle, inference, PG/SQL, VK API/write, ACL/credential, merge or deploy side effects; VK requests0/writes0. Goal active; goal_done=false. See Worklog §9.93 and current Handoff.
+
 ## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window f96aefb1)
 
 PR #1 remains OPEN/unmerged; executable code anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 (142/142 tests on exact code head). Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run. Monitor/crawler metrics and queue decisions are unchanged from the prior checkpoint.

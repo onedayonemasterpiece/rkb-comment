@@ -1,3 +1,36 @@
+# CURRENT OVERRIDE — KaggleHub provider attach boundary clarified; FIOO text/vision pool corrected; v30/Dataset v6 remains latest (26 December 2026)
+
+**Current Launcher window:** `96b2950c-0dbf-44bb-bb56-1ce453ef968c`, lane `comments`. **PR #1:** OPEN/unmerged; docs checkpoint is a guarded descendant of entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. **Accepted executable anchor:** `a3d8e0ddef6b981fad541b50e0be34990b088b99` (workflow `51864760873`, job `160347774925`, compileall + 142/142 tests on that exact code head). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; no newer run receipt.
+
+## Coordination and workspace
+
+- Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read before project tools (8 pages, terminal). The previous holder explicitly released global driver, PG steward and FIOO without successors; this window claimed all three separately. START/claims `1798244669.103699`; PG evidence review `1798244911.262619`; FIOO source review `1798245021.164709`. The thread was re-read fully after the latest review (8 pages, terminal); latest message was this FIOO review, with no competing claim.
+- Recovery snapshot: `uncertain_operations=[]`. Recent operation records show no new Kaggle run. Physical peer staging `rkb-vk-comments-monitor-261225v31abc54b` has only `launcher-v31.py` and an input Notebook; launch intent, launcher receipt, events and status history are absent. Treat v31 as staging, not as launched or accepted; do not touch it without explicit non-overlapping peer handoff.
+- Shared DevCoveer workspace remains dirty with unrelated work and peer staging; no branch switch or filesystem mutation occurred. No code/test changes.
+
+## PG — NOT READY
+
+- Upstream producer/consumer reviewed at `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`. Existing native consumer path is correct: `dataset_base` + `dataset_observation` are accepted together on `prepare`, verified as a controller-issued run-scoped pin, then passed to `prepare_dataset_base()` for identity, mounted bytes/journal and native restore verification. Reuse it.
+- Current dispatcher sends only signed `download_ticket`; it does not dispatch actual mounted Dataset ref/version/path observation or the pin+observation pair. `_dataset_verify()` downloads into private workspace and returns checkpoint-declared metadata, not actual mount evidence.
+- Official KaggleHub v0.4.2 source at commit `bd2e2c4678288f01f90de102b1a8608a5aaccaf5`: public `dataset_download()` discards resolver version (`path, _`) and returns only a path. Lower-level `registry.dataset_resolver` returns `(path, version)`; Kaggle cache resolver gets provider `mountSlug` and optional `versionNumber` for the version-qualified attach, and composes the mount path. This is a candidate source only, not runtime proof. The actual runtime version/class is unknown, version can be absent, mountSlug may differ from the checkpoint slug, and mount root can be overridden.
+- Acceptance requires observed same-Notebook installed package/resolver, exact version-qualified provider response with non-null matching version, exact direct child path `/kaggle/input/<dataset_slug>`, no symlink, same run + saved Notebook version binding, followed by the existing verifier unchanged. Any missing/mismatch fails closed before PG. No Kaggle attach, code change or restore performed.
+- Funnel remains 16 intents planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not `not_found`. PG NOT READY.
+
+## FIOO — NOT GRADUATED
+
+- Corrected current executable source interpretation: text pool seeds primary + seven historical fallback IDs; when catalogue succeeds, source dynamically includes all OpenCode chat rows with explicit zero input/output text pricing, no explicitly non-zero text/cache/variant pricing, valid variant shape, and text input/output modalities. There is no text-pool count cap on that success path. Catalogue failure retains the eight-ID fallback. Catalogue candidates are not runtime/capability/quality verified.
+- v30 catalogue HTTP 403 retained fallback; there is no later real receipt validating successful catalogue refresh. Prior host catalogue 96 / 9 free-marked remains unverified (`verifiedAt=null`, provider `lastObservedAt=null` / `probesPerformed=false`).
+- Vision path remains static: configured/fallback IDs are truncated to two; file-backed calls pin one explicit model and do not use ordinary text round-robin/failover. PG tool-call capability also remains unproven, with 0 actual model-originated OpenCode/PG calls. The role charter was corrected so it no longer misstates text discovery and now records the vision ceiling.
+- v30 raw49 attempts (37 success / 8 quota / 2 timeout / 2 invalid JSON; historic source25/post22/vision2 split) predate explicit task_type telemetry. A post-fix ordinary workload receipt, per-task compatibility/cost/capability evidence and fair traffic remain outstanding. No inference probe or paid call made; FIOO NOT GRADUATED.
+
+## Run state, safety and next action
+
+No new real run; v30/Dataset v6 remains latest. No Kaggle push/run, Dataset/provider attach, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential change, PR merge or deployment. VK requests0 / writes0. Code/Notebook/tests and UR-025 unchanged; `goal_done=false`.
+
+Next: after an explicit non-overlapping peer handoff, pin/observe the actual KaggleHub runtime attach and prove exact mount identity before using the existing native consumer. Continue FIOO with the next real post-fix ordinary receipt and a narrow tested design for unbounded vision discovery/fair routing. Keep all pending work resumable; do not duplicate unknown operations. Roles are released at this checkpoint; next Launcher window full-reads Slack and claims any stale role.
+
+---
+
 # CURRENT OVERRIDE — PG mounted-Dataset producer/consumer review; provider attach observation; v30/Dataset v6 remains latest (26 December 2026)
 
 **Current Launcher window:** f96aefb1-ce62-44a5-82d4-aab92eb2ef2a, lane comments. **PR #1:** OPEN/unmerged; exact entry HEAD `b4059c2b305819a1548345df2936a793d4fbff5c`; this is a guarded docs-only fast-forward descendant. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873, job 160347774925, compileall + 142/142 tests pass on that exact code head). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run.

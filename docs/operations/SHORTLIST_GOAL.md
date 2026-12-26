@@ -1,3 +1,15 @@
+## Latest operational status — 26 December 2026 (window 96b2950c; KaggleHub provider observation + FIOO pool review)
+
+PR #1 remains OPEN/unmerged; this is a guarded docs-only checkpoint from entry HEAD `7eef285fbe1cbf4f6cccff44626e3180f6cbf00e`. The accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` with its earlier compileall + 142/142 tests; this window did not change code, Notebook or tests and claims no new CI.
+
+Latest real run remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; peer-owned v31 directory has source staging only and no launch intent/receipt/events/status history. No new monitor/crawler cycle or metrics change.
+
+PG remains NOT READY. The current dispatcher sends only a signed download_ticket; the native consumer already supports controller-issued `dataset_base` + actual `dataset_observation` on prepare, but the producer does not supply them. Official KaggleHub v0.4.2 source proves that public `dataset_download()` discards the resolver's version; a lower-level resolver returns path/version and provider mountSlug/versionNumber, but installed runtime version, actual response and exact mount-path identity are unknown. Require a non-null matching provider version, exact `/kaggle/input/<dataset_slug>` path, no symlink, same run + saved Notebook binding, then reuse the existing native verification. Funnel remains 16 planned / 0 local model calls / 0 PG calls / 0 passages; four Preview candidates remain pending/unavailable, never not_found.
+
+FIOO remains NOT GRADUATED. The current Notebook's text pool is dynamic and uncapped on successful catalogue refresh (explicit zero text input/output and listed variant costs, text modalities); the static primary+seven pool is only fallback when catalogue is unavailable. The latest v30 catalogue returned 403, so no successful refresh is runtime-proven. Vision is a separate static two-ID pool (`[:2]`) with pinned calls and no fair failover. Catalogue rows (96 / 9 free-marked) do not prove runtime/task capability or quality; v30 raw49 calls predate explicit task_type attribution. A post-fix ordinary run and real PG tool integration remain outstanding.
+
+No Kaggle/provider attach, Dataset mutation, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential, merge or deploy side effects; VK requests0/writes0. Shared dirty workspace and peer v31 staging untouched. UR-025 and all acceptance predicates unchanged; `goal_done=false`. See Worklog §9.93 and current Handoff.
+
 ## Latest operational status — 26 December 2026 (window f96aefb1; PG producer/consumer and provider-mount review)
 
 PR #1 remains OPEN/unmerged; exact entry head was b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor is a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873 / job 160347774925, compileall and 142/142 tests on that exact executable head); this window did not change code, Notebook or tests and claims no CI for its docs checkpoint.
