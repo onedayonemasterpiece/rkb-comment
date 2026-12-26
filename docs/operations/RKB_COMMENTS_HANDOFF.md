@@ -1,3 +1,27 @@
+# CURRENT OVERRIDE — v31 remains PARTIAL; Dataset v7 is exact/readback verified; Direct Ops recovery guard unresolved (26 December 2026, window d4e1e9c2-07fe-41af-bc5b-7aad163d1e54)
+
+**Launcher job/window:** `d4e1e9c2-07fe-41af-bc5b-7aad163d1e54`, lane `comments`, 26 December 2026. Full canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was the first tool call and paginated to terminal exhaustion (566 replies). Handoff at 16:23:51 EET released global driver, PG steward and FIOO without a successor; this window took all three roles independently and confirmed no earlier competing claim. Current Slack takeover `1798295542.365039`; latest evidence heartbeat `1798296950.377919`.
+
+## Current exact checkpoint
+
+- PR #1 OPEN/unmerged; current docs HEAD before this update was `8f81030e748aa62f6bbcf6bf045d721adf6b5346`. Executable blobs remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f2b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`.
+- Existing private kernel v31; outer `rkb-vk-comments-monitor-261226v31p251bfe`, inner `rkb-vk-monitor-20261226T131118Z`; provider COMPLETE but inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post977. Valid current resumable checkpoint is Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@7`, READY, exact SQLite 1,839,104 bytes / SHA-256 `bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7`. Publisher `op_d267dbad1852e052501ae6aa` / `job_3d567ace8ab305b2eadfcf2c` succeeded; readback, SQLite integrity and runs.metrics exact.
+- Current run metrics remain: guide209; monitor wall23 pages/2,283 items/23 new; triage23/22/1, keep/maybe/exclude4/10/8, UR-0254 pass; crawler91 sample posts; source triage19/19/0, included/reviewed/excluded0/6/13; combined crawler backlog +5. Four Preview rows stay pending local PG. OpenCode51 physical=41 success/8 quota/2 timeout; PG21 planned/0 actual OpenCode calls/0 PG executions/0 passages; VK requests64/writes0.
+
+## Current recovery guard
+
+- New Direct Ops operation `op_7951ee631a9d480e0a8bfadc` (seq85099) is recorded as `run_tool` / `invalid_input`, 60ms, no job_id/work_id. Exact operation_get/result agree; native job_list shows no job was created for it and no new Kaggle run is present.
+- Nevertheless `recovery_snapshot` continues `safe_to_start_new_side_effect=false`. Current schema has no operation-resolution mutation. Do not retry the same request, substitute another key/API, or start a v32 side effect until system-native reconciliation clears this exact uncertainty. No owner ACL/credential change is implicated.
+- The v31 launcher source SHA-256 is `b7a6c2b2026e06e148d2d04aa4f41ba9dceecdbd7f8d19aaf7e7a686c1bc99fa`; it is hard-pinned to v30/v6. The next valid launcher must explicitly verify v31/v7 and target v32; v31 launcher must not be replayed unchanged.
+
+## PG / FIOO status
+
+- PG NOT READY: 21 planned intents, zero actual local OpenCode calls/PG executions/passages; four UR-025 Preview rows pending/unavailable, not not_found. Preserve the native same-run DatasetBasePin/observation contract.
+- FIOO NOT GRADUATED: host catalogue96 entries / nine free-marked, but runtime status unknown, verifiedAt null and no probes. Notebook already has uncapped dynamic parsing on successful catalogue response; v31 Kaggle catalogue HTTP403 left the tested fallback8. Do not add host-only `iceman-free` or default Nemotron-3 Ultra to fallback without actual runtime/cost/capability evidence.
+- Goal remains active; VK writes0; `goal_done=false`. See new Worklog §9.122 and the new top section in Restore Context.
+
+---
+
 # CURRENT OVERRIDE — PR #1 OPEN/unmerged; v31 provider COMPLETE / inner monitor PARTIAL; state Dataset v7 READY and exact-readback verified; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 37bbd09b-de47-4383-b326-7576eca81ebd)
 
 **Launcher job/window:** `37bbd09b-de47-4383-b326-7576eca81ebd`, lane `comments`, 26 December 2026. Full canonical Slack root `C0C8RT9JB2P/1798199123.337329` read first, all 561 then-visible messages through `has_more=false`. Previous substantive heartbeat was ~15:54 EET; took global driver, PG steward and FIOO at 16:00 EET. Post-claim reread found no later competing claim. Current evidence messages: START/TAKEOVER `1798293665.377739`; v31 metrics/checkpoint heartbeat `1798294333.767599`; publisher failure classification `1798294496.328819`; v7 terminal result `1798294758.785309`.
