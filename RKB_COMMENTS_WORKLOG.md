@@ -5559,3 +5559,46 @@ The owner asked to make next-version assembly accountability explicit without ad
 - After the §9.131 result, a fresh complete Slack read returned 644 messages, terminal. Window/job `1d5627f6-9c04-4ee5-afcc-b5d06c7b4046` claimed Global Driver, PG steward and FIOO at Slack `1798305508.869549`; the claim identifies its FIOO predecessor heartbeat `1798305102.983609` as >5 minutes old. The current window retains FQO only; it explicitly handed off FIOO in message `1798305538.243409`.
 - No new FIOO probes, routing change, Kaggle operation or other side effect occurred during handoff. Existing FIOO evidence and NOT GRADUATED status from §9.131 remain current until the new holder obtains stronger runtime/cost/capability receipts.
 - This update corrects current Handoff and Restore ownership labels. PR #1 remains OPEN/unmerged; no executable code, Notebook, tests, filter, model pool, route, budget or runtime settings changed. `goal_done=false`.
+
+
+## 9.133 — Window 9196104a-c436-431e-b1ec-222bc5ed2b74: target-monitor reconciliation and correction of unrelated workspace operation — 26 December 2026
+
+### Coordination and role ownership
+
+- The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully reread with every cursor followed to terminal `There are no more messages in this thread.` This window posted global-driver, PG-steward and FIOO takeover at `1798307909.619959`; substantive follow-up at `1798307997.772519`, `1798308380.927449`, and correction/decision at `1798308855.975479`.
+- A separate FQO window `a506cb79-4694-4865-931f-d721bdfca1a8` posted its own FQO claim/heartbeat at `1798308597.151429` / `1798308742.294929`; this window does not take or duplicate FQO ownership. Global driver, PG stewardship and FIOO remain with this window absent a later competing claim.
+- The user's correction was valid: the generic DevCoveer operation below was incorrectly promoted to the main monitor blocker. This entry corrects that classification; it does not erase the still-unresolved operation itself.
+
+### Target monitor identity — independently checked
+
+- Official Kaggle CLI read-only status for the exact target `zigomaro/rkb-vk-comments-monitor` returned `KernelWorkerStatus.COMPLETE`. The same CLI's owner-scoped kernel listing identified that same kernel and returned `lastRunTime=2026-12-26 15:29:09.967000`. This is the comments-monitor kernel (ID `154177798`), not the separate PG-backup kernel.
+- Latest target run remains Notebook v32: outer `rkb-vk-comments-monitor-261226v32p3dbbd1`; inner `rkb-vk-monitor-20261226T152934Z`; observer job `job_e5cb4e010390c6c6dc42a92c` / operation `op_f522b33b146dc87489078635`. Provider/job terminal COMPLETE/succeeded; inner monitor PARTIAL at `monitor_wall_triage/opencode_invalid_output`, because `opencode/flint-v1.1-free` returned a mismatched `post_id` for post 3184. It is not a comparable full cycle.
+- Latest valid resumable state remains private Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY. Official SDK readback: exact 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`; `readback_exact=true`, `sqlite_integrity=ok`, `runs_metrics_exact=true`. This is a valid resumable checkpoint, not evidence that v32 was complete.
+
+### Correct classification of op_af12268caf11256be88915fe
+
+- `operation_get` identifies seq 85357, project `regional-knowledge-base`, plane `project_action`, operation `job_start`, request key `native:b8aaebf2215e903a168a9986e2af1308`, state `started`, `finished=null`, and no `job_id` or `work_id`. `operation_result` is empty and complete. The broad project recovery snapshot continues to report `safe_to_start_new_side_effect=false`.
+- That receipt does **not** identify the target comments kernel, target run ID, a monitor launch intent, or a Kaggle kernel operation. The native job list did not expose a child mapped to this operation.
+- Nearby workspace evidence during that time refers to a separate backup path `artifacts/tmp-kaggle-pg-backup-20261226`, metadata for kernel `zigomaro/rkb-pg-backup-20261226`, and target Dataset `zigomaro/rkb-pg-checkpoints-backup-20261226`. This supports treating the nearby activity as a separate backup investigation, but the missing child ID means the exact mapping from `op_af...` to any one backup script remains UNKNOWN.
+- **Decision:** do not label `op_af...` a comments-monitor Kaggle run or use it alone as proof that the target kernel is active/unknown. Keep its unresolved DevCoveer operation identity recorded separately; do not replay, cancel or route around it. The target monitor's own Kaggle status and exact run/receipt lineage govern comments-lane run classification. If the existing RKB launcher itself applies a broader project-level recovery gate to the target push, inspect that exact guard path and its operation scope; do not bypass it or silently assume the backup operation is target-monitor work.
+
+### Exact current code and CI — correction to the previous Handoff
+
+- PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; exact HEAD at this update is `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`.
+- Exact push workflow #427 / run `51985088781`, job `160730208636`, completed success on this exact HEAD. Job logs confirm compile source/tests and unit test steps successful; `Ran 145 tests in 0.900s`, `OK`.
+- Exact executable blobs at that HEAD: module `prototype/vk_monitor.py` = `6cb51cb80aa1ff883c328888e2a02a49ed2f7620`; Notebook `notebooks/vk-monitor-prototype.ipynb` = `741d09330e42bb71bc37dba424f98cce65e3e6ab`; monitor tests `tests/test_vk_monitor.py` = `afe0abd323ed0b5d73a4169a83cff68de90c0484`; Notebook wiring tests `tests/test_notebook_wiring.py` = `5d6a2d3327e519aec763e2979297439c6ebccf62`.
+- The new item-local handling is **implemented and tested**, not merely proposed. `collect_wall()` continues only when the exact error reason is `opencode_invalid_output` and `retry_after_ms` is absent; the failed row remains pending/audited, the existing attempt budget is charged, and the run-level error keeps the run PARTIAL. Provider quota, timeout/retry metadata, transport, VK rate/request-budget and other stop reasons retain fail-stop behavior. Exact regression `test_invalid_post_triage_output_does_not_stop_later_wall_work` is present and passed in the same 145-test CI run.
+- Notebook cell `rkb-embedded-sources` was parsed. Its `VK_MONITOR_SOURCE` string is byte-identical to the fetched standalone module. `SOURCE_COMMIT=cdd1a28d0de5977d3859413d0ed00034d45cf7e4`; fetching the module at that source commit gives the same module blob `6cb51cb80aa1ff883c328888e2a02a49ed2f7620`. Thus the current Notebook/source marker is synchronized.
+- This is repository unit/wiring CI evidence only. No Kaggle v33 push/run, live OpenCode inference, or PG consumer acceptance was performed in this window. Do not equate 145/145 tests with a live monitor cycle.
+
+### PG, FIOO and remaining acceptance
+
+- PG remains NOT READY. Current upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` still has the ticket-only prepare dispatcher while the native consumer requires the genuine same-run `dataset_base + dataset_observation` pair and mounted-byte verification. Local OpenCode→PG calls/executions/passages remain 0. Eligible candidates remain pending/unavailable, never `not_found`.
+- Fresh read-only host OpenCode catalogue returned 96 models / nine `free=true`; `verifiedAt=null`, `probesPerformed=false`, and the response warns that an inference-verification receipt is unavailable. This is discovery metadata only; FIOO remains NOT GRADUATED. No model or quota probe, paid inference, credential or ACL action was made.
+- UR-025 and all goal acceptance criteria are unchanged. Five comparable full runs, two consecutive clean post-tuning audits, final-five per-type backlog non-growth, post-fix live source-isolation evidence, PG restore/real tool calls/passages and complete FIOO qualification remain outstanding.
+
+### Safety and next action
+
+- This window performed read-only Slack/GitHub/DevCoveer/Kaggle-status/catalogue checks and Slack coordination posts. No source/Notebook/test edit, Kaggle push/run, Dataset write, model inference, PG/SQL/restore/BGE operation, VK API request/write, credential/ACL change, PR merge or deployment occurred. VK requests/writes in this window: 0.
+- Next: use current PR HEAD and Dataset v8 exact bytes/SHA as the input pins for the next monitor iteration; inspect the existing launcher’s preflight/launch-intent against those exact target identities. Keep the unrelated `op_af...` record separate and unresolved; do not infer target-run activity from the generic project snapshot. If the launcher blocks because its guard is project-wide, identify that exact blocking condition and smallest safe scope correction rather than repeating an unrelated status-only investigation.
+- Goal remains active/incomplete: `goal_done=false`.

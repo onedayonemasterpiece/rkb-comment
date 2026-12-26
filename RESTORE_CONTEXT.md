@@ -3561,3 +3561,28 @@ This process decision is recorded in root Worklog §9.129 and `docs/operations/E
 - Contributors retain technical ownership and send the exact change/commit, relevant test result and known dependency/compatibility issue in the existing Slack/Handoff.
 - The driver selects the smallest ready, compatible set, defers unfinished/unknown/conflicting changes without waiting for every workstream, checks only touched integration seams and existing mandatory gates, then pins/builds via the existing `launch-intent.json` and follows the result.
 - Merge/deployment remain separate and require the owner's explicit request. Documentation only; no runtime/build state changed.
+
+
+## 9.133 — Window 9196104a-c436-431e-b1ec-222bc5ed2b74: target-monitor status, separate DevCoveer operation, exact CI — 26 December 2026
+
+The canonical Slack thread was fully reread through terminal pagination. This window took Global Driver, PG stewardship and FIOO; FQO remains with window `a506cb79-4694-4865-931f-d721bdfca1a8`.
+
+### Target run and persistent state
+
+Official Kaggle CLI returned `KernelWorkerStatus.COMPLETE` for the exact target kernel `zigomaro/rkb-vk-comments-monitor` (ID154177798); the owner-scoped list returned lastRunTime `2026-12-26 15:29:09.967000`. Latest actual run remains v32, outer `rkb-vk-comments-monitor-261226v32p3dbbd1`, inner `rkb-vk-monitor-20261226T152934Z`, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` because Flint returned a mismatched `post_id` for post3184. No new run was launched in this window.
+
+Latest valid state remains Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY; exact official SDK readback 1,949,696 bytes / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`, SQLite integrity OK and receipt/metrics exact. This state is resumable even though v32 itself is partial.
+
+### Unrelated generic operation — correction
+
+`op_af12268caf11256be88915fe` is seq85357, `project_action/job_start`, request key `native:b8aaebf2215e903a168a9986e2af1308`, `started`, no `job_id/work_id`, empty complete operation result. Its record contains no target monitor kernel/run identity. Adjacent workspace artifacts refer to the distinct PG-backup kernel `zigomaro/rkb-pg-backup-20261226` and `artifacts/tmp-kaggle-pg-backup-20261226`; exact child mapping is UNKNOWN. A broad recovery flag for the DevCoveer project does not establish that the main comments-monitor execution is active. The target's own status is COMPLETE. Leave the generic operation unresolved separately; no replay, cancellation or bypass.
+
+### Exact code/test state
+
+PR #1 remains OPEN/unmerged at `95c14c29498cf4a0c6d9314dd5806c64dba79f3c`. Exact push CI #427 / run `51985088781` / job `160730208636` passed compileall and 145/145 tests. Executable blobs are module `6cb51cb80aa1ff883c328888e2a02a49ed2f7620`, Notebook `741d09330e42bb71bc37dba424f98cce65e3e6ab`, monitor tests `afe0abd323ed0b5d73a4169a83cff68de90c0484`, wiring tests `5d6a2d3327e519aec763e2979297439c6ebccf62`. The exact item-local invalid-output continuation is implemented and its regression passed. The Notebook's embedded module is byte-identical and SOURCE_COMMIT `cdd1a28d0de5977d3859413d0ed00034d45cf7e4` resolves to the same module blob.
+
+### Remaining work
+
+PG remains NOT READY (no independent same-run mounted-Dataset observation; zero actual local OpenCode→PG calls/executions/passages). FIOO remains NOT GRADUATED (96 host catalog models / nine free-marked; no inference-verification receipt or live zero-cost/task qualification). Full monitor acceptance remains incomplete. Next target run must use the exact PR pins and Dataset v8 exact bytes/SHA through the existing launcher; preserve all required output, inner-status and SQLite acceptance barriers. Keep the generic `op_af...` operation separate from comments-kernel state; if the existing launcher applies a blanket guard, inspect and correct the guard's identity scope without bypassing recovery protections.
+
+No Kaggle push/run, Dataset write, inference, PG/SQL/restore/BGE, VK request/write, credential/ACL action, PR merge or deployment occurred in this window. Goal active; `goal_done=false`.
