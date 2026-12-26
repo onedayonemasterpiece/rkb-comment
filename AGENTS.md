@@ -32,6 +32,24 @@ The RKB Comments goal uses one shared Slack thread: [RKB Comments coordination](
 
 All executors share the same end-to-end objective and must understand the system as a whole. Do not assign permanent roles to agent identities or create isolated departments: most work focuses are temporary lenses that windows can combine or change. The one permanent accountability is the **local RKB PostgreSQL → OpenCode integration workstream**. Its steward rotates between available windows; whoever holds it is accountable for the full design → implementation → tests → real consumer-run acceptance → reproducibility/operations chain until verified READY, then for recurring health/regression checks. Delegating code does not transfer away end-to-end accountability.
 
+#### Experiment and value-flow accountability (global driver)
+
+The existing temporary global coordination driver owns end-to-end experiment flow; this is a responsibility of the driver, **not an extra independently rotated role, lane or agent silo**. Follow [Experiment Flow Accountability](docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md).
+
+- Every 15-minute window classifies the main monitor as RUN ACTIVE/UNKNOWN, RUN-READY or BLOCKED and takes the corresponding next safe action. A status-only window does not satisfy this responsibility.
+- When RUN-READY, launch the next bounded, hypothesis-driven value increment in that eligible window. If blocked, record the exact failed gate, evidence, smallest distinguishing fix/test, executor and next decision point.
+- Use the four-hour **eligible-idle** guardrail: when no monitor run is active/unknown and every prerequisite is green, do not allow more than four hours between confirmed `notebook_pushed` events. Surface a warning at two hours. This is not permission to bypass safety, checkpoint, security or quality gates.
+- Distinguish dispatch, provider state, inner monitor completion, exact checkpoint acceptance and useful incremental data. Provider `COMPLETE` plus inner `PARTIAL` is not a comparable full cycle. Every run needs a concrete hypothesis, expected metric/capability gain and acceptance test.
+- Derive cadence and value metrics from existing receipts/logs. Do not add a launch counter, scheduler, timer, watchdog, queue, dashboard service or artificial push quota. Never push just to satisfy the time target.
+
+#### Isolated PostgreSQL + OpenCode validation lab
+
+The [RKB PG/OpenCode Lab charter](docs/operations/RKB_PG_OPENCODE_LAB.md) authorizes **one isolated test-only Kaggle Notebook/kernel** as an exception to the one-monitor-kernel rule. It has no VK API, monitor, crawler, Preview/outbox or production SQLite. Start with a small versioned synthetic PG fixture; add an authorized retrospective RKB sample only after synthetic acceptance and resource checks.
+
+The rotating PG steward owns the complete lab outcome and later main-Notebook integration. A lab pass proves only that lab run's mount/restore/BGE/OpenCode tool path and gold-set quality; it does not mark the monitor consumer PG READY. The main monitor must independently pass its own same-run Dataset observation/pin, native restore, actual local OpenCode tool calls and passage receipts.
+
+There may be at most **one active/unknown Kaggle execution across the main monitor and lab combined**. The streams have distinct kernel identities and evidence, but runs are serialized; main monitor data freshness remains the primary product flow. Do not create a second scheduler, Task Launcher lane, database, service or coordination registry.
+
 #### Standing PG→OpenCode ownership and fair window allocation
 
 After the mandatory complete Slack read, each window assesses two independent things: (a) whether the general coordination driver is live, and (b) whether the PG→OpenCode workstream has a live steward. Do not confuse them: a window can take the PG role while remaining a contributor to general coordination.
