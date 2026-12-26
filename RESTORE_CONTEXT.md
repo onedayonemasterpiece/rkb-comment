@@ -3677,3 +3677,20 @@ This restore note records the newest evidence. It supersedes any older Stage A S
 ### Safety and next action
 - No VK API requests/writes, inference, Dataset write, large blob transfer, PG restore/start, credential/ACL change, PR merge or deployment. VK requests0/writes0; goal_done=false.
 - Next: obtain new CI on repaired Stage A SHA, then continue base-blob download/hash/pg_verifybackup and independent local restore; build the full RKB CLI and OpenCode custom local tool. Do not revive superseded mount-attestation or MCP-in-Notebook blockers.
+## 9.139 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A read-fence test repair and exact PG Dataset version — 26 December 2026
+
+This entry supersedes the earlier §9.138 Stage A HEAD and Dataset version UNKNOWN values.
+
+### Stage A PR #975
+- Current `onedayonemasterpiece/regional-knowledge-base` PR #975 head: `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`; test blob `c1efff832f05518595ae41ddc23b2ba7c1c58bfc`.
+- Run `51998352190` on prior head `7365606d...` passed 4,607, skipped42, failed1 due to explicit read-fence init absent (`read fence requires explicit database initialization`). SQL002/004 deliberately demand the singleton `recovery_state` created by a trusted initializer.
+- Second minimal test-only fix explicitly inserts a disposable `writer_generations` row and singleton `recovery_state` with applied_seq0; no trigger disabled or production SQL altered. The earlier missing `database` fixture was also registered.
+- Exact-head run `51999878271`: Python3.13 job `160777347275` and Python3.12 job `160777347515` both reached pytest; both were in_progress at last observation. Both setup/container/Python/dependency steps succeeded. Final results unknown. Stage A not accepted until both jobs pass on this exact SHA.
+- Local exact commit test not done because managed-worktree creation denied project capacity; no stale main checkout changes/tests performed.
+
+### Stage B — exact Dataset version
+- Official authenticated Kaggle SDK GetDataset call verified `zigomaro/rkb-pg-checkpoints` current_version_number1188 and is_private true. Probe op `op_7e4509136cec5381e940759c`; no secret values were output. Dataset CLI status ready; lastUpdated `2026-12-25T04:27:16.873000Z`.
+- Base manifest: 2,769 bytes, SHA256 `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`. Source-control: 17,798 bytes, SHA256 `1914b01bff805d13976ef9e0ea23700bf90925b5a57e79eb8de3221f327b8cad`. Both verified/read back.
+- Manifest pins TAR archive size8,666,624,000 bytes/SHA256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`; PG17.11, pgvector0.8.4, schema49, file_count1766, unpacked_bytes8,663,897,447, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, system ID7698857692079288380, sequence66843. Source control matches generation/schema/sequence, 140 source heads, 24 routes.
+- Upstream native restore code verifies safe TAR inventory and calls `pg_verifybackup` before PG startup. Design inspection only; large blob has not been downloaded and verified; no restore/start or lab kernel push/run yet. Version1188 confirmed at pre-push time; Kaggle kernel metadata schema allows owner/dataset source but not explicit version suffix, so runtime content SHA checks remain mandatory.
+- Continue from these exact receipts; do not download/replay journal-control or use BGE RUNNING as an independent lab gate.
