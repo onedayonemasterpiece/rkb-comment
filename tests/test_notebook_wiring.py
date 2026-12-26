@@ -112,6 +112,7 @@ class NotebookSourceSyncTests(unittest.TestCase):
             model("unknown-output", output_price=None),
             model("non-text-output", output_modalities=["image"]),
             model("paid-variant", variants={"fast": {"cost": {"text": {"output": {"price": 0.02}}}}}),
+            model("multiplier-priced", cost={"text": {"input": {"price": 0}, "output": {"price": 0}}, "multipliers": [{"when": {"service_tier": {"equals": "fast"}}, "factor": 2}]}),
             model("paid-cache", cost={"text": {
                 "input": {"price": 0, "cache": {"read": 0.001}},
                 "output": {"price": 0},
@@ -126,13 +127,13 @@ class NotebookSourceSyncTests(unittest.TestCase):
             "image": {"input": {"price": 0.2}},
         })
         catalog = namespace["_opencode_catalog_models"]({"data": free_models + excluded_models + [paid_image_only]})
-        self.assertEqual(len(catalog), 19)
+        self.assertEqual(len(catalog), 20)
         candidates = [item for item in catalog if item["free_text_candidate"]]
         pool = namespace["_opencode_text_model_pool"](candidates)
         self.assertEqual(len(pool), 13)
         self.assertEqual(pool, [f"opencode/catalog-free-{index}" for index in range(12)] + ["opencode/paid-image"])
         by_id = {item["model_id"]: item for item in catalog}
-        for model_id in ("paid-output", "unknown-output", "non-text-output", "paid-variant", "paid-cache", "unknown-cache"):
+        for model_id in ("paid-output", "unknown-output", "non-text-output", "paid-variant", "paid-cache", "unknown-cache", "multiplier-priced"):
             self.assertFalse(by_id[f"opencode/{model_id}"]["free_text_candidate"])
         self.assertTrue(by_id["opencode/paid-image"]["free_text_candidate"])
         self.assertEqual(by_id["opencode/catalog-free-0"]["cost"], free_models[0]["cost"])
