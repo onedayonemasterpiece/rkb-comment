@@ -1,3 +1,19 @@
+# CURRENT OVERRIDE — 27 December 2026, 00:51 EET (Launcher job 9a7b2c01-f928-455d-94fa-7a50b4c76e67)
+
+## Fresh state — supersedes the older 26 December 23:34 override
+
+- Canonical Slack root: `C0C8RT9JB2P/1798199123.337329`. This window read the entire thread through the terminal cursor before project work. Global Driver is held by this window; START `1798324935.955829`, latest evidence/result heartbeat `1798325402.712699`. This window did not take PG Steward, FIOO or FQO.
+- PR #1 is OPEN/unmerged at exact HEAD `79f4010ca709f190078fbb9fc2dd221c2682c672`. Exact push CI run `52020517906`, job `160843558131`: SUCCESS; compileall SUCCESS; 150/150 unit tests PASS in 0.853s. The current PR has the item-local provider_free_limit fix; it is source/CI accepted, not yet live in Kaggle.
+- Main monitor `zigomaro/rkb-vk-comments-monitor` kernel ID154177798 version35 has already been pushed once and is QUEUED by the latest exact watcher observation. Launch `rkb-vk-comments-monitor-261227v35p8d4dbb`; watcher job `job_95633f4d3ed01a634296b07a`, operation `op_60186a8ef8cea719e0491a39`. Its Notebook predates current PR HEAD `79f4010c`, so it does not contain the new quota fix. Do not repush/restart or confuse its output with the new source change. Observe this same run to terminal and read back version-qualified outputs first.
+- Latest accepted monitor state remains v34 PARTIAL, preserved as Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@10`, READY, 2,433,024 bytes, SHA-256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`. Do not republish. It is not a full cycle.
+- Quota fix detail: provider_free_limit in post triage and crawler/source triage is now an item-local error. Existing post `new_pending` and profile `new/review` are retained; later posts/sources and monitor-wall phase continue. Cycle remains PARTIAL on errors. UR-025 and other rate-limit/timeout semantics are unchanged. Embedded Notebook module is synchronized. Simplicity net: +4 production lines, +49 test lines; no new queue/state/flags/retry mechanism.
+- Roles: FIOO active claim/review at Slack `1798325003.785239` / `1798325256.284419`; candidate catalogue entries are not yet runtime-qualified. PG has an unresolved v6/v7 push-output identity collision; latest visible reconciliation `1798325370.318399`; PG remains NOT READY and Global Driver must not repeat its push. FQO was not taken by this window.
+- Next Global action: reconcile terminal v35 receipt and exact checkpoint; only after readback assemble the next bounded monitor snapshot containing commit `79f4010c`. Do not wait for unrelated PG/FIOO work to complete, but preserve their file/kernel ownership.
+
+Durable evidence: root Worklog §9.147 and Restore Context §9.147. PR merge/deploy is not authorized. VK writes=0; paid inference=0; goal_done=false.
+
+---
+
 # CURRENT OVERRIDE — 26 December 2026, 23:34 EET (Launcher job a3ff07b2-33da-4c09-88fe-371f381852f0)
 
 ## Fresh state — supersedes the 23:21 override below
