@@ -5951,3 +5951,45 @@ Canonical Slack thread: C0C8RT9JB2P/1798199123.337329. Full thread was read thro
 - Next Global action: observe the exact existing v35 run through terminal provider state and version-qualified output readback; verify inner status/checkpoint separately. Only after v35 terminal readback, assemble the next smallest compatible monitor snapshot with the tested quota-continuation change. No second monitor run is authorized by this entry.
 - Role separation from latest Slack tail: FIOO has an active claim/review (1798325003.785239 / 1798325256.284419) and is reviewing catalogue-vs-runtime qualification; do not overwrite its staged changes. PG is reconciling its own v6/v7 push-output identity collision (latest visible update 1798325370.318399); PG remains NOT READY and Global did not repeat any lab push. FQO was not taken by this window.
 - No VK writes/comments/posts/replies; no paid inference; no PG mutation; no Dataset mutation; no ACL/credential change; no merge/deploy. Overall product goal remains active/incomplete: `goal_done=false`.
+
+
+
+## 9.148 — Window lifecycle, role ownership and Notebook delivery audit — 27 December 2026
+
+Canonical Slack thread C0C8RT9JB2P / root 1798199123.337329 was reread completely (885 messages, terminal pagination, has_more=false). This entry carries forward the FQO findings explicitly left in Slack for the next durable update and records the corrected window/role/run lifecycles. Full operating contract: [Window Lifecycle and Execution Reliability](docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md).
+
+### Window/role lifecycle evidence
+
+- The four independently accountable outcomes remain Global Driver, PG Steward, FIOO and FQO. Each role has a separate five-minute evidence-liveness clock. Launcher delivery, model/chat progress, Slack role ownership and Kaggle run state are distinct.
+- Launcher window #216 / job 770d42e8-f718-4eef-8fbc-b4f6bfecd232 delivered to chat 6b30444d-9c08-83eb-9935-fd42b17b6319. It explicitly relinquished FQO at Slack 1798325531.415139 while the Launcher still showed model_status=progress. That Launcher status did not keep FQO owned. The FQO result in 1798325467.920929 is durable evidence, not a live claim.
+- Window #217 / job 7585f1eb-e4e8-4941-9eac-5ade3a39ece9 was delivered to chat 6b304687-70cc-83eb-b84a-8e5c771aeda9; model_status=progress, last report 23:00:10 UTC. Its START/Global takeover is Slack 1798326007.910229. It took Global only because the previous Global result (1798325548.660729) was older than five minutes. It correctly left PG and FIOO with their live owners. FQO was explicitly free after 1798325531.415139 but was not taken by #217. Treat FQO as unowned; the next eligible window must take it while it remains relevant, even if its first task is to prepare the stratified audit against the next terminal run.
+- PG's active holder b135ada9-8c8a-4b57-9115-7ba4435dfd9b reported exact v7 outputs at 1798325861.430619. FIOO remains active for live-ledger acceptance following its cost-multiplier finding/hand-off at 1798325629.289769. No role should be inferred live from a job status alone.
+
+### Main monitor v35 — latest exact evidence
+
+- Existing kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, version 35; run rkb-vk-comments-monitor-261227v35p8d4dbb. It was pushed once from pre-fix source PR HEAD 8d4dbb3a1394cdc66b5fe672482bbf3254564ad1; Notebook SHA256 743e21ea4d3ec30642c8df737c8f81194147d6b94a890b8732417795285706cb; state Dataset v10 input is 2,433,024 bytes / SHA256 e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56.
+- Exact watcher job job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39 remains active. Latest observed polls at 22:58:23, 22:59:24 and 23:00:24 UTC all report version 35 RUNNING with no failure. At this update there is no terminal provider receipt and no version-qualified required output bundle. Do not retry/push v35 or build a same-kernel replacement while it is active/unknown.
+- Executable continuation fix 79f4010ca709f190078fbb9fc2dd221c2682c672 passed exact CI run 52020517906 / job 160843558131, compileall and 150/150 tests. v35 predates this fix. After exact v35 terminal/output reconciliation, the next main monitor Notebook must embed the tested 79f4010c source; no new run is accepted on CI alone.
+
+### Role-ready evidence and outstanding acceptance
+
+- **Global Driver:** v35 still active; next task is exact terminal and version-qualified readback, followed by one minimal source-synced Notebook increment. The quota fix is not live yet.
+- **PG Steward:** lab v7 provider COMPLETE and exact version-qualified output bundle downloaded; Dataset v1188/archive/manifest inventory is reconciled. The same receipt establishes the Kaggle image has no PG17 packages, postgres/initdb/pg_ctl/psql/pg_verifybackup or pgvector files (only pg_config 16.15). PG is NOT READY until a compatible pinned PG17.11 + pgvector0.8.4 runtime and actual OpenCode local tool→SQL→passages evidence exist. Lab readiness is not main monitor readiness.
+- **FIOO:** catalogue query discovers 93 OpenCode chat models and 9 explicit-zero-base-price text candidates, but they are not yet runtime/task-qualified. Staged multiplier-pricing regression found a false free candidate: zero base price plus non-empty cost.multipliers caused pool size 14 rather than expected 13 (RED); one-line staged correction made the same test GREEN. Staged Notebook SHA256 42de341de02a5a9ea2059f664cdde482033929691588fc35dc9ecda97aa639a2; staged monitor + wiring tests 125/125. This is not current PR HEAD or a live run. FIOO must inspect v35 raw per-model attempt/parse/tool receipts and integrate this fix only through the exact shared source pins.
+- **FQO:** recall-first prefilter and exclusion audit are wired, but attachment-only posts without textual anchors may be dropped before the vision gate. The audit preserves IDs/source/date/prefilter category/attachment type/duration, not media itself/descriptions. This is UNKNOWN recall risk, not a proven false negative. v18 gold set is post-retrieval support, not a prefilter holdout; no denominator-backed candidate-vs-baseline replay or zero-false-negative result exists. Next action: stratified read-only audit of existing media_only_without_textual_anchor IDs from a completed run, with population/strata/readable/missing counts and labels. Do not change filters or UR-025.
+- **Local PG product path:** historical evidence still records zero proven local Kaggle RKB search requests against 14 planned, with 8 tools unavailable and 2 not-searchable; 14 is unexplained telemetry, not a cap. No actual OpenCode-originated SQL/passages result can be claimed until traced to the local restored PostgreSQL. Do not count external ChatGPT MCP or Python prefetch as this acceptance.
+
+### Reliability/doc alignment changes
+
+- Added docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md (commit ee6be3238029141870a04cdde7ebcacb31cd4b8a) to define window vs role vs external-run lifecycle, role feeds, the Notebook value loop and failure patterns.
+- Updated AGENTS.md (commit 55c4a26b0453071724ef2bc9b4c1b95d6d47f653): full Slack read is first; four independent owners and role-specific liveness are explicit; up to five independent Kaggle kernels are permitted; 12-minute recurring goal is not a 15-start pilot.
+- Updated docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md (commit 801fb2f77f2f70bd352303f01daf8b420a3d11fa): 12-minute cadence remains active until product completion or owner change; rolling cadence measurement does not automatically revert the interval.
+- Do not use any of these doc commits as evidence of live Notebook acceptance. PR #1 remains OPEN/unmerged.
+
+### Other previously reported failures to keep separate
+
+The owner separately complained about the RKB mass-book importer: registered books not being claimed/resumed, launcher windows stopping/appearing late, low productive parallelism (one reported sample: 7 active reader slots but only 4 progressing), underused Фрегат, and loss of automatic resume when the existing Kaggle notebook becomes ready. That is a different project/queue from rkb-comments. Its success measure is per-book accepted-page delta over a rolling 10-minute window excluding errors, not active slots alone; preserve persistent registrations and explain queued/claimed/zero-progress. Do not silently merge it into this PR.
+
+### Safety/scope
+
+VK writes/comments/posts/replies=0; paid inference=0; no ACL/credential change; no production PG mutation; no Dataset mutation in this audit; no PR merge/deploy. Goal remains active/incomplete.
