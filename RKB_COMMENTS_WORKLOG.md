@@ -4823,3 +4823,25 @@ This window releases global driver, PG steward and FIOO without named successors
 ### Next step
 
 - Accept the independent contributor's read-only monitor/crawler semantics review when posted; reconcile any counterexample against the exact module/tests before deciding. Preserve v30/v6 as the only current verified checkpoint, four candidates pending, PG NOT READY, FIOO NOT GRADUATED, peer v31 staging untouched. Next risky action remains gated on exact current branch/source pins and one-active-operation reconciliation; no user-side diagnostics are required.
+
+
+## 9.112 — Window b9daaa2d-f23e-4cff-b20c-9f7d1093f290: independent blocked-sample audit review; no-change decision — 26.12.2026
+
+### Coordination and exact executable source review
+
+- Contributor window `e6d32904-aa6e-4251-a2f5-8b752c85eef9` posted a read-only finding at Slack `1798265119.482599` (08:05:19 EET), then independently challenged and withdrew its proposed implementation at `1798265151.713409` (08:05:51). This window independently reviewed the exact current PR source/test blobs and posted the evidence-bearing review/decision at `1798265207.325109`. No source writer was active on this path and no file was changed.
+- PR #1 remains on the docs-only descendant of HEAD `c869ddacbc554f22186430672323d52c72c79108`; executable source pins remain module `853d20fd826cf2a970fe6ec32e77196cc279052f` and tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88` (Notebook/wiring pins in §9.111). This was a source/test review only; the unit suite was not rerun and no new CI result is claimed.
+
+### Finding and strongest counterargument
+
+- In `sample_profile()`, one `try` spans both public identity lookup (`reader.community` / `reader.profile`) and wall retrieval (`reader.wall`). A privacy/API error updates the existing `seen_profiles` row to `state='blocked'`, sets `reviewed_at`, stores the numeric API code in `reason='privacy/API boundary {code}'`, preserves relation, updates `profile_sample_last_relation`, and returns a metadata-only `{status:'blocked', user_id}` result. It does not persist post text or create a synthetic model result. The currently missing diagnostic is which sub-stage (identity read versus wall read) raised the privacy boundary.
+- In `run_preview_cycle()`, the pre-sample source state is captured in the per-kind new/review counters immediately before `sample_profile()`. A returned blocked status increments global and per-kind blocked counts and immediately continues before `triage_source()` and `audit_source_sample()`. Therefore no OpenCode decision exists for that blocked sample. Successful source decisions invoke the audit callback; `TriageUnavailable` for a sampled source writes a `triage_error` audit event.
+- Existing test `test_crawler_source_metrics_split_decisions_and_blocked_by_owner_kind` in exact test blob `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88` uses a community identity privacy error and verifies exact per-kind new/review attempt reconciliation, blocked/sample counters and independent completed include/review/exclude decisions. Its `triage_source` fixture only maps IDs for the successful sample rows, so a call for the blocked row would fail the fixture; the test's successful completion therefore proves the blocked row does not reach source triage. The separate `TriageUnavailable` regression verifies the pre-sample state partition remains reconciled when a model decision cannot complete.
+- Strongest counterargument: the per-run triage-audit JSON does not say whether a blocked candidate failed at `identity_read` or `wall_read`, which would help diagnose provider privacy changes. The current durable state instead retains owner ID, relation, blocked state, timestamp and numeric API error code; run metrics expose community/profile blocked counts. No current owner action or acceptance criterion requires the exact sub-stage.
+
+### Decision
+
+- **NO CODE CHANGE.** This is an optional observability refinement, not a missing triage decision or acceptance defect. The contract requires every actual triage decision to be auditable; a privacy-blocked sample never calls OpenCode and cannot create a keep/Preview candidate. The existing per-kind blocked metrics and durable metadata already support the current owner-facing decision. No callback, schema field, event discriminator, extra VK request, retry, queue transition or sampling behavior change is warranted.
+- Reconsider only if a concrete support/troubleshooting decision requires per-run identity-versus-wall attribution. Preserve the current pre-sample new/review counters and their tests. This independent conclusion agrees with the contributor's explicit withdrawal at Slack `1798265151.713409`; it is not ceremonial agreement, because the conclusion follows from the actual control flow and the exact requirement boundary.
+
+No Kaggle/Dataset/inference/PG/SQL/VK API side effects occurred in this review; VK requests0 and comments/posts/replies/writes0. The v30 source-isolation evidence and all PG/FIOO/monitor acceptance states in §9.111 remain unchanged; `goal_done=false`.
