@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-The main monitor Notebook has remained unable to provide candidate-level local RKB evidence: the latest evidence records 21 planned query intents, **0 actual local OpenCode tool invocations, 0 PostgreSQL executions and 0 passages**. The production Notebook's `RKB_LOCAL_SEARCH` binding is intentionally unbound because the consumer path still lacks a supported, independently verifiable same-run Dataset mount identity/pin and native restore composition.
+The main monitor Notebook has remained unable to provide candidate-level local RKB evidence: the latest evidence records planned query intents but **0 actual direct OpenCode→local-search tool invocations, 0 PostgreSQL executions and 0 passages**. Its current path either leaves `RKB_LOCAL_SEARCH` unbound or fetches passages in Python before OpenCode sees them. The lab tests the intended simpler architecture: download the published RKB PG Dataset, start a local PostgreSQL snapshot, implement the existing RKB search contract as a local CLI, and let OpenCode invoke that CLI as a local custom tool. No in-Notebook MCP server, controller-issued mount attestation or full operation-journal replay is needed for this read-only snapshot experiment.
 
 Debugging this contract only inside the full monitor+crawler Notebook is too slow and couples PG experiments to VK intake, monitor state, crawler quotas, model quotas and the whole run receipt.
 
@@ -76,21 +76,21 @@ Port only the validated local CLI and custom-tool wiring/config/tests into the m
 
 ## 5. Ownership and cadence
 
-- The existing rotating **PG steward** is accountable for the technical PG/OpenCode result across both lab and main Notebook. Delegating the implementation does not delegate away the result.
-- The existing temporary global driver owns end-to-end experiment flow and chooses a safe run slot; this is not a new role or a new Task Launcher lane.
-- Other windows can independently review fixtures, the upstream mount/restore contract, BGE resource profile, OpenCode tool wiring, or gold-set outcomes. Use the existing canonical Slack thread and current Worklog/Handoff; no new channel or registry.
-- Lab iterations have their own kernel version, run ID and receipts, but share the project's safety rule: **at most one active/unknown Kaggle execution across the main monitor and lab combined**. Do not start a lab run while the monitor run is active/unknown, or vice versa.
-- Main monitor data freshness remains the primary product flow. Do not let an open-ended lab block a safe monitor iteration: the flow owner alternates finite lab experiments with main monitor runs based on freshness, readiness and actual value. Each lab run needs one explicit hypothesis and a testable exit condition.
+- The existing rotating **PG steward** is accountable for the technical PG/OpenCode result across lab and main Notebook. Delegating the implementation does not delegate away the result.
+- The existing global driver manages experiment flow and chooses a free Kaggle slot. The account has five parallel slots; lab, monitor and BGE kernels may run simultaneously when slots and actual CPU/RAM/disk/network resources permit. A live unrelated run is not a global launch blocker. Reconcile an UNKNOWN outcome only before repeating the same kernel/version/side effect.
+- Other windows can independently review fixtures, the local Dataset/backup format, PG query parity, BGE resource profile, OpenCode custom-tool wiring, or gold-set outcomes. Use the existing canonical Slack thread and current Worklog/Handoff; no new channel or registry.
+- Lab iterations have their own kernel version, run ID and receipts. Keep writes to shared Dataset versions and source files conflict-free; do not overwrite a kernel or Dataset another worker is modifying. No artificial one-run global serialization.
+- Main monitor freshness remains important, but it does not reserve all account capacity. Run independent lab work in another slot and compare priorities based on useful value and actual resource contention.
 - Do not create a permanent second scheduler, lane, service, DB, queue, watchdog, role registry or independent project.
 
 ## 6. What lab results do and do not prove
 
 | Evidence | What it proves | What it does not prove |
 |---|---|---|
-| Synthetic fixture + local PG query | query/restore mechanics on known data | real RKB content quality or same-run production mount |
-| Real versioned Dataset + run-bound lab observation + native restore | supported provenance/restore path in the lab consumer | main Notebook wiring |
-| BGE + actual OpenCode PG tool call + reconciled PG execution + passage IDs | end-to-end lab consumer mechanics | candidate-level integration |
-| Gold-set grounded answers + abstention + performance receipts | lab retrieval/answer quality and measured resource profile | production PG READY |
-| Ordinary main monitor run with its own mount/restore/tool/passage receipts | production consumer acceptance for that run | future runs without ongoing regression checks |
+| Synthetic fixture + local PG query | query SQL, candidate IDs, scope and provenance on known data | real RKB corpus freshness or answer quality |
+| Official Dataset download + manifest/hash + local PG startup | the selected published snapshot is usable and its coverage is known | pages/operations newer than that snapshot |
+| OpenCode custom tool → local CLI → PG SQL → passage IDs | the model actually invoked the local RKB search implementation | main monitor wiring |
+| Gold-set grounded answers + abstention + performance receipts | lab retrieval/answer quality and measured resource profile | production main monitor acceptance |
+| Ordinary main monitor run with local CLI/tool/PG receipts | candidate-level local RKB evidence in the main consumer | future runs without ongoing regression checks |
 
-The production PG workstream remains **NOT READY** until the main Notebook independently satisfies its existing acceptance contract. Lab runs must never relabel pending/unavailable candidates as `not_found`.
+The production PG workstream remains **NOT READY** until the main Notebook independently demonstrates its local PG/CLI/OpenCode path on its configured snapshot and produces candidate-level passage receipts. Missing recent pages are UNKNOWN/NOT IN SNAPSHOT, not `not_found`.
