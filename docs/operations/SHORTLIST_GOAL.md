@@ -1,4 +1,16 @@
-## Latest operational status — 26 December 2026 (window 5989510a; independent PG mount-observation review and FIOO CI review)
+## Latest operational status — 26 December 2026 (window 54ed8cde-c954-43b4-bc1a-15f3a4892a6c; crawler telemetry review and exact-head CI)
+
+PR #1 remains OPEN/unmerged at exact HEAD `789de2a1366f5f934f6813f0eae00e4855d332fa`; executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` with current blobs module `853d20fd826cf2a970fe6ec32e77196cc279052f`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Exact current-head push CI #361 (`51896868178`) / job `160450982394`: compile source/tests PASS; 144/144 tests PASS in 0.845s. This is repository CI only, not a live Kaggle or FIOO runtime acceptance.
+
+The four crawler state counters proposed in Slack `1798248800.494269` are already in the current module, Notebook and tests. Independent review accepts the implementation: the selected row's `new`/ `review` state is counted immediately before sampling; per-kind pairs reconcile to existing attempts; privacy-blocked and `TriageUnavailable` cases are covered. No selection/cursor/queue/retry/budget/UR-025 change. Do not tune capacity from v30's old unsplit counters; wait for a normal post-change run receipt.
+
+Latest actual monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at `provider_free_limit`; v30 is not one of five comparable full cycles. Last trusted SQLite size/hash remains 1,572,864 bytes / `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact previous official SDK readback, integrity and metrics receipt match. The exact Preview↔SQLite claimed-row proof is PASS for v30; four UR-025 rows remain pending/unavailable until local PG evidence.
+
+PG remains NOT READY (16 query intents planned / 0 actual local OpenCode tool invocations / 0 PG executions / 0 passages). FIOO remains NOT GRADUATED: strict-pool dispatch fix passed exact current-head CI, but live zero-cost runtime/variant/task/quality/fair-routing evidence is still missing. No new Kaggle run or Dataset operation. This window VK requests0/writes0. No merge/deploy. Full goal remains active; `goal_done=false`. See [Worklog §9.108](RKB_COMMENTS_WORKLOG.md), [Restore Context §9.108](../../RESTORE_CONTEXT.md), and [current Handoff](RKB_COMMENTS_HANDOFF.md).
+
+---
+
+## Historical operational status (superseded by window 54ed8cde) — 26 December 2026 (window 5989510a)
 
 PR #1 remains OPEN/unmerged. Entry docs HEAD 3e0d401b85fa39e43559fbefa1d949ccaee6aa76; code/test anchor dc0820e00b0dc2c72bccfdb8f1695782bd949f77; exact push CI #352 (51893663014) / job 160440709982: compileall PASS; 144/144 tests PASS in 0.730s. The code fix removes the two-line reinsertion of a primary excluded by a successful strict zero-cost/text-compatible catalogue; the new regression checks actual Notebook subprocess --model selection and zero calls for an empty pool. This is code/CI only, not runtime/FIOO graduation.
 

@@ -1,4 +1,42 @@
-# CURRENT OVERRIDE — v30 Preview↔SQLite claimed-row identity is now verified; PG NOT READY; FIOO NOT GRADUATED; latest run still PARTIAL (26 December 2026, window 713e4c2d-9992-4b83-9424-209972da764a)
+# CURRENT OVERRIDE — crawler new/review telemetry independently reviewed and already implemented; exact PR HEAD CI 144/144; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 54ed8cde-c954-43b4-bc1a-15f3a4892a6c)
+
+**Launcher job/window:** `54ed8cde-c954-43b4-bc1a-15f3a4892a6c`, lane `comments`. **PR #1:** OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`; current HEAD `789de2a1366f5f934f6813f0eae00e4855d332fa`. Exact executable anchor `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`; current executable blobs: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`; Notebook source marker `f189cef96ac76d80c3ff96902f88a9be078c6f99`. Nine documentation-only commits follow the executable anchor. No merge or deploy.
+
+## Crawler new/review telemetry — independently reviewed, already implemented
+
+Four additive per-run fields partition sample attempts by owner kind and the queue state at selection:
+- `crawler_community_new_sample_attempts` / `crawler_community_review_sample_attempts`
+- `crawler_profile_new_sample_attempts` / `crawler_profile_review_sample_attempts`
+
+The implementation increments the state-specific metric immediately before `sample_profile()`, using the `new` or `review` value returned by the existing selection query. It therefore preserves pre-sample state even when privacy blocking or later triage changes the persisted state. Tests reconcile each pair to the existing per-kind sample-attempt total and cover privacy-blocked and `TriageUnavailable` cases; Notebook wiring verifies field presence and ordering. The instrumentation adds only run metrics; no persistent schema/state, selection, cursor, queue transition, retry, model policy, budget, UR-025 or VK write behavior changes. Decision: accept as implemented; keep aggregate metrics and do not tune capacity from v30's old, unsplit attempt counter.
+
+## Current exact-head CI and strict model-pool correction
+
+Exact PR HEAD push workflow [#361](https://github.com/onedayonemasterpiece/rkb-comment/actions/runs/51896868178), job `160450982394`, completed SUCCESS on `789de2a1366f5f934f6813f0eae00e4855d332fa`: compile source/tests PASS; 144/144 unit tests PASS in 0.845s. The current executable anchor also removes the two-line Notebook fallback that reinserted a configured primary excluded by the successful strict zero-cost/text-compatible catalogue. The added wiring regression runs the actual Notebook subprocess path, inspects `--model`, and proves an empty strict pool makes zero calls. This is repository code/CI evidence only. No live Kaggle inference or cost/variant/task/quality/fair-traffic receipt exists; FIOO remains NOT GRADUATED.
+
+## Latest actual monitor checkpoint — v30 / Dataset v6, unchanged
+
+Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, Notebook v30; outer run `rkb-vk-comments-monitor-261225v30bfc620`, inner run `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; not one of five comparable full cycles. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` READY. Last trusted SQLite readback: 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact official SDK readback, SQLite integrity OK and exact `runs.metrics_json`↔receipt equality. No new run or new byte/hash claim in this window.
+
+v30 carried metrics: guide registry209 (110 communities/99 profiles); roster communities122→123, profiles98→99; wall19 pages/1,900 items/21 skipped/19 first-seen; prefilter19/0; post triage19/18/1 error; keep/maybe/exclude4/4/10; UR-0254 pass/0 reject. Crawler communities7/7/35 posts; profiles13/12/55 posts/1 blocked; source triage19/19/0 errors, include/review/exclude/blocked2/10/7/1. Effective pending backlog communities72→86 (+14), profiles374→368 (-6), total +8. OpenCode49 physical requests =37 success/8 quota/2 timeout/2 invalid JSON. Local PG16 intents planned/0 actual OpenCode calls/0 PG executions/0 passages. VK requests60 on v30; VK writes/comments/posts/replies0.
+
+## Preview↔SQLite and PG boundary
+
+Existing successful builder job `job_9303a0420faf03213032478a` plus exact State Dataset v6 readback proves the four v30 Preview IDs equal current-run claimed SQLite `candidate_queue` IDs with the correct claim key and canonical owner/post identity. PASS is v30-specific. All four candidates remain `unavailable/local_rkb_reader_not_bound`; planned intents are not local calls, and no candidate is `not_found` or comment-ready.
+
+PG is **NOT READY**: the authenticated controller/WSS dispatch still lacks an independently provider-originated, same-run observation of actual mounted Dataset ref/version for the comments consumer; native restore requires the exact run-scoped pin+observation and mounted-byte verification. No fabricated pin, Notebook self-report, repeat attach, weakened verifier or external-MCP substitution. FIOO remains **NOT GRADUATED** until ordinary-workload runtime, zero-cost variant, task compatibility, quality, fair routing and raw physical-ledger reconciliation pass.
+
+## Coordination, safety and next action
+
+The canonical Slack root was fully paged before project tools; START/TAKEOVER `1798259914.576559`, substantive review/heartbeat `1798260096.299349`. Recovery snapshot: `uncertain_operations=[]`, `safe_to_start_new_side_effect=true`; no monitor run started. Unrelated active RKB works and peer-owned v31 staging were untouched. This window had VK requests0 and comments/posts/replies/writes0; no Kaggle/Dataset/inference/PG/SQL/restore/BGE/ACL/credential/merge/deployment side effect. UR-025 and full acceptance remain unchanged; `goal_done=false`.
+
+Next: retain the new counters and obtain their first real post-change receipt before throughput tuning; continue the provider-backed PG mount-observation/consumer design without weakening fail-closed checks; qualify FIOO through ordinary eligible workload; start the next comparable monitor+crawler cycle only from exact current source and Dataset pins after staging ownership and one-active-operation guards are clear.
+
+---
+
+# SUPERSEDED HANDOFF — previous v30 Preview↔SQLite claim-key checkpoint (window 713e4c2d-9992-4b83-9424-209972da764a)
+
+# SUPERSEDED HANDOFF — v30 Preview↔SQLite claimed-row identity was verified; PG NOT READY; FIOO NOT GRADUATED; latest run still PARTIAL (26 December 2026, window 713e4c2d-9992-4b83-9424-209972da764a)
 
 **Launcher job/window:** `713e4c2d-9992-4b83-9424-209972da764a`, lane comments. **PR #1:** OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`; window-entry PR HEAD `cb37a83c792c07a2d6e3c468a6721cfbd42eadbe`. This is a docs-only update; executable pins remain module `853d20fd826cf2a970fe6ec32e77196cc279052f`, monitor tests `ea5f354981271bee80f2b0e3d90bebc4cdb9ef88`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. FIOO strict-catalogue code CI #352 (`51893663014`, job `160440709982`) passed all144 tests on exact code commit `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`; no new CI/live-run claim. No merge or deploy.
 
