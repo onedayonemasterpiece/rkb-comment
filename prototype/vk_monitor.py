@@ -1582,6 +1582,18 @@ class Portfolio:
                 if existing:
                     if existing["candidate_id"] != candidate["candidate_id"] or existing["mode"] != "preview":
                         raise RuntimeError("candidate target already has a different project effect")
+                    queue = self.db.execute("""
+                      SELECT status,claim_request_key FROM candidate_queue WHERE candidate_id=?
+                    """, (candidate["candidate_id"],)).fetchone()
+                    review = self.db.execute("""
+                      SELECT request_key FROM candidate_reviews WHERE candidate_id=?
+                    """, (candidate["candidate_id"],)).fetchone()
+                    if (
+                        (queue and queue["status"] == "claimed" and queue["claim_request_key"] != request_key)
+                        or (review and review["request_key"] != request_key)
+                    ):
+                        self.db.commit()
+                        return []
                     existing_effects[candidate["candidate_id"]] = existing
                     continue
 
