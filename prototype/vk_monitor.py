@@ -528,7 +528,7 @@ class VKRequestBudgetExceeded(RuntimeError):
 
 
 class TriageUnavailable(RuntimeError):
-    """OpenCode cannot safely continue this run; preserve completed work and stop."""
+    """OpenCode cannot safely assess this item; callers decide whether the run can continue."""
 
     def __init__(self, reason: str, *, context: str = "", retry_after_ms: int | None = None):
         self.reason = str(reason)[:120]
@@ -2008,8 +2008,7 @@ def collect_wall(
     Every considered post gets an ID-only scan mark. Legacy maybe and visual_pending
     marks are resumable; a completed recheck of maybe becomes maybe_reviewed and
     terminal, while unresolved visual review remains pending. Terminal marks prevent
-    repeated model calls without archiving text or media from VK. Provider/VK limits
-    stop this source cleanly; already processed posts remain saved.
+    repeated model calls without archiving text or media from VK. VK limits stop this source cleanly; provider quota errors remain item-local and pending.
     """
     owner = int(source["owner_id"])
     if triage_post is None:
@@ -2192,7 +2191,9 @@ def collect_wall(
                     audit_post(item, source, prefilter, {"decision":"triage_error","reason":exc.reason,
                         "diagnostic":exc.context,"retry_after_ms":exc.retry_after_ms})
                 metrics["opencode_triage_errors"] += 1
-                if exc.reason in {"opencode_invalid_output", "invalid_json"} and exc.retry_after_ms is None:
+                if exc.reason == "provider_free_limit" or (
+                    exc.reason in {"opencode_invalid_output", "invalid_json"} and exc.retry_after_ms is None
+                ):
                     metrics["errors"] += 1
                     remaining_budget -= 1
                     continue
@@ -2507,6 +2508,9 @@ def run_preview_cycle(
                         })
                     metrics["source_triage_errors"] += 1
                     metrics[f"crawler_{key}_triage_errors"] += 1
+                    if exc.reason == "provider_free_limit":
+                        metrics["errors"] += 1
+                        continue
                     stop_reason = exc.reason
                     stop_stage = current_stage
                     if exc.context:

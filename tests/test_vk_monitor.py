@@ -1427,9 +1427,10 @@ class VKMonitorTests(unittest.TestCase):
         finally:
             store.close()
 
-    def test_preview_cycle_prioritizes_crawler_samples_and_keeps_candidates_on_monitor_quota_limit(self):
+    def test_preview_cycle_keeps_crawler_and_later_wall_work_after_provider_free_limit(self):
         calls = []
         triage_order = []
+        audit_rows = []
 
         def transport(method, params):
             calls.append((method, dict(params)))
@@ -1440,29 +1441,24 @@ class VKMonitorTests(unittest.TestCase):
                     "id": 101, "first_name": "Candidate", "last_name": "Profile",
                     "counters": {"followers": 100},
                 }]}}
-            if method == "wall.get" and params["owner_id"] == 101:
+            if method == "wall.get":
+                owner_id = int(params["owner_id"])
+                post_id = {-10: 500, 22: 700, 33: 800, 101: 900}[owner_id]
                 return {"response": {"count": 1, "items": [
-                    {"id": 900, "date": 275, "text": "A discovered profile sample post"}
-                ]}}
-            if method == "wall.get" and params["owner_id"] == -10:
-                return {"response": {"count": 1, "items": [
-                    {"id": 500, "date": 300, "text": "A concrete local history post"}
-                ]}}
-            if method == "wall.get" and params["owner_id"] == 22:
-                return {"response": {"count": 1, "items": [
-                    {"id": 700, "date": 250, "text": "Another local post"}
+                    {"id": post_id, "date": 300, "text": "A concrete local history post"}
                 ]}}
             raise AssertionError((method, params))
 
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.add_source(-10, "Community", 1000)
         store.add_source(22, "Personal profile", 1000)
+        store.add_source(33, "Another personal profile", 1000)
 
         def triage_post(post, source, prefilter):
             triage_order.append(f"post:{post['id']}")
-            if post["id"] == 700:
+            if post["id"] in {700, 800}:
                 raise TriageUnavailable(
-                    "provider_free_limit", context="post 700", retry_after_ms=3771000
+                    "provider_free_limit", context=f"post {post['id']}", retry_after_ms=3771000
                 )
             return {
                 "post_id": post["id"], "decision": "keep", "history_relevance": "strong",
@@ -1476,99 +1472,138 @@ class VKMonitorTests(unittest.TestCase):
             triage_order.append(f"source:{sample['user_id']}")
             return {"decision": "include", "reason": "fixture"}
 
-        audit_rows = []
         result = run_preview_cycle(
             reader, store, "partial-opencode-run",
-            wall_sources=2, wall_pages=1, discovery_pages=1,
+            wall_sources=3, wall_pages=1, discovery_pages=1,
             profile_samples=1, posts_per_source=1,
             triage_post=triage_post, triage_source=triage_source,
-            audit_post=lambda post, source, prefilter, triage: audit_rows.append((post["id"], dict(triage))),
+            audit_post=lambda post, source, prefilter, triage: audit_rows.append(
+                (post["id"], dict(triage))
+            ),
         )
+        metrics = result["metrics"]
         self.assertEqual(result["status"], "partial")
-        self.assertEqual(result["metrics"]["stop_reason"], "provider_free_limit")
-        self.assertEqual(result["metrics"]["stop_stage"], "monitor_wall_triage")
-        self.assertEqual(result["metrics"]["retry_after_ms"], 3771000)
-        self.assertEqual(result["metrics"]["source_triage_attempted"], 1)
-        self.assertEqual(result["metrics"]["source_triage_assessed"], 1)
-        self.assertEqual(result["metrics"]["crawler_profile_sources_included"], 1)
-        self.assertEqual(result["metrics"]["crawler_profiles_added"], 1)
-        self.assertEqual(result["metrics"]["crawler_profiles_pending_after"], 0)
-        self.assertEqual(result["metrics"]["opencode_keep"], 1)
-        self.assertEqual(result["metrics"]["opencode_decision_excluded"], 0)
-        self.assertEqual(result["metrics"]["high_confidence_gate_passed"], 1)
-        self.assertEqual(result["metrics"]["high_confidence_gate_rejected"], 0)
-        self.assertEqual(result["metrics"]["opencode_excluded"], 0)
-        self.assertEqual(result["metrics"]["shortlisted_posts_saved"], 1)
-        self.assertEqual([row["candidate_id"] for row in result["candidate_queue"]], ["vk:-10:500"])
-        self.assertEqual([method for method, _ in calls], [
-            "groups.getMembers", "users.get", "wall.get", "wall.get", "wall.get"
-        ])
-        self.assertEqual(triage_order, ["source:101", "post:500", "post:700"])
-        self.assertEqual(audit_rows[-1][0], 700)
-        self.assertEqual(audit_rows[-1][1]["diagnostic"], "post 700")
+        self.assertEqual(metrics["stop_reason"], "completed_with_errors")
+        self.assertEqual(metrics["stop_stage"], "cycle_finished_with_errors")
+        self.assertEqual(metrics["errors"], 2)
+        self.assertEqual(metrics["source_triage_attempted"], 1)
+        self.assertEqual(metrics["source_triage_assessed"], 1)
+        self.assertEqual(metrics["crawler_profile_sources_included"], 1)
+        self.assertEqual(metrics["crawler_profiles_pending_after"], 0)
+        self.assertEqual(metrics["sources_scanned"], 3)
+        self.assertEqual(metrics["wall_pages"], 3)
+        self.assertEqual(metrics["opencode_attempted"], 3)
+        self.assertEqual(metrics["opencode_assessed"], 1)
+        self.assertEqual(metrics["opencode_triage_errors"], 2)
+        self.assertEqual(metrics["opencode_keep"], 1)
+        self.assertEqual(metrics["high_confidence_gate_passed"], 1)
+        self.assertEqual(metrics["shortlisted_posts_saved"], 1)
+        self.assertEqual(triage_order, ["source:101", "post:500", "post:700", "post:800"])
+        self.assertEqual([row[0] for row in audit_rows], [500, 700, 800])
+        self.assertEqual(audit_rows[1][1]["reason"], "provider_free_limit")
+        self.assertEqual(audit_rows[1][1]["retry_after_ms"], 3771000)
         self.assertEqual(
-            store.db.execute("SELECT status FROM runs WHERE run_id='partial-opencode-run'").fetchone()["status"],
-            "partial",
+            store.db.execute(
+                "SELECT decision FROM scan_marks WHERE owner_id=22 AND post_id=700"
+            ).fetchone()["decision"],
+            "new_pending",
         )
         self.assertEqual(
-            store.db.execute("SELECT decision FROM scan_marks WHERE owner_id=22 AND post_id=700").fetchone()["decision"],
+            store.db.execute(
+                "SELECT decision FROM scan_marks WHERE owner_id=33 AND post_id=800"
+            ).fetchone()["decision"],
             "new_pending",
+        )
+        self.assertEqual([row["candidate_id"] for row in result["candidate_queue"]], ["vk:-10:500"])
+        self.assertEqual(
+            [params["owner_id"] for method, params in calls if method == "wall.get"],
+            [101, -10, 22, 33],
         )
         store.close()
 
-    def test_crawler_quota_stop_preserves_discovery_and_skips_monitor_wall_phase(self):
+    def test_crawler_quota_errors_preserve_discovery_and_continue_monitor_wall_phase(self):
         calls = []
-        post_triage_calls = []
+        triage_order = []
+        source_audits = []
 
         def transport(method, params):
             calls.append((method, dict(params)))
             if method == "groups.getMembers":
-                return {"response": {"count": 1, "items": [101]}}
+                return {"response": {"count": 2, "items": [101, 102]}}
             if method == "users.get":
-                return {"response": {"profiles": [{
-                    "id": 101, "first_name": "Candidate", "last_name": "Profile",
+                user_id = int(params["user_ids"])
+                return {"response": [{
+                    "id": user_id, "first_name": "Candidate", "last_name": str(user_id),
                     "counters": {"followers": 100},
-                }]}}
-            if method == "wall.get" and params["owner_id"] == 101:
+                }]}
+            if method == "wall.get":
+                owner_id = int(params["owner_id"])
+                post_id = {101: 901, 102: 902, -10: 500}[owner_id]
                 return {"response": {"count": 1, "items": [
-                    {"id": 900, "date": 275, "text": "A discovered profile sample post"}
+                    {"id": post_id, "date": 275, "text": "A concrete local history post"}
                 ]}}
             raise AssertionError((method, params))
 
         reader, store = VKReader("fixture", transport=transport), Portfolio()
         store.add_source(-10, "Community", 1000)
 
-        def stop_source(sample):
+        def unavailable_source(sample):
+            triage_order.append(f"source:{sample['user_id']}")
             raise TriageUnavailable(
-                "provider_free_limit", context="source 101", retry_after_ms=3600000
+                "provider_free_limit", context=f"source {sample['user_id']}", retry_after_ms=3600000
+            )
+
+        def unavailable_post(post, source, prefilter):
+            triage_order.append(f"post:{post['id']}")
+            raise TriageUnavailable(
+                "provider_free_limit", context=f"post {post['id']}", retry_after_ms=3600000
             )
 
         result = run_preview_cycle(
-            reader, store, "crawler-quota-stop",
+            reader, store, "crawler-quota-item-local",
             wall_sources=1, wall_pages=1, discovery_pages=1,
-            profile_samples=1, posts_per_source=1,
-            triage_post=lambda *args: post_triage_calls.append(args),
-            triage_source=stop_source,
+            profile_samples=2, posts_per_source=1,
+            triage_post=unavailable_post, triage_source=unavailable_source,
+            audit_source_sample=lambda sample, outcome: source_audits.append(
+                (sample["user_id"], dict(outcome))
+            ),
         )
         metrics = result["metrics"]
         self.assertEqual(result["status"], "partial")
-        self.assertEqual(metrics["stop_reason"], "provider_free_limit")
-        self.assertEqual(metrics["stop_stage"], "crawler_source_sampling")
-        self.assertEqual(metrics["model_stop_reason"], "provider_free_limit")
-        self.assertEqual(metrics["retry_after_ms"], 3600000)
+        self.assertEqual(metrics["stop_reason"], "completed_with_errors")
+        self.assertEqual(metrics["stop_stage"], "cycle_finished_with_errors")
+        self.assertEqual(metrics["errors"], 3)
         self.assertEqual(metrics["discovery_pages"], 1)
-        self.assertEqual(metrics["crawler_profiles_added"], 1)
-        self.assertEqual(metrics["source_sample_attempts"], 1)
-        self.assertEqual(metrics["source_samples"], 1)
-        self.assertEqual(metrics["source_triage_attempted"], 1)
+        self.assertEqual(metrics["crawler_profiles_added"], 2)
+        self.assertEqual(metrics["source_sample_attempts"], 2)
+        self.assertEqual(metrics["source_samples"], 2)
+        self.assertEqual(metrics["source_triage_attempted"], 2)
         self.assertEqual(metrics["source_triage_assessed"], 0)
-        self.assertEqual(metrics["source_triage_errors"], 1)
-        self.assertEqual(metrics["sources_scanned"], 0)
-        self.assertEqual(metrics["wall_pages"], 0)
-        self.assertEqual(post_triage_calls, [])
-        self.assertEqual([method for method, _ in calls], [
-            "groups.getMembers", "users.get", "wall.get"
-        ])
+        self.assertEqual(metrics["source_triage_errors"], 2)
+        self.assertEqual(metrics["crawler_profile_triage_errors"], 2)
+        self.assertEqual(metrics["crawler_profiles_pending_after"], 2)
+        self.assertEqual(metrics["sources_scanned"], 1)
+        self.assertEqual(metrics["wall_pages"], 1)
+        self.assertEqual(metrics["opencode_attempted"], 1)
+        self.assertEqual(metrics["opencode_triage_errors"], 1)
+        self.assertEqual(triage_order, ["source:101", "source:102", "post:500"])
+        self.assertEqual([row[0] for row in source_audits], [101, 102])
+        self.assertEqual(
+            [row["state"] for row in store.db.execute(
+                "SELECT state FROM seen_profiles WHERE user_id IN (101,102) ORDER BY user_id"
+            ).fetchall()],
+            ["new", "new"],
+        )
+        self.assertEqual(
+            store.db.execute(
+                "SELECT decision FROM scan_marks WHERE owner_id=-10 AND post_id=500"
+            ).fetchone()["decision"],
+            "new_pending",
+        )
+        self.assertEqual(
+            [params["owner_id"] for method, params in calls if method == "wall.get"],
+            [101, 102, -10],
+        )
         store.close()
 
     def test_pending_source_sample_is_refetched_with_text_and_review_is_reassessed(self):
@@ -1624,7 +1659,8 @@ class VKMonitorTests(unittest.TestCase):
         )
         assert_metrics_persisted(first)
         self.assertEqual(first["status"], "partial")
-        self.assertEqual(first["metrics"]["stop_stage"], "crawler_source_sampling")
+        self.assertEqual(first["metrics"]["stop_reason"], "completed_with_errors")
+        self.assertEqual(first["metrics"]["stop_stage"], "cycle_finished_with_errors")
         self.assertEqual(first["metrics"]["source_sample_attempts"], 1)
         self.assertEqual(first["metrics"]["source_triage_errors"], 1)
         self.assertEqual(first["metrics"]["crawler_profiles_pending_before"], 0)
@@ -2309,7 +2345,7 @@ class VKMonitorTests(unittest.TestCase):
                 }]}
             if method == "wall.get":
                 return {"response": {"count": 1, "items": [
-                    {"id": 910201, "date": 501, "text": "Public profile sample"}
+                    {"id": 910201, "date": 501, "text": "A concrete local history post"}
                 ]}}
             raise AssertionError((method, params))
 
@@ -2324,12 +2360,16 @@ class VKMonitorTests(unittest.TestCase):
         def unavailable(_sample):
             raise TriageUnavailable("provider_free_limit", context="source sampling fixture")
 
+        def unavailable_post(post, _source, _prefilter):
+            self.assertEqual(post["id"], 910201)
+            raise TriageUnavailable("provider_free_limit", context="monitor wall fixture")
+
         try:
             result = run_preview_cycle(
-                reader, store, "crawler-state-triage-stop",
+                reader, store, "crawler-state-triage-resumable",
                 wall_sources=1, wall_pages=1, discovery_pages=0, profile_samples=1,
                 posts_per_source=1,
-                triage_post=lambda *_: self.fail("monitor wall must be skipped after crawler triage stops"),
+                triage_post=unavailable_post,
                 triage_source=unavailable,
             )
             metrics = result["metrics"]
@@ -2342,11 +2382,20 @@ class VKMonitorTests(unittest.TestCase):
             )
             self.assertEqual(metrics["source_triage_errors"], 1)
             self.assertEqual(metrics["crawler_profile_triage_errors"], 1)
-            self.assertEqual(metrics["stop_reason"], "provider_free_limit")
-            self.assertEqual(metrics["stop_stage"], "crawler_source_sampling")
+            self.assertEqual(metrics["opencode_triage_errors"], 1)
+            self.assertEqual(metrics["errors"], 2)
+            self.assertEqual(metrics["stop_reason"], "completed_with_errors")
+            self.assertEqual(metrics["stop_stage"], "cycle_finished_with_errors")
+            self.assertEqual(metrics["sources_scanned"], 1)
+            self.assertEqual(metrics["wall_pages"], 1)
+            self.assertEqual(
+                store.db.execute(
+                    "SELECT decision FROM scan_marks WHERE owner_id=30 AND post_id=910201"
+                ).fetchone()["decision"],
+                "new_pending",
+            )
         finally:
             store.close()
-
 
     def test_collect_wall_separates_model_exclude_from_high_confidence_gate_rejection(self):
         posts = [
