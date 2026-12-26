@@ -5079,3 +5079,8 @@ Decision and constraints from §9.114 are unchanged: do not call KaggleHub resol
 - VK writes/comments/posts/replies are 0. No RunCoveer DB/file write, log deletion, production cleanup, ACL/credential change, Dataset creation or state mutation, PG/SQL/restore/BGE action, PR merge or deployment occurred in this window. Existing three private inputs were read/reused; no new Dataset was created.
 
 **Next executable step:** continue observing only `job_6bba636dd447611ef0e27cbd` / v31 until provider/inner terminal. Then reconcile every required artifact and exact checkpoint bytes/hash before accepting v31. Keep no further RunCoveer calls, all PG/FIOO gates fail-closed, and `goal_done=false`.
+
+
+### Documentation checkpoint readback
+
+The five-file documentation update containing this section was committed as `115577258e0fa667958100629a0e3454a73900b1`, parent `2f7a4349d81813615398c6cffcff2c3538d4cfb9`. Thus `2f7a4349d81813615398c6cffcff2c3538d4cfb9` is the exact executable-source/Notebook validation HEAD used for the v31 push; the current branch HEAD after the docs-only commit is `115577258e0fa667958100629a0e3454a73900b1`. No executable blob changed in this documentation commit.
