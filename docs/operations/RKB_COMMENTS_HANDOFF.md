@@ -1,4 +1,30 @@
-# CURRENT OVERRIDE — FIOO catalogue evidence + controller-side PG contract review; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:47 EET)
+# CURRENT OVERRIDE — provider-side Dataset observation path still unproven; PG NOT READY; v30/Dataset v6 latest; FIOO NOT GRADUATED (26 December 2026, window f8c6ddd2)
+
+**Current Launcher job/window:** `f8c6ddd2-f5ba-4a9c-9848-af11612b8686`, lane `comments`. **PR #1:** OPEN/unmerged; entry HEAD `27b2e4cb55d70a7a71c001a4c4c4d06f931ee326`. Executable blobs unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Accepted test/CI anchor only `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests on that exact anchor; no CI is claimed for this docs checkpoint.
+
+## Current PG decision — independent Dataset mount observation remains unavailable
+
+Fresh upstream source review is pinned to `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`. Controller `notebook_snapshot()` reads source run ID + Notebook version, not mounted Dataset version; its own comment says provider mount metadata does not attest Dataset version. WSS ATTACH/WELCOME binds run/nonce/incarnation/connection generation, and heartbeats carry process metrics, not Dataset ref/version. Stage0 readiness and Dataset publisher APIs read Dataset current version and versioned file metadata before launch, not what the running Notebook actually mounted. Existing recovery dispatcher sends only signed `download_ticket`; consumer's native mount path requires the independently attested `dataset_base` + `dataset_observation` pair and refuses to infer from a slug. Exact source blobs and the explicit regression test are recorded in Worklog §9.102.
+
+**Decision: PG stays NOT READY.** No provider/controller/WSS surface inspected in this window supplies an independent `(dataset_ref,dataset_version,notebook_version,run_id)` for this consumer. Do not synthesize it from kernel metadata, requested `dataset_sources`, the Dataset's latest Saved version, the Notebook version, mount path, or a worker self-report. Do not add a Notebook-only workaround, repeat KaggleHub attach, invent WSS capability or use external MCP. Next design must locate a provider-backed same-run mounted-version observation or justify a minimal controller-owned contract with exact producer/consumer tests. Local PG funnel remains 16 planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview rows pending/unavailable.
+
+## Latest actual monitor checkpoint — unchanged v30 / Dataset v6
+
+Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, Notebook v30; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; not one of five comparable full cycles. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` READY; SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; prior exact official SDK readback, SQLite integrity and receipt↔metrics equality remain last accepted proof. No new run or checkpoint in this window.
+
+## FIOO and v31
+
+FIOO remains NOT GRADUATED; host catalogue 96 / 9 free-marked entries still has runtime unknown and no inference-verification receipt. This window did not make inference/quota/vision/tool probes. Peer-owned v31 staging `rkb-vk-comments-monitor-261225v31abc54b` remains NOT A RUN and stale; no access, edit, rebuild, push or execution.
+
+## Coordination, safety and next action
+
+Canonical Slack root was fully read before tools and reread after claim; this window took over global driver, PG steward and FIOO after the 04:45:59 EET release without successor. START/TAKEOVER `1798253302.808469`, evidence heartbeat `1798253522.161239`, independent review `1798253669.897459`. Recovery snapshot: `safe_to_start_new_side_effect=true`, `uncertain_operations=[]`; one exact older operation `op_228ff3d05bdba8fd65c6a2d2` still reports `outcome_unknown/invalid_input`, was not retried, and is not treated as permission to repeat a side effect.
+
+No code/tests/Notebook/model/prompt/routing/budget/shared workspace mutation; no Kaggle/Dataset/inference/PG/SQL/restore/BGE/VK API/credential/ACL/merge/deployment side effect. VK requests0, comments/posts/replies/writes0. UR-025 unchanged; `goal_done=false`. See Worklog §9.102, Restore Context §9.102 and Shortlist Goal latest status.
+
+---
+
+# SUPERSEDED HANDOFF — FIOO catalogue evidence + controller-side PG contract review; v30/Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:47 EET)
 
 **Current Launcher job/window:** `7bb3e925-2765-4a35-b721-f4ea514b5a01`, lane `comments`. **PR #1:** OPEN/unmerged; PR HEAD at entry to this documentation checkpoint `c2fb673542dd8ae720ec090862adb501b486dd7a`. Executable blobs re-fetched at that HEAD and unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Last accepted executable CI anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, compileall +142/142 tests on that exact anchor only. No CI is claimed for this docs checkpoint.
 
