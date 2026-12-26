@@ -387,6 +387,8 @@ An intrusive social-fit result cannot enter the shortlist. Do not loosen a crite
 
 The deterministic prefilter remains recall-first. A post that failed inference is not marked as scanned/excluded. Keep the existing ID-level deduplication by owner_id + post_id and the existing storage rule: rejected post text is a temporary calibration audit artifact, not durable SQLite content.
 
+The temporary Filter Quality Owner (FQO) is accountable for measured reduction of actual OpenCode requests without losing valuable historical/regional posts. Its offline backtest, stratified exclusion audit, selective ready-only RKB cross-check, metrics, release gates and rotation rules are defined in [FILTER_QUALITY_ROLE.md](FILTER_QUALITY_ROLE.md). No hard-reject rule may be promoted from a regex intuition or request-count reduction alone; UR-025 remains an independent unchanged gate.
+
 
 ## 3.1. Mandatory RKB evidence-enrichment after UR-025
 
