@@ -1,30 +1,70 @@
-# CURRENT OVERRIDE — FIOO text dispatch now fails closed against the verified-free catalogue; monitor v30/Dataset v6 remains PARTIAL; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window c54f6f5b)
+# CURRENT OVERRIDE — provider-mounted Dataset version observation is absent in the existing authenticated path; PG NOT READY; v30/Dataset v6 remains latest; FIOO strict-catalogue fix independently CI-reviewed, not graduated (26 December 2026, window 5989510a)
 
-**Launcher job/window:** `c54f6f5b-8aad-4b1e-829b-7d4cae69b47e`, lane `comments`. **PR #1:** OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`; exact current code HEAD `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`. This code commit is the parent for the current documentation checkpoint. Source commit / Notebook `SOURCE_COMMIT`: `f189cef96ac76d80c3ff96902f88a9be078c6f99`; module `853d20fd826cf2a970fe6ec32e77196cc279052f`; monitor tests `ea5f354981271bee80f2b0e3d90bebc4cdb9ef88`; Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`; wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Exact push CI run #352 (`51893663014`), job `160440709982`, exact code HEAD: terminal SUCCESS, compileall and 144/144 tests in 0.730s. This does not constitute a Kaggle/live inference run.
+**Launcher job/window:** 5989510a-0ba8-4b6f-86e6-42ff982c6aae, lane comments. **PR #1:** OPEN/unmerged; branch chatgpt/restore-kaggle-control-plane-20261222; entry docs HEAD 3e0d401b85fa39e43559fbefa1d949ccaee6aa76; code/test anchor dc0820e00b0dc2c72bccfdb8f1695782bd949f77. Source commit / Notebook SOURCE_COMMIT: f189cef96ac76d80c3ff96902f88a9be078c6f99; module 853d20fd826cf2a970fe6ec32e77196cc279052f; monitor tests ea5f354981271bee80f2b0e3d90bebc4cdb9ef88; Notebook 257bf7bc5ab9d96e3cf341a08ceff2927255a426; wiring tests ffd240f66464bad847d8a40bec7c4dd97e55980c. Exact push CI #352 (51893663014), job 160440709982, on the exact code commit: terminal SUCCESS; compileall and all 144 tests passed in 0.730s. This is not live Kaggle inference or monitor acceptance.
 
-## Current code change — FIOO strict-catalogue dispatch
+## PG current decision — NOT READY
 
-A successful catalogue refresh can exclude configured `OPENCODE_MODEL` for unknown/nonzero text price or incompatible text modality. Previously `_run_opencode_json()` reinserted that excluded primary at the front of the dynamic pool, bypassing the existing strict filter. Commit `dc0820e00b0dc2c72bccfdb8f1695782bd949f77` deletes only that two-line reinsertion. Ordinary text/source/RKB calls now use only the strict dynamic pool; an empty eligible pool uses the existing `opencode_models_unavailable` outcome with zero subprocess calls. Catalogue-unavailable clean signed-out fallback and explicit vision model path are unchanged. Regression checks actual CLI `--model` selection and empty-pool zero-call behaviour. No new state/flag/retry/limit/queue or runtime configuration.
+Current upstream regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa was re-read; the current branch tip matches the prior check. Exact source blobs:
 
-## Latest actual monitor checkpoint — unchanged v30 / Dataset v6
+- controller scripts/production/bge_kaggle_controller.py: bbe5bcd16afda8c1ea38c9946d7e374af7211d8e;
 
-Existing private kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, Notebook v30; outer `rkb-vk-comments-monitor-261225v30bfc620`, inner `rkb-vk-monitor-20261225T162847Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`; not one of five comparable full cycles. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@6` remains latest READY input. Trusted prior SDK readback: SQLite 1,572,864 bytes / SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`, exact receipt match, one run row, integrity OK and `runs.metrics_json` exact. No monitor/crawler run or checkpoint was created in this window.
+- WSS transport scripts/production/bge_wss_transport.py: 4116cd844cf92949d0277a6433cf6f7961fb42e;
 
-v30 metrics (not this window's run): guide registry209 (110 communities/99 profiles); monitor roster communities122→123, profiles98→99; wall19 pages/1,900 items/21 skipped/19 first-seen; post triage19/18/1; keep/maybe/exclude4/4/10; UR-025 gate4/0. Crawler communities7 attempts/7 complete/35 posts; profiles13/12/55 posts/1 blocked; source triage19/19/0 errors, include/review/exclude/blocked2/10/7/1. New backlog communities69→80, profiles343→333; review communities3→6, profiles31→35; effective backlog communities72→86, profiles374→368, total +8. OpenCode49 physical (37 success/8 quota/2 timeout/2 invalid JSON), source25/post22/vision2. Local RKB16 planned/0 actual calls/0 PG executions/0 passages; VK requests60.
+- environment observer src/regional_knowledge/kaggle_environment.py: e3328985722d5d1acb65e68e9c6d7f0aabfbb034;
 
-Four Preview rows have unique owner_id+post_id, matching audit rows and all six UR-025 predicates, but remain pending/unavailable due `local_rkb_reader_not_bound`. Receipt counts 4 claimed and 4 Preview rows but does not expose row IDs; exact Preview↔SQLite claim-key equality is UNKNOWN. Candidate `vk:-110229795:5489` is a freshness/utility review risk only; no UR-025 freshness cutoff or automatic rejection.
+- Stage0 src/regional_knowledge/kaggle_stage0_dataset.py: 8271f9424cfcbf0b3e9b659d83446a6c7262071d;
 
-## PG independent primary-source check — current upstream main
+- recovery dispatcher src/regional_knowledge/kaggle_recovery_dispatch.py: 80d929d88bab96e22359730eb8ceaf73675fe96a;
 
-Current `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` independently reread. Controller returns source run ID + Notebook version only; WSS environment schema has no mounted Dataset ref/version; Stage0 is a prelaunch latest-Saved/file readiness check; recovery dispatcher emits signed `download_ticket` only; native consumer requires independent `dataset_base + dataset_observation` tuple for same-run restore. No provider-backed mounted-version observer found in the inspected path. PG remains **NOT READY**; do not synthesize a pin/observation or bypass native restore. Local funnel16 planned /0 actual /0 executions /0 passages.
+- consumer src/regional_knowledge/kaggle_recovery_phases.py: 0dcaf302d0690f339aab585f4ffbaeba0647a81f;
 
-## Coordination, safety and next action
+- Dataset pin verifier src/regional_knowledge/kaggle_dataset_base.py: e4fb5152a43d2950dcee45dc62b9f9527aaef4b6;
 
-Canonical Slack thread read succeeded (`slack_data.ok=true`, 460 messages, `has_more=false`, no next cursor). START/TAKEOVER `1798257084.096749`; FIOO finding/proposal `1798257324.763749`; PG evidence heartbeat `1798257483.656759`. Independent peer review of the FIOO diff was requested but not yet received. DevCoveer recovery snapshot at entry: `uncertain_operations=[]`; historical `op_228ff3d05bdba8fd65c6a2d2` remains `outcome_unknown/invalid_input` and was not retried. Peer v31 staging, shared dirty workspace and unrelated intake work untouched.
+- native PG restore src/regional_knowledge/kaggle_pg_snapshot_native.py: ee205dccc8b87e8af0dd51130dd89330cb600cf2.
 
-No Kaggle/Dataset/inference/quota/PG/SQL/restore/BGE/VK API side effects; current-window VK requests0 and comments/posts/replies/writes0. No ACL/credential mutation, merge or deployment. FIOO NOT GRADUATED; PG NOT READY; goal active/incomplete.
+Controller notebook_snapshot() extracts the source RUN_CONFIG.run_id and metadata.current_version_number (the Notebook version); it does not return the mounted Dataset ref/version. At the dataset_sources launch boundary, the controller explicitly comments that provider mount metadata does not attest the exact Dataset version.
 
-Next: peer review exact code diff; establish Preview↔SQLite claim ID equality; continue controller-owned PG observation design and native acceptance; keep peer v31 untouched absent handoff; after explicit non-overlapping owner handoff and fresh operation reconciliation, continue a full monitor+crawler cycle from Dataset v6. See Worklog §9.105 and Restore Context §9.105. `goal_done=false`.
+WSS observe_environment() has a fixed allow-list of Python/cache tag/machine/libc/OS fields plus process identity. The WSS ATTACH sends that environment together with run/nonce/incarnation; no Dataset mount ref/version is included.
+
+Stage0 calls Dataset GET, reads current_version_number, and compares version-qualified file metadata before launch. This is a prelaunch current-publication/readiness check, not an observation of which Dataset version the running Notebook actually mounted.
+
+Recovery dispatcher comments that kernel metadata drops Dataset version qualifiers. For prepare/dataset_verify it resolves and issues a signed exact-version download_ticket; it does not emit dataset_base or dataset_observation.
+
+The current provider/consumer contract test tests/test_kaggle_recovery_phases.py blob d347bc52aa3756bfdf270344ae3ebe20df02db21, test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation, asserts download_ticket is present and both dataset_base and dataset_observation are absent. This is the designed current path, not missing telemetry.
+
+Consumer accepts dataset_base and dataset_observation only as a pair and only on prepare, then validates run/nonce/incarnation and DB/writer generation. verify_mounted_dataset_base() requires the exact (dataset_ref,dataset_version,notebook_version,run_id) tuple and native readback of pinned mounted bytes; missing/mismatched observations fail before PG.
+
+Decision: the inspected current producer/WSS path has no supported, independently provider-originated observation of the exact Dataset version mounted by this consumer run. A controller-generated intended pin, latest Saved version, dataset_sources, Notebook metadata/source, mount slug/path, or Notebook self-report is not the actual mounted-version observation and must not be substituted. No Notebook-only workaround, repeat attach, fabricated WSS capability, weakened native verifier, or external-MCP fallback is acceptable. PG remains NOT READY. This window produced no code change in upstream regional-knowledge-base; the safe next step is a provider-supported same-run mounted-input observation capability/API (or authoritative evidence that one already exists), followed by producer/consumer tests and only then a real consumer-run.
+
+Local PG funnel remains 16 query intents planned / 0 actual local OpenCode tool invocations / 0 PG executions / 0 passages. Four Preview rows remain pending/unavailable due local_rkb_reader_not_bound. Exact Preview↔SQLite claimed-row key equality remains UNKNOWN. Do not count external MCP, generic Python adapters, planned queries, or a worker self-report as local evidence.
+
+## FIOO — code fix reviewed, runtime role NOT GRADUATED
+
+Independently reviewed code commit dc0820e00b0dc2c72bccfdb8f1695782bd949f77, title Fail closed when free-model catalogue excludes primary. The production diff removes only the two-line reinsertion of the configured primary after a successful strict zero-cost/text-compatible catalogue had excluded it. The new wiring regression extracts the actual Notebook runtime functions, executes _run_opencode_json(), checks the subprocess --model is only the catalog-eligible model, and checks an empty strict pool causes zero subprocess calls and returns opencode_models_unavailable.
+
+GitHub Actions push run #352 51893663014, job 160440709982, was re-fetched for the exact code commit and is terminal completed/success; job steps compile source/tests and run unit tests are SUCCESS. Raw log ends Ran 144 tests in 0.730s / OK; source/Notebook wiring marker is f189cef96ac76d80c3ff96902f88a9be078c6f99. This independent review finds no issue in the narrow fail-closed change. It is code/CI evidence only: no live Kaggle inference, runtime/cost/quality receipt, pool fairness/ledger reconciliation or FIOO graduation.
+
+Host inventory/runtime qualification, clean signed-out in-Notebook execution, zero-cost variants, task compatibility, quality, fair traffic, and raw-ledger/rollup reconciliation remain unproven. No inference/quota probe was made in this window.
+
+## Latest real monitor checkpoint — unchanged v30 / Dataset v6
+
+Latest real monitor checkpoint remains existing private kernel zigomaro/rkb-vk-comments-monitor / ID 154177798, Notebook v30, outer rkb-vk-comments-monitor-261225v30bfc620, inner rkb-vk-monitor-20261225T162847Z. Provider COMPLETE; inner PARTIAL at monitor_wall_triage/provider_free_limit, not a comparable full cycle. State Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@6 remains latest READY input. Last trusted SDK readback: SQLite 1,572,864 bytes / SHA-256 2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4; exact receipt match, one run row, SQLite integrity OK and runs.metrics_json exactly matches receipt. No new byte/hash claim is made in this window.
+
+v30 guide registry 209 identities (110 communities / 99 profiles); monitor roster communities 122→123, profiles 98→99. Wall 19 pages / 1,900 items / 21 skipped / 19 first-seen; prefilter 19 pass / 0 reject; OpenCode triage 19 attempted / 18 assessed / 1 error; keep/maybe/exclude 4/4/10; UR-025 gate 4 pass / 0 reject.
+
+Crawler v30: communities 7 attempts / 7 complete / 35 posts; profiles 13 attempts / 12 complete / 55 posts / 1 blocked. Source triage 19 attempted / 19 assessed / 0 errors; include/review/exclude/blocked 2/10/7/1. New pending communities 69→80 (+11), profiles 343→333 (−10); review pending communities 3→6 (+3), profiles 31→35 (+4); effective pending backlog communities 72→86 (+14), profiles 374→368 (−6), combined +8.
+
+Candidate queue v30: pending 31 before; 4 enqueued, 4 claimed according to receipt; pending 37 after claim / 35 after run; Preview4. Independent audit matches all four Preview rows to audit rows, unique owner_id+post_id, all six UR-025 predicates; all remain pending/unavailable due local_rkb_reader_not_bound. Receipt does not expose claimed candidate IDs; exact Preview↔SQLite claimed-row key equality remains UNKNOWN, not accepted from matching 4:4 counts.
+
+OpenCode v30 physical requests49 = 37 success / 8 provider quota / 2 timeout / 2 invalid JSON; task split source25 / post22 / vision2. Local RKB 16 query intents planned / 0 actual OpenCode local tool calls / 0 PG executions / 0 passages. VK requests60 on v30; VK writes/comments/posts/replies0. These are historical v30 counters, not this window's run.
+
+## Coordination, recovery, safety and next action
+
+- Canonical Slack thread read succeeded before tools and after claim; START/TAKEOVER 1798257960.694769; PG/FIOO review 1798258150.629129. This window claimed global driver, PG steward and FIOO independently after the previous handoff released all three.
+- Recovery snapshot: uncertain_operations=[], safe_to_start_new_side_effect=true. Bounded operation/receipt listings returned has_more=true; no full-history claim. Unrelated book-import/source-URL works, shared dirty RKB workspace and peer-owned v31 staging were not touched.
+- No Kaggle/Dataset/inference/quota/PG/SQL/restore/BGE/VK API side effects; current-window VK requests0, comments/posts/replies/writes0. No ACL/credential change, merge or deployment. No owner action is required by this window.
+- Next: preserve fail-closed PG path pending authoritative provider observation; continue FIOO only from ordinary task receipts; establish exact Preview↔SQLite claim-key equality through an authorized read-only path; obtain non-overlapping owner handoff before any v31 rebuild or next monitor run. All acceptance criteria remain active; goal_done=false. See Worklog §9.106 and Restore Context §9.106.
+
 
 ---
 
