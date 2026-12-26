@@ -4473,3 +4473,35 @@ All primary-source reads below are pinned to upstream `onedayonemasterpiece/regi
 - Next: preserve this fail-closed conclusion; continue independent review of a controller-owned provider observation path and only implement after identifying its authoritative input, exact owner binding and distinguishing pre/post regression. FIOO remains a separate responsibility. Do not modify peer-owned v31 staging. Any later Kaggle consumer-run still requires exact Dataset bytes/SHA and one-active/unknown operation reconciliation.
 - At close, global driver, PG steward and FIOO are released without named successors; the next window must full-read the canonical Slack thread and reacquire orphaned roles.
 
+
+
+## 9.103 — Window 5fa3451d: independent v30 UR-025 / Preview audit — 26 December 2026
+
+### Coordination and repository provenance
+
+- Launcher job/window: `5fa3451d-909c-4bc1-aa01-7ebe4f9f9fb5`, lane `comments`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was completely read before every project action, through terminal no-more-messages. Latest evidence-bearing heartbeat at entry was window `7dbf1f09-4d4b-4b7d-a25c-6be27fadcd53` / ts `1798255999.097359` (age <1 minute), so this window remained contributor; it did not take global-driver, PG or FIOO ownership. [START]/[FOCUS PICK] posted in the same root thread at `1798256055.688669`; independent audit review posted at `1798256298.902459`.
+- PR #1 is OPEN/unmerged. The live branch ref `chatgpt/restore-kaggle-control-plane-20261222` was verified at exact HEAD `26a9e25acbac2c7525b4b7b13e9c793cab71b8b8`, matching the fresh PR metadata. The current Handoff top still records the prior `f8c6ddd2` entry HEAD `27b2e4cb55d70a7a71c001a4c4c4d06f931ee326`; that stale pointer is not treated as current provenance. No code, Notebook, tests, model, prompt, routing, budget or shortlist predicate changed.
+
+### Exact v30 artifacts and audit method
+
+- Inspected only retained v30 read artifacts under `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261225v30bfc620/output/`. The launcher receipt was independently rehashed at 68,683 bytes / SHA-256 `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`; the run directory's listing is complete and includes run receipt, Preview outbox and triage audit.
+- Exact `triage-audit.json`: 266,022 bytes / SHA-256 `1b22da585e73faf145761271b888d7845d063af74499efb9c43fafda3a3ed442`. Exact `preview-outbox.json`: 24,654 bytes / SHA-256 `ff3c41425b0c87d867fb55d0f636d95a349fb1ed9d339621bb58536e1546896f`.
+- Cross-checked the four outbox candidate keys against the full audit by exact `post_id` and permalink. All four have corresponding audit rows, all four owner_id+post_id pairs are distinct, and the per-candidate six UR-025 values match between outbox and audit:
+  - `vk:35183934:670` — `owner_id=35183934`, profile; published 2026-12-25.
+  - `vk:-110524089:20844` — `owner_id=-110524089`, community; published 2026-12-20.
+  - `vk:-99453147:1572` — `owner_id=-99453147`, community; published 2026-11-15.
+  - `vk:-110229795:5489` — `owner_id=-110229795`, community; published 2025-04-18.
+- For each of these four exact rows: `decision=keep`, `history_relevance=strong`, `historical_anchor=strong`, `regional_relevance=explicit`, `commentability=high`, `media_unverified=false`; all also report `social_fit=appropriate`. Thus all four pass the six explicit UR-025 predicates by direct row inspection, not merely by the run counter. Run receipt reports four rows enqueued and four claimed in-run, but this review did not independently query SQLite claim rows or prove exact outbox↔claim equality; that remains with the active driver's SQLite byte/counter work.
+- Every one of the four outbox rows has `rkb_screening.status=unavailable` and `reason=local_rkb_reader_not_bound`. Therefore the rows remain pending/unavailable for the mandatory local PG/OpenCode enrichment and none is evidence-complete or comment-ready. No candidate was converted to `not_found`.
+- Reviewed the three `maybe` records surfaced by the audit: museum children's-book presentation (`vk:-29891284:15419`) has explicit regional context but only a plausible historical anchor; Hausmarken walk (`vk:24145166:2397`) is an architectural topic but visual inspection returned invalid JSON and its visual state is unavailable; the Insterburg charity event (`vk:-110229795:3879`) mentions the heritage park but lacks a historical anchor and is low-commentability. Keeping them out of Preview is consistent with the high-confidence gate. This is a focused candidate-neighbour review, not a declaration that all 19 monitor posts and all crawler source decisions have received a full UR-027 manual audit.
+
+### Independent quality finding and decision
+
+- Candidate `vk:-110229795:5489` is an excursion-community advertisement about an Ozersk/Darkehmen walking tour, but its `published_at=1744976609` is `2025-04-18T11:43:29Z`, 617 calendar days before 2026-12-26. OpenCode nevertheless labels it `commentability=high` and `decision=keep`. This may be an evergreen historical post, so age alone does not establish a false positive; however, freshness/utility should be manually reviewed before any downstream use. The other three Preview posts are dated 2026-11-15, 2026-12-20 and 2026-12-25.
+- UR-025 has no freshness cutoff. This window does **not** invent an age threshold, auto-reject the row, or modify any acceptance predicate. The durable finding is an age/commentability review risk, not a confirmed UR-025 violation. Keep the candidate pending anyway because local RKB evidence is unavailable. Any future freshness rule requires an explicit policy decision and a regression/audit contract rather than a silent code filter.
+
+### Scope, operations and continuation
+
+- This work was read-only: no Kaggle push/run, Dataset upload/publish/download/attach, OpenCode inference/probe/quota call, PG/SQL/restore/BGE action, VK API request/write, credentials/ACL change, PR merge or deployment. Current-window VK requests=0; comments/posts/replies/writes=0. Peer-owned v31 staging, the dirty shared RKB workspace and unrelated intake work were untouched.
+- No SQLite claim-row equality is asserted from this review; exact SQLite bytes and claim verification were intentionally left to the live driver's independent task. No new run or checkpoint was created; v30 remains provider COMPLETE / inner PARTIAL and is not one of five accepted comparable full cycles.
+- Next: incorporate the 5489 age/commentability risk into the independent manual audit ledger, without changing UR-025; complete exact SQLite Preview↔claim verification from its trusted receipt; then continue from the latest coordinated owner handoff. PG remains NOT READY, FIOO NOT GRADUATED, goal remains active/incomplete (`goal_done=false`).
