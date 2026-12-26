@@ -1,4 +1,40 @@
-# CURRENT OVERRIDE — v32 PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed)
+# CURRENT OVERRIDE — v32 PARTIAL; Dataset v8 READY; PG producer observation gap; recovery guard UNKNOWN; monitor item-local error proposal pending (26 December 2026, window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f)
+
+**Window/job:** `cd5686d0-53cc-4fe6-baf2-c258a43c1a2f`, lane `comments`. Full canonical Slack reads repeatedly completed; final post-collision read: 638 messages, terminal `has_more=false`, cursor empty. This window holds Global Driver and PG steward independently. Earlier window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` owns FQO/FIOO by first-live-claim; this window withdrew its later overlapping claims.
+
+## Current monitor checkpoint — unchanged v32 / Dataset v8
+
+- Existing private kernel `zigomaro/rkb-vk-comments-monitor` ID154177798, v32. Outer run `rkb-vk-comments-monitor-261226v32p3dbbd1`; inner run `rkb-vk-monitor-20261226T152934Z`; job `job_e5cb4e010390c6c6dc42a92c`; operation `op_f522b33b146dc87489078635`.
+- Provider COMPLETE/job succeeded, inner monitor PARTIAL at `monitor_wall_triage/opencode_invalid_output`: Flint response mismatched `post_id` for post3184. Not a comparable full cycle.
+- Valid resumable state remains `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY; 1,949,696 bytes / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`, official SDK exact readback, SQLite integrity OK and receipt/metrics exact.
+
+## Recovery gate — do not launch
+
+Recovery snapshot remains `safe_to_start_new_side_effect=false` due `op_af12268caf11256be88915fe` (seq85357, `job_start`, state `started`, `finished=null`, request key `native:b8aaebf2215e903a168a9986e2af1308`, no job/work ID). `operation_get` repeats that state; `operation_result` is empty/complete. Treat as UNKNOWN and do not retry/cancel/replay it or start another Kaggle side effect. No newer valid monitor run/checkpoint was established in this window.
+
+## PG→OpenCode — NOT READY
+
+Confirmed current upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`. Controller/Stage0 observe Notebook version and provider Dataset metadata before launch, not the actual mounted Dataset version in this run. WSS ATTACH carries run/nonce/incarnation and generic environment only. Recovery dispatcher emits signed `download_ticket` only. Existing consumer/native restore requires an independently observed, run-bound `dataset_base + dataset_observation` pair (Dataset ref/version, Notebook version, run ID and exact mount identity) plus mounted-byte verification. The existing ticket-only test proves these are absent today. Do not synthesize attestation from preflight, ticket, path or second attach. Main PG remains NOT READY; Preview `vk:-182466768:1390` remains pending/unavailable, not `not_found`.
+
+Next PG discriminator: source a provider-supported read-only observation of the original mounted Dataset or its authenticated attach receipt, exact-bound to run ID + Notebook version + Dataset ref/version + mount path; then test the existing producer→WSS→consumer contract.
+
+## Monitor invalid-output recovery — proposal only
+
+Current `collect_wall()` treats any `TriageUnavailable` as a source stop; outer `run_preview_cycle()` then skips later wall sources. For the v32 mismatched-post-ID `opencode_invalid_output`, the affected row remains audited and `new_pending`, so stopping unrelated sources is not necessary to preserve resume. Proposed minimal change: continue only for exact item-local `opencode_invalid_output` without retry metadata, consume the existing attempt budget, retain the post as `new_pending`, and add it to run-level errors so result stays PARTIAL. Provider quota, timeout, transport, VK errors and all other stop reasons remain fail-closed. Required regression: malformed row stays pending/audited, subsequent valid post and later source progress, errors=1, final PARTIAL, existing quota-stop test still passes. No code/tests/Notebook change made.
+
+The rkb-comment repo is not a DevCoveer-resolved local project (`find_projects` returned `not_found`); the shared RKB checkout was dirty and left untouched. Do not claim this proposal is implemented/tested. This is not an owner decision or ACL blocker.
+
+## Source and release pins
+
+PR #1 remains OPEN/unmerged at `6faf235d408c7b009181104e00bc9aae75f1ffa5` at entry to this docs update. Exact executable blobs: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`. Existing CI #352 / run `51893663014`, job `160440709982`, passed 144/144 on prior executable commit `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`; no current-head code CI is claimed. Next-version assembly remains this window's Global Driver responsibility; take only the smallest ready, tested, compatible set via existing `launch-intent.json`.
+
+## Safety / cadence
+
+12-minute / 15-start pilot unchanged. This window: VK API requests0, VK writes/comments/posts/replies0; no Kaggle push/run, Dataset mutation, inference, PG restore/SQL/BGE, production DB access, credential/ACL changes, PR merge or deployment. Full goal remains active; `goal_done=false`.
+
+---
+
+# SUPERSEDED OVERRIDE — v32 PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed)
 
 **Launcher window/job:** `91c8648a-bf9e-4ac9-b976-bee6a0f061ed`, lane `comments`. The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read (628 messages, terminal) before project tools; the resulting heartbeat is `1798303969.575869`. Global driver, PG steward and FIOO were independently taken over after stale >5-minute heartbeats; e4 explicitly handed those roles to this window. This window also owns FQO independently.
 

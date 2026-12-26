@@ -5467,3 +5467,50 @@ The owner asked to make next-version assembly accountability explicit without ad
 - Use the existing `launch-intent.json` cutoff to pin and build/push that exact tested snapshot; follow existing CI/build/provider/inner-run/checkpoint evidence to outcome. Post-cutoff changes belong to a later snapshot.
 - Merge and deployment are separate and still require the owner's explicit request.
 - This is documentation/policy only. No code, Notebook, tests, CI run, Kaggle/Dataset, PG/SQL/restore/BGE, inference, VK, credential/ACL, merge or deployment action was performed. PR #1 remains open/unmerged. v32 remains provider COMPLETE / inner PARTIAL; Dataset v8 remains the valid resumable checkpoint; PG NOT READY; FIOO NOT GRADUATED; VK writes=0; `goal_done=false`.
+
+
+## 9.130 — Window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f: Global Driver + PG stewardship; v32 recovery analysis and exact mount-attestation gap — 26 December 2026
+
+### Coordination, role ownership and cadence
+
+- This window completed repeated full reads of canonical Slack root `C0C8RT9JB2P/1798199123.337329`; the last post-collision read returned 638 messages, `has_more=false`, empty cursor. START: `1798304089.189739`; PG-role claim: `1798304602.339749`; PG evidence heartbeat: `1798304714.899029`; global-driver takeover/heartbeat: `1798304753.984529`.
+- The preceding PG heartbeat from window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` was stale by >5 minutes at claim, so this window took PG stewardship independently. The prior global-driver update `1798304400.381629` was 5m26s old at takeover; this window took global driver and next-version assembly accountability. These are separate ownerships.
+- A later FQO/FIOO claim collision was reconciled by the first-live-claim rule: window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` had earlier claims `1798304927.603959`; this window's later claims `1798305000.172489` were withdrawn by HANDOFF `1798305009.007499`. FQO/FIOO remain with 91c8648a; this window does not duplicate those workstreams.
+- The owner-approved 12-minute / 15-start pilot remains in force. No cadence change.
+
+### Main monitor and recovery guard — unchanged v32 / Dataset v8
+
+- Main private kernel `zigomaro/rkb-vk-comments-monitor` ID `154177798`, Notebook v32; outer run `rkb-vk-comments-monitor-261226v32p3dbbd1`; inner run `rkb-vk-monitor-20261226T152934Z`; job `job_e5cb4e010390c6c6dc42a92c`; operation `op_f522b33b146dc87489078635`.
+- Provider/job COMPLETE/succeeded; inner monitor PARTIAL at `monitor_wall_triage/opencode_invalid_output`: `opencode/flint-v1.1-free` returned a mismatched `post_id` for post 3184. It is not a comparable full cycle.
+- Latest valid resumable state remains Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`, READY; exact official SDK readback 1,949,696 bytes / SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`; SQLite integrity `ok`; `runs.metrics_json` exactly matches the receipt. No new Dataset publication or run in this window.
+- Recovery snapshot continues to report `safe_to_start_new_side_effect=false` due operation `op_af12268caf11256be88915fe`, seq `85357`, request key `native:b8aaebf2215e903a168a9986e2af1308`, project `regional-knowledge-base`, plane `project_action`, operation `job_start`, state `started`, `finished=null`, no `job_id` or `work_id`. Repeated `operation_get` returned the same state and `operation_result` was empty/complete. This operation is UNKNOWN; it was not retried, replayed through another surface, cancelled, or assumed terminal. No Kaggle side effect is allowed while the guard remains false.
+- Exact current PR #1 HEAD at this update is `6faf235d408c7b009181104e00bc9aae75f1ffa5`, OPEN/unmerged. Executable blobs are unchanged: module `prototype/vk_monitor.py` `853d20fd826cf2a970fe6ec32e77196cc279052f`; Notebook `notebooks/vk-monitor-prototype.ipynb` `257bf7bc5ab9d96e3cf341a08ceff2927255a426`; monitor tests `tests/test_vk_monitor.py` `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`; Notebook wiring tests `tests/test_notebook_wiring.py` `ffd240f66464bad847d8a40bec7c4dd97e55980c`. The latest existing exact executable CI evidence remains commit `dc0820e00b0dc2c72bccfdb8f1695782bd949f77`, run `51893663014` / job `160440709982`, 144/144 tests; it does not certify this later docs-only HEAD. No new CI is claimed.
+
+### PG→OpenCode — independent source-chain confirmation, NOT READY
+
+- Current upstream `onedayonemasterpiece/regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` was confirmed unchanged.
+- Producer source evidence:
+  - `scripts/production/bge_kaggle_controller.py`, blob `bbe5bcd16afda8c1ea38c9946d7e374af7211d8e`: `notebook_snapshot()` returns controller-known run ID and Notebook `metadata.current_version_number`; Stage0 preflight uses Dataset metadata/files before push. It does not observe the actual mounted source-Dataset version in the launched run.
+  - `src/regional_knowledge/kaggle_stage0_dataset.py`, blob `8271f9424cfcbf0b3e9b659d83446a6c7262071d`: `_observation()` reads Dataset `current_version_number` from provider metadata, not an actual run-scoped mount observation.
+  - `scripts/production/bge_wss_transport.py`, blob `4116cd844cf92949d0277a6433cf6f7961fb42e6`, authenticated ATTACH sends run ID / launch nonce / runtime incarnation and `observe_environment()`; `src/regional_knowledge/kaggle_environment.py`, blob `e3328985722d5d1acb65e68e9c6d7f0aabfbb034`, reports Python/ABI/OS and UID/GID/accounts only.
+  - `src/regional_knowledge/kaggle_recovery_dispatch.py`, blob `80d929d88bab96e22359730eb8ceaf73675fe96a`, currently issues a signed exact-version `download_ticket` only; no run-bound `dataset_base + dataset_observation`.
+- Consumer source evidence:
+  - `src/regional_knowledge/kaggle_recovery_phases.py`, blob `0dcaf302d0690f339aab585f4ffbaeba0647a81f`, accepts the paired `dataset_base + dataset_observation` and passes it to native restore; without the pair, it follows ticket-only transfer/preparation.
+  - `tests/test_kaggle_recovery_phases.py`, blob `d347bc52aa3756bfdf270344ae3ebe20df02db21`, test `test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation` explicitly confirms ticket transfer without either mount-attestation field.
+  - `src/regional_knowledge/kaggle_pg_snapshot_native.py`, blob `ee205dccc8b87e8af0dd51130dd89330cb600cf2`, requires the run-bound DatasetBasePin and independent observation (Dataset ref/version, Notebook version, run ID) and verifies mounted bytes/journal before native restore.
+- Conclusion remains PG NOT READY. The gap is in the producer/transport evidence chain, not in the rkb-comment Notebook's PG search binding alone. Do not infer the mounted Dataset from preflight metadata, transfer ticket, path or second attach; do not fabricate WSS capability or weaken native verification. No restore, PG SQL, BGE or local PG search was performed; candidate `vk:-182466768:1390` remains pending/unavailable, not `not_found`.
+- Smallest next discriminator: identify a provider-supported read-only observation of the original mounted Dataset, or an authenticated receipt from the original attach, bound to this run's ID, Notebook version, Dataset ref/version and mount path. Only then change the existing producer→WSS→consumer contract and add its integration regression.
+
+### Monitor triage-stop review — proposal only, no code change
+
+- On the v32 path, `opencode_invalid_output` is tied to one post whose returned `post_id` mismatched the requested post ID; the existing state keeps that post `new_pending` and records an audit error.
+- Current `collect_wall()` in module blob `853d20fd826cf2a970fe6ec32e77196cc279052f` catches all `TriageUnavailable`, sets source `stop_reason`, and breaks the post loop. `run_preview_cycle()` then copies that stop reason and breaks the monitor-source loop. Thus one item-local validation error can suppress later independent wall sources for this run.
+- A minimal candidate change is limited to the exact `opencode_invalid_output` case with no `retry_after_ms`: keep the audit and `new_pending` row, count the failed attempt against the existing source budget, continue the existing post queue, and increment the run-level error count so the run remains PARTIAL (`completed_with_errors`) rather than falsely COMPLETE. All quota, timeout, transport, VK rate/request-budget and other stop reasons remain fail-closed.
+- Acceptance test must show: malformed post remains `new_pending`; its error is audited; subsequent valid post(s) in the same source and a later independent source still progress; `opencode_triage_errors=1` and run-level `errors=1`; final status PARTIAL; existing `provider_free_limit` stop regression remains unchanged. This must not change prompts, UR-025, shortlist fields, model routing, retries, or add state/infrastructure.
+- No implementation or test change was made. `find_projects({query:"rkb-comment"})` returned `not_found`; the only local project resolves to a shared dirty `regional-knowledge-base` checkout, which was left untouched. No isolated local test environment for the rkb-comment branch was available through the current DevCoveer project address. This is an execution-environment limitation, not an owner authorization request. Do not claim the proposal is implemented or validated.
+
+### Safety and continuation
+
+- This window's VK API requests: 0; VK writes/comments/posts/replies: 0. No Kaggle push/run, Dataset mutation, inference, PG/SQL/restore/BGE, source/credential/ACL mutation, PR merge or deployment. Shared dirty RKB checkout left unchanged.
+- Next: observe/reconcile only `op_af12268caf11256be88915fe` until the recovery guard is safe; then work from the latest valid Dataset v8 and exact current PR pins. In parallel, obtain the authentic upstream mount-observation capability and independently validate the item-local error recovery regression before selecting it for the next executable snapshot.
+- FQO/FIOO remain owned by earlier live claim `91c8648a`; do not duplicate. Goal remains active; `goal_done=false`.

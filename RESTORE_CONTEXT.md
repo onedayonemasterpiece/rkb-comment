@@ -1,4 +1,31 @@
-## Current execution override — 26 December 2026 (window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed; v32 terminal PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED)
+## Current execution override — 26 December 2026 (window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f; v32 PARTIAL; Dataset v8 READY; recovery guard UNKNOWN; PG NOT READY)
+
+Canonical Slack root `C0C8RT9JB2P/1798199123.337329` was repeatedly read in full; final read after role-claim collision returned 638 messages, terminal `has_more=false`, empty cursor. This window holds Global Driver and PG steward independently. PG claim/heartbeat `1798304602.339749` / `1798304714.899029`; Global Driver takeover `1798304753.984529`. Window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` retains FQO/FIOO through earlier first-live claim `1798304927.603959`; this window withdrew its later overlapping claim.
+
+### Main monitor and guard
+
+v32 remains provider COMPLETE / inner PARTIAL at `monitor_wall_triage/opencode_invalid_output` for a mismatched post_id on post3184. Latest valid input remains Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@8`: 1,949,696 bytes, SHA-256 `1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d`, exact SDK readback and integrity/metrics reconciliation. No newer monitor run or checkpoint was created in this window.
+
+Recovery guard remains `safe_to_start_new_side_effect=false`: operation `op_af12268caf11256be88915fe`, seq85357, `job_start`, request `native:b8aaebf2215e903a168a9986e2af1308`, state `started`, `finished=null`, no job/work ID; `operation_result` is empty. Treat as UNKNOWN, do not repeat or cancel, and do not start a Kaggle side effect until its exact outcome is resolved.
+
+### PG producer/consumer evidence — still NOT READY
+
+Current upstream `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa`:
+- controller `bbe5bcd16afda8c1ea38c9946d7e374af7211d8e` and Stage0 `8271f9424cfcbf0b3e9b659d83446a6c7262071d` expose Notebook/Dataset metadata preflight, not actual run-scoped mounted Dataset identity/version;
+- WSS transport `4116cd844cf92949d0277a6433cf6f7961fb42e6` ATTACH conveys run/nonce/incarnation plus generic runtime environment; environment observation `e3328985722d5d1acb65e68e9c6d7f0aabfbb034` has no Dataset mount identity;
+- dispatcher `80d929d88bab96e22359730eb8ceaf73675fe96a` supplies only a signed `download_ticket`;
+- consumer `0dcaf302d0690f339aab585f4ffbaeba0647a81f` and native factory `ee205dccc8b87e8af0dd51130dd89330cb600cf2` require authenticated same-run DatasetBasePin + independently observed Dataset ref/version, Notebook version and run ID, followed by mounted-byte verification; ticket-only regression test `d347bc52aa3756bfdf270344ae3ebe20df02db21` confirms no observation fields are present.
+No source in the inspected path provides the required original-mount observation. Do not infer it from preflight/ticket/path or do a second attach. Main PG remains NOT READY; Preview candidate `vk:-182466768:1390` remains pending/unavailable, not `not_found`.
+
+### Monitor invalid-output handling — review, not implementation
+
+The current module `853d20fd826cf2a970fe6ec32e77196cc279052f` treats every `TriageUnavailable` in `collect_wall()` as a source stop; the outer monitor-source loop then stops too. For the v32 mismatched-post-ID failure, the affected row remains `new_pending` and audited. Candidate narrow behavior: only exact `opencode_invalid_output` with no retry metadata continues through the existing queue, charges the existing per-source attempt budget, retains the row as `new_pending`, and increments run-level errors so the cycle remains PARTIAL. All other provider/VK stops remain unchanged. A regression must prove later same-source and later-source progress, retained pending/audit, errors=1, PARTIAL result and unchanged provider-free-limit stop. No code or tests changed; rkb-comment was not DevCoveer-resolvable as a local checkout, and the shared RKB checkout was left untouched.
+
+PR #1 remains OPEN/unmerged; exact executable pins at this checkpoint: module `853d20fd826cf2a970fe6ec32e77196cc279052f`, Notebook `257bf7bc5ab9d96e3cf341a08ceff2927255a426`, monitor tests `ea5f354981271bee80f0b2e3d90bebc4cdb9ef88`, wiring tests `ffd240f66464bad847d8a40bec7c4dd97e55980c`; no new CI, code or monitor-run acceptance is claimed. VK writes0. Full goal active; `goal_done=false`.
+
+---
+
+## Superseded execution override — 26 December 2026 (window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed; v32 terminal PARTIAL; state Dataset v8 READY; FQO baseline recorded; raw-audit retention UNKNOWN; PG NOT READY; FIOO NOT GRADUATED)
 
 The canonical Slack root `C0C8RT9JB2P/1798199123.337329` was fully read before other project tools (628 messages, terminal); this window's latest evidence heartbeat is `1798303969.575869`. Global driver, PG steward and FIOO were taken over independently after stale heartbeats; e4 later explicitly handed those roles to this window. FQO is also owned independently. PR #1 is OPEN/unmerged; branch `chatgpt/restore-kaggle-control-plane-20261222`, docs HEAD `0c4b0b50ae4b45ff0ce6cdb4867ad44b38c48c32` at this update.
 
