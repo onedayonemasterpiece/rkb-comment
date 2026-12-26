@@ -5143,3 +5143,29 @@ This is a reproduced, pinned producer→consumer contract gap, not a generic pro
 2. On terminal, require all mandatory outputs; exact SQLite bytes+SHA readback; `runs.metrics_json` equal to final run receipt; full metrics including zeros; Preview↔claimed row identity; exact candidate queue persistence. Only then update accepted checkpoint.
 3. Keep PG fail-closed until a supported producer-owned same-run Dataset mount tuple + pin reaches the existing consumer and passes native mounted-byte/PG identity/read-only reader/BGE/gold-set tests.
 4. Keep FIOO not graduated until zero-cost variants, runtime/task capability and real ordinary workload receipts prove fair routing without an unexplained cap. Do not infer execution from intent or catalog labels.
+
+
+## 9.120 — Window 118c30a2-8a49-43df-af6e-1f390880665c: controller source confirms native-download vs mounted-attestation gap — 26 December 2026
+
+### Fresh v31 status readback
+
+- Same single run: `job_6bba636dd447611ef0e27cbd` / `op_3e040f85cc310bf14a6b906c`, RUN_ID `rkb-vk-comments-monitor-261226v31p251bfe`, kernel154177798/version31. Logs through 13:31:20 UTC remain RUNNING with empty failure_message; no inner output, run receipt, SQLite checkpoint, Preview outbox or triage audit appeared. No new Dataset or launch.
+- Latest exact `launcher-events.jsonl`: 78,322 bytes / SHA-256 `e7d389538487c9dc0c17c0a05aeba39b00b6468e60858d9d10e981b2a0ad7d6e`; `status-history.jsonl`: 27,245 bytes / SHA-256 `30b4dd985e490c52a8020b9db0db59b7ca4f25bc0f8042a8792292aa297cc97a`. Run directory still contains only status/event logs, launcher, intent and carried input; v30/Dataset v6 remains latest valid checkpoint.
+
+### Source-of-truth correction for PG mount attestation
+
+A further read of the controller and launch assembly confirms that current design intentionally restores through an exact-version native download, not through an independently attested mounted Dataset:
+- Controller `scripts/production/bge_kaggle_controller.py` blob `bbe5bcd16afda8c1ea38c9946d7e374af7211d8e`: `notebook_snapshot()` lines167–174 returns RUN_CONFIG run_id and `metadata.current_version_number`; no Dataset mount version/ref. At launch lines442–495, the controller sets `kernel-metadata.json.dataset_sources` only to `target_spec.stage0.dataset_sources`. Explicit source comment lines491–492: provider mount metadata does not attest exact Dataset version, so restore uses a version-qualified native download.
+- `src/regional_knowledge/kaggle_stage0.py` blob `eb462dc30dd8511bb8249419ec1871029bee2627`, lines165–170: Stage0 dataset_sources are computed from version-qualified Stage0 download locators; these are pre-Notebook Stage0 dependencies.
+- `src/regional_knowledge/kaggle_target_runtime.py` blob `115e3d9a1b36a0d6200a2ffeeae01b5ec3b78e8d`, lines26–56: `TargetLaunchSpec.dataset_checkpoint` is a distinct typed field. `src/regional_knowledge/kaggle_target_launch.py` blob `f135d6efa7797744b40abadab74e3d3144c1f839`, lines129–139: it goes into target runtime config separately from Stage0 config; it is not automatically added to kernel metadata dependencies.
+- Thus the exact-version `download_ticket` in dispatcher `80d929d88bab96e22359730eb8ceaf73675fe96a` authenticates a native file transfer, but does not prove that the exact Dataset was mounted during the Notebook run. Current dispatcher does not carry the separate `dataset_base` + `dataset_observation` fields accepted by consumer `0dcaf302d0690f339aab585f4ffbaeba0647a81f`; the native verifier `e4fb5152a43d2950dcee45dc62b9f9527aaef4b6` requires the actual same-run mounted tuple. Contract test `d347bc52aa3756bfdf270344ae3ebe20df02db21` confirms the current ticket-only prepare frame.
+
+This corrects the interpretation of §9.119: do not treat this as a trivial missing-field mapping. There is no proven source for a genuine original-attach observation in the current controller path. Stage0 preflight checks version/file readiness before launch; it is not a run-bound mount observation. The intended Dataset pin, a Notebook slug, current metadata version, download ticket, or a second attach are not substitutes. The minimal safe next design step is to identify a provider-supported original-attach owner/receipt that can bind actual Dataset ref/version to Notebook version, run_id, launch_nonce and runtime_incarnation. Only then carry the verified pair to the existing prepare consumer and add exact-match plus missing/mismatched/forged-frame tests. Do not invoke KaggleHub resolver or second attach to probe. If no such supported path exists, keep PG fail-closed; no dispatcher-only change, native restore, PG startup, BGE or SQL.
+
+### Proposal posted
+
+Posted a concise evidence-backed [PROPOSAL] in the canonical Slack root at message `1798291870.164439`: keep no-change/fail-closed as safe alternative; seek source from original provider attachment; no code mutation. Requested peer independent review.
+
+### FIOO and acceptance
+
+FIOO remains NOT GRADUATED. Intent expected pool size8 / seven static candidate IDs is not execution/cost/capability evidence; no physical inference receipts. Local PG funnel remains16 planned /0 actual OpenCode local-PG calls /0 PG executions /0 passages; four Preview candidates pending/unavailable. No paid calls, quota probes, second attach, restore/SQL or VK writes. Full goal remains active; `goal_done=false`.
