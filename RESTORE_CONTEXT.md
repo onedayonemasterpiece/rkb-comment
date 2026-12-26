@@ -1,3 +1,35 @@
+## Current execution override — 26 December 2026 (window e4b63396-aa82-451f-8c64-97c1513c9808; v32 terminal PARTIAL; state Dataset v8 READY; PG NOT READY; FIOO NOT GRADUATED)
+
+The canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before other project tools (610 messages, terminal); global driver, PG steward and FIOO claims were taken over independently after >5-minute stale heartbeats. Post-claim reread confirmed no successor. This window's durable Slack result is message 1798302469.409219; latest heartbeat 1798302591.889909. PR #1 remains OPEN/unmerged on branch chatgpt/restore-kaggle-control-plane-20261222.
+
+### Exact v32 terminal state
+
+Existing kernel zigomaro/rkb-vk-comments-monitor ID154177798/version32; outer run rkb-vk-comments-monitor-261226v32p3dbbd1; inner run rkb-vk-monitor-20261226T152934Z; job job_e5cb4e010390c6c6dc42a92c / operation op_f522b33b146dc87489078635. Job succeeded/exit0; provider COMPLETE; 11 outputs downloaded, missing_required_files=[] and download_error=null. Inner run is PARTIAL at monitor_wall_triage/opencode_invalid_output because post3184 from opencode/flint-v1.1-free returned a mismatched post_id. No active/unknown main Kaggle run. This is not a full comparable cycle.
+
+Executable launch pins: Notebook blob 257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commit f189cef96ac76d80c3ff96902f88a9be078c6f99. Input Dataset v7 exact readback: 1,839,104 bytes / SHA-256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Output SQLite: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; launcher readback_status=exact_receipt_match and run_rows=1. Inspected launcher code enforces equality of stored runs.metrics_json and inner run receipt metrics.
+
+Monitor metrics: guide registry209 (communities110/profiles99); monitor communities/profiles selected14/14 and scanned3/3; wall6 pages/532 items/8 skipped/6 new posts; prefilter5 pass/1 reject; OpenCode triage5 attempted/4 assessed/1 invalid output; keep/maybe/exclude1/1/2; UR-025 pass1/reject0; one claimed Preview candidate. Crawler discovered20 sources, 20 sample attempts/17 completions/85 sample posts; source triage17/17/0 errors. Communities sample6/6/30 posts; profiles14/11 completed/3 blocked/55 posts, profile root1 scanned, community roots0. Profiles460→480, profile backlog345→351 (+6); community backlog73→67 (-6); review backlogs community8→9/profile39→45. OpenCode23 physical text calls/22 successes/1 timeout/0 quota; runtime catalog unavailable HTTP403, fallback pool8. Local PG2 intents planned/0 actual local OpenCode calls/0 executions/0 passages. VK requests47; writes/comments/posts/replies0.
+
+### Current persisted state — Dataset v8 READY
+
+Existing private state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@8 is READY. Publisher job job_7c99771a6dfda6834c8a35e6 / operation op_4f53f9658f181078eb781b2e, request key rkb-comments-state-v8-publish-v32-e4b63396-attempt2, exit0/succeeded. Intent file artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261226v32p3dbbd1/state-dataset-v8-intent.json is status=verified; official SDK dataset_download_file readback exact: 1,949,696 bytes / SHA-256 1d70448d75936fd3ceee1339b28f9516964412efd451fcc41b67f996c0fec96d; sqlite_integrity=ok; runs_metrics_exact=true; v7 retained; delete_old_versions=false. This is a resumable state checkpoint; the inner monitor remains PARTIAL. The one Preview candidate vk:-182466768:1390 passes UR-025 but remains local RKB unavailable/pending. Keep pending, not not_found.
+
+### PG→OpenCode
+
+PG NOT READY. Current inspected upstream regional-knowledge-base/main SHA 3094559c08d260266079f854112a73fc498547aa requires dataset_base and dataset_observation together for the native prepare branch. Existing fallback download_ticket plus factory.prepare is transfer-only and does not prove a same-run mounted DatasetBasePin. The exact upstream test test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation exercises the ticket-only path. Inspected current producer/WSS paths do not emit the authenticated same-run mount observation pair. No safe local workaround or fabricated WSS capability. Next: identify supported provider/controller mount-version observation and then add the smallest producer/consumer contract plus integration test. No PG SQL/restore/BGE or local PG search was performed.
+
+### FIOO, source-isolation and remaining acceptance
+
+FIOO NOT GRADUATED: runtime model inventory unavailable/HTTP403; fallback pool8 is not proof of complete unbounded zero-cost discovery or task/cost/vision/tool-call/quality compatibility. No paid inference, paid credential, ACL change or quota-spam. This window did not perform a new v32 post-run Web Search/Web Fetch log audit; preserve prior v30 criterion9 PASS as historical only.
+
+Still outstanding: five comparable complete runs; two consecutive clean post-tuning audited runs; final-five backlog non-growth by type; actual OpenCode→local PG tool calls and passages/source IDs for every eligible candidate; same-run native PG mount attestation/restore/readiness; FIOO graduation; current post-fix source isolation. No merge/deploy. goal_done=false.
+
+**Next:** continue from exact state Dataset v8; correct the invalid post_id handling with the smallest regression at current executable pins; advance/review the upstream authenticated mount-observation producer contract; before any next monitor/lab run reconcile current operation, checkpoint and source pins. Maximum one active/unknown Kaggle run across main and lab.
+
+---
+
+## Superseded prior execution overrides (retained for chronology)
+
 ## Current execution override — 26 December 2026 (window 9f00331c-e43f-428d-b00f-4a63c4add2e4; v32 RUNNING; latest poll 15:37:05Z)
 
 Mandatory canonical Slack read and post-claim reread completed. START 1798296407.178529; global driver/PG steward/FIOO TAKEOVER 1798296648.101579. Peer window 48729d90-fa76-436c-b7bd-378dc16ef565 is an active contributor with independent FIOO/acceptance review, not a competing global/PG/FIOO holder.
@@ -14,7 +46,7 @@ Historical op_7951 retains outcome_unknown in its receipt, but current native re
 
 ---
 
-## Current execution override — 26 December 2026 (window 37bbd09b-de47-4383-b326-7576eca81ebd; v31 provider COMPLETE / inner PARTIAL; state Dataset v7 exact-readback verified; PG NOT READY; FIOO NOT GRADUATED)
+## Superseded execution override — 26 December 2026 (window 37bbd09b-de47-4383-b326-7576eca81ebd; v31 provider COMPLETE / inner PARTIAL; state Dataset v7 exact-readback verified; PG NOT READY; FIOO NOT GRADUATED)
 
 The full canonical Slack root `C0C8RT9JB2P/1798199123.337329` was the first tool call, read to terminal pagination (561 messages, `ok=true`, `has_more=false`). At 16:00 EET, prior substantive heartbeat (~15:54) was stale; global driver, PG steward and FIOO were independently taken over. Post-claim reread found no later competing holder. Slack evidence: START/TAKEOVER `1798293665.377739`, v31 checkpoint heartbeat `1798294333.767599`, redaction failure `1798294496.328819`, v7 verified `1798294758.785309`.
 
@@ -141,7 +173,7 @@ PG remains NOT READY: exact upstream `regional-knowledge-base/main@3094559c08d26
 
 No code, Notebook, test, model, prompt, routing, budget or runtime changes were made. No Kaggle push/run, Dataset upload/publish/download/attach, OpenCode inference/quota probe, PG/SQL/restore/BGE, VK API request/write, credentials/ACL change, PR merge or deployment occurred in this window. VK requests=0; VK writes/comments/posts/replies=0. UR-025 and all acceptance criteria remain unchanged; `goal_done=false`.
 
-## Current execution override — 26 December 2026 (window dce67579-0d48-4666-a57d-31f2777a421d)
+## Superseded execution override — 26 December 2026 (window dce67579-0d48-4666-a57d-31f2777a421d)
 
 Launcher job/window `dce67579-0d48-4666-a57d-31f2777a421d`, lane `comments`. The canonical Slack root was fully read before project tools; START/TAKEOVER at `1798247417.244769`, PG/FIOO evidence heartbeat at `1798247557.712539`, provider-boundary decision at `1798247784.977759`. Full read was terminal with no cursor. Global driver, PG steward and FIOO were independently claimed after the prior checkpoint released them.
 
@@ -159,7 +191,7 @@ No Kaggle push/run or Dataset attach/mutation, inference, PG/SQL/restore/BGE, VK
  
 ## Previous execution override — 26 December 2026 (window f96aefb1; superseded by this window)
 
-## Current execution override — 26 December 2026 (window f96aefb1, 02:07–02:20 EET)
+## Superseded execution override — 26 December 2026 (window f96aefb1, 02:07–02:20 EET)
 
 Latest real monitor checkpoint remains v30 / state Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at provider_free_limit. PR #1 is OPEN/unmerged; exact entry head read from GitHub is b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99; no source/Notebook/test change or CI claim in this window.
 
