@@ -1979,7 +1979,7 @@ def collect_wall(
         "opencode_excluded": 0, "opencode_maybe": 0,
         "opencode_decision_excluded": 0,
         "high_confidence_gate_passed": 0, "high_confidence_gate_rejected": 0,
-        "opencode_triage_errors": 0, "visual_review_pending": 0,
+        "opencode_triage_errors": 0, "errors": 0, "visual_review_pending": 0,
         "shortlisted_posts_saved": 0, "caught_up": False,
     }
     pending_rows = store.pending_wall_work(owner, limit=page_size)
@@ -2137,6 +2137,10 @@ def collect_wall(
                     audit_post(item, source, prefilter, {"decision":"triage_error","reason":exc.reason,
                         "diagnostic":exc.context,"retry_after_ms":exc.retry_after_ms})
                 metrics["opencode_triage_errors"] += 1
+                if exc.reason == "opencode_invalid_output" and exc.retry_after_ms is None:
+                    metrics["errors"] += 1
+                    remaining_budget -= 1
+                    continue
                 metrics["stop_reason"] = exc.reason
                 if exc.retry_after_ms is not None: metrics["retry_after_ms"] = exc.retry_after_ms
                 if exc.context: metrics["stop_context"] = exc.context
@@ -2520,7 +2524,7 @@ def run_preview_cycle(
                     "opencode_assessed", "opencode_keep", "opencode_excluded", "opencode_maybe",
                     "opencode_decision_excluded", "high_confidence_gate_passed",
                     "high_confidence_gate_rejected",
-                    "opencode_triage_errors", "visual_review_pending", "shortlisted_posts_saved",
+                    "opencode_triage_errors", "errors", "visual_review_pending", "shortlisted_posts_saved",
                 ):
                     target = "wall_pages" if key == "pages" else key
                     metrics[target] += result.get(key, 0)
