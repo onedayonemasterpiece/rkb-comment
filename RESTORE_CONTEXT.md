@@ -1,3 +1,9 @@
+## Owner correction — independent Kaggle kernel concurrency (26 December 2026)
+
+The former global one-active-run restriction across the monitor and PG/OpenCode lab is withdrawn. The live rkb-comments Task Launcher goal and the current PG/OpenCode Lab charter permit up to **five independent Kaggle kernel executions account-wide**. Different kernel identities may run concurrently, including the main monitor, the separate PG/OpenCode lab, and independent BGE/backup kernels, subject to available slots and genuine provider/resource limits.
+
+A RUNNING or UNKNOWN result blocks only another dispatch/retry for that **same kernel identity / same target side effect** until its exact run has been reconciled through the official Kaggle CLI/SDK. It does not block a different kernel. Never duplicate an uncertain same-kernel operation; never stop or repurpose an unrelated kernel just to free capacity. Each kernel still has its own source pins, checkpoint, attestation, no-write and quality gates. Historical entries below that describe the former global serialization rule are superseded by this correction.
+
 ## Current execution override — 26 December 2026 (Launcher job 863072ed-9f19-4ff5-9932-c8bb3e3a55db; v32 PARTIAL; Dataset v8 READY; exact PR CI 146/146 PASS; v33 builder not RUN-READY)
 
 Canonical Slack root C0C8RT9JB2P/1798199123.337329 was the first tool call and all pages were read to terminal. This window holds Global Driver only; PG steward/FIOO were explicitly handed to successor 24b62ce9-a571-4cab-8d02-a3da05f7a150; FQO remains independent. Do not duplicate specialized ownership.
