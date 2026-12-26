@@ -3730,3 +3730,17 @@ This entry supersedes the older §9.139 statement that the lab kernel had not be
 - Resume by checking the remaining Python3.12 job first; if it passes, Stage A synthetic PG retrieval gate is green on both supported Python versions.
 - When Kaggle status rate-limit recovers, inspect the existing lab kernel v1 provider state/output bundle; do not repush. It must prove manifest/control/archive hashes, safe TAR inventory and native PG tools before continuing to pg_verifybackup and PG startup.
 - Overall RKB-comments acceptance is still incomplete; PR #1 remains unmerged; VK writes0; `goal_done=false`.
+## 9.142 — Launcher job d6ec56ba-3890-4a73-a468-f8fd75fd4a08: Stage A synthetic PG gold accepted on both runtimes — 26 December 2026
+
+### Stage A exact-head acceptance
+- `onedayonemasterpiece/regional-knowledge-base` PR #975 branch `chatgpt/rkb-pg-stage-a-gold-20261226`, exact head `262b451d6b3a97fb5ed58420e72aa3a20ebe2458`; workflow `51999878271`, terminal completed/success.
+- Python3.13 job `160777347275`: `4608 passed, 42 skipped, 5 warnings in 622.98s (0:10:22)`. Python3.12 job `160777347515`: `4608 passed, 42 skipped, 5 warnings in 639.89s (0:10:39)`. Both pytest steps completed success on the same SHA.
+- The original suite was 4,607 tests; the additional passing test is the Stage A synthetic retrieval gold test, which executes actual `fused_search()` against disposable PG17/pgvector with two synthetic sources, six passages and six internal cases. It verifies passage/source/revision/locator/body/bibliography, source scope, read-only transaction and IDLE state.
+- Test-only fixture corrections explicitly import the base `database` fixture and seed a disposable writer-generation/recovery-state identity (`applied_seq=0`) before fixture INSERTs. Production read-fence triggers remain enabled; no production SQL/runtime behavior was modified.
+- Stage A synthetic SQL/provenance fixture is ACCEPTED on Python3.12 and Python3.13. This does not claim live OpenCode semantic adjudication, local Dataset restore, or Stage C local custom-tool execution. PR #975 remains Draft/open and unmerged.
+
+### Whole-project status remains incomplete
+- The independent private Kaggle lab Notebook `zigomaro/rkb-pg-opencode-lab` was pushed once as kernel version1 via official CLI. Last exact status before provider throttling was QUEUED. Later simultaneous status reads returned HTTP429; that is not a failure/terminal status. Current state after rate limit remains UNKNOWN; no duplicate push/cancel.
+- Dataset `zigomaro/rkb-pg-checkpoints` version1188/private=true verified by authenticated official SDK. Manifest/source-control and expected TAR SHA/size are recorded in §§9.138–9.140. No 8.67GB archive readback, TAR inventory, `pg_verifybackup`, local restore/start, RKB CLI, or actual OpenCode custom-tool call has been proven.
+- Main monitor v32 remains inner PARTIAL; state Dataset v8 remains the last accepted monitor checkpoint; diagnostic SQLite exact byte/SHA still UNKNOWN. Candidate local PG evidence remains unavailable/pending; actual local OpenCode calls/passages0. BGE was RUNNING and main monitor QUEUED at last successful exact status read before HTTP429; no state inferred from throttling.
+- No VK API requests or writes, no Dataset mutation, no PG restore/start, no PR #1 merge, no deployment, no paid inference, no ACL/credential change. VK requests0, VK writes0. `goal_done=false`.
