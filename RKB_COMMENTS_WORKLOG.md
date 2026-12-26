@@ -6025,7 +6025,7 @@ No VK writes, paid inference, ACL/credential change, production PG mutation, Dat
 
 ## 9.150 — v35 terminal checkpoint, zero local-RKB calls, source/CI alignment — 27 December 2026
 
-Launcher job/window: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. This is a verified partial result and handoff, not goal completion. Full canonical Slack thread C0C8RT9JB2P / 1798199123.337329 was re-read through terminal cursor (897 messages, has_more=false); latest observed message at read was 1798327962.279259. Current snapshot generated 2026-12-26T23:33:54Z (27/12/2026, 01:33:54 Europe/Tallinn).
+Launcher job/window: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. This is a verified partial result and handoff, not goal completion. Full canonical Slack thread C0C8RT9JB2P / 1798199123.337329 was re-read through terminal cursor (897 messages, has_more=false); latest message in that read was 1798327912.957829; after that full read this window posted the source-label correction at 1798327962.279259 and the multi-role result at 1798327987.654259. Current snapshot generated 2026-12-26T23:33:54Z (27/12/2026, 01:33:54 Europe/Tallinn).
 
 ### Main monitor v35 — exact terminal and checkpoint
 
@@ -6056,7 +6056,7 @@ Launcher job/window: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. This is a verified 
 
 ### Source/CI and main monitor decision
 
-- PR #1 remains OPEN/unmerged at HEAD `e2d06475b30b36b51493e216c3646242bdee0d38`, 17 commits ahead / 0 behind the v35 source pin `8d4dbb3a1394cdc66b5fe672482bbf3254564ad1`. Its ancestry contains the item-local quota continuation fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier-cost exclusion fix `11eb5494f500684895ce7a565a664efd778be1a4`. Exact current-head GitHub Actions run `52022659867` (#497) is SUCCESS. These are source/CI results, not Kaggle/live retrieval acceptance.
+- PR #1 remains OPEN/unmerged. Code-bearing parent `e2d06475b30b36b51493e216c3646242bdee0d38` is 17 commits ahead / 0 behind the v35 source pin `8d4dbb3a1394cdc66b5fe672482bbf3254564ad1`; it contains quota fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier-cost fix `11eb5494f500684895ce7a565a664efd778be1a4`, with exact-HEAD CI run `52022659867` (#497) SUCCESS. Docs-only commit `09503de68386eed1ee6ae5c3796c2dafca6f03e9` then added Worklog/Handoff/Restore updates; at verification, PR branch HEAD was `09503de...` and docs-only CI run `52025616361` (#498) was QUEUED. No executable source changed in that docs commit. These are source/CI results, not Kaggle/live retrieval acceptance.
 - Main monitor state for next same-kernel push: **BLOCKED**. v35 is reconciled and preserved, but the current first Handoff override carried a no-Dataset-mutation restriction. v35 SQLite has not been promoted to a new input Dataset; reusing v10 would discard the v35 state delta. This window therefore did not publish a Dataset, did not build/push v36 and did not repeat v35. Reconsider only after a permitted, exact checkpoint-promotion path exists; then build from exact PR source pins containing both fixes and attach a version-specific watcher.
 
 ### FQO and role continuity
