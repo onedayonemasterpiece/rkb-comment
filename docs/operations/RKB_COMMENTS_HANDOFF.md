@@ -1,3 +1,36 @@
+# CURRENT OVERRIDE — 27 December 2026, 01:00 EET (Launcher job 7585f1eb-e4e8-4941-9eac-5ade3a39ece9)
+
+## Live execution and role state — exact observation through 23:00:24 UTC
+
+- Canonical Slack thread C0C8RT9JB2P / root 1798199123.337329 has 885 messages; latest complete read returned has_more=false. Window #217 / job 7585f1eb-e4e8-4941-9eac-5ade3a39ece9 was delivered to chat 6b304687-70cc-83eb-b84a-8e5c771aeda9; model_status=progress, last Launcher report 23:00:10 UTC. Its START/Global takeover is Slack 1798326007.910229. It took Global because previous Global result 1798325548.660729 was >5 minutes old.
+- Role liveness is separate from Launcher model status. PG Steward holder b135ada9-8c8a-4b57-9115-7ba4435dfd9b remains live: exact v7 result at Slack 1798325861.430619 (22:57:41 UTC). PG Lab v7 is provider COMPLETE and its exact version-qualified output bundle is reconciled, but the image has no PG17 packages/server tools/pgvector; PG remains NOT READY until a compatible pinned PG17.11 + pgvector0.8.4 runtime and real OpenCode→local tool→SQL→passages evidence exist.
+- FIOO's latest evidence result/handoff is Slack 1798325629.289769 (22:53:49 UTC). At this 23:00:24 UTC snapshot it is >5 minutes old, so FIOO is stale and available for takeover by the next arriving window. Staged multiplier-pricing fix is not yet integrated or live; next action is v35 raw model-attempt/parse/tool ledger review and exact-pinned integration.
+- FQO was explicitly relinquished at Slack 1798325531.415139 (22:52:11 UTC) and has no successor. Window #217 did not take FQO. It remains unowned; next arriving window must claim it while product-relevant. Immediate FQO work is to prepare the stratified read-only audit of attachment-only/media-only exclusions for the next terminal run; no filter/UR-025 change is justified yet.
+- Main monitor v35: kernel zigomaro/rkb-vk-comments-monitor, ID154177798, version35, outer run rkb-vk-comments-monitor-261227v35p8d4dbb. It was pushed once from pre-fix source 8d4dbb3a1394cdc66b5fe672482bbf3254564ad1; Notebook SHA256 743e21ea4d3ec30642c8df737c8f81194147d6b94a890b8732417795285706cb; state Dataset v10 input is 2,433,024 bytes / SHA256 e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56. Exact watcher job job_95633f4d3ed01a634296b07a / operation op_60186a8ef8cea719e0491a39 remains active. Poll14 at 23:00:24 UTC says RUNNING, failure_message absent; required version-qualified outputs and terminal receipt are not yet present. Do not retry/push v35 or build a same-kernel replacement while it is active/unknown.
+- Executable quota-continuation fix 79f4010ca709f190078fbb9fc2dd221c2682c672 passed exact CI run52020517906/job160843558131, compileall and 150/150 tests. v35 predates this fix. After exact v35 terminal/output reconciliation, next monitor Notebook must embed the tested 79f4010c source; CI alone is not live acceptance.
+- FIOO staged cost correction: non-empty cost.multipliers must not be treated as zero cost when base text rates are zero. Adversarial test was RED at pool14 vs expected13, GREEN after one-line staged fix; 125 staged monitor/wiring tests pass. Staged Notebook SHA256 42de341de02a5a9ea2059f664cdde482033929691588fc35dc9ecda97aa639a2. Not current PR or live run. Catalogue HTTP200/93 models/9 explicit-zero base-price candidates is discovery only, not runtime/tool qualification.
+- FQO recall evidence: deterministic prefilter rejects only no-visible-text; media-only attachments without textual anchor may be dropped before vision. Audit records IDs/source/date/prefilter category/attachment type/duration, not media itself. No denominator-backed candidate-vs-baseline holdout exists; false-negative status remains UNKNOWN. Review actual IDs from the next completed run, keep UR-025 unchanged.
+- Local PG product acceptance is still absent: do not count Python prefetch, planned query or external ChatGPT MCP as OpenCode→restored local PostgreSQL. Historical telemetry recorded local Kaggle RKB search requests=0, planned=14, unavailable=8, not-searchable=2; 14 is unexplained telemetry, not a cap.
+
+## Operating contract and docs updated on this branch
+
+- New [Window Lifecycle and Execution Reliability](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md) defines the window/role/provider lifecycle, four role evidence feeds, Notebook value loop and prior failure patterns.
+- AGENTS.md aligned by commit 55c4a26b0453071724ef2bc9b4c1b95d6d47f653: first tool call is complete Slack read; four independent result owners with per-role liveness; up to five independent Kaggle kernels; persistent 12-minute cadence.
+- Experiment Flow aligned by commit 801fb2f77f2f70bd352303f01daf8b420a3d11fa: 12-minute cadence is standing until verified outcome or owner change, not a 15-start pilot.
+- Worklog §9.148 appended by commit c701f5e52509ccdf478238ba29a0920c02d659b8. Its entry preserves FQO result and the exact role/run evidence above.
+- Earlier Worklog §9.147 and historical Handoff overrides remain below as history; do not treat them as live state.
+
+## Next actions by role
+
+1. Global Driver (#217): continue observing the same exact v35 watcher to terminal; verify all required /35 outputs, hashes and semantic receipts. Do not issue a duplicate push. Only after v35 reconciliation build the smallest exact-source Notebook containing commit 79f4010c.
+2. PG Steward: solve the missing compatible PG17.11/pgvector0.8.4 runtime and then prove the direct OpenCode local-tool→SQL→passages path; keep lab and main monitor acceptance distinct.
+3. FIOO: because the last evidence is older than five minutes, next incoming window takes over. Inspect v35 raw model ledger, qualify candidates individually, integrate the multiplier correction using exact source pins, and retain resumable work on quota exhaustion.
+4. FQO: take over from no-holder state; prepare stratified audit for media_only_without_textual_anchor when v35 terminal outputs become available. No filter change before holdout evidence.
+
+Safety remains: VK writes/comments/posts/replies=0; paid inference=0; no ACL/credential change; no production PG mutation; no Dataset mutation from this audit; no PR merge/deploy. PR #1 remains OPEN/unmerged; goal_done=false.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026, 00:55 EET (Launcher job 9a7b2c01-f928-455d-94fa-7a50b4c76e67)
 
 ## Fresh state — supersedes the older 26 December 23:34 override
