@@ -1,6 +1,20 @@
 # RESTORE_CONTEXT — rkb-comment
 
-## Historical execution override — superseded by 20:47 EET on 25 December 2026
+## Current execution override — 26 December 2026 (window f96aefb1, 02:07–02:20 EET)
+
+Latest real monitor checkpoint remains v30 / state Dataset v6 READY; provider COMPLETE, inner monitor PARTIAL at provider_free_limit. PR #1 is OPEN/unmerged; exact entry head read from GitHub is b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor a3d8e0ddef6b981fad541b50e0be34990b088b99; no source/Notebook/test change or CI claim in this window.
+
+At exact upstream regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa, the producer sends only a signed download_ticket. The launch's DatasetCheckpoint already reaches the native worker, and the worker has a fail-closed dataset_base + dataset_observation branch which invokes existing NativeSnapshotFactory.prepare_dataset_base(). But no producer currently supplies the independent provider-attached Dataset ref/version/mount observation. _dataset_verify verifies ticketed archive bytes and echoes checkpoint-declared identity; it is not evidence of the actual /kaggle/input mount. The exact regression test currently asserts the missing observation pair. Controller notebook_snapshot binds Notebook version to run source, not Dataset version/path. Native consumer still requires the exact run, Dataset ref/version, Notebook version and mounted file bytes at /kaggle/input/<dataset_slug>.
+
+Official KaggleHub current-main source exposes a possible provider response (versionNumber and mountSlug for a version-qualified ATTACH_DATASOURCE call), but the installed runtime package version and mountSlug/path equality are UNKNOWN. No fabricated pin, Python adapter, external MCP fallback or generic restore. A bounded proposal is in Slack; no implementation until independent review and a distinguishing provider/path test. PG remains NOT READY: 16 planned intents / 0 local OpenCode invocations / 0 PG executions / 0 passages; four eligible candidates pending/unavailable.
+
+FIOO remains NOT GRADUATED. The host catalogue returned 96 entries / nine free-marked; returned model rows have verifiedAt=null and provider telemetry remains lastObservedAt=null / probesPerformed=false. Catalogue flags do not prove price, clean runtime, task capability or quality. V30 raw49 attempts predate explicit task_type telemetry; no post-fix ordinary run receipt or inference probe was performed.
+
+Full Slack root was read before project tools (398 messages; post-claim reread405; post-review read406). This window claimed global driver, PG and FIOO after stale/released owners; key Slack entries: START/claims 1798243694.510249, PG/FIOO review 1798243916.042369 and provider finding 1798243978.392839. Recovery snapshot uncertain_operations=[]; shared regional-knowledge-base workspace remains dirty with peer-owned v31 staging and unrelated source-url work; untouched.
+
+No Kaggle push/run, Dataset transfer/publish, inference, PG/SQL/restore/BGE, VK API/write, ACL/credential change, merge or deployment. VK requests0, writes0. Goal active; goal_done=false. See root Worklog §9.92 and current Handoff for exact source pins and next action.
+
+## Historical execution override — superseded by 26 December 2026 02:20 EET (window f96aefb1)
 
 The latest real monitor result remains Kaggle v30: provider COMPLETE, inner monitor PARTIAL at `monitor_wall_triage/provider_free_limit`; exact persistent input is existing state Dataset v6 READY. Run `rkb-vk-comments-monitor-261225v30bfc620` / inner `rkb-vk-monitor-20261225T162847Z`; SQLite 1,572,864 bytes, SHA-256 `2da5273146163a4e653578b7c0490b476ea8aa2ecf2904835a1d825bc23253e4`; launcher receipt `ecffca2b04301cc3d70e355258ac37f32f2449d7214f0d45be94a3940dec9936`. See `RKB_COMMENTS_WORKLOG.md` §9.64 for full counters and §9.65 for this window's integration findings.
 

@@ -1,3 +1,11 @@
+## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window f96aefb1)
+
+PR #1 remains OPEN/unmerged; executable code anchor a3d8e0ddef6b981fad541b50e0be34990b088b99 (142/142 tests on exact code head). Latest run remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run. Monitor/crawler metrics and queue decisions are unchanged from the prior checkpoint.
+
+PG NOT READY: current producer still dispatches only download_ticket, while the existing consumer's fail-closed DatasetBasePin/native restore path requires actual same-run provider Dataset ref/version, Notebook version, run ID and exact mount path observation. Target checkpoint already reaches the worker; producer observation is missing. KaggleHub attach result is a possible source, not runtime proof: installed version and mountSlug→/kaggle/input/<dataset_slug> equality are UNKNOWN. No restore or PG calls. Local funnel16 planned / 0 actual OpenCode calls / 0 PG executions / 0 passages; four candidates pending/unavailable.
+
+FIOO NOT GRADUATED: host catalogue96 / nine free-marked, but runtime/cost/capabilities are unverified; v30 raw49 calls predate task_type telemetry and post-fix ordinary receipt remains outstanding. No inference probe. Shared dirty workspace and peer v31 staging untouched. No Kaggle/Dataset/PG/SQL/VK/ACL/credential/merge/deploy side effects; VK writes0. Goal active; goal_done=false. See Worklog §9.92 and current Handoff.
+
 # rkb-comment
 
 > **Active Task Launcher goal:** `rkb-comments`. Read and continuously update the [canonical handoff](docs/operations/RKB_COMMENTS_HANDOFF.md) and append discoveries/decisions to the [worklog](docs/operations/RKB_COMMENTS_WORKLOG.md); read the [goal contract](docs/operations/SHORTLIST_GOAL.md) each window. Task Launcher interval: 15 minutes; overlapping windows and shared-thread handoff are intentional. The goal prepares the shortlist only; final comment writing and publishing are downstream.
@@ -34,7 +42,7 @@
 - [Целевая архитектура handoff](docs/approaches/2026-12-22-shared-state-and-scheduled-handoff.md) — future incremental inbox в DevCoveer; текущий crawler получает предыдущую SQLite через private Kaggle input Dataset, а автоматическое сохранение/версирование следующего checkpoint ещё требует отдельной приёмки.
 - Сохранённые сводки прежних обсуждений не являются полным оригинальным транскриптом. Восстановленные из них пункты требований явно помечены как пересказ.
 
-## Current monitor / PG / FIOO checkpoint — 26 December 2026 (window adbce011)
+## Previous monitor / PG / FIOO checkpoint — 26 December 2026 (window adbce011; superseded by f96aefb1)
 
 PR #1 remains OPEN/unmerged. Accepted executable anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99` (GitHub Actions run `51864760873`, job `160347774925`, compileall +142/142 tests). The code now writes per-call `task_type` and `variant=null` to raw OpenCode attempts; **v30 is a pre-fix receipt** and all 49 historical raw rows lack task_type. Its 49-attempt rollup totals 37 success / 8 quota / 2 timeout / 2 invalid JSON with aggregate task split source25/post22/vision2. Post-fix raw-row behavior still needs a real workload receipt.
 
@@ -150,8 +158,13 @@ The current RKB source architecture requires run-scoped Dataset attestation, mou
 The full dated source trace and next checks are in [RKB_COMMENTS_WORKLOG.md §9.65](RKB_COMMENTS_WORKLOG.md). The goal remains active; no PG/VK writes, new Kaggle run, merge or deploy.
 
 
-## Latest continuation checkpoint — 26 December 2026
+## Previous continuation checkpoint — 26 December 2026 (superseded by f96aefb1)
 
 Latest real monitor remains v30 / Dataset v6 (provider COMPLETE, inner monitor PARTIAL at provider_free_limit). Exact-source review found no new cursor/retry/fairness defect; current stable-ID resume and source/relationship rotation tests remain in place. V30 crawler effective pending backlog rose by 8 because 18 new community sources were discovered while seven community samples were assessed; profile backlog fell by 6. Preserve crawler-first scheduling and resumable queues; do not tune from one partial run.
 
 PG remains NOT READY pending actual same-run provider Dataset mount observation via existing dataset_verify. FIOO remains NOT GRADUATED pending a post-fix raw-call receipt and runtime/cost/capability evidence. See Worklog §9.91, current handoff and Restore Context §9.91. Goal active; goal_done=false.
+
+
+## Latest continuation checkpoint — 26 December 2026 (window f96aefb1)
+
+The independent PG review confirms a producer→consumer gap: the existing native consumer is fail-closed and ready to consume an independently attested DatasetBasePin, but the current dispatcher sends only a signed download_ticket. A version-qualified KaggleHub ATTACH_DATASOURCE response may expose actual versionNumber and mountSlug; installed version and exact native mount-path equality remain unknown. PG stays NOT READY; no implementation or restore occurred. FIOO remains NOT GRADUATED pending live zero-cost/task-specific evidence. See [RKB_COMMENTS_WORKLOG.md §9.92](RKB_COMMENTS_WORKLOG.md) and current handoff. Goal active; goal_done=false.

@@ -1,3 +1,15 @@
+## Latest operational status — 26 December 2026 (window f96aefb1; PG producer/consumer and provider-mount review)
+
+PR #1 remains OPEN/unmerged; exact entry head was b4059c2b305819a1548345df2936a793d4fbff5c. Accepted executable anchor is a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873 / job 160347774925, compileall and 142/142 tests on that exact executable head); this window did not change code, Notebook or tests and claims no CI for its docs checkpoint.
+
+Latest data remains v30 / state Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; it is not a comparable complete run. The prior monitor/crawler metrics, intake/capacity decomposition and no-tuning decision remain unchanged. No new monitor/crawler cycle occurred.
+
+PG NOT READY: at upstream main@3094559c08d260266079f854112a73fc498547aa, prepare dispatch supplies only signed download_ticket; target DatasetCheckpoint already reaches the worker, which has an existing fail-closed dataset_base + dataset_observation → prepare_dataset_base branch, but no producer supplies actual run-bound provider Dataset ref/version/mount evidence. _dataset_verify returns checkpoint-declared identity after private ticket download, not actual mount observation. Exact regression test asserts the pair is omitted. Official KaggleHub main source may expose versionNumber/mountSlug for version-qualified attach, but installed runtime version and mountSlug→native verifier path equality are UNKNOWN. A bounded proposal is posted for independent peer review; no implementation or restore. Funnel16 planned / 0 actual local calls / 0 PG executions / 0 passages; four UR-025 candidates remain pending/unavailable.
+
+FIOO NOT GRADUATED: host catalogue returned 96 models / nine free-marked, but verifiedAt=null and provider telemetry lastObservedAt=null / probesPerformed=false; zero-cost runtime and task capabilities are not proven. V30 raw49 attempts predate task_type telemetry; post-fix ordinary receipt still required. No model probes or paid inference.
+
+No Kaggle, Dataset, inference, PG/SQL, VK API/write, ACL/credential, merge or deploy side effects; VK requests0/writes0. Shared dirty workspace and peer v31 staging remain untouched. UR-025 and all acceptance predicates unchanged; goal_done=false. See Worklog §9.92 and current Handoff.
+
 # Durable goal: stable monitoring, crawler and post shortlist
 
 Updated: 26 December 2026
@@ -6,7 +18,7 @@ Owner scope: prepare a reliable, continuously growing shortlist of suitable VK p
 
 **Canonical live handoff (read and update continuously):** [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). **Append-only decision memory:** [root RKB_COMMENTS_WORKLOG.md](../../RKB_COMMENTS_WORKLOG.md). **Detailed evidence history:** [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md). The Task Launcher goal_ref points directly to RKB_COMMENTS_HANDOFF.md.
 
-## Previous operational status — 26 December 2026 (window adbce011; superseded by ffbd3eb2)
+## Previous operational status — 26 December 2026 (window adbce011; superseded by ffbd3eb2 and f96aefb1)
 
 PR #1 remains OPEN/unmerged. The accepted code/test anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`; workflow `51864760873` / job `160347774925` passed compileall and 142/142 tests on that exact code HEAD. The telemetry implementation records `task_type` at all six raw-attempt terminal branches and `variant=null`; however, **the historical v30 receipt predates that change and all 49 raw rows lack task_type**. Its rollup has 49 attempts across 20 groups: 37 success / 8 quota / 2 timeout / 2 invalid JSON, task groups source25/post22/vision2. A post-fix real run is required; no runtime claim is made from the old rollup.
 

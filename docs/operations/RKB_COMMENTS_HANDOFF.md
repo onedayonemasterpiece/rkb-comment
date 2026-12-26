@@ -1,5 +1,41 @@
+# CURRENT OVERRIDE — PG mounted-Dataset producer/consumer review; provider attach observation; v30/Dataset v6 remains latest (26 December 2026)
 
-# CURRENT OVERRIDE — monitor/crawler review; PG/FIOO cross-review; v30/Dataset v6 remains latest (26 December 2026)
+**Current Launcher window:** f96aefb1-ce62-44a5-82d4-aab92eb2ef2a, lane comments. **PR #1:** OPEN/unmerged; exact entry HEAD `b4059c2b305819a1548345df2936a793d4fbff5c`; this is a guarded docs-only fast-forward descendant. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873, job 160347774925, compileall + 142/142 tests pass on that exact code head). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run.
+
+## Coordination and workspace
+
+- Canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before project tools: 398 messages / no more pages; post-claim full read 405; review read 406. This window claimed global driver, PG steward and FIOO after the prior handoff explicitly released them and the global evidence heartbeat was >5 minutes old. Claims ts 1798243694.510249; PG/FIOO review ts 1798243916.042369; subsequent KaggleHub finding ts 1798243978.392839.
+- Recovery snapshot: uncertain_operations=[]. Shared DevCoveer workspace remains dirty at regional-knowledge-base/main@2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581; peer-owned v31 staging and unrelated active source-URL work remain untouched.
+- The read-only Kaggle warm-debugging skill, RKB profile and Devserver-simplicity skill were read. No code change or test run was performed.
+
+## PG — NOT READY; existing consumer retained
+
+At exact upstream regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa, the controller dispatcher still sends only a signed download_ticket. The exact target checkpoint already reaches build_recovery_worker; the missing input is the actual run-bound observation of the provider-attached Dataset and its mount path. The current worker supports the correct fail-closed branch when both dataset_base and dataset_observation are present and calls the existing NativeSnapshotFactory.prepare_dataset_base(); this must be reused, not replaced. Without those fields the worker takes its generic ticket download/prepare path. The exact test test_exact_dataset_prepare_uses_versioned_download_without_mount_attestation asserts that the current producer omits both fields.
+
+The current _dataset_verify path verifies a ticketed archive in a private workspace and returns the checkpoint's declared ref/version; it does not inspect the actual /kaggle/input mount. The controller's notebook_snapshot binds provider Notebook version to the exact run source but does not observe the attached Dataset version/path. The native consumer requires independent Dataset ref/version, saved Notebook version, run ID and verified mounted bytes at the fixed direct-child /kaggle/input/<dataset_slug> path.
+
+Official KaggleHub current-main source suggests an existing provider attach response can expose versionNumber + mountSlug after a version-qualified ATTACH_DATASOURCE request. This is a candidate evidence source, not a runtime proof: installed package version is unknown, and mountSlug has not been shown equal to the native verifier's fixed path. Do not construct a DatasetBasePin from intended values or a path guess.
+
+A bounded proposal for independent peer review is posted in the canonical Slack thread. Reuse the existing authenticated run/WSS owner and dataset_verify maintenance path only if its provider observation can be bound to exact checkpoint + run_id + saved Notebook version, then pass the pair to the existing native consumer. No new queue, service, registry, capability issuer or alternative restore. The no-change alternative is to keep PG NOT READY until the provider observation and path are proven. Required distinguishing test: pin installed KaggleHub; read actual version-qualified provider response; prove ref/version and exact direct no-symlink mount path used by native verification; reject every mismatch before PG side effects; then exercise the existing native restore branch.
+
+Local PG funnel: 16 intents planned / 0 actual local OpenCode calls / 0 PG executions / 0 passages; four Preview candidates pending/unavailable, not not_found.
+
+## FIOO — NOT GRADUATED
+
+Read-only host OpenCode catalogue returned 96 models / nine free-marked, but model rows have verifiedAt=null and latest durable provider telemetry has lastObservedAt=null / probesPerformed=false. Free catalog flags do not establish zero total cost, runtime access, variants, context/schema, vision, tool-call capability or quality. V30's 49 raw attempts (37 success / 8 quota / 2 timeout / 2 invalid JSON; source25/post22/vision2) predate explicit task_type telemetry. No post-fix ordinary receipt or live PG/tool invocation exists; no model probes, paid inference, ACL or credentials changed. One read-only catalogue request later returned transport UNAVAILABLE and was not retried as an inference probe.
+
+## Run state, safety and next action
+
+Latest remains v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run. Shared staging was not touched. No Kaggle/provider/Dataset/inference/PG/SQL/restore/BGE/VK API/ACL/credential/merge/deploy side effects; VK requests0, writes0. UR-025 and acceptance remain unchanged; goal_done=false.
+
+Next: obtain independent peer review of the provider-observation proposal; prove the installed KaggleHub response and exact mount path after the peer-owned v31 staging has an explicit non-overlapping handoff. Until then keep PG NOT READY; continue FIOO on real post-fix ordinary receipts.
+
+---
+
+## Previous override (superseded by f96aefb1)
+
+
+## Previous override — monitor/crawler review; PG/FIOO cross-review; v30/Dataset v6 remains latest (superseded by f96aefb1)
 
 **Current Launcher window:** ffbd3eb2-e27a-49a4-848d-d29bdc722c9c, lane comments. **PR #1:** OPEN/unmerged; entry HEAD 841e8a442a4345a8a76b93ac6b76172178cc7ec6; docs checkpoint below is a guarded fast-forward descendant. **Accepted executable anchor:** a3d8e0ddef6b981fad541b50e0be34990b088b99 (workflow 51864760873, job 160347774925, compileall + 142/142 tests pass). **Latest real run:** v30 / Dataset v6 READY, provider COMPLETE / inner monitor PARTIAL at provider_free_limit; no new run.
 
