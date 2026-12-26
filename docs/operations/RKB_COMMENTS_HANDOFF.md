@@ -1,3 +1,19 @@
+# CURRENT OVERRIDE — 26 December 2026, 23:34 EET (Launcher job a3ff07b2-33da-4c09-88fe-371f381852f0)
+
+## Fresh state — supersedes the 23:21 override below
+- Canonical Slack root: `C0C8RT9JB2P/1798199123.337329`. This window read the complete thread on entry and holds Global Driver, PG steward, FIOO and FQO independently after stale-heartbeat takeover. Claim `1798320573.829319`; previous holder relinquished at `1798320663.219789`. Latest combined evidence heartbeat: `1798320845.090019`. No role takeover/handoff outside this thread.
+- PR #1 is OPEN/unmerged at exact HEAD `21ae42f1c12e1029ef22df340277dd58a65cd6f2`. Exact-HEAD CI run `52011487446`, job `160814688029`: SUCCESS, 150/150 tests in 3.406s. Exact executable blobs: module `8d4f0159e261154a72974c3dc44a9d13224e5284`; monitor tests `85b114ecf95d82f9820c55f47720df86314903d3`; Notebook `ea3920f8c236965a1fb2768c6724c43a340ed55b`; wiring tests `a931803d79733c404b78570ce40e3749669266c3`.
+- Main `zigomaro/rkb-vk-comments-monitor/34`: last exact official CLI read ~23:29 EET = RUNNING. Do not repush/restart. v33 remains last accepted partial checkpoint until terminal provider status + all required artifacts + inner COMPLETE/cycle_complete + SQLite exact bytes/SHA/readback/integrity + metrics equality.
+- PG lab `zigomaro/rkb-pg-opencode-lab/6`: last exact CLI read ~23:29 = COMPLETE, but output bundle hashes equal v5 and all JSON stage receipts embed `kernel_version=5`; official kernel-list lastRunTime still v5 time `2026-12-26T21:05:32.730000`. Treat v6 execution identity as UNKNOWN / output mismatch, not accepted. v5 Stage B extraction only; no native backup verification, PG/pgvector startup, local CLI or OpenCode→SQL→passages. PG NOT READY.
+- Privacy review is not closed. Current PR Notebook strips structured raw VK fields but does not cover exact raw-source echoes in free-text reasons. Separate local candidate passes one targeted test (module `e83e5b1...`, tests `6a9d81c...`, op `op_0cd30db04cff910a79323d90`) but is not in PR and its further review found open cases: opaque `rkb_screening` (including reason), partial source quotes, strings shorter than 12 chars, and free-form `signals`/`visual_observation`/`visual_anchor`. No live leak in v33 is claimed from these possible paths; no full privacy acceptance.
+- FIOO NOT GRADUATED: v33 ledger 39 physical rows = 37 success / 1 timeout / 1 invalid JSON; eight configured text candidates got 4–5 attempts; catalogue HTTP403/models0, vision/PG calls0. FQO: no holdout-backed filter change; UR-025 unchanged.
+- Next: keep v34 status-only while RUNNING; resolve lab v6 identity without blind retry; close privacy echo cases in candidate and exact PR tests before any post-fix monitor run. No VK writes, no paid inference, no Dataset writes, no PR merge/deploy. `goal_done=false`.
+
+## Durable evidence
+See Worklog §9.146 and Restore Context §9.146 for exact identities, operations, test results, reviewer findings and next actions.
+
+---
+
 # CURRENT OVERRIDE — 26 December 2026, 23:21 EET (Launcher job 87a7c2b3-baf9-4483-bd4e-5be55d721051)
 
 ## Fresh state — supersedes older v33/v5 and earlier v34 QUEUED snapshots

@@ -5895,3 +5895,39 @@ Goal: rkb-comments / comments. Canonical Slack thread: C0C8RT9JB2P/1798199123.33
 - Next actions: (1) observe main v34 exact terminal status and recover only exact v34 outputs, verify required artifacts, inner status, SQLite bytes/SHA/readback and metrics equality; (2) resolve lab v6 provider version/output mismatch before any same-kernel retry; (3) after a trustworthy v6 inventory receipt, identify exact installed PostgreSQL major/path/package candidates and only then plan native pg_verifybackup + local PG start; (4) implement/test recursive triage-audit sanitizer plus /tmp HOME/WORKDIR on current PR executable HEAD before a post-fix run; (5) reconcile v34 FIOO raw ledger and per-model results; no filter hard-reject/regex changes without labelled holdout and full recall evidence.
 
 PR #1 remains OPEN/unmerged; no merge/deploy. VK write actions0. Goal active; goal_done=false.
+
+
+## 9.146 — Launcher job a3ff07b2-33da-4c09-88fe-371f381852f0: exact PR HEAD CI PASS; privacy echo review remains open — 26 December 2026
+
+### Ownership and coordination
+- Full canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was read to terminal on window entry (819 replies at that read). This window took Global Driver, PG steward, FIOO and FQO independently after the previous evidence heartbeat `1798320248.705649` aged beyond 5 minutes. Claim `1798320573.829319`; post-claim reread found no earlier competing claim. Previous holder explicitly relinquished all four roles at `1798320663.219789`; it remains a contributor. Current evidence heartbeat/result `1798320845.090019`. All coordination remains in the same root thread.
+- Job/window ID used for this Launcher call: `a3ff07b2-33da-4c09-88fe-371f381852f0`. No separate window ID was supplied.
+
+### Main monitor v34
+- Fresh exact official Kaggle CLI readback at approximately 23:29 EET: `zigomaro/rkb-vk-comments-monitor/34` = `KernelWorkerStatus.RUNNING`. Existing launch identity `rkb-vk-comments-monitor-261226v34p371750`; push receipt is under `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261226v34p371750/push-receipt.json`. No duplicate push or stop was issued.
+- Input checkpoint Dataset v9: 2,150,400 bytes / SHA-256 `2f0c078f291484306caec08b97d61c9280f50216c281f428d9d8d1a04b166910`; pre-run audit had 77 queue rows (pending50/claimed7/abstained20), 57/57 active rows meet UR-025, no owner/post duplicates, Preview claims2 exact, VK writes0.
+- v34 is still not an accepted checkpoint. Keep v33 as last accepted partial checkpoint until provider terminal status, all mandatory outputs, inner `COMPLETE/cycle_complete`, exact SQLite bytes + SHA/readback/integrity and `runs.metrics_json` equality with run receipt are proven. No status-only completion claim and no same-kernel repeat while /34 RUNNING.
+
+### PG/OpenCode lab identity mismatch
+- Fresh exact official CLI at approximately 23:29 EET: `zigomaro/rkb-pg-opencode-lab/6` = `KernelWorkerStatus.COMPLETE`. This does not establish a v6 result: the downloaded /6 bundle is byte-identical to v5 and all embedded JSON receipts say `kernel_version=5`; the official kernel list `lastRunTime=2026-12-26T21:05:32.730000` also matches v5. Installed Kaggle CLI 2.2.4 accepts version-qualified `kernels output` and `kernels pull` syntax; this does not repair the missing v6 execution identity. v6 remains UNKNOWN / output mismatch; no blind retry.
+- v5 Stage B remains accepted only through Dataset base download/hash, safe extraction and inventory. No `pg_verifybackup`, PostgreSQL start, pgvector/read-only role verification, local RKB CLI, OpenCode local custom tool, executed SQL or passages/source IDs. PG remains NOT READY.
+
+### Exact PR #1 HEAD and CI
+- Refreshed GitHub PR #1 is OPEN/unmerged at `21ae42f1c12e1029ef22df340277dd58a65cd6f2`, branch `chatgpt/restore-kaggle-control-plane-20261222`. Exact executable blobs: module `prototype/vk_monitor.py` = `8d4f0159e261154a72974c3dc44a9d13224e5284`; monitor tests `tests/test_vk_monitor.py` = `85b114ecf95d82f9820c55f47720df86314903d3`; Notebook `notebooks/vk-monitor-prototype.ipynb` = `ea3920f8c236965a1fb2768c6724c43a340ed55b`; wiring tests `tests/test_notebook_wiring.py` = `a931803d79733c404b78570ce40e3749669266c3`.
+- Exact-HEAD push workflow `52011487446` / #478, job `160814688029`, terminal completed/success. Full job log: `Ran 150 tests in 3.406s`, `OK`; source commit `21eaac7024846522ac167dc29ba2b979e4addd02`. This is real CI evidence on the exact current PR HEAD, but does not establish Kaggle/PG runtime acceptance.
+
+### Privacy FQO review — remaining decision before acceptance
+- Exact current PR Notebook structurally removes raw post/sample/repost/attachment fields and uses OpenCode HOME `/tmp/rkb-opencode-clean-home`, WORKDIR `/tmp/rkb-opencode-triage`; these changes preserve durable SQLite/Preview/receipts. However its serializer does not scrub raw VK excerpts echoed into free-text reason/explanation fields. Its wiring fixture uses a non-echo reason, so 150 passing tests do not cover this path.
+- A separate local candidate (not present in PR blobs) has module/input+stage SHA `e83e5b1ce91fc852565e845a6506b34a17adee5f2822c3f68ff5b0d87f68d166`, tests SHA `6a9d81c66fabf443ec898b8638dd469ea83550fe67a63599087fef266720bd0b`; focused pytest passed 1/1, operation `op_0cd30db04cff910a79323d90`. It removes exact raw source values echoed into selected reason fields while preserving RKB passage excerpts. This is local candidate evidence only, not current PR acceptance.
+- Independent second-pass review found remaining uncovered cases in that candidate: (1) `rkb_screening` is copied opaquely, so `rkb_screening.reason` can still echo raw VK text; recurse through its non-passage fields but retain real passage `evidence[*].text`; (2) only complete raw strings of length >=12 are collected, leaving short values untested; (3) whole-value matching misses partial sentence quotes; (4) free-form `signals`, `visual_observation` and `visual_anchor` are not currently scrubbed. These are potential leakage paths, not proven leaks in the current v33 persisted audit. Preserve UR-025, RKB evidence semantics and explanatory reasons while adding specific regression fixtures; avoid globally removing generic `text`, which previously removed RKB passage excerpts.
+- The earlier staged harness `op_75f9333cbd8cf9265493c77a` and targeted passes validate only the candidate scopes stated above. No live post-fix Kaggle audit has been run. No code change was made by this window.
+
+### FIOO and FQO status
+- Latest available v33 physical OpenCode ledger has 39 rows reconciling to 37 `inference_ok`, 1 timeout, 1 invalid_json. All 8 configured zero-cost text candidates received 4–5 requests each; catalogue/inventory returned HTTP403/models0, variants unknown, vision and local PG calls0. FIOO remains NOT GRADUATED.
+- No labelled holdout evidence or two clean audited post-tuning runs justify regex/hard-reject changes. FQO keeps filters and UR-025 unchanged; no false-negative resolution is claimed.
+
+### Next actions and safety
+1. Observe existing main v34 only until terminal; retrieve and validate its exact outputs/checkpoint and reconcile receipt metrics before any same-kernel decision.
+2. Resolve lab /6 exact run/output identity through provider evidence; do not attribute v5 files to v6 and do not blind-retry.
+3. Continue the privacy candidate from its current source/test SHAs, addressing the explicit review cases; mirror the accepted minimal change into the exact PR Notebook + wiring/unit fixtures, run full exact-HEAD CI, and only then consider a later authorized post-fix monitor increment.
+4. PG remains NOT READY; FIOO NOT GRADUATED; FQO no tuning justified. No paid inference, no VK writes, no Dataset mutation, no merge/deploy. `goal_done=false`.
