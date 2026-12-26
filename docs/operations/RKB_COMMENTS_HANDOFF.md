@@ -1,33 +1,24 @@
-# CURRENT OVERRIDE — v31 remains PARTIAL; Dataset v7 exact/readback verified; Direct Ops recovery guard unresolved; DevCoveer Kaggle CLI authenticated; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 9f00331c-e43f-428d-b00f-4a63c4add2e4)
+# CURRENT OVERRIDE — v32 pushed to the existing private kernel and remains QUEUED; v31→v7 input exact; one active run only; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, window 9f00331c-e43f-428d-b00f-4a63c4add2e4)
 
-**Launcher job/window:** 9f00331c-e43f-428d-b00f-4a63c4add2e4, lane comments, 26 December 2026. Canonical Slack root C0C8RT9JB2P/1798199123.337329 was completely read before project tools and re-read after role takeover. This window took global driver, PG steward and FIOO after the 16:42 EET heartbeat exceeded five minutes; START 1798296407.178529, TAKEOVER 1798296648.101579, evidence heartbeats 1798296974.250189 and 1798297285.727039. The preceding d4 window later released its roles without a named successor; this window already held them.
+**Launcher job/window:** 9f00331c-e43f-428d-b00f-4a63c4add2e4, lane comments. Canonical Slack root C0C8RT9JB2P/1798199123.337329 was fully read before tools and re-read after takeover. START 1798296407.178529; global/PG/FIOO TAKEOVER 1798296648.101579; evidence heartbeats through 1798298936.126079. Current Direct Ops recovery_snapshot is safe: uncertain_operations=[] and safe_to_start_new_side_effect=true; historical op_7951... remains outcome_unknown/invalid_input, but was not replayed.
 
-## Current exact checkpoint
+## One active monitor run — do not duplicate
 
-- PR #1 OPEN/unmerged; docs HEAD before this update 32b7e4cb42d95bdd22935b3f980fd329f0979b64. Executable blobs unchanged: module 853d20fd826cf2a970fe6ec32e77196cc279052f, Notebook 257bf7bc5ab9d96e3cf341a08ceff2927255a426, monitor tests ea5f354981271bee80f2b2e3d90bebc4cdb9ef88, wiring tests ffd240f66464bad847d8a40bec7c4dd97e55980c.
-- Existing private kernel v31; outer rkb-vk-comments-monitor-261226v31p251bfe, inner rkb-vk-monitor-20261226T131118Z; provider COMPLETE but inner PARTIAL at monitor_wall_triage/provider_free_limit, post977. Valid current resumable checkpoint is existing state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@7, READY, exact SQLite 1,839,104 bytes / SHA-256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Publisher op_d267dbad1852e052501ae6aa / job_3d567ace8ab305b2eadfcf2c succeeded; SDK readback, SQLite integrity and runs.metrics_json exact. No new monitor run or state mutation in this window.
-- Run metrics unchanged from §9.121/§9.122: guide209; monitor wall23 pages/2,283 items/23 new; triage23/22/1, keep/maybe/exclude4/10/8, UR-0254 pass; crawler91 sample posts; source triage19/19/0, included/reviewed/excluded0/6/13; new profiles24; combined crawler backlog +5. OpenCode51 physical=41 success/8 quota/2 timeout; PG21 planned/0 actual calls/0 executions/0 passages; four Preview rows pending/unavailable; VK requests64/writes0.
+- PR #1 OPEN/unmerged at launch HEAD 3dbbd15f21c34a3b239e730ecfcf444b5252a81c. Module blob 853d20fd826cf2a970fe6ec32e77196cc279052f; Notebook blob 257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commit f189cef96ac76d80c3ff96902f88a9be078c6f99. No executable source changed.
+- Existing kernel zigomaro/rkb-vk-comments-monitor ID154177798, version32; outer run rkb-vk-comments-monitor-261226v32p3dbbd1. DevCoveer job job_e5cb4e010390c6c6dc42a92c, operation op_f522b33b146dc87489078635, runner request key rkb-comments-v32-launcher-job-3dbbd15, Kaggle launch key rkb-comments-v32-v7checkpoint-20261226-3dbbd15.
+- Exact prior run v31 inner PARTIAL / provider COMPLETE; current input state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@7, SQLite1,839,104 bytes SHA256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Official SDK readback exact. Guide209; secret/key/state versions1/1/7; reused, no new Dataset. Target launcher SHA256 64084a49099f88f7da9a43665c29cce1c5b93e54b9fb7266a05d9d5bf40cd0c1; AST+compile; exactly one kernels_push.
+- Last observed Kaggle status QUEUED at 2026-12-26T15:28:27.920083Z; repeated every5s from15:26:06Z, no failure message, no inner output. Approx142 seconds queued. MAX_WAIT_SECONDS5400 / POLL_SECONDS5. Continue only the same job/run to terminal. Do not create another push, status worker, helper or run. On terminal collect required receipts and output/SQLite SHA; publish state Dataset v8 only after exact validation.
+- Telemetry field checkpoint_v31_verified.state_dataset_version=6 is wrong; later event checkpoint_input_ready, private_inputs_reused and launch intent confirm exact Dataset v7. Do not mutate active run. Fix only in subsequent source version.
 
-## Current recovery guard — unresolved, no retry
+## PG / FIOO / quality gates
 
-- Direct Ops op_7951ee631a9d480e0a8bfadc / seq85099 / request auto:e2e2205f809b144b48fe06588609aa20 is run_tool/invalid_input after60ms, with no job_id/work_id; exact state is outcome_unknown.
-- Exact operation_get and operation_result agree. A current job_list(limit50) contains no corresponding job; the newest rkb-comment jobs remain the v31 observer and successful state-v7 publisher. The current recovery_snapshot continues to return safe_to_start_new_side_effect=false.
-- The exposed project_probe/project_action operation contracts and connector tools provide no operation-resolution mutation. Do not replay, change the request key, substitute an equivalent API or start a v32 helper/run until system-native recovery clears this exact uncertainty. This is not a Kaggle credentials/ACL problem and does not require owner access changes.
+- PG NOT READY. Notebook currently has RKB_LOCAL_SEARCH=None, binder uninvoked, no mcp.servers/tool.execute; 21 prior intents/0 actual calls/0 passages. Four Preview rows remain unavailable/pending. Keep native run-bound DatasetBasePin+observation contract fail-closed.
+- FIOO NOT GRADUATED; v32 launch intent still reports expected_text_model_pool_size=8, runtime verified complete zero-cost model pool/capability/quality outstanding.
+- Prior source-isolation criterion9 remains PASS on v30 per Worklog §9.113; v32 preflight confirms source_isolation_config_verified=true, but v32 post-run log scan not yet available.
+- Installed Kaggle warm-debugging skill exists and was read; Worklog §9.124 has hashes. Earlier §9.122 not_found note is superseded.
+- VK writes/comments/posts/replies0. No paid inference, PG/SQL/restore/BGE, ACL/credential, PR merge or deployment. Goal remains active; goal_done=false.
 
-## Kaggle CLI and PG evidence
-
-- Existing DevCoveer official Kaggle CLI authentication was independently confirmed by successful read-only operations op_5f6c81d9f15d8600e71246a6 and op_d7722db2e2b3aed8f8eb0a10 using the existing RKB credential bindings (values not printed). PG corpus Dataset zigomaro/rkb-pg-checkpoints reports READY at version1188; files endpoint lists base-manifest.json, journal-control.json, one PG blob and source-control.json. CLI version2.2.4 emitted an update notice for2.2.6; no upgrade was made.
-- PG corpus Dataset version1188 is distinct from monitor state Dataset version7. A normal Dataset metadata GET/list does not prove which version was mounted by a particular Notebook run and does not supply the native consumer's same-run dataset_base + dataset_observation.
-- Exact Notebook blob has RKB_LOCAL_SEARCH=None; bind_rkb_local_search() is defined but not called, and there is no mcp.servers/tool.execute registration. Static Web Search/Fetch denies remain present; criterion-9 source isolation retains its v30 post-run PASS recorded in Worklog §9.113 (this window did not repeat the runtime scan). Local funnel is 21 planned /0 actual local calls /0 PG executions /0 passages; four UR-025 candidates remain pending/unavailable.
-- Upstream producer/consumer contract is unchanged at regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa: dispatcher 80d929d88bab96e22359730eb8ceaf73675fe96a sends only download_ticket; consumer 0dcaf302d0690f339aab585f4ffbaeba0647a81f requires dataset_base + dataset_observation; verifier e4fb5152a43d2950dcee45dc62b9f9527aaef4b6 enforces exact same-run identity and mounted bytes; test d347bc52aa3756bfdf270344ae3ebe20df02db21 confirms current omission. PG NOT READY; do not fabricate attestation, repeat attach or weaken native checks.
-
-## FIOO / safety / continuation
-
-- FIOO NOT GRADUATED. Host catalogue96 / nine free-marked remains discovery only; runtime, per-variant cost, full task/vision/tool compatibility and quality are not verified. v31 in-Notebook inventory HTTP403; no inference/quota probes or paid calls.
-- No Kaggle push/run, Dataset mutation, inference, PG/SQL/restore/BGE, VK API, credentials/ACL, merge or deploy action in this window. VK requests0, comments/posts/replies/writes0. No source/test/Notebook change or new CI claim. Full goal remains active; goal_done=false.
-- Existing v31 launcher is pinned to v30/v6 and must not be replayed as a v32 continuation. Once the exact Direct Ops uncertainty is cleared by a supported recovery action, validate the original v31 outer/inner receipt, state Dataset v7 bytes/hash, kernel version31, exact PR HEAD and the approved Kaggle warm-debugging skill, then create/launch one v32 continuation. No side effect is allowed before recovery_snapshot returns safe=true.
-
-See Worklog §9.123, Restore Context §9.123, SHORTLIST_GOAL and README for the same current state.
+See Worklog §9.124 and Restore Context current override. The next contributor must reclaim global/PG/FIOO only if no live role-bearing heartbeat exceeds five minutes, and should observe this job, not launch another.
 
 ---
 

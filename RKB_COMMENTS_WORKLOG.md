@@ -5290,3 +5290,46 @@ FIOO remains NOT GRADUATED. Intent expected pool size8 / seven static candidate 
 - Full acceptance remains active/incomplete: v31 is partial; five comparable cycles, two consecutive post-tuning clean audits, final-five per-type backlog non-growth, actual local PG tool calls/passages/native restore and FIOO qualification are still outstanding. Prior source-isolation criterion 9 remains PASS on v30 as recorded in §9.113. Preserve UR-025 unchanged; goal_done=false.
 
 **Next:** use current PR HEAD and the v31/v7 verified state; obtain system-supported recovery for the exact op_7951ee631a9d480e0a8bfadc uncertainty and verify the guard returns safe. Do not replay or create an equivalent request. Only after the guard clears should the approved Kaggle warm-debugging skill and continuation helper be validated and one v32 monitor+crawler cycle considered. Keep PG/FIOO gates fail-closed.
+
+
+## 9.124 — Window 9f00331c-e43f-428d-b00f-4a63c4add2e4: exact v31→v7 continuation launched once as kernel v32; queued observation and role handoff — 26 December 2026
+
+### Coordination and exact pins
+
+- Launcher window ID 9f00331c-e43f-428d-b00f-4a63c4add2e4. Canonical Slack thread C0C8RT9JB2P/1798199123.337329 was completely read before tools and reread after takeover; both had has_more=false and empty cursor. START 1798296407.178529, takeover global driver + PG steward + FIOO 1798296648.101579, evidence heartbeats 1798296974.250189, 1798297285.727039, 1798298753.309399, 1798298767.513849 and 1798298936.126079.
+- Historical Direct Ops uncertainty op_7951ee631a9d480e0a8bfadc remains outcome_unknown/invalid_input in its old operation receipt, but a later native recovery_snapshot returned uncertain_operations=[] and safe_to_start_new_side_effect=true. No replay, new key or equivalent operation was issued. A fresh snapshot immediately before the single v32 job_start again showed safe=true and empty uncertain list.
+- PR #1 was OPEN/unmerged at launch HEAD 3dbbd15f21c34a3b239e730ecfcf444b5252a81c. Executable pins: module blob 853d20fd826cf2a970fe6ec32e77196cc279052f; Notebook blob 257bf7bc5ab9d96e3cf341a08ceff2927255a426; embedded module commit f189cef96ac76d80c3ff96902f88a9be078c6f99. No source, tests, Notebook, model pool, route, prompt or budget source change. No merge/deploy.
+- RKB worktree remains shared/dirty at main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked_workspace_digest ad172eaa435a45e53a9a374f68dbd742dbe2ea0fb060f0ca3f750e6fd3869581; unrelated tracked edits remain in src/regional_knowledge/server.py and tests/test_rkb_contour_import_mcp_contract_20261023.py, plus 176 untracked entries. No switch/reset/stash/clean; only new artifacts under artifacts/codex/kaggle/rkb-comment were written.
+
+### Installed skill and v32 launcher
+
+- Approved installed skill path .agents/skills/kaggle-warm-debugging/ is present. This window read complete SKILL.md and RKB profile, lifecycle, evidence, transfers/cleanup and migrations references. SHA-256s: SKILL 3d00bc722e05d7294d5519d7db72982fcf928bbebeacdfb0f5cd39a78513fe44; rkb-profile 0f6df8f2f48da9c9db1bdd7cd8a1578b2a5cab916d8042b34b4f685069848892; lifecycle e89928d4106002dea52b3fe0e1339113d6f266b7c56c16a077643c01a2126cd6; evidence d32690bddec380ab7de4d2bf5a5aeac0afb4ec785254cc9e31e295a1568f312a; transfers/cleanup 87e5e8cb4994ea59e1d758da6d3f48f0ad0f4057dd5e4b099134db2d9018452e; migrations 31082553f2acc63843b5a4b370c4eca0b6e3062e4e5dbbc7aad5e014d5775707. This supersedes the earlier incomplete not_found observation in §9.122; those skill files were found/read, not missing.
+- Builder path artifacts/codex/kaggle/rkb-comment/build-v32-from-v31-3dbbd15.py, SHA-256 c50d0000909db6fcc763f03ff6f68573b41894df1a3923e3fbd58868f70ebd92.
+- Target launcher artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261226v32p3dbbd1/launcher-v32.py, SHA-256 64084a49099f88f7da9a43665c29cce1c5b93e54b9fb7266a05d9d5bf40cd0c1, 52,911 bytes; AST parse and compile succeeded. It retains predecessor guards, has exactly one api.kernels_push() call, no Dataset create/version publish/delete, and no VK write action. Target Notebook is a byte-identical copy of v31 source input, Git blob SHA 257bf7bc5ab9d96e3cf341a08ceff2927255a426.
+- v32 pins exact predecessor outer run rkb-vk-comments-monitor-261226v31p251bfe and inner run rkb-vk-monitor-20261226T131118Z, input Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@7, SQLite1,839,104 bytes / SHA-256 bc8ca9a5da065ab58f00c96edfade0428f1177e6d3b9b1cf476f729b59a877a7. Old v30 outer/inner IDs are absent from the generated v32 launcher.
+- State intent JSON SHA-256 b0a0bf8d01d0a43bc75861f74df0d8eb325f6dcb5f21874a5d59b6c305a2b157. Private inputs secret/key/state versions1/1/7 were reused; new_datasets_created=0.
+
+### One v32 push; current status QUEUED
+
+- Exactly one durable job_start, no replay/second request:
+  - DevCoveer operation op_f522b33b146dc87489078635
+  - job job_e5cb4e010390c6c6dc42a92c
+  - runner request key rkb-comments-v32-launcher-job-3dbbd15
+  - Kaggle launch request key rkb-comments-v32-v7checkpoint-20261226-3dbbd15
+  - outer run rkb-vk-comments-monitor-261226v32p3dbbd1
+  - target existing private kernel zigomaro/rkb-vk-comments-monitor, ID154177798, Kaggle version32.
+- Successful SDK preflight in the same runner job: prior v31 provider COMPLETE, kernel version31, private identity exact, Kaggle SDK authenticated; previous SQLite and Dataset v7 SDK download_file readback exact; SQLite integrity OK and runs.metrics_json exact; guide registry209 sources (110 communities/99 profiles); same module/Notebook pins.
+- launch_intent_saved: expected_version32, checkpoint_input_version7, exact input SHA, comments_or_posts_sent=false; notebook_pushed event version32, kernel154177798, VK writes0.
+- Kaggle status v32 first observed QUEUED at 2026-12-26T15:26:06.065951Z; repeated every5 seconds; latest observed QUEUED at 2026-12-26T15:28:27.920083Z. No failure_message and no inner-run output observed yet. Queue time at last poll ~142 seconds. Provider status is QUEUED, not RUNNING/COMPLETE; inner monitor status, artifacts, metrics and SQLite v32 do not yet exist.
+- Launcher itself polls every5s and has MAX_WAIT_SECONDS=5400 (90 minutes). Current queue duration is only ~142 sec, so no queue-stall conclusion. Do not cancel or duplicate the current run. Observe the same job/run until terminal.
+- Telemetry discrepancy to correct in the next launcher code iteration: event checkpoint_v31_verified prints state_dataset_version=6, while the subsequent checkpoint_input_ready, private_inputs_reused and launch_intent_saved events prove Dataset v7 and exact v7 bytes/hash. This is one incorrect descriptive field, not evidence that v6 was mounted or that the preflight accepted a wrong checkpoint. Do not edit the active pushed Notebook/run. Record it for v33/source correction.
+
+### Current PG, FIOO, source-isolation and safety gates
+
+- The v31 predecessor remains provider COMPLETE / inner PARTIAL at monitor_wall_triage/provider_free_limit; state Dataset v7 is the only valid current resumable checkpoint until v32 emits and verifies a new one. Do not count v32 as a comparable full cycle before the full receipt and all required outputs exist.
+- PG remains NOT READY: Notebook blob 257bf7... has RKB_SEARCH_BRIDGE=None and RKB_LOCAL_SEARCH=None; bind_rkb_local_search() is defined but not invoked and no mcp.servers/tool.execute registration exists. Four current UR-025 Preview rows remain pending/unavailable. v31 funnel was21 planned intents /0 actual local OpenCode calls /0 PG executions /0 passages. The upstream dispatcher/consumer contract gap persists. No PG/SQL/restore/BGE call this window.
+- FIOO remains NOT GRADUATED. v32 intent records expected_text_model_pool_size=8; the unbounded complete zero-cost pool and capability/quality acceptance remains outstanding. No inference/quota probe or paid call.
+- Source-isolation criterion9 remains PASS on v30 as recorded in Worklog §9.113 (actual runtime config + complete Web Search/Fetch log scan). The v32 SDK preflight also logs source_isolation_config_verified=true. This window has not yet obtained the v32 post-run log evidence.
+- No comments/posts/replies sent; no VK writes. No paid inference, ACL/credential change, Dataset publish, PR merge or deployment. Full goal remains active; goal_done=false.
+
+**Next:** continue observing only job_e5cb4e010390c6c6dc42a92c / outer run rkb-vk-comments-monitor-261226v32p3dbbd1 until terminal; never start another monitor run while it is active/unknown. On terminal, read the exact launcher receipt, inner run receipt, audit, Preview outbox and SQLite bytes/SHA; verify all required outputs and runs.metrics_json equality, then publish/read back the next state Dataset only if the resulting checkpoint is valid. Correct the state_dataset_version telemetry field in a later launcher iteration, not in this active run. Keep four candidates pending until real local PG passages/source IDs exist.
