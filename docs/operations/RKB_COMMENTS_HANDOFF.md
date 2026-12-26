@@ -2,6 +2,13 @@
 
 **Window/job:** `cd5686d0-53cc-4fe6-baf2-c258a43c1a2f`, lane `comments`. Full canonical Slack reads repeatedly completed; final post-collision read: 638 messages, terminal `has_more=false`, cursor empty. This window holds Global Driver and PG steward independently. Earlier window `91c8648a-bf9e-4ac9-b976-bee6a0f061ed` owns FQO/FIOO by first-live-claim; this window withdrew its later overlapping claims.
 
+## FQO/FIOO current evidence — Worklog §9.131
+
+- FQO screened the shadow rule that requires both history_or_memory_marker and regional_marker to be absent: 21 incremental routed rows across v29-v32, with zero strict UR-025 positives in the temporal development/holdout split. The holdout still has four video-only maybe rows, one history=plausible/region=implicit; media value remains UNKNOWN. No hard-reject release or filter change.
+- Current module treats TriageUnavailable as a source stop. FQO independently supports only an exact opencode_invalid_output continue path, with an audit row, retained pending status, one attempt-budget charge and run-level error; all quota/timeout/transport/VK stop paths remain unchanged. Global Driver owns any implementation and regression.
+- FIOO read-only catalogue: 96 saved records / nine free-marked; runtime unknown and verifiedAt null for all. Live catalog unavailable; v32 Notebook inventory HTTP403, fallback pool8. Suggested IDs differ from fallback; no model/pool change. FIOO NOT GRADUATED.
+- FQO and FIOO remain with first-live window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed. Global Driver and PG steward remain with window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f.
+
 ## Current monitor checkpoint — unchanged v32 / Dataset v8
 
 - Existing private kernel `zigomaro/rkb-vk-comments-monitor` ID154177798, v32. Outer run `rkb-vk-comments-monitor-261226v32p3dbbd1`; inner run `rkb-vk-monitor-20261226T152934Z`; job `job_e5cb4e010390c6c6dc42a92c`; operation `op_f522b33b146dc87489078635`.
