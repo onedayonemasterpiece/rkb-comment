@@ -1563,12 +1563,7 @@ class Portfolio:
             raise
 
     def reserve_claim_for_preview(self, request_key: str) -> list[dict[str, Any]]:
-        """Permanently reserve the targets in a claimed batch before outbox export.
-
-        The ChatGPT task reads the immutable Notebook output directly through the
-        Kaggle connector. A previewed post must never be returned to the queue,
-        even if the task is retried or a later notebook run gets a new request key.
-        """
+        """Reserve only live, still-owned claims; keep matching preview effects idempotent."""
         if not isinstance(request_key, str) or not request_key.strip():
             raise ValueError("request_key is required")
         now = now_utc()
@@ -1578,15 +1573,41 @@ class Portfolio:
             if not claim:
                 raise ValueError("candidate claim not found")
             candidates = json.loads(claim["candidates_json"])
-            empty_sha = hashlib.sha256(b"").hexdigest()
+            existing_effects = {}
             for candidate in candidates:
                 owner_id, post_id = int(candidate["owner_id"]), int(candidate["post_id"])
-                key = self._key(owner_id, post_id)
-                existing = self.db.execute("SELECT * FROM effects WHERE owner_id=? AND post_id=?", (owner_id, post_id)).fetchone()
+                existing = self.db.execute(
+                    "SELECT * FROM effects WHERE owner_id=? AND post_id=?", (owner_id, post_id)
+                ).fetchone()
                 if existing:
                     if existing["candidate_id"] != candidate["candidate_id"] or existing["mode"] != "preview":
                         raise RuntimeError("candidate target already has a different project effect")
+                    existing_effects[candidate["candidate_id"]] = existing
                     continue
+
+                if claim["status"] != "active" or not claim["lease_until"] or claim["lease_until"] <= now:
+                    self.db.commit()
+                    return []
+                queue = self.db.execute("""
+                  SELECT status,claim_request_key,lease_until
+                  FROM candidate_queue WHERE candidate_id=?
+                """, (candidate["candidate_id"],)).fetchone()
+                if (
+                    not queue
+                    or queue["status"] != "claimed"
+                    or queue["claim_request_key"] != request_key
+                    or not queue["lease_until"]
+                    or queue["lease_until"] <= now
+                ):
+                    self.db.commit()
+                    return []
+
+            empty_sha = hashlib.sha256(b"").hexdigest()
+            for candidate in candidates:
+                if candidate["candidate_id"] in existing_effects:
+                    continue
+                owner_id, post_id = int(candidate["owner_id"]), int(candidate["post_id"])
+                key = self._key(owner_id, post_id)
                 self.db.execute(
                     "INSERT INTO effects VALUES(?,?,?,?,'preview_reserved','preview',?,NULL,NULL,?,?)",
                     (owner_id, post_id, candidate["candidate_id"], key, empty_sha, now, now),
