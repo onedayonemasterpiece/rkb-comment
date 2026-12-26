@@ -171,6 +171,20 @@ class NotebookSourceSyncTests(unittest.TestCase):
         self.assertNotIn('os.environ["OPENCODE_API_KEY"]', runtime)
         self.assertNotIn('"Authorization": "Bearer "', runtime)
         self.assertIn("https://opencode.ai/inference/v1/models", runtime)
+        refresh = next(
+            node for node in ast.parse(runtime).body
+            if isinstance(node, ast.FunctionDef) and node.name == "_refresh_opencode_free_model_inventory"
+        )
+        request_calls = [
+            node for node in ast.walk(refresh)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Request"
+        ]
+        self.assertEqual(len(request_calls), 1)
+        headers = next(keyword.value for keyword in request_calls[0].keywords if keyword.arg == "headers")
+        self.assertEqual(ast.literal_eval(headers), {
+            "Accept": "application/json",
+            "User-Agent": "rkb-comments-opencode-catalog/1",
+        })
         self.assertIn("clean_signed_out_kaggle_runtime_smoke_v17", runtime)
         for model_id in (
             "opencode/deepseek-v4.1-flash-free",
