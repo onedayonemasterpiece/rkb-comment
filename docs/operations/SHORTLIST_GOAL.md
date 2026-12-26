@@ -1,4 +1,14 @@
-## Latest operational status — 26 December 2026 (window 7bb3e925; FIOO + PG controller-contract review)
+## Latest operational status — 26 December 2026 (window f8c6ddd2; provider-side Dataset mount observation review)
+
+PR #1 remains OPEN/unmerged at entry HEAD `27b2e4cb55d70a7a71c001a4c4c4d06f931ee326`; executable Notebook/module/test pins are unchanged and no CI is claimed for this docs checkpoint. Latest valid monitor remains v30 / state Dataset v6 READY, provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`; it is not one of five comparable full cycles. Peer v31 staging remains stale, peer-owned and not a run.
+
+Independent upstream review at `regional-knowledge-base/main@3094559c08d260266079f854112a73fc498547aa` traced the actual controller, provider and WSS paths. Controller metadata supplies source run ID + Notebook version, not mounted Dataset version; WSS ATTACH/WELCOME carries run/runtime attachment identity and environment data, but no Dataset ref/version observation; existing Dataset APIs are prelaunch metadata/readiness checks only. Recovery dispatcher still sends `download_ticket`, while the native consumer requires the independently observed `dataset_base` + `dataset_observation` pair and rejects slug/self-report inference. No current authenticated provider/controller surface was found that independently attests `(dataset_ref,dataset_version,notebook_version,run_id)` for the comments consumer. Keep PG **NOT READY**; do not synthesize pins or bypass the gate. Exact source blob pins and the existing explicit regression test are in Worklog §9.102.
+
+Local PG funnel remains 16 planned / 0 actual OpenCode local tool calls / 0 PG executions / 0 passages; four UR-025-valid Preview rows remain pending/unavailable, never `not_found`. FIOO remains NOT GRADUATED; this window made no inference probe. No code/tests/Notebook or runtime change; no Kaggle, Dataset, inference, PG/SQL/restore/BGE, VK API/write, credentials/ACL, merge or deployment side effect. VK requests0/writes0; UR-025 and acceptance criteria unchanged; `goal_done=false`. Full durable evidence: Worklog §9.102, current Handoff, Restore Context §9.102.
+
+---
+
+## Historical operational status (superseded by window f8c6ddd2) — 26 December 2026 (window 7bb3e925; FIOO + PG controller-contract review)
 
 PR #1 remains OPEN/unmerged at checkpoint entry HEAD `197d9e80ef30bdde96171c8418b834cf9ed14334`. Executable blobs are unchanged: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`. Last accepted executable CI anchor remains `a3d8e0ddef6b981fad541b50e0be34990b088b99`, workflow `51864760873` / job `160347774925`, 142/142 tests on that exact anchor only. No tests or CI were run/claimed for this docs checkpoint.
 
