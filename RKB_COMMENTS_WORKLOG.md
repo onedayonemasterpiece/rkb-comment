@@ -5514,3 +5514,41 @@ The owner asked to make next-version assembly accountability explicit without ad
 - This window's VK API requests: 0; VK writes/comments/posts/replies: 0. No Kaggle push/run, Dataset mutation, inference, PG/SQL/restore/BGE, source/credential/ACL mutation, PR merge or deployment. Shared dirty RKB checkout left unchanged.
 - Next: observe/reconcile only `op_af12268caf11256be88915fe` until the recovery guard is safe; then work from the latest valid Dataset v8 and exact current PR pins. In parallel, obtain the authentic upstream mount-observation capability and independently validate the item-local error recovery regression before selecting it for the next executable snapshot.
 - FQO/FIOO remain owned by earlier live claim `91c8648a`; do not duplicate. Goal remains active; `goal_done=false`.
+
+## 9.131 — Window 91c8648a-bf9e-4ac9-b976-bee6a0f061ed: FQO shadow-rule screen, item-local error review and FIOO catalogue reconciliation — 26 December 2026
+
+### Coordination and role ownership
+
+- Full canonical Slack root C0C8RT9JB2P/1798199123.337329 was reread before this update; 642 messages, terminal has_more=false, cursor empty. This window owns FQO and FIOO by first-live claims at 1798304927.603959. Window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f withdrew its later duplicate claims at 1798305009.007499; it retains Global Driver and PG steward.
+- Global/PG successor reports unresolved operation op_af12268caf11256be88915fe and safe_to_start_new_side_effect=false. This window did not access, retry or otherwise mutate that operation and performed no Kaggle/PG work.
+- PR #1 was OPEN/unmerged at HEAD ff9a26553e042641cea270209f30cc2aa75f42b9. All work in this entry is retrospective review/evidence only; no executable code, Notebook, tests, filter, prompt, routing, model pool, budget or runtime setting changed.
+
+### FQO — shadow rule screen, not a release
+
+- Existing persisted v29-v32 audits contain 76 selected monitor rows (community39/profile37), 12 strict UR-025 positives among triaged rows and two hard media-only/no-text exclusions. Both hard exclusions remain UNKNOWN because neither was OpenCode-triaged nor vision-inspected. The audit hashes and exact module function comparison remain recorded in Worklog §9.128.
+- Candidate shadow rule: flag a post only when both history_or_memory_marker and regional_marker are absent. It flags 23 rows in the selected audit set; two are already excluded by the current media-only rule, so 21 would be newly excluded.
+- Temporal split: development v29/v30 has 14 routed candidate rows (13 OpenCode exclude, 1 maybe); holdout v31/v32 has 7 routed candidate rows (3 exclude, 4 maybe). Strict UR-025 positives among candidate rows are zero in each split. This is not a population-wide recall estimate: all rows were already selected by the existing routing, not randomly sampled from the full wall population.
+- The four holdout maybe rows are all video-only, without original or repost body text. One has history=plausible and region=implicit through a Gerdauen church community; another has a Svetlogorsk landscape-clip caption. The video content was not inspected and RKB evidence was unavailable, so their historical value remains UNKNOWN, not a verified negative. The development split also contains one maybe row.
+- Decision: no hard-reject release. Keep deterministic_post_prefilter unchanged and preserve all current pass-through behavior. The result is a shadow screen only; it does not justify changing regex, scores, routing, prompt or UR-025.
+- The physical opencode_model_usage ledger records model/variant/task/status, but no post_id/logical-task key. The 21 incremental logical exclusions cannot be translated into a supported physical model-call-savings count after dedupe/retry semantics. No calls-saved claim.
+- Raw triage-audit retention/deletion remains UNKNOWN. No raw-text manifest, holdout copy or additional durable audit storage was created.
+
+### FQO review — narrowly scoped item-local invalid-output recovery
+
+- Current PR module blob 853d20fd826cf2a970fe6ec32e77196cc279052f marks fresh wall rows new_pending before inference and retains failed rows as pending after a TriageUnavailable. The catch audits triage_error and increments opencode_triage_errors, but currently sets stop_reason and breaks the post queue; run_preview_cycle then skips later independent wall sources.
+- Independent review supports continuing only for the exact reason opencode_invalid_output, not for the TriageUnavailable class generally. The affected malformed item must remain new_pending/retryable, have one persisted audit error, never be marked scanned or pass UR-025, and consume one unit of the existing per-source attempt budget before continuing.
+- Provider quota/free-limit, timeout/retry metadata, transport failures, VK rate/request-budget and other stop reasons must retain their current fail-stop behavior. Crawler source-sampling TriageUnavailable is a separate stage and is outside this narrow change.
+- Required regression: malformed item remains pending and audited; opencode_triage_errors=1 and run-level errors=1; later valid post in the same source and a later independent wall source are processed; final run remains PARTIAL because one item is unresolved; existing provider_free_limit regression still stops and preserves retry_after_ms/backlog. No code change or test run was performed by this window. Review was posted in Slack message 1798305278.719419 for the Global Driver to consider.
+
+### FIOO — catalogue discovery is not runtime qualification
+
+- Read-only DevCoveer list_models(provider=opencode, verified_only=true) returned 96 saved catalogue records; nine are marked free=true and active. Every one of the 96 has currentRuntimeStatus=unknown and verifiedAt=null; the response provides no per-model prices or modality detail. verified_only=false currently returns catalog_unavailable/count0 with probesPerformed=false.
+- The saved catalogue eight suggested selections omit opencode/nemotron-3.5-super-vl-free and include opencode/iceman-free, which is absent from the Notebook fallback set. This is a discovery mismatch only; it does not justify changing the runtime pool.
+- Exact v32 Notebook blob remains 257bf7bc5ab9d96e3cf341a08ceff2927255a426. Its successful inventory path dynamically includes models only after complete zero input/output price and compatible text-task checks, with no fixed pool ceiling. The actual v32 in-Notebook catalogue returned HTTP403 with zero models; it therefore used seven historically smoke-tested text fallbacks plus primary opencode/big-pickle, total pool8.
+- Fallback records prove only input_price=0 and text input modality; output pricing/variants, vision/tool behavior and current reasoning quality are not thereby proven. v32 physical model ledger reconciles to 23 requests = 17 source + 6 post, 22 inference_ok, 1 timeout, 0 quota and 0 vision. All eight pool models received source traffic; six received one post call. This proves traffic to the fallback pool, not qualification of all discovered candidates.
+- FIOO remains NOT GRADUATED. No model was added/removed, no routing or pool mutation, no paid inference, quota probe, credential export or ACL change.
+
+### Result and next action
+
+- No filter/prompt/UR-025/model-pool change; no raw-text holdout; no Kaggle/Dataset, inference, PG/SQL/restore/BGE, VK API or write side effect. VK writes remain zero.
+- Global Driver/PG stewardship remain with window cd5686d0-53cc-4fe6-baf2-c258a43c1a2f; this window retains FQO/FIOO. Continue role evidence in the same Slack thread. Full acceptance remains active and goal_done=false.
