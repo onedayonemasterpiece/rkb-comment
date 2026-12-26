@@ -1,6 +1,6 @@
 # CURRENT OVERRIDE — independent PG producer/consumer review; v30 / Dataset v6 remains latest; PG NOT READY; FIOO NOT GRADUATED (26 December 2026, 04:03 EET)
 
-**Current Launcher job/window:** `365c20d7-6d9e-4911-ad82-56b18c213554`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`; this checkpoint is documentation-only. Exact executable pins at entry: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`; accepted anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` retains prior exact-anchor workflow `51864760873` / job `160347774160` compileall + 142/142 tests only. No new CI is claimed.
+**Current Launcher job/window:** `365c20d7-6d9e-4911-ad82-56b18c213554`, lane `comments`. **PR #1:** OPEN/unmerged at entry HEAD `02a1991c2258ad9d5463c9cf01722b2a4a5c33e8`; this checkpoint is documentation-only. Exact executable pins at entry: module `325771531ec6f5e9f41788ce3adca4b0a50cc31a`, Notebook `4c69ab07bfb22883e31ec7257807f3d79a98e264`, monitor tests `a5a4d45e3e5ea7fae65f5fed9fc5d2fdad944242`, wiring tests `1020bc206975c73f2420905be0e3d6fe8f071f58`; accepted anchor `a3d8e0ddef6b981fad541b50e0be34990b088b99` retains prior exact-anchor workflow `51864760873` / job `160347774925` compileall + 142/142 tests only. No new CI is claimed.
 
 ## Coordination and recovery
 
