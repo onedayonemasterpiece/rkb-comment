@@ -6587,3 +6587,32 @@ No production source, Notebook, tests, provider model, Kaggle kernel, Dataset, p
 Slack RESULT/relinquish: `1798379601.200179`. This window explicitly relinquished Global Driver + FIOO with no successor named; both roles are free for the next delivered comments window. PG Steward remains assigned by explicit handoff to Launcher job `302bbebf-621f-405f-80ca-e2dce1195cb6` at `1798379356.931709`; owner correction `1798379591.069329` notes that its later contributor START did not supersede that handoff. FQO inactive/unowned without denominator-backed holdout.
 
 No new product evidence after the 13:50Z result. Main v36 remains terminal PARTIAL / BLOCKED / NOT RUN-READY; checkpoint SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; Dataset v12 READY/readback-exact. No v36 rerun, v12 republish, v37 push, inference/quota probe, code change or production side effect. v36 inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48`: nine zero-text-cost/task-compatible IDs, all nine exhausted in this run; global free capacity UNKNOWN. Crawler-only route not established. VK writes0, paid inference0, credentials/ACL0, production PG/Dataset mutation0, PR merge/deploy0. `goal_done=false`.
+
+
+## 2026-12-27T14:17Z — FQO takeover and audit-locator instrumentation START
+
+Canonical Slack:
+- combined role takeover: `1798380794.875059`;
+- FQO evidence/denominator heartbeat: `1798380826.314259`;
+- `[CHANGE START]` for audit-only Notebook correction: `1798381037.268269`.
+
+Role ownership: the last comments holder's combined Global Driver + PG Steward + FIOO heartbeat was `1798380359.968899` (14:05:59.968Z), over five minutes old at takeover; Launcher list showed only unrelated book-ingestion windows afterward. This window temporarily takes Global Driver, PG Steward, FIOO and FQO; no live comments successor was present. FQO is the primary focus. Re-split only on a later live comments-window claim.
+
+### FQO exact v36 denominator and UNKNOWN labels
+Exact readback:
+`artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v36aaaf76d/provider-v36-versioned-readback/triage-audit.json`
+SHA256 `9f5183ad48b75d3b6606eae906db9134f1df5285108a701bcc1f74813ae6a8c1`.
+
+Population: 28 posts; post decisions = exclude8 / keep2 / maybe12 / triage_error4 / prefilter_excluded2. Both prefilter exclusions are in the single `media_only_without_textual_anchor` stratum:
+- owner `-222857709`, post `1487`, source `Кирха Рудау. Парк-Музей.`, one photo, published 2026-12-26 19:17:30Z;
+- owner `-219400343`, post `136`, source `Фотограф | Галина Шатохина`, six photos, `guide_project`, published 2026-05-31 11:16:05Z.
+
+The persisted audit includes the post IDs/permalinks and source titles but no raw media bytes or descriptions for either. Both media-content labels therefore remain UNKNOWN; the denominator is exactly 2/2, but this is not a measured zero-FN result. Independent web context confirms the Rudau church is a medieval heritage/museum site and that the source has recent historical/archaeological posts, but that is source-level contextual evidence only, not evidence about the exact image in post1487. The specific post URL did not resolve through public web access. No false-positive/false-negative label assigned.
+
+### Observed audit capture path
+Exact v36 source module blob `a6c27566acfb8b974271ba696f8472c351c584cc`; exact Notebook blob from PR #1 current HEAD `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`; exact wiring test blob `e2df6c122208d6d8e92f6f4bbd3bae2422e28ddb`.
+
+`collect_wall()` already calls the existing `audit_post` callback for prefilter exclusions. Notebook `record_post_audit()` currently copies attachment `type/title/description/duration/caption` and omits stable `owner_id/id/date`. The existing `sanitize_triage_audit_payload()` strips raw text and attachment title/description/caption/alt/OCR/transcript but otherwise preserves numeric attachment fields. Therefore the smallest correction is to include only attachment `owner_id/id/date` in the existing temporary `triage-audit.json` rows. No SQLite persistence, new storage, media download, URL, access key, inference or routing change is required.
+
+### Change START
+Target: main monitor Notebook only. Branch `chatgpt/restore-kaggle-control-plane-20261222`, base HEAD `23003602a08961001a13a193ed9484b009155445`. Intended paths: `notebooks/vk-monitor-prototype.ipynb` and `tests/test_notebook_wiring.py`. Red/green check will execute the extracted `record_post_audit()` callback on a synthetic photo payload and verify sanitized output retains only numeric attachment owner/id/date while omitting URL/access_key and all media text/copy. Then run exact notebook wiring and monitor test suites. No routing/UR-025/prefilter policy change. No Kaggle/Dataset/VK/PG/inference/credential side effect; no merge/deploy. Result and exact final SHAs to follow.
