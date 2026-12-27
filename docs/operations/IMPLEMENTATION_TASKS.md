@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T16:43:00Z  
+**Updated:** 2026-12-27T16:51:25.530Z
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
 > **Startup rule:** read this file first, then read only the packet for the selected task. Do not read the complete Slack thread, Worklog, Handoff or Restore Context before choosing work.
@@ -41,7 +41,7 @@ The 10-minute recurring goal remains the broad product/research driver. When evi
 | ID | Status | Type | Role sponsor / executor evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|
 | `RKB-PG-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` | PG Steward sponsor; current task executor/claim must be read from its packet/Slack ts `1798388707.927919` | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Measure exact Base85/LZMA Notebook size and lossless source-hash round-trip; add builder guard/test |
-| `RKB-MAIN-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` | Global Driver sponsor; current task executor/claim must be read from its packet/Slack ts `1798389254.497559` | Main kernel `154177798` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Correct the verifier's expected Notebook SHA literal and make one guarded official push |
+| `RKB-MAIN-001` | `VERIFY` | `NOTEBOOK_CODE` | Global Driver sponsor / Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`; latest task evidence ts `1798390072.154549` (16:47:52.154549Z) | Main kernel `154177798` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Continue exact v37 watcher `job_3d5d8131d82ac0aeecdd8598` to terminal; verify five outputs + numeric audit locators/sanitizer + checkpoint |
 
 ## Completion rule
 
