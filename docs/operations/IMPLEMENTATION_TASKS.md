@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T17:36:46.000Z  
+**Updated:** 2026-12-27T17:56:48.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -65,7 +65,7 @@ These tasks do not displace either overdue Notebook P0. They may execute in para
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|
-| `RKB-PG-002` | `READY` | `INVESTIGATION` / P1 | PG Steward | Previous one-shot attempt `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; request `rkb-pg-002-stagec-package-closure-review-20261227`; Фрегат delivery `sent`, model terminal `blocked` at `2026-12-27T17:14:52.164Z`; no source/shared changes reported; no task claim/update through Slack `1798391780.925009`; do not retry this sent request | [Open prior blocked executor chat](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c) | No active owner. Next eligible tool-capable goal window claims and performs this read-only review, or dispatches a new request only after confirming DevCoveer/Slack/GitHub access and exact worktree. This P1 review must not displace the PG-001 P0 writer. | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Claim and execute the read-only import/entrypoint closure review in the exact PG worktree; first preflight tools + workspace access, then post evidence and one minimal falsifiable next action. No PG Steward role takeover or source writes. |
+| `RKB-PG-002` | `IN_PROGRESS` | `INVESTIGATION` / P1 | PG Steward | `persistent-goal-window`; delivery `started`; request `goal-rkb-comments-comments-271`; job [`6afd836e-47f8-4ddc-9858-06f923a776b8`](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | [Open current read-only closure-review chat](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | `[TASK CLAIM RKB-PG-002]` Slack ts `1798394208.253699` (17:56:48.253Z). Preflight: full canonical Slack thread 1,261 unique messages/has_more=false; GitHub main+packet and exact DevCoveer read-only project/worktree access confirmed. Worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263`; all dirty/untracked preserved. Read-only reviewer only; does not take PG Steward role or touch separate CLI package writer. | [RKB-PG-002](docs/operations/tasks/RKB-PG-002-stagec-package-closure-review.md) | Trace exact current Stage-C Notebook/CLI entrypoint, eager/lazy/dynamic imports and source-manifest edges; challenge 9-module probe vs 252-file bundle; report evidence/UNKNOWNs and one minimal next test, with no writes. |
 
 
 
