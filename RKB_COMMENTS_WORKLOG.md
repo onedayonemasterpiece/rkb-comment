@@ -6193,3 +6193,18 @@ External references: Google Cloud Gemini 3.5 Flash-Lite model card; Google Cloud
 ### Durable updates
 
 - New model-lab charter and updated Handoff / Worklog were read back from PR branch. PR remains open/unmerged. No production policy, model route, code, deployment, VK write, PG write, Dataset write or secret was changed/read.
+
+
+## 2026-12-27 — strict firewall against lab limits becoming production retrieval policy
+
+Owner concern: small experimental caps can silently become production defaults and cause low recall/quality that is later misattributed to the model. This is now an explicit release blocker in the lab charter and top-level Handoff.
+
+- Explicit LAB-ONLY values: candidate_budget=100; top_k=3; three hydrated results; five tool calls/post; five passages/call; approximately 30 pilot posts. None is approved for production or may be inherited by copy/paste/default.
+- The Stage C prototype's top_k=3 / 3-result serializer is only an integration smoke point. Fused search's current code bounds (top_k<=10, candidate_budget<=200) are implementation limits, not quality acceptance.
+- Mandatory experiment: sweep candidate budget, top_k, passage depth and iteration budget; compare remote RKB baseline against local lexical-only, BGE dense-only and fused results using identical adjudicated queries and corpus snapshot. Measure Recall@K/Precision@K, MRR/nDCG where labels permit, source/document/page coverage and difficult slices.
+- Distinguish retrieval omissions from model reasoning errors. If the correct source is absent from the model's candidate set, do not mark it a model failure or treat the post as unsupported.
+- Any experimental cap hit while useful evidence may remain is PARTIAL/INCOMPLETE, not no-match. Production no-match requires all approved search branches and the separately approved production breadth/stopping policy to complete successfully.
+- No production merge/deploy/routing from the lab without a separate owner-approved acceptance record: remote-RKB parity, predeclared quality thresholds, per-slice metrics and denominators, incomplete/error semantics, production resource/cost envelope, exact config and acknowledged residual trade-offs. Regressions block/revert rollout.
+- Multi-model throughput and retrieval breadth are separate dimensions. More model routes do not permit reducing the number of sources/candidates searched or lowering evidence quality.
+
+Updated lab charter commit: 7784df0132ba3340f7fbfbc4f5584f2105c7efc5; blob to be verified by readback. This is a documentation governance change only. No code, configuration, quota, provider routing, deployment, model inference, PG, Dataset, or VK state changed.
