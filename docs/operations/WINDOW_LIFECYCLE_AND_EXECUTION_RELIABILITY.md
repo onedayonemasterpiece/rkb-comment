@@ -47,6 +47,28 @@ These are rotating accountability areas, not permanent agent identities. PG and 
 6. Only a verified checkpoint becomes the next input. Preserve partial state and resumable queues; do not publish the same state twice. A missing output is a delivery/readback problem, not permission to repeat the run.
 7. Send each role the resulting evidence feed above and a concrete next action. No synthetic green status, planned query, catalogue count, code-only change or CI pass substitutes for a real kernel result or local PG search.
 
+## 3a. Hourly debug execution and change registration
+
+The current one-hour two-Notebook guard is defined in [Experiment Flow Accountability §4a](EXPERIMENT_FLOW_ACCOUNTABILITY.md). Apply it without changing the four role boundaries:
+
+- **Global Driver → main monitor/crawler Notebook.** It must continue to produce safe, useful new versions even while PG Stage C is unfinished. The missing local RKB path keeps candidate-level RKB evidence unavailable and blocks only that path's integration/claims; it does not stop monitor/crawler iteration when the main Notebook's own gates are clear.
+- **PG Steward → separate PG/OpenCode Lab Notebook.** It owns successive improvements and runtime checks of the local RKB CLI/custom tool → PostgreSQL/pgvector → passage/source-ID path. A passing fixture or local unit suite is necessary source evidence, not the lab run. The same Lab kernel must receive the next improved version when its safe prerequisites are met.
+- **FIOO and FQO keep their existing independent scopes.** They register source/test/config improvements against the target Notebook they are intended to improve. They do not acquire a new release role; Global Driver or PG Steward incorporates a ready, compatible change into the appropriate Notebook. Do not wait for all four roles to finish before launching a compatible version.
+
+A real debugging iteration is: **observe exact previous run → isolate the failure → state a falsifiable hypothesis → make the smallest fix/instrumentation → add a focused regression → run the relevant suite → assemble/pin a changed Notebook → launch the exact existing kernel → observe terminal output → fix the next proven issue.** Do not treat repeated source reviews, untracked candidates, green local tests or a draft handoff as a substitute for the runtime half of this loop. Each run should either validate the fix or expose the next concrete failure boundary.
+
+### Change registration in the existing records
+
+Every contributor who changes code, Notebook content, tests or runtime configuration must record the work in the existing canonical Slack thread and root `RKB_COMMENTS_WORKLOG.md`; the current Handoff carries the active next action. This is a lightweight record, not a new registry.
+
+- **At start — `[CHANGE START]`:** role and holder; target (main / PG Lab / both); observed defect and evidence; hypothesis; exact worktree/branch and base HEAD; intended file paths; focused regression/acceptance check.
+- **At result — `[CHANGE RESULT]`:** final branch and commit/HEAD; changed paths and diff size; committed vs staged/untracked state; focused test and suite command/result (including the original failure when available); exact Notebook blob/source pins; target kernel ID/version; confirmed push timestamp plus operation/job/request IDs; provider and inner status; output/receipt IDs and next fix.
+- **At handoff:** list every still-open change separately with its branch/HEAD, files, test status, whether it is included in a launched Notebook or still excluded, why it is excluded, and the next concrete action. A test-passing branch-local or untracked file is not an integrated product improvement and cannot disappear from the handoff.
+
+The Global Driver's assembly note must say which registered changes were included in the main version and which were deferred, with a specific compatibility or readiness reason. The PG Steward does the same for the PG Lab version. Preserve one writer per overlapping file/kernel and never claim another role's change as integrated without exact source pins.
+
+A tool failure before provider dispatch must be recorded at its actual stage: workspace selection/guard, build, push/API acceptance, provider queue/start, execution, or output retrieval. In particular, a stale tracked-workspace digest is a local checkpoint mismatch, not a Kaggle execution error. Reconcile the current intended workspace and exact changed files before retrying; do not bypass the guard or relabel the failure as a run.
+
 ## 4. Confirmed failure patterns and current work
 
 - **Role orphaning:** the original one-driver model left PG→OpenCode without an independent owner; this was why PG Steward, then FIOO and FQO, were added. Later windows sometimes claimed every role, creating concentration rather than coverage. The final owner correction restored four independent holders and separate liveness.
