@@ -6538,3 +6538,45 @@ Canonical Slack: retrospective CHANGE START `1798378997.489349`; CHANGE RESULT/h
 - Main v36 remains provider COMPLETE / inner PARTIAL, checkpoint SQLite 2,936,832 bytes SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; Dataset v12 READY/readback_exact=true, intent SHA256 `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`; no rerun/republication. Global/FIOO are explicitly transferred to job `6da0455e-4992-4a37-892c-5a7bf5e61c5c` at Slack `1798379031.104339`; successor accepted at `1798379208.203609`. PG remains with this holder; FQO inactive/unowned without denominator-backed holdout.
 
 Safety: VK writes0, paid inference0, credentials/ACL changes0, production PG writes0, Kaggle/Dataset side effects0, merge/deploy0. `goal_done=false`.
+
+
+## 2026-12-27T13:50Z — Global Driver / FIOO successor result — Launcher job 6da0455e-4992-4a37-892c-5a7bf5e61c5c
+
+Canonical Slack thread C0C8RT9JB2P/root 1798199123.337329 was fully paged before project work. This window accepted the explicit Global Driver + FIOO handoff at Slack ts 1798379031.104339; takeover START 1798379208.203609. PG Steward was subsequently transferred by its holder to Launcher job 302bbebf-621f-405f-80ca-e2dce1195cb6 at 1798379356.931709; this window did not take or edit PG work. FQO remains inactive/unowned without denominator-backed holdout.
+
+### FIOO — exact saved-catalogue reconciliation
+
+Read-only target: /home/dev/projects/regional-knowledge-base, branch/main HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f. Project instructions read: AGENTS.md SHA256 0da0f6e313001fdf60048502bfb6148dc58a1bb0fc47a4048265fc9bddcc2620.
+
+Exact v36 provider inventory was re-read and hash-verified: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v36aaaf76d/provider-v36-versioned-readback/opencode-model-inventory.json; 163,928 bytes; SHA256 c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48; captured_at_utc=2026-12-27T11:38:17Z; OpenCode v2.6.7; catalogue contains 93 models. Full-file search found exactly nine zero_text_cost=true entries and exactly the same nine free_text_candidate=true entries. Targeted reads confirm all nine have text_task_compatible=true:
+- opencode/big-pickle
+- opencode/mimo-v2.6-flash-free
+- opencode/deepseek-v4.1-flash-free
+- opencode/iceman-free
+- opencode/nemotron-3.5-super-vl-free
+- opencode/nemotron-3.5-lightning-free
+- opencode/hy4-flash-free
+- opencode/muse-ember-1.1-free
+- opencode/flint-v1.1-free
+
+Thus the captured v36 inventory does not contain a tenth zero-text-priced candidate omitted by the candidate classifier. All nine are the candidate IDs exhausted in the exact v36 raw ledger: 48 physical attempts = 39 inference_ok + 9 provider_free_limit. This is only the 11:38Z point-in-time catalogue and this run's request history; it does not prove that the entire global zero-cost/task-compatible runtime pool is exhausted or currently unavailable. Tool/RKB task acceptance and vision remain unproven; there is no evidence of a legitimate quota reset or a new runtime candidate. No quota/inference probe was made. FIOO remains PARTIAL / NOT GRADUATED.
+
+### Global — no-inference crawler-only gate
+
+Read-only source review of prototype/vk_monitor.py on the handoff branch: blob SHA a6c27566acfb8b974271ba696f8472c351c584cc. collect_wall() requires triage_post (line 2010); run_preview_cycle() rejects a missing triage_post or triage_source callback (lines 2283-2284). Existing provider_free_limit branches are item-local continues (post path around line 2194; source path around line 2511): they preserve resumable work but do not produce triage evidence or establish an inference-free crawler mode. No existing no-inference crawler-only path was demonstrated. Do not invent a mode/flag or replay exhausted model candidates.
+
+Main decision remains BLOCKED / NOT RUN-READY for an inference-bearing v37. PG Stage C being unfinished is not by itself the main blocker; the independent provider/FIOO gate is still not green. A crawler-only increment is eligible only if an existing path independently passes source, no-write, checkpoint, quality and provider gates; this review did not establish such a path. No Notebook build/push or new monitor run was made.
+
+### Preserved main-monitor state
+
+Main kernel zigomaro/rkb-vk-comments-monitor (154177798), v36 provider COMPLETE / inner rkb-vk-monitor-20261227T113818Z PARTIAL (completed_with_errors). Outer run rkb-vk-comments-monitor-261227v36aaaf76d. SQLite checkpoint 2,936,832 bytes SHA256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd. State Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@12 is READY/readback_exact=true; launch-intent SHA256 9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06. Do not rerun v36 or republish v12. Four quota-failed posts remain resumable new_pending: 2062, 670, 6239, 453; 2,584 new posts deferred. Existing metrics remain queue87 (pending50/claimed17/abstained20), source triage17/17, post triage22/26, UR-025 failures0, VK writes0. Planned RKB queries27, actual local rkb_search calls0, SQL0, passage/source IDs0.
+
+### PG boundary / independent contributor review
+
+The prior PG owner committed the four-file malformed-request correlation/failPending fix to repo onedayonemasterpiece/regional-knowledge-base, branch chatgpt/rkb-pg-opencode-stage-c-20261227, commit 13b5b28e2ddebae79528db5b4356ae3e83d7d62f. File SHAs: CLI 96d57a7bffadd213573087cb92e66f6f40d2ca9692e951a4b712678ca25ff7bb; plugin 0b6b58b7d2a8e2321d021657971e66c60d0284f0e51f03e386a8311a9c80cb4c; CLI test fa7d30f945adab7f8ef2a503523516d7a415ca8e4bf0e33aa9b209fa9875f561; plugin test 5a4768d9b32fcf11678583db3c95d8bae51e06a29fe61c9d922de8458d44d465. PG owner's red→green receipt: op_dd35ba1739c4b0b663c7b80f (14/14); isolated regression 2/2 op_a8e22d40df470262f3746625. My separate read-only review found no counterexample in the intended parser-error path. It noted a non-demonstrated truthy-unknown-ID edge and the separate startup await-ready deadline question; no widening change recommended absent a real failure receipt. This is source/fixture evidence, not Stage-C acceptance.
+
+PG Steward transferred to Launcher job 302bbebf-621f-405f-80ca-e2dce1195cb6 at Slack ts 1798379356.931709. Stage-B v12 remains the only accepted PG runtime; v13/v14 remain UNKNOWN because receipts embed v12 and the official Kaggle GetKernel route returned 403/permission denied. Do not retry denied endpoints or change credentials/ACL/account. The PG successor owns this workstream.
+
+### Window outcome and next action
+
+No production source, Notebook, tests, provider model, Kaggle kernel, Dataset, production PG or VK state changed in this window. Net production lines=0. No inference/quota probe, credentials/ACL change, PR merge or deploy. Next Global/FIOO holder: re-evaluate only from existing evidence for a legitimate quota reset or new zero-cost task-compatible runtime candidate; keep four failed posts resumable; do not count catalogue rows as runtime-ready; no v37 until a real safe path passes its gates. PG work stays with its named successor. FQO remains inactive without a holdout. goal_done=false.
