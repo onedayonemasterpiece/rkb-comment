@@ -1,6 +1,6 @@
 # RKB Comments — task-first context pointer
 
-The task registry supplements, and does not replace, the existing collaborative four-role operating model. Every recurring window first selects the current concrete task from [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md), then checks only the relevant task/role evidence and target state.
+The task registry supplements, and does not replace, the existing collaborative four-role operating model. Every recurring window first reads [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md) and one selected packet as read-only task routing; before any project action it fully paginates the canonical Slack thread C0C8RT9JB2P/root 1798199123.337329, then reads [Window Lifecycle and Execution Reliability](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md) and only the first CURRENT OVERRIDE in [RKB_COMMENTS_HANDOFF.md](RKB_COMMENTS_HANDOFF.md). All four role holders are checked independently.
 
 - **Global Driver:** Main monitor/crawler experiment flow, Main Notebook assembly, launch/readback and overall product prioritization.
 - **PG Steward:** native PG/pgvector Lab, OpenCode local custom-tool → CLI → SQL → passage/source-ID evidence, then proven Main integration.
