@@ -6222,3 +6222,56 @@ Owner identified a future need for a role dedicated to improving the retrieval q
 - No unilateral production settings/threshold/backend/schema/corpus changes. Separate owner-approved production quality gate still applies. No new coordination infrastructure.
 - Current Stage C owner/worktree/kernel remain untouched; role is future-only.
 
+
+
+## 2026-12-27 — PG Stage B exact readback, Stage C lifecycle blocker and model-admission boundary (Launcher job 68704e7f-f57c-47e9-974e-2afbf420f7dd)
+
+Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was fully read to terminal: 970 messages, `has_more=false`. Lifecycle source SHA: `ea107a1804c838b8c993be417da7d75f48ca4372`. PR #1 was OPEN/unmerged at branch HEAD `b1d9862ed61000f39ec3a302fed6a89c5a50303c` before this documentation update.
+
+### Role transitions
+
+- START `1798368118.452939`: initial takeover claim for Global Driver, FIOO and temporary Result Owner; it incorrectly recorded PG as retained by the previous window.
+- Previous window's result/handoff `1798368071.755849` explicitly relinquished Global Driver, PG Steward, FIOO and Result Owner before our START. OWNER CORRECTION / PG TAKEOVER `1798368280.894669` corrected the PG ownership; this window then held PG Steward, Global Driver, FIOO and temporary Result Owner until the next eligible START.
+- New window START `1798368743.813019` for job `6a295732-7bf8-4dd4-8a61-a576d3deb194` correctly took Global Driver and FIOO after their latest role-specific evidence `1798368280.894669` aged beyond 5 minutes. Its message did not take PG Steward or temporary Result Owner. The later combined heartbeat `1798368769.629009` is counted only as PG evidence; its Global/FIOO labels are superseded. OWNER CORRECTION `1798369037.115979` records the disjoint split: Global/FIOO to `6a295732-7bf8-4dd4-8a61-a576d3deb194`, PG/Result Owner to this window, FQO inactive.
+- Result Owner's read-only controller preflight was completed without model/API calls or credentials. No provider route/admission was proven, so no inference was run.
+
+### Main monitor — BLOCKED
+
+Kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798, v35; outer `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner `rkb-vk-monitor-20261226T225025Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post 1290. Preserve SQLite 2654208 bytes / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; exact state Dataset v10 SHA-256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`. The current owner override forbids Dataset promotion/mutation, re-publishing v10, or pushing v36. No main kernel/Dataset effect was attempted. Global Driver responsibility was explicitly handed to the newer window above.
+
+### PG Lab — version-12 Stage B readback confirmed
+
+Official Kaggle CLI 2.2.4:
+- Slug `zigomaro/rkb-pg-opencode-lab`, ID 155273942; slug-level status COMPLETE. Download command was version-qualified `kernels output zigomaro/rkb-pg-opencode-lab/12` into a new local directory. Every downloaded JSON receipt embedded `kernel_version=12`, Dataset `zigomaro/rkb-pg-checkpoints@1188`, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, base sequence 66843. This was a readback only, not a launch/push.
+- `control_verified.json` SHA-256 `499503ec34945f6cd4de139a4c07df134ecaa44e6aee022bc1c6c7a9af73ef87`.
+- `pg_verifybackup_completed.json` SHA-256 `e5e85078dde948d9c9efc70a969a0fa1e43d75f2bd9e4de6294b19071e734df0`: exit 0, stdout says backup successfully verified, 39.055 s.
+- `postgres_started.json` SHA-256 `af8b3624d7bcd6fad73710af4dfb63520fbb859bc6081908f4dcd57544ef95b4`: PostgreSQL 17.11, transaction default read-only, TCP disabled, local socket.
+- `postgres_read_only_sql_probe.json` SHA-256 `0bb39d95ba01fa0672b94c8ae3d98b1b9f2323950916795310890b53a81e2bc0`: database `rkb` queried as `rkb_reader`, exit 0, PG 17.11, pgvector 0.8.4, generation matched, snapshot sequence 66850. Separate metadata query in database `postgres` failed because that DB has no `rkb_v4.schema_migrations`; the application probe in `rkb` succeeded.
+- `postgres_stopped.json` SHA-256 `104551b15d7c5ae94c86428d5fbb324003d3cbe46e3755b91ad370f4eed5b6ff`: clean exit 0.
+- `stage_b_native_pg_runtime.json` SHA-256 `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`: `status=complete`, `stopped=true`, no journal replay, production writes 0, VK requests/writes 0. Kernel log SHA-256 `ee2c82c11c304417f67f019ea3c43564ad2a2f53dd90f4b4e405f0756f3a94d3`.
+- Fresh readback directory: `artifacts/pg-opencode-lab-v12-current-readback/`. Six receipts are exact v12 artifacts; outputs from routes /13 and /14 are not separate run evidence. No v12/v13 push, cancellation or new run occurred here.
+
+### Stage C — NOT ACCEPTED; exact lifecycle root cause
+
+Read the entire end of the exact v12 notebook source (blob SHA `3a35b7e8ed5490641d025f31ea95fdc8ee33590e54e062a9d0e5df7d7e99c362`). The cell runs the read-only SQL probe and enters `finally`, which calls the existing `pg_ctl ... stop` and verifies the stop before writing the Stage B receipt. It has no OpenCode invocation before the stop. This explains why a subsequent independent OpenCode invocation cannot use that PG instance; Stage B is accepted, Stage C is not.
+- Stage C worktree `mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`; tracked workspace clean, three candidate files untracked and unchanged.
+- CLI SHA-256 `64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe`; OpenCode tool SHA-256 `c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972`; focused test SHA-256 `26e0f0d1b1c7d0a1510e95b2e7d650152a37ad604f163d4d5ef4dfc7cb9b5d75`; existing `fused_search` SHA-256 `d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58`.
+- The CLI delegates to existing `regional_knowledge.kaggle_search.fused_search`; lexical FTS + BGE-M3/pgvector dense retrieval, RRF60 fusion and real passage/provenance hydration are already in that backend. No second retrieval implementation or server was introduced.
+- Prior focused tests: 20 passed, 1 skipped. They do not prove same-run live OpenCode tool invocation. No new notebook candidate, code edits, test rerun or push occurred during this window.
+
+### Model lab / controller admission preflight
+
+- `ai-resource-control` main HEAD `cf2792ee99a4adbcd01055205597fbecd161d9e0` has a dirty checkout and is 6 commits behind its upstream at read. Complete source search scanned 51 files / 336,514 bytes and returned no `rkb-comments` binding.
+- The separate workload-admission checkout HEAD `f31738077dc4ad3f1e141a9eb252f84bce7d5379` is also dirty. Complete source search scanned 39 files and returned zero `rkb-comments` matches. Neither repository/worktree was modified by this window.
+- Host-side OpenCode CLI version 1.18.31. Fake isolated config-parser checks proved the parser accepts the camelCase and snake_case callback options tested; all of ports 19876–19878 were not listening. These facts do not authorize a model provider and do not prove a live callback. The BGE controller user-service unit exists, but the inspected standard controller config candidates were absent; environment variable names only were read. No secrets/keys/auth material were read.
+- Therefore exact consumer/model/provider/account policy remains UNKNOWN and model calls are not authorized. No inference, quota probes, MCP auth flow or provider request took place. Existing lab charter remains binding: do not borrow another workload's key or pass controller service credentials into Kaggle.
+
+### FIOO review
+
+Host catalog reported 96 OpenCode models, 9 with `free=true`; all free candidates lacked runtime verification (`verifiedAt=null`, `probesPerformed=false`). Current Notebook text routing builds a dynamic pool when catalogue discovery works; test coverage confirms one `provider_free_limit` exhausts only that model and moves the logical task to fallback. This does not prove live runtime/capability. Vision routing is still capped at two candidates and is not runtime-verified. FIOO remains NOT GRADUATED. No model or quota call was made.
+
+### Constraints
+
+VK posts/comments/replies/writes 0; paid inference 0; provider/model requests 0; credential/ACL changes 0; production PG writes 0; Dataset mutations/promotions 0; merge/deploy 0. Overall goal remains active/incomplete (`goal_done=false`).
+
+Next owner action: retain the exact v35 checkpoint and no-Dataset-mutation guardrail; continue Stage C from the exact selected worktree. Before any OpenCode inference, obtain a valid existing `rkb-comments` consumer admission/model scope in the existing control plane. Then make the smallest single-Notebook change so the same restored PG process remains alive through the real OpenCode custom-tool call and is stopped by the existing finalizer after the model receives the actual passage/source IDs. No duplicate backend, new MCP/HTTP service, queue, retry or recovery layer.
