@@ -6755,3 +6755,29 @@ The FIOO charter now labels v29 as historical and records the v36 runtime baseli
 ### Simplicity and side effects
 
 No production code lines, no new state/flag/mode/retry/gate/queue/service/registry, no alternate inference path and no extra runtime check were added. Net production lines=0. Only existing docs were clarified; v29 historic evidence preserved, v36 current run added. No Kaggle push/inference, Dataset mutation, production PG write, VK write, credential/ACL change, merge or deploy. `goal_done=false`.
+
+
+## 9.163 — 27 December 2026 — v36 FIOO model×task ledger exact reconciliation
+
+Slack result: `1798387598.834729` in canonical thread `C0C8RT9JB2P` / root `1798199123.337329`.
+
+Source receipt: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v36aaaf76d/provider-v36-versioned-readback/run-receipt.json`, SHA256 `e0d69e487dd13455fdd26f6152607169ed697530be0f76fe0ac1225073b31ba3`. Exact raw `opencode_model_usage` rows=48; grouped count=26 model×task×status×variant groups; `raw_grouped_exact=true`; all variants `null`.
+
+| Model | Post success/quota | Source success/quota | Physical attempts |
+|---|---:|---:|---:|
+| `opencode/big-pickle` | 3/1 | 2/0 | 6 |
+| `opencode/mimo-v2.6-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/deepseek-v4.1-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/iceman-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-super-vl-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-lightning-free` | 3/1 | 2/0 | 6 |
+| `opencode/hy4-flash-free` | 0/0 | 1/1 | 2 |
+| `opencode/muse-ember-1.1-free` | 2/1 | 2/0 | 5 |
+| `opencode/flint-v1.1-free` | 2/1 | 2/0 | 5 |
+| **Total** | **22/8** | **17/1** | **48** |
+
+Totals: post30=22 success/8 quota; source18=17 success/1 quota; all48=39 success/9 quota. Every one of the nine Kaggle inventory candidates with `zero_text_cost=true` returned at least one actual success for source; eight also returned an actual post success. Hy4 had 1 source success +1 source quota and no post attempt. This is clean signed-out Kaggle runtime evidence for the observed v36 text/source/post tasks, stronger than host-side catalogue records; it is not acceptance for future current availability, vision, structured JSON/schema, or PG tool calling.
+
+Operational correction: keep the v36 quota results scoped to that execution. A fresh Notebook execution resets in-memory exhausted state and rechecks the same eligible pool. The next guard-valid Main workload run remains the correct recheck—no standalone quota probes, no waiting for a tenth model. Global Driver owns the Main dispatch; FIOO consumes and reconciles that new raw ledger. Main v36 still has local PG `rkb_search`=0 / SQL=0 / passage IDs=0 because `RKB_LOCAL_SEARCH` was not bound; PG Stage-C remains a separate PG Steward acceptance gap. Four quota-affected posts `2062`, `670`, `6239`, `453` remain resumable.
+
+This is saved-receipt reconciliation only: no source/Notebook/config change, no inference/quota probe, no Kaggle push, Dataset/production PG/VK mutation, credential/ACL change, merge or deploy. FIOO remains PARTIAL / NOT GRADUATED. `goal_done=false`.
