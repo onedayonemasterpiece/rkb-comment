@@ -3,12 +3,12 @@
 **Task type:** NOTEBOOK_CODE  
 **Role sponsor:** Global Driver (accountable for Main integration, launch and acceptance)  
 **Executor:** current Main task claimant; this is not a role transfer  
-**Status:** VERIFY  
+**Status:** DONE  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, Kaggle kernel ID `154177798`  
 **Account/profile:** `zigomaro` through the existing official RKB DevCoveer/Kaggle CLI route  
-**Owner at registry snapshot:** Global Driver, Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`  
-**Last evidence:** Slack ts `1798391780.925009` (2026-12-27T17:16:20.925009Z); watcher poll #35 at 17:15:56.807084Z still RUNNING/no failure.  
+**Owner at acceptance:** Global Driver, persistent-goal-window dbf71677-3bc6-457e-aca6-5a8e0bef13ca  
+**Last evidence:** Slack sponsor acceptance/heartbeat ts 1798395825.585269 (2026-12-27T18:23:45.585269Z); exact v37 watcher terminal COMPLETE at 2026-12-27T17:16:57.045Z.  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`.
 
 ## Required product outcome
@@ -17,7 +17,7 @@ Publish a genuinely changed Main Notebook v37 based on the accepted v36 checkpoi
 
 ## Observed defect and minimal fix
 
-The v36 per-run attachment audit omits numeric `owner_id`, `id` and `date` from media attachment records. In the existing `record_post_audit()` path, retain only values that are actual integers. Existing sanitizer must continue stripping `title`, `description`, `caption`, URL/access_key and media bytes. No prefilter, UR-025, routing, SQLite schema or persistence-policy change.
+The v36 per-run attachment audit omits numeric `owner_id`, `id` and `date` from media attachment records. In the existing `record_post_audit()` path, retain only values that are actual integers. Existing boundary remains: record_post_audit() retains only actual integer locator values, while excluding private photo URL/access_key, raw title/description/caption and media bytes. Public audio/link attachment references in copied-history/source-samples are intentionally preserved by the existing reference contract. This direct owner correction supersedes the older blanket-URL clause; privacy/scrubbing remains closed and must not be broadened without a confirmed incident or fresh owner instruction. No prefilter, UR-025, routing, SQLite schema or persistence-policy change.
 
 The exact tested source already includes this minimal +3 / -0 line change:
 - PR #1 branch: `chatgpt/restore-kaggle-control-plane-20261222`
@@ -63,36 +63,38 @@ Exact version-qualified Kaggle SDK readback:
 
 The exact accepted v36 state Dataset v12 was re-read through the official Kaggle SDK before dispatch: private/READY, 2,936,832 bytes, SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; no Dataset republish.
 
-## Current terminal observer
+## Exact terminal provider/readback and sponsor acceptance
 
-The existing v36 terminal watcher was copied to the v37 run directory and version-bound with exactly seven literal changes: ROOT, OUTPUT, SUMMARY, outer RUN_ID, VERSION=37, identity-error label and `version_label="v37"`. Polling, output download, SQLite integrity/metrics and UR-025 logic are unchanged.
+- One official RKB Kaggle CLI push through the zigomaro profile accepted changed Notebook version 37. Push receipt SHA256 1b422cfee05cb755ecd3568322e70ac25608f82595b0997e8ecd23dcfe676afd; exact SDK readback at 2026-12-27T16:36:23.889252Z: kernel 154177798, current version 37, label v37, status RUNNING.
+- Same-run watcher: job_3d5d8131d82ac0aeecdd8598 / op_408d7bfd7221be487c68cb5c; terminal provider COMPLETE at 2026-12-27T17:16:57.045Z; inner run rkb-vk-monitor-20261227T163630Z is PARTIAL / completed_with_errors.
+- All five required output files downloaded and verified against the watcher manifest:
+  - run-receipt.json: 23,463 B, SHA256 ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3
+  - preview-outbox.json: 24,285 B, SHA256 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce
+  - vk-monitor.sqlite3: 3,219,456 B, SHA256 83b51420b0b9057acee442e292d7707d28609939ae8c3385155052474fbb1357
+  - opencode-model-inventory.json: 163,928 B, SHA256 b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f
+  - triage-audit.json: 148,403 B, SHA256 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd
+- SQLite integrity ok; exact run row/metrics and checkpoint bytes verified. Final attachment audit counts 284 objects; owner_id 283/283, id 283/283 and date 282/282 of supplied fields are integer; no non-integer supplied locator. One attachment did not supply date.
+- CI run 52135531086, job 161212100363: compileall PASS and 151/151 tests PASS. Regression test_attachment_audit_preserves_numeric_locators_without_media_copy executes the callback and asserts integer locator preservation plus exclusion of raw text/private photo URL/access key/title/description/caption. Additional exact Notebook boundary test (operation op_d7800117cbe0bb62293cdf7e) proved str, float, and bool locator values become null while integer locators remain. No Notebook/test source changes were made in this acceptance window.
+- Five nested URLs (four audio + one link) are intentionally public references; access_key=0 and no media bytes are present. Owner correction at Slack ts 1798394202.268489 plus the direct goal's closed privacy/scrubbing scope supersede the packet's older blanket URL-removal sentence. Do not strip public URLs. The earlier helper's blanket-URL FAIL_ATTACHMENT_SANITIZER is an obsolete assertion, not a privacy incident.
+- Metrics: 2,512 wall items / 28 pages; 28 new posts; 14/14 communities and profiles scanned; 90 crawler sample posts; community samples 6/7 completed (one error with no detail), profile samples 13/13 completed; four candidates enqueued (pending 50→54), four preview claims, active UR-025 71/71, duplicate pairs 0; VK write rows 0.
+- Model ledger: 48 physical attempts (39 inference_ok, 9 provider_free_limit) across nine actually used zero-input/zero-output text-cost compatible models; eight post decisions ended provider_free_limit after every available model was exhausted. The eight affected post IDs remain in SQLite scan_marks as new_pending and are selected for re-fetch/retry by existing pending_wall_work() / wall_pending_marks(); they were not discarded. DB holds 13,282 new_pending rows. Read-only confirmation operation op_f31de683a13f86a4159db8fa matched all eight IDs.
+- rkb_search_requests=0 and opencode_rkb_model_request_attempts=0; local RKB reader was not bound, so no RKB passage/source IDs are claimed. This packet closes only Main v37 locator/output acceptance, not the end-to-end product outcome.
 
-- Watcher: `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v37auditloc/watch-v37.py`.
-- Watcher SHA-256: `956352b7963cbd264d101a72b7d5a4e0047d5f088d139f7c7db7747a229c6f06`.
-- Static verification: Python syntax PASS; exact seven-literal diff; exact version label v37; original poll/output/SQLite/UR-025 logic unchanged.
-- Same-run watcher job `job_3d5d8131d82ac0aeecdd8598`, operation `op_408d7bfd7221be487c68cb5c`.
-- Latest recorded provider poll #8: `2026-12-27T16:48:54.206133Z`, status RUNNING, `failure_present=false`; observer process active. Do not start a duplicate kernel push.
-- The watcher is configured to observe the exact version until terminal, then retrieve the five required outputs and verify receipt/checkpoint, SQLite integrity/metrics, queue/preview claims, model ledger, audit and VK-write rows. At this update, terminal output download and audit-locator acceptance are still pending.
+## Immediate next actions — independent Main P0 remains open
 
-A separate read-only live-log request to version label v37 has not yet returned content; that endpoint delay is not a provider/kernel failure and does not replace the main watcher.
-
-## Immediate next actions
-
-1. Continue observing the same watcher job `job_3d5d8131d82ac0aeecdd8598` until exact v37 terminal; no repeat push.
-2. On terminal, verify all five required outputs exist and capture exact file hashes/byte sizes.
-3. Inspect inner `run-receipt.json` separately from provider status; record inner COMPLETE/PARTIAL and exact stop reason.
-4. Verify `vk-monitor.sqlite3` byte/hash, `PRAGMA integrity_check`, receipt/run metrics, queue status/duplicates, exact preview-to-claimed rows, model attempts and backlog deltas.
-5. Inspect `triage-audit.json`: confirm actual attachment records carry numeric `owner_id`, `id`, `date` where supplied, while the sanitizer continues excluding title/description/caption, media URL/access_key and media bytes. Keep VK write counters at zero.
-6. Deliver the terminal evidence and exact owner-specific data to the canonical Slack thread and update root Worklog/current Handoff/Restore Context as appropriate. Do not claim candidate-level local-PG evidence unless OpenCode→local tool→real SQL→passage/source IDs are separately proven by the PG Lab stream.
+1. Do not duplicate v37 and do not send a no-op v38. Main's changed-version clock remains >60 minutes overdue from v37 readback; keep the hourly alert visible until a genuinely changed, source-pinned version is accepted and observed QUEUED/RUNNING.
+2. There is no evidence-backed Main code fix to ship in this window. On the next independently authorized Main increment with a real product delta, confirm the eight persisted new_pending IDs are re-fetched and advanced to real decisions.
+3. The single community sample error is UNKNOWN because only a count is in the receipt and no exception is present in the log. Capture its cause only if the error recurs; do not add speculative instrumentation or change unrelated policy.
+4. PG Steward owns the separate PG Lab P0 and its worktree/kernel; do not integrate candidate-level RKB evidence until its actual OpenCode→local tool→CLI→SQL→passage/source-ID result is proven.
 
 ## Acceptance criteria
 
 - Candidate/source pins and exact Dataset v12 checkpoint validated.
-- Regression proving integer locators are copied and non-integer/text/media fields remain excluded; relevant suite PASS.
+- Regression proving integer locators are copied, non-integer values are rejected, and raw/private text/photo media fields remain excluded; CI compileall and 151/151 suite PASS.
 - Actual changed v37 push accepted and exact v37 observed QUEUED/RUNNING.
 - Exact run reaches terminal; required outputs are read back and byte/hash verified.
-- Runtime audit rows prove numeric locators are present and sanitizer boundary remains intact.
+- Runtime audit rows: 284 attachment objects; present owner_id/id/date values integer, no non-integer supplied locator; public audio/link refs retained per owner correction, private access material/raw media excluded.
 - Inner result/checkpoint and monitor/crawler/backlog/model metrics are reconciled.
-- VK writes/comments/posts/replies = 0; paid inference = 0; production PG/Dataset writes = 0; ACL/credential changes = 0; PR merge/deploy = 0.
+- VK writes/comments/posts/replies = 0; only nine explicit-zero text-cost candidates used (no paid model route; no billing receipt was emitted); production PG/Dataset writes = 0; ACL/credential changes = 0; PR merge/deploy = 0.
 
-**Current status: VERIFY, not DONE.** Launch acceptance is satisfied; terminal output/audit acceptance remains open.
+**Current status: DONE (2026-12-27).** Sponsor accepted the exact v37 provider readback, terminal bundle, checkpoint, numeric attachment locator audit, regression/CI and model/backlog reconciliation. This closes only RKB-MAIN-001; Main's independent hourly changed-version P0 and the complete PG→OpenCode→RKB product path remain open.
