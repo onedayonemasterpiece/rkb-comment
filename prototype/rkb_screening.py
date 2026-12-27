@@ -6,113 +6,8 @@ that boundary and OpenCode's assessment before it can affect the shortlist.
 """
 from __future__ import annotations
 
-import asyncio
-import inspect
-import math
-import threading
-from concurrent.futures import TimeoutError as FutureTimeoutError
 from collections.abc import Mapping
 from typing import Any
-
-class AsyncSearchBridge:
-    """Run async PG/BGE searches on one persistent loop from the sync monitor."""
-
-    def __init__(self, *, startup_timeout_seconds: float = 5.0) -> None:
-        self._loop = asyncio.new_event_loop()
-        self._ready = threading.Event()
-        self._run_lock = threading.Lock()
-        self._state_lock = threading.Lock()
-        self._thread_ident: int | None = None
-        self._closed = False
-        self._failed = False
-        self._thread = threading.Thread(
-            target=self._serve, name="rkb-local-search-loop", daemon=True
-        )
-        self._thread.start()
-        if not self._ready.wait(startup_timeout_seconds):
-            self.close(timeout_seconds=startup_timeout_seconds)
-            raise TimeoutError("RKB async search loop did not start")
-        if not self._thread.is_alive():
-            raise RuntimeError("RKB async search loop stopped during startup")
-
-    def _serve(self) -> None:
-        asyncio.set_event_loop(self._loop)
-        self._thread_ident = threading.get_ident()
-        self._ready.set()
-        try:
-            self._loop.run_forever()
-        finally:
-            pending = asyncio.all_tasks(self._loop)
-            for task in pending:
-                task.cancel()
-            if pending:
-                self._loop.run_until_complete(
-                    asyncio.gather(*pending, return_exceptions=True)
-                )
-            self._loop.run_until_complete(self._loop.shutdown_asyncgens())
-            self._loop.run_until_complete(self._loop.shutdown_default_executor())
-            self._loop.close()
-
-    @staticmethod
-    def _discard(awaitable: Any) -> None:
-        close = getattr(awaitable, "close", None)
-        if callable(close):
-            close()
-
-    @property
-    def failed(self) -> bool:
-        return self._failed
-
-    def run(self, awaitable: Any, *, timeout_seconds: float = 3.0) -> Any:
-        if not inspect.isawaitable(awaitable):
-            raise TypeError("RKB search bridge requires an awaitable")
-        if threading.get_ident() == self._thread_ident:
-            self._discard(awaitable)
-            raise RuntimeError("RKB search bridge cannot be called from its own loop")
-
-        timeout = float(timeout_seconds)
-        if not math.isfinite(timeout) or timeout <= 0:
-            self._discard(awaitable)
-            raise ValueError("timeout_seconds must be finite and positive")
-        if not self._run_lock.acquire(timeout=timeout):
-            self._discard(awaitable)
-            raise TimeoutError("another RKB search is still running")
-        try:
-            with self._state_lock:
-                if self._closed or self._failed or not self._loop.is_running():
-                    self._discard(awaitable)
-                    raise RuntimeError("RKB search bridge is closed or failed")
-
-            async def resolve() -> Any:
-                return await awaitable
-
-            future = asyncio.run_coroutine_threadsafe(resolve(), self._loop)
-            try:
-                return future.result(timeout=timeout)
-            except FutureTimeoutError:
-                if future.done():
-                    raise
-                future.cancel()
-                with self._state_lock:
-                    self._failed = True
-                raise TimeoutError("RKB async search exceeded its bridge deadline") from None
-        finally:
-            self._run_lock.release()
-
-    def close(self, *, timeout_seconds: float = 5.0) -> None:
-        if threading.get_ident() == self._thread_ident:
-            raise RuntimeError("RKB search bridge cannot close its own loop")
-        with self._state_lock:
-            if self._closed:
-                return
-            self._closed = True
-            if self._loop.is_running():
-                self._loop.call_soon_threadsafe(self._loop.stop)
-        self._thread.join(timeout_seconds)
-        if self._thread.is_alive():
-            raise TimeoutError("RKB async search loop did not stop")
-
-
 
 MAX_QUERIES = 2
 MAX_QUERY_CHARS = 240
@@ -256,6 +151,265 @@ def normalize_search_result(result: Any, *, query: str) -> dict[str, Any]:
     }
 
 
+def collect_rkb_tool_evidence(stdout: Any, expected_queries: Any) -> dict[str, Any]:
+    """Accept only same-run results returned by OpenCode's actual rkb_search calls."""
+    def unavailable(reason: str, *, searches=None, evidence=None, snapshot=None,
+                    retrieval_incomplete: bool = True, limitations=None) -> dict[str, Any]:
+        return {
+            "status": "unavailable",
+            "reason": reason,
+            "queries": list(expected_queries) if isinstance(expected_queries, (list, tuple)) else [],
+            "searches": searches or [],
+            "evidence": evidence or [],
+            "available_passage_ids": [item["passage_id"] for item in (evidence or [])],
+            "snapshot": snapshot,
+            "retrieval_incomplete": retrieval_incomplete,
+            "limitations": limitations or [],
+            "tool_invocations": [],
+        }
+
+    if not isinstance(stdout, str) or not stdout.strip():
+        return unavailable("missing_opencode_transcript")
+    if not isinstance(expected_queries, (list, tuple)) or not 1 <= len(expected_queries) <= MAX_QUERIES:
+        return unavailable("invalid_expected_queries")
+    queries = []
+    for raw_query in expected_queries:
+        if not isinstance(raw_query, str):
+            return unavailable("invalid_expected_queries")
+        query = " ".join(raw_query.split())
+        if not 8 <= len(query) <= MAX_QUERY_CHARS or query != raw_query:
+            return unavailable("invalid_expected_queries")
+        if query in queries:
+            return unavailable("duplicate_expected_query")
+        queries.append(query)
+
+    tool_parts = []
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(event, Mapping) or event.get("type") != "tool_use":
+            continue
+        part = event.get("part")
+        if isinstance(part, Mapping) and part.get("tool") == "rkb_search":
+            tool_parts.append(part)
+    if not tool_parts:
+        return unavailable("rkb_tool_not_called")
+
+    def unique_object(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError("duplicate_json_key")
+            value[key] = item
+        return value
+
+    def snapshot_identity(value):
+        if not isinstance(value, Mapping):
+            raise ValueError("snapshot_missing")
+        coverage = value.get("coverage")
+        required = (
+            isinstance(value.get("dataset_slug"), str)
+            and value.get("dataset_slug") == "zigomaro/rkb-pg-checkpoints"
+            and type(value.get("dataset_version")) is int
+            and value["dataset_version"] > 0
+            and isinstance(value.get("manifest_sha256"), str)
+            and len(value["manifest_sha256"]) == 64
+            and all(c in "0123456789abcdef" for c in value["manifest_sha256"])
+            and isinstance(value.get("database_generation"), str)
+            and bool(value["database_generation"])
+            and type(value.get("base_sequence")) is int
+            and value["base_sequence"] >= 0
+            and isinstance(value.get("snapshot_time"), str)
+            and bool(value["snapshot_time"])
+            and isinstance(coverage, Mapping)
+            and type(coverage.get("source_heads")) is int
+            and coverage["source_heads"] > 0
+            and type(coverage.get("min_sequence")) is int
+            and coverage["min_sequence"] >= 0
+            and type(coverage.get("max_sequence")) is int
+            and coverage["min_sequence"] <= coverage["max_sequence"] <= value["base_sequence"]
+            and type(value.get("applied_sequence")) is int
+            and value["applied_sequence"] >= value["base_sequence"]
+            and isinstance(value.get("postgres_version"), str)
+            and value["postgres_version"].startswith("17")
+            and value.get("pgvector_version") == "0.8.4"
+        )
+        if not required:
+            raise ValueError("snapshot_metadata_invalid")
+        return (
+            value["dataset_slug"], value["dataset_version"], value["manifest_sha256"],
+            value["database_generation"], value["base_sequence"], value["snapshot_time"],
+            json.dumps(dict(coverage), sort_keys=True, separators=(",", ":")),
+            value["applied_sequence"], value["postgres_version"], value["pgvector_version"],
+        )
+
+    searches, evidence, passage_ids, invocation_ids = [], [], set(), set()
+    seen_queries, seen_tool_ids = set(), set()
+    snapshot = None
+    snapshot_key = None
+    limitations = []
+    any_incomplete = False
+    any_snapshot_empty = False
+    any_failed = False
+    for part in tool_parts:
+        if part.get("type") != "tool":
+            return unavailable("rkb_tool_event_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        tool_id, message_id, session_id = part.get("id"), part.get("messageID"), part.get("sessionID")
+        if any(not isinstance(item, str) or not item or len(item) > 256
+               for item in (tool_id, message_id, session_id)):
+            return unavailable("rkb_tool_event_identity_missing", searches=searches, evidence=evidence, snapshot=snapshot)
+        if tool_id in seen_tool_ids:
+            return unavailable("duplicate_rkb_tool_call", searches=searches, evidence=evidence, snapshot=snapshot)
+        seen_tool_ids.add(tool_id)
+
+        state = part.get("state")
+        request = state.get("input") if isinstance(state, Mapping) else None
+        query = request.get("query") if isinstance(request, Mapping) else None
+        if not isinstance(query, str) or query not in queries:
+            return unavailable("rkb_tool_query_mismatch", searches=searches, evidence=evidence, snapshot=snapshot)
+        if query in seen_queries:
+            return unavailable("duplicate_rkb_tool_query", searches=searches, evidence=evidence, snapshot=snapshot)
+        seen_queries.add(query)
+        if not isinstance(state, Mapping):
+            return unavailable("rkb_tool_state_missing", searches=searches, evidence=evidence, snapshot=snapshot)
+
+        state_status = state.get("status")
+        if state_status == "error":
+            any_failed = True
+            searches.append({"query": query, "status": "unavailable", "reason": "tool_error",
+                             "result_count": 0, "incomplete": True, "limitation": "tool_error"})
+            if "tool_error" not in limitations:
+                limitations.append("tool_error")
+            continue
+        if state_status != "completed":
+            return unavailable("rkb_tool_state_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+
+        output = state.get("output")
+        if not isinstance(output, str) or len(output.encode("utf-8")) > 240 * 1024:
+            return unavailable("rkb_tool_output_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        try:
+            result = json.loads(
+                output,
+                object_pairs_hook=unique_object,
+                parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite_json")),
+            )
+        except (TypeError, ValueError):
+            return unavailable("rkb_tool_output_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        if not isinstance(result, Mapping) or result.get("codec") != "rkb.local-search-result.v1":
+            return unavailable("rkb_tool_result_codec_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        if (result.get("opencode_tool_call_id") != tool_id
+                or result.get("opencode_message_id") != message_id
+                or result.get("opencode_session_id") != session_id):
+            return unavailable("rkb_tool_result_identity_mismatch", searches=searches, evidence=evidence, snapshot=snapshot)
+
+        invocation_id = result.get("invocation_id")
+        if not isinstance(invocation_id, str):
+            return unavailable("rkb_tool_invocation_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        try:
+            if str(UUID(invocation_id)) != invocation_id:
+                raise ValueError("noncanonical_uuid")
+        except (TypeError, ValueError):
+            return unavailable("rkb_tool_invocation_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        if invocation_id in invocation_ids:
+            return unavailable("duplicate_rkb_invocation", searches=searches, evidence=evidence, snapshot=snapshot)
+        invocation_ids.add(invocation_id)
+
+        expected_hash = hashlib.sha256(query.encode("utf-8")).hexdigest()
+        if result.get("query_sha256") != expected_hash:
+            return unavailable("rkb_tool_query_hash_mismatch", searches=searches, evidence=evidence, snapshot=snapshot)
+        result_snapshot = result.get("snapshot")
+        try:
+            current_snapshot_key = snapshot_identity(result_snapshot)
+        except (TypeError, ValueError):
+            return unavailable("rkb_tool_snapshot_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        if snapshot_key is not None and current_snapshot_key != snapshot_key:
+            return unavailable("rkb_tool_snapshot_changed_within_run", searches=searches, evidence=evidence, snapshot=snapshot)
+        snapshot_key = current_snapshot_key
+        snapshot = dict(result_snapshot)
+
+        result_status = result.get("status")
+        result_incomplete = result.get("result_incomplete")
+        limitation = result.get("limitation")
+        raw_evidence = result.get("evidence")
+        if (result_status not in {"evidence_returned", "no_passages_in_snapshot", "unavailable"}
+                or type(result_incomplete) is not bool
+                or not isinstance(limitation, str)
+                or not isinstance(raw_evidence, list)
+                or len(raw_evidence) > 3):
+            return unavailable("rkb_tool_result_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+        if limitation and limitation not in limitations:
+            limitations.append(limitation)
+
+        if result_status == "evidence_returned" and not raw_evidence:
+            return unavailable("rkb_tool_evidence_missing", searches=searches, evidence=evidence, snapshot=snapshot)
+        if result_status != "evidence_returned" and raw_evidence:
+            return unavailable("rkb_tool_unexpected_evidence", searches=searches, evidence=evidence, snapshot=snapshot)
+
+        for item in raw_evidence:
+            if not isinstance(item, Mapping):
+                return unavailable("rkb_tool_evidence_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+            passage_id, source_id, body = item.get("passage_id"), item.get("source_id"), item.get("body")
+            if (not isinstance(passage_id, str) or not passage_id.strip()
+                    or not isinstance(source_id, str) or not source_id.strip()
+                    or not isinstance(body, str) or not body.strip()):
+                return unavailable("rkb_tool_evidence_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
+            if passage_id not in passage_ids:
+                evidence.append({
+                    "passage_id": passage_id,
+                    "source_id": source_id,
+                    "revision": item.get("revision"),
+                    "locator": item.get("locator") if isinstance(item.get("locator"), str) else "",
+                    "title": item.get("title") if isinstance(item.get("title"), str) else "",
+                    "text": body[:MAX_EXCERPT_CHARS],
+                    "citation": item.get("bibliography") if isinstance(item.get("bibliography"), str) else "",
+                })
+                passage_ids.add(passage_id)
+
+        call_incomplete = result_incomplete or result_status == "no_passages_in_snapshot"
+        any_incomplete = any_incomplete or call_incomplete
+        any_snapshot_empty = any_snapshot_empty or result_status == "no_passages_in_snapshot"
+        any_failed = any_failed or result_status == "unavailable"
+        searches.append({
+            "query": query,
+            "status": "ok" if result_status == "evidence_returned" else result_status,
+            "reason": "no_passages_in_snapshot" if result_status == "no_passages_in_snapshot"
+                      else "search_unavailable" if result_status == "unavailable" else "",
+            "result_count": len(raw_evidence),
+            "incomplete": call_incomplete,
+            "limitation": limitation,
+        })
+
+    for missing_query in queries:
+        if missing_query not in seen_queries:
+            any_failed = True
+            any_incomplete = True
+            searches.append({"query": missing_query, "status": "unavailable", "reason": "tool_call_missing",
+                             "result_count": 0, "incomplete": True, "limitation": "tool_call_missing"})
+            if "tool_call_missing" not in limitations:
+                limitations.append("tool_call_missing")
+
+    if evidence:
+        status = "ready"
+        reason = "partial_query_coverage" if (any_incomplete or any_failed) else ""
+    else:
+        status = "unavailable"
+        reason = "no_passages_in_snapshot" if any_snapshot_empty else "search_incomplete"
+    return {
+        "status": status,
+        "reason": reason,
+        "queries": queries,
+        "searches": searches,
+        "evidence": evidence,
+        "available_passage_ids": sorted(passage_ids),
+        "snapshot": snapshot,
+        "retrieval_incomplete": any_incomplete or any_failed,
+        "limitations": limitations,
+        "tool_invocations": sorted(invocation_ids),
+    }
+
+
 def summarize_search_results(results: Any) -> dict[str, Any]:
     """Never turn a failed or bounded search into a corpus-wide absence claim."""
     if not isinstance(results, list) or not results:
@@ -296,9 +450,9 @@ def summarize_search_results(results: Any) -> dict[str, Any]:
             break
 
     if evidence:
-        status, reason = "ready", "partial_query_coverage" if failed else ""
-    elif failed:
-        status, reason = "unavailable", "search_incomplete"
+        status, reason = "ready", "partial_query_coverage" if failed or retrieval_incomplete else ""
+    elif failed or retrieval_incomplete:
+        status, reason = "unavailable", "search_incomplete" if failed else "bounded_search_no_evidence"
     else:
         status, reason = "not_found_in_checked_queries", "no_relevant_source_passages_in_checked_queries"
     return {
