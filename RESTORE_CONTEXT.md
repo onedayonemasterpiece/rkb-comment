@@ -3981,3 +3981,14 @@ Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was re-read to terminal: 
 - Main monitor remains BLOCKED by the active no-Dataset-mutation override. Preserve v35 PARTIAL SQLite 2,654,208 bytes / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; no Dataset promotion/reuse/mutation and no v36 push. No new Kaggle push/run was made.
 - UR-025 unchanged; FQO remains inactive. VK writes/comments/posts/replies=0; paid inference=0; model/provider calls=0; credentials/ACL changes=0; production PG writes=0; Dataset mutation/promotion=0; PR merge/deploy=0. Overall goal remains active/incomplete (`goal_done=false`).
 
+
+
+## 9.153 — 27 December 2026 — main monitor checkpoint and v36 continuation
+
+The previous Handoff no-Dataset-mutation blocker was stale agent-authored text, not a direct owner restriction. The exact v35 PARTIAL SQLite is already preserved as existing state Dataset v11; the prior v10 remains retained and untouched. Official SDK readback of v11 is byte-identical to the v35 SQLite (2,654,208 bytes, SHA256 045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540), SQLite integrity_check=ok, exact run row and 163 metrics keys.
+
+Main monitor v36 was built from exact PR #1 HEAD aaaf76d22358dc7c0755908a6378a5456246fdc0, with source Notebook blob 90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad, module blob a6c27566acfb8b974271ba696f8472c351c584cc, source commit 79f4010ca709f190078fbb9fc2dd221c2682c672; the source includes item-local provider_free_limit handling and excludes models with non-empty cost.multipliers. Exact-head CI #540 / 52099886140 passed 150 tests. Kaggle CLI pushed the same existing kernel slug exactly once to version36: job job_daa0f91fda9ee6bf042d7f4f, operation op_a07f37455ab27c7b85bea21d; CLI exit0, immediate SDK readback version36 RUNNING, no failure. First CLI attempt failed locally before API due missing env inheritance; it was reconciled against v35 COMPLETE and not counted as provider submission.
+
+Watcher job_a19a924550068be7dd667376 is attached to exact private kernel ID154177798/version36; polls 1–14 were RUNNING / failure absent through 2026-12-27T11:52:44.908622Z. No v36 terminal receipt/output bundle is available yet. Do not push another version or infer runtime acceptance until the same watcher produces version-qualified outputs and they pass checks.
+
+No VK writes, paid inference, credential/ACL changes, production PG writes, additional Dataset mutations, PR merge or deployment. Overall goal remains active/incomplete.

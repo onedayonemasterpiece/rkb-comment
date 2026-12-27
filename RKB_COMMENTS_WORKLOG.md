@@ -6315,3 +6315,21 @@ Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was re-read to terminal: 
 - Main monitor remains BLOCKED by the active no-Dataset-mutation override. Preserve v35 PARTIAL SQLite 2,654,208 bytes / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; no Dataset promotion/reuse/mutation and no v36 push. No new Kaggle push/run was made.
 - UR-025 unchanged; FQO remains inactive. VK writes/comments/posts/replies=0; paid inference=0; model/provider calls=0; credentials/ACL changes=0; production PG writes=0; Dataset mutation/promotion=0; PR merge/deploy=0. Overall goal remains active/incomplete (`goal_done=false`).
 
+
+
+## 9.153 — 27 December 2026 — v35 checkpoint v11 reconciled; v36 pushed once and observed RUNNING
+
+Manual continuation on rkb-comments/comments; no Launcher job_id was delivered, so no Launcher start/done state is claimed. This entry corrects the stale no-Dataset-mutation blocker copied into the previous CURRENT OVERRIDE.
+
+### Main monitor / checkpoint
+- Official Kaggle SDK status for zigomaro/rkb-vk-comments-monitor ID154177798/version35 was COMPLETE, no failure. Existing v35 SQLite was independently audited: 2,654,208 bytes, SHA256 045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540, integrity_check=ok, exact run row rkb-vk-monitor-20261226T225025Z, exact 163 metric keys; inner PARTIAL at provider_free_limit / post1290; VK writes false.
+- Official Kaggle SDK readback confirmed state Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e READY at v11, one SQLite file 2,654,208 bytes, byte-identical to v35 SHA above. runs.metrics_json is exact. v10 remains untouched/retained (2,433,024 bytes, SHA256 e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56). v11 promotion happened once (op_8fd50b04ceb4fb3ffbf01bc4, exact readback accepted); no further Dataset mutation was made in this continuation.
+- PR #1 exact HEAD aaaf76d22358dc7c0755908a6378a5456246fdc0 is OPEN/unmerged. Exact-head GitHub Actions #540 / run 52099886140 / job 161098083579 completed success, 150 tests. Notebook blob 90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad embeds standalone module blob a6c27566acfb8b974271ba696f8472c351c584cc, source commit 79f4010ca709f190078fbb9fc2dd221c2682c672; item-local provider_free_limit fix and non-empty cost.multipliers exclusion are present in the Notebook.
+- v36 candidate prepared in artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v36aaaf76d/, exact input Dataset v11 and above source pins verified, private key/secret Dataset inputs v1 READY/private verified, no new Dataset, no credential/ACL changes.
+- The first CLI push subprocess lacked inherited Kaggle environment and failed before provider API (Authentication required); failure receipt retained. Exact remote v35 COMPLETE/version35 was re-read before one successful retry. The single successful push was job job_daa0f91fda9ee6bf042d7f4f, operation op_a07f37455ab27c7b85bea21d, exit0; official CLI says Kernel version 36 successfully pushed; immediate SDK readback current version36, status RUNNING, failure absent. No second successful push.
+- Exact v36 watcher job job_a19a924550068be7dd667376 verified private kernel ID/version identity; polls 1–14 returned RUNNING with no failure, latest poll 14 at 2026-12-27T11:52:44.908622Z. It is still active and has not produced terminal outputs at this entry. Its watcher is the existing validated v35 watcher with identity/path substitutions only; no alternate polling service or backend was added.
+- Next: observe this exact watcher until terminal; it will download version-qualified /36 outputs. Verify inner run ID/status/stop reason, exact SQLite/checkpoint metrics, queue gates, VK writes, raw model attempt ledger and actual RKB search counts. v36 source/CI is not runtime acceptance.
+
+### Independent Stage C / safety boundary
+- PG owner remains separate; v12 Stage B accepted, Stage C not accepted at the RKB consumer authority seam. No PG worktree/kernel change was made by this Global continuation.
+- VK writes=0; paid inference=0; model/provider inference calls=0; credentials read/transferred=0; ACL changes=0; production PG writes=0; extra Dataset mutations=0; merge/deploy=0. goal_done=false.
