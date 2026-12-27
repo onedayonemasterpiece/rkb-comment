@@ -6473,3 +6473,10 @@ The durable goal prompt `rkb-comments` was updated and read back at `2026-12-27T
 - All contributors: do not leave useful changes only in untracked files or private branch notes. Register, commit/pin, test and explicitly hand over the exact target integration state.
 
 No Kaggle main or PG Lab push, Dataset mutation, inference probe, PG production write, VK write, PR merge or deploy was performed for this documentation/goal-policy change. VK writes=0; paid inference=0; credentials/ACL changes=0; production PG writes=0; `goal_done=false`.
+
+
+## 9.156 — 27 December 2026 — cadence wording reconciliation after hourly-guard review
+
+Follow-up to §9.155: the active Global Driver bullets in `AGENTS.md` still contained the literal 12-minute / four-hour wording immediately below the new owner correction. Those active bullets have now been aligned to the current user instruction: 10-minute window decisions and the 60-minute per-kernel dual-Notebook guard in Experiment Flow §4a. The four-hour wording remains historical only; it is no longer the active target for either the main monitor or PG Lab.
+
+Exact sequential documentation update: `AGENTS.md` commit `53d4b393062debf6e9bc6a472e877aacd3115f3d`. PR #1 remains OPEN/unmerged. This was an instruction-only correction; no production code/Notebook/test source was changed and no Kaggle/Dataset/inference/PG/VK side effect was made.
