@@ -1,10 +1,11 @@
-import asyncio
-import threading
+import hashlib
+import json
 import unittest
 from types import SimpleNamespace
+from uuid import uuid4
 
 from prototype.rkb_screening import (
-    AsyncSearchBridge,
+    collect_rkb_tool_evidence,
     normalize_search_result,
     summarize_search_results,
     validate_assessment,
@@ -87,7 +88,8 @@ class RKBSearchOutcomeTests(unittest.TestCase):
         result = SimpleNamespace(evidence=(), incomplete=True, limitation="bounded_ann_recall_unverified")
         value = normalize_search_result(result, query="узкая тема")
         summary = summarize_search_results([value])
-        self.assertEqual(summary["status"], "not_found_in_checked_queries")
+        self.assertEqual(summary["status"], "unavailable")
+        self.assertEqual(summary["reason"], "bounded_search_no_evidence")
         self.assertTrue(summary["retrieval_incomplete"])
         self.assertIn("bounded_ann_recall_unverified", summary["limitations"])
 
@@ -160,76 +162,102 @@ class RKBSearchOutcomeTests(unittest.TestCase):
             validate_assessment({**value, "relation": "contextual_only"}, available_passage_ids={"p1"})
 
 
-class AsyncSearchBridgeTests(unittest.TestCase):
-    def test_runs_multiple_searches_on_one_persistent_loop_thread(self):
-        bridge = AsyncSearchBridge()
-        try:
-            async def identify():
-                return id(asyncio.get_running_loop()), threading.get_ident()
 
-            first = bridge.run(identify())
-            second = bridge.run(identify())
-            self.assertEqual(first, second)
-            self.assertNotEqual(first[1], threading.get_ident())
-        finally:
-            bridge.close()
 
-    def test_rejects_non_awaitables(self):
-        bridge = AsyncSearchBridge()
-        try:
-            with self.assertRaises(TypeError):
-                bridge.run("not an awaitable")
-        finally:
-            bridge.close()
+class OpenCodeToolEvidenceTests(unittest.TestCase):
+    def _snapshot(self):
+        return {
+            "dataset_slug": "zigomaro/rkb-pg-checkpoints",
+            "dataset_version": 42,
+            "manifest_sha256": "a" * 64,
+            "database_generation": "rkb-v4-test-generation",
+            "base_sequence": 100,
+            "snapshot_time": "2026-12-27T12:00:00Z",
+            "coverage": {"source_heads": 12, "min_sequence": 1, "max_sequence": 100},
+            "applied_sequence": 100,
+            "postgres_version": "170011",
+            "pgvector_version": "0.8.4",
+        }
 
-    def test_rejects_reentrant_calls_from_the_search_loop(self):
-        bridge = AsyncSearchBridge()
-        try:
-            async def reenter():
-                async def nested():
-                    return None
+    def _event(self, query, *, result_status="evidence_returned", evidence=None,
+               tool_status="completed", result_session="session-1", tool_id="tool-1"):
+        invocation_id = str(uuid4())
+        result = {
+            "codec": "rkb.local-search-result.v1",
+            "status": result_status,
+            "invocation_id": invocation_id,
+            "opencode_session_id": result_session,
+            "opencode_message_id": "message-1",
+            "opencode_tool_call_id": tool_id,
+            "snapshot": self._snapshot(),
+            "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
+            "result_incomplete": False,
+            "limitation": "bounded_ann_recall_unverified",
+            "evidence": evidence if evidence is not None else [{
+                "passage_id": "passage-1",
+                "source_id": "source-1",
+                "revision": 1,
+                "locator": "стр. 12",
+                "title": "История края",
+                "body": "В 1890 году на этом месте...",
+                "bibliography": "Автор, 1890",
+            }] if result_status == "evidence_returned" else [],
+        }
+        part = {
+            "sessionID": "session-1",
+            "messageID": "message-1",
+            "type": "tool",
+            "id": tool_id,
+            "tool": "rkb_search",
+            "state": {
+                "status": tool_status,
+                "input": {"query": query},
+            },
+        }
+        if tool_status == "completed":
+            part["state"]["output"] = json.dumps(result, ensure_ascii=False)
+        return json.dumps({"type": "tool_use", "part": part}, ensure_ascii=False)
 
-                with self.assertRaises(RuntimeError):
-                    bridge.run(nested())
-                return "rejected"
+    def test_completed_same_run_tool_results_supply_exact_passage_ids(self):
+        first = "история конкретного объекта в Кёнигсберге"
+        second = "прежнее назначение здания и дата"
+        e1 = self._event(first, tool_id="tool-1")
+        e2 = self._event(second, tool_id="tool-2", evidence=[{
+            "passage_id": "passage-2", "source_id": "source-2", "body": "Исторический факт."
+        }])
+        result = collect_rkb_tool_evidence(e1 + "\n" + e2, [first, second])
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["available_passage_ids"], ["passage-1", "passage-2"])
+        self.assertEqual(len(result["tool_invocations"]), 2)
+        self.assertEqual(result["snapshot"]["dataset_version"], 42)
 
-            self.assertEqual(bridge.run(reenter()), "rejected")
-        finally:
-            bridge.close()
+    def test_empty_snapshot_missing_call_and_tool_error_never_become_not_found(self):
+        query = "точный исторический запрос для объекта"
+        empty = self._event(query, result_status="no_passages_in_snapshot")
+        result = collect_rkb_tool_evidence(empty, [query])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["reason"], "no_passages_in_snapshot")
+        self.assertIsNone(result.get("basis"))
 
-    def test_timeout_cancels_the_search_and_fails_the_bridge_closed(self):
-        bridge = AsyncSearchBridge()
-        cancelled = threading.Event()
-        try:
-            async def slow_search():
-                try:
-                    await asyncio.sleep(10)
-                except asyncio.CancelledError:
-                    cancelled.set()
-                    raise
+        missing = collect_rkb_tool_evidence('{"type":"text","text":"{}"}', [query])
+        self.assertEqual(missing["status"], "unavailable")
+        self.assertEqual(missing["reason"], "rkb_tool_not_called")
 
-            with self.assertRaises(TimeoutError):
-                bridge.run(slow_search(), timeout_seconds=0.05)
-            self.assertTrue(cancelled.wait(1.0))
-            self.assertTrue(bridge.failed)
+        failed = collect_rkb_tool_evidence(self._event(query, tool_status="error"), [query])
+        self.assertEqual(failed["status"], "unavailable")
+        self.assertEqual(failed["reason"], "search_incomplete")
 
-            async def another_search():
-                return None
+    def test_tool_result_must_match_the_actual_call_message_and_session(self):
+        query = "точный исторический запрос для объекта"
+        mismatched = self._event(query, result_session="different-session")
+        result = collect_rkb_tool_evidence(mismatched, [query])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["reason"], "rkb_tool_result_identity_mismatch")
 
-            with self.assertRaises(RuntimeError):
-                bridge.run(another_search())
-        finally:
-            bridge.close()
-
-    def test_closed_bridge_rejects_new_searches(self):
-        bridge = AsyncSearchBridge()
-        bridge.close()
-
-        async def search():
-            return None
-
-        with self.assertRaises(RuntimeError):
-            bridge.run(search())
+        wrong_query = self._event("другой незапланированный запрос")
+        result = collect_rkb_tool_evidence(wrong_query, [query])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["reason"], "rkb_tool_query_mismatch")
 
 
 if __name__ == "__main__":
