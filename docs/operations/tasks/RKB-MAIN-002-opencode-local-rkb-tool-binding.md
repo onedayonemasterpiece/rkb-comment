@@ -254,3 +254,12 @@ This window completed a read-only implementation-path review; no Main or PG sour
 **Next action:** after PG version15 reaches terminal and its owner exposes the verified source payload as a Notebook output, run the bounded Main mount/hash/local-bootstrap/plugin-discovery discriminator. Then register the separately owned PG-export and Main Notebook integration implementation children, with a focused event-parsing regression and actual Main model-tool→CLI→SQL→passage/source acceptance. Preserve the two independent kernel streams.
 
 **Evidence:** canonical Slack heartbeat/result `1798404859.572999`; OpenCode docs https://opencode.ai/docs/plugins/; Kaggle CLI docs https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md and https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md.
+
+## 2026-12-27T20:56Z — PG version15 terminal-state correction
+
+A final independent official status refresh changed the PG dependency state:
+- Authenticated `zigomaro` DevCoveer CLI at `2026-12-27T20:56:18.900Z`: exact `kernels status zigomaro/rkb-pg-opencode-lab/15` = `KernelWorkerStatus.ERROR`; base slug also = ERROR.
+- This supersedes PG Steward's last Slack heartbeat `1798404721.010789`, which had observed version15 RUNNING at `20:51:35Z`.
+- This window performed status-only readback. It did not fetch PG logs/outputs/checkpoint, cancel, retry or mutate any PG file/provider operation. PG Steward `bb1643eb-feda-45bb-8357-bb740a4759e2` remains sole owner of exact v15 diagnosis and any authorized correction.
+- The Main integration blocker remains unchanged: no saved PG bundle output, no exact Main kernel-source mount, no Main-local PG restore/tool run. Main kernel `154177798` was independently read as COMPLETE on v37 at `20:56:00.799Z`; Main remains BLOCKED, no-op v38 rejected.
+- This result was immediately relayed in canonical Slack at `1798404986.677819`. Current window's Main/Global Driver/FIOO/FQO role and task focus are being explicitly relinquished for the next window; RKB-MAIN-002 remains IN_PROGRESS and the persistent product goal remains unaccepted.
