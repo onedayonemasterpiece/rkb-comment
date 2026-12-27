@@ -265,6 +265,28 @@ This section is a release blocker, not optional advice.
 
 Quota optimization and retrieval quality are orthogonal. Multiple admitted models may improve request throughput, but they do not justify reducing the number of sources/passage candidates searched or weakening the evidence threshold. Choose task routing separately from retrieval breadth.
 
+## Deferred future responsibility — Retrieval Quality Steward (NOT ACTIVE)
+
+A separate retrieval-quality owner is expected to be useful after the native RKB CLI path is accepted. This is a **future role design only**: it is not activated, assigned, or a blocker for the current PG Stage C work.
+
+**Mission:** improve the quality of material surfaced by RKB CLI for a given post/query. Own retrieval quality independently from the model's ability to reason over the passages it receives. The Model Lab Result Owner compares model/route portfolios; the future Retrieval Quality Steward owns the retrieval layer's query strategy, evidence coverage and regression quality.
+
+**Activation prerequisites:**
+- Stage C accepted with a real same-run OpenCode → local CLI → PostgreSQL → passage/source-ID round trip.
+- A fixed corpus snapshot/generation and reproducible CLI version/config.
+- An adjudicated query set with expected relevant passage/source IDs, including a held-out set not used for query tuning.
+- A measured baseline (remote RKB where available; otherwise clearly labelled local baseline) and agreed precision/recall reporting.
+
+**Responsibilities:**
+1. Triage each miss/false positive before changing prompts: query wording or language; lexical analyzer/tokenization; BGE semantic retrieval; candidate truncation/ANN recall; RRF/ranking; entity/alias/transliteration handling; corpus/index/metadata coverage; or CLI/tool/runtime failure.
+2. Tune the *sequence of CLI queries* and tool-use strategy: focused vs broader formulations, synonyms, historical spelling, aliases, transliteration, language variants, named entities, place/time qualifiers, and justified follow-up queries. Preserve the exact request, query variant, filter/scope, retrieved passage/source IDs and outcome for each iteration.
+3. Improve precision **without silently sacrificing recall**. Measure Precision@K, Recall@K, MRR/nDCG where labels support them, relevant-source/document/page coverage, false-positive and missed-source rates, incomplete/truncation rate, and per-slice results (languages, aliases, entities, periods, places, long-tail cases). Report denominators and compare against the baseline.
+4. Maintain a regression set and holdout discipline. Do not tune against the final holdout, redefine relevance labels to fit a model, or count a query cap / missing retrieval branch as a successful no-match.
+5. Separate caller-side query improvements from retrieval-engine defects. If relevant material is absent due to candidate budget, ANN limitations, analyzer/index behavior, missing filter/entity capabilities or corpus coverage, file a source-backed implementation proposal instead of endlessly paraphrasing the query.
+6. Report quality together with cost/latency and query/tool-call efficiency, but never trade away an agreed recall or evidence threshold solely to reduce calls or tokens.
+
+**Authority boundary:** this role may run approved read-only retrieval evaluations and propose query/CLI changes. It does not unilaterally change production defaults, corpus contents, schema/indexes, search backend, model routing or quality thresholds. Any production setting change remains subject to the separate production-quality gate and owner-approved acceptance. Do not create a new queue, registry, controller or service for this role.
+
 ## 9. Safety, non-goals and reporting
 
 - Read-only RKB and PG only. Production database writes = 0; VK posts/comments/replies = 0.
