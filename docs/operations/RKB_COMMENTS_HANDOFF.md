@@ -1,3 +1,25 @@
+# CURRENT OVERRIDE — 27 December 2026 16:22Z — Main recovery guard cleared; exact v37 source bytes available; no Notebook launch yet
+
+This correction supersedes the earlier 16:17Z statement that the Main local recovery barrier was still active. The failed raw-GitHub fetch remains historical; the connected GitHub Contents API is the verified source retrieval route. Do not retry raw.githubusercontent.
+
+## Current independent kernel states
+
+- Main `zigomaro/rkb-vk-comments-monitor` /154177798: latest official CLI status COMPLETE, lastRunTime `2026-12-27T11:38:00.230Z`; latest accepted version v36; provider COMPLETE / inner PARTIAL. Preserve SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd` and existing state Dataset v12 READY/readback-exact. No v37 push receipt or QUEUED/RUNNING observation.
+- PG `zigomaro/rkb-pg-opencode-lab` /155273942: latest official CLI status COMPLETE, lastRunTime `2026-12-27T10:02:52.760Z`; latest accepted v14 Stage-B only. No accepted v15 push receipt or QUEUED/RUNNING observation. Latest changed v15 candidate (Notebook 1,800,125 B) still received SaveKernel HTTP400; PG owner `4889e79a-7024-4c00-84b1-ba86d4a2cf4f` has started the exact Stage0 source-envelope correction (Notebook must be <=1,000,000 B), Slack `1798388348.420059`. Keep this write separate.
+
+## Main v37 exact source and current recovery state
+
+- Tested PR #1 commit `99d295e768dcd5cf38b538f4ddbe980820c99b51`; Notebook blob `5e1860e9b4489da57a596927db1706b0f4c08d5f`; wiring test blob `86e297e9c79f06bf281cdcdf0def103f722803c2`. GitHub Actions run `52135531086`, job `161212100363`, compileall PASS and 151/151 tests PASS. Change adds numeric-only attachment owner_id/id/date to existing audit callback; no URLs/access keys/media copy; UR-025/prefilter/routing/SQLite/module unchanged.
+- Connected GitHub Contents API fetched both exact blobs at that commit; source availability is verified. Raw GitHub artifact-fetch op `op_6d8995ab5b0751625514dc82` had returned HTTP404 but is not evidence that the blobs are absent.
+- Fresh recovery snapshot at ~16:21Z: `uncertain_operations=[]`, `safe_to_start_new_side_effect=true`. Fresh project git_state: root `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Both target staging paths still absent; root contains unrelated dirty tracked files/runtime artifacts. Preserve; no clean/reset/switch.
+- Current Global Driver holder: Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`, Slack takeover `1798388445.614199`. The prior contributor `ccece623-cbd7-4911-b8bf-7b243f227854` has delivered the exact source/readback/recovery result at Slack `1798388568.717819`; it does not claim Global or PG ownership.
+- Next Main execution: Global Driver must re-read recovery/git state, materialize only the two exact source/test blobs through the existing guarded path using fresh `expected_head` and `expected_workspace_digest`; verify local byte SHA equals those Git blobs; build a source-synchronized v37 from preserved v36 checkpoint/Dataset v12; verify existing launch-intent/metadata/source pins; then one authorized RKB CLI push and exact v37 QUEUED/RUNNING readback. Do not claim a launch from the safe recovery snapshot or source availability alone.
+
+## Scope and guardrails
+
+Both independent 60-minute P0 alerts remain open until each target's genuinely changed version is accepted and exact QUEUED/RUNNING. Task Launcher remains enabled at 10-minute comments cadence; four existing roles unchanged. VK writes0, paid inference0, credentials/ACL changes0, production PG/Dataset mutations0, PR merge/deploy0. `goal_done=false`.
+
+---
 # CURRENT OVERRIDE — 27 December 2026 16:17Z — Main v37 source/test accepted, local candidate staging held by recovery barrier; PG v15 still rejected by SaveKernel
 
 This override is authoritative for the immediate Main/PG delivery state. Older overrides below remain chronology and must not be used to claim a newer push or run.
