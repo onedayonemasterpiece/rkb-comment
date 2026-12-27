@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T17:03:00.000Z  
+**Updated:** 2026-12-27T17:04:15.000Z  
 **Scope:** current actionable implementation tasks for persistent goal \`rkb-comments\`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
 > **Startup rule:** read this registry and the selected packet first as read-only task routing. Before any project action, fully read Slack thread \`C0C8RT9JB2P\` / root \`1798199123.337329\` through all pages/cursors, then read \`WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md\` and only the first CURRENT OVERRIDE in \`RKB_COMMENTS_HANDOFF.md\`. This does not require bulk-reading Worklog or historical Restore Context.
@@ -63,7 +63,7 @@ These tasks do not displace either overdue Notebook P0. They may execute in para
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|
-| `RKB-PG-002` | `READY` | `INVESTIGATION` / P1 | PG Steward | Not yet dispatched | — | Added as bounded read-only independent review; no role claim and no source writer | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Independently trace Stage-C entrypoint/import closure and package dependencies; verify whether the nine-module probe covers all real paths; produce exact required-file/hash evidence and reproducible size projection or state UNKNOWN plus one distinguishing test. |
+| `RKB-PG-002` | `DISPATCHED` | `INVESTIGATION` / P1 | PG Steward | One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; request `rkb-pg-002-stagec-package-closure-review-20261227`; device `Фрегат`; delivery `queued`; execution `not_started`; `chat_id/chat_url` pending | Not yet delivered; poll exact job | Added as bounded read-only independent review; no role claim and no source writer | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Reconcile this exact Launcher job until sent/terminal, then inspect its linked chat. Do not duplicate. On delivery, claim as contributor and trace Stage-C entrypoint/import closure; produce exact required-file/hash evidence and a reproducible size projection or UNKNOWN plus one distinguishing test. |
 
 ## Completion rule
 
