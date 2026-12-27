@@ -105,3 +105,8 @@ For a P0 owner, keep moving through the same end-to-end correction in one window
 Window done requires a durable, target-specific result and all immediately available safe dependent steps completed, or a proven external/authority boundary with no remaining safe/non-conflicting action. Correctable pin/hash mismatches, ordinary implementation effort, slow tests or an untried authorized route do not qualify. A status, handoff, local candidate, green test or BLOCKED label alone is never sufficient. If work remains, report progress and continue.
 
 The final P0 report must state the exact changed/remediated item, test/receipt/operation ID and readback, whether the actual push was attempted (and why not if unavailable), and the safe work still outstanding. This is a prompt/role completion rule only: it changes no Launcher mechanics, schedule, lane, role or coordination infrastructure.
+
+
+## 7. P0 task naming: describe the engineering outcome, not the diagnostic tools (27 Dec 2026)
+
+Do not name or frame an overdue-work window as "check Slack/Kaggle", "status review" or "collect receipts". Those are prerequisites. Name it by its target and result using an action verb, e.g. "Deliver the improved PG Lab version" or "Remove the Main monitor launch blocker and publish a new version". The first response must state the concrete target deliverable, current blocker and immediate engineering action. Do not imply that inspection itself completes the task. This governs prompt framing only, not the Launcher UI title API or its mechanics.
