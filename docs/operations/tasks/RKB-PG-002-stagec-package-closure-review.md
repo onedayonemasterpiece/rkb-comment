@@ -2,9 +2,9 @@
 
 **Task type:** INVESTIGATION  
 **Priority:** P1 (independent contributor review; does not displace either overdue Notebook P0)  
-**Status:** DISPATCHED  
+**Status:** IN_PROGRESS  
 **Role sponsor:** PG Steward (accountable for PG Lab implementation and acceptance)  
-**Executor:** one-shot Task Launcher job `b5da17f5-efe8-4a5c-b5ec-5403e387c804` on device `Фрегат`; request `rkb-pg-002-stagec-package-closure-review-20261227`; no role transfer. Last exact status: `queued`, no `chat_id/chat_url` yet.  
+**Executor:** one-shot Task Launcher job `b5da17f5-efe8-4a5c-b5ec-5403e387c804` on device `Фрегат`; request `rkb-pg-002-stagec-package-closure-review-20261227`; delivery `sent`; model `started` at `2026-12-27T17:13:29.127Z`; ChatGPT chat [6b31472d-c930-83eb-81d3-74b310b2412c](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c). No role transfer.  
 **Target:** the existing PG Stage-C candidate/worktree used by kernel `155273942`  
 **Primary worktree:** project `mira-rkb-local-binding-20261206`, path `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, last known HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. This is a starting pin only; refresh exact current HEAD, tracked digest and dirty/untracked paths from current owner evidence before inspection.  
 **Known historical workspace digest:** `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263` at 2026-12-27T16:43:59.675049Z; may be stale.  
@@ -12,7 +12,7 @@
 
 ## Launcher delivery reconciliation
 
-The exact one-shot request already exists. Poll job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; do not create a duplicate. The task remains `DISPATCHED` until delivery and ChatGPT start are independently confirmed. Once sent, add the returned `chat_id` and direct `chat_url` to the canonical registry on `main`.
+The exact one-shot request was delivered. Job `b5da17f5-efe8-4a5c-b5ec-5403e387c804` is `sent`, ChatGPT model `started` and chat `6b31472d-c930-83eb-81d3-74b310b2412c` is live. Registry status is `IN_PROGRESS`; do not dispatch a duplicate. A task-specific Slack claim is still required to establish contributor ownership.
 
 ## One question / required result
 
