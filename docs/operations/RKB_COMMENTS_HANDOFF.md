@@ -1,3 +1,22 @@
+# CURRENT OVERRIDE — 27 December 2026 16:48Z — Main v37 is RUNNING; separate Global/PG holders retained; this window holds FIOO
+
+This override supersedes the older 16:22Z Main-prelaunch state and the temporary consolidated role takeover recorded in Worklog §9.167. Owner's current Slack statement `1798390072.154549` explicitly confirms that the Main v37 execution observer is owned by the active Global Driver and PG Lab remains under its separate owner. Launcher job `48096d3f-da83-4e62-864d-28cd3481184b` explicitly handed these two roles back to their existing holders at Slack `1798390302.570409`; it retains only FIOO. Worklog §9.168 records the handback and independent import-closure review.
+
+## Current role ownership
+
+- **Global Driver:** existing holder Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`. Main v37 terminal observer `job_3d5d8131d82ac0aeecdd8598` / `op_408d7bfd7221be487c68cb5c`; last owner-reported poll #5 at `2026-12-27T16:45:53.867655Z` was exact kernel154177798 version37 RUNNING, `failure_present=false`. Separate live-log read `job_819f7ee27a00b4b28a011887` / `op_bf394d3e3a61a08af70307cd` had not returned within its initial 20-second wait; it does not replace the exact terminal observer. Do not duplicate the push or watcher.
+- **PG Steward:** existing separate holder Launcher job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f`. Target `zigomaro/rkb-pg-opencode-lab` /155273942 remains provider COMPLETE, lastRunTime `2026-12-27T10:02:52.760Z`; no accepted v15 push receipt / exact v15 QUEUED or RUNNING. Current v15 candidate is 1,800,125 B against existing 1,000,000-byte Stage0 pre-provider envelope; do not repeat the prior two HTTP400 attempts unchanged. The PG holder's existing source-envelope correction/change-start is Slack `1798388348.420059`. This window made no write to its builder, candidate, tracked workspace, Notebook, kernel or Dataset; its only contribution was the independent import-closure review in Worklog §9.168.
+- **FIOO:** Launcher job `48096d3f-da83-4e62-864d-28cd3481184b` retains this role only. Next useful result is to consume the exact same-run Main v37 model ledger once the Global owner has terminal output readback. Reconcile raw `opencode_model_usage` model×task×variant attempts, parse/tool success, quota/timeout/cost and logical task totals. Do not replace this with a catalogue-only inventory or separate model probes.
+- **FQO:** inactive/subordinate while overdue Main/PG P0 execution remains; no filter/UR-025 change.
+
+## Independent PG review result — not a build or acceptance
+
+Read-only runtime-import probe job `job_b79b64851089f9658b82942d` passed and reported nine package modules loaded by the current CLI/worker import-time path: `__init__`, `bge_contract`, `kaggle_bootstrap`, `kaggle_environment`, `kaggle_protocol`, `kaggle_readiness`, `kaggle_schema_migrate`, `kaggle_search`, `kaggle_stage0`. It confirmed callable `fused_search`, `ResidentEncoder` and Stage0 bindings and deferred modules `kaggle_query`, `kaggle_worker_query`, and `kaggle_database_probe`. The current CLI top-level package imports are `QueryFilters` and `fused_search`; `kaggle_search.py` imports the other two local modules `bge_contract` and `kaggle_protocol`. The prior static AST closure of 229/252 files over-approximated real import-time use. This probe does not prove deferred call paths or same-run PG evidence, so it is only a review input for the PG owner; no code was changed by this window.
+
+VK writes0, paid inference0, production PG/Dataset mutations0, ACL/credential changes0, merge/deploy0. Both Notebook goals remain active until their independent run/acceptance obligations are satisfied. `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 16:22Z — Main recovery guard cleared; exact v37 source bytes available; no Notebook launch yet
 
 This correction supersedes the earlier 16:17Z statement that the Main local recovery barrier was still active. The failed raw-GitHub fetch remains historical; the connected GitHub Contents API is the verified source retrieval route. Do not retry raw.githubusercontent.
