@@ -4,7 +4,7 @@
 **Priority:** P0 (direct prerequisite to the active PG Lab P0)  
 **Sponsor:** PG Steward (retains end-to-end integration, kernel launch and Stage-C acceptance accountability)  
 **Executor:** one-shot Task Launcher code executor; task ownership only, no role transfer  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment` default branch `main`  
 **Product parent:** `RKB-PG-001` remains IN_PROGRESS and owns the same-kernel provider run and final end-to-end acceptance.
@@ -81,3 +81,14 @@ Use the existing primary worktree; do not allocate another checkout or switch br
 ## Required result handoff
 
 Post `[CHANGE RESULT]` in the canonical Slack thread with final worktree path/branch/HEAD/digest; changed paths; net line diff; committed vs untracked state; new Notebook SHA/bytes; metadata SHA; source manifest/payload/build receipt SHAs; dynamic snapshot fixture results; focused regression and full relevant suite results; and explicit confirmation that no provider/Dataset/PG/VK/credential side effect was made. Leave the task at `VERIFY` for PG Steward sponsor acceptance; do not close RKB-PG-001 or claim the product objective complete.
+
+
+## Launcher dispatch — 2026-12-27T20:00:13.569Z
+
+- Execution mode: one-shot Task Launcher code executor; no role transfer.
+- `request_id`: `rkb-pg-003-latest-mounted-dataset-20261227-v1`
+- `job_id`: `d06f9ec4-53b1-44bf-bdd1-b441aaf213c3`
+- Launcher delivery at registration: `queued`
+- ChatGPT execution at registration: `not_started`
+- `chat_id` / direct `chat_url`: not yet returned; update this packet/index after the exact job reports sent.
+- The executor owns only the builder/verifier/focused-test write scope. PG Steward retains role sponsorship, same-kernel run observation, integration and acceptance. No kernel/Dataset/PG side effect is assigned to this job.
