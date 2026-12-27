@@ -6896,3 +6896,40 @@ Wait for the Global-owned exact Main v37 watcher to reach terminal; then read th
 - The previous exact PG candidate 1,800,125 B / two SaveKernel HTTP400 attempts remains historical, not permission to retry unchanged. Current PG candidate/version may be under new writer reconciliation; treat it as UNKNOWN until their receipts.
 
 No code/Notebook/test change by this window, no Kaggle/model/Dataset/production PG/VK side effect. VK writes0 / paid inference0 / PG and Dataset writes0 / ACL-credentials0 / merge-deploy0. goal_done=false.
+
+
+## 2026-12-27T17:37:00Z — Main v37 terminal delivery / window 544bbeac-0a49-4d16-80fe-43ca46d610e9
+
+### Product result
+- Main kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798) accepted one changed v37 source-pinned Notebook through the official RKB Kaggle CLI route. Exact CLI result: exit 0, stdout `Kernel version 37 successfully pushed.`; CLI wrapper does not expose a dispatch operation ID/timestamp, so those remain UNKNOWN.
+- Version-specific SDK readback job `job_628382762a3e0e7ff58e1ea3` / operation `op_940e3060629813df8b43e76d` first observed exact version37 RUNNING at `2026-12-27T16:36:23.889252Z`. The same-run watcher `job_3d5d8131d82ac0aeecdd8598` / `op_408d7bfd7221be487c68cb5c` reached provider COMPLETE at `2026-12-27T17:16:57.007444Z`, no failure, downloaded outputs with exit 0, and completed successfully.
+- Five required output files were present (`missing_files=[]`):
+  - `run-receipt.json`: 23,463 B, SHA-256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`.
+  - `vk-monitor.sqlite3`: 3,219,456 B, SHA-256 `83b51420b0b9057acee442e292d7707d28609939ae8c3385155052474fbb1357`.
+  - `triage-audit.json`: 148,403 B, SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`.
+  - `preview-outbox.json`: 24,285 B, SHA-256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`.
+  - `opencode-model-inventory.json`: 163,928 B, SHA-256 `b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f`.
+- SQLite read-only watcher checks: `PRAGMA integrity_check=ok`, exact run-row and metrics reconciliation PASS, duplicate owner/post pairs 0, 71 active queue rows all pass UR-025, zero UR-025 failures. VK write tables: comment_replies=0, comment_threads=0, effects.provider_comment_id=0, effects.published_at=0.
+
+### Exact source and runtime locator acceptance
+- PR #1 executable change is commit `99d295e768dcd5cf38b538f4ddbe980820c99b51`; Notebook blob `5e1860e9b4489da57a596927db1706b0f4c08d5f`; wiring-test blob `86e297e9c79f06bf281cdcdf0def103f722803c2`; embedded module blob `a6c27566acfb8b974271ba696f8472c351c584cc`.
+- Exact source delta against accepted v36 Notebook: one code cell `rkb-filter-and-opencode`, +3/-0 numeric-type-checked fields `owner_id`, `id`, `date`; no other cells changed. v37 Notebook 300,491 B, SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`; metadata 559 B, SHA-256 `d06c9b5706a49d7cc6f31120ca39e0b7ea1712c27c0d3eadebab1343c3fdcce3`. Existing CI run `52135531086` / job `161212100363`: compileall PASS; 151/151 tests PASS.
+- Runtime audit: 283 attachment objects with integer owner_id (283/283), integer id (283/283), date integer present in 282/283 (one source omitted date). This confirms the v37 code change in the actual artifact.
+- Privacy-boundary correction: existing unchanged `_attachment_references()` intentionally retains public attachment IDs/URLs/light metadata but not media bytes/access keys. v37 audit has five URL keys (four audio + one link) vs v36 two link URLs because v37 collected two additional source samples; `access_key`, caption and description fields are absent. These URLs are pre-existing source-helper behavior, not a v37 code regression; no privacy code changed or was proposed.
+
+### Monitor/crawler/triage outcome — PARTIAL, not product completion
+- Inner run `rkb-vk-monitor-20261227T163630Z`; status `partial`; stop reason `completed_with_errors`; stop stage `cycle_finished_with_errors`; errors=9 (triage errors=8, community sample error=1).
+- 28 new posts seen; 0 new sources discovered. Wall crawler fetched 2,512 items over 28 pages, skipped37; VK read requests69. Source sampling: 60 profile posts / 30 community posts; 19 source samples, decisions exclude7/include3/review9.
+- Four exact preview claims were created and claimed once: `vk:-220261025:528`, `vk:-222836872:1020`, `vk:896241201:46`, `vk:1185866:2424`. Candidate queue pending 50→54, 4 rows enqueued; total queue91; active pending/claimed71 all pass UR-025; duplicate owner/post pairs0.
+- OpenCode physical ledger: 48 attempts = 39 `inference_ok` +9 `provider_free_limit`; raw rows equal grouped attempts; task totals post29/source19; variant null. Inventory status ok, catalogue93 models, 9 zero-cost text candidates, all 9 attempted and all nine had one quota rejection. Per-model totals: big-pickle6, deepseek-v4.1-flash-free6, mimo-v2.6-flash-free6; flint-v1.1-free5, hy4-flash-free5, iceman-free5, muse-ember-1.1-free5, nemotron-3.5-lightning-free5, nemotron-3.5-super-vl-free5. Per-model task split for big-pickle/deepseek not captured in compact output and remains UNKNOWN; no per-call latency or billed-amount field.
+- Crucial PG boundary: 20 RKB queries were planned, but `rkb_search_requests=0` and `opencode_rkb_model_request_attempts=0`. All 4 preview candidates have `rkb_screening.status=unavailable`, reason `local_rkb_reader_not_bound`, basis null. This run made no local PostgreSQL/pgvector retrieval and returned no passage/source IDs; candidates are not evidence-backed, and this does not establish corpus-wide not_found. Separate PG Steward task RKB-PG-001 owns the Stage-C unblock.
+- FQO data available: posts28, source samples19, post decisions keep4/maybe7/exclude9/triage_error8; source exclude7/include3/review9; active UR-025 set71/71 pass. Holdout/replay, prefilter-exclusion denominator, attachment-only IDs and readable/missing label breakdown are UNKNOWN from this receipt; no new FQO audit was run.
+
+### Ownership and handoff
+- After my last Global evidence heartbeat, successor Launcher window `5c75a6b7-bfa8-406a-81c1-0618c7218af0` explicitly took Global Driver and RKB-MAIN-001 task claims; the separate current window also took FIOO. PG Steward was independently taken by window `6afd836e-47f8-4ddc-9858-06f923a776b8`. I sent the complete terminal result and role-specific metrics in the canonical Slack thread at message ts `1798392974.032579`, then corrected the two per-model task splits to UNKNOWN at ts `1798392985.353299`.
+- This window relinquished Global Driver/Main task accountability to the already active successor. No second Main push, no PR merge/deploy, no Dataset republish, no production PG write, no ACL/credential change, no paid inference, and no VK comment/post/reply occurred.
+- This is a delivered Main v37 runtime change, but **not completion of the persistent RKB-comments product goal**: the monitor run itself is PARTIAL and the OpenCode→local RKB tool→SQL→passages path is still unavailable pending PG Stage-C.
+
+### Net change / next action
+- This is an append-only evidence entry; no tracked product code/module/Notebook changes are made by this worklog update.
+- Next owner action: reconcile this receipt package with the same-run watcher and the current task packet; continue the independently owned PG Stage-C candidate to a changed ≤1,000,000 B Notebook, exact provider push/readback, and real OpenCode→local tool→SQL→passage/source IDs. Keep FIOO's 48-row ledger and UR-025/crawler metrics available; do not infer missing data.
