@@ -1,3 +1,30 @@
+# CURRENT OVERRIDE — 27 December 2026 16:17Z — Main v37 source/test accepted, local candidate staging held by recovery barrier; PG v15 still rejected by SaveKernel
+
+This override is authoritative for the immediate Main/PG delivery state. Older overrides below remain chronology and must not be used to claim a newer push or run.
+
+## Main monitor/crawler — source improvement ready; v37 NOT launched
+
+- Existing kernel: zigomaro/rkb-vk-comments-monitor /154177798. Latest official CLI read at 2026-12-27T16:06:52Z: provider COMPLETE; lastRunTime 2026-12-27T11:38:00.230Z; latest version remains v36. v36 inner result is PARTIAL / completed_with_errors. Preserve its accepted SQLite checkpoint (2,936,832 B, SHA256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd) and state Dataset v12; do not rerun v36 or republish v12.
+- PR #1 executable change is source/test-ready at commit 99d295e768dcd5cf38b538f4ddbe980820c99b51 on chatgpt/restore-kaggle-control-plane-20261222. Notebook blob 5e1860e9b4489da57a596927db1706b0f4c08d5f; wiring tests blob 86e297e9c79f06bf281cdcdf0def103f722803c2; standalone module unchanged blob a6c27566acfb8b974271ba696f8472c351c584cc; Notebook source commit remains 79f4010ca709f190078fbb9fc2dd221c2682c672.
+- Minimal change: existing temporary record_post_audit() now copies attachment owner_id/id/date only when each is an actual integer. Existing sanitizer still strips title/description/caption. Callback never copies URL/access_key or media bytes. This makes media-only exclusions independently reviewable; no prefilter/UR-025/routing/SQLite/schema changes.
+- Exact GitHub Actions push run 52135531086, job 161212100363, tested commit 99d295e...: compileall PASS; python -m unittest discover -s tests -v ran 151 tests, all PASS; the new test_attachment_audit_preserves_numeric_locators_without_media_copy is explicitly logged ok. This is source/CI acceptance only, not Kaggle runtime acceptance.
+- No Main v37 Notebook was built, pushed, or observed QUEUED/RUNNING. A local candidate materialization attempt via the approved project artifact-fetch action received HTTP 404 from raw GitHub, operation op_6d8995ab5b0751625514dc82. Exact project file_stat reads confirmed both candidate paths do not exist; root tracked workspace digest remains 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. However Direct Ops recovery_snapshot still reports that operation outcome_unknown and safe_to_start_new_side_effect=false. Do not bypass this guard or retry the same fetch.
+- Next Main action: resolve that exact recovery operation through the existing guarded recovery path; materialize the exact PR commit bytes using an approved method; build a changed v37 candidate from the preserved v36 checkpoint + Dataset v12; reconcile exact notebook/module/metadata/launch-intent pins; then one official regional-knowledge-base / zigomaro Kaggle push and version-specific v37 QUEUED/RUNNING readback. The locator change is not yet included in any launched Notebook.
+
+## PG/OpenCode Lab — two SaveKernel 400 responses; no accepted v15
+
+- Existing kernel: zigomaro/rkb-pg-opencode-lab /155273942. Last confirmed run remains 2026-12-27T10:02:52.760Z, provider COMPLETE; v15 has not been observed QUEUED/RUNNING.
+- First changed v15-v1190 candidate (metadata dataset source included /1190) reached Kaggle SaveKernel and was rejected HTTP 400. A changed candidate corrected metadata to the bare mount slug and strengthened explicit-zero cost filtering to reject unsupported/nonzero/unknown multipliers; second changed push also reached SaveKernel and was rejected HTTP 400. Therefore the /1190 suffix was an invalid format but not the complete cause. Do not retry either rejected candidate unchanged.
+- Latest documented PG candidate after the second attempt: Notebook SHA 6896a9b6711aa82771ffeeb7b479208c302e2f4dff9491b01085458ea0988ed5 (1,800,125 B); metadata SHA 13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232 (413 B, bare dataset slug); source bundle SHA 5b3e49dc48c85e901963dd8576fc4dd203b4daf55cb27ace36583eda606dcb87 (252 files); build receipt SHA eb795a747bb0b62f24aabb30ae836d3abf4b3744ce3ac5d42ccc9d8acc06de0e; launch-intent SHA be2a67c30d9ff0a75a2cae9065268952640bd7fccc9559fd469c7f793ec7e963. Candidate verifier and relevant suites passed (exact results in Slack 1798388155.685419); provider dispatch still failed.
+- Current PG next action: inspect official CLI/API serialization and response details for the exact latest candidate/request to isolate the remaining SaveKernel 400. Do not guess or push no-op metadata changes; make one distinguishing candidate correction and retry only changed bytes after guards pass.
+
+## Ownership and safety
+
+- Latest canonical takeover: Slack 1798387899.048459, Launcher job 4889e79a-7024-4c00-84b1-ba86d4a2cf4f, temporarily holds PG Steward + Global Driver + FIOO because earlier holders were stale; use that holder's subsequent evidence/HANDOFF to resolve current ownership. Window 896cffde-e63d-488a-8857-76eede539330 contributed the Main audit-locator change and remains contributor-only after this takeover.
+- FQO remains inactive/subordinate; no role rotation or unrelated audit may displace either overdue Notebook launch.
+- VK writes/comments/posts/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; ACL/credential changes=0; PR merge/deploy=0. Goal remains enabled at 10-minute comments cadence; goal_done=false.
+
+---
 # CURRENT OVERRIDE — 27 December 2026 15:55:50Z — FIOO must not gate Main on a new catalogue model
 
 This correction is authoritative over older FIOO/Worklog/Handoff statements that treated the absence of a newly discovered free model or a fresh host-catalogue verification receipt as a reason to hold the next Main workload run. Preserve prior observations as chronology; do not repeat the stopped loop.
