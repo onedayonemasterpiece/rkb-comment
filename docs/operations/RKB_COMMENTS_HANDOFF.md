@@ -1,3 +1,36 @@
+# CURRENT OVERRIDE — 27 December 2026 13:50Z — Launcher window 6da0455e-4992-4a37-892c-5a7bf5e61c5c — v36 terminal PARTIAL; main BLOCKED / NOT RUN-READY; FIOO not graduated; PG handoff to successor
+
+Supersedes the previous first CURRENT OVERRIDE. Canonical Slack thread C0C8RT9JB2P/root 1798199123.337329 has been paged through the latest result at 1798379422.629009. Lifecycle document was read. Full role ownership is separate:
+- Global Driver + FIOO: Launcher job/window 6da0455e-4992-4a37-892c-5a7bf5e61c5c, accepted explicit handoff 1798379031.104339 and posted takeover START 1798379208.203609.
+- PG Steward: explicitly transferred by prior holder to Launcher job/window 302bbebf-621f-405f-80ca-e2dce1195cb6 at 1798379356.931709. This window does not take PG or edit its source worktree.
+- FQO: inactive/unowned; no denominator-backed holdout.
+
+## Main monitor — BLOCKED / NOT RUN-READY
+
+Main kernel zigomaro/rkb-vk-comments-monitor (154177798), version36 provider COMPLETE but inner rkb-vk-monitor-20261227T113818Z PARTIAL / completed_with_errors. Outer run rkb-vk-comments-monitor-261227v36aaaf76d. Exact SQLite checkpoint 2,936,832 bytes SHA256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd. State Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@12 READY/readback_exact=true; launch-intent SHA256 9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06. No v36 rerun or v12 republish.
+
+Existing metrics: pages28 / wall items2645 / new posts28 / new sources28; source triage17/17; post triage22/26; queue87 (pending50, claimed17, abstained20); UR-025 failures0; VK reads69/80; VK writes0. Four resumable provider_free_limit post failures: 2062, 670, 6239, 453 (new_pending); new-post defer backlog2,584. 27 RKB queries planned; actual local rkb_search requests0, SQL0, passage IDs0, source IDs0.
+
+Independent FIOO/provider gate is not green: captured v36 inventory has 93 catalogue models, exactly nine zero_text_cost=true and exactly those same nine free_text_candidate=true; all nine exhausted in the 48-row ledger (39 inference_ok + 9 provider_free_limit). This does not prove the entire global compatible free pool exhausted: current free task-compatible runtime capacity remains UNKNOWN, and there is no legitimate quota reset/new candidate evidence. No quota probe.
+
+## FIOO — exact v36 inventory cross-check
+
+Read-only verified file: artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v36aaaf76d/provider-v36-versioned-readback/opencode-model-inventory.json; 163,928 bytes; SHA256 c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48; captured 2026-12-27T11:38:17Z; OpenCode 2.6.7. Exactly nine free-text candidates: opencode/big-pickle; opencode/mimo-v2.6-flash-free; opencode/deepseek-v4.1-flash-free; opencode/iceman-free; opencode/nemotron-3.5-super-vl-free; opencode/nemotron-3.5-lightning-free; opencode/hy4-flash-free; opencode/muse-ember-1.1-free; opencode/flint-v1.1-free. No tenth zero-priced text-compatible candidate was omitted in this captured file. Tool/RKB acceptance and vision remain unproven; FIOO PARTIAL / NOT GRADUATED. Do not probe quota or add catalogue candidates without evidence.
+
+## Global crawler-only eligibility
+
+Read-only source blob prototype/vk_monitor.py SHA a6c27566acfb8b974271ba696f8472c351c584cc. collect_wall() requires triage_post (line 2010), run_preview_cycle() requires both triage_post and triage_source (lines 2283–2284). provider_free_limit handlers continue item-locally (post path around line2194; source path around line2511), preserving pending work but not supplying triage or constituting an existing no-inference crawler mode. No safe crawler-only path was demonstrated. A future crawler-only bounded increment may proceed without waiting for PG only if an existing path independently passes source/no-write/checkpoint/quality/provider gates; do not invent a mode/flag or push now. Main remains BLOCKED for inference-bearing v37.
+
+## PG boundary
+
+Prior PG holder committed CLI/plugin correlation fix and focused tests in regional-knowledge-base branch chatgpt/rkb-pg-opencode-stage-c-20261227, commit 13b5b28e2ddebae79528db5b4356ae3e83d7d62f. Owner reported focused 14/14 PASS op_dd35ba1739c4b0b663c7b80f and isolated regression 2/2 op_a8e22d40df470262f3746625; my review was read-only and found no counterexample in the specific parser-error path. This is not Stage-C live acceptance. Stage-B v12 remains only accepted PG runtime; v13/v14 UNKNOWN because receipts embed v12 and Kaggle GetKernel returned 403/permission denied. PG Steward now belongs to job 302bbebf-621f-405f-80ca-e2dce1195cb6. Do not touch its files or retry denied endpoints; no credentials/ACL/account changes.
+
+## Safety and next decision
+
+VK writes/comments/posts/replies0; paid inference0; ACL/credential/account changes0; production PG writes0; Kaggle push/run0; Dataset mutation0; PR merge/deploy0. Production source/Notebook/tests unchanged; net production lines0. Keep v36 checkpoint and four new_pending rows. Next Global/FIOO holder must look only for a legitimately evidenced new free runtime/task-compatible candidate or quota recovery; no quota probes and no no-op push. PG successor continues the separate PG workstream. FQO remains inactive without holdout. goal_done=false.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 13:47Z — PG Stage-C protocol fix committed; Lab runtime AUTH/UNKNOWN; Global/FIOO transferred to job 6da0455e
 
 Supersedes the 13:42Z CURRENT OVERRIDE below only with the committed PG-source result and current role split. Canonical Slack:
