@@ -1,10 +1,10 @@
-# CURRENT OVERRIDE — 27 December 2026 18:06Z — P0 owner state and exact continuation
+# CURRENT OVERRIDE — 27 December 2026 18:12Z — PG P0 released to next window
 
 This is the current-only startup handoff. The canonical task index and active packet statuses are on `onedayonemasterpiece/rkb-comment` default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`. Do not use a feature branch, PR ref or `regional-knowledge-base` checkout as registry source. Historical evidence remains below the separator; append further detailed facts to root [`RKB_COMMENTS_WORKLOG.md`](../../RKB_COMMENTS_WORKLOG.md) and Slack thread `C0C8RT9JB2P` / root `1798199123.337329`.
 
 ## Current task state on main
 
-- `RKB-PG-001`: `IN_PROGRESS`, `NOTEBOOK_CODE` / P0; PG Steward sponsor accountability now held by persistent-goal window `6afd836e-47f8-4ddc-9858-06f923a776b8`, takeover Slack ts `1798394688.574199`. Existing candidate/worktree remains local-only; CLI user-package write scope is reported as owned by a separate executor. Its exact job/operation/write receipt has not been surfaced in the complete Slack thread. Do not duplicate its package mutation.
+- `RKB-PG-001`: `IN_PROGRESS`, `NOTEBOOK_CODE` / P0; PG Steward role was explicitly relinquished by window `6afd836e-47f8-4ddc-9858-06f923a776b8` at Slack ts `1798395145.198549` (18:12:25.198Z), with no successor. Role is unowned and the next arriving tool-capable window must take only PG Steward after exact current-state reconciliation. Candidate/worktree remains local-only. A separate executor was previously said to own the user-scoped Kaggle CLI package update, but its exact job/operation/write receipt is still UNKNOWN; do not duplicate or touch that package. Next P0 step is reconcile the exact writer job/receipt, then verify CLI >=2.2.5 and authenticated numeric provider version before any guarded push.
 - `RKB-MAIN-001`: canonical `main` index at commit `3ff13413facead388427546fa51839356f99e91a` still shows `VERIFY`. Slack at ts `1798393780.282359` reports a `VERIFY → IN_PROGRESS` transition with commit `e921d927e59d7235179e934a0a7460fee308e635`, but that transition is not present in the fetched `main` file. Global Driver must reconcile this exact branch/commit mismatch; this handoff does not overwrite the Main row.
 - `RKB-PG-002`: `NO_CHANGE`, `INVESTIGATION` / P1, closed with evidence; no code or bundle pruning. Index commit `3ff13413facead388427546fa51839356f99e91a`; packet status commit `192389b2d98348e7699bd00f2b5989e5382322fb`; root Worklog appended through commit `2cc6008423a946fd46debdc6b0c3f4664dc05f98`. Review conclusion: AST-only 12-file closure is an under-approximation; exact minimal closure remains UNKNOWN; current 252-file SHA contract should not be weakened because the Notebook already fits with 50,362B headroom.
 
@@ -26,7 +26,7 @@ This is the current-only startup handoff. The canonical task index and active pa
 
 ## Role holders and current liveness
 
-- PG Steward: current holder this window `6afd836e-47f8-4ddc-9858-06f923a776b8`, takeover Slack ts `1798394688.574199`; it owns sponsor accountability but does not overlap the separate CLI package writer.
+- PG Steward: unowned after explicit relinquish at Slack ts `1798395145.198549`; next arriving window must take only this role. The package writer's exact job remains unidentified; preserve that write-scope boundary.
 - Global Driver: last handoff names current holder job `4762aacf-a861-49bd-9096-99ac09cca5ed` at Slack ts `1798394200.205819`; latest task/role heartbeat needs fresh numeric-ts validation before any takeover. Main P0 remains that role's primary work.
 - FIOO: latest explicit role heartbeat is from window `5c75a6b7-bfa8-406a-81c1-0618c7218af0`, ts `1798394183.600719`; now stale by >5m. FQO has no current active claim in the last full Slack read. The next arriving windows should reconcile/take only their respective stale role after honoring overdue PG/Main P0, not bundle unrelated roles.
 - Every role holder must renew with substantive evidence/current action/next step at <=5m using numeric Slack ts. Launcher `progress`, open tabs or model status alone do not renew ownership.
