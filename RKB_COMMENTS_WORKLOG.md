@@ -6669,3 +6669,15 @@ Canonical Slack CHANGE START is the immediately preceding message in C0C8RT9JB2P
 **Minimal proposed correction.** Return one idempotent async cleanup from the existing setup; reject/clear pending calls, close stdin, SIGTERM the exact child and await its close event. One regression in tests/test_rkb_pg_opencode_plugin_v2.py; keep CLI/search behavior unchanged. No timer, retry, watchdog, service, queue, registry, DB change, second retrieval backend, auth or Notebook change. Intended paths only: .opencode/plugins/rkb-search/index.ts, tests/test_rkb_pg_opencode_plugin_v2.py.
 
 **Next check.** Focused lifecycle regression must fail on the base source and pass after patch; then run existing CLI/plugin tests. This source fix alone does not accept Stage C: a changed Lab Notebook must still load the existing pinned Stage0 wheel lock, keep PG alive, install the plugin/CLI into the OpenCode workdir and produce a same-run OpenCode rkb_search tool call with real SQL and passage/source IDs. No provider, Dataset, production PG, or VK side effect in this source-only change. goal_done=false.
+
+## 2026-12-27T14:39Z — PG Steward / Stage-C plugin lifecycle CHANGE RESULT
+
+Canonical Slack CHANGE RESULT: `1798382367.319569` in C0C8RT9JB2P/1798199123.337329. Exact PG worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`; base `13b5b28e2ddebae79528db5b4356ae3e83d7d62f` → commit `8b8da6965f7f957b0dec6369b99e2e325287499b` pushed to feature branch (no PR/merge/deploy).
+
+Changed paths only:
+- `.opencode/plugins/rkb-search/index.ts` +15 lines; new blob SHA `017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4`. Adds idempotent async setup cleanup: reject pending tool calls, close stdin, SIGTERM exact child and await close.
+- `tests/test_rkb_pg_opencode_plugin_v2.py` +18 lines; new blob SHA `5cef122abd73dcf6d2088f47d1d3a2159df7985d437a709f509538bf278506a7`. One regression checks cleanup and ordering.
+
+Focused suite `pytest -q tests/test_rkb_pg_opencode_plugin_v2.py tests/test_rkb_pg_search_cli.py`: durable job `job_ea656fa04b10224ab853a777`, operation `op_655bb09398e8b658b102df78`, exit0, 15/15 PASS. Stage op `op_4f65198ed4fed8ad0585db24`; commit/push op `op_7f98bb3b13a83871f033903c`.
+
+Net production +15 lines, tests +18 lines. No timers/watchdogs/retries/queues/services/registries, DB/retrieval logic, credentials, or Notebook change. Source fix is not Stage-C runtime acceptance. v13 Notebook must include the exact committed plugin/CLI and Stage0 setup, keep PG alive during OpenCode tool call, and produce same-run actual SQL passage/source IDs. No Kaggle/Dataset/PG/VK side effect in this source change; VK writes0, paid inference0, credential/ACL0, production PG writes0, merge/deploy0. goal_done=false.
