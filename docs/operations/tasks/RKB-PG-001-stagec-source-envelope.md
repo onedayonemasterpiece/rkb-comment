@@ -1,15 +1,26 @@
 # RKB-PG-001 — Make the Stage-C PG Lab candidate fit the existing 1 MB envelope and prove local retrieval
 
+## Current disposition — 2026-12-27T18:23Z
+
+**Current status:** BLOCKED (P0 remains active; BLOCKED is not closure or permission to deprioritize this target).  
+**Role/task handoff:** PG Steward window 8c221cb6-4ae1-4fbf-881b-c00425a5728e explicitly relinquished at canonical Slack ts 1798395797.270889, no successor assigned. The next tool-capable goal window must take only PG Steward after complete current-state reconciliation.  
+**Exact authority blocker:** a separate executor previously reserved the user-scoped Kaggle CLI package update under /home/dev/.local. No exact request_id, job_id, operation_id, write receipt or terminal state has been surfaced. This window must not write that package path, repeat the install or bypass PEP 668. The previously observed install job job_685401c1f897d009ada599b8 failed before mutation.  
+**Read-only provider evidence:** official DevCoveer profile zigomaro currently reports Kaggle CLI 2.2.4 (exit 0; CLI warns 2.2.6 is available). The official kernels list identifies zigomaro/rkb-pg-opencode-lab and lastRunTime 2026-12-27T10:02:52.760000, but returns no versionNumber/current_version_number; kernels status help exposes no numeric version. Numeric current kernel version is UNKNOWN. PG project job_list receipt c0d7263f64a41f8dac676969b99e2e325287499b? was not a writer receipt; authoritative PG job_list receipt is c0d7263f64a41f8dac676990 and had no RUNNING jobs. work_list contains only Stage-C item work_d3da8fd2cd11dc8e8331b096. The latest 100 regional-knowledge-base jobs inspected were terminal; host inventory has no registered Kaggle runtime. These are bounded observations, not proof that no external writer exists.  
+**Candidate remains unchanged:** Notebook 949,638B / SHA256 78c1411b9a27484f7d135f9fb8e90a869ad86ffef407967657c8438d446d82d9; metadata SHA256 13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232; launch-intent SHA256 700514595f98eae50ce081f6914a6e7062bc1654dd5cc529540cfb2422774623 remains prepared_not_pushed; latest_version=null, version_status=UNKNOWN, dispatch_authorized=false, no_push_attempted=true, no_run_attempted=true.  
+**Next action:** the executor who reserved /home/dev/.local must provide the exact updater request_id/job_id/operation/write receipt and terminal status, or explicitly relinquish that package-write scope with exact terminal evidence. Only then verify CLI >=2.2.5/2.2.6 and retrieve authenticated numeric current_version_number for kernel 155273942 through an official supported route. Revalidate exact candidate/source/metadata/launch-intent pins before one guarded changed-version push.  
+**Preservation:** worktree /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest 74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263; dirty kaggle_bootstrap.py and all untracked files remain untouched. No source, Notebook, Dataset, database, credential or provider mutation occurred.  
+**Runtime acceptance remains open:** the actual same-run OpenCode local custom-tool → local RKB CLI → real read-only PostgreSQL/pgvector SQL → passage/source-ID result is still UNKNOWN. Existing compact verifier and 93-test local suite are PASS, not live Stage-C proof.
+
 **Task type:** NOTEBOOK_CODE  
 **Role sponsor:** PG Steward (accountable for PG Lab integration, launch and acceptance)  
 **Executor:** current PG task claimant; this is not a role transfer  
-**Status:** IN_PROGRESS  
+**Status:** BLOCKED  
 **Priority:** P0 (the PG kernel clock is older than Main)  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  
 **Account/profile:** `zigomaro` through official DevCoveer/Kaggle CLI  
-**Current PG Steward + task takeover:** recurring-goal job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`, Slack `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` ts `1798391452.008129` (17:10:52.008Z). It reconciled the exact existing PG worktree and preserved modified/untracked state; refresh latest evidence before any takeover.  
+**Current PG Steward + task takeover:** Window 8c221cb6-4ae1-4fbf-881b-c00425a5728e claimed PG Steward/task at Slack ts 1798395178.547489, substantive heartbeat 1798395443.335179, and explicitly relinquished at ts 1798395797.270889 with no successor. The next window must take only PG Steward after reconciliation.
 **Primary worktree:** DevCoveer project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`.  
-**Last recorded HEAD/digest:** `8b8da6965f7f957b0dec6369b99e2e325287499b` / `fe2736868bfe097d3cb8d1e03a23e06d4295d9d30a71700b562088e31cc0c945`. Re-probe before writing.
+**Last recorded HEAD/digest:** `8b8da6965f7f957b0dec6369b99e2e325287499b` / `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263`. Re-probe before writing.
 
 ## Required product outcome
 
@@ -38,18 +49,17 @@ A new exact probe advanced beyond the previous Base85-only failure:
 - Latest exact task-owner evidence: Slack ts `1798391452.008129`; PG takeover job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`.
 
 **Immediate next action:** repair only the existing archive-member/manifest accounting and receipt-SHA comparison in the current builder; add a focused lossless 252-file archive decode/hash round-trip plus exact fully serialized Notebook-size regression. Preserve all exact receipt pins. Rebuild only after this check is green. The real Notebook must remain <=1,000,000 bytes, and then the existing candidate verifier + relevant suites must pass before one guarded official Kaggle push.
-## Immediate implementation action
+## Immediate action — BLOCKED on external CLI writer receipt
 
-Base85 has already been measured and is insufficient: the projected complete Notebook is 1,170,006 bytes, still 170,006 bytes above the existing 1,000,000-byte limit. Do not implement Base85-only encoding or push those bytes.
+Do not repeat the older archive-size investigation steps below: the current retry3 candidate already passes the lossless 252-file archive/hash/round-trip and exact Notebook-size regression. The remaining P0 blocker is external package-write ownership plus a missing authenticated numeric provider version.
 
-1. Read only task-specific Slack replies after ts `1798388707.927919`. If a newer live PG owner has evidence <=5 minutes, do not edit its worktree; otherwise check the exact native jobs/operations and take over the task.
-2. Re-probe the exact PG worktree, candidate, latest official kernel version/status and any in-flight push/SaveKernel operation. Preserve all dirty and untracked paths.
-3. Reconcile the current builder and bundle producer before any new size experiment. The latest candidate worktree has a stale source-manifest assertion: `artifacts/probe_pg_v15_envelope.py:73` fails at `len(source_raw) == sum(item["size"] for item in source_manifest)` before measuring. Identify why the manifest's file sizes/hashes do not describe the current exact bytes; regenerate neither manifest nor candidate until the source of the mismatch is understood.
-4. Treat the independent nine-module import probe as evidence, not proof of the complete Stage-C closure. Reconcile its eagerly imported, lazy, callable and deferred paths against the actual Notebook entrypoint and OpenCode custom-tool call. Preserve all 252 source hashes unless the sponsor accepts a proven smaller runtime closure; do not use static AST pruning alone.
-5. Make the smallest lossless source-envelope correction that yields a fully serialized Notebook <=1,000,000 bytes. It may combine an exactly measured encoding and evidence-backed omission of files outside the actual Stage-C runtime closure, but all required modules, resources, entrypoints and hash pins must remain. Add an existing-builder pre-provider guard for the 1,000,000-byte cap and a distinguishing lossless round-trip/import regression. No new runtime service/state/queue.
-6. Rebuild the existing v15 candidate only after manifest/accounting correctness is established. Run the exact candidate verifier plus relevant Stage0/Dataset input, source/session asset, OpenCode plugin and local PG CLI suites. Sync launch-intent/metadata to exact candidate hashes.
-7. Only after all local checks and current operation/provider guards are green, make one changed official Kaggle push. Capture exact CLI/provider response; never retry unchanged bytes after HTTP400.
-8. Observe that exact version to terminal and prove OpenCode itself invoked the local custom tool, local CLI executed real read-only SQL as `rkb_reader` / `REPEATABLE READ READ ONLY`, and actual passage/source IDs were returned. Python prefetch, planned query, external MCP or Stage-B-only success do not count.
+1. Reconcile the exact user-scoped Kaggle CLI update writer. Obtain request_id, job_id, operation_id, write receipt and terminal result from the executor who reserved /home/dev/.local; alternatively obtain an explicit relinquish with exact terminal evidence. Do not infer completion from CLI state or a Launcher tab and do not duplicate the write.
+2. After terminal proof only, verify the official DevCoveer profile zigomaro reports Kaggle CLI >=2.2.5 (expected 2.2.6). Retrieve numeric current_version_number for kernel 155273942 using a supported authenticated official route. If still unavailable, remain BLOCKED and do not guess.
+3. Re-read the exact candidate Notebook, metadata, build receipt, source pins, Dataset identity/generation/sequence, and launch-intent; verify their bytes/SHA match this packet/current Worklog. Keep dispatch_authorized=false until every pin and provider guard is green.
+4. Only when the numeric current version and all candidate guards are verified, issue one guarded changed-version official Kaggle push in the same window and observe that exact version QUEUED/RUNNING. Do not cancel, blind-push, duplicate or bypass.
+5. After terminal execution, inspect outputs/checkpoint and prove the actual OpenCode model tool call → local custom tool → local RKB CLI → real read-only SQL → actual passage/source IDs. The task remains BLOCKED until this product result is verified.
+
+No package install, /home/dev/.local write, source/Notebook edit, Dataset/PG/VK write, paid inference, ACL/credential change, merge or deploy is authorized by this handoff.
 
 ## Existing candidate evidence (pre-envelope correction)
 
