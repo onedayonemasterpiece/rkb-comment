@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T16:56:52.974Z  
+**Updated:** 2026-12-27T17:03:00.000Z  
 **Scope:** current actionable implementation tasks for persistent goal \`rkb-comments\`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
 > **Startup rule:** read this registry and the selected packet first as read-only task routing. Before any project action, fully read Slack thread \`C0C8RT9JB2P\` / root \`1798199123.337329\` through all pages/cursors, then read \`WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md\` and only the first CURRENT OVERRIDE in \`RKB_COMMENTS_HANDOFF.md\`. This does not require bulk-reading Worklog or historical Restore Context.
@@ -56,6 +56,14 @@ The 10-minute recurring goal remains the broad product/research driver. It must 
 |---|---|---|---|---|---|---|---|---|---|
 | \`RKB-PG-001\` | \`IN_PROGRESS\` | \`NOTEBOOK_CODE\` / P0 | PG Steward | \`persistent-goal-window\`; delivery \`sent\`; request \`goal-rkb-comments-comments-267\`; job [\`5de53e8c-7ac3-4883-bf47-6d173720db91\`](https://chatgpt.com/c/6b314079-f9bc-83eb-9358-407148e72205) | [Open PG executor chat](https://chatgpt.com/c/6b314079-f9bc-83eb-9358-407148e72205) | Slack claim ts \`1798390262.220349\` (16:51:02.220Z); no later PG-specific evidence in full thread read through 16:56:52.974Z. Claim is >5m old at this read; takeover-eligible after exact job/worktree reconciliation. Chat model last reported \`started\` at 16:44:58.887Z. | PG Lab kernel \`155273942\` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Reconcile exact job/worktree and same Stage-C probe; fix stale source-manifest/bundle accounting, prove lossless 252-file hash closure, measure full Notebook, then make the smallest runtime-preserving reduction to ≤1,000,000 bytes. |
 | \`RKB-MAIN-001\` | \`VERIFY\` | \`NOTEBOOK_CODE\` / P0 | Global Driver | \`persistent-goal-window\`; delivery \`sent\`; request \`goal-rkb-comments-comments-263\`; job [\`544bbeac-0a49-4d16-80fe-43ca46d610e9\`](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | [Open Main executor chat](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | Slack heartbeat ts \`1798390582.560829\` (16:56:22.560Z); ChatGPT model \`progress\`, last report 16:56:27.494Z. Live at this snapshot. | Main kernel \`154177798\` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Continue exact v37 watcher \`job_3d5d8131d82ac0aeecdd8598\` / \`op_408d7bfd7221be487c68cb5c\` to terminal; verify five outputs + numeric audit locators/sanitizer + SQLite/checkpoint metrics. No duplicate push. |
+
+## Independent review tasks
+
+These tasks do not displace either overdue Notebook P0. They may execute in parallel only when their read/write scope is genuinely disjoint.
+
+| ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
+|---|---|---|---|---|---|---|---|---|
+| `RKB-PG-002` | `READY` | `INVESTIGATION` / P1 | PG Steward | Not yet dispatched | — | Added as bounded read-only independent review; no role claim and no source writer | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Independently trace Stage-C entrypoint/import closure and package dependencies; verify whether the nine-module probe covers all real paths; produce exact required-file/hash evidence and reproducible size projection or state UNKNOWN plus one distinguishing test. |
 
 ## Completion rule
 
