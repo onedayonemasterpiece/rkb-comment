@@ -2,7 +2,7 @@
 
 This close supersedes the role-holder portion of the immediately previous 13:50Z override. Canonical Slack RESULT/relinquish is `1798379601.200179`; PG owner correction is `1798379591.069329`.
 
-- **Global Driver:** relinquished by job `6da0455e5-4992-4a37-892c-5a7bf5e61c5c` at `1798379601.200179`; no successor named. Free for the next delivered comments window.
+- **Global Driver:** relinquished by job `6da0455e-4992-4a37-892c-5a7bf5e61c5c` at `1798379601.200179`; no successor named. Free for the next delivered comments window.
 - **FIOO:** relinquished by the same job/message; no successor named. Free for the next delivered comments window.
 - **PG Steward:** explicit handoff from prior PG holder to job `302bbebf-621f-405f-80ca-e2dce1195cb6` at `1798379356.931709`; this remains the effective transfer. Its later START `1798379431.849279` was contributor-only and did not take or transfer ownership. Correction `1798379591.069329` asks the named successor to accept or explicitly reassign after mandatory reads.
 - **FQO:** inactive/unowned; no denominator-backed holdout.
