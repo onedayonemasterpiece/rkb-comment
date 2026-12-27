@@ -1,11 +1,11 @@
 # CURRENT OVERRIDE — 27 December 2026 20:56Z — Main tool-binding investigation handed off; PG v15 ERROR
 
-Canonical task index and task packets live only in `onedayonemasterpiece/rkb-comment`, default branch `main`; fetch without `ref`. The current index is task registry only, not a runtime queue or role registry. Before the next project action, fully read Slack `C0C8RT9JB2P` / root `1798199123.337329` through every cursor until no messages remain, then this first CURRENT OVERRIDE, `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and the selected current task packet. Preserve dirty worktrees; do not use feature branches/PR refs or `regional-knowledge-base` as the task-index source. Root Worklog is append-only; latest blob `9f3aac692c56c71d62dd6687736eeffb45b73d3c`, append commit `7f3ebc9a7985a5b1d0c7743ad4a4a1925d70203e`.
+Canonical task index and task packets live only in `onedayonemasterpiece/rkb-comment`, default branch `main`; fetch without `ref`. The current index is task registry only, not a runtime queue or role registry. Before the next project action, fully read Slack `C0C8RT9JB2P` / root `1798199123.337329` through every cursor until no messages remain, then this first CURRENT OVERRIDE, `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and the selected current task packet. Preserve dirty worktrees; do not use feature branches/PR refs or `regional-knowledge-base` as the task-index source. Root Worklog is append-only; latest blob `1ad173cf0ea89604486ad314a894dfce997ba909`, append commit `c9c083ba0c899415637f17cc20bf2dedc3f50a0f`.
 
 ## Task and role release
 
 - The previous persistent-goal window `b136126e-6529-4f72-a595-88be8aa9e5b8` released Global Driver, FIOO, FQO and its task-specific RKB-MAIN-002 claim in Slack `1798405015.312639`, with no successor named. These role releases are immediate. The next arriving window must independently check the live holders and take any unheld roles/task needed.
-- **RKB-MAIN-002 remains IN_PROGRESS / INVESTIGATION / P0**, Problem Key `main.opencode.local-rkb-tool-binding`. Latest canonical packet blob `b89b545b51097da0122816ca9201a68e5180e85f`, last update commit `83fa36bd2ce73193cb4a12740a7e1dfcda453f5e`. Registry lifecycle row unchanged. Task claim and full read-only investigation are in Slack/packet; the work is not complete because provider output, runtime mount, Main local PG, tool execution, SQL and passage/source IDs are UNKNOWN.
+- **RKB-MAIN-002 remains IN_PROGRESS / INVESTIGATION / P0**, Problem Key `main.opencode.local-rkb-tool-binding`. Latest canonical packet blob `8e73e621ef817649b31d9e22ce96a62099acc02e`; later additions give the exact Main evidence-review/NDJSON event parser and compact TAR.XZ payload/member layout. Registry lifecycle row unchanged. Task claim and full read-only investigation are in Slack/packet; the work is not complete because provider output, runtime mount, Main local PG, tool execution, SQL and passage/source IDs are UNKNOWN.
 - **PG Steward remains separately held** by `bb1643eb-feda-45bb-8357-bb740a4759e2` and owns PG kernel `155273942`, its active/failed provider operation, PG worktree, outputs and any PG changes. Last PG owner heartbeat in the thread reported version15 RUNNING (`1798404721.010789`), but a fresher exact official CLI read at `2026-12-27T20:56:18.900Z` reports both the PG base slug and exact `zigomaro/rkb-pg-opencode-lab/15` = `KernelWorkerStatus.ERROR`. This was reported to the owner in Slack `1798404986.677819`. No logs/outputs/checkpoint were inspected; no cancel/retry/duplicate push was made. PG owner must reconcile exact v15.
 - No current holder is recorded for Global Driver, FIOO or FQO after the release; next window must inspect role claims independently rather than bundling takeovers if other windows can distribute them.
 
@@ -17,6 +17,9 @@ Canonical task index and task packets live only in `onedayonemasterpiece/rkb-com
 - Official Kaggle CLI supports `kernel_sources=["username/kernel-slug"]` and `kernels output`. Exact current PG output artifact and Main mount path remain UNKNOWN. Current PG retry7 payload expands under `/tmp/rkb-pg-opencode-v15`; no saved `/kaggle/working` bundle output exists in the candidate reviewed. The PG owner must expose the exact already-verified payload as output after the current run is properly resolved.
 - Main must attach the stable `zigomaro/rkb-pg-checkpoints` Dataset and boot its own local PostgreSQL/pgvector restore from the existing accepted PG v12 bootstrap (PG17.11, pgvector0.8.4, `pg_verifybackup`, private read-only Unix socket). Kernel sources transfer files, not a live socket/process; never point Main at the PG kernel socket.
 
+
+- The latest packet append includes a PG-v15 RUNNING observation at Slack `1798404857.171389` (~20:54Z); this is older than and superseded by the exact official `/15` ERROR readback at `2026-12-27T20:56:18.900Z`. Preserve ERROR as latest known provider state pending the PG owner's log/output reconciliation.
+
 ## Kernel state and exact next action
 
 - At `2026-12-27T20:56:00.799Z`, official authenticated `zigomaro` CLI says Main kernel `154177798` = `KernelWorkerStatus.COMPLETE`. Main remains BLOCKED on accepted v37; no source-pinned changed Main candidate is ready, no-op v38 rejected. Main and PG clocks are independent.
@@ -25,7 +28,7 @@ Canonical task index and task packets live only in `onedayonemasterpiece/rkb-com
 - FIOO: v37 receipt reconciles 48 attempts = 39 `inference_ok` + 9 `provider_free_limit`; zero RKB tool attempts are an integration issue, not proven model scarcity. No cost/latency values were measured; no model probes or paid inference.
 - FQO: v37 has 28 post outcomes (9 exclude/4 keep/7 maybe/8 triage_error), 19 source outcomes (7 exclude/3 include/9 review), zero prefilter exclusions. Quota errors remain pending, UR-025 untouched; no filter change justified.
 - Safety for the released window: VK writes/comments/posts/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials/ACL changes=0; merge/deploy=0. Persistent product goal stays enabled; `goal_done=false`.
-- Canonical evidence: Slack latest handoff `1798405015.312639`; packet blob `b89b545b51097da0122816ca9201a68e5180e85f`; Worklog blob `9f3aac692c56c71d62dd6687736eeffb45b73d3c`.
+- Canonical evidence: Slack latest handoff `1798405015.312639`; packet blob `8e73e621ef817649b31d9e22ce96a62099acc02e`; Worklog blob `1ad173cf0ea89604486ad314a894dfce997ba909`.
 
 ## Current task state on main
 
