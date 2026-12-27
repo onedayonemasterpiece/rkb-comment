@@ -31,6 +31,18 @@
 - capability-verified для конкретной задачи (text, JSON/schema, vision, tool/MCP calls, context/variants);
 - quality-qualified для исторического triage по одинаковой размеченной выборке.
 
+
+## Текущая подтверждённая Main runtime-точка — v36 (27.12.2026)
+
+- Main kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`, version36; outer run `rkb-vk-comments-monitor-261227v36aaaf76d`; inner run `rkb-vk-monitor-20261227T113818Z`. Executable Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. Provider COMPLETE, inner PARTIAL / `completed_with_errors`.
+- Последний принятый checkpoint: SQLite 2,936,832 B / SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; existing state Dataset v12 READY/readback-exact. v36 не повторять, v12 не публиковать повторно.
+- Raw FIOO ledger v36: **48 physical attempts =39 `inference_ok` +9 `provider_free_limit`**. Exact inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48` contains nine `zero_text_cost=true` / `free_text_candidate=true` IDs; all nine exhausted only within v36. Это не доказывает постоянное/provider-wide исчерпание.
+- Точные candidate IDs: `opencode/big-pickle`, `opencode/mimo-v2.6-flash-free`, `opencode/deepseek-v4.1-flash-free`, `opencode/iceman-free`, `opencode/nemotron-3.5-super-vl-free`, `opencode/nemotron-3.5-lightning-free`, `opencode/hy4-flash-free`, `opencode/muse-ember-1.1-free`, `opencode/flint-v1.1-free`.
+- v36 planned 27 local RKB queries, but actual local `rkb_search`=0, SQL=0, passages/source IDs=0: audit reason `unavailable/local_rkb_reader_not_bound`. Это PG Stage-C integration gap, owned by PG Steward, а не доказательство недоступности Main text/source inference.
+- В точном Main Notebook `OPENCODE_EXHAUSTED_MODELS=set()` и rotation index 0 инициализируются при запуске нового process, не восстанавливаются из SQLite/Dataset. Следующая новая Notebook execution заново проверяет существующий pool; отдельная десятая модель не является prerequisite.
+- Отдельный DevCoveer host catalogue (96 rows /9 free=true, `verifiedAt=null`) не является clean signed-out Kaggle runtime receipt. Big Pickle host success `2026-12-27T10:59:22.763Z` тоже не является Kaggle inference attempt.
+
+v29 выше остаётся исторической baseline для сравнения, а не текущим run state. Для текущей эксплуатации использовать exact version-qualified v36 run/ledger и более новые receipts.
 ## 3. Обязательные технические принципы
 
 - **Максимальный pool без hard-coded ceiling.** Ни `8`, ни другое фиксированное число не является пределом числа моделей. Обнаруживать все кандидаты, которые можно безопасно подтвердить для текущего workspace/runtime; учитывать все действительно доступные free IDs и варианты. Модель из каталога — только кандидат, не доказательство доступности.
