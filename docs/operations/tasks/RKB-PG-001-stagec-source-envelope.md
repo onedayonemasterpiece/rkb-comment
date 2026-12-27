@@ -7,7 +7,7 @@
 **Priority:** P0 (the PG kernel clock is older than Main)  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  
 **Account/profile:** `zigomaro` through official DevCoveer/Kaggle CLI  
-**Last task claim:** Launcher window `5de53e8c-7ac3-4883-bf47-6d173720db91`, Slack ts `1798390262.220349`; no later task-specific implementation evidence appears through 17:10:36.966Z, so task liveness is stale and requires exact job/worktree reconciliation. **PG Steward role sponsor/last handback:** job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f`, explicit role handback at Slack ts `1798390302.570409`; this role evidence is also stale at the main-branch snapshot.  
+**Current PG Steward + task takeover:** recurring-goal job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`, Slack `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` ts `1798391452.008129` (17:10:52.008Z). It reconciled the exact existing PG worktree and preserved modified/untracked state; refresh latest evidence before any takeover.  
 **Primary worktree:** DevCoveer project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`.  
 **Last recorded HEAD/digest:** `8b8da6965f7f957b0dec6369b99e2e325287499b` / `fe2736868bfe097d3cb8d1e03a23e06d4295d9d30a71700b562088e31cc0c945`. Re-probe before writing.
 
@@ -29,6 +29,15 @@ The latest candidate still violates the existing Stage0 source envelope:
 - Solid LZMA payload measured: 698,948 bytes.
 - Base64 projection produced a 1,228,253-byte Notebook, still over the limit.
 
+## Latest measured compact archive candidate (2026-12-27 17:10Z)
+
+A new exact probe advanced beyond the previous Base85-only failure:
+- Solid-LZMA + Base85 projection: 1,170,006 bytes; still over the 1,000,000-byte cap.
+- Compact TAR.XZ + Base85 candidate projection: 943,152 bytes; **MEASURED_ONLY**, not a verified runnable package.
+- The compact archive currently contains `rkb-stagec-notebook-runtime.py`, but that runtime member is absent from the expected source manifest. The probe recomputes source hashes from the live worktree rather than comparing them to the receipt-pinned source hashes, and it does not execute a full decode/hash round-trip. Therefore a sub-1MB projection is not yet a compliant candidate and must not be pushed.
+- Latest exact task-owner evidence: Slack ts `1798391452.008129`; PG takeover job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`.
+
+**Immediate next action:** repair only the existing archive-member/manifest accounting and receipt-SHA comparison in the current builder; add a focused lossless 252-file archive decode/hash round-trip plus exact fully serialized Notebook-size regression. Preserve all exact receipt pins. Rebuild only after this check is green. The real Notebook must remain <=1,000,000 bytes, and then the existing candidate verifier + relevant suites must pass before one guarded official Kaggle push.
 ## Immediate implementation action
 
 Base85 has already been measured and is insufficient: the projected complete Notebook is 1,170,006 bytes, still 170,006 bytes above the existing 1,000,000-byte limit. Do not implement Base85-only encoding or push those bytes.
