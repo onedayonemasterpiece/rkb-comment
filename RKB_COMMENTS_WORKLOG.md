@@ -250,3 +250,8 @@ Canonical repository: `onedayonemasterpiece/rkb-comment` (default branch `main`)
 - Main independent state: official `zigomaro/rkb-vk-comments-monitor` status rechecked COMPLETE. Global Driver now held by window `d616bf31-a06c-4300-bdd1-4cd39b5d9872`; eight v37 `new_pending` IDs still need a later real changed increment with by-ID fetch/decisions and SQLite/checkpoint SHA/backlog deltas; no-op v38 remains forbidden.
 - Canonical task records on default branch `main`: PG-003 packet/registry is DONE/resolved; PG-001 remains IN_PROGRESS. Latest task index commit `1bb6fd8c41f7df58d4d9e04904171cd6a057f582`, blob `65ef1ec6261aaddcbfdf6886cab486972f81e47e`; latest P1 packet commit `5b5240d5f85024c6fa7b62715953e0994601545c`, blob `5cdbcad4289b94aedec077d6f2070892c7142e4f`. Canonical Slack current PG heartbeat `1798403322.592479`; P3 sponsor verification `1798403228.306729`.
 - Safety and outcome: no PG retry7 push yet; no Dataset mutation/publish; no production PG write; no VK writes; no paid inference; no credentials/ACL change; no merge/deploy. No actual same-run OpenCode model tool → local custom tool → local RKB CLI → real SQL → passage/source IDs/provenance/candidate decision yet. Persistent goal remains enabled and `goal_done=false`.
+
+
+## Correction to 2026-12-27T20:28Z entry
+
+The Devserver simplicity skill blob was transcribed incorrectly in that entry. Exact fetched GitHub blob SHA is `dbc6271eecf2ba12a261bdcf6f009424cc432412` (40 hex chars), not the malformed placeholder `dbc6271eecf2f43?`. The skill was read before the builder/verifier changes as required. No operational result or artifact pin in that entry changes.
