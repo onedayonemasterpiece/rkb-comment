@@ -1,5 +1,11 @@
 # RKB retrieval model lab — result-owner charter
 
+
+> **STRICT LAB / PRODUCTION SEPARATION — READ BEFORE IMPLEMENTING**
+>
+> Nothing in this document's experimental defaults, artificial budgets, benchmark sample size, model ranking, Kaggle wrapper, or temporary output limits is approved as a production retrieval policy. In particular, `candidate_budget=100`, `top_k=3`, three returned passages, five tool calls per post and five passages per tool call are **lab/prototype parameters only**. They must not be copied into production config, runtime defaults, database functions, prompts or release manifests by inheritance. A production proposal must independently justify its retrieval breadth and stopping policy with recall/coverage evidence, remote-RKB parity checks and an explicit owner decision. If the experiment hits a lab cap before adequate evidence is found, the outcome is **INCOMPLETE**, never a negative match.
+
+
 Prepared: 27 December 2026  
 Goal/lane: rkb-comments/comments  
 Status: **PG Stage B passed; model/API preflight may proceed; end-to-end comparison awaits the real local CLI → OpenCode → PG passage path and verified provider admission.**  
@@ -130,9 +136,11 @@ The CLI delegates to the existing `kaggle_search.fused_search`; it does not impl
 2. **Dense semantic / BGE-M3:** the query is encoded by the existing pinned `BAAI/bge-m3` worker, exact revision `5617a9f61b028005a4858fdac845db406aefb181`, 1024-dimensional FP32 CLS embedding with L2 normalization. The database executes cosine-distance retrieval through pgvector `<=>` and the existing HNSW index.
 3. **Fusion and hydration:** lexical and dense candidate ranks are combined with Reciprocal Rank Fusion (RRF, constant 60); the selected passages are hydrated with the actual body, bibliography and provenance. The two retrieval branches are not alternatives: both contribute to the fused result.
 
-The Stage C wrapper sets a candidate budget of 100 and `top_k=3`, then serializes at most three hydrated passages with passage ID, source ID, revision, locator, body, bibliography and available source provenance. The OpenCode tool invokes this CLI and binds the response to OpenCode session/message IDs and a unique invocation ID. SQL trace receipts retain statement text/hash and parameter hash without storing the query parameter value.
+The current Stage C **prototype** wrapper sets a candidate budget of 100 and `top_k=3`, then serializes at most three hydrated passages with passage ID, source ID, revision, locator, body, bibliography and available source provenance. The OpenCode tool invokes this CLI and binds the response to OpenCode session/message IDs and a unique invocation ID. SQL trace receipts retain statement text/hash and parameter hash without storing the query parameter value.
 
-**Scope and limitations:** this confirms the user-requested lexical + BGE semantic retrieval path. It does not yet prove the complete feature surface of the remote MCP RKB (for example, separate entity/alias-resolution tools or every remote query/filter mode). The current CLI exposes one text query and an optional exact source-ID scope (1–32 IDs). It returns at most three passages per call. Existing `fused_search` deliberately reports `result.incomplete=true` with `bounded_ann_recall_unverified` for unscoped ANN search, or `bounded_candidate_fusion_unverified` for scoped fusion; neither is full-corpus recall proof. Models should iterate materially different queries rather than treating one three-passage response as exhaustive.
+**These values are not production defaults.** The `top_k=3`, candidate budget 100 and three-passage serialization are a minimal first integration probe. They are not an endorsed quality/recall setting, not a desired ceiling, and not an acceptance target. The current search implementation accepts `top_k` up to 10 and candidate budget up to 200; those are current implementation bounds, not evidence that 10/200 is sufficient. The lab must measure the effect of at least `top_k=3,5,10` and candidate budgets `100,200` on the same adjudicated cases. If relevant material is still missed, the result is a retrieval/implementation limitation to investigate and widen—not a reason to lower the quality expectation or call the post unsupported.
+
+**Scope and limitations:** this confirms the user-requested lexical + BGE semantic retrieval path. It does not yet prove the complete feature surface of the remote MCP RKB (for example, separate entity/alias-resolution tools or every remote query/filter mode). The current CLI exposes one text query and an optional exact source-ID scope (1–32 IDs). The prototype returns at most three passages per call. Existing `fused_search` deliberately reports `result.incomplete=true` with `bounded_ann_recall_unverified` for unscoped ANN search, or `bounded_candidate_fusion_unverified` for scoped fusion; neither is full-corpus recall proof. A bounded candidate list must never be treated as exhaustive. Models should iterate materially different queries, and the evaluation must distinguish a retrieval miss from a model reasoning miss.
 
 Existing Stage C contributor handoff reports the focused CLI/scope tests as **20 passed, 1 skipped** (the skipped test requires an explicitly guarded disposable/live PG fixture). This is test evidence, not actual OpenCode-originated tool invocation or live PostgreSQL retrieval acceptance. Stage C remains NOT ACCEPTED until a same-run, same-turn receipt demonstrates actual lexical and dense SQL, BGE query encoding, passage/source IDs and the returned model tool result.
 
@@ -156,7 +164,9 @@ A full tool loop:
 6. Repeat until supported evidence is sufficient, queries cease adding useful evidence, or the per-post call/time budget is reached.
 7. Model returns a structured conclusion with claims mapped to exact passage IDs, or a qualified no-match/incomplete result.
 
-Initial experiment defaults: at most **5 tool calls per post**, at most **5 hydrated passages per call**, a bounded total deadline and output-token allowance set by the owner after controller policy is verified. Record each model turn, exact function name/arguments, tool result digest, passage IDs, and whether the next iteration changed the search meaningfully. These are lab defaults, not new production limits.
+Initial *controlled-comparison* budget: at most **5 tool calls per post** and at most **5 hydrated passages per call**, with a bounded total deadline and output-token allowance set by the owner after controller policy is verified. This is solely an experimental cost-control point, not a production ceiling or a preferred retrieval depth. Run a budget-sensitivity comparison (for example 1/3/5 calls and several passage depths); if useful evidence is still arriving at the cap, extend the lab or mark that case incomplete rather than treating the cap as a successful stop. Production call budgets, candidate counts, passage depth, pagination and stopping criteria require a separate recall/coverage decision and must not inherit these values.
+
+Record each model turn, exact function name/arguments, tool result digest, passage IDs, and whether the next iteration changed the search meaningfully.
 
 Never collapse these outcomes:
 - supported: a real returned passage directly supports the relevant post subject/claim;
@@ -236,11 +246,28 @@ OpenCode is not being removed or replaced. FIOO keeps its own strict-pool/runtim
 | C. Native tool path | OpenCode itself invokes the declared local RKB tool; real CLI → SQL → passage/source IDs → same model turn | One attributable end-to-end receipt with exact post, run, tool call, PG generation, passage and source IDs |
 | D. Model tournament | Paired candidate runs including OpenCode; all tool calls iterative; capture metrics and cleanup receipts | Comparable sample counts and complete evidence for each route |
 | E. Decision | Error analysis, holdout, counterexamples, quality/cost/latency comparison | Explicit winner or NO_WINNER, with evidence, dissent and UNKNOWNs |
-| F. Production proposal | Recommend a bounded integration only after independent review | No production routing or schedule change without the existing owner decision/release gates |
+| G. Production proposal | Recommend a bounded integration only after independent review | No production routing or schedule change without the existing owner decision/release gates |
 
 Because Stage B is passed but PostgreSQL stopped cleanly at the end of the validation run, each trial must show how it obtains the exact restored rkb database: either the same controlled run keeps PG ready for the model loop, or a new exact-version-qualified restore/start stage is part of that trial. Do not assume Kaggle state remains live between runs. Reconcile any active/unknown kernel before retrying it.
 
-## 8. Safety, non-goals and reporting
+## 8. Production quality firewall — no lab-default inheritance
+
+This section is a release blocker, not optional advice.
+
+1. **Separate retrieval quality from model quality.** Before comparing model reasoning, establish what the retrieval layer can find. A model cannot cite or reason over a relevant source that the retrieval layer never returned. Every model score must therefore be accompanied by retrieval recall/coverage for the same query and candidate set. Do not attribute a retrieval omission to the model.
+2. **Compare against the real remote RKB baseline.** On the same frozen, adjudicated queries and the same corpus snapshot, record remote MCP RKB relevant passage/source IDs and the local CLI's lexical, BGE dense and fused result sets. Run lexical-only and dense-only ablations for diagnosis, then fused retrieval. Measure overlap and missing relevant sources. A change in the local CLI is not production-equivalent merely because both branches execute.
+3. **Measure retrieval breadth, not just tool correctness.** Report Recall@K, Precision@K, MRR/nDCG where labels support them, source/document/page coverage, multilingual and alias/entity slices, long-tail relevant sources, genuine no-match cases, and the share of cases marked incomplete. Report exact denominators and confidence/uncertainty; a 30-post pilot is exploratory, not proof of acceptable production recall.
+4. **Sweep, do not canonize, prototype settings.** At minimum compare prototype `top_k=3,5,10` and candidate budgets `100,200`, multiple tool-iteration budgets and passage-depth settings. If quality is still rising at the current maximum, record that the tested implementation ceiling is insufficient and propose the smallest tested expansion. Do not select the smallest/cheapest setting simply because it passed a smoke test.
+5. **No production inheritance.** The following values are explicitly prohibited from becoming production defaults by copy/paste or omission: candidate budget 100; top_k 3; three returned passages; five calls/post; five passages/call; 30-post gold-set size; current model ordering; any lab timeout or output limit. A production proposal must state new values (or why a value is unset/unbounded), cite the quality/capacity evidence for each, and explain what happens when the budget is exhausted.
+6. **Production no-match requires completed search.** If the configured production breadth/iterations/deadline is exhausted, a required retrieval branch fails, the ANN recall status is unverified, or the tool returns a truncated/incomplete response, the result is `partial/incomplete`, not `not_found` and not "no RKB material". Keep these result states distinct in metrics and downstream triage.
+7. **Independent production acceptance.** Before any merge, deploy or routing change, publish a separate acceptance record with: the approved corpus/generation; remote-RKB comparison; predeclared owner-approved quality thresholds; per-slice retrieval and final-decision metrics; failure/timeout behavior; production resource/cost envelope; exact configuration; and a named decision accepting any remaining quality trade-offs. Lab success does not authorize promotion.
+8. **No quiet degradation.** Preserve retrieval depth, number of queries/iterations, branch-level hit counts and incomplete flags in production telemetry. Alert/report when these fall below the accepted envelope. If quality is lower than the remote baseline or the accepted holdout threshold, block rollout or revert; do not silently reduce the search breadth to fit the model budget.
+
+Quota optimization and retrieval quality are orthogonal. Multiple admitted models may improve request throughput, but they do not justify reducing the number of sources/passage candidates searched or weakening the evidence threshold. Choose task routing separately from retrieval breadth.
+
+## 9. Execution stages and gates
+
+## 10. Safety, non-goals and reporting
 
 - Read-only RKB and PG only. Production database writes = 0; VK posts/comments/replies = 0.
 - No new public MCP server, retrieval backend, SQL endpoint, quota controller, secret store, queue, key pool, or scheduler.
@@ -253,7 +280,7 @@ Because Stage B is passed but PostgreSQL stopped cleanly at the end of the valid
 
 The final deliverable is a short per-task model/route portfolio table plus system-throughput estimates and raw evidence references. A single-model winner is optional, not mandatory. A candidate is not "available", "free", "working", "independent capacity", or "best" unless the corresponding route, runtime, quota-scope, cost and quality claim has its own receipt.
 
-## 9. External capability references checked 27 December 2026
+## 11. External capability references checked 27 December 2026
 
 - [Gemini 3.5 Flash-Lite model card](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite): exact model ID, context/output limits, GenerateContent/Interactions APIs and function calling.
 - [Google Cloud function calling guide](https://docs.cloud.google.com/gemini/platform/models/tools/function-calling): function calling is the model→application tool-call→tool-result→model loop; lists Gemini 3.5 Flash-Lite, Gemini 3.8 Live and Gemma 4 26B A4B IT as supported models; Gemini 3+ function-call argument streaming is supported.
