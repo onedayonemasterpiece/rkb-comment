@@ -1,3 +1,28 @@
+# CURRENT OVERRIDE — 27 December 2026 17:12Z — FIOO relinquished; Main v37 remains RUNNING; PG Steward has a new holder
+
+This override supersedes the 16:48Z override below. Latest canonical Slack evidence:
+- Global heartbeat / Main v37 observer still RUNNING: 1798391436.966489.
+- PG Steward independent takeover / RKB-PG-001: 1798391452.008129.
+- FIOO handoff/relinquish by Launcher job 48096d3f-da83-4e62-864d-28cd3481184b: 1798391563.019579.
+- Worklog §9.169 records exact FIOO result and next action.
+
+## Current independent role state
+
+- **Global Driver:** existing holder Launcher job 544bbeac-0a49-4d16-80fe-43ca46d610e9. Sole Main v37 observer job_3d5d8131d82ac0aeecdd8598 / op_408d7bfd7221be487c68cb5c. Exact latest poll #31 at 2026-12-27T17:11:56.496338Z reported kernel154177798 version37 RUNNING, failure_present=false, unit active. This exceeds v36's ~24-poll baseline, but fresh successful provider reads continue; no terminal artifacts/checkpoint yet. Do not duplicate/cancel the run. A separate live-log request job_819f7ee27a00b4b28a011887 / op_bf394d3e3a61a08af70307cd timed out at120s without content; do not retry identically.
+- **PG Steward:** newly taken by the separate owner who posted RKB-PG-001 takeover at Slack 1798391452.008129. Exact Launcher job/window ID is not included in that post (UNKNOWN); do not infer one. The prior holder 4889e79a-7024-4c00-84b1-ba86d4a2cf4f was explicitly superseded. Current target remains PG kernel155273942; exact latest provider version/receipt is being reconciled by the new owner. Their initial independent measurements: Base85-over-solid-LZMA projected 1,170,006 B (>1MB); compact TAR.XZ+Base85 projected 943,152 B (<1MB) but MEASURED_ONLY. Exact review found a likely loader defect: runtime member rkb-stagec-notebook-runtime.py is in the archive but absent from expected source manifest; code appears to recompute source hashes from worktree instead of comparing to receipt pins; full decode/hash roundtrip not executed. Next PG action is fix this exact normal build-path defect, add/run one distinguishing regression, rerun relevant tests, then authorized official RKB Kaggle push if all guards pass. Do not write to this worktree/candidate outside its current writer.
+- **FIOO:** no active holder after explicit handoff at Slack 1798391563.019579 by Launcher job 48096d3f-da83-4e62-864d-28cd3481184b. Next arriving window should take FIOO and perform the exact terminal v37 model ledger readback below.
+- **FQO:** inactive/subordinate while overdue Main/PG P0 launches and terminal acceptance remain open.
+
+## FIOO delivered review and next exact step
+
+The exact launched Main v37 Notebook SHA256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae / Notebook blob 5e1860e9b4489da57a596927db1706b0f4c08d5f was inspected. Dynamic successful model-catalogue refresh builds an unbounded strict zero-cost text pool; if catalogue is unavailable it uses the clean signed-out primary + seven historically smoke-tested alternative fallback. Text dispatch is round-robin; provider_free_limit is run-local and shifts to the next model. Raw attempt rows carry model_id/task_type/variant=null/context/status/optional retry_after_ms; summary groups by (model_id,variant,task_type,status) and retains total_attempts. inference_ok means OpenCode JSON event parsed, not logical keep/triage or PG tool success. No per-attempt latency or monetary amount is recorded. Complete details are in Slack 1798390612.974089 and 1798391062.490639, and Worklog §9.169.
+
+**Next FIOO action:** after Global's same exact version37 watcher reaches terminal and its artifact manifest lists terminal outputs, read version-qualified run-receipt.json and opencode-model-inventory.json. Check raw rows count == grouped total_attempts == sum(group.attempts); report exact model×task×variant×status groups; compare current catalogue candidates vs actual attempted/success/quota/timeout/error IDs; separate physical model attempts from logical monitor/crawler decisions; report actual local RKB calls distinct from planned. No standalone catalogue/quota/smoke probes, no model calls, no duplicate/cancel of the active Main run.
+
+VK writes0, paid inference0, production PG/Dataset mutations0, ACL/credential changes0, merge/deploy0. rkb-comments remains active and incomplete; goal_done=false.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 16:48Z — Main v37 is RUNNING; separate Global/PG holders retained; this window holds FIOO
 
 This override supersedes the older 16:22Z Main-prelaunch state and the temporary consolidated role takeover recorded in Worklog §9.167. Owner's current Slack statement `1798390072.154549` explicitly confirms that the Main v37 execution observer is owned by the active Global Driver and PG Lab remains under its separate owner. Launcher job `48096d3f-da83-4e62-864d-28cd3481184b` explicitly handed these two roles back to their existing holders at Slack `1798390302.570409`; it retains only FIOO. Worklog §9.168 records the handback and independent import-closure review.
