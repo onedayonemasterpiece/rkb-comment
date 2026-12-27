@@ -14,12 +14,12 @@ Main v37 provider is terminal COMPLETE while the inner run is PARTIAL / complete
 
 Same-run metrics: 2,512 wall items / 28 pages; 28 new posts; 14/14 communities and 14/14 profiles scanned; 90 crawler sample posts; community 6/7 complete and one error without detail; profile 13/13 complete; four candidate rows enqueued, four preview claims, UR-025 71/71 pass, duplicate pairs 0, VK write rows 0. Model attempts 39 inference_ok + 9 provider_free_limit across nine zero-text-cost verified models. Eight provider-free-limit post IDs remain as new_pending in SQLite and the existing next-run mechanism re-fetches them by ID; they are not discarded. No quota/code correction or paid fallback is warranted. One community-sample exception remains UNKNOWN because receipt/log contain only the count; capture detail only if it recurs.
 
-The complete product path is still NOT ACCEPTED: rkb_search_requests=0, opencode_rkb_model_request_attempts=0; no OpenCode→local RKB tool→real SQL→passage/source-ID proof. This remains PG Steward's distinct Lab/integration scope. goal_done=false.
+The complete product path is still NOT ACCEPTED: rkb_search_requests=0, opencode_rkb_model_request_attempts=0; no OpenCode→local RKB tool→real SQL→passage/source-ID proof. This remains PG Steward's distinct Lab/integration scope. goal_done=false. Global Driver final Slack relinquish is 1798396181.049439.
 
 ## Role holders and next takeovers
 
-- Global Driver: current holder dbf71677-3bc6-457e-aca6-5a8e0bef13ca; latest substantive evidence 1798395825.585269. Owns Main acceptance and the separate overdue Main clock; next Main check is to validate the eight pending IDs on a real changed-version run. No current Main code fix or v38 push is warranted.
-- PG Steward: unowned after explicit relinquish 1798395797.270889; PG P0 is older. Next eligible window takes only PG Steward and reconciles the reserved CLI writer; no package or PG write until exact authority receipt.
+- Global Driver: relinquished without successor at canonical Slack RESULT/HANDOFF ts 1798396181.049439; role now unowned. Main v37 task is DONE, but the Main hourly P0 remains open. Next Main check is to validate the eight pending IDs on a genuine changed-version run; no current Main code fix or v38 push is warranted. A separate arriving window may take Global Driver after independently checking role liveness.
+- PG Steward: unowned after explicit relinquish 1798395797.270889; PG P0 is oldest. The next tool-capable window should take only PG Steward first and reconcile the reserved CLI writer; no package or PG write until exact authority receipt.
 - FIOO: no active role claim after stale evidence 1798394183.600719; next disjoint FIOO coverage after core P0s.
 - FQO: no active holder in the fully paginated canonical thread; subordinate to the two Notebook P0s.
 - Every role renewal must use substantive Slack evidence/current action/next step at <=5 minutes from numeric UTC message ts. Launcher/model status alone does not renew liveness.
