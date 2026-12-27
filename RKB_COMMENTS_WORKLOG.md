@@ -6852,3 +6852,44 @@ Goal: `rkb-comments`; lane: `comments`; current window job `c6064d8b-1522-4d80-a
 - The solid-LZMA/Base85 variant is rejected on size. The compact TAR.XZ/Base85 variant is promising on size but rejected on loader/manifest correctness pending a minimal fix and real round-trip regression.
 - Next: inspect the existing builder and Stage0 source path only as needed; make the smallest correction in the existing build path, preserve the 252 pinned sources and treat notebook runtime as a separately hash-pinned archive member; add one red→green full decode/extract/hash-round-trip and exact Notebook-size regression. Rebuild, run the exact candidate verifier plus relevant existing suites, and only then consider one changed official Kaggle push if all existing guards are green.
 - No builder, Notebook or runtime source was modified in this window; no Kaggle push/run, Dataset mutation, production PG write, VK write, paid inference, ACL/credential change, PR merge or deployment. `goal_done=false`.
+
+
+## 2026-12-27 — RKB-PG-001 compact Stage-C candidate built and locally verified; provider dispatch held
+
+Goal: `rkb-comments`; lane: `comments`; Launcher window `5de53e8c-7ac3-4883-bf47-6d173720db91`; task claim Slack ts `1798390262.220349`; canonical thread `C0C8RT9JB2P` / root `1798199123.337329`.
+
+### Ownership and exact workspace
+
+- Took over stale P0 `RKB-PG-001` after checking task-specific Slack replies and exact DevCoveer jobs; no same-target RUNNING job remained. Registry row is `IN_PROGRESS`, updated on `chatgpt/task-first-implementation-flow-20261227` (registry commit `c89d9ec4e0e784c01dd62ba7839243cdee3bddae`).
+- Worktree remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked workspace digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263`. Preserved the pre-existing dirty `src/regional_knowledge/kaggle_bootstrap.py` exactly at 21,745 bytes / SHA256 `cfbe0ec161e720c5e6a6c87125d46865c5f4b8aee35c0908ae4fd59486f1539b`; it is included in the 252-file source manifest. No cleanup, reset, stash or branch switch.
+- Official Kaggle CLI profile `zigomaro` says kernel `zigomaro/rkb-pg-opencode-lab` status `COMPLETE`, lastRunTime `2026-12-27T10:02:52.760000`. Current provider version integer remains UNKNOWN: list output does not include it, and version-suffixed status probes do not validate the suffix. No push/run was attempted.
+
+### Defects reproduced and implementation
+
+- The prior envelope probe failed because it compared current source bytes to stale receipt sizes/hashes; current dirty `kaggle_bootstrap.py` differs from the old pinned receipt. The corrected probe regenerates the source manifest from current bytes and hashes each member.
+- The previous separate Stage-0 wheel-lock cell was after the main Stage-C cell even though Stage-C uses `STAGE0_SITE`. The builder now inserts Stage-0 inline immediately after source-module `sys.path` bootstrap and before Stage-C.
+- Base85 alone was insufficient: measured complete Notebook 1,170,006 bytes, over the 1,000,000-byte cap. A single deterministic TAR.XZ/Base85 envelope was implemented instead. It retains all 252 source files and the original five runtime code cells as separately hash-pinned payload members; generated bootstrap validates archive, manifest, every source member hash/size, runtime-cell digest and bounded decompression, then executes the cells in order. Stage-C consumes the same verified source root, removing duplicate nested ZIP payload. No module was omitted.
+- During regression, the generated loader's LZMA EOF/needs_input assumption was found and corrected: internal buffered output is drained only while `not needs_input and not eof`; EOF/unused-data/byte-cap are then validated. This is covered by the final generated-bootstrap regression.
+- Builder: `artifacts/build_pg_lab_stagec_notebook.py` (untracked, SHA256 `7e1e496e691a6950f575a6acda9799f141272151f706babb6236d9b0be48e423`). Packer: `artifacts/pack_pg_lab_stagec_compact.py` (untracked, SHA256 `e2bf5d69f7432aa24ba5f9fc1cf32e9a69935452abbe84f8347ccc1243be6ddb`). Focused verifier: `artifacts/verify_pg_lab_stagec_compact.py` (untracked, SHA256 `ec7436ed3e6b13625c676cb80782422793e598ab4f75ad242db31553bcc8c425`).
+
+### Exact compact candidate and test evidence
+
+- Candidate directory: `artifacts/pg-opencode-lab-stagec-v15-v1190-compact-retry3`.
+- Notebook: 949,638 bytes (50,362 bytes headroom below the 1,000,000-byte cap), SHA256 `78c1411b9a27484f7d135f9fb8e90a869ad86ffef407967657c8438d446d82d9`.
+- Metadata: 413 bytes, SHA256 `13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232`; `dataset_sources=["zigomaro/rkb-pg-checkpoints"]`.
+- Build receipt: SHA256 `e9634c7a8b6ae90e661c1c3a95e56c5a0daa02d6badbbfec60d75452e618311b`. Source pins: SHA256 `a3f0d5bbde59111654e93f39317fcbb7d5a4b5a62e097edb6987065a6a7ad974`.
+- Compact payload: 752,784 bytes, SHA256 `a005d86b83c38ba9270b770bebcfe473ac1f6540afd27fca7cfcd850d7036ef2`; Base85 length 940,980; raw TAR 4,567,040 bytes. Manifest SHA256 `6036e8d2d8e87fd7d9a7f4714151ee9f2e51c400e4d1126b0a2cace58d17bd49`; all 252 source hashes match current worktree.
+- Candidate verifier terminal job `job_d8618f915a404e9608874873`: PASS, including 252 member hash checks, one-byte tamper rejection, archive/manifest/runtime pins, bounded decode, LZMA EOF guard, Notebook cap, Stage-0 → Stage-C → teardown order, source-root binding, v1190 Dataset/snapshot pins, no nested ZIP and zero-cost/multiplier rejection.
+- Relevant suites terminal job `job_1af06a12abf3e76e51979eda`: **93 passed, 0 failed, 19.90s** across `test_kaggle_stage0.py`, `test_stage0_dataset_inputs.py`, `test_stage0_dataset_controller.py`, `test_kaggle_session_assets.py`, `test_rkb_pg_opencode_plugin_v2.py`, `test_rkb_pg_search_cli.py`. The first unqualified pytest invocation failed during collection because the runner omitted `PYTHONPATH=src`; the repo-root runner then passed the full listed suite.
+- Runtime import probe terminal job `job_821e3f26ca0700eb3a11382b`: PASS; exactly nine expected `regional_knowledge` modules loaded, local `fused_search` and Stage-0 binding present, deferred query/worker/database modules not imported. Python compile job `job_b29386b41a981b348dcfd813`: exit 0.
+- OpenCode policy remains `websearch=False`; Web Fetch and Web Search use are explicitly denied. Existing plugin tests prove the one persistent local CLI worker and tool lifecycle; this is local code/test evidence, not a live OpenCode Stage-C invocation.
+
+### Dispatch decision and blockers
+
+- Created `artifacts/pg-opencode-lab-stagec-compact-launch-intent.json`, SHA256 `700514595f98eae50ce081f6914a6e7062bc1654dd5cc529540cfb2422774623`, status `prepared_not_pushed`. It includes exact notebook/metadata/build/pins/payload/source-manifest hashes, Dataset v1190 pins, local job receipts and all outstanding blockers. Candidate label `v15` is explicitly not treated as provider version.
+- Dispatch remains unauthorized because official Kaggle CLI does not reveal the exact current kernel version integer. No changed version is accepted QUEUED/RUNNING. No same-run OpenCode local custom-tool call → real read-only PostgreSQL/pgvector SQL → actual passage/source IDs has been observed. These gaps are not waived by local tests or prior Stage-B receipts.
+- No Kaggle push/run, Dataset mutation, production PG write, paid inference, VK write, credential/ACL change, PR merge or deployment occurred. `goal_done=false`; task remains `IN_PROGRESS`, not DONE.
+
+### Exact next action
+
+Resolve the exact current PG kernel version through an official, version-bearing `zigomaro` CLI/provider readback. Only then derive the next version, refresh candidate version-specific runtime pins/intent if needed, re-run the final exact candidate verifier, and attempt one guarded changed push if every guard is green. After accepted exact QUEUED/RUNNING and terminal run, prove the same-run OpenCode invocation and capture actual SQL passage/source IDs. Keep this compact candidate and every existing worktree artifact; do not retry an uncertain/duplicate side effect.
