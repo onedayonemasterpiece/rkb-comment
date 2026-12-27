@@ -6100,3 +6100,34 @@ Latest PG progress `1798363060.871939` records work `work_743c8bc5acce6b9786aa31
 PR #1 remains OPEN/unmerged. Exact branch HEAD before docs refresh: `6095d65c2ae3672cc027f0b874909852ab35c646`; quota fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier fix `11eb5494f500684895ce7a565a664efd778be1a4` are already in its ancestry. CI run `52025756137` is attached to exact HEAD; no code edits were made by this window. The Handoff was refreshed separately; Worklog/Restore Context updates are documentation-only. No merge/deploy.
 
 Safety: VK writes/comments/posts/replies=0; paid inference=0; ACL/credential changes=0; production PG/Dataset mutations=0; merge/deploy=0. Overall goal remains active/incomplete: `goal_done=false`.
+
+## 2026-12-27T09:41:10Z — window c0731d8f-e259-4a3c-b044-28b89256ee5e
+
+Goal: `rkb-comments`; lane `comments`; Launcher job/window `c0731d8f-e259-4a3c-b044-28b89256ee5e`; chat `6b30d9eb-3da4-83eb-88bf-1032b81f427f`. Canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329` read through terminal cursor before project work. Lifecycle doc SHA `ea107a1804c838b8c993be417da7d75f48ca4372`; first CURRENT OVERRIDE was read. START/TAKEOVER ts `1798363749.542929`; final Slack relinquish follows below. Temporary roles: Global Driver, PG Steward, FIOO; FQO unowned because no holdout-backed change.
+
+### Main monitor — BLOCKED
+
+Preserve kernel `zigomaro/rkb-vk-comments-monitor` ID154177798/version35; outer `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner `rkb-vk-monitor-20261226T225025Z`; provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post1290. SQLite 2,654,208 B / SHA256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; integrity OK, exact run row and 163 metrics match. Input state Dataset v10 SHA256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`. Current override still forbids Dataset mutation: do not promote/publish state, reuse v10 as a new checkpoint, or push v36.
+
+### PG Lab — v10 real run, exact failure, v11 source fix
+
+Existing work `work_743c8bc5acce6b9786aa319b`; kernel `zigomaro/rkb-pg-opencode-lab`, ID155273942. Official Kaggle CLI version 2.2.4 (warning 2.2.6 available). Inspection of installed CLI confirmed `kernels_status()` and `kernels_output()` parse but ignore a `/version` suffix, whereas `kernels_pull()` passes slug/version to `get_kernel`. Thus status/output by slug are version-blind and cannot bind a result to v10/v11.
+
+True fresh v10 result is in `provider-v10-current-readback`: `kernel_version=10`; control verified `2026-12-27T09:30:19.132815Z`; Dataset `zigomaro/rkb-pg-checkpoints@1188`, base sequence 66843, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, manifest `f86aef0cca3d7edac7c7d7959f30ba0ad819e20f32ed83226d17e310f7e21f43`. Archive verified: 8,666,624,000 B, SHA256 `1e450aa26ae2079f14bbec019fbc297cec895eb718604890f9c5df7cc0bb863e`. Extracted 1,766 files / 8,663,897,447 B, inventory SHA256 `93eaabff111514a2254596d2db01b6149b88f2996cd15a97b54ed8223da52424`. 85 pinned packages / 93,187,570 B verified. Runtime: Ubuntu 24.04.5; system only had pg_config 16.15 and lacked PostgreSQL17 binaries/pgvector.
+
+Papermill then failed in cell In[5] with `PermissionError: [Errno 13] Permission denied` executing the verified native `pg_config` under `PG_UID` at `/kaggle/temp/rkb-artifacts/rkb-native-7c9ce352aea073758ca8a3698a7f9f4a5cc3cc6e606689725ef9cbf3f8956031/usr/lib/postgresql/17/bin/pg_config`. Root cause was ordering: first `subprocess.run(... pg_config --version, user=PG_UID ...)` preceded existing `grant_native_code_access(artifact_root,pins,uid=PG_UID,gid=PG_GID)`. The grant helper already performs pinned hash-checked safe access changes; it was simply invoked too late.
+
+A parallel contributor already built and pushed v11; this window did not repeat the push. Local v11 Notebook SHA256 `3fe634656ca0097b9f43accc99acbd63ea49467610f9fa4fa13dc5728988a874` (199,335 B), metadata SHA `13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232`, validator SHA `2ef3e052b0a5eeed437df368647a3bf3231d72904a59d5fe0426275d1bd4203d`, launch intent SHA `7e260383fba0d3454b1d4b9bbc3410e69610731960e766ea901fc6377c51bdb0`. (Correct exact intent SHA: `7e260383fba0d3454b1d4b9bbc3410e69610731960e766ea901fc6377c51bdb0`.) Package pin SHA remained `f4ff3ae3e4c2f355dd30aeac0560d799967475d39cd457436138cd4911e6099a`; Dataset pins unchanged.
+
+Builder operation `op_dd471cbf6978518015de93fd` exit0; existing validator `op_d2da25e161ee4e5e73663623` exit0/PASS. Local comparator `op_e0b18b6ca7000d44aaa34baa` exit0 / `DIFF_ACCEPTED`: four code cells unchanged after expected kernel-version marker 10→11 normalization; only Stage B cell changes. Existing permission grant moves immediately after native-bundle verification and before first PG tool subprocess; same post-grant `current()` check retained. No new permission mechanism, state, flag, mode, retry, gate or package. Net production source +1 line (including explanatory comment). Remote-source comparator `op_4dca05b4f768d5da02b145cf` exit0 / `REMOTE_SOURCE_MATCH`, all five code-cell SHA values match local v11. This confirms v11 source push/readback only.
+
+**Execution remains UNKNOWN/QUEUED.** Official CLI `kernels status zigomaro/rkb-pg-opencode-lab` returned `KernelWorkerStatus.QUEUED` at `2026-12-27T09:41:10Z`; `kernels list` lastRunTime `2026-12-27T09:30:03.623Z`. The folder `provider-v11-versioned-readback` is stale v9 output: all receipts say `kernel_version=9` and `observed_utc=2026-12-26T23:49–23:51Z`. It is not v11 execution evidence. Official CLI `kernels pull .../11` returned 403; not proof of absence. Do not duplicate push. Next: observe this same kernel/session until terminal; retrieve exact-version fresh receipts via supported official Kaggle route, or keep result UNKNOWN if output is version-blind/unavailable. No PG17 startup, `pg_verifybackup`, PostgreSQL, psql, pgvector SQL, local RKB CLI/OpenCode tool or passage/source-ID evidence is proven.
+
+### FIOO / FQO
+
+FIOO remains NOT GRADUATED. Latest live v35 predates quota and multiplier fixes: raw ledger 49 attempts =40 `inference_ok` +9 `provider_free_limit`, all `variant=null`; 17 planned RKB queries, 0 local RKB calls. JSON/schema, vision, real tool-call/PG compatibility and quality are UNKNOWN. No new inference/quota probes or paid calls. FQO is unowned; no denominator-backed holdout justifies filter work. UR-025 unchanged.
+
+### PR and safety
+
+PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; before this docs update HEAD was `214d24f17c0b764833a3f2fd54b5b95b8b425a79`. No code-bearing PR change, merge or deploy. No VK writes/comments/posts/replies; no production PG or Dataset mutation; no paid inference; no ACL/credential change. No new kernel push in this window. Overall `goal_done=false`.
+
