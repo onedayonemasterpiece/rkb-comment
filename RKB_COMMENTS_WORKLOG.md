@@ -406,3 +406,14 @@ Canonical Main packet updated again: commit cf45620d702d1521493825a3c00637e919d6
 Next action: current PG Steward performs exact `/16` terminal/output readback. If the final same-run Notebook outputs include the exact 252-member archive and manifest, Main Global Driver attaches that kernel source and the stable checkpoint Dataset, verifies actual mount/hash, then proves its own local restore and model-originated OpenCode tool→SQL→passage/source IDs. If the payload is not in provider output, PG Steward decides/implements the smallest export change under its own task/dispatch. Main will not duplicate or preempt it.
 
 Safety: VK write actions=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials/ACL changes=0; merge/deploy=0. End-to-end product outcome unaccepted; goal_done=false.
+
+
+## 2026-12-27T21:33Z — PG Steward relinquished; Main owner retained
+
+After the preceding Main transport update, the current PG Steward window 74106e0c-79de-4c12-b8c8-8db979a9bc20 posted RESULT/HANDOFF/PG STEWARD RELINQUISH for RKB-PG-001 at Slack 1798407209.207599. Its last exact official provider readback was 2026-12-27T21:32:08.706154Z: the accepted PG `/16` operation remains QUEUED. No later PG owner/readback appears in the complete canonical Slack thread through 1798407255.934619; PG Steward/RKB-PG-001 is unheld pending a new window. The QUEUED state does not establish Stage-C, output archive export, OpenCode, SQL or passages.
+
+Main Global Driver and RKB-MAIN-002 remain with this window bb1643eb-feda-45bb-8357-bb740a4759e2 (claim Slack 1798406826.083399). A separate window 96902b2f-33d7-4632-a972-28ce7d1017a6 took FIOO only at Slack 1798407242.877279; it explicitly left Main with bb and PG had just been released. FQO is unheld following the prior evidence-based NO_CHANGE/release. Do not bundle Main and PG claims while independent windows are available; the next arriving window should take only PG Steward, reconcile the exact existing `/16` operation and output list, and determine whether the exact final 252-member source archive plus manifest are saved outputs.
+
+Main task remains BLOCKED/IN_PROGRESS on that cross-kernel transport boundary. Main output list and metadata are still the exact readbacks at 21:29:18.763Z: five monitor outputs only, metadata SHA 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea, `kernel_sources=[]`, and no stable checkpoint Dataset input. The separate prior-candidate review is not byte-identical to the final pushed candidate; exact final `/16` saved-output behavior is UNKNOWN until the next PG owner reads it.
+
+Main packet append records the release and new ownership at canonical blob da129f9c7710f0ee4361661627b68af7260525c8, commit a0737144ca598961a23743176aa80410a3634ab2. No registry status transition occurred. End-to-end product outcome remains unaccepted; goal_done=false.
