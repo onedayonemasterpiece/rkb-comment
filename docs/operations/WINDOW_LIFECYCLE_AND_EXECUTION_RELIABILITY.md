@@ -25,6 +25,20 @@ The recurring 10-minute goal remains the broad product/research/coordination dri
 
 A complete READY packet can be implemented by the current window or sent through a one-shot Task Launcher job when a disjoint executor can work in parallel. The packet/registry remain the task source of truth; the Launcher is only a delivery/execution transport. Record the request/job ID; keep `DISPATCHED` until exact delivery is confirmed, then `IN_PROGRESS`. Reconcile uncertain delivery before retrying. Do not create recurring lanes per task. The role sponsor validates and closes the packet.
 
+## 0b. Open tasks are execution obligations, not backlog inventory
+
+A task left in `READY` is unowned and claimable. It does not require the user to request a Launcher dispatch or a role sponsor to return later.
+
+- At every scheduled window, select the highest-priority actionable open task after the task-index/Slack/lifecycle startup. If there is no exact Launcher job and no live task writer, either dispatch one self-contained one-shot task to a genuinely independent executor or claim and start it in the current window. Prefer direct self-execution when separate executor capacity cannot start promptly.
+- The one-shot Launcher is optional transport for parallel execution, not a prerequisite for implementing a READY task. A recurring goal window can claim and execute an unlaunched READY task itself. Post a task claim before overlapping writes, record the exact window/chat as execution owner, and set registry IN_PROGRESS.
+- An existing DISPATCHED job is a reservation against duplicate delivery. Poll/reconcile that exact job; do not start a competing writer for the same scope while queued, claimed, sent, uncertain or needs_review. While it is pending, advance a different disjoint task or workstream. Once exact status proves blocked/expired/failed before delivery, return it to READY and self-execute or dispatch once. When sent and the model has started, require its task-specific Slack claim/heartbeat to establish task ownership.
+- IN_PROGRESS is live only when its task-specific Slack evidence is <=5 minutes old. Launcher started/progress alone does not keep a task's overlapping write. On stale task evidence, reconcile exact external side effects and continue the same task's primary worktree, preserving dirty/untracked changes.
+- VERIFY is an acceptance task for the role sponsor. Inspect the exact criteria and readbacks; do not leave a task in VERIFY simply because the implementation window has ended.
+- No actionable READY task should sit unclaimed through a complete subsequent 10-minute cycle when an eligible executor or current-window capacity exists. Each window must execute, dispatch, verify, take over, or state the exact blocker and advance another disjoint task. If the task cannot move, record the capacity/blocker and its next executable action on main.
+- Task creation is not a way to defer work. Create a packet only when the exact scope, sponsor, baseline, next action, test and acceptance can be stated. Evidence-backed NO_CHANGE is allowed; artificial code edits are not.
+
+This does not add a queue, lease, scheduler, timer, service or role. The existing main-branch registry, canonical Slack thread, current Handoff and recurring goal are sufficient.
+
 ## 1. A window, a role and an external run are different lifecycles
 
 Never infer one lifecycle from another.
