@@ -6798,3 +6798,16 @@ Canonical Slack result: `1798388213.454359` in `C0C8RT9JB2P` / root `1798199123.
 **Separate PG stream:** its v15 SaveKernel attempts were rejected with HTTP 400, including the changed bare-slug candidate; no PG v15 accepted push receipt or QUEUED/RUNNING exists. The PG owner continues the exact provider validation independently. No PG paths were edited by this Main change.
 
 Simplicity: +3 Notebook lines, +63 test lines; no module change, persistent state, table/schema, model pool, prefilter, UR-025, routing, URL/media storage, retry, queue, service, backend, credential or ACL change. VK writes=0, paid inference=0, production PG/Dataset mutations=0, PR merge/deploy=0. `goal_done=false`.
+
+
+## 9.165 — 27 December 2026 16:21Z — Main v37 tested source objects verified through GitHub Contents API
+
+Canonical contributor finding: Slack `1798388451.883279` (contributor job `ccece623-cbd7-4911-b8bf-7b243f227854`); result forwarded to Global Driver at Slack `1798388482.319179`.
+
+The previous raw-GitHub project `artifact_fetch` failure (`op_6d8995ab5b0751625514dc82`, HTTP404) did not indicate missing source. The connected GitHub repository Contents API successfully fetched both objects from exact tested commit `99d295e768dcd5cf38b538f4ddbe980820c99b51`:
+- `notebooks/vk-monitor-prototype.ipynb`: exact blob `5e1860e9b4489da57a596927db1706b0f4c08d5f` (matches Worklog §9.164).
+- `tests/test_notebook_wiring.py`: exact blob `86e297e9c79f06bf281cdcdf0def103f722803c2` (matches Worklog §9.164).
+
+This is a read-only source availability proof only. No local bytes were materialized and no local project write/build was attempted. The exact Direct Ops recovery snapshot still reports `op_6d8995ab5b0751625514dc82` as `outcome_unknown` with `safe_to_start_new_side_effect=false`; keep that guard intact. The Main project tracked workspace digest remains `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, and exact candidate `file_stat` had confirmed both target paths absent. Next Global action: consume the exact Contents API source objects through an already-supported guarded materialization path, re-read exact workspace/operation state, and only then assemble v37 from v36 checkpoint + Dataset v12.
+
+The Global Driver was independently taken over by Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9` at Slack `1798388445.614199` (16:20:43.795Z); this window remains contributor and does not claim Global/PG/FIOO ownership. No Kaggle, Dataset, production PG, inference, VK, credential/ACL, merge or deploy effect occurred. `goal_done=false`.
