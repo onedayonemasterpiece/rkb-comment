@@ -17,7 +17,7 @@ Canonical task index and task packets live only in onedayonemasterpiece/rkb-comm
 
 ## Next executable action
 
-Observe the same accepted PG /18 operation to terminal under its live PG Steward owner. On terminal success, use its exact saved output/checkpoint to prove the source bundle/manifest and attach that existing source through Main kernel_sources; verify the real Main /kaggle/input mount/hash, then assemble/test/push the smallest genuinely changed Main Notebook and prove OpenCode tool discovery → local RKB CLI → real read-only SQL → passage/source IDs and provenance. Do not duplicate or cancel PG /18, invent a mount path, or push a no-op Main version. Global Driver/FIOO are relinquished by this window at exit; FQO remains independently unowned for the next arrival. goal_done=false.
+Observe the same accepted PG /18 operation to terminal under its live PG Steward owner. On terminal success, use its exact saved output/checkpoint to prove the source bundle/manifest and attach that existing source through Main kernel_sources; verify the real Main /kaggle/input mount/hash, then assemble/test/push the smallest genuinely changed Main Notebook and prove OpenCode tool discovery → local RKB CLI → real read-only SQL → passage/source IDs and provenance. Do not duplicate or cancel PG /18, invent a mount path, or push a no-op Main version. Global Driver/FIOO were explicitly relinquished without successor at canonical Slack ts `1798410297.422809` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798410297422809?thread_ts=1798199123.337329&cid=C0C8RT9JB2P); FQO remains independently unowned for the next arrival. goal_done=false.
 
 ## Latest window state — 27 December 2026 21:34Z
 
