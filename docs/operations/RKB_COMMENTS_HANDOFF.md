@@ -31,6 +31,16 @@ Main monitor remains an independent P0 target. PG Stage C being incomplete block
 
 This is a documentation correction, not a Notebook launch or product acceptance. VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credential/ACL changes=0, merge/deploy=0. `goal_done=false`.
 
+## Worktree continuity anchors for successor windows
+
+The physical checkout belongs to the continuing target, not to the current Launcher job or role holder. On every START/TAKEOVER, first select and fresh-probe these existing target workspaces; preserve dirty/untracked work. The lifecycle rule in WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md now requires the same target to continue in the same primary worktree unless an explicit migration is recorded.
+
+- **Global Driver / Main monitor kernel 154177798 — runtime/launcher workspace:** DevCoveer project `regional-knowledge-base`, physical path `/home/dev/projects/regional-knowledge-base`. This is the established shared RKB runtime/launcher workspace. Last read-only project probe in this investigation: branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, upstream `origin/main`, 117 commits behind; working tree is dirty (`AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py` modified, plus untracked runtime/artifact files); probe reported `scan_complete=false`. Treat this as a dirty continuation, not a clean source baseline: inspect the exact diff/state before any write and do not clean/reset/sync it. The code/PR authority remains the `onedayonemasterpiece/rkb-comment` PR #1 branch recorded below; do not conflate it with this runtime workspace.
+- **PG Steward / PG Lab kernel 155273942 — source/build workspace:** DevCoveer project `mira-rkb-local-binding-20261206`, physical path `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`. Last evidence-bearing probe in Slack `1798386691.357029` records HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b` and tracked digest `fe2736868bfe097d3cb8d1e03a23e06d4295d9d30a71700b562088e31cc0c945`; the v1190 candidate lives under `artifacts/pg-opencode-lab-stagec-v15-v1190/`. Re-probe the live HEAD/status and inspect the existing launch-intent before continuing; do not re-create the candidate in another checkout.
+- **FIOO/FQO:** these are contributing accountabilities, not reasons to allocate another primary checkout. Any code/Notebook change must name its target (Main or PG Lab) and continue in that target's primary workspace, or be explicitly disjoint and handed back/integrated by its target owner.
+
+The GitHub code/document branch is `chatgpt/restore-kaggle-control-plane-20261222` (PR #1); it is not a substitute for either physical DevCoveer workspace above. These anchors are continuity pointers, not permission for simultaneous writers or for altering the Main dirty checkout.
+
 ---
 
 # CURRENT OVERRIDE — 27 December 2026 15:10Z — name the P0 deliverable, not the inspection tools
