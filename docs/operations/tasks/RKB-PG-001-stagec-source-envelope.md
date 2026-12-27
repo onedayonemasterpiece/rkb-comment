@@ -1,6 +1,24 @@
 # RKB-PG-001 — Make the Stage-C PG Lab candidate fit the existing 1 MB envelope and prove local retrieval
 
-## Current disposition — 2026-12-27T19:50Z
+## Current sponsor-owned Notebook corrections — 2026-12-27 (supersedes the stale QUEUED next-action above)
+
+**Provider result:** retry5 Notebook SHA `d21eb60a5139257f6010ecc276ddf2fcf18e57791b79ee17ae5bde496d37f985` was accepted as provider version 13, but its exact run subsequently reached terminal **ERROR**. The same-run output reached Dataset manifest/control and archive verification, extracted 1,766 files / 8,896,927,291 bytes, then failed in the first Notebook cell with `Stage0Error: stage0_preparation_failed`. There is no `stage0_download_failed` event or Stage0 install receipt; runtime inventory says PostgreSQL 17 tools/packages are absent and `install_or_update_performed=false`. Do not describe v13 as still QUEUED/RUNNING or as Stage-C accepted.
+
+**Current observed failures / owner requirement:**
+
+1. The generated Stage0 cell passes `/kaggle/temp/rkb-artifacts` to `prepare_stage0()`, but the existing Stage0 implementation requires that path to exist and be securely traversable before it downloads wheels. The builder did not prepare the directory. Reuse the already-existing secure ancestor/bootstrap logic in `kaggle_target_launch.py` before `prepare_stage0()` (create the required path with the existing ownership/mode/traversability checks); do not introduce a second bootstrap or new recovery path.
+2. Owner correction Slack `1798400652.107519` requires every run to consume the latest published Dataset attached by stable slug `zigomaro/rkb-pg-checkpoints`. Remove baked Dataset version 1190, generation, sequence 70039, manifest/control/archive hashes and archive byte expectations from generated runtime, Stage-C snapshot information, build receipt and verifier. Reuse the existing v12 mounted-root discovery, canonical manifest/control reads, source-control linkage, manifest-selected archive path and actual archive SHA pass. Compare the mounted manifest to its own source-control metadata and the actual archive to the manifest; derive `SNAPSHOT_INFO` and receipts from those values. Do not add a second discovery/hash pipeline or a numeric Dataset-version lookup.
+3. The supporting-code consumer gap is separately assigned to `RKB-PG-003`: `read_snapshot()` must accept absent/null `dataset_version` while validating it when naturally supplied. Do not edit the CLI or its test file from this P1 Notebook write scope; preserve the sponsor-owned same-transaction `snapshot_guard` already present there.
+
+**Current sponsor and workspace:** PG Steward remains sponsor, current window `a5ed63b8-c5de-4f57-83d7-d870b174b6e7`; Notebook correction [CHANGE START] is canonical Slack `1798401862.777929`. Continue in project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, entry HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `6392cc055c8475040dd224f3c23c907b2813e147cde9a18006e475493c98a0c5`. The current sponsor-owned Notebook write scope is the existing builder/verifier and one new candidate output directory; keep the two CLI paths assigned to P3. Preserve all existing dirty/untracked content and retry1–retry5.
+
+**Distinguishing acceptance:** (a) two self-consistent mounted fixtures with different generation, sequence, coverage, blob key, archive size and SHA both pass and produce their own derived `SNAPSHOT_INFO`/receipt; (b) manifest↔control or actual archive size/SHA mismatch fails before PostgreSQL startup; (c) verifier proves the secure Stage0 root bootstrap precedes `prepare_stage0()`; (d) 252-file source round-trip, exact fully serialized Notebook size <=1,000,000 bytes, focused tests and relevant Stage-C suite pass. Keep the existing read-only RKB search/snapshot guard, zero-cost admission, web restrictions and all write prohibitions unchanged.
+
+**Next action:** finish the smallest builder/verifier change and distinguishing regressions in the same worktree. Only after the corrected source-pinned candidate passes the existing verifier/suites and the prior v13 run is terminal may the PG Steward make one changed-version official push and observe that exact run. Then verify same-run OpenCode local custom tool → local RKB CLI → real read-only SQL → actual passage/source IDs/provenance. Task remains IN_PROGRESS; no provider/Dataset/PG/VK mutation is performed by this packet update.
+
+---
+
+## Historical delivery disposition — 2026-12-27T19:50Z
 
 **Current status:** IN_PROGRESS, P0. The stale package-writer/numeric-version gate was superseded by the owner's explicit corrections in canonical Slack ts 1798399556.139989 and 1798400006.758569. The authorized action is to use the already authenticated official DevCoveer/Kaggle CLI; current_version_number is not a prerequisite, and no CLI/package upgrade is required for metadata.
 
