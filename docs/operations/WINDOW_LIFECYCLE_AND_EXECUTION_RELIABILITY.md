@@ -13,6 +13,14 @@ After reading the packet, perform only three narrow reconciliations:
 
 If one packet fact is stale, update that fact and continue. Do not restart the full research process. When the packet has a concrete next action, execute it in this window. Handoff is not a substitute for implementation.
 
+## 0a. The task layer supplements the four-role operating model
+
+The task register does not replace role accountability. Global Driver, PG Steward, FIOO and FQO remain independently rotating result owners with their existing scopes, five-minute evidence liveness, takeovers, handoffs, focus rotation and review cadence. A task claim is separate from a role claim. Its role sponsor remains accountable for correctness, integration and acceptance even when a one-shot Launcher executor is assigned.
+
+The recurring 10-minute goal remains the broad product/research/coordination driver. It must keep examining the whole system and choose the least-covered bottleneck. A window may complete a verified investigation with no code change; do not create artificial code work. When evidence proves a code/runtime change is needed, convert it into a packet with a concrete primary artifact, exact next action, test and acceptance. For Notebook behavior changes, generated Notebook code is the product artifact; tests/builders/docs are supporting artifacts, not substitutes.
+
+A complete READY packet can be implemented by the current window or sent through a one-shot Task Launcher job when a disjoint executor can work in parallel. The packet/registry remain the task source of truth; the Launcher is only a delivery/execution transport. Record the request/job ID; keep `DISPATCHED` until exact delivery is confirmed, then `IN_PROGRESS`. Reconcile uncertain delivery before retrying. Do not create recurring lanes per task. The role sponsor validates and closes the packet.
+
 ## 1. A window, a role and an external run are different lifecycles
 
 Never infer one lifecycle from another.
@@ -31,7 +39,7 @@ A claimed job without a chat_id is transitional, not a dead window. A tab marked
 
 ### Window entry and exit
 
-1. **Entry:** read IMPLEMENTATION_TASKS.md, select the highest-priority executable open task, and read only its packet. Then make the narrow ownership, external-operation and worktree checks from §0.
+1. **Entry:** read IMPLEMENTATION_TASKS.md and one packet when a concrete task is open. Then check only the relevant role holder, exact external operation and target worktree. If no task is ready for this window, continue the existing role-led discovery and product-value loop; the role system does not stop when the registry has no READY rows.
 2. **Reconcile:** check only the relevant task owner and target. Consult other role holders only when the task overlaps their work; do not build a full role table at every startup. Reconcile the exact provider operation by kernel/version/run/operation ID before a side effect.
 3. **Claim:** no holder, evidence older than 5 minutes, or a handoff without successor makes that role available to the next arriving window. Compute heartbeat age from the Slack message timestamp (ts) as an absolute UTC instant; do not infer it from rounded prose timestamps, EET labels or a different window's report. A role explicitly relinquished with no successor is immediately unowned. Take only the roles needed; do not bundle all roles when other windows can hold them. Post a primary focus and why it is disjoint from live work.
 4. **Work:** keep a substantive role heartbeat at most 5 minutes apart (about 4 minutes target), with evidence, current action and next test. A status-only message does not renew ownership.

@@ -1,5 +1,8 @@
 # RKB-PG-001 — Make the Stage-C PG Lab candidate fit the existing 1 MB envelope and prove local retrieval
 
+**Task type:** NOTEBOOK_CODE  
+**Role sponsor:** PG Steward (accountable for PG Lab integration, launch and acceptance)  
+**Executor:** current PG task claimant; this is not a role transfer  
 **Status:** IN_PROGRESS  
 **Priority:** P0 (the PG kernel clock is older than Main)  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  

@@ -19,24 +19,26 @@ A packet is the starting context and the implementation decision. It does not ov
 
 ## 1a. Task registry and status semantics
 
-The registry is the single current index of actionable implementation tasks; each detailed packet is the execution specification. The registry is **not** a runtime queue, scheduler, lease system, role registry or historical log. Do not create a second index.
+The registry is the single current index of actionable work packets across the existing roles; each detailed packet is the execution specification. It tracks task lifecycle only, not role ownership. The registry is **not** a runtime queue, scheduler, lease system, role registry or historical log. Do not create a second index.
 
 Allowed statuses:
 - `DRAFT`: packet is incomplete; not executable.
-- `READY`: packet is complete and can be claimed.
-- `IN_PROGRESS`: a window has claimed it; verify owner liveness before overlapping work.
-- `BLOCKED`: the next step depends on a named external event/decision; preserve any safe independent action and work another READY task.
+- `READY`: packet is complete and can be claimed or dispatched.
+- `DISPATCHED`: a one-shot Task Launcher job/request exists; delivery is unresolved. Reconcile that exact job; do not dispatch a duplicate.
+- `IN_PROGRESS`: a window has confirmed delivery and claimed implementation; verify task-owner liveness before overlapping work.
+- `BLOCKED`: the next step depends on a named external event/decision; preserve safe independent work and work another READY task.
 - `VERIFY`: implementation is present; only explicit acceptance checks remain.
 - `DONE`: every packet acceptance criterion has evidence and readback.
+- `NO_CHANGE`: an investigation proved that an implementation change is not warranted; record the evidence and decision.
 - `SUPERSEDED`: replaced by a linked task; never silently delete it.
 
-Transitions: DRAFT → READY → IN_PROGRESS → VERIFY → DONE; IN_PROGRESS ↔ BLOCKED. SUPERSEDED requires a replacement task ID. Update the registry only on task creation, claim/takeover, a real status transition, supersession or completion; do not commit heartbeat-only edits.
+Transitions: DRAFT → READY → DISPATCHED → IN_PROGRESS → VERIFY → DONE; direct READY → IN_PROGRESS is allowed when implemented by the current window. IN_PROGRESS ↔ BLOCKED. Investigation may close as NO_CHANGE. SUPERSEDED requires a replacement task ID. Update the registry only on task creation, dispatch, claim/takeover, a real state transition, supersession or completion; do not commit heartbeat-only edits.
 
 An `IN_PROGRESS` owner is live only while its latest task-specific, evidence-bearing Slack update is no more than 5 minutes old. A handoff without successor releases ownership immediately. Launcher model_status, an open tab or a generic “working” message does not renew task ownership. If stale, verify the exact external job/operation and current worktree before taking over; preserve the existing candidate and continue it.
 
-If the highest-priority task is owned by a live writer, do not compete on its paths/kernel. Pick another open, disjoint task. If every open task is live-owned or genuinely blocked, perform a disjoint test/review that advances an acceptance criterion; do not start a redundant status audit.
+If the highest-priority task is owned by a live writer, do not compete on its paths/kernel. Pick another open, disjoint task. If every open task is live-owned or genuinely blocked, the existing role model still requires product/research progress: find an uncovered bottleneck, perform a disjoint evidence test/review, or prepare the next concrete packet. Do not become idle or start a redundant status audit.
 
-A task packet is executable only if it names: (a) one observable product outcome; (b) evidence and root component; (c) exact repository/worktree/branch and known dirty state; (d) exact current candidate/run/operation pins; (e) ordered implementation actions; (f) focused regression and relevant suite; (g) safety limits; (h) observable acceptance criteria; and (i) one next action. When one field is stale, refresh and correct that field, then keep working. Do not restart the research phase.
+A task packet is executable only if it names: (a) task type and one observable product outcome; (b) evidence and root component or a falsifiable investigation question; (c) role sponsor and executor/write scope; (d) exact repository/worktree/branch and known dirty state; (e) exact current candidate/run/operation pins; (f) ordered implementation actions; (g) focused regression and relevant suite when applicable; (h) safety limits; (i) observable acceptance criteria; and (j) one next action. When one field is stale, refresh and correct that field, then keep working. Do not restart the research phase.
 
 ## 1b. Delivery accountability — no handoff instead of execution
 
@@ -58,6 +60,56 @@ Do not hand off merely because the implementation is multi-step, the window has 
 ## 1d. Current-state precedence
 
 For facts that can change, use: (1) newest exact provider/operation receipt and readback; (2) task packet, refreshed only where stale; (3) task registry status/claim reference; (4) latest relevant Worklog/Handoff evidence; (5) historical Restore Context. A task packet never overrides a newer receipt. A pushed version alone is not a checkpoint; require the specified outputs and exact bytes/hash readback.
+## 1e. Preserve the role model; use tasks as its execution mechanism
+
+The implementation task registry supplements the collaborative role model; it does not replace it.
+
+- **Global Driver** remains accountable for the Main monitor/crawler experiment flow, next compatible Main Notebook, exact dispatch/readback and cross-stream prioritization.
+- **PG Steward** remains accountable for the PG Lab and the real OpenCode → local RKB CLI/custom tool → PostgreSQL/pgvector → passage/source-ID result, then proven Main integration.
+- **FIOO** remains accountable for useful zero-cost inference capacity, actual runtime/task qualification, costs, fair routing and failover.
+- **FQO** remains accountable for recall-first prefilter/triage quality, denominator-backed exclusions, holdout/replay and false-negative prevention.
+- The four accountabilities remain independent and rotating. Their existing claims, five-minute evidence liveness, takeover/handoff, focus rotation and review cadence remain in force. A task claim is not a role claim; a task executor does not automatically acquire the sponsor's role. Keep role heartbeat and task status separate.
+- Role owners, contributors and reviewers can investigate the whole product, challenge each other's hypotheses and create tasks in any area. The relevant role owner is the task **sponsor**: accountable for correctness, integration and acceptance. A delegated executor owns only the exact packet and write scope.
+- The Global Driver still runs the product-discovery/value loop. PG/FIOO/FQO still bring independent evidence and work their own outcomes. The registry makes the next implementation concrete; it must not turn every window into a narrow ticket robot.
+
+### Research-to-task decision
+
+A research window is successful when it produces a verified product result. It does not have to force a code change.
+
+For each material finding, choose one:
+1. **Code/runtime change is warranted:** prepare a self-contained implementation packet and add it to the registry as `READY` only when its target, exact next action, tests, safety and acceptance are sufficiently specified.
+2. **More evidence is needed:** create an `INVESTIGATION` packet only when it has a specific question, distinguishing experiment and evidence-based closure condition. Do not write an implementation ticket from an unproven hypothesis.
+3. **No code change is warranted:** record the evidence and decision in the existing Worklog/Slack and continue the product loop. Do not manufacture a ticket or edit Notebook merely to show activity.
+4. **External runtime action is required:** create a `RUNTIME_DELIVERY` packet with exact target, request/run preconditions, authorized operation and output/readback acceptance.
+
+Task types are `NOTEBOOK_CODE`, `SUPPORTING_CODE`, `INVESTIGATION` and `RUNTIME_DELIVERY`. A `NOTEBOOK_CODE` packet must name the exact primary Notebook/kernel and the executable cell/module/behavior to change, expected effect, baseline hash, builder/source-pin path, regression, release action and live acceptance. Builder/tests/docs may be necessary supporting artifacts, but they do not substitute for the requested Notebook behavior appearing in the generated and accepted Notebook. A `SUPPORTING_CODE` task must explain why it independently unblocks product delivery and identify which Notebook/product task consumes it.
+
+### Direct Task Launcher dispatch — hybrid, not a second source of truth
+
+Keep the existing 10-minute recurring `rkb-comments` goal as the **product/research/coordination driver**. Do not create a permanent recurring launcher lane for every task.
+
+When a packet is complete and `READY`:
+- The role sponsor may implement it directly, or dispatch it as a **one-shot implementation job** through Task Launcher when another executor can work in parallel without overlapping the same files/worktree/kernel.
+- The one-shot prompt contains the task ID, exact packet text or immutable branch+commit link, target/write scope, acceptance criteria, guardrails and reporting path. Do not send a vague "continue project" prompt.
+- Record the returned Launcher job ID and idempotent request ID in the task row; use `DISPATCHED` while delivery is unresolved. Poll/reconcile that exact job. Once exact delivery/chat is confirmed and the executor starts, set `IN_PROGRESS`. Never create a second job while the first is sent, uncertain or needs review; reconcile it first.
+- The executor claims the task in the canonical Slack thread and posts task-specific evidence. The sponsor/role owner stays accountable for integration, validation and closing criteria. The executor's start does not transfer role ownership.
+- If there is no independent executor capacity, the current window performs the task itself. Dispatch is for parallel throughput, not a way to hand off responsibility or create idle jobs.
+- Keep one writer for overlapping paths, branches and kernels. Distinct kernels or truly disjoint files may progress in parallel when their provider/resource guards allow it. A live Main writer must not be duplicated by another Main job; a PG task can still run independently.
+
+Do not mark a packet `READY` simply to launch it. Do not launch every small investigation. Prefer one substantial, self-contained implementation packet per real deliverable, and bundle tightly coupled code/test/build steps that share one acceptance outcome.
+
+### Code-delivery integrity
+
+When the required outcome is executable Notebook behavior, the packet and final result must show:
+- exact Notebook target and baseline/candidate SHA;
+- exact code cell or embedded module/source that changed;
+- generated Notebook contains the intended change and remains source-synchronized;
+- focused regression is red before / green after where feasible, plus relevant suite;
+- actual authorized provider dispatch and exact version readback when requested/guard-valid;
+- live output demonstrates the intended behavior.
+
+A docs-only, tests-only, helper-script-only or builder-only change is not a delivered Notebook code change unless the task specifically asks for that artifact. Do not count such support work as completion of a Notebook behavior task. Equally, do not force a pointless Notebook edit when investigation proves the accepted code already behaves correctly: close with `NO_CHANGE` and the evidence.
+
 ## 1a. Collaborative multi-window operating model
 
 The RKB Comments goal uses one shared Slack thread: [RKB Comments coordination](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798199123337329). Every window must read recent replies before acting and share meaningful evidence/hypotheses/decisions/handoffs there.
@@ -121,7 +173,7 @@ The **OpenCode Free Inference Utilization Owner** is a separate, temporary resul
 - Retain all unfinished posts, source samples and PG query tails for checkpoint/resume when capacity is exhausted. No paid inference, quality-gate weakening, artificial model/post/query ceiling, VK write, RKB corpus write or duplicate Kaggle run. Use [the role charter](docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md) and [the model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md) as detailed references.
 - The role can close only with a documented `[FREE-INFERENCE ROLE RESULT]` after its acceptance tests pass, not after a plan, docs edit or smoke test. Once accepted, the new scheduler/inventory remains ordinary project behaviour and temporary rotation stops.
 
-At the start of every scheduled window, follow §1 task-first startup: read IMPLEMENTATION_TASKS.md, then one selected implementation packet. Do not make full Slack-thread pagination the first tool call. Use a targeted read from that task's exact claim/evidence timestamp to confirm current ownership and relevant replies. If the task packet cannot be retrieved, retry that exact read once; if still unavailable, select another already-known executable task or report the exact registry retrieval blocker. Never claim a task or external operation was reconciled without a successful exact read.
+At the start of every scheduled window, follow §1 task-first startup: read IMPLEMENTATION_TASKS.md, then the selected packet. Preserve the existing Global Driver/PG Steward/FIOO/FQO model and independently check the role(s) relevant to the packet; do not treat a task claim as a role claim. Do not make full Slack-thread pagination the first tool call. Use targeted reads from the packet's task/role claim timestamp to confirm current ownership and relevant replies. If the packet cannot be retrieved, retry that exact read once; if still unavailable, select another known task or continue role-led product research and record the precise registry blocker. Never claim a task or external operation was reconciled without a successful exact read.
 
 The Task Launcher cadence is 10 minutes and remains active until the verified product outcome or an explicit owner change. It deliberately allows overlapping windows and parallel contributors. The Global Driver owns the next safe product action; it is not the arbiter of truth. A driver is considered active only when the canonical Slack thread contains a substantive update from that driver within the last five minutes. A valid heartbeat states what actually progressed and its evidence, the current action, exact job/operation/run IDs when applicable, and the next step/check. Target roughly four minutes; never let more than five minutes pass. A bare “working”, a repeated [START], Launcher queued/claimed/started, reply_generating, or an old promise is not proof of live coordination.
 

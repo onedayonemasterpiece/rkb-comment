@@ -1,5 +1,8 @@
 # RKB-MAIN-001 — Deliver Main v37 with attachment audit locators
 
+**Task type:** NOTEBOOK_CODE  
+**Role sponsor:** Global Driver (accountable for Main integration, launch and acceptance)  
+**Executor:** current Main task claimant; this is not a role transfer  
 **Status:** IN_PROGRESS  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, Kaggle kernel ID `154177798`  

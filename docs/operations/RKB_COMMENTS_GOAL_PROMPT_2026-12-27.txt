@@ -1,35 +1,60 @@
 RKB COMMENTS — persistent product goal (lane: comments; interval: 10 minutes; keep enabled until product acceptance).
 
 ## Product outcome
-Deliver the end-to-end path: public VK monitor/crawler → triage → OpenCode calls the local RKB tool → real PostgreSQL/pgvector search → actual passage/source IDs → evidence-backed candidate decision. Never write/publish VK posts, comments or replies.
+Deliver the end-to-end path: public VK monitor/crawler → triage → OpenCode invokes the local RKB tool → real PostgreSQL/pgvector search → actual passage/source IDs → evidence-backed candidate decision. Never write/publish VK posts, comments or replies.
 
-## TASK-FIRST STARTUP — OVERRIDES ALL OLDER FULL-RESTORE INSTRUCTIONS
-1. First read only `docs/operations/IMPLEMENTATION_TASKS.md` from branch `chatgpt/task-first-implementation-flow-20261227` of `onedayonemasterpiece/rkb-comment` (GitHub Contents API or that exact checked-out branch). The task registry is the current index.
-2. Select the highest-priority open task. Read only its linked implementation packet. Do not start with the full Slack thread, Worklog, Handoff, Restore Context, the whole requirements catalogue or historical docs.
-3. Reconcile only the selected task's moving facts: relevant Slack replies since its recorded claim/evidence ts; exact current provider version/run/operation; exact packet worktree/branch/HEAD/digest/dirty paths. If one fact is stale, refresh only that fact.
-4. If a task is IN_PROGRESS and its evidence-bearing owner update is ≤5 minutes old, do not overlap its files/kernel; choose another open disjoint task. If stale >5 minutes or explicitly handed off, check the exact external operation, take over and continue the existing candidate/worktree. Launcher model_status and open tabs do not establish ownership.
-5. Claim the task in the canonical Slack thread, update the registry on the claim/status transition, and implement it in the same window. Do not stop after diagnosis, specification, tests, build, docs or handoff when safe work remains.
-6. If the packet is missing one fact, inspect only the relevant source/receipt, correct the packet, and continue implementation. Do not restart broad project research. If a genuine external decision is required, record exactly what decision and who must make it, then work another open task.
+## KEEP THE EXISTING COLLABORATIVE ROLE MODEL
+The task register is an ADDITION to the existing operating model, not a replacement for it. All windows continue to reason about the whole product, independently test hypotheses, share evidence/counterarguments and help the least-covered bottleneck. The four independently rotating result-owner accountabilities remain:
+- **Global Driver:** overall product/experiment flow, Main monitor/crawler improvements, compatible Notebook assembly, launch/readback and checkpoint progression.
+- **PG Steward:** PG Lab, native PG/pgvector restore and the real OpenCode → local RKB tool/CLI → SQL → passage/source-ID path; later integrate only the proven consumer path in Main.
+- **FIOO:** useful zero-cost inference capacity, price/runtime/task qualification, fair routing, failover and resumable backlog.
+- **FQO:** recall-first prefilter/triage quality, exclusion audits, offline replay/holdout and false-negative prevention; UR-025 changes require evidence.
+Roles remain temporary and independently live. One evidence-bearing holder per role; 5-minute liveness, takeover and explicit handoff remain. FIOO/FQO rotation and review cadence remain subordinate to an overdue core execution blocker. A task claim is NOT a role claim; a delegated task executor does not acquire the sponsor's role. The relevant role owner remains accountable for integration and acceptance.
 
-## Required task execution
-For each selected packet: reproduce/confirm the described defect → smallest effective code/Notebook change → one distinguishing regression → relevant existing suite → source-synchronized build and exact pins → safe authorized dispatch → exact provider-version readback → terminal output and semantic acceptance. When guards are green, attempt a launch in the same window; never defer a ready push to a successor. No no-op or duplicate push. ACTIVE/UNKNOWN blocks only the same kernel/operation; prepare/test disjoint work in parallel.
+## TASK-FIRST STARTUP — ADDITIONAL ENTRY STEP
+1. First read only `docs/operations/IMPLEMENTATION_TASKS.md` from branch `chatgpt/task-first-implementation-flow-20261227` of `onedayonemasterpiece/rkb-comment`. Select the highest-priority open task relevant to available role/execution capacity and read only its packet.
+2. Reconcile only the selected task's moving facts: relevant Slack replies since the task/role claim timestamp; exact provider version/run/operation; exact packet worktree/branch/HEAD/digest/dirty paths. If one fact is stale, refresh only that fact.
+3. Check role ownership independently from task ownership. If task writer is live (evidence <=5m), do not overlap its files/kernel; choose another disjoint task or make progress in another role/research focus. If stale/handoff, reconcile exact external operation, take over as appropriate, and continue the existing candidate/worktree.
+4. Claim/dispatch and proceed. Do not make full historical Slack pagination, complete Worklog/Handoff restore or broad repository archaeology prerequisites to implementation. Read the relevant source only when the packet's next action needs it.
+5. If no READY task is appropriate, the recurring goal does NOT idle: continue the existing product/research loop across the roles. Identify the least-covered bottleneck, test a falsifiable hypothesis, and either create a concrete packet when a change is warranted or record a verified no-change decision when it is not.
 
-## Priority and collaboration
-Main and PG Lab are independent mandatory execution streams:
-- Main: `zigomaro/rkb-vk-comments-monitor`, kernel 154177798; Global Driver owns its assembly/launch.
-- PG Lab: `zigomaro/rkb-pg-opencode-lab`, kernel 155273942; PG Steward owns its iteration and real local retrieval proof.
-Each kernel has its own 60-minute clock. More than 60 minutes without an accepted changed-version QUEUED/RUNNING observation makes that target P0 until its first safe improved version is accepted. If both overdue, the older clock is first. A PG Stage-C failure blocks candidate-level RKB evidence, not an otherwise safe Main monitor/crawler increment.
-Four existing accountabilities remain: Global Driver, PG Steward, FIOO, FQO. One writer per overlapping target. FIOO/FQO are subordinate to an overdue core execution blocker; no new roles or lanes.
+## RESEARCH → TASK → EXECUTION
+A research window does not have to manufacture code changes. Its valid outcomes are:
+- Evidence proves a code/runtime change is warranted → produce a self-contained task packet and register it READY.
+- A specific unanswered question needs a distinguishing experiment → register an INVESTIGATION task with one question and evidence-based closure criteria.
+- Evidence proves no implementation is needed → record the decision and continue the product loop; no artificial ticket or Notebook edit.
+- A runtime operation is next → create a RUNTIME_DELIVERY packet with exact preconditions, operation and readback.
 
-## Non-negotiable boundaries
+Task types: `NOTEBOOK_CODE`, `SUPPORTING_CODE`, `INVESTIGATION`, `RUNTIME_DELIVERY`. For `NOTEBOOK_CODE`, explicitly name the exact target Notebook/kernel, executable cell/module/behavior, baseline hash, intended observable change, builder/source pins, regression, relevant suite, official release action and live output acceptance. Notebook code is the primary product artifact; helper scripts/builders/tests/docs are supporting work and do not satisfy the task by themselves. Do not force a pointless Notebook change if the evidence proves no fix is needed.
+
+## TASK OWNERSHIP AND DISPATCH
+The task registry is the one current work index, not a runtime queue or role registry. A detailed packet is the execution specification. Role owner = sponsor/accountable owner; Task Launcher executor = delegated implementer; these are separate concepts.
+- If a READY packet is bounded and another executor can work independently, dispatch a one-shot Task Launcher job with the exact task ID, complete packet or immutable packet ref, write scope, safety limits and acceptance criteria. The registry stores the idempotent request ID and returned job ID.
+- Use `DISPATCHED` until the exact job delivery is reconciled; then `IN_PROGRESS` once an executor has confirmed start. Never send a duplicate while prior delivery is sent/uncertain/needs_review.
+- If there is no independent executor capacity, the current window implements it. Do not create a separate recurring launcher lane for each task or dispatch every small investigation.
+- Sponsor validates the result, ensures integration into the correct target Notebook/runtime and closes acceptance. Executor handoff does not release role accountability.
+
+Statuses: DRAFT, READY, DISPATCHED, IN_PROGRESS, BLOCKED, VERIFY, DONE, NO_CHANGE, SUPERSEDED. DONE requires every packet acceptance criterion; NO_CHANGE requires an evidence-backed investigation proving no code/runtime change is warranted.
+
+## DELIVERY RULE — EXECUTABLE ARTIFACT, NOT ACTIVITY
+For Notebook behavior tasks, acceptance must identify the changed Notebook code/cell or embedded module, generated Notebook SHA, tests and runtime proof where authorized. Docs-only/tests-only/builder-only work is not Notebook delivery. Each window handling an IN_PROGRESS implementation task must advance its primary artifact, distinguishing test, build or actual blocker; don't record documentation or status activity as implementation progress. No arbitrary line quota and no forced code change when evidence supports no-change.
+
+For each implementation packet: reproduce/confirm the defect → smallest effective code/Notebook change → distinguishing regression → relevant suite → source-synchronized build and exact pins → safe authorized dispatch → exact provider-version readback → terminal output and semantic acceptance. When guards are green, attempt a launch in the same window. No no-op/duplicate push. ACTIVE/UNKNOWN blocks only a duplicate action on the same kernel/operation; disjoint tasks continue in parallel.
+
+## TWO INDEPENDENT EXECUTION TARGETS
+- Main: `zigomaro/rkb-vk-comments-monitor`, kernel 154177798; Global Driver owns assembly/launch.
+- PG Lab: `zigomaro/rkb-pg-opencode-lab`, kernel 155273942; PG Steward owns the Lab and real local retrieval proof.
+Each kernel has its own 60-minute clock. More than 60 minutes without an accepted changed-version QUEUED/RUNNING observation makes that target P0 until its first safe improved version is accepted. If both are overdue, the older clock is first. PG Stage-C failure blocks candidate-level RKB evidence, not an otherwise safe Main monitor/crawler increment.
+
+## NON-NEGOTIABLE BOUNDARIES
 - VK writes/posts/comments/replies = 0.
-- Paid inference = 0; do not use paid models or quota-spam.
+- Paid inference = 0; no paid models or quota-spam.
 - No credentials/ACL changes, production PG writes, unapproved Dataset mutation, PR merge or deployment.
-- Preserve the last byte/SHA-verified checkpoint and all dirty/untracked work; never reset/clean/stash or switch away from the task's primary worktree.
-- Official DevCoveer/Kaggle CLI route and correct account `zigomaro`; never bypass workspace/recovery/quality/security guards or repeat an UNKNOWN side effect.
-- OpenCode Web Search remains disabled and Web Fetch forbidden; no external MCP substitute for the local PG tool.
-- UR-025 remains exact: keep; strong history; strong anchor; regional explicit/implicit/comparison; high commentability; media_unverified=false. No candidate becomes evidence-backed without real local PG passages/source IDs.
+- Preserve byte/SHA-verified checkpoint and all dirty/untracked work; never reset/clean/stash or switch away from target primary worktree.
+- Official DevCoveer/Kaggle CLI route and correct account `zigomaro`; never bypass workspace/recovery/quality/security guards or repeat UNKNOWN side effects.
+- OpenCode Web Search disabled, Web Fetch forbidden; no external MCP substitute for local PG tool.
+- UR-025 exact: keep; strong history; strong anchor; regional explicit/implicit/comparison; high commentability; media_unverified=false. No candidate becomes evidence-backed without real local PG passages/source IDs.
 - Before code changes or executor prompts, apply the Devserver simplicity skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. Prefer existing mechanisms and minimal diffs.
 
-## Reporting
-Use `[TASK CLAIM <ID>]`, `[TASK UPDATE <ID>]`, `[CHANGE START]`, `[CHANGE RESULT]` in the canonical Slack thread. Append evidence to `RKB_COMMENTS_WORKLOG.md`; update the task registry only on meaningful task/status transitions. Handoff is for exact continuity, not a substitute for work. Report DONE only when the packet's acceptance is proven; otherwise report progress with the real change/blocker and exact next action.
+## REPORTING
+Use [TASK CLAIM <ID>], [TASK UPDATE <ID>], [CHANGE START], [CHANGE RESULT] in the canonical Slack thread. Append evidence to RKB_COMMENTS_WORKLOG.md. Update the registry only on task creation, dispatch, claim/takeover, status transition, supersession or acceptance. Maintain role-specific heartbeats separately. Handoff preserves exact continuity but never substitutes for implementation. Report DONE only when packet acceptance is proven; report NO_CHANGE only with evidence, otherwise progress plus a real blocker/next action.
