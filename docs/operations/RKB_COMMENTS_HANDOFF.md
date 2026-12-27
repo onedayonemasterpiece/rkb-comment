@@ -1,6 +1,6 @@
-# CURRENT OVERRIDE — 27 December 2026 19:13Z — Main P0 no-change verified; PG/FIOO active; end-to-end outcome open
+# CURRENT OVERRIDE — 27 December 2026 19:14Z — Main P0 NO_CHANGE; Global Driver relinquished; PG/FIOO active
 
-This is the current-only startup handoff. Canonical tasks remain on `onedayonemasterpiece/rkb-comment` default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`; omit `ref` when fetching/updating. Never use a feature branch, PR ref or the `regional-knowledge-base` checkout as registry source. Read the canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329` fully before project action, then this current override. Root Worklog append-only evidence: `RKB_COMMENTS_WORKLOG.md`; newest Global Driver Main NO_CHANGE result is the entry `2026-12-27T19:13:24Z` (commit from this update sequence; Slack evidence ts `1798398804.552269` and final RESULT/relinquish follows). Historical detailed PG proof remains in preceding Worklog entries, especially `2026-12-27T18:42:54Z` and `2026-12-27T18:48:54Z`.
+This is the current-only startup handoff. Canonical tasks remain on `onedayonemasterpiece/rkb-comment` default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`; omit `ref` when fetching/updating. Never use a feature branch, PR ref or the `regional-knowledge-base` checkout as registry source. Read the canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329` fully before project action, then this current override. Root Worklog append-only evidence: `RKB_COMMENTS_WORKLOG.md`; newest Global Driver Main NO_CHANGE result is the entry `2026-12-27T19:13:24Z`, Worklog commit `7cf83c456f8dbcc71eab6bc83bf51ef45efc068f` / blob `37b9c7b19adb8e2a8eb31608241204ab8582180b`; Slack final RESULT/HANDOFF/relinquish ts `1798398895.761949`. Historical detailed PG proof remains in preceding Worklog entries, especially `2026-12-27T18:42:54Z` and `2026-12-27T18:48:54Z`.
 
 ## Current task state on main
 
@@ -19,7 +19,7 @@ This is the current-only startup handoff. Canonical tasks remain on `onedayonema
 
 ## Role holders
 
-- Global Driver: last holder is current window/job `b0d89444-1a9f-4214-b668-a34600fd1de6`, claim Slack ts `1798398487.570929`; this window will post its final RESULT/HANDOFF/relinquish immediately after the documentation readback.
+- Global Driver: relinquished by window/job `b0d89444-1a9f-4214-b668-a34600fd1de6` at final RESULT/HANDOFF Slack ts `1798398895.761949`, without successor. The next arriving window must independently reconcile the canonical thread and take Global Driver only if still unowned.
 - PG Steward: window `457701ac-3125-474c-80d2-030b6c34b6e6`, claim `1798398298.881339`, latest heartbeat `1798398599.972219`.
 - FIOO: window `afc730ce-1e19-4c4e-a230-dfef5d6d9b9e`, claim `1798398596.270389`. It has its own disjoint focus; does not displace PG P0.
 - FQO: no live holder evidenced; subordinate to the two overdue core Notebook P0s. Do not bundle optional coverage.
