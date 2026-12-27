@@ -545,3 +545,52 @@ Ran existing script `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-
 All eight v37 audited `triage_error` post IDs remain in SQLite `scan_marks` as `new_pending`, with checked_at between 17:12:49Z and 17:15:54Z. This confirms durable re-entry eligibility: existing `pending_wall_work()` selects `new_pending`; `was_scanned()` excludes only terminal decisions plus maybe/visual_pending conditions as encoded in source. It does NOT prove they have already been re-fetched/retried. Table-wide scan mark counts are new_pending 13,282; excluded 237; maybe 79; kept 71; maybe_reviewed 48; prefilter_excluded 17 (13,734 rows). Distinguish this total persisted state from v37 run-level deferred count 2,440; in that run fetched=0 and resumed=0.
 
 Exact SQLite bytes/hash still UNKNOWN because the file reader explicitly rejected file_sha256/stat on this database path (secret_path); the script deliberately did not calculate the hash or read post contents. No queue writes or retry/probe were performed. This is a material crawler recovery fact, not RKB product acceptance. Main remains BLOCKED for RKB evidence pending PG source export/mount and actual OpenCode model tool→local CLI→SQL→passage/source IDs. Slack result/heartbeat: 1798411306.873359. goal_done=false.
+
+
+## 2026-12-27T22:48Z — PG /18 terminal same-run evidence; Stage B accepted, Stage C failed at existing plugin directory
+
+Window/job: persistent comments lane `8637ae3a-576c-4c63-9679-8ff3b60f5490`. PG Steward claim Slack `1798411443.732969`; same-run evidence heartbeat `1798411752.237699`. Main Global Driver was separately handed to successor window `ed32a37c-74c3-48c5-bdad-f360d75ed951` at Slack `1798411656.996829`; this entry changes only PG evidence. Exact PG primary worktree remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked workspace digest `0a4c9f6780db9e38cd6ec9fcf5b22bb020429ff70d14feceffa21d2d242f61ad`. Staged paths `[]`; existing tracked changes in `scripts/production/rkb_pg_search_cli.py`, `src/regional_knowledge/kaggle_bootstrap.py`, `tests/test_rkb_pg_search_cli.py` and all prior untracked work remain preserved.
+
+### Exact provider run and saved-output inventory
+
+Official authenticated `zigomaro` Kaggle CLI read of `zigomaro/rkb-pg-opencode-lab/18` transitioned from `KernelWorkerStatus.RUNNING` to terminal `KernelWorkerStatus.COMPLETE` (exit 0). No second push, rerun, cancel or bypass was used. Exact `kernels files --format json --page-size 200 .../18` returned 65 items. Same-run JSON/log outputs were downloaded successfully (exit 0) to `artifacts/pg-opencode-lab-v18-output-readback-20261227T2245Z/`: 15 JSON/metadata/receipt files plus `rkb-pg-opencode-lab.log`. Project reader SHA-256 checks for all 16 downloaded files completed with `changed_during_read=false`.
+
+Important exact readback pins:
+- Root stage0 metadata: 1,126 B, SHA256 `45431eb5f04604f56cfaa0761574896a8d21f0f14865794c6b721fc83403439a`.
+- `control_verified.json`: 1,311 B, SHA256 `cb99a588f42948a94e7c0907560fa5c03d710e7e8ac6930dfbc61ddbb3d1c466`.
+- `mounted_dataset_identity_verified.json`: 1,143 B, SHA256 `4d1b4c6c6a8bcad72b6e5c5a810eeb2632294ab43131490e101d0e65dfef658d`.
+- `archive_sha_verified.json`: 1,001 B, SHA256 `0f36ddcec08e7631d8ea269311466134c0dc50135a596594ae50c3b479de92cd`.
+- `archive_extracted_inventory_verified.json`: 1,469 B, SHA256 `5d999441f872aaf1ca488f18c0513ee3ff53f3d1d2d7560aacdc75d62e0d3534`.
+- `native_pg17_bundle_verified.json`: 3,236 B, SHA256 `ef959b2615c4ed61cad092f10cb5b7de61a25977e78d00771331c8a8c832faf6`.
+- `pg17_packages_downloaded.json`: 869 B, SHA256 `58f49ae9c9fbb45087a9bb6b8c8fd700fb224965bbd4ed856ee024ab51247a08`.
+- `pg_verifybackup_completed.json`: 778 B, SHA256 `bab20bdf4796f0ffb17fd39fde96de11a5da0d372b17b9388093645f3a7522f2`.
+- `postgres_read_only_sql_probe.json`: 1,253 B, SHA256 `ecabca55e746fc7ff10cf54dc59881b946c959f738dbab5ca0bbc1834af451c6`.
+- `postgres_started.json`: 894 B, SHA256 `ed9af6bcf216c3ca2c1dfcdb37f83f08c0ab165289272381aacf3f316d5961f4`.
+- `postgres_stopped.json`: 689 B, SHA256 `bbb9a355f7aff32231b5149e1cb9b7b29bb85574218043dd7c3e7e840dd02da9`.
+- `runtime_capability_inventory.json`: 2,118 B, SHA256 `536c447cce4dd58dff1102b942f6041c478b230c65b58e4125fe38b200f3a577` (pre-install inventory; later same-run receipts/log record successful PG17 native-bundle install/verification).
+- `stage_b_native_pg_runtime.json`: 746 B, SHA256 `ba7966c22613e07e023201f4192a05d786e4649dcc6ad65b4d9512ca076fe5bf`.
+- `stage_c_opencode_search_failed.json`: 911 B, SHA256 `f4c6f0b4ea91d72a4df8ea7f640d4161b99d2a3e08763cc631f8db601d2e9113`.
+- `stage_c_source_pin.json`: 36,852 B, SHA256 `afee64c0052c2a250ab5c2e5813fe4a0283dc2c046ad6efea24b5d15415e81d9`.
+- `rkb-pg-opencode-lab.log`: 17,664 B, SHA256 `de7b70e8914c697bf46b23d707c66c3477f1540e030af075d43774fdd6b058dd`.
+
+The exact mounted snapshot was `zigomaro/rkb-pg-checkpoints`, base sequence 70086, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, manifest SHA256 `b0df0bac8a0661602450853550841c51f14bbe09a1dd7a0f217b9151aee49a12`, source-control SHA256 `0cef7944455548ff0c093d7603d3d36076e065704ae4a24b8fd94ad70817b29d`, 153 source heads (sequence 568..70086). Archive bytes 8,903,096,320 / SHA256 `abfa72e844ef3abb90430163b86c3c0a26bdbb2b71b3861e3cda5377dfbe33a7`; extracted inventory 1,766 files / 8,900,367,931 bytes. `pg_verifybackup` exit 0; backup manifest SHA256 `d00bff54c926181c7459035c17ef76782bd0638c13d6a920659c2ff7855b3928`. Stage B receipt says `status=complete`, `pg_verifybackup=true`, Postgres stopped and application read-only ready; production PG writes=0, VK requests/writes=0. Read-only SQL used `rkb_reader`: database `rkb` probe exit 0, pgvector 0.8.4 / schema 49 and actual generation/sequence returned. A separate auxiliary query against database `postgres` exited 1 because relation `rkb_v4.schema_migrations` is absent there; this is not the successful RKB database probe.
+
+### Stage-C failure and exact smallest cause
+
+The exact failure receipt reports `FileExistsError [Errno 17] File exists: '/tmp/rkb-pg-opencode-latest-mounted-wheel-site-fix/.opencode/plugins/rkb-search'`, elapsed 4.131 seconds, `tool_invocation_count=0`, `paid_inference=false`, `production_pg_writes=0`. Thus the actual OpenCode model tool → local RKB CLI → SQL → passage/source-ID stage was not reached. Provider `COMPLETE` is terminal provider status, not end-to-end acceptance.
+
+Read-only source inspection of unchanged builder `artifacts/build_pg_lab_stagec_notebook.py` (SHA256 `9bd632b44a661f5ed835e0993b4616c3560d69d66884ce16c8eed6bca1ffa522`) localized the minimal cause at lines 428–429: `plugin_file.parent.mkdir(parents=True, mode=0o700)` omits `exist_ok=True`. The plugin is one of 252 source-bundle members extracted before Stage C; the existing extraction loop already creates target parents using `exist_ok=True`. The subsequent pinned plugin SHA check remains correct and must be retained. Cheapest distinguishing regression: pre-create the plugin directory through normal extraction, verify the builder accepts it, and still rejects mismatched plugin bytes. Likely one-argument production change only; no code was edited in this window.
+
+### Main transport and task state
+
+The exact /18 output listing contains no `rkb-stagec-compact-payload.tar.xz`, no `rkb-stagec-source-manifest.json` and no export receipt (`payload_files=[]`). Existing PG-004 remains the right linked child for the separate saved-output export boundary; preserve the verified payload/manifest and do not create a duplicate task. Candidate pins: Notebook 951,653 B / SHA256 `27e2375cc38a132d07e4a6a1f9709b9c097d4d552782849328381c804cb3cfd3`; embedded compact payload 754,348 B / SHA256 `d60467a31715b66332ab373770767e46197859d79c8fba6750ff688bfb0bb1bc`; 252-member manifest SHA256 `a2ddc32e2966483f9ff07315da4f25449fba44266181a34f3eacc0710e6bf745`.
+
+RKB-PG-004 is still `DISPATCHED`. Its sole request/job are `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004` / `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`. `chatgpt_task_status` returned `Job not found`; that does not prove `blocked/expired/failed`, so delivery remains `UNKNOWN`, not proven unsent. No repeat request and no executor `[TASK CLAIM RKB-PG-004]` was visible in the latest canonical Slack snapshot. Keep the task DISPATCHED and its exact write scope exclusive until this same job/attempt is reconciled. The current PG Steward sponsor does not edit builder/verifier/candidate while that writer reservation is unresolved. The canonical task index was not changed because no task lifecycle transition occurred.
+
+Global Driver role/Main task sponsorship was explicitly handed to successor window `ed32a37c-74c3-48c5-bdad-f360d75ed951` at Slack `1798411656.996829`; this PG window will not edit Main worktree, Notebook or kernel. Main remains BLOCKED with old v37, `kernel_sources=[]`, missing saved PG package and zero model-originated RKB calls. The Main clock remains independently overdue.
+
+### Next action and safety
+
+Continue reconciling only the existing RKB-PG-004 job; do not resend while delivery is unknown. Once the executor's exact task/result is reconciled and builder scope is released, retain the smallest `exist_ok=True` correction plus the pre-existing-parent/hash-mismatch regression in the current builder/verifier, rebuild the changed Lab Notebook from exact accepted pins, run py_compile, compact verifier and Stage-C suite, then use the authorized official `zigomaro` route for a genuinely changed candidate only after all guards are green. Its next terminal output must prove Stage C and the existing PG-004 export files; only then hand the exact payload/manifest path+SHA to Main Global Driver for a separate `kernel_sources` mount/hash and Main-local retrieval test.
+
+VK writes/posts/comments/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials/ACL changes=0; PR merge/deploy=0. End-to-end product outcome remains unaccepted; `goal_done=false`.
