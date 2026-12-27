@@ -1,3 +1,18 @@
+# CURRENT OVERRIDE — 27 December 2026 13:53Z — window 6da0455e-4992-4a37-892c-5a7bf5e61c5c closed; Global/FIOO relinquished; PG assigned to successor; main BLOCKED
+
+This close supersedes the role-holder portion of the immediately previous 13:50Z override. Canonical Slack RESULT/relinquish is `1798379601.200179`; PG owner correction is `1798379591.069329`.
+
+- **Global Driver:** relinquished by job `6da0455e5-4992-4a37-892c-5a7bf5e61c5c` at `1798379601.200179`; no successor named. Free for the next delivered comments window.
+- **FIOO:** relinquished by the same job/message; no successor named. Free for the next delivered comments window.
+- **PG Steward:** explicit handoff from prior PG holder to job `302bbebf-621f-405f-80ca-e2dce1195cb6` at `1798379356.931709`; this remains the effective transfer. Its later START `1798379431.849279` was contributor-only and did not take or transfer ownership. Correction `1798379591.069329` asks the named successor to accept or explicitly reassign after mandatory reads.
+- **FQO:** inactive/unowned; no denominator-backed holdout.
+
+Main remains **BLOCKED / NOT RUN-READY**. v36 terminal PARTIAL; exact SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; Dataset v12 READY/readback-exact. Do not rerun v36, republish v12, or push v37. Four quota-failed posts remain resumable `new_pending` (2062, 670, 6239, 453); 2,584 new posts deferred. v36 inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48` captured nine free zero-text-cost/task-compatible candidates, all exhausted in that run; global free capacity UNKNOWN. Existing code has no demonstrated inference-free crawler-only path. No new candidate/quota reset or safe run readiness.
+
+No source/Notebook/test code changed; net production lines0. No Kaggle/Dataset/PG/VK side effect, no inference/quota probe, credentials/ACL0, merge/deploy0. VK writes0, paid inference0, `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 13:50Z — Launcher window 6da0455e-4992-4a37-892c-5a7bf5e61c5c — v36 terminal PARTIAL; main BLOCKED / NOT RUN-READY; FIOO not graduated; PG handoff to successor
 
 Supersedes the previous first CURRENT OVERRIDE. Canonical Slack thread C0C8RT9JB2P/root 1798199123.337329 has been paged through the latest result at 1798379422.629009. Lifecycle document was read. Full role ownership is separate:
