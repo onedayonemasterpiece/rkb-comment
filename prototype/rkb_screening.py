@@ -6,6 +6,10 @@ that boundary and OpenCode's assessment before it can affect the shortlist.
 """
 from __future__ import annotations
 
+import hashlib
+import json
+from uuid import UUID
+
 from collections.abc import Mapping
 from typing import Any
 
