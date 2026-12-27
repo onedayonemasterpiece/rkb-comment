@@ -92,3 +92,16 @@ A tool failure before provider dispatch must be recorded at its actual stage: wo
 - **FQO:** wait for a completed run's exclusion audit, then stratify media_only_without_textual_anchor IDs and label readable/missing evidence. Keep UR-025 and routing recall-first until there is holdout evidence.
 
 **Safety and scope remain unchanged:** VK writes=0; paid inference=0; no ACL/credential change; no production PG mutation; no PR merge/deploy. PR #1 remains OPEN.
+
+
+## 6. P0 window completion: progress is not a terminal result (27 Dec 2026)
+
+A window owning an overdue Notebook must not report itself complete after only reading the alert, stating the overdue age, START/HEARTBEAT, a plan/handoff, a blocker label, read-only status calls or documentation-only edits. Those are progress records, not delivery.
+
+A five-minute heartbeat is a checkpoint during active work, not a maximum execution allowance. Continue beyond the first diagnostic pass whenever a safe, non-conflicting action remains; use the existing progress reporting while continuing substantive work.
+
+For a P0 owner, keep moving through the same end-to-end correction in one window where possible: prove the defect, make the minimal correction, run the distinguishing regression and relevant suite, integrate exact tested bytes into the source-synchronized Notebook, then make the real authorized Kaggle push once all guards pass. If a launch blocker remains, perform an action that removes or narrows it (verify primary artifact/hash, reconcile the correct historical input, reproduce/correct the candidate, or establish the precise authorized-path failure). Do not end after merely naming it.
+
+Window done requires a durable, target-specific result and all immediately available safe dependent steps completed, or a proven external/authority boundary with no remaining safe/non-conflicting action. Correctable pin/hash mismatches, ordinary implementation effort, slow tests or an untried authorized route do not qualify. A status, handoff, local candidate, green test or BLOCKED label alone is never sufficient. If work remains, report progress and continue.
+
+The final P0 report must state the exact changed/remediated item, test/receipt/operation ID and readback, whether the actual push was attempted (and why not if unavailable), and the safe work still outstanding. This is a prompt/role completion rule only: it changes no Launcher mechanics, schedule, lane, role or coordination infrastructure.
