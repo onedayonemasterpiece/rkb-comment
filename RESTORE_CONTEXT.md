@@ -1,3 +1,17 @@
+## Current owner correction — PG local consumer and provider-access scope (27 December 2026)
+
+This section supersedes older PG Stage-C paragraphs below that labelled the local consumer `AUTH-UNKNOWN`, required user identity enrollment, or treated one GetKernel denial as global Kaggle unavailability.
+
+**Local PG search has no end-user RKB authorization step.** The isolated Lab is not the public RKB QUERY API. It uses a selected snapshot + manifest/hash + database generation/base sequence/coverage, local PostgreSQL socket and `rkb_reader` with `REPEATABLE READ READ ONLY`. No RKB user OAuth/bearer, person mapping, `ReadAuthority`, `SharedReadAdmission`, user ACL or controller-issued same-run mount attestation is required. Historical Worklog/Restore sections about the old controller-managed native restore/mount-attestation proposal belong to that separate design and must not be imported as prerequisites for this read-only snapshot consumer.
+
+**Kaggle provider access is separate and has a working read route.** Owner correction Slack `1798381487.170529` proves DevCoveer `kaggle_cli(project=regional-knowledge-base)` under profile `zigomaro` successfully runs exact target `kernels status`, PG v12 `kernels files`, and CLI help calls. A GetKernel/`kernels.get` 403 or one `kernels list` Authentication-required result is scoped to that call, not a global authorization failure. This does not by itself prove a new push; count a push only from its own accepted receipt and exact QUEUED/RUNNING observation.
+
+**Tokenizer hash correction.** Slack `1798381217.969339` reconstructed the current source algorithm's tokenizer role hash `e8fd8f190649399a0d152eb333f3c10d92e35a930f7926db86c502e472e93590` and model SHA `9717af2b74842d4fcd66b02af690632ec1fa623acb4b8a9deba5bc35bbe7e886`; both exactly match the v1188 base manifest. The raw tokenizer-file SHA `21106b6d…` is a different hash layer. The earlier claimed v1188 model/tokenizer mismatch is withdrawn. This does not establish that v1190 is identical to v1188; validate the selected version's own archive/source-control/hash/sequence/coverage.
+
+**Real Stage-C acceptance remains open:** the Lab Notebook must activate Stage0, materialize pinned local source and dependency bundles, keep PG alive, let OpenCode itself invoke `rkb_search`, execute actual SQL via existing `fused_search`, and return real passage/source IDs with a same-run receipt. No new run or product acceptance is claimed by this documentation correction.
+
+---
+
 ## Owner correction — independent Kaggle kernel concurrency (26 December 2026)
 
 The former global one-active-run restriction across the monitor and PG/OpenCode lab is withdrawn. The live rkb-comments Task Launcher goal and the current PG/OpenCode Lab charter permit up to **five independent Kaggle kernel executions account-wide**. Different kernel identities may run concurrently, including the main monitor, the separate PG/OpenCode lab, and independent BGE/backup kernels, subject to available slots and genuine provider/resource limits.

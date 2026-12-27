@@ -1,3 +1,38 @@
+# CURRENT OVERRIDE — 27 December 2026 — PG local-consumer contract correction; stale auth/hash blockers withdrawn
+
+This correction is authoritative over older Handoff/Worklog/Restore Context paragraphs that describe the isolated local PG consumer as an RKB-authenticated user or treat the v1188 tokenizer role hash as incompatible. Preserve old statements only as chronology; do not carry superseded conclusions into current execution.
+
+## Local PG consumer: no per-user RKB authorization
+
+The PG/OpenCode Lab is an isolated read-only consumer of a downloaded, hash-pinned snapshot. It is not the public RKB QUERY/READ API and does not call the user's RKB identity/admission stack. It requires **none** of the following: user OAuth or bearer, issuer/resource, canonical person/provider/tenant/subject mapping, `ReadAuthority`, `SharedReadAdmission`, user ACL, or controller-issued same-run Dataset mount attestation.
+
+Its actual access boundary is:
+- selected snapshot + manifest/hash;
+- database generation, base/applied sequence and declared coverage;
+- local PostgreSQL socket;
+- fixed database role `rkb_reader` in `REPEATABLE READ READ ONLY`;
+- existing `regional_knowledge.kaggle_search.fused_search`.
+
+A page/source outside the selected snapshot is `NOT IN SNAPSHOT / UNKNOWN`, never corpus-wide `not_found`. Do not add OAuth, bearer plumbing, user mappings, an admission call, another retrieval backend, operation-journal replay or controller mount attestation to this isolated path. The current CLI source already implements the local read-only connection and manifest/generation/sequence checks.
+
+## Separate boundary: Kaggle provider operations
+
+Kaggle account authentication is relevant only when the Notebook downloads a Dataset or performs a kernel/provider operation. Owner correction Slack `1798381487.170529` proves that the existing official DevCoveer CLI route works with `project=regional-knowledge-base`, profile `zigomaro`: exact `kernels status` for both target kernels, exact PG v12 `kernels files`, and CLI help calls returned exit 0. The earlier GetKernel/`kernels.get` 403 and separate `kernels list` Authentication-required response were scoped to those calls/routes; they were **not** a global Kaggle-access failure. Do not retry the wrong connector/project or switch accounts. This proves supported read access, not a new successful push; every new push still needs its own accepted receipt and exact version observed QUEUED/RUNNING.
+
+## BGE tokenizer hash correction
+
+The raw tokenizer-file SHA `21106b6d…` and manifest field `versions.tokenizer_sha256=e8fd8f19…` are different hash layers. The manifest field is the tokenizer **role hash**, not the raw file hash. Independent reconstruction in Slack `1798381217.969339` produced tokenizer role hash `e8fd8f190649399a0d152eb333f3c10d92e35a930f7926db86c502e472e93590` and model SHA `9717af2b74842d4fcd66b02af690632ec1fa623acb4b8a9deba5bc35bbe7e886`, exactly matching the v1188 base manifest and current pinned model contract. The claimed v1188 model/tokenizer mismatch is withdrawn. This does not make v1190 byte-identical to v1188 or prove other source-control/archive pins; validate every selected Dataset version against its own manifest and coverage.
+
+## What still blocks Stage C
+
+Stage B v12 is the last accepted PG runtime; Stage C is still **NOT ACCEPTED** because no version-qualified run has proved the whole same-run path: activate the existing Stage0 helper and pinned runtime dependencies; materialize the pinned RKB package/CLI/plugin and BGE worker; keep PG alive; let OpenCode itself call `rkb_search`; execute real SQL through `fused_search`; return actual passage/source IDs; then verify cleanup and the version-specific receipt. The plugin lifecycle fix at source commit `8b8da6965f7f957b0dec6369b99e2e325287499b` is source evidence, not live acceptance by itself. Candidate-specific Stage0 filesystem permissions and control/source pins must be checked against the exact built candidate; do not convert them into a blanket authorization blocker.
+
+Main monitor remains an independent P0 target. PG Stage C being incomplete blocks candidate-level RKB evidence and integration of that path, not an otherwise safe Main monitor/crawler increment. Latest documented Main checkpoint remains v36 PARTIAL, SQLite 2,936,832 bytes SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`, Dataset v12 READY/readback-exact. No v36 rerun or v12 republication. Latest official CLI readback in Slack `1798381116.810989` reports Main lastRunTime `2026-12-27T11:38:00.230Z` and PG Lab lastRunTime `2026-12-27T10:02:52.760Z`; both are independently overdue. Goal remains enabled at 10 minutes; no schedule, lane or role change.
+
+This is a documentation correction, not a Notebook launch or product acceptance. VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credential/ACL changes=0, merge/deploy=0. `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 15:10Z — name the P0 deliverable, not the inspection tools
 
 Owner correction: ChatGPT named windows "Проверка Slack и kaggle". This is an outcome-framing defect: Slack/Kaggle reads are prerequisites, not the work result. A P0 window must be described by what it will change and deliver, e.g. "Довести PG Lab v15 до реального запуска" or "Устранить blocker Main monitor и выпустить улучшенную версию". Never frame the task as checking Slack, checking Kaggle, reviewing status or collecting receipts. Its opening must state the target deliverable, concrete blocker and next action, then continue execution to a verified result or proven external boundary. The persistent goal was updated with this instruction at 15:10Z. This changes neither Launcher mechanics nor schedule/roles/lanes. Prior section on no status-only exit remains binding.
@@ -124,7 +159,7 @@ VK writes/comments/posts/replies0; paid inference0; ACL/credential/account chang
 
 ---
 
-# CURRENT OVERRIDE — 27 December 2026 13:47Z — PG Stage-C protocol fix committed; Lab runtime AUTH/UNKNOWN; Global/FIOO transferred to job 6da0455e
+# SUPERSEDED OVERRIDE — 27 December 2026 13:47Z — prior AUTH/UNKNOWN interpretation withdrawn by owner correction 1798381487.170529
 
 Supersedes the 13:42Z CURRENT OVERRIDE below only with the committed PG-source result and current role split. Canonical Slack:
 - PG change result/heartbeat: `1798379191.260769`;
@@ -147,10 +182,10 @@ Candidate worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch 
 Fix: on malformed CLI requests, preserve only an unambiguous bounded UUID correlation from strict duplicate-key-free JSON; plugin rejects pending calls on an uncorrelated response instead of dropping it. Red baseline op `op_6e166c083c4bcd9cc7444c06`; focused CLI+plugin 14/14 PASS op `op_dd35ba1739c4b0b663c7b80f`, 2/2 isolated tests op `op_a8e22d40df470262f3746625`; net production +24 lines, tests +19. Reused current mechanism; no timers/retries/queues/services/controllers/new state. No PR created; no merge/deploy. Independent review found no reachable counterexample in the intended parser-error path.
 The earlier workspace-digest commit denial was reconciled safely: recovery_snapshot no uncertain ops; refreshed expected digest; exact four paths committed. Pre-existing unrelated artifacts remain untracked and untouched.
 
-## PG runtime: still NOT ACCEPTED / AUTH UNKNOWN
-Only accepted PG Lab runtime remains Stage-B v12: kernel `zigomaro/rkb-pg-opencode-lab` id155273942/version12, PG17.11+pgvector0.8.4, pg_verifybackup PASS, read-only SQL PASS, clean stop. v13/v14 output folders embed v12 receipts, so their runs remain UNKNOWN.
-Direct official Kaggle CLI 2.2.4 read-only calls returned `kernels.get` permission denied / `GetKernel` HTTP403, and `kernels list` Authentication required. Do not retry denied endpoints, use alternate account, credentials, ACL/OAuth changes or bypass. This is a genuine authority blocker; no PG Lab version was pushed or launched. No BGE load or same-run OpenCode→CLI→SQL→passage/source receipt exists.
-Next PG action: proceed only through the existing authorized RKB provider route when it is available; then assemble a genuinely changed pinned PG Lab Notebook version and obtain exact version-qualified QUEUED/RUNNING/terminal/readback evidence. No no-op push to satisfy hourly cadence.
+## PG runtime status at 13:47Z — historical evidence; authorization conclusion superseded
+
+At that historical read, v12 was the only accepted Stage-B runtime and no same-run OpenCode→CLI→SQL→passage/source receipt existed. The then-observed GetKernel/`kernels.get` 403 and `kernels list` Authentication-required response were incorrectly generalized into a global Kaggle authorization blocker. Owner correction `1798381487.170529` disproved that inference: the existing official DevCoveer Kaggle CLI route under `project=regional-knowledge-base` / profile `zigomaro` successfully performs target `kernels status`, PG v12 `kernels files`, and help reads. The denial remains scoped to the specific endpoint/route; it is not a reason to stop the working RKB route. Stage C is still not accepted because the real local OpenCode→tool→SQL→passage/source-ID run has not yet been evidenced. Do not count this historical access error as a current blocker. Any future provider failure must name the exact command, project/profile, operation, stage and error; a successful status/help read must not be misrepresented as a successful push.
+
 
 ## Global/main monitor carry-over
 Main v36 remains terminal provider COMPLETE / inner PARTIAL; exact SQLite 2,936,832 bytes SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 READY/readback_exact=true, intent SHA `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`; do not rerun or republish v36/v12. Global's latest decision: inference-bearing v37 NOT RUN-READY because the nine dynamically exposed zero-text-cost candidates saw provider_free_limit and no quota reset/other verified runtime-compatible free model has been evidenced; global free pool remains UNKNOWN. A bounded crawler-only increment is independent and can proceed if its own source/no-write/checkpoint/quality/provider gates pass, without waiting for PG Stage C. Global/FIOO now owned by successor job6da.
@@ -280,7 +315,7 @@ Canonical Slack thread: C0C8RT9JB2P / 1798199123.337329. Latest Global Driver ev
 
 - PG Lab kernel zigomaro/rkb-pg-opencode-lab, ID 155273942/version12 remains terminal COMPLETE; Stage B receipt SHA256 31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791. No repeat v12 or v13 push.
 - Stage C candidate worktree mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD b2fad8dc0ae90043463631a7a281c2c9ddb9a73e, tracked digest c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef; candidates remain untracked and unchanged. Focused wrapper tests passed (9/9; broader candidate suite 20 passed, 1 skipped), not live Stage C.
-- Current PR Notebook has OpenCode v2.6.7 bootstrap and an existing bind_rkb_local_search(async_search, initialize, close_runtime=...) bridge, but no Notebook call to that binder. PG owner found the exact authority root cause: RKB ReadAuthority requires a real opaque OAuth bearer plus issuer/resource and a canonical active person or mapped provider/tenant/subject; SharedReadAdmission.begin_read() requires that verified user authority. Kaggle WSS worker credentials/run_id authenticate compute attachment only and do not mint user/person authority. No valid rkb-comments consumer mapping is evidenced. Thus Stage C is blocked at the identity/authorization seam, not merely a missing CLI or SQL backend. Do not reuse the VK session, synthesize a user/capability, transfer credentials, alter ACLs, install a new controller, or invoke OpenCode inference. No real same-turn OpenCode→RKB tool→SQL→passage/source-ID receipt exists.
+- Historical scope correction: the earlier ReadAuthority/SharedReadAdmission review examined the normal public RKB user QUERY path. Those protections remain applicable to public product requests, but they are **not** part of the isolated PG Lab snapshot consumer. The Lab uses its local custom tool → CLI → local socket → `rkb_reader` read-only SQL path; no user OAuth/bearer, person/provider/tenant mapping or admission enrollment is required. The former identity/authorization-seam diagnosis is withdrawn for this consumer. The remaining Stage-C gap is Notebook/runtime integration and a real OpenCode→tool→SQL→passage/source-ID receipt.
 
 ### FIOO / FQO / safety
 
