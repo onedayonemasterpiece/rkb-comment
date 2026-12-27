@@ -6646,3 +6646,16 @@ Updated documents in this branch:
 ### Scope and side effects
 
 No Launcher mechanics, interval, lane, role count or role boundaries were changed. No Kaggle push/run, Dataset mutation, production PG write, VK write, credential/ACL change, PR merge or deploy was performed by this audit/correction. The next agent windows own the actual source fixes and target-specific launches. Main v36 remains PARTIAL with its byte/hash-verified checkpoint; PG Lab v12 remains Stage-B only and Stage C is not accepted. Existing evidence/security gates remain intact.
+
+
+## 9.158 — 27 December 2026 — P0 takeover and concrete PG Lab launch prerequisites
+
+After the policy correction, canonical Slack shows the takeover applying the new priority: Global Driver + PG Steward are held by the current window at Slack `1798381538.523009`; PG Lab is first because its run is older overdue, Main is independent secondary, and FIOO/FQO are not taken. Contributors no longer continue optional FQO/FIOO work as primary.
+
+Two concrete source/runtime findings are carried forward for the PG Steward:
+1. Plugin lifecycle defect (Slack `1798381394.778659`): OpenCode V2 plugin setup spawns one persistent Python worker but returns no cleanup function; only process-level exit cleanup exists. Minimal proposed fix is a cleanup function returned from the existing setup that rejects/clears pending promises and closes/terminates that exact child, plus one teardown/reload regression. Independent reviewer made no edit to the shared worktree.
+2. Existing Stage0 path (Slack `1798381489.834629` and `1798381553.526109`): PG v12 already embeds `kaggle_stage0.py` and `kaggle_environment.py`, but does not invoke `prepare_stage0(...)` and contains no `pip install`. Reuse the current 50-entry CPython3.13 hash-locked wheel manifest (SHA `8b21311404029f74641f898f7a9f9ab76c440aff1f180837a80f076133fa07e1`, 259,579,173 B) and existing helper (SHA `0766c603b58fcd821f6b3787086acbff6c8c66ea655babc599fa8221ce3dd827`); call it before OpenCode/CLI import, expose `.rkb-site` to the process via existing PYTHONPATH, and verify interpreter/version. This is a source-derived implementation plan, not a completed runtime test.
+
+Fresh official DevCoveer Kaggle CLI readback at `2026-12-27T14:27:24.064Z` (`regional-knowledge-base`, profile `zigomaro`) still shows PG Lab lastRunTime `10:02:52.760Z` and Main monitor `11:38:00.230Z`. No new run has appeared. The next window's job `fbe8f505-fda1-4b86-9124-9d80a8d34819` remained claimed/not_started with no chat id at last status; this is only launcher delivery state, not provider error. Launcher mechanics were not changed or investigated.
+
+No new source/Notebook changes, tests, Kaggle push/run, Dataset mutation, production PG write, VK write, credential/ACL change, PR merge or deploy were performed by this status/handoff update. Next PG action: implement the exact setup cleanup and activate the existing Stage0 helper in a source-pinned Lab Notebook; run focused tests and suite; make an actual authorized push as soon as the changed candidate passes all existing guards. In parallel Global Driver must identify and validate a safe main/crawler increment without treating PG Stage C as a main blocker. The P0 alert remains open until each target's exact changed version is accepted and observed QUEUED/RUNNING.
