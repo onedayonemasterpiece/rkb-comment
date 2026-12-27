@@ -573,22 +573,23 @@ class RKBScreeningNotebookWiringTests(unittest.TestCase):
         expected = (ROOT / "prototype/rkb_screening.py").read_text(encoding="utf-8")
         self.assertEqual(embedded_source("RKB_SCREENING_SOURCE"), expected)
 
-    def test_sync_monitor_binds_async_rkb_reader_to_one_persistent_loop(self):
+    def test_screening_uses_same_run_opencode_tool_result_without_python_prefetch(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
-        self.assertIn("from rkb_screening import (", runtime)
-        self.assertIn("AsyncSearchBridge()", runtime)
-        self.assertIn("bridge.run(initialize(), timeout_seconds=120.0)", runtime)
-        self.assertIn("bridge.run(async_search(query)", runtime)
-        self.assertIn("bridge.run(close_runtime(), timeout_seconds=10.0)", runtime)
-        self.assertIn("RKB_LOCAL_SEARCH = None", runtime)
+        self.assertIn("include_transcript=True", runtime)
+        self.assertIn("collect_rkb_tool_evidence(transcript, queries)", runtime)
+        self.assertIn('available_passage_ids=set(retrieval["available_passage_ids"])', runtime)
+        self.assertNotIn("RKB_LOCAL_SEARCH", runtime)
+        self.assertNotIn("bind_rkb_local_search", runtime)
+        self.assertNotIn("AsyncSearchBridge", runtime)
 
     def test_first_triage_plans_queries_without_claiming_search_results(self):
         notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
         runtime = "".join(next(cell["source"] for cell in notebook["cells"] if cell.get("id") == "rkb-opencode-runtime"))
         self.assertIn('"rkb_queries"', runtime)
         self.assertIn("run_opencode_rkb_screening", runtime)
-        self.assertIn("local_rkb_reader_not_bound", runtime)
+        self.assertIn("collect_rkb_tool_evidence", runtime)
+        self.assertIn("rkb_search", runtime)
         self.assertIn("validate_assessment", runtime)
         self.assertIn('if triage.get("social_fit") == "intrusive"', runtime)
         self.assertIn('refined["social_fit"] = initial_triage["social_fit"]', runtime)
