@@ -1,8 +1,8 @@
-"""Bounded model-assisted historical-basis screening over existing RKB search results.
+"""Bounded model-assisted historical-basis screening over local RKB tool results.
 
-No database connection or SQL lives here. The Notebook injects the established
-read-only RKB hybrid-search callable; this module validates the data crossing
-that boundary and OpenCode's assessment before it can affect the shortlist.
+No database connection or SQL lives here. OpenCode invokes the local read-only
+RKB tool in the same screening run; this module binds returned passage IDs to
+that tool call before validating the model assessment.
 """
 from __future__ import annotations
 
@@ -337,7 +337,8 @@ def collect_rkb_tool_evidence(stdout: Any, expected_queries: Any) -> dict[str, A
         result_incomplete = result.get("result_incomplete")
         limitation = result.get("limitation")
         raw_evidence = result.get("evidence")
-        if (result_status not in {"evidence_returned", "no_passages_in_snapshot", "unavailable"}
+        if (not isinstance(result_status, str)
+                or result_status not in {"evidence_returned", "no_passages_in_snapshot", "unavailable"}
                 or type(result_incomplete) is not bool
                 or not isinstance(limitation, str)
                 or not isinstance(raw_evidence, list)
