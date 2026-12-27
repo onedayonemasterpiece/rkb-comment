@@ -59,6 +59,36 @@ The Task Launcher cadence is 12 minutes and remains active until the verified pr
 
 The four-hour threshold is an initial operating SLO chosen to prevent a repeat of the observed 20h39m gap. Review it against actual execution/queue/runtime distributions after five comparable full cycles; change it only with evidence.
 
+## 4a. One-hour two-Notebook debugging guard — current owner correction
+
+This section supersedes the four-hour eligible-idle guard above for the two named RKB Comments execution targets. The Launcher remains on the owner-set **10-minute** window cadence; this is a per-kernel execution guard, not a new scheduler, counter or role.
+
+| Required execution stream | Existing Kaggle kernel | Accountable existing role |
+|---|---|---|
+| Main monitor + crawler | `zigomaro/rkb-vk-comments-monitor`, ID `154177798` | Global Driver |
+| PG/OpenCode local RKB CLI lab | `zigomaro/rkb-pg-opencode-lab`, ID `155273942` | PG Steward |
+
+At every arriving window, calculate the elapsed time since the last confirmed **new-version run** for each stream independently, using the existing `notebook_pushed` receipt and exact kernel/version provider state. If either stream has gone more than **60 minutes** without a confirmed new-version run, post `[HOURLY DEBUG ALERT]` in the canonical Slack thread and make that target the immediate execution priority. The two clocks are independent: a main monitor run does not satisfy the PG Lab target, and a PG Lab run does not satisfy the main monitor target.
+
+The owner must move through the full engineering loop, not stop at analysis:
+1. Reconcile the previous exact version and its outputs/logs; identify the concrete error, stop reason, missing evidence or current unknown.
+2. State one discriminating hypothesis and the smallest useful source/Notebook change. Prefer an actual fix; where diagnosis is blocked by missing telemetry, add only the minimum instrumentation needed to expose the next failing boundary.
+3. Record the change in the existing Slack thread and root Worklog, run the focused regression (show the failing case before the fix where practical, then passing), run the relevant existing test suite, and assemble a source-synchronized Notebook with exact pins.
+4. Push one genuinely improved version to the same existing kernel through the documented RKB DevCoveer/official Kaggle SDK/CLI path. The launch counts only when the push receipt is accepted and that exact version is observed QUEUED or RUNNING. A `kernels pull`, read-only metadata query, local test/build, docs commit, status poll, or version increment without a push receipt is not a launch.
+5. Observe the exact run to terminal; inspect the version-qualified logs, receipt and required outputs; record provider state separately from inner monitor/lab result. Convert the observed failure into the next minimal fix and continue with the next version rather than treating a failed run as the end of the debugging cycle.
+
+**No false cadence and no duplicate side effects.** A no-op push, unchanged Notebook, stale source pin or push made only to reset the clock is not allowed. An ACTIVE/UNKNOWN execution on one target kernel blocks a duplicate on that same kernel/version/operation, not work on the other kernel. Continue observing the exact active operation; prepare and test the next improved version in parallel, then launch it as soon as the previous run is terminal and its required input/checkpoint is available. The one-hour alert remains open while this is pending and must appear in the handoff; do not silently reset it.
+
+A tool/guard failure before the Kaggle API is invoked is not a Kaggle run. In particular, if a guarded read-only `kaggle kernels pull` or launch-preparation action is rejected because the tracked-workspace digest changed, re-read exact current Git state, inspect the changed tracked paths and identify the intended current workspace before retrying with a refreshed, evidence-backed guard. Do not bypass the guard, reuse a stale digest, or label this as a provider-side Kaggle error. For authentication/permission failures, follow the existing authorized RKB access route; do not copy credentials, alter ACLs or switch to an unapproved connector.
+
+**Keep the two streams independent.** The PG Lab exists specifically to iterate on the local RKB CLI/OpenCode/SQL/passages contract. A PG Stage-C failure or missing authorized local consumer blocks only claims of candidate-level RKB evidence and the later main-monitor integration of that path. It must not, by itself, block a safe main monitor/crawler run: the main Notebook continues collecting and triaging, while affected candidates remain explicitly unavailable/UNKNOWN and are not represented as supported or corpus-wide `not_found`. Conversely, a main monitor run does not substitute for the PG Lab's own exact local-tool acceptance.
+
+If an owner cannot launch during its window, the handoff must preserve the exact branch/HEAD, changed paths, focused and full test results, prepared Notebook/source pins, failed operation/request IDs, precise failed stage and one next executable action. The next arriving window must take up that same target-specific blocker and make the launch its priority; it must not restart from generic planning or wait for another owner request. A genuine authority/security boundary remains fail-closed, but it does not close the alert.
+
+No additional role, lane, timer, launch counter, queue, registry, service, approval gate or coordination infrastructure is introduced. Existing Global Driver and PG Steward accountabilities remain unchanged.
+
+---
+
 ## 5. Optimize for useful value, not pushes
 
 Every planned iteration must have a short experiment statement:
