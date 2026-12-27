@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T18:03:00.000Z  
+**Updated:** 2026-12-27T18:27:00.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -56,8 +56,13 @@ The 10-minute recurring goal remains the broad product/research driver. It must 
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest task evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|---|
-| `RKB-PG-001` | `BLOCKED` | `NOTEBOOK_CODE` / P0 | PG Steward | `persistent-goal-window`; current window `8c221cb6-4ae1-4fbf-881b-c00425a5728e` (relinquished) | [Open PG P0 result/handoff](https://chatgpt.com/c/6b315445-eb54-83eb-abb0-076e896ab4d0) | `[RESULT / HANDOFF]` `[RELINQUISHED PG Steward]` Slack ts `1798395797.270889`; external CLI user-package writer receipt and authenticated numeric current_version_number are UNKNOWN. Current worktree and candidate preserved; no push. | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Obtain exact existing /home/dev/.local writer request_id/job_id/operation/write receipt or explicit relinquish with terminal evidence; then verify CLI >=2.2.5/2.2.6 and authenticated numeric current_version_number, revalidate pins and only then one guarded changed-version push. |
-| `RKB-MAIN-001` | `VERIFY` | `NOTEBOOK_CODE` / P0 | Global Driver | `persistent-goal-window`; delivery `sent`; request `goal-rkb-comments-comments-263`; job [`544bbeac-0a49-4d16-80fe-43ca46d610e9`](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | [Open Main executor chat](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | Slack heartbeat ts `1798391780.925009` (17:16:20.925Z); exact Main v37 watcher poll #35 at 17:15:56.807Z remains RUNNING/no failure. Live at this snapshot. | Main kernel `154177798` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Continue exact v37 watcher `job_3d5d8131d82ac0aeecdd8598` / `op_408d7bfd7221be487c68cb5c` to terminal; verify five outputs + numeric audit locators/sanitizer + SQLite/checkpoint metrics. No duplicate push. |
+| `RKB-PG-001` | `BLOCKED` | `NOTEBOOK_CODE` / P0 | PG Steward | Last holder window `8c221cb6-4ae1-4fbf-881b-c00425a5728e` relinquished at `1798395797.270889`; no successor; reserved `/home/dev/.local` package write untouched | [Prior PG Steward chat](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | `[RESULT / HANDOFF]` Slack ts `1798395797.270889`; no exact CLI-writer request/job/operation/write receipt, numeric kernel current_version_number UNKNOWN; PG candidate pins/worktree preserved | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Obtain the exact existing user-scope CLI-writer receipt or explicit relinquish; then verify CLI >=2.2.5 and authenticated numeric current kernel version before revalidating pins and considering one guarded push. No duplicate package write or blind push. |
+
+## Closed P0 tasks
+
+| ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest acceptance evidence | Target | Packet | Follow-on action |
+|---|---|---|---|---|---|---|---|---|---|
+| `RKB-MAIN-001` | `DONE` | `NOTEBOOK_CODE` / P0 | Global Driver | Persistent-goal-window `dbf71677-3bc6-457e-aca6-5a8e0bef13ca`; no one-shot dispatch | Current sponsor window; see canonical Slack acceptance | `[GLOBAL DRIVER HEARTBEAT]` / hourly alert ts `1798395825.585269`; v37 terminal bundle, SHA-pinned outputs, SQLite integrity and locator audit; 151/151 CI + exact non-integer boundary regression PASS. Root Worklog 2026-12-27T18:27Z and packet contain detailed receipts. | Main kernel `154177798` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Main hourly P0 remains overdue; no no-op v38. Next changed Main increment must re-fetch eight persisted `new_pending` IDs and produce real decisions. Capture the one community sample error only if it recurs. |
 
 ## Independent review tasks
 
