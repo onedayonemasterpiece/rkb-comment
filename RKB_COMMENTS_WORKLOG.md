@@ -6707,3 +6707,10 @@ No mutation of the dirty Main worktree, input Dataset1188, production PG, provid
 **Current execution boundary:** latest goal job at this read was 14cd6237-92a6-4d39-be8f-ba6eaeaef472, created 15:01:00.941Z; its model state was still progress with last report 15:06:12.721Z. This is not a verified Kaggle launch. Official CLI listing at the preceding read continued to show PG Lab lastRunTime 10:02:52.760Z and Main monitor 11:38:00.230Z; both clocks remain independent and overdue. This instruction correction itself made no Kaggle push/run, Dataset/PG/VK write, inference call, credential/ACL change, merge or deploy. The execution P0 remains open.
 
 **Next action:** every incoming window inherits the exact still-open target work and must keep working instead of ending after a status. PG Lab's latest candidate/pin reconciliation remains the PG owner's immediate action; Main remains an independent P0 stream. goal_done=false.
+
+
+## 2026-12-27T15:10Z — owner correction: task framing must name the deliverable (§9.160)
+
+Owner observed an additional failure signal: ChatGPT named windows "Проверка Slack и kaggle". This frames the tools/status reads as the task, even when the real P0 outcome is to fix, source-sync, test and launch an improved Notebook. Such a title makes it easy to "complete" a check without delivering the product result.
+
+The live persistent goal was updated at 15:10Z with a leading task-framing instruction: titles/opening descriptions must name the P0 deliverable and concrete verb (e.g. "Довести PG Lab v15 до реального запуска" or "Устранить blocker Main monitor и выпустить улучшенную версию"). Reading Slack, Kaggle status and receipts is explicitly a prerequisite only, never the task/result. Verified prompt must stay under 28,000 chars; no schedule, lane, role or Launcher mechanics change. Window-level P0 completion rule from §9.159 remains in force. No external Kaggle/PG/Dataset/VK action is claimed by this wording correction.
