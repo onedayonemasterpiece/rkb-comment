@@ -1,3 +1,61 @@
+# CURRENT OVERRIDE — 27 December 2026 — launcher window 68704e7f-f57c-47e9-974e-2afbf420f7dd — PG Stage C / model admission
+
+## Exact operating snapshot
+
+Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was read in full at the latest snapshot: 970 messages, `has_more=false`. Lifecycle contract SHA remains `ea107a1804c838b8c993be417da7d75f48ca4372`. This override supersedes older operational snapshots below; preserve all standing product and safety rules.
+
+### Role ownership at this handoff
+
+- **Global Driver + FIOO:** window `6a295732-7bf8-4dd4-8a61-a576d3deb194`, START/TAKEOVER ts `1798368743.813019`. This window does not own those two directions after that START.
+- **PG Steward + temporary Result Owner:** launcher window `68704e7f-f57c-47e9-974e-2afbf420f7dd`; latest evidence-bearing owner correction/preflight update `1798369037.115979`. PG evidence in the earlier combined heartbeat `1798368769.629009` is substantive, but its Global/FIOO labels were superseded by the later START above. The later OWNER CORRECTION `1798369037.115979` is the authoritative ownership split.
+- **FQO:** unowned/inactive. No denominator-backed holdout justifies FQO work or a filter change. UR-025 remains unchanged.
+- A new incoming window must independently re-read the full Slack thread and calculate each role's age from numeric UTC message ts. Do not infer ownership from launcher/model status or open tabs.
+
+### Global Driver — main monitor BLOCKED
+
+- Kernel `zigomaro/rkb-vk-comments-monitor` ID 154177798, v35; outer run `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner run `rkb-vk-monitor-20261226T225025Z`.
+- Provider `COMPLETE`, inner `PARTIAL` at `monitor_wall_triage/provider_free_limit`, post 1290.
+- Preserve SQLite 2,654,208 bytes / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; integrity, exact run row and metrics readback were accepted in the existing receipt. Input state Dataset v10 SHA-256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`.
+- The active no-Dataset-mutation override remains in force: do not promote/publish this checkpoint, reuse Dataset v10 as a new checkpoint, or push v36. Main monitor state remains **BLOCKED**; no main kernel/Dataset side effect was made in this window.
+
+### PG Steward — Stage B accepted; Stage C NOT ACCEPTED
+
+- Same existing private kernel `zigomaro/rkb-pg-opencode-lab` ID 155273942, version 12; input `zigomaro/rkb-pg-checkpoints@1188`, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, base sequence 66843. Official Kaggle CLI 2.2.4 read back exact version `/12` to a new local directory; all six downloaded JSON receipts embed `kernel_version=12`. No v12 repeat push or v13 push was made.
+- Stage B receipt SHA-256 `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`; PG17.11, pgvector0.8.4, `pg_verifybackup` exit0, read-only SQL in database `rkb` as `rkb_reader` exit0, and clean PG stop:
+  - `control_verified.json`: `499503ec34945f6cd4de139a4c07df134ecaa44e6aee022bc1c6c7a9af73ef87`
+  - `pg_verifybackup_completed.json`: `e5e85078dde948d9c9efc70a969a0fa1e43d75f2bd9e4de6294b19071e734df0`
+  - `postgres_started.json`: `af8b3624d7bcd6fad73710af4dfb63520fbb859bc6081908f4dcd57544ef95b4`
+  - `postgres_read_only_sql_probe.json`: `0bb39d95ba01fa0672b94c8ae3d98b1b9f2323950916795310890b53a81e2bc0`
+  - `postgres_stopped.json`: `104551b15d7c5ae94c86428d5fbb324003d3cbe46e3755b91ad370f4eed5b6ff`
+  - `stage_b_native_pg_runtime.json`: `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`
+  - kernel log: `ee2c82c11c304417f67f019ea3c43564ad2a2f53dd90f4b4e405f0756f3a94d3`
+- The separate metadata probe against database `postgres` reports the absent `rkb_v4.schema_migrations` there; it does not invalidate the successful read-only application probe against database `rkb`.
+- **Concrete Stage C root cause:** source review of the complete v12 final Notebook cell shows `finally` calls `pg_ctl ... stop` immediately after `postgres_read_only_sql_probe`; v12 contains no OpenCode invocation before the stop. Therefore PG cannot be used later by an independent OpenCode tool call. Stage B success is not Stage C acceptance. No real same-run OpenCode→local CLI→SQL→passage/source-ID→same model turn receipt exists.
+- Existing Stage C worktree remains `mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, exact HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`. Only three untracked candidate files were present; no files were changed in this window:
+  - CLI `scripts/production/rkb_pg_search_cli.py`: SHA-256 `64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe`
+  - OpenCode custom tool `.opencode/tools/rkb_search.ts`: SHA-256 `c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972`
+  - tests `tests/test_rkb_pg_search_cli.py`: SHA-256 `26e0f0d1b1c7d0a1510e95b2e7d650152a37ad604f163d4d5ef4dfc7cb9b5d75`
+  These delegate to existing `regional_knowledge.kaggle_search.fused_search` (SHA-256 `d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58`), not a second backend. Prior focused tests were 20 passed / 1 skipped; no live same-turn acceptance. No new Notebook candidate was prepared and no code change was made.
+- **Next PG step:** continue the same Stage C worktree. Only after a valid existing provider/consumer admission is evidenced, prepare one source-pinned Notebook version that keeps this exact PG process live through the real OpenCode custom-tool call and then runs the existing clean stop. Validate Notebook, metadata, Dataset input sequence/hash, tests and launch-intent before one push. Do not add a new MCP/HTTP server, DB backend, scheduler, queue, retry or recovery path.
+
+### Temporary Result Owner / provider admission — BLOCKED
+
+- Complete content search of `ai-resource-control` main HEAD `cf2792ee99a4adbcd01055205597fbecd161d9e0` scanned 51 files / 336,514 bytes and returned zero `rkb-comments` matches. The separate workload-admission checkout HEAD `f31738077dc4ad3f1e141a9eb252f84bce7d5379` scanned 39 files and also returned zero matches. Both inspected worktrees were dirty; neither was modified. These reads do not prove absence from every external runtime, but no repository-backed consumer admission/policy was found.
+- Local OpenCode CLI is version 1.18.31; its config parser accepted both tested callback configuration shapes, but this is not provider authorization. Loopback callback ports 19876/19877/19878 were all not listening at read time. No provider/model API request was made and no credential was read or moved.
+- Model lab remains blocked pending exact `rkb-comments` consumer identity, model/provider/account scope and numeric policy in the existing control plane. Do not use another workload's key or alias; do not pass controller service credentials into Kaggle. Only proceed on the exact authorized route. The model portfolio tournament remains deferred until the Stage C same-turn path and model admission are real.
+
+### FIOO — NOT GRADUATED (reference for next owner)
+
+- Current host catalogue: 96 OpenCode models, 9 marked `free=true`; zero runtime-verified and no `verifiedAt`. Catalogue status is not Kaggle/runtime/task compatibility.
+- Existing Notebook text pool is dynamic when catalog discovery succeeds; the per-model `provider_free_limit` transition is covered by a quota→fallback unit test. The vision pool still has a cap of two; vision runtime/capability is unverified. No inference/quota probes were performed by this window.
+
+### Safety and goal state
+
+VK writes/comments/posts/replies = 0; paid inference = 0; provider/API calls = 0; credentials read/transferred = 0; production PG writes = 0; Dataset mutation/promotion = 0; ACL changes = 0; PR merge/deploy = 0. Overall goal remains active/incomplete: `goal_done=false`.
+
+
+---
+
 ## Deferred future role — Retrieval Quality Steward (not active)
 
 The project will likely need a dedicated Retrieval Quality Steward after Stage C acceptance. This is **deferred, unassigned and not part of current PG ownership**; do not activate it or divert the Stage C owner.
