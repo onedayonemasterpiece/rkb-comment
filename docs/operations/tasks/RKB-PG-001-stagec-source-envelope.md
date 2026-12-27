@@ -129,3 +129,26 @@ The task is not DONE if the Notebook fits but Stage C is not proven. If SaveKern
 **Official provider receipt:** authenticated `zigomaro` CLI 2.2.6, project `mira-rkb-local-binding-20261206`: push exit 0, ordinary output “Kernel version 18 successfully pushed.” Immediate exact `kernels status zigomaro/rkb-pg-opencode-lab/18` exit 0 = `KernelWorkerStatus.QUEUED`. Exact operation ID is not exposed. Launch-intent SHA256 `2e36d238c98462afa18b711bff7c747793026648c03c5121888fa0b8f5c142af`.
 
 **Next acceptance:** observe the same exact /18 to terminal; retrieve same-run logs, outputs and checkpoint; prove the actual model-originated OpenCode local custom-tool call → local RKB CLI → real read-only PostgreSQL/pgvector SQL → passage/source IDs and provenance. QUEUED is not Stage-C acceptance. Keep the existing selected snapshot/read-only consumer contract and all write restrictions. Safety remains VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credentials/ACL=0, merge/deploy=0.
+
+## 2026-12-27T23:05Z — exact v18 Stage-B evidence and repeated snapshot-prefix mismatch
+
+The exact PG Lab /18 run is provider COMPLETE, but Stage-C acceptance remains FAILED / NOT REACHED. This section supersedes any stale claim that /18 is still queued/running; it does not close the parent task.
+
+**Same-run Stage-B evidence**
+- Mounted stable Dataset: `zigomaro/rkb-pg-checkpoints`.
+- Database generation: `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`.
+- Manifest SHA256: `b0df0bac8a0661602450853550841c51f14bbe09a1dd7a0f217b9151aee49a12`.
+- Source-control SHA256: `0cef7944455548ff0c093d7603d3d36076e065704ae4a24b8fd94ad70817b29d`.
+- Manifest/control base_sequence: `70086`.
+- Physical archive: 8,903,096,320 bytes / SHA256 `abfa72e844ef3abb90430163b86c3c0a26bdbb2b71b3861e3cda5377dfbe33a7`.
+- `pg_verifybackup` passed. Stage-B receipt SHA256 `ba7966c22613e07e023201f4192a05d786e4649dcc6ad65b4d9512ca076fe5bf`: complete; `journal_replay=false`; production PG writes=0; read-only SQL ready.
+- Critical counterexample: read-only SQL receipt SHA256 `ecabca55e746fc7ff10cf54dc59881b946c959f738dbab5ca0bbc1834af451c6` reports `rkb_reader` / database `rkb` / `transaction_read_only=on`, same generation, PG17.11 / pgvector0.8.4 / schema49, but actual `rkb_v4.recovery_state.applied_seq=70104`, 18 greater than pinned base_sequence 70086. Thus Stage B proves bootstrap/startup and role access only; the physical DB image is not the selected immutable prefix and is NOT acceptable to the CLI.
+- Existing CLI SHA `d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07` requires exact `applied_seq == snapshot.base_sequence` at startup and the same-transaction snapshot guard. Preserve strict fail-closed `postgres_snapshot_mismatch`; do not accept the higher cursor or weaken the guard.
+
+**Known source root / no duplicate CLI task**
+- Root Worklog already records the same physical capture defect on 2026-12-27 18:42–18:47Z: old Stage-B v12 snapshot 66843 vs actual 66850; exact equality was added to the CLI and the later same-transaction guard. The existing `fused_search` APIs do not expose a per-revision sequence cutoff, so post-base sequence content cannot be relabelled in-snapshot.
+- Source `src/regional_knowledge/kaggle_pg_snapshot_native.py`, SHA256 `012f93e1a4b1ead0f0ad31f2353414f869af1c44b8af8d28282067e3eaa79856`: `NativeSnapshotFactory.capture()` reads expected_sequence under prefix guard, releases it before `pg_basebackup`, allows post-backup `applied_seq >= expected_sequence`, then stores the pre-backup expected_sequence in manifest. A physical archive can include concurrent committed APPLIED operations beyond the source-control prefix. This /18 result repeats that known root cause. Fix the existing capture/manifest contract under this PG task; do not make a second CLI Problem Key or relax reader acceptance.
+- A separate Stage-C failure happened even earlier: `stage_c_opencode_search_failed.json` SHA256 `f4c6f0b4ea91d72a4df8ea7f640d4161b99d2a3e08763cc631f8db601d2e9113` reports `FileExistsError` on already-existing `.opencode/plugins/rkb-search`, `tool_invocation_count=0`. No model-originated tool invocation, CLI query, SQL search or passage/source result occurred. The current builder/plugin-parent mkdir lies in this task's scope; apply only the smallest correction proven by this exact error and retain the pinned 252-member source package.
+- Current read-only acceptance state: Stage B COMPLETE; snapshot exactness FAIL; Stage C NOT REACHED; actual passage/source IDs UNKNOWN. Preserve these as separate states, never compress into COMPLETE.
+
+The recurring window `793d7e80-d9f7-4ed5-8c0e-9967f7e90101` performed only source/read-only receipt inspection; no PG source, test, Notebook, Dataset, provider or production DB mutation occurred. PG-004 remains separately DISPATCHED under request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004` / Launcher job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`; latest status lookup "Job not found" leaves delivery UNKNOWN and must not be duplicated.
