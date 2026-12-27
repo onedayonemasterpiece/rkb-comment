@@ -1,3 +1,34 @@
+# CURRENT OVERRIDE — 27 December 2026 14:18Z — dual Notebook overdue; red-alert priority correction
+
+This owner correction supersedes the older priority ordering in the 13:53Z and earlier CURRENT OVERRIDE sections below. The one-hour alert was already open at Slack 1798378870.358279; the subsequent 14:13Z takeover selected FQO exclusion review as PRIMARY while both kernels remained overdue. That was a priority-policy violation. Owner correction was posted to the canonical thread at Slack 1798381116.810989.
+
+## Exact official Kaggle CLI readback (2026-12-27 14:16:02.901Z)
+
+- Main monitor zigomaro/rkb-vk-comments-monitor (kernel 154177798): kernels list --mine reports lastRunTime 2026-12-27T11:38:00.230Z; kernels status = KernelWorkerStatus.COMPLETE. Elapsed since last run at the readback: 2h38m02s. Existing accepted source/run baseline remains v36, inner rkb-vk-monitor-20261227T113818Z PARTIAL; exact checkpoint SQLite 2,936,832 B SHA256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd; Dataset v12 READY/readback_exact=true. Do not rerun v36 or republish v12.
+- PG Lab zigomaro/rkb-pg-opencode-lab (kernel 155273942): kernels list --mine reports lastRunTime 2026-12-27T10:02:52.760Z; kernels status = KernelWorkerStatus.COMPLETE. Elapsed since last run at the readback: 4h13m10s. Existing accepted baseline is v12 Stage B only; Stage C local OpenCode tool→CLI→SQL→passages remains NOT ACCEPTED.
+- The official DevCoveer CLI route itself is readable: both target-specific kernels status commands and kernels list --mine --format json --page-size 200 succeeded under profile zigomaro. The separate Kaggle MCP kernels.get denial is not the reason to stop using this official route. A prior push authentication error is not proof of a current accepted push; no new push is evidenced by this readback.
+
+## Binding priority correction
+
+Both target clocks are RED. PG Lab is the older overdue target and is first P0 focus; PG Steward owns its own next changed Lab version and exact dispatch/readback. Global Driver advances Main independently; unfinished PG Stage C does not block a safe main monitor/crawler increment whose own gates pass. If separate executors are available, both proceed concurrently. FIOO/FQO rotations, optional audits and broad reviews are subordinate unless their exact action directly removes one target's launch blocker. The 14:13Z choice of unrelated FQO audit as primary must not be repeated.
+
+Each 10-minute window must take a concrete launch-directed action for every overdue target it owns. Once a genuinely changed, source-pinned candidate has passed tests and its checkpoint/workspace/security guards, make a real push attempt in that window via the existing authorized RKB CLI route. Each elapsed overdue hour requires a real improved-version push attempt whenever a newly changed, tested, guard-valid candidate is available. Capture exact dispatch stage/error/operation ID. Do not repeat an identical failed dispatch blindly; correct the proven failure or resolve the authority boundary using only the existing authorized route. Never no-op push, duplicate ACTIVE/UNKNOWN same-kernel operations, bypass workspace guards or weaken the candidate RKB evidence gate. A BLOCKED state is not closure or permission to choose unrelated work; preserve P0 across handoffs until the exact improved version is accepted and observed QUEUED/RUNNING.
+
+## Current delivery state
+
+The persistent rkb-comments goal remains active, one comments lane, 10-minute interval, four existing roles unchanged. Updated live goal prompt at 2026-12-27T14:19:42.569Z now contains explicit P0 precedence and has removed the active four-hour grace wording. It created a normal successor window job fbe8f505-fda1-4b86-9124-9d80a8d34819 at 14:19:17.440Z; this is a ChatGPT window delivery, not a Kaggle Notebook launch. Device Mayak was online with runtime integrity OK at last check. This override makes no claim that a new kernel version was launched.
+
+## Immediate next actions
+
+1. PG Steward: inspect exact v12 Stage-B output and current committed Stage-C source/tests; isolate the remaining Stage-C runtime boundary and prepare a changed, pinned PG Lab Notebook. Use the existing authorized RKB CLI launch/readback route only. Make the actual push as soon as the changed candidate is test- and guard-valid; otherwise name exact pre-dispatch/provider error and next executable correction.
+2. Global Driver: independently inspect exact Main v36 failure and the current source/runtime state; do not let PG Stage C be a blanket blocker. Determine the smallest safe existing monitor/crawler increment that respects source, no-write, checkpoint, quality and provider gates; test, assemble, and push as soon as guard-valid. Do not invent a crawler-only mode or claim one without source evidence.
+3. Keep FIOO/FQO useful only as direct unblockers of these two P0 launches until both have a new improved version observed QUEUED/RUNNING; then resume the existing role rotation.
+4. Continue recording CHANGE START / CHANGE RESULT in Slack and Worklog and preserve the exact branch/worktree/HEAD, test receipts, Notebook pins and dispatch IDs.
+
+Safety unchanged: VK writes0, paid inference0, credentials/ACL changes0, production PG writes0, no Dataset mutation, no PR merge/deploy. No Kaggle push/run was performed by this audit/priority correction itself.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 13:53Z — window 6da0455e-4992-4a37-892c-5a7bf5e61c5c closed; Global/FIOO relinquished; PG assigned to successor; main BLOCKED
 
 This close supersedes the role-holder portion of the immediately previous 13:50Z override. Canonical Slack RESULT/relinquish is `1798379601.200179`; PG owner correction is `1798379591.069329`.
