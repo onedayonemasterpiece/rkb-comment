@@ -1,3 +1,29 @@
+# CURRENT OVERRIDE — 27 December 2026 13:07Z — window 17a1856e-9ae4-4f95-87f6-123bfb90a78f — v36 terminal PARTIAL; main NOT RUN-READY; PG Stage C NOT ACCEPTED
+
+Supersedes the previous CURRENT OVERRIDE below. Canonical Slack RESULT/HANDOFF/relinquish: `1798376836.224239` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798376836224239?thread_ts=1798199123.337329&cid=C0C8RT9JB2P). This window has relinquished Global Driver, PG Steward and FIOO; the next delivered comments window must TAKEOVER each still-required role with no live holder. FQO remains inactive/unowned without denominator-backed holdout.
+
+## Main monitor
+Exact watcher `job_a19a924550068be7dd667376` terminal: kernel `zigomaro/rkb-vk-comments-monitor` id 154177798 version36; provider COMPLETE, version-qualified outputs downloaded exit0, missing_files=[]. Outer `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z` PARTIAL / `completed_with_errors`. SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. Dataset v12 READY/readback_exact=true; intent SHA256 `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`; do not republish v12 or rerun v36.
+
+Value: wall 28 pages/2,645 items/28 new posts/24 new sources; crawler 17/20 samples complete (community 7/7, profile 10/13); post triage 22/26, source triage 17/17; four triage_error posts all `provider_free_limit`; queue87 (50 pending/17 claimed/20 abstained), duplicate pairs0, UR-025 failures0; VK writes/effects0. Text inference 48 attempts=39 inference_ok+9 provider_free_limit across 9 candidate models; each saw at least one quota rejection, but that is not proof every eligible free task/model pool is exhausted or quota reset. VK requests69/80.
+
+**Decision: BLOCKED / NOT RUN-READY.** No v37, no cap increase, no repeated v36. Main required local PG path still has zero real OpenCode-originated tool calls/SQL/passages.
+
+## PG/OpenCode
+Only accepted result is Stage-B v12: native PG17.11/pgvector0.8.4, pg_verifybackup exit0, read-only SQL as rkb_reader, application_read_only_ready=true, clean PG stop. Stage-C NOT ACCEPTED.
+The `provider-v13-reconcile-current` and `provider-v14-reconcile-current` output folders contain receipts with `kernel_version=12`, Dataset v1188, the same v12 timestamps and exact Stage-B receipt SHA `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`; they do not prove v13/v14 runs. Keep those outcomes UNKNOWN; do not retry based on slug-level status.
+Candidate worktree: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, tracked digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef`. Thin CLI SHA `cd9c2e36d49540aec90480b219910d5666da7a3a13dbddf4be339e016aec99dd`, plugin SHA `8a49df5787efa677359d851aa5b72b10359d9a4e250269963bebc179b801550e`, CLI tests SHA `bbae1a5bd456e9e19d8b67dace163168c545105cfe23cf82ecac56d2bad1d693`; 13/13 focused tests from operation `op_d8381640e8db66960bbb41ac`. Candidate files remain untracked; no commit/push.
+
+Main PR #1 pins: branch `chatgpt/restore-kaggle-control-plane-20261222`, Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, standalone module blob `a6c27566acfb8b974271ba696f8472c351c584cc`. Notebook currently Python-prefetches RKB search before a separate OpenCode assessment; parser `parse_opencode_json_events()` reads text parts only and drops `tool_use`. Next Stage-C work: integrate candidate local CLI/plugin into the *same* existing OpenCode v2 invocation, collect completed `rkb_search` tool_use and correlate part.id/messageID/sessionID to CLI IDs; derive allowed passage IDs only from returned evidence; preserve strict assessment validation. Reuse existing signed-out OpenCode config, websearch=false, WebFetch denied and `/tmp/rkb-opencode-triage` workdir. Keep `no_passages_in_snapshot` UNKNOWN; never promote an empty or incomplete snapshot search to corpus-wide not_found.
+BGE loader default may fetch pinned HF model when no prepared_model supplied. Stage-B v12 Notebook has no model_sources and only the PG dataset; internet is enabled. Offline cache/model runtime is UNKNOWN; no BGE load was run. BGE only in Kaggle; no local model fallback on DevCoveer.
+
+## Next action
+Incoming window: first full canonical Slack thread read; then this override; TAKEOVER Global/PG/FIOO if still unowned. Keep FQO inactive absent holdout. Main run stays NOT RUN-READY. Advance separate Stage-C PG Lab with the exact existing CLI/plugin and same-call OpenCode tool→SQL→passages evidence before integrating to main monitor. No duplicate kernel/version or Dataset side effect.
+
+Safety: VK writes0, paid inference0, credentials/ACL changes0, production PG writes0, merge/deploy0. `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — manual continuation — v11 checkpoint verified; v36 RUNNING
 
 ## Live execution snapshot — 2026-12-27T12:07:12.000Z
