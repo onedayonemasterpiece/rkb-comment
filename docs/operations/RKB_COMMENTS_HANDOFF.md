@@ -11,6 +11,11 @@ This override is authoritative for the immediate Main/PG delivery state. Older o
 - No Main v37 Notebook was built, pushed, or observed QUEUED/RUNNING. A local candidate materialization attempt via the approved project artifact-fetch action received HTTP 404 from raw GitHub, operation op_6d8995ab5b0751625514dc82. Exact project file_stat reads confirmed both candidate paths do not exist; root tracked workspace digest remains 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. However Direct Ops recovery_snapshot still reports that operation outcome_unknown and safe_to_start_new_side_effect=false. Do not bypass this guard or retry the same fetch.
 - Next Main action: resolve that exact recovery operation through the existing guarded recovery path; materialize the exact PR commit bytes using an approved method; build a changed v37 candidate from the preserved v36 checkpoint + Dataset v12; reconcile exact notebook/module/metadata/launch-intent pins; then one official regional-knowledge-base / zigomaro Kaggle push and version-specific v37 QUEUED/RUNNING readback. The locator change is not yet included in any launched Notebook.
 
+
+### Main source availability correction — 16:21Z
+
+The preceding raw.githubusercontent project `artifact_fetch` failure (operation `op_6d8995ab5b0751625514dc82`, HTTP404) was a retrieval-route failure, not missing source. The connected GitHub Contents API has now fetched both exact tested commit objects from `99d295e768dcd5cf38b538f4ddbe980820c99b51`: Notebook blob `5e1860e9b4489da57a596927db1706b0f4c08d5f` and wiring-test blob `86e297e9c79f06bf281cdcdf0def103f722803c2`. This does **not** release the local recovery guard: operation still `outcome_unknown`, `safe_to_start_new_side_effect=false`; both candidate paths were absent and the tracked root digest unchanged. Current Global Driver may use these exact API objects only through an already-supported guarded materialization path. Do not retry raw.githubusercontent or bypass recovery.
+
 ## PG/OpenCode Lab — two SaveKernel 400 responses; no accepted v15
 
 - Existing kernel: zigomaro/rkb-pg-opencode-lab /155273942. Last confirmed run remains 2026-12-27T10:02:52.760Z, provider COMPLETE; v15 has not been observed QUEUED/RUNNING.
