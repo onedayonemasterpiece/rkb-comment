@@ -1,0 +1,111 @@
+# RKB-MAIN-002 — Prove the Main OpenCode local RKB custom-tool integration path
+
+**Task type:** INVESTIGATION  
+**Problem Key:** main.opencode.local-rkb-tool-binding  
+**Normalized problem:** Main monitor triage never invokes a model-originated local RKB search tool, so the end-to-end comments product receives no actual PostgreSQL/pgvector passage or source evidence.  
+**Recognition clues:** RKB_LOCAL_SEARCH = None; bind_rkb_local_search has no invocation; local_rkb_reader_not_bound; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; no .opencode/plugins/rkb-search in the Main OpenCode project.
+
+**Priority:** P0 (directly on the end-to-end Main → OpenCode → RKB product path)  
+**Status:** IN_PROGRESS  
+**Role sponsor:** Global Driver (accountable for Main monitor integration, Notebook delivery and acceptance)  
+**Investigator / task executor:** persistent-goal-window b136126e-6529-4f72-a595-88be8aa9e5b8; task claim Slack 1798403738.395739. This is a task claim, not a Global Driver role claim.  
+**Execution mode:** analysis-only investigation in the recurring goal window; no implementation dispatch is required for this INVESTIGATION.  
+**Canonical task source:** onedayonemasterpiece/rkb-comment, default branch main.  
+**Main target:** zigomaro/rkb-vk-comments-monitor, kernel 154177798.  
+**Related PG target:** zigomaro/rkb-pg-opencode-lab, kernel 155273942; PG Steward owns its Notebook, builder, verifier and kernel side effects under RKB-PG-001.  
+**Main primary worktree:** project regional-knowledge-base, /home/dev/projects/regional-knowledge-base, branch main, HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. Existing modified and untracked paths are unrelated and must remain untouched.  
+**PG primary worktree:** project mira-rkb-local-binding-20261206, /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest 0a4c9f6780db9e38cd6ec9fcf5b22bb020429ff70d14feceffa21d2d242f61ad. This checkout is read-only for this investigation; do not touch sponsor-owned dirty or untracked content.
+
+## One primary question
+
+What is the smallest supported way for the Main Kaggle Notebook's OpenCode model process to invoke the already-existing PG Lab rkb_search custom tool, run the existing local RKB CLI and kaggle_search.fused_search against a same-run read-only PostgreSQL/pgvector snapshot, and return actual passage/source IDs and provenance — while keeping the Main Notebook under its existing 1,000,000-byte envelope and preserving the two independent Notebook execution targets?
+
+This is an integration investigation, not a second RKB backend and not permission to change either active Notebook.
+
+## Confirmed Main defect — exact accepted v37 source
+
+Accepted Main v37 Notebook:
+- Path: artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/notebooks/vk-monitor-prototype.ipynb
+- Size: 300,491 bytes.
+- SHA-256: 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae.
+- Exact search over the complete Notebook found the only bind_rkb_local_search( occurrence is its function definition (embedded source line 663); there is no call site anywhere in the Notebook.
+- The module initializes RKB_SEARCH_BRIDGE = None and RKB_LOCAL_SEARCH = None. run_opencode_rkb_screening() checks globals().get("RKB_LOCAL_SEARCH") and returns status="unavailable", reason="local_rkb_reader_not_bound" when it is not callable (embedded source around line 809).
+- Even if that binder were invoked, its searcher(query) is a Python-side prefetch call. The existing function then sends the already-fetched evidence to a separate OpenCode assessment. It does not make the OpenCode model invoke a registered custom tool.
+- Main v37's OPENCODE_TOOL_CONFIG contains only web-search/fetch deny policy; no rkb_search plugin registration is defined. OPENCODE_WORKDIR is /tmp/rkb-opencode-triage. Exact full-Notebook searches returned no .opencode/plugins, rkb-search or plugin configuration entry.
+- Same-run v37 metrics explicitly recorded rkb_search_requests=0 and opencode_rkb_model_request_attempts=0. The v37 output/receipt agrees. No actual RKB passage/source IDs were produced.
+- The current Global Driver's independent by-ID retry/fairness review is separate; do not reopen that completed analysis or add a no-op v38. The eight quota-limited new_pending rows remain a separate later Main runtime acceptance.
+
+This is a demonstrated end-to-end integration gap, not an inference from the v37 cycle's zero retry count.
+
+## Existing reusable PG custom tool — exact source evidence
+
+The separate PG worktree already contains the intended native OpenCode custom-tool path:
+
+- Plugin: .opencode/plugins/rkb-search/index.ts, SHA-256 017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4, 7,445 bytes.
+- The plugin uses OpenCode's native Plugin.define API and registers rkb_search with ctx.tool.transform(...editor.add(...)).
+- It spawns python3 scripts/production/rkb_pg_search_cli.py as a persistent local child process; the plugin explicitly has no network listener. Each invocation carries OpenCode session/message/tool-call IDs and an invocation UUID through the local newline-delimited CLI protocol.
+- CLI: scripts/production/rkb_pg_search_cli.py, SHA-256 d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07, 12,078 bytes. It reuses existing regional_knowledge.kaggle_search.fused_search, connects using the supplied local PostgreSQL socket/port as rkb_reader, starts REPEATABLE READ READ ONLY, passes the exact same-transaction snapshot_guard, and returns actual passage IDs, source IDs, locators and provenance.
+- PG-003 is DONE and sponsor-verified. Its acceptance did not execute a provider run or prove actual passage retrieval; it established only the local consumer contract. Do not treat 25/25 or 105/105 local tests as runtime product acceptance.
+- The PG-001 retry7 Notebook is locally verified but not pushed. Exact Notebook SHA-256 d22d84ccaf0246aaac4a58fc9a6304b2d2e71a3ad9b76454ddf1e2168e69bc68, 950,825 bytes; compact source payload SHA-256 a89dd309c1a61459b893e22bc2b0ec298614b805f7735cea041d0641d17d56a9, 753,724 bytes; 252 source files / 4,106,301 bytes, all hashes verified. Its dynamic two-snapshot/mismatch verifier and Stage-C 105-test suite passed. PG kernel 155273942 is still QUEUED on v14; retry7 must not be pushed until that exact operation is terminal. PG Steward retains all PG source/Notebook/provider writes.
+- Retry7 currently extracts the exact source tree under /tmp/rkb-pg-opencode-v15, not /kaggle/working. Its kernel metadata currently has kernel_sources: []. The PG kernel does not currently export the compact archive as a Notebook output artifact.
+
+## Platform facts and current limits
+
+- Main v37 Notebook is 300,491 bytes. The retry7 Base85 projection of the PG source bundle is 942,155 bytes; embedding it verbatim in Main would total 1,242,646 bytes, exceeding the existing 1,000,000-byte Notebook envelope. Do not solve this by bypassing the size contract or pruning the verified 252-file manifest.
+- Kaggle's current Notebook documentation states that output files saved under /kaggle/working are retained as Notebook outputs and can be added as data sources to another Notebook (the documentation describes up to 20 GB of Notebook outputs). It also states that a consumer Notebook mounts such inputs under /kaggle/input: https://www.kaggle.com/docs/notebooks.
+- Official Kaggle CLI metadata supports kernel_sources entries of the form "username/kernel-slug"; its unit test verifies that these map into the provider's kernel_data_sources field: https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md and https://github.com/Kaggle/kaggle-cli/blob/main/tests/unit/test_kernels_push.py.
+- This establishes a supported artifact-sharing route in principle, not the exact mount path or current availability of a PG output: the actual retry7 archive is not yet surfaced in /kaggle/working, and the v14 run has not reached terminal output. The Main consumer's mounted input path must be discovered from its actual runtime rather than hard-coded from this investigation.
+- A kernel output is data, not a live process or socket. The PG plugin uses a local Unix-socket path from RKB_PG_SOCKET_DIR and has no network listener. Main must not assume it can connect to the PG kernel's live /tmp socket or reuse that process. The Main kernel would need to start its own local PG runtime from its own attached copy of the stable Dataset snapshot, then pass that same-run socket/port and derived SNAPSHOT_INFO to the exact CLI. Reuse the PG Lab's existing bootstrap/restore/search implementation rather than building another retrieval backend.
+- Candidate architecture to test: (1) after the current PG v14 operation is terminal and the retry7 result is accepted, the PG owner exposes the already-tested compact source archive and source-pins manifest as a small /kaggle/working output; (2) Main metadata attaches zigomaro/rkb-pg-opencode-lab through the supported kernel_sources field; (3) Main locates and verifies the mounted archive, places the exact plugin/CLI/source files in OPENCODE_WORKDIR, and boots its own same-run local PG reader from the mounted stable Dataset; (4) OpenCode itself invokes rkb_search and the existing CLI executes real read-only SQL. This is a hypothesis, not a delivered result.
+
+## Competing hypotheses
+
+1. **Kernel-output reuse is the smallest viable source transport.** The compressed PG bundle can be exported once as a Notebook output and mounted by Main as a kernel source, avoiding a second embedded copy and avoiding a Dataset publish.
+2. **The PG kernel's output is insufficient for Main runtime.** The source code can be shared, but the local PG process/socket is kernel-local; Main must also execute the existing restore/Stage0 startup in its own kernel using the same stable Dataset slug and derive its own snapshot identity.
+3. **The existing Python binder can be made callable with a very small change.** This may reduce the current local_rkb_reader_not_bound counter, but it does not satisfy the product criterion because search would still happen in Python before the model call rather than through an OpenCode custom tool. Do not accept it as end-to-end completion.
+4. **A different existing artifact/transport route is simpler.** Consider only already-supported platform paths; do not add a new service, network listener, queue, registry, cache or second retrieval backend.
+
+## Bounded investigation plan
+
+1. Preserve exact Main and PG worktree pins and current role separation. The Global Driver owns Main Notebook/kernel; PG Steward owns PG Notebook/builder/verifier/kernel. This task writes only its own packet and the task-index row; all source/runtime work remains read-only.
+2. Inspect the existing PG bootstrap and Main OpenCode startup contracts to map: snapshot input, local PG startup/restore, socket and port, snapshot-info file, plugin discovery directory, CLI process environment, model tool invocation, and receipt parsing.
+3. Confirm from the exact PG runtime whether the compressed bundle can be copied to /kaggle/working without rebuilding or mutating the Dataset. Do not modify the active v14/retry7 PG candidate. The PG owner must first finish the same-kernel v14 run and deliver retry7.
+4. After a PG output artifact exists, determine the exact Main kernel_sources input mount path and verify the source archive/pins from a real Main runtime. Until that occurs, keep the exact path UNKNOWN.
+5. Confirm that Main's own PG process can be started using the existing Stage0/bootstrap/restore mechanisms without changing PG semantics, credentials, production DB state or Dataset. The process must be local to Main; do not rely on the PG kernel's socket.
+6. State the smallest ordered code/Notebook changes and their owners. If the route is feasible, register linked implementation child tasks in canonical main (PG output export owned by PG Steward; Main custom-tool integration owned by Global Driver), each with an exact writer scope, baseline, distinguishing regression, one-shot executor requirement and runtime acceptance. If a simpler existing path is proven, use it instead. If the route fails, record the exact failed boundary and next least-cost alternative.
+7. Do not create a child implementation packet before the specific source/output/runtime boundary is evidenced. Do not make a candidate-level evidence claim until one Main run proves the complete path.
+
+## Required distinguishing tests and acceptance
+
+- **Source transport:** one PG terminal run writes the source archive and its exact manifest/pins to declared Notebook outputs; a Main run with kernel_sources can see and read those files from its actual /kaggle/input mount. Record exact output file names, byte counts and SHA-256; no numeric kernel-version prerequisite is introduced.
+- **Package fidelity:** source archive matches the exact accepted PG source bundle; all 252 member paths and SHA-256 hashes match the manifest; archive mismatch fails before PostgreSQL or model call.
+- **Main-local runtime:** Main starts its own local PG runtime from the mounted stable Dataset, derives identity/coverage from its actually mounted manifest/control/archive, connects locally as rkb_reader in REPEATABLE READ READ ONLY, and passes the existing same-transaction snapshot_guard.
+- **Native OpenCode call:** the Main OpenCode process discovers the exact rkb-search plugin under its actual OPENCODE_WORKDIR; a real model call emits exactly one completed rkb_search tool event with the actual invocation/session/message/tool-call IDs. No Python prefetch or mock substitutes for this event.
+- **Real retrieval result:** the exact CLI runs real SQL against the Main-local PostgreSQL/pgvector snapshot and returns actual passage IDs, source IDs, locators, excerpts and provenance. Distinguish NOT IN SNAPSHOT/UNKNOWN from corpus-wide not_found.
+- **Product receipt:** same-run receipts link Main kernel/operation, OpenCode tool call, CLI invocation, executed SQL, snapshot identity, passage/source IDs, candidate decision and evidence use. No separate mandatory comment-value-explanation stage.
+- **Size and continuity:** Main Notebook remains <=1,000,000 bytes; no existing dirty/untracked workspace changes are removed or overwritten; the two Notebook targets remain independent and are not blocked by unrelated work.
+- **Safety:** VK writes/posts/comments/replies = 0; paid inference = 0; production PG writes = 0; Dataset mutations = 0; credentials/ACL changes = 0; PR merge/deploy = 0.
+
+## Current investigation disposition
+
+**IN_PROGRESS — root defect confirmed; transport/runtime design partly verified; same-run integration remains UNKNOWN.**
+
+Confirmed:
+- Main v37 does not bind or call the local reader; exact counters are zero.
+- Existing PG OpenCode plugin and CLI implement the desired model-tool → local CLI → real SQL path at source level.
+- Kaggle officially supports Notebook outputs as inputs to another Notebook, and the CLI metadata supports kernel_sources.
+- Main cannot rely on the PG kernel's live local socket; it must own the same-run PG process.
+
+Still UNKNOWN:
+- The actual PG output bundle does not yet exist as a saved Notebook output.
+- Exact Main kernel_sources mount path for this PG kernel and its available files.
+- Whether the current Stage0/restore path can be reused with the same tested package inside Main's execution budget and notebook envelope.
+- Actual Main runtime model-originated custom-tool call and SQL/passages result.
+
+**Next action:** remain disjoint while the PG Steward completes the already-queued v14 → retry7 sequence. Then, on the next verified PG candidate that exports the compact source bundle as a Notebook output, run the bounded Main kernel_sources mount/CLI discovery test. Register the linked PG-export and Main-integration implementation packets only after that boundary passes. This investigation does not authorize or duplicate either active Notebook writer.
+
+## Evidence references
+
+- Main v37 source SHA-256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae; exact source observations and metrics in canonical Slack C0C8RT9JB2P, result messages 1798403610.441029 and 1798403612.380539.
+- PG local plugin SHA-256 017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4; CLI SHA-256 d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07; current PG candidate/queue and source pins in canonical Slack 1798403109.989289, 1798403322.592479, 1798403473.563309.
+- Official platform behavior: https://www.kaggle.com/docs/notebooks; https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md; https://github.com/Kaggle/kaggle-cli/blob/main/tests/unit/test_kernels_push.py.
