@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T18:27:00.000Z  
+**Updated:** 2026-12-27T19:12:30.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -56,7 +56,7 @@ The 10-minute recurring goal remains the broad product/research driver. It must 
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest task evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|---|
-| `RKB-PG-001` | `BLOCKED` | `NOTEBOOK_CODE` / P0 | PG Steward | Last holder window `8c221cb6-4ae1-4fbf-881b-c00425a5728e` relinquished at `1798395797.270889`; no successor; reserved `/home/dev/.local` package write untouched | [Prior PG Steward chat](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | `[RESULT / HANDOFF]` Slack ts `1798395797.270889`; no exact CLI-writer request/job/operation/write receipt, numeric kernel current_version_number UNKNOWN; PG candidate pins/worktree preserved | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Obtain the exact existing user-scope CLI-writer receipt or explicit relinquish; then verify CLI >=2.2.5 and authenticated numeric current kernel version before revalidating pins and considering one guarded push. No duplicate package write or blind push. |
+| `RKB-PG-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` / P0 | PG Steward | Persistent-goal-window `457701ac-3125-474c-80d2-030b6c34b6e6` (self-executed); task claim + change start Slack ts `1798398731.813029`; prior `/home/dev/.local` package-writer reservation remains separate and unresolved | [Current PG Steward chat](https://chatgpt.com/c/6b3160db-96a0-83eb-920e-18f05cbb156c) | `[TASK CLAIM + CHANGE START]` Slack ts `1798398731.813029`; retry4 pins/tests preserved; per-query in-transaction snapshot guard being wired; writer terminal receipt and numeric kernel version still UNKNOWN | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Pass the existing `fused_search(snapshot_guard=...)` into local CLI with exact generation/sequence check and distinguishing regression; rerun focused/full suites and rebuild from exact source pins. Keep package write and provider push blocked until the reserved writer is terminal/relinquished and official numeric `current_version_number` is authenticated. |
 
 ## Closed P0 tasks
 
