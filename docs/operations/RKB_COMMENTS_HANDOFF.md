@@ -1,3 +1,27 @@
+# CURRENT OVERRIDE — 27 December 2026, 15:16 EET — RKB retrieval model lab added
+
+## Retrieval model lab / temporary Result Owner
+
+- New charter: [RKB retrieval model lab](RKB_RETRIEVAL_MODEL_LAB.md), committed on the active PR branch. This is a temporary Result Owner responsibility within rkb-comments/comments, not a permanent role or new team. The holder owns the comparative decision and evidence handoff.
+- The next incoming comments window must read the canonical Slack thread and this Handoff, check exact role liveness, and explicitly take the temporary Result Owner lane only if free/stale. Do not silently displace an active PG Steward or duplicate their Kaggle work. The current lab Result Owner is not yet claimed by a new Launcher job in this handoff.
+- The role begins with provider/API and controller preflight, test-set preparation and safe transport review. It can proceed on non-overlapping work while the existing PG Steward finishes Stage C. Actual model-to-PG comparisons require a live/restored rkb database plus the real OpenCode-originated tool → local CLI → SQL → passage/source-ID call path.
+- PG Stage B is now **PASSED** for the already-pushed exact kernel v12. Canonical Slack result: `1798366191.543289`; kernel `zigomaro/rkb-pg-opencode-lab` ID `155273942`, notebook version 12, input `zigomaro/rkb-pg-checkpoints@1188`, base sequence 66843. Fresh receipts report PG17.11, pgvector0.8.4, `pg_verifybackup` exit0, read-only SQL in database `rkb` as `rkb_reader`, and clean PostgreSQL stop. The separate `postgres`-database metadata probe failed because `rkb_v4.schema_migrations` is absent there; this does not negate the successful `rkb` probe.
+- PG Stage C remains **NOT YET ACCEPTED**: no proven OpenCode-originated invocation of the local RKB CLI/custom tool returning real passage/source IDs to the same model turn. Do not state that the full PG→OpenCode retrieval path works until an attributable receipt proves it. Since v12 stopped PostgreSQL cleanly, do not assume the DB remains live between trials; each trial must demonstrate how the exact restored snapshot is started and made available.
+- Do not repeat v12, push the same uncertain kernel, or use stale receipts. Reconcile exact run/version through the official Kaggle route before any further side effect. Existing PG Steward work remains the single owner of that kernel and its operation.
+
+## Model/API preflight finding
+
+- Google documents function calling for `gemini-3.5-flash-lite` and Gemma 4 26B A4B IT; the latter's managed Google Cloud route is `gemma-4-26b-a4b-it-maas`, global, with SSE streaming.
+- Gemini Live is a separate optional AUDIO + transcription arm, not a text-only API. Do not set TEXT-only response modality for conversational Live models. The documented session compression controls go up to 128,000 tokens; do not hard-code a remembered 64K figure.
+- Live is not quota-free. Ordinary Google requests and Live leases use distinct accounting paths within the one existing resource-control authority.
+- RKB-comments consumer binding and exact model policies have not yet been verified. No inference request is authorized until the exact consumer identity, model/provider/account scope, numeric policy and private SDK/trusted-host route are proven.
+- The private events-bot Kaggle secret-transfer helper was inspected. It uses two private per-run datasets (encrypted payload and separate Fernet key), but its cleanup suppresses errors and does not read back deletion. Copy its transport pattern only if separately approved; improve cleanup to verify both datasets absent. It is not a quota controller and is not sufficient authorization.
+- No raw `.env` key, controller service key or Fernet material was read or copied. No model inference, Kaggle push, Dataset creation/deletion, quota reservation, production PG write, or VK write was performed by this documentation update.
+
+PR #1 remains OPEN and unmerged. This override is documentation-only. Detailed experiment design, model matrix, iterative tool contract, metrics, safety gates and external references are in [RKB_RETRIEVAL_MODEL_LAB.md](RKB_RETRIEVAL_MODEL_LAB.md).
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026, 11:44 EET (Launcher job c0731d8f-e259-4a3c-b044-28b89256ee5e)
 
 ## Current live snapshot — 2026-12-27T09:41:10Z
