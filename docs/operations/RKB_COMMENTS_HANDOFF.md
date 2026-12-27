@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — 27 December 2026, 15:16 EET — RKB retrieval model lab added
+# CURRENT OVERRIDE — 27 December 2026 — RKB retrieval model lab added
 
 ## Retrieval model lab / temporary Result Owner
 
