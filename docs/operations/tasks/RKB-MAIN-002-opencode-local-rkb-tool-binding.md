@@ -109,3 +109,16 @@ Still UNKNOWN:
 - Main v37 source SHA-256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae; exact source observations and metrics in canonical Slack C0C8RT9JB2P, result messages 1798403610.441029 and 1798403612.380539.
 - PG local plugin SHA-256 017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4; CLI SHA-256 d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07; current PG candidate/queue and source pins in canonical Slack 1798403109.989289, 1798403322.592479, 1798403473.563309.
 - Official platform behavior: https://www.kaggle.com/docs/notebooks; https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md; https://github.com/Kaggle/kaggle-cli/blob/main/tests/unit/test_kernels_push.py.
+
+
+## Runtime contract update — exact Main provider metadata and OpenCode cwd
+
+Read-only refresh against the same Main v37 worktree confirmed the integration boundary more precisely:
+
+- Latest pulled Main metadata file: `artifacts/codex/kaggle/rkb-comment/main-remote-current-20261227/kernel-metadata.json`, 735 bytes, SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`.
+- Its current `kernel_sources` array is empty. Its only `dataset_sources` are the Main key, secret and state datasets; `zigomaro/rkb-pg-checkpoints` is not currently attached.
+- In the exact v37 Notebook, OpenCode setup creates `OPENCODE_WORKDIR = /tmp/rkb-opencode-triage`, removes any prior directory, recreates it, and `_run_opencode_json()` launches the CLI with `cwd=str(OPENCODE_WORKDIR)` and `env=dict(OPENCODE_ENV or {})` (embedded source lines 227–232 and 557).
+- The actual v37 CLI command includes `opencode run --standalone --format json --model ...`. The current runtime setup does not copy an RKB plugin into that freshly created workdir; full-Notebook search for `.opencode/plugins`, `rkb-search` and plugin setup returned no matches.
+- This identifies the exact Main plugin discovery root and process environment boundary. A future Main integration must populate the native plugin path under this workdir after its clean creation and pass the local PG socket/snapshot variables into the OpenCode process environment. A separately mounted source package does not itself configure either.
+
+**Implication:** Main must attach both the PG package output (as a kernel source) and the stable PG checkpoint input Dataset, then start the PG reader locally in the Main run. The PG kernel's private socket/process is not a reusable service. Exact `/kaggle/input` mount path, PG output bundle existence and local Main bootstrap result remain UNKNOWN until a real provider run exposes them.
