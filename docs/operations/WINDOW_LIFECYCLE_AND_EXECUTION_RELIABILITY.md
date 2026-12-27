@@ -2,16 +2,18 @@
 
 **Status snapshot:** 27 Dec 2026, 16:34 UTC. This document consolidates task-first recurring-window, role-ownership and Notebook-delivery rules. One static Markdown task registry is now the current work index; Slack, Worklog and current Handoff remain evidence/coordination records. This adds no runtime scheduler, queue, lease, watchdog or service.
 
-## 0. Task-first window entry
+## 0. Full-team startup with task-first routing
 
-The first project read is `docs/operations/IMPLEMENTATION_TASKS.md`, followed by exactly one selected implementation packet. The task registry selects the work; the packet carries its detailed context. Do not require a complete Slack-thread read, full Worklog/Handoff restore or broad repository archaeology before the first implementation action.
+The first read-only routing artifact is `docs/operations/IMPLEMENTATION_TASKS.md`, followed by the single selected task packet. This selects the work without a status-history crawl; it does not authorize a claim or side effect.
 
-After reading the packet, perform only three narrow reconciliations:
-1. **Ownership:** read the named task's claim and replies since its recorded evidence timestamp. A task-specific evidence update <=5 minutes old keeps the overlapping write with that holder; an explicit handoff without successor releases it immediately. If stale, claim takeover after checking the exact external job/operation.
+**Before any project action**, fully read the canonical Slack thread `C0C8RT9JB2P`, root `1798199123.337329`, through all pages/cursors until no more messages remain. Then read this lifecycle document and only the first `CURRENT OVERRIDE` in `docs/operations/RKB_COMMENTS_HANDOFF.md`. Do not begin with old Handoff history. This restores the owner's explicit team-state correction while keeping the task registry as the first task-routing read.
+
+After that startup, perform focused reconciliations:
+1. **Role/task ownership:** check Global Driver, PG Steward, FIOO and FQO independently, then the selected task claim and replies newer than its evidence timestamp. Evidence age comes from numeric Slack ts converted to UTC epoch. A task-specific evidence update <=5 minutes old keeps the overlapping write with that holder; an explicit handoff without successor releases it immediately. If stale, reconcile the exact external job/operation before takeover.
 2. **External state:** read the exact target kernel/version/run/operation named by the packet. ACTIVE/UNKNOWN blocks only a duplicate action on that same target; prepare/test disjoint work in parallel.
 3. **Workspace:** inspect the exact packet worktree, path, branch, HEAD, digest and changed files before writing. Continue the same target worktree; preserve every dirty/untracked path.
 
-If one packet fact is stale, update that fact and continue. Do not restart the full research process. When the packet has a concrete next action, execute it in this window. Handoff is not a substitute for implementation.
+If one packet fact is stale, refresh that fact and continue. Do not restart broad repository archaeology or bulk-read historical Worklog/Restore Context. When the packet has a concrete next action, execute it in this window. Handoff is not a substitute for implementation.
 
 ## 0a. The task layer supplements the four-role operating model
 
@@ -39,7 +41,7 @@ A claimed job without a chat_id is transitional, not a dead window. A tab marked
 
 ### Window entry and exit
 
-1. **Entry:** read IMPLEMENTATION_TASKS.md and one packet when a concrete task is open. Then check only the relevant role holder, exact external operation and target worktree. If no task is ready for this window, continue the existing role-led discovery and product-value loop; the role system does not stop when the registry has no READY rows.
+1. **Entry:** read IMPLEMENTATION_TASKS.md and one selected packet as routing context, fully read the canonical Slack thread, then read this lifecycle document and the first CURRENT OVERRIDE in Handoff before any project action. Check all four role holders independently. If no task is ready for this window, continue the existing role-led discovery and product-value loop; the role system does not stop when the registry has no READY rows.
 2. **Reconcile:** check only the relevant task owner and target. Consult other role holders only when the task overlaps their work; do not build a full role table at every startup. Reconcile the exact provider operation by kernel/version/run/operation ID before a side effect.
 3. **Claim:** no holder, evidence older than 5 minutes, or a handoff without successor makes that role available to the next arriving window. Compute heartbeat age from the Slack message timestamp (ts) as an absolute UTC instant; do not infer it from rounded prose timestamps, EET labels or a different window's report. A role explicitly relinquished with no successor is immediately unowned. Take only the roles needed; do not bundle all roles when other windows can hold them. Post a primary focus and why it is disjoint from live work.
 4. **Work:** keep a substantive role heartbeat at most 5 minutes apart (about 4 minutes target), with evidence, current action and next test. A status-only message does not renew ownership.
