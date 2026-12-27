@@ -6616,3 +6616,33 @@ Exact v36 source module blob `a6c27566acfb8b974271ba696f8472c351c584cc`; exact N
 
 ### Change START
 Target: main monitor Notebook only. Branch `chatgpt/restore-kaggle-control-plane-20261222`, base HEAD `23003602a08961001a13a193ed9484b009155445`. Intended paths: `notebooks/vk-monitor-prototype.ipynb` and `tests/test_notebook_wiring.py`. Red/green check will execute the extracted `record_post_audit()` callback on a synthetic photo payload and verify sanitized output retains only numeric attachment owner/id/date while omitting URL/access_key and all media text/copy. Then run exact notebook wiring and monitor test suites. No routing/UR-025/prefilter policy change. No Kaggle/Dataset/VK/PG/inference/credential side effect; no merge/deploy. Result and exact final SHAs to follow.
+
+
+## 9.157 — 27 December 2026 — missed hourly P0 execution priority; owner correction
+
+### Observed failure
+
+At 2026-12-27T14:16:02.901Z, the official DevCoveer Kaggle CLI in project regional-knowledge-base, profile zigomaro, successfully returned:
+- kernels list --mine --format json --page-size 200: Main monitor zigomaro/rkb-vk-comments-monitor (154177798) lastRunTime 2026-12-27T11:38:00.230Z; PG Lab zigomaro/rkb-pg-opencode-lab (155273942) lastRunTime 2026-12-27T10:02:52.760Z.
+- Exact kernels status for both kernels: KernelWorkerStatus.COMPLETE.
+Elapsed times at observation: Main 2h38m02s; PG Lab 4h13m10s. No newer run is evidenced by this CLI readback. The existing hourly alert for both targets was already open in Slack at 1798378870.358279.
+
+The 14:13Z manual takeover at Slack 1798380794.875059 selected FQO exclusion recall as its PRIMARY focus while leaving both overdue Notebook targets as secondary carryovers. This violated the intended hourly execution priority. It is not a Launcher delivery failure: the persistent goal remained enabled, interval 10 minutes, one comments lane; the device was online. A successor window job fbe8f505-fda1-4b86-9124-9d80a8d34819 was delivered at 14:19:17Z after the updated goal was saved. That delivery is not a Kaggle run.
+
+### Root cause and correction
+
+The live goal prompt contained an older four-hour eligible-idle sentence in point 9, despite the later hourly section. The docs had a supersession note, but the live prompt did not clearly declare that the overdue target outranks FQO/FIOO rotation and general reviews. Thus the hourly alert was treated as a status/handoff item rather than a binding focus override. This window's takeover focus demonstrates that the wording was insufficiently explicit in execution.
+
+Owner correction posted to canonical Slack thread C0C8RT9JB2P/root 1798199123.337329 at 1798381116.810989. The current live goal prompt was updated at 2026-12-27T14:19:42.569Z, preserving goal id rkb-comments, one existing lane comments, the four existing roles, enabled=true and 10-minute interval. The stale four-hour sentence is now explicitly superseded. The new binding P0 rule makes overdue target execution dominant over optional FQO/FIOO work until the exact improved version has an accepted push and exact QUEUED/RUNNING confirmation. A launch-ready changed/tested/guard-valid candidate must be actually pushed in its current window; at least one real changed-version push attempt is required per overdue hour whenever such a candidate is available. BLOCKED is not closure; exact dispatch stage/error/operation ID and the next executable correction must be handed forward. No no-op, duplicate, stale guard or authority bypass is allowed.
+
+Updated documents in this branch:
+- AGENTS.md: P0 precedence and no four-hour grace.
+- docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md: removes the four-hour rule as an active SLO; defines P0 override and per-window/per-hour launch attempts.
+- docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md: makes overdue P0 precedence binding across successors and subordinate to no role-rotation loopholes.
+- docs/operations/RKB_PG_OPENCODE_LAB.md: makes PG Lab owner duty P0 when its clock is overdue.
+- docs/operations/RKB_COMMENTS_HANDOFF.md: new current override with both exact run timestamps, statuses, clock ages, owner correction and immediate next actions.
+- docs/operations/RKB_COMMENTS_GOAL_PROMPT_2026-12-27.txt: exact active goal prompt saved with the same P0 rule.
+
+### Scope and side effects
+
+No Launcher mechanics, interval, lane, role count or role boundaries were changed. No Kaggle push/run, Dataset mutation, production PG write, VK write, credential/ACL change, PR merge or deploy was performed by this audit/correction. The next agent windows own the actual source fixes and target-specific launches. Main v36 remains PARTIAL with its byte/hash-verified checkpoint; PG Lab v12 remains Stage-B only and Stage C is not accepted. Existing evidence/security gates remain intact.
