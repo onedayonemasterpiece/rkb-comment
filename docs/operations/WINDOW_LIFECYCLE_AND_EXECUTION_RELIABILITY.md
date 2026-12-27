@@ -1,0 +1,156 @@
+# RKB Comments — window lifecycle and execution reliability
+
+**Canonical copy:** repository `onedayonemasterpiece/rkb-comment`, default branch `main`. Read the registry, this document and first CURRENT OVERRIDE from `main`; feature-branch copies are non-authoritative.
+
+**Status snapshot:** 27 Dec 2026, 16:34 UTC. This document consolidates task-first recurring-window, role-ownership and Notebook-delivery rules. One static Markdown task registry is now the current work index; Slack, Worklog and current Handoff remain evidence/coordination records. This adds no runtime scheduler, queue, lease, watchdog or service.
+
+## 0. Full-team startup with task-first routing
+
+The first read-only routing artifact is `docs/operations/IMPLEMENTATION_TASKS.md`, followed by the single selected task packet. This selects the work without a status-history crawl; it does not authorize a claim or side effect.
+
+**Before any project action**, fully read the canonical Slack thread `C0C8RT9JB2P`, root `1798199123.337329`, through all pages/cursors until no more messages remain. Then read this lifecycle document and only the first `CURRENT OVERRIDE` in `docs/operations/RKB_COMMENTS_HANDOFF.md`. Do not begin with old Handoff history. This restores the owner's explicit team-state correction while keeping the task registry as the first task-routing read.
+
+After that startup, perform focused reconciliations:
+1. **Role/task ownership:** check Global Driver, PG Steward, FIOO and FQO independently, then the selected task claim and replies newer than its evidence timestamp. Evidence age comes from numeric Slack ts converted to UTC epoch. A task-specific evidence update <=5 minutes old keeps the overlapping write with that holder; an explicit handoff without successor releases it immediately. If stale, reconcile the exact external job/operation before takeover.
+2. **External state:** read the exact target kernel/version/run/operation named by the packet. ACTIVE/UNKNOWN blocks only a duplicate action on that same target; prepare/test disjoint work in parallel.
+3. **Workspace:** inspect the exact packet worktree, path, branch, HEAD, digest and changed files before writing. Continue the same target worktree; preserve every dirty/untracked path.
+
+If one packet fact is stale, refresh that fact and continue. Do not restart broad repository archaeology or bulk-read historical Worklog/Restore Context. When the packet has a concrete next action, execute it in this window. Handoff is not a substitute for implementation.
+
+## 0a. The task layer supplements the four-role operating model
+
+The task register does not replace role accountability. Global Driver, PG Steward, FIOO and FQO remain independently rotating result owners with their existing scopes, five-minute evidence liveness, takeovers, handoffs, focus rotation and review cadence. A task claim is separate from a role claim. Its role sponsor remains accountable for correctness, integration and acceptance even when a one-shot Launcher executor is assigned.
+
+The recurring 10-minute goal remains the broad product/research/coordination driver. It must keep examining the whole system and choose the least-covered bottleneck. A window may complete a verified investigation with no code change; do not create artificial code work. When evidence proves a code/runtime change is needed, convert it into a packet with a concrete primary artifact, exact next action, test and acceptance. For Notebook behavior changes, generated Notebook code is the product artifact; tests/builders/docs are supporting artifacts, not substitutes.
+
+A complete READY packet can be implemented by the current window or sent through a one-shot Task Launcher job when a disjoint executor can work in parallel. The packet/registry remain the task source of truth; the Launcher is only a delivery/execution transport. Record the request/job ID; keep `DISPATCHED` until exact delivery is confirmed, then `IN_PROGRESS`. Reconcile uncertain delivery before retrying. Do not create recurring lanes per task. The role sponsor validates and closes the packet.
+
+## 1. A window, a role and an external run are different lifecycles
+
+Never infer one lifecycle from another.
+
+| Signal | What it proves | What it does not prove |
+|---|---|---|
+| Launcher queued/claimed | Delivery is pending/in progress | A ChatGPT window exists or started |
+| Launcher sent + chat_id | Prompt was delivered to a chat | Work started or a role was claimed |
+| model_status=started/progress | The chat reported model work | A role is still owned, or an external run is alive |
+| Slack CLAIM/HEARTBEAT with evidence | The named role has an active owner | The owner's browser/job will remain alive |
+| Slack HANDOFF/relinquish | That role is released or transferred as stated | The launcher job has reached done |
+| Provider RUNNING/COMPLETE | The exact external kernel state | Outputs were transferred or inner work completed |
+| Exact output receipt + checkpoint readback | Required artifacts were received and verified | The product objective is complete unless its acceptance criteria pass |
+
+A claimed job without a chat_id is transitional, not a dead window. A tab marked closed is not proof of task completion. model_status=progress is not proof of a live role. blocked/expired/failed/needs_review must be reconciled using exact job/chat delivery evidence; do not blindly resend a possibly delivered task.
+
+### Window entry and exit
+
+1. **Entry:** read IMPLEMENTATION_TASKS.md and one selected packet as routing context, fully read the canonical Slack thread, then read this lifecycle document and the first CURRENT OVERRIDE in Handoff before any project action. Check all four role holders independently. If no task is ready for this window, continue the existing role-led discovery and product-value loop; the role system does not stop when the registry has no READY rows.
+2. **Reconcile:** check only the relevant task owner and target. Consult other role holders only when the task overlaps their work; do not build a full role table at every startup. Reconcile the exact provider operation by kernel/version/run/operation ID before a side effect.
+3. **Claim:** no holder, evidence older than 5 minutes, or a handoff without successor makes that role available to the next arriving window. Compute heartbeat age from the Slack message timestamp (ts) as an absolute UTC instant; do not infer it from rounded prose timestamps, EET labels or a different window's report. A role explicitly relinquished with no successor is immediately unowned. Take only the roles needed; do not bundle all roles when other windows can hold them. Post a primary focus and why it is disjoint from live work.
+4. **Work:** keep a substantive role heartbeat at most 5 minutes apart (about 4 minutes target), with evidence, current action and next test. A status-only message does not renew ownership.
+5. **Exit:** post a result/handoff that states what changed, exact artifacts/SHAs/run IDs, what remains UNKNOWN, next action, and whether the role is relinquished or transferred. Also call Launcher chatgpt_report(done) for that job. If the role is relinquished, it is free immediately even if the Launcher still says progress. A returning former holder rejoins as contributor until explicitly re-assigned.
+
+An external run may outlive its originating window. The successor owns observation and reconciliation of that same operation; it must not repeat the push. Conversely, an active provider run does not keep a silent ChatGPT window as role owner.
+
+### Persistent worktree continuity across role holders
+
+A window, chat, Launcher job and role holder are temporary. The physical checkout is persistent state for the continuing product target. **A new window taking over the same target must continue in the previous holder's primary worktree; it must not select or create another worktree merely because the window, agent, job or holder changed.** Role ownership/heartbeat and worktree identity are separate: relinquishing a role releases its owner, not its checkout.
+
+For RKB Comments, resolve continuity by the durable target owned by the role, not by the transient window ID:
+- Global Driver → Main monitor/crawler kernel 154177798.
+- PG Steward → PG/OpenCode Lab kernel 155273942.
+- FIOO/FQO code contributions use the primary worktree of the target they are improving; a separate contributor checkout is allowed only for a genuinely disjoint change and must be explicitly handed back/integrated by the target owner.
+
+**At every START/TAKEOVER:**
+1. From the selected task packet, take the exact prior DevCoveer project/worktree ID and physical path, branch, last recorded HEAD/digest and outstanding changed paths. The task packet is the target continuity map; Slack/Worklog/Handoff carry the evidence. Do not create a separate worktree registry.
+2. Resolve and select that exact addressable worktree/project before any write, test, build or candidate generation. Do not default to the repository root, an arbitrary related worktree, or a newly allocated checkout when a same-target primary already exists.
+3. Freshly inspect repository identity, host/runtime, physical path, branch, HEAD/upstream and complete staged, unstaged and untracked state (including relevant diffs/digests). The HEAD may have advanced since the last handoff; preserve and continue that state. Dirty/untracked predecessor work is part of the continuation, not a reason to reset, clean, stash, overwrite or silently start over.
+4. Reconcile any active writer/operation and preserve the one-writer-per-overlapping-file/branch rule. Reusing the same worktree does not grant simultaneous write ownership; other windows may review or work on disjoint paths.
+
+**At CHANGE START and HANDOFF:** record the DevCoveer project/worktree ID, canonical physical path, branch, entry HEAD and current HEAD, upstream, tracked digest where available, staged/unstaged/untracked paths and their disposition, plus the next concrete action. State whether this remains the primary continuation worktree for the target. A role handoff does not retire or reset this mapping.
+
+**Changing the primary worktree is an explicit migration, not normal window startup.** Do so only when the previous checkout is genuinely unavailable/unusable or a deliberate target split is required. Record the old and new project IDs/paths, reason, old HEAD, how every dirty/untracked change was preserved or integrated, and the new primary branch/HEAD in the existing Handoff and Slack thread before the next takeover. If no prior path can be established, mark it UNKNOWN and resolve it from the latest receipts/owner evidence; do not silently guess or treat the default root as authoritative.
+
+This rule changes neither the four rotating accountabilities nor their liveness/TAKEOVER rules. The static task registry tracks tasks only; it adds no role/worktree registry, lease, runtime queue, scheduler or service.
+
+## 2. Four independent result owners and their evidence feeds
+
+- **Global Driver:** main monitor/crawler progress, compatible Notebook assembly, launch/readback and checkpoint progression. Feed: run receipts, SQLite, monitor/crawler metrics, page/source counts, pending/review backlog, stop reason, exact source and Notebook pins.
+- **PG Steward:** native PG restore/readiness and real OpenCode → local RKB tool → SQL → passage/source IDs, followed by main-monitor integration. Feed: exact Dataset/version/manifest/sequence, archive and package hashes, kernel receipt, PG tool discovery, SQL call evidence and passage IDs. A binary inventory or lab-only success is not PG READY.
+- **FIOO:** useful zero-cost model capacity, cost semantics, runtime qualification, task capability, fair routing and failover. Feed: catalogue candidates separately from runtime-verified models; model × task × variant physical attempts; parse/tool success, quota/timeout/invalid-JSON, latency and logical tasks completed. Raw attempts must reconcile to grouped totals. A zero base price does not prove zero cost when multipliers exist.
+- **FQO:** recall-first prefilter and triage quality. Feed: denominator-backed exclusion audit, stratified holdout/replay, exclusion reason and source IDs, especially attachment-only/media-only candidates; readable/missing counts and labelled outcomes. No hard filter/UR-025 change without a holdout-backed result. FQO is subordinate to the main product path.
+
+These are rotating accountability areas, not permanent agent identities. PG and Global are independent; FIOO and FQO are independent while needed. The Task Launcher goal cadence is 10 minutes and remains active until the verified product outcome or an explicit owner change. It is the decision/continuity rhythm, not a command to push blindly every 10 minutes. The independent 60-minute per-kernel execution guard is defined in Experiment Flow Accountability §4a.
+
+## 3. Repeatable Notebook value loop
+
+1. Classify the main monitor as **ACTIVE/UNKNOWN**, **RUN-READY**, or **BLOCKED**. ACTIVE/UNKNOWN means observe the same run and work on a disjoint task. RUN-READY means assemble and launch one bounded value increment in that eligible window. BLOCKED means fix the proven failure with the smallest distinguishing test.
+2. Integrate only completed, compatible changes. One writer per shared branch/file/kernel. The Global Driver need not wait for unrelated PG/FIOO/FQO work: include only ready changes whose integration seams can be verified; leave unfinished changes staged.
+3. Build from the exact current PR/source pins and existing launch-intent. Verify embedded module equals standalone module, Notebook/source commit markers, metadata, input Dataset/version, byte/hash pins and validators/tests. Record expected metric or capability gain.
+4. Push once to the existing kernel slug. Keep exact request key, push receipt, kernel ID/version and launch nonce. Attach/continue observation of that exact version. Up to **five independent Kaggle kernels** may run concurrently; an ACTIVE/UNKNOWN run blocks only a duplicate action on that same kernel/operation.
+5. Observe the exact provider version to terminal, then retrieve the version-qualified output bundle. Verify every required file, size/hash, run ID and semantic checks. Distinguish provider COMPLETE, inner monitor COMPLETE/PARTIAL, successful artifact transfer, and accepted checkpoint.
+6. Only a verified checkpoint becomes the next input. Preserve partial state and resumable queues; do not publish the same state twice. A missing output is a delivery/readback problem, not permission to repeat the run.
+7. Send each role the resulting evidence feed above and a concrete next action. No synthetic green status, planned query, catalogue count, code-only change or CI pass substitutes for a real kernel result or local PG search.
+
+## 3a. Hourly debug execution and change registration
+
+The current one-hour two-Notebook guard is defined in [Experiment Flow Accountability §4a](EXPERIMENT_FLOW_ACCOUNTABILITY.md). Apply it without changing the four role boundaries:
+
+**Priority is binding, not advisory:** when either kernel is more than 60 minutes overdue, that target is P0 for the current window and every successor until a genuinely changed version has an accepted push receipt and exact QUEUED/RUNNING confirmation. This overrides FQO/FIOO rotation, optional audits and broad reviews unless their exact work directly removes the launch blocker. The 45-minute PG evidence cadence and three-window specialist rotation do not grant permission to displace an overdue kernel's launch work. If both are overdue, advance the oldest clock first and keep the second target independently progressing. Every 10-minute window must make a launch-directed change/test/preparation step; when a changed, tested, source-pinned candidate passes its guards, make the real push attempt in that same window. A BLOCKED label is not closure: record the failed stage, exact operation/request ID, and next executable correction/authorized-path step; successor inherits the same P0. No no-op, duplicate ACTIVE/UNKNOWN run, stale guard or authority bypass.
+
+- **Global Driver → main monitor/crawler Notebook.** It must continue to produce safe, useful new versions even while PG Stage C is unfinished. The missing local RKB path keeps candidate-level RKB evidence unavailable and blocks only that path's integration/claims; it does not stop monitor/crawler iteration when the main Notebook's own gates are clear.
+- **PG Steward → separate PG/OpenCode Lab Notebook.** It owns successive improvements and runtime checks of the local RKB CLI/custom tool → PostgreSQL/pgvector → passage/source-ID path. A passing fixture or local unit suite is necessary source evidence, not the lab run. The same Lab kernel must receive the next improved version when its safe prerequisites are met.
+- **FIOO and FQO keep their existing independent scopes.** They register source/test/config improvements against the target Notebook they are intended to improve. They do not acquire a new release role; Global Driver or PG Steward incorporates a ready, compatible change into the appropriate Notebook. Do not wait for all four roles to finish before launching a compatible version.
+
+A real debugging iteration is: **observe exact previous run → isolate the failure → state a falsifiable hypothesis → make the smallest fix/instrumentation → add a focused regression → run the relevant suite → assemble/pin a changed Notebook → launch the exact existing kernel → observe terminal output → fix the next proven issue.** Do not treat repeated source reviews, untracked candidates, green local tests or a draft handoff as a substitute for the runtime half of this loop. Each run should either validate the fix or expose the next concrete failure boundary.
+
+### Change registration in the existing records
+
+Every contributor who changes code, Notebook content, tests or runtime configuration must record the work in the existing canonical Slack thread and root `RKB_COMMENTS_WORKLOG.md`; the current Handoff carries the active next action. The task registry is the current task index; Slack and Worklog remain the live/evidence records. Do not duplicate the task list in those records.
+
+- **At start — `[CHANGE START]`:** role and holder; target (main / PG Lab / both); observed defect and evidence; hypothesis; exact worktree/branch and base HEAD; intended file paths; focused regression/acceptance check.
+- **At result — `[CHANGE RESULT]`:** final branch and commit/HEAD; changed paths and diff size; committed vs staged/untracked state; focused test and suite command/result (including the original failure when available); exact Notebook blob/source pins; target kernel ID/version; confirmed push timestamp plus operation/job/request IDs; provider and inner status; output/receipt IDs and next fix.
+- **At handoff:** list every still-open change separately with its branch/HEAD, files, test status, whether it is included in a launched Notebook or still excluded, why it is excluded, and the next concrete action. A test-passing branch-local or untracked file is not an integrated product improvement and cannot disappear from the handoff.
+
+The Global Driver's assembly note must say which registered changes were included in the main version and which were deferred, with a specific compatibility or readiness reason. The PG Steward does the same for the PG Lab version. Preserve one writer per overlapping file/kernel and never claim another role's change as integrated without exact source pins.
+
+A tool failure before provider dispatch must be recorded at its actual stage: workspace selection/guard, build, push/API acceptance, provider queue/start, execution, or output retrieval. In particular, a stale tracked-workspace digest is a local checkpoint mismatch, not a Kaggle execution error. Reconcile the current intended workspace and exact changed files before retrying; do not bypass the guard or relabel the failure as a run.
+
+## 4. Confirmed failure patterns and current work
+
+- **Role orphaning:** the original one-driver model left PG→OpenCode without an independent owner; this was why PG Steward, then FIOO and FQO, were added. Later windows sometimes claimed every role, creating concentration rather than coverage. The final owner correction restored four independent holders and separate liveness.
+- **Launcher/status mismatch:** window #216 explicitly relinquished FQO in Slack (1798325531.415139) while its Launcher job still reported model_status=progress. This is not a role-liveness signal. Its FQO evidence (1798325467.920929) must survive in Worklog/Handoff; Launcher completion should still be reported separately.
+- **Main monitor v34 stop:** provider_free_limit incorrectly aborted unrelated crawler/monitor stages. Minimal item-local continuation fix is PR commit 79f4010ca709f190078fbb9fc2dd221c2682c672; exact CI run 52020517906, job 160843558131, compileall and 150/150 tests passed. This is source/CI acceptance only, not live runtime acceptance.
+- **v35 is pre-fix:** main kernel zigomaro/rkb-vk-comments-monitor, ID 154177798, version 35, was built from pre-fix source 8d4dbb3a..., pushed once, and must not be duplicated. At the snapshot its exact provider state was RUNNING; watcher job job_95633f4d3ed01a634296b07a was active and had not yet downloaded the required version-qualified outputs. Next Global action: finish this exact v35 readback; then build the next monitor Notebook from the tested 79f4010c source before another push.
+- **FIOO candidate-price bug:** staged test proved a catalogue model with zero base text price and non-empty cost.multipliers was incorrectly admitted (RED pool 14 vs expected 13); a one-line staged fix made the same test GREEN, and 125 staged tests passed. Notebook SHA 42de341d...; this remains staged, not current PR or live Kaggle. Integrate minimally, then verify the exact live model-attempt ledger. Catalogue discovery (93 OpenCode models / 9 explicit-zero base-price candidates) is not runtime qualification.
+- **PG lab is not product readiness:** v6 returned stale v5 source/output; v7 now has exact versioned outputs and confirms the image lacks PG17/server/pgvector packages. The Dataset/archive inventory is complete, but providing a compatible PG17.11 + pgvector0.8.4 runtime and proving the actual local tool→SQL→passages path remain open. No v6 retry or v7 duplicate push.
+- **FQO recall UNKNOWN:** attachment-only posts without textual anchors may be dropped before vision triage; existing audit does not contain media itself/descriptions. No holdout-backed false-negative rate exists. Review actual IDs from a completed run; do not infer a false negative or tighten filters yet.
+- **Earlier monitor regressions:** a v28 preflight conflated social-fit review with the six exact UR-025 fields and falsely blocked otherwise valid rows; a partial invalid OpenCode output stopped a cycle; both require keeping the predicates and error handling distinct. v27/v28 crawler observations also showed a 20-sample aggregate source cap being fully consumed; discovery/backlog must be judged by completed samples and backlog deltas, not discovery counts alone.
+- **Scope drift:** the owner explicitly removed privacy/scrubbing work from this goal. Do not revive it without a direct request or a demonstrated incident. Do not invent a separate operation journal as a prerequisite for read-only PG snapshot search.
+- **Separate RKB mass-book importer complaint (not this PR/goal):** user has reported launcher windows stopping/appearing late, registered books not being claimed, weak productive parallelism (a prior sample showed 7 active reader slots but only 4 progressing), underused Фрегат, and the loss of auto-resume when the Kaggle notebook becomes ready. That work must measure page deltas per book over a rolling 10-minute window, count only productive non-error streams, preserve persistent registrations, and explain queued/claimed/zero-progress. Do not merge this separate import queue into RKB Comments.
+
+## 5. Current role-ready next actions
+
+- **Global:** reconcile v35 terminal status and all required /35 outputs; then assemble the smallest exact-source Notebook containing 79f4010c (and FIOO's multiplier fix only if merged/tested on the same pins), validate, push one new version, and attach its exact watcher.
+- **PG:** continue from exact v7 output receipt; solve the missing compatible PG17.11/pgvector0.8.4 runtime and then prove OpenCode's direct local tool call, SQL and passages. Keep lab and main monitor readiness separate.
+- **FIOO:** inspect v35 per-model raw attempt/parse/tool ledger; qualify candidates individually, integrate the multiplier correction, and preserve unfinished work when a model quota is exhausted.
+- **FQO:** wait for a completed run's exclusion audit, then stratify media_only_without_textual_anchor IDs and label readable/missing evidence. Keep UR-025 and routing recall-first until there is holdout evidence.
+
+**Safety and scope remain unchanged:** VK writes=0; paid inference=0; no ACL/credential change; no production PG mutation; no PR merge/deploy. PR #1 remains OPEN.
+
+
+## 6. P0 window completion: progress is not a terminal result (27 Dec 2026)
+
+A window owning an overdue Notebook must not report itself complete after only reading the alert, stating the overdue age, START/HEARTBEAT, a plan/handoff, a blocker label, read-only status calls or documentation-only edits. Those are progress records, not delivery.
+
+A five-minute heartbeat is a checkpoint during active work, not a maximum execution allowance. Continue beyond the first diagnostic pass whenever a safe, non-conflicting action remains; use the existing progress reporting while continuing substantive work.
+
+For a P0 owner, keep moving through the same end-to-end correction in one window where possible: prove the defect, make the minimal correction, run the distinguishing regression and relevant suite, integrate exact tested bytes into the source-synchronized Notebook, then make the real authorized Kaggle push once all guards pass. If a launch blocker remains, perform an action that removes or narrows it (verify primary artifact/hash, reconcile the correct historical input, reproduce/correct the candidate, or establish the precise authorized-path failure). Do not end after merely naming it.
+
+Window done requires a durable, target-specific result and all immediately available safe dependent steps completed, or a proven external/authority boundary with no remaining safe/non-conflicting action. Correctable pin/hash mismatches, ordinary implementation effort, slow tests or an untried authorized route do not qualify. A status, handoff, local candidate, green test or BLOCKED label alone is never sufficient. If work remains, report progress and continue.
+
+The final P0 report must state the exact changed/remediated item, test/receipt/operation ID and readback, whether the actual push was attempted (and why not if unavailable), and the safe work still outstanding. This is a prompt/role completion rule only: it changes no Launcher mechanics, schedule, lane, role or coordination infrastructure.
+
+
+## 7. P0 task naming: describe the engineering outcome, not the diagnostic tools (27 Dec 2026)
+
+Do not name or frame an overdue-work window as "check Slack/Kaggle", "status review" or "collect receipts". Those are prerequisites. Name it by its target and result using an action verb, e.g. "Deliver the improved PG Lab version" or "Remove the Main monitor launch blocker and publish a new version". The first response must state the concrete target deliverable, current blocker and immediate engineering action. Do not imply that inspection itself completes the task. This governs prompt framing only, not the Launcher UI title API or its mechanics.
