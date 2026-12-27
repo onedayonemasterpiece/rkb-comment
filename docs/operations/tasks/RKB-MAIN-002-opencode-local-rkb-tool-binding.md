@@ -213,3 +213,44 @@ The Main runtime version is no longer UNKNOWN. Readback from the exact v37 provi
 - Same-run log `.../provider-v37-versioned-readback/rkb-vk-comments-monitor.log`, SHA-256 `cc61d75b34bd89072af401ccc4a1bebd797b07228aa6ae354e42677c268f11f`, line 11 records `opencode v2.6.7`, `opencode_runtime=kaggle`, `opencode_auth_mode=clean_signed_out`, and `opencode_api_key_supplied=false`.
 - Same log line 9 confirms `runtime_api_loaded=true`; same-run receipt records `opencode_rkb_model_request_attempts=0` and `rkb_search_requests=0`. A complete search of the exact 32-file v37 provider readback directory returned zero `plugin` hits; the Notebook also contains no plugin config or `rkb-search` path.
 - This identifies the exact Main CLI version as the TypeScript OpenCode CLI (`opencode v2.6.7`), not `opencode-native`. The plugin auto-discovery design remains the expected native route; the remaining acceptance is still a real Main run loading the plugin from its actual OPENCODE_WORKDIR and emitting a completed `rkb_search` event. Do not infer this from version, package files or Python prefetch alone.
+
+
+## 2026-12-27T20:54Z — exact Main tool invocation seam and supported transport/plugin contracts
+
+This window completed a read-only implementation-path review; no Main or PG source/Notebook/worktree/provider writes were made.
+
+### Main's minimal model-tool integration seam
+
+- Exact v37 Notebook SHA-256 remains `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`.
+- Its existing `triage_post()` calls `run_opencode_post_triage()`, preserving the already-required `rkb_queries` plan, then calls `run_opencode_rkb_screening(post, result)` immediately after any optional visual refinement and before audit persistence. This is already the RKB-evidence assessment stage.
+- Today `run_opencode_rkb_screening()` invokes the Python `RKB_LOCAL_SEARCH` callback before a second OpenCode request. It therefore is not the required model-originated custom-tool call. Merely invoking `bind_rkb_local_search()` would not satisfy acceptance.
+- Minimal integration direction: keep the current triage/query-plan and current evidence-review stage; replace only the Python-prefetch boundary in that existing second OpenCode invocation. Install the exact existing PG plugin and CLI under the actual clean Main `OPENCODE_WORKDIR`, let the model call `rkb_search`, capture that call's NDJSON event(s), validate completed tool status and returned codec/status/evidence, then feed the actual returned passage evidence to the already-existing `validate_assessment()`. Do not add a third mandatory “comment value explanation” model stage or a second retrieval backend.
+- Reusable exact event parser is in PG builder `artifacts/build_pg_lab_stagec_notebook.py` (SHA-256 `1a0131a4f7d7d2409002a241d7ecf135cac9f9e06da17f8752e74edbe4ab1b57`): scan NDJSON lines; select `event.type == "tool_use"` and `event.part.tool == "rkb_search"`; require `part.state.status == "completed"`; decode `state.output` as object/JSON string; require codec `rkb.local-search-result.v1`, status `evidence_returned` or `no_passages_in_snapshot`, and actual evidence IDs when evidence is returned. Preserve snapshot identity, limitation and retrieval-incomplete fields. The existing Main assessment validator then checks support IDs against the exact tool evidence.
+
+### OpenCode project plugin discovery
+
+- Main launches the TypeScript `opencode` CLI, not `opencode-native`, as `opencode run --standalone --format json`; its `OPENCODE_WORKDIR` is `/tmp/rkb-opencode-triage`, and the directory is recreated before each call.
+- Current official TypeScript-client docs explicitly discover direct `.ts/.js` files and immediate plugin-package directories under each discovered `.opencode/plugins/` directory. Thus the existing plugin layout `.opencode/plugins/rkb-search/index.ts` belongs under the actual Main workdir after its cleanup, with its expected sibling `scripts/production/rkb_pg_search_cli.py` and source package. The standalone flag is not documented as disabling plugin loading. Do not invent a project-plugin approval wait, run a dependency install or upgrade the CLI absent an observed load error.
+- This remains a source/docs-level conclusion, not runtime proof: the actual Main run must show the plugin loaded and a completed model-originated `rkb_search` tool event under the exact v37-compatible command and actual workdir.
+
+### Kaggle output and kernel-source contract
+
+- Official Kaggle CLI kernel metadata documents `kernel_sources` as a list of `"username/kernel-slug"` entries; it is a supported metadata field. The official `kernels output` command retrieves files produced by a kernel run, with an explicit kernel/version selector available.
+- This supports the output-to-kernel-source approach in principle. It does not reveal the current PG runtime's saved output (none is yet available) or prove the mounted directory path in Main. Exact mounted path, file names, byte counts and SHA-256 remain UNKNOWN until a real Main kernel run inspects its actual `/kaggle/input` tree.
+- The active PG retry7 candidate still expands the verified 753,724-byte payload under `/tmp/rkb-pg-opencode-v15` and has `kernel_sources: []`; no `/kaggle/working` bundle output exists in the candidate reviewed. Its owner must first accept the exact provider run and expose the already-verified payload as a saved Notebook output. This is a separate PG-owned change; this investigation neither edits nor requests an edit to the active candidate.
+
+### Main-local PostgreSQL bootstrap reuse
+
+- Accepted PG v12 base Notebook in the Main source workspace (`artifacts/codex/kaggle/rkb-comment/pg-opencode-lab-20261226/lab-kernel-v12/rkb-pg-opencode-lab.ipynb`, SHA-256 `3a35b7e8ed5490641d025f31ea95fdc8ee33590e54e062a9d0e5df7d7e99c362`) contains the existing private runtime bootstrap: discover the attached stable checkpoint Dataset, validate manifest/control/archive, verify and extract the physical backup, assemble pinned native PostgreSQL 17.11 and pgvector 0.8.4 runtime, run `pg_verifybackup`, and start a private Unix-socket cluster default read-only.
+- Retry7 is built from this existing bootstrap and derives snapshot identity from the mounted manifest/control/archive rather than requiring the owner-facing `NativeSnapshotFactory.prepare_dataset_base()` authority sequence. Do not add controller attestation, operation-journal replay, same-run mount attestation, OAuth/bearer, `ReadAuthority`, `SharedReadAdmission` or ACL gates to the isolated local reader.
+- Main must attach the stable `zigomaro/rkb-pg-checkpoints` Dataset and boot its own local PostgreSQL reader in its own kernel. A `kernel_sources` dependency transports files, not a live PostgreSQL process or socket from the PG kernel. The local CLI then connects as `rkb_reader` in `REPEATABLE READ READ ONLY`, verifies snapshot generation/sequence/coverage and runs the existing `kaggle_search.fused_search` with its same-transaction snapshot guard.
+
+### Current external state and disposition
+
+- PG Steward's latest observed provider heartbeat is Slack `1798404721.010789`: exact PG kernel version15 transitioned QUEUED to RUNNING at `2026-12-27T20:51:35Z`. No later terminal receipt/output is in this window. PG Steward `bb1643eb-feda-45bb-8357-bb740a4759e2` exclusively owns that run, output and any export change. This window has not read its logs/outputs/checkpoint, cancelled, retried or modified PG.
+- Main kernel `154177798` was last read as official `KernelWorkerStatus.COMPLETE` on accepted v37; Main remains BLOCKED (not ACTIVE/UNKNOWN or RUN-READY) pending a changed, source-pinned, feasible integration candidate. No no-op Main Notebook was built or pushed.
+- Current evidence is enough to state the source-level integration architecture and exact minimal model-tool call seam. The external source-output artifact, actual Main `kernel_sources` mount, Main-local PG process, plugin-load event, SQL and passage/source IDs remain UNKNOWN. Therefore this investigation remains `IN_PROGRESS`; do not register implementation children until the exact output/mount boundary is demonstrated.
+
+**Next action:** after PG version15 reaches terminal and its owner exposes the verified source payload as a Notebook output, run the bounded Main mount/hash/local-bootstrap/plugin-discovery discriminator. Then register the separately owned PG-export and Main Notebook integration implementation children, with a focused event-parsing regression and actual Main model-tool→CLI→SQL→passage/source acceptance. Preserve the two independent kernel streams.
+
+**Evidence:** canonical Slack heartbeat/result `1798404859.572999`; OpenCode docs https://opencode.ai/docs/plugins/; Kaggle CLI docs https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md and https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md.
