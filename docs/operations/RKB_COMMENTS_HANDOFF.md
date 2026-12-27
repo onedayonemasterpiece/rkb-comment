@@ -1,3 +1,31 @@
+# CURRENT OWNER CORRECTION — 27 December 2026 13:40Z — hourly dual-Notebook guard; main monitor must continue independently
+
+This correction supersedes only the launch-cadence/readiness interpretation in the 13:36Z override below. The exact v36 and PG Lab v12 runtime evidence remains unchanged; no new Kaggle run is claimed here.
+
+## New mandatory execution objective
+
+The durable `rkb-comments` goal prompt was updated/read back at `2026-12-27T13:40:17.907Z`; it remains enabled on the same `comments` lane and 10-minute interval. The two independent launch targets are:
+- Main monitor/crawler: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, owned by Global Driver.
+- PG/OpenCode Lab: `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`, owned by PG Steward.
+
+Each target has its own one-hour clock. More than 60 minutes without a new, improved Notebook version accepted by Kaggle and observed QUEUED/RUNNING requires `[HOURLY DEBUG ALERT]` and immediate target-specific work. Tests/builds/commits/pulls/status polls/no-op pushes do not count. An ACTIVE/UNKNOWN run blocks a duplicate on that kernel only; prepare the next improved version in parallel and launch after terminal state plus a valid input checkpoint. Keep the alert open across handoff.
+
+**Correction to the previous Main decision:** v36 was BLOCKED for candidate-level local RKB retrieval / Stage-C integration, but missing PG Stage-C readiness alone must NOT block the next safe monitor/crawler Notebook. Global must run a genuinely improved main version when the main monitor's own source, no-write, checkpoint, quality and provider gates pass. Keep candidates without real local tool→SQL→passages evidence explicitly unavailable/UNKNOWN; do not fabricate support or call empty/incomplete retrieval `not_found`. PG Steward continues the separate Lab and later integrates only a proven path.
+
+## Current exact baseline and role handoff
+
+- Main kernel 154177798 remains v36: outer `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z` PARTIAL / `completed_with_errors`; SQLite 2,936,832 bytes, SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 READY/readback-exact. No v37 or repeat v36.
+- PG Lab kernel 155273942 remains v12 Stage B accepted only; Stage C has no accepted same-run OpenCode tool→local CLI→SQL→passage/source-ID receipt. Stale v13/v14 folders that embed v12 receipts are not new executions. Local candidate tests (13/13) are not a live Lab run.
+- Last explicit Slack handoff states Global Driver + FIOO were relinquished by window `47208b88-4a7c-4dab-9b6c-e4868a8eb3df`; PG Steward remains with `525140cb-45b9-4149-8cd9-89745da57faa` at latest PG evidence `1798378648.965829`. Incoming windows must recompute every role's holder/liveness from numeric Slack ts and take any unowned role; do not rely on Launcher delivery state.
+
+## Mandatory change record
+
+Every improvement is registered via `[CHANGE START]` / `[CHANGE RESULT]` in the canonical Slack thread and root Worklog, with target Notebook, worktree/branch/base HEAD, paths, hypothesis, commit/HEAD, test evidence, Notebook/source pins and exact push/provider/run/output receipts. If not launched, state the exact failed stage and next executable action. Do not hand over test-passing but untracked work as though it were integrated.
+
+Policy and implementation details: [Experiment Flow Accountability §4a](EXPERIMENT_FLOW_ACCOUNTABILITY.md), [Window Lifecycle §3a](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md), [PG Lab hourly obligation](RKB_PG_OPENCODE_LAB.md), and Worklog §9.155. PR #1 remains OPEN/unmerged. This correction makes no Kaggle, Dataset, inference, PG, VK, merge or deploy side effect.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 13:36Z — window 47208b88-4a7c-4dab-9b6c-e4868a8eb3df — v36 terminal PARTIAL; main BLOCKED / NOT RUN-READY; PG Stage C NOT ACCEPTED
 
 Supersedes the prior CURRENT OVERRIDE below. Canonical Slack evidence: START `1798378227.626569`; Global Driver + FIOO TAKEOVER `1798378244.779749`; disjoint-role correction `1798378438.763539`; v36 raw-ledger evidence `1798378537.431139` and `1798378626.749479`; latest PG-owner heartbeat `1798378648.965829`. This window holds Global Driver + FIOO only and relinquishes both at close. PG Steward remains with window `525140cb-45b9-4149-8cd9-89745da57faa`; FQO remains inactive/unowned (no denominator-backed holdout).
