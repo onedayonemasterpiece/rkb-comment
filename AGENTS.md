@@ -2,18 +2,20 @@
 
 These instructions apply to every human or AI agent working in this repository.
 
-## 1. Task-first startup — mandatory
+## 1. Full-team startup + task-first routing — mandatory
 
-**The first project artifact to read is the implementation task registry:** [IMPLEMENTATION_TASKS.md](docs/operations/IMPLEMENTATION_TASKS.md). Do not begin by reading the full Slack thread, the Worklog, the Handoff, Restore Context, the full goal contract or historical documents.
+**The first task-routing artifact is the implementation task registry:** [IMPLEMENTATION_TASKS.md](docs/operations/IMPLEMENTATION_TASKS.md). Read it first, select the highest-priority open task and read only its packet. This is read-only routing context; it does not authorize a claim, code edit, test/build, provider action or other project side effect.
 
 At every recurring window:
 
-1. Read the small task registry. Select the highest-priority open task that is executable and not currently owned by a live writer.
-2. Read **only that task's implementation packet**. It must contain the outcome, evidence, exact target/worktree, existing changed state, next action, tests, safety limits and acceptance criteria.
-3. Reconcile only the packet's moving facts: the named owner's latest evidence in the canonical Slack thread, the exact external operation/run for that target, and the specified worktree/HEAD/digest. Read replies from the packet's claim/evidence timestamp forward; do not paginate the entire historical thread.
-4. Claim the selected task in the canonical thread, update its registry row to `IN_PROGRESS`, and start implementation in the same window. Do not replace implementation with another summary or handoff.
-5. Read other project documents only when the selected packet links a specific source or a concrete mismatch makes that source necessary. If one fact is stale, refresh that fact—not the whole project history.
-6. Continue through code/Notebook change, focused regression, relevant suite, build/source pins, authorized dispatch and real readback as far as the safety and provider boundaries allow.
+1. Immediately call `chatgpt_report(started)` with the exact Launcher job_id. State the target deliverable, current known blocker and immediate action in outcome-led wording.
+2. Read the small task registry and the selected packet. Do not bulk-read Worklog, Restore Context or historical docs.
+3. **Before any project action**, fully read the canonical Slack thread `C0C8RT9JB2P`, root `1798199123.337329`, through every page/cursor until the provider says there are no more messages. A tail-only or abbreviated read is not a substitute. The full read is the owner correction after windows began without reconciling team state.
+4. After the full Slack read, read [Window Lifecycle and Execution Reliability](docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md) and only the first `CURRENT OVERRIDE` in [RKB_COMMENTS_HANDOFF.md](docs/operations/RKB_COMMENTS_HANDOFF.md). Do not start with older historical Handoff sections.
+5. Reconcile the four role holders independently, then the selected task's claim, exact external job/operation/version and exact primary worktree/branch/HEAD/digest/dirty paths. Compute evidence age from numeric Slack message ts as UTC epoch. If stale, refresh only that fact and continue.
+6. If the selected task writer is live (task-specific evidence ≤5m), do not overlap its files/kernel; choose another disjoint task or work in another role. If stale/handoff, reconcile the exact side effect, take over as appropriate and continue the existing candidate/worktree.
+7. Claim/dispatch and proceed. When the packet has a concrete next action, implement it; do not replace execution with another status summary or handoff. If no task is ready, continue role-led product research and evidence-backed no-change work.
+8. Continue through code/Notebook change, distinguishing regression, relevant suite, source-pinned build, authorized dispatch and exact readback as far as safety/provider boundaries allow.
 
 A packet is the starting context and the implementation decision. It does not override fresh provider state, exact operation receipts, repository instructions or security boundaries. Reconcile those narrowly before a side effect.
 
@@ -50,7 +52,7 @@ Do not hand off merely because the implementation is multi-step, the window has 
 
 ## 1c. Narrow evidence and durable records
 
-- Canonical live discussion remains Slack thread `C0C8RT9JB2P`, root `1798199123.337329`. Read only the task-specific claim and replies newer than the packet's last evidence timestamp. Full-thread pagination is reserved for an explicit whole-team reconciliation, not ordinary startup.
+- Canonical live discussion remains Slack thread `C0C8RT9JB2P`, root `1798199123.337329`. Every window fully paginates it at startup before project actions. After that full read, reconcile each role/task owner from its own evidence timestamp; do not re-read unrelated historical Worklog/Restore Context.
 - `IMPLEMENTATION_TASKS.md` is the current task index. Task packets are the implementation specs.
 - `RKB_COMMENTS_WORKLOG.md` remains append-only evidence. The first/current override in `RKB_COMMENTS_HANDOFF.md` remains the project-wide state only when a selected task requires cross-task context or a packet is demonstrably stale. `RESTORE_CONTEXT.md` is historical evidence, not startup reading.
 - At task claim, post `[TASK CLAIM <ID>]` with the real launcher job/window ID and next action. For code/Notebook changes also post `[CHANGE START]`. On actual result, post `[TASK UPDATE <ID>]` / `[CHANGE RESULT]` with diff, tests, exact pins, operation/run IDs and UNKNOWNs. Update the registry on status transitions, not every heartbeat.
@@ -173,7 +175,7 @@ The **OpenCode Free Inference Utilization Owner** is a separate, temporary resul
 - Retain all unfinished posts, source samples and PG query tails for checkpoint/resume when capacity is exhausted. No paid inference, quality-gate weakening, artificial model/post/query ceiling, VK write, RKB corpus write or duplicate Kaggle run. Use [the role charter](docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md) and [the model inventory](docs/operations/OPENCODE_FREE_MODEL_INVENTORY.md) as detailed references.
 - The role can close only with a documented `[FREE-INFERENCE ROLE RESULT]` after its acceptance tests pass, not after a plan, docs edit or smoke test. Once accepted, the new scheduler/inventory remains ordinary project behaviour and temporary rotation stops.
 
-At the start of every scheduled window, follow §1 task-first startup: read IMPLEMENTATION_TASKS.md, then the selected packet. Preserve the existing Global Driver/PG Steward/FIOO/FQO model and independently check the role(s) relevant to the packet; do not treat a task claim as a role claim. Do not make full Slack-thread pagination the first tool call. Use targeted reads from the packet's task/role claim timestamp to confirm current ownership and relevant replies. If the packet cannot be retrieved, retry that exact read once; if still unavailable, select another known task or continue role-led product research and record the precise registry blocker. Never claim a task or external operation was reconciled without a successful exact read.
+At the start of every scheduled window, follow §1 startup: read IMPLEMENTATION_TASKS.md and the selected packet as read-only task routing; then fully paginate the canonical Slack thread before project actions; then read the lifecycle document and the first CURRENT OVERRIDE in Handoff. Preserve the existing Global Driver/PG Steward/FIOO/FQO model and check all four role holders independently; do not treat a task claim as a role claim. If the packet cannot be retrieved, retry that exact read once; if still unavailable, continue role-led product research and record the precise registry blocker. Never claim a task or external operation was reconciled without a successful exact read.
 
 The Task Launcher cadence is 10 minutes and remains active until the verified product outcome or an explicit owner change. It deliberately allows overlapping windows and parallel contributors. The Global Driver owns the next safe product action; it is not the arbiter of truth. A driver is considered active only when the canonical Slack thread contains a substantive update from that driver within the last five minutes. A valid heartbeat states what actually progressed and its evidence, the current action, exact job/operation/run IDs when applicable, and the next step/check. Target roughly four minutes; never let more than five minutes pass. A bare “working”, a repeated [START], Launcher queued/claimed/started, reply_generating, or an old promise is not proof of live coordination.
 
