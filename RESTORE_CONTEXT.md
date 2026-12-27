@@ -3940,3 +3940,18 @@ Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-965320234222` at `179836
 ### Provider state correction — latest Kaggle status RUNNING
 
 After the earlier QUEUED observation, the latest official slug-level Kaggle status returned `KernelWorkerStatus.RUNNING`; `kernels list` reports `lastRunTime=2026-12-27T09:43:31.713Z`. These methods ignore `/version`, so the active session is not proven to be an exact v11 run. Remote v11 source is verified; runtime/version/output remain UNKNOWN until fresh version-qualified receipts are available. Continue observing the same kernel; do not push again.
+
+
+## 2026-12-27T10:57Z — PG Stage B exact v12 readback / Stage C NOT ACCEPTED — 68704e7f-f57c-47e9-974e-2afbf420f7dd
+
+Canonical thread `C0C8RT9JB2P/1798199123.337329` fully read to terminal: 970 messages. Ownership correction: window `6a295732-7bf8-4dd4-8a61-a576d3deb194` owns Global Driver and FIOO from START `1798368743.813019`; window `68704e7f-f57c-47e9-974e-2afbf420f7dd` retains PG Steward and temporary Result Owner after correction `1798369037.115979`. FQO remains unowned/inactive.
+
+Main monitor remains BLOCKED: v35 provider COMPLETE / inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post1290; preserve SQLite 2,654,208 B / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; do not mutate/promote Dataset v10 or push v36.
+
+PG Lab exact version-qualified readback: `zigomaro/rkb-pg-opencode-lab` ID155273942/v12, input `zigomaro/rkb-pg-checkpoints@1188`, generation `rkb-v4-587309a3-a972-4084-89c3-f0f7ef54fe50`, base sequence 66843. Stage B accepted: `pg_verifybackup` exit0, PostgreSQL17.11 + pgvector0.8.4, read-only SQL against `rkb` as `rkb_reader` exit0, and clean stop. Stage B receipt SHA-256 `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`; version12 source/output evidence is exact. No repeat push.
+
+Stage C is NOT ACCEPTED. The exact v12 Notebook final cell unconditionally stops PG in `finally` after the Stage-B SQL probe and contains no OpenCode invocation before the stop. Candidate worktree `mira-rkb-local-binding-20261206` at `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e` still has only three untracked files (CLI `64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe`, OpenCode adapter `c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972`, tests `26e0f0d1b1c7d0a1510e95b2e7d650152a37ad604f163d4d5ef4dfc7cb9b5d75`). Those wrappers delegate to existing `fused_search` SHA `d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58`; no live same-turn tool→SQL→passage/source-ID receipt exists.
+
+Model admission remains blocked/UNKNOWN: complete searches across `ai-resource-control` main and the workload branch found zero `rkb-comments` consumer matches. OpenCode CLI 1.18.31; callback ports 19876–19878 not listening. No credentials or model/API requests. FIOO catalogue: 96 models / nine `free=true`, zero runtime-verified; vision pool cap two remains runtime UNKNOWN.
+
+No code edit, Notebook candidate, Kaggle push/run, Dataset/production PG mutation, VK write, paid inference, ACL/credential change, PR merge or deployment. Goal remains active/incomplete.
