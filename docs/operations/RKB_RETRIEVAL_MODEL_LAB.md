@@ -1,6 +1,5 @@
 # RKB retrieval model lab — result-owner charter
 
-
 > **STRICT LAB / PRODUCTION SEPARATION — READ BEFORE IMPLEMENTING**
 >
 > Nothing in this document's experimental defaults, artificial budgets, benchmark sample size, model ranking, Kaggle wrapper, or temporary output limits is approved as a production retrieval policy. In particular, `candidate_budget=100`, `top_k=3`, three returned passages, five tool calls per post and five passages per tool call are **lab/prototype parameters only**. They must not be copied into production config, runtime defaults, database functions, prompts or release manifests by inheritance. A production proposal must independently justify its retrieval breadth and stopping policy with recall/coverage evidence, remote-RKB parity checks and an explicit owner decision. If the experiment hits a lab cap before adequate evidence is found, the outcome is **INCOMPLETE**, never a negative match.
@@ -245,7 +244,8 @@ OpenCode is not being removed or replaced. FIOO keeps its own strict-pool/runtim
 | B. PG restore/runtime | Existing v12 receipt set | **PASSED** for backup verification, PG17.11/pgvector 0.8.4 startup, read-only rkb query, clean stop |
 | C. Native tool path | OpenCode itself invokes the declared local RKB tool; real CLI → SQL → passage/source IDs → same model turn | One attributable end-to-end receipt with exact post, run, tool call, PG generation, passage and source IDs |
 | D. Model tournament | Paired candidate runs including OpenCode; all tool calls iterative; capture metrics and cleanup receipts | Comparable sample counts and complete evidence for each route |
-| E. Lab decision | Error analysis, retrieval-quality sweeps, holdout, per-task model quality and verified independent quota scopes | Evidence-backed candidate portfolio; every cap hit and retrieval miss remains visible |\n| F. Production-quality gate | Remote-RKB parity, recall/coverage thresholds, full failure-state behavior, production resource envelope | Separate owner-approved production acceptance record; no inheritance from lab settings |
+| E. Lab decision | Error analysis, retrieval-quality sweeps, holdout, per-task model quality and verified independent quota scopes | Evidence-backed candidate portfolio; every cap hit and retrieval miss remains visible |
+| F. Production-quality gate | Remote-RKB parity, recall/coverage thresholds, full failure-state behavior, production resource envelope | Separate owner-approved production acceptance record; no inheritance from lab settings |
 | G. Production proposal | Recommend a bounded integration only after independent review | No production routing or schedule change without the existing owner decision/release gates |
 
 Because Stage B is passed but PostgreSQL stopped cleanly at the end of the validation run, each trial must show how it obtains the exact restored rkb database: either the same controlled run keeps PG ready for the model loop, or a new exact-version-qualified restore/start stage is part of that trial. Do not assume Kaggle state remains live between runs. Reconcile any active/unknown kernel before retrying it.
