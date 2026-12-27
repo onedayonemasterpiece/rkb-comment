@@ -45,3 +45,18 @@ Before code changes or executor prompts, read and obey the Devserver simplicity 
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 
 Preserve dirty/untracked worktrees and exact checkpoints. VK writes=0, paid inference=0, no credentials/ACL changes, no production PG writes, no unapproved Dataset mutation, no PR merge/deploy. OpenCode Web Search disabled; Web Fetch forbidden.
+
+
+## Task execution and anti-accumulation rule
+
+A READY task is immediately available to any eligible incoming goal window; it does not need a separate owner request or a pre-existing Launcher job.
+
+- A one-shot Task Launcher dispatch is the preferred *parallelization mechanism* when a different executor can start promptly and work in a genuinely disjoint scope. It is not a prerequisite or approval gate.
+- If a READY task has no existing Launcher job and no suitable independent executor is available, the current recurring-goal window MUST claim it as a task contributor and begin the packet's concrete next action in that same window. Post `[TASK CLAIM <ID>]` in the canonical Slack thread before overlapping writes; update the registry to `IN_PROGRESS` on `main`. Do not leave an executable task waiting for someone to remember to dispatch it.
+- If a task is already DISPATCHED, reconcile only its exact job. Never create a duplicate while queued, claimed, sent, uncertain or needs_review. While delivery is pending, use the window on a different disjoint open task. After exact `blocked/expired/failed` proof that nothing was delivered, return the task to READY and either claim/execute it or dispatch once. After `sent`, wait for the exact chat/model-start state; do not infer Slack ownership from delivery alone.
+- IN_PROGRESS ownership is live only with task-specific evidence-bearing Slack activity no older than 5 minutes. A stale claim permits takeover after reconciling the exact external side effect, same worktree and dirty state. Launcher/model status alone does not renew task ownership.
+- VERIFY is actionable work: the sponsor performs the packet's exact acceptance/readback. It must not be used as a parking state after implementation.
+- Each window must make a concrete disposition of the highest-priority actionable open task: execute, dispatch to a distinct executor, continue a live exact job, take over stale work, perform acceptance, or record the precise external blocker and advance a disjoint task. Status-only inspection is never a disposition.
+- A READY task must not remain unclaimed through a full subsequent 10-minute goal cycle when an eligible executor or current-window capacity exists. If it cannot advance, write the exact reason and next executable action to the registry/Handoff. Do not grow a speculative backlog: create a task only when its scope, owner sponsor, next action, test and acceptance are concrete.
+
+The role model is unchanged: task claim is not role claim; the role sponsor remains accountable for integration and acceptance. The recurring goal continues whole-product research and may record evidence-backed NO_CHANGE, but concrete development tasks must be executed or explicitly blocked—not merely accumulated in Markdown.
