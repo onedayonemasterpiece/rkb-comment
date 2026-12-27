@@ -1,6 +1,10 @@
 # RKB-PG-002 — Independently validate Stage-C package inclusion closure
 
-**Task type:** INVESTIGATION  
+**Task type:** INVESTIGATION    
+**Problem Key:** `pg.stagec.package-closure`  
+**Normalized problem:** Determine whether the PG Stage-C package can safely exclude source files without breaking real relative/lazy imports or weakening the exact source-hash contract.  
+**Recognition clues:** AST/import closure; package pruning; missing relative/lazy imports; 252-file source manifest.
+
 **Priority:** P1 (independent contributor review; does not displace either overdue Notebook P0)  
 **Status:** NO_CHANGE  
 **Role sponsor:** PG Steward (accountable for PG Lab implementation and acceptance)  
