@@ -1,3 +1,9 @@
+# CURRENT OVERRIDE — 27 December 2026 15:10Z — name the P0 deliverable, not the inspection tools
+
+Owner correction: ChatGPT named windows "Проверка Slack и kaggle". This is an outcome-framing defect: Slack/Kaggle reads are prerequisites, not the work result. A P0 window must be described by what it will change and deliver, e.g. "Довести PG Lab v15 до реального запуска" or "Устранить blocker Main monitor и выпустить улучшенную версию". Never frame the task as checking Slack, checking Kaggle, reviewing status or collecting receipts. Its opening must state the target deliverable, concrete blocker and next action, then continue execution to a verified result or proven external boundary. The persistent goal was updated with this instruction at 15:10Z. This changes neither Launcher mechanics nor schedule/roles/lanes. Prior section on no status-only exit remains binding.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 15:07Z — P0 window completion is an execution contract
 
 This owner correction follows a concrete delivery failure: the owner opened a task that correctly stated P0 and ~4.5h PG delay, but the window ended after ~5 minutes without a verified engineering result. The owner confirms there was no time-limit reason to stop; work could have continued. Treat this as a failed P0 execution window, not as acceptable status reporting.
