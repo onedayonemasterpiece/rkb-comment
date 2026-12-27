@@ -4061,3 +4061,21 @@ PG runtime remains NOT ACCEPTED: Stage-B v12 is the only proven runtime; v13/v14
 
 Slack: CHANGE START retrospective `1798378997.489349`; CHANGE RESULT `1798379191.260769`; contributor review `1798379179.180839`; commit readback verified by GitHub API; explicit Global/FIOO handoff `1798379031.104339`, successor acceptance `1798379208.203609`. Global+FIOO now with Launcher job `6da0455e-4992-4a37-892c-5a7bf5e61c5c`; PG remains with its holder; FQO inactive. Main monitor v36 PARTIAL and Dataset v12 exact; no rerun/republication. Both hourly overdue alerts remain open from `1798378870.358279`. `goal_done=false`.
 
+
+
+## Latest restore context — 2026-12-27T13:50Z — comments window 6da0455e-4992-4a37-892c-5a7bf5e61c5c
+
+Canonical thread C0C8RT9JB2P/root 1798199123.337329 was fully paged; required lifecycle/current override read. Current owners at close of this update:
+- Global Driver + FIOO: this window 6da0455e-4992-4a37-892c-5a7bf5e61c5c (handoff 1798379031.104339; takeover 1798379208.203609).
+- PG Steward: transferred to job 302bbebf-621f-405f-80ca-e2dce1195cb6 at 1798379356.931709.
+- FQO inactive/unowned; no denominator-backed holdout.
+
+Main kernel154177798 v36 provider COMPLETE, inner rkb-vk-monitor-20261227T113818Z PARTIAL / completed_with_errors. SQLite checkpoint 2,936,832 B SHA256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd; Dataset zigomaro/rkb-vk-comments-state-26122416448f1c3e@12 READY/readback_exact=true; intent SHA256 9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06. Do not rerun v36 or republish v12. Four resumable provider_free_limit posts remain new_pending: 2062, 670, 6239, 453; new-post defer backlog2584. 27 RKB queries planned, actual rkb_search0 / SQL0 / passages0 / source IDs0.
+
+FIOO read-only reconciliation of exact v36 saved inventory (163,928 B, SHA256 c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48, captured 11:38:17Z, 93 catalogue models): exactly nine zero_text_cost=true and exactly the same nine free_text_candidate=true entries; all are in v36 exhausted ledger. IDs: opencode/big-pickle, opencode/mimo-v2.6-flash-free, opencode/deepseek-v4.1-flash-free, opencode/iceman-free, opencode/nemotron-3.5-super-vl-free, opencode/nemotron-3.5-lightning-free, opencode/hy4-flash-free, opencode/muse-ember-1.1-free, opencode/flint-v1.1-free. No tenth model in this saved snapshot; this does not prove global free/runtime capacity exhausted. FIOO PARTIAL; task/tool compatibility remains unproven; no probe/quota reset/new candidate.
+
+Global source check: prototype/vk_monitor.py SHA a6c27566acfb8b974271ba696f8472c351c584cc; collect_wall and run_preview_cycle require triage callbacks; provider_free_limit continues with item-local errors but does not establish a model-free crawler mode. Main remains BLOCKED / NOT RUN-READY for v37. No safe crawler-only path established; do not invent mode/flag or push. PG Stage C is a separate workstream and not itself the Global blocker.
+
+PG candidate fix commit 13b5b28e2ddebae79528db5b4356ae3e83d7d62f is local branch evidence with focused tests 14/14 (op_dd35ba1739c4b0b663c7b80f) plus 2/2 (op_a8e22d40df470262f3746625), not live Stage-C acceptance. PG v12 is sole accepted runtime; v13/v14 UNKNOWN (receipt identity v12; GetKernel403). PG successor 302bbebf-621f-405f-80ca-e2dce1195cb6 owns follow-up.
+
+This window made no production source/Notebook/test changes; no Kaggle run/push, inference/quota probe, Dataset/PG/VK mutation, credential/ACL change, PR merge/deploy. Net production lines0; goal_done=false. Next Global/FIOO: use existing evidence only for legitimate provider quota reset/new task-compatible free model, do not quota probe, maintain four new_pending rows; no v37 until gates green. Next PG successor must continue from exact commit and authorized route. FQO stays inactive unless a real denominator-backed holdout appears.
