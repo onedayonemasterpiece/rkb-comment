@@ -5,7 +5,7 @@ Supersedes prior CURRENT OVERRIDE below. Canonical Slack:
 - PG owner local malformed-request fix, 14/14 tests: `1798378810.595899`;
 - hourly alert for both independent kernels: `1798378870.358279`;
 - Global/FIOO readiness decision: `1798378961.716599`;
-- this window's final HANDOFF to successor: pending final Slack message.
+- this window's final HANDOFF to successor: Slack `1798379031.104339`.
 
 ## Role ownership at handoff
 Global Driver + FIOO transfer from Launcher job `47208b88-4a7c-4dab-9b6c-e4868a8eb3df` to delivered successor `6da0455e-4992-4a37-892c-5a7bf5e61c5c` / chat `6b311506-df24-83eb-bc01-debe34fe8374`. PG Steward remains exclusively with `525140cb-45b9-4149-8cd9-89745da57faa`. FQO inactive/unowned without denominator-backed holdout. Next holder must fully page canonical Slack thread, reread lifecycle/current override, and recalculate liveness by exact numeric ts; don't infer role ownership from launcher delivery.
