@@ -122,3 +122,17 @@ Read-only refresh against the same Main v37 worktree confirmed the integration b
 - This identifies the exact Main plugin discovery root and process environment boundary. A future Main integration must populate the native plugin path under this workdir after its clean creation and pass the local PG socket/snapshot variables into the OpenCode process environment. A separately mounted source package does not itself configure either.
 
 **Implication:** Main must attach both the PG package output (as a kernel source) and the stable PG checkpoint input Dataset, then start the PG reader locally in the Main run. The PG kernel's private socket/process is not a reusable service. Exact `/kaggle/input` mount path, PG output bundle existence and local Main bootstrap result remain UNKNOWN until a real provider run exposes them.
+
+
+## OpenCode plugin discovery — exact working-directory rule
+
+Current OpenCode documentation confirms that server plugins are auto-discovered from direct TypeScript/JavaScript files and immediate package directories under each discovered project .opencode/plugins directory; the documented example uses the same Plugin.define import and path layout as the PG plugin. See https://opencode.ai/docs/plugins and https://opencode.ai/docs/build/plugins/.
+
+Applied to this Main Notebook:
+- The exact plugin destination is the freshly created /tmp/rkb-opencode-triage/.opencode/plugins/rkb-search/index.ts, because OPENCODE_WORKDIR is /tmp/rkb-opencode-triage and _run_opencode_json() uses that directory as cwd.
+- Populate that directory only after the Notebook recreates OPENCODE_WORKDIR. A static file elsewhere or a plugin under a sibling global directory is not sufficient evidence that the current OpenCode project process sees it.
+- The existing OPENCODE_TOOL_CONFIG can retain its current websearch=false and webfetch-deny policy; .opencode/plugins discovery is a separate supported mechanism.
+- The PG plugin imports @opencode/plugin. The official build-plugin docs show this import pattern, but no actual Main runtime has loaded this exact plugin yet. Keep package resolution, plugin registration and the resulting rkb_search tool event in the same live acceptance test; do not install a dependency or add a new loader path speculatively.
+- The current Main command uses opencode run --standalone. This investigation has not yet established a Main runtime plugin-call receipt under that flag. Its presence in the argv is not proof of a failure; the distinguishing runtime test must demonstrate the tool event with the real command and exact plugin.
+
+This narrows the next experiment to one observable result: after Main recreates its clean workdir and mounts the exact PG package, OpenCode's real run must load the plugin and emit a completed rkb_search invocation. If it does not, preserve the plugin loader log/error and fix only that observed incompatibility.
