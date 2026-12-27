@@ -1,3 +1,39 @@
+# CURRENT OVERRIDE — 27 December 2026 15:55:50Z — FIOO must not gate Main on a new catalogue model
+
+This correction is authoritative over older FIOO/Worklog/Handoff statements that treated the absence of a newly discovered free model or a fresh host-catalogue verification receipt as a reason to hold the next Main workload run. Preserve prior observations as chronology; do not repeat the stopped loop.
+
+## Exact Main/FIOO evidence
+
+- Main target: `zigomaro/rkb-vk-comments-monitor`, kernel154177798, latest confirmed version36, outer `rkb-vk-comments-monitor-261227v36aaaf76d`, inner `rkb-vk-monitor-20261227T113818Z`, Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`.
+- Provider COMPLETE does not mean inner success: v36 inner status is PARTIAL / `completed_with_errors`. Its checkpoint is SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 is READY/readback-exact. Never rerun v36 or republish v12.
+- Exact v36 FIOO ledger: 48 physical model attempts =39 `inference_ok` +9 `provider_free_limit`. The version-qualified inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48` captured nine `zero_text_cost` / `free_text_candidate` entries; those nine were all exhausted only within v36. Four affected posts (`2062`, `670`, `6239`, `453`) were kept resumable.
+- Main planned 27 local RKB searches, but actual local `rkb_search`=0, SQL=0 and passages/source IDs=0. The exact local reader was not bound; PG Stage C remains a distinct PG Steward path. Do not imply this is FIOO zero-cost text capacity evidence.
+- At the official CLI read in this window, Main lastRunTime remained `2026-12-27T11:38:00.230Z` / status COMPLETE and PG Lab remained `2026-12-27T10:02:52.760Z` / status COMPLETE. At 15:55:50.657Z their elapsed times were 4h17m50s and 5h52m58s. The Main clock is independent of the older PG Lab clock.
+
+## Root cause of the FIOO no-run loop
+
+FIOO windows `63a22563-52a4-4a94-922b-1c7a3f1189a6` and `f1dc89fd-082b-4acd-a1df-af41141557ff` made no new Kaggle inference attempts and produced no new model×task runtime receipts. Their instruction not to spend quota on standalone smoke/probes was correct. The failure was turning that rule into catalogue-only windows and waiting for a new model before a useful Main runtime session could happen. This was not evidence that the provider had become globally unavailable.
+
+The old FIOO disposition `1798382942.476529` saying Main was BLOCKED/NOT RUN-READY because no new free capacity was found is withdrawn as a release conclusion; it must not be used by Global as a provider gate. The correct contrary evidence is explicit:
+- Slack `1798384849.285769` corrected the false Main blocker: the same nine v36 candidates can be reused in a new full workload session; no tenth model is required.
+- Slack `1798384890.988589` checked exact Notebook blob `90c8456...`: `OPENCODE_EXHAUSTED_MODELS=set()`, `OPENCODE_MODEL_LIMITS={}`, and rotation index 0 are initialized in each new Notebook process and are not restored from Dataset/SQLite. A fresh execution rechecks the existing model pool.
+- The accepted Main Notebook has a dynamic strict zero-text-cost pool when the signed-out inventory endpoint is available; if unavailable it retains its existing eight-ID clean signed-out fallback. HTTP403 from the informational inventory route is not proof that CLI inference is unavailable.
+
+Host catalogue evidence remains separate: the 96-row OpenCode host list contained nine `free=true` records but `verifiedAt=null`; Big Pickle's last host success at `10:59:22.763Z` is not a Kaggle inference receipt. It cannot certify or veto the next clean signed-out Main run.
+
+## Binding execution and ownership
+
+1. **No standalone quota probes; no indefinite wait.** The next guard-valid, genuinely changed Main Notebook execution must use the normal monitor/crawler workload to recheck the existing strict zero-cost pool. Do not wait for a tenth candidate, a host-catalogue receipt or an asserted quota reset. Every physical attempt and explicit quota rejection must be captured in the version-qualified raw model×task×variant ledger; exhausted state applies to that execution only, and other eligible models continue.
+2. **Global Driver owns Main dispatch.** FIOO must not push, republish Dataset v12, edit shared Main Notebook/source files or bypass the Global writer. Global must either (a) assemble/test/source-sync a genuine improvement and perform its authorized same-window push once its own guards pass, then observe exact QUEUED/RUNNING and terminal outputs; or (b) record the exact failed source/checkpoint/workspace/quality/dispatch guard, operation/request ID and one corrective action. “No new model”, host `verifiedAt=null`, old `provider_free_limit` or incomplete PG Stage C are not valid standalone Main launch blockers.
+3. **FIOO owns the evidence after that run.** Reconcile each model×task×variant physical attempt to logical post/source decisions, parse/tool success, quota/timeout/invalid-JSON, actual cost evidence, fair task-compatible traffic and resumable backlog. Keep JSON/tool/vision and PG tool acceptance separate; a text success does not prove them. If a source-level FIOO fix is necessary, post CHANGE START, make the smallest change under the existing simplicity skill, test it, and hand it to Global for inclusion; no shared Main writer competition.
+4. **Never weaken existing constraints:** paid inference=0; no copied auth/credentials or ACL change; clean signed-out Kaggle HOME; no VK writes; no RKB corpus/production PG writes; no Dataset mutation unless separately authorized; no no-op/duplicate push; UR-025 and social-fit/quality gates unchanged.
+
+FIOO remains PARTIAL / NOT GRADUATED. A new catalogue view, documentation correction, source test, or a fresh run's provider COMPLETE is not role acceptance. Role acceptance still requires its existing comparable run ledgers, task-specific capability evidence, fair use of eligible capacity, backlog resume and quality criteria. Main launch priority and PG Lab's independent P0 clock remain unchanged.
+
+This current override replaces the prior FIOO no-new-candidate waiting interpretation. It does not change Launcher cadence/lane, roles, permissions or any external side effect.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — PG local-consumer contract correction; stale auth/hash blockers withdrawn
 
 This correction is authoritative over older Handoff/Worklog/Restore Context paragraphs that describe the isolated local PG consumer as an RKB-authenticated user or treat the v1188 tokenizer role hash as incompatible. Preserve old statements only as chronology; do not carry superseded conclusions into current execution.
