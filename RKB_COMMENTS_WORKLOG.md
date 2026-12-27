@@ -6065,3 +6065,38 @@ Launcher job/window: `29f2e3b1-1bef-42fd-8ab7-e7b04eeedcb7`. This is a verified 
 - This window temporarily held Global Driver, PG Steward and FIOO after exact stale-owner takeover at `1798327251.324239`; latest combined role result `1798327987.654259`. Role liveness for every role must be recalculated from message ts at the next delivered window; no window/job status or open tab substitutes for role evidence.
 
 Safety: VK write rows 0, comments/replies/posts sent false, paid inference false, ACL/credential changes 0, production PG mutation 0, Dataset mutation 0, PR merge/deploy 0. Goal remains active/incomplete: `goal_done=false`.
+
+
+## 9.151 — 27 December 2026 — Launcher window 53344d3a-2bb0-4bfe-9785-d396b242c4db
+
+Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was fully read twice in this window; final read returned 926 messages, `has_more=false`, latest `1798363114.621979`. Lifecycle contract SHA `ea107a1804c838b8c993be417da7d75f48ca4372`; first CURRENT OVERRIDE before this update SHA `ca917cff7c7f236c8a3ae4bfbb9758a8cc476120`. This entry records a BLOCKED main-monitor decision and a completed FIOO source/CI review, not product completion.
+
+### Roles and exact ownership evidence
+
+- Global Driver and FIOO were independently taken from prior window `1c2ca09b-6636-492e-9938-231baa938048`: its last claim/role evidence `1798362446.645559` = 09:07:26.645Z; current window start/delivery at 09:14:20.888Z gave an age of 414.243s (>5 minutes). Current START `1798363008.761189`; Global evidence heartbeat `1798363113.101519`; FIOO result/review `1798363114.621979`. Both roles are relinquished in the final Slack handoff for the next window.
+- PG Steward was **not** taken: at entry its last concrete evidence `1798362809.657959` = 09:13:29.657Z, age 51.231s. Later the same holder/window `1c2ca09b-6636-492e-9938-231baa938048` posted PG Lab v10 candidate progress `1798363060.871939` (09:17:40.871Z). It remains the PG owner; the latest progress is a candidate-build update, not proof of a v10 push.
+- FQO remains unowned. Previous v35 stratified audit is complete; no denominator-backed holdout justifies changing prefilter or UR-025. One confirmed media-only prefilter exclusion across v30–v35 is v32 `vk:104323785:5376`; v35 wall posts 21/21 passed prefilter. Do not start auxiliary FQO work until a meaningful audit input exists.
+
+### Main monitor — BLOCKED
+
+Main kernel `zigomaro/rkb-vk-comments-monitor` ID154177798/version35; outer run `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner run `rkb-vk-monitor-20261226T225025Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`, stopping at post1290. Exact SQLite checkpoint is 2,654,208 bytes, SHA256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; integrity_check OK, exact run row and 163 metrics match the receipt. Input state was Dataset v10, 2,433,024 bytes / SHA256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`.
+
+The first CURRENT OVERRIDE expressly prohibits Dataset mutation. v35 is a valid partial checkpoint but is not promoted as a next input. Reusing v10 would discard the v35 state delta. Therefore this window did not publish Dataset state, push v36 or repeat v35. Main state remains **BLOCKED** pending an owner-authorized exact promotion path for this v35 SQLite into the next version of the same state Dataset, with official SDK readback. No alternate checkpoint mechanism was introduced.
+
+### FIOO — source/CI acceptance, runtime not graduated
+
+Current PR #1 HEAD at review time: `6095d65c2ae3672cc027f0b874909852ab35c646`; Notebook blob `e28639f4523777952d61df97c4b8e0d570f80bd3`; wiring tests blob `de9f1323c75ab468ee3bfb9f37040f21bb90d7ad`. Runtime discovery forms the uncapped pool of explicitly zero-cost, text-compatible models when catalogue refresh succeeds; model-level non-empty `cost.multipliers` excludes the candidate. `_run_opencode_json` skips only a model returning `provider_free_limit` and continues that same logical text/source call with the next candidate, while recording the exhausted model and retry_after_ms.
+
+Direct executable regression: `test_opencode_provider_free_limit_exhausts_only_one_text_model_and_falls_back` executes the extracted runner, mocks quota for `primary`, success for `fallback`, then verifies the third candidate remains eligible. Exact PR-head CI run `52025756137` (#499), job `160860222038`, completed SUCCESS: compileall PASS; 150/150 tests in 2.254s; this test is `ok`. This closes the source-level quota-continuation test gap; no code change is justified by this review.
+
+FIOO is still **NOT GRADUATED**. Live v35 predates both the quota-continuation and multiplier fixes: raw ledger 49 attempts = 40 `inference_ok` + 9 `provider_free_limit`, all rows `variant=null`; nine models were used. This confirms text/source traffic only, not JSON/schema, vision, real tool-call/PG compatibility or quality qualification. v35 had 17 planned RKB query strings but 0 actual local RKB calls. No inference/quota probes and no paid calls were made.
+
+### PG Lab — handoff to current PG Steward
+
+Latest PG progress `1798363060.871939` records work `work_743c8bc5acce6b9786aa319b`, same lab kernel ID155273942, target v10. Candidate Notebook 199,231 B SHA256 `3e0de8b236ba17dbe330b7a2c22681682124ce40f5fb5d99b68415d7cabab0b7`; metadata 413 B SHA256 `13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232`; embedded validator 1,661 B SHA256 `f921cb5824152aa304186a42e37ca8b8264b4581ba44e8dd451eee388325e0d7`; launch-intent SHA256 `d1158a487e518de3d9dca426cb5451a927715e96e8899ae7785bc52893485c86`. 85 package pins matched. `native-packages.tar` 93,255,680 B SHA256 `aa1967c41c3d5a556591f1249fee44079854f1215ed83d2d7f31029fa9ba007b`. Post-assembly verifier stopped because it looked for `archive_name` in `spec`, which contains `manifest_name`; archive exists. Next: verify artifact manifest self-hash/readback, check v9 exact terminal ERROR, confirm v10 pins/sizes, then one v10 push and watcher. No v10 push confirmed in this window. PG still has no native PG17/pgvector startup or actual OpenCode local tool→SQL→passages evidence.
+
+### Source, branch and boundaries
+
+PR #1 remains OPEN/unmerged. Exact branch HEAD before docs refresh: `6095d65c2ae3672cc027f0b874909852ab35c646`; quota fix `79f4010ca709f190078fbb9fc2dd221c2682c672` and multiplier fix `11eb5494f500684895ce7a565a664efd778be1a4` are already in its ancestry. CI run `52025756137` is attached to exact HEAD; no code edits were made by this window. The Handoff was refreshed separately; Worklog/Restore Context updates are documentation-only. No merge/deploy.
+
+Safety: VK writes/comments/posts/replies=0; paid inference=0; ACL/credential changes=0; production PG/Dataset mutations=0; merge/deploy=0. Overall goal remains active/incomplete: `goal_done=false`.
