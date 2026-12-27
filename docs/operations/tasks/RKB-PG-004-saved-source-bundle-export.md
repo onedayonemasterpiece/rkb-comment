@@ -38,6 +38,13 @@ Reuse the existing bootstrap's verified values. After the payload hash/decompres
 
 Do not re-compress, re-discover sources, rebuild a second manifest, or add another integrity pipeline. The payload already contains `__rkb__/source-manifest.json` and `__rkb__/runtime-cells.json`; the standalone manifest is a direct copy of the already verified `manifest_raw` for convenient Main-side verification. Keep the existing `/tmp` extraction root and Stage0 site-binding correction unchanged.
 
+## Required executor capabilities
+
+- Read canonical GitHub `main` task index, this packet and linked docs via `mcp__GitHub__fetch_file`; update only the task-specific builder/verifier/candidate through the assigned DevCoveer worktree.
+- Read the complete canonical Slack thread via `mcp__Slack__slack_read_thread` (all cursors) and post task claim/change/result messages via `mcp__Slack__slack_send_message`.
+- Use DevCoveer `project_probe` for exact worktree/file state and `project_action` for scoped text edits and `python_script`/`python_module` build/test execution.
+- Use `chatgpt_report` for this one-shot job's started/progress/done lifecycle. No Kaggle CLI/provider access is required or permitted for this implementation task.
+
 ## Exact implementation scope
 
 - **Project/worktree:** `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`.
