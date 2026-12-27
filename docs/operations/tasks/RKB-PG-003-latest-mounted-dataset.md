@@ -4,7 +4,7 @@
 **Priority:** P0 (required consumer compatibility for the active PG latest-mounted Notebook P0)  
 **Sponsor:** PG Steward (retains PG Lab integration, kernel launch and same-run Stage-C acceptance)  
 **Executor:** current persistent-goal-window task executor; task claim is separate from role ownership  
-**Status:** VERIFY  
+**Status:** DONE  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment` default branch `main`  
 **Parent:** `RKB-PG-001` remains the active Notebook/provider-run P0. PG Steward owns the Stage0 root fix, latest-mounted Notebook builder/verifier and exact kernel 155273942. This task handles only the disjoint local CLI consumer schema.
@@ -90,3 +90,18 @@ Post `[CHANGE RESULT]` in canonical Slack thread `C0C8RT9JB2P` with exact worktr
 - No Kaggle push/run/cancel, Dataset publish/mutation, production PG write, VK API action, credential/ACL change, paid inference, merge or deploy.
 
 **Sponsor verification remains required.** Confirm the consumer can read the latest-mounted manifest-derived snapshot when Kaggle supplies no numeric version, while retaining the same-transaction guard. This task stays `VERIFY`; it does not close parent RKB-PG-001 or the overall comments product goal.
+
+
+## Sponsor VERIFY result — DONE (2026-12-27T20:20Z)
+
+**Disposition:** sponsor acceptance passed; this supporting-code task is DONE. The parent RKB-PG-001 Notebook/provider run and full product outcome remain open.
+
+- Final CLI: `scripts/production/rkb_pg_search_cli.py`, SHA256 `d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07`, 12,078 B. The accepted change is exactly +5 lines: absent or null `dataset_version` is unreported and accepted; when present, value must be an actual positive integer (bool/string/zero/negative rejected). All required snapshot fields and unknown-key rejection remain.
+- Final tests: `tests/test_rkb_pg_search_cli.py`, SHA256 `8bd54ddeca6d3296fdefe23174a8dca6b40dceb2ae7986124a1bd02db7a1ad31`, 9,854 B. This task adds +27 lines. Two accepted cases (missing/null) and five invalid cases (true/false/string/zero/negative) are covered.
+- Sponsor reran exact focused command `pytest -q tests/test_rkb_pg_search_cli.py`: operation `op_93c54c5d3aeb9a2b51c2f785`, exit 0, 25 passed. Sponsor also reran `artifacts/run_pg_stagec_suites.py`: operation `op_76dda3483410afd0f6607e9b`, exit 0, 105 passed in 10.91s.
+- Sponsor code review confirms `open_reader()` still connects as `rkb_reader`, sets `REPEATABLE READ READ ONLY`, and validates PG17, pgvector 0.8.4, database generation and exact base sequence. `search_request()` still passes the same in-transaction `snapshot_guard` into the existing `fused_search`; test `test_search_request_passes_exact_snapshot_guard` remains. Retrieval/search semantics were not modified.
+- Integration is confirmed against the sponsor's retry7 latest-mounted Notebook candidate: its runtime helper derives the mapping from actual mounted manifest/control/archive and sets `dataset_version=None`; the existing Stage-C cell writes this exact `SNAPSHOT_INFO` to the snapshot JSON consumed through `RKB_PG_SNAPSHOT_INFO`. The retry7 source manifest pins this exact CLI SHA. Local build, two-distinct-fixture dynamic snapshot verifier and relevant 105-test Stage-C suite all pass. This is source-level integration evidence; the provider run remains pending and is not claimed complete.
+- Exact worktree: project `mira-rkb-local-binding-20261206`; path `/home/dev/projects/mira-rkb-local-binding-20261206`; branch `chatgpt/rkb-pg-opencode-stage-c-20261227`; HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`; tracked workspace digest `0a4c9f6780db9e38cd6ec9fcf5b22bb020429ff70d14feceffa21d2d242f61ad`. Staged=[]; existing dirty tracked CLI/bootstrap/tests and all untracked artifact files preserved. No reset/stash/clean/branch switch. No other path was edited for this task.
+- No Kaggle push/run/cancel, Dataset publish/mutation, production PG write, VK API action, paid inference, credential/ACL change, merge or deploy. The task is closed only as a local supporting-code consumer fix; no actual same-run passage/source result is implied.
+- Sponsor acceptance is posted in canonical Slack thread at `1798403228.306729`.
+
