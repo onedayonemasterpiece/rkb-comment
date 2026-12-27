@@ -76,6 +76,18 @@ Port only the validated local CLI and custom-tool wiring/config/tests into the m
 
 ## 5. Ownership and cadence
 
+### PG Lab hourly debug obligation
+
+The Lab is one of the two independently tracked execution targets in [Experiment Flow Accountability §4a](EXPERIMENT_FLOW_ACCOUNTABILITY.md): main monitor kernel `154177798` and this existing Lab kernel `zigomaro/rkb-pg-opencode-lab` (ID `155273942`). The **PG Steward** remains accountable for advancing the Lab from diagnosis through a new source-pinned Notebook version, provider execution and terminal evidence. More than 60 minutes without a confirmed new-version run on this kernel triggers `[HOURLY DEBUG ALERT]` and makes the Lab the PG workstream's immediate priority.
+
+A Lab iteration must not end at local source or fixture tests. It must attempt the next improved Lab Notebook version through the existing authorized RKB Kaggle path, then observe that exact version to terminal and inspect its run-specific logs/receipts. The next iteration addresses the concrete runtime failure revealed. A new run is not counted from `kernels pull`, metadata/status polling, local tests or a pushed version that never reaches QUEUED/RUNNING. Do not issue a no-op push just to reset the hour.
+
+Do not duplicate an ACTIVE/UNKNOWN run on this same kernel. Reconcile and observe the exact operation, prepare/test the next improved Notebook independently, and launch it as soon as the existing run is terminal and its inputs are valid. If local consumer authority or another explicit safety boundary is genuinely absent, keep RKB access fail-closed, document the exact blocker and next authorized action, and carry the overdue alert across handoff; do not manufacture authority, copy credentials, request ACL changes or substitute external MCP. This Lab cadence does not pause or serialize the independent main-monitor stream.
+
+Before/after every PG Lab source/Notebook change, follow the `[CHANGE START]` / `[CHANGE RESULT]` registration fields in [Window Lifecycle and Execution Reliability §3a](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md). The handoff must identify exact worktree/branch/HEAD, changed paths, commit, test receipt, Notebook/source pins and exact kernel version/run/operation; untracked candidate code is not an accepted handoff by itself.
+
+
+
 - The existing rotating **PG steward** is accountable for the technical PG/OpenCode result across lab and main Notebook. Delegating the implementation does not delegate away the result.
 - The existing global driver manages experiment flow and chooses a free Kaggle slot. The account has five parallel slots; lab, monitor and BGE kernels may run simultaneously when slots and actual CPU/RAM/disk/network resources permit. A live unrelated run is not a global launch blocker. Reconcile an UNKNOWN outcome only before repeating the same kernel/version/side effect.
 - Other windows can independently review fixtures, the local Dataset/backup format, PG query parity, BGE resource profile, OpenCode custom-tool wiring, or gold-set outcomes. Use the existing canonical Slack thread and current Worklog/Handoff; no new channel or registry.
