@@ -28,6 +28,27 @@ A claimed job without a chat_id is transitional, not a dead window. A tab marked
 
 An external run may outlive its originating window. The successor owns observation and reconciliation of that same operation; it must not repeat the push. Conversely, an active provider run does not keep a silent ChatGPT window as role owner.
 
+### Persistent worktree continuity across role holders
+
+A window, chat, Launcher job and role holder are temporary. The physical checkout is persistent state for the continuing product target. **A new window taking over the same target must continue in the previous holder's primary worktree; it must not select or create another worktree merely because the window, agent, job or holder changed.** Role ownership/heartbeat and worktree identity are separate: relinquishing a role releases its owner, not its checkout.
+
+For RKB Comments, resolve continuity by the durable target owned by the role, not by the transient window ID:
+- Global Driver → Main monitor/crawler kernel 154177798.
+- PG Steward → PG/OpenCode Lab kernel 155273942.
+- FIOO/FQO code contributions use the primary worktree of the target they are improving; a separate contributor checkout is allowed only for a genuinely disjoint change and must be explicitly handed back/integrated by the target owner.
+
+**At every START/TAKEOVER:**
+1. From the latest same-target CHANGE START / CHANGE RESULT and current Handoff/Worklog, take the exact prior DevCoveer project/worktree ID and physical path, branch, last recorded HEAD and outstanding changed paths. The Slack/Worklog/Handoff records are the continuity map; do not create a separate registry.
+2. Resolve and select that exact addressable worktree/project before any write, test, build or candidate generation. Do not default to the repository root, an arbitrary related worktree, or a newly allocated checkout when a same-target primary already exists.
+3. Freshly inspect repository identity, host/runtime, physical path, branch, HEAD/upstream and complete staged, unstaged and untracked state (including relevant diffs/digests). The HEAD may have advanced since the last handoff; preserve and continue that state. Dirty/untracked predecessor work is part of the continuation, not a reason to reset, clean, stash, overwrite or silently start over.
+4. Reconcile any active writer/operation and preserve the one-writer-per-overlapping-file/branch rule. Reusing the same worktree does not grant simultaneous write ownership; other windows may review or work on disjoint paths.
+
+**At CHANGE START and HANDOFF:** record the DevCoveer project/worktree ID, canonical physical path, branch, entry HEAD and current HEAD, upstream, tracked digest where available, staged/unstaged/untracked paths and their disposition, plus the next concrete action. State whether this remains the primary continuation worktree for the target. A role handoff does not retire or reset this mapping.
+
+**Changing the primary worktree is an explicit migration, not normal window startup.** Do so only when the previous checkout is genuinely unavailable/unusable or a deliberate target split is required. Record the old and new project IDs/paths, reason, old HEAD, how every dirty/untracked change was preserved or integrated, and the new primary branch/HEAD in the existing Handoff and Slack thread before the next takeover. If no prior path can be established, mark it UNKNOWN and resolve it from the latest receipts/owner evidence; do not silently guess or treat the default root as authoritative.
+
+This rule changes neither the four rotating accountabilities nor their liveness/TAKEOVER rules. It adds no role registry, worktree registry, lease, queue, scheduler or service.
+
 ## 2. Four independent result owners and their evidence feeds
 
 - **Global Driver:** main monitor/crawler progress, compatible Notebook assembly, launch/readback and checkpoint progression. Feed: run receipts, SQLite, monitor/crawler metrics, page/source counts, pending/review backlog, stop reason, exact source and Notebook pins.
