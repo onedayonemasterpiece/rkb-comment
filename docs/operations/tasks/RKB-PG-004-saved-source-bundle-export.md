@@ -3,7 +3,7 @@
 - **Task ID:** `RKB-PG-004`
 - **Problem Key:** `pg.output.saved-bundle-export`
 - **Normalized statement:** The PG/OpenCode Lab Notebook validates and unpacks its embedded 252-member compact source payload only under a temporary `/tmp/rkb-pg-opencode-<candidate>` directory. It does not write the exact compact payload or source manifest to `/kaggle/working`, so Kaggle does not expose the package as a saved kernel output and Main cannot attach it through `kernel_sources`.
-- **Status:** `READY`
+- **Status:** `DISPATCHED`
 - **Type / priority:** `NOTEBOOK_CODE / P0`
 - **Sponsor role:** PG Steward (current sponsor window `4c2a01d8-112f-4980-af87-7663134fc6e2`)
 - **Parent / linked tasks:** `RKB-MAIN-002` (the output→`kernel_sources` investigation boundary); `RKB-PG-001` (the active Stage-C source-envelope/Stage0 candidate).
@@ -70,6 +70,14 @@ Read and obey [Devserver simplicity](https://github.com/onedayonemasterpiece/cod
 Line budget: at most 12 production lines and 12 verifier lines. If the correct minimal change does not fit, report the exact deficit before exceeding it. Add no new state/mode/flag/retry/polling loop/timer/gate/cache/queue/limit/recovery path, no second hash/discovery pipeline, and no new dependency. No CLI upgrade or numeric `current_version_number` gate.
 
 The executor must include the Devserver simplicity §6 table (one row per added element), net production/test line counts, what was deliberately not added, the distinguishing test, exact Notebook/source pins and worktree state in its result. Do not push/cancel a Kaggle operation. Exact PG v18 is already accepted and QUEUED; observe only that run while preparing this candidate. No production PG writes, Dataset mutations, VK API writes, paid inference, credential/ACL changes, Main changes, merge or deploy.
+
+## Dispatch record
+
+- **request_id:** `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`
+- **Launcher job_id:** `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`
+- **Delivery:** `queued`; **execution:** `not_started`
+- **Device:** `Фрегат`; **chat_id/chat_url:** not yet exposed.
+- Reconcile this exact job only. Do not duplicate the request. The task remains DISPATCHED until delivery is sent, the model starts, and the executor posts `[TASK CLAIM RKB-PG-004]` in the canonical Slack thread.
 
 ## Dispatch and accountability
 
