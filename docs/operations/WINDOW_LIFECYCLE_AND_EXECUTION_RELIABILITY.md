@@ -35,7 +35,7 @@ An external run may outlive its originating window. The successor owns observati
 - **FIOO:** useful zero-cost model capacity, cost semantics, runtime qualification, task capability, fair routing and failover. Feed: catalogue candidates separately from runtime-verified models; model × task × variant physical attempts; parse/tool success, quota/timeout/invalid-JSON, latency and logical tasks completed. Raw attempts must reconcile to grouped totals. A zero base price does not prove zero cost when multipliers exist.
 - **FQO:** recall-first prefilter and triage quality. Feed: denominator-backed exclusion audit, stratified holdout/replay, exclusion reason and source IDs, especially attachment-only/media-only candidates; readable/missing counts and labelled outcomes. No hard filter/UR-025 change without a holdout-backed result. FQO is subordinate to the main product path.
 
-These are rotating accountability areas, not permanent agent identities. PG and Global are independent; FIOO and FQO are independent while needed. The 12-minute Launcher goal is active until the verified product outcome or an owner change. It is not a command to push blindly every 12 minutes.
+These are rotating accountability areas, not permanent agent identities. PG and Global are independent; FIOO and FQO are independent while needed. The Task Launcher goal cadence is 10 minutes and remains active until the verified product outcome or an explicit owner change. It is the decision/continuity rhythm, not a command to push blindly every 10 minutes. The independent 60-minute per-kernel execution guard is defined in Experiment Flow Accountability §4a.
 
 ## 3. Repeatable Notebook value loop
 
