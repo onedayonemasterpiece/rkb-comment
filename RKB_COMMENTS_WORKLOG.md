@@ -6170,3 +6170,26 @@ The next official Kaggle status poll after the prior QUEUED observation returned
 4. Run paired Gemini Flash-Lite, Gemma 4 MaaS (only when its own route is admitted), runtime-verified OpenCode, and optional Live AUDIO+transcription arms on the same frozen gold cases. Compare source correctness/provenance first; report actual denominators, tool iteration efficiency, cost, latency, failures, and verified cleanup. A NO_WINNER result is acceptable where evidence is insufficient.
 
 External references: Google Cloud Gemini 3.5 Flash-Lite model card; Google Cloud Function Calling guide; Google managed Gemma models; Gemini Live session/context documentation; Google AI Studio rate-limits page. Full links and model IDs are in docs/operations/RKB_RETRIEVAL_MODEL_LAB.md.
+
+
+## 2026-12-27 — RKB CLI hybrid retrieval verified; multi-model portfolio policy clarified
+
+### Source review
+
+- Read-only source review of Stage C candidate worktree mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD b2fad8dc0ae90043463631a7a281c2c9ddb9a73e. Tracked workspace remained clean; the Stage C CLI, OpenCode adapter and tests were untracked. No mutation to that worktree.
+- scripts/production/rkb_pg_search_cli.py delegates to existing regional_knowledge.kaggle_search.fused_search (source SHA256 d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58).
+- The implementation executes both independent branches in the same read-only repeatable-read transaction: Russian/German/simple FTS via generated tsvector + GIN; and BGE-M3 query embeddings from pinned revision 5617a9f61b028005a4858fdac845db406aefb181, 1024 dimensions, FP32 CLS/L2, followed by pgvector cosine <=> / HNSW. Rank fusion is RRF60, followed by passage/bibliography/provenance hydration.
+- Candidate CLI source SHA256 64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe; OpenCode tool SHA256 c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972; migration 001 SHA256 f51faff7d728f57ab4ae915d990175f0fceb3f368a0e974f13f81e19ec8a7a8e.
+- One CLI call is bounded to 100 candidates / 3 hydrated passages. The response carries incomplete-recall metadata (bounded_ann_recall_unverified or bounded_candidate_fusion_unverified). This proves the requested lexical + BGE hybrid design, not every separate remote MCP function (e.g. entity/alias resolution), nor corpus-wide recall.
+- The previous PG Steward handoff reports 20 focused CLI/scope tests passed and one PG-fixture test skipped. Source/test receipts do not substitute for actual same-run OpenCode invocation and live SQL/passages; Stage C remains NOT ACCEPTED until that occurs. No live PG, model request, Kaggle side effect or code write was performed for this review.
+
+### Model portfolio decision
+
+- Updated docs/operations/RKB_RETRIEVAL_MODEL_LAB.md: no mandatory single universal model winner; evaluate a qualified model portfolio per post/task class and route independent logical tasks across admitted models as appropriate.
+- Additional throughput can be counted only from independently verified provider quota scopes. Model aliases or multiple API keys do not multiply account/project quota; shared model-family/parent ceilings still apply. The canonical controller must own admission and accounting.
+- Prefer one model call per logical post, no blind multi-model fan-out and no duplicate retry on unknown provider outcomes. Another model may take a task only when it has a separately verified/admitted scope and the controller reports a definite pre-send no-transmission denial for the prior route.
+- Added aggregate system-throughput metrics alongside per-model quality: completed posts/hour, useful tool calls/post, per-scope RPM/TPM, quota/admission failures, latency, cost and backlog.
+
+### Durable updates
+
+- New model-lab charter and updated Handoff / Worklog were read back from PR branch. PR remains open/unmerged. No production policy, model route, code, deployment, VK write, PG write, Dataset write or secret was changed/read.
