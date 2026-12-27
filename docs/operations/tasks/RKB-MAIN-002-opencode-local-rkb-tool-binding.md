@@ -193,3 +193,15 @@ The PG Steward's exact current task message at Slack `1798404400.707759` clarifi
 - The current PG one-shot retry7 delivery is explicitly unchanged; no request is being made to edit the active candidate during that delivery. The output-export implementation should be registered as a separate linked child only after the current PG run's disposition is known and the output-to-kernel-source boundary remains the chosen viable route.
 
 **Current Main disposition is unchanged:** Main kernel 154177798 remains COMPLETE on v37; Main is BLOCKED, no candidate RUN-READY. The PG terminal error is a separate target result owned by PG Steward. `goal_done=false`.
+
+## PG retry7 accepted provider delivery — exact current dependency state
+
+PG Steward's exact delivery result at canonical Slack `1798404448.381649` closes the previous v14 dispatch blocker and supersedes its terminal `stagec_artifact_root_parent_invalid` failure:
+- Official authenticated DevCoveer CLI push `kernels push -p artifacts/pg-opencode-lab-stagec-v15-latest-mounted-retry7` returned exit 0 and the ordinary provider receipt `Kernel version 15 successfully pushed`.
+- Immediate exact provider readbacks at `2026-12-27T20:47:18.848Z`: base slug `zigomaro/rkb-pg-opencode-lab` = `KernelWorkerStatus.QUEUED`; exact version route `/15` = `KernelWorkerStatus.QUEUED`.
+- Exact pushed Notebook SHA-256 `d22d84ccaf0246aaac4a58fc9a6304b2d2e71a3ad9b76454ddf1e2168e69bc68` (950,825 B); metadata SHA-256 `13ebbd8ef9cf01ca224e82702d5e1d14a71c1d1451b1fc89e6a4fc48162f0232`; compressed payload SHA-256 `a89dd309c1a61459b893e22bc2b0ec298614b805f7735cea041d0641d17d56a9`; source-pins SHA-256 `1cdb4ae052135315b9a01b437b62eb2cfc561263ef44ddf87151db075ced8d77`; 252 exact source files.
+- The CLI wrapper exposed no separate operation ID; do not invent one. PG Steward owns observation of this exact kernel/version15 run and its outputs/checkpoint. No second push or cancel.
+- This satisfies PG's changed-version QUEUED/RUNNING hourly launch/readback reset, not Stage-C product acceptance. The actual Stage0 root, PostgreSQL 17 install, `pg_verifybackup`, local OpenCode tool event, SQL and passage/source IDs all remain UNKNOWN until this exact run completes.
+- Main integration still needs the verified package and source-pins as a saved PG Notebook output; retry7 currently expands its source under `/tmp/rkb-pg-opencode-v15` and exports no `/kaggle/working` file. After PG run terminal and same-run output is read, the PG owner may register/perform a separate bounded export child; Main must then test its actual `kernel_sources` mount and start its own local PG reader. This task remains analysis-only; no child implementation packet is created until that transport boundary is demonstrated.
+
+**Main status is unchanged:** Main kernel 154177798 remains COMPLETE on v37; Main is BLOCKED by the missing native OpenCode `rkb_search` model-tool path. Main does not borrow PG's version15 run or socket. The Main hourly P0 remains open. `goal_done=false`.
