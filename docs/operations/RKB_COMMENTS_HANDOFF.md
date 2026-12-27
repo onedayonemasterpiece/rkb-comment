@@ -1,14 +1,14 @@
 # CURRENT OVERRIDE — 27 December 2026 — manual continuation — v11 checkpoint verified; v36 RUNNING
 
-## Live execution snapshot — 2026-12-27T12:03:10.505Z
+## Live execution snapshot — 2026-12-27T12:07:12.000Z
 
-Canonical Slack thread: C0C8RT9JB2P / 1798199123.337329. Latest Global Driver evidence is 1798372976.772879; latest PG Steward evidence is 1798372368.826269. Task Launcher goal rkb-comments is active at a 10-minute interval; latest scheduled lane start 11:53:13Z, next launch 12:03:13Z. Lifecycle contract SHA: ea107a1804c838b8c993be417da7d75f48ca4372. This override supersedes the stale blanket no-Dataset-mutation text below. It does not change protected product requirements or safety boundaries.
+Canonical Slack thread: C0C8RT9JB2P / 1798199123.337329. Latest Global Driver evidence is 1798372976.772879; latest PG Steward evidence is 1798373152.650949; latest FIOO evidence is 1798373122.018209. Task Launcher goal rkb-comments is active at a 10-minute interval; latest scheduled lane start 11:53:13Z, next launch 12:03:13Z. Lifecycle contract SHA: ea107a1804c838b8c993be417da7d75f48ca4372. This override supersedes the stale blanket no-Dataset-mutation text below. It does not change protected product requirements or safety boundaries.
 
 ### Role ownership
 
 - **Global Driver:** manual continuation chat 6b30eacd-d698-83eb-835b-d8ca65d5d385; START/TAKEOVER 1798370345.827769; latest evidence 1798372976.772879. Scope: observe the already-pushed main monitor v36 and reconcile exact outputs/checkpoint. No Launcher job_id was delivered to this manual continuation.
 - **PG Steward:** separate manual continuation owner; START 1798371722.442689; latest PG evidence 1798372368.826269. Scope is PG Stage C authority/reader binding only. Do not edit its worktree or relaunch PG Lab v12.
-- **FIOO:** prior window 0a19698a-406b-49b9-8e56-da8b64bb901b claimed at 1798372047.982459; no later FIOO-specific evidence was seen in this snapshot. Treat as stale/unowned and independently reconcile before taking FIOO.
+- **FIOO:** Launcher window b7fb2ee8-15a2-4b71-96b0-871baca8ad5e; START/TAKEOVER 1798373048.820819; latest evidence 1798373122.018209. Scope: source-level vision eligibility/failover review; no shared code/Notebook write and no model probes.
 - **FQO:** inactive/unowned. No denominator-backed holdout justifies FQO work or a filter change. UR-025 is unchanged.
 
 ### Global Driver — main monitor ACTIVE / RUNNING, not BLOCKED
@@ -21,6 +21,16 @@ Canonical Slack thread: C0C8RT9JB2P / 1798199123.337329. Latest Global Driver ev
 - The previous blanket no-Dataset-mutation blocker was copied by agents into Handoff; it was not a direct owner instruction. It is superseded by the verified v11 checkpoint. Do not reintroduce a blanket prohibition. No further Dataset mutation is needed for v36 because it already consumes v11.
 - **Next Global action:** keep observing job_a19a924550068be7dd667376 until terminal; retrieve exact version-36 outputs via the watcher; verify required files, run_id, inner status, stop stage/reason, SQLite integrity/run metrics, queue gates, VK writes=0, OpenCode model ledger and RKB search counts. Only a verified v36 output checkpoint can seed a later Dataset version and next monitor. Do not infer quota-fix acceptance from Notebook source/CI alone.
 
+
+### FIOO — vision-path review (PARTIAL; no safe candidate expansion)
+
+- Exact executable v36 source review: Notebook blob 90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad / SHA256 8fa1245409fd9397dc30552f48ad26f205e12170ef27b62e3daaa5b60eb9a09b; module blob a6c27566acfb8b974271ba696f8472c351c584cc; source commit 79f4010ca709f190078fbb9fc2dd221c2682c672. Docs tip is separate from these executable pins.
+- Runtime cell lines 34–45 accepts configured vision IDs or defaults MiMo + Nemotron, then slices the list to two; visual runner line844 also iterates only [:2]. Explicit image calls pass model and file, so _run_opencode_json's text rotation/quota fallback (guarded by model is None and not files) does not apply. provider_free_limit is recorded and raised as TriageUnavailable; run_opencode_visual_triage catches it at line865 and returns the original text-only result without trying the next vision candidate.
+- Existing vision test checks gating, the two names, image argument and non-fatal behaviour, but not zero-cost vision qualification or quota failover.
+- Do not remove the current cap or enable another candidate yet. Inventory §24 reports 96 host models / 9 free-marked but no price or image modality; the Kaggle model-list endpoint has HTTP403; only one clean signed-out vision success (MiMo in v12) is recorded, and Nemotron was not called. No inference/quota probe. A future failover test must first have a second explicit zero-cost, image-capable, runtime- and quality-qualified candidate.
+- The existing two-post visual budget remains resumable: unavailable/run_budget_exhausted + media_unverified produces visual_pending; was_scanned excludes that mark and pending_wall_work includes it. No triage-state change is required.
+- Main monitor remains ACTIVE/UNKNOWN on v36; exact Global-owned watcher job_a19a924550068be7dd667376 remains the only observer. No v36 terminal output or raw model ledger was available in this FIOO review. See Worklog and Restore Context §9.154 for exact code-path evidence and the distinguishing test proposal.
+
 ### PG Steward — Stage B accepted; Stage C NOT ACCEPTED
 
 - PG Lab kernel zigomaro/rkb-pg-opencode-lab, ID 155273942/version12 remains terminal COMPLETE; Stage B receipt SHA256 31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791. No repeat v12 or v13 push.
@@ -29,7 +39,7 @@ Canonical Slack thread: C0C8RT9JB2P / 1798199123.337329. Latest Global Driver ev
 
 ### FIOO / FQO / safety
 
-- FIOO remains NOT GRADUATED: v35 raw ledger 49 attempts =40 inference_ok +9 normal provider_free_limit; all quota events exhausted the nine-model pool at post1290. No live v36 model attempt ledger is available until exact outputs arrive. Do not run probes or quota-spending calls.
+- FIOO remains NOT GRADUATED. Exact v36 source review is recorded in Worklog/Restore Context §9.154. The text pool uses dynamic cost-qualified discovery when the Kaggle catalogue works, with the historical eight-ID pool only as catalogue-failure fallback. Vision remains separate and limited to two configured candidates; neither candidate pool expansion nor quota fallback is ready: the host catalogue lacks price/image-modality fields, Kaggle model inventory returned HTTP403, only MiMo has one recorded clean signed-out vision success (v12), and Nemotron was not called. Explicit vision calls bypass text round-robin; provider_free_limit returns the text-only result without trying another vision model. Do not enable a second model until it has explicit zero-cost, image-modality, clean signed-out runtime and quality evidence. `visual_pending` is already resumable through `pending_wall_work`; keep its current semantics. Exact v36 raw ledger remains UNKNOWN until the existing watcher returns terminal /36 outputs.
 - FQO remains inactive/unowned absent a fresh denominator-backed holdout; no filter or UR-025 changes.
 - VK writes/comments/posts/replies=0; paid inference=0; credentials read/transferred=0; ACL changes=0; production PG writes=0; no further Dataset mutation pending; PR merge/deploy=0. goal_done=false. Persistent goal remains active until verified product outcome, not until a status-only window.
 
