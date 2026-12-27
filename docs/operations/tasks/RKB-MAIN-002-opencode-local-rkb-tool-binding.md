@@ -136,3 +136,16 @@ Applied to this Main Notebook:
 - The current Main command uses opencode run --standalone. This investigation has not yet established a Main runtime plugin-call receipt under that flag. Its presence in the argv is not proof of a failure; the distinguishing runtime test must demonstrate the tool event with the real command and exact plugin.
 
 This narrows the next experiment to one observable result: after Main recreates its clean workdir and mounts the exact PG package, OpenCode's real run must load the plugin and emit a completed rkb_search invocation. If it does not, preserve the plugin loader log/error and fix only that observed incompatibility.
+
+
+## Plugin loading / approval distinction — do not import the native-client gate
+
+The current OpenCode repository exposes two relevant client implementations, and their project-plugin approval behavior differs:
+
+- The TypeScript OpenCode client documentation states that JavaScript/TypeScript project plugins under `.opencode/plugins/` and global plugins under `~/.config/opencode/plugins/` are automatically loaded at startup, and it explicitly says the TypeScript client does not ask for project-plugin approval. The docs also show `Plugin.define`, custom tools, and the same project plugin directory.
+- The separate Rust `opencode-native` compatibility implementation documents a different approval rule for project TypeScript plugins, with approval stored in a client state directory. Its own parity notes state this differs from the TypeScript client.
+- Main's Notebook launches the `opencode` CLI executable (not `opencode-native`) with `opencode run --standalone --format json`. The current TypeScript client documentation defines `--standalone` as starting a private server for that command; it does not define the flag as `--no-plugins` or a plugin-discovery bypass.
+- Historical Main runtime receipt v29 reports `opencode v2.6.7`; the current v37 source guards that its installed CLI version starts with `2.`, but the exact v37 runtime version is not in the currently read-back receipt. Treat the TypeScript-client docs as the closest documented match, not a substitute for the actual v37 runtime event.
+- The current plugin API docs say OpenCode provides `@opencode/plugin` at runtime when loading plugins; do not add a separate `bun add`, dependency install, user approval, or manual trust gate without an observed incompatibility.
+
+**Decision:** project-local plugin discovery is a supported expected path for the TypeScript client. Do not design around an imagined manual approval wait. The distinguishing live test remains: Main starts the actual `opencode run --standalone` command with the plugin present under its actual workdir, and the same model invocation must emit one completed `rkb_search` tool event. If the event is absent, use the actual version, plugin-load log and CLI result to fix the specific failure.
