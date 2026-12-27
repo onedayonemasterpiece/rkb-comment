@@ -6136,3 +6136,8 @@ PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; 
 
 The later canonical Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-965320234222` at ts `1798364557.626039` explicitly retained PG Steward with window `c0731d8f-e259-4a3c-b044-28b89256ee5e`, and relinquished Global Driver and FIOO without named successors. Thus this window's remaining ownership is **PG Steward only**. Global Driver and FIOO are free for the next window; FQO remains unowned. Do not treat the earlier combined START/TAKEOVER as current ownership for Global/FIOO. This window will relinquish PG Steward in its final message. See corrected first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`.
 
+
+
+### Provider state correction — latest Kaggle status RUNNING
+
+The next official Kaggle status poll after the prior QUEUED observation returned `KernelWorkerStatus.RUNNING`; `kernels list` reports `lastRunTime=2026-12-27T09:43:31.713Z`. Both APIs are version-blind by slug, so exact running notebook version and v11 execution identity remain UNKNOWN. The same kernel must be observed until terminal; no repeat push. Fresh version-qualified v11 output/receipts are still required.
