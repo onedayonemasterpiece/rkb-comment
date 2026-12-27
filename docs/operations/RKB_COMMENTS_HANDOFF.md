@@ -1,3 +1,28 @@
+# CURRENT OVERRIDE — 27 December 2026 — strict lab/production quality firewall
+
+## No silent promotion of experimental retrieval limits
+
+**The model laboratory is not allowed to set production retrieval quality by accident.** Its prototype values are not production defaults and must never be copied into production config, prompts, SQL, database functions, runtime defaults or release manifests without separate recall evidence and explicit owner acceptance.
+
+Specifically, all of these are LAB-ONLY / PROTOTYPE-ONLY:
+- candidate_budget=100;
+- top_k=3 and three hydrated passages returned;
+- maximum five tool calls per post;
+- maximum five hydrated passages per tool call;
+- the pilot's approximately 30-post evaluation sample.
+
+The first Stage C CLI's current top_k=3 / three-result serializer is a minimal integration probe, not the desired quality ceiling. The current search implementation's own top_k<=10 and candidate_budget<=200 bounds also are not evidence of sufficient recall. The Lab Result Owner must measure retrieval breadth and misses at multiple settings, expand the experiment if quality is still rising at a tested bound, and classify any case cut off by a laboratory cap as INCOMPLETE—not unsupported and not not_found.
+
+**Separate retrieval misses from model mistakes.** Before attributing an incorrect or unsupported decision to a model, establish whether the correct source was present in the candidates shown to it. Compare local CLI lexical-only, BGE dense-only and fused outputs against the remote RKB baseline on identical adjudicated queries/corpus snapshot. Report recall/coverage, exact source/document/page attribution, long-tail/multilingual/entity/alias slices, incomplete rates, and denominators. A 30-post pilot is exploratory, not production quality proof.
+
+**Production gate is independent.** No lab default may become a production default by inheritance. Before merge/deploy or routing change, require a separate owner-approved production acceptance record with remote-RKB parity, predeclared quality thresholds, recall/coverage results, per-slice metrics, failure and truncation semantics, production resource/cost envelope, exact approved configuration, and an explicit decision on residual trade-offs. If recall is lower than the accepted baseline/threshold, block or revert. If a production budget is exhausted or a retrieval branch is incomplete, report PARTIAL/INCOMPLETE; never silently convert it into "no material in RKB".
+
+Multi-model routing may increase aggregate request throughput only through verified independent quota scopes. It does not justify reducing retrieval breadth, evidence requirements or search iteration quality.
+
+Detailed mandatory rules and the test matrix are in [RKB_RETRIEVAL_MODEL_LAB.md](RKB_RETRIEVAL_MODEL_LAB.md), sections 3, 5, 8 and 9.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — hybrid RKB CLI verified; portfolio objective clarified
 
 ## RKB lexical + BGE semantic retrieval verification
