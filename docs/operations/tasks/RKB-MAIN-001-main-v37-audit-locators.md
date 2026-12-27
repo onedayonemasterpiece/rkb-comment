@@ -8,7 +8,7 @@
 **Target:** `zigomaro/rkb-vk-comments-monitor`, Kaggle kernel ID `154177798`  
 **Account/profile:** `zigomaro` through the existing official RKB DevCoveer/Kaggle CLI route  
 **Owner at registry snapshot:** Global Driver, Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`  
-**Last evidence:** Slack ts `1798391436.966489` (2026-12-27T17:10:36.966489Z); watcher poll #29 at 17:09:56.131235Z still RUNNING/no failure.  
+**Last evidence:** Slack ts `1798391780.925009` (2026-12-27T17:16:20.925009Z); watcher poll #35 at 17:15:56.807084Z still RUNNING/no failure.  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`.
 
 ## Required product outcome
