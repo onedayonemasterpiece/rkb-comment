@@ -20,3 +20,8 @@ For parallel implementation, the role sponsor may dispatch a bounded packet thro
 - [RESTORE_CONTEXT.md](../../RESTORE_CONTEXT.md): historical evidence only; read exact cited sections when necessary.
 
 A window's primary job is still the next verified product result. Tasks make implementation concrete; they do not replace research, collaboration or end-to-end accountability.
+
+
+## Task execution reliability
+
+A READY task is immediately claimable by the next eligible recurring goal window. One-shot Launcher jobs provide parallelism but are not an approval gate: if no exact job exists and no independent executor can start promptly, the current window claims and executes the task. Existing DISPATCHED jobs must be reconciled, never duplicated; a proven pre-delivery failure/expiry returns the task to READY. IN_PROGRESS claims go stale after 5 minutes without task-specific Slack evidence and are takeover-eligible after exact side-effect/worktree reconciliation. VERIFY requires sponsor acceptance. No actionable READY task should remain unclaimed through a complete 10-minute cycle when capacity exists. See [Window Lifecycle §0b](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md) and [AGENTS.md](../../AGENTS.md).
