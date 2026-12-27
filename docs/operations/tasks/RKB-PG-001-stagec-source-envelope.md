@@ -110,3 +110,22 @@ A new exact probe advanced beyond the previous Base85-only failure:
 - Provider/inner status and exact output hashes are recorded; no production PG write, Dataset mutation, VK write, paid inference, ACL/credential change, PR merge or deploy.
 
 The task is not DONE if the Notebook fits but Stage C is not proven. If SaveKernel still returns 400 for compliant, tested bytes, capture the exact changed payload and provider response, then isolate the next real provider-side validation defect before any further dispatch.
+
+
+---
+
+## Current sponsor update — 2026-12-27T22:17Z — v18 QUEUED after Stage0 site-binding fix
+
+**Current owner:** PG Steward sponsor, Launcher window/job `4c2a01d8-112f-4980-af87-7663134fc6e2`; canonical Slack [CHANGE START] `1798409478.973909`, [CHANGE RESULT] `1798409987.886089`. Task remains IN_PROGRESS; same Problem Key and existing worktree. No task registry lifecycle transition.
+
+**Exact v17 failure:** official `kernels status zigomaro/rkb-pg-opencode-lab/17` = `KernelWorkerStatus.ERROR`. Same-run log SHA256 `8ee79ceac3319ff960627686caa13b16e1b80240831e471f83064dced8ae8d90`, 13,744 B. Dataset control/manifest/archive checks and 1,766-member extraction passed; Stage0 downloaded and installed 50 wheel packages and verified all versions. The first Stage-C cell failed with `stagec_isolated_wheel_site_missing`. No PostgreSQL start, `pg_verifybackup`, SQL, model tool call or passage/source IDs occurred.
+
+**Root cause:** candidate Stage0 root is `/kaggle/working`, but existing `kaggle_stage0._install()` creates `.rkb-site` only for `/kaggle/temp/rkb-artifacts`; on `/kaggle/working` it installs into system site. The builder's hard-coded `/kaggle/working/.rkb-site` assertion contradicted the existing installer behavior.
+
+**Minimal correction:** existing builder now sets `STAGE0_SITE = Path(importlib.metadata.distribution(next(iter(wheel_packages))).locate_file("")).resolve()`, retaining the existing directory/`sys.path` check. Existing compact verifier rejects the old hard-coded path and requires the installed-distribution location. No shared `kaggle_stage0.py` change, new state/mode/retry/gate, package install or alternate runtime path.
+
+**Exact candidate pins:** `artifacts/pg-opencode-lab-stagec-latest-mounted-wheel-site-fix/`; Notebook 951,653 B / SHA256 `27e2375cc38a132d07e4a6a1f9709b9c097d4d552782849328381c804cb3cfd3`; compact payload 754,348 B / SHA256 `d60467a31715b66332ab373770767e46197859d79c8fba6750ff688bfb0bb1bc`; metadata SHA256 `13ebbd8ef9cf01ca224e82702e5d1d14a71c1d1451b1fc89e6a4fc48162f0232`; source manifest 252/252 / SHA256 `a2ddc32e2966483f9ff07315da4f25449fba44266181a34f3eacc0710e6bf745`. Builder SHA `9bd632b44a661f5ed835e0993b4616c3560d69d66884ce16c8eed6bca1ffa522`; verifier SHA `c7418878aa216fc6f027cb32460ad5ffdb773a56141a534f22d3c9f472a0d904`. py_compile `op_e6aacd6934c60dce0b55fd0c` PASS; compact verifier `op_f887c0407a74f35c10709722` PASS with 48,347 B headroom; Stage-C suite `op_aff6a2d3d10e850f07e20809` 105/105 PASS (16.94s).
+
+**Official provider receipt:** authenticated `zigomaro` CLI 2.2.6, project `mira-rkb-local-binding-20261206`: push exit 0, ordinary output “Kernel version 18 successfully pushed.” Immediate exact `kernels status zigomaro/rkb-pg-opencode-lab/18` exit 0 = `KernelWorkerStatus.QUEUED`. Exact operation ID is not exposed. Launch-intent SHA256 `2e36d238c98462afa18b711bff7c747793026648c03c5121888fa0b8f5c142af`.
+
+**Next acceptance:** observe the same exact /18 to terminal; retrieve same-run logs, outputs and checkpoint; prove the actual model-originated OpenCode local custom-tool call → local RKB CLI → real read-only PostgreSQL/pgvector SQL → passage/source IDs and provenance. QUEUED is not Stage-C acceptance. Keep the existing selected snapshot/read-only consumer contract and all write restrictions. Safety remains VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credentials/ACL=0, merge/deploy=0.
