@@ -4,7 +4,7 @@
 **Priority:** P0 (required consumer compatibility for the active PG latest-mounted Notebook P0)  
 **Sponsor:** PG Steward (retains PG Lab integration, kernel launch and same-run Stage-C acceptance)  
 **Executor:** current persistent-goal-window task executor; task claim is separate from role ownership  
-**Status:** IN_PROGRESS  
+**Status:** VERIFY  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment` default branch `main`  
 **Parent:** `RKB-PG-001` remains the active Notebook/provider-run P0. PG Steward owns the Stage0 root fix, latest-mounted Notebook builder/verifier and exact kernel 155273942. This task handles only the disjoint local CLI consumer schema.
@@ -75,3 +75,18 @@ No Kaggle push/run/cancel or watcher action; no Dataset publish/mutation; no pro
 ## Required result handoff
 
 Post `[CHANGE RESULT]` in canonical Slack thread `C0C8RT9JB2P` with exact worktree/branch/HEAD/digest; changed paths; net lines; preserved prior dirty changes; focused test command/count and relevant suite status; and explicit confirmation of no provider/Dataset/PG/VK/credential side effect. Leave the task at `VERIFY` for PG Steward sponsor review. This does not close parent RKB-PG-001 or complete the product objective.
+
+
+## CHANGE RESULT — optional Dataset version consumer fix (2026-12-27T20:13Z)
+
+**Result:** implemented the minimal local consumer compatibility required by owner correction `1798400652.107519`. The builder/verifier paths are owned by the PG Steward's separate P1 CHANGE START and were not touched by this task.
+
+- `scripts/production/rkb_pg_search_cli.py`: final SHA256 `d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07`; entry SHA `c702eca98686a5bc46001118578bd60c0bd1ec2eb36480b926c66f3fc49238dd`. Net +5 lines for this task. `read_snapshot()` no longer requires `dataset_version`; absent and null are accepted. When present it must be a true integer >=1. All other snapshot keys, unknown-key rejection, manifest SHA, generation, sequence, timestamp string and coverage validation remain as before.
+- `tests/test_rkb_pg_search_cli.py`: final SHA256 `8bd54ddeca6d3296fdefe23174a8dca6b40dceb2ae7986124a1bd02db7a1ad31`; entry SHA `4cbf39d03a8f63d812cb759e58be8eb3ba6464dd432322fd3ee7e4ee5b2030c3`. Net +27 lines for this task. Added two positive cases (missing/null) and five invalid cases (bool true/false, string, zero, negative). Earlier sponsor-owned exact sequence and same-transaction `snapshot_guard` tests remain intact.
+- Task increment: +32 net lines total (+5 CLI, +27 tests); no other paths changed by this task.
+- Focused regression `pytest -q tests/test_rkb_pg_search_cli.py`: job `job_9cb136b6f2bd38486d22f5b4`, operation `op_3ddd7c0d626eff8a8bd25e02`, exit 0, 25 passed.
+- Relevant Stage-C suite `python artifacts/run_pg_stagec_suites.py`: job `job_b7253b49b977741b46863571`, operation `op_aca1ca3de2c64edcbda9e418`, exit 0, 105 passed in 14.21s.
+- Exact worktree: project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `0a4c9f6780db9e38cd6ec9fcf5b22bb020429ff70d14feceffa21d2d242f61ad`. Staged=[]; unstaged tracked paths only the CLI, pre-existing `src/regional_knowledge/kaggle_bootstrap.py`, and CLI tests; 136 untracked paths retained unchanged. No reset/stash/clean/branch switch.
+- No Kaggle push/run/cancel, Dataset publish/mutation, production PG write, VK API action, credential/ACL change, paid inference, merge or deploy.
+
+**Sponsor verification remains required.** Confirm the consumer can read the latest-mounted manifest-derived snapshot when Kaggle supplies no numeric version, while retaining the same-transaction guard. This task stays `VERIFY`; it does not close parent RKB-PG-001 or the overall comments product goal.
