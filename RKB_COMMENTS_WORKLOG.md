@@ -6430,3 +6430,46 @@ The snapshot exposes 93 catalogue chat models and 9 dynamically enumerated zero-
 At final reconciliation: this window owns Global Driver + FIOO (latest evidence-bearing Slack updates `1798378537.431139` and `1798378626.749479`); PG Steward remains with separate window `525140cb-45b9-4149-8cd9-89745da57faa` (latest `1798378648.965829`); FQO inactive/unowned because there is no denominator-backed holdout. This window relinquishes Global Driver + FIOO at close; next comments window must recompute every role's holder/liveness from exact Slack ts and take any required unowned role. Do not treat Launcher delivery/model status as role claim.
 
 No production code/Notebook/test changed; no local shared code worktree, PG kernel, main kernel, Dataset, or VK data mutated by this window. No inference probe, credential/ACL change, PG production write, PR merge or deploy. Simplicity review: no code change; production net lines 0; deliberately added no state, flag, mode, retry, queue, cache, gate or alternate recovery path. `goal_done=false`.
+
+
+## 9.155 — 27 December 2026 — owner correction: hourly main + PG Lab debug launches and change registration
+
+### Observed execution gap
+
+The canonical Slack thread and current receipts show that recent windows did real diagnostic work, but did not close the runtime loop on either target:
+
+- Main monitor kernel `zigomaro/rkb-vk-comments-monitor` (ID 154177798) remains at v36. Its exact inner run `rkb-vk-monitor-20261227T113818Z` is PARTIAL / `completed_with_errors`; the version-qualified SQLite checkpoint is 2,936,832 bytes, SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`, and state Dataset v12 is READY/readback-exact. v36 planned 27 RKB queries but had 0 actual `rkb_search` tool calls, 0 SQL executions and 0 passage/source IDs.
+- PG Lab kernel `zigomaro/rkb-pg-opencode-lab` (ID 155273942) remains at v12, the accepted Stage-B result only. Stage C is not accepted: there is no real same-run OpenCode custom-tool → local CLI → PostgreSQL SQL → passage/source-ID receipt.
+- The PG contributor had meaningful source work (thin CLI/plugin candidate and 13/13 focused local tests), but the candidate remained worktree-local/unintegrated and no new PG Lab version was launched. A separate main PR #2 fixes the parser/tool-event correlation seam (148/148 CI) but its actual Kaggle Notebook did not materialize/register the plugin/CLI in the fresh OpenCode workdir; its passing CI does not prove runtime discovery.
+- The Global Driver classified the main Notebook BLOCKED because the PG local-tool path was not ready. This over-coupled two separately authorized execution streams: PG readiness is required before claiming RKB evidence or integrating that path, but it does not by itself block safe monitor/crawler progress. This allowed preparation/review to continue while neither existing kernel received a new improved version.
+
+### Decision
+
+Add an explicit **60-minute maximum idle alert per existing Notebook kernel**, while preserving the user-set 10-minute Launcher window cadence and all four existing result-owner roles. The two independent targets are:
+1. Main monitor/crawler — kernel ID 154177798, Global Driver.
+2. PG/OpenCode Lab — kernel ID 155273942, PG Steward.
+
+After more than 60 minutes without a confirmed new-version run for either target, the incoming window posts `[HOURLY DEBUG ALERT]` and makes that target's next improved version its primary execution priority. A launch counts only after an accepted push receipt and exact provider-version QUEUED/RUNNING observation; local tests/builds, commits, `kernels pull`, metadata/status polls and unchanged/no-op pushes do not count. An ACTIVE/UNKNOWN run blocks a duplicate on that same kernel only: observe it, prepare the next improved version in parallel, and launch after terminal state plus a valid input checkpoint. The alert remains overdue across handoffs.
+
+The main monitor must continue independent safe monitor/crawler iterations when its own inputs and safety/quality gates pass, even while PG Stage C remains incomplete. Candidate-level RKB evidence remains unavailable/UNKNOWN until real tool→SQL→passages evidence exists; do not fabricate support or turn empty/incomplete snapshot retrieval into corpus-wide `not_found`. PG Lab runs independently and retains its own acceptance gate.
+
+All contributors must register each code/Notebook/test/config improvement in the existing Slack thread and root Worklog using `[CHANGE START]` and `[CHANGE RESULT]`: role, target Notebook, defect/hypothesis, worktree/branch/base HEAD, changed paths, commit/HEAD, diff size, committed/untracked status, red→green focused regression, suite result, Notebook/source pins and (when launched) exact push/run/provider/output evidence. If not launched, record the exact failed stage, IDs, blocker and next executable action. No new role, lane, registry, queue, timer, watchdog, counter, service or approval process is introduced.
+
+### Instruction and goal-prompt changes
+
+Committed to PR #1 branch `chatgpt/restore-kaggle-control-plane-20261222`:
+- `AGENTS.md` — commit `939f18fb401e876009097cdbd039c93ba4921b90`; top-level 60-minute dual-target guard, independent main/PG path and mandatory change registration.
+- `docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md` — commit `b7364378697ee3b88dd4b3bd55a991cc9482a303`; §4a defines separate kernel clocks, debug-to-next-version loop, actual-launch evidence, stale-workspace-guard handling and decoupling of main from PG Stage C.
+- `docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` — commit `a2a326ba12802fb7348a9d768060fdea733dc4e0`; §3a assigns the existing roles to the two target streams and makes contributor change registration/handoff evidence explicit.
+- `docs/operations/RKB_PG_OPENCODE_LAB.md` — commit `869172fd1a3a59382041e55af5eb675f1efff6e4`; §5 adds the PG Steward's hourly Lab execution obligation and preserves the authorization boundary.
+- PR #1 remains OPEN/unmerged; latest observed head after these updates: `f7a8e8b2768d1388e49ba46d317d728b661066fc`. No source code or Notebook runtime blobs were changed.
+
+The durable goal prompt `rkb-comments` was updated and read back at `2026-12-27T13:40:17.907Z`: interval remains 10 minutes, enabled=true, same `comments` lane and same four roles. The prompt now names both kernel IDs, defines the 60-minute alert, the complete debugging loop, no-duplicate/guard-failure handling and `[CHANGE START]/[CHANGE RESULT]` registration. No Launcher schedule or lane was changed.
+
+### Next required execution
+
+- Global Driver/FIOO: build the smallest genuinely improved main Notebook version from current exact source pins and the latest accepted v36 checkpoint; run the main monitor/crawler independently of PG Stage C. Preserve the RKB candidate gate as unavailable until actual local tool evidence exists.
+- PG Steward: continue the owned Stage-C fix in its exact worktree, register branch-local changes, and launch the next improved PG Lab Notebook version against only the existing authorized read-only inputs. A fixture/CI pass is not the Lab runtime result. If provider authorization/permission is genuinely unavailable, preserve the exact failed stage and next authorized action; do not fabricate a consumer identity, change ACLs or transfer credentials.
+- All contributors: do not leave useful changes only in untracked files or private branch notes. Register, commit/pin, test and explicitly hand over the exact target integration state.
+
+No Kaggle main or PG Lab push, Dataset mutation, inference probe, PG production write, VK write, PR merge or deploy was performed for this documentation/goal-policy change. VK writes=0; paid inference=0; credentials/ACL changes=0; production PG writes=0; `goal_done=false`.
