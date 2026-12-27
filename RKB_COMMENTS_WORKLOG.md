@@ -6141,3 +6141,32 @@ The later canonical Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-9653
 ### Provider state correction — latest Kaggle status RUNNING
 
 The next official Kaggle status poll after the prior QUEUED observation returned `KernelWorkerStatus.RUNNING`; `kernels list` reports `lastRunTime=2026-12-27T09:43:31.713Z`. Both APIs are version-blind by slug, so exact running notebook version and v11 execution identity remain UNKNOWN. The same kernel must be observed until terminal; no repeat push. Fresh version-qualified v11 output/receipts are still required.
+
+
+## 2026-12-27T13:20:00Z — RKB retrieval model lab Result Owner charter and PG Stage B acceptance
+
+### Evidence and decision
+
+- Fresh canonical Slack PG receipt 1798366191.543289 confirms existing zigomaro/rkb-pg-opencode-lab kernel ID 155273942, exact notebook version 12, input zigomaro/rkb-pg-checkpoints@1188, base sequence 66843. Version-qualified outputs attest PG17.11 / pgvector0.8.4 native runtime, pg_verifybackup exit0, read-only SQL in database rkb as rkb_reader, and clean PostgreSQL stop. This accepts PG restore/native-runtime Stage B only. The separate metadata probe against database postgres lacked rkb_v4.schema_migrations; the rkb database query itself succeeded.
+- Stage C remains NOT ACCEPTED: no demonstrated OpenCode-originated declared tool invocation through local RKB CLI → read-only SQL → actual passage/source IDs → same model turn. Do not infer this from PG Stage B.
+- Created docs/operations/RKB_RETRIEVAL_MODEL_LAB.md (commit 8d1231de67bdf579fd6ae803fb259eca85a1a593, blob 2b76f00218540f34ba20acedfa6e99c9e4f5bb0e) with the temporary Result Owner charter, model routes, iterative function/tool loop, common benchmark protocol, quota/secret restrictions, cleanup verification and release gates.
+- Prepended current override to docs/operations/RKB_COMMENTS_HANDOFF.md (commit a2669047db801c5c82cdc6687b6998de6c695dd7, blob 84bc6e1a9f41eae3177340b673380cfdf4e66ea6) with the new charter link and the exact PG v12 Stage B / pending Stage C boundary. Both files were fetched back from the PR branch; the document and Handoff pointer were readback-verified.
+- Posted [PROPOSAL] [RKB RETRIEVAL MODEL LAB — TEMPORARY RESULT OWNER] to the canonical Slack thread at ts 1798366422.419039. This is a role proposal/attachment, not a fabricated START or an ownership claim. The next incoming comments window must read the thread/Handoff, check live role ownership, and explicitly take the temporary Result Owner lane only if free/stale; do not displace a live PG Steward or collide with the exact existing kernel.
+- Current PR #1 remains OPEN/unmerged. The changes above are documentation-only. No code change, model inference, provider quota reservation, Kaggle push, Dataset creation/deletion, ACL/credential change, production PG write, or VK write was performed by this work.
+
+### Model capability and controller findings
+
+- Google model documentation currently lists function calling for gemini-3.5-flash-lite and Gemma 4 26B A4B IT. The corresponding hosted Gemma endpoint ID is gemma-4-26b-a4b-it-maas, global region, SSE streaming. Flash-Lite model card lists GenerateContent/Interactions, streaming, function calling, 1,048,576 context and 65,536 maximum output tokens.
+- Conversational Gemini Live is not a pure text-output mode: current documentation says TEXT-only response modality returns INVALID_ARGUMENT; use AUDIO plus optional transcription if evaluating it. The configurable sliding-window compression trigger/target can reach 128,000 tokens; do not hard-code 64K. Live has separate quota/lease semantics and is not quota-free.
+- Read-only inspection of shared ai-resource-control documentation shows a single canonical authority with separate ordinary request accounting and Live leases. RKB-comments consumer binding and exact model/provider/account policies are NOT YET VERIFIED. No model request until the exact consumer binding, current numeric policy/cost semantics and trusted-host SDK path are proven. The untracked workload-admission draft is not production authorization.
+- Read-only inspection of private events-bot helper found a Fernet/cipher + separate key Dataset transfer pattern. The helper suppresses delete failures and does not verify Dataset deletion; it is not the unified quota controller. The new charter requires authenticated readback proving every ephemeral secret Dataset absent before the run can be accepted.
+- No raw .env values or controller service keys were read, printed or transferred. No quota request was made.
+
+### Next actions
+
+1. Next incoming Result Owner first checks thread liveness and current Handoff; takes the temporary lab lane only after confirming it is free/stale.
+2. Non-overlapping preflight may start immediately: exact model access/region/policy, SDK/runtime readiness, controller enrollment, fixed gold-set and tool-schema preparation. Keep the existing OpenCode baseline and strict FIOO eligibility rules.
+3. Continue the existing PG Steward's Stage C path, without repeating kernel v12. Model-to-PG tournament begins only when the exact restored rkb DB is available to the trial and the real CLI/tool/passage loop is proven. As v12 ended with clean stop, each later trial must evidence its PG start/availability; do not assume the process persists between Kaggle runs.
+4. Run paired Gemini Flash-Lite, Gemma 4 MaaS (only when its own route is admitted), runtime-verified OpenCode, and optional Live AUDIO+transcription arms on the same frozen gold cases. Compare source correctness/provenance first; report actual denominators, tool iteration efficiency, cost, latency, failures, and verified cleanup. A NO_WINNER result is acceptable where evidence is insufficient.
+
+External references: Google Cloud Gemini 3.5 Flash-Lite model card; Google Cloud Function Calling guide; Google managed Gemma models; Gemini Live session/context documentation; Google AI Studio rate-limits page. Full links and model IDs are in docs/operations/RKB_RETRIEVAL_MODEL_LAB.md.
