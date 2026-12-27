@@ -1,6 +1,6 @@
 # CURRENT OVERRIDE — 27 December 2026 20:29Z — PG retry7 locally accepted; same PG kernel v14 still QUEUED; PG-003 DONE; Main P0 independent
 
-This is the current-only startup handoff. Canonical task routing is `onedayonemasterpiece/rkb-comment` default branch `main`: fetch `docs/operations/IMPLEMENTATION_TASKS.md` without `ref` and read active task packets from that same branch. Before any next project action, fully read Slack `C0C8RT9JB2P` / root `1798199123.337329` through every page/cursor until `has_more=false`, then read this first CURRENT OVERRIDE, `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and the selected current packet. Do not use feature branches/PR refs or `regional-knowledge-base` as task-index source. Root Worklog is append-only; latest entry is this window's retry7/P3 sponsor acceptance evidence, Worklog latest append commit `c5cb70c8c5566efea3cc011b3c640aa72da9cce7`, blob `0368377a0e515beedb2a46ad507ae211ea424fa1`.
+This is the current-only startup handoff. Canonical task routing is `onedayonemasterpiece/rkb-comment` default branch `main`: fetch `docs/operations/IMPLEMENTATION_TASKS.md` without `ref` and read active task packets from that same branch. Before any next project action, fully read Slack `C0C8RT9JB2P` / root `1798199123.337329` through every page/cursor until `has_more=false`, then read this first CURRENT OVERRIDE, `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and the selected current packet. Do not use feature branches/PR refs or `regional-knowledge-base` as task-index source. Root Worklog is append-only; latest entry is this window's retry7/P3 sponsor acceptance evidence, Worklog final handoff commit `65ba6c5f65fd4687767dcac350c5c7cd8ba8c4bd`, blob `88f63f55b4575f7b188e029386f8bb55c7c14299`.
 
 ## Current task state on main
 
@@ -25,7 +25,7 @@ This is the current-only startup handoff. Canonical task routing is `onedayonema
 ## Role holders and separation
 
 - **Global Driver:** window `d616bf31-a06c-4300-bdd1-4cd39b5d9872`; claim/START Slack `1798403090.927889`; owns Main monitor/crawler P0 and kernel `154177798`. Do not overlap its Main worktree/kernel.
-- **PG Steward:** window `a5ed63b8-c5de-4f57-83d7-d870b174b6e7`; claim Slack `1798400684.056689`; latest PG heartbeat `1798403322.592479`; owns PG P1 worktree, kernel `155273942`, builder/verifier and Stage-C acceptance.
+- **PG Steward:** released without successor by outgoing window `a5ed63b8-c5de-4f57-83d7-d870b174b6e7` at Slack RESULT/HANDOFF `1798403707.769279`. The next eligible arriving window must claim PG Steward only, then continue `RKB-PG-001` on the same worktree and same kernel `155273942`; do not duplicate v14 while QUEUED.
 - **FIOO:** window `b136126e-6529-4f72-a595-88be8aa9e5b8`; claim Slack `1798403104.295309`.
 - **FQO:** same window `b136126e-6529-4f72-a595-88be8aa9e5b8`; claim Slack `1798403105.795559`; UR-025 remains immutable. These are separate temporary accountabilities; task execution does not transfer a role.
 - PG-003 executor's scope was only the CLI and its tests; sponsor accepted it and it is now closed. A second attempted executor with no changes was told not to edit sponsor-owned builder/verifier paths or create a competing output directory (Slack scope correction `1798403278.913399`).
