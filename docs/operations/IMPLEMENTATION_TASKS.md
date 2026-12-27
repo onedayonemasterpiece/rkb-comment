@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T17:14:30.000Z  
+**Updated:** 2026-12-27T17:14:55.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -13,11 +13,11 @@
 3. `DISPATCHED` means an exact Launcher request exists and delivery is unresolved. Reconcile only that job; never duplicate while queued, claimed, sent, uncertain or needs_review. Record request/job IDs and direct chat URL as soon as one exists. While this exact job is pending, the current window may advance another disjoint task, not the same write scope.
 4. `IN_PROGRESS` means exact delivery/start is confirmed for a delegated executor, or a recurring goal window has claimed the task and begun its next action. These are separate execution modes; record which one. Task liveness is checked from task-specific Slack evidence, not Launcher state. Evidence <=5 minutes old keeps the overlapping write with that holder; stale evidence permits takeover only after exact operation and same-worktree reconciliation.
 5. If a Launcher job reaches `blocked/expired/failed` and exact status proves nothing was delivered, return the task to `READY` and execute or dispatch it; do not leave it dormant. If delivery is `sent`, `needs_review` or otherwise uncertain, reconcile that exact job before any retry or takeover.
-5. Keep four role holders independent from task executors. A task claim is not a role claim; the role sponsor remains accountable. Do not have a delegated executor take the sponsor's role automatically.
-6. If a task is `BLOCKED`, inspect its one named blocker and next safe action. If no safe work remains without an owner decision, record the exact decision needed and select another open task.
-7. If a task is `VERIFY`, its sponsor performs the specified acceptance checks; do not reopen research unless evidence contradicts the packet.
-8. Investigations may close as `NO_CHANGE` only with evidence that no code/runtime change is warranted. If no task is ready, existing role-led product research continues; the registry does not make the team idle.
-9. Update status only on task creation, dispatch, claim/takeover, a real state transition, supersession or verified completion. Role heartbeats go to Slack; do not make registry commits for heartbeat-only changes.
+6. Keep four role holders independent from task executors. A task claim is not a role claim; the role sponsor remains accountable. Do not have a delegated executor take the sponsor's role automatically.
+7. If a task is `BLOCKED`, inspect its one named blocker and next safe action. If no safe work remains without an owner decision, record the exact decision needed and select another open task.
+8. If a task is `VERIFY`, its sponsor performs the specified acceptance checks; do not reopen research unless evidence contradicts the packet.
+9. Investigations may close as `NO_CHANGE` only with evidence that no code/runtime change is warranted. If no task is ready, existing role-led product research continues; the registry does not make the team idle.
+10. Update status only on task creation, dispatch, claim/takeover, a real state transition, supersession or verified completion. Role heartbeats go to Slack; do not make registry commits for heartbeat-only changes.
 
 ## Status definitions
 
@@ -44,7 +44,7 @@ A row records four separate signals; never compress them into one status:
 
 For every Launcher-dispatched task retain: idempotent `request_id`, `job_id`, delivery state, `model_status`/last report, `chat_id`, direct `chat_url`, execution mode (`one-shot` or `persistent-goal-window`) and latest task-specific Slack evidence ts. Link the ChatGPT conversation directly in the row. A chat URL proves where to inspect the conversation, not that its task is complete. A goal-window job that takes over a task must be labelled `persistent-goal-window`, never misrepresented as a one-shot ticket dispatch.
 
-At this snapshot, both linked task conversations below were created by the recurring goal. They are separate ChatGPT conversations, but neither is a one-shot task dispatch. Future one-shot executors must be labelled explicitly.
+Execution modes are shown per row: RKB-PG-001 and RKB-MAIN-001 are recurring-goal windows; RKB-PG-002 is a one-shot executor dispatched to Фрегат. Never infer execution mode from the existence of a ChatGPT URL.
 
 ## Role and task ownership
 
@@ -56,7 +56,7 @@ The 10-minute recurring goal remains the broad product/research driver. It must 
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest task evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|---|
-| `RKB-PG-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` / P0 | PG Steward | `persistent-goal-window`; delivery `sent`; request `goal-rkb-comments-comments-268`; job [`c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`](https://chatgpt.com/c/6b314448-3f90-83eb-b6b9-dcfde92f5bc6) | [Open PG takeover chat](https://chatgpt.com/c/6b314448-3f90-83eb-b6b9-dcfde92f5bc6) | `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` Slack ts `1798391452.008129` (17:10:52.008Z); this window's model `started` at 17:01:09.098Z. Reconciled terminal probes: solid-LZMA/Base85 1,170,006B (>1MB); compact TAR.XZ/Base85 943,152B (`MEASURED_ONLY`, loader/manifest issues still open). | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Fix the compact bootstrap's runtime-member accounting and receipt-SHA comparison in the existing build path; add a lossless 252-file archive round-trip + exact Notebook-size regression. Rebuild and dispatch only if the resulting candidate is ≤1,000,000B and all existing checks pass. |
+| `RKB-PG-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` / P0 | PG Steward | `persistent-goal-window`; delivery `sent`; request `goal-rkb-comments-comments-268`; job [`c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`](https://chatgpt.com/c/6b314448-3f90-83eb-b6b9-dcfde92f5bc6) | [Open PG takeover chat](https://chatgpt.com/c/6b314448-3f90-83eb-b6b9-dcfde92f5bc6) | `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` Slack ts `1798391452.008129` (17:10:52.008Z), by recurring-goal window job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`; claim current at 17:14Z. Reconciled terminal probes: solid-LZMA/Base85 1,170,006B (>1MB); compact TAR.XZ/Base85 943,152B (`MEASURED_ONLY`, loader/manifest issues still open). | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Fix the compact bootstrap's runtime-member accounting and receipt-SHA comparison in the existing build path; add a lossless 252-file archive round-trip + exact Notebook-size regression. Rebuild and dispatch only if the resulting candidate is ≤1,000,000B and all existing checks pass. |
 | `RKB-MAIN-001` | `VERIFY` | `NOTEBOOK_CODE` / P0 | Global Driver | `persistent-goal-window`; delivery `sent`; request `goal-rkb-comments-comments-263`; job [`544bbeac-0a49-4d16-80fe-43ca46d610e9`](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | [Open Main executor chat](https://chatgpt.com/c/6b3139b3-891c-83eb-a166-04ba76f64744) | Slack heartbeat ts `1798391436.966489` (17:10:36.966Z); exact Main v37 watcher poll #29 at 17:09:56.131Z remains RUNNING/no failure. Live at this snapshot. | Main kernel `154177798` | [RKB-MAIN-001](tasks/RKB-MAIN-001-main-v37-audit-locators.md) | Continue exact v37 watcher `job_3d5d8131d82ac0aeecdd8598` / `op_408d7bfd7221be487c68cb5c` to terminal; verify five outputs + numeric audit locators/sanitizer + SQLite/checkpoint metrics. No duplicate push. |
 
 ## Independent review tasks
@@ -65,7 +65,7 @@ These tasks do not displace either overdue Notebook P0. They may execute in para
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|
-| `RKB-PG-002` | `DISPATCHED` | `INVESTIGATION` / P1 | PG Steward | One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; request `rkb-pg-002-stagec-package-closure-review-20261227`; device `Фрегат`; delivery `queued`; execution `not_started`; `chat_id/chat_url` pending (latest exact job read is still queued; no duplicate) | Not yet delivered; poll exact job | Added as bounded read-only independent review; no role claim and no source writer. Fregat was online at 17:04:51Z; latest job status remains queued. | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Reconcile this exact Launcher job until sent/terminal, then inspect its linked chat. Do not duplicate. On delivery, claim as contributor and trace Stage-C entrypoint/import closure; produce exact required-file/hash evidence and a reproducible size projection or UNKNOWN plus one distinguishing test. |
+| `RKB-PG-002` | `IN_PROGRESS` | `INVESTIGATION` / P1 | PG Steward | One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; request `rkb-pg-002-stagec-package-closure-review-20261227`; device `Фрегат`; delivery `sent`; model `started` at `2026-12-27T17:13:29.127Z` | [Open PG-002 executor chat](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c) | Start confirmed; first model report says no project/shared files changed. Task-specific Slack claim is the next execution marker. | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Complete the read-only import/entrypoint closure review in the exact PG worktree; post task evidence and one minimal falsifiable next action. No PG Steward role takeover or source writes. |
 
 
 
