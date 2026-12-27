@@ -1,3 +1,26 @@
+# CURRENT OVERRIDE — 27 December 2026 15:07Z — P0 window completion is an execution contract
+
+This owner correction follows a concrete delivery failure: the owner opened a task that correctly stated P0 and ~4.5h PG delay, but the window ended after ~5 minutes without a verified engineering result. The owner confirms there was no time-limit reason to stop; work could have continued. Treat this as a failed P0 execution window, not as acceptable status reporting.
+
+## Binding window-exit rule
+
+- P0 is not completed by reading the alert, stating overdue age, START/HEARTBEAT, a plan/handoff, naming a blocker, read-only status, or documentation-only edits. These are progress only.
+- Continue beyond the first diagnostic pass and beyond five minutes whenever any safe, non-conflicting action remains. A five-minute heartbeat is a progress checkpoint, not a stop condition.
+- Keep the work moving through the chain: proven defect → minimal correction/instrumentation → distinguishing regression and relevant suite → exact tested bytes in source-synchronized Notebook → real authorized Kaggle push in that same window once all guards are green.
+- When dispatch is blocked, do not stop after naming the blocker. Verify the primary artifact/hash, reproduce the mismatch, reconcile the correct historical input, correct/test the candidate, or prove the precise authorized-path failure. Continue other independent safe P0 work.
+- Report done only after a material target-specific result is durably verified and all immediately available safe dependent work is complete, or a proven external/authority boundary leaves no safe/non-conflicting work. An ordinary implementation task, slow test, correctable pin mismatch, or untried authorized route is not that exception. Until then use progress and continue.
+- Final report must provide exact changed/remediated item, test/receipt/operation ID and readback, whether a real push was attempted (exact reason if not), and remaining safe work. Status, local candidate, handoff, green test, or BLOCKED alone never closes the window.
+
+## Persistent goal readback
+
+At 2026-12-27T15:07:37.344Z, live goal rkb-comments was updated with the above P0 window completion — no status-only exit section. Verified: enabled, interval 10 minutes, one existing comments lane, four roles unchanged, prompt length 27,282 chars, new section present. No Launcher mechanics or schedule were changed.
+
+Latest goal job observed: 14cd6237-92a6-4d39-be8f-ba6eaeaef472, created 15:01:00.941Z, model still progress at last read (15:06:12.721Z). This is not evidence of a Kaggle launch. Last official CLI list read showed PG Lab 155273942 lastRunTime 10:02:52.760Z; Main 154177798 lastRunTime 11:38:00.230Z. Both independent P0 clocks remain open. No Kaggle push/run, Dataset/PG/VK write, inference, credentials/ACL change, merge or deploy was performed by this correction.
+
+**Immediate continuation:** next window takes the exact active PG/main P0 state from Slack/Worklog and keeps working past a mere status update. Do not restart from generic diagnostics. PG source/Notebook pin reconciliation is the PG owner's immediate blocker-removal action; Main proceeds independently.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 14:18Z — dual Notebook overdue; red-alert priority correction
 
 This owner correction supersedes the older priority ordering in the 13:53Z and earlier CURRENT OVERRIDE sections below. The one-hour alert was already open at Slack 1798378870.358279; the subsequent 14:13Z takeover selected FQO exclusion review as PRIMARY while both kernels remained overdue. That was a priority-policy violation. Owner correction was posted to the canonical thread at Slack 1798381116.810989.
