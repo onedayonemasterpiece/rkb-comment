@@ -6480,3 +6480,35 @@ No Kaggle main or PG Lab push, Dataset mutation, inference probe, PG production 
 Follow-up to §9.155: the active Global Driver bullets in `AGENTS.md` still contained the literal 12-minute / four-hour wording immediately below the new owner correction. Those active bullets have now been aligned to the current user instruction: 10-minute window decisions and the 60-minute per-kernel dual-Notebook guard in Experiment Flow §4a. The four-hour wording remains historical only; it is no longer the active target for either the main monitor or PG Lab.
 
 Exact sequential documentation update: `AGENTS.md` commit `53d4b393062debf6e9bc6a472e877aacd3115f3d`. PR #1 remains OPEN/unmerged. This was an instruction-only correction; no production code/Notebook/test source was changed and no Kaggle/Dataset/inference/PG/VK side effect was made.
+
+
+## 9.156 — 27 December 2026 — separate 60-minute kernel guardrail and PG Stage-C correction
+
+This amendment follows the v36/FIOO reconciliation in §9.155. Canonical Slack:
+- PG owner Stage-C local fix/result: `1798378810.595899`
+- hourly alert for both independent Kaggle targets: `1798378870.358279`
+- Global/FIOO independent readiness + alert acknowledgement: `1798378961.716599`
+
+### Two execution targets — separate clocks
+The active rkb-comments goal carries a 60-minute debug-to-next-version guardrail for **each** target independently. At the alert timestamp 2026-12-27T13:40Z:
+- Main monitor kernel 154177798: latest confirmed exact run v36 inner `rkb-vk-monitor-20261227T113818Z` started 11:38:18Z, provider COMPLETE / inner PARTIAL, checkpoint Dataset v12 readback-exact; age ~2h02.
+- PG/OpenCode Lab kernel 155273942: last accepted version-specific runtime remains v12 at `2026-12-27T10:02:52.760Z`; age ~3h48. Folders labelled v13/v14 do not qualify because their receipts identify kernel_version=12 and same Stage-B receipt; direct `kernels.get` / `GetKernel` returned permission denied/403. No newer accepted PG execution is proven.
+
+The alert was already posted by the PG holder at `1798378870.358279`; do not duplicate it. This alert is a priority signal, not authorization for a no-op push, unverified credentials, ACL change or alternate account. A launch counts only after a changed, source-pinned Notebook has an accepted push receipt and that exact version is observed QUEUED/RUNNING.
+
+### Main monitor readiness is independent of PG Stage C
+The unfinished PG Stage-C local tool path blocks RKB evidence claims/integration only; it does **not** by itself block a safe main monitor/crawler increment when the main Notebook's own source, no-write, checkpoint, quality and provider gates pass. Here, main v36 is not RUN-READY for a next inference increment because the v36 FIOO ledger records provider_free_limit across all nine dynamically exposed zero-text-cost text candidates, four posts remain resumable new_pending, and there is no evidence yet of a legitimate quota reset or another runtime/task-compatible free model. Global free capacity remains UNKNOWN, not globally exhausted. Do not quota-probe. A separate bounded crawler-only/main increment may proceed without waiting for PG Stage C only after its own main quality/provider/no-write/checkpoint gates are independently green. Main remains BLOCKED at this timestamp due to its own provider-readiness evidence, not merely because PG Stage C is incomplete.
+
+Caution on launch provenance: local `push-receipt.json` in the v36 artifact directory records one CLI attempt with `exit_code=1` / `Authentication required` at 11:36:35Z; that file alone is **not** an accepted push receipt. The exact v36 provider run is independently confirmed by the version-specific watcher/output readback and inner run at 11:38:18Z. Do not cite the failed local push attempt as proof of push success or repeat it. Preserve this distinction in future run accounting.
+
+### PG owner update — local protocol correction, still no runtime acceptance
+PG remains owned only by window `525140cb-45b9-4149-8cd9-89745da57faa`. At Slack `1798378810.595899`, its untracked candidate at worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, tracked digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef` now has:
+- CLI SHA256 `96d57a7bffadd213573087cb92e66f6f40d2ca9692e951a4b712678ca25ff7bb`;
+- plugin SHA256 `0b6b58b7d2a8e2321d021657971e66c60d0284f0e51f03e386a8311a9c80cb4c`;
+- CLI test SHA256 `fa7d30f945adab7f8ef2a503523516d7a415ca8e4bf0e33aa9b209fa9875f561`;
+- plugin test SHA256 `5a4768d9b32fcf11678583db3c95d8bae51e06a29fe61c9d922de8458d44d465`;
+- focused pair 14/14 PASS, operation `op_dd35ba1739c4b0b663c7b80f`, exit0; new isolated regression 2/2 PASS, operation `op_a8e22d40df470262f3746625`.
+
+The fix preserves only an unambiguous bounded UUID in parser-error responses and rejects pending tool promises on uncorrelated protocol frames. Candidate remains untracked/unpushed. This fixes a local protocol failure; it is not OpenCode→CLI→SQL→passages live acceptance. Stage-B v12 remains sole accepted PG result. Launch AUTH/UNKNOWN remains fail-closed due exact provider permission errors; don't alter credentials/ACL, switch account or bypass the official route.
+
+At handoff, this window releases Global Driver + FIOO to the delivered successor job `6da0455e-4992-4a37-892c-5a7bf5e61c5c` / chat `6b311506-df24-83eb-bc01-debe34fe8374`; PG remains with its own owner; FQO inactive without holdout. See the latest canonical Slack handoff message. `goal_done=false`.
