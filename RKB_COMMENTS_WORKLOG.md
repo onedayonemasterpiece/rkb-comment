@@ -6727,3 +6727,31 @@ Canonical evidence is in Slack thread C0C8RT9JB2P/root 1798199123.337329:
 **Actual remaining Stage-C acceptance gap:** no accepted same-run Notebook receipt yet proves Stage0/dependency/source setup, PG kept alive, OpenCode's direct `rkb_search` custom-tool invocation, SQL execution and real passage/source IDs. Candidate-specific filesystem mode, source-control and package pins must be validated from the exact candidate, not generalized into local user-auth or global provider-auth blockers. Main monitor remains independent of this Stage-C gap.
 
 This correction changes documentation only; no source/Notebook/tests, Kaggle/Dataset, production PG, inference, VK, credential/ACL, merge or deployment side effect. Net production lines=0. `goal_done=false`.
+
+
+## 9.162 — 27 December 2026 — FIOO no-run loop corrected; normal Main workload is the quota recheck
+
+Slack: original FIOO inventory-only handoffs `1798382942.476529` and `1798383402.372069`; independent Main/FIOO correction `1798384849.285769`; exact run-local exhausted-state verification `1798384890.988589`; explicit delivery escalation `1798386582.787949`; contributor documentation CHANGE START `1798386938.323119`.
+
+### Exact current evidence
+
+- Main kernel154177798 version36, outer `rkb-vk-comments-monitor-261227v36aaaf76d`, inner `rkb-vk-monitor-20261227T113818Z`; Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. Provider COMPLETE, inner PARTIAL / completed_with_errors.
+- Checkpoint SQLite 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 READY/readback-exact. No rerun/republication.
+- v36 raw model ledger 48 attempts =39 `inference_ok` +9 `provider_free_limit`; exact inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48` recorded nine `zero_text_cost=true` / `free_text_candidate=true` models. They were exhausted in that run only; four quota-affected posts 2062, 670, 6239, 453 remain resumable.
+- v36 planned 27 local RKB queries and recorded 0 actual local rkb_search, 0 SQL and 0 passage/source IDs; audit reason local_rkb_reader_not_bound. This is a separate PG Stage-C integration gap.
+- Fresh official Kaggle CLI readback in this window still reports Main lastRunTime `2026-12-27T11:38:00.230Z`, provider COMPLETE; PG Lab lastRunTime `2026-12-27T10:02:52.760Z`, provider COMPLETE. At `2026-12-27T15:55:50.657Z` elapsed ages were 4h17m50s and 5h52m58s.
+- Separate DevCoveer host list had 96 rows /9 free=true with verifiedAt null; Big Pickle host success `10:59:22.763Z` is not a Kaggle inference receipt.
+
+### Failure mechanism and correction
+
+FIOO handoffs `1798382942.476529` / `1798383402.372069` correctly stopped standalone quota probes, but subsequent windows performed catalogue-only reviews and produced zero new Kaggle inference attempts. This was not proof that no capacity remained. The accepted Main Notebook initializes `OPENCODE_EXHAUSTED_MODELS=set()`, limits and rotation index per new process; no checkpoint restore rehydrates that set. Thus the same eligible pool is re-evaluated in a fresh normal Main workload session. The v36 quota responses are run-local; waiting for a new model ID was the wrong gate.
+
+The FIOO claim that Main was BLOCKED/NOT RUN-READY solely because no new model/host receipt appeared is withdrawn. The next guard-valid changed Main Notebook is the correct runtime-level capacity experiment. Global Driver keeps sole Main dispatch ownership and must launch when its independent source/checkpoint/workspace/quality/provider guards pass, or provide its exact blocked guard and corrective action. FIOO must not make catalog absence or its own previous UNKNOWN the Main launch gate.
+
+### Documentation corrections
+
+The FIOO charter now labels v29 as historical and records the v36 runtime baseline; replaces the obsolete 12-minute / 15-start pilot with the live 10-minute interval and correct 30-minute three-start rotation; and makes the distinction between no standalone quota probe and no indefinite Main wait explicit. `AGENTS.md`, the inventory, current Handoff and Restore Context carry the same correction. No product code, Notebook, model routing, schedule, lane, role boundary or provider permission was changed.
+
+### Simplicity and side effects
+
+No production code lines, no new state/flag/mode/retry/gate/queue/service/registry, no alternate inference path and no extra runtime check were added. Net production lines=0. Only existing docs were clarified; v29 historic evidence preserved, v36 current run added. No Kaggle push/inference, Dataset mutation, production PG write, VK write, credential/ACL change, merge or deploy. `goal_done=false`.
