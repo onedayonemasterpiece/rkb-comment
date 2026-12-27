@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — 27 December 2026 17:14Z — main-branch registry, active owners and execution continuity
+# CURRENT OVERRIDE — 27 December 2026 17:16Z — main-branch registry, active owners and execution continuity
 
 This file is intentionally a small, current-only startup handoff. The authoritative task list is [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md) in the same repository's default branch `main`. Historical detail belongs in Slack/Worklog/Restore Context, not above this override.
 
@@ -27,13 +27,13 @@ The task registry and the active packets are now committed at their canonical pa
 - Solid LZMA payload measured 698,948 bytes; Base85 projection yields full Notebook 1,170,006 bytes, still 170,006 bytes too large. Base85-only correction is disproven.
 - Latest failing local probe: `artifacts/probe_pg_v15_envelope.py:73`, source byte total does not reconcile with current source-manifest size sum. Reconcile the existing manifest/bundle producer before another build or encoding experiment.
 - Primary worktree to preserve: project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, last known HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. Tracked file `src/regional_knowledge/kaggle_bootstrap.py` is modified; numerous untracked candidate/probe artifacts exist. Last known workspace digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263` is stale-risk; re-probe before writing. Preserve all dirty/untracked files.
-- Current PG Steward + RKB-PG-001 takeover: Slack `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` at ts `1798391452.008129` (17:10:52.008Z), by the recurring-goal window job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`; claim is the latest task/role evidence in the complete thread snapshot. It retained the same primary PG worktree and reports compact TAR.XZ+Base85 943,152B as measured only; source-member accounting and hash-closure proof remain to fix. Previous task claim `5de53e8c-7ac3-4883-bf47-6d173720db91` is stale; do not resume its chat as writer.
+- Latest PG Steward + RKB-PG-001 claim: recurring-goal job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`, Slack `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` ts `1798391452.008129` (17:10:52.008Z). At the complete Slack read through `1798391780.925009` (17:16:20.925Z), it is >5m stale; next arriving eligible goal window must reconcile exact job/worktree and take PG Steward + task takeover if no fresher PG-specific evidence exists. Keep same worktree and preserve all dirty/untracked state. Latest measured TAR.XZ+Base85 projection is 943,152B (`MEASURED_ONLY`); missing runtime member in expected manifest, receipt-SHA comparison and full 252-file round-trip remain unproven.
 - `RKB-PG-002` is the separate read-only package-closure investigation. One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`, request `rkb-pg-002-stagec-package-closure-review-20261227`, device `Фрегат`; delivery `sent`, ChatGPT model `started` at `2026-12-27T17:13:29.127Z`; chat [6b31472d-c930-83eb-81d3-74b310b2412c](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c). Registry/task packet updated to IN_PROGRESS. No duplicate.
 
 ## Other role evidence
 
-- Global Driver holder: job `544bbeac-0a49-4d16-80fe-43ca46d610e9`, substantive heartbeat ts `1798391436.966489` (17:10:36.966Z).
-- FIOO: job `48096d3f-da83-4e62-864d-28cd3481184b` explicitly relinquished the role at Slack ts `1798391563.019579` (17:12:43Z); FIOO is currently unowned until the next eligible window takes it or a handoff assigns a successor. Source review is complete; runtime ledger analysis remains pending Main v37 terminal outputs.
+- Global Driver holder: job `544bbeac-0a49-4d16-80fe-43ca46d610e9`, substantive heartbeat ts `1798391780.925009` (17:16:20.925Z).
+- FIOO: job `48096d3f-da83-4e62-864d-28cd3481184b` explicitly relinquished the role at Slack ts `1798391563.019579` (17:12:43Z); no new claim appears through the complete read at 17:16:20.925Z. FIOO is unowned; the next eligible window takes it if still relevant after binding Main/PG P0 actions. Source review is complete; runtime ledger analysis remains pending Main v37 terminal outputs.
 - FQO remains inactive/subordinate while both Notebook P0s are overdue; no unrelated FQO audit may displace either launch blocker.
 
 ## Task execution — no accumulation
