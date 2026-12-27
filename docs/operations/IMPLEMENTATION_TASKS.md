@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T19:20:30.000Z
+**Updated:** 2026-12-27T19:50:53.000Z
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -56,7 +56,7 @@ The 10-minute recurring goal remains the broad product/research driver. It must 
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest task evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|---|
-| `RKB-PG-001` | `BLOCKED` | `NOTEBOOK_CODE` / P0 | PG Steward | Persistent-goal window `457701ac-3125-474c-80d2-030b6c34b6e6`; task claim Slack `1798398731.813029`; latest substantive heartbeat `1798399165.133359`; no role transfer to Main/FIOO | [Current PG Steward chat](https://chatgpt.com/c/6b3160db-96a0-83eb-920e-18f05cbb156c) | Per-query same-transaction snapshot guard implemented; focused 18/18 and Stage-C 98/98 PASS; retry5 built and independently verified; reserved external `/home/dev/.local` writer remains UNKNOWN, official CLI 2.2.4 and numeric kernel version UNKNOWN | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Poll only read-only fallback job `74720059-a1bf-4258-89f2-7999a15ab40a` for the original writer's exact terminal receipt or explicit relinquish; do not repeat package update. Then authenticate official `zigomaro` CLI/version and numeric `current_version_number`, revalidate retry5 pins and perform one guarded changed-version push only if every gate is green. Actual Stage-C OpenCode→local CLI→SQL→passage/source-ID acceptance remains open. |
+| `RKB-PG-001` | `IN_PROGRESS` | `NOTEBOOK_CODE` / P0 | PG Steward | Persistent-goal-window `a5ed63b8-c5de-4f57-83d7-d870b174b6e7`; Launcher request `goal-rkb-comments-comments-284` (sent, model progress); task claim Slack `1798400684.056689`; latest substantive heartbeat `1798401029.107499` | Current persistent-goal window `a5ed63b8-c5de-4f57-83d7-d870b174b6e7` (Launcher status exposes no chat URL) | Retry5 Notebook `d21eb60a5139257f6010ecc276ddf2fcf18e57791b79ee17ae5bde496d37f985` (949,678 B) pushed via official authenticated DevCoveer CLI; push exit 0, stdout `Kernel version 13 successfully pushed`; exact kernel status readback `QUEUED`. Build/verifier PASS; Stage-C 98/98. Owner correction `1798400006.758569`: numeric version is not a gate. Same-run OpenCode→local CLI→SQL→passage/source-ID acceptance remains open. | PG Lab kernel `155273942` | [RKB-PG-001](tasks/RKB-PG-001-stagec-source-envelope.md) | Observe this same kernel version 13 to terminal; verify exact outputs/checkpoint; then prove actual same-run OpenCode local custom-tool → local RKB CLI → real read-only SQL → passage/source IDs/provenance. Do not duplicate the accepted push. |
 
 ## Closed P0 tasks
 
