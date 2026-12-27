@@ -6864,3 +6864,35 @@ The earlier consolidated START/takeover in §9.167 is superseded for Global Driv
 **Current FIOO responsibility.** Wait for the existing Global owner to deliver terminal v37 output readback, then extract the exact raw `opencode_model_usage` ledger and reconcile model×task×variant attempts, parse/tool success, quota/timeout/cost and logical task totals. Keep runtime catalogue, zero-cost verification, task capability and actual workload outcomes separate. No separate model probes and no paid inference. The current Main run remains the normal execution that can test run-local free-model capacity; catalogue-only status is not a result.
 
 VK writes0, paid inference0, production PG/Dataset mutations0, ACL/credential changes0, merge/deploy0. `goal_done=false`.
+
+
+## 9.169 — 27 December 2026 17:12Z — FIOO source review handed off; Main v37 terminal ledger pending
+
+Canonical Slack evidence:
+- Current Global heartbeat: 1798391436.966489.
+- PG Steward independent takeover / RKB-PG-001 claim: 1798391452.008129.
+- FIOO explicit handoff/relinquish: 1798391563.019579.
+
+This window ends its FIOO ownership and explicitly releases the role to the next arriving window, without naming a successor. It does not own Global Driver or PG Steward. Global remains with Launcher job 544bbeac-0a49-4d16-80fe-43ca46d610e9; PG was separately taken by the new PG holder at Slack 1798391452.008129. No source, Notebook, model, provider or database write was made by this FIOO window.
+
+### FIOO result delivered
+
+The exact launched Main v37 Notebook SHA256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae / Notebook source blob 5e1860e9b4489da57a596927db1706b0f4c08d5f was statically reviewed. Findings are recorded in Slack 1798390612.974089 and 1798391062.490639:
+- Successful model-catalogue refresh constructs an unbounded strict zero-cost text candidate pool; it requires OpenCode/chat ownership, explicit zero text input/output/cache/variant prices, no multipliers, valid variants, and text input/output modalities. It does not cap model count. When the info endpoint is unavailable it retains the clean signed-out historically smoke-tested primary + seven alternatives.
+- Normal text dispatch round-robins through all candidates. provider_free_limit marks only that model exhausted for the current Notebook process, records retry_after_ms, advances and continues. Timeout/invalid JSON are recorded and advance; other nonzero CLI errors are recorded and fail rather than being treated as quota failover.
+- Raw opencode_model_usage rows include model_id, task_type, variant=null, context, status, optional retry_after_ms. The grouped summary keys by (model_id, variant, task_type, status) and carries total_attempts plus groups. Compare raw count, group total and sum(group attempts) exactly.
+- inference_ok proves successful OpenCode JSON event parse only; it is not a logical keep/triage acceptance and not a local PG tool success. Metrics separately hold physical attempts, model groups, monitor/crawler logical budgets, per-task physical attempt counts and RKB actual/planned counters. No per-attempt latency or monetary amount is emitted; variants are currently null. Do not invent cost/latency values.
+- Runtime candidate IDs, actually attempted/responding/quota/error models and usefulness remain UNKNOWN until exact terminal v37 run receipt and model inventory are available.
+
+### Exact next action for next FIOO holder
+
+Wait for the Global-owned exact Main v37 watcher to reach terminal; then read the version-qualified run-receipt.json and opencode-model-inventory.json from its terminal artifact manifest. Reconcile raw attempt rows to grouped summary; report exact model×task×variant×status groups; compare catalogue candidate IDs to actual attempt/success/quota/timeout/error IDs; separate physical calls from logical monitor/crawler decisions; report actual local RKB calls distinct from planned queries. Do not launch separate model/catalogue/smoke probes and do not duplicate or cancel the live Main run.
+
+### Main/PG execution state at handoff
+
+- Main kernel154177798 version37, run rkb-vk-comments-monitor-261227v37auditloc. Global watcher job_3d5d8131d82ac0aeecdd8598 / op_408d7bfd7221be487c68cb5c; exact latest poll #31 at 2026-12-27T17:11:56.496338Z was RUNNING, failure_present=false, systemd active. This exceeds v36's ~24-poll baseline, but fresh successful provider status reads continue. No terminal output/checkpoint. Keep the same observer; no duplicate push/cancel.
+- A separate live-log request job_819f7ee27a00b4b28a011887 / op_bf394d3e3a61a08af70307cd already timed out at 120 seconds without log content; do not repeat it blindly.
+- PG owner takeover at 1798391452.008129 claims RKB-PG-001 and preserves exact PG worktree /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest 74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263. It found compact TAR.XZ+Base85 projected 943,152 B (MEASURED_ONLY) but identified a likely loader defect: runtime member rkb-stagec-notebook-runtime.py is added to archive but absent from expected manifest; member hashes are recomputed from worktree instead of verified against receipt pins; no complete decode/hash roundtrip. PG owner has not attempted a new push; preserve its single-writer boundary.
+- The previous exact PG candidate 1,800,125 B / two SaveKernel HTTP400 attempts remains historical, not permission to retry unchanged. Current PG candidate/version may be under new writer reconciliation; treat it as UNKNOWN until their receipts.
+
+No code/Notebook/test change by this window, no Kaggle/model/Dataset/production PG/VK side effect. VK writes0 / paid inference0 / PG and Dataset writes0 / ACL-credentials0 / merge-deploy0. goal_done=false.
