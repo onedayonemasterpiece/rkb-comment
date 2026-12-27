@@ -1,6 +1,10 @@
 # RKB-MAIN-001 — Deliver Main v37 with attachment audit locators
 
-**Task type:** NOTEBOOK_CODE  
+**Task type:** NOTEBOOK_CODE    
+**Problem Key:** `main.attachment-audit.numeric-locators`  
+**Normalized problem:** Main monitor attachment audit must retain the permitted numeric VK locator fields while preserving the explicit boundary for non-locator attachment data.  
+**Recognition clues:** missing owner/post/date integers; attachment audit locator fields; v36→v37 numeric locator acceptance.
+
 **Role sponsor:** Global Driver (accountable for Main integration, launch and acceptance)  
 **Executor:** current Main task claimant; this is not a role transfer  
 **Status:** DONE  
