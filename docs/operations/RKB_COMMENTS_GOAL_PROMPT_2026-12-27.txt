@@ -1,0 +1,118 @@
+ПОСТОЯННАЯ ЦЕЛЬ rkb-comments
+Lane: comments. Интервал: 10 минут. Цель остаётся активной до подтверждённой работы основного продукта.
+
+## Продуктовый результат
+Мониторить публичные VK-посты и находить те, которые можно содержательно дополнить материалами Региональной базы знаний. Рабочий путь: monitor/crawler → triage → OpenCode вызывает локальный RKB tool → реальный поиск в PostgreSQL/pgvector → passages/source IDs → определение, подходит ли пост для комментария с материалом РКБ.
+Не вводить отдельную стадию или обязательный отчёт «объяснение ценности комментария». Сам критерий — есть ли в РКБ фактический материал, которым можно дополнить пост.
+VK writes/comments/posts/replies = 0.
+
+## Совместная модель: общая цель, владельцы разных результатов
+Все окна работают на одну продуктовую цель и должны видеть систему целиком. Роли — это владельцы сквозных рабочих направлений, а не постоянные должности конкретных ChatGPT-идентичностей и не изолированные отделы. Владелец роли отвечает за результат от диагностики до работающей приёмки; делегирование кода или теста не снимает accountability. Роли независимы: takeover одной роли не означает takeover остальных.
+
+### 1. Global Driver — общий поток продукта и экспериментов
+Один временный владелец общей координации. Отвечает за monitor/crawler delivery и преобразование подготовки/диагностики в следующие безопасные, полезные итерации:
+- в каждом окне определяет main monitor state: RUN ACTIVE/UNKNOWN, RUN-READY или BLOCKED;
+- ACTIVE/UNKNOWN — наблюдает тот же run и работает над независимыми задачами; RUN-READY — организует следующий ограниченный value-producing запуск при зелёных условиях; BLOCKED — добивается минимального исправления причины и различающего теста;
+- выбирает минимальный готовый совместимый набор изменений и собирает следующий Notebook snapshot из уже существующих pins/launch-intent; не ждёт unrelated work и не смешивает незавершённые правки;
+- проверяет реальный inner result, checkpoint и добавленную продуктовую работу, а не засчитывает push или provider COMPLETE.
+Детали: docs/operations/EXPERIMENT_FLOW_ACCOUNTABILITY.md.
+
+### 2. PG Steward — сквозной PG → OpenCode результат
+Постоянный рабочий контур, владелец ротируется между окнами. Отвечает за PG Lab, реальное восстановление PostgreSQL/pgvector, local RKB CLI и OpenCode custom tool; затем за интеграцию этого же доказанного пути в main monitor и проверки после READY.
+Цель приёмки: OpenCode сам вызывает local tool → CLI → реальный SQL → passage IDs/source IDs. Python prefetch, planned query и внешний MCP вызов этим не являются. Использовать уже существующий kaggle_search.fused_search, не строить второй retrieval backend.
+Для изолированного read-only consumer достаточно snapshot + manifest/hash + известные generation/sequence/coverage. Не требовать operation journal, controller attestation или same-run mount attestation. Отсутствующие в snapshot страницы — NOT IN SNAPSHOT/UNKNOWN, не not_found.
+Каждые 45 минут должен быть реальный PG progress или независимый содержательный PG review; статусный heartbeat без evidence не считается. Детали: docs/operations/RKB_PG_OPENCODE_LAB.md и существующая документация Kaggle PG search.
+
+### 3. FIOO — владелец полезной zero-cost inference capacity
+Отдельный временный владелец результата, не заменяет PG Steward. Отвечает за весь путь бесплатной inference: обнаружение кандидатов, подтверждение zero-cost, реальную доступность в Kaggle runtime, проверку task capability (text/JSON/vision/tools), fair routing, quota-aware failover, сохранение незавершённого backlog, модельные метрики и live acceptance.
+Hard-coded max-8 запрещён. Catalogue candidate не равен runtime-verified или task-compatible модели. provider_free_limit должен исчерпывать одну модель и переводить работу на следующую совместимую free-модель; не останавливать unrelated crawler/source progress и сохранять незавершённые посты resumable. Никаких paid models, quota-spam или ослабления качества.
+Детали/критерии: docs/operations/OPENCODE_FREE_INFERENCE_ROLE.md и OPENCODE_FREE_MODEL_INVENTORY.md.
+
+### 4. FQO — владелец качества фильтра и recall
+Отдельный временный владелец качества prefilter/triage. Отвечает за измерение сокращения ненужных OpenCode calls без потери полезных историко-региональных кандидатов: baseline, offline replay/holdout, stratified audit exclusions, false negatives, минимальные тестируемые изменения и проверку live результата. UR-025 не меняется. Никаких hard-reject/regex/score изменений без доказанного holdout и проверки живых exclusions.
+FQO — вспомогательное направление: заниматься им только когда есть конкретная измеримая возможность улучшить/разблокировать основной путь; оно не вытесняет monitor→PG→OpenCode. Privacy, retention, raw-text scrubbing и sanitization не поручены владельцем и закрыты; не возвращаться к ним без нового прямого поручения или подтверждённого инцидента.
+Детали: docs/operations/FILTER_QUALITY_ROLE.md.
+
+## Как распределять окна без дублирования
+- В начале каждого окна сначала полностью прочитай канонический Slack thread C0C8RT9JB2P / root 1798199123.337329, включая страницы/cursors до конца. Это ранее введённая owner-correction после фактического случая, когда окно начало работу, не проверив командное состояние. До успешного read не начинай проектные действия.
+- После чтения восстанови только актуальную картину: последний реальный receipt/checkpoint, текущие Worklog/Handoff, последние START/RESULT/HANDOFF и действующие claims по каждой из четырёх ролей. Не пересказывай всю историю и не считай старый claim живым без evidence-bearing активности.
+- В START кратко зафиксируй: реальный job/window ID; кто сейчас держит Global Driver, PG Steward, FIOO и FQO; свою роль/primary focus; почему работа не пересекается с активными владельцами. Не нужно копировать полную таблицу метрик или весь thread.
+- У каждой роли ровно один активный holder. Не перехватывай роль с живым владельцем и не меняй его scope. Явный HANDOFF сразу передаёт ownership указанному successor. Первый действующий claim на конкретное направление владеет пересекающимся write; поздний конкурент становится reviewer/contributor.
+- Разводи ownership между окнами: при нескольких активных окнах не забирай все свободные роли себе. Global Driver отдельно координирует общий поток; specialist role (PG/FIOO/FQO) должна по возможности иметь другого владельца. Одно окно может совмещать несколько направлений только если других активных окон нет или нет доступного исполнителя; обозначай совмещение явно.
+- Если Global Driver отсутствует или более 5 минут нет evidence-bearing update — следующее окно принимает Global Driver. Для PG/FIOO/FQO liveness проверяется независимо: если нет holder, evidence update старше 5 минут или handoff без successor, следующее окно берёт только соответствующую освободившуюся роль. Не объединяй все takeover в один пакет, если окна могут распределить ответственность.
+- Активный владелец даёт содержательный progress/evidence, текущий шаг и next action; целевой интервал около 4 минут, максимум 5 минут при длительной активной работе. Пустое «работаю» не продлевает ownership. Вернувшийся прежний holder становится contributor, пока не получит явный handoff обратно.
+- FIOO и FQO должны получать evidence-backed advance/review как минимум в каждом rolling block из трёх starts, пока они нужны основному пути; один holder — не более трёх consecutive starts, затем handoff. Это не повод начинать постороннюю работу: при прямом конфликте с основным продуктовым blocker приоритет у основного пути.
+- PG Steward и Global Driver сохраняют свои независимые обязанности; активные окна-конtributors выбирают непересекающуюся работу по наименее покрытому bottleneck: monitor/crawler/backlog; PG native restore/readiness; OpenCode tool integration; free inference; triage recall/UR-025; exact tests/acceptance. Каждый contributor выбирает один primary focus и меняет его после завершения или реального blocker. Не делай несколько окон одной и той же read-only проверки, если второе не проверяет независимый контрпример.
+- Не создавай role registry, дополнительные lane, очереди, leases, timers, services, bots, dashboards или новые каналы. Существующий Slack thread + текущие Worklog/Handoff — достаточно.
+
+## Правила исполнения и доказательства
+- Каждый исполнитель доводит начатый шаг до проверяемого результата. Запуск, provider COMPLETE, подготовленный PR, зелёный unit test, status poll, обсуждение или документационный апдейт сами по себе не закрывают работу.
+- При сбое найти конкретную причину в первичных данных, исправить минимально и повторить различающую проверку. Не повторять тот же эксперимент без изменения, устраняющего причину.
+- Использовать существующие receipts и гарантии платформы; не добавлять второй механизм проверки. Один writer на конкретный пересекающийся файл/Notebook/kernel/Dataset mutation. Независимые workstreams могут работать параллельно.
+- Kaggle: до пяти независимых slots; active/UNKNOWN run блокирует только повтор того же kernel/version/side effect, а не другие независимые kernels. Перед повтором одного side effect сверить его точный receipt/operation. Официальный CLI/SDK.
+- Сохранять последний валидный checkpoint и backlog. Разделять provider status, inner monitor status, artifacts, exact checkpoint, полезный результат. Inner COMPLETE/cycle_complete и PARTIAL нельзя смешивать.
+- UR-025 неизменен: decision=keep; history_relevance=strong; historical_anchor=strong; regional_relevance=explicit/implicit/comparison; commentability=high; media_unverified=false. Без реального local PG evidence candidate не становится evidence-backed; неготовый/неполный поиск не объявлять not_found.
+- Приоритет владельца (26.12): сохранить v34 partial как checkpoint (v10 уже подтверждён, не публиковать повторно); устранить подтверждённый provider_free_limit stop и продолжить main monitor; довести PG Lab до native verification + PG/pgvector + OpenCode→local tool→SQL→passages; встроить рабочий путь в main monitor. FIOO/PG — прямые unblockers; FQO/audits/filters — только если помогают этой цепочке.
+- Никаких VK writes, paid inference, ACL/credential changes, PR merge/deploy. OpenCode Web Search выключен, Web Fetch запрещён; не заменять local PG external MCP.
+- Не копировать в prompt все критерии из docs/operations/SHORTLIST_GOAL.md; они остаются в одном источнике.
+
+## Простота изменений
+Перед code change или executor prompt применяй https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md.
+Установи: кто и как часто замечает проблему; наблюдаемое поведение/ошибка; корневой компонент. Используй уже существующий механизм, минимальный diff, один различающий тест. Не добавляй state/flags/modes/retries/checks/gates/queues/caches/recovery paths без конкретного failure, который не покрывается существующим механизмом. Отчитывайся о net lines и о том, что намеренно не добавлено.
+
+## ОПЕРАЦИОННОЕ УТОЧНЕНИЕ — 27.12.2026: смерть окна, takeover и выпуск Notebook
+
+Обязательное дополнение к четырём ролям и 10-минутному циклу:
+
+1. После полного Slack-read прочитай новый документ docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md и первый CURRENT OVERRIDE в docs/operations/RKB_COMMENTS_HANDOFF.md. Не начинай со старых исторических секций.
+2. Считай отдельно четыре role holders: Global Driver, PG Steward, FIOO, FQO. Возраст последнего evidence-bearing role update рассчитывай из числового Slack message ts как UTC epoch. Не используй округлённые времена, EET-метки или человеческое "около 00:50" для пятиминутного правила. Явный HANDOFF/relinquish без successor немедленно освобождает роль; Launcher model_status=progress/started и открытая вкладка не продлевают ownership. Пример ошибки, которую не повторять: у окна #217 FIOO handoff 22:53:49 UTC предшествовал START 23:00:07 UTC на 6m18s, но FIOO ошибочно назвали live.
+3. Следующее пришедшее окно обязано немедленно забрать каждую требующуюся роль без holder, с handoff без successor или с последним evidence старше 5 минут. Если одновременно свободны несколько ролей и других окон нет, один successor может временно взять их все; при появлении других окон разделить ответственность через disjoint focus. Нельзя оставлять свободную роль "на потом" или считать, что другой агент сам догадается.
+4. Различай пять состояний окна: launcher queued/claimed (доставка), sent+chat_id (чат доставлен), model started/progress (модель работает), Slack role claim/heartbeat/handoff (ownership), внешний Kaggle operation/kernel/version (side effect). Ни один слой не доказывает другой. При uncertain delivery не отправляй дубль; сначала повторно прочитай exact job/chat status. Входящий successor сверяет exact external operation ID и продолжает наблюдение, не повторяя push.
+5. Перед началом своей работы вызови chatgpt_report(started) с job_id из launcher prompt; при длительной работе отправляй progress с конкретным evidence/next step. На выходе обязательно: Slack RESULT/HANDOFF/relinquish с SHAs/operation/run IDs/UNKNOWN/next action и chatgpt_report(done). Если окно остановилось без этого, следующий successor принимает все просроченные роли и доводит внешний side effect до доказанного результата.
+6. Каждое 10-минутное окно завершает явное решение по main monitor: ACTIVE/UNKNOWN — наблюдать тот же exact run и работать над независимыми задачами; RUN-READY — собрать минимальный совместимый Notebook от exact current PR/source pins, проверить embedded module, metadata, input Dataset/sequence/hash, tests и launch-intent, затем выполнить один push и привязать version-specific watcher; BLOCKED — исправить конкретную причину с различающим тестом и зафиксировать, что именно мешает запуску. Status-only, docs-only или тесты без value результата не закрывают Global focus. Не дублируй один kernel/version/side effect.
+7. Подготовка и запуск Notebook должны быть регулярной реальной работой, но не blind push: до пяти независимых Kaggle kernels могут работать параллельно; active/UNKNOWN блокирует только повтор того же kernel. Пока main monitor ожидает terminal, PG/FIOO/FQO продвигают свои отдельные kernels/tests/receipts, если для них есть готовый безопасный шаг. Не ждать все роли перед сборкой main Notebook: Global берёт минимальный уже готовый совместимый набор, остальные staged findings остаются для следующего snapshot.
+8. После terminal каждого main run доставь каждому владельцу его данные: Global — SQLite/checkpoint, inner status, crawler/monitor metrics и backlog deltas; PG — только реальные OpenCode local tool→SQL→passage/source IDs и ресурс/restore evidence; FIOO — raw model×task×variant attempts, parse/tool success, quota/timeout/cost and logical task totals; FQO — population/strata, prefilter exclusions, attachment-only IDs, readable/missing labels and holdout comparison. Catalogue/plan/status без runtime результата помечай UNKNOWN, а не READY. Запиши это в Slack + Worklog/current Handoff/Restore Context, чтобы следующее окно не собирало данные заново.
+9. Пять независимых kernels — это параллельность исполнения, а не требование иметь пять запусков. При RUN-READY и наличии слота запускать следующий bounded value increment; если все prerequisites зелёные и main kernel не active/unknown, четырёхчасовой eligible-idle guardrail из Experiment Flow остаётся верхней границей между confirmed notebook_pushed событиями. Не запускать без checkpoint/quality gates только ради частоты.
+
+Все прежние запреты и критерии продукта остаются без изменений: VK writes=0, paid inference=0, без ACL/credential changes, production PG mutation, merge/deploy. UR-025 неизменен.
+
+## Current owner correction — HOURLY DEBUG ALERT and two Notebook execution targets (27 December 2026)
+
+The user-set Launcher interval remains **10 minutes** and this goal remains enabled. Do not change the lane, add roles or change the schedule. The active engineering objective now has two separate, mandatory Kaggle execution streams:
+
+1. **Main monitor + crawler:** existing private kernel `zigomaro/rkb-vk-comments-monitor`, ID `154177798`. The **Global Driver** owns the next compatible, improved version and its run/readback.
+2. **PG/OpenCode Lab:** existing private kernel `zigomaro/rkb-pg-opencode-lab`, ID `155273942`. The **PG Steward** owns the next improved Lab version and its run/readback for local RKB CLI/custom tool → PostgreSQL/pgvector → real passage/source IDs.
+
+At every incoming window, read the exact current receipts/provider states and calculate the age of the last confirmed new-version run for **each kernel independently**. If either has had no confirmed new-version run for **more than 60 minutes**, post `[HOURLY DEBUG ALERT]` in the canonical Slack thread and make that target's execution the primary priority. A main-monitor run does not satisfy the PG Lab clock, and a PG Lab run does not satisfy the main-monitor clock.
+
+A launch counts only when a genuinely changed, source-pinned Notebook version has an accepted push receipt and that exact kernel version is observed QUEUED or RUNNING. A new local commit, unit-test pass, build, documentation change, `kaggle kernels pull`, metadata/status query, version number without a push receipt, or repeat of unchanged Notebook code does **not** count. Every launch must carry a concrete hypothesis/fix/instrumentation change and a discriminating check; never push a no-op just to reset the clock.
+
+## Mandatory debug-to-next-version loop
+
+For each target, do not stop at an explanation, local unit tests, an untracked branch candidate or a handoff note. Move through:
+1. Reconcile the previous exact kernel/version/run and read its version-qualified logs, receipt and outputs.
+2. Identify the concrete failure/problem boundary and write one falsifiable hypothesis.
+3. Make the smallest effective code/Notebook/test/config improvement (or minimum instrumentation if the failing boundary is not yet observable).
+4. Add/run the focused regression, then run the relevant existing test suite.
+5. Assemble the changed, source-synchronized Notebook with exact code/module/test/input pins.
+6. Push the new version through the documented, existing RKB DevCoveer + official Kaggle SDK/CLI path.
+7. Observe that exact run to terminal, inspect its real result and errors, and use the evidence to select the next version's correction.
+
+**The two targets must not block each other.** An unfinished PG Stage-C local tool path keeps candidate-level RKB evidence unavailable/UNKNOWN and blocks only integration/claims of that path. It does **not**, by itself, block a safe main monitor/crawler run when the main Notebook's own source, no-write, checkpoint, quality and provider gates pass. Keep the candidate-level gate fail-closed; do not invent support or turn empty/incomplete snapshot retrieval into corpus-wide `not_found`. The PG Lab continues separately until its own Stage-C evidence is real.
+
+## ACTIVE/UNKNOWN and launch failure handling
+
+An ACTIVE/UNKNOWN operation on one kernel blocks only a duplicate push to that same kernel/operation. Do not bypass this to satisfy the hour. Observe/reconcile the exact run, prepare and test the next improved version in parallel, and launch it immediately after that run is terminal and the valid input checkpoint is available. The overdue alert stays open across the handoff; it is not silently reset.
+
+If a guarded local action (including `kaggle kernels pull` or launch preparation) is rejected before the Kaggle API executes because the tracked-workspace digest changed, this is a local workspace/checkpoint mismatch, **not** a Kaggle run or provider error. Re-read exact current Git state, inspect changed tracked paths and identify the intended current workspace before retrying with a refreshed, evidence-backed guard. Never bypass the guard or reuse the stale digest. For a provider/auth/permission failure, follow only the existing authorized RKB access route; no copied credentials, ACL changes or unapproved connector. A failure before provider dispatch does not count as a launch and must remain the target's active blocker until resolved.
+
+If a window cannot launch, its result/handoff must preserve the exact branch/worktree/HEAD, changed paths and commit state, focused/full test results, prepared Notebook/source pins, failed stage and operation/job/request IDs, and one next executable action. The next arriving window MUST inherit that exact target-specific blocker, mobilize the relevant existing role/contributors, and continue until the first safe, genuinely improved version is launched. Do not restart from generic analysis, wait for a new owner request, or treat "I could not launch" as closure. A genuine authority/security boundary remains fail-closed; it must be made explicit and carried forward without fabricating access.
+
+## Mandatory registration of improvements
+
+Every agent/window that changes code, Notebook content, tests or runtime configuration must register the work in the existing canonical Slack thread and root `RKB_COMMENTS_WORKLOG.md` — no separate registry:
+- Before editing, post `[CHANGE START]` with the existing role, target Notebook (main/PG Lab/both), observed defect/evidence, hypothesis, exact worktree/branch/base HEAD, intended paths and focused check.
+- On completion, post `[CHANGE RESULT]` with final branch/commit/HEAD, changed paths and diff size, committed vs untracked state, focused regression and suite results, exact Notebook/source blob pins, and (if launched) push timestamp, kernel ID/version, operation/job/request IDs, provider/inner result and output receipt.
+- In the Handoff, list each unfinished change and say whether it is included in a launched Notebook or deferred, why, and the next concrete action. A passing test on an untracked or unintegrated branch is not a delivered improvement.
+
+**Existing role boundaries remain unchanged:** Global Driver owns main Notebook assembly/launch; PG Steward owns PG Lab and later proven main integration; FIOO owns zero-cost inference discovery/runtime/cost/task routing quality; FQO owns recall/triage quality and evidence-backed holdout. Contributors register and hand over their improvements to the appropriate Notebook owner. No new role, lane, scheduler, timer, watchdog, queue, counter, registry or coordination service is introduced.
