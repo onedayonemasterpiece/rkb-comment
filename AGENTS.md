@@ -47,6 +47,12 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 Preserve dirty/untracked worktrees and exact checkpoints. VK writes=0, paid inference=0, no credentials/ACL changes, no production PG writes, no unapproved Dataset mutation, no PR merge/deploy. OpenCode Web Search disabled; Web Fetch forbidden.
 
 
+## Problem memory and duplicate prevention
+
+Before opening a new analysis or task, search the open tasks and the permanent resolved-problem index in `IMPLEMENTATION_TASKS.md` by Problem Key, normalized problem statement, component, symptoms and error signature. Read the closest packet's conclusion and evidence. Continue/update/reopen the same Problem Key or create a linked follow-up when it is the same underlying issue; assign a new key only for a materially different root cause, outcome or scope. Every new packet records its stable Problem Key, normalized statement and recognition clues. Keep terminal rows in the resolved index permanently; put full chronology/evidence in the packet and Worklog.
+
+Use `INVESTIGATION` packets for substantial multi-step analysis: question, bounded scope, hypotheses/evidence, distinguishing tests, report/decision deliverable and closure criteria. One investigation may yield several linked implementation tasks. `DONE` means the question was answered and warranted follow-ups registered; `NO_CHANGE` means evidence proves no implementation is warranted.
+
 ## Mandatory research-to-task closeout
 
 Every material finding that identifies a supported product/code/runtime improvement must be dispositioned in the same recurring-goal window; do not leave it as a Slack-only finding or proposal. Check for an existing packet covering the same outcome first and update it rather than duplicating it. Otherwise, continue analysis until the change is actionable, then add a complete packet and a `READY` row to canonical `rkb-comment/main`. A window may register multiple independent tasks when it finds multiple distinct outcomes; bundle only tightly coupled work sharing one acceptance result. In that same window, dispatch one capability-verified one-shot executor when it can start promptly and work disjointly; otherwise claim and start the task directly. A Slack proposal or `CHANGE START` is not registration or dispatch. For genuine uncertainty, create a bounded `INVESTIGATION` packet with a falsifiable question, distinguishing test and closure condition; for a proven no-change result, record evidence-backed `NO_CHANGE`. Do not create speculative tickets or force code changes.
