@@ -460,3 +460,35 @@ Read-only host evidence obtained in Launcher window `3fc28806-7f73-4582-b3c1-081
 - Vision remains separate and statically restricted to two configured/default candidates in the current Notebook. The host catalogue has no image modality or image/variant billing evidence. Do not remove the cap or expand vision routing before exact cost, capability, runtime and quality receipts exist. No model or quota probes were performed.
 
 FIOO remains active and NOT GRADUATED. This is a read-only discovery cross-check, not an inference/runtime acceptance event. Full exact IDs, model outcomes, source pins, and safety state are recorded in Worklog §9.98 and current Handoff.
+
+## 25. Main v36 runtime ledger и исправление FIOO no-run интерпретации — 27.12.2026
+
+### Точная текущая точка
+
+- Main kernel: `zigomaro/rkb-vk-comments-monitor`, ID `154177798`, version36; outer run `rkb-vk-comments-monitor-261227v36aaaf76d`; inner run `rkb-vk-monitor-20261227T113818Z`. Provider COMPLETE, inner PARTIAL / `completed_with_errors`. Executable Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`.
+- v36 raw model-use ledger: **48 physical attempts =39 `inference_ok` +9 `provider_free_limit`**. Exact saved inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48`, 163,928 B, captured 11:38:17Z: 93 catalogue models, exactly nine `zero_text_cost=true` and nine `free_text_candidate=true`; the same nine IDs were represented in the run's exhausted ledger. This is a run-scoped result, not provider-wide exhaustion.
+- Exact nine IDs: `opencode/big-pickle`, `opencode/mimo-v2.6-flash-free`, `opencode/deepseek-v4.1-flash-free`, `opencode/iceman-free`, `opencode/nemotron-3.5-super-vl-free`, `opencode/nemotron-3.5-lightning-free`, `opencode/hy4-flash-free`, `opencode/muse-ember-1.1-free`, `opencode/flint-v1.1-free`.
+- Logical/Main results: 27 planned local RKB query strings, but `rkb_search` requests=0, SQL=0, passages/source IDs=0. The exact v36 audit records `unavailable/local_rkb_reader_not_bound`; this remains the independent PG Stage-C integration seam, not a reason to block ordinary text/source triage.
+- Four quota-affected post IDs remained resumable in the v36 checkpoint: `2062`, `670`, `6239`, `453`. Do not mark unfinished posts scanned/excluded because model capacity ended.
+
+### Why there was no later FIOO Kaggle evidence
+
+FIOO windows `63a22563-52a4-4a94-922b-1c7a3f1189a6` and `f1dc89fd-082b-4acd-a1df-af41141557ff` ended with catalogue/host evidence only: **zero new Kaggle inference attempts and zero new per-model×task runtime receipts**. Their handoffs correctly said not to spend quota on standalone probes, but the next-step wording was operationally misread as waiting for a newly discovered model / a later Main run without actively unblocking that run. This was not evidence that the provider had become globally unavailable.
+
+The correction is proven by:
+- FIOO correction `1798384849.285769`: the exact v36 source uses a run-local exhausted set; fresh execution reuses the known zero-cost pool and should not wait for a tenth model.
+- Independent source review `1798384890.988589`: `OPENCODE_EXHAUSTED_MODELS=set()`, `OPENCODE_MODEL_LIMITS={}` and rotation index 0 are initialized in a new Notebook process and are not restored from SQLite/Dataset.
+- FIOO owner escalation `1798386582.787949`: the missing next normal Main run and the absence of fresh runtime receipts were raised as an operational delivery failure.
+
+### Current host catalogue is not Kaggle acceptance
+
+The separate DevCoveer host catalogue observation at 15:49:15Z returned 96 OpenCode records / nine `free=true`; `verifiedAt=null`. Big Pickle's last host success was `2026-12-27T10:59:22.763Z`, with no host attempts in the 1h/3h windows at that observation. These rows do not prove a clean signed-out Kaggle run, effective cost for every task/variant, JSON/tool/vision capability, or reasoning quality. They also do not invalidate the accepted v36 Kaggle runtime attempts.
+
+### Binding operational correction
+
+- Do not use absence of a new model ID, host-catalogue `verifiedAt=null`, or v36's exhausted set as a gate against the next genuine, guard-valid Main workload run.
+- Do not run standalone quota probes. Let the next changed, source-pinned Main Notebook execution use its normal monitor/crawler workload to recheck the existing strict zero-cost candidate pool; each explicit quota response exhausts only that model for that one run, then routing continues to another eligible free candidate.
+- Global Driver alone owns Main Notebook assembly/dispatch. Once its source/checkpoint/workspace/quality/provider guards are satisfied, it must launch the improved version and deliver the exact version-qualified raw ledger/readback. If a separate guard prevents dispatch, record its exact failure stage, evidence/operation ID and one concrete repair; do not label it a FIOO model-catalogue blocker.
+- FIOO remains PARTIAL / NOT GRADUATED until task-specific runtime receipts, fair traffic, logical task reconciliation, backlog resumption, five comparable run ledgers and the existing audited quality criteria pass. No paid inference, standalone probes, credentials/ACL change or quality-gate weakening.
+
+Latest official CLI recheck in this window still reports Main lastRunTime `2026-12-27T11:38:00.230Z` / provider COMPLETE and PG Lab lastRunTime `2026-12-27T10:02:52.760Z` / provider COMPLETE. As of `2026-12-27T15:55:50.657Z`, those clocks are 4h17m50s and 5h52m58s old respectively. The two targets remain independent; this FIOO correction does not change the PG Lab priority or authorize Main no-op/duplicate dispatch.
