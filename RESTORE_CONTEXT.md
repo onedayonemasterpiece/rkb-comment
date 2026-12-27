@@ -3930,3 +3930,8 @@ Canonical Slack thread `C0C8RT9JB2P/1798199123.337329`: final full read 926 mess
 - Do not confuse source push/readback with a successful execution. Official Kaggle session status was `KernelWorkerStatus.QUEUED` at 09:41:10Z; lastRunTime 09:30:03.623Z. `provider-v11-versioned-readback` contains stale receipts with `kernel_version=9` and 26 Dec timestamps, not v11 output. CLI pull `/11` gave 403; exact v11 result remains UNKNOWN/QUEUED. Do not push again; next step is observe this same kernel to terminal and obtain fresh version-qualified receipts, or preserve UNKNOWN if output APIs stay version-blind.
 - No PostgreSQL17 startup, `pg_verifybackup`, psql, pgvector SQL, local RKB CLI/OpenCode tool or passage/source-ID evidence is proven. FIOO is NOT GRADUATED; v35 predates source fixes and had zero actual local RKB calls. UR-025 unchanged.
 - Safety: VK writes 0, paid inference 0, production PG/Dataset mutations 0, ACL/credential changes 0, merge/deploy 0. Overall `goal_done=false`.
+
+
+### Role ownership correction — 27 December 2026, 09:42:37Z
+
+Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-965320234222` at `1798364557.626039` retained PG Steward with `c0731d8f-e259-4a3c-b044-28b89256ee5e` and explicitly relinquished Global Driver and FIOO without successors. The c0731d8f window therefore owns **PG Steward only** after this point. Global Driver and FIOO are free for the next window; FQO remains unowned. See the corrected first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`. This window will relinquish PG Steward on close.
