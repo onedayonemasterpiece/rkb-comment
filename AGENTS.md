@@ -47,6 +47,10 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 Preserve dirty/untracked worktrees and exact checkpoints. VK writes=0, paid inference=0, no credentials/ACL changes, no production PG writes, no unapproved Dataset mutation, no PR merge/deploy. OpenCode Web Search disabled; Web Fetch forbidden.
 
 
+## Mandatory research-to-task closeout
+
+Every material finding that identifies a supported product/code/runtime improvement must be dispositioned in the same recurring-goal window; do not leave it as a Slack-only finding or proposal. Check for an existing packet covering the same outcome first and update it rather than duplicating it. Otherwise, continue analysis until the change is actionable, then add a complete packet and a `READY` row to canonical `rkb-comment/main`. A window may register multiple independent tasks when it finds multiple distinct outcomes; bundle only tightly coupled work sharing one acceptance result. In that same window, dispatch one capability-verified one-shot executor when it can start promptly and work disjointly; otherwise claim and start the task directly. A Slack proposal or `CHANGE START` is not registration or dispatch. For genuine uncertainty, create a bounded `INVESTIGATION` packet with a falsifiable question, distinguishing test and closure condition; for a proven no-change result, record evidence-backed `NO_CHANGE`. Do not create speculative tickets or force code changes.
+
 ## Task execution and anti-accumulation rule
 
 A READY task is immediately available to any eligible incoming goal window; it does not need a separate owner request or a pre-existing Launcher job.
