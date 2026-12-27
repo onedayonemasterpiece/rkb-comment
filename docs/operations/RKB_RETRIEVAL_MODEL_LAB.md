@@ -115,6 +115,27 @@ For RKB:
 
 The owner may inspect the existing .env locations through the protected host environment, but must not print or copy the raw values into tool output. No secret access is needed for the preflight/documentation phase.
 
+### Confirmed CLI retrieval implementation: lexical + BGE dense (27 December 2026 source review)
+
+The PG Stage C candidate at the separate RKB worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, contains the following **untracked/uncommitted** wrapper files. They are source-review evidence only, not a merged release or accepted live tool path:
+
+- `scripts/production/rkb_pg_search_cli.py` — SHA-256 `64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe`.
+- `.opencode/tools/rkb_search.ts` — SHA-256 `c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972`.
+- Existing search implementation `src/regional_knowledge/kaggle_search.py` — SHA-256 `d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58`.
+- Existing immutable PG search migration `sql/kaggle/001_search.sql` — SHA-256 `f51faff7d728f57ab4ae915d990175f0fceb3f368a0e974f13f81e19ec8a7a8e`.
+
+The CLI delegates to the existing `kaggle_search.fused_search`; it does not implement a second search engine. That function executes **both independent retrieval branches** in the same read-only repeatable-read transaction:
+
+1. **Lexical / PostgreSQL FTS:** `rkb_v4.lexical_candidates` (or its scoped variant) uses `websearch_to_tsquery` over Russian, German and simple configurations, stored generated `tsvector` and a GIN index.
+2. **Dense semantic / BGE-M3:** the query is encoded by the existing pinned `BAAI/bge-m3` worker, exact revision `5617a9f61b028005a4858fdac845db406aefb181`, 1024-dimensional FP32 CLS embedding with L2 normalization. The database executes cosine-distance retrieval through pgvector `<=>` and the existing HNSW index.
+3. **Fusion and hydration:** lexical and dense candidate ranks are combined with Reciprocal Rank Fusion (RRF, constant 60); the selected passages are hydrated with the actual body, bibliography and provenance. The two retrieval branches are not alternatives: both contribute to the fused result.
+
+The Stage C wrapper sets a candidate budget of 100 and `top_k=3`, then serializes at most three hydrated passages with passage ID, source ID, revision, locator, body, bibliography and available source provenance. The OpenCode tool invokes this CLI and binds the response to OpenCode session/message IDs and a unique invocation ID. SQL trace receipts retain statement text/hash and parameter hash without storing the query parameter value.
+
+**Scope and limitations:** this confirms the user-requested lexical + BGE semantic retrieval path. It does not yet prove the complete feature surface of the remote MCP RKB (for example, separate entity/alias-resolution tools or every remote query/filter mode). The current CLI exposes one text query and an optional exact source-ID scope (1–32 IDs). It returns at most three passages per call. Existing `fused_search` deliberately reports `result.incomplete=true` with `bounded_ann_recall_unverified` for unscoped ANN search, or `bounded_candidate_fusion_unverified` for scoped fusion; neither is full-corpus recall proof. Models should iterate materially different queries rather than treating one three-passage response as exhaustive.
+
+Existing Stage C contributor handoff reports the focused CLI/scope tests as **20 passed, 1 skipped** (the skipped test requires an explicitly guarded disposable/live PG fixture). This is test evidence, not actual OpenCode-originated tool invocation or live PostgreSQL retrieval acceptance. Stage C remains NOT ACCEPTED until a same-run, same-turn receipt demonstrates actual lexical and dense SQL, BGE query encoding, passage/source IDs and the returned model tool result.
+
 ## 5. Iterative RKB tool-use contract
 
 The model receives the post and a small set of typed read-only RKB tools. Python/Kaggle executes each tool call by invoking the existing RKB CLI. The model never receives SQL access, shell access, a database password, or permission to write to PG.
@@ -188,7 +209,19 @@ Record per model × exact model version × task:
 - secret Dataset cleanup state with successful deletion readback;
 - exact PG source snapshot and restore/runtime receipts.
 
-Choose the winner lexicographically: **evidence correctness and provenance first**, then direct-support precision/recall and calibration, then tool efficiency and latency, then cost. A cheap model that hallucinates a historical connection or loses source provenance is not the winner. If no model reaches the evidence threshold, retain OpenCode/current workflow and report no winner. The result should include strongest counterexample for the chosen model and the strongest argument for the runner-up.
+There is **no requirement to select one universal winner**. The output may be a qualified multi-model operating portfolio: one model for strong entity/history reasoning, another for fast low-cost routine triage, a third as overflow when a genuinely independent quota scope has capacity, and OpenCode as a retained tool-compatible baseline. A model may qualify for one task class and fail another. A model with the highest standalone score is not automatically the best system-wide choice.
+
+First apply hard quality gates: evidence correctness, provenance validity, no fabricated passage references, safe tool/JSON execution, and calibrated abstention. Then compare each qualifying model by task class for precision/recall, latency, request cost and operational constraints. Recommend a portfolio and routing rules, or NO_WINNER / NO_QUALIFIED_PORTFOLIO if evidence is insufficient. Include the strongest counterexample and the strongest dissent/runner-up argument for each material routing decision.
+
+### Multi-model capacity and quota portfolio
+
+- Treat every exact provider/model/account-scope route as its own measured candidate. Build a capacity table from real controller/provider evidence: allowed consumer, account scope, model ID, RPM/TPM/RPD or session limits, cost/billing semantics, concurrency, observed throttling and shared parent limits.
+- Different model names or API-key aliases do **not** necessarily imply independent quota. Quotas may be project-, account-, provider-family- or shared-scope-bound. Count a second model as extra capacity only when the canonical controller/provider evidence proves the quota scope is independent. A shared scope uses the most restrictive applicable limit; never sum overlapping ceilings.
+- Once routes are proven independent, distribute **different logical posts/tasks** across their admitted capacity, and route by measured task suitability and current admission availability. This can increase aggregate throughput without requiring one model to handle everything. Keep concurrency and cost bounded by the existing canonical controller.
+- Prefer one model call per logical task. Do not fan out every post to all models merely to exploit quota, and do not send duplicate paid requests after timeout/unknown outcomes. A definitive pre-send admission denial may be routed to another separately admitted scope only when the controller returns an unambiguous no-provider-transmission outcome and the same logical request remains idempotently tracked. An unknown acquire/send/provider result is reconciliation-only, not an automatic fallback trigger.
+- Model assignment can be task-class aware: for example, routine high-volume posts can use a fast high-throughput qualified route; ambiguous history/entity cases can use the stronger qualified route; an independent provider scope can absorb overflow; OpenCode remains a baseline and/or a production route where its custom-tool compatibility is proven.
+- Report both **quality per model/task** and **system throughput**: completed logical posts/hour, useful tool calls per post, accepted/denied/unknown admissions, provider errors, aggregate and per-scope RPM/TPM, p50/p95 latency, cost and unprocessed backlog. Aggregate throughput is limited by the sum of truly independent scopes and any shared parent/controller ceilings—not by the number of aliases or model labels.
+- Rebalance only from current controller receipts and verified remaining capacity, never from guessed quota. Respect each provider's terms and data-use conditions; a free tier with materially different data handling is not automatically an acceptable production route.
 
 ### OpenCode contribution
 
@@ -218,7 +251,7 @@ Because Stage B is passed but PostgreSQL stopped cleanly at the end of the valid
 - Every run closes its Live lease/session where applicable and proves cleanup of ephemeral secret datasets.
 - Each [HEARTBEAT] reports concrete progress, exact receipt IDs, what is now known, and next action. Each [HANDOFF] records exact branch/head, work/run/kernel/version, receipts, remaining blockers, owner and next step. Do not invent job IDs.
 
-The final deliverable is a short result table plus the raw evidence references. A candidate is not "available", "free", "working", or "best" unless the corresponding route, runtime, cost and quality claim has its own receipt.
+The final deliverable is a short per-task model/route portfolio table plus system-throughput estimates and raw evidence references. A single-model winner is optional, not mandatory. A candidate is not "available", "free", "working", "independent capacity", or "best" unless the corresponding route, runtime, quota-scope, cost and quality claim has its own receipt.
 
 ## 9. External capability references checked 27 December 2026
 
