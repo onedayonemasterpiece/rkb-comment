@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T17:56:48.000Z  
+**Updated:** 2026-12-27T18:03:00.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -44,7 +44,7 @@ A row records four separate signals; never compress them into one status:
 
 For every Launcher-dispatched task retain: idempotent `request_id`, `job_id`, delivery state, `model_status`/last report, `chat_id`, direct `chat_url`, execution mode (`one-shot` or `persistent-goal-window`) and latest task-specific Slack evidence ts. Link the ChatGPT conversation directly in the row. A chat URL proves where to inspect the conversation, not that its task is complete. A goal-window job that takes over a task must be labelled `persistent-goal-window`, never misrepresented as a one-shot ticket dispatch.
 
-Execution modes are shown per row: RKB-PG-001 and RKB-MAIN-001 are recurring-goal windows; RKB-PG-002 is a one-shot executor dispatched to Фрегат. Never infer execution mode from the existence of a ChatGPT URL.
+Execution modes are shown per row: RKB-PG-001 and RKB-MAIN-001 are recurring-goal windows; RKB-PG-002 was self-executed by a tool-capable persistent-goal window after the prior Фрегат one-shot ended blocked with no changes. Never infer execution mode from the existence of a ChatGPT URL.
 
 ## Role and task ownership
 
@@ -65,7 +65,7 @@ These tasks do not displace either overdue Notebook P0. They may execute in para
 
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|
-| `RKB-PG-002` | `IN_PROGRESS` | `INVESTIGATION` / P1 | PG Steward | `persistent-goal-window`; delivery `started`; request `goal-rkb-comments-comments-271`; job [`6afd836e-47f8-4ddc-9858-06f923a776b8`](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | [Open current read-only closure-review chat](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | `[TASK CLAIM RKB-PG-002]` Slack ts `1798394208.253699` (17:56:48.253Z). Preflight: full canonical Slack thread 1,261 unique messages/has_more=false; GitHub main+packet and exact DevCoveer read-only project/worktree access confirmed. Worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263`; all dirty/untracked preserved. Read-only reviewer only; does not take PG Steward role or touch separate CLI package writer. | [RKB-PG-002](docs/operations/tasks/RKB-PG-002-stagec-package-closure-review.md) | Trace exact current Stage-C Notebook/CLI entrypoint, eager/lazy/dynamic imports and source-manifest edges; challenge 9-module probe vs 252-file bundle; report evidence/UNKNOWNs and one minimal next test, with no writes. |
+| `RKB-PG-002` | `NO_CHANGE` | `INVESTIGATION` / P1 | PG Steward | `persistent-goal-window`; delivery `started`; request `goal-rkb-comments-comments-271`; job [`6afd836e-47f8-4ddc-9858-06f923a776b8`](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | [Review result — NO_CHANGE](https://chatgpt.com/c/6b314a2c-7468-83eb-aee3-df0edc26e2da) | Result Slack ts `1798394527.842459`; review claim `1798394208.253699`; read-only AST job `job_d1165846d99b1a77780cb05c` succeeded but proved under-approximation (12 files/180,914B; missed relative/lazy imports). Exact 252-member SHA contract remains intact; SQL migrations 001–049 required by migration module; current candidate 949,638B <=1,000,000B with 50,362B headroom. No justified pruning. Minimal closure and size projection UNKNOWN; future discriminating test recorded in packet and root Worklog. No code/candidate/kernel/Dataset/PG writes. | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Closed `NO_CHANGE`; do not prune or weaken the 252-file source manifest. Continue PG-001 independently; actual same-run OpenCode→local CLI→SQL→passage/source-ID acceptance still outstanding. |
 
 
 
