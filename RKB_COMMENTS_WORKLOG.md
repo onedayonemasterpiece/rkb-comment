@@ -6354,3 +6354,30 @@ FIOO result: PARTIAL / NOT GRADUATED. No source, Notebook, tests, runtime, model
 Next FIOO step: after the exact v36 output bundle is available, reconcile raw model×task×variant attempts, parse/tool success, quota/timeout/cost and logical task totals. Reconsider vision-pool changes only against explicit price, image-modality, clean signed-out runtime and quality receipts. No inference/quota probe, paid model, credentials/ACL change, PG/Dataset mutation, VK write, PR merge or deploy. goal_done=false.
 
 Simplicity review: no code change; net production lines 0. No new state, flag, mode, retry, queue, cache, check, gate or recovery path. Deliberately did not remove the two-model vision limit or route to unverified Nemotron. Existing visual_pending resumability was retained as-is.
+
+
+## 2026-12-27T13:07:16Z — window 17a1856e-9ae4-4f95-87f6-123bfb90a78f — v36 terminal reconciliation / Stage-C integration blocker
+
+Goal: `rkb-comments`; lane: `comments`; delivered chat: `6b3108f1-0d2c-83eb-bcfc-b5ec5eca3a48`.
+Canonical Slack START: `1798376061.604509`; RESULT/HANDOFF/relinquish: `1798376836.224239` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798376836224239?thread_ts=1798199123.337329&cid=C0C8RT9JB2P).
+
+### Main monitor exact result
+- Exact watcher `job_a19a924550068be7dd667376`, kernel `zigomaro/rkb-vk-comments-monitor` id 154177798, version 36: provider COMPLETE, version-qualified output download exit 0, missing_files=[].
+- Outer run `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z`: PARTIAL, stop_stage=`cycle_finished_with_errors`, stop_reason=`completed_with_errors`.
+- SQLite 2,936,832 bytes, SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. State Dataset v12 READY/readback_exact=true; intent SHA256 `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`; do not republish or rerun v36.
+- Product delta: 28 wall pages / 2,645 wall items / 28 new posts / 24 new sources; crawler samples 17/20 complete (community 7/7, profile 10/13); post triage 22/26, source triage 17/17; four post triage_error rows all `provider_free_limit`; queue 87 (pending 50, claimed 17, abstained 20); duplicate pairs 0; UR-025 failures 0; VK write/effect counters 0.
+- v36 inference receipt: 48 physical attempts =39 inference_ok +9 provider_free_limit across 9 candidate text models; every one of those nine saw at least one quota rejection. This does not prove all current zero-cost runtime/task candidates or future quota resets are exhausted. No new model probes. VK requests 69/80.
+- Main decision: BLOCKED / NOT RUN-READY. No duplicate push, no v37, no sample-cap increase based solely on this partial run.
+
+### PG → OpenCode exact reconciliation
+- Accepted PG Lab evidence remains Stage-B v12 only: native PostgreSQL 17.11 + pgvector 0.8.4, pg_verifybackup exit 0, read-only SQL probe as rkb_reader, application_read_only_ready=true, PostgreSQL clean stop.
+- Stage-C not accepted. The folders `provider-v13-reconcile-current` and `provider-v14-reconcile-current` contain receipts that explicitly embed `kernel_version=12`, Dataset version 1188, v12 observed timestamps and the same Stage-B receipt SHA `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`. They are not v13/v14 runtime proof; keep those version outcomes UNKNOWN and do not retry based on slug-level status.
+- Reusable local candidate (uncommitted/unpushed): `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, tracked digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef`. CLI SHA `cd9c2e36d49540aec90480b219910d5666da7a3a13dbddf4be339e016aec99dd`; plugin SHA `8a49df5787efa677359d851aa5b72b10359d9a4e250269963bebc179b801550e`; CLI test SHA `bbae1a5bd456e9e19d8b67dace163168c545105cfe23cf82ecac56d2bad1d693`; prior focused test receipt 13/13 PASS, operation `op_d8381640e8db66960bbb41ac`. Files remain untracked; no commit/push.
+- Main PR source pins inspected read-only: branch `chatgpt/restore-kaggle-control-plane-20261222`, Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad`, module blob `a6c27566acfb8b974271ba696f8472c351c584cc`.
+- Exact product seam: Notebook currently prefetches RKB results in Python before a separate OpenCode assessment; this is not an OpenCode-originated tool call. `prototype/vk_monitor.py::parse_opencode_json_events()` only consumes text parts and discards `type=tool_use`. Stage C must parse completed `part.tool=="rkb_search"`, correlate part.id/messageID/sessionID to exact CLI invocation/tool-call IDs, parse actual result output, and derive allowed passage IDs only from actual returned `evidence[]`. Keep `validate_assessment()` strict. Preserve `no_passages_in_snapshot` as UNKNOWN/unavailable; never convert empty or incomplete snapshot search to corpus-wide `not_found`.
+- Reuse the existing signed-out OpenCode v2/bootstrap, websearch=false, WebFetch denied, and `/tmp/rkb-opencode-triage` workdir. One OpenCode screening invocation should contain the one or two RKB queries so the plugin's resident worker/BGE remains warm.
+- Candidate CLI loads `bge_kaggle_worker.load_encoder()`; default RUN_CONFIG may fetch the pinned HF model revision if no prepared model is supplied. Stage-B v12 Notebook only lists the PG checkpoint Dataset, model_sources=[], internet=true. Offline model cache/runtime remains UNKNOWN; no BGE runtime call was made. BGE stays in Kaggle only.
+
+### Ownership and safety
+Global Driver, PG Steward and FIOO are relinquished by this window at Slack RESULT `1798376836.224239`; next delivered comments window must take each still-required unowned role. FQO remains inactive/unowned without denominator-backed holdout. User-set 10-minute goal interval remains authoritative over older cadence text.
+No code edit, commit, push, Dataset mutation, PG runtime start, inference probe, VK write, credential/ACL change, PR merge or deploy in this window. Kaggle warm-debugging and Devserver simplicity skills were read; no unsupported runtime gates were executed. `goal_done=false`.
