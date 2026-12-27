@@ -1,4 +1,4 @@
-# CURRENT OVERRIDE — 27 December 2026 17:12Z — canonical main-branch task index and current P0 run state
+# CURRENT OVERRIDE — 27 December 2026 17:14Z — main-branch registry, active owners and execution continuity
 
 This file is intentionally a small, current-only startup handoff. The authoritative task list is [IMPLEMENTATION_TASKS.md](IMPLEMENTATION_TASKS.md) in the same repository's default branch `main`. Historical detail belongs in Slack/Worklog/Restore Context, not above this override.
 
@@ -27,14 +27,18 @@ The task registry and the active packets are now committed at their canonical pa
 - Solid LZMA payload measured 698,948 bytes; Base85 projection yields full Notebook 1,170,006 bytes, still 170,006 bytes too large. Base85-only correction is disproven.
 - Latest failing local probe: `artifacts/probe_pg_v15_envelope.py:73`, source byte total does not reconcile with current source-manifest size sum. Reconcile the existing manifest/bundle producer before another build or encoding experiment.
 - Primary worktree to preserve: project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, last known HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. Tracked file `src/regional_knowledge/kaggle_bootstrap.py` is modified; numerous untracked candidate/probe artifacts exist. Last known workspace digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263` is stale-risk; re-probe before writing. Preserve all dirty/untracked files.
-- Task claim `5de53e8c-7ac3-4883-bf47-6d173720db91` at Slack ts `1798390262.220349`; no later PG implementation update through 17:10:36.966Z, so task liveness requires reconciliation. PG Steward role was explicitly handed back to job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f` at ts `1798390302.570409`; that role evidence is stale too. The next arriving goal window must reconcile exact job/worktree and take over PG role if no fresher PG-specific evidence exists.
-- `RKB-PG-002` is the separate read-only package-closure investigation. One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`, request `rkb-pg-002-stagec-package-closure-review-20261227`, device `Фрегат`; last status `queued`, no chat_id/url. Poll the exact job; do not duplicate.
+- Current PG Steward + RKB-PG-001 takeover: Slack `[TAKEOVER] PG Steward` + `[TASK CLAIM RKB-PG-001]` at ts `1798391452.008129` (17:10:52.008Z), by the recurring-goal window job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`; claim is the latest task/role evidence in the complete thread snapshot. It retained the same primary PG worktree and reports compact TAR.XZ+Base85 943,152B as measured only; source-member accounting and hash-closure proof remain to fix. Previous task claim `5de53e8c-7ac3-4883-bf47-6d173720db91` is stale; do not resume its chat as writer.
+- `RKB-PG-002` is the separate read-only package-closure investigation. One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`, request `rkb-pg-002-stagec-package-closure-review-20261227`, device `Фрегат`; delivery `sent`, ChatGPT model `started` at `2026-12-27T17:13:29.127Z`; chat [6b31472d-c930-83eb-81d3-74b310b2412c](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c). Registry/task packet updated to IN_PROGRESS. No duplicate.
 
 ## Other role evidence
 
 - Global Driver holder: job `544bbeac-0a49-4d16-80fe-43ca46d610e9`, substantive heartbeat ts `1798391436.966489` (17:10:36.966Z).
-- FIOO holder: job `48096d3f-da83-4e62-864d-28cd3481184b`, heartbeat ts `1798391409.146599` (17:10:09.146Z); next action is same-run v37 ledger reconciliation only after terminal outputs are available.
+- FIOO: job `48096d3f-da83-4e62-864d-28cd3481184b` explicitly relinquished the role at Slack ts `1798391563.019579` (17:12:43Z); FIOO is currently unowned until the next eligible window takes it or a handoff assigns a successor. Source review is complete; runtime ledger analysis remains pending Main v37 terminal outputs.
 - FQO remains inactive/subordinate while both Notebook P0s are overdue; no unrelated FQO audit may displace either launch blocker.
+
+## Task execution — no accumulation
+
+The next eligible window must not wait for an owner request to pick up an unowned task. A READY task with no existing Launcher job can be claimed and implemented directly by the current window; one-shot Launcher dispatch is preferred only when a distinct executor can run in parallel. For an existing DISPATCHED job, reconcile that exact job and never duplicate; work a disjoint task while delivery is pending. A proven pre-delivery blocked/expired/failed job returns to READY. IN_PROGRESS with task-specific Slack evidence older than 5m is takeover-eligible after exact external operation/worktree reconciliation. VERIFY means sponsor acceptance now. No READY item should sit through a full 10-minute cycle with capacity available. Do not create speculative packets or let development tasks pile up without an owner/next action.
 
 ## Safety and precedence
 
