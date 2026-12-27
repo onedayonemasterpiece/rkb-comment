@@ -1,3 +1,25 @@
+# CURRENT OVERRIDE — 27 December 2026 — hybrid RKB CLI verified; portfolio objective clarified
+
+## RKB lexical + BGE semantic retrieval verification
+
+- Read-only inspection of the exact Stage C candidate worktree: mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD b2fad8dc0ae90043463631a7a281c2c9ddb9a73e. Tracked workspace is clean; only the Stage C CLI, OpenCode tool and focused tests are untracked. No file was changed by this review.
+- The candidate scripts/production/rkb_pg_search_cli.py delegates to existing regional_knowledge.kaggle_search.fused_search; it does not create another retrieval backend.
+- Both retrieval branches are implemented: (1) Russian/German/simple PostgreSQL FTS using generated tsvector + GIN, via rkb_v4.lexical_candidates; (2) BGE-M3 query encoding via pinned BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181, 1024-dim FP32 CLS/L2, followed by pgvector cosine-distance <=> and HNSW via rkb_v4.dense_candidates. Their rank lists are fused with RRF constant 60, and real passage bodies/bibliography/provenance are hydrated in the same read-only transaction.
+- CLI source SHA256 64e0e4147a201dc4af178c1e6b5c834b2d71f1bd6355b8239fa17b428d3149fe; OpenCode tool SHA256 c11a914bfe999175bb3d6a03ffe1800f431053a988de694af5deee273954b972; fused search SHA256 d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58; SQL migration 001 SHA256 f51faff7d728f57ab4ae915d990175f0fceb3f368a0e974f13f81e19ec8a7a8e.
+- Current CLI bounds one call to candidate_budget=100, top_k=3 and at most three hydrated passages; source filter accepts up to 32 exact UUIDs. The returned status includes result_incomplete=true and bounded_ann_recall_unverified or bounded_candidate_fusion_unverified. This is a genuine lexical + BGE semantic hybrid path, but it does not prove full feature parity with every remote MCP operation (e.g. distinct entity/alias tools or every remote query/filter mode), and one bounded response is not corpus-wide recall evidence.
+- The existing Stage C contributor handoff reports focused CLI/scope tests as 20 passed, 1 skipped (the skipped test needs a guarded PG fixture). These tests do not accept a live OpenCode-originated tool invocation. Stage C remains NOT ACCEPTED until the same-run actual model tool call executes both lexical and dense SQL, BGE query encoding and returns real passage/source IDs to that same model turn. Do not disturb the existing PG Steward's exact Stage C branch/worktree/kernel.
+
+## Model lab objective — portfolio, not one universal winner
+
+- The charter now explicitly allows a multi-model portfolio; selecting one universal winner is optional, not the goal. Models can qualify for different post/task classes or act as overflow on a separately verified independent provider quota scope.
+- Additional capacity may be counted only when the canonical controller/provider receipts prove that the model routes use genuinely independent quota scopes. Different model names or API-key aliases alone do not prove independent capacity. Shared project/account/model-family ceilings still bind; never multiply quota by alias count or sum overlapping limits.
+- Route different logical posts/tasks across qualified, admitted routes according to measured task quality and current admission availability. Do not fan out every post to every model just to consume quotas. Each post must retain its own request/lease identity, provenance and outcome. An unambiguous pre-send admission denial can be considered for another independently admitted scope only when the controller proves no provider transmission; unknown acquire/send/provider outcome requires reconciliation, not automatic retry or duplicate call.
+- The revised model-lab charter includes the CLI implementation evidence, its bounded recall limitations, a per-task portfolio policy and aggregate throughput metrics (logical posts/hour, per-scope RPM/TPM, admission failures, latency, cost and backlog).
+
+PR #1 remains OPEN/unmerged; this documentation update does not modify the active Stage C worktree, model code, provider policy or production routing.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — RKB retrieval model lab added
 
 ## Retrieval model lab / temporary Result Owner
