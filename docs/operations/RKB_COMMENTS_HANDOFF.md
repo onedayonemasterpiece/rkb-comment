@@ -1,3 +1,23 @@
+## Deferred future role — Retrieval Quality Steward (not active)
+
+The project will likely need a dedicated Retrieval Quality Steward after Stage C acceptance. This is **deferred, unassigned and not part of current PG ownership**; do not activate it or divert the Stage C owner.
+
+Purpose: own the quality of what RKB CLI retrieves and the query strategy used against it, separately from model reasoning/model selection.
+
+Start only after:
+- real same-run OpenCode → local CLI → PG → real passage/source-ID Stage C acceptance;
+- fixed corpus generation and reproducible CLI config;
+- adjudicated query set with expected relevant source/passage IDs plus a held-out set;
+- baseline and agreed precision/recall reporting.
+
+Scope: diagnose misses and false positives by cause (query/language/alias, FTS, BGE, ANN/candidate truncation, fusion/ranking, entity/filter capability, corpus/index coverage or tool failure); tune iterative CLI query sequences (synonyms, historical spellings, transliteration, languages, entities, place/time qualifiers, focused/broad follow-ups); retain exact query and retrieval receipts; maintain regression/holdout discipline; report Precision@K, Recall@K, MRR/nDCG where valid, source/document/page coverage, false positives, missed sources and incomplete rates with denominators.
+
+Guardrails: improve precision without silently sacrificing recall; do not endlessly rephrase when the engine/candidate/index/corpus is the actual blocker; a cap hit or incomplete branch is not no-match. Optimize call/cost/latency only subject to agreed evidence and recall thresholds. This role may run approved read-only evaluations and propose changes, but cannot independently change production settings, thresholds, corpus, schema/indexes or backend. Any production changes remain behind the separate owner-approved quality gate. Do not add a queue, registry, controller or service.
+
+Full deferred-role charter is in [RKB_RETRIEVAL_MODEL_LAB.md](RKB_RETRIEVAL_MODEL_LAB.md), section 8.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — strict lab/production quality firewall
 
 ## No silent promotion of experimental retrieval limits
