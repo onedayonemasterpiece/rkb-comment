@@ -6381,3 +6381,52 @@ Canonical Slack START: `1798376061.604509`; RESULT/HANDOFF/relinquish: `17983768
 ### Ownership and safety
 Global Driver, PG Steward and FIOO are relinquished by this window at Slack RESULT `1798376836.224239`; next delivered comments window must take each still-required unowned role. FQO remains inactive/unowned without denominator-backed holdout. User-set 10-minute goal interval remains authoritative over older cadence text.
 No code edit, commit, push, Dataset mutation, PG runtime start, inference probe, VK write, credential/ACL change, PR merge or deploy in this window. Kaggle warm-debugging and Devserver simplicity skills were read; no unsupported runtime gates were executed. `goal_done=false`.
+
+
+## 9.155 — 27 December 2026 — Global/FIOO v36 raw-ledger reconciliation and main NOT-RUN-READY decision — Launcher window 47208b88-4a7c-4dab-9b6c-e4868a8eb3df
+
+Goal: `rkb-comments`; lane: `comments`; delivered chat: `6b311298-9928-83eb-bb27-a0bf78a3f5cb`.
+Canonical Slack START: `1798378227.626569`; Global Driver + FIOO TAKEOVER: `1798378244.779749`; role correction confirming disjoint PG holder: `1798378438.763539`; exact artifact/ledger heartbeats: `1798378537.431139` and `1798378626.749479`.
+Latest PG-owner evidence during final reconciliation: `1798378648.965829`. FQO remains inactive/unowned: no denominator-backed holdout; UR-025 untouched.
+
+### Main monitor — terminal checkpoint retained; next launch BLOCKED
+- Exact v36 watcher `job_a19a924550068be7dd667376`, kernel `zigomaro/rkb-vk-comments-monitor` id 154177798, version 36: provider COMPLETE; version-qualified output download exit 0; missing_files=[].
+- Outer `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z`: PARTIAL, stop_stage=`cycle_finished_with_errors`, stop_reason=`completed_with_errors`.
+- SQLite 2,936,832 bytes, SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` v12 is READY/readback_exact=true; intent SHA256 `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`. Do not republish v12 or rerun v36.
+- Product delta: wall 28 pages / 2,645 wall items / 28 new posts / 24 new sources; crawler samples 17/20 completed (community 7/7, profile 10/13); source triage 17/17; logical post triage 22/26, errors 4; queue 87 (pending 50, claimed 17, abstained 20); duplicate owner/post pairs 0; UR-025 active failures 0; VK request count 69/80; VK writes/effects 0.
+- v36 saved audit reports 2,584 pending new posts deferred, and the four quota-failed posts remain resumable `new_pending`; no backlog is discarded. The v36 checkpoint is preserved.
+- Main monitor decision: **BLOCKED / NOT RUN-READY**. No v37, no new push, no sample-cap increase. The PG local retrieval path has no live same-run tool→SQL→passage acceptance, and the main PR#2 Notebook has an exact provisioning gap described below.
+
+### FIOO — raw physical attempts reconciled to logical tasks
+Read-only source was the existing local, version-qualified v36 output bundle (no Kaggle output API retry):
+- `opencode-model-inventory.json`: 163,928 bytes, SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48`, captured 2026-12-27T11:38:17Z; OpenCode v2.6.7; 93 catalogue chat models.
+- `run-receipt.json`: 23,289 bytes, SHA256 `e0d69e487dd13455fdd26f6152607169ed697530be0f76fe0ac1225073b31ba3`.
+- `v36-audit-summary.json`: 10,134 bytes, SHA256 `afc1d978aaff1f8c9c64190b9eae4ccd9dfffa8dbf64c56a9c923e4ebb0507ad`.
+- `triage-audit.json`: 128,050 bytes, SHA256 `9f5183ad48b75d3b6606eae906db9134f1df5285108a701bcc1f74813ae6a8c1`.
+
+All 48 raw rows were JSON-decoded and compared with `opencode_model_usage_summary.total_attempts=48`; grouped counts reconcile exactly. All variants were null. Physical attempts by model (post OK/limit; source OK/limit):
+- big-pickle: 3/1; 2/0 (6 total)
+- mimo-v2.6-flash-free: 3/1; 2/0 (6)
+- deepseek-v4.1-flash-free: 3/1; 2/0 (6)
+- iceman-free: 3/1; 2/0 (6)
+- nemotron-3.5-super-vl-free: 3/1; 2/0 (6)
+- nemotron-3.5-lightning-free: 3/1; 2/0 (6)
+- flint-v1.1-free: 2/1; 2/0 (5)
+- muse-ember-1.1-free: 2/1; 2/0 (5)
+- hy4-flash-free: 0/0; 1/1 (2)
+
+Totals: 22 post inference_ok +8 post provider_free_limit; 17 source inference_ok +1 source provider_free_limit; 48 physical attempts =39 OK +9 free-limit. Logical attempt counters are 30 post +18 source, not 48 logical tasks. All eight post quota attempts occurred on one logical post #2062 (owner -220857771, “Замок Эйлау”). The one source quota attempt was HY4, after which Muse Ember handled the same source successfully. The remaining 3 posts #670 (“Андрей Елизаров”), #6239 (“Замок Тапиау”), and #453 (“Марина Котляр”) returned logical triage_error/provider_free_limit after the nine-model pool was exhausted, without further physical model-attempt rows. Exact four failed records remain resumable `new_pending`.
+
+The snapshot exposes 93 catalogue chat models and 9 dynamically enumerated zero-text-cost candidates; all 9 IDs occur in `exhausted_models` for this run. This proves per-run exhaustion of the nine candidates visible in this snapshot, not global exhaustion of all possible/current task-compatible free inference capacity. `opencode_free_text_model_count=UNKNOWN` remains correct. Text/JSON inference successes do not prove tool/RKB or vision compatibility; vision attempts=0. FIOO result: PARTIAL / NOT GRADUATED. No model probes, paid inference, quota-spam or code changes.
+
+### PG → OpenCode / main integration blocker
+- PG role remains separately held by window `525140cb-45b9-4149-8cd9-89745da57faa`; latest exact evidence at end of this window is Slack `1798378648.965829`. This window did not edit or test the PG owner's untracked worktree.
+- PG candidate worktree: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, tracked digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef`. Thin CLI SHA `cd9c2e36d49540aec90480b219910d5666da7a3a13dbddf4be339e016aec99dd`; plugin SHA `8a49df5787efa677359d851aa5b72b10359d9a4e250269963bebc179b801550e`; focused CLI/plugin fixtures 13/13 PASS in operation `op_7f0ff274ce5d2973cb0093a7`. These are source/test evidence only; Stage C remains NOT ACCEPTED.
+- Only accepted PG runtime result remains Stage-B v12: PostgreSQL 17.11, pgvector 0.8.4, pg_verifybackup exit 0, read-only SQL as rkb_reader, clean PG stop; receipt SHA `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`. Kaggle `kernels.get` denied / `kernels pull` 403 remain exact access constraints; do not retry based on slug-level status.
+- Independent PG owner review of PR#2 head `7730a1c0579fd639462e0c7e0225574c19c3acc3`, Notebook blob `07af38eb858ca7d0f36579668bd58278f3bb3e36`: Notebook recreates `/tmp/rkb-opencode-triage` as empty and does not materialize `.opencode/plugins/rkb-search/index.ts`, `scripts/production/rkb_pg_search_cli.py`, or supply `RKB_PG_SOCKET_DIR`, `RKB_PG_PORT`, `RKB_PG_SNAPSHOT_INFO`. A prompt asking OpenCode to call `rkb_search` does not install/register the tool. PR#2 CI 148/148 validates parser/fixtures, not runtime discovery or live tool execution. Latest PG owner update also identified a concrete malformed-request hang in the candidate plugin/CLI error correlation path; PG owner is fixing only its own candidate. No overlapping edit.
+- Main v36 recorded 27 RKB queries planned, `rkb_search_requests=0`, `opencode_rkb_model_request_attempts=0`. No passage/source IDs or SQL evidence exist in this run.
+
+### Role ownership and handoff
+At final reconciliation: this window owns Global Driver + FIOO (latest evidence-bearing Slack updates `1798378537.431139` and `1798378626.749479`); PG Steward remains with separate window `525140cb-45b9-4149-8cd9-89745da57faa` (latest `1798378648.965829`); FQO inactive/unowned because there is no denominator-backed holdout. This window relinquishes Global Driver + FIOO at close; next comments window must recompute every role's holder/liveness from exact Slack ts and take any required unowned role. Do not treat Launcher delivery/model status as role claim.
+
+No production code/Notebook/test changed; no local shared code worktree, PG kernel, main kernel, Dataset, or VK data mutated by this window. No inference probe, credential/ACL change, PG production write, PR merge or deploy. Simplicity review: no code change; production net lines 0; deliberately added no state, flag, mode, retry, queue, cache, gate or alternate recovery path. `goal_done=false`.
