@@ -2,7 +2,7 @@
 
 **Task type:** INVESTIGATION  
 **Priority:** P1 (independent contributor review; does not displace either overdue Notebook P0)  
-**Status:** READY  
+**Status:** NO_CHANGE  
 **Role sponsor:** PG Steward (accountable for PG Lab implementation and acceptance)  
 **Previous executor attempt:** one-shot Launcher job `b5da17f5-efe8-4a5c-b5ec-5403e387c804` on device `Фрегат`; request `rkb-pg-002-stagec-package-closure-review-20261227`; delivery `sent`; model execution ended `blocked` at `2026-12-27T17:14:52.164Z`; ChatGPT chat [6b31472d-c930-83eb-81d3-74b310b2412c](https://chatgpt.com/c/6b31472d-c930-83eb-81d3-74b310b2412c). The model report states that no project files/artifacts or shared state changed. The complete Slack thread read through `1798391780.925009` contains no RKB-PG-002 task claim/update. This attempt is closed and is not an active owner. Do not retry this sent job/request. No role transfer.  
 **Target:** the existing PG Stage-C candidate/worktree used by kernel `155273942`  
@@ -59,3 +59,16 @@ This is a read-only independent review of the package boundary. It is not a seco
 ## Safety and accountability
 
 The PG Steward remains sponsor/accountable for the actual size repair, changed Notebook, authorized Kaggle launch, runtime execution and Stage-C acceptance. This executor is a read-only reviewer only. Do not claim PG role ownership, modify shared files, reset/clean/stash the worktree, or take over the PG Steward role. Any concrete fix becomes a new proposal/task for the sponsor after independent review.
+
+
+## Review outcome — 2026-12-27T18:02Z
+
+**Disposition: NO_CHANGE (no code edits warranted by current evidence).** The current compact candidate is 949,638 B against a 1,000,000 B Notebook limit, with 50,362 B headroom. The full source contract is currently exact and lossless: 252 files / 4,105,635 source bytes, complete manifest SHA256 `6036e8d2d8e87fd7d9a7f4714151ee9f2e51c400e4d1126b0a2cace58d17bd49`, compact payload 752,784 B SHA256 `a005d86b83c38ba9270b770bebcfe473ac1f6540afd27fca7cfcd850d7036ef2`, Notebook SHA256 `78c1411b9a27484f7d135f9fb8e90a869ad86ffef407967657c8438d446d82d9`.
+
+The read-only AST closure job `job_d1165846d99b1a77780cb05c` reports 12 Python files / 180,914 B but is demonstrably an under-approximation: it misses the relative `.kaggle_schema_migrate` import from `kaggle_readiness.py` and lazy/dynamic branches from `kaggle_bootstrap.py`. The current `sql/kaggle` has the contiguous migration sequence 001–049; `latest_schema_version()` and `bundle_migrations()` make that data dependency explicit. The nine-module probe is import-only and leaves runtime branches deferred. The exact Stage-C host path also includes the OpenCode plugin, local CLI, BGE worker, `rkb_reader` read-only PG call and result provenance; those behaviours have not been proven by the import probe.
+
+**UNKNOWN:** a safely minimal subset and reproducible uncompressed/compressed/encoded byte projection have not been established. Current builder/verifier require exact archive membership of all 252 manifest members and verify every file hash. No current size deficit justifies changing that contract.
+
+**Cheapest distinguishing test if a new size constraint appears:** derive complete relative + lazy + dynamic import and resource-access closure in an isolated non-shared mirror; preserve every retained SHA; execute the actual Stage0 and Stage-C path plus a real OpenCode `rkb_search` custom-tool invocation against the pinned native snapshot with `rkb_reader` in `REPEATABLE READ READ ONLY`; compare executed SQL, passage/source IDs and provenance, snapshot generation/sequence and same-run receipts against the existing 252-file control package. This test was not run in this review.
+
+Evidence and exact source SHA list are appended in root [`RKB_COMMENTS_WORKLOG.md`](../../RKB_COMMENTS_WORKLOG.md), entry 2026-12-27T18:02Z, and in canonical Slack thread result ts `1798394527.842459`. This review changed no code, builder, notebook, manifest, candidate, launch intent, Dataset, database, kernel, credential or external provider state. PG-001 remains open and unaffected.
