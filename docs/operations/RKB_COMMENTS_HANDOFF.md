@@ -1,3 +1,40 @@
+# CURRENT OVERRIDE — 27 December 2026 — launcher window 6a295732-7bf8-4dd4-8a61-a576d3deb194 — FIOO provenance repair accepted; Stage C remains blocked
+
+## Exact operating snapshot
+
+Canonical Slack thread `C0C8RT9JB2P/1798199123.337329` was re-read in full: 985 messages, `has_more=false`. Lifecycle contract SHA remains `ea107a1804c838b8c993be417da7d75f48ca4372`. This override supersedes older snapshots below; preserve all standing product and safety rules.
+
+### Role ownership
+
+- **Global Driver, FIOO and PG Steward:** launcher window `6a295732-7bf8-4dd4-8a61-a576d3deb194`, TAKEOVER `1798369587.989219`. Global/FIOO evidence update `1798369724.869899`; PG evidence update `1798369801.808159`. These three holders remain independent workstreams under one temporarily combined window because no other active holder preceded this claim.
+- **Temporary Result Owner:** manual continuation chat `6b30eacd-d698-83eb-835b-d8ca65d5d385`, START `1798369650.110999`, may retain its distinct read-only Result Owner scope; its PG/Global/FIOO overlap is contributor/reviewer evidence only because its START was later than the active TAKEOVER above. Ownership correction posted at `1798369847.386379`.
+- **FQO:** unowned/inactive; no denominator-backed holdout justifies FQO work or a filter change. UR-025 remains unchanged.
+
+### Global Driver — main monitor BLOCKED
+
+- Kernel `zigomaro/rkb-vk-comments-monitor` ID154177798, v35; outer `rkb-vk-comments-monitor-261227v35p8d4dbb`; inner `rkb-vk-monitor-20261226T225025Z`. Provider COMPLETE, inner PARTIAL at `monitor_wall_triage/provider_free_limit`, post1290.
+- Preserve SQLite 2,654,208 bytes / SHA-256 `045563bdfc1ac5cc0e5a3dbd8c1a0338abb35b22385bbe1efd1fa80675baf540`; input Dataset v10 SHA-256 `e47d2c4d2fd504b12782053588899b8f3645dddca07aec8f9ff604d50c233b56`.
+- No-Dataset-mutation override remains in force: do not promote/publish v35, reuse Dataset v10 as a new checkpoint, mutate Dataset or push v36. Main monitor state remains BLOCKED.
+
+### FIOO — provenance repair and CI accepted; runtime NOT graduated
+
+- Standalone monitor module blob `a6c27566acfb8b974271ba696f8472c351c584cc`; latest source-changing commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. Notebook blob `90c8456fc776ce43b9c60b6b4ccbc6eb11ce93ad` embeds the module exactly and now records `SOURCE_COMMIT=79f4010...`; wiring-test blob `e2df6c122208d6d8e92f6f4bbd3bae2422e28ddb` asserts it.
+- Current PR branch `chatgpt/restore-kaggle-control-plane-20261222`, exact HEAD `0abfb08816cf34e80d1cab7fd11ff925bea3caa7`. GitHub Actions run `52099351865` (#535), job `161096364263`: compile success and all 150 unit tests pass. Compared with prior HEAD `c3c021cab4c8b47c3a624dc4a9227302c8ccee55`, net diff is two metadata/test line replacements (+2/-2); no Python runtime behavior lines changed. PR #1 remains OPEN/unmerged.
+- Corrected the prior imprecise heartbeat: item-local `provider_free_limit` logic was already in the embedded module, and multiplier guard was already in the separate OpenCode runtime cell with regression fixture. Only the source provenance marker/test pin was stale. No live current-source inference or quota test was performed; FIOO remains NOT GRADUATED.
+- v35 last actual model ledger: 49 physical attempts = 40 `inference_ok` + 9 `provider_free_limit`, all nine quota rejections sequentially on logical post1290; 17 RKB queries planned, actual local RKB search requests=0 and OpenCode RKB model requests=0. No new provider/API calls or inference.
+
+### PG Steward — Stage B accepted; Stage C NOT ACCEPTED
+
+- Exact PG lab kernel `zigomaro/rkb-pg-opencode-lab` ID155273942/version12 remains terminal COMPLETE; Stage B receipt SHA-256 `31e59d1f1d4d0568aef8ca0b44b62d0a6040e76207a9719c8852b65099410791`; no repeat v12 or v13 push.
+- Stage C worktree `mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`; tracked workspace digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef`, unchanged after test. `pytest -q tests/test_rkb_pg_search_cli.py` passed 9/9, operation `op_ad62d42bc4cc885baf7dd600`.
+- Stage C blocker is more than PG finalizer order: exact v12 notebook stops PG before OpenCode; Stage C branch contains only host-local CLI/custom-tool adapter, no Notebook directory or OpenCode runtime/bootstrap/`opencode run` implementation. A contributor's complete 1,119-file / 58.3 MB search found no invocation/bootstrap match. Prove an already-authorized OpenCode runtime and `rkb-comments` consumer binding in Kaggle before proposing the same-run Notebook integration; do not install/boot a new runtime, read/move credentials or make provider calls. No actual same-turn tool→SQL→passage/source-ID receipt exists.
+
+### Safety and goal state
+
+VK writes/comments/posts/replies=0; paid inference=0; provider/API calls=0; credentials read/transferred=0; production PG writes=0; Dataset mutations/promotions=0; Kaggle pushes/runs=0; ACL changes=0; PR merge/deploy=0. `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 — launcher window 68704e7f-f57c-47e9-974e-2afbf420f7dd — PG Stage C / model admission
 
 ## Exact operating snapshot
