@@ -6825,3 +6825,30 @@ The earlier raw.githubusercontent fetch failure (`op_6d8995ab5b0751625514dc82`, 
 Current Global Driver holder is Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9` (Slack takeover `1798388445.614199`); PG Steward remains separately active in job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f`. This contributor did not write the Main primary workspace, did not repeat the raw fetch, and did not build/push a Notebook. The immediate Global step is a fresh `git_state`/recovery read, then normal guarded materialization of exactly those two source objects with expected HEAD and workspace digest, verify their bytes against these blob SHAs, assemble v37 from preserved v36 checkpoint/Dataset v12, and perform one authorized Kaggle push followed by exact version readback.
 
 At the latest official CLI read in this window, both provider states remained COMPLETE: Main lastRunTime `2026-12-27T11:38:00.230Z` / v36; PG Lab lastRunTime `2026-12-27T10:02:52.760Z` / v14. No Main v37 or PG v15 is yet observed QUEUED/RUNNING. PG's active independent change remains the Stage0 <=1,000,000-byte source envelope investigation (candidate 1,800,125 B; Slack CHANGE START `1798388348.420059`); do not edit the PG builder or duplicate this work. VK writes0, paid inference0, credentials/ACL changes0, production PG/Dataset mutations0, PR merge/deploy0. `goal_done=false`.
+
+## 2026-12-27T17:10:52Z — RKB-PG-001 takeover and compact-envelope review
+
+Goal: `rkb-comments`; lane: `comments`; current window job `c6064d8b-1522-4d80-a7cd-8ae3d3d86fd9`; chat https://chatgpt.com/c/6b314448-3f90-83eb-b6b9-dcfde92f5bc6.
+
+### Ownership and exact workspace reconciliation
+
+- Published `[TAKEOVER] PG Steward` and `[TASK CLAIM RKB-PG-001]` in canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329`, message ts `1798391452.008129` (17:10:52.008Z). The prior PG ownership evidence was the 16:51:02Z claim and explicit role hand-back to Launcher job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f` at 16:51:42Z; no later PG-specific heartbeat was found in the thread slice. The former task executor window `5de53e8c-7ac3-4883-bf47-6d173720db91` last reported `started` at 16:44:58.887Z.
+- Task registry updated on branch `chatgpt/task-first-implementation-flow-20261227`; registry commit `e463c8016831af5a53d95a6fdc35eab94d6dac56`, post-write blob SHA `cfbff33f99d261cf52863c9741b2398f58aaccff`. Row now links this persistent-goal-window job and records the takeover and next acceptance steps.
+- Exact PG worktree: `/home/dev/projects/mira-rkb-local-binding-20261206`; branch `chatgpt/rkb-pg-opencode-stage-c-20261227`; HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`; tracked workspace digest `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263`. Existing unstaged `src/regional_knowledge/kaggle_bootstrap.py` and all existing untracked files/artifacts are preserved; no cleanup/reset/stash or branch switch.
+- Official Kaggle CLI, profile `zigomaro`: `kernels status zigomaro/rkb-pg-opencode-lab` returned exit 0 and `KernelWorkerStatus.COMPLETE`. Current exact kernel version was not surfaced by this query; `kernels list -s rkb-pg-opencode-lab` returned `Not found`. Treat version as UNKNOWN, not v12/v13 inference. No new push or run was attempted.
+
+### Probe receipts and measurements
+
+- Job `job_bf1bb0916f0ed84293be6a98` succeeded for `artifacts/probe_pg_v15_envelope.py`. Solid-LZMA payload was 698,948B; Base85-encoded payload 873,685B; complete Notebook projection 1,170,006B, still above the 1,000,000B limit. Existing Base64 projection remained 1,228,253B.
+- Job `job_17b1c60a7bea546e2ac3797a` succeeded for `artifacts/probe_pg_v15_compact_archive.py`. It reported TAR.XZ archive 751,160B, Base85 payload 938,950B, Notebook projection 943,152B, 252 source entries and raw source bytes 4,105,635B; result state is explicitly `MEASURED_ONLY`, not a round-trip or build acceptance.
+- Compact probe source SHA-256 `b3d43f761e2dc309e3589e465e7ec66fc4cd4b08852d926abebcf7daba0ad803`, 5,549B, 131 lines. Source review found:
+  1. It constructs `manifest` by recomputing SHA/size from current worktree bytes and does not compare those bytes to each original `receipt["source_manifest"]` SHA/size pin.
+  2. Archive `entries` contains `rkb-stagec-notebook-runtime.py`, but loader `expected` is built only from `rkb-stagec-source-manifest.json`. The loader then rejects any non-manifest member absent from `expected` with `stagec_archive_member_invalid`; its final set equality also includes the runtime member, so would fail `stagec_source_member_set_mismatch`.
+  3. Measurement does not actually decode the Base85 payload, decompress/read the archive, and verify exact 252-member round-trip against receipt pins. The generated loader contains per-member checks, but they are not executed by this measurement and are presently unreachable because of item 2.
+- Consequently the <=1MB projection is not a valid executable Notebook candidate. Do not copy the projected result into the build or dispatch it unchanged.
+
+### Decision, boundaries and next action
+
+- The solid-LZMA/Base85 variant is rejected on size. The compact TAR.XZ/Base85 variant is promising on size but rejected on loader/manifest correctness pending a minimal fix and real round-trip regression.
+- Next: inspect the existing builder and Stage0 source path only as needed; make the smallest correction in the existing build path, preserve the 252 pinned sources and treat notebook runtime as a separately hash-pinned archive member; add one red→green full decode/extract/hash-round-trip and exact Notebook-size regression. Rebuild, run the exact candidate verifier plus relevant existing suites, and only then consider one changed official Kaggle push if all existing guards are green.
+- No builder, Notebook or runtime source was modified in this window; no Kaggle push/run, Dataset mutation, production PG write, VK write, paid inference, ACL/credential change, PR merge or deployment. `goal_done=false`.
