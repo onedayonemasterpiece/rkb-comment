@@ -53,11 +53,9 @@ The Task Launcher cadence is 10 minutes and remains active until the verified pr
 
 - When the main monitor is RUN-READY, the expected action is to launch the next meaningful increment in that 10-minute window, not to leave it in preparation for another day.
 - **Rolling cadence review:** after each 15-start block, compare the same measures against the preceding block using existing Slack-thread, launcher and run receipts: RUN-READY→confirmed notebook_pushed latency; evidence-backed useful result per start; full/partial cycles and source-discovery plus community/profile backlog deltas; concurrent unfinished windows; stale-snapshot conflicts and time spent waiting for a quiet branch. Builds, tests, docs commits and status polls are not value results; duplicate pushes/runs for the same kernel identity and target side effect must remain zero. Distinct kernels may run concurrently within the five account-wide slots. This is measurement, not an automatic expiry: keep the 10-minute cadence until the verified product outcome or an explicit owner change. Do not restore 15 or reduce to 10 minutes without a separate owner decision.
-- **Four-hour eligible-idle guardrail:** while there is no active/unknown main-kernel execution and all launch prerequisites are satisfied, do not allow more than four hours between confirmed `notebook_pushed` events. At two hours, surface a substantive flow heartbeat and make the launch decision explicit. At four hours, mark a flow breach and prioritize the exact remaining reason/action in the next window.
-- The four-hour guardrail is conditional, not an authorization to bypass a safety gate. If the run is active/unknown, the checkpoint is not valid, the recovery guard is not clear, or a required quality/security contract fails, do not launch merely to satisfy the clock. Continue the exact blocker work and state why the guardrail is paused.
+- **Superseded four-hour wording:** the former eligible-idle threshold is historical only. For the Main monitor and PG Lab kernels, §4a's independent 60-minute alert and P0 execution precedence are the sole active rule. Four hours is not an allowed waiting period or alternate grace window.
+- The hourly rule does not authorize bypassing an ACTIVE/UNKNOWN same-kernel operation, invalid checkpoint, workspace guard, quality/security contract or authority boundary. Continue exact blocker work and prepare the next changed candidate in parallel; the overdue alert remains open.
 - Do not count builds, tests, docs commits, metadata probes, kernel-version increments without a push receipt, or provider status polls as launches. Derive event times from existing `notebook_pushed` / launch receipts; do not add a counter or scheduler.
-
-The four-hour threshold is an initial operating SLO chosen to prevent a repeat of the observed 20h39m gap. Review it against actual execution/queue/runtime distributions after five comparable full cycles; change it only with evidence.
 
 ## 4a. One-hour two-Notebook debugging guard — current owner correction
 
@@ -69,6 +67,10 @@ This section supersedes the four-hour eligible-idle guard above for the two name
 | PG/OpenCode local RKB CLI lab | `zigomaro/rkb-pg-opencode-lab`, ID `155273942` | PG Steward |
 
 At every arriving window, calculate the elapsed time since the last confirmed **new-version run** for each stream independently, using the existing `notebook_pushed` receipt and exact kernel/version provider state. If either stream has gone more than **60 minutes** without a confirmed new-version run, post `[HOURLY DEBUG ALERT]` in the canonical Slack thread and make that target the immediate execution priority. The two clocks are independent: a main monitor run does not satisfy the PG Lab target, and a PG Lab run does not satisfy the main monitor target.
+
+**P0 priority precedence (binding).** An overdue target owns the primary focus of the current 10-minute window and every successor until its first safe improved version is accepted by Kaggle and its exact version is observed QUEUED/RUNNING. This takes precedence over FQO/FIOO rotation, optional audits, general review and routine role-coverage work unless that exact work directly unblocks the target's next launch. Do not make an unrelated FQO audit primary while either target is overdue. If both are overdue, work the older clock first while preserving independent progress/actions for the other target; do not serialize the kernels or make one depend on the other.
+
+Every 10-minute window must take a concrete launch-directed action for each overdue target it owns. Once a genuinely changed, source-pinned Notebook candidate has passed relevant tests and its input/checkpoint/workspace/security guards are green, make the actual push attempt in that window through the existing authorized RKB CLI path. While a target remains overdue, make at least one real push attempt in each elapsed hour whenever a newly improved, tested and guard-valid candidate is available. Capture exact dispatch result, stage and operation/request ID. If dispatch fails, fix the proven pre-dispatch/dispatch problem before another attempt; never retry the identical failure blindly. If a genuine authority boundary remains, it stays fail-closed and P0; the next action is concrete authorized-path resolution plus continued launch preparation, not unrelated work. BLOCKED is not closure and does not reset the clock.
 
 The owner must move through the full engineering loop, not stop at analysis:
 1. Reconcile the previous exact version and its outputs/logs; identify the concrete error, stop reason, missing evidence or current unknown.
@@ -148,7 +150,7 @@ All launch/cadence values must be reconstructed from current provider/launcher r
 
 Flow is healthy when:
 1. Every 10-minute window during the pilot makes an evidence-backed RUN ACTIVE/UNKNOWN, RUN-READY, or BLOCKED decision.
-2. No eligible idle gap exceeds four hours without a documented, evidence-backed exception.
+2. For each of the two named kernels, apply the independent 60-minute P0 execution guard in §4a; the former four-hour threshold is superseded and is not an allowed grace period.
 3. Each launch tests a bounded hypothesis and is observed to terminal; it is not abandoned after push.
 4. Provider completion is not confused with monitor-cycle completion or a valid checkpoint.
 5. The rolling five comparable full cycles improve or preserve useful intake, source discovery, per-type backlog trend and candidate quality; no run-frequency target is met by degrading those outcomes.
