@@ -6131,3 +6131,8 @@ FIOO remains NOT GRADUATED. Latest live v35 predates quota and multiplier fixes:
 
 PR #1 remains OPEN/unmerged on `chatgpt/restore-kaggle-control-plane-20261222`; before this docs update HEAD was `214d24f17c0b764833a3f2fd54b5b95b8b425a79`. No code-bearing PR change, merge or deploy. No VK writes/comments/posts/replies; no production PG or Dataset mutation; no paid inference; no ACL/credential change. No new kernel push in this window. Overall `goal_done=false`.
 
+
+## 2026-12-27T09:42:37Z — role ownership correction after concurrent handoff
+
+The later canonical Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-965320234222` at ts `1798364557.626039` explicitly retained PG Steward with window `c0731d8f-e259-4a3c-b044-28b89256ee5e`, and relinquished Global Driver and FIOO without named successors. Thus this window's remaining ownership is **PG Steward only**. Global Driver and FIOO are free for the next window; FQO remains unowned. Do not treat the earlier combined START/TAKEOVER as current ownership for Global/FIOO. This window will relinquish PG Steward in its final message. See corrected first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`.
+
