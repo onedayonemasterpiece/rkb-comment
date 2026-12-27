@@ -3935,3 +3935,8 @@ Canonical Slack thread `C0C8RT9JB2P/1798199123.337329`: final full read 926 mess
 ### Role ownership correction — 27 December 2026, 09:42:37Z
 
 Slack RESULT/HANDOFF by window `88450bab-9200-403a-93e6-965320234222` at `1798364557.626039` retained PG Steward with `c0731d8f-e259-4a3c-b044-28b89256ee5e` and explicitly relinquished Global Driver and FIOO without successors. The c0731d8f window therefore owns **PG Steward only** after this point. Global Driver and FIOO are free for the next window; FQO remains unowned. See the corrected first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`. This window will relinquish PG Steward on close.
+
+
+### Provider state correction — latest Kaggle status RUNNING
+
+After the earlier QUEUED observation, the latest official slug-level Kaggle status returned `KernelWorkerStatus.RUNNING`; `kernels list` reports `lastRunTime=2026-12-27T09:43:31.713Z`. These methods ignore `/version`, so the active session is not proven to be an exact v11 run. Remote v11 source is verified; runtime/version/output remain UNKNOWN until fresh version-qualified receipts are available. Continue observing the same kernel; do not push again.
