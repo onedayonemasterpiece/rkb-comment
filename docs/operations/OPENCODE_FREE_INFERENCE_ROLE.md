@@ -17,7 +17,7 @@
 
 ## 2. Подтверждённая исходная точка
 
-Текущий зафиксированный baseline v29 (25.12.2026):
+Исторический baseline v29 (25.12.2026; retained for longitudinal comparison, not the current runtime baseline):
 - Физический ledger: **53 attempts = 44 `inference_ok` + 8 `provider_free_limit` + 1 `invalid_json` (vision)**. Raw и grouped model×task×status ledger сходились.
 - Text pool size **8**: primary `opencode/big-pickle` плюс семь fallback IDs. Все восемь использованы; все восемь были помечены exhausted к концу этого run. Следующий rotation index — 5.
 - Логические решения: monitor **27 attempted / 26 assessed / 1 error**; crawler/source **18 / 18 / 0**. Run завершился partial по `provider_free_limit` на post 34667.
@@ -43,9 +43,21 @@
 - **Качество не ослаблять.** UR-025, social-fit, evidence requirements, schema validation и abstention остаются неизменными. Никакая новая модель не получает автоматический допуск к качественному shortlist только по факту наличия в каталоге или успешного smoke; применять одинаковую calibration/gold-set/UR-027 проверку. При исчерпании всех подходящих free моделей не маркировать незавершённый пост как exclude/scanned: завершать run partial и сохранять очередь/cursor/checkpoint для продолжения.
 - **PG synergy.** Владелец inference совместно с PG steward обеспечивает, чтобы query planning, tool calls и интерпретация PG passages потребляли тот же максимально полный бесплатный pool. Actual OpenCode tool invocations и actual PG executions/passages учитываются раздельно. `queries_planned` не является фактическим запросом. Внешний ChatGPT MCP не засчитывается как локальное PG использование.
 
+
+## 3a. Правильная runtime-проверка после run-local quota exhaustion
+
+Запрет на standalone smoke/quota probes означает **не сжигать inference calls отдельными пробами без полезной workload**. Он не означает ожидание новой модели или запрет на следующий нормальный Main monitor/crawler run. Это различие обязательно:
+
+- `provider_free_limit` помечает exhausted только соответствующую модель **в текущей Notebook execution**. После этого продолжать на других eligible free candidates; уважать `retry_after_ms`, не повторять тот же model/context в том же run.
+- Следующая новая guard-valid Main Notebook execution — это правильный workload-level тест текущей zero-cost capacity: она заново начинает с пустого run-local exhausted set и использует существующий динамический strict zero-cost pool. Не ждать «десятую модель», host-catalogue `verifiedAt`, quota-reset report или отдельный inference receipt до такого запуска.
+- Если inventory endpoint недоступен/HTTP 403, использовать существующий clean signed-out historical fallback, а не credentials/host auth. Успешный catalogue refresh может расширить pool без hard-coded ceiling; не трактовать отсутствие refresh как отказ CLI inference.
+- FIOO **не владеет Main kernel dispatch**: Main Notebook собирает, проверяет и запускает Global Driver. FIOO готовит cost/capability критерии, source/test review и после запуска принимает raw model×task×variant ledger, logical task totals, quota/errors, backlog resume и actual usefulness. Не объявлять Main BLOCKED/NOT RUN-READY только потому, что новая модель не найдена или старый run исчерпал свой in-memory pool.
+- Если Main не может быть безопасно запущен, Global Driver должен назвать отдельный точный source/checkpoint/workspace/quality/provider guard и конкретное действие его снятия. FIOO сохраняет runtime UNKNOWN до нового workload receipt, но это UNKNOWN **не является самостоятельным launch gate**.
+
+Избегать обеих ошибок: не отправлять бессмысленные quota probes и не оставлять продукт без новой runtime-проверки, ссылаясь на запрет таких probes.
 ## 4. Обязательная ротация и защита от сиротства
 
-Роль существует в той же lane `comments`, интервал Launcher **12 минут** в период 15-start pilot. Её держатель не совпадает обязательно с global driver или PG steward.
+Роль существует в той же lane `comments` постоянной цели `rkb-comments`; активный Launcher interval — **10 минут**. Старый 12-минутный / 15-start pilot является только историей и не задаёт текущий график. Её держатель не совпадает обязательно с Global Driver или PG Steward.
 
 Slack-маркеры в едином каноническом треде:
 - `[FREE-INFERENCE ROLE CLAIM]` — взять полный ownership;
@@ -58,7 +70,7 @@ Slack-маркеры в едином каноническом треде:
 После обязательного полного Slack read каждое окно проверяет Free Inference Owner независимо от global driver и PG steward:
 - Нет holder, heartbeat старше 5 минут или handoff без successor — следующее окно **ОБЯЗАНО** сразу взять роль, даже если global driver и PG steward живы.
 - Активный holder пишет evidence-bearing heartbeat не реже раза в 5 минут. Пустой heartbeat не продлевает ownership.
-- **Гарантированная ротация:** в каждом скользящем блоке из трёх последовательных Launcher window starts (36 минут при интервале 12 минут) должен быть хотя бы один явный Free Inference claim/takeover и substantive evidence-backed progress/review. Если два старта подряд прошли без такого выбора, третье входящее окно обязано взять роль как primary focus. Один holder не остаётся единственным steward дольше трёх последовательных window starts: к следующему трёхоконному интервалу он передаёт роль другому доступному исполнителю или следующий window делает takeover.
+- **Гарантированная ротация:** в каждом скользящем блоке из трёх последовательных Launcher window starts (30 минут при активном интервале 10 минут) должен быть хотя бы один явный Free Inference claim/takeover и substantive evidence-backed progress/review. Если два старта подряд прошли без такого выбора, третье входящее окно обязано взять роль как primary focus. Один holder не остаётся единственным steward дольше трёх последовательных window starts: к следующему трёхоконному интервалу он передаёт роль другому доступному исполнителю или следующий window делает takeover.
 - При одновременных claims первый ещё live claim владеет следующим overlapping write; остальные переходят к независимому review/непересекающейся работе. Один writer на конкретный shared file/code area.
 - Роль фиксируется только в существующих Slack, AGENTS, current Handoff, Worklog и этой role spec. Не создавать role registry, таблицу назначений, lease, очередь, бота, scheduler, таймер или сервис.
 
