@@ -247,10 +247,29 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
         self.assertEqual(failed["status"], "unavailable")
         self.assertEqual(failed["reason"], "search_incomplete")
 
-    def test_tool_result_must_match_the_actual_call_message_and_session(self):
+    def test_tool_result_must_match_call_message_and_session_ids(self):
         query = "точный исторический запрос для объекта"
-        mismatched = self._event(query, result_session="different-session")
-        result = collect_rkb_tool_evidence(mismatched, [query])
+        result = collect_rkb_tool_evidence(
+            self._event(query, result_session="different-session"), [query]
+        )
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["reason"], "rkb_tool_result_identity_mismatch")
+
+        wrong_message = self._event(query)
+        value = json.loads(wrong_message)
+        tool_result = json.loads(value["part"]["state"]["output"])
+        tool_result["opencode_message_id"] = "different-message"
+        value["part"]["state"]["output"] = json.dumps(tool_result)
+        result = collect_rkb_tool_evidence(json.dumps(value), [query])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["reason"], "rkb_tool_result_identity_mismatch")
+
+        wrong_tool_call = self._event(query)
+        value = json.loads(wrong_tool_call)
+        tool_result = json.loads(value["part"]["state"]["output"])
+        tool_result["opencode_tool_call_id"] = "different-tool-call"
+        value["part"]["state"]["output"] = json.dumps(tool_result)
+        result = collect_rkb_tool_evidence(json.dumps(value), [query])
         self.assertEqual(result["status"], "unavailable")
         self.assertEqual(result["reason"], "rkb_tool_result_identity_mismatch")
 
