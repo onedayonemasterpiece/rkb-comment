@@ -6208,3 +6208,17 @@ Owner concern: small experimental caps can silently become production defaults a
 - Multi-model throughput and retrieval breadth are separate dimensions. More model routes do not permit reducing the number of sources/candidates searched or lowering evidence quality.
 
 Updated lab charter commit: 7784df0132ba3340f7fbfbc4f5584f2105c7efc5; blob to be verified by readback. This is a documentation governance change only. No code, configuration, quota, provider routing, deployment, model inference, PG, Dataset, or VK state changed.
+
+
+## 2026-12-27 — deferred Retrieval Quality Steward role designed
+
+Owner identified a future need for a role dedicated to improving the retrieval quality of RKB CLI calls and their query strategies. Recorded a deferred role design in the lab charter and top-level Handoff.
+
+- Role name: Retrieval Quality Steward (not activated, not assigned).
+- Distinct from Model Lab Result Owner: Result Owner compares model and route portfolios; Retrieval Quality Steward owns what CLI search returns and how the model iteratively queries it.
+- Activation only after Stage C is accepted with real same-run OpenCode→CLI→PG→passage/source IDs, fixed corpus/config, adjudicated expected relevant IDs and a held-out set/baseline.
+- Scope includes query formulation/sequence tuning; synonyms, historic spellings, aliases, transliteration, language/entity/place/time variants; diagnosis across FTS, BGE, ANN/candidate truncation, RRF/ranking, tool failures and corpus/index coverage; exact per-query receipts and regression tests.
+- Must balance precision and recall, report Precision@K/Recall@K/MRR/nDCG where valid, source/document/page coverage, false positives, missed sources and incomplete rates. Incomplete/cap-hit is never no-match; do not mask engine/corpus defects with endless query rewrites.
+- No unilateral production settings/threshold/backend/schema/corpus changes. Separate owner-approved production quality gate still applies. No new coordination infrastructure.
+- Current Stage C owner/worktree/kernel remain untouched; role is future-only.
+
