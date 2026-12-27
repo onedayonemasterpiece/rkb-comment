@@ -25,6 +25,16 @@ The recurring 10-minute goal remains the broad product/research/coordination dri
 
 A complete READY packet can be implemented by the current window or sent through a one-shot Task Launcher job when a disjoint executor can work in parallel. The packet/registry remain the task source of truth; the Launcher is only a delivery/execution transport. Record the request/job ID; keep `DISPATCHED` until exact delivery is confirmed, then `IN_PROGRESS`. Reconcile uncertain delivery before retrying. Do not create recurring lanes per task. The role sponsor validates and closes the packet.
 
+## 0a1. Mandatory research-to-task closeout
+
+For every material finding that indicates a real product/code/runtime change, the discovering window must finish the task-definition work; it must not stop at an analytical conclusion, Slack `[PROPOSAL]`, or `[CHANGE START]`. First check whether an open packet already covers the same outcome. If so, add the new evidence/needed acceptance detail to that packet; do not duplicate it. Otherwise, continue the cheapest useful investigation until the task is executable, then create its packet and `READY` row in canonical `onedayonemasterpiece/rkb-comment` `main`.
+
+A complete implementation packet names the observable product outcome, evidence and root component, accountable role sponsor, executor/write scope, exact target and primary worktree/base SHA (or the precise refresh needed), ordered implementation actions, focused regression, measurable acceptance, safety boundaries and next action. Use the existing packet format and task types. Multiple independent findings may produce multiple packets in one window; bundle only tightly coupled changes that share one acceptance outcome. There is no one-task-per-window limit.
+
+Once the packet is `READY`, dispatch one capability-verified one-shot Task Launcher job in the same window when a distinct executor can start promptly and work disjointly. Record the exact request/job/delivery/chat details in the existing registry. If no suitable independent executor is available, the current goal window claims and starts the packet itself; do not wait for a later window or owner request. The Launcher remains execution transport, not a second registry or approval gate.
+
+If the needed change is not yet proven, do not write a vague implementation ticket: continue the cheapest distinguishing analysis or create a bounded `INVESTIGATION` packet that states one falsifiable question, the experiment/evidence needed and the explicit closure condition. If evidence shows no change is warranted, record `NO_CHANGE` with its supporting evidence. Every material finding must leave the window in exactly one of these dispositions: (a) existing task updated, or new packet registered and started/dispatched; (b) bounded investigation registered; or (c) evidence-backed no-change. Weak hypotheses do not require tickets, and this rule does not force code edits.
+
 ## 0b. Open tasks are execution obligations, not backlog inventory
 
 A task left in `READY` is unowned and claimable. It does not require the user to request a Launcher dispatch or a role sponsor to return later. A one-shot dispatch is permitted only when the packet states the required executor capabilities and the selected ChatGPT context can verify that it has those tools and the exact target worktree.
