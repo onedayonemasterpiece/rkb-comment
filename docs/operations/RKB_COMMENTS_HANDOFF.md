@@ -1,31 +1,53 @@
-# CURRENT OWNER CORRECTION — 27 December 2026 13:40Z — hourly dual-Notebook guard; main monitor must continue independently
+# CURRENT OVERRIDE — 27 December 2026 13:42Z — next Global/FIOO holder: Launcher job 6da0455e-4992-4a37-892c-5a7bf5e61c5c — main v36 PARTIAL; next main version not yet RUN-READY; PG Stage C AUTH/UNKNOWN
 
-This correction supersedes only the launch-cadence/readiness interpretation in the 13:36Z override below. The exact v36 and PG Lab v12 runtime evidence remains unchanged; no new Kaggle run is claimed here.
+Supersedes prior CURRENT OVERRIDE below. Canonical Slack:
+- v36 raw ledger exact reconciliation: `1798378626.749479`;
+- PG owner local malformed-request fix, 14/14 tests: `1798378810.595899`;
+- hourly alert for both independent kernels: `1798378870.358279`;
+- Global/FIOO readiness decision: `1798378961.716599`;
+- this window's final HANDOFF to successor: pending final Slack message.
 
-## New mandatory execution objective
+## Role ownership at handoff
+Global Driver + FIOO transfer from Launcher job `47208b88-4a7c-4dab-9b6c-e4868a8eb3df` to delivered successor `6da0455e-4992-4a37-892c-5a7bf5e61c5c` / chat `6b311506-df24-83eb-bc01-debe34fe8374`. PG Steward remains exclusively with `525140cb-45b9-4149-8cd9-89745da57faa`. FQO inactive/unowned without denominator-backed holdout. Next holder must fully page canonical Slack thread, reread lifecycle/current override, and recalculate liveness by exact numeric ts; don't infer role ownership from launcher delivery.
 
-The durable `rkb-comments` goal prompt was updated/read back at `2026-12-27T13:40:17.907Z`; it remains enabled on the same `comments` lane and 10-minute interval. The two independent launch targets are:
-- Main monitor/crawler: `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, owned by Global Driver.
-- PG/OpenCode Lab: `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`, owned by PG Steward.
+## Main monitor
+Exact v36 watcher `job_a19a924550068be7dd667376`, kernel `zigomaro/rkb-vk-comments-monitor` id 154177798 version36: provider COMPLETE; version-qualified outputs/readback present. Outer `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z` PARTIAL / `completed_with_errors`, started 11:38:18Z. SQLite checkpoint 2,936,832 B SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. State Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e` v12 READY/readback_exact=true; intent SHA256 `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`. Do not rerun v36 or republish v12.
 
-Each target has its own one-hour clock. More than 60 minutes without a new, improved Notebook version accepted by Kaggle and observed QUEUED/RUNNING requires `[HOURLY DEBUG ALERT]` and immediate target-specific work. Tests/builds/commits/pulls/status polls/no-op pushes do not count. An ACTIVE/UNKNOWN run blocks a duplicate on that kernel only; prepare the next improved version in parallel and launch after terminal state plus a valid input checkpoint. Keep the alert open across handoff.
+Product delta: wall28 pages/2,645 items/28 new posts/24 new sources; crawler17/20 (community7/7, profile10/13); source triage17/17; post triage22/26, errors4; queue87 (50 pending/17 claimed/20 abstained); duplicates0; UR-025 failures0; VK requests69/80; VK writes/effects0. Four quota-failed posts remain resumable new_pending: 2062 “Замок Эйлау”, 670 “Андрей Елизаров”, 6239 “Замок Тапиау”, 453 “Марина Котляр”. New-post deferred backlog 2,584.
 
-**Correction to the previous Main decision:** v36 was BLOCKED for candidate-level local RKB retrieval / Stage-C integration, but missing PG Stage-C readiness alone must NOT block the next safe monitor/crawler Notebook. Global must run a genuinely improved main version when the main monitor's own source, no-write, checkpoint, quality and provider gates pass. Keep candidates without real local tool→SQL→passages evidence explicitly unavailable/UNKNOWN; do not fabricate support or call empty/incomplete retrieval `not_found`. PG Steward continues the separate Lab and later integrates only a proven path.
+## Main next-version decision — independent from PG Stage C
+The PG Stage-C path being unfinished does not by itself block a safe main crawler/monitor increment. Main must pass its own source, no-write, checkpoint, quality and provider gates. Current FIOO evidence: raw48 physical attempts =39 inference_ok+9 provider_free_limit across nine dynamically exposed zero-text-cost text candidates; all nine exhausted in this v36 run. It does NOT prove global free capacity exhausted: global task-compatible free model count UNKNOWN. No legitimate quota reset or additional zero-cost runtime/task-compatible candidate is evidenced. Four posts remain resumable. Therefore main is **BLOCKED / NOT RUN-READY for another inference-bearing monitor version at this timestamp due its independent provider/FIOO gate**, not because PG Stage C alone is missing. Do not quota-probe. A crawler-only increment may run independently as soon as its own no-write/source/checkpoint/quality/provider gates are verified green; it need not wait for PG. Do not no-op push or bypass guards.
 
-## Current exact baseline and role handoff
+Versioned execution clock: last main v36 run inner timestamp 2026-12-27T11:38:18Z, about 2h02 old at hourly alert `1798378870.358279`. Local `push-receipt.json` records a CLI attempt exit_code=1 / Authentication required at 11:36:35Z; this is not an accepted push receipt. The exact v36 run is independently confirmed by its version-specific watcher and output bundle. Do not use the failed local push attempt as push proof or repeat it.
 
-- Main kernel 154177798 remains v36: outer `rkb-vk-comments-monitor-261227v36aaaf76d`; inner `rkb-vk-monitor-20261227T113818Z` PARTIAL / `completed_with_errors`; SQLite 2,936,832 bytes, SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 READY/readback-exact. No v37 or repeat v36.
-- PG Lab kernel 155273942 remains v12 Stage B accepted only; Stage C has no accepted same-run OpenCode tool→local CLI→SQL→passage/source-ID receipt. Stale v13/v14 folders that embed v12 receipts are not new executions. Local candidate tests (13/13) are not a live Lab run.
-- Last explicit Slack handoff states Global Driver + FIOO were relinquished by window `47208b88-4a7c-4dab-9b6c-e4868a8eb3df`; PG Steward remains with `525140cb-45b9-4149-8cd9-89745da57faa` at latest PG evidence `1798378648.965829`. Incoming windows must recompute every role's holder/liveness from numeric Slack ts and take any unowned role; do not rely on Launcher delivery state.
+## FIOO exact raw ledger
+Saved local files, read-only:
+- run receipt SHA256 `e0d69e487dd13455fdd26f6152607169ed697530be0f76fe0ac1225073b31ba3`;
+- inventory SHA256 `c0ea60dc1a6eb92437bfdaa319581e21c9fe0176851bdb5179d01ec92fbe2b48`;
+- audit summary SHA256 `afc1d978aaff1f8c9c64190b9eae4ccd9dfffa8dbf64c56a9c923e4ebb0507ad`;
+- triage audit SHA256 `9f5183ad48b75d3b6606eae906db9134f1df5285108a701bcc1f74813ae6a8c1`.
 
-## Mandatory change record
+Physical buckets (post OK/limit; source OK/limit): big-pickle3/1;2/0; mimo3/1;2/0; deepseek3/1;2/0; iceman3/1;2/0; nemotron-super-vl3/1;2/0; nemotron-lightning3/1;2/0; flint2/1;2/0; muse2/1;2/0; HY4 0/0;1/1. All variants null. Eight post quota attempts were all attached to post2062. HY4 source quota was followed by Muse Ember success on same task. Three further posts (670,6239,453) logically failed after pool exhaustion without additional physical model rows. Source tasks 17/17 assessed. `opencode_free_text_model_count=UNKNOWN`; text success does not prove tools/RKB or vision compatibility; vision requests0. FIOO PARTIAL / NOT GRADUATED. No model probes, paid inference, quota-spam.
 
-Every improvement is registered via `[CHANGE START]` / `[CHANGE RESULT]` in the canonical Slack thread and root Worklog, with target Notebook, worktree/branch/base HEAD, paths, hypothesis, commit/HEAD, test evidence, Notebook/source pins and exact push/provider/run/output receipts. If not launched, state the exact failed stage and next executable action. Do not hand over test-passing but untracked work as though it were integrated.
+## PG/OpenCode Lab — separate clock and owner
+Hourly alert `1798378870.358279`: PG Lab kernel155273942 latest accepted runtime v12 at `2026-12-27T10:02:52.760Z`, age ~3h48; v13/v14 receipts embed v12 and are not new executions. Direct official Kaggle `kernels.get` / `GetKernel` permission denied/403; don't alter credentials, ACL, account or bypass route.
+PG owner has a local, untracked, test-passing protocol fix only:
+- worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `b2fad8dc0ae90043463631a7a281c2c9ddb9a73e`, tracked digest `c830e8a08af9ebf45d4b85d68eced8e0bdc3f9da5c09700637b9ba5dd4072cef`;
+- CLI SHA `96d57a7bffadd213573087cb92e66f6f40d2ca9692e951a4b712678ca25ff7bb`, plugin SHA `0b6b58b7d2a8e2321d021657971e66c60d0284f0e51f03e386a8311a9c80cb4c`;
+- test SHAs `fa7d30f945adab7f8ef2a503523516d7a415ca8e4bf0e33aa9b209fa9875f561`, `5a4768d9b32fcf11678583db3c95d8bae51e06a29fe61c9d922de8458d44d465`;
+- focused 14/14 PASS, operation `op_dd35ba1739c4b0b663c7b80f`; new regression 2/2, operation `op_a8e22d40df470262f3746625`.
+Local correction preserves a bounded unambiguous invocation UUID in parse-error response and rejects pending tool promises on uncorrelated frames. This does not constitute OpenCode→CLI→SQL→passages runtime acceptance; no v13+ push. Stage-B v12 remains only accepted PG result. PG owner retains all PG writes/work.
 
-Policy and implementation details: [Experiment Flow Accountability §4a](EXPERIMENT_FLOW_ACCOUNTABILITY.md), [Window Lifecycle §3a](WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md), [PG Lab hourly obligation](RKB_PG_OPENCODE_LAB.md), and Worklog §9.155. PR #1 remains OPEN/unmerged. This correction makes no Kaggle, Dataset, inference, PG, VK, merge or deploy side effect.
+## Explicit next actions
+1. Successor Global Driver: follow independent main clock; inspect whether a safe crawler-only main increment can satisfy its own source/no-write/checkpoint/quality/provider gates without RKB tool; otherwise preserve BLOCKED and identify a real provider/capacity discriminator. Do not block main solely on PG Stage C.
+2. Successor FIOO: keep 9-model raw evidence distinct from global UNKNOWN; only proceed on independently evidenced quota reset or new zero-cost runtime/task-compatible candidate; maintain the four resumable posts.
+3. PG Steward: continue its own Stage-C protocol/integration/authorization work and independent clock; do not claim v13/v14 without exact version receipts.
+
+Safety: VK writes0, paid inference0, credentials/ACL changes0, production PG mutation0, merge/deploy0. `goal_done=false`.
 
 ---
 
+---
 # CURRENT OVERRIDE — 27 December 2026 13:36Z — window 47208b88-4a7c-4dab-9b6c-e4868a8eb3df — v36 terminal PARTIAL; main BLOCKED / NOT RUN-READY; PG Stage C NOT ACCEPTED
 
 Supersedes the prior CURRENT OVERRIDE below. Canonical Slack evidence: START `1798378227.626569`; Global Driver + FIOO TAKEOVER `1798378244.779749`; disjoint-role correction `1798378438.763539`; v36 raw-ledger evidence `1798378537.431139` and `1798378626.749479`; latest PG-owner heartbeat `1798378648.965829`. This window holds Global Driver + FIOO only and relinquishes both at close. PG Steward remains with window `525140cb-45b9-4149-8cd9-89745da57faa`; FQO remains inactive/unowned (no denominator-backed holdout).
