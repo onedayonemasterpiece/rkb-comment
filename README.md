@@ -4,6 +4,8 @@
 
 ## Точка входа
 
+**Текущие задачи RKB Comments:** [реестр задач](docs/operations/IMPLEMENTATION_TASKS.md) — каноническая версия находится в GitHub `main`; рядом хранятся активные пакеты и текущий handoff.
+
 **Для восстановления контекста в новом окне:** [RESTORE_CONTEXT.md](RESTORE_CONTEXT.md)
 
 **Мониторинг публикаций:** [Архитектурное решение по Kaggle/OpenCode](docs/approaches/2026-12-22-kaggle-monitoring.md)
