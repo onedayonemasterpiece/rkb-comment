@@ -4113,3 +4113,25 @@ The v36 exhausted set (`OPENCODE_EXHAUSTED_MODELS`) and rotation state are initi
 The old FIOO charter v29/12-minute pilot data is historical, not current. Current Main lastRunTime remains `2026-12-27T11:38:00.230Z`; PG Lab remains `2026-12-27T10:02:52.760Z`. The separate host catalogue observation (96 total /9 free=true, verifiedAt null) is not Kaggle runtime acceptance.
 
 This update is documentation only: no code/Notebook/routing/schedule/role changes, no inference/quota probe, no Kaggle launch, Dataset/PG/VK mutation, credentials/ACL changes, PR merge or deploy. FIOO remains PARTIAL / NOT GRADUATED; goal_done=false.
+
+
+## 9.163 — 2026-12-27T16:06:42.424Z — exact Main v36 zero-cost model × task receipt breakdown
+
+Slack: `1798387598.834729`. Exact input receipt: `run-receipt.json` SHA256 `e0d69e487dd13455fdd26f6152607169ed697530be0f76fe0ac1225073b31ba3`; raw model usage 48 rows, regrouped into 26 model×task×status×variant groups, exact totals `raw_grouped_exact=true`. All calls used `variant=null`.
+
+| Model | Post success/quota | Source success/quota | Physical attempts |
+|---|---:|---:|---:|
+| `opencode/big-pickle` | 3/1 | 2/0 | 6 |
+| `opencode/mimo-v2.6-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/deepseek-v4.1-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/iceman-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-super-vl-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-lightning-free` | 3/1 | 2/0 | 6 |
+| `opencode/hy4-flash-free` | 0/0 | 1/1 | 2 |
+| `opencode/muse-ember-1.1-free` | 2/1 | 2/0 | 5 |
+| `opencode/flint-v1.1-free` | 2/1 | 2/0 | 5 |
+| **Total** | **22/8** | **17/1** | **48** |
+
+There were 22 successful post decisions, 8 post quota responses, 17 successful source decisions and 1 source quota response (39 successes / 9 quota total). All nine strict zero-text-cost inventory entries actually returned successful Kaggle text/source inference in v36; eight of nine returned post successes. Hy4 was observed only on source (1 success, 1 quota). These receipts establish observed clean signed-out Kaggle text/source/post capability for that exact run; not JSON/vision/PG-tool or future availability. Fresh Notebook processes reset in-memory exhausted-model state, so the next guard-valid normal Main workload is the recheck; no isolated quota probes and no wait for a tenth candidate.
+
+Main v36 remains provider COMPLETE / inner PARTIAL with exact SQLite checkpoint preserved. Actual local PG search remained 0, SQL0, passages/source IDs0 because the local reader binding was absent; PG Stage-C remains a separate owner path. The four quota-affected posts (2062, 670, 6239, 453) remain resumable. FIOO remains PARTIAL / NOT GRADUATED. No source/Notebook/inference/Kaggle/Dataset/PG/VK/credential/ACL/merge/deploy side effects; goal_done=false.
