@@ -1,6 +1,17 @@
 # RKB Comments — window lifecycle and execution reliability
 
-**Status snapshot:** 27 Dec 2026, 00:57 EET. This document consolidates the recurring-window, role-ownership and Notebook-delivery rules. The canonical Slack thread remains the live coordination record; Worklog and current Handoff remain the durable execution history. This adds no scheduler, registry, queue, lease, watchdog or service.
+**Status snapshot:** 27 Dec 2026, 16:34 UTC. This document consolidates task-first recurring-window, role-ownership and Notebook-delivery rules. One static Markdown task registry is now the current work index; Slack, Worklog and current Handoff remain evidence/coordination records. This adds no runtime scheduler, queue, lease, watchdog or service.
+
+## 0. Task-first window entry
+
+The first project read is `docs/operations/IMPLEMENTATION_TASKS.md`, followed by exactly one selected implementation packet. The task registry selects the work; the packet carries its detailed context. Do not require a complete Slack-thread read, full Worklog/Handoff restore or broad repository archaeology before the first implementation action.
+
+After reading the packet, perform only three narrow reconciliations:
+1. **Ownership:** read the named task's claim and replies since its recorded evidence timestamp. A task-specific evidence update <=5 minutes old keeps the overlapping write with that holder; an explicit handoff without successor releases it immediately. If stale, claim takeover after checking the exact external job/operation.
+2. **External state:** read the exact target kernel/version/run/operation named by the packet. ACTIVE/UNKNOWN blocks only a duplicate action on that same target; prepare/test disjoint work in parallel.
+3. **Workspace:** inspect the exact packet worktree, path, branch, HEAD, digest and changed files before writing. Continue the same target worktree; preserve every dirty/untracked path.
+
+If one packet fact is stale, update that fact and continue. Do not restart the full research process. When the packet has a concrete next action, execute it in this window. Handoff is not a substitute for implementation.
 
 ## 1. A window, a role and an external run are different lifecycles
 
@@ -20,8 +31,8 @@ A claimed job without a chat_id is transitional, not a dead window. A tab marked
 
 ### Window entry and exit
 
-1. **Entry:** the first project tool call is a full read of canonical Slack thread C0C8RT9JB2P/1798199123.337329, through the terminal pagination cursor. Only then read current Worklog/Handoff and exact receipts.
-2. **Reconcile:** list the four role holders independently; check the last role-specific, evidence-bearing update, not generic chat progress. Reconcile any provider operation by exact kernel/version/run/operation ID before touching it.
+1. **Entry:** read IMPLEMENTATION_TASKS.md, select the highest-priority executable open task, and read only its packet. Then make the narrow ownership, external-operation and worktree checks from §0.
+2. **Reconcile:** check only the relevant task owner and target. Consult other role holders only when the task overlaps their work; do not build a full role table at every startup. Reconcile the exact provider operation by kernel/version/run/operation ID before a side effect.
 3. **Claim:** no holder, evidence older than 5 minutes, or a handoff without successor makes that role available to the next arriving window. Compute heartbeat age from the Slack message timestamp (ts) as an absolute UTC instant; do not infer it from rounded prose timestamps, EET labels or a different window's report. A role explicitly relinquished with no successor is immediately unowned. Take only the roles needed; do not bundle all roles when other windows can hold them. Post a primary focus and why it is disjoint from live work.
 4. **Work:** keep a substantive role heartbeat at most 5 minutes apart (about 4 minutes target), with evidence, current action and next test. A status-only message does not renew ownership.
 5. **Exit:** post a result/handoff that states what changed, exact artifacts/SHAs/run IDs, what remains UNKNOWN, next action, and whether the role is relinquished or transferred. Also call Launcher chatgpt_report(done) for that job. If the role is relinquished, it is free immediately even if the Launcher still says progress. A returning former holder rejoins as contributor until explicitly re-assigned.
@@ -38,7 +49,7 @@ For RKB Comments, resolve continuity by the durable target owned by the role, no
 - FIOO/FQO code contributions use the primary worktree of the target they are improving; a separate contributor checkout is allowed only for a genuinely disjoint change and must be explicitly handed back/integrated by the target owner.
 
 **At every START/TAKEOVER:**
-1. From the latest same-target CHANGE START / CHANGE RESULT and current Handoff/Worklog, take the exact prior DevCoveer project/worktree ID and physical path, branch, last recorded HEAD and outstanding changed paths. The Slack/Worklog/Handoff records are the continuity map; do not create a separate registry.
+1. From the selected task packet, take the exact prior DevCoveer project/worktree ID and physical path, branch, last recorded HEAD/digest and outstanding changed paths. The task packet is the target continuity map; Slack/Worklog/Handoff carry the evidence. Do not create a separate worktree registry.
 2. Resolve and select that exact addressable worktree/project before any write, test, build or candidate generation. Do not default to the repository root, an arbitrary related worktree, or a newly allocated checkout when a same-target primary already exists.
 3. Freshly inspect repository identity, host/runtime, physical path, branch, HEAD/upstream and complete staged, unstaged and untracked state (including relevant diffs/digests). The HEAD may have advanced since the last handoff; preserve and continue that state. Dirty/untracked predecessor work is part of the continuation, not a reason to reset, clean, stash, overwrite or silently start over.
 4. Reconcile any active writer/operation and preserve the one-writer-per-overlapping-file/branch rule. Reusing the same worktree does not grant simultaneous write ownership; other windows may review or work on disjoint paths.
@@ -47,7 +58,7 @@ For RKB Comments, resolve continuity by the durable target owned by the role, no
 
 **Changing the primary worktree is an explicit migration, not normal window startup.** Do so only when the previous checkout is genuinely unavailable/unusable or a deliberate target split is required. Record the old and new project IDs/paths, reason, old HEAD, how every dirty/untracked change was preserved or integrated, and the new primary branch/HEAD in the existing Handoff and Slack thread before the next takeover. If no prior path can be established, mark it UNKNOWN and resolve it from the latest receipts/owner evidence; do not silently guess or treat the default root as authoritative.
 
-This rule changes neither the four rotating accountabilities nor their liveness/TAKEOVER rules. It adds no role registry, worktree registry, lease, queue, scheduler or service.
+This rule changes neither the four rotating accountabilities nor their liveness/TAKEOVER rules. The static task registry tracks tasks only; it adds no role/worktree registry, lease, runtime queue, scheduler or service.
 
 ## 2. Four independent result owners and their evidence feeds
 
@@ -82,7 +93,7 @@ A real debugging iteration is: **observe exact previous run → isolate the fail
 
 ### Change registration in the existing records
 
-Every contributor who changes code, Notebook content, tests or runtime configuration must record the work in the existing canonical Slack thread and root `RKB_COMMENTS_WORKLOG.md`; the current Handoff carries the active next action. This is a lightweight record, not a new registry.
+Every contributor who changes code, Notebook content, tests or runtime configuration must record the work in the existing canonical Slack thread and root `RKB_COMMENTS_WORKLOG.md`; the current Handoff carries the active next action. The task registry is the current task index; Slack and Worklog remain the live/evidence records. Do not duplicate the task list in those records.
 
 - **At start — `[CHANGE START]`:** role and holder; target (main / PG Lab / both); observed defect and evidence; hypothesis; exact worktree/branch and base HEAD; intended file paths; focused regression/acceptance check.
 - **At result — `[CHANGE RESULT]`:** final branch and commit/HEAD; changed paths and diff size; committed vs staged/untracked state; focused test and suite command/result (including the original failure when available); exact Notebook blob/source pins; target kernel ID/version; confirmed push timestamp plus operation/job/request IDs; provider and inner status; output/receipt IDs and next fix.
