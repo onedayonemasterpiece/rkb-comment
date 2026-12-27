@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-27T17:10:52.008Z  
+**Updated:** 2026-12-27T17:14:30.000Z  
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** current actionable implementation tasks for persistent goal `rkb-comments`. This is a static Markdown index of work packets, not a runtime queue, scheduler, lease, role registry or history log. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
@@ -8,10 +8,11 @@
 
 ## Selection rules
 
-1. Open tasks are every task not in `DONE`, `NO_CHANGE` or `SUPERSEDED`. Choose highest priority first (`P0` before `P1`), then role sponsorship and available parallel capacity.
-2. If a task is `READY`, its role sponsor either implements it or dispatches one one-shot Task Launcher job to an independent executor. A dispatched task must be self-contained and include exact write scope and acceptance; do not create a recurring launcher lane for the task.
-3. `DISPATCHED` means a Launcher job/request exists but delivery is unresolved. Poll/reconcile that exact job; never duplicate while sent, uncertain or needs_review. Store the request ID, job ID and ChatGPT chat URL when available.
-4. `IN_PROGRESS` means exact delivery and executor start are confirmed. Assess task-owner liveness separately: only a task-specific evidence-bearing Slack update ≤5 minutes old keeps the overlapping write with that holder. A stale claim or explicit handoff without successor makes it takeover-eligible after exact external operation/worktree reconciliation. Launcher/model status alone does not renew ownership.
+1. Open tasks are every task not in `DONE`, `NO_CHANGE` or `SUPERSEDED`. Choose highest priority first (`P0` before `P1`), then sponsor accountability and available parallel capacity. Do not let a lower-priority READY item displace an overdue Main/PG Notebook P0.
+2. `READY` means immediately claimable, not "waiting for Launcher". For each READY task, the current eligible goal window must either (a) dispatch exactly one one-shot job to a distinct executor that can start promptly, or (b) claim and begin the concrete packet action itself in the same window. The Launcher is a parallelization option, not an approval gate. If no independent executor is available, current window self-executes.
+3. `DISPATCHED` means an exact Launcher request exists and delivery is unresolved. Reconcile only that job; never duplicate while queued, claimed, sent, uncertain or needs_review. Record request/job IDs and direct chat URL as soon as one exists. While this exact job is pending, the current window may advance another disjoint task, not the same write scope.
+4. `IN_PROGRESS` means exact delivery/start is confirmed for a delegated executor, or a recurring goal window has claimed the task and begun its next action. These are separate execution modes; record which one. Task liveness is checked from task-specific Slack evidence, not Launcher state. Evidence <=5 minutes old keeps the overlapping write with that holder; stale evidence permits takeover only after exact operation and same-worktree reconciliation.
+5. If a Launcher job reaches `blocked/expired/failed` and exact status proves nothing was delivered, return the task to `READY` and execute or dispatch it; do not leave it dormant. If delivery is `sent`, `needs_review` or otherwise uncertain, reconcile that exact job before any retry or takeover.
 5. Keep four role holders independent from task executors. A task claim is not a role claim; the role sponsor remains accountable. Do not have a delegated executor take the sponsor's role automatically.
 6. If a task is `BLOCKED`, inspect its one named blocker and next safe action. If no safe work remains without an owner decision, record the exact decision needed and select another open task.
 7. If a task is `VERIFY`, its sponsor performs the specified acceptance checks; do not reopen research unless evidence contradicts the packet.
@@ -23,11 +24,11 @@
 | Status | Meaning | Next action |
 |---|---|---|
 | `DRAFT` | Packet incomplete; not executable | Complete the missing task specification |
-| `READY` | Self-contained packet and acceptance criteria are ready | Sponsor implements or dispatches one executor |
-| `DISPATCHED` | One-shot Launcher job exists; delivery unresolved | Reconcile that exact job; never duplicate |
-| `IN_PROGRESS` | Exact delivery and executor start are confirmed | Check Slack task liveness and continue or take over |
+| `READY` | Self-contained, unowned and immediately claimable | Current window self-executes or dispatches one distinct executor in the same window |
+| `DISPATCHED` | Exact one-shot job exists; delivery unresolved | Poll that job only; work a disjoint task while pending; restore READY only after proven unsent failure/expiry |
+| `IN_PROGRESS` | Direct goal-window or delivered one-shot executor has claimed and begun work | Check task-specific Slack liveness; continue or take over the same worktree after >5m stale evidence |
 | `BLOCKED` | A named external event/decision blocks the next step | Do safe independent work; resume when resolved |
-| `VERIFY` | Implementation is present; acceptance remains | Sponsor runs exact acceptance/readback |
+| `VERIFY` | Implementation is present; acceptance remains | Sponsor performs the exact acceptance/readback; do not park the task |
 | `DONE` | Every packet acceptance criterion is evidenced | No further action unless reopened by new evidence |
 | `NO_CHANGE` | Investigation proved no implementation is warranted | Retain evidence; no artificial code change |
 | `SUPERSEDED` | Replaced by a linked task | Continue the replacement |
@@ -65,6 +66,20 @@ These tasks do not displace either overdue Notebook P0. They may execute in para
 | ID | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest evidence | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|
 | `RKB-PG-002` | `DISPATCHED` | `INVESTIGATION` / P1 | PG Steward | One-shot job `b5da17f5-efe8-4a5c-b5ec-5403e387c804`; request `rkb-pg-002-stagec-package-closure-review-20261227`; device `Фрегат`; delivery `queued`; execution `not_started`; `chat_id/chat_url` pending (latest exact job read is still queued; no duplicate) | Not yet delivered; poll exact job | Added as bounded read-only independent review; no role claim and no source writer. Fregat was online at 17:04:51Z; latest job status remains queued. | [RKB-PG-002](tasks/RKB-PG-002-stagec-package-closure-review.md) | Reconcile this exact Launcher job until sent/terminal, then inspect its linked chat. Do not duplicate. On delivery, claim as contributor and trace Stage-C entrypoint/import closure; produce exact required-file/hash evidence and a reproducible size projection or UNKNOWN plus one distinguishing test. |
+
+
+
+## Execution continuity — tasks must not accumulate
+
+The registry is a work index, not a holding pen. Each recurring window has an execution obligation:
+- Start with the highest-priority actionable task. Check whether it is genuinely owned, whether its exact Launcher job has been delivered/started, and whether its task-specific evidence is <=5m old.
+- An unlaunched `READY` task may be taken directly by the current window. Claim it in Slack, change the row to `IN_PROGRESS` on main and execute the packet's next concrete action. A one-shot job is used only when a distinct executor creates useful parallelism.
+- If a new one-shot job is only `queued/claimed`, never submit another. Keep its exact row `DISPATCHED`, poll/reconcile it, and progress the next disjoint task meanwhile.
+- If delivery is confirmed `sent` but the model has not started, retain the exact job and reconcile; do not create a duplicate. If the job is proven `blocked/expired/failed` before delivery, return the row to `READY` and self-execute or dispatch once.
+- A task-specific Slack claim/heartbeat older than 5 minutes is takeover-eligible. Reconcile the external operation and continue the existing worktree; never restart the work from a fresh checkout just because its previous window ended.
+- `VERIFY` requires sponsor acceptance work. `BLOCKED` requires a concrete blocker, the next observable condition and a safe disjoint task while waiting.
+- No actionable `READY` task should survive a complete 10-minute goal cycle without being claimed or dispatched when capacity exists. If capacity genuinely does not exist, record the exact reason and the next action; do not silently defer it.
+- Every window reports one of: implementation/test result; investigation result with evidence; verified runtime delivery/readback; acceptance result; or precise blocker plus the next executable action. A status scan or plan alone is not progress.
 
 ## Completion rule
 
