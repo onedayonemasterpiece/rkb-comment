@@ -4,7 +4,7 @@
 **Priority:** P0 (direct prerequisite to the active PG Lab P0)  
 **Sponsor:** PG Steward (retains end-to-end integration, kernel launch and Stage-C acceptance accountability)  
 **Executor:** one-shot Task Launcher code executor; task ownership only, no role transfer  
-**Status:** DISPATCHED  
+**Status:** IN_PROGRESS  
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment` default branch `main`  
 **Product parent:** `RKB-PG-001` remains IN_PROGRESS and owns the same-kernel provider run and final end-to-end acceptance.
@@ -92,3 +92,13 @@ Post `[CHANGE RESULT]` in the canonical Slack thread with final worktree path/br
 - ChatGPT execution at registration: `not_started`
 - `chat_id` / direct `chat_url`: not yet returned; update this packet/index after the exact job reports sent.
 - The executor owns only the builder/verifier/focused-test write scope. PG Steward retains role sponsorship, same-kernel run observation, integration and acceptance. No kernel/Dataset/PG side effect is assigned to this job.
+
+
+## Self-execution after confirmed no-change one-shot failure — 2026-12-27T20:03:49.939Z
+
+- Previous one-shot job `d06f9ec4-53b1-44bf-bdd1-b441aaf213c3`, request `rkb-pg-003-latest-mounted-dataset-20261227-v1`, delivery `sent`, direct chat [6b316e71-765c-83eb-ba3f-926a3307a6f9](https://chatgpt.com/c/6b316e71-765c-83eb-ba3f-926a3307a6f9).
+- Exact terminal model report at `2026-12-27T20:01:17.128Z`: `model_status=failed`; executor confirms required DevCoveer and Slack tools unavailable in that context, stopped at capability preflight before packet/worktree access; no file, Git, artifact or external side effect. Complete canonical Slack thread through `1798401671.382109` contains no executor task claim/update.
+- Reservation released under the task execution reliability rule. Current persistent-goal-window executor `94fcb5b8-ffc8-4569-b57e-129c507f8d62` self-claims this task; task claim and `[CHANGE START]` are Slack ts `1798401718.265879`. This is not a PG Steward role claim or transfer.
+- PG Steward sponsor and same-kernel owner remain `a5ed63b8-c5de-4f57-83d7-d870b174b6e7`; version 13's exact provider run is RUNNING per Slack `1798401494.840749`. This task does not touch that kernel or Dataset.
+- Current exact worktree entry check: project `mira-rkb-local-binding-20261206`, path `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `6392cc055c8475040dd224f3c23c907b2813e147cde9a18006e475493c98a0c5`; staged=[], existing dirty tracked paths and all untracked files preserved.
+- Kaggle warm-debugging repository copy at `.agents/skills/kaggle-warm-debugging` was read in full, including `SKILL.md` SHA `3d00bc722e05d7294d5519d7db72982fcf928bbebeacdfb0f5cd39a78513fe44`, RKB profile SHA `0f6df8f2f48da9c9db1bdd7cd8a1578b2a5cab916d8042b34b4f685069848892`, lifecycle SHA `e89928d4106002dea52b3fe0e1339113d6f266b7c56c16a077643c01a2126cd6`, evidence SHA `d32690bddec380ab7de4d2bf5a5aeac0afb4ec785254cc9e31e295a1568f312a`. The external installed path listed in historical docs could not be inspected with the available project/host read tools; no claim of external skill installation/activation is made. Work in this task remains local fixture/candidate work; no Kaggle runtime action.
