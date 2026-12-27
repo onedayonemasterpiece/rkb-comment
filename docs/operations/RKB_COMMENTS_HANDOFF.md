@@ -1,3 +1,39 @@
+# CURRENT OVERRIDE — 27 December 2026 13:47Z — PG Stage-C protocol fix committed; Lab runtime AUTH/UNKNOWN; Global/FIOO transferred to job 6da0455e
+
+Supersedes the 13:42Z CURRENT OVERRIDE below only with the committed PG-source result and current role split. Canonical Slack:
+- PG change result/heartbeat: `1798379191.260769`;
+- independent review of malformed-request fix: `1798379179.180839`;
+- explicit Global/FIOO handoff: `1798379031.104339`;
+- successor acceptance: `1798379208.203609`;
+- dual-kernel hourly alert: `1798378870.358279`.
+
+## Role ownership
+- Global Driver + FIOO: successor Launcher job `6da0455e-4992-4a37-892c-5a7bf5e61c5c`, chat `6b311506-df24-83eb-bc01-debe34fe8374`; explicit handoff from job `47208b88-4a7c-4dab-9b6c-e4868a8eb3df` and acceptance recorded.
+- PG Steward: `525140cb-45b9-4149-8cd9-89745da57faa` (current PG window), latest PG RESULT `1798379191.260769`.
+- FQO: inactive/unowned; no denominator-backed holdout/eligible exclusion evidence.
+
+## PG Stage-C local source fix
+Candidate worktree `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, commit `13b5b28e2ddebae79528db5b4356ae3e83d7d62f`. GitHub branch API confirms same exact HEAD. Four committed files:
+- CLI `scripts/production/rkb_pg_search_cli.py` SHA `96d57a7bffadd213573087cb92e66f6f40d2ca9692e951a4b712678ca25ff7bb`;
+- plugin `.opencode/plugins/rkb-search/index.ts` SHA `0b6b58b7d2a8e2321d021657971e66c60d0284f0e51f03e386a8311a9c80cb4c`;
+- CLI tests SHA `fa7d30f945adab7f8ef2a503523516d7a415ca8e4bf0e33aa9b209fa9875f561`;
+- plugin tests SHA `5a4768d9b32fcf11678583db3c95d8bae51e06a29fe61c9d922de8458d44d465`.
+Fix: on malformed CLI requests, preserve only an unambiguous bounded UUID correlation from strict duplicate-key-free JSON; plugin rejects pending calls on an uncorrelated response instead of dropping it. Red baseline op `op_6e166c083c4bcd9cc7444c06`; focused CLI+plugin 14/14 PASS op `op_dd35ba1739c4b0b663c7b80f`, 2/2 isolated tests op `op_a8e22d40df470262f3746625`; net production +24 lines, tests +19. Reused current mechanism; no timers/retries/queues/services/controllers/new state. No PR created; no merge/deploy. Independent review found no reachable counterexample in the intended parser-error path.
+The earlier workspace-digest commit denial was reconciled safely: recovery_snapshot no uncertain ops; refreshed expected digest; exact four paths committed. Pre-existing unrelated artifacts remain untracked and untouched.
+
+## PG runtime: still NOT ACCEPTED / AUTH UNKNOWN
+Only accepted PG Lab runtime remains Stage-B v12: kernel `zigomaro/rkb-pg-opencode-lab` id155273942/version12, PG17.11+pgvector0.8.4, pg_verifybackup PASS, read-only SQL PASS, clean stop. v13/v14 output folders embed v12 receipts, so their runs remain UNKNOWN.
+Direct official Kaggle CLI 2.2.4 read-only calls returned `kernels.get` permission denied / `GetKernel` HTTP403, and `kernels list` Authentication required. Do not retry denied endpoints, use alternate account, credentials, ACL/OAuth changes or bypass. This is a genuine authority blocker; no PG Lab version was pushed or launched. No BGE load or same-run OpenCode→CLI→SQL→passage/source receipt exists.
+Next PG action: proceed only through the existing authorized RKB provider route when it is available; then assemble a genuinely changed pinned PG Lab Notebook version and obtain exact version-qualified QUEUED/RUNNING/terminal/readback evidence. No no-op push to satisfy hourly cadence.
+
+## Global/main monitor carry-over
+Main v36 remains terminal provider COMPLETE / inner PARTIAL; exact SQLite 2,936,832 bytes SHA256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; state Dataset v12 READY/readback_exact=true, intent SHA `9c910b352a0a6cb9b3152b493e873d39aaeb84b8e5d7b7164a604bfa3bad9a06`; do not rerun or republish v36/v12. Global's latest decision: inference-bearing v37 NOT RUN-READY because the nine dynamically exposed zero-text-cost candidates saw provider_free_limit and no quota reset/other verified runtime-compatible free model has been evidenced; global free pool remains UNKNOWN. A bounded crawler-only increment is independent and can proceed if its own source/no-write/checkpoint/quality/provider gates pass, without waiting for PG Stage C. Global/FIOO now owned by successor job6da.
+The 60-minute alerts for both kernels are already posted at `1798378870.358279`: PG Lab last accepted v12 at 10:02:52.760Z; main monitor v36 inner at 11:38:18Z. Preserve these overdue clocks across handoff; only a genuinely changed, accepted and observed exact kernel version counts.
+
+Safety: VK writes0, paid inference0, credential/ACL changes0, production PG writes0, Dataset/Kaggle side effects0, merge/deploy0. `goal_done=false`.
+
+---
+
 # CURRENT OVERRIDE — 27 December 2026 13:42Z — next Global/FIOO holder: Launcher job 6da0455e-4992-4a37-892c-5a7bf5e61c5c — main v36 PARTIAL; next main version not yet RUN-READY; PG Stage C AUTH/UNKNOWN
 
 Supersedes prior CURRENT OVERRIDE below. Canonical Slack:
