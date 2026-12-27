@@ -406,3 +406,22 @@ Queue/source evidence: candidate pending 50→54 (4 claimed; pending-after-claim
 **Cross-task PG dependency.** Canonical current index on `main` includes `RKB-PG-004`, Problem Key `pg.output.saved-bundle-export`, Status DISPATCHED, packet `docs/operations/tasks/RKB-PG-004-saved-source-bundle-export.md`. Exact one-shot request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`, latest reported QUEUED / execution not_started / chat_id+url null; do not duplicate. PG v18 exact status last reported QUEUED after accepted push; its 252-file archive/manifest are present only under `/tmp`, not saved Notebook outputs. PG task executor owns only its builder/verifier/new candidate; no Main provider/metadata/Notebook changes made here.
 
 **Disposition / next.** `RKB-MAIN-002` remains IN_PROGRESS / P0. Main needs the exact PG export child to finish its one-shot/build/test and PG Steward to observe exact /18 to terminal; then prove same-run saved payload+manifest, attach supported Main `kernel_sources`, inspect actual Main `/kaggle/input` mount/hash, start Main-local read-only PG snapshot, and deliver an actual model-originated OpenCode `rkb_search` call → local CLI → real SQL → passage/source IDs/provenance. No no-op v38 or invented source mount. Main v37 SQLite checkpoint SHA remains UNKNOWN by explicit reader guard. VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credentials/ACL=0, merge/deploy=0. Persistent goal remains enabled and unaccepted: `goal_done=false`.
+
+
+## 2026-12-27T22:41Z — exact v37 SQLite scan-mark resumption verified read-only
+
+Existing Main artifact script `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v37auditloc/verify-v37-resumable-posts.py` (SHA256 `edd23abc7d93a4fab37506ca75a0bf47b50866160a69096dea79826d137d2fdb`) was executed through typed DevCoveer `project_action/run_tool` in the exact Main worktree with expected HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f` and expected tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Result: operation `op_fdeede011a4625faadd1c339`, exit 0, 641 ms. Script opens the exact accepted v37 SQLite checkpoint using SQLite URI `mode=ro`; it reads schema/counts and only rows matching the 8 audited `triage_error` IDs; no post text was read and no mutation occurred.
+
+All 8 post IDs with triage errors still have a corresponding `scan_marks` row with `decision='new_pending'`:
+- (-223375606, 3479), checked_at 2026-12-27T17:12:49Z
+- (2515139, 6081), checked_at 2026-12-27T17:13:24Z
+- (-224363824, 6198), checked_at 2026-12-27T17:14:20Z
+- (2731822, 394), checked_at 2026-12-27T17:14:27Z
+- (-224486371, 68), checked_at 2026-12-27T17:14:36Z
+- (3028347, 3933), checked_at 2026-12-27T17:14:43Z
+- (-224493080, 696), checked_at 2026-12-27T17:15:45Z
+- (3090615, 6897), checked_at 2026-12-27T17:15:54Z
+
+Exact checkpoint `scan_marks` table state counts: `new_pending=13,282`, `excluded=237`, `maybe=79`, `kept=71`, `maybe_reviewed=48`, `prefilter_excluded=17` (13,734 total). This is persistent DB state and a different grain from current-run `pending_new_posts_deferred=2,440`; do not conflate. Same-run v37 still reports `pending_new_posts_fetched=0` and `pending_new_posts_resumed=0`. The 8 error posts were persisted as `new_pending`, so the existing `pending_wall_work()` / `wall_pending_marks()` path can resume them on a later collection; this proves eligibility, not that any retry has already happened. Source shows `new_pending` is part of the pending query and is not considered scanned by `was_scanned()`.
+
+This is a material independent Main crawler recovery result while PG RKB-tool integration remains blocked. It supports preserving all 8 errors and the 2,440 deferred run cohort for a future normal workload; it does not authorize an extra model probe or direct queue mutation. The exact SQLite file hash/size remains UNKNOWN: previous project-reader `file_sha256`/`file_stat` explicitly denied the DB path as `secret_path`; this script did not hash or inspect raw text, and that guard was not bypassed. Main remains BLOCKED for candidate-level RKB acceptance until the source bundle is exported/mounted and model-originated OpenCode tool→local CLI→real SQL→passage/source IDs is proven. VK writes=0, paid inference=0, production PG/Dataset writes=0, credentials/ACL=0, merge/deploy=0; `goal_done=false`.
