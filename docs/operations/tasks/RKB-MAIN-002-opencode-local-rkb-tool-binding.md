@@ -205,3 +205,11 @@ PG Steward's exact delivery result at canonical Slack `1798404448.381649` closes
 - Main integration still needs the verified package and source-pins as a saved PG Notebook output; retry7 currently expands its source under `/tmp/rkb-pg-opencode-v15` and exports no `/kaggle/working` file. After PG run terminal and same-run output is read, the PG owner may register/perform a separate bounded export child; Main must then test its actual `kernel_sources` mount and start its own local PG reader. This task remains analysis-only; no child implementation packet is created until that transport boundary is demonstrated.
 
 **Main status is unchanged:** Main kernel 154177798 remains COMPLETE on v37; Main is BLOCKED by the missing native OpenCode `rkb_search` model-tool path. Main does not borrow PG's version15 run or socket. The Main hourly P0 remains open. `goal_done=false`.
+
+## Exact v37 OpenCode runtime version — same-run receipt verified
+
+The Main runtime version is no longer UNKNOWN. Readback from the exact v37 provider output directory:
+- `artifacts/codex/kaggle/rkb-comment/rkb-vk-comments-monitor-261227v37auditloc/provider-v37-versioned-readback/run-receipt.json`, SHA-256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`, size 23,463 B, line 90: `opencode_cli_version = "opencode v2.6.7"`.
+- Same-run log `.../provider-v37-versioned-readback/rkb-vk-comments-monitor.log`, SHA-256 `cc61d75b34bd89072af401ccc4a1bebd797b07228aa6ae354e42677c268f11f`, line 11 records `opencode v2.6.7`, `opencode_runtime=kaggle`, `opencode_auth_mode=clean_signed_out`, and `opencode_api_key_supplied=false`.
+- Same log line 9 confirms `runtime_api_loaded=true`; same-run receipt records `opencode_rkb_model_request_attempts=0` and `rkb_search_requests=0`. A complete search of the exact 32-file v37 provider readback directory returned zero `plugin` hits; the Notebook also contains no plugin config or `rkb-search` path.
+- This identifies the exact Main CLI version as the TypeScript OpenCode CLI (`opencode v2.6.7`), not `opencode-native`. The plugin auto-discovery design remains the expected native route; the remaining acceptance is still a real Main run loading the plugin from its actual OPENCODE_WORKDIR and emitting a completed `rkb_search` event. Do not infer this from version, package files or Python prefetch alone.
