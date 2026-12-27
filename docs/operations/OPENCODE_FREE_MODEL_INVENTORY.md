@@ -492,3 +492,27 @@ The separate DevCoveer host catalogue observation at 15:49:15Z returned 96 OpenC
 - FIOO remains PARTIAL / NOT GRADUATED until task-specific runtime receipts, fair traffic, logical task reconciliation, backlog resumption, five comparable run ledgers and the existing audited quality criteria pass. No paid inference, standalone probes, credentials/ACL change or quality-gate weakening.
 
 Latest official CLI recheck in this window still reports Main lastRunTime `2026-12-27T11:38:00.230Z` / provider COMPLETE and PG Lab lastRunTime `2026-12-27T10:02:52.760Z` / provider COMPLETE. As of `2026-12-27T15:55:50.657Z`, those clocks are 4h17m50s and 5h52m58s old respectively. The two targets remain independent; this FIOO correction does not change the PG Lab priority or authorize Main no-op/duplicate dispatch.
+
+
+## 26. Exact v36 model × task runtime ledger — 27.12.2026
+
+Source: `provider-v36-versioned-readback/run-receipt.json`, SHA256 `e0d69e487dd13455fdd26f6152607169ed697530be0f76fe0ac1225073b31ba3`. The raw `opencode_model_usage` array contains 48 rows; each was regrouped by model ID × task × status × variant. Grouped result contains 26 rows/groups and reconciles exactly to 48 physical attempts (`raw_grouped_exact=true`). All variants are `null`.
+
+| Model | Post success/quota | Source success/quota | Physical attempts |
+|---|---:|---:|---:|
+| `opencode/big-pickle` | 3/1 | 2/0 | 6 |
+| `opencode/mimo-v2.6-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/deepseek-v4.1-flash-free` | 3/1 | 2/0 | 6 |
+| `opencode/iceman-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-super-vl-free` | 3/1 | 2/0 | 6 |
+| `opencode/nemotron-3.5-lightning-free` | 3/1 | 2/0 | 6 |
+| `opencode/hy4-flash-free` | 0/0 | 1/1 | 2 |
+| `opencode/muse-ember-1.1-free` | 2/1 | 2/0 | 5 |
+| `opencode/flint-v1.1-free` | 2/1 | 2/0 | 5 |
+| **Total** | **22/8** | **17/1** | **48** |
+
+Interpretation:
+- All nine exact Kaggle inventory candidates with `zero_text_cost=true` and `free_text_candidate=true` produced at least one successful clean signed-out Kaggle text/source call in v36. Eight of nine also produced successful post calls; Hy4 was only exercised for source (one success, one quota) and had no post attempt. Thus the current source/post pool is runtime-observed, not merely catalogue-discovered. This proves these observed task types at the recorded v36 execution, not future availability.
+- Totals: source 18 attempts =17 success +1 provider_free_limit; post 30 attempts =22 success +8 provider_free_limit. Overall 48 =39 success +9 quota. There were no other statuses in this raw ledger. Every quota response exhausts only that model for that one run.
+- Do not interpret one quota response per model as proof that no future run can use the model. The exact Main Notebook resets its process-local exhausted set on a fresh execution. Re-evaluate the same pool in the next guard-valid normal workload; do not make a standalone quota probe or wait for a tenth model.
+- Task/capability boundary: this establishes observed text/source/post inference only for `variant=null`. It does not establish vision acceptance, structured JSON/schema acceptance, or model-initiated PG tool/MCP acceptance. PG Stage-C remains separate: v36 planned 27 local RKB queries but actual local `rkb_search`=0, SQL=0, passages/source IDs=0 because `RKB_LOCAL_SEARCH` was not bound. Four quota-affected post IDs `2062`, `670`, `6239`, `453` remain resumable.
