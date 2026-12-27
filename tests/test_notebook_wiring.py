@@ -1249,3 +1249,67 @@ class TriageAuditPrivacyTests(unittest.TestCase):
         self.assertIn('OPENCODE_WORKDIR = Path("/tmp/rkb-opencode-triage")', runtime)
         self.assertFalse(home.is_relative_to(working))
         self.assertFalse(workdir.is_relative_to(working))
+
+    def test_attachment_audit_preserves_numeric_locators_without_media_copy(self):
+        from collections.abc import Mapping
+
+        notebook = json.loads((ROOT / "notebooks/vk-monitor-prototype.ipynb").read_text(encoding="utf-8"))
+        runtime = next(cell for cell in notebook["cells"] if cell.get("id") == "rkb-filter-and-opencode")
+        source = "".join(runtime["source"])
+        tree = ast.parse(source)
+        callback = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef) and node.name == "record_post_audit"
+        )
+
+        audit = {"posts": [], "source_samples": []}
+        namespace = {
+            "Mapping": Mapping,
+            "triage_audit_rows": audit,
+            "_candidate_text_with_reposts": lambda post: "",
+            "_copy_history_context": lambda post: [],
+        }
+        exec(compile(ast.Module(body=[callback], type_ignores=[]), "record-post-audit", "exec"), namespace)
+
+        post = {
+            "id": 1487,
+            "date": 1780000000,
+            "text": "",
+            "attachments": [{
+                "type": "photo",
+                "photo": {
+                    "owner_id": -222857709,
+                    "id": 98765,
+                    "date": 1780000000,
+                    "title": "RAW_TITLE",
+                    "description": "RAW_DESCRIPTION",
+                    "caption": "RAW_CAPTION",
+                    "url": "https://vk.example/private-photo",
+                    "access_key": "RAW_ACCESS_KEY",
+                },
+            }],
+        }
+        source_meta = {
+            "owner_id": -222857709,
+            "title": "Source title",
+            "kind": "community",
+            "source_kind": "",
+        }
+        namespace["record_post_audit"](
+            post,
+            source_meta,
+            {"send_to_opencode": False, "bucket": "media_only_without_textual_anchor"},
+            {},
+        )
+
+        sanitized = self._sanitizer()(audit)
+        attachment = sanitized["posts"][0]["attachments"][0]
+        self.assertEqual(attachment["type"], "photo")
+        self.assertEqual(attachment["owner_id"], -222857709)
+        self.assertEqual(attachment["id"], 98765)
+        self.assertEqual(attachment["date"], 1780000000)
+        serialized = json.dumps(sanitized, ensure_ascii=False)
+        for forbidden in ("RAW_TITLE", "RAW_DESCRIPTION", "RAW_CAPTION", "https://vk.example/private-photo", "RAW_ACCESS_KEY"):
+            self.assertNotIn(forbidden, serialized)
+        self.assertNotIn("url", attachment)
+        self.assertNotIn("access_key", attachment)
