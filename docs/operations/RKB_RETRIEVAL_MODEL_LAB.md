@@ -245,7 +245,7 @@ OpenCode is not being removed or replaced. FIOO keeps its own strict-pool/runtim
 | B. PG restore/runtime | Existing v12 receipt set | **PASSED** for backup verification, PG17.11/pgvector 0.8.4 startup, read-only rkb query, clean stop |
 | C. Native tool path | OpenCode itself invokes the declared local RKB tool; real CLI → SQL → passage/source IDs → same model turn | One attributable end-to-end receipt with exact post, run, tool call, PG generation, passage and source IDs |
 | D. Model tournament | Paired candidate runs including OpenCode; all tool calls iterative; capture metrics and cleanup receipts | Comparable sample counts and complete evidence for each route |
-| E. Decision | Error analysis, holdout, counterexamples, quality/cost/latency comparison | Explicit winner or NO_WINNER, with evidence, dissent and UNKNOWNs |
+| E. Lab decision | Error analysis, retrieval-quality sweeps, holdout, per-task model quality and verified independent quota scopes | Evidence-backed candidate portfolio; every cap hit and retrieval miss remains visible |\n| F. Production-quality gate | Remote-RKB parity, recall/coverage thresholds, full failure-state behavior, production resource envelope | Separate owner-approved production acceptance record; no inheritance from lab settings |
 | G. Production proposal | Recommend a bounded integration only after independent review | No production routing or schedule change without the existing owner decision/release gates |
 
 Because Stage B is passed but PostgreSQL stopped cleanly at the end of the validation run, each trial must show how it obtains the exact restored rkb database: either the same controlled run keeps PG ready for the model loop, or a new exact-version-qualified restore/start stage is part of that trial. Do not assume Kaggle state remains live between runs. Reconcile any active/unknown kernel before retrying it.
@@ -265,9 +265,7 @@ This section is a release blocker, not optional advice.
 
 Quota optimization and retrieval quality are orthogonal. Multiple admitted models may improve request throughput, but they do not justify reducing the number of sources/passage candidates searched or weakening the evidence threshold. Choose task routing separately from retrieval breadth.
 
-## 9. Execution stages and gates
-
-## 10. Safety, non-goals and reporting
+## 9. Safety, non-goals and reporting
 
 - Read-only RKB and PG only. Production database writes = 0; VK posts/comments/replies = 0.
 - No new public MCP server, retrieval backend, SQL endpoint, quota controller, secret store, queue, key pool, or scheduler.
@@ -280,7 +278,7 @@ Quota optimization and retrieval quality are orthogonal. Multiple admitted model
 
 The final deliverable is a short per-task model/route portfolio table plus system-throughput estimates and raw evidence references. A single-model winner is optional, not mandatory. A candidate is not "available", "free", "working", "independent capacity", or "best" unless the corresponding route, runtime, quota-scope, cost and quality claim has its own receipt.
 
-## 11. External capability references checked 27 December 2026
+## 10. External capability references checked 27 December 2026
 
 - [Gemini 3.5 Flash-Lite model card](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite): exact model ID, context/output limits, GenerateContent/Interactions APIs and function calling.
 - [Google Cloud function calling guide](https://docs.cloud.google.com/gemini/platform/models/tools/function-calling): function calling is the model→application tool-call→tool-result→model loop; lists Gemini 3.5 Flash-Lite, Gemini 3.8 Live and Gemma 4 26B A4B IT as supported models; Gemini 3+ function-call argument streaming is supported.
