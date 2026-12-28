@@ -61,6 +61,15 @@ Launcher window/job: 6623b85c-cd41-4dd9-88df-84a855a64afa. Full canonical Slack 
 - Main002 v37 consumer-side binding finding remains: `RKB_LOCAL_SEARCH=None`; binder defined but no invocation; screening returns `local_rkb_reader_not_bound`; metadata `kernel_sources=[]`. PG Lab /18 still lacks saved bundle export; PG-004 remains DISPATCHED/UNKNOWN. Main and PG are independent overdue P0s; no-goal closure yet.
 - Current Global Driver + PG Steward ownership remains with `e2124c49-f024-4ca1-95e5-7c892c7509ab`; contributor `5cf710d0-4643-4964-b5d7-5c1f4890701c` relinquished FIOO/FQO at `1798429223.922399`. Next window may take only still-unheld roles. Safety side effects remain zero.
 
+
+## Latest window refresh — 2026-12-28T03:49Z — Main003 model started; publisher /489 still RUNNING
+
+- Main003 attempt 3 model start receipt: job `9566c563-9dcc-4800-9757-add67461ab42`, request `e596f44e-a868-4de1-9568-a5e57ae6bb1c`, chat `6b31db43-aea4-83eb-bb5e-f41ea12c61fa`, model_started_at `2026-12-28T03:46:54.971Z`; task claim Slack `1798429585.044119`, CHANGE START `1798429586.740929`. Canonical task packet and index now both IN_PROGRESS. Executor-only new candidate directory has `build_candidate.py` (4,154 B); it verifies exact v37 Notebook SHA before extracting embedded monitor source and AST-inspecting `collect_wall`/`run_preview_cycle`. Sponsor read the builder only; no candidate Notebook or tests have yet been reported. No edits to shared paths.
+- Main worktree pin remains `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing dirty tracked files and 167 untracked paths remain present; no workspace reset/cleanup/switch.
+- Fresh authenticated CLI read of the independent existing publisher `zigomaro/rkb-bge-m3-cpu/489`: `KernelWorkerStatus.RUNNING`, exit 0; exact kernel files `[]`; logs empty (provider indicates no saved log while running). Existing run remains `186e91ca-44d1-4704-951d-9c419ef80c2b`; do not duplicate/stop/cancel. PG Lab `155273942` remains `COMPLETE` with /18’s 65 outputs, including `stage_c_opencode_search_failed.json`, but no saved compact bundle/manifest/export or Stage-C tool call. PG-004 remains DISPATCHED/UNKNOWN and exclusively owns its export files.
+- Heartbeat: Slack `1798429744.075589`. Both Main and PG P0s remain independent/overdue. Safety side effects remain zero; goal_done=false.
+- Next: reconcile only Main003 exact job `9566c563-9dcc-4800-9757-add67461ab42` and its candidate directory; continue observing existing publisher /489 only until terminal evidence; no other writes to Main/PG source, Notebook, kernel or Dataset scopes.
+
 ---
 
 
