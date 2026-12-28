@@ -2,6 +2,17 @@
 
 **Current status: DISPATCHED. Role sponsor: PG Steward. One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device Маяк. Latest Launcher read: SENT; model_status started at 2026-12-28T19:33:44.559Z; chat_id `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`.** This is a new exact execution attempt; the previous local-host BLOCKED state is superseded.
 
+
+### Current Kaggle execution receipt — 2026-12-28
+
+- Existing kernel: `zigomaro/rkb-pg-opencode-lab`, ID `155273942`. Official DevCoveer CLI command: `kaggle kernels push -p /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg-kaggle-direct-acceptance-20261228`; exit 0; provider response: `Kernel version 20 successfully pushed`. No second kernel and no repeated/no-op push.
+- Candidate Notebook SHA256: `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41` (9,980 bytes). Kernel metadata SHA256: `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79` (648 bytes); `dataset_sources=[\"zigomaro/rkb-pg-checkpoints\"]`.
+- Latest official Dataset file listing before push: manifest and source/journal control files plus `pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob` (9,315,246,080 bytes; listing creation 2026-12-28T19:31:18.951Z). The PostgreSQL blob was not downloaded to DevCoveer.
+- Latest exact `kernels status zigomaro/rkb-pg-opencode-lab`: exit 0, `KernelWorkerStatus.QUEUED`. `kernels logs` returns empty with provider explanation that queued/running sessions have no saved log yet. `kernels logs ... -f` client poll timed out after 20s (exit -15; no output); this is not a kernel failure. `kernels files --page-size 200` still lists only earlier v19 outputs; no v20 receipt is available yet. Kaggle run/operation ID beyond published kernel version is not exposed by the CLI response and remains UNKNOWN.
+- Candidate Notebook cell is intentionally a bounded in-Kaggle probe: resolves the mounted `/kaggle/input/**/base-manifest.json`, inventories the mounted blob/archive members, checks native PostgreSQL/pgvector/psycopg/BGE runtime presence, and captures a no-write `postgres -D <mounted-blob> -C data_directory` probe. It does not extract/restore, install packages, start PG, call the RKB CLI, or mutate Dataset/DB. Its exact Kaggle-side result is still pending because version 20 is QUEUED. Dataset mount path, tar layout, native tool availability, and direct-open stderr remain UNKNOWN until its output is available.
+- This is a genuine changed Notebook + Dataset-input push, not acceptance. No real multilingual CLI queries/passages/source IDs/page locators have yet been returned. Keep PG-001 `DISPATCHED` and product acceptance open; do not call the prior v19 COMPLETE an acceptance result.
+
+
 ### Binding execution-location split
 
 - **DevCoveer = local code/mock development only.** Use recorded real RKB Search/fetch evidence as golden fixtures; mock process/SDK boundaries for OpenCode/Gemini/Gemma. Do not start local PostgreSQL/BGE, download the 9-GB Dataset blob to DevCoveer, request scratch-root provisioning, or investigate local storage.
