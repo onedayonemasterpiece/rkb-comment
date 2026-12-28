@@ -1,5 +1,15 @@
 # RKB-MAIN-004 — Main OpenCode local MCP adapter to shared RKB CLI with fixture-backed test
 
+## Corrected one-shot dispatch — 2026-12-29 — Маяк only
+
+The owner directed all RKB Comments Launcher work to Маяк (device_id="desktop"). Corrected implementation dispatch:
+- request_id: rkb-main004-mayak-only-20261229-1
+- job_id: ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e
+- device: Маяк (desktop)
+- initial delivery: queued, no chat ID at creation
+- execution: not_started at creation
+
+This is the valid RKB-MAIN-004 dispatch. The earlier Фрегат job 1afed30c-a410-4d7e-83f1-cc89c8ed4e6f is misrouted/invalid; do not claim or execute it. The original job 523293fd-5e43-4722-ade3-557a01945eea remains only historical UNKNOWN, with no reservation effect. All further RKB Comments Launcher starts/continuations MUST explicitly use device_id="desktop". Launcher is unlimited; allow queue delay and continue other useful product work instead of treating queued status as a reason to stop.
 ## Dispatch routing correction — 2026-12-29 — Маяк only
 
 All RKB Comments Launcher jobs must use `device_id="desktop"` (Маяк); never Фрегат. The prior new attempt `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` was misrouted to Фрегат and is not a valid RKB execution. It was QUEUED/no chat at last read; no cancellation API was exposed. Do not claim or execute it if it appears. Start the corrected independent task only on Маяк/desktop. Launcher remains unlimited; the prior unknown job creates no reservation.
@@ -27,7 +37,7 @@ Current local target is unavailable: DevCoveer `find_projects` does not resolve 
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** READY (the attempted new dispatch was misrouted to Фрегат and is invalid for RKB execution; corrected dispatch must target Маяк/desktop).  
+**Status:** DISPATCHED (correct one-shot started on Маяк/desktop; delivery queued at last read).  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
