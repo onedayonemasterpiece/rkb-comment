@@ -18,6 +18,13 @@ Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P
 - `RKB-PG-004` 252-file source-code exporter is not required: no retry, no waiting, no new export implementation. Preserve historical request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004` / job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`; last lookup returned Job not found, which does not prove non-delivery. Mark the task SUPERSEDED in canonical `main` because its product scope is no longer needed.
 - Restore/re-register the existing Gemini/Gemma provider work in canonical `main`; it was an earlier explicit owner request and must not disappear.
 
+## Current agent delivery state — 2026-12-28
+
+- Canonical model investigation: `RKB-FIOO-001`, packet `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`, index row on main. Dispatch `request_id=f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, `job_id=45e8ba40-ae71-4248-9945-df21b6fa3f88`; latest status QUEUED, model not started, no chat ID. Do not duplicate; reconcile exact job.
+- Persistent goal next window: `goal_id=rkb-comments`, updated to Dataset-direct/shared CLI/OpenCode+Gemini+Gemma; new generated job `goal-rkb-comments-comments-395` / `6c2b79c7-4614-4244-ac3b-d6ee9b078238`, also QUEUED / not started / no chat ID at last read.
+- Current task registry main commit after FIOO dispatch and resolved-index correction: `37e9a15b53fdc688910d800668290f321fdf2507`. FIOO task row is DISPATCHED. `RKB-PG-004` is SUPERSEDED; its historical delivery remains UNKNOWN and must not be retried.
+- New Slack root and curated links: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|active working thread>. New windows should post claims/progress/results there.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
