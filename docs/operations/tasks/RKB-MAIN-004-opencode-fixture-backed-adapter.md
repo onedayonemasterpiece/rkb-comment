@@ -1,4 +1,4 @@
-# RKB-MAIN-004 — Main OpenCode rkb_search adapter with fixture-backed local CLI test
+# RKB-MAIN-004 — Main OpenCode local MCP adapter to shared RKB CLI with fixture-backed test
 
 **Task type:** SUPPORTING_CODE  
 **Problem Key:** main.opencode.local-rkb-tool-binding  
@@ -6,7 +6,7 @@
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** BLOCKED.  
+**Status:** READY.  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
@@ -116,3 +116,61 @@ The prior pre-edit report that Main had no registered Node/OpenCode runtime rema
 The reference plugin still imports @opencode/plugin and calls Plugin.define. The installed package scope is @opencode-ai; its exact package manifest/exports and project-local resolution have not been verified. A bounded read-only investigation task dvt_92acf400a0694c12b6c9b1f55d9f17b3 was interrupted before those exports could be confirmed (partial evidence SHA256 191a14c7e6a69a1256c0643f260c5fdf6a1b0dd64cc906222aa7380b5219ef9). No source/plugin/config file was changed, no OpenCode session or model request was made, and no packages were installed.
 
 Corrected blocker: NOT "no OpenCode server or SDK exists". The unresolved compatibility is whether the already-installed @opencode-ai/plugin exposes Plugin.define and whether OpenCode 1.18.31 resolves it for a Main project-local plugin without materializing another package. The smallest next step is a read-only inspection of the installed package.json and dist/index.d.ts / v2 type declarations. If compatible, adapt only the import/surface required, then repeat exact preflight and only after passing return this existing task to READY and dispatch a new distinct one-shot. If incompatible, retain BLOCKED with the exact export/resolution error and identify an already-supported host path; do not install Node/Bun, package managers, SDKs or test frameworks. No duplicate of the historical one-shot job 00d2270c-0ec6-4dbe-a6c9-626a89180455.
+
+
+## Current implementation scope — 2026-12-28T17:00Z — READY (supersedes Node/plugin blocker)
+
+The previous TypeScript plugin plan and its Node-runtime preflight are superseded for this child. The prior blocked one-shot remains historical and is **not** retried. A supported local MCP stdio route is now verified in the exact Main DevCoveer worktree and uses dependencies already present.
+
+### Why this is an executable change
+
+- **Who notices / how often:** every Main comment-triage model turn that needs historical or regional context can receive no source-backed RKB evidence while the local reader tool is absent.
+- **Observed defect:** Main /37 same-run evidence recorded `rkb_search_requests=0` and `opencode_rkb_model_request_attempts=0`; no actual passage/source result reached the OpenCode turn.
+- **Root component:** the OpenCode workdir has no native `rkb_search` tool registration. The previous native plugin route required Node, which the Main DevCoveer project does not register. Do not repair this by installing Node or adding a package manager.
+- **Cheapest distinguishing test:** start the existing Python MCP SDK over stdio, discover its registered `search` tool via MCP, issue one call against a fake CLI child, and assert the exact three-field JSONL request plus source-backed result returned in that MCP call.
+
+### Verified existing capability (no install or source mutation)
+
+Main target is still `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing unrelated tracked dirty paths and untracked runtime artifacts must be preserved.
+
+- Main `pyproject.toml` already declares `mcp>=2.2,<3`; `pytest>=8.4,<9` is already declared in the existing dev extra.
+- The exact Main `.venv/bin/python` successfully inspected `mcp.server.stdio` (operation `op_e5afe06391895a7adb16b54b`, exit 0); the module exposes `stdio_server`.
+- The same environment reports `MCPServer.run(transport: Literal['stdio', 'sse', 'streamable-http']='stdio')` (operation `op_2f2a3aff1cb8078a3d9224d4`, exit 0) and `MCPServer.tool(...)` as the existing decorator registration API (operation `op_ae341795f6ab4318c6307034`, exit 0).
+- Existing project source already imports `MCPServer` from `mcp.server.mcpserver`; this adapter uses that same SDK family, not FastMCP or a new framework.
+- Existing Main `.venv` has `pytest 8.4.2` (operation `op_6bf67af179e3417a3c91d101`, exit 0).
+- The three intended new files were individually confirmed absent on the Main worktree at 17:00Z: `scripts/production/rkb_opencode_mcp_server.py`, `tests/fixtures/rkb_search_konigsberg.json`, `tests/test_rkb_opencode_mcp_server.py`.
+- OpenCode's current official MCP documentation supports local MCP servers over stdio configured under `mcp.servers`, with `type: "local"`, an argv `command`, and `codemode: false` for direct native tool exposure: https://opencode.ai/docs/mcp-servers (read 2026-12-28). A server named `rkb` with its tool named `search` is exposed as `rkb_search`.
+
+### Exact implementation scope
+
+Write only these three new Main worktree files:
+
+1. `scripts/production/rkb_opencode_mcp_server.py` — minimal local MCP stdio adapter. Register a `search` tool with the already installed `MCPServer` SDK and run using `MCPServer.run(transport="stdio")`. For each tool call, invoke the existing provider-neutral `scripts/production/rkb_pg_search_cli.py` as one persistent local child process; send exactly `{"query": ..., "source_ids": ..., "invocation_id": ...}`, where invocation_id is a UUID. Read the matching JSONL result by invocation_id and return the full result (including status, snapshot/provenance, passage_id, source_id, locator and body) to the same MCP call. The current CLI file SHA at sponsor preflight was `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`; PG Steward owns it, so reread its live request/response contract at executor start and never edit it.
+2. `tests/fixtures/rkb_search_konigsberg.json` — preserve the exact golden live-search/fetch result and metadata below, without paraphrase or invented answer.
+3. `tests/test_rkb_opencode_mcp_server.py` — use the existing `.venv` pytest and MCP SDK. Exercise MCP tool discovery and one MCP request/response while stubbing **only** the CLI child-process boundary. Assert exact outbound request key set `{query, source_ids, invocation_id}`, query/source_ids, valid UUID correlation, and verbatim fixture response with the matching passage/source IDs and printed-page locators.
+
+### Golden fixture (same source evidence; unchanged)
+
+- Book: Karl Faber, *Die Haupt- und Residenz-Stadt Königsberg in Preußen* (1840).
+- Query: `торговля шерстью и сахарные рафинадные заводы Кёнигсберга`
+- Document/source ID: `3b415103-a921-4008-b5d6-b0d418b06588`
+- Passage ID: `c44b4edc-c544-5fe9-9d42-ad578af43485`
+- Printed pages 309 and 317; physical page indexes 324 and 332.
+- Search evidence: `status=ok`, `main_state=ready`, `mode=hybrid`, `retrieval_mode=bge_lexical`, `observed_data_seq=74618`, `observed_projection_seq=74618`.
+- Verbatim fetched excerpt (must remain exact): “Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –”
+- Preserve the source-backed search/fetch provenance; do not generate or infer a model answer.
+
+### OpenCode configuration contract for later integration
+
+Do not change the Notebook or OpenCode workdir in this supporting-code task. When the parent Global Driver later wires the accepted adapter into the actual `OPENCODE_WORKDIR`, follow the current OpenCode docs and configure one local server named `rkb` with command argv `[sys.executable, absolute_path_to_rkb_opencode_mcp_server.py]`, correct working directory, and `codemode: false`. OpenCode then exposes `rkb_search` directly to the model. The MCP subprocess inherits the existing process environment; do not serialize credentials into config. The Notebook wiring and real model-originated turn are separate later acceptance work.
+
+### Acceptance and exclusions
+
+- Focused distinguishing regression: `pytest tests/test_rkb_opencode_mcp_server.py` passes; report exact command, counts, operation ID and final source/test SHA.
+- Run any directly relevant existing adapter/CLI contract test only if needed; the shared PG CLI is a read-only dependency, not owned by this child.
+- No Node/Bun/npm/TypeScript plugin, new package/dependency/test framework, production mock flag, parallel search implementation, copied/modified CLI, new network listener/service, retry/cache/queue/limiter, provider call, credential access, PG/Dataset/Kaggle operation, Notebook edit/push/run, DB write or VK write.
+- No edits to existing dirty tracked paths, any untracked runtime artifacts, PG worktree/kernel, FIOO adapter/controller or FQO filters.
+- Required task start: executor posts its own `[TASK CLAIM RKB-MAIN-004]` and `[CHANGE START]` in the canonical Slack thread before edits, naming sponsor Global Driver, exact Main HEAD/digest, observed defect, hypothesis, these three paths and focused test. Preserve the prior blocked attempt's request/job/chat evidence; this is a new task-specific one-shot on a proven existing Python runtime, not a retry of the old delivery.
+- Completion: exact branch/commit/HEAD, all changed paths, net diff lines, committed vs untracked state, focused pytest result/operation, and `[CHANGE RESULT]` in Slack. Sponsor performs readback/acceptance; this mock-backed adapter result is not live RKB retrieval acceptance or parent completion.
+
+**Devserver simplicity check:** one observed user-facing failure (Main triage has no model-originated RKB evidence); root component is missing OpenCode tool registration. Reuse the already installed MCP SDK and existing CLI, with one fake-child boundary test. Deliberately add no Node runtime, package, alternate search engine, production mock mode, persistent state, retry or new service.
