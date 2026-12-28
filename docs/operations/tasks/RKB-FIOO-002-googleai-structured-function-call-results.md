@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** DISPATCHED  
+**Status:** BLOCKED  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -96,3 +96,17 @@ Search for this same problem by any of: `functionCall`, `function_calls`, `UNEXP
 
 - READY registered on canonical `main` in the creating window.
 - Executor job/request/chat IDs and delivery/model/claim status are appended here only after the one-shot dispatch returns them.
+
+
+### Exact executor capability blocker — 2026-12-28T16:20Z
+
+One-shot was delivered and model started, but the executor reported terminal `BLOCKED` before edits. Exact Launcher job `bebbcc6c-8906-4375-b061-4897caf15242`, request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, chat `6b328bae-ec24-83eb-a599-701d8776a188`, device `Фрегат`. `chatgpt_task_status` at `2026-12-28T16:19:30.284Z` returned `model_status=blocked`, `execution=blocked`.
+
+Executor summary (verbatim failure categories):
+- Active container has no target repository checkout (`/workspace` is empty).
+- DNS/network cannot resolve `github.com` or `raw.githubusercontent.com` (`curl: exit 6`, `Could not resolve host`).
+- Available tools expose no managed-worktree creation or git-repository execution capability.
+- No Slack posting tool is installed/available in that executor.
+- Therefore the executor could not read this canonical packet, `AGENTS.md`, feature README or repository-workflow instructions; offline provider audit was not run; no source edit, commit, test, push or Slack claim occurred.
+
+Decision: lifecycle is BLOCKED, **not** IN_PROGRESS or DONE. No retry/new one-shot was sent. The creator’s desktop diagnostic shows Маяк online but actively serving book-import tasks; no compatible code executor/worktree transport was identified in this window. Next action: provide/enable a distinct executor environment with authenticated GitHub repository access, managed worktree + git execution, and Slack posting; then refresh the exact main baseline, return this task to READY and dispatch one new task-specific one-shot. Preserve both failed attempt IDs above. No code change occurred.
