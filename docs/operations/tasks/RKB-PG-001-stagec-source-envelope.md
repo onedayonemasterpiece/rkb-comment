@@ -1,3 +1,32 @@
+## CURRENT EXECUTION OVERRIDE — 2026-12-29T23:01Z — v20 terminal input-resolution failure; original executor remains UNKNOWN
+
+**Current status: DISPATCHED (reservation retained).** PG Steward sponsor window/job: `f0a8dba2-13ee-4bcc-932c-5da8769e1040`; PG START/claim Slack `1798498698.302999`. Original one-shot request `rkb-pg001-kaggle-direct-20261228T1930Z`, Launcher job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b` remains `Job not found` (UNKNOWN). Do not infer unsent/terminal/no-write, release the executor reservation, dispatch a duplicate, or modify its reserved Notebook/write scope.
+
+### Exact official Kaggle result
+
+- Official authenticated DevCoveer Kaggle CLI, profile `zigomaro`, target `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`:
+  - `kernels status` exit 0 → `KernelWorkerStatus.ERROR` (terminal).
+  - `kernels logs` exit 0 → same-run Papermill failure in `In [1]`: `RuntimeError: dataset_input_manifest_not_unique`.
+  - `kernels output` exit 0; small output receipt and log were read back to the existing PG evidence worktree, not the database blob.
+- Exact receipt path: `/home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg001-v20-output-readback-20261229T0058Z/pg001_direct_attempt.json`; 277 bytes; SHA256 `b20ac62e20ad6709ec8796a18548b9d65b5659114c46a6ace4308bbd98002126`. Exact receipt:
+  `{"codec":"rkb.pg001.kaggle-direct-attempt.v1","database_mutations":0,"dataset_mutations":0,"input_entries":[["datasets","dir"]],"kaggle_input":"/kaggle/input","manifest_candidates":[],"observed_utc_epoch":1798487482.2861142,"status":"dataset_input_unresolved"}`
+- Exact downloaded log path: `/home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg001-v20-output-readback-20261229T0058Z/rkb-pg-opencode-lab.log`; 6,485 bytes; SHA256 `6f193bc5658771d1a592e8aa8e6d936af06489ca0aa98651bb1759fd4031a47a`. Trace confirms no manifest candidate and the explicit exception `dataset_input_manifest_not_unique` in the first cell.
+- Candidate source remains Notebook SHA256 `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41`; metadata SHA256 `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79`. Read-back metadata contains `dataset_sources=["zigomaro/rkb-pg-checkpoints"]`.
+- Independent successful mount-probe metadata SHA256 `e6a4ec7ce73336405949c1b9e63ca164183cf4b51eb238d41441038b4eacf104` contains the same Dataset slug. Its distinct Kaggle runtime found the exact same `/kaggle/input/**/base-manifest.json` expression's manifest under `/kaggle/input/datasets/zigomaro/rkb-pg-checkpoints`.
+- Diagnosis: this is a run-specific input visibility/mount discrepancy, not a wrong Dataset slug or invalid glob. Exact cause (input absent/incomplete in v20 vs provider run-specific input state) remains UNKNOWN. The v20 run failed before PostgreSQL startup, SQL, or the RKB CLI. Real query/passages/source IDs remain 0/UNKNOWN. Receipt states `database_mutations=0`, `dataset_mutations=0`; no DB/Dataset write was performed.
+- Separate mount-probe runtime's missing PostgreSQL binaries must not be attributed to PG Lab kernel 155273942; it did not test PG Lab's PostgreSQL capability.
+
+### Sponsor disposition and next action
+
+- The exact v20 failure is now a durable same-run runtime receipt, not a stale queued status. No code change, Notebook edit/push/run/cancel, retry policy, package installation, DB/Dataset mutation, or provider call is justified while the original one-shot executor's write outcome remains UNKNOWN.
+- Exact Launcher status for original PG job still returned `Job not found`. The current read-only recovery attempt `272a2fcb-ca9e-4b70-b8a4-9c8b04644da2` (request `read-rkb-main004-original-chat-20261229-window-28f95a09`; despite stale request label, target is the PG chat URL `https://chatgpt.com/c/523293fd-5e43-4722-ade3-557a01945eea`) remains `queued`; earlier read/open attempts `5479ae1d-a510-455f-ab81-257cbe85aea4`, `59c29275-7426-47b7-a28a-0465d2f51e52`, `a344c7c4-3a75-4fb0-88b5-956062da4264`, and `31d327f0-27eb-4888-9330-f23fccd0e851` retain their prior `needs_review` / unreadable / queued outcomes. Do not duplicate them.
+- Next: reconcile only the exact existing PG Launcher/read jobs until authoritative executor terminal/no-write or accepted claim/output is available. If reservation is released, make the smallest changed, source-pinned PG Lab candidate to distinguish run-specific Dataset input failure from actual PG runtime capability, then query the latest Dataset through the shared read-only CLI in that same kernel. No push/run while the original write scope is unresolved.
+- CLI process/protocol remains mock-only and `CLI READY FOR NOTEBOOK INTEGRATION` has not been issued; do not imply that mocked process tests or this Dataset-mount probe satisfy live Dataset-backed retrieval acceptance.
+
+`goal_done=false`.
+
+---
+
 ## CURRENT EXECUTION OVERRIDE — 2026-12-28T19:31Z — Kaggle-only Dataset-direct acceptance
 
 **Current status: DISPATCHED. Role sponsor: PG Steward. One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device Маяк. Latest Launcher read: SENT; model_status started at 2026-12-28T19:33:44.559Z; chat_id `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`.** This is a new exact execution attempt; the previous local-host BLOCKED state is superseded.
