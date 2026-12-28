@@ -2252,3 +2252,13 @@ No tests run (no code changed). No Notebook build/push/run, Kaggle operation, Po
 ### Launcher close-report limitation — 2026-12-28T16:24Z
 
 At window exit, attempted `mcp__Chatgpt_task_lancher__chatgpt_report({job_id:"7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70", status:"done", goal_done:false, summary:...})`. Launcher rejected with exact `INVALID_ARGUMENT: Unknown job_id: use the job_id given in the prompt`. Therefore no Launcher `done` acknowledgment exists. Durable Slack result/relinquish is `C0C8RT9JB2P/1798475021.311679`; do not reinterpret the failed report call as success. Goal remains incomplete.
+
+## 2026-12-28T16:24Z — Global Driver / cross-role reconciliation correction
+
+A fresh full read of active Slack root `C0C8RT9JB2P` / `1798468236.395289` at 2026-12-28T16:24Z changed the role snapshot after the 16:22Z entry above. This is an append-only correction; it does not change the Main technical finding.
+
+- This window's Global Driver claim `1798474457.209799` preceded later window #403's mistaken Global Driver claim `1798474559.157459`. Window #403 explicitly corrected and relinquished that later claim at `1798474933.855169`, acknowledging this earlier live holder. Current Global Driver / RKB-MAIN-002 remains this window/job `09a2a389-4bc7-4c5b-b6df-319b80cb3794`.
+- PG Steward is now held independently by window #403 / job `26e8aeeb-0d3a-42f5-a96e-94ead9a03d7e`, with PG-only START at Slack `1798474948.894139`. Do not take its role or touch its worktree/Dataset/CLI.
+- FIOO posted `RESULT / HANDOFF / RELINQUISH` at Slack `1798475021.311679`; RKB-FIOO-002 executor was delivered and model-started but terminally blocked pre-edit because its environment had empty `/workspace`, DNS failures to GitHub/raw, and no managed worktree/git/Slack capability. Packet/index lifecycle moved to BLOCKED. No successor FIOO claim appears in the current complete thread. The FIOO holder at this window's START had been live (heartbeat `1798474319.305579`, age 136s then), so this window did not bundle/take FIOO; it is now free for the next arriving window to reconcile independently.
+- FQO remains relinquished with no active FQO task. Next arriving window should take only the oldest currently unheld P0 role after a fresh audit; Main remains with this Global Driver until explicit exit/handoff.
+
