@@ -2426,3 +2426,44 @@ Strongest counterargument: the adapter itself has not yet been delivered and spo
 Cheapest discriminating path: reconcile only the existing RKB-MAIN-004 one-shot until its original delivery/model-start/task-claim state is evidenced; after sponsor acceptance of its three-file adapter and fake-child test, register a separate NOTEBOOK_CODE child for the post-recreation MCP config. Its runtime acceptance must include exact CLI discovery (`opencode mcp list`) and a real model-originated `rkb_search` call returning actual Dataset-backed passages/source IDs in the same model turn. No no-op push or duplicate kernel run.
 
 No task-index lifecycle transition. Main source/Notebook unchanged; no tests/build, provider inference, database/Dataset/VK mutation, Kaggle push/run, credential/ACL change, merge or deploy. Product outcome remains incomplete: `goal_done=false`.
+
+
+## 2026-12-28T18:01Z — FIOO / RKB-FIOO-001 — shared Google route and function-call loss confirmed from source
+
+Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. Role claim: FIOO-only START/TAKEOVER and task claim at Slack 1798480606.448219; evidence heartbeat at 1798480824.240699. Slack thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798480824240699?thread_ts=1798468236.395289.
+
+### Ownership reconciliation
+
+- Global Driver / RKB-MAIN-002 was held when this window started (START 1798480462.167399); that separate holder relinquished later in Slack RESULT 1798480739.923019. This FIOO window did not take Main/Notebook/kernel 154177798 scope. Global Driver is now unheld for the next window to reassess independently.
+- PG Steward / RKB-PG-001 had already relinquished at 1798479632.314249; the registered scratch-volume blocker remains separate and unresolved. No PG claim, Dataset download, PostgreSQL startup, or PG CLI work was taken.
+- FIOO / RKB-FIOO-001 was unheld at our START and is the only role taken. FQO was not taken. This RESULT releases FIOO without a successor; next window must re-audit all four roles and take only one unheld role.
+- No overlapping worktree, Notebook, kernel, Dataset, or source write was taken.
+
+### Exact source evidence (read-only)
+
+Repository: onedayonemasterpiece/events-bot-new, default branch main, source baseline b4730f870f83738fe6d0d1d2ce00df1d21b52855.
+
+- Active deployment config fly.toml, blob SHA 9075b74e929b6df9e7dee32b474331c25a3bcd56: shared normal Google pool contains only the six alias names GOOGLE_API_KEY, GOOGLE_API_KEY2 ... GOOGLE_API_KEY6; no values were read. Configured text route is gemini-3.1-flash-lite with gemini-3.5-flash-lite fallback. Active Gemma routes shown are gemma-4-31b-it for media review / image geometry. No RKB-specific consumer/alias mapping is established by this deployment file; gemma-4-26b-a4b-it is not its configured active Gemma route.
+- Canonical six-project alias split migration supabase/migrations/20260803084716_google_ai_distinct_project_scopes.sql, blob SHA f107b9fa83ebdab9e88572d7aee574a45f1d1d74: names six env aliases and assigns six distinct redacted quota_scope values. Key values and project identifiers remain outside the ledger. This is repository migration evidence, not a live query of current Supabase rows.
+- Model-limit reconciliation supabase/migrations/20260924164000_google_ai_owner_model_limits_full_reconcile.sql, blob SHA 2dc43dd48fc2729208c338da4a6b1ad5beee7324: includes gemini-3.1-flash-lite, gemini-3.5-flash-lite, gemma-4-26b-a4b, and gemma-4-31b ledger rows. Migration values are not a substitute for live counters or a current controller acceptance receipt.
+- Flash-Lite exact owner limits migration supabase/migrations/20260924173000_google_ai_flash_lite_exact_owner_limits.sql, blob SHA 39c223249614fd3a38040aef82cf38d5d9fb40d9, describes the 2026-09-24 per-project limit readback. Treat this as the latest source-controlled quota record found, not as a current live quota read.
+- Current Google client source google_ai/client.py, blob SHA 93307d8ccc74fb278dc65f4bb7b862590fb2f156, uses google.genai.Client(api_key=...) on its new SDK route. The existing gateway source and documentation describe atomic google_ai_reserve → google_ai_mark_sent → provider → google_ai_finalize accounting; no direct-key/controller bypass was used.
+- In that same client, generate_content_async exposes the legacy result contract tuple of text and UsageInfo. Its current response extractor only appends normal part.text; it does not preserve part.function_call name/args/id or original model parts. Exact source range fetched: lines 3135–3215. A function-call-only response therefore becomes an empty string and is treated downstream as an empty/error response. This confirms the root technical gap already scoped by existing child task RKB-FIOO-002; do not create a second ticket for it.
+- API route distinction: Google GenAI SDK with API key is the Developer API path. Cloud Gemini-platform MaaS uses separate model ID gemma-4-26b-a4b-it-maas, Google Cloud endpoint / PayGo or provisioned-throughput configuration, and is not interchangeable with Developer API model ID gemma-4-26b-a4b-it. Do not switch to MaaS as a shortcut or route it around the existing shared controller. Official Cloud docs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/google/gemma-4-26b-a4b-it and https://docs.cloud.google.com/gemini/platform/models/maas/use-open-models.
+- Google's Generate Content tool-call pattern retains returned model parts and extracts function-call parts separately from text; this supports the conclusion that the adapter must preserve the original tool-call content rather than flatten it to text. Official docs: https://ai.google.dev/gemini-api/docs/temporal-example.
+
+### Hypothesis, strongest counterargument, and distinguishing next test
+
+Hypothesis now supported: the shared controller already has the intended key-pool / project-model accounting path, and the immediate SDK integration blocker is a lossy GenerateContent response contract that discards function calls. A narrow RKB-FIOO-002 adapter can repair that contract without adding another limiter/controller or a production mock mode.
+
+Strongest counterargument / UNKNOWN: source files do not establish live RKB consumer/account_name eligibility, live six-key registry state and quota counters, or which alias/model tuples are currently allowed for the RKB consumer. No authorized read-only live ledger/controller resource was identified in this window. A repository migration or key alias list is not proof of a successful provider call.
+
+Cheapest distinguishing next test after an executor is available: use fake google.genai SDK transport to assert that a tool-call-only response preserves exact function-call name/args/id, text parts and UsageInfo while the legacy GenerateContent tuple remains backward-compatible; then use a fixture-backed RKB search response (not live PG) to prove the caller adapter returns source-backed passage/document IDs. Any provider smoke must go through the existing common controller and record provider × alias × model × task × status, parse/tool success, ledger accounting and cost/quota result.
+
+### Exact outstanding operations and task state
+
+- Parent FIOO-001 original one-shot request f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1, job 45e8ba40-ae71-4248-9945-df21b6fa3f88: exact status lookup returned Job not found; delivery remains UNKNOWN, not proven unsent. No retry.
+- Existing read-only preflight request rkb-fioo-preflight-fregat-20261228T1709Z, job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a: status remains sent / execution=unconfirmed, chat 6b329af2-641c-83eb-96d1-7fab6bb05625.
+- One reconciliation of that exact preflight: request rkb-fioo-preflight-reconcile-20261228T1757Z, job 5e2e8b4c-3cfb-4840-af77-979a3c465c1f, still queued; do not duplicate it. One read-reply action request rkb-fioo-preflight-read-reply-20261228T1802Z, job f253d223-7794-461c-b7f1-1d36ba659953, also still queued.
+- Canonical task state unchanged: RKB-FIOO-001 remains DISPATCHED (parent job delivery UNKNOWN); RKB-FIOO-002 remains BLOCKED before edits because the prior executor preflight had no suitable authenticated repo/worktree + Slack execution capability. No new task, READY row or duplicate one-shot was created.
+- No code edits, tests, provider calls, raw secrets, DB/Dataset/VK mutations, Kaggle side effects, package installs, ACL changes, merge or deployment. Product acceptance remains incomplete: goal_done=false.
