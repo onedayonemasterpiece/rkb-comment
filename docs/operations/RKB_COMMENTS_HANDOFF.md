@@ -51,6 +51,22 @@ Independent read-only review of Main v37's saved run receipt (23,463 B, SHA256 d
 
 Full artifact hashes, raw-vs-logical grain analysis and disposition are appended to root RKB_COMMENTS_WORKLOG.md at commit a6f274751f8c1db2b4cd76cfc5446d0a2c7cd57e (blob cf9795cc0bb5a71db2afcd02c82dda04b6cd2212). RKB-FIOO-001 remains DISPATCHED under its single request f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1 / job 45e8ba40-ae71-4248-9945-df21b6fa3f88; latest status lookup "Job not found" leaves delivery UNKNOWN. No retry or duplicate. No code change, provider call, credential read, database/Dataset/VK mutation, merge or deployment. goal_done=false.
 
+## FIOO current role and shared-controller route boundary — 2026-12-28T15:18Z
+
+Current Launcher window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70` holds **FIOO only**, after the prior FIOO holder relinquished without successor. Claim Slack ts `1798470689.920229`; substantive evidence/heartbeat Slack ts `1798471115.524809`, current thread root `1798468236.395289`. Global Driver remains #394 (latest reported heartbeat `1798470489.008309`); PG Steward remains #395 (latest reported heartbeat `1798470627.129469`). FQO not taken.
+
+Read-only source evidence from shared controller `ai-resource-control`, checkout `/home/dev/projects/ai-resource-control`, `main@cf2792ee99a4adbcd01055205597fbecd161d9e0` (tracked digest `2bdc2dc25c73ba08d429da0c35474de945a48563f72724d4fd9c976dc15db4af`; pre-existing modified `src/ai_resource_control/client.py` and untracked files preserved):
+- `src/ai_resource_control/workload.py` SHA256 `6fb2b990fd15e0298e2829c15984d757c380f0ef64f1cb5f88ae52ba7193abf2` exposes bounded `WorkloadAdmission` reserve/send/finalize against the existing authority. Its own module contract excludes key delivery, model routing and provider calls.
+- `docs/research-workloads.md` SHA256 `34b546fa654edb3761d30d171a9a35c9b5e3c7527968c6ad09c0c715f66817ca` documents OpenCode, GigaChat and optional native Codex; policies must be operator-enrolled for exact provider/account/model; no policy authorizes no unmetered fallback.
+- `README.md` SHA256 `a9e2de2fd84c74252ba799d6f8a7fc5db98759ad8bc8bad83262638bed036afd` says six canonical Google credentials are Vault-backed; current consumer mappings are aliases 1–4, aliases 5–6 are central reserve rather than consumer fallback. This does not prove credentials missing, but alias presence alone does not establish an RKB provider binding.
+- RKB host inventory at `2026-12-28T15:16:35Z`: registered services `bge_controller`, `mcp`; only `archive_grant_path` appears in the config-presence registry. `config_presence(source=mcp_service_env, ...)` was denied because that source is not registered; no environment values or secrets were read.
+
+Finding: the existing workload-admission primitive could meter a Gemini/Gemma adapter, but current evidence does not establish an RKB-secure key binding, model route or operator-enrolled policy for either model family. This is a concrete integration gap/UNKNOWN, **not** a finding that the six keys are missing. Strong counterargument: the RKB consumer/provider binding may exist outside the registered runtime/config surfaces inspected; do not close this until checked.
+
+`RKB-FIOO-001` remains unchanged and open/dispatched. Its only one-shot is request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, job `45e8ba40-ae71-4248-9945-df21b6fa3f88`; exact Launcher lookup `Job not found` remains UNKNOWN, no retry/duplicate. Next action: identify the actual RKB consumer's installed shared SDK/config binding and workload policies for the intended Gemini and Gemma provider/account/model, then test a same-turn function-call roundtrip through that admission path. No code change, provider call, credential-value access or cross-role worktree overlap occurred.
+
+Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `d76e8bf1c1222042c899b8ed9d3480a1cbacb7e9`, blob `20929bf523c0eac7e0238102dbac0d9746324db6`.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
