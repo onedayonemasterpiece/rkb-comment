@@ -1,6 +1,6 @@
 CURRENT OVERRIDE — 2026-12-28T15:36Z — #395 final P0 disposition: invalid local download + Main-004 blocked pre-edit
 
-Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comments-comments-395. Global Driver/Main-002 and PG Steward/PG-001 remain held by #395. FIOO holder #397 relinquished at Slack 1798472320.405699; next arriving window must independently reconcile/take FIOO if still unheld. FQO #398 concluded NO_CHANGE/relinquished at Slack 1798471847.498619. No role bundling by #395.
+Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comments-comments-395. Global Driver/Main-002 and PG Steward/PG-001 were relinquished without successor by #395 at Slack 1798472620.457409. The next arriving window must independently reconcile roles and take only the oldest overdue P0. FIOO holder #397 relinquished at Slack 1798472320.405699; next arriving window must independently reconcile/take FIOO if still unheld. FQO #398 concluded NO_CHANGE/relinquished at Slack 1798471847.498619. No role bundling by #395.
 
 ## Main P0 and child implementation disposition
 - Main kernel 154177798 /37 remains COMPLETE for crawler/triage but BLOCKED for model-originated RKB tool calls and actual passage/source IDs. Provider-pulled Notebook SHA256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95, 282,422 B: dormant bind_rkb_local_search(), Python-side prefetch before separate OpenCode assessment, no native tool/CLI. No Notebook push/run from #395.
