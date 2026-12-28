@@ -2662,3 +2662,29 @@ Launcher persistent-goal window/job: `38b69e67-c5ce-49c9-8d52-8ed6f06729c0`. STA
 - Hypothesis: the missing M004 adapter delivery is the immediate Main blocker, followed by Notebook MCP registration. Counterargument: the executor may have work outside the one previously inspected Main checkout despite unresolvable Launcher job. Cheapest discriminator: authoritative receipt/chat for that exact original job, or its task claim and three scoped outputs on the declared target.
 
 No code/test/Notebook/worktree/kernel/provider/credential/controller/DB/Dataset/VK mutation; no Kaggle push/run/cancel, merge or deploy. Existing dirty/untracked Main paths remain untouched. Global Driver relinquished without successor; PG Steward and FIOO remain separate and were not taken. `goal_done=false`.
+
+
+## 2026-12-28T19:20Z — PG Steward takeover: registered storage root remains unavailable
+
+Launcher persistent-goal window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`.
+PG Steward START/TAKEOVER: Slack `1798485615.252979`; previous PG relinquish without successor: `1798484002.139579`.
+Global Driver remains separate and was relinquished without successor at `1798485095.808299`; FIOO relinquished without successor at `1798483493.147629`; FQO has no open task and was not taken.
+
+### Current exact evidence
+
+- Same primary PG worktree re-resolved at `2026-12-28T19:20:27.688906Z`: project `mira-rkb-local-binding-20261206`; path `/home/dev/projects/mira-rkb-local-binding-20261206`; branch `chatgpt/rkb-pg-opencode-stage-c-20261227`; HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`; tracked workspace digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`. Staged paths: none. Existing unstaged paths: `scripts/production/rkb_pg_search_cli.py`, `src/regional_knowledge/kaggle_bootstrap.py`, `src/regional_knowledge/kaggle_pg_snapshot_native.py`, `tests/test_rkb_pg_search_cli.py`, `tests/test_snapshot_capture_scratch.py`. Untracked scan is incomplete (`scan_complete=false`); all state preserved.
+- Host inventory observed `2026-12-28T19:20:25.935818Z`: services `bge_controller,mcp`; registered storage roots `[]`; runtimes `[]`. Resources observed `19:20:25.938055Z`: `roots={}`, MemAvailable `1,522,679,808` B, SwapFree `369,168,384` B. The returned data does not report physical disk free space; it remains UNKNOWN, not zero.
+- Live `host_action` schema digest `790670f2c0bea752c8873ace742a186ede558858a08deb7a502ad0e34226460b`: available operations are `artifact_maintenance`, `daemon_reload`, `delete_registered_file`, `restart_service`, `root_git_sync_exact`, `run_profile`, `service_action`, `write_registered_file`. No operation provisions, mounts or registers an existing scratch root. This is the precise currently exposed capability boundary; no host/storage mutation or cleanup was attempted.
+- The already recorded invalid local Dataset blob remains preserved and was not rehashed/extracted/replaced/retried in this window. No Dataset download, PostgreSQL startup/query, DB/Dataset/VK mutation, provider call, credential read, controller/ACL change or Kaggle run.
+- Existing provider-neutral CLI SHA256 remains `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`; focused test SHA256 `43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a`; previously accepted focused test operation `op_7aa14473dcb03411dd385f2a` = 19/19 PASS. No code inputs changed, so no rerun. This is contract evidence, not Dataset-backed retrieval acceptance.
+- Source-backed fixture (live-search only): Karl Faber, document/source `3b415103-a921-4008-b5d6-b0d418b06588`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, printed pages 309/317, projection/data sequence 74618. Not Dataset-direct CLI proof. Separate adapter design/one-shot routing was left untouched.
+
+### Hypothesis and disposition
+
+Hypothesis: a currently registered scratch root would allow the next clean official Dataset download to a new destination. The cheapest distinguishing check (fresh inventory/resources + current `host_action` description) returned no roots and no provision/mount/register operation. Counterargument: physical free space or another mount may have changed; the current host response exposes neither, so the path/capacity is UNKNOWN and cannot safely be used. The task remains `RKB-PG-001=BLOCKED`; no task-index lifecycle transition.
+
+### Next executable action
+
+Expose/register an existing scratch volume/path through the supported host interface. When visible, measure that root's actual free space, perform one clean official Dataset download to a new path, then use minimum mechanical read-only PostgreSQL startup and several multilingual shared-CLI queries. Do not retry the invalid blob, revive restore/parity/export gates, edit shared CLI, or add storage infrastructure from this window.
+
+Code/test/Notebook changes: 0. DB/Dataset/VK writes: 0. Provider calls/spend: 0. Raw credentials read/disclosed: 0. Controller/ACL changes: 0. Kaggle push/run/cancel: 0. Merge/deploy: 0. Overall goal remains incomplete: `goal_done=false`.
