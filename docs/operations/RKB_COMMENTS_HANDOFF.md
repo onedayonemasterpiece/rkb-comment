@@ -1,3 +1,7 @@
+## OWNER CORRECTION — 2026-12-29 — Launcher is unlimited; Job not found is not a reservation
+
+The owner explicitly authorizes parallel and repeated ChatGPT Task Launcher jobs. Launcher capacity is unlimited; there is no slot budget to conserve. A missing Launcher job record (`Job not found`) says only that the record was not found. It does **not** prove delivery, non-delivery, a live writer, or a file/worktree/task reservation. It must not block source inspection, a fresh or isolated run, or independent product progress. Resolve uncertainty from available Launcher history/request IDs, task/chat records, executor output and actual Git/worktree/runtime evidence; do not wait indefinitely for an inaccessible record. A reservation/isolation decision is justified only by evidence of an actual concurrent write conflict on the same artifact. UNKNOWN remains scoped to the individual attempt, not the task. This owner correction supersedes all lower historical rules that treat an inaccessible Launcher job as a no-duplicate lock or indefinite reservation.
+
 ## CURRENT OVERRIDE — 2026-12-28T23:39:29Z — FIOO-002 actively unblocked and dispatched
 
 - FIOO role held by this window under Slack claim 1798500932.206399; heartbeat 1798500996.163869. Prior FIOO relinquish 1798500111.663079. PG Steward remains held by separate window claim 1798500366.740629; Global Driver last relinquish 1798500843.890229.
