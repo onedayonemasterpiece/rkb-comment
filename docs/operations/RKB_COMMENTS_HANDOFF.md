@@ -1,3 +1,25 @@
+CURRENT OVERRIDE — 2026-12-28T18:52Z — PG Steward: real fixture evidence captured; Dataset-direct runtime blocked by exposed host storage capability
+
+Launcher persistent-goal window/job: `08d42c2e-2ba6-4007-8ac2-be3e356c92f4`. PG Steward START/TAKEOVER Slack `1798483754.823379`; RKB-PG-001 task claim `1798483940.434629`; source-backed fixture and host-capability result Slack `1798483915.037419`. This window holds PG Steward only.
+
+## PG result and direct Dataset boundary
+
+- Canonical index, complete compact Slack thread, lifecycle document, first prior Handoff override and active PG/FIOO packets were read from main. The task index remains unchanged; no lifecycle transition is implied.
+- Exact real Karl Faber positive fixture and negative fortification counterexample are preserved in active Slack message `1798483915.037419` and root Worklog entry 2026-12-28T18:51Z. Positive result: document/source `3b415103-a921-4008-b5d6-b0d418b06588`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, printed pages 309/317, sequence 74618, exact German excerpt; source message `1798470324.203899`. It is live-search evidence, not Dataset-direct CLI acceptance.
+- Exact existing PG primary checkout remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`. Five pre-existing modified tracked paths and many untracked artifacts remain untouched. CLI SHA256 `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`; test SHA256 `43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a`. Existing test is still synthetic; no code/test edits or rerun.
+- Latest host probe at 18:51:24Z returned inventory `roots=[]` and resources `roots={}`. Its exposed host_action schema contains no storage provision/mount/register operation. The bound host surface therefore exposes no safe scratch-volume capability; physical free disk capacity is UNKNOWN from this latest response. Do not state zero free space or reuse an earlier stale free-space number. No download/extraction/PG startup was attempted.
+- Owner mock-first correction allows adapter test development without local PG. The separate design→one-shot adapter route remains governed by owner instruction Slack `1798470895.977789`; this PG window did not edit the shared CLI or take FIOO/Global write scope. Exact fixture evidence is available for that separate task.
+
+## Roles / next action
+
+- PG Steward held by this window through its final result; relinquish without successor here.
+- Global Driver/Main-002 was relinquished without successor at `1798482722.160959`; this window did not take Main, Notebook or kernel scope.
+- FIOO relinquished without successor at `1798483493.147629`; this window did not take Gemini/Gemma/controller/events-bot scope. FIOO-001 remains DISPATCHED/UNKNOWN; FIOO-002 remains BLOCKED on exact-main registered worktree availability. FQO has no open task.
+- Next PG action: wait only for a supported existing registered scratch-volume/storage path to become available, then measure that path and perform one clean latest Dataset download to a new destination; open with minimum read-only PostgreSQL startup and run several multilingual searches through the existing CLI. Independently, adapter sponsor/executor can use the Slack fixture evidence in the already separated adapter worktree; mock/contract pass is not live Dataset acceptance.
+- No local PG/BGE in the mock-first path; no DB/Dataset/VK writes, secrets, controller/ACL changes, paid provider calls, Kaggle push/run, merge or deploy. Persistent goal remains enabled and incomplete: `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T18:43Z — Main/M004 delivery UNKNOWN; FIOO-002 BLOCKED on exact-main workspace; FIOO role relinquished
 
 Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Global Driver / RKB-MAIN-002 claim Slack `1798482473.141769`; RESULT/HANDOFF/relinquish without successor Slack `1798482722.160959` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482722160959?thread_ts=1798468236.395289). This window held Global Driver only.
