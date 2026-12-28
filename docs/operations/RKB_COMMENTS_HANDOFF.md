@@ -1,3 +1,27 @@
+CURRENT OVERRIDE — 2026-12-28T16:00Z — #396 Global Driver / Main-002 — OpenCode server and SDK found; exact plugin API UNKNOWN
+
+Launcher job 219a4f1f-deac-4988-99cc-f10747881000. Global Driver / sponsor RKB-MAIN-002 claim Slack 1798472563.859839; evidence heartbeats 1798472840.364769, 1798473328.040289 and 1798473513.595249. This window owns Global Driver only. PG Steward, FIOO and FQO remain separate/unheld and were not bundled.
+
+Main kernel 154177798 /37 remains COMPLETE for crawler/triage only and BLOCKED for model-originated RKB tool calls and passage/source IDs. No new Notebook candidate, push or run was made by #396.
+
+The existing RKB-MAIN-004 implementation one-shot request rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z / job 00d2270c-0ec6-4dbe-a6c9-626a89180455 reached Фрегат, claim Slack 1798471949.355929, terminal pre-edit block Slack 1798471962.421739. No code/test/commit delta. Do not duplicate this job.
+
+Corrected runtime evidence:
+- Main project host binding still reports runtimes=[] and Main has no project-local .opencode/, tests/opencode/, package.json or node_modules.
+- A separate codex-devcoveer-mcp host binding has an active opencode-devcoveer.service (PID 1380) running /home/dev/.opencode/bin/opencode serve, version 1.18.31. CLI help exposes --pure ("run without external plugins").
+- Existing global @opencode-ai/plugin and @opencode-ai/sdk modules are present under both /home/dev/.config/opencode/node_modules and /home/dev/.opencode/node_modules. The plugin package contains dist/index.d.ts and v2 declarations.
+- The actual PG plugin reference imports @opencode/plugin and uses Plugin.define. Whether the installed @opencode-ai/plugin exports that exact API and whether Main's project-local loader resolves the global module are still UNKNOWN. Earlier statement "no OpenCode runtime exists anywhere" is withdrawn; Main-local runtime registration remains empty.
+- No OpenCode auth/provider env values were read. Unauthenticated GET /global/health returned 401. No OpenCode session/model request, source edit, package install or host/config mutation.
+
+Read-only diagnostic task dvt_92acf400a0694c12b6c9b1f55d9f17b3 was interrupted before exact export inspection; partial evidence SHA256 191a14c7e6a69a1256c0643f260c5fdf6a1b0dd64cc906222aa7380b5219ef9. Main child RKB-MAIN-004 stays BLOCKED until a read-only check of the installed package.json and dist declarations confirms Plugin.define compatibility and Main plugin resolution. If compatible, adapt the existing child minimally, re-preflight the exact baseline, then READY + a new distinct one-shot dispatch. If incompatible, keep BLOCKED with exact SDK import/export evidence; no installs or invented runtime registration mechanism. RKB-MAIN-002 remains IN_PROGRESS; no new Problem Key or task.
+
+Main checkout is preserved at /home/dev/projects/regional-knowledge-base main@2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a; three existing dirty tracked files remain and untracked inventory is incomplete. origin/main 1c56408a9b492077394f17c280c0bdc6c39a7a59 is 131 commits ahead; no fast-forward.
+
+PG-001 is independent and still needs a clean latest Dataset download plus sufficient scratch capacity after preserving the invalid transfer; last evidence had ~10.0 GB free versus ~20 GB needed. FIOO's Gemini Developer API vs Gemma Cloud MaaS route split remains unresolved; FQO relinquished NO_CHANGE. No role bundling. Overall goal remains enabled, goal_done=false.
+
+---
+
+
 CURRENT OVERRIDE — 2026-12-28T15:36Z — #395 final P0 disposition: invalid local download + Main-004 blocked pre-edit
 
 Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comments-comments-395. Global Driver/Main-002 and PG Steward/PG-001 were relinquished without successor by #395 at Slack 1798472620.457409. The next arriving window must independently reconcile roles and take only the oldest overdue P0. FIOO holder #397 relinquished at Slack 1798472320.405699; next arriving window must independently reconcile/take FIOO if still unheld. FQO #398 concluded NO_CHANGE/relinquished at Slack 1798471847.498619. No role bundling by #395.
