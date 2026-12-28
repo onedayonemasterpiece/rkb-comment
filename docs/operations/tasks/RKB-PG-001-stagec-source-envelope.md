@@ -4,13 +4,14 @@
 
 ### Product-owned shared CLI source transfer — 2026-12-29
 
-- Draft PR #5: https://github.com/onedayonemasterpiece/rkb-comment/pull/5
-- Product branch: `chatgpt/rkb-pg-cli-transfer-20261229`; current head `b1a986bb051abf30a5a7237b6fe8a175f649fd63` (first parent current main `d9dcfeb928ef53edc409ec366799f11ae8e16f30`; second parent preserves source commit `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf`).
+- Active draft PR #6: https://github.com/onedayonemasterpiece/rkb-comment/pull/6
+- Product branch: `chatgpt/rkb-pg-cli-source-main-20261229`; exact commit `e6c5db171e24e81265dd86e1814c190eca6c0c7f`, based directly on current main `50289c18a4cdbbccd8976f4f7a5f7a073defccdc`. GitHub compare reports one commit ahead, zero behind, exactly two added files. PR #6 is draft/open/mergeable/unmerged.
+- Superseded PR #5 is closed and unmerged. Its original branch and source commit `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf` remain preserved for lineage/audit; PR #6 is the clean single-parent main-based transfer.
 - Product-owned paths: `scripts/production/rkb_pg_search_cli.py` SHA256 `2b1abf70daba047b9edd0a0bbae70651f4846399c23062559607fe2c1febbf02`; `tests/test_rkb_pg_search_cli.py` SHA256 `eb33dabf529bce393e298a0b749c8e2a2ab756b7fd52b7532fdf5010b297f237`.
 - The source was snapshotted read-only from the reserved upstream PG worktree. The original CLI/tests there were not modified; shared RKB bootstrap/native snapshot changes and the BGE helper were not copied.
 - The CLI reuses `regional_knowledge.kaggle_search.fused_search` / `QueryFilters`, accepts provider-neutral `query/source_ids/invocation_id` JSONL requests, opens PostgreSQL via `rkb_reader` / `REPEATABLE READ READ ONLY`, and returns actual passage/source IDs and locators. It has no manifest SHA, Dataset version, generation, sequence parity, source-control parity, `RKB_PG_SNAPSHOT_INFO`, exact pgvector-version or upstream path-injection gate.
 - Final focused test result: `pytest tests/test_rkb_pg_search_cli.py -q` → **17 passed in 1.59s**, job `job_ab8b562c19bc322d47a0c75a`, operation `op_e584e074fbee4d977229f531`. The checked-in subprocess regression sends two JSONL requests to the same child, validates both invocation-correlated evidence results and asserts one PostgreSQL connection.
-- PostgreSQL, upstream `fused_search` and BGE are mocked in this suite. Kaggle availability of `regional_knowledge` and `bge_kaggle_worker`, Notebook integration and real passage/source search remain UNKNOWN. This is not a `CLI READY FOR NOTEBOOK INTEGRATION` handoff or Dataset acceptance. PR #5 is draft/open/unmerged.
+- PostgreSQL, upstream `fused_search` and BGE are mocked in this suite. Kaggle availability of `regional_knowledge` and `bge_kaggle_worker`, Notebook integration and real passage/source search remain UNKNOWN. This is not a `CLI READY FOR NOTEBOOK INTEGRATION` handoff or Dataset acceptance.
 - Original PG-001 one-shot job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` / chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b` remains UNKNOWN; do not infer no-write/terminality or release its reserved upstream write scope.
 
 ### New positive Kaggle runtime evidence — two separate disposable kernels
