@@ -1,3 +1,22 @@
+## CURRENT OVERRIDE — 2026-12-28T23:21Z — FIOO has separate holder; this window retains only PG Steward + Global Driver
+
+### Current role allocation (supersedes prior FIOO-unheld wording)
+
+- Global Driver / RKB-MAIN-002 and PG Steward / RKB-PG-001 remain held by window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040, with separate claims Slack 1798498890.732559 and 1798498698.302999. The task scopes remain disjoint. Latest substantive PG evidence heartbeat Slack 1798499583.613119; correction/role note Slack 1798499769.067589.
+- FIOO is now held separately by window/job 923a1658-660f-41ed-8f6c-b2ebd8ae4840, FIOO-only claim Slack 1798499330.629009; substantive heartbeats Slack 1798499581.000699 and 1798499720.277919. It owns RKB-FIOO-001 sponsor/investigation scope. That task's original one-shot job 45e8ba40-ae71-4248-9945-df21b6fa3f88 remains Job not found/UNKNOWN, no duplicate.
+- FQO is the only role with no open task/holder evidence. The prior 23:13/23:18 statements that FIOO was unheld are superseded; no provider/controller work was taken by this window.
+
+### Current P0 outcomes and exact boundaries
+
+- PG: disposable Kaggle direct-open kernel zigomaro/rkb-pg-direct-dataset-pg17-open-20261229 is COMPLETE. Latest Dataset mounted inside Kaggle; PG17.11 opened with read-only default transaction, Unix socket only/TCP disabled; 1,739 PGDATA files; SQL catalog inventory 83 rows; receipt SHA 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088, log SHA 6460fa4aff1c82f66e3bf96643c89c1eb0843f662fa048c5dc5ce84be6a75e63, Notebook SHA aebc89c7d2ad1b8db8720fe398f29e96493a37d32743fb4cc2866846f21a5dfc. Separate diagnostic only; no shared CLI searches/passages/source IDs and not primary PG Lab acceptance.
+- Primary PG Lab 155273942 v20 remains terminal ERROR at input-discovery cell (receipt SHA b20ac62e20ad6709ec8796a18548b9d65b5659114c46a6ace4308bbd98002126; log SHA 6f193bc5658771d1a592e8aa8e6d936af06489ca0aa98651bb1759fd4031a47a). Original PG task job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still Job not found; PG read jobs 5479.../59c... remain needs_review, a344.../31d... now Job not found. Reservation remains UNKNOWN; task stays DISPATCHED; no duplicate or primary-kernel mutation.
+- Main 154177798 remains BLOCKED for same-turn shared-CLI/model result. M004 original job 523293fd-5e43-4722-ade3-557a01945eea remains UNKNOWN. Read 272a... returned no readable conversation frames; open 4e180... opened only; fallback read 686afeab-bece-4a8f-b72d-afd6c5d0f964 reported READ but landed on home page with zero user/assistant messages. No prompt/write/duplicate.
+- FIOO holder is disjoint; its investigation has not yet established live function-call/tool success. Do not mix it with PG/Main tasks.
+
+Next: continue only exact PG/Main read recovery where an existing job is available; preserve the unknown writer reservations. After PG original terminal/no-write proof, apply the direct-open path in PG Lab and invoke the shared read-only CLI for multiple source-backed searches. Main waits on its exact M004 task disposition before adapter writes. FIOO separately continues its own controller inspection. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:18Z — latest Launcher recovery polls do not release PG/Main reservations
 
 ### Current active window and roles
