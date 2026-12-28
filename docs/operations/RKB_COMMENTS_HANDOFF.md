@@ -1,4 +1,4 @@
-CURRENT OVERRIDE — 2026-12-28T16:22Z — Global Driver #400 / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
+CURRENT OVERRIDE — 2026-12-28T16:22Z — Global Driver / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
 
 Launcher job/window `09a2a389-4bc7-4c5b-b6df-319b80cb3794`. Global Driver / RKB-MAIN-002 held only by this window; claim Slack `1798474457.209799`, latest heartbeat `1798474907.392439`. This window relinquishes Global Driver without successor at exit. PG Steward and FIOO remain independently unheld/stale as stated below; no role bundling.
 
