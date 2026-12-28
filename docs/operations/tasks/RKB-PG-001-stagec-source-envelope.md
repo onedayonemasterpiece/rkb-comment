@@ -1,6 +1,29 @@
-## Current execution disposition — 2026-12-28T19:20Z — BLOCKED: no registered scratch root exposed
+## CURRENT EXECUTION OVERRIDE — 2026-12-28T19:31Z — Kaggle-only Dataset-direct acceptance
 
-**Status: BLOCKED. Role sponsor: PG Steward. Window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`.**
+**Current status: DISPATCHED. Role sponsor: PG Steward. One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device Маяк. Latest Launcher read: QUEUED / not_started / chat_id=null.** This is a new exact execution attempt; the previous local-host BLOCKED state is superseded.
+
+### Binding execution-location split
+
+- **DevCoveer = local code/mock development only.** Use recorded real RKB Search/fetch evidence as golden fixtures; mock process/SDK boundaries for OpenCode/Gemini/Gemma. Do not start local PostgreSQL/BGE, download the 9-GB Dataset blob to DevCoveer, request scratch-root provisioning, or investigate local storage.
+- **Kaggle = real Dataset-backed acceptance.** Attach the latest published `zigomaro/rkb-pg-checkpoints` Dataset to the existing PG Lab kernel `155273942`; consume and inspect the mounted Dataset files inside Kaggle Notebook compute; open/query PostgreSQL there with only the minimum mechanical startup needed; run the shared read-only RKB CLI and collect actual passages/source IDs/page locators/provenance.
+- DevCoveer official Kaggle CLI may push, launch, inspect status and read back outputs, but the PostgreSQL blob itself must never be downloaded onto the DevCoveer filesystem. A missing DevCoveer scratch root/disk is irrelevant to the Kaggle lane and is not a product blocker.
+- The previous 19:20Z report that PG-001 was blocked by absent local scratch root described the wrong execution location. Preserve its local invalid partial blob and receipts as historical wrong-location evidence; do not retry, extract, overwrite or clean it. No actual Kaggle-side Dataset open/download failure has been demonstrated after this owner correction.
+- Keep the original product exclusions: no publisher investigation, point-in-time restore, journal replay, `pg_verifybackup`, sequence/generation parity, manifest/source-control parity, controller attestation, code-bundle export/`kernel_sources`, OAuth/ACL or public-search gates. Do only the minimum Kaggle-side file handling and PostgreSQL startup required to query the Dataset as-is.
+- Continue to use the provider-neutral CLI request `query/source_ids/invocation_id` and existing `fused_search`; SQL remains read-only. Do not build another retriever or production mock flag.
+
+### Required work in this dispatched execution
+
+Use the existing target `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`. Reconcile only an active operation on that exact kernel; if no matching run is active, prepare a genuinely changed candidate with the latest Dataset as a kernel Dataset input, push/run it through the official authenticated DevCoveer CLI route, then inspect files and execute the CLI inside Kaggle. Do not use the Kaggle MCP `kernels.get` denial as proof of inaccessibility; the supported DevCoveer official CLI profile `zigomaro` is the route.
+
+Acceptance requires actual real Russian/German/English queries through the shared CLI inside Kaggle, with book/document IDs, passage IDs, source IDs, page locators, bounded excerpts and read-only proof. Record notebook/source SHA, official push/operation/run receipts, final status, outputs/logs and exact errors. If direct file opening genuinely fails inside Kaggle, report the exact Kaggle-side command/path/stderr/exit and the smallest mechanical fix; do not revive the old restore/parity project. Provider COMPLETE, test PASS, dataset listing or push receipt alone is not acceptance.
+
+**Immediate rule for all later windows:** do not return to DevCoveer scratch-root/download work. If this one-shot remains queued, reconcile this exact job and work only on a disjoint scope until it is delivered.
+
+---
+
+## Historical wrong-location disposition — 2026-12-28T19:20Z — superseded (not a current product blocker)
+
+**Historical status only: BLOCKED under a DevCoveer-local download attempt; superseded by the Kaggle-only execution override above. Role sponsor: PG Steward. Window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`.**
 
 - PG Steward-only START/TAKEOVER: Slack `1798485615.252979`. Prior PG relinquish without successor: `1798484002.139579`. Global Driver remains separate and was relinquished at `1798485095.808299`; FIOO was relinquished at `1798483493.147629`; FQO has no open task. No other role was taken.
 - Exact primary worktree re-resolved at `2026-12-28T19:20:27.688906Z`: project `mira-rkb-local-binding-20261206`, path `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked workspace digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`. Staged paths: none. Existing unstaged paths: `scripts/production/rkb_pg_search_cli.py`, `src/regional_knowledge/kaggle_bootstrap.py`, `src/regional_knowledge/kaggle_pg_snapshot_native.py`, `tests/test_rkb_pg_search_cli.py`, `tests/test_snapshot_capture_scratch.py`. Untracked inventory is explicitly incomplete (`scan_complete=false`); no cleanup, edit, staging, checkout, test or commit was performed.
@@ -11,7 +34,7 @@
 - Real source-backed fixture remains the Karl Faber live-search result: document/source `3b415103-a921-4008-b5d6-b0d418b06588`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, printed pages 309/317, projection/data sequence 74618. It is useful for mock-first adapter tests but is not Dataset-direct PostgreSQL acceptance. The separate adapter design/one-shot route remains untouched.
 - Hypothesis tested: a registered scratch root appearing after the previous host check would permit one clean official Dataset download to a new path. Cheapest discriminator: refresh host inventory/resources and the live host_action schema. Result: roots still absent and no supported storage-root operation exists. Strongest counterargument considered: free capacity might have changed or another existing mount may be available; current registered-root and resource responses expose neither, so that remains UNKNOWN and is not authority to write to an unregistered/unknown path.
 
-**Next executable action:** a host operator must expose/register an existing scratch volume/path through the supported host interface. Once visible, measure that root's actual free capacity and perform one clean official `zigomaro` Dataset download to a new destination, then minimum read-only PostgreSQL startup and several shared-CLI queries. Do not revive restore/parity/export gates, use the invalid blob, or add storage infrastructure from this window. Product acceptance remains open and `goal_done=false`.
+**Historical next action — superseded:** requesting a registered local scratch volume was based on the wrong execution location. Do not perform it. The real next action is the Kaggle Notebook execution described in the current override at the top. Product acceptance remains open and `goal_done=false`.
 
 ---
 
@@ -20,7 +43,7 @@
 This section supersedes the historical Stage-C, mounted-snapshot, restore, source-bundle and parity prerequisites below. Keep the older text as historical evidence only; it is not current acceptance.
 
 ### Product result
-Download the latest published `zigomaro/rkb-pg-checkpoints` Kaggle Dataset through the authenticated DevCoveer profile `zigomaro`. Use the PostgreSQL data contained in that Dataset directly as the queryable database. Start only the local PostgreSQL runtime mechanically required to open those data files. Do not create a separate PG service or revive the previous OpenCode-Lab restore pipeline.
+Attach the latest published `zigomaro/rkb-pg-checkpoints` Kaggle Dataset to the existing PG Lab Notebook and use the PostgreSQL data contained in that Dataset directly inside Kaggle Notebook compute as the queryable database. Start only the PostgreSQL runtime mechanically required there to open those files. DevCoveer is the control/push/readback route only; do not download the DB blob locally. Do not create a separate PG service or revive the previous OpenCode-Lab restore pipeline.
 
 Use the existing shared RKB CLI and existing `regional_knowledge.kaggle_search.fused_search` implementation. The CLI must accept one provider-neutral JSONL request shape:
 `{"query":string,"source_ids":string[]|null,"invocation_id":uuid}`.
