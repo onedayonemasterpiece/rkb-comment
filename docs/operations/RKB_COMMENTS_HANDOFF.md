@@ -126,6 +126,24 @@ Next action remains: identify the actual RKB consumer SDK/config binding and ope
 
 Worklog clarification append: `RKB_COMMENTS_WORKLOG.md`, commit `7acdfa508f8e59c01cc3899e9b4e517ddd2cae80`, blob `01d48d2d85f041bc5f9b783ddd45669f39fa1331`.
 
+### FIOO route and alias-source clarification — 2026-12-28T15:40Z
+
+Window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70` remains FIOO-only. Latest Slack evidence `1798472487.966589` in active root `1798468236.395289`; Global Driver + PG Steward remain with #395. No Main/PG worktree, Dataset or kernel scope touched.
+
+Current `events-bot-new` `origin/main` `b4730f870f83738fe6d0d1d2ce00df1d21b52855`, `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`: the existing ordinary `GoogleAIClient` selects active `google_ai_api_keys` rows by operator-configured `GOOGLE_AI_NORMAL_KEY_ENVS`, then uses the shared `google_ai_reserve` / mark-sent / finalize ledger around Gemini/Gemma text generation. `secrets_provider=None` resolves keys from process environment only; default `SecretsProvider` additionally searches Kaggle Secrets and private encrypted datasets, so do not adopt that fallback in RKB without an explicit source decision. Local limiter fallback switches default off and must remain off. The public method returns only `(response_text, UsageInfo)`; it does not expose function-call structure.
+
+This code is a top-level package in monolithic `events-bot-new`, not a separate private wheel in the inspected repository. Current RKB `pyproject.toml` has no such dependency, and complete RKB source/scripts scans show no `GoogleAIClient`, `google_ai` or `AI_RESOURCE_CONTROL` binding. The narrow `quote_proof.py` Flash-Lite call remains optional proof-only direct-key fallback; not the shared provider path.
+
+Current `ai-resource-control` `origin/main` `b3e155bc7aea2dd12841067a274210d359aa135b` / SDK `0.1.17`: `Control.acquire` is the Vault-wrapped central lease path for Live; `WorkloadAdmission` is separate bounded work admission and explicitly does not deliver provider keys, route models or invoke providers. The existing ordinary Google request ledger and the Live/workload resource tables remain separate.
+
+Google Cloud Gemini Platform currently lists Gemini 3.5 Flash-Lite and Gemma 4 26B A4B IT as function-calling models. Gemma's MaaS SKU is `gemma-4-26b-a4b-it-maas`, supports function calling and Standard PayGo, is Experimental, and requires the separate open-model user-access grant; it is not evidence that the RKB Developer API alias is authorized for Cloud MaaS. Official sources: https://docs.cloud.google.com/gemini/platform/models/tools/function-calling ; https://docs.cloud.google.com/gemini/platform/models/maas/google/gemma-4-26b-a4b-it ; https://docs.cloud.google.com/gemini/platform/models/maas/use-open-models . `GoogleAIClient` generic Gemma resolver appends `-it` unless the identifier already ends in `-it`; MaaS `-maas` route must not be blindly passed through it.
+
+Unresolved and not inferable from source: actual RKB consumer/account, exact operator-enrolled provider/account/model policies, authorized Developer API vs Cloud MaaS route, effective alias pool and whether an external runtime mount/binding exists. The registered RKB host config source `mcp_service_env` is not available; no env/secret values or policy rows were read. Owner-confirmed six keys are present; no claim that credentials are missing.
+
+Next discriminator: authorized read-only RKB consumer/provider/account/model-policy and deployed-client binding inventory; then, if it confirms the existing gateway route, add only a mock-first structured function-call adapter test while preserving the shared Supabase accounting path. No speculative task packet/READY row until that boundary is established. `RKB-FIOO-001` remains DISPATCHED; one-shot request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, job `45e8ba40-ae71-4248-9945-df21b6fa3f88`, exact lookup `Job not found` = delivery UNKNOWN; no retry or duplicate.
+
+Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `31a380e4d34dde0579810d5ac85528bf858bd86c`, blob `30a888500345a5c7beff18d3348157811cd1dd3a`.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
