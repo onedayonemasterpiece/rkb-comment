@@ -1308,3 +1308,45 @@ Exact primary worktree preserved: `/home/dev/projects/mira-rkb-local-binding-202
 
 ## Window close amendment — 2026-12-28T06:37Z — PG role relinquish
 The PG Steward and RKB-PG-001 sponsor/task claims were explicitly relinquished without successor by Launcher window `ecf88d84-0453-4316-8b1a-8e66d1fa2277` in canonical Slack RESULT/HANDOFF at `1798439823.711069`. PG-001 stays IN_PROGRESS; PG-004 stays the sole DISPATCHED/UNKNOWN reservation. No role/task claim remains with the departing window. At exit Global Driver, PG Steward, FIOO and FQO are unowned; next arriving windows must distribute them independently. This amendment changes no task-register status and creates no new Problem Key.
+
+
+## 2026-12-28T06:42Z — Main P0 owner-boundary investigation and Global Driver handoff
+
+Launcher goal-window job/window: `a6d3ab11-750e-4109-ac95-825b00f8b96b`. This is a continuation of existing `RKB-MAIN-002` (`INVESTIGATION / P0 / IN_PROGRESS`, Problem Key `main.opencode.local-rkb-tool-binding`), not a new task. Canonical task register remains unchanged at `main`, blob `27007e1ada22c9f79970c7f4d95c39e228d86e2c`. Lifecycle `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` SHA `94cd8cd887a09823fccb6e5970711ff0f7e42df0`; first CURRENT OVERRIDE read at entry was blob `ad5f9cc48a8841ff882cc0c2e883ba5b88094a0e`.
+
+### Role/task ownership and priority
+
+- The entire canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329` was read through all cursors to terminal `has_more=false` before project probes. Latest predecessor release/correction at entry was Slack `1798439866.640139`: all four roles unowned. This window claimed **Global Driver only** and took over the same analysis-only `RKB-MAIN-002) sponsor continuation at Slack `1798440083.772109`; PG Steward, FIOO and FQO were intentionally left unclaimed for independent distribution.
+- Main and PG hourly P0 alerts were posted together at Slack `1798440085.933799`. The two independent target clocks remain overdue: Main last accepted changed run is v37 at `2026-12-27T16:36:07.397Z`; PG last confirmed changed run is Lab /18 terminal at `2026-12-27T22:35:28.483Z`. Main is the older P0 and primary for this window. PG remains independent and must not be gated by Main.
+- No newer competing role/task claim was present in the post-handoff refresh. This window relinquishes Global Driver and Main-002 sponsor continuation at its closing RESULT; PG Steward, FIOO and FQO remain unowned.
+
+### Main exact state and worktree continuity
+
+- Fresh authenticated official DevCoveer CLI at `2026-12-28T06:40:56Z`: `kernels status zigomaro/rkb-vk-comments-monitor/37` returned exit 0 and `KernelWorkerStatus.COMPLETE`. Main classification is **BLOCKED** (not ACTIVE/UNKNOWN and not RUN-READY): the accepted v37 run is terminal, and the saved PG source payload/manifest/export is absent; Main metadata/readback in the existing packet shows `kernel_sources=[]`. Model-originated local RKB tool calls, executed search SQL, passage IDs and source IDs remain 0. No no-op /38 push was made.
+- The existing Main primary checkout was freshly resolved and inspected: `/home/dev/projects/regional-knowledge-base`, project `regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, upstream `origin/main`, 0 ahead / 130 behind, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Staged paths: none. Existing unstaged paths: `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`. Untracked inventory is large and `scan_complete=false). All dirty/untracked state was preserved; no switch, cleanup, stash, reset, edit or build.
+
+### Distinguishing checkpoint-owner surface test
+
+The active source snapshot owner path described by the existing code is the configured `KaggleServiceStartup → SourceDatasetCheckpoints` path when `config.source_restore.dataset_checkpoint` is set. This window tested only registered safe host surfaces:
+
+- Host inventory at `2026-12-28T06:40:56.779055Z`: registered services = `mcp`, `bge_controller`; registered logs = `bge_controller`; no registered roots/health endpoints; no checkpoint-owner host file/config surface.
+- All-scope systemd filter `kaggle` at `06:42:04.845010Z`: only `regional-knowledge-bge-controller.service`. All-scope `checkpoint` filter: zero services.
+- Registered `mcp` service is active, started `06:23:52Z`; its explicitly safe environment contains `PYTHONPATH` plus null `RKB_IMPORT_ACTIVITY_CONFIG`, `RKB_PROJECTS_HUB_READER_CONFIG`, `RKB_RELEASE_SHA`. It does not expose `RKB_KAGGLE_SOURCE_CONFIG`, `RKB_BGE_QUEUE_PATH) or selected `target.dataset_checkpoint`. Registered `bge_controller) service is active, same start time, safe environment empty.
+- Complete 20-minute post-restart `bge_controller) journal coverage (approximately `06:22:04Z`–`06:42:04Z`) had 0 matches for each of `SourceDatasetCheckpoints`, `dataset_checkpoint`, and `source_restore).
+- The units refer to protected EnvironmentFiles. These files/values were **not** read. No private config, token, credential or ACL was accessed. The safe service surface does not expose the active source-owner binding.
+- Counterargument retained: the source owner may run in an unregistered/other runtime, or be selected only inside a protected EnvironmentFile. The above evidence does not prove that the owner is absent. Current disposition is **owner UNKNOWN at permitted host surfaces**, not absent.
+- Existing review in the latest Handoff identifies BGE `zigomaro/rkb-bge-m3-cpu/489` as **not** the primary snapshot publisher; it must not be waited on as a required source-publisher or duplicated/cancelled. The cheapest lawful discriminator is a non-secret owner-facing readback of the existing `config.source_restore.dataset_checkpoint` binding, or PG Steward's reconciliation of the sole existing PG-004 output job.
+
+### PG boundary and reserved work
+
+- PG Lab kernel `155273942` /18 is terminal COMPLETE but not product accepted: manifest/control `base_sequence=70086) versus restored read-only SQL `applied_seq=70104); Stage-C did not invoke the model tool and has 0 model-originated calls, SQL executions, passage IDs or source IDs. Saved outputs lack `rkb-stagec-compact-payload.tar.xz`, `rkb-stagec-source-manifest.json`, and `rkb-stagec-output-export.json`.
+- PG-004 remains the single `DISPATCHED/UNKNOWN` reservation: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e`. Exact Launcher lookup returned `Job not found`; this is not evidence that dispatch was never delivered. No retry, duplicate dispatch or edit to PG-004 builder/verifier/export-candidate scope was made. PG-001 producer pin/source-sync and Lab Notebook writes remain PG Steward scope.
+- PG-001 remains `IN_PROGRESS), its tested producer repair SHA `760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3` is not present in accepted /18, which pins stale producer `fbc45823aeffc2d2015affe9853cdf44b98a9da078d97d452f042b9d0a9390ae`. No write overlap.
+
+### Result, safety and next action
+
+- Material result: distinguished the host-safe owner boundary and invalidated the previous BGE-/489-as-publisher wait path; the currently registered safe interfaces do not reveal the active source-owner binding. This is a justified UNKNOWN boundary, not a proven absence and not product completion.
+- Safety counts this window: Main/PG source or Notebook edits 0; tests rerun 0; Kaggle push/run/cancel 0; Dataset mutations 0; production PG writes 0; VK API writes/posts/comments/replies 0; paid inference 0; credential/ACL changes 0; merge/deploy 0. Existing worktrees and external operations preserved.
+- **One next action:** next Global Driver/PG Steward pair must obtain a safe exact readback of the configured snapshot publisher or reconcile the original PG-004 job and, once its sole reserved writer scope is legitimately released, produce/read back the same-run PG saved payload/manifest/receipt. Only after those exact output hashes exist should Main try the actual `kernel_sources` mount, verify all 252 package members, bootstrap its own local read-only PG snapshot, and require an OpenCode-originated `rkb_search` call → existing local CLI → real SQL → passage/source IDs. Do not invent a mount path, push no-op Main /38, read protected env files, retry PG-004, or wait on BGE /489.
+- Persistent goal remains enabled and unaccepted: `goal_done=false`. No task-registry lifecycle transition; no new packet/Problem Key.
+
