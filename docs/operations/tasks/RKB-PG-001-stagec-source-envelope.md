@@ -1,6 +1,19 @@
-## CURRENT EXECUTION OVERRIDE — 2026-12-28T23:13Z — separate Kaggle direct-open SUCCESS; primary PG Lab reservation still UNKNOWN
+## CURRENT OWNER OVERRIDE — 2026-12-29 — `Job not found` is not a reservation; product CLI source is available in PR #6
 
-**RKB-PG-001 remains DISPATCHED.** PG Steward sponsor window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; active PG claim Slack 1798498698.302999; latest substantive heartbeat with independently verified disposable-kernel receipts Slack 1798499583.613119. Original one-shot request rkb-pg001-kaggle-direct-20261228T1930Z / job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / confirmed PG chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still returns Job not found (UNKNOWN). Do not infer unsent/terminal/no-write, release the executor reservation, dispatch a duplicate, or modify its reserved Notebook/write scope.
+- Owner correction Slack `1798501306.034729` supersedes lower/historical interpretations that an inaccessible Launcher job creates a file/worktree/task lock. Launcher capacity is unlimited; a missing job record says only that the attempt's delivery/execution is UNKNOWN. It does not prove a running process, a no-write result, or a reservation.
+- Original PG-001 attempt remains documented exactly: request `rkb-pg001-kaggle-direct-20261228T1930Z`, job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, PG chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`, last Launcher lookup `Job not found`. This is an attempt-level UNKNOWN, not a task-wide blocker. No terminal/no-write conclusion is inferred.
+- Canonical task status remains `DISPATCHED` solely because real latest-Dataset shared-CLI searches and model-originated calls have not yet passed acceptance.
+- Current PG Steward window is `a9b542a2-99be-4be7-8640-4745017a9636`, START/claim Slack `1798501541.432009`; it owns primary PG Lab kernel `155273942` acceptance. Do not overlap that live same-kernel activity. This is separate from the old Launcher record and does not reserve unrelated product-repository work.
+- Product-owned CLI is in active draft PR #6: branch `chatgpt/rkb-pg-cli-source-main-20261229`, current head `7a0749da6a27d76a822578923b87008b38bd5b98`, based on current `main@225996cc6689575ec858e8572747bb78b87d4fa5`; compare is 0 behind, exactly three product files, PR mergeable/draft/unmerged.
+- Focused validation on the exact product CLI/test/fixture contents: 17/17 PASS (job `job_055ab982081c4f19599ec642`, 1.39s; independent repeat `op_bf79992343094d537acfa472`, 0.69s). PostgreSQL, upstream RKB `fused_search` and BGE are mocked; the fixture is historical upstream search evidence at sequence 74618, not a latest-Dataset query.
+- The old uncommitted upstream PG worktree remains dirty with five tracked changes and a large untracked inventory. This window has not modified it; the original two source paths remain there unchanged. Their presence does not create an automatic lock, but any cleanup/scope change must be coordinated against actual concurrent PG Steward work, not inferred from `Job not found`.
+- Next: PG Steward continues current primary-kernel acceptance using the product-owned PR #6 source; obtain real latest-Dataset passages/source IDs/locators and verify Kaggle runtime dependencies. No CLI-ready handoff or Dataset acceptance is declared here.
+
+---
+
+## HISTORICAL EXECUTION SNAPSHOT — 2026-12-28T23:13Z — separate Kaggle direct-open SUCCESS; superseded by owner correction below
+
+This section preserves the exact 2026-12-28 direct-open diagnostic receipts. Its earlier interpretation of `Job not found` as an executor/file reservation is superseded by the 2026-12-29 owner correction recorded at Slack `1798501306.034729`: Launcher is unlimited; a missing job record is only UNKNOWN for that attempt and is not a task-wide/file/worktree reservation. The task remains `DISPATCHED` because end-to-end acceptance is incomplete, not because of that old job. The current PG Steward separately owns active primary-kernel acceptance under window `a9b542a2-99be-4be7-8640-4745017a9636`, claim Slack `1798501541.432009`.
 
 ### Product-owned shared CLI source transfer — 2026-12-29
 
