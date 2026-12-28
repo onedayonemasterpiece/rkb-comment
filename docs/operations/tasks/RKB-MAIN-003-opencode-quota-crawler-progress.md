@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** DISPATCHED  
+**Status:** IN_PROGRESS  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -161,3 +161,12 @@ This attempt is READY for exactly one task-specific one-shot using the request_i
 - Slack correction/READY record: `1798429463.542009`.
 - This exact queued job is the only attempt 3 delivery. Reconcile only `9566c563-9dcc-4800-9757-add67461ab42`; do not start/continue/retry while queued/sent/uncertain/needs_review.
 - Status DISPATCHED, not IN_PROGRESS. Require actual delivery/model start and a task-specific `[TASK CLAIM RKB-MAIN-003]` after exact preflight before any write. Any failure to re-pass the corrected baseline must stop without writes.
+
+
+### Attempt 3 model start and task claim — IN_PROGRESS
+
+- Launcher job `9566c563-9dcc-4800-9757-add67461ab42` / request_id `e596f44e-a868-4de1-9568-a5e57ae6bb1c` is `sent`; exact `chatgpt_report(started)` receipt at `2026-12-28T03:46:54.971Z` confirms model_started_at; latest task status reports `execution=started`.
+- Exact task-specific Slack claim `[TASK CLAIM RKB-MAIN-003]` at `1798429585.044119`; exact `[CHANGE START]` at `1798429586.740929`.
+- Preflight evidence in the claim confirms actual DevCoveer project probe + guarded write/test + Slack availability; worktree path, main HEAD, tracked digest, corrected v37 SHA and focused test SHA all match; candidate path was absent before edits; required packet, AGENTS and skills were read.
+- Executor owns only `artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/`; Global Driver sponsor retains integration, launch/readback and acceptance. No candidate file had been written at the moment of claim.
+- Status IN_PROGRESS is now valid. Reconcile this exact job/chat and candidate-only scope; do not duplicate or self-execute.
