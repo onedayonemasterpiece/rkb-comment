@@ -2991,3 +2991,8 @@ Same window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; claims: PG Steward Slack 1
 - Product checkout /home/dev/projects/rkb-comment was not mutated or switched; prior known state remains main HEAD 96b3f48d5ea2747f29c63409ea4b52cc8c938851, clean, behind remote main at d5cfeae838e64903d7d7a5ef52a7a05cb33bf171 (9 commits at last exact probe).
 
 Goal scheduler status: rkb-comments remains enabled=true, state=active, interval_minutes=10; latest scheduled lane job reported separately as 923a1658-660f-41ed-8f6c-b2ebd8ae4840. This window's closure does not stop the persistent goal. Product acceptance remains incomplete; goal_done=false.
+
+
+## 2026-12-28T23:25Z — provenance boundary for disposable PG17 diagnostic kernels
+
+The two disposable Kaggle kernels (zigomaro/rkb-pg-pg17-runtime-fast-probe-20261229 and zigomaro/rkb-pg-direct-dataset-pg17-open-20261229) were already discoverable in the authenticated Kaggle kernel inventory when this window inspected them. Their official status/log/files and Notebook metadata/output receipts were read; this window downloaded only small JSON/log output artifacts. This window did NOT create/push/launch either kernel. The accessible Kaggle CLI readback did not surface push/run request IDs or Launcher job/window ownership for those existing runs; creator/launch operation attribution is UNKNOWN. Do not attribute those launches to window f0a8dba2-13ee-4bcc-932c-5da8769e1040. The evidence supports only the verified runtime/PG direct-open/read-only SQL result described above. Primary PG Lab 155273942 was not changed; original PG-001 reservation remains UNKNOWN/DISPATCHED.
