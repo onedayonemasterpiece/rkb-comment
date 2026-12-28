@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** DISPATCHED  
+**Status:** READY  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -19,7 +19,7 @@ A zero-cost text-model pool exhaustion must leave the affected post unassessed/r
 
 ## Exact observed defect and evidence
 
-The exact accepted Main v37 Notebook is 300,491 bytes, SHA-256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`. Its metadata pins monitor source commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74`; the exact canonical source at that commit is `prototype/vk_monitor.py`, Git blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`.
+The exact accepted Main v37 Notebook is 300,491 bytes, SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`. Its metadata pins monitor source commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74`; the exact canonical source at that commit is `prototype/vk_monitor.py`, Git blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`.
 
 In that exact source:
 - `collect_wall()` catches `TriageUnavailable`, stores `exc.reason` in `metrics["stop_reason"]`, and breaks the current page's triage loop (source lines 1661–1673).
@@ -106,7 +106,7 @@ Safety: VK writes/posts/comments/replies = 0; paid inference = 0; production PG 
 DONE only when the executable Notebook behavior is changed, the distinguishing regression and relevant suite pass, the exact candidate is sponsor-accepted, and the authorized Main runtime run proves the continued independent crawler/discovery progress with resumable quota-failed posts. Local builder/tests/docs alone are not DONE. If the source/test evidence disproves the behavior or an existing runtime mechanism already satisfies it, return an evidence-backed NO_CHANGE proposal to the sponsor; do not manufacture a Notebook edit.
 
 **Created:** 2026-12-28T03:18:45.251Z  
-**Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`  
+**Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`  
 **Baseline monitor source:** `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` / blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`  
 **Baseline focused tests SHA-256:** `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`
 
@@ -121,7 +121,7 @@ A separate desktop/Маяк ChatGPT conversation is available as a candidate exe
 
 **Mandatory executor preflight before any write:**
 - Confirm the new chat actually exposes `mcp__Codex_DevCoveer__project_probe` and the required write/test capabilities, plus canonical Slack posting. Do not infer this from device status or from another chat's tools.
-- Confirm the exact project checkout `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, expected v37 Notebook SHA `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`, focused-test SHA `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`, and that candidate path `artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/` is absent.
+- Confirm the exact project checkout `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, expected v37 Notebook SHA `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`, focused-test SHA `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`, and that candidate path `artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/` is absent.
 - Re-read the canonical packet and both required simplicity/debugging skills. Preserve all unrelated dirty/untracked paths byte-for-byte.
 - After delivery and model start, if and only if preflight passes, post `[TASK CLAIM RKB-MAIN-003]` and then `[CHANGE START]` to the canonical Slack thread before editing. If any capability or pin fails, make no write and report the exact blocker; sponsor then restores BLOCKED with the attempt evidence.
 
@@ -137,3 +137,17 @@ This attempt is READY for exactly one task-specific one-shot using the request_i
 - Slack READY/dispatch notice: `1798429270.772789`.
 - This exact queued job is the only attempt 2 delivery. Poll/reconcile only `c7d6fe48-61c0-42ae-951e-df7f665699a6`; do not call start/retry/continue again while queued, sent, uncertain or needs_review.
 - Status is DISPATCHED, not IN_PROGRESS. Wait for actual delivery/model start and a task-specific `[TASK CLAIM RKB-MAIN-003]` only after successful preflight. If exact delivery becomes proven not-sent (blocked/expired/failed), preserve these IDs and correct only the concrete delivery cause before a new one-shot. No self-execution.
+
+
+### Attempt 2 terminal preflight result and baseline correction
+
+- request_id `05e07d53-1432-4c87-981d-637cb8b5a154`, Launcher job `c7d6fe48-61c0-42ae-951e-df7f665699a6`, chat `6b31da7d-adb4-83eb-b10e-3e2212b35beb`.
+- Model posted `[BLOCKED RKB-MAIN-003]` at Slack `1798429373.174869`: exact project path, branch/HEAD, tracked digest, required DevCoveer+Slack tools, and focused-test baseline all matched; candidate directory remained absent. It stopped before any task claim, change start, file write, test, build or provider action.
+- The only blocker was a typo in this packet's v37 Notebook baseline field: packet said `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`. The actual exact file is `300491` bytes / SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`. The canonical implementation index and root Worklog contain `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae` (11 independent occurrences across the three canonical main documents: index, Worklog, Handoff); the exact local file SHA256 readback also equals `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`. The accepted source commit/blob remain unchanged. Therefore this is a packet transcription error, not a changed Notebook.
+- Corrected every occurrence of the packet-only typo to `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`. No baseline weakening: exact file SHA, size, test SHA and worktree/digest remain mandatory.
+- Attempt 2 remains terminal BLOCKED with all IDs preserved. Do not retry its job or chat.
+
+### Attempt 3 — READY after correcting the verified packet pin
+
+**New request_id:** `e596f44e-a868-4de1-9568-a5e57ae6bb1c`  
+**Status:** READY; this is the single corrective retry for the proven pre-write packet typo. The distinct desktop executor must repeat the exact preflight against the corrected packet and post the task claim/change start before any write. Scope, regression, candidate path and safety limits are unchanged. If any pin/capability now mismatches, stop without writes and return BLOCKED; do not make a fourth attempt without resolving that new cause.
