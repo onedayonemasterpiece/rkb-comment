@@ -21,10 +21,10 @@ Do not gate local Dataset queries on Publisher investigation, journal replay, `p
 - Current task worktree remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. The only files edited by this current CLI change are the CLI and its focused tests; existing dirty files/untracked artifacts were preserved and nothing was staged or committed.
 
 ### Next action and acceptance
-1. Reconcile the sole ongoing Kaggle download; wait for that exact process to exit (do not duplicate it), then verify the completed blob's exact published byte size and SHA256.
-2. Use minimal safe TAR extraction of the downloaded physical data only, then start a compatible PostgreSQL 17 runtime if one is made available. Do not invoke backup verification, restore/promotion, journal replay or sequence parity checks.
+1. Preserve the invalid local artifact as evidence. Make at least about 20 GB of temporary storage available (or provide a separate scratch volume), then perform one clean official zigomaro download to a new path; no concurrent download to an occupied path.
+2. Use minimal safe TAR extraction, then validate actual PostgreSQL 17 + vector runtime behavior. Local candidates exist, but the available pgvector image is 0.8.2 while the current data reports 0.8.4; test actual compatibility rather than adding a speculative version gate. Do not invoke backup verification, restore/promotion, journal replay or sequence parity checks.
 3. Run several real read-only CLI queries against that Dataset database and confirm actual book/document IDs, passage/source IDs, excerpt text and page locators. Then verify model-originated calls from OpenCode, Gemini and Gemma through this same CLI in their own turns.
-4. Until a compatible PostgreSQL runtime and the Dataset query are proven, keep `RKB-PG-001` IN_PROGRESS/P0; tests, local search-service evidence, a downloaded partial file or provider COMPLETE are not acceptance. `goal_done=false`.
+4. Until the real Dataset-backed CLI and model-turn results are proven, keep RKB-PG-001 IN_PROGRESS/P0; CLI tests, local search-service evidence, invalid download artifacts or provider COMPLETE are not acceptance. goal_done=false.
 
 # OWNER SCOPE OVERRIDE — 2026-12-28 (supersedes the historical restore/Stage-C acceptance below)
 
