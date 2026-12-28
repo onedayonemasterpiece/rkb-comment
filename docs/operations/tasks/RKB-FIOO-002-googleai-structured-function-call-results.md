@@ -152,3 +152,9 @@ This is sufficient to move from BLOCKED to READY and dispatch one task-specific 
 - Initial Launcher result: `status=QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`.
 - Preserve the prior blocked attempt and preflight IDs above. Do not retry or duplicate this queued job. Reconcile this exact job only.
 - Keep task status `DISPATCHED` until exact status confirms delivery and model start and the executor posts `[TASK CLAIM RKB-FIOO-002]` in the canonical Slack thread.
+
+### Delivery readback — 2026-12-28T18:35Z
+
+- Exact `chatgpt_task_status(job_id=88ec2f6a-bbce-4fca-88a1-537c1c26df58)` returned `status=SENT`, `execution=awaiting_confirmation`, chat `6b32abf0-b374-83eb-9d55-49c48970ef08`, delivery reported `2026-12-28T18:35:36.273Z`.
+- Launcher message confirms new chat created via Send button. Model start confirmation is still pending; no task-specific Slack claim observed yet. Keep `DISPATCHED`, do not infer `IN_PROGRESS` from delivery alone.
+- Next: reconcile only this exact job until model start and task-specific Slack claim appear; do not dispatch another attempt.
