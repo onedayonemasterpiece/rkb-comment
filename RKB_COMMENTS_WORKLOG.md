@@ -2091,3 +2091,32 @@ Strongest counterargument: live policy rows, service binding, or an external pac
 
 No provider inference, paid request, environment/key-value read, controller bypass, DB/Dataset/VK mutation, code edit, dependency install, test run, task-index lifecycle change, Main/PG worktree access or PR/merge/deploy occurred. `RKB-FIOO-001` remains `DISPATCHED`; its single request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1` / job `45e8ba40-ae71-4248-9945-df21b6fa3f88` still resolves to `Job not found`, which leaves delivery UNKNOWN. No retry or duplicate.
 
+
+## 2026-12-28T15:36Z — #395 terminal Dataset integrity, PG17 image discovery and Main-004 disposition
+
+### PG / failed download terminal readback
+- The sole surviving official Kaggle process (PID 2851079, start 2026-12-28T14:47:41Z) is now exited; read-only /proc inspection at 15:32:44Z found no process with the target inode open. No second downloader remains.
+- Target artifacts/pg-dataset-direct-read-20261228T1442Z/pg-a100f...690f.blob, inode 3156526, final size 10,096,232,448 B; .kaggle-partial marker persists at 73 B. Provider listing + local manifest state 9,238,497,280 B and expected blob SHA256 27813df60fa033009baf8f1f1525a43a1d35cef1282df45a7a04b7dee9fc6467.
+- Full streaming SHA256 computed in 98.681s, 8 MiB blocks, no size/mtime change during hash: 265443c298b37703beb4d9943344a3f1d854613c4262fb9a030d1a1ba2facaa8. File SHA API rejected >size limit; streaming script artifacts/hash_failed_dataset_blob_streaming_20261228.py SHA256 1d4582c1b4838d923c04aac7eea95d5fa8092f25569bde6fad8681087abb771a, operation op_103626ef3d53b40f54193da6.
+- Read-only TAR structure inspection: archive size 10,096,232,448 B; tar parser stopped at offset 5,338,940,928, leaving 4,757,291,520 trailing bytes; 1,031 members (1,028 regular files, 3 directories), regular data size 5,337,355,167 B, no duplicate/unsafe paths; PG_VERSION says 17, backup_manifest SHA matches local manifest, but global/pg_control is absent. The Dataset expects 1,766 files and 9,235,772,989 unpacked bytes. This is not a usable PG data tree. TAR inspection operation op_8a8673a0cba109159db076c7; no extraction/query was done.
+- The same-output duplicate download race was mitigated earlier: old PID 2848688 stopped only after exact PID/start/argv/parent/cwd/inode/offset recheck; surviving PID later exited. No file was deleted/overwritten, no new download started. The failed artifact remains preserved.
+- After hashing, disk free was 10,023,202,816 B. Keeping the failed file and making a clean 9.238 GB download plus 9.236 GB unpacked PG tree requires roughly 18.5 GB temporary free capacity plus startup headroom; current free space is short by at least 8.5 GB. No second download or TAR extraction is safe without additional storage or explicit disposition of the failed artifact.
+
+### PG17 runtime candidate inventory
+- Docker is available. Local postgres:17-alpine image reports PostgreSQL 17.11, but has no pgvector extension files.
+- Local pgvector/pgvector:0.8.2-pg17 image contains PostgreSQL 17.10 and pgvector 0.8.2 (vector.control default_version=0.8.2). The Dataset manifest reports PostgreSQL 17.11 / pgvector 0.8.4. This image is an unvalidated candidate, not an acceptance result or an imposed version gate.
+- Runtime image inspection used one-shot docker run --rm; no database container was started and no files/database were changed. No active RKB PG container was present.
+- Active host bge_controller has no registered listener/endpoint; current worker route is remote Kaggle. Local system Python has psycopg 3.3.6 but no Torch/Transformers/tokenizers. Encoder runtime remains UNKNOWN.
+- Minimum next step: preserve failed artifact; provision a separate scratch volume or free at least about 20 GB; perform one clean authenticated zigomaro Dataset download to a new target; then minimal TAR extraction and actual PG17 + vector runtime test. Reuse an existing local image if its actual behavior is compatible; do not install packages or introduce a new PG service without an observed need.
+
+### Main / RKB-MAIN-004 blocked executor disposition
+- Implementation one-shot request rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z / job 00d2270c-0ec6-4dbe-a6c9-626a89180455 reached Фрегат. Executor claim posted Slack 1798471949.355929; terminal [CHANGE RESULT RKB-MAIN-004] posted Slack 1798471962.421739.
+- Exact Main baseline was revalidated: branch main, HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. Dirty tracked files preserved: AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py; 158 untracked paths, inventory scan incomplete.
+- Executor preflight found host runtimes=[]; node, npm, bun, opencode, tsx, @opencode/plugin probes denied as not registered; Main .opencode/, tests/opencode/, package.json, package/lock manifests, tsconfig.json, node_modules absent. It stopped before edits: changed paths none, diff 0/0, no commit, no task-created files, tests NOT RUN (0/0).
+- Canonical Main-004 packet is present on main; separate design-stage Launcher job a212f581-967d-477d-8867-7e54f8959cf7 returns Job not found, exact Launcher history UNKNOWN. The implementation task is now BLOCKED, not IN_PROGRESS/DONE. Canonical index row and packet status updated on main. No retry/duplicate; no runtime installation/dependency/framework attempted.
+- Cheapest next action: make an already-installed Node + OpenCode plugin runtime available as a registered DevCoveer runtime in Main executor environment, or designate an existing supported runtime; refresh baseline and rerun exact preflight after that capability exists.
+
+### Result / boundary
+- PG provider-neutral shared CLI/test increment remains 19/19 PASS (operation op_7aa14473dcb03411dd385f2a), but no real Dataset-backed query or returned passage/source IDs.
+- Main v37 remains COMPLETE only for crawler/triage and BLOCKED for model-originated RKB tool calls; no Notebook push/run in this window.
+- No PostgreSQL query/mutation, Dataset mutation, VK write, credential/ACL change, provider inference, controller bypass, package install, Main source/Notebook change, PR merge or deploy. goal_done=false.
