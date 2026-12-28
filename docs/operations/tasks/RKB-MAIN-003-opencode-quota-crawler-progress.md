@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** DISPATCHED  
+**Status:** BLOCKED  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -78,6 +78,17 @@ Executor must post `[TASK CLAIM RKB-MAIN-003]` only after the one-shot delivery 
 - Launcher `job_id`: `71d99239-745c-48cd-b4cc-b161c48d1425`
 - Initial delivery: `queued`, execution `not_started`; `chat_id` and direct chat URL not yet assigned.
 - One dispatch only. Poll/reconcile this exact job; do not repeat it.
+
+## Dispatch attempt and exact blocker — 2026-12-28T03:21Z
+
+The single task-specific one-shot was delivered and the model started, but its terminal model result is **blocked before any write**:
+- request_id: `8b8ba62e-51e5-4afe-bd1f-0c55d91f0030`
+- job_id: `71d99239-745c-48cd-b4cc-b161c48d1425`
+- delivery: `sent`; model_status: `blocked`; execution: `blocked`
+- chat_id / URL: `6b31d586-2158-83ed-8d5a-08ecd7e7a98e` / https://chatgpt.com/c/6b31d586-2158-83ed-8d5a-08ecd7e7a98e
+- exact terminal reason: this Fregat ChatGPT context has no Codex DevCoveer `project_probe` or project read/write/test tools, the required `/home/dev/projects/regional-knowledge-base` worktree is absent, and no Slack action is available. Packet, simplicity skill and project AGENTS could not be read there. The model confirms **no workspace files written**, no provider/Kaggle/Dataset/VK/production side effects; no [TASK CLAIM RKB-MAIN-003] was posted.
+- No second dispatch was submitted. Task reservation is released because exact terminal report proves no changes and no task claim exists. The task is now BLOCKED pending a compatible distinct executor context.
+- **Decision / owner action required:** provide/enable a distinct executor context that has the exact Main worktree, Codex DevCoveer project probe plus write/test capability, and canonical Slack access. After that capability exists, the sponsor may launch one new idempotent one-shot with a new request_id. Creator self-execution is not a substitute.
 
 ## Sponsor integration and acceptance
 
