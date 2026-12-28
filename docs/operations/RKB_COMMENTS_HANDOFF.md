@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2026-12-28T23:39:29Z — FIOO-002 actively unblocked and dispatched
+
+- FIOO role held by this window under Slack claim 1798500932.206399; heartbeat 1798500996.163869. Prior FIOO relinquish 1798500111.663079. PG Steward remains held by separate window claim 1798500366.740629; Global Driver last relinquish 1798500843.890229.
+- Canonical packet update commit 07f4212c4f528f13c39e0836c1f824a608713f45 adds unique non-empty bootstrap Source Handoff + managed_worktree adopt route from exact events-bot-new origin/main SHA b4730f870f83738fe6d0d1d2ce00df1d21b52855. Existing handoff src_6cbade2210d3864cca5462c5 has 16 unique changes; do not reuse. Dirty root and all old worktrees remain untouched.
+- A base-only stage_source_handoff attempt was rejected: 'base-only handoff is no longer exact and clean'. Prior Direct Ops operation op_6040f2fabb441cb6257492ca remains outcome_unknown; do not replay request key rkb-fioo-base-inspect-20261228T2118Z.
+- FIOO-002 is DISPATCHED on canonical main: request rkb-fioo002-owner-unblock-20261229T0115Z, job aed7a5af-75bc-46ef-8c1a-80e17c7ab81c. Latest exact status QUEUED / not_started / chat_id null on device Маяк. No task claim or source edits yet; do not duplicate. Packet dispatch receipt commit fb36dac2da7c8a9f9e998f1782f3f7256ed79a6f; index dispatch commit 838b7295c6d1395c15ae48a0dbaebcd4820361f7.
+- Read-only source confirms _attempt_generate owns reserve/mark_sent/provider/finalize and _call_provider discards function-call parts in text-only extraction; tool-only results hit empty-response guard. No source/test/provider/Notebook/Dataset/DB/ACL/credential changes in sponsor window.
+- Next action: reconcile exact job aed7a5af-75bc-46ef-8c1a-80e17c7ab81c; after delivery/model start verify task claim and exact-base adopt, then review/test/accept. Persistent goal active; goal_done=false.
+
+---
 ## CURRENT OVERRIDE — 2026-12-29T01:09Z — FIOO audit result and role relinquishment
 
 - FIOO-only window/job: 923a1658-660f-41ed-8f6c-b2ebd8ae4840; claim Slack 1798499330.629009; substantive heartbeats 1798499581.000699 / 1798499720.277919; RESULT/HANDOFF/relinquish Slack 1798500111.663079.
