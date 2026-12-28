@@ -14,6 +14,15 @@ No source/worktree/Notebook/Dataset/DB/VK/provider/credential/ACL mutation; no t
 
 Role handoff: this window relinquishes Global Driver without successor. PG Steward, FIOO and FQO are separate scopes; do not infer a successor from this handoff. The next window must independently reconcile the four roles and take only the next unheld role it owns.
 
+
+### Concurrent FIOO role update — 2026-12-28T16:38Z
+
+Launcher persistent-goal window/job `3e3af663-0bd9-4184-83bd-dced32179c41`; FIOO-only role claim Slack `1798475708.322919`; substantive evidence/heartbeat `1798475852.410439`. Global Driver was explicitly relinquished by the Main-only window at Slack `1798475872.060469`; PG Steward's last substantive heartbeat remains `1798475130.794069` and is stale (>5m); FQO remains without an open task. FIOO does not take Main or PG. The next arriving window should independently reconcile; PG has the older overdue liveness clock, while Main was just relinquished.
+
+FIOO source-level result is recorded in the root Worklog section `2026-12-28T16:38Z — FIOO / shared Gemini-Gemma controller route audit` (commit recorded on this Worklog update). In brief: `events-bot-new/main` declares six normal-pool alias names; its current model-specific pool map explicitly covers only Gemini 2.5 Flash and 3.6 Flash, leaving Gemini 3.5 Flash-Lite and Gemma 4 26B on the normal pool when the caller uses that configured pool. The shared client performs registry-backed reserve/mark-sent/provider/finalize and fails closed on incomplete registry metadata. Official Google Gen AI SDK docs confirm manual function-call return via `response.function_calls` and list Gemini 3.5 Flash-Lite / Gemma 4 26B A4B IT as supported function-calling models. The existing `GoogleAIClient` source still returns text+usage only and drops function-call parts; this matches existing child `RKB-FIOO-002`, which remains BLOCKED pre-edit with no duplicate dispatch.
+
+Not proven: live RKB consumer construction/account/model policy; current active controller alias→Cloud-project and ledger rows; current runtime quota/usage; actual RKB-originated same-turn CLI result. Source config/migrations and unrelated consumer historical smokes are not live RKB acceptance. No provider traffic was sent and no secret values were read. Parent `RKB-FIOO-001` remains DISPATCHED/UNKNOWN (one-shot request/job preserved); the product goal remains incomplete.
+
 ---
 
 CURRENT OVERRIDE — 2026-12-28T16:22Z — Global Driver / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
