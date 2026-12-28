@@ -2062,3 +2062,32 @@ Do not dispatch a speculative implementation or issue provider calls until a rea
 
 `RKB-FIOO-001` remains `DISPATCHED` and its one-shot delivery remains `UNKNOWN`: request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, job `45e8ba40-ae71-4248-9945-df21b6fa3f88`; latest lookup `Job not found`, prior exact receipt `QUEUED`/`not_started`, no chat ID. No retry or duplicate. Keep this investigation open; next action is authoritative read-only RKB consumer/policy/installed-client inventory, then choose the smallest mock-first adapter task if the existing path supports it.
 
+
+
+### FIOO route and alias-source clarification — 2026-12-28T15:40Z
+
+Window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`; FIOO only. Latest Slack evidence in `C0C8RT9JB2P`, root `1798468236.395289`, reply ts `1798472487.966589` (15:41:27Z). Main + PG remain with #395; no role or worktree overlap.
+
+### Existing ordinary Google client, alias mapping, and secret-source boundary
+- `events-bot-new` remote `origin/main` remains `b4730f870f83738fe6d0d1d2ce00df1d21b52855`; `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`; `google_ai/secrets.py` blob `fbc47f15fc1eacabc80c8a648c5f3960d74b1376`.
+- `GoogleAIClient` constructor supports `secrets_provider=None`, `default_env_var_name`, and `reserve_key_envs`. With no explicit default env, `reserve_key_envs` reads `GOOGLE_AI_NORMAL_KEY_ENVS`, resolves only matching alias metadata in the `google_ai_api_keys` registry, and leaves selection/accounting to the shared `google_ai_reserve` / mark-sent / finalize path. `_default_env_aliases` accepts compact and underscored variants such as `GOOGLE_API_KEY2` and `GOOGLE_API_KEY_2`.
+- `_get_api_key` resolves through `os.environ` only when `secrets_provider=None`; supplying the default `SecretsProvider` adds fallback to Kaggle Secrets and private encrypted datasets after env lookup. For RKB, do not instantiate that default fallback chain without an explicit source decision; this is not needed to use the existing Supabase accounting path. No alias values were read.
+- The normal gateway's local-limiter fallback is disabled by default (its opt-in environment switches default to `0`). It must remain off; don't enable fallback or create another limiter.
+- `GoogleAIClient.generate_content_async` still returns only `(response_text, UsageInfo)`. `google_ai/client.py`/`google_ai` scans found no function-call structure extraction/return; it extracts text, and the known `UNEXPECTED_TOOL_CALL` finish condition is not a structured tool execution path. The current gateway is a candidate ordinary text route, not a model-originated RKB tool-call adapter.
+- This code is a top-level `google_ai` package in monolithic `events-bot-new`, not a separately published installable private wheel in the inspected repository. `regional-knowledge-base/pyproject.toml` has no dependency, and RKB source/scripts have no import/wiring. A safe package/source reuse and deployment boundary remains UNKNOWN.
+
+### Model/API route distinction
+- Current official Google Cloud Gemini Platform docs list Gemini 3.5 Flash-Lite and Gemma 4 26B A4B IT among models supporting function calling (`https://docs.cloud.google.com/gemini/platform/models/tools/function-calling`).
+- The Google Cloud Gemma 4 model card identifies the MaaS model ID as `gemma-4-26b-a4b-it-maas`, supports function calling and structured output, offers Standard PayGo, and currently marks the model Experimental (release date April 3, 2026): `https://docs.cloud.google.com/gemini/platform/models/maas/google/gemma-4-26b-a4b-it`.
+- The MaaS guide states that managed open models use Gemini Platform managed API endpoints and require the customer to grant user access before use: `https://docs.cloud.google.com/gemini/platform/models/maas/use-open-models`. This is a distinct Google Cloud / PayGo entitlement and route; do not infer it from Developer API aliases.
+- `GoogleAIClient._resolve_provider_model` generically appends `-it` to `gemma-*` identifiers unless they already end with `-it`. Therefore the MaaS SKU's `-maas` suffix is not safely passed through this generic model resolver; a distinct route/model mapping would have to be explicitly evidenced and tested. No route was invoked.
+
+### Updated hypothesis and unresolved evidence
+The closest existing ordinary Gemini/Gemma text path is `GoogleAIClient` plus its existing Supabase request ledger and alias selection. A correct adapter still needs to preserve model-issued function-call parts and send the tool result back into the same provider turn, while each provider route continues to be quota-accounted. `ai-resource-control.Control.acquire` remains the central Vault-wrapped key route for Live, while `WorkloadAdmission` is separate bounded work admission; neither changes the ordinary gateway's text-only contract.
+
+Still UNKNOWN: the actual RKB consumer name/account, effective non-secret provider alias mapping, operator-enrolled Google provider/account/model policies, whether the Gemini Developer API route is authorized, whether Cloud MaaS access is granted for Gemma, and where the monolithic `google_ai` client is installed/available to the RKB MCP runtime. Registered RKB host configuration has no `mcp_service_env` source; no service env values, key values, or policy row data were read. The six provider keys remain owner-confirmed present; this work has not claimed they are missing.
+
+Strongest counterargument: live policy rows, service binding, or an external package mount may exist outside the scanned RKB source and registered config surfaces. The next distinguishing step is an authorized read-only inventory of RKB consumer/account/model policy + deployed package/alias binding. Only then should a small mocked structured-tool adapter test be registered, using the existing request ledger with local fallback OFF. No implementation packet/READY row was created because the exact consumer/runtime/policy route is not yet established.
+
+No provider inference, paid request, environment/key-value read, controller bypass, DB/Dataset/VK mutation, code edit, dependency install, test run, task-index lifecycle change, Main/PG worktree access or PR/merge/deploy occurred. `RKB-FIOO-001` remains `DISPATCHED`; its single request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1` / job `45e8ba40-ae71-4248-9945-df21b6fa3f88` still resolves to `Job not found`, which leaves delivery UNKNOWN. No retry or duplicate.
+
