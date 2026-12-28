@@ -1940,3 +1940,26 @@ Launcher request `goal-rkb-comments-comments-390`; job/window `998a3ba2-a68e-4ec
 - The same run receipt's logical triage summary is 28 posts: keep=4, maybe=7, exclude=9, triage_error=8. Therefore 9 raw quota attempts cannot be equated 1:1 with 8 logical triage errors; specifically, the raw records place all nine quota attempts under one context (post 3479). Do not attribute the other logical errors to specific raw attempts or models without evidence.
 - Catalogue context is not runtime proof: the saved inventory describes 93 chat models and 9 zero-text-cost candidates. Its prices/capability flags do not prove actual billing, tool-call use or provider-controller accounting. Billing/cost reconciliation and Gemini/Gemma route acceptance remain UNKNOWN.
 - FIOO disposition: this independent review strengthens the OpenCode baseline ledger but does not close RKB-FIOO-001 and does not satisfy multi-provider acceptance. Next FIOO step remains exact reconciliation of the one existing task job; only after delivery/start and task-specific claim should its executor continue the alias-only six-key/controller route matrix and mocked shared-CLI adapter test path. No code change, provider API/inference call, credential read, database mutation, Kaggle operation, VK write, merge or deployment occurred.
+
+
+## Window FIOO evidence — 2026-12-28 15:18Z
+
+Launcher window/job: `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70` (comments lane).
+Role: FIOO only. Slack role claim: `1798470689.920229`; evidence heartbeat: `1798471115.524809` in `C0C8RT9JB2P`, root `1798468236.395289`.
+
+### Product finding
+The current `ai-resource-control` source establishes a reusable workload-admission primitive, but not a ready Gemini/Gemma text provider route for RKB. This is an integration-boundary finding, not evidence that credentials are absent.
+
+- Shared controller checkout: `/home/dev/projects/ai-resource-control`, `main@cf2792ee99a4adbcd01055205597fbecd161d9e0`; tracked digest `2bdc2dc25c73ba08d429da0c35474de945a48563f72724d4fd9c976dc15db4af`. Existing modified path `src/ai_resource_control/client.py` and untracked files were left untouched.
+- `src/ai_resource_control/workload.py`, SHA256 `6fb2b990fd15e0298e2829c15984d757c380f0ef64f1cb5f88ae52ba7193abf2`, package 0.1.15: `WorkloadAdmission` does bounded `workload_reserve` / `workload_send` / `workload_finalize`; module contract explicitly excludes key delivery, model routing and provider calls.
+- `docs/research-workloads.md`, SHA256 `34b546fa654edb3761d30d171a9a35c9b5e3c7527968c6ad09c0c715f66817ca`: documents OpenCode, GigaChat and optional native Codex consumers; policies are operator-enrolled for the actual provider/account/model; absent policy does not permit unmetered fallback.
+- `README.md`, SHA256 `a9e2de2fd84c74252ba799d6f8a7fc5db98759ad8bc8bad83262638bed036afd`: six canonical Google credentials are described as Vault-backed; current consumer mappings are keys 1–4, keys 5–6 are central reserve rather than consumer fallback. This does not establish that keys are missing; RKB-specific secure binding and policy remain unverified.
+- RKB host inventory at `2026-12-28T15:16:35Z`: registered services `bge_controller`, `mcp`; `config_presence` registry contains only `archive_grant_path`. Querying `config_presence(source=mcp_service_env, ...)` returned `denied: source is not registered`; no secret values were read. No resource-controller runtime/config binding was evidenced by the registered inventory.
+- DevCoveer OpenCode model catalogue lists `codex`, `atria`, `groq`, `nvidia`, `opencode`; this catalogue is not the Google resource authority and does not prove Gemini/Gemma unavailable.
+
+### Hypotheses, counterargument, disposition
+Supported hypothesis: `WorkloadAdmission` can provide the existing shared quota admission for future text/tool attempts, but a Gemini/Gemma caller still needs a secure provider adapter/key binding and an operator-enrolled policy for its exact provider/account/model. Counterargument: an RKB consumer binding may exist outside the inspected registered runtime/config surfaces; current evidence cannot exclude it. No provider API call, inference, code mutation, credential-value access, controller bypass, DB/Dataset/VK mutation, or Main/PG worktree overlap occurred.
+
+Disposition: keep `RKB-FIOO-001` open and its lifecycle state unchanged. Its sole one-shot (`request_id=f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, `job_id=45e8ba40-ae71-4248-9945-df21b6fa3f88`) still reads `Job not found`; delivery stays UNKNOWN and must not be retried or treated as proven unsent. No task row or packet lifecycle transition was made.
+
+Next discriminating action: identify the actual RKB consumer's installed shared SDK/config binding and operator-enrolled workload policy rows for the intended Gemini and Gemma provider/account/model; then validate one same-turn function-call roundtrip through that existing admission path, without direct-key bypass. Global Driver #394 and PG Steward #395 remain independently active; FQO was not taken.
