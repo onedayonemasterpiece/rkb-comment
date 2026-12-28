@@ -2,6 +2,15 @@ CURRENT OVERRIDE — 2026-12-28T21:04Z — PG Steward window closed; v20 Kaggle 
 
 ## Owner correction — product repository and workspace boundary (2026-12-28)
 
+## CURRENT OVERRIDE — 2026-12-28T21:54Z — clean rkb-comment checkout is registered in DevCoveer
+
+- Canonical local checkout now exists at `/home/dev/projects/rkb-comment`; DevCoveer `find_projects` resolves exact project `rkb-comment` to this path. No separate registration record was required: DevCoveer discovers direct Git repositories under `/home/dev/projects`.
+- Clean root baseline: origin `https://github.com/onedayonemasterpiece/rkb-comment.git`; branch `main`; HEAD and fresh `origin/main` both `098ca028aa65597a6e9e569a0b7e31a64bf4307f`; DevCoveer tracked workspace digest `3d12e72415f1b653d24679627d6edbff5bae74a248cc5c4b8254d29858682b80`; `git_state` complete/clean/scan_complete with no staged, unstaged, untracked or conflicts; exactly one tool-addressable root worktree on `main`.
+- Exact `rkb-comment` feature refs were fetched without checkout: #1 `chatgpt/restore-kaggle-control-plane-20261222`=`87104d0ae2f167ca8db61b398fa92d13c5402f04`; #2 `chatgpt/rkb-same-run-search-20261227`=`7730a1c0579fd639462e0c7e0225574c19c3acc3`; #3 `chatgpt/task-first-implementation-flow-20261227`=`e921d927e59d7235179e934a0a7460fee308e635`. No remote branch moved; no PR merged or rebased.
+- Exact DevCoveer executor task `dvt_1a0133dcc290403996508da494e209ad`; task did only absence check, authenticated clone/fetch and verification; no upstream RKB files or worktrees were changed. Full evidence is appended in root Worklog section `2026-12-28T21:54Z`.
+- This override supersedes the earlier statement that local `rkb-comment` checkout is absent. Next work may use `project="rkb-comment"` directly. Keep `/home/dev/projects/rkb-comment` clean on `main`; create separate registered worktrees from this repository for PR/code work. The upstream `regional-knowledge-base` remains a separate dependency and is not an RKB Comments write target.
+
+
 ## RKB-MAIN-004 scope correction — 2026-12-28
 
 - `RKB-MAIN-004` is now `BLOCKED` in the canonical task index. Its former target `regional-knowledge-base` is superseded; its implementation belongs only in `rkb-comment`. The exact original request/job remain preserved, with delivery/executor terminality `UNKNOWN`; do not duplicate or write to upstream RKB.
