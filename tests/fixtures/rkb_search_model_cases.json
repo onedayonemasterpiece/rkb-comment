@@ -57,7 +57,17 @@
           "value": "Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840)",
           "derived_from_record_metadata": true,
           "note": "Human-readable citation label assembled from retained author/title/year fields; not a captured raw CLI bibliography field."
-        }
+        },
+        "fused_search_source_provenance": {
+          "catalog": {
+            "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+            "authors": [
+              "Karl Faber"
+            ],
+            "publication_year": 1840
+          }
+        },
+        "provenance_shape_note": "Verified from regional_knowledge.kaggle_search._search() SQL: source_provenance is {'catalog': {'title', 'authors', 'publication_year'}}. The CLI currently looks for provenance.title at the top level, so it emits an empty title until its serializer is corrected."
       },
       "mock_use": {
         "evidence_body_is_verbatim": true,
@@ -65,7 +75,8 @@
         "suitable_for": [
           "CLI serialization of real passage/source IDs, title, body and bibliography",
           "CLI serialization with a page locator normalized from the retained fetch metadata",
-          "OpenCode/Gemini/Gemma prompt-and-answer fixtures"
+          "OpenCode/Gemini/Gemma prompt-and-answer fixtures",
+          "regression coverage for nested catalog provenance serialization"
         ],
         "not_a_full_cli_response": true,
         "do_not_fabricate": [
@@ -83,13 +94,36 @@
         "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
         "revision": null,
         "locator": "pp. 309, 317 (physical page indexes 324, 332)",
-        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
         "body": "Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –",
         "bibliography": "",
         "source_provenance": {
-          "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen"
+          "catalog": {
+            "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+            "authors": [
+              "Karl Faber"
+            ],
+            "publication_year": 1840
+          }
         },
-        "bibliography_note": "No raw bibliography field was retained in the source-backed search/fetch capture; empty here to avoid inventing a CLI value."
+        "bibliography_note": "No raw bibliography field was retained in the source-backed search/fetch capture; empty here to avoid inventing a CLI value.",
+        "provenance_note": "Input evidence shape from fused_search, not yet the serialized CLI output."
+      },
+      "expected_cli_serialization": {
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "authors": [
+          "Karl Faber"
+        ],
+        "publication_year": 1840,
+        "source_provenance": {
+          "catalog": {
+            "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+            "authors": [
+              "Karl Faber"
+            ],
+            "publication_year": 1840
+          }
+        },
+        "known_gap": "Current CLI serialize_result() reads source_provenance.get('title') instead of source_provenance.catalog.title; author and publication year are not returned."
       }
     },
     {
