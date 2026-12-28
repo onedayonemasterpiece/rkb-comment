@@ -1571,3 +1571,39 @@ Canonical result: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p17984487
 - Main primary checkout preserved: `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing dirty tracked paths `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`; pre-existing untracked inventory incomplete. No cleanup, stash, switch, overwrite or edit.
 - This window made no source/Notebook edits, no tests/builds, no Kaggle push/run/cancel, no Dataset mutation, no production PG write, no credentials/ACL change, no merge/deploy. VK writes/posts/comments/replies=0; paid inference=0.
 - Next Global Driver action after PG Steward/PG-004 produces the same-run saved payload+manifest+export: verify Main `kernel_sources` mount/hash, then Main-local read-only restore and actual OpenCode model tool → local CLI → real SQL → passage/source IDs/provenance. Until that export exists there is no safe changed Main Notebook increment. Persistent objective remains unaccepted: `goal_done=false`.
+
+## 2026-12-28T09:18Z — PG Steward live checkpoint-publisher failure investigation — Launcher 56f0974d-eed7-40b7-b18a-1894b6a6ddb1
+
+Canonical Slack RESULT/HANDOFF/relinquish: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798449447166449?thread_ts=1798199123.337329&cid=C0C8RT9JB2P
+
+### Product result and ownership
+
+- The nearest PG-001 result is a verified runtime classification, not the earlier publisher-absent hypothesis: active regional-knowledge-base.service uses its configured SourceDatasetCheckpoints owner and attempts capture for WSS run 4ca08a84-e2f5-43c5-a78d-ff18955aa347, exact provider kernel zigomaro/rkb-bge-m3-cpu/490.
+- Its journal repeatedly records target_dataset_checkpoint state=pending reason=CheckpointPending cause_type=SnapshotError; exact observations include 2026-12-28T09:06:11.137Z, 09:06:30.665Z and 09:13:08Z. The latter contains bge_result_ack_sent status=checkpoint_pending for the same run. Publisher absence is falsified.
+- This window held only PG Steward + sponsor continuation for RKB-PG-001. Global Driver/Main-002 was held by window 00055564-d41f-4061-96a9-74f981b4faab during this window, then relinquished at Slack 1798448790.025959. FQO window 90a23782-4fbb-440a-8cfe-56a61de7d44e handed off/relinquished at 1798448959.984579; FIOO previously relinquished at 1798445210.086759. This PG window relinquished PG Steward at the RESULT above. No roles are retained by this window.
+- Task states and canonical index remain unchanged: RKB-MAIN-002=IN_PROGRESS, RKB-PG-001=IN_PROGRESS, RKB-PG-004=DISPATCHED/UNKNOWN, RKB-MAIN-003=NO_CHANGE. No task lifecycle transition or index edit.
+
+### Exact provider/runtime readback
+
+- Using authenticated official DevCoveer CLI and profile zigomaro, the exact provider command kernels status zigomaro/rkb-bge-m3-cpu/490 returned KernelWorkerStatus.RUNNING, exit 0 on the latest check.
+- Exact kernels files .../490 and kernels output .../490 returned exit 0 with no listed/downloaded outputs. kernels logs .../490 states that a queued/running session has no saved log yet. A bounded read-only kernels logs .../490 -f invocation returned no stdout and timed out after 15 seconds (CLI stream only; provider kernel was not stopped, cancelled or changed).
+- Kaggle MCP session/output call returned Unauthenticated; no repeat through that connector. The installed authenticated DevCoveer CLI remains the permitted profile route.
+- Registered host inventory returns roots=[]. Only import_activity_reader is registered as a runtime file. No read root exposes the installed RKB source/target configuration. No environment file, secret or unregistered path was read; no workaround attempted.
+
+### Exact error remains UNKNOWN
+
+- Read-only source confirms WorkerRecoveryPhases._execute_reported catches the capture exception and emits only error_type=SnapshotError; WorkerRecoveryPhases.__call__ returns generic snapshot_capture_rejected; SourceDatasetCheckpoints._background logs only the exception type and drops SnapshotError.args.
+- Therefore the native error code/stage is not visible in current authorized saved logs. Candidate explanations still include native preflight/prefix/workspace/ticket/transfer/verification failures; the available evidence does not distinguish them. The row-lock producer repair is not yet proven causal for this active error.
+- Cheapest discriminator: after this exact /490 provider run reaches terminal, retrieve its final provider outputs/logs through the authenticated official CLI, read any native failure artifact, and compare the exact embedded source pins against the producer fix. Do not start a duplicate run or infer a cause from the exception type alone.
+
+### PG-001 worktree and tests
+
+- Exact PG checkout unchanged: /home/dev/projects/mira-rkb-local-binding-20261206; branch chatgpt/rkb-pg-opencode-stage-c-20261227; HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b; tracked workspace digest a2c3b99ba2af801627ffaa714bcc7fd1b06970a4f34a77f3ff9a9f720b75512a. Existing modified and untracked paths remain untouched.
+- Producer source src/regional_knowledge/kaggle_pg_snapshot_native.py SHA-256 760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3; distinguishing regression tests/test_snapshot_capture_scratch.py SHA-256 6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71. Prior local focused/controller 10/10 and Stage-C 105/105 remain prior evidence; not rerun because exact inputs did not change.
+- Accepted PG Lab /18 remains terminal COMPLETE but Stage-C failed before the model tool invocation; prior same-run evidence had base_sequence=70086 vs restored read-only SQL applied_seq=70104, and no actual query SQL, passage IDs or source IDs. The producer SHA above is not in the accepted /18 source pins.
+
+### PG-004 reservation and safety
+
+- PG-004 remains the single DISPATCHED/UNKNOWN exporter: request 4a0f70d6-3f44-4c42-85b5-5c0d1db9f004, job 18172ba9-6991-4d9d-ad45-a5e1af8ad8e. Prior exact Launcher status Job not found and read-only chat lookup with no readable turns do not prove pre-delivery failure. No retry, duplicate, self-execution or edits to artifacts/build_pg_lab_stagec_notebook.py, artifacts/verify_pg_lab_stagec_compact.py, or artifacts/pg-opencode-lab-stagec-latest-mounted-source-export/.
+- This window made no source/Notebook edits, no test/build, no Kaggle push or new run, no cancel, no Dataset mutation, no production PG write, no credentials/ACL change, no merge/deploy. VK writes/posts/comments/replies=0; paid inference=0; cleanup/reset/stash/switch=0.
+- Persistent product objective remains unaccepted; goal_done=false.
