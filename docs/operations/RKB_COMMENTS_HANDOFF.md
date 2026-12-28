@@ -1,3 +1,41 @@
+CURRENT OVERRIDE — 2026-12-28T18:01Z — FIOO/RKB-FIOO-001: shared Google route and tool-call parser defect confirmed; live RKB eligibility and executor result remain UNKNOWN
+
+Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. FIOO START/TAKEOVER and parent task claim: Slack 1798480606.448219; substantive FIOO heartbeat: Slack 1798480824.240699. This window held FIOO only. Its final RESULT/HANDOFF relinquishes FIOO without successor.
+
+## Current evidence and product significance
+
+- Existing events-bot-new/main shared Google client/controller path is source-backed. Current active deployment has six named aliases in GOOGLE_AI_NORMAL_KEY_ENVS; the source-controlled migration maps them to six distinct redacted project scopes; model limits exist for Gemini 3.1/3.5 Flash-Lite and Gemma 4 26B/31B.
+- Actual deployment model paths in fly.toml: Gemini text primary gemini-3.1-flash-lite, fallback gemini-3.5-flash-lite; configured Gemma path gemma-4-31b-it. Gemma 4 26B is in the limiter model-limit registry but is not the active Gemma model in this deployment file. This is repository config, not live RKB consumer configuration.
+- GoogleAIClient.generate_content_async currently returns text + UsageInfo only. Its text extractor discards function-call parts and returns empty text for a function-call-only model response; downstream treats that as an empty/provider error. The defect matches existing RKB-FIOO-002 scope. The correct change boundary is to preserve structured function-call result data while keeping the legacy tuple contract; not to add a parallel controller.
+- API-key Google GenAI SDK Developer API route and Cloud MaaS route are distinct. Do not select gemma-4-26b-a4b-it-maas (Cloud PayGo/Vertex-style route) as a substitute for the existing API-key shared-controller path.
+
+## Roles / live windows
+
+- Global Driver / RKB-MAIN-002 was held at FIOO START 1798480462.167399 by another window and was later relinquished at Slack 1798480739.923019; FIOO window did not take Main, kernel 154177798, or Notebook scope. Main role is now unheld and should be reconciled independently by the next arriving window.
+- PG Steward / RKB-PG-001 was relinquished at Slack 1798479632.314249; its independent blocker remains lack of a registered separate scratch volume with at least ~20 GB free. No PG/Dataset files or queries were touched.
+- FIOO is held only by this window through its final RESULT/HANDOFF and is released at that result without successor. FQO is unclaimed / no open task.
+- Next window rechecks all four role claims by numeric Slack ts and takes only one unheld role; do not bundle all takeovers or reuse stale role evidence.
+
+## Pending executor deliveries — never duplicate
+
+- Parent FIOO-001 original one-shot request f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1, job 45e8ba40-ae71-4248-9945-df21b6fa3f88: Job not found on exact status lookup = delivery UNKNOWN, not proof of unsent. No retry.
+- Existing read-only preflight rkb-fioo-preflight-fregat-20261228T1709Z, job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a: sent / execution=unconfirmed, chat 6b329af2-641c-83eb-96d1-7fab6bb05625.
+- Single reconcile of that exact job: request rkb-fioo-preflight-reconcile-20261228T1757Z, job 5e2e8b4c-3cfb-4840-af77-979a3c465c1f, remains queued. Read-reply request rkb-fioo-preflight-read-reply-20261228T1802Z, job f253d223-7794-461c-b7f1-1d36ba659953, remains queued. Continue reading those exact receipts; do not launch another request.
+- RKB-FIOO-001 stays DISPATCHED / delivery UNKNOWN. RKB-FIOO-002 stays BLOCKED before edits. No task-index lifecycle transition or new packet/READY row.
+
+## Next FIOO discriminator
+
+After the existing preflight resolves, verify the executor has authenticated GitHub/default-main read access, isolated compatible worktree, required Devserver simplicity instructions, and the canonical Slack-thread write/claim capability. Only then let its own one-shot/task claim move FIOO-002 from BLOCKED to READY/DISPATCHED; no creator self-execution. Focused acceptance: mock SDK response containing function-call-only parts must preserve name/args/id, any text parts and UsageInfo, while legacy GenerateContent tuple consumers stay compatible. Then fixture-backed shared RKB CLI contract test. An actual model smoke is separate and must use the existing shared controller with raw values redacted and ledger/cost receipt. No new limiter, direct-key path or production mock mode.
+
+Main/PG P0 alerts remain independently open. Main next: reconcile its exact existing RKB-MAIN-004 one-shot; do not duplicate UNKNOWN delivery. PG next: host operator exposes/registers an existing separate scratch volume >=~20 GB, then clean official latest Dataset download and read-only direct-DB/CLI proof. Overall product remains incomplete: goal_done=false.
+
+## No side effects in this FIOO window
+
+No source code/worktree changes, tests/builds, provider requests, raw key reads or logging, Google Cloud project changes, Supabase writes/migrations, database/Dataset/VK operations, Kaggle launch, ACL changes, package installs, PR merge or deploy. Source evidence and exact task/executor IDs are appended to RKB_COMMENTS_WORKLOG.md under the 2026-12-28T18:01Z FIOO entry.
+
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T17:55Z — Global Driver/Main-002: Main workdir recreation erases MCP config; adapter delivery remains UNKNOWN
 
 Launcher persistent-goal window/job: `8cb93f48-9b89-4d4d-842b-98f869bb0a3b`. Global Driver / RKB-MAIN-002 START/TAKEOVER: compact Slack `1798480462.167399`; this window retains only Global Driver sponsor accountability and relinquishes it in its final RESULT/HANDOFF. Do not infer role transfer to another window.
