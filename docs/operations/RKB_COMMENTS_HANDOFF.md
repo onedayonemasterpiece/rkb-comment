@@ -1,3 +1,44 @@
+## CURRENT OVERRIDE — 2026-12-28T23:05Z — PG v20 terminal input failure; Main M004 read-back remains unreadable; reservations retained
+
+### Window and role ownership
+
+- Persistent goal window/job: f0a8dba2-13ee-4bcc-932c-5da8769e1040; goal stays enabled/incomplete, goal_done=false.
+- PG Steward / RKB-PG-001 claim: Slack 1798498698.302999. Global Driver / RKB-MAIN-002 was later explicitly relinquished by its prior holder at Slack 1798498843.117309; this same window took Global Driver separately at Slack 1798498890.732559. This is temporary multi-role coverage because there was no other active role holder; keep the two task/write scopes disjoint.
+- FIOO remains unheld after explicit void/relinquish Slack 1798496421.641789; do not take provider/controller/key scope in this P0 window. FQO has no open task/holder. Re-audit independently in the next window and split roles when independent holders arrive.
+
+### Global Driver — Main status and exact executor recovery
+
+- Main kernel 154177798: last visible run remains rkb-vk-monitor-20261227T163630Z, terminal COMPLETE on old v37; it contains no same-turn shared RKB CLI call, passage/source IDs or returned provenance. No changed source-pinned Notebook candidate or launch-intent exists. Main classification is BLOCKED for the shared-CLI/model product result, not RUN-READY; no push/run is authorized on the current evidence.
+- RKB-MAIN-004 original one-shot job 523293fd-5e43-4722-ade3-557a01945eea still returns Job not found; delivery/execution/write outcome remain UNKNOWN. Exact recovery open 4e1801b4-8007-44a8-8fb1-0bd052162c6a is OPENED (no prompt sent). Exact recovery read 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2 is READ but page evidence says history_error=true, frame_messages=0, inaccessible_frames=1, no reply text. Fallback read_reply job 686afeab-bece-4a8f-b72d-afd6c5d0f964 is QUEUED against that same Main-004 URL; poll that exact job only. These three recovery jobs are Main-004 only, not PG.
+- No M004 task-specific claim/final implementation acceptance exists in the readable thread. Do not retry the original task, create a new chat, self-execute, or write its reserved source paths while its delivery/write outcome remains UNKNOWN. When readable, inspect the exact original user prompt, model execution/result and [TASK CLAIM RKB-MAIN-004] before any implementation. Main task remains BLOCKED; no code or Notebook change.
+
+### PG Steward — exact terminal v20 Dataset-input failure
+
+- Target: zigomaro/rkb-pg-opencode-lab, kernel 155273942. Official authenticated DevCoveer Kaggle CLI/profile zigomaro:
+  - kernels status exit 0 → KernelWorkerStatus.ERROR (terminal).
+  - kernels logs exit 0 → Papermill failed in In [1] with RuntimeError: dataset_input_manifest_not_unique.
+  - kernels output exit 0 → small receipt and log were saved/read back; no database blob was downloaded to DevCoveer.
+- Same-run receipt: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg001-v20-output-readback-20261229T0058Z/pg001_direct_attempt.json; 277 bytes; SHA256 b20ac62e20ad6709ec8796a18548b9d65b5659114c46a6ace4308bbd98002126. Exact state: dataset_input_unresolved; input_entries=[["datasets","dir"]]; manifest_candidates=[]; database_mutations=0; dataset_mutations=0.
+- Same-run log: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg001-v20-output-readback-20261229T0058Z/rkb-pg-opencode-lab.log; 6,485 bytes; SHA256 6f193bc5658771d1a592e8aa8e6d936af06489ca0aa98651bb1759fd4031a47a. The exception occurs in the first notebook cell; PostgreSQL startup, SQL and shared RKB CLI were not reached.
+- Candidate Notebook SHA256 edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41; metadata SHA256 3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79. The v20 metadata declares dataset_sources=["zigomaro/rkb-pg-checkpoints"]. Independent successful mount-probe metadata SHA256 e6a4ec7ce73336405949c1b9e63ca164183cf4b51eb238d41441038b4eacf104 declares the same slug and its separate run found the same recursive manifest glob under /kaggle/input/datasets/zigomaro/rkb-pg-checkpoints. Thus the failure is run-specific input visibility/mount state, not the slug or glob; exact cause remains UNKNOWN. Do not infer PostgreSQL capability from the separate probe.
+- PG original one-shot request rkb-pg001-kaggle-direct-20261228T1930Z / job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / confirmed PG chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still returns Job not found. PG's own read/open jobs against that chat: 5479ae1d-a510-455f-ab81-257cbe85aea4 and 59c29275-7426-47b7-a28a-0465d2f51e52 ended needs_review/no reply; a344c7c4-3a75-4fb0-88b5-956062da4264 had history_error/unreadable frames; 31d327f0-27eb-4888-9330-f23fccd0e851 is open-only queued. None proves PG executor terminal/no-write. Keep PG-001 DISPATCHED and its reservation. Do not duplicate or launch a new same-kernel push/run.
+- Attribution correction Slack 1798499013.318429 supersedes the earlier PG claim's wrong association: Main-004 recovery jobs 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2 / 4e1801b4-8007-44a8-8fb1-0bd052162c6a target Main-004's own original URL and are not PG read jobs.
+
+### Canonical persistence and workspace boundaries
+
+- PG packet on canonical GitHub main final blob 1ff9161d1a90a95992080f99f012773716151d96 (correction commit 80df06a3c4e7de21a1afbd4ed9652b6b94d3da13); task index blob 46d9fa545f74c485a6bc2e31a7ed34f92550f422 (commit d41ffc70789f3362ee076eebdfd0b1f338b19474). RKB-PG-001 remains DISPATCHED, not DONE/BLOCKED, because the executor reservation is UNKNOWN.
+- Root Worklog append commit 8c2f94169ffd519fda61ea3db6d9303bcb65f851; new Worklog blob abd3151598514178c89064173994b3cc446496a8.
+- PG upstream dependency worktree remains /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5. Five known unstaged source/test paths and incomplete pre-existing untracked inventory preserved; only the two small v20 output files were added. It remains an upstream dependency, not an RKB Comments product-code write target.
+- Product checkout /home/dev/projects/rkb-comment remains main HEAD 96b3f48d5ea2747f29c63409ea4b52cc8c938851, clean, but 9 commits behind remote main d5cfeae838e64903d7d7a5ef52a7a05cb33bf171. No fast-forward/branch switch. Main PRs do not currently prove an accepted server/adapter.
+- No source code/tests, Notebook edits, Kaggle push/run/cancel, provider inference, raw credential access, controller/ACL changes, SQL/DB/Dataset/VK mutation, PR merge or deploy. No acceptance: PG still lacks a real shared-CLI result; Main still lacks a same-turn model call; Gemini/Gemma live function-call result remains UNKNOWN.
+
+### Immediate next action
+
+- Next arriving window: re-audit all four roles independently and allocate unheld responsibilities without overlapping the two live sponsors. Poll only exact PG read/open job IDs and Main fallback read job 686afeab-bece-4a8f-b72d-afd6c5d0f964. Do not confuse PG chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b with Main-004 URL/job 523293fd-5e43-4722-ade3-557a01945eea.
+- When the original reservation for a target is authoritatively terminal/no-write, continue that same task with the smallest changed, source-pinned action; no new ticket for the same Problem Key. PG needs real PostgreSQL and multiple real Dataset-backed shared-CLI queries. Main needs the source-owned adapter after original M004 disposition, then a same-turn real call. Do not close the goal.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T22:50Z — independent Dataset mount proven; v20 discrepancy remains run-specific UNKNOWN
 
 ## PG Steward — independent Dataset mount evidence (2026-12-28T22:50Z)
