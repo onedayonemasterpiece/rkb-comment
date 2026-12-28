@@ -1,3 +1,39 @@
+CURRENT OVERRIDE — 28 December 2026 02:27Z — Main v37 local RKB reader binding absent; Main and PG Notebook P0s independently overdue
+
+Canonical index: onedayonemasterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. No task lifecycle transition or new Problem Key. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0.
+
+**Role state and ownership**
+- Window 942f1c88-035e-4b71-8cd1-8f4c7144047b claimed Global Driver at Slack 1798424306.529949, PG Steward 1798424343.732049, FIOO 1798424795.456559 and FQO 1798424828.774439, each separately. All four roles were relinquished without successor in final RESULT/HANDOFF Slack 1798424942.144639. Main remains the older P0.
+- Canonical Slack thread C0C8RT9JB2P / root 1798199123.337329 was fully paginated to has_more=false before project actions: 1,616 messages at read time. Current RESULT is 1798424942.144639.
+- Hourly alerts remain active and independent: Main Slack 1798424494.044399; PG Slack 1798424495.651829.
+- PG-004 sole dispatch request 4a0f70d6-3f44-4c42-85b5-5c0d1db9f004 / job 18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e: exact Launcher lookup Job not found; delivery UNKNOWN, not proven unsent. No [TASK CLAIM RKB-PG-004]. Do not retry/duplicate or edit its builder, verifier or export paths.
+
+**Main / Global Driver**
+- Official authenticated zigomaro CLI: kernel 154177798 exact /37 and latest slug status COMPLETE; lastRunTime 2026-12-27T16:36:07.397Z. Main is BLOCKED for RKB integration, not ACTIVE/UNKNOWN or RUN-READY. Accepted v37 Notebook SHA256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae. Metadata SHA256 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea; kernel_sources=[]; provider lists only five monitor files and no PG payload/manifest/export.
+- Fresh exact v37 readback folder artifacts/rkb-comments-main-v37-readback-20261228T0224Z/ is preserved. SHA256: run receipt ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3; preview outbox 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce; triage audit 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd; model inventory b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f; log cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f.
+- Same-run result PARTIAL / completed_with_errors: 90 sample posts fetched, 28 new posts seen, 28 OpenCode post attempts, 20 assessed; keep4/maybe7/exclude9/triage_error8; four preview candidates. Community pending 53→47, profile pending 344→331. Twenty RKB queries planned; zero rkb_search_requests and zero model-originated RKB attempts; screening unavailable=10, supported=0. local_rkb_reader_not_bound appears repeatedly.
+- Positive UR-025 counterexample: post 528 Fort 1 Штайн is keep / strong history / strong anchor / explicit region / high commentability / media_unverified=false, but its RKB screening is unavailable due to local_rkb_reader_not_bound. This is the observed Main→local-RKB reader binding defect. No filter change, no independent Main-only code change, and no no-op v38.
+- SQLite vk-monitor.sqlite3 was downloaded (~3.07 MB), but safe project_probe SHA/stat denied it as secret_path; checkpoint SHA/integrity remains UNKNOWN. No bypass.
+
+**PG / PG Steward**
+- Official zigomaro CLI: PG Lab kernel 155273942 exact /18 and latest slug status COMPLETE; lastRunTime 2026-12-27T22:35:28.483Z. /18 has 65 outputs and no compact payload, source manifest/ZIP or export receipt.
+- Same-run Stage-C receipt SHA256 f4c6f0b4ea91d72a4df8ea7f640d4161b99d2a3e08763cc631f8db601d2e9113: FileExistsError on already-extracted .opencode/plugins/rkb-search; tool invocation count=0. Stage-B sequence mismatch: manifest/control 70086 vs restored read-only SQL applied_seq 70104. No model tool call, local CLI search, SQL search or passage/source IDs.
+- PG-001 local row-lock repair and test are present but local-only: producer SHA256 760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3; distinguishing test SHA256 6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71. Earlier 10/10 focused and 105/105 Stage-C suite remain prior evidence, not rerun here. Repair is not synced into a new Notebook.
+- Exact publisher runtime/config for zigomaro/rkb-pg-checkpoints remains UNKNOWN. Backup kernel is a consumer; BGE worker has unrelated input datasets and is RUNNING. Safe service-config probe says service is not registered. No authority for Dataset capture/promotion/mutation.
+- Keep PG-004 DISPATCHED/UNKNOWN without duplicate delivery; its builder/verifier/export paths remain untouched. Continue only disjoint PG-001 producer-source work until writer boundary is known.
+
+**FIOO / FQO**
+- Main v37 model receipt: nine free-labelled text models in clean signed-out Kaggle runtime; 48 raw attempts = 19 source + 29 post, 39 inference_ok and 9 provider_free_limit. All nine quota rejections were for one logical post 3479, one/model; then all models marked exhausted. opencode_rkb_model_request_attempts=0. Actual cost unmeasured; catalogue labels are not cost proof.
+- No denominator-backed FQO holdout; no filter change. Preserve post 528 as UR-025 positive; triage_error is not false-negative evidence. Both FIOO and FQO relinquished in final RESULT.
+
+**Worktrees, safety and next action**
+- Main /home/dev/projects/regional-knowledge-base, main@2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a.
+- PG /home/dev/projects/mira-rkb-local-binding-20261206, chatgpt/rkb-pg-opencode-stage-c-20261227@8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest a2c3b99ba2af801627ffaa714bcc7fd1b06970a4f34a77f3ff9a9f720b75512a. Dirty/untracked paths and fresh provider readback folders preserved.
+- No source/Notebook edits, tests/builds, commits, Kaggle push/run/cancel, Dataset mutation, production PG write, VK write, credential/ACL change, merge or deploy. Safety zeros unchanged.
+- Root Worklog append: section 2026-12-28T02:27Z. Final Slack RESULT/HANDOFF: 1798424942.144639.
+- Next: keep Main and PG hourly P0s independent. Main remains BLOCKED until provider-published PG payload/manifest and exact consistent snapshot. Keep PG-004 UNKNOWN without duplicate delivery or touching its paths. Establish exact current Dataset publisher/config owner. Then Global Driver verifies Main kernel_sources and actual OpenCode model tool → local custom tool → local CLI → real read-only SQL → passage/source IDs. End-to-end result remains unaccepted; goal_done=false.
+
+---
 CURRENT OVERRIDE — 28 December 2026 02:06Z — Main v37 crawler evidence confirmed; Main/PG P0 remain overdue and independent; roles relinquished
 
 Canonical task index: onedayonemasterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0. No new Problem Key or lifecycle transition.
