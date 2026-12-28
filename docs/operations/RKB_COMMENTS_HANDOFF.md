@@ -3,7 +3,7 @@
 ### Product-source transfer
 
 - Product repository: `onedayonemasterpiece/rkb-comment`; current default `main` includes the owner-maintained commit `d9dcfeb928ef53edc409ec366799f11ae8e16f30`.
-- Draft PR #5: https://github.com/onedayonemasterpiece/rkb-comment/pull/5.
+- Draft PR #5: https://github.com/onedayonemasterpiece/rkb-comment/pull/5. The latest append-only Worklog receipt is commit `4b884fbfb7630739dae015f182c7a6abba541479`, blob `2c5edc02f135d4329528a60620346c578cfabab7`.
 - Branch: `chatgpt/rkb-pg-cli-transfer-20261229`; current branch head `b1a986bb051abf30a5a7237b6fe8a175f649fd63`. This is based on current `main` `d9dcfeb928ef53edc409ec366799f11ae8e16f30` and preserves original source commit `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf` as its second parent. GitHub compare reports two added product files and zero commits behind.
 - Product-owned paths: `scripts/production/rkb_pg_search_cli.py` SHA256 `2b1abf70daba047b9edd0a0bbae70651f4846399c23062559607fe2c1febbf02`; `tests/test_rkb_pg_search_cli.py` SHA256 `eb33dabf529bce393e298a0b749c8e2a2ab756b7fd52b7532fdf5010b297f237`.
 - The CLI reuses upstream `regional_knowledge.kaggle_search.fused_search` and `QueryFilters`, accepts provider-neutral JSONL calls, opens the attached Dataset PostgreSQL via `rkb_reader` / `REPEATABLE READ READ ONLY`, and returns actual passage/source IDs and locators. It has no manifest SHA, Dataset version, generation, sequence parity, source-control parity, `RKB_PG_SNAPSHOT_INFO`, exact pgvector version or upstream checkout path-injection gate.
