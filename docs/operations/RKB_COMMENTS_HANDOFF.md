@@ -1,4 +1,4 @@
-CURRENT OVERRIDE — 28 December 2026 02:46Z — Main v37 remains blocked; live PG checkpoint publisher identified; v1191 published but rejected
+CURRENT OVERRIDE — 28 December 2026 02:56Z — Main v37 BLOCKED; PG /18 Stage-C root identified; PG source bundle absent
 
 ## Latest window — 2026-12-28T02:56Z — Main BLOCKED; PG /18 terminal and Stage-C root confirmed
 
