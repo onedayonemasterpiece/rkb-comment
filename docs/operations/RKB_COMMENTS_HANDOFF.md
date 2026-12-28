@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2026-12-28T20:42Z — PG Steward: v20 terminal Kaggle ERROR before PostgreSQL; mount discovery unresolved
+
+Launcher persistent-goal window/job: `4c47bb47-3064-4472-9c56-47d111bdfdbe`. PG Steward-only START/TAKEOVER and sponsor claim Slack `1798490158.990289`; heartbeat `1798490282.874269`. Previous PG Steward explicitly relinquished without successor at `1798489105.905949`. Global Driver/Main-002, FIOO and FQO were not taken by this window.
+
+## PG-001 exact current state
+
+- Canonical index remains default `main`, blob SHA `21b24fd0db9d583fd688ccc62ca8831eafd825f5`. `RKB-PG-001` remains `DISPATCHED`, request `rkb-pg001-kaggle-direct-20261228T1930Z`, job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; no status transition, duplicate or self-execution.
+- Target is the existing `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`. Exact pushed v20 Notebook SHA256 `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41`; metadata SHA256 `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79`; metadata explicitly includes `dataset_sources=["zigomaro/rkb-pg-checkpoints"]`.
+- Official DevCoveer Kaggle CLI (profile `zigomaro`, `argv`-only schema) same-kernel status read at this window returned exit 0 / `KernelWorkerStatus.ERROR`. Same-kernel logs exit 0 prove the runtime failure: receipt `observed_utc_epoch=1798487482.2861142` (= 2026-12-28T19:51:22.286114Z), `status=dataset_input_unresolved`, `kaggle_input=/kaggle/input`, immediate `input_entries=[[datasets,dir]]`, `manifest_candidates=[]`, mutations both zero. Notebook cell In[1] raised `RuntimeError: dataset_input_manifest_not_unique`; Papermill failed. No PG startup/open, no shared CLI invocation, no passage/source IDs.
+- Same-kernel files listing returned only prior v19 outputs, creationDate 09:57 UTC; no v20 outputs. v20 failure diagnosis is from its authoritative same-kernel log, not inferred from output absence.
+- Notebook discovery code uses `Path("/kaggle/input").glob("**/base-manifest.json")`. It only reports the top-level `datasets` dir; it does not record symlink state/target or nested contents. A local isolated reproducer demonstrated Path.glob does not descend into a symlinked directory while `os.walk(..., followlinks=True)` does. This supports but does not prove the hypothesis that Kaggle's `/kaggle/input/datasets` is a symlink. Actual Kaggle path type/target/layout remains UNKNOWN.
+- Strongest counterargument: the mount directory may be a real empty directory or a nested layout other than the symlink hypothesis. Cheapest discriminating test inside Kaggle: inspect `/kaggle/input/datasets` `is_symlink()`, `readlink()`/resolved target and bounded nested listing; then discover the manifest using the actual mount layout and symlink-following traversal.
+
+## Original executor reservation — do not duplicate
+
+- Prior one-shot receipt/list establishes job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` SENT/model-started and chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`. Exact Launcher status now returns `Job not found`; reconcile says `Reconciliation requires an existing start/continue job; no state was changed`.
+- Older read job `ff633de2-694c-4fd2-b23b-5c59dcf1c509` is also not found. One new read-only reply read created job `339b3962-78f4-4674-b516-52b36ff63e68`, terminal read at 20:41:00Z, but could not read the conversation (frame_messages=0, inaccessible_frames=1, reply_text=null, last_user_text=null). No task-specific PG-001 executor claim/result appeared in the canonical Slack thread after heartbeat `1798490282.874269`.
+- Keep distinct facts separate: provider v20 is terminal ERROR, but original executor's terminal report, task claim and write-scope release remain UNKNOWN. The v20 candidate exists as untracked files in the exact PG worktree; do not edit the same Notebook/worktree or push v21 until the original executor's no-conflict terminal disposition is established.
+
+## Worktree / safety / next action
+
+- Exact primary worktree readback: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`; staged=0, five existing unstaged source paths unchanged, untracked scan incomplete.
+- No source/Notebook edit or test, no new push/run/cancel/retry, no local DB/Dataset download, DB/Dataset/VK mutations=0, no provider inference, raw credential access, controller/ACL change, merge or deploy.
+- After executor reservation is resolved, make the smallest Notebook-only mount discovery correction with one distinguishing symlink-path regression, then one genuinely changed candidate on the SAME kernel/Dataset. Final acceptance remains multiple actual multilingual read-only shared-CLI searches with passages/source/page locators and same-turn model-originated calls from connected providers.
+- Slack: START `1798490158.990289`; heartbeat `1798490282.874269`; evidence permalink https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798490282874269?thread_ts=1798468236.395289.
+- Product outcome remains unaccepted; `goal_done=false`. PG Steward is relinquished without successor at this RESULT unless explicitly handed to a named successor.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T20:16Z — PG Steward: v20 same-kernel readback blocked before Kaggle by DevCoveer CLI schema validation
 
 Launcher persistent-goal window/job: `1d427d50-f820-4442-8f3f-9dcf38e34ae6`. PG Steward-only START/TAKEOVER + RKB-PG-001 sponsor claim Slack `1798488759.445829`; substantive heartbeat/evidence Slack `1798488994.192809`. The role holder owns PG sponsor integration/acceptance only; the delegated PG-001 one-shot executor retains its exact write scope.
