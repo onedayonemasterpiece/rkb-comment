@@ -1,6 +1,34 @@
-CURRENT OVERRIDE — 2026-12-28T06:14Z — Main /37 and PG /18 remain COMPLETE but product BLOCKED; BGE /489 is not the checkpoint publisher; Global Driver and PG Steward relinquished without successor; FIOO held independently
+CURRENT OVERRIDE — 2026-12-28T06:33Z — Main /37 COMPLETE but product BLOCKED at missing PG saved-output/`kernel_sources` boundary; PG/target owner config remains UNKNOWN on safe interfaces; PG Steward + PG-001 transferred to successor; Global Driver/Main-002 relinquished; PG-004 remains DISPATCHED/UNKNOWN; goal_done=false
 
-## Latest window — 2026-12-28T06:13Z — exact BGE /489 source-owner correction
+## Latest window — 2026-12-28T06:33Z — Main P0 transport boundary; PG ownership transferred
+
+Launcher window `b4a6c552-f8d5-4803-a8e1-42b565098f13`. Canonical task index `onedayonemasterpiece/rkb-comment@main` SHA `27007e1ada22c9f79970c7f4d95c39e228d86e2c`; lifecycle SHA `94cd8cd887a09823fccb6e5970711ff0f7e42df0`; first CURRENT OVERRIDE entry SHA `816c4dcf09dbc51e02f128848a85c0b2af2bcb19`; complete canonical Slack pagination 1001 + 819 messages, terminal `has_more=false`.
+
+### Roles/tasks at exit
+- Global Driver claim `1798439208.019279`; Main-002 task claim `1798439209.556809`. This window owned Global Driver/Main-002 through the exit handoff and relinquished both at the RESULT message below; next arriving Main-capable window takes them. No successor was named in this window.
+- PG Steward and RKB-PG-001 claims `1798439396.832959` / `1798439436.997399` were explicitly handed to successor Launcher window `ecf88d84-0453-4316-8b1a-8e66d1fa2277` at Slack `1798439614.749809`. Only that successor is PG Steward/PG-001 sponsor after that timestamp. Do not retain duplicate PG role/task claims.
+- FIOO and FQO were not taken by this window; they remain independently available unless a later canonical Slack claim exists. PG-004 remains its single `DISPATCHED/UNKNOWN` job/request and exclusive implementation scope.
+
+### Main / Global Driver — P0 BLOCKED
+- Main kernel `154177798`, official `zigomaro` CLI terminal `KernelWorkerStatus.COMPLETE`; last confirmed changed run `2026-12-27T16:36:07.397Z`; v37 Notebook SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`.
+- Main same-run output has no PG saved source bundle/manifest/export, metadata `kernel_sources=[]`, no model-originated local RKB tool, SQL, passage/source IDs. This is BLOCKED, not RUN-READY. No no-op /38.
+- Main worktree `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, 130 behind, 3 dirty tracked + 167 untracked, scan incomplete; untouched.
+- Only registered RKB host services observed: `regional-knowledge-base.service` and `regional-knowledge-bge-controller.service`, active from 06:23:52Z on release `ccca7be48fd39b3a4b866f97b0dd2e63dc195f3c`. Safe config/log surfaces do not expose the active source-owner config or frozen target. Complete 2h bge-controller log searches for `dataset_checkpoint`, `rkb-pg-checkpoints`, `SourceDatasetCheckpoints` returned zero matches; absence in this log is not proof of no publisher.
+
+### PG evidence handed to successor
+- PG Lab kernel `155273942` `/18` COMPLETE at `2026-12-27T22:35:28.483Z`, Stage-C sequence mismatch `70086` vs `70104`, no model tool/SQL/passages.
+- Current PG-001 producer file SHA `760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3`; accepted `/18` source manifest pins stale `fbc45823aeffc2d2015affe9853cdf44b98a9da078d97d452f042b9d0a9390ae`. Prior focused/controller receipt `job_64f57d5ed9b9269cb4d33463` had 10 passed.
+- PG-004 exact request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e` remains `DISPATCHED/UNKNOWN`; Job not found is not proven pre-delivery failure. Exclusive builder/verifier/export directory remains reserved.
+- Existing owner loader requires private `RKB_KAGGLE_SOURCE_CONFIG` and `RKB_BGE_QUEUE_PATH` to find frozen target JSON; selected `target.dataset_checkpoint` is paired with `source_restore`. No safe registered read of these values was available; protected EnvironmentFiles were not inspected.
+
+### Next actions and safety
+- Main: after PG-004 publishes exact saved payload/manifest/receipt, verify output hashes and Main `kernel_sources` mount, then same-run Main local tool → CLI → actual read-only SQL → passage/source IDs/provenance. No no-op push.
+- PG successor: reconcile only PG-004's exact uncertain delivery, then source-sync/build PG-001 after exclusive builder/verifier writer scope is released. Do not duplicate PG-004 or weaken `70086 != 70104`.
+- Main/PG task statuses remain Main-002 IN_PROGRESS, PG-001 IN_PROGRESS, PG-004 DISPATCHED/UNKNOWN. No index lifecycle transition.
+- This window made no source/Notebook edits, no test reruns, no Kaggle push/run/cancel, no Dataset mutation, no production PG write, no VK write, no paid inference, no ACL/credential change, no merge/deploy. Main and PG dirty/untracked state preserved. `goal_done=false`.
+
+
+## Previous window — 2026-12-28T06:13Z — exact BGE /489 source-owner correction
 
 Launcher goal-window job `c1e94956-0ee1-49ae-990d-6c5a11e1211e`. Canonical index on main SHA `27007e1ada22c9f79970c7f4d95c39e228d86e2c`; lifecycle SHA `94cd8cd887a09823fccb6e5970711ff0f7e42df0`; first CURRENT OVERRIDE read at start SHA `98b0303779ab722c0d5adc9336933a25c21ff9b1`. Canonical Slack `C0C8RT9JB2P` / `1798199123.337329` was fully paginated before project action.
 
