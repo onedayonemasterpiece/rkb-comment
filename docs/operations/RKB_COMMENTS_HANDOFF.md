@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2026-12-28T23:25Z — diagnostic-kernel launch attribution remains UNKNOWN
+
+The two discovered disposable Kaggle kernels (zigomaro/rkb-pg-pg17-runtime-fast-probe-20261229 and zigomaro/rkb-pg-direct-dataset-pg17-open-20261229) have exact official terminal status, logs, Notebook SHA/metadata and small output readbacks as documented below. However, the available Kaggle CLI did not expose their push/run request IDs or Launcher creator/window attribution. This window only read their existing inventory/status/log/files and downloaded the small JSON/log outputs. It did not create, push or launch them. Preserve launch-operation attribution as UNKNOWN; do not misattribute to window f0a8dba2-13ee-4bcc-932c-5da8769e1040.
+
+This does not change task acceptance: the disposable direct-open result is diagnostic SQL proof only; primary PG Lab 155273942 and the original PG-001 DISPATCHED/UNKNOWN writer reservation remain unchanged. Current role correction and intended exit relinquishment remain as documented below. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:24Z — final Worklog append pointer and exit state
 
 - Latest root Worklog append commit f91ba002a574f5bf6997eb667ea3ac994f6b54f0; final Worklog blob 7c2ad11039a85b5cfa178bc8df4e4a6216b7a14c. It records exact direct-open/run receipts, status polls and role correction; the preceding append entries remain intact.
