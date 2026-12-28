@@ -1,3 +1,28 @@
+CURRENT OVERRIDE — 2026-12-28T17:55Z — Global Driver/Main-002: Main workdir recreation erases MCP config; adapter delivery remains UNKNOWN
+
+Launcher persistent-goal window/job: `8cb93f48-9b89-4d4d-842b-98f869bb0a3b`. Global Driver / RKB-MAIN-002 START/TAKEOVER: compact Slack `1798480462.167399`; this window retains only Global Driver sponsor accountability and relinquishes it in its final RESULT/HANDOFF. Do not infer role transfer to another window.
+
+## Main P0 product state
+
+- Official authenticated `zigomaro` Kaggle CLI read at `2026-12-28T17:55:17.950708Z`: `zigomaro/rkb-vk-comments-monitor` (kernel `154177798`) = `KernelWorkerStatus.COMPLETE`. This is COMPLETE for crawler/triage only. The product requirement for a model-originated call through the shared read-only RKB CLI, returning actual Dataset-backed passages/source IDs in that same model turn, remains BLOCKED. No changed source-pinned Notebook candidate is RUN-READY; no push or run was attempted.
+- Main checkpoint preserved: `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing three unstaged tracked paths remain unchanged; untracked inventory is incomplete. No checkout switch or cleanup.
+- Accepted v37 Notebook: `artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/notebooks/vk-monitor-prototype.ipynb`, 300,491 B, SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`. Complete file search shows no `mcp.servers` registration. It assigns `/tmp/rkb-opencode-triage`, removes that directory with `shutil.rmtree` if it exists, and recreates it before running OpenCode. Therefore config must be written after recreation and before first model turn; putting it there earlier will not persist.
+- Existing RKB-MAIN-004 remains DISPATCHED. Its exact original job `523293fd-5e43-4722-ade3-557a01945eea` now returns `Job not found`; delivery remains UNKNOWN, not proven unsent. No task-specific claim exists; do not retry, duplicate or self-execute. The prior scope is the three-file Python MCP stdio adapter/fixture/fake-child test only; it does not change the Notebook. Sponsor acceptance is still required.
+
+## Next Main action
+
+Reconcile only the exact existing M004 delivery. Once that adapter and its focused fake-child test are sponsor-accepted, register and dispatch a separate NOTEBOOK_CODE task that creates one local stdio MCP server configuration in the freshly recreated actual `OPENCODE_WORKDIR`, using the accepted adapter and shared CLI, with direct tool exposure (`codemode:false`). Prove discovery with the exact installed `opencode mcp list`, then prove a real model-originated `rkb_search` call and actual latest-Dataset passages/source IDs in the same model turn. File presence or provider COMPLETE is not acceptance. OpenCode config reference: https://opencode.ai/docs/mcp-servers.
+
+## Other role/ownership boundaries
+
+- PG Steward / RKB-PG-001 was explicitly relinquished at Slack `1798479632.314249`. Its independent blocker remains an existing separate scratch volume exposed/registered with at least ~20 GB free; the seven registered roots shared one filesystem with ~9.67 GB free and the host action surface had no provision/mount/register operation. Do not touch PG worktree, Dataset download/extraction, PostgreSQL startup or CLI files.
+- FIOO / RKB-FIOO-001 is now held independently by persistent-goal window `1be9a65e-3ed2-4203-a262-a58ee0adde4a`, claim Slack `1798480606.448219`; it owns provider/controller scope only. Do not touch its job, adapter or worktree. FIOO-002 remains blocked; no new key/provider request.
+- FQO has no open task; no FQO takeover.
+
+No task-index status transition. No Main source/Notebook changes, tests/build, provider inference, DB/Dataset/VK mutation, credential/ACL changes, Kaggle push/run, merge or deploy. Persistent product goal stays enabled and incomplete: `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T17:39Z — PG Steward takeover result: no registered scratch volume; capacity/authority blocker confirmed
 
 Launcher persistent-goal window/job: c8f0a8d3-2929-4bd0-9090-0505cfa7dac9. Role scope in this window: PG Steward / RKB-PG-001 only. START/TAKEOVER Slack 1798479415.573589; host evidence heartbeat Slack 1798479498.347069. The PG Steward sponsor role is relinquished without successor at the RESULT/HANDOFF message in the compact thread. Do not infer transfer of PG task ownership or role ownership to another executor.
