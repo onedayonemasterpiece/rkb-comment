@@ -42,6 +42,11 @@ The owner confirms that OpenCode, Gemini and Gemma can be developed/tested local
 
 Do not edit the PG Steward's dirty worktree from another window. Use a distinct test worktree for adapter harness changes. No local BGE inference. No new production mock mode, gateway, retry layer, queue, limiter or search implementation; fakes stay at the test boundary. Devserver simplicity skill applies.
 
+
+## Shared CLI provider-neutral envelope correction — 2026-12-28T15:19Z
+
+PG Steward's current exact CLI readback supersedes the OpenCode-specific request-field paragraph below: `scripts/production/rkb_pg_search_cli.py` SHA256 `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54` now requires exactly `query`, `source_ids`, `invocation_id`; extra fields are rejected as `invalid_request_shape`. Native provider session/turn/tool-call IDs remain local to each adapter; CLI correlation is provider-neutral through invocation_id. The current PG OpenCode plugin reference still emits the three obsolete extra `opencode_*` fields, so Main adapter RKB-MAIN-004 must send only the exact common three-field request. PG focused test passes 19/19; this does not prove a real Dataset query. #395 owns all PG/CLI/Dataset changes; Main adapter child changes only Main plugin/fixture/tests.  
+
 ## Task consequences
 
 - Re-scope `RKB-PG-001` to Dataset download → direct database reads/search → shared CLI → real passages/source IDs; remove restore/history/parity gates.

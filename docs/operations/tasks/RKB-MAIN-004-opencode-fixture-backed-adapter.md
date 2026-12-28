@@ -82,3 +82,15 @@ At completion, post [CHANGE RESULT] with branch/commit/HEAD, all changed paths, 
 The sponsor will verify the exact diff and focused test, then decide the later Notebook installation/runtime task. No Kaggle push/run, no PG kernel operation and no integration acceptance are part of this task.
 
 Safety: VK writes/comments/posts/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials or ACL changes=0; PR merge/deploy=0.
+
+## Current shared CLI envelope correction — 2026-12-28T15:19Z
+
+PG Steward's exact current worktree readback supersedes the older OpenCode-specific request structure described in the source-reference section above:
+- Current CLI `scripts/production/rkb_pg_search_cli.py` SHA256 `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`, 9,455 bytes.
+- `parse_request()` now accepts exactly the JSON object keys `query`, `source_ids`, `invocation_id`; any extra key makes `invalid_request_shape`.
+- Its `invocation_id` must be a UUID and is used to correlate the returned result/error frame.
+- The current plugin reference SHA `017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4` still sends the obsolete extra `opencode_session_id`, `opencode_message_id`, and `opencode_tool_call_id` fields. The Main adapter MUST NOT copy that obsolete serialized request. Update only its request serialization to send the exact provider-neutral three-field envelope. The native OpenCode session/message/tool-call IDs remain available in OpenCode context inside the adapter; do not send them to the shared CLI and do not require Google providers to supply them.
+- Therefore the fake child-process acceptance must assert exact key set `{query, source_ids, invocation_id}`, and must return the matching `invocation_id` response containing the golden source-backed fixture. The adapter returns that frame to the same OpenCode tool invocation. No CLI copy/change is allowed in this child.
+- PG Steward reports focused CLI tests `pytest tests/test_rkb_pg_search_cli.py` → `19 passed in 1.42s`, operation `op_7aa14473dcb03411dd385f2a`; this is CLI local test evidence, not Dataset-backed DB acceptance.
+
+This correction is mandatory for implementation. Re-read the current PG CLI protocol at execution start because the PG Steward owns it and may make further owner-directed changes; if its exact required fields change again, follow the current source, not historical packet text.
