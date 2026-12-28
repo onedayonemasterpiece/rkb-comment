@@ -2247,3 +2247,8 @@ Hypothesis: the only remaining Main adapter discriminator in this path is whethe
 Role separation at exit: this window relinquishes Global Driver / RKB-MAIN-002 without successor. PG Steward was already relinquished without successor at Slack `1798473508.676779`; FIOO's latest evidence in the thread is `1798474319.305579` and is now stale (>5m); FQO has no open task and remains relinquished. Do not bundle those roles into this window. Next arriving window must independently reconcile roles and take only the oldest overdue P0 role. Overall goal remains enabled and `goal_done=false`.
 
 No tests run (no code changed). No Notebook build/push/run, Kaggle operation, PostgreSQL/Dataset/DB mutation, provider inference, credential/ACL change, VK write, PR merge or deploy.
+
+
+### Launcher close-report limitation — 2026-12-28T16:24Z
+
+At window exit, attempted `mcp__Chatgpt_task_lancher__chatgpt_report({job_id:"7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70", status:"done", goal_done:false, summary:...})`. Launcher rejected with exact `INVALID_ARGUMENT: Unknown job_id: use the job_id given in the prompt`. Therefore no Launcher `done` acknowledgment exists. Durable Slack result/relinquish is `C0C8RT9JB2P/1798475021.311679`; do not reinterpret the failed report call as success. Goal remains incomplete.
