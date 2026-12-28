@@ -1,3 +1,30 @@
+CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — #395 PG/MAIN evidence refresh
+
+Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238, request goal-rkb-comments-comments-395, Slack result/role heartbeat 1798471746.514989.
+
+## Role ownership
+- #395 now holds Global Driver / sponsor RKB-MAIN-002 after the last #394 Global Driver heartbeat 1798471241.948649 became >5 minutes stale. #394 is reviewer/contributor until explicitly handed the role back.
+- #395 continues PG Steward / sponsor RKB-PG-001 from its existing takeover. FIOO and FQO are not bundled. Role claims are distinct from child-task dispatch.
+- The canonical task registry on main has no heartbeat-only update. PG-001 packet scope was refreshed on main in commit 28c3c99aefaeb4bf71332e17d1ec66c2780f75c1, blob de0e44955a886e0c9c61a88a6e031fa7cb701262.
+
+## Main P0 — BLOCKED, no duplicate run
+- Main kernel 154177798 /37 is COMPLETE, but does not deliver model-originated RKB tool calls or passage/source IDs. Provider-pulled Notebook SHA256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95, 282,422 B: dormant bind_rkb_local_search(), Python-side prefetch before separate OpenCode assessment; no native tool/CLI. No new Main source/Notebook change, push or run by #395.
+- Owner mock-first design request dce8f99a-5e1f-45bf-91b5-5f87e7a14d62 / job a212f581-967d-477d-8867-7e54f8959cf7 now returns Job not found; exact delivery/model/chat state UNKNOWN. RKB-MAIN-004 implementation request rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z / job 00d2270c-0ec6-4dbe-a6c9-626a89180455 remains QUEUED / not_started / no chat. Owner ordering says the design-only packet must be accepted/committed on canonical main before implementation READY + its distinct one-shot. Preserve both job IDs; do not retry/cancel/duplicate. Reconcile design-stage completion before implementation begins.
+- The existing RKB local search-service real result in Slack 1798470324.203899 is fixture evidence only, not Dataset-direct acceptance.
+
+## PG P0 — implementation/test increment, live Dataset still pending
+- Existing PG worktree /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5, staged=[]; preserve all other dirty/untracked files.
+- Provider-neutral CLI SHA256 b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54; focused test SHA256 43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a; 19/19 focused tests pass, operation op_7aa14473dcb03411dd385f2a. Existing fused_search, rkb_reader, psycopg, REPEATABLE READ READ ONLY retained; no OpenCode-specific required IDs or generation/base/applied parity checks. This is not a real Dataset search.
+- Official zigomaro Dataset listing is unchanged: blob 9,238,497,280 B, source timestamp 2026-12-28 12:27:33.589Z; manifest SHA256 19228c026d9f45879d9a130edc4ee211f70612f380d8dbaed570edc3b84922e6; blob SHA256 27813df60fa033009baf8f1f1525a43a1d35cef1282df45a7a04b7dee9fc6467.
+- Original overlapping same-inode transfer race was mitigated: older writer PID 2848688 stopped after exact identity/offset recheck, operation op_757dad8b2ab62dc2db2d963d; one writer PID 2851079 remains on target inode 3156526. At 15:29:41Z its offset reached 9,489,612,800 B and file probes reported up to 9,513,730,048 B, exceeding the provider size; artifact integrity is UNKNOWN and potentially affected by the earlier race. No extraction/query. Observe terminal exit and verify exact size/hash; if invalid, preserve the artifact and only then use one fresh download to a separate clean path.
+- Host blocker: no PostgreSQL server/client binaries, package, PG17 source/cache, or PG container; only PG18 apt candidate; sudo requires interactive authentication. Physical Dataset is PostgreSQL 17.11. Disk free 10.61 GB and MemAvailable about 1.23 GB at 15:29Z; do not extract until transfer complete and headroom is rechecked. bge_controller is active but no registered local listener; current worker route is remote Kaggle and remains QUEUED; local system Python lacks Torch/Transformers/tokenizers. Real search is still BLOCKED by PG17 runtime availability and encoder endpoint/runtime remains UNKNOWN.
+- No database query/mutation, Dataset mutation, VK write, credential/ACL change, controller bypass, package installation, provider call, Main push/run, merge or deploy. goal_done=false.
+
+## Next action
+Reconcile terminal status and SHA of the one existing Dataset download; then locate/provision a compatible user-accessible PG17 binary runtime with adequate memory/disk before minimal TAR extraction and direct read-only CLI queries. In parallel, reconcile the exact Main-004 design/implementation job states without another dispatch. Keep PG and Main write scopes disjoint.
+
+---
+
 CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — DATASET-DIRECT POSTGRESQL + SHARED RKB CLI + OPEN PROVIDER SET
 
 Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|compact working thread, root 1798468236.395289>. This replaces the 2,018-message historical root 1798199123.337329 as the startup/coordination entry point. The old thread is an evidence archive; open its cited messages only when a specific historical fact is needed. The old root's collaboration principles remain valid; its full-thread read is no longer a per-window requirement.
