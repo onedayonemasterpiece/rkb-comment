@@ -13,7 +13,7 @@ The prior PG-001 conclusion “BLOCKED because DevCoveer has no registered scrat
 
 - Existing PG-001 packet and index are corrected to Kaggle runtime execution.
 - One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device **Маяк**.
-- Latest Launcher read when this override was written: `QUEUED / not_started / chat_id=null`. Do not misreport as already model-started; poll this exact job only. Its write scope is PG-001's existing PG worktree/Notebook/kernel. Other windows must choose disjoint scopes.
+- Latest Launcher read: `SENT`; model_status `started` at `2026-12-28T19:33:44.559Z`; chat_id `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`. Do not misreport as already model-started; poll this exact job only. Its write scope is PG-001's existing PG worktree/Notebook/kernel. Other windows must choose disjoint scopes.
 - Required result: actual changed PG Lab Notebook candidate, official push/run receipts, terminal status/output/logs and real CLI passage/source/page results, or exact Kaggle-side error. A status/doc-only result is not completion.
 
 ## Main/mock-first routing
