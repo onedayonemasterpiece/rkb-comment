@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2026-12-28T23:24Z — final Worklog append pointer and exit state
+
+- Latest root Worklog append commit f91ba002a574f5bf6997eb667ea3ac994f6b54f0; final Worklog blob 7c2ad11039a85b5cfa178bc8df4e4a6216b7a14c. It records exact direct-open/run receipts, status polls and role correction; the preceding append entries remain intact.
+- Canonical PG-001 packet commit 726210bf9f57e89860e7c14ca5019f08ae423ce1 / blob c10a56238a956f2789390a52c869311dc8cb25da. Canonical task-index commit 2ca98eca65f76a1c91db46b35bf4ad182e5126b5 / blob ad8103155b13409c1e4e5e2f48dd5e54b6926810. RKB-PG-001 remains DISPATCHED.
+- Current role allocation: this window f0a8dba2-13ee-4bcc-932c-5da8769e1040 held PG Steward and Global Driver under claims 1798498698.302999 and 1798498890.732559, respectively. FIOO is separately held by window 923a1658-660f-41ed-8f6c-b2ebd8ae4840 (claim 1798499330.629009; heartbeats 1798499581.000699 and 1798499720.277919). FQO has no open holder/task.
+- Both PG Steward and Global Driver are being explicitly relinquished at this window exit, without successor. Next window should re-audit role holders and take over as appropriate. Original PG-001 executor reservation is NOT relinquished: its status remains UNKNOWN; do not duplicate or edit primary kernel.
+- Persistent goal rkb-comments remains enabled=true, state=active, interval 10 minutes. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:23Z — final Git pins, preserved dirty worktree, recurring goal remains active
 
 ### Durable Git state
