@@ -1,3 +1,18 @@
+CURRENT OVERRIDE — 2026-12-28 — PG-001 Kaggle version 20 pushed; execution still queued
+
+This PG-only receipt supersedes the earlier PG-specific "active dispatch" status where it implied no candidate had yet been pushed. It does not take or rewrite the separate FIOO, Main, or provider workstreams below.
+
+- PG-001 remains `DISPATCHED` under the existing request `rkb-pg001-kaggle-direct-20261228T1930Z` / job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; no duplicate Problem Key or ticket.
+- Same existing target only: `zigomaro/rkb-pg-opencode-lab`, kernel ID `155273942`. Official DevCoveer Kaggle CLI pushed version `20` with `kernels push -p /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg-kaggle-direct-acceptance-20261228`; exit 0, provider text "Kernel version 20 successfully pushed".
+- Notebook SHA256 `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41`; metadata SHA256 `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79`; attached Dataset slug `zigomaro/rkb-pg-checkpoints`.
+- Latest provider file list before this execution identified current blob `pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob`, 9,315,246,080 bytes. Blob remained inside Kaggle Dataset; no download to DevCoveer.
+- Last official status: `KernelWorkerStatus.QUEUED`. Logs empty; follow-log CLI poll timed out client-side after 20 seconds without output. Kernel output/file list has not yet exposed a v20 result. Provider operation/run ID beyond version `20` is not present in the CLI response and is UNKNOWN.
+- Notebook candidate is an intentionally bounded in-Kaggle source-layout/runtime probe. It will capture the mounted `/kaggle/input` Dataset file layout, tar member structure, PostgreSQL/pgvector/psycopg/BGE availability, and no-write `postgres -D <mounted-blob> -C data_directory` diagnostics. It does not install dependencies, extract/restore or mutate DB/Dataset. No real RKB CLI calls or multilingual passages exist yet; mount path/direct-open result remains UNKNOWN until v20 outputs/logs are read.
+- PG worktree still at branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`; pre-existing dirty tracked/untracked inventory is preserved. Candidate files are isolated under `artifacts/pg-kaggle-direct-acceptance-20261228/`.
+- **Acceptance remains OPEN.** A push receipt/QUEUED/COMPLETE alone is not acceptance. Do not revive the DevCoveer scratch-root/download blocker; preserve the prior partial local blob as wrong-location historical evidence. No PG/Dataset writes, `pg_verifybackup`, journal replay, parity gate, provider/ACL/controller change, VK write, PR merge or deploy.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T19:47Z — FIOO: Developer API tool-call models verified; structured-call parser blocked on exact-base worktree
 
 This FIOO-only result is additive to the 19:31Z owner correction below. It does not take PG Steward/Main scope or supersede the separate PG-001 Kaggle execution currently dispatched.
