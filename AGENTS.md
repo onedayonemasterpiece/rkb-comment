@@ -40,6 +40,8 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 
 ## Delivery safeguards
 
+For task-index, task-packet, handoff, Worklog and agent-entrypoint records that MUST live on `main`, use the GitHub Contents API `update_file` with the current file SHA, then fetch and guarded-fast-forward the local `main`. A local Direct Ops `git_commit_push` attempt on this repository's `main` was rejected as `branch_denied` (operation `op_0ca1248cbc5a2f87d387d503`); do not repeat that operation on `main` or create a feature-branch-only registry as a workaround.
+
 A task status, Launcher delivery, ChatGPT execution state, Slack role ownership and external Kaggle run are separate lifecycles. Record exact request/job/chat IDs and direct ChatGPT URLs when available. `DISPATCHED` remains unresolved until exact delivery is confirmed; do not duplicate uncertain requests. Never report a queued job as a started ChatGPT conversation.
 
 Before code changes or executor prompts, read and obey the Devserver simplicity skill:
