@@ -200,3 +200,11 @@ The owner directed active remediation; the prior BLOCKED disposition is supersed
 5. The task claim must identify the actual executor thread/worktree and be posted only after delivery/model start. Run the required audit and tests, commit and push the feature branch, and return exact receipts.
 
 Why this route is permitted: `managed_worktree` supports `mode=adopt` with an explicit worktree path and exact expected HEAD; the previous blocker came from `mode=create` inheriting the dirty root branch. The prior base-only `stage_source_handoff` attempt was rejected because its idempotently reused workspace was no longer exact/clean; its operation was reconciled via `recovery_snapshot` and will not be replayed. A unique non-empty bootstrap patch avoids that stale handoff identity. Keep production scope, +60 net LOC limit, mock-only provider boundary, and all other packet constraints unchanged.
+
+
+### Owner-directed one-shot attempt — 2026-12-29T01:15Z
+
+- READY packet/index were committed to default `main` before dispatch: packet update commit `07f4212c4f528f13c39e0836c1f824a608713f45`; index READY commit `c2570851296b74725f850cc48e9331b1990809be`.
+- One-shot request_id `rkb-fioo002-owner-unblock-20261229T0115Z`; Launcher job `aed7a5af-75bc-46ef-8c1a-80e17c7ab81c`; initial result `QUEUED`, `execution=not_started`, `chat_id=null`, device Маяк.
+- Exact status lookup repeated immediately: still `QUEUED` / `not_started`; do not dispatch a duplicate. Task remains DISPATCHED, not IN_PROGRESS. No executor task claim yet.
+- Executor prompt requires a unique non-empty bootstrap Source Handoff at exact origin/main SHA followed by managed_worktree adopt to its own thread UUID. Existing dirty root and all old worktrees remain untouched.
