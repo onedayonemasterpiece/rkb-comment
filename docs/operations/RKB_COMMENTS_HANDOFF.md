@@ -220,6 +220,16 @@ Child `RKB-FIOO-002` (`inference.googleai.generate-content-function-call-preserv
 
 Next: poll only the exact child job, accept/review its mock-only backward-compatible structured response change, then resume RKB consumer/policy binding and same-turn CLI tool loop. Parent `RKB-FIOO-001` remains separate with its own UNKNOWN one-shot. Persistent product goal incomplete; no goal_done.
 
+### FIOO dispatch progress and Kaggle candidate discrimination — 2026-12-28T16:19Z
+
+FIOO-only holder is the current Launcher window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`. The latest FIOO Slack heartbeat was `1798474489.952309` at 16:14:49Z. Global Driver #403 owns Main-002 separately. PG-001 remains BLOCKED at the known scratch-capacity boundary; this window did not take PG or touch its worktree/Dataset.
+
+Executor `RKB-FIOO-002`: request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, job `bebbcc6c-8906-4375-b061-4897caf15242`, chat `6b328bae-ec24-83eb-a599-701d8776a188`, device `Фрегат`. Current Launcher read: `sent`, `execution=started`, `model_status=started`, `model_started_at=2026-12-28T16:18:05.227Z`; model is reading packet/repository instructions/baseline. No `[TASK CLAIM RKB-FIOO-002]` was present in the canonical Slack thread at `16:18:36Z`. Lifecycle therefore stays `DISPATCHED` until task claim is posted; no duplicate.
+
+Read-only Kaggle CLI candidate findings: `rkb-search-research` is a historical 2026-10-26 R2 search-pool run (36 families in each AND/OR/coverage pool), not a proven active Gemini/Gemma runtime lab. `rkb-pg-opencode-lab` latest dated 2026-12-28 09:57 UTC successfully brought up read-only PG 17.11, and `rkb_reader` SQL passed; its OpenCode Stage C still failed with `stagec_expected_exactly_one_rkb_search_tool_use`, `tool_invocation_count=0`, `paid_inference=false`. This is historical OpenCode/PG evidence only; no inference about Gemini/Gemma, no fresh Dataset acceptance, no re-run.
+
+Next: poll only the exact RKB-FIOO-002 job and canonical Slack task claim; after claim, update lifecycle to `IN_PROGRESS` and review only the executor's isolated scope. Parent FIOO-001 original one-shot remains separate UNKNOWN. `goal_done=false`.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
