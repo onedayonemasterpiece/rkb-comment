@@ -1418,7 +1418,7 @@ Logical-to-physical reconciliation: 28 logical OpenCode attempts, 20 assessed; f
 
 ### Cost, capability and runtime qualification limits
 
-The preserved log confirms Kaggle runtime, OpenCode v2.6.7, `clean_signed_out`, no API key supplied and no pre-existing auth file. The captured inventory identifies the nine entries as zero-text-cost candidates. However, the exact run receipt contains no cost/price/credit/spend fields (`cost_keys=[])); therefore actual billed cost remains **UNKNOWN**, not a measured zero. No latency or throughput metric is available in this attempt ledger. The usage rows evidence source/post text tasks only; they do not evidence JSON/structured-output, vision, or model-tool-call acceptance, nor independent reasoning-quality comparison. Do not infer those capabilities from catalogue fields alone.
+The preserved log confirms Kaggle runtime, OpenCode v2.6.7, `clean_signed_out`, no API key supplied and no pre-existing auth file. The captured inventory identifies the nine entries as zero-text-cost candidates. However, the exact run receipt contains no cost/price/credit/spend fields (`cost_keys=[]); therefore actual billed cost remains **UNKNOWN**, not a measured zero. No latency or throughput metric is available in this attempt ledger. The usage rows evidence source/post text tasks only; they do not evidence JSON/structured-output, vision, or model-tool-call acceptance, nor independent reasoning-quality comparison. Do not infer those capabilities from catalogue fields alone.
 
 ### Disposition and next action
 
