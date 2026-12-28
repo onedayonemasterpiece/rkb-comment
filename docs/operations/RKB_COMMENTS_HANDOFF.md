@@ -1,5 +1,22 @@
 CURRENT OVERRIDE — 28 December 2026 02:46Z — Main v37 remains blocked; live PG checkpoint publisher identified; v1191 published but rejected
 
+## Latest window — 2026-12-28T02:56Z — Main BLOCKED; PG /18 terminal and Stage-C root confirmed
+
+Launcher `8acb9f23-c304-47c2-9b67-ccf4e641a4f0`; canonical Slack full-read done before project actions; roles Global Driver / PG Steward / FIOO / FQO claimed separately. New evidence is persisted in the root Worklog (latest appended section: **Window evidence — 2026-12-28T02:56Z**).
+
+- **Main:** `154177798` provider COMPLETE; lastRunTime `2026-12-27T16:36:07.397Z`. Exact /37 output list contains only the five monitor files and no PG payload/manifest/export. Main remains **BLOCKED** (`kernel_sources=[]`, no native local RKB call, no passage/source IDs); do not push a no-op version. Main worktree `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, dirty/untracked preserved.
+- **PG Lab:** `155273942` provider COMPLETE; lastRunTime `2026-12-27T22:35:28.483Z`. Exact /18 file listing returned 65 outputs, none of the compact payload/source manifest/export receipt. Same-run Stage-B sequence mismatch: manifest base `70086`, restored read-only SQL `applied_seq=70104`; Stage C fails with `FileExistsError` on already-existing `.opencode/plugins/rkb-search`, receipt SHA `f4c6f0b4ea91d72a4df8ea7f640d4161b99d2a3e08763cc631f8db601d2e9113`, tool invocation count 0.
+- **PG exact code review:** builder SHA `9bd632b44a661f5ed835e0993b4616c3560d69d66884ce16c8eed6bca1ffa522`, lines 428–431, attempts `plugin_file.parent.mkdir(parents=True,mode=0o700)` then reads the plugin from that same already-existing directory. Minimal correction is `exist_ok=True` plus a pre-created-directory regression. No edit because PG-004 is the only DISPATCHED/UNKNOWN task and owns these exact builder/verifier/export paths.
+- **PG-004:** exact job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e` still reports `Job not found`; delivery remains UNKNOWN, not proven unsent. Do not retry or edit its files. The PG-001 producer fix remains local-only and not in the active runtime.
+- Publisher/controller run `40de845b-5c7b-47cb-9e3c-6139ef68d6f4` and v1191 verification status are carried forward from the previous holder's evidence `1798425895.084319`; not rechecked or mutated here.
+
+**Next:** keep Main as the oldest P0/BLOCKED. Reconcile the exact PG-004 one-shot; after its writer scope is released, fix/test the existing Stage-C mkdir and integrate the PG-001 producer repair in a changed PG Notebook, then prove the compact source outputs. Only then can Main mount `kernel_sources`, restore locally and execute the actual OpenCode local RKB tool → SQL → passage/source path.
+
+Safety this window: no source/Notebook changes, provider push/run/cancel, service action, Dataset mutation, production PG write, VK write, credential/ACL change, merge or deploy. `goal_done=false`; persistent goal remains enabled.
+
+---
+
+
 Canonical task index: `onedayonemasterpiece/rkb-comment`, default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`, blob SHA `ac4f696cf243cb0e818a359ec38330b63caff705`. No new Problem Key and no task lifecycle transition. Open tasks unchanged: `RKB-MAIN-002` IN_PROGRESS / INVESTIGATION / P0; `RKB-PG-001` IN_PROGRESS / NOTEBOOK_CODE / P0; `RKB-PG-004` DISPATCHED / NOTEBOOK_CODE / P0.
 
 ## Current window, roles and canonical evidence
