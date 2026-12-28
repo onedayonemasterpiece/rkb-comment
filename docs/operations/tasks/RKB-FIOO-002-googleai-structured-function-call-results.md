@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -143,3 +143,12 @@ This is sufficient to move from BLOCKED to READY and dispatch one task-specific 
 - This READY packet and the canonical index READY row are committed to `main` before the new one-shot dispatch.
 - The executor must post `[TASK CLAIM RKB-FIOO-002]` in the canonical Slack thread only after Launcher delivery and its model start are confirmed.
 - The task remains `DISPATCHED` (not IN_PROGRESS) until delivery/model start and the task-specific Slack claim are proven.
+
+### One-shot dispatch attempt — 2026-12-28T18:33:47Z
+
+- `request_id`: `rkb-fioo002-implementation-20261228T1833Z`
+- `job_id`: `88ec2f6a-bbce-4fca-88a1-537c1c26df58`
+- Launcher target device: `desktop` / Маяк; effort requested `high`.
+- Initial Launcher result: `status=QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`.
+- Preserve the prior blocked attempt and preflight IDs above. Do not retry or duplicate this queued job. Reconcile this exact job only.
+- Keep task status `DISPATCHED` until exact status confirms delivery and model start and the executor posts `[TASK CLAIM RKB-FIOO-002]` in the canonical Slack thread.
