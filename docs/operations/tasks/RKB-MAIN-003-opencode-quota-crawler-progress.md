@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -70,6 +70,14 @@ Before edits, post `[CHANGE START]` to canonical Slack thread `C0C8RT9JB2P` / ro
 After implementation, post `[CHANGE RESULT]` with final branch/commit/HEAD, changed paths and net diff, committed vs untracked state, focused regression/full suite results, exact candidate Notebook SHA, embedded monitor-source SHA and metadata/input pins. Do not call `chatgpt_report` for the creator's Launcher job; report the task's own execution state in its own conversation and Slack.
 
 Executor must post `[TASK CLAIM RKB-MAIN-003]` only after the one-shot delivery and model start are confirmed. If delivery is sent but no task claim exists, keep the task DISPATCHED/UNKNOWN and do not write. If the exact worktree/branch/base or v37 baseline hash differs, stop before editing and report the distinguishing evidence; do not reset or replace the worktree.
+
+## One-shot dispatch
+
+- Device: Fregat (`fregat`), preflight readback online/commands enabled/runtime integrity OK at 2026-12-28T03:15:21Z.
+- `request_id`: `8b8ba62e-51e5-4afe-bd1f-0c55d91f0030`
+- Launcher `job_id`: `71d99239-745c-48cd-b4cc-b161c48d1425`
+- Initial delivery: `queued`, execution `not_started`; `chat_id` and direct chat URL not yet assigned.
+- One dispatch only. Poll/reconcile this exact job; do not repeat it.
 
 ## Sponsor integration and acceptance
 
