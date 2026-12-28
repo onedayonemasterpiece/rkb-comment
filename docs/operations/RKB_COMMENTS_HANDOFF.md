@@ -25,13 +25,13 @@ PG worktree preserved: `/home/dev/projects/mira-rkb-local-binding-20261206`, pro
 
 ## Sole PG-004 dispatch and FIOO
 
-PG-004 remains the single `DISPATCHED/UNKNOWN` writer reservation: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, original job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e`, preserved chat `6b3193b6-610c-83eb-95e3-387a1f91245f`. Original job status/reconcile lookup returns `Job not found`; that does not prove pre-delivery failure. The one read-only read of the exact preserved chat is job `58b0cc17-059e-4109-a97a-c8df489f374b`, request `ec8d3741-021d-4307-8867-bdfb0b695f0a-pg004-readreply`; last status `claimed` on Fregat at `2026-12-28T07:31:23.113Z`, no assistant result confirmed yet. Do not repeat this read or the original dispatch. Do not edit builder/verifier/export-candidate scope until the original attempt and partial work are reconciled.
+PG-004 remains the single `DISPATCHED/UNKNOWN` writer reservation: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, original job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e`, preserved chat `6b3193b6-610c-83eb-95e3-387a1f91245f`. Original job status/reconcile lookup returns `Job not found`; that does not prove pre-delivery failure. The one read-only read of the exact preserved chat is job `58b0cc17-059e-4109-a97a-c8df489f374b`, request `ec8d3741-021d-4307-8867-bdfb0b695f0a-pg004-readreply`; the one read-only read is now terminal `read` (reported `2026-12-28T07:32:54.418Z`) but original chat content is unavailable: `user_messages=0`, `assistant_messages=0`, `last_user_text=null`, `reply_text=null`, `reply_generating=false`, composer missing, page title hint `other`, no visible message DOM. This does not prove delivery or non-delivery. Do not repeat this read or the original dispatch. Do not edit builder/verifier/export-candidate scope until the original attempt and partial work are reconciled.
 
 FIOO was taken separately after its prior NO_CHANGE release; current evidence remains 48 attempts = 39 `inference_ok` + 9 `provider_free_limit`, no actual cost telemetry and no new model runtime receipt. No new probes, inference, quota use, paid model or route changes; NO_CHANGE. FQO remains unowned.
 
 ## Durable record, safety and next action
 
-Root Worklog append verified on canonical main: commit `4fceb8a617e1ad893a1b7ed0c733115680cb4a21`, blob `a620b0e819cf0d9d18ed6ae3cd6e2e211e806dfd`. RESULT/HANDOFF/relinquish Slack message: `1798443193.015129`.
+Root Worklog append verified on canonical main: latest commit `04dce0e245080df815f710a3d8d656359aff01f1`, latest blob `4eba0eceb161fcd07532e5d1a40c1324105c8539` (prior window entry commit `4fceb8a617e1ad893a1b7ed0c733115680cb4a21`, blob `a620b0e819cf0d9d18ed6ae3cd6e2e211e806dfd`). RESULT/HANDOFF/relinquish Slack message: `1798443193.015129`; exact PG-004 unreadable-chat reconciliation result: `1798443251.299909`.
 
 Safety this window: source/Notebook edits 0; Main/PG push/run/cancel 0; Dataset mutation 0; production PG writes 0; VK writes/posts/comments/replies 0; paid inference/probes 0; credentials/ACL changes 0; merge/deploy 0. Persistent objective remains NOT ACCEPTED and `goal_done=false`.
 
