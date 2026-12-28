@@ -1,3 +1,15 @@
+# OWNER SCOPE OVERRIDE — 2026-12-28 (supersedes the historical restore/Stage-C acceptance below)
+
+The owner has clarified the original product requirement. Download the latest published Kaggle Dataset `zigomaro/rkb-pg-checkpoints` and use the PostgreSQL data inside that downloaded Dataset directly as the queryable database. Do not require a separate live PG service.
+
+Do not turn this into Publisher/backup/restore work. Backup restore/recovery, journal replay, `pg_verifybackup`, generation/base_sequence/applied_seq equality, fixed Dataset version/hash, source-control parity, controller attestation, user OAuth/ReadAuthority/SharedReadAdmission/public_search, consumer enrollment or extra ACL gates are NOT prerequisites for ordinary book/knowledge queries. The historical /19 mismatch 73938 vs 73952 does not block this product path. Do only the mechanical file handling/PG startup technically required to open downloaded DB files; if this fails, capture the exact error and minimum required operation rather than restoring the old gate set.
+
+Read all book/knowledge data available (books/documents, chunks/passages, metadata, source/page locators and existing search/vector data). Reuse the existing RKB search implementation, including `fused_search` where applicable, through one shared CLI. SQL must be read-only and the DB contents must not be changed. Models initiate calls in this direction: OpenCode/Gemini/Gemma → RKB CLI → downloaded Dataset DB; real passages, passage/source IDs, book/document IDs, locators and provenance return to the same requesting model turn. OpenCode is one provider, not the only provider. Six provider keys already exist in `.env`; use the existing shared rate-limit/controller path and its limits, without exposing values or bypassing the controller.
+
+This packet's older snapshot-restore, parity and OpenCode-only Stage-C criteria below are historical and superseded wherever they conflict. Current acceptance: multiple real Dataset-backed CLI searches returning passages/source IDs, then model-originated function/tool calls from each connected provider through the same CLI. See the active Slack root https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289 and first Handoff CURRENT OVERRIDE.
+
+---
+
 # RKB-PG-001 — Make the Stage-C PG Lab candidate fit the existing 1 MB envelope and prove local retrieval
 
 ## Current sponsor/provider state — 2026-12-27T22:02Z (latest)
