@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-28T17:11Z — FIOO relinquished; exact read-only executor preflight remains queued
+
+Launcher window/job `9552555c-7292-4419-a08d-366d1afc51f2` relinquished FIOO without successor at compact Slack thread result `1798477952.194699`. Prior FIOO claim was `1798477464.744069`; latest FIOO heartbeat was `1798477754.233179`. The current first FIOO override immediately below is preserved as the evidence snapshot from this window before release. No FIOO role or task claim transfers to the preflight executor.
+
+Next exact FIOO action: poll only the read-only capability preflight request `rkb-fioo-preflight-fregat-20261228T1709Z` / job `71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a`; latest observed state QUEUED / not_started / chat_id=null. It is not a task-specific implementation job. If it proves repository/managed-worktree/Slack-read capability in the executor context, refresh the exact `events-bot-new` target and writer state, transition the existing RKB-FIOO-002 packet/index to READY on canonical main, and send one distinct task-specific `chatgpt_start`. If it fails, retain BLOCKED and record the exact missing capability and enabling operation. Do not duplicate the prior FIOO-002 attempt (request `81e3e32e-8c57-49d2-bf31-718f4f12e002` / job `bebbcc6c-8906-4375-b061-4897caf15242`) or the FIOO-001 UNKNOWN delivery (request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1` / job `45e8ba40-ae71-4248-9945-df21b6fa3f88`).
+
+Cross-role: Global Driver and PG Steward independently relinquished at Slack `1798477624.405809` (17:07:04.405809Z); FQO has no open task. Main child `RKB-MAIN-004` remains DISPATCHED/QUEUED, job `523293fd-5e43-4722-ade3-557a01945eea`. PG `RKB-PG-001` remains BLOCKED on an existing registered separate scratch volume with at least ~20 GB free. Next window must re-read the compact thread and lifecycle/Handoff, compute role ages from exact numeric UTC ts, and take only the appropriate oldest unheld role. No role/task succession is inferred from queued jobs.
+
+Last FIOO result Slack: `1798477952.194699`. Worklog result append commit: `f64165b46f1eb3160e0de6642b491ec913f599e1`. Current overall goal remains incomplete: `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T17:10Z — FIOO / RKB-FIOO-002 — managed workspace candidates found; ChatGPT executor capability still UNKNOWN
 
 Launcher persistent-goal window/job: 9552555c-7292-4419-a08d-366d1afc51f2 (window #409; request goal-rkb-comments-comments-409). FIOO-only role claim Slack 1798477464.744069; latest FIOO evidence heartbeat Slack 1798477754.233179. This window owns only FIOO; no PG, Main or FQO role takeover. The latest Global Driver + PG Steward result/relinquish is Slack 1798477624.405809 (17:07:04Z); both roles are now unheld unless a newer claim appears. FQO has no open task. The next window must re-read the compact thread and independently reconcile all four role timestamps before taking only its assigned role.
