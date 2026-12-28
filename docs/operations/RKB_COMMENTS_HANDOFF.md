@@ -1,3 +1,31 @@
+## CURRENT OVERRIDE — 2026-12-28T23:18Z — latest Launcher recovery polls do not release PG/Main reservations
+
+### Current active window and roles
+
+- Window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040. PG Steward claim Slack 1798498698.302999. Global Driver separately claimed at Slack 1798498890.732559 after prior owner relinquish Slack 1798498843.117309. This window temporarily holds both roles with disjoint task/write scopes because no successor holds Global Driver. Latest substantive PG heartbeat Slack 1798499583.613119.
+- FIOO is unheld after explicit void/relinquish Slack 1798496421.641789. FQO has no open task/holder. Do not take either role; next window audits independently.
+
+### PG Steward — latest direct-open result plus original reservation status
+
+- Separate disposable Kaggle evidence is now exact and read-back verified:
+  - Runtime-fast probe zigomaro/rkb-pg-pg17-runtime-fast-probe-20261229 COMPLETE; PG17.11 binaries and pgvector 0.8.4 usable; no apt install. Actual JSON readback 5,047 B SHA bae15116ea2da5524cc01264ceb4baa8bd4653009cf1ed001e652f60bba9fdc5; log 7,588 B SHA 92964608e6d011f23046f73372f7f99b7edabf2f610b2f855b24d9c464a21660. Provider listing/readback size mismatch preserved (917 B vs 5,047 B).
+  - Direct-open zigomaro/rkb-pg-direct-dataset-pg17-open-20261229 COMPLETE. Dataset mounted at /kaggle/input/datasets/zigomaro/rkb-pg-checkpoints, blob opened in Kaggle compute, PostgreSQL 17.11 started under rkb_bootstrap on Unix socket only, TCP disabled, default_transaction_read_only=true. PGDATA 1,739 files / 9,312,515,645 B; SQL catalog inventory exit 0 / 83 rows; no DB/Dataset mutations or maintainer scripts/apt.
+  - Receipt 5,119 B SHA 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088; log 13,054 B SHA 6460fa4aff1c82f66e3bf96643c89c1eb0843f662fa048c5dc5ce84be6a75e63; direct-open Notebook SHA aebc89c7d2ad1b8db8720fe398f29e96493a37d32743fb4cc2866846f21a5dfc.
+  - This is direct Dataset→PostgreSQL + read-only SQL inventory in a separate disposable kernel, NOT shared RKB CLI query acceptance and NOT primary PG Lab 155273942 acceptance. No passage/source IDs have yet returned from shared CLI.
+- Primary kernel 155273942 v20 remains terminal ERROR with dataset_input_unresolved; receipt/log hashes b20ac62e20ad6709ec8796a18548b9d65b5659114c46a6ace4308bbd98002126 / 6f193bc5658771d1a592e8aa8e6d936af06489ca0aa98651bb1759fd4031a47a. It never reached PG startup or SQL.
+- Original PG one-shot request/job/chat rkb-pg001-kaggle-direct-20261228T1930Z / 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still returns Job not found. PG read IDs 5479ae1d-a510-455f-ab81-257cbe85aea4 and 59c29275-7426-47b7-a28a-0465d2f51e52 remain needs_review after read-only browser timeouts; a344c7c4-3a75-4fb0-88b5-956062da4264 and 31d327f0-27eb-4888-9330-f23fccd0e851 now return Job not found. None proves original writer terminal/no-write. Keep PG-001 DISPATCHED and preserve reservation. No duplicate or primary-kernel mutation.
+- Next action when original reservation is authoritatively terminal/no-write: integrate proven direct-open behavior into the existing PG Lab kernel and run multiple real shared read-only RKB CLI searches, retaining passages/source IDs/locators; do not build a parallel retrieval engine. Until then continue only disjoint work.
+
+### Global Driver — Main status and exact recovery
+
+- Main 154177798: v37 last run COMPLETE but no same-turn model-originated RKB call, passage/source ID or provenance; no changed Notebook candidate/launch-intent. Main remains BLOCKED, not RUN-READY.
+- M004 original job 523293fd-5e43-4722-ade3-557a01945eea remains Job not found/UNKNOWN. Main recovery read 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2 is READ but no DOM messages; open 4e1801b4-8007-44a8-8fb1-0bd052162c6a OPENED only; fallback read 686afeab-bece-4a8f-b72d-afd6c5d0f964 READ but landed on home page with zero user/assistant messages, reply_text null. These recovery jobs are Main-only, not PG evidence. Do not duplicate the original prompt or write the reserved adapter paths.
+- No role handoff or task reservation release is established by these read/open attempts.
+
+No code/tests, no primary Notebook edit/push/run/cancel, no DB/Dataset/VK mutation, provider inference, raw credentials/controller/ACL change, merge/deploy. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:13Z — separate Kaggle Dataset PG17 direct-open proof; primary PG and Main reservations retained
 
 ### Role ownership and window
