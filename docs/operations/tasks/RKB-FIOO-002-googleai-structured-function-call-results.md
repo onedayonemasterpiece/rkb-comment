@@ -1,0 +1,90 @@
+# RKB-FIOO-002 — Preserve Gemini/Gemma GenerateContent function-call results
+
+**Task ID:** `RKB-FIOO-002`  
+**Problem Key:** `inference.googleai.generate-content-function-call-preservation`  
+**Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
+**Task type:** `SUPPORTING_CODE`  
+**Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
+**Status:** READY — one-shot dispatch must occur in the same window that registers this row  
+**Role sponsor:** FIOO (rotating inference result owner)  
+**Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Person-level outcome and observed defect
+
+Gemini 3.5 Flash-Lite and hosted Gemma 4 can issue function calls, but the existing shared Google GenerateContent client does not expose those calls to its caller. The person waiting for RKB is the operator/reader requesting historical knowledge: a model must be able to call the one shared RKB CLI and receive actual passage/source evidence in that same model turn, rather than fail on an empty text response.
+
+Concrete root component: `onedayonemasterpiece/events-bot-new/google_ai/client.py`, `GoogleAIClient.generate_content_async` and its text-only response extraction. It sends `generation_config` to the Google SDK (so a tool declaration can reach the provider), but the response extractor collects only text parts and does not preserve `response.function_calls` / function-call parts. A tool-only response therefore cannot be represented by the public `(response_text, UsageInfo)` result; current handling reaches the empty/non-success response error path instead of returning a callable function request. The exact call shape must be established from the existing SDK public response API and a fake response fixture, not guessed.
+
+Baseline evidence on current `origin/main`:
+- Repository HEAD: `b4730f870f83738fe6d0d1d2ce00df1d21b52855`.
+- `google_ai/client.py` blob: `93307d8ccc74fb278dc65f4bb7b862590fb2f156`.
+- `tests/test_google_ai_client.py` blob: `3dd19e492dbd778b3727ad2e3b807a6606de6bcd` (2,286 lines; existing fake SDK/provider/Supabase seams; no function-call regression found).
+- `docs/features/llm-gateway/README.md` blob: `d0f5a7b920c82fbe4e8d8879c8073404045d065c`.
+- `CHANGELOG.md` blob: `a97736ff24fd5b0eabff90f1e6d65d5d2b7d667c`.
+- `AGENTS.md` blob: `0ad43b4b5e7c89f73401d1551edc2ac17677acbd`.
+- Skill `devserver-simplicity/SKILL.md` blob: `dbc6271eecf2ba12a261bdcf6f009424cc432412`.
+
+## Minimal scope
+
+Target repository: `onedayonemasterpiece/events-bot-new`. Start from the exact fresh `origin/main` baseline above in a **new isolated managed worktree** bound to the executor's own task/thread. The existing main checkout is dirty on `feature/review-registry-islands-home-20260926`; two other managed worktrees have separate changes; old Source Handoff worktrees have unique unsaved changes. Do not edit, reuse, clean, switch or reset any of them. If a distinct clean worktree cannot be created from the stated SHA, mark BLOCKED before edits with the exact failure.
+
+Allowed write paths only:
+- `google_ai/client.py`
+- `tests/test_google_ai_client.py`
+- `docs/features/llm-gateway/README.md`
+- `CHANGELOG.md` (`[Unreleased]`)
+
+Design outcome: expose a small typed/structured GenerateContent result API (new sibling method or equally backward-compatible seam) that preserves provider function-call items — at least the provider-supplied function name and arguments, and the provider call ID when present — together with ordinary text and `UsageInfo`. Preserve call ordering and multiple calls. Do not expose hidden thought parts. Keep the existing `generate_content_async` public signature and `(text, UsageInfo)` behavior unchanged for every existing caller; do not silently reinterpret its legacy contract. No function is executed in this task: the RKB adapter/tool loop is a later linked step.
+
+Keep every real request on the current ordinary Google request-ledger lifecycle, unchanged: `google_ai_reserve` → `google_ai_mark_sent` → provider → `google_ai_finalize`. Reuse the current `GoogleAIClient`/SDK call seam. The current model normalization and per-provider accounting are not part of this change.
+
+## Required discriminating test
+
+Add one focused fake-provider regression using the existing `_FakeGenAI` / `_FakeSupabase` / `_call_provider` test seams (inspect their current definitions before use): a mocked SDK response has no user-visible text and contains one provider function-call part with a known name, arguments and ID (where the SDK fixture supports ID), plus usage metadata. The new structured API must return the function call and usage in order without raising the current empty-text error. Also verify the legacy text-only method remains backward compatible with its existing tuple result. The test must not execute the function or make a network request. Use only a dummy test credential through existing mocks; never inspect or print any real env value.
+
+Run, and report exact outcomes:
+1. Offline provider-path audit before edits and after: `python3 scripts/inspect/audit_google_ai_provider_paths.py`; the repository contract expects `unapproved=0` and `allowlisted_debt=0`. This is static/offline; no provider call.
+2. Focused suite: `pytest -q tests/test_google_ai_client.py`.
+3. Any directly relevant formatting/type check already configured for these files; do not install tools or add a new check.
+4. Exact source diff, net production LOC, changed path list, HEAD/branch and focused test receipts.
+
+## Explicitly forbidden
+
+- No live Gemini/Gemma request, diagnostic SDK/HTTP request, key-value/env inspection, or provider spend.
+- No direct-key bypass, new limiter/controller, local fallback, retry/poll loop, key rotation, new flags, new state/mode, extra quota gate, new consumer policy, ACL or credential changes.
+- Do not use `reserve_external_call` / `ExternalCallLease`: its inspected current caller is the Antigravity-specific `/v1beta/interactions` client, not the Gemini/Gemma GenerateContent path.
+- Do not substitute `ai-resource-control.Control.acquire` (Live-only route) or `WorkloadAdmission` (admission without provider key issuance/call) for the existing Google request ledger.
+- Do not alter `GOOGLE_AI_NORMAL_KEY_ENVS`, `google_ai_api_keys`, quota scopes/limits, provider model IDs or endpoint routing.
+- Do not implement the RKB CLI bridge/tool executor or `functionResponse` turn loop in this child. No RKB repository, Main Notebook/kernel, PG worktree, Dataset or VK mutation.
+- Do not merge a PR, deploy, publish a package, upgrade/install dependencies, or change any other consumers.
+
+## Simplicity decision / line budget
+
+Who notices/how often: an RKB user waiting for a model-initiated historical knowledge lookup; every tool-only provider response is affected when the RKB adapter requests a function call.
+
+Observed behavior/root: a tool declaration can be sent through `generation_config`, but the ordinary GenerateContent result parser is text-only; it discards provider function-call structure, so its public return cannot drive the CLI.
+
+Existing mechanism checked: the same shared `GoogleAIClient` already owns reserve/mark-sent/provider/finalize and ordinary text extraction. Reuse that request/response path; `ExternalCallLease` is Antigravity-specific and does not handle GenerateContent; `ai-resource-control.WorkloadAdmission` does not invoke providers. No second controller or request transport is warranted.
+
+Production-code target budget: **at most +60 net production lines**. Documentation/test lines are separate. If the correct minimal implementation cannot fit, report the exact deficit and stop rather than exceed the budget or add infrastructure.
+
+Before any source edit or PR: read current `AGENTS.md`, `docs/features/llm-gateway/README.md`, `docs/operations/repository-workflow.md` and the required simplicity skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. Post `[CHANGE START]` in the canonical Slack thread before edits. In the PR description include the simplicity table (each added element, observed failure, existing mechanism checked, kept/deleted), net production LOC, what was deliberately not added, what was deleted, and how the user sees the live outcome. Finish with `[CHANGE RESULT]` in the same Slack root. Existing repo provider policy: no real Google call unless it follows `google_ai_project_model_atomic_v1` reserve → mark_sent → provider → finalize; never test with raw keys. This task itself is mock-only.
+
+## Acceptance and handoff
+
+- New structured API returns provider function-call details and usage for a tool-only fake response, without exposing thoughts or executing the function.
+- Existing text-only API remains backward compatible; all current tests pass.
+- Offline provider-path audit has no unapproved paths or allowlisted debt introduced.
+- Documentation and `[Unreleased]` changelog reflect the actual public contract.
+- Changes are isolated to the four allowed paths, committed and pushed on a feature branch based on the exact `origin/main` SHA; provide commit SHA and branch/PR URL if available. Do not merge.
+- Post `[TASK CLAIM RKB-FIOO-002]` only after Launcher delivery and executor model start; the role sponsor FIOO remains accountable for integration, verification and close-out.
+- This task only preserves function-call structure; it does not prove a live RKB provider route or end-to-end RKB acceptance. Return exact UNKNOWNs and one next action to the FIOO sponsor.
+
+## Recognition clues / reuse
+
+Search for this same problem by any of: `functionCall`, `function_calls`, `UNEXPECTED_TOOL_CALL`, `empty_response`, `GoogleAIClient.generate_content_async`, `google_ai/client.py` response extraction. Do not create another task for this same parser defect; link future RKB tool-loop work to parent `RKB-FIOO-001` as a separate component.
+
+## Dispatch record
+
+- READY registered on canonical `main` in the creating window.
+- Executor job/request/chat IDs and delivery/model/claim status are appended here only after the one-shot dispatch returns them.
