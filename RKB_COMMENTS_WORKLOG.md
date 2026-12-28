@@ -3082,3 +3082,21 @@ Task lifecycle:
 Additional source-level confirmation from read-only `origin/main`: `GoogleAIClient.generate_content_async` owns the shared reserve/mark_sent/provider/finalize loop; `_attempt_generate` owns the per-attempt ledger and currently calls `_call_provider`; `_call_provider` parses candidate parts in order but `_extract_text` only collects visible text and discards `part.function_call`, then the empty-text guard rejects tool-only results. The preferred current `google.genai` SDK route is separate from the legacy fake in tests. No source code, tests, CI, provider, Dataset, Notebook, database, ACL or credential changes were made by this sponsor window.
 
 Next action: reconcile only job `aed7a5af-75bc-46ef-8c1a-80e17c7ab81c`; once sent/model-started, verify the task claim and exact-base adoption, then review and accept the implementation. Persistent product goal remains active; `goal_done=false`.
+
+
+## 2026-12-29 — RKB CLI persistent-process mock hardening
+
+Active product PR #6: https://github.com/onedayonemasterpiece/rkb-comment/pull/6, branch `chatgpt/rkb-pg-cli-source-main-20261229`, latest commit `b75643cf27fdf0cf9cebaf33e35b43bbaa82ec85`.
+
+The persistent-child CLI test now exercises an error in the middle of otherwise valid traffic. It sends a real-fixture-backed Russian query, then a request with an empty query, then the valid query again to the same child process. The expected frames are `ready → evidence_returned → unavailable → evidence_returned`; the error response preserves the malformed request's own `invocation_id` and reason `query_out_of_bounds`; the final request still returns the exact Karl Faber passage. The process opens exactly one PostgreSQL connection for all three lines.
+
+Exact tested remote blobs:
+- CLI `scripts/production/rkb_pg_search_cli.py`: `75b9a54b94ba03eb9b89101d4ac61f13dab3ed5a`.
+- Test `tests/test_rkb_pg_search_cli.py`: `2917cf4fcacde7553be735b84727a1ac80f5d521`.
+- Fixture `tests/fixtures/rkb_search_model_cases.json`: `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`.
+
+Exact isolated validation copied these three remote files into a temporary directory, ran `pytest -q tests/test_rkb_pg_search_cli.py`, and removed the three temporary files afterward. Result: **17 passed in 0.69s**, exit code 0; Direct Ops batch operation `op_bf79992343094d537acfa472`. The process regression still uses only test doubles for psycopg/PostgreSQL, upstream `fused_search`, and BGE. It proves the mock transport/serialization contract; it does not prove a live Dataset-backed retrieval.
+
+PR #4 (`rkb-search-real-fixtures-20261229`) was closed unmerged as superseded by PR #6; its branch/commits remain preserved. PR #6 remains OPEN/DRAFT/MERGEABLE/UNMERGED.
+
+The original PG-001 executor reservation remains UNKNOWN (`3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, PG chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b)); it is not released. No upstream reserved source files, primary PG Lab Notebook, Kaggle Dataset or production database were changed. No provider inference or credential access was performed. CLI is mock-tested, but not yet declared ready for Notebook integration; real latest-Dataset searches and same-turn model-originated OpenCode/Gemini/Gemma calls remain outstanding.
