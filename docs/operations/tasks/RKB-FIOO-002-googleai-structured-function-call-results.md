@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** READY — one-shot dispatch must occur in the same window that registers this row  
+**Status:** DISPATCHED  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -83,6 +83,14 @@ Before any source edit or PR: read current `AGENTS.md`, `docs/features/llm-gatew
 ## Recognition clues / reuse
 
 Search for this same problem by any of: `functionCall`, `function_calls`, `UNEXPECTED_TOOL_CALL`, `empty_response`, `GoogleAIClient.generate_content_async`, `google_ai/client.py` response extraction. Do not create another task for this same parser defect; link future RKB tool-loop work to parent `RKB-FIOO-001` as a separate component.
+
+
+### One-shot dispatch
+- `request_id`: `81e3e32e-8c57-49d2-bf31-718f4f12e002`
+- `job_id`: `bebbcc6c-8906-4375-b061-4897caf15242`
+- Launcher initial return: `status=QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null` (2026-12-28T16:11:00.125Z).
+- Delivery/model start/task claim: not yet observed at the initial return. Keep `DISPATCHED` until exact status reports delivery and model start plus `[TASK CLAIM RKB-FIOO-002]` appears in the canonical Slack thread.
+- Do not duplicate this job/request while queued, claimed, sent, uncertain or needs_review. Reconcile this exact `job_id` only.
 
 ## Dispatch record
 
