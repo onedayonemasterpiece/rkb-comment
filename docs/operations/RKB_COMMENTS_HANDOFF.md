@@ -1,4 +1,4 @@
-CURRENT OVERRIDE — 2026-12-28T18:32Z — Global Driver/RKB-MAIN-002 sponsor reconciliation; M004 delivery remains UNKNOWN
+CURRENT OVERRIDE — 2026-12-28T18:37Z — Cross-role status: Main/M004 delivery UNKNOWN; FIOO-002 executor model started; task claim pending
 
 Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Global Driver / RKB-MAIN-002 claim Slack `1798482473.141769`; RESULT/HANDOFF/relinquish without successor Slack `1798482722.160959` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482722160959?thread_ts=1798468236.395289). This window held Global Driver only.
 
@@ -13,7 +13,7 @@ Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Glo
 ## Independent roles and scope
 
 - PG Steward was not taken; RKB-PG-001 retains its known storage boundary (no registered separate scratch volume with the required ~20 GB headroom). This window made no PG/Dataset/DB/CLI access or action.
-- FIOO is held by the current persistent-goal window: claim Slack `1798482062.071549`, latest substantive heartbeat `1798482907.096679`. Child `RKB-FIOO-002` is DISPATCHED to exact job `88ec2f6a-bbce-4fca-88a1-537c1c26df58` (request `rkb-fioo002-implementation-20261228T1833Z`), presently CLAIMED but no chat_id/model start; do not duplicate. Parent `RKB-FIOO-001` remains DISPATCHED/UNKNOWN. Current SDK default/API route and official supported models are documented in the parent packet; active runtime model/alias mapping remains UNKNOWN due safe config-source boundaries. This FIOO window will relinquish in its RESULT.
+- FIOO is held by the current persistent-goal window: claim Slack `1798482062.071549`, latest substantive heartbeat `1798482907.096679`. Child `RKB-FIOO-002` is DISPATCHED to exact job `88ec2f6a-bbce-4fca-88a1-537c1c26df58` (request `rkb-fioo002-implementation-20261228T1833Z`), SENT to chat `6b32abf0-b374-83eb-9d55-49c48970ef08`; `execution=started`, `model_status=started` at `2026-12-28T18:36:15.527Z`, but no `[TASK CLAIM RKB-FIOO-002]`/`[CHANGE START]` yet; do not duplicate. Parent `RKB-FIOO-001` remains DISPATCHED/UNKNOWN. Current SDK default/API route and official supported models are documented in the parent packet; active runtime model/alias mapping remains UNKNOWN due safe config-source boundaries. This FIOO window will relinquish in its RESULT.
 - FQO has no open task and was not taken.
 - Only Global Driver was held in this window and is released without successor at the RESULT.
 
@@ -23,8 +23,8 @@ FIOO-002 lifecycle advanced BLOCKED → READY → DISPATCHED; latest canonical i
 ## FIOO current P0 execution
 
 - Preflight request `rkb-fioo002-executor-preflight-desktop2-20261228T1824Z` / job `eadb92b0-8cff-44d0-9830-0216274a6f98` / chat `6b32aad8-6fa4-83eb-afae-fbd73d56481e` completed DONE; GitHub exact main, DevCoveer project probe/full inventory/managed_worktree operation, Slack read and simplicity skill were verified. Actual create is reserved for the authorized task job.
-- Child task packet DISPATCHED commit `cc38a477722704cf73f9630f444d47599a0fd1ed`, blob `e26e77d34f4b117dcdd879aad688dcd2b6236866`; index DISPATCHED commit `57b5ba0c681f72c4af896f5571ec7081ba2d54e7`, blob `070e31a0352d77574f3bbcc7c82fa291c00bd9d0`.
-- Exact child job `88ec2f6a-bbce-4fca-88a1-537c1c26df58` / request `rkb-fioo002-implementation-20261228T1833Z` last status CLAIMED at `18:34:49.165Z`, no chat_id, no model start; no task-specific claim. Poll only exact job; require isolated managed worktree from `b4730f870f83738fe6d0d1d2ce00df1d21b52855` before edits.
+- Child packet model-start readback commit `cbf57994b76792130e0e9f64e5e82ba1fe1ec604`, blob `ab80c3eac511005e7d2e84368c99bb980d277029`; latest index DISPATCHED commit `b82c1b2be8faa8b3e22cec8cec427f5516bef93d`, blob `aab9ee3f2ab10d94db1c4bf3e5dcfe9a94bb3760`.
+- Exact child job `88ec2f6a-bbce-4fca-88a1-537c1c26df58` / request `rkb-fioo002-implementation-20261228T1833Z` SENT to chat `6b32abf0-b374-83eb-9d55-49c48970ef08`; model start confirmed at `2026-12-28T18:36:15.527Z`. No task-specific claim or CHANGE START observed yet. Poll exact job only; require isolated managed worktree from `b4730f870f83738fe6d0d1d2ce00df1d21b52855` before edits.
 - Parent packet route evidence commit `e8255313cc393ddf9311fd1653252bd7f983a37d`, blob `b0252bc7f3ee1eb3e4de10bf3d25fffb83dd644c`. Source default uses Google Gen AI Developer API (`Client(api_key=...)`); official function calling is supported by Gemini 3.5 Flash-Lite and hosted Gemma 4 31B/26B A4B. Active RunCoveer backend/model/alias-to-controller mapping remains UNKNOWN; local `.env` missing and operator_env names not allowlisted. No raw secrets accessed.
 - Next: reconcile only job `88ec2f6a-bbce-4fca-88a1-537c1c26df58`; once delivered/model-started, verify task claim and first managed worktree create. Sponsor then reviews focused tests/diff. Keep FIOO-001 open for alias/controller evidence and later same-turn RKB query.
 ---
