@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2026-12-29 — RKB Comments Launcher device is Маяк only
+
+**Every ChatGPT Task Launcher job started or continued for RKB Comments MUST use `device_id="desktop"` (device name **Маяк**). Never route RKB Comments work to Фрегат or another device.** Apply this to implementation executors, recurring-goal child jobs and every continuation. Do not rely on the Launcher's default device: pass `device_id="desktop"` explicitly. The only exception is a later explicit owner change to this routing rule.
+
+A misrouted RKB Comments job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` (`rkb-main004-owner-unblock-parallel-20261229-8f32d2c1`) was sent to Фрегат by mistake. It was still QUEUED with no chat ID at last status read. The available Launcher controls do not expose cancellation of a queued job; it is **invalid for RKB execution**. If it appears, do not claim or execute it. The corrected M004 task must be independently dispatched on Маяк/desktop.
+
+Keep the separate owner correction intact: Launcher is unlimited; `Job not found` is not a reservation, duplicate lock or task-wide blocker. Parallel/repeated jobs are permitted, but for RKB Comments they all target Маяк/desktop.
+
 # RKB Comments — window lifecycle and execution reliability
 
 ## CURRENT OWNER OVERRIDE — 2026-12-28 — compact Slack startup + Dataset-direct multi-provider scope
