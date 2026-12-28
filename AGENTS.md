@@ -23,7 +23,7 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 ## Mandatory window startup
 
 1. Read `docs/operations/IMPLEMENTATION_TASKS.md` from `main`, then read the selected packet from the same `main` path. Treat both as read-only routing context; this alone does not authorize a claim or side effect.
-2. Before any project action, fully paginate canonical Slack thread `C0C8RT9JB2P`, root `1798199123.337329`, through all cursors until no more messages remain.
+2. Before any project action, read canonical active Slack thread `C0C8RT9JB2P`, root `1798468236.395289`, through all replies/cursors until no more messages remain. The former root `1798199123.337329` is a historical archive; do not reread it wholesale. Open only curated historical links from the active root when a specific fact is needed.
 3. Read `docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` from `main`, then only the first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`.
 4. Check Global Driver, PG Steward, FIOO and FQO independently. Reconcile task ownership, exact external job/operation, and the task's primary worktree/branch/HEAD/digest. Numeric Slack message ts is the UTC source for five-minute liveness.
 5. Keep the four-role model intact. A task executor is not automatically a role holder; the role sponsor remains accountable for integration and acceptance. If no task is ready, continue whole-product research and evidence-backed no-change work.
