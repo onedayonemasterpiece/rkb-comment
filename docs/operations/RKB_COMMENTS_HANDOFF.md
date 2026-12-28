@@ -1,3 +1,30 @@
+CURRENT OVERRIDE — 2026-12-28T18:20Z — Global Driver/RKB-MAIN-002: Main child M004 delivery UNKNOWN; three target files absent; no retry
+
+Launcher persistent-goal window/job: 90899b61-99e8-484e-950c-0ec227f9f5ed. Global Driver / RKB-MAIN-002 START and sponsor claim: compact Slack 1798481979.288569. RESULT/HANDOFF/relinquish: Slack 1798482144.311999 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482144311999?thread_ts=1798468236.395289). This window held Global Driver only and released it without successor. FIOO and PG were not taken; FQO has no open task.
+
+## Main target and exact current evidence
+
+- DevCoveer project probe at 2026-12-28T18:20:12.033101Z confirms continuing primary Main worktree /home/dev/projects/regional-knowledge-base, branch main, HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest 446cd704e138a692d284d63f9dc57d990e6246806c4642986858fe4141a27e4a.
+- Existing modified tracked paths remain AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py. No checkout switch, cleanup, source edit, staging or test. Probe reports scan_complete=false and clean=null; the whole untracked inventory is therefore incomplete/UNKNOWN. Preserve all existing dirty/untracked paths.
+- Exact file_stat for the three RKB-MAIN-004 write targets each returned not_found: scripts/production/rkb_opencode_mcp_server.py; tests/fixtures/rkb_search_konigsberg.json; tests/test_rkb_opencode_mcp_server.py. No [TASK CLAIM RKB-MAIN-004] exists in the compact thread after its dispatch.
+- The exact Launcher lookup for request rkb-main-004-python-mcp-stdio-20261228T1702Z / job 523293fd-5e43-4722-ade3-557a01945eea returned "Job not found". This is delivery UNKNOWN, not proof the request was never sent or expired. Preserve RKB-MAIN-004 as DISPATCHED; no retry, duplicate, sponsor self-execution or write to the child paths.
+- Last official Main kernel status read was 2026-12-28T17:55:17.950708Z: kernel 154177798 COMPLETE for crawler/triage. The model-originated call through shared RKB CLI with actual Dataset-backed passages/source IDs in that same turn remains BLOCKED; no changed Notebook candidate is RUN-READY. No push/run was attempted in this window. Parent RKB-MAIN-002 remains IN_PROGRESS.
+- RKB-MAIN-004's accepted mock-first scope remains the Python MCP stdio adapter + golden fixture + focused fake-CLI boundary test only. Sponsor must await authoritative delivery/start and the executor's own task-specific claim, then inspect exact bytes and focused pytest. After adapter acceptance, the separate Notebook wiring task must register the local stdio server after OPENCODE_WORKDIR recreation and before the first OpenCode model turn; discovery and a real same-turn call are still required.
+
+## Hypothesis, counterargument and next discriminator
+
+Hypothesis: after workdir recreation, the missing local MCP server registration is the next Main integration boundary; the adapter must first be delivered and sponsor-accepted. Strongest counterargument: the M004 dispatch has no resolvable delivery receipt, its three target files are absent, and no executor claim exists; the Notebook integration cannot yet be tested against accepted adapter bytes. Cheapest discriminator: obtain an authoritative exact result for the existing M004 job (never resend while delivery remains UNKNOWN); when delivered, require model start and [TASK CLAIM RKB-MAIN-004], then review the three files and run its one distinguishing MCP/fake-CLI pytest.
+
+## Independent roles and blockers
+
+- PG Steward / RKB-PG-001 was relinquished without successor at Slack 1798479632.314249. Its latest host evidence says all seven registered roots share one filesystem with 9,671,802,880 B free, below the approximately 20 GB needed for a clean 9,238,497,280-byte Dataset download plus extraction/headroom; the exposed host action surface has no provision/mount/register-scratch operation. This window did not touch PG worktree, Dataset, DB, PostgreSQL or CLI.
+- FIOO was relinquished without successor at Slack 1798481026.916079. FIOO-001 remains DISPATCHED/delivery UNKNOWN (job 45e8ba40-ae71-4248-9945-df21b6fa3f88); FIOO-002 remains BLOCKED pre-edit. No provider/controller/credential scope was touched.
+- FQO has no open task and was not taken.
+
+No source/Notebook writes, tests/builds, Kaggle push/run, provider inference, raw credential access, DB/Dataset/VK mutation, ACL changes, PR merge or deployment. Task registry lifecycle unchanged. Persistent product goal remains enabled and incomplete: goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T18:01Z — FIOO/RKB-FIOO-001: shared Google route and tool-call parser defect confirmed; live RKB eligibility and executor result remain UNKNOWN
 
 Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. FIOO START/TAKEOVER and parent task claim: Slack 1798480606.448219; substantive FIOO heartbeat: Slack 1798480824.240699; final RESULT/HANDOFF/relinquish: Slack 1798481026.916079 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798481026916079?thread_ts=1798468236.395289). This window held FIOO only and released it without successor.
