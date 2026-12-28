@@ -1,6 +1,6 @@
 CURRENT OVERRIDE — 2026-12-28T19:20Z — PG Steward: Dataset-direct runtime blocked by absent registered scratch root
 
-Launcher persistent-goal window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`. PG Steward-only START/TAKEOVER: Slack `1798485615.252979`; RESULT/HANDOFF/relinquish without successor: [to be posted below]. Prior PG relinquish: `1798484002.139579`.
+Launcher persistent-goal window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`. PG Steward-only START/TAKEOVER: Slack `1798485615.252979`; RESULT/HANDOFF/relinquish without successor: `1798485764.177469` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798485764177469?thread_ts=1798468236.395289). Prior PG relinquish: `1798484002.139579`.
 Global Driver remains separate and was relinquished without successor at `1798485095.808299`. FIOO relinquished without successor at `1798483493.147629`; FQO has no open task. This window took no other role.
 
 ## PG-001 current disposition
