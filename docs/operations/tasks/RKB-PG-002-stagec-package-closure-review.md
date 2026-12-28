@@ -6,8 +6,12 @@
 **Role sponsor:** PG Steward (accountable for PG Lab implementation and acceptance)  
 **Executor:** one-shot Task Launcher reviewer; no role transfer  
 **Target:** the existing PG Stage-C candidate/worktree used by kernel `155273942`  
-**Primary worktree:** project `mira-rkb-local-binding-20261206`, path `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, last known HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. This is a starting pin only; refresh exact current HEAD, tracked digest and dirty/untracked paths from current owner evidence before inspection.  
-**Known historical workspace digest:** `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263` at 2026-12-27T16:43:59.675049Z; may be stale.  
+**Primary review workspace:** project `rkb-comment`, `/home/dev/projects/rkb-comment`; use an isolated Git worktree of the product repository for review notes/tests, without touching its clean root `main`.
+
+**Read-only upstream source reference:** project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, last historical HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. This is upstream RKB dependency source and an existing owner-reserved worktree: inspect only if the live PG owner permits a read-only observation; never edit, stage, build, test into or clean it.
+
+**Historical workspace digest:** `74792692a71f24a34ce1f4a8678b5a280b80851f4a5dde0a708e5afe4a605263` at 2026-12-27T16:43:59.675049Z; stale and not a write checkpoint.
+
 **Latest relevant evidence at task creation:** canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329`; PG change start `1798390044.537069`; task claim `1798390262.220349`; role-boundary handoff `1798390302.570409`; latest full-thread read through `1798390612.974089`.
 
 ## One question / required result
@@ -26,9 +30,9 @@ This is a read-only independent review of the package boundary. It is not a seco
 ## Ordered read-only work
 
 1. Read the small task registry, this packet, then fully paginate the canonical Slack thread. Next read `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and the first CURRENT OVERRIDE in `RKB_COMMENTS_HANDOFF.md`. Check the live PG Steward and selected task claims independently; this task is only a contributor review.
-2. Reconcile the current PG worktree from live owner evidence: exact project/path, branch, HEAD, tracked digest, dirty tracked paths, all untracked candidate/probe files, and any active read-only jobs. Do not select another checkout if this primary one is available.
+2. Reconcile the `rkb-comment` review workspace and the PG Steward's live ownership separately. If upstream RKB source inspection is essential, use only a bounded read-only view permitted by the current owner; do not enter or mutate the PG writer's checkout. Preserve all dirty/untracked paths and active jobs.
 3. Inspect the exact Stage-C Notebook entrypoint and local CLI/custom-tool invocation path. Trace eager imports, lazy imports, dynamic imports, optional feature branches, entrypoint scripts and resource/config files. Distinguish what the nine-module probe executed from what it merely reported callable or deferred.
-4. Cross-check any proposed omission against all Stage-C calls/fixtures and the actual source package manifest. Identify source files needed indirectly by imports, CLI dispatch, schema/restore/search, BGE encoder and tool invocation. Distinguish package modules from top-level scripts/data/config files.
+4. Cross-check any proposed omission against all Stage-C calls/fixtures and the actual source package manifest. Identify source files needed indirectly by imports, CLI dispatch, schema/restore/search, BGE encoder and tool invocation. Distinguish upstream RKB dependency modules from RKB Comments-owned product adapters/Notebook/tests, which must remain in `rkb-comment`; do not move product-specific code into upstream RKB.
 5. Where safe, use existing read-only probes or commands that do not write into the shared worktree, change generated candidates, modify the launch-intent, touch Dataset/PG, or call Kaggle. Do not run a builder, regenerate a Notebook, amend manifests, or write test outputs into the shared checkout.
 6. Produce an evidence table: exact required file/module; import/call edge or runtime evidence; eager/lazy/deferred status; exact SHA/manifest evidence; and uncertainty. If a smaller closure is supported, give the exact candidate file list and its uncompressed/compressed/encoded byte projection only when those byte counts can be reproduced without writing files. Otherwise say UNKNOWN and identify the one distinguishing read-only test needed.
 7. Give the PG Steward one minimal, falsifiable next action. Do not implement it.

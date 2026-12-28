@@ -8,8 +8,9 @@
 **Target:** `zigomaro/rkb-pg-opencode-lab`, Kaggle kernel ID `155273942`  
 **Account/profile:** `zigomaro` through official DevCoveer/Kaggle CLI  
 **Last owner claim:** PG Steward, Launcher job `4889e79a-7024-4c00-84b1-ba86d4a2cf4f`, Slack ts `1798388707.927919` (verify any newer evidence before takeover; stale after 5 minutes).  
-**Primary worktree:** DevCoveer project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`.  
-**Last recorded HEAD/digest:** `8b8da6965f7f957b0dec6369b99e2e325287499b` / `fe2736868bfe097d3cb8d1e03a23e06d4295d9d30a71700b562088e31cc0c945`. Re-probe before writing.
+**Current product source repository:** `onedayonemasterpiece/rkb-comment`, `/home/dev/projects/rkb-comment`. Any PG Lab Notebook, builder, shared CLI adapter, plugin, test or other RKB Comments implementation change must be made in a Git worktree of this repository; keep root `main` clean.
+
+**Historical upstream PG candidate worktree (read-only reference):** DevCoveer project `mira-rkb-local-binding-20261206`, `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, historical HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b` / digest `fe2736868bfe097d3cb8d1e03a23e06d4295d9d30a71700b562088e31cc0c945`. Preserve its existing owner/job reservation; this checkout is evidence/dependency source only, not a RKB Comments write target.
 
 ## Required product outcome
 
@@ -35,9 +36,9 @@ The last PG Steward takeover identified Base85 encoding of the same solid-LZMA p
 
 1. Read only task-specific Slack replies after ts `1798388707.927919`. If a newer live PG owner has evidence <=5 minutes, do not edit its worktree; otherwise check the exact native jobs/operations and take over the task.
 2. Re-probe the exact PG worktree, candidate, latest official kernel version/status and any in-flight push/SaveKernel operation. Preserve all dirty and untracked paths.
-3. In the existing builder `artifacts/build_pg_lab_stagec_notebook.py`, measure the exact candidate Notebook bytes using Base85 over the existing solid-LZMA stream. Verify a lossless decode back to the exact original 252-file source bundle and compare every included file hash/manifest.
-4. If and only if the resulting complete Notebook is <=1,000,000 bytes, integrate the encoder/decoder in the existing Stage0 source path and add a pre-provider builder guard rejecting any output >1,000,000 bytes. Add one distinguishing regression for exact size and lossless hash round-trip. Do not add a new runtime service/state/queue. Do not omit a module unless its transitive/runtime contract proves it unnecessary.
-5. Rebuild the existing v15-v1190 candidate. Re-run its exact candidate verifier plus the relevant Stage0/Dataset input, source/session asset, OpenCode plugin and local PG CLI suites. Sync the exact launch-intent/metadata hashes and inspect the resulting Notebook byte count/SHA.
+3. Use the existing builder logic only from an owned copy inside the `rkb-comment` repository. If its only current copy is under the historical upstream worktree, inspect it read-only, preserve its exact source SHA, and materialize the product-owned copy in `rkb-comment` before editing. Do not modify the upstream copy. In the product-owned builder, measure the exact candidate Notebook bytes using Base85 over the existing solid-LZMA stream. Verify a lossless decode back to the exact original 252-file source bundle and compare every included file hash/manifest.
+4. If and only if the resulting complete Notebook is <=1,000,000 bytes, integrate the encoder/decoder in the product-owned Stage0 source path in `rkb-comment` and add a pre-provider builder guard rejecting any output >1,000,000 bytes. Add one distinguishing regression for exact size and lossless hash round-trip. Do not add a new runtime service/state/queue. Do not omit a module unless its transitive/runtime contract proves it unnecessary.
+5. Rebuild the existing v15-v1190 candidate from the product-owned source in `rkb-comment`. Re-run its exact candidate verifier plus the relevant Stage0/Dataset input, source/session asset, OpenCode plugin and local PG CLI suites. Sync the exact launch-intent/metadata hashes and inspect the resulting Notebook byte count/SHA.
 6. Only after all local checks and current operation/provider guards are green, make one changed official Kaggle push. Capture the precise CLI/provider response. Do not retry unchanged bytes after HTTP 400.
 7. For the accepted exact version, observe run to terminal and prove OpenCode itself invoked the local custom tool, the local CLI executed real read-only SQL via `rkb_reader` / `REPEATABLE READ READ ONLY`, and actual passage/source IDs were returned. A Python prefetch, planned query, external MCP call or Stage-B-only success does not count.
 

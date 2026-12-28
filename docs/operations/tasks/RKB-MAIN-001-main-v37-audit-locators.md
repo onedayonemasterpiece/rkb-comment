@@ -9,7 +9,8 @@
 **Account/profile:** `zigomaro` through the existing official RKB DevCoveer/Kaggle CLI route  
 **Owner at registry snapshot:** Global Driver, Launcher job `544bbeac-0a49-4d16-80fe-43ca46d610e9`  
 **Last evidence:** Slack ts `1798390072.154549` (2026-12-27T16:47:52.154549Z).  
-**Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`.
+**Historical v37 source-edit worktree (provenance only):** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`. This records where the original v37 candidate was edited; it is not a continuing write target.
+**Current product source repository:** `onedayonemasterpiece/rkb-comment`, `/home/dev/projects/rkb-comment`. Any follow-up source, Notebook, builder or test change for RKB Comments must be made in a Git worktree of this repository. The task's accepted historical receipts remain unchanged.
 
 ## Required product outcome
 
