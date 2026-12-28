@@ -21,7 +21,7 @@ Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P
 ## Current agent delivery state — 2026-12-28
 
 - Canonical model investigation: `RKB-FIOO-001`, packet `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`, index row on main. Dispatch `request_id=f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, `job_id=45e8ba40-ae71-4248-9945-df21b6fa3f88`; latest status QUEUED, model not started, no chat ID. Do not duplicate; reconcile exact job.
-- Persistent goal next window: `goal_id=rkb-comments`, updated to Dataset-direct/shared CLI/OpenCode+Gemini+Gemma; new generated job `goal-rkb-comments-comments-395` / `6c2b79c7-4614-4244-ac3b-d6ee9b078238`, also QUEUED / not started / no chat ID at last read.
+- Persistent goal next window: `goal_id=rkb-comments`, updated to Dataset-direct/shared CLI/OpenCode+Gemini+Gemma; new generated job `goal-rkb-comments-comments-395` / `6c2b79c7-4614-4244-ac3b-d6ee9b078238` is CLAIMED by Маяк at `2026-12-28T14:39:36.679Z`; model still not started and no chat ID at last read.
 - Current task registry main commit after FIOO dispatch and resolved-index correction: `37e9a15b53fdc688910d800668290f321fdf2507`. FIOO task row is DISPATCHED. `RKB-PG-004` is SUPERSEDED; its historical delivery remains UNKNOWN and must not be retried.
 - New Slack root and curated links: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|active working thread>. New windows should post claims/progress/results there.
 
