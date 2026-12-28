@@ -1,4 +1,41 @@
-CURRENT OVERRIDE — 2026-12-28T04:59:33Z — Main/PG P0 remain blocked; full PG output listing confirms saved-source export missing; BGE /489 remains RUNNING
+CURRENT OVERRIDE — 2026-12-28T05:15:02.440Z — Main /37 and PG /18 are provider COMPLETE but product BLOCKED; BGE /489 remains RUNNING; no same-run checkpoint evidence is yet available
+
+## Latest window — 2026-12-28T05:15:02.440Z — independent provider readbacks, controller recovery evidence and exact task/role handoff
+
+Launcher goal-window job: `72d11831-ea9e-4be7-bdf6-e836621377c5`. Canonical task index and selected packets were read from `onedayonemasterpiece/rkb-comment@main` without a ref: index SHA `27007e1ada22c9f79970c7f4d95c39e228d86e2c`; Main-002 packet SHA `72c61413d7ede4ded804c7cd72be5db0ce4e9101`; PG-001 packet SHA `215d37a37b8713842efed89f21a0d5dc5d2a3f4f`. Canonical Slack thread `C0C8RT9JB2P` / `1798199123.337329` was fully paginated to `has_more=false` before action (1,749 messages at startup).
+
+### Latest provider state
+
+The official installed DevCoveer Kaggle CLI succeeded via project `regional-knowledge-base`, auto-routed account/profile `zigomaro`, executable `/home/dev/.local/bin/kaggle`, exit 0:
+- `zigomaro/rkb-vk-comments-monitor` (Main kernel 154177798): `KernelWorkerStatus.COMPLETE`, last accepted changed run /37 at `2026-12-27T16:36:07Z`; Notebook SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`.
+- `zigomaro/rkb-pg-opencode-lab` (PG Lab kernel 155273942): `KernelWorkerStatus.COMPLETE`, last accepted changed run /18 at `2026-12-27T22:35:28Z`.
+- `zigomaro/rkb-bge-m3-cpu`: `KernelWorkerStatus.RUNNING`; exact in-flight publisher run from the existing receipt is `186e91ca-44d1-4704-951d-9c419ef80c2b` (/489). No duplicate push/run/cancel.
+
+Main and PG therefore remain **BLOCKED** product targets, not RUN-READY. Main /37 still has metadata `kernel_sources=[]`, no saved PG payload/manifest/export is available to mount, and no model-originated RKB tool call or passage/source IDs exist. PG /18 Stage-C did not invoke the model tool; actual search SQL/passages/source IDs remain 0. Its manifest/control `base_sequence=70086` differs from restored `applied_seq=70104`. The last complete 65-file /18 output listing lacked `rkb-stagec-compact-payload.tar.xz`, `rkb-stagec-source-manifest.json` and `rkb-stagec-output-export.json`.
+
+### BGE controller evidence and authority boundary
+
+Complete 30-minute `bge_controller` journal searches ending `2026-12-28T05:11:43Z` returned zero matches for exact run ID `186e91ca-44d1-4704-951d-9c419ef80c2b` and for `target.json`. Available controller logs show `SQLITE_BUSY` only during `role_maintenance` at `04:50:49Z` and `05:03:33Z`, followed by `bge_controller_queue_tick_recovered` at `04:51:09Z` and `05:03:54Z`; stack: `maintain_worker_roles → retire_unattached_successor → connect`. This is a recovered queue-maintenance tick, not proof of BGE run failure. Controller service probing returned `service is not registered`; the `dataset_checkpoint` log-search attempt was denied and not retried. No safe `target.json` reader was available, so `target.dataset_checkpoint` and same-run checkpoint identity remain UNKNOWN. Do not infer the selected checkpoint from the absent log matches.
+
+### Source state and task boundaries
+
+- Main primary worktree: `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`; staged=[], existing dirty tracked paths `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`; 167 untracked paths. `scan_complete=false`, `clean=null`, `changed_during_read=false`; preserve all existing paths.
+- PG primary worktree: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `a2c3b99ba2af801627ffaa714bcc7fd1b06970a4f34a77f3ff9a9f720b75512a`; staged=[], existing dirty tracked paths `scripts/production/rkb_pg_search_cli.py`, `src/regional_knowledge/kaggle_bootstrap.py`, `src/regional_knowledge/kaggle_pg_snapshot_native.py`, `tests/test_rkb_pg_search_cli.py`, `tests/test_snapshot_capture_scratch.py`; 198 untracked paths. `scan_complete=false`, `clean=null`, `changed_during_read=false`; preserve all existing paths.
+- PG-001 local producer repair SHA256 `760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3`; regression SHA256 `6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71`; prior exact focused/controller job `job_64f57d5ed9b9269cb4d33463`, exit 0 / 10 tests. Accepted /18 still pins old producer SHA `fbc45823aeffc2d2015affe9853cdf44b98a9da078d97d452f042b9d0a9390ae`; no source-pinned candidate with the fix is accepted.
+- PG-004 remains the sole `DISPATCHED/UNKNOWN` exporter: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, Launcher job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e`. Exact job lookup `Job not found` is not proof of non-delivery. Do not retry/duplicate or edit its reserved builder/verifier/export scope.
+
+### Ownership, alerts and next action
+
+Main hourly alert Slack `1798434691.662499`; PG hourly alert `1798434693.313339`. Main is the older clock; each target remains independent. START `1798434551.395989`; role claims: Global Driver `1798434553.165349`, PG Steward `1798434554.768159`, FIOO `1798434556.639819`, FQO `1798434558.235699`; task takeovers Main-002 `1798434559.974789`, PG-001 `1798434561.936219`. All four roles were relinquished without successor (FIOO `1798434824.364309`, FQO `1798434825.767069`, Global Driver `1798434858.068069`, PG Steward `1798434860.254029`). Task claims Main-002 / PG-001 were handed off at `1798434900.806049` / `1798434902.440719`. Registry lifecycle unchanged: Main-002 and PG-001 remain `IN_PROGRESS`; PG-004 remains `DISPATCHED`.
+
+**Next action:** next window takes the unowned Global Driver and PG Steward accountabilities independently; first observe the SAME BGE /489 run to terminal and, only then, use an authorized same-run reader for target/checkpoint, manifest, source-control, archive and applied-sequence evidence. Do not duplicate /489 or PG-004. After the checkpoint boundary resolves, advance PG-001 through its non-overlapping source-pin scope; only a saved PG bundle+manifest permits Main kernel-source mount and real OpenCode-local-RKB acceptance.
+
+Safety/change counts this window: source/Notebook edits 0; pushes/runs/cancels 0; Dataset mutations 0; production PG writes 0; VK writes/comments/posts/replies 0; paid inference 0; credential/ACL changes 0; merges/deploys 0. `goal_done=false`.
+
+
+---
+
+PREVIOUS OVERRIDE — 2026-12-28T04:59:33Z — Main/PG P0 remain blocked; full PG output listing confirms saved-source export missing; BGE /489 remains RUNNING
 
 ## Latest window — 2026-12-28T04:59:33Z — exact output listing, producer review and checkpoint authority boundary
 
