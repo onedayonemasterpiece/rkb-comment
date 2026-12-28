@@ -452,3 +452,16 @@ Fresh official authenticated `zigomaro` DevCoveer CLI:
 **Updated disposition:** Main remains BLOCKED, not RUN ACTIVE/UNKNOWN and not RUN-READY. The PG output→Main source-attachment boundary is still absent at the provider: no saved PG payload/manifest and no attached PG kernel source in the last parsed Main metadata. The provider-side output listings are the cheapest current discriminator; they reject the counter-hypothesis that the exact source bundle already appeared in either target's saved outputs. Do not invent a mount path, push no-op v38, or register a Main Notebook implementation child before a real PG output exists and the mount boundary can be exercised.
 
 **Next Main action:** after PG Steward publishes an exact changed PG candidate with the already-verified compact payload and manifest as normal saved outputs, attach that kernel source and the selected checkpoint to Main, then discover the actual Main `/kaggle/input` mount path and verify its 252-member SHA manifest. Only after that succeeds should Main assemble the smallest changed Notebook using the existing local bootstrap/plugin/CLI and test Main-local read-only PG plus model-originated OpenCode `rkb_search` → CLI → real SQL → passage/source IDs. Preserve the existing Main primary worktree and all dirty/untracked paths. See root Worklog section 2026-12-28T01:45Z for the exact provider lists, metadata-read limitation and worktree digest.
+
+
+## Sponsor evidence — exact v37 Main consumer-side bind gap (2026-12-28T03:44Z)
+
+Read-only inspection of the exact accepted Main v37 Notebook `artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/notebooks/vk-monitor-prototype.ipynb`, SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`:
+- Notebook line 660 initializes `RKB_LOCAL_SEARCH = None`.
+- `bind_rkb_local_search(...)` is defined at line 663; content search finds only the definition and the separate `unbind_rkb_local_search` definition at line 687, with no bind invocation/call site.
+- `run_opencode_rkb_screening` reads the global at line 809 and returns `status="unavailable"`, reason `local_rkb_reader_not_bound` whenever the global is not callable.
+- No `kaggle_owned_pg` native PG import, `rkb-search` plugin mount or `kernel_sources` loader was found in the v37 Notebook. The saved provider metadata inspected locally, SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`, explicitly records `kernel_sources=[]` and only the pre-existing key/secret/state Dataset sources.
+
+**Disposition:** the 0 actual RKB tool calls/passages have a confirmed consumer-side explanation: the local search binder exists but is never invoked and there is no mounted PG source runtime. This is not evidence that SQL retrieval itself failed; it was not reached. The missing boundary remains PG saved source payload/manifest/export → Main `kernel_sources` mount → local PG/plugin initialization. PG Lab /18 has no saved export trio; PG-004 remains the single DISPATCHED/UNKNOWN export attempt, so do not duplicate or edit its paths. Main002 remains IN_PROGRESS investigation; no code or Notebook change is justified until the exact export and mount are observed.
+
+All inspection was read-only. No VK, inference, Dataset, production PG, credential/ACL, Kaggle push/run, merge or deployment side effect.
