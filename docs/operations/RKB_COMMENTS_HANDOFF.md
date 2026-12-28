@@ -266,6 +266,10 @@ Child one-shot exact terminal result `BLOCKED` at `2026-12-28T16:19:30.284Z` is 
 
 Worklog latest append: `RKB_COMMENTS_WORKLOG.md`, commit to be verified by readback after this update.
 
+### Launcher close-report limitation — 2026-12-28T16:24Z
+
+Attempted `chatgpt_report(done, goal_done=false)` for the prompt job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`; Launcher returned `INVALID_ARGUMENT: Unknown job_id: use the job_id given in the prompt`. No successful Launcher done acknowledgment was received. Durable Slack result/relinquish is `C0C8RT9JB2P/1798475021.311679`; do not treat the failed report as success. Product goal remains incomplete.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
