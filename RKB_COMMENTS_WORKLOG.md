@@ -2935,3 +2935,27 @@ Canonical GitHub main:
 
 No source code/tests, local PostgreSQL/BGE, Dataset blob downloaded to DevCoveer, DB/Dataset/VK mutation, provider inference, raw credentials, controller/ACL change, PR merge/deploy. Main remains BLOCKED for same-turn model call; M004 remains UNKNOWN. FIOO and FQO are unheld and not taken.
 
+
+
+## 2026-12-28T23:18Z — Launcher recovery polls after direct-open proof; no reservation released
+
+Same recurring-goal window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; PG Steward claim Slack 1798498698.302999; Global Driver claim Slack 1798498890.732559; last substantive PG heartbeat Slack 1798499583.613119.
+
+### Exact existing PG job polls
+
+- Original one-shot request rkb-pg001-kaggle-direct-20261228T1930Z / job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / confirmed PG chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b continues to return Job not found (UNKNOWN).
+- PG read recovery 5479ae1d-a510-455f-ab81-257cbe85aea4 remains needs_review; its exact report says read-only browser inspection timed out, no prompt was submitted in that read attempt, and warns the original task prompt may or may not have been sent. Do not retry blindly.
+- PG read recovery 59c29275-7426-47b7-a28a-0465d2f51e52 remains needs_review; same timeout/no reply/no prompt submitted in read action and same warning. Do not retry blindly.
+- PG read job a344c7c4-3a75-4fb0-88b5-956062da4264 now returns Job not found; this is not original task terminal/no-write proof.
+- PG open-only job 31d327f0-27eb-4888-9330-f23fccd0e851 now returns Job not found; this is not original task terminal/no-write proof.
+- Therefore original PG writer reservation remains UNKNOWN and DISPATCHED despite new positive separate-kernel evidence. No duplicate, same-kernel push/run/cancel or primary Notebook edit.
+
+### Exact Main-004 recovery polls
+
+- Original Main-004 job 523293fd-5e43-4722-ade3-557a01945eea remains Job not found (UNKNOWN).
+- Main read 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2 reported READ but DOM evidence history_error=true, frame_messages=0, inaccessible_frames=1, no reply/user messages.
+- Main open 4e1801b4-8007-44a8-8fb1-0bd052162c6a reported OPENED only, no prompt sent.
+- Main fallback read_reply job 686afeab-bece-4a8f-b72d-afd6c5d0f964 now reports READ, but page_state.url_kind=home, visible page has 0 user messages and 0 assistant messages; UI history_error=false but inaccessible_frames=1; reply_text and last_user_text are null. It did not recover the conversation. These three recovery jobs are Main-004-only and are not PG.
+- No new delivery evidence, [TASK CLAIM RKB-MAIN-004] or accepted adapter exists. Main remains BLOCKED; no duplicate prompt/implementation or source write.
+
+No role transfer occurred. FIOO remains unheld after explicit void/relinquish Slack 1798496421.641789; FQO has no open holder/task. PG and Main scopes remain disjoint. goal_done=false.
