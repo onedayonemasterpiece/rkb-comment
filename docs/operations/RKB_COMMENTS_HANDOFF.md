@@ -1,3 +1,29 @@
+CURRENT OVERRIDE — 2026-12-28T19:47Z — FIOO: Developer API tool-call models verified; structured-call parser blocked on exact-base worktree
+
+This FIOO-only result is additive to the 19:31Z owner correction below. It does not take PG Steward/Main scope or supersede the separate PG-001 Kaggle execution currently dispatched.
+
+## Current FIOO ownership and task states
+
+- Persistent-goal window #423/job `371f34cd-34e5-4e21-8fa6-145bbcfb02d9`, chat `6b32b851-aad0-83eb-be76-82b8c8fd75f5`. FIOO-only START/TAKEOVER Slack `1798486239.400509`; latest substantive heartbeat/route result Slack `1798486939.623049`. FIOO was unheld after explicit relinquish `1798483493.147629`. Global Driver and PG Steward remain separate; this window did not take them. PG-001's independent one-shot is `rkb-pg001-kaggle-direct-20261228T1930Z` / job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, SENT/model-started, chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`; do not touch its worktree/Notebook/kernel.
+- Canonical task index default-main blob `8eb25c41dd1608a2f4070a9079090886c81509f3`. `RKB-FIOO-001=DISPATCHED/UNKNOWN`; preserve request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1` / job `45e8ba40-ae71-4248-9945-df21b6fa3f88`; `Job not found` is not proof of unsent delivery, so no duplicate. `RKB-FIOO-002=BLOCKED`; its only implementation job `88ec2f6a-bbce-4fca-88a1-537c1c26df58` already claimed and blocked after one wrong-base `managed_worktree create`.
+
+## Verified model API route and exact defect
+
+- Current `events-bot-new/origin/main=b4730f870f83738fe6d0d1d2ce00df1d21b52855`; `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156` calls `google.genai.Client(api_key=...)` and Developer API `aio.models.generate_content`. Its parser only extracts `part.text` and ignores `part.function_call`, so a tool-only response currently becomes an empty-response error. Child fix scope stays exactly `google_ai/client.py`, `tests/test_google_ai_client.py`, `docs/features/llm-gateway/README.md`, `CHANGELOG.md`.
+- Official Developer API supports function calling on `gemini-3.5-flash-lite` and hosted Gemma 4 26B A4B model ID `gemma-4-26b-a4b-it`; Gemma docs demonstrate function declarations and `response.function_calls`: https://aistudio.google.com/docs/models/gemini-3.5-flash-lite and https://gemma.ai/deployment/gemini-api/. Gemini 3.8 Flash also supports function calling: https://aistudio.google.com/docs/models/gemini-3.8-flash. Cloud MaaS is separate ID `gemma-4-26b-a4b-it-maas`, separate Gemini Platform global endpoint / Standard PayGo: https://docs.cloud.google.com/gemini/platform/models/maas/google/gemma-4-26b-a4b-it. Do not mix the MaaS ID/backend with this API-key client.
+- Project source already uses Gemini Flash-Lite in text-only routes and contains Gemma 4 26B model normalization/limits; the LLM Gateway README explicitly says text-only fallbacks do not automatically add models to tool consumers. Static source is not proof of active controller routing. Six owner-confirmed key aliases / six redacted quota scopes and existing model limit migrations are documented, but live DB migration state, active per-alias model routes, accounting, remaining budgets and successful tool-call receipts remain UNKNOWN. No raw key access and no provider send in this window.
+
+## Child worktree blocker — don't retry create
+
+- The executor's single create op `op_1a126215548fa78983f92ac8` inherited the dirty canonical root branch `feature/review-registry-islands-home-20260926` @ `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b`, not required main SHA `b4730f870f83738fe6d0d1d2ce00df1d21b52855`. Full exact-project worktree inventory has no tool-addressable exact-main worktree. The only detached exact-main candidate is in the old Source Handoff path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_6cbade2210d3864cca5462c5/worktree`.
+- Canonical DevCoveer main source blob `3651b28b18b49f810deac55c317ff74a72e26584` says `mode=create` derives base from current root; `mode=adopt` only validates an already registered worktree under `/home/dev/projects`, `/home/dev/worktrees`, `/home/dev/.codex/worktrees` with exact branch/SHA. The old Handoff path is outside those source-defined roots, so it is not canonically adoptable. The currently running Direct Ops service revision is not proven identical to main; actual runtime accept/reject remains UNKNOWN. No adopt/create retry, rehome, symlink, move or cleanup.
+- Next action: provide/identify a supported registered, clean exact-main worktree without modifying the dirty canonical root or another task's checkout; only then a distinct child executor can bind it under its own task_ref, implement preservation of function-call parts and add focused mock tests. Keep current FIOO-002 BLOCKED until that condition. Parent FIOO-001 remains DISPATCHED/UNKNOWN and must not be duplicated.
+
+## Acceptance boundary
+
+No code/test changes in this window. API capability/model IDs are resolved, but no live controller/accounting or real Gemini/Gemma tool call has passed. Mock parser tests are not same-turn RKB retrieval acceptance. Product still requires the separate Kaggle latest-Dataset→read-only PostgreSQL→shared RKB CLI path and same-turn model-originated calls with real passages/source IDs. Persistent goal remains enabled; `goal_done=false`.
+
+---
 CURRENT OVERRIDE — 2026-12-28T19:31Z — OWNER CORRECTION: DevCoveer mocks, Kaggle DB runtime; no local scratch blocker
 
 Owner correction is binding and supersedes the older 19:20Z PG handoff below.
