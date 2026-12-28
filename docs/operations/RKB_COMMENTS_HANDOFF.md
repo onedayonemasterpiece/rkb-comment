@@ -80,6 +80,20 @@ Finding: the existing workload-admission primitive could meter a Gemini/Gemma ad
 
 Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `d76e8bf1c1222042c899b8ed9d3480a1cbacb7e9`, blob `20929bf523c0eac7e0238102dbac0d9746324db6`.
 
+### FIOO clarification — central key lease vs ordinary text route — 2026-12-28T15:22Z
+
+Corrective nuance: `ai-resource-control` **does** support central Google key issuance through `Control.acquire(model)` → `_acquire_central()` with server registry and lease-wrapped Vault key delivery. `src/ai_resource_control/client.py` SHA256 `de9d1f0d7647178d35a3b9cd7bfe72f895b9fc139df9d24d254427181da27c7c`. The observed SDK consumer of this method is `src/ai_resource_control/live.py` `run_guarded()` (SHA256 `a21d8e366a7670b95c6bb467cdad648f906aeb557d02d1c5ce76fcdefb68867d`) which wraps the `live-interaction` provider run. This demonstrates key lease delivery for that Live route, not a documented ordinary Gemini `generateContent` / model-tool-call adapter.
+
+`WorkloadAdmission` remains the separate bounded text/tool/image admission API; its own contract excludes key delivery and provider invocation. Its documented consumers are OpenCode, GigaChat and optional native Codex.
+
+RKB's existing narrow Gemini text call is `src/regional_knowledge/quote_proof.py` at `2fe836d741b45c821fbc4ebca245c6e269e0855f`, SHA256 `30d0fcfd72a3d9d677f6e018051ffade3290d89ace0a7ab6670d117d20e02954`: `FlashLiteLocator` reads env name `RKB_GEMINI_API_KEY` and directly POSTs `generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` with `x-goog-api-key`, limited to Gemini 2.5/3.1 Flash-Lite. It runs only as an optional quote-proof fallback when native proof is unavailable and `RKB_SCAN_PROOF_ENABLED=1`; it is not the shared-controller path, general model-initiated RKB CLI, or Gemma integration. No env value or production flag was inspected.
+
+Source-scan evidence remains: `src/regional_knowledge` (250 files / 4,071,911 bytes) has no `WorkloadAdmission`, `google.genai` or `gemma`; `src/regional_knowledge` + `scripts` (637 files / 12,252,977 bytes) has no `AI_RESOURCE_CONTROL`. Revised finding: the exact gap is the RKB consumer-side join of secure model-key lease / admission / provider function calling to the shared CLI. The existence of central key delivery for Live must not be conflated with the missing general text/tool path, and key absence must not be inferred.
+
+Next action remains: identify the actual RKB consumer SDK/config binding and operator-enrolled policy for exact Gemini and Gemma provider/account/model; then test a same-turn function call returning real RKB passage/source IDs through the existing secure controller path. No code change, provider call or secret-value read occurred. The FIOO-001 one-shot remains UNKNOWN and is not retried.
+
+Worklog clarification append: `RKB_COMMENTS_WORKLOG.md`, commit `7acdfa508f8e59c01cc3899e9b4e517ddd2cae80`, blob `01d48d2d85f041bc5f9b783ddd45669f39fa1331`.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
