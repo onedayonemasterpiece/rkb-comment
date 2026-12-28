@@ -637,3 +637,30 @@ The PG mount interpretation summarized in the preceding Global Driver readback i
 - A separate read-only diagnostic saw no `postgres`, `pg_ctl`, `initdb`, or `psql` in PATH (only `pg_config`); this observation is limited to that diagnostic kernel and does not establish the capability of reserved PG Lab kernel 155273942.
 - PG Steward retains the PG investigation and write scope. Global Driver does not touch PG-001 jobs, kernel or worktree. This update changes no Main adapter/Notebook acceptance or Main task status.
 - Detailed correction is appended to root Worklog commit `0ea907a099e4c445f4fb7d3d1d8890746b15a08e`.
+
+
+## Global Driver result — 2026-12-28T23:31Z — Main adapter/Notebook path remains blocked on exact M004 reservation
+
+Launcher recurring-goal window/job: `33c7d917-dd27-4365-9b5f-b2e458c8c3cc`; Global Driver claim Slack `1798500508.079109`; substantive ownership correction/heartbeat Slack `1798500694.010009`.
+
+### Canonical-main and PR reconciliation
+
+- Canonical repository is `onedayonemasterpiece/rkb-comment`; current `main` head at readback is `ed6f44970b9e4c64355393e876a8938e2e12eba2`.
+- Product paths are still absent on `main`: `scripts/production/rkb_pg_search_cli.py`, `tests/test_rkb_pg_search_cli.py`, `scripts/production/rkb_opencode_mcp_server.py`, and `tests/test_rkb_opencode_mcp_server.py`. The source-backed fixture is not present on `main` either. Thus neither the Dataset CLI nor the Main MCP adapter is currently delivered by the canonical branch.
+- PR #2 (`Bind RKB evidence to same-run OpenCode tool calls`) remains OPEN/unmerged and GitHub reports `mergeable=false`. Its head is `5b8bbbf3c3aa77c63b2fb89092da75bb6c52cc99` on `chatgpt/rkb-same-run-search-20261227`, based on legacy `chatgpt/restore-kaggle-control-plane-20261222` at `710d6f9b28d31a887ec5cb69eea0068bbbfccdbf`, not current `main`. Comparing current `main@ed6f44970b9e4c64355393e876a8938e2e12eba2` to that head reports DIVERGED: 1,182 commits ahead, 617 behind, merge base `0328adca94e0947a089d6993a1c79e01f69dc223`. The PR's four-file diff may contain reusable same-run parser logic, but the complete branch is not a safe integration target; do not merge/rebase it wholesale or treat its 150/150 source test as Kaggle/runtime acceptance.
+- PR #6 is the PG Steward's product-owned Dataset CLI transfer, currently OPEN/DRAFT/unmerged; PR metadata head `2ed1526ea9bd80fa994671eedf351191bcce09c7`, base recorded as `main@50289c18a4cdbbccd8976f4f7a5f7a073defccdc`. Its intended source/test/fixture changes are a PG-owned scope. They are not on canonical `main`, are mock-tested only, and do not yet prove live shared-CLI passages. Global Driver does not edit or merge PR #6, its CLI, fixture, PG packet/worktree or kernel.
+- PR #5 is CLOSED/unmerged and explicitly superseded by PR #6; it is not revived.
+
+### Main runtime and reservation
+
+- Main kernel `154177798` remains BLOCKED for the required model-originated RKB result. Last accepted Main v37 evidence is stale (last visible run `rkb-vk-monitor-20261227T163630Z`); the recorded same-run counters were `rkb_search_requests=0` and `opencode_rkb_model_request_attempts=0`. No current changed successor Notebook plus launch-intent was evidenced. Do not no-op push or run.
+- Existing RKB-MAIN-004 request `rkb-main-004-python-mcp-stdio-20261228T1702Z`, Launcher job `523293fd-5e43-4722-ade3-557a01945eea`, still returns `Job not found`. This remains UNKNOWN—not proof of unsent, terminal/no-write or reservation release. Keep the existing reservation; no duplicate prompt, no self-execution substitute and no writes to the three M004 paths.
+- The separate PG Steward claim `1798500366.740629` is live. PG owns the shared CLI/serializer, PG Lab kernel `155273942` and original PG-001 reservation `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; none was touched here.
+
+### Disposition
+
+Hypothesis: current Main code cannot reach the requested tool result because its adapter and the shared CLI are still absent from canonical `main`, while the only existing Main implementation reservation is unresolved. Strongest counterargument: PR #2 contains a potentially reusable same-run parser, and PR #6 contains the PG CLI, so source exists on non-main branches; however their ownership, stale bases and missing runtime acceptance mean they are not safe substitutes for accepted canonical source.
+
+Next action: reconcile only the exact existing M004 delivery/write reservation; after its executor result and task claim are authoritative, sponsor-review its fixture-backed MCP adapter. PG Steward independently completes serializer/CLI readiness and Dataset-backed searches. Only after those inputs are accepted should Global Driver create/dispatch the separately scoped Notebook integration task for the post-recreation `OPENCODE_WORKDIR` MCP registration and a changed Main runtime proving a real `rkb_search` result. No M004 or PG scope is duplicated.
+
+No Main source/Notebook changes, tests/builds, Kaggle push/run/cancel, provider inference, database/Dataset/VK mutation, credential/ACL change, merge or deployment occurred in this window. Parent `RKB-MAIN-002` remains IN_PROGRESS; Main runtime is BLOCKED; persistent product goal remains `goal_done=false`.
