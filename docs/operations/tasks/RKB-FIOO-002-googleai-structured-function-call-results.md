@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** BLOCKED  
+**Status:** READY  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -123,3 +123,23 @@ A read-only read of exact current `onedayonemasterpiece/events-bot-new` `origin/
 - The official Google GenerateContent reference documents Python response parts and function-call handling under the same `candidates[0].content.parts` structure; function calls are structured tool requests which the application executes and returns to the model. The same docs distinguish GenerateContent from the separate Interactions API. Reference: https://docs.cloud.google.com/gemini/platform/models/tools/function-calling (Python GenerateContent example and function-call response sections). The provider call ID is optional; do not fabricate one.
 
 This is a test-target correction only. Keep the existing line budget (≤60 net production LOC), allowed paths, shared request-ledger lifecycle, and all prohibitions unchanged. No source change, test, build, or provider call has occurred in this sponsor window.
+
+
+### Executor capability unblock and READY — 2026-12-28T18:32Z
+
+The previous executor failure is preserved above as historical evidence. A separate desktop executor has now passed a read-only capability preflight:
+
+- Launcher preflight request: `rkb-fioo002-executor-preflight-desktop2-20261228T1824Z`.
+- Launcher job: `eadb92b0-8cff-44d0-9830-0216274a6f98`; chat: `6b32aad8-6fa4-83eb-afae-fbd73d56481e`; status: `sent`; model execution: `done` at `2026-12-28T18:31:24.409Z`.
+- GitHub connector read `onedayonemasterpiece/events-bot-new` default `main`; fresh `origin/main` SHA verified exactly as `b4730f870f83738fe6d0d1d2ce00df1d21b52855`.
+- DevCoveer `find_projects` and `project_probe` succeeded; project worktree inventory was complete. The executor confirmed the primary checkout is dirty and did not select it.
+- `direct_ops_v2` `project_action describe` returned the supported `managed_worktree` create/status/finish operation schema. Actual create was deliberately not attempted in a no-mutation preflight; the authorized implementation job must create its own isolated worktree bound to its task/thread before edits.
+- Slack read of the canonical thread `C0C8RT9JB2P`, root `1798468236.395289`, succeeded. The simplicity skill was read from the canonical GitHub repository. No errors were reported; no task claim or project mutation occurred.
+
+This is sufficient to move from BLOCKED to READY and dispatch one task-specific implementation attempt. The job must create its own isolated managed worktree as its first scoped project action; if creation is denied or does not yield an isolated worktree from the exact base SHA, stop before any source edit and report the exact error. Do not select or mutate existing dirty/worktree checkouts.
+
+### New one-shot dispatch
+
+- This READY packet and the canonical index READY row are committed to `main` before the new one-shot dispatch.
+- The executor must post `[TASK CLAIM RKB-FIOO-002]` in the canonical Slack thread only after Launcher delivery and its model start are confirmed.
+- The task remains `DISPATCHED` (not IN_PROGRESS) until delivery/model start and the task-specific Slack claim are proven.
