@@ -47,12 +47,16 @@
         ],
         "raw_cli_locator_retained": false,
         "locator_note": "The saved search/fetch evidence confirms these printed pages and physical page indexes, but does not preserve the raw locator string emitted by the Dataset-direct CLI.",
-        "bibliography": "Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840)",
         "excerpt_verbatim": "Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –",
         "mock_locator": {
           "value": "pp. 309, 317 (physical page indexes 324, 332)",
           "is_raw_cli_value": false,
           "note": "Human-readable locator normalized from retained search/fetch page metadata; the raw CLI locator string was not preserved."
+        },
+        "citation_label": {
+          "value": "Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840)",
+          "derived_from_record_metadata": true,
+          "note": "Human-readable citation label assembled from retained author/title/year fields; not a captured raw CLI bibliography field."
         }
       },
       "mock_use": {
@@ -69,7 +73,8 @@
           "raw locator string",
           "Dataset manifest digest",
           "Dataset PostgreSQL version",
-          "per-request elapsed time"
+          "per-request elapsed time",
+          "raw CLI bibliography field"
         ],
         "locator_warning": "The mock locator is normalized from confirmed printed/physical page numbers; do not describe it as a verbatim raw CLI locator."
       },
@@ -80,10 +85,11 @@
         "locator": "pp. 309, 317 (physical page indexes 324, 332)",
         "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
         "body": "Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –",
-        "bibliography": "Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840)",
+        "bibliography": "",
         "source_provenance": {
           "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen"
-        }
+        },
+        "bibliography_note": "No raw bibliography field was retained in the source-backed search/fetch capture; empty here to avoid inventing a CLI value."
       }
     },
     {
