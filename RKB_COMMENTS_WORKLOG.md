@@ -1036,3 +1036,9 @@ Launcher window/job: 6623b85c-cd41-4dd9-88df-84a855a64afa. Persistent goal remai
 - Main/PG product objective is not accepted. No VK write/comment/reply/post, no paid inference, no production PG write, no Dataset mutation, no credential/ACL change, no PR merge/deploy. No Kaggle push/run/cancel by this window; observation only. No project source or Notebook file modified.
 - Current task dispositions: Main003 BLOCKED on compatible executor context; PG001 IN_PROGRESS with verified local producer repair not yet source-synced into a candidate; PG004 remains DISPATCHED/UNKNOWN. Main002 remains IN_PROGRESS/INVESTIGATION.
 - Next primary action: observe existing BGE /489 publisher operation to terminal and read its same-run checkpoint/manifest/control/archive plus applied-sequence verification. Main003 remains blocked until owner supplies a compatible distinct executor; no self-execution. Persistent goal remains enabled, goal_done=false.
+
+
+### Follow-up readback — 2026-12-28T03:25:53Z
+
+- Official authenticated DevCoveer CLI exact repeat status read of zigomaro/rkb-bge-m3-cpu/489 remains KernelWorkerStatus.RUNNING, exit0. Read-only kernels logs for this exact queued/running session exited0 but returned empty stdout and the CLI's note says no saved log exists until the session is terminal; no streaming -f was started. Run ID remains 186e91ca-44d1-4704-951d-9c419ef80c2b. No side effect/duplicate.
+- Latest exact canonical task-index follow-up commit is 85011715ac242d94ab4d47bbeffa1e0255733dbf, blob 8d78fb9fdb5ed89cc78d26966e22304c642ae6f5; it corrects PG-001's current-window holder field to match the four independent roles temporarily held by this window.
