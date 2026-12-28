@@ -9,6 +9,8 @@ from uuid import uuid4
 
 import pytest
 
+ROOT = Path(__file__).resolve().parents[1]
+
 # The product repository intentionally depends on the upstream RKB runtime at
 # execution time. Unit tests use small import stubs when that runtime is absent.
 try:
@@ -238,7 +240,7 @@ async def test_search_request_returns_actual_passage_and_source_ids():
                 locator="p. 14",
                 body="A historically relevant passage.",
                 bibliography="Book title, p. 14",
-                source_provenance={"title": "Book title"},
+                source_provenance={"catalog": {"title": "Book title", "authors": ["Test Author"], "publication_year": 1840}},
             ),),
             incomplete=True,
             limitation="bounded_ann_recall_unverified",
@@ -255,6 +257,8 @@ async def test_search_request_returns_actual_passage_and_source_ids():
     assert result["evidence"][0]["source_id"] == source_id
     assert result["evidence"][0]["locator"] == "p. 14"
     assert result["evidence"][0]["body"] == "A historically relevant passage."
+    assert result["evidence"][0]["title"] == "Book title"
+    assert result["evidence"][0]["source_provenance"] == {"catalog": {"title": "Book title", "authors": ["Test Author"], "publication_year": 1840}}
     assert result["snapshot"]["dataset_slug"] == "zigomaro/rkb-pg-checkpoints"
 
 
@@ -272,7 +276,13 @@ async def test_empty_snapshot_result_is_not_corpus_wide_not_found():
     assert result["evidence"] == []
     assert "not_found" not in result["status"]
 
-def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path):
+def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_path):
+    fixture_path = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    case = next(item for item in fixture["cases"] if item["case_id"] == "karl-faber-wool-sugar-ru-positive")
+    record = case["mock_evidence_record"]
+    expected = case["expected_cli_serialization"]
+    expected_metadata = case["dataset_direct_cli_mock"]["expected_response_metadata"]
     cli_path = Path(cli.__file__).resolve()
     marker = tmp_path / "connection-count.txt"
     runner_path = tmp_path / "run_cli_with_fakes.py"
@@ -286,6 +296,12 @@ def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path)
         from pathlib import Path
 
         marker = Path(os.environ["RKB_TEST_CONNECTION_MARKER"])
+        fixture = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        case = next(item for item in fixture["cases"] if item["case_id"] == "karl-faber-wool-sugar-ru-positive")
+        record = case["mock_evidence_record"]
+        source_id = case["source"]["source_id"]
+        expected_query = case["rkb_query"]
+        expected_metadata = case["dataset_direct_cli_mock"]["expected_response_metadata"]
 
         class AsyncContext:
             async def __aenter__(self):
@@ -336,17 +352,22 @@ def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path)
 
         search = types.ModuleType("regional_knowledge.kaggle_search")
         async def fused_search(connection, query, **kwargs):
+            assert query == expected_query
+            assert kwargs["filters"].kinds == ("source",)
+            assert kwargs["filters"].source_ids == (source_id,)
             item = types.SimpleNamespace(
-                passage_id="33333333-3333-4333-8333-333333333333",
-                source_id="11111111-1111-4111-8111-111111111111",
-                revision=1,
-                locator="p. 7",
-                body=query,
-                bibliography="Synthetic test source",
-                source_provenance={"title": "Synthetic test source"},
+                passage_id=record["passage_id"],
+                source_id=record["source_id"],
+                revision=record["revision"],
+                locator=record["locator"],
+                body=record["body"],
+                bibliography=record["bibliography"],
+                source_provenance=record["source_provenance"],
             )
             return types.SimpleNamespace(
-                evidence=(item,), incomplete=False, limitation=None
+                evidence=(item,),
+                incomplete=expected_metadata["result_incomplete"],
+                limitation=expected_metadata["limitation"],
             )
         search.fused_search = fused_search
         sys.modules["regional_knowledge"] = rkb
@@ -360,15 +381,17 @@ def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path)
         runpy.run_path(sys.argv[1], run_name="__main__")
     """), encoding="utf-8")
 
-    first = json.loads(request(query="first same-process query").decode("utf-8"))
-    second = json.loads(request(query="second same-process query").decode("utf-8"))
+    source_id = case["source"]["source_id"]
+    query = case["rkb_query"]
+    first = json.loads(request(query=query, source_ids=[source_id]).decode("utf-8"))
+    second = json.loads(request(query=query, source_ids=[source_id]).decode("utf-8"))
     env = os.environ.copy()
     env["RKB_PG_SOCKET_DIR"] = str(tmp_path)
     env["RKB_TEST_CONNECTION_MARKER"] = str(marker)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
 
     completed = subprocess.run(
-        [sys.executable, str(runner_path), str(cli_path)],
+        [sys.executable, str(runner_path), str(cli_path), str(fixture_path)],
         input=(
             json.dumps(first, ensure_ascii=False).encode("utf-8") + b"\n"
             + json.dumps(second, ensure_ascii=False).encode("utf-8") + b"\n"
@@ -387,8 +410,13 @@ def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path)
     assert [item["invocation_id"] for item in results] == [
         first["invocation_id"], second["invocation_id"]
     ]
-    assert [item["evidence"][0]["body"] for item in results] == [
-        first["query"], second["query"]
-    ]
     assert all(item["status"] == "evidence_returned" for item in results)
+    assert [item["evidence"][0]["passage_id"] for item in results] == [record["passage_id"]] * 2
+    assert [item["evidence"][0]["source_id"] for item in results] == [record["source_id"]] * 2
+    assert [item["evidence"][0]["locator"] for item in results] == [record["locator"]] * 2
+    assert [item["evidence"][0]["body"] for item in results] == [record["body"]] * 2
+    assert [item["evidence"][0]["title"] for item in results] == [expected["title"]] * 2
+    assert [item["evidence"][0]["source_provenance"] for item in results] == [expected["source_provenance"]] * 2
+    assert [item["result_incomplete"] for item in results] == [expected_metadata["result_incomplete"]] * 2
+    assert [item["limitation"] for item in results] == [expected_metadata["limitation"]] * 2
     assert marker.read_text(encoding="utf-8") == "1"
