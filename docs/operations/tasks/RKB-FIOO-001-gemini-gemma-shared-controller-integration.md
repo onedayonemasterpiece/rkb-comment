@@ -99,3 +99,15 @@ Post `[TASK CLAIM RKB-FIOO-001]` in the active Slack thread before starting subs
 - Created: `2026-12-28T14:37:24.563Z`
 - Launcher delivery at latest reconciliation: `QUEUED`; `model_status=not_started`; `chat_id=null`; `chat_url=null`.
 - Reconcile this exact job only. Do not retry while delivery remains uncertain/queued.
+
+
+## Latest dispatch reconciliation
+
+The original one-shot attempt remains the only attempt:
+- request_id `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`
+- job_id `45e8ba40-ae71-4248-9945-df21b6fa3f88`
+- Its first exact status read returned `QUEUED`, `model_status=not_started`, `chat_id=null`.
+- A later exact lookup returned `Job not found`. This does not prove unsent/expired and does not prove a model started; current delivery is **UNKNOWN** and no chat ID has been returned.
+- Preserve both IDs. Do not duplicate or claim delivery failed solely from `Job not found`; reconcile only if a later authoritative delivery receipt appears.
+
+Local mock-first work is now in scope, as described above; it can proceed in a separate worktree while this one-shot delivery remains uncertain.
