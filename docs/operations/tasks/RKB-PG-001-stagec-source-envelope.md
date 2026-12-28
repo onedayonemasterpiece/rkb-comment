@@ -1,3 +1,31 @@
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-28 — DATASET-DIRECT SHARED CLI
+
+This section supersedes the historical Stage-C, mounted-snapshot, restore, source-bundle and parity prerequisites below. Keep the older text as historical evidence only; it is not current acceptance.
+
+### Product result
+Download the latest published `zigomaro/rkb-pg-checkpoints` Kaggle Dataset through the authenticated DevCoveer profile `zigomaro`. Use the PostgreSQL data contained in that Dataset directly as the queryable database. Start only the local PostgreSQL runtime mechanically required to open those data files. Do not create a separate PG service or revive the previous OpenCode-Lab restore pipeline.
+
+Use the existing shared RKB CLI and existing `regional_knowledge.kaggle_search.fused_search` implementation. The CLI must accept one provider-neutral JSONL request shape:
+`{"query":string,"source_ids":string[]|null,"invocation_id":uuid}`.
+Provider session/turn/tool-call IDs remain adapter-local. Return actual excerpt, book/document ID, passage ID, source ID, page/locator and provenance to the same requesting model turn. SQL transactions stay READ ONLY; never mutate DB book/knowledge data.
+
+### Explicit non-prerequisites
+Do not gate local Dataset queries on Publisher investigation, journal replay, `pg_verifybackup`, backup restore/recovery, base/applied sequence or generation parity, source-control parity, dataset numeric version, hard-coded hash, controller attestation, `kernel_sources` mount/export, separate PG Lab kernel, OAuth, ReadAuthority, SharedReadAdmission, public_search, consumer enrollment or ACL. Retain the actual Dataset manifest/blob digest as file identity evidence after download, not as an admission gate. Do not upgrade Kaggle CLI or add package overlays just to reveal metadata.
+
+### Current implementation evidence — 2026-12-28T15:19Z onward
+- Provider-neutral CLI: `scripts/production/rkb_pg_search_cli.py` SHA256 `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`; request is no longer coupled to OpenCode session/message/tool-call IDs. It retains `psycopg`, a `REPEATABLE READ READ ONLY` transaction, `rkb_reader` access, vector availability, and the existing `fused_search`.
+- Focused tests: `tests/test_rkb_pg_search_cli.py` SHA256 `43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a`; `pytest tests/test_rkb_pg_search_cli.py` passed 19/19, operation `op_7aa14473dcb03411dd385f2a`. This is CLI contract/test evidence only; it is not a real Dataset-backed query.
+- Latest provider file inventory was read via official DevCoveer `zigomaro` CLI. `base-manifest.json` SHA256 `19228c026d9f45879d9a130edc4ee211f70612f380d8dbaed570edc3b84922e6`; it identifies the current physical PG base blob as 9,238,497,280 bytes with advertised SHA256 `27813df60fa033009baf8f1f1525a43a1d35cef1282df45a7a04b7dee9fc6467`. The current local copy is still downloading; it must not be queried or treated as complete yet.
+- A duplicate download race to the same inode was found. Older writer PID 2848688 was stopped with a guarded SIGTERM after exact argv/start-time/parent/cwd/inode/offset recheck; newer writer PID 2851079 remains the sole verified process opening target inode 3156526. Mitigation operation `op_757dad8b2ab62dc2db2d963d`. No file was deleted/truncated/replaced; no third download was started.
+- Local read-only environment checks show no installed `postgres`, `pg_ctl`, `initdb`, `pg_controldata` or `psql`; no PostgreSQL packages or PG17 apt source/cache; no existing PG container. Dataset is PostgreSQL 17.11 physical data, while Ubuntu offers PostgreSQL 18 only. Noninteractive sudo is denied. `bge_controller` is active but no endpoint/listener is registered; system Python lacks Torch/Transformers. This is a concrete local startup/encoder runtime gap, not evidence that the Dataset is invalid or that credentials are missing.
+- Current task worktree remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`. The only files edited by this current CLI change are the CLI and its focused tests; existing dirty files/untracked artifacts were preserved and nothing was staged or committed.
+
+### Next action and acceptance
+1. Reconcile the sole ongoing Kaggle download; wait for that exact process to exit (do not duplicate it), then verify the completed blob's exact published byte size and SHA256.
+2. Use minimal safe TAR extraction of the downloaded physical data only, then start a compatible PostgreSQL 17 runtime if one is made available. Do not invoke backup verification, restore/promotion, journal replay or sequence parity checks.
+3. Run several real read-only CLI queries against that Dataset database and confirm actual book/document IDs, passage/source IDs, excerpt text and page locators. Then verify model-originated calls from OpenCode, Gemini and Gemma through this same CLI in their own turns.
+4. Until a compatible PostgreSQL runtime and the Dataset query are proven, keep `RKB-PG-001` IN_PROGRESS/P0; tests, local search-service evidence, a downloaded partial file or provider COMPLETE are not acceptance. `goal_done=false`.
+
 # OWNER SCOPE OVERRIDE — 2026-12-28 (supersedes the historical restore/Stage-C acceptance below)
 
 The owner has clarified the original product requirement. Download the latest published Kaggle Dataset `zigomaro/rkb-pg-checkpoints` and use the PostgreSQL data inside that downloaded Dataset directly as the queryable database. Do not require a separate live PG service.
