@@ -1,3 +1,36 @@
+## CURRENT EXECUTION OVERRIDE — 2026-12-28T23:13Z — separate Kaggle direct-open SUCCESS; primary PG Lab reservation still UNKNOWN
+
+**RKB-PG-001 remains DISPATCHED.** PG Steward sponsor window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; active PG claim Slack 1798498698.302999; latest substantive heartbeat with independently verified disposable-kernel receipts Slack 1798499583.613119. Original one-shot request rkb-pg001-kaggle-direct-20261228T1930Z / job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / confirmed PG chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still returns Job not found (UNKNOWN). Do not infer unsent/terminal/no-write, release the executor reservation, dispatch a duplicate, or modify its reserved Notebook/write scope.
+
+### New positive Kaggle runtime evidence — two separate disposable kernels
+
+1. Runtime prefix probe: zigomaro/rkb-pg-pg17-runtime-fast-probe-20261229
+   - Official Kaggle CLI status: KernelWorkerStatus.COMPLETE.
+   - Receipt status: pg17_runtime_prefix_ready. Downloaded/extracted 85 pinned Ubuntu/PGDG packages, 93,187,570 bytes; apt_install_performed=false. PostgreSQL 17.11 postgres/pg_ctl/psql/initdb/pg_verifybackup/pg_waldump/pg_config are executable; pgvector 0.8.4 shared library, control and SQL files exist; ldd succeeds.
+   - Actual downloaded/read-back JSON path: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg17-runtime-fast-probe-output-readback-20261229T2306Z/pg17_runtime_fast_probe.json; 5,047 bytes; SHA256 bae15116ea2da5524cc01264ceb4baa8bd4653009cf1ed001e652f60bba9fdc5.
+   - Actual log path: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg17-runtime-fast-probe-output-readback-20261229T2306Z/rkb-pg-pg17-runtime-fast-probe-20261229.log; 7,588 bytes; SHA256 92964608e6d011f23046f73372f7f99b7edabf2f610b2f855b24d9c464a21660.
+   - Provider kernels files listing reported 917 bytes for the JSON, but the actual downloaded file is 5,047 bytes. Readback SHA/size is authoritative for the local evidence artifact; the listing discrepancy remains explicit.
+
+2. Direct Dataset open: zigomaro/rkb-pg-direct-dataset-pg17-open-20261229
+   - Official Kaggle CLI status: KernelWorkerStatus.COMPLETE; official logs and output retrieval exit 0.
+   - Exact dataset input root: /kaggle/input/datasets/zigomaro/rkb-pg-checkpoints. Blob pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob, 9,315,246,080 bytes. Other Dataset files: base-manifest.json 2,769 B; journal-control.json 1,871,842,809 B; journal-delta.json 189,262,373 B; source-control.json 19,478 B.
+   - PG17 runtime: 85 pinned packages / 93,187,570 bytes; no apt install and no maintainer scripts. PGDATA opened from the blob directly inside Kaggle compute: PG_VERSION 17, 1,739 files / 9,312,515,645 bytes. PostgreSQL 17.11 started under role rkb_bootstrap on a local Unix socket; TCP disabled; default_transaction_read_only=true. pgvector 0.8.4 library/control/SQL files present.
+   - Read-only SQL catalog query exited 0 and returned 83 rows including database/version and rkb_v4 tables passage_search, source_catalog, sources, story_search and related passage/source structures.
+   - Receipt status postgres_open_read_only_sql_pass; elapsed 231.091 s; apt_install_performed=false; maintainer_scripts_executed=false; database_mutations=0; dataset_mutations=0.
+   - Actual downloaded/read-back receipt: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg17-direct-open-output-readback-20261229T2311Z/pg_direct_open_receipt.json; 5,119 bytes; SHA256 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088.
+   - Actual downloaded/read-back log: /home/dev/projects/mira-rkb-local-binding-20261206/artifacts/pg17-direct-open-output-readback-20261229T2311Z/rkb-pg-direct-dataset-pg17-open-20261229.log; 13,054 bytes; SHA256 6460fa4aff1c82f66e3bf96643c89c1eb0843f662fa048c5dc5ce84be6a75e63.
+   - Provider kernels files listing reported 914 bytes for the receipt JSON, but actual downloaded file is 5,119 bytes. Preserve this discrepancy; use the downloaded file readback SHA/size.
+   - Direct-open Notebook source SHA256 aebc89c7d2ad1b8db8720fe398f29e96493a37d32743fb4cc2866846f21a5dfc; metadata blob SHA256 15d2ed77f1c26e0e295953a5bbed6a63fc9d7abbc9ab8bc63125244fec48cccb. Metadata declares exactly dataset_sources=["zigomaro/rkb-pg-checkpoints"].
+
+### Meaning, limits, and next step
+
+- This is real positive evidence that the latest Dataset can be opened as PostgreSQL 17.11 inside Kaggle compute with read-only SQL inventory. It supersedes the earlier *separate diagnostic runtime's* missing PostgreSQL binaries observation; it also supports the finding that v20's empty manifest result was run-specific, not a general Dataset slug/glob or PostgreSQL incompatibility.
+- Counterargument / boundary: these are separate disposable kernels, not primary PG Lab kernel 155273942. They did not execute the shared RKB CLI or produce actual passage/source IDs. They therefore do NOT satisfy PG-001 acceptance and do NOT release the original executor reservation. The earlier v20 on primary 155273942 remains terminal ERROR at In[1] with dataset_input_unresolved; no primary kernel change is authorized while the writer outcome remains UNKNOWN.
+- CLI process/protocol tests remain mock-only; no CLI READY FOR NOTEBOOK INTEGRATION handoff. The next product step after authoritative terminal/no-write resolution of the original executor is to apply the smallest compatible source-pinned direct-open behavior to the PG Lab kernel and run the existing shared read-only RKB CLI against the mounted Dataset, reusing existing search implementation; capture several real query results with excerpts, document/source IDs, passage IDs, pages/locators and provenance. Do not build a parallel retrieval engine.
+- No local PostgreSQL/BGE, DB blob download to DevCoveer, DB/Dataset/VK mutation, provider inference, raw credential access, controller/ACL change, or same-kernel push/run/cancel occurred in this window. goal_done=false.
+
+---
+
 ## CURRENT EXECUTION OVERRIDE — 2026-12-29T23:01Z — v20 terminal input-resolution failure; original executor remains UNKNOWN
 
 **Current status: DISPATCHED (reservation retained).** PG Steward sponsor window/job: `f0a8dba2-13ee-4bcc-932c-5da8769e1040`; PG START/claim Slack `1798498698.302999`. Original one-shot request `rkb-pg001-kaggle-direct-20261228T1930Z`, Launcher job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b` remains `Job not found` (UNKNOWN). Do not infer unsent/terminal/no-write, release the executor reservation, dispatch a duplicate, or modify its reserved Notebook/write scope.
