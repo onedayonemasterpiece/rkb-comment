@@ -43,6 +43,14 @@ Do not edit the PG Steward's dirty worktree from another window. Use a distinct 
 - Current task registry main commit after FIOO dispatch and resolved-index correction: `37e9a15b53fdc688910d800668290f321fdf2507`. FIOO task row is DISPATCHED. `RKB-PG-004` is SUPERSEDED; its historical delivery remains UNKNOWN and must not be retried.
 - New Slack root and curated links: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|active working thread>. New windows should post claims/progress/results there.
 
+## FIOO evidence refresh — 2026-12-28T15:07Z
+
+Window 57c9d0c9-0370-4e2c-b71e-d34eab86279c held FIOO only and relinquished it at Slack result/handoff 1798470552.892729 (claim 1798470400.528239). Global Driver/Main-002 remains with #394; PG Steward/PG-001 remains with #395.
+
+Independent read-only review of Main v37's saved run receipt (23,463 B, SHA256 ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3) found 48 OpenCode inference attempts: 19 source + 29 post; 39 inference_ok (19 source + 20 post), 9 provider_free_limit. The receipt explicitly reports opencode_rkb_model_request_attempts=0 and rkb_search_requests=0. All nine quota-attempt rows share context post 3479, whereas logical triage summary has 8 triage_error among 28 posts; raw attempts cannot be mapped 1:1 to logical errors. Raw rows have model/task/status/context/variant only, no key alias or per-request ID; retry_after_ms is null. The 93-model/9-candidate catalogue is not runtime billing or tool-use evidence. Gemini/Gemma routes, controller accounting, billed cost and same-turn RKB tool calls remain UNKNOWN.
+
+Full artifact hashes, raw-vs-logical grain analysis and disposition are appended to root RKB_COMMENTS_WORKLOG.md at commit a6f274751f8c1db2b4cd76cfc5446d0a2c7cd57e (blob cf9795cc0bb5a71db2afcd02c82dda04b6cd2212). RKB-FIOO-001 remains DISPATCHED under its single request f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1 / job 45e8ba40-ae71-4248-9945-df21b6fa3f88; latest status lookup "Job not found" leaves delivery UNKNOWN. No retry or duplicate. No code change, provider call, credential read, database/Dataset/VK mutation, merge or deployment. goal_done=false.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
