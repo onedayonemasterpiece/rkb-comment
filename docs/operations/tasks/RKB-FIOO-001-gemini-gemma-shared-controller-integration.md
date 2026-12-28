@@ -118,3 +118,30 @@ Local mock-first work is now in scope, as described above; it can proceed in a s
 `RKB-FIOO-002` (`inference.googleai.generate-content-function-call-preservation`) is a P0 `SUPPORTING_CODE` child for the verified text-only response-parser gap in the existing ordinary Gemini/Gemma `GoogleAIClient`. It is registered and dispatched from canonical `rkb-comment/main`; the packet defines a mock-only, backward-compatible structured response change. It does not implement the RKB CLI/tool loop and does not prove a live RKB consumer, key-alias pool or provider/account/model policy. Track it in the canonical task index and child packet; parent investigation remains open.
 
 One-shot request `81e3e32e-8c57-49d2-bf31-718f4f12e002`; job `bebbcc6c-8906-4375-b061-4897caf15242`; initial Launcher state `QUEUED/not_started`, no `chat_id`. No duplicate or retry.
+
+## Sponsor route/API evidence — 2026-12-28T18:35Z
+
+### Shared SDK backend selected by current source
+
+- Exact target `onedayonemasterpiece/events-bot-new` `origin/main` remains `b4730f870f83738fe6d0d1d2ce00df1d21b52855`; `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`.
+- `GoogleAIClient._call_provider` constructs `new_sdk.Client(api_key=api_key, **client_kwargs)` with no explicit `enterprise=True`, `vertexai=True`, GCP project or location. The official current Python SDK documents `genai.Client(api_key=...)` as the Gemini Developer API constructor, whereas Gemini platform (formerly Vertex AI) uses the explicit `enterprise=True, project=..., location=...` configuration. Therefore the source-level default route is Gemini Developer API / AI Studio, not Cloud MaaS/PayGo. This is a source-level default only; runtime environment override has not been verified.
+- Current official SDK reference: https://github.com/googleapis/python-genai/blob/main/README.md (Create a client / API Selection); implementation docs: https://github.com/googleapis/python-genai/blob/main/google/genai/client.py. Current docs say the Interactions API is recommended for new code, but this repository's current client intentionally invokes GenerateContent; this task must preserve that existing API rather than migrate transports in the function-call parser task.
+
+### Official model support vs actual runtime configuration
+
+- Google’s current Gemini 3.5 Flash-Lite model page lists `gemini-3.5-flash-lite` and marks Function calling supported: https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite.
+- Current Gemma deployment docs show Gemini API hosted Gemma 4 `gemma-4-31b-it` and `gemma-4-26b-a4b-it`, and a Python GenerateContent `response.function_calls` example exposing `fc.name`, `fc.id` and `fc.args`: https://gemma.ai/deployment/gemini-api/.
+- These are provider capability facts, not proof those model IDs are selected by the live RKB configuration or admitted by the active controller. In this repository `gemma-4-31b-it` appears as a configured default in multiple non-RKB consumers, and Gemini 3.5 Flash-Lite appears in historical fallback/guide material, but no current RKB model-route selection was found in the default-main source reads.
+
+### Exact safe-config boundary and remaining UNKNOWNs
+
+- DevCoveer host inventory for `events-bot-new` at `2026-12-28T18:29:39.877547Z` reports config sources `operator_env` and `product_env`, no registered runtime/service/log roots.
+- `config_metadata(source=product_env, keys=[TG_MONITORING_TEXT_MODEL, TG_MONITORING_VIDEO_MODEL, EVENT_TOPICS_MODEL, SMART_UPDATE_PRIMARY_MODEL, GOOGLE_AI_FALLBACK_MODELS, GOOGLE_AI_NORMAL_KEY_ENVS])` failed `FileNotFoundError: /home/dev/projects/events-bot-new/.env`. This is a local checkout/config-source fact only; it is **not** evidence that the owner's six keys are missing from the active RunCoveer/controller environment.
+- `config_metadata` and `config_presence` for the same provider route/pool names under `operator_env` both returned exact `target_denied: one or more config keys are not allowlisted`. No secret values were read. Do not probe by printing environment values or broaden to raw secret sources.
+- The owner's directive that six key aliases exist and must flow through the shared controller remains binding. What is still unknown is the safe active mapping alias → provider/controller quota scope, the active runtime model override/fallback chain, and policy eligibility for each chosen model. Current local read APIs cannot provide that mapping; do not infer it from the historical `fly.toml` (project AGENTS states Fly is retired; production is RunCoveer) or the mere presence of provider keys/model IDs.
+
+### Hypothesis, counterargument, cheapest discriminator
+
+Hypothesis: Gemini 3.5 Flash-Lite and hosted Gemma 4 (31B IT / 26B A4B IT) support the required GenerateContent function-call protocol, and the current source default uses Gemini Developer API through the existing GoogleAIClient. Strongest counterargument: active RunCoveer runtime could supply an explicit SDK backend/model/fallback override, and the controller may map aliases to distinct scopes or project limits differently from the source defaults. Cheapest safe discriminator is a controller-owned redacted metadata view returning provider × key alias × model × quota scope × configured limits/accounting, plus active model-route metadata without secret values. No live provider call, credential inspection or controller change was performed.
+
+The child `RKB-FIOO-002` is now dispatched to a newly preflight-verified executor; that child covers response-structure preservation only. Parent investigation remains open until the shared controller's redacted alias/provider/model/limit evidence and, after PG/CLI readiness, actual same-turn Gemini/Gemma calls returning Dataset-backed RKB passages/source IDs are proven.
