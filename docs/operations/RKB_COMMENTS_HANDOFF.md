@@ -1,3 +1,25 @@
+CURRENT OVERRIDE — 2026-12-28T20:16Z — PG Steward: v20 same-kernel readback blocked before Kaggle by DevCoveer CLI schema validation
+
+Launcher persistent-goal window/job: `1d427d50-f820-4442-8f3f-9dcf38e34ae6`. PG Steward-only START/TAKEOVER + RKB-PG-001 sponsor claim Slack `1798488759.445829`; substantive heartbeat/evidence Slack `1798488994.192809`. The role holder owns PG sponsor integration/acceptance only; the delegated PG-001 one-shot executor retains its exact write scope.
+
+## Current PG-001 state and exact evidence
+
+- Canonical task index remains on default `main` (current index blob `21b24fd0db9d583fd688ccc62ca8831eafd825f5`); no task lifecycle transition is warranted. `RKB-PG-001` remains `DISPATCHED` under request `rkb-pg001-kaggle-direct-20261228T1930Z` / job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`. Do not duplicate or self-execute.
+- Existing Kaggle target only: `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`. The existing v20 push receipt and exact candidate are unchanged: Notebook SHA-256 `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41`; metadata SHA-256 `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79`; metadata attaches `zigomaro/rkb-pg-checkpoints`. The v20 candidate is a bounded in-Kaggle mount/archive/runtime probe, not the shared-CLI acceptance Notebook.
+- Last authoritative Kaggle provider readback still available in the packet/Slack RESULT is `KernelWorkerStatus.QUEUED`, at Slack `1798487521.010339` (2026-12-28T19:52:01Z). This window could not refresh that state. Therefore v20's current provider state, run/operation ID, mounted Dataset path/layout, probe output, PG availability and all v20 outputs are currently UNKNOWN; do not describe the 19:52Z value as a fresh status.
+- Original Launcher lookup for `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` returned `Job not found`. Read-only `chatgpt_reconcile` rejected it as not an existing start/continue job and explicitly reported no state change. Historical authoritative receipt still establishes SENT/model-started and chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`; the lookup failure does not prove undelivered.
+- A single read-only reply-read was submitted against that exact chat; it created read job `ff633de2-694c-4fd2-b23b-5c59dcf1c509`. Its last exact Launcher status remained `queued`; no executor answer/result was exposed. Do not submit a continuation or repeat the read request while this job is pending.
+- Official DevCoveer `kaggle_cli` read attempt for `kernels status zigomaro/rkb-pg-opencode-lab` failed locally before command execution with `unexpected fields; use the live operation schema`; no Kaggle stdout/stderr/exit was returned. This is a DevCoveer tool/schema validation failure, NOT a Kaggle provider/runtime error and NOT proof of kernel failure.
+- Direct Ops capabilities read at `2026-12-28T20:16:08.542081Z` confirms the PG project binding exposes no project-specific project actions, host actions, or runtime; the generic typed direct-operation list does not expose a Kaggle status/readback operation. This supports a local control-plane/tool-availability boundary only.
+
+## Hypothesis, counterargument and next action
+
+Hypothesis: the exact v20 Kaggle run may now be terminal and have provider outputs ready; only a same-kernel status/files/logs readback can distinguish this. Strongest counterargument: the operation may still be queued/running, or the probe may have failed; starting another push/run could duplicate an active side effect. The cheapest valid discriminator is to restore/refresh the supported DevCoveer official Kaggle CLI tool schema for the existing `zigomaro` profile, then read status/logs/files for the SAME kernel/version 20. Once outputs are available, continue inside Kaggle compute with minimum mechanical PG opening and multiple read-only shared-CLI queries. Do not create a second kernel, repeat push/run, cancel, download the Dataset blob to DevCoveer, investigate local storage, mutate DB/Dataset/VK, expose credentials, or add restore/parity/export gates.
+
+No source/Notebook edits, tests/builds, new Kaggle push/run, DB/Dataset/VK writes, provider inference, credential/controller/ACL change, PR merge or deploy occurred in this window. No task-index transition; `goal_done=false`. PG Steward is relinquished without successor at this window's RESULT unless explicitly handed to a named successor.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T19:55Z — Global Driver Main-002 exact OpenCode workdir lifecycle boundary
 
 This Main-only evidence is additive. It does not take PG Steward/FIOO scope or alter PG-001's latest Dataset-direct Kaggle operation.
