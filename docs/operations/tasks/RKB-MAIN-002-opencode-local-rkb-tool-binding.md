@@ -8,6 +8,19 @@ OpenCode's Main integration may remain one adapter where useful, but do not buil
 
 The older exact Stage-C snapshot restore, PG-to-Main source bundle transport and OpenCode-only acceptance below are historical and superseded where they conflict. Current product acceptance is documented in the active Slack root https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289 and first Handoff CURRENT OVERRIDE.
 
+
+## Owner-supported local mock-first adapter path — 2026-12-28
+
+The owner explicitly approved local adapter development and tests on DevCoveer using one shared RKB CLI contract with recorded mock search responses; local PostgreSQL startup is not required for adapter tests. Current evidence is in active Slack C0C8RT9JB2P message 1798470324.203899 and first CURRENT OVERRIDE in RKB_COMMENTS_HANDOFF.md.
+
+This supersedes historical bounded-investigation steps below only to the extent they would defer adapter-only supporting-code work until a Dataset mount or local PG startup. It does not relax real product acceptance: final acceptance still requires actual CLI queries against the latest downloaded Dataset and a model-originated tool/function call from OpenCode, Gemini and Gemma in the requesting model turn.
+
+Linked child task RKB-MAIN-004 (same Problem Key `main.opencode.local-rkb-tool-binding`) owns the Main OpenCode plugin adapter plus a recorded search/fetch fixture and mocked-CLI local test. It writes only in the distinct Main worktree; the PG Steward retains the PG worktree/CLI/Dataset, and FIOO retains Gemini/Gemma/controller adapters. The child does not change the Main Notebook, push/run a kernel, start PostgreSQL, alter the Dataset, or claim runtime acceptance.
+
+The golden fixture is based on the live RKB result for Karl Faber, `Die Haupt- und Residenz-Stadt Königsberg in Preußen` (1840): query `торговля шерстью и сахарные рафинадные заводы Кёнигсберга`; document/source ID `3b415103-a921-4008-b5d6-b0d418b06588`; passage ID `c44b4edc-c544-5fe9-9d42-ad578af43485`; printed pages 309/317 (physical indexes 324/332); observed data/projection sequence 74618. Exact excerpt and search metadata are retained in the child packet and source Slack evidence. No model answer is fabricated.
+
+No production mock mode, second CLI/search backend, network listener, dependency install, retry/queue/cache/controller or new runtime state is authorized. The test stubs only the local CLI child-process boundary. After sponsor acceptance of RKB-MAIN-004, a separate Notebook task may install the plugin into the actual temporary OpenCode workdir; that later task must use the exact accepted plugin and PG CLI interface.
+
 ---
 
 # RKB-MAIN-002 — Prove the Main OpenCode local RKB custom-tool integration path
