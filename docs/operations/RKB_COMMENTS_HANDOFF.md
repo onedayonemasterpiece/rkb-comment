@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2026-12-29 — RKB Comments Launcher device is Маяк only
+
+**Every ChatGPT Task Launcher job started or continued for RKB Comments MUST use `device_id="desktop"` (device name **Маяк**). Never route RKB Comments work to Фрегат or another device.** Apply this to implementation executors, recurring-goal child jobs and every continuation. Do not rely on the Launcher's default device: pass `device_id="desktop"` explicitly. The only exception is a later explicit owner change to this routing rule.
+
+A misrouted RKB Comments job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` (`rkb-main004-owner-unblock-parallel-20261229-8f32d2c1`) was sent to Фрегат by mistake. It was still QUEUED with no chat ID at last status read. The available Launcher controls do not expose cancellation of a queued job; it is **invalid for RKB execution**. If it appears, do not claim or execute it. The corrected M004 task must be independently dispatched on Маяк/desktop.
+
+Keep the separate owner correction intact: Launcher is unlimited; `Job not found` is not a reservation, duplicate lock or task-wide blocker. Parallel/repeated jobs are permitted, but for RKB Comments they all target Маяк/desktop.
+
 ## OWNER CORRECTION — 2026-12-29 — Launcher is unlimited; Job not found is not a reservation
 
 The owner explicitly authorizes parallel and repeated ChatGPT Task Launcher jobs. Launcher capacity is unlimited; there is no slot budget to conserve. A missing Launcher job record (`Job not found`) says only that the record was not found. It does **not** prove delivery, non-delivery, a live writer, or a file/worktree/task reservation. It must not block source inspection, a fresh or isolated run, or independent product progress. Resolve uncertainty from available Launcher history/request IDs, task/chat records, executor output and actual Git/worktree/runtime evidence; do not wait indefinitely for an inaccessible record. A reservation/isolation decision is justified only by evidence of an actual concurrent write conflict on the same artifact. UNKNOWN remains scoped to the individual attempt, not the task. This owner correction supersedes all lower historical rules that treat an inaccessible Launcher job as a no-duplicate lock or indefinite reservation.
