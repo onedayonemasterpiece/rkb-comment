@@ -1,5 +1,9 @@
 # RKB-MAIN-004 — Main OpenCode local MCP adapter to shared RKB CLI with fixture-backed test
 
+## Dispatch routing correction — 2026-12-29 — Маяк only
+
+All RKB Comments Launcher jobs must use `device_id="desktop"` (Маяк); never Фрегат. The prior new attempt `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` was misrouted to Фрегат and is not a valid RKB execution. It was QUEUED/no chat at last read; no cancellation API was exposed. Do not claim or execute it if it appears. Start the corrected independent task only on Маяк/desktop. Launcher remains unlimited; the prior unknown job creates no reservation.
+
 ## CURRENT OWNER CORRECTION — 2026-12-29 — prior Launcher UNKNOWN does not reserve M004
 
 The owner has explicitly authorized parallel/repeated Task Launcher jobs; Launcher is unlimited. The earlier request `rkb-main-004-python-mcp-stdio-20261228T1702Z` / job `523293fd-5e43-4722-ade3-557a01945eea` returns `Job not found`. Preserve its ID as historical UNKNOWN evidence, but it does not reserve these files or block another dispatch. A fresh DevCoveer probe at 2026-12-28T23:43:34Z found all three intended paths absent in `/home/dev/projects/rkb-comment`; tracked main was clean at `fd61a71ece9c1a22b26e9053172541055df6613a` (tracked digest `3dfb04055208f6e830da5e055926ce84586961c8c3d3e8cb27ed318479256577`). One pre-existing untracked file `.tmp_pr6_validation/tests/fixtures/rkb_search_model_cases.json` must be preserved. No live writer on the three target paths was evidenced.
