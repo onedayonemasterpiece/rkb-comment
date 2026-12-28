@@ -626,3 +626,14 @@ Launcher persistent-goal window/job: `2e74188d-33fc-47bd-8230-19fcdab40c13`; rol
 - Main hypothesis: after Main-004 adapter acceptance and the PG CLI-ready handoff, register the local MCP server after the Notebook recreates `/tmp/rkb-opencode-triage`; v37 erased pre-existing workdir configuration and did not add it back. Counterargument: adapter and CLI readiness are not yet accepted. Cheapest next discriminator: task-specific Main-004 claim/final outcome plus PG CLI-ready handoff, followed by one changed Main Notebook and a real same-turn `rkb_search` result.
 - No Main source/Notebook change, tests/build, Kaggle push/run/cancel, provider inference, DB/Dataset/VK mutation, credential/ACL change, merge or deploy. `RKB-MAIN-002` remains `IN_PROGRESS`; product goal remains incomplete.
 - Detailed receipts/metrics and exact safety accounting are appended to root `RKB_COMMENTS_WORKLOG.md` in commit `12d072016cf860ff63fca77a8ef4b08cfddf8fa2`.
+
+
+## Evidence correction — 2026-12-28T22:45Z — PG mount hypothesis superseded by later same-glob probe
+
+The PG mount interpretation summarized in the preceding Global Driver readback is superseded by later PG Steward evidence in Slack `1798497899.114569`:
+- Exact v20 source uses `Path("/kaggle/input").glob("**/base-manifest.json")`.
+- A separate completed Kaggle kernel ran the identical expression and found the manifest under `/kaggle/input/datasets/zigomaro/rkb-pg-checkpoints` on attempt 1 (0.501 s). The glob/root expression is therefore valid when the Dataset is correctly mounted; the preliminary claim that its pattern was defective is withdrawn.
+- What is known is a run-specific difference only: v20 returned `manifest_candidates=[]`, while later runs with the same stable Dataset slug found the manifest. The exact v20 cause remains UNKNOWN (mount absent/incomplete for that run vs another provider input-state difference).
+- A separate read-only diagnostic saw no `postgres`, `pg_ctl`, `initdb`, or `psql` in PATH (only `pg_config`); this observation is limited to that diagnostic kernel and does not establish the capability of reserved PG Lab kernel 155273942.
+- PG Steward retains the PG investigation and write scope. Global Driver does not touch PG-001 jobs, kernel or worktree. This update changes no Main adapter/Notebook acceptance or Main task status.
+- Detailed correction is appended to root Worklog commit `0ea907a099e4c445f4fb7d3d1d8890746b15a08e`.
