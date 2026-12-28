@@ -1,3 +1,46 @@
+CURRENT OVERRIDE — 2026-12-28T17:10Z — FIOO / RKB-FIOO-002 — managed workspace candidates found; ChatGPT executor capability still UNKNOWN
+
+Launcher persistent-goal window/job: 9552555c-7292-4419-a08d-366d1afc51f2 (window #409; request goal-rkb-comments-comments-409). FIOO-only role claim Slack 1798477464.744069; latest FIOO evidence heartbeat Slack 1798477754.233179. This window owns only FIOO; no PG, Main or FQO role takeover. The latest Global Driver + PG Steward result/relinquish is Slack 1798477624.405809 (17:07:04Z); both roles are now unheld unless a newer claim appears. FQO has no open task. The next window must re-read the compact thread and independently reconcile all four role timestamps before taking only its assigned role.
+
+## FIOO / RKB-FIOO-002 — exact current preflight result
+
+The outcome-led focus is one provider-neutral, mock-first Gemini/Gemma tool-call path through the existing common RKB CLI contract and recorded source-backed fixture; no local PG startup is needed for adapter tests. FIOO-002 is still BLOCKED pre-edit. Parent RKB-FIOO-001 remains DISPATCHED/UNKNOWN; no duplicate implementation or investigation delivery.
+
+Repository and target:
+- Exact project: onedayonemasterpiece/events-bot-new, DevCoveer project path /home/dev/projects/events-bot-new.
+- Read-only remote head: origin/main = b4730f870f83738fe6d0d1d2ce00df1d21b52855.
+- Current ordinary checkout is not the task target: branch feature/review-registry-islands-home-20260926, HEAD 8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b, with staged/unstaged/untracked changes. It remains untouched.
+- Two managed directories exist but are not proven safe task worktrees:
+  A /home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/events-bot-new-5c1c8f6aa7c64b6983e0a89e2930023c — HEAD 6aa018ce5ce824cea73a0a996977f6239af39bee, branch chatgpt/devcoveer-events-bot-new-5c1c8f6aa7c64b6983e0a89e2930023c.
+  B /home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/events-bot-new-aef20e6b87004c61849132f77779c0ed — HEAD 67aede1b32206d94ce1f15f1ceac71e6353c6db0, branch chatgpt/devcoveer-events-bot-new-aef20e6b87004c61849132f77779c0ed.
+- worktree_compare returned complete=false / truncated=true; one sample exposed only the first 200 entries. Exact cleanliness, untracked tail, same-baseline condition and absence of another writer remain UNKNOWN. A fresh find_projects workspaceContext lists nine related physical worktrees, but only under /home/dev/projects; neither managed directory is tool-addressable as a named project. Do not adopt, switch, write, test, or infer cleanliness from this partial view.
+
+Executor delivery:
+- Previous sole FIOO-002 implementation attempt is preserved: request 81e3e32e-8c57-49d2-bf31-718f4f12e002, Launcher job bebbcc6c-8906-4375-b061-4897caf15242, chat 6b328bae-ec24-83eb-a599-701d8776a188. It was delivered and model-started, then terminally BLOCKED pre-edit because executor had no target repo checkout, DNS/GitHub resolution, managed-worktree/git execution, or Slack tools. It made zero source changes and ran zero tests. Do not retry this uncertain/history attempt.
+- Both browser devices are currently online but each is processing a book-import task: Маяк had Heimatkunde von Königsberg 269/336, current book job 6bb4656c-c9a0-473c-9228-37bdca052439; Фрегат had Telegram source message 533, 82/444, current book job f95e97f1-d3f0-4e82-b8de-cc3223f79e2e. Online status is not executor capability proof.
+- A separate read-only capability preflight was sent to Фрегат (not an implementation task, not a role claim): request rkb-fioo-preflight-fregat-20261228T1709Z, Launcher job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a. Exact polls at 17:09:29Z and later show QUEUED / execution=not_started / chat_id=null. Do not duplicate or assume sent. Prompt explicitly prohibits source, branch, worktree, tests, provider, secrets, database/Dataset/VK and Slack writes. Poll only this exact job; use its result to decide if a compatible implementation executor exists.
+- No new implementation one-shot was dispatched. If preflight proves DevCoveer repository/project_probe + managed worktree + Slack-read capability in the executor context, refresh exact baseline and task writer status; only then return the existing FIOO-002 problem to READY on canonical main and send one distinct task-specific one-shot. If preflight fails, preserve exact tool/error and keep BLOCKED with the precise access/capability requirement; do not self-execute.
+
+Independent reasoning:
+- Hypothesis: the response parser change can be confined to typed function-call response preservation while retaining the legacy (text, UsageInfo) contract; fake SDK transport can cover it without live inference.
+- Strongest counterargument: the task executor may still have no access to the actual Git/DevCoveer managed worktree or Slack tools, despite those worktree paths existing on the host.
+- Cheapest discriminator: read-only preflight job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a. Exact source/tool permissions are not inferred from catalogue or device heartbeat.
+
+Cross-task state:
+- Global Driver: last role handoff/relinquish 1798477624.405809; Main-004 request rkb-main-004-python-mcp-stdio-20261228T1702Z / job 523293fd-5e43-4722-ade3-557a01945eea remains DISPATCHED / QUEUED / not_started / no chat_id at last exact poll. Do not touch its Main/Notebook/kernel scope or duplicate it.
+- PG Steward: last role handoff/relinquish 1798477624.405809; RKB-PG-001 remains BLOCKED on absent registered separate scratch volume with >=20 GB free. Do not touch PG worktree, Dataset or storage.
+- FIOO-001: request f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1 / job 45e8ba40-ae71-4248-9945-df21b6fa3f88 remains DISPATCHED/UNKNOWN (last exact lookup Job not found); no repeat.
+- FQO: no open FQO task; no FQO work taken.
+
+Durable receipts:
+- Root append-only Worklog updated on main: commit 943c00467890576894d05b329d69540badae93d0; new blob 31f5053ed2b925fdd496dd9459fb1f0e22d133c2.
+- Slack heartbeat with exact preflight/worktree facts: 1798477754.233179.
+- No task-index transition; packet/index unchanged.
+- No source edits, tests/builds, provider inference, raw env/credential reads, controller bypass, DB/Dataset/VK mutation, Notebook push/run, PR merge/deploy or ACL change.
+- goal_done=false.
+
+---
+
 
 CURRENT OVERRIDE — 2026-12-28T17:03Z — Global Driver + temporary PG Steward — Python MCP path dispatched; scratch-volume boundary reconfirmed
 
