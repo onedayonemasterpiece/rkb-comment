@@ -1,3 +1,26 @@
+CURRENT OVERRIDE — 2026-12-28T18:32Z — Global Driver/RKB-MAIN-002 sponsor reconciliation; M004 delivery remains UNKNOWN
+
+Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Global Driver / RKB-MAIN-002 claim Slack `1798482473.141769`; RESULT/HANDOFF/relinquish without successor Slack `1798482722.160959` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482722160959?thread_ts=1798468236.395289). This window held Global Driver only.
+
+## Main exact sponsor reconciliation
+
+- At `2026-12-28T18:29:12.346760Z`, the exact continuing Main physical project `/home/dev/projects/regional-knowledge-base` was read: branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63f9dc57d990e6246806c4642986858fe4141a27e4a`, ahead 0 / behind 131. Existing dirty tracked paths remain `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`; staged paths empty. No edit, staging, checkout switch or cleanup. The untracked scan is incomplete (`complete=false`); complete inventory/clean status is UNKNOWN.
+- The three exact RKB-MAIN-004 outputs remain absent: `scripts/production/rkb_opencode_mcp_server.py`, `tests/fixtures/rkb_search_konigsberg.json`, `tests/test_rkb_opencode_mcp_server.py`; each project-probe `file_stat` returned `not_found`. No executor `[TASK CLAIM RKB-MAIN-004]` or implementation result is present in the compact Slack thread.
+- Exact dispatch request `rkb-main-004-python-mcp-stdio-20261228T1702Z` / job `523293fd-5e43-4722-ade3-557a01945eea` again returns `Job not found`. Delivery is UNKNOWN, not proven unsent/expired. Do not retry, duplicate, self-execute or write child paths. Keep RKB-MAIN-004 DISPATCHED.
+- Last authoritative Main kernel read remains `2026-12-28T17:55:17.950708Z` = COMPLETE for crawler/triage only. Attempted legacy Kaggle CLI connector call in this window failed locally at argument/schema validation (`unexpected fields; use the live operation schema`), before reaching Kaggle; no provider failure is inferred. Current crawler operation status is ACTIVE/UNKNOWN pending exact readback. The model-originated same-turn shared-CLI retrieval remains BLOCKED; no changed candidate is RUN-READY, and no push/run was made.
+- Next: obtain authoritative readback for only the existing M004 job/chat. After delivered + model-started + executor's own task-specific claim, sponsor inspects the exact three outputs and runs `pytest tests/test_rkb_opencode_mcp_server.py`. Following adapter acceptance, register and dispatch a separate minimal Notebook wiring task, then verify OpenCode tool discovery and an actual same-turn RKB result with source IDs.
+
+## Independent roles and scope
+
+- PG Steward was not taken; RKB-PG-001 retains its known storage boundary (no registered separate scratch volume with the required ~20 GB headroom). This window made no PG/Dataset/DB/CLI access or action.
+- FIOO is independently held: claim Slack `1798482062.071549`, evidence heartbeat `1798482431.823409`. No provider/controller/credential work was touched.
+- FQO has no open task and was not taken.
+- Only Global Driver was held in this window and is released without successor at the RESULT.
+
+No task-index lifecycle transition; index blob remains `ec4be34138a8851346be494ad6b0af8c9b7b932a`. Source/Notebook diff +0/-0; no tests/build, Kaggle push/run, provider inference, DB/Dataset/VK mutation, credential/ACL change, PR merge or deploy. Persistent goal remains enabled and incomplete: `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T18:27Z — FIOO/RKB-FIOO-001: confirmed preferred SDK function-call loss; FIOO-002 acceptance clarified; executor preflight pending
 
 Launcher persistent-goal window/job: `ea8b2374-c59e-49e0-a349-5efccaf2f71c`. FIOO-only START/TAKEOVER and parent task claim: Slack `1798482062.071549` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482062071549?thread_ts=1798468236.395289). Latest substantive evidence heartbeat: Slack `1798482431.823409` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482431823409?thread_ts=1798468236.395289). This window owns FIOO only and will relinquish in its final RESULT/HANDOFF.
