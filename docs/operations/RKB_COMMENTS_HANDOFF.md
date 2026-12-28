@@ -206,6 +206,20 @@ Next discriminator: authorized read-only inventory of RKB consumer + effective A
 
 Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `b48575f64d5f9dc90064593daebc051ae9b6b686`, blob `0e9e3ef38be40522bbe65f94832219fb47b3aa5d`.
 
+### FIOO current result — hosted Gemini/Gemma routes and structured response child — 2026-12-28T16:12Z
+
+FIOO sponsor window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`; latest evidence Slack `1798474319.305579` in `C0C8RT9JB2P/1798468236.395289`. Main #398 and PG #399 remain independently owned; no overlap.
+
+Correction to earlier handoff: hosted Gemma 4 `gemma-4-26b-a4b-it` is available via Gemini API / AI Studio key / GenerateContent and supports function calling; Cloud MaaS `gemma-4-26b-a4b-it-maas` is a separate optional route. Existing LLM gateway maps the hosted ID to quota model `gemma-4-26b-a4b`. Gemini 3.5 Flash-Lite is also a Developer API route and supports function calling. See official hosted Gemma and function calling docs: https://ai.google.dev/gemini-api/docs/gemma ; https://ai.google.dev/gemini-api/docs/function-calling .
+
+Existing `events-bot-new` `GoogleAIClient` sends requests through `google_ai_reserve → google_ai_mark_sent → provider → google_ai_finalize`, and six aliases / six unique quota scopes are documented in migrations. The stored per-model quota numbers from 2026-09-24 are historical repository config, not live provider checks. Runtime candidate pool depends on `GOOGLE_AI_NORMAL_KEY_ENVS`; the effective RKB alias set and exact provider/account/model policies remain UNKNOWN. `mcp_service_env` is not a registered host metadata source; no env/credential values were read.
+
+Concrete provider-response gap: `generate_content_async` returns only text + `UsageInfo`; structured function-call parts are not exposed by the package. `reserve_external_call` is Antigravity Interactions-only; `Control.acquire` is Live; `WorkloadAdmission` does not deliver provider keys or call models. RKB source has no `GoogleAIClient` / `google_ai` / `AI_RESOURCE_CONTROL` binding; the RKB consumer runtime/tool loop is still unproven.
+
+Child `RKB-FIOO-002` (`inference.googleai.generate-content-function-call-preservation`) is registered on `main` and one-shot dispatched: packet blob `d1970ffe2ae610b5381c3976b6857fbd83bc4063`; index blob `92ab37c5aa61b91caba1ff55211a8e8d80f69db6`; request `81e3e32e-8c57-49d2-bf31-718f4f12e002`; job `bebbcc6c-8906-4375-b061-4897caf15242`. Initial delivery `QUEUED`, execution `not_started`, no chat_id; remains `DISPATCHED`, not `IN_PROGRESS`, until model start and task-specific Slack claim. No retry or duplicate.
+
+Next: poll only the exact child job, accept/review its mock-only backward-compatible structured response change, then resume RKB consumer/policy binding and same-turn CLI tool loop. Parent `RKB-FIOO-001` remains separate with its own UNKNOWN one-shot. Persistent product goal incomplete; no goal_done.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
