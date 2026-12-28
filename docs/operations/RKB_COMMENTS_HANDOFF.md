@@ -1,4 +1,4 @@
-CURRENT OVERRIDE — 2026-12-28T18:41Z — Cross-role status: Main/M004 delivery UNKNOWN; FIOO-002 BLOCKED on exact-main worktree; FIOO controller scopes verified in source
+CURRENT OVERRIDE — 2026-12-28T18:43Z — Main/M004 delivery UNKNOWN; FIOO-002 BLOCKED on exact-main workspace; FIOO role relinquished
 
 Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Global Driver / RKB-MAIN-002 claim Slack `1798482473.141769`; RESULT/HANDOFF/relinquish without successor Slack `1798482722.160959` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482722160959?thread_ts=1798468236.395289). This window held Global Driver only.
 
@@ -13,7 +13,7 @@ Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Glo
 ## Independent roles and scope
 
 - PG Steward was not taken; RKB-PG-001 retains its known storage boundary (no registered separate scratch volume with the required ~20 GB headroom). This window made no PG/Dataset/DB/CLI access or action.
-- FIOO is held by the current persistent-goal window: claim Slack `1798482062.071549`, latest substantive heartbeat `1798483398.550109`. Child `RKB-FIOO-002` received executor task claim `1798483060.115969` but blocked before edits at `1798483130.971059`: DevCoveer managed-worktree create inherited the dirty canonical checkout base `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b` instead of `origin/main=b4730f870f83738fe6d0d1d2ce00df1d21b52855`. Wrong worktree remains active/clean and untouched; do not retry or use it. Packet/index are now BLOCKED. Parent `RKB-FIOO-001` remains DISPATCHED/UNKNOWN; source migrations map six key aliases to six distinct project scopes and specify model caps, but live DB/runtime values are unverified. This FIOO window will relinquish in its RESULT.
+- FIOO was held by window/job `ea8b2374-c59e-49e0-a349-5efccaf2f71c` (claim Slack `1798482062.071549`, final heartbeat `1798483398.550109`) and was explicitly relinquished without successor in RESULT Slack `1798483493.147629` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798483493147629?thread_ts=1798468236.395289). Child `RKB-FIOO-002` received executor task claim `1798483060.115969` but blocked before edits at `1798483130.971059`: DevCoveer managed-worktree create inherited dirty canonical checkout base `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b` instead of `origin/main=b4730f870f83738fe6d0d1d2ce00df1d21b52855`. Wrong worktree remains active/clean and untouched; do not retry or use it. Packet/index are BLOCKED. Parent `RKB-FIOO-001` remains DISPATCHED/UNKNOWN; source migrations map six aliases to six distinct project scopes and specify model caps, but live DB/runtime state is unverified.
 - FQO has no open task and was not taken.
 - Only Global Driver was held in this window and is released without successor at the RESULT.
 
