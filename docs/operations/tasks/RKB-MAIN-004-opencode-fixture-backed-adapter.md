@@ -1,0 +1,84 @@
+# RKB-MAIN-004 — Main OpenCode rkb_search adapter with fixture-backed local CLI test
+
+**Task type:** SUPPORTING_CODE  
+**Problem Key:** main.opencode.local-rkb-tool-binding  
+**Parent task:** RKB-MAIN-002 (same underlying problem; linked implementation child, not a new problem).  
+**Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
+**Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
+**Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
+**Status:** READY.  
+**Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
+**Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
+**Execution mode:** one-shot delegated supporting-code implementation.  
+**Canonical task source:** onedayonemasterpiece/rkb-comment, default branch main.  
+**Target project:** regional-knowledge-base, Main worktree only.  
+**Target worktree:** /home/dev/projects/regional-knowledge-base, branch main, baseline HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a.  
+**Existing dirty state:** modified tracked paths AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py; untracked runtime artifacts exist and their inventory is truncated. Preserve all. Do not reset, stash, clean, switch branches, overwrite, or claim the checkout is clean.
+
+## Owner-supported local mock-first override — 2026-12-28
+
+The owner explicitly approved local adapter development/testing against one shared RKB CLI contract with recorded mock search responses; a local PostgreSQL startup is not required for these adapter tests. Evidence: active Slack thread C0C8RT9JB2P message 1798470324.203899 and first CURRENT OVERRIDE in RKB_COMMENTS_HANDOFF.md.
+
+This child delivers only the OpenCode adapter facet. Gemini/Gemma model/tool adapters and use of their shared rate-limit/controller are owned by FIOO/RKB-FIOO-001 and are outside this task's write scope. The PG Steward owns the shared CLI, Dataset download/opening and all PG worktree/kernel changes. Do not overlap those tasks.
+
+Local mock-first work is not final product acceptance. The completed adapter must later be installed into the actual Main OpenCode workdir and exercised with the real shared CLI against the latest Dataset; no such Notebook/runtime changes are in this packet.
+
+## Confirmed source evidence and existing contract
+
+Main v37 executable Notebook candidate:
+- Local candidate path: artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/notebooks/vk-monitor-prototype.ipynb
+- Size 300,491 bytes; SHA256 581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae.
+- Its local reader binder is defined but not invoked; RKB_LOCAL_SEARCH is None; the OpenCode setup has no native custom tool plugin. Same-run output confirms zero RKB search tool calls and no returned passage/source IDs.
+- The separate cached provider Notebook pull (282,422 bytes, SHA256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95) is not proven to be the exact /37 source; do not treat it as the /37 pin.
+
+Reusable PG adapter baseline, read-only reference only:
+- .opencode/plugins/rkb-search/index.ts, SHA256 017c9538f9c20b19fd2002e5b2612cad86f14e765852be5da67b565ada3f8fe4, 7,445 bytes.
+- scripts/production/rkb_pg_search_cli.py, SHA256 d3e4aacaa5d6193084ce6c072619ff0581332a77ffbaf79a1056ea032f482f07, 12,078 bytes.
+- tests/test_rkb_pg_search_cli.py, SHA256 8bd54ddeca6d3296fdefe23174a8dca6b40dceb2ae7986124a1bd02db7a1ad31.
+- The current plugin uses OpenCode's native Plugin.define API, registers rkb_search, starts one local persistent Python CLI child (no network listener), waits for a JSONL ready event, sends a JSON request per tool invocation and resolves the matching response by invocation_id. Existing source uses `@opencode/plugin`, node:child_process, node:crypto and node:path.
+- The request currently carries query, source_ids, opencode_session_id, opencode_message_id, opencode_tool_call_id and invocation_id. The CLI's output has a ready record and invocation-correlated result records. At execution start, re-read this PG source read-only and use the exact current protocol if it has changed; never edit its worktree.
+- Existing CLI search implementation is owned by RKB-PG-001. This task must not copy, fork, duplicate, or modify the CLI/search backend.
+
+## Intended implementation scope
+
+Write only in the Main worktree:
+1. .opencode/plugins/rkb-search/index.ts — install the existing native OpenCode custom-tool adapter contract in the Main repo, using the PG implementation as a read-only reference. Make the smallest Main-specific changes necessary.
+2. tests/fixtures/rkb_search_konigsberg.json — compact source-backed golden fixture described below.
+3. tests/opencode/ — focused adapter/transport tests using a fake local CLI child process or the existing local OpenCode plugin test seam. Use the already-installed local runtime/tooling only.
+
+The Main repo currently has no .opencode directory, and no existing OpenCode/Node test manifest was found in the initial read-only scan. First verify which Node/Bun/OpenCode plugin test runtime is already installed and usable. Do not install/upgrade runtimes, add a package manager, add a dependency, or introduce a new test framework merely for this task. If the available runtime cannot load/test the plugin without new dependencies, stop before edits and record the precise capability blocker and cheapest next action.
+
+## Golden fixture source
+
+The fixture must preserve the exact existing live RKB search + fetch result without paraphrasing or fabricating it:
+- Book: Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840).
+- Query: торговля шерстью и сахарные рафинадные заводы Кёнигсберга
+- document/source ID: 3b415103-a921-4008-b5d6-b0d418b06588
+- passage ID: c44b4edc-c544-5fe9-9d42-ad578af43485
+- printed pages: 309 and 317; physical page indexes: 324 and 332.
+- search evidence: status=ok, main_state=ready, mode=hybrid, retrieval_mode=bge_lexical, observed_data_seq=74618, observed_projection_seq=74618.
+- Verbatim fetched excerpt:
+  “Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –”
+- Preserve query, book/document/source/passage IDs, exact excerpt, page locators, retrieval metadata, sequence, and that this came from a live search followed by a fetch. Do not add a generated answer or an inferred factual claim.
+
+A weak relevance counterexample exists in Slack 1798470324.203899: query “Stadtmauern und Befestigungen Königsbergs” returned commerce/trade snippets around page 311, not a directly relevant fortification passage. Retain only if useful to demonstrate that an adapter returns raw evidence rather than inventing relevance.
+
+## Required distinguishing test and acceptance
+
+The key test must exercise the registered native rkb_search tool against a fake local CLI process:
+- Fake CLI emits the same ready frame expected by the existing plugin, reads one JSONL request, checks query/source_ids and the OpenCode session/message/tool-call IDs plus a valid invocation_id, then emits one matching result frame containing the exact golden fixture.
+- The adapter returns that same fixture (including passage ID, source ID, verbatim excerpt, locator and provenance) to the tool caller in the same invocation; no Python-side prefetch may substitute for the model-originated call.
+- Verify plugin discovery/registration and one completed tool execution. Add only additional failure/cancel tests needed to expose an observed problem in the existing implementation.
+- No actual model-provider inference, PostgreSQL startup, Dataset download, credentials, network or Kaggle run is needed for this mock test.
+
+No production mock flag, alternate CLI, HTTP/network listener, second search backend, queue, retry layer, cache, provider controller, runtime state store or new gate. Stub only the child-process boundary. Do not add Google/Gemini/Gemma provider code here.
+
+## Required evidence / completion
+
+Before edits, post [CHANGE START] in the canonical Slack thread C0C8RT9JB2P / root 1798468236.395289 with task ID, role sponsor, exact checkout/head, symptom, falsifiable hypothesis, intended paths and focused test. The sponsor has already opened the linked change scope at message 1798470942.778359; the executor must still post its own task-specific claim and exact change start before writing.
+
+At completion, post [CHANGE RESULT] with branch/commit/HEAD, all changed paths, net diff lines, committed vs untracked state, focused regression command and pass/fail count, and any local runtime limitation. Record the implementation result in the task thread and return the task for sponsor verification. Do not mark the parent or full product DONE based on a mock test.
+
+The sponsor will verify the exact diff and focused test, then decide the later Notebook installation/runtime task. No Kaggle push/run, no PG kernel operation and no integration acceptance are part of this task.
+
+Safety: VK writes/comments/posts/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials or ACL changes=0; PR merge/deploy=0.
