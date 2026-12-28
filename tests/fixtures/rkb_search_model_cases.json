@@ -124,6 +124,23 @@
           }
         },
         "known_gap": "Current CLI serialize_result() reads source_provenance.get('title') instead of source_provenance.catalog.title; author and publication year are not returned."
+      },
+      "dataset_direct_cli_mock": {
+        "request": {
+          "query": "торговля шерстью и сахарные рафинадные заводы Кёнигсберга",
+          "source_ids": [
+            "3b415103-a921-4008-b5d6-b0d418b06588"
+          ],
+          "invocation_id": "<runtime-generated UUID>"
+        },
+        "expected_response_metadata": {
+          "status": "evidence_returned",
+          "result_incomplete": true,
+          "limitation": "bounded_candidate_fusion_unverified"
+        },
+        "evidence_origin": "The live RKB search capture is older service evidence at sequence 74618. These Dataset-direct CLI metadata fields are derived from the current upstream SearchResult/fused_search contract, not copied from a live CLI execution.",
+        "limitation_reason": "The query is source-scoped and retrieval is bounded candidate fusion. Keep the incompleteness flag; do not make a mock look exhaustive.",
+        "provenance_serializer_gap": "Current CLI title extraction is wrong for nested source_provenance.catalog; see expected_cli_serialization and PR description."
       }
     },
     {
