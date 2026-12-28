@@ -33,8 +33,9 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 - **Task index and task packets:** `rkb-comment` / GitHub `main` only.
 - **Current cross-task override:** `rkb-comment` / `main` / `docs/operations/RKB_COMMENTS_HANDOFF.md`.
 - **Live role ownership and evidence:** the canonical Slack thread above.
-- **Append-only detailed evidence:** root `RKB_COMMENTS_WORKLOG.md` in the project source repository, linked by the task/lifecycle records.
-- **Implementation source:** the exact primary DevCoveer worktree named in the task packet. Do not assume it is the `rkb-comment` repository or the task-index checkout.
+- **Append-only detailed evidence:** `rkb-comment/RKB_COMMENTS_WORKLOG.md` on GitHub `main`, linked by task/lifecycle records.
+- **RKB Comments implementation source:** `onedayonemasterpiece/rkb-comment` is the authoritative code repository. The canonical local checkout is `/home/dev/projects/rkb-comment`; every RKB Comments implementation worktree must be a Git worktree of this repository, based on its exact `main` or named feature branch. Keep a clean `main` checkout for integration and use separate worktrees only for genuinely parallel branch work.
+- **Upstream RKB dependency:** `onedayonemasterpiece/regional-knowledge-base` is a separate upstream product. Reuse its existing data, read-only Dataset/PostgreSQL interfaces, search algorithms and shared CLI contracts. Do not add RKB Comments crawler/monitor, Notebook, triage, provider adapters, tests, operational packets or other product-specific code to that repository. Any genuinely reusable upstream RKB change requires its own independently scoped RKB task and explicit owner authorization; it must not be used as a host for RKB Comments implementation.
 - **Feature branches / PRs:** source code, tests and proposals only. Never make a feature branch the sole home of the live task index.
 
 ## Delivery safeguards
