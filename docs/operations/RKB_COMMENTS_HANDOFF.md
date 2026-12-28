@@ -1,6 +1,6 @@
 CURRENT OVERRIDE — 2026-12-28T18:01Z — FIOO/RKB-FIOO-001: shared Google route and tool-call parser defect confirmed; live RKB eligibility and executor result remain UNKNOWN
 
-Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. FIOO START/TAKEOVER and parent task claim: Slack 1798480606.448219; substantive FIOO heartbeat: Slack 1798480824.240699. This window held FIOO only. Its final RESULT/HANDOFF relinquishes FIOO without successor.
+Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. FIOO START/TAKEOVER and parent task claim: Slack 1798480606.448219; substantive FIOO heartbeat: Slack 1798480824.240699; final RESULT/HANDOFF/relinquish: Slack 1798481026.916079 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798481026916079?thread_ts=1798468236.395289). This window held FIOO only and released it without successor.
 
 ## Current evidence and product significance
 
