@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2026-12-28T19:20Z — PG Steward: Dataset-direct runtime blocked by absent registered scratch root
+
+Launcher persistent-goal window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`. PG Steward-only START/TAKEOVER: Slack `1798485615.252979`; RESULT/HANDOFF/relinquish without successor: [to be posted below]. Prior PG relinquish: `1798484002.139579`.
+Global Driver remains separate and was relinquished without successor at `1798485095.808299`. FIOO relinquished without successor at `1798483493.147629`; FQO has no open task. This window took no other role.
+
+## PG-001 current disposition
+
+- Canonical task index remains on default `main`; no task lifecycle transition. `RKB-PG-001=BLOCKED`, `RKB-MAIN-002=IN_PROGRESS`, `RKB-MAIN-004=DISPATCHED/UNKNOWN`, `RKB-FIOO-001=DISPATCHED/UNKNOWN`, `RKB-FIOO-002=BLOCKED`. No `READY` implementation row discovered in the canonical index; no dispatch created.
+- Same PG primary worktree re-resolved at `2026-12-28T19:20:27.688906Z`: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked workspace digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`. Five existing unstaged paths: CLI, Kaggle bootstrap, native snapshot module, CLI tests, scratch tests; staged paths none; untracked scan incomplete. No checkout/worktree/diff mutation.
+- Host inventory `2026-12-28T19:20:25.935818Z`: registered roots `[]`, runtimes `[]`; resources at `19:20:25.938055Z`: `roots={}`, MemAvailable 1,522,679,808 B, SwapFree 369,168,384 B. Physical free disk space is not present in the response and remains UNKNOWN.
+- Current host_action schema digest `790670f2c0bea752c8873ace742a186ede558858a08deb7a502ad0e34226460b`; exposed operations are `artifact_maintenance, daemon_reload, delete_registered_file, restart_service, root_git_sync_exact, run_profile, service_action, write_registered_file`. No operation provisions, mounts or registers an existing scratch root. No storage operation/cleanup was attempted.
+- The previous local Dataset blob remains known-invalid and preserved; this window did not download, rehash, extract or retry. No local PG startup/query, DB/Dataset/VK mutation, provider call, credential read, controller/ACL change, Kaggle run, merge or deploy.
+- Existing provider-neutral CLI/test pins remain CLI SHA256 `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`, test SHA256 `43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a`, focused operation `op_7aa14473dcb03411dd385f2a` = 19/19 PASS. No code change means no pointless rerun. This is contract evidence, not Dataset-backed acceptance.
+- Karl Faber fixture: source/document `3b415103-a921-4008-b5d6-b0d418b06588`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, printed pages 309/317, projection/data seq 74618. Live-search fixture only; not latest-Dataset DB proof. Adapter design/one-shot sequencing remains disjoint and untouched.
+
+## Hypothesis, boundary and next action
+
+Hypothesis: a registered scratch root appearing after the previous host observation would allow a clean official Dataset download to a new path. The current fresh discriminator (host inventory/resources + live host_action schema) still shows no root and no operation to expose/register one. Strongest counterargument: physical free space or another mount may have changed; the host response exposes neither, so both remain UNKNOWN, not permission to write to an unregistered/unknown path. Exact blocker is host storage-root capability, not a revived restore/parity/export prerequisite or an asserted zero free-space value.
+
+Next executable action: a host operator exposes/registers an existing scratch volume/path through the supported host interface. When it appears, measure its actual free capacity, download the latest Dataset once to a new path, perform minimum mechanical read-only PostgreSQL startup and several multilingual shared-CLI searches with passage/source IDs/locators. Do not retry the invalid blob, add a storage service, edit the shared CLI, or revive the historical restore project. `goal_done=false`.
+
+## Canonical evidence updated on main
+
+- PG packet `docs/operations/tasks/RKB-PG-001-stagec-source-envelope.md`: commit `0efbb2c2973f731ae0682fbf099aeb696499b9b9`, blob `de90d1fd127a6cb2fe2cc323a4366a438c083a25`.
+- Root `RKB_COMMENTS_WORKLOG.md` append: commit `93e3e3eb397bdde3a18643cc91c949fc8041ebec`, blob `78e4844f3226d869c043064224a3cda90a7c90db`.
+- Task registry unchanged; no lifecycle transition.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T19:10Z — Global Driver: Main COMPLETE crawler; model→RKB path blocked on unknown M004 delivery
 
 Launcher persistent-goal window/job: `38b69e67-c5ce-49c9-8d52-8ed6f06729c0`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484977.934839`; result: Slack `1798485095.808299`. This window relinquished Global Driver without successor. PG Steward/FIOO remain separate; FQO has no open task.
