@@ -2,6 +2,19 @@ CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — DATASET-DIRECT POSTG
 
 Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|compact working thread, root 1798468236.395289>. This replaces the 2,018-message historical root 1798199123.337329 as the startup/coordination entry point. The old thread is an evidence archive; open its cited messages only when a specific historical fact is needed. The old root's collaboration principles remain valid; its full-thread read is no longer a per-window requirement.
 
+
+## Global Driver window #394 — current Main and child-task state (2026-12-28T15:22Z)
+
+Global Driver / sponsor RKB-MAIN-002: window/job `70caeccd-d13d-4cdf-b618-634ec958a131`, role claim Slack `1798469520.470029`; active thread root `1798468236.395289`. PG Steward is separately held by #395 (job `6c2b79c7-4614-4244-ac3b-d6ee9b078238`; claims `1798470161.227179` / `1798470304.813359`). FIOO is separately held by job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`; FQO not taken.
+
+**Main kernel 154177798:** /37 COMPLETE; last accepted changed push `2026-12-27T16:36:23.889Z`, lastRunTime `2026-12-27 16:36:07.397000Z`. Inner run `rkb-vk-monitor-20261227T163630Z`; receipt SHA256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`; partial result 28 posts, 4 candidates, rkb_search_requests=0, screening reason local_rkb_reader_not_bound, VK writes=false. Main P0 is overdue and BLOCKED; no changed candidate is ready. Receipt has no Notebook file SHA fields; local candidate (300,491 B / `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`) differs from cached 01:24 provider pull (282,422 B / `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`); exact /37 source provenance UNKNOWN.
+
+**RKB-MAIN-004:** linked under Problem Key `main.opencode.local-rkb-tool-binding`; packet `docs/operations/tasks/RKB-MAIN-004-opencode-fixture-backed-adapter.md`; parent RKB-MAIN-002 re-scoped for owner-approved local mock-first testing. One-shot request `rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z`, job `00d2270c-0ec6-4dbe-a6c9-626a89180455`, Фрегат; current Launcher delivery `QUEUED`, model not started, no chat_id/url. Canonical index main commit `f8de1dfd2f8e2ef2eb34a6d64e16ff5c47b6f4b8` records DISPATCHED. No duplicate; require task-specific Slack claim before IN_PROGRESS. Executor's scope is OpenCode plugin + fixture + fake-CLI test in Main only; no Notebook/PG/Google work.
+ 
+**Dataset/PG:** official CLI can list Dataset files (9.24 GB DB blob included) but open/query not yet proven. Previous PG #392 Python GetDatasetMetadata call is terminal 403; do not repeat. #395 owns Dataset opening, shared CLI and PG kernel. FIOO owns Google provider/tool/controller route.
+
+Next actions: reconcile exact Main-004 job; continue Main source provenance/changed candidate only on new evidence; preserve the separate overdue PG P0 and role ownership. No VK writes, paid inference, PG/Dataset writes, secrets/ACL, merge/deploy. Goal not complete.
+
 ## Binding product contract
 
 1. **Input DB:** download the latest published Kaggle Dataset `zigomaro/rkb-pg-checkpoints`; query the PostgreSQL data inside that downloaded Dataset directly. Do not connect to a separate live PG service.
