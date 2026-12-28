@@ -1,3 +1,39 @@
+
+CURRENT OVERRIDE — 2026-12-28T17:03Z — Global Driver + temporary PG Steward — Python MCP path dispatched; scratch-volume boundary reconfirmed
+
+Launcher goal window/job: cce4815b-34cd-423a-93d0-a842995c1ea5.
+Global Driver / RKB-MAIN-002 claim Slack 1798476750.829909; latest substantive heartbeat/PG Steward takeover Slack 1798477405.436539. This window temporarily holds only Global Driver and PG Steward. FIOO remains separate/unheld since relinquish 1798475998.933569; FQO has no open task (last relinquish 1798471465.046939). No role transfer to the queued Main child executor is inferred.
+
+## Global Driver — Main P0 and RKB-MAIN-004
+Main target zigomaro/rkb-vk-comments-monitor, kernel 154177798. Current exact classification: RUN COMPLETE for crawler/triage / BLOCKED for model-originated shared RKB CLI calls returning real passage/source evidence in the same model turn. Main /37 had rkb_search_requests=0, opencode_rkb_model_request_attempts=0; no changed Notebook candidate or authorized run is ready. No push/run was made.
+
+Main project checkout remains /home/dev/projects/regional-knowledge-base, main@2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. Existing dirty paths and untracked artifacts preserved. Main host runtime inventory has no Node runtime; no package installation attempted.
+
+The same Problem Key child RKB-MAIN-004 was re-scoped from a blocked TS plugin to Python MCP stdio because the Main .venv already has mcp>=2.2,<3, available mcp.server.stdio, MCPServer.run(transport=stdio), @MCPServer.tool() and pytest 8.4.2. Existing CLI protocol was read-only confirmed: query, source_ids, invocation_id JSONL, UUID correlation, actual result/evidence. Current OpenCode docs support a local stdio server under mcp.servers; use server name rkb, tool search, codemode=false for direct native tool rkb_search: https://opencode.ai/docs/mcp-servers .
+
+Canonical main commits:
+- task packet revision / READY: c2ab0e57727f2d8fd795569e8b69f26b4507abba
+- index READY: dbe63f437b8cdf47c2de11517b0c46c38caaa173
+- task packet DISPATCHED: 7238b67cc2bd05c0624af5c103db49f6490ca87b
+- index DISPATCHED: 4095a588e04aa55eb7607b389033d6f07ccf1575
+
+New one-shot: request rkb-main-004-python-mcp-stdio-20261228T1702Z, job 523293fd-5e43-4722-ade3-557a01945eea, assigned device Маяк. Latest exact status: QUEUED / execution not_started / no chat_id. No duplicate. Task remains DISPATCHED until delivered, model started, and executor posts [TASK CLAIM RKB-MAIN-004]. Old TS/Node job/request preserved and not retried. New task writes only three new absent files and stubs only the CLI child in its test; no dependency, Notebook, PG or provider edits. Sponsor progress Slack 1798477338.199319.
+
+## PG Steward — RKB-PG-001
+PG Steward relinquished without successor at 1798476385.628419; this window temporarily took it at Slack 1798477405.436539 to test one independent host-volume hypothesis. Existing PG worktree/kernel unchanged:
+- /home/dev/projects/mira-rkb-local-binding-20261206
+- branch chatgpt/rkb-pg-opencode-stage-c-20261227
+- HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b
+- provider-neutral CLI SHA b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54
+
+New host evidence at 17:03:34–17:03:37Z: Main binding host regional-knowledge-base reports roots={} (complete; no registered scratch root). Operator host codex-devcoveer-mcp exposes seven roots, all on the same filesystem: total 136,741,064,704 B, free 9,609,883,648 B; no separate scratch volume. Both bindings identify hostname DevCoveer2. Latest free storage is below the ~20 GB required for a clean 9.238 GB Dataset download plus ~9.236 GB extracted PG data while preserving the previous invalid 10.096 GB blob. That blob remains untouched. No new download/extraction/PG start or other PG worktree mutation.
+
+RKB-PG-001 stays BLOCKED only on the external storage capability. Next exact operation: host operator exposes/registers an existing separate scratch volume with >=20 GB free; then one clean official Dataset download to a new path, minimum extraction and real read-only shared-CLI searches. Do not retry the current download or delete evidence.
+
+FIOO is still unheld and independent; no provider/controller work was taken. Keep FQO closed/no open task. No DB/Dataset/VK mutation, provider call, raw credential access, ACL change, Notebook run/push, merge or deploy. goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T16:34Z — Global Driver / RKB-MAIN-002 — exact Main plugin runtime access boundary
 
 Launcher job/window `c8e2a6ae-c531-4996-9e7b-5c87abf1ae0a`; Global Driver / RKB-MAIN-002 claim Slack `1798475589.086039`. This override records the latest bounded host investigation before this window relinquishes Global Driver.
