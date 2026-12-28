@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** BLOCKED  
+**Status:** READY  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -109,3 +109,20 @@ DONE only when the executable Notebook behavior is changed, the distinguishing r
 **Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`  
 **Baseline monitor source:** `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` / blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`  
 **Baseline focused tests SHA-256:** `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`
+
+
+## Attempt 2 — distinct desktop executor candidate / READY
+
+**Prepared:** 2026-12-28T03:42Z  
+**New request_id:** `05e07d53-1432-4c87-981d-637cb8b5a154`  
+**Previous attempt preserved:** Fregat request `8b8ba62e-51e5-4afe-bd1f-0c55d91f0030`, job `71d99239-745c-48cd-b4cc-b161c48d1425`, chat `6b31d586-2158-83eb-9093-37429e52e7a98e` remained terminal BLOCKED before writes. Do not retry or overwrite that receipt.
+
+A separate desktop/Маяк ChatGPT conversation is available as a candidate executor context. It is distinct from the Global Driver sponsor window and the already-active FIOO/FQO contributor chat `5cf710d0-4643-4964-b5d7-5c1f4890701c`, whose only current action is read-only observation of the independent BGE publisher `/489`. The executor owns only this task's new candidate directory; it does not take Global Driver or any other role.
+
+**Mandatory executor preflight before any write:**
+- Confirm the new chat actually exposes `mcp__Codex_DevCoveer__project_probe` and the required write/test capabilities, plus canonical Slack posting. Do not infer this from device status or from another chat's tools.
+- Confirm the exact project checkout `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, expected v37 Notebook SHA `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`, focused-test SHA `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`, and that candidate path `artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/` is absent.
+- Re-read the canonical packet and both required simplicity/debugging skills. Preserve all unrelated dirty/untracked paths byte-for-byte.
+- After delivery and model start, if and only if preflight passes, post `[TASK CLAIM RKB-MAIN-003]` and then `[CHANGE START]` to the canonical Slack thread before editing. If any capability or pin fails, make no write and report the exact blocker; sponsor then restores BLOCKED with the attempt evidence.
+
+This attempt is READY for exactly one task-specific one-shot using the request_id above. Scope and acceptance remain unchanged from this packet. No Main/PG push, run, cancel, Dataset mutation, production PG write, VK request, inference call, paid model, credentials/ACL change, merge or deploy is authorized.
