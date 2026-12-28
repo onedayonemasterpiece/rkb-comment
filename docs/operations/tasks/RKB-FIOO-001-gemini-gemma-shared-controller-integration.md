@@ -44,6 +44,18 @@ The earlier lab charter existed on a feature branch, not as the current main tas
 
 What is the smallest supported configuration/adapter path that lets the six existing .env-backed provider keys be issued by the current shared controller and lets Gemini/Gemma initiate function/tool calls to the same RKB CLI, receive actual passages/source IDs, and return them in their own model turn?
 
+## Local mock-first provider/adapter development
+
+The owner additionally directs that Gemini/Gemma (and the parallel OpenCode adapter) can be developed on DevCoveer against one shared RKB CLI protocol using recorded RKB search responses; no local PostgreSQL startup is required for these adapter tests.
+
+A current real RKB search/fetch has already supplied a fixture candidate: Karl Faber, *Die Haupt- und Residenz-Stadt Königsberg in Preußen* (1840), source/document ID `3b415103-a921-4008-b5d6-b0d418b06588`; query `торговля шерстью и сахарные рафинадные заводы Кёнигсберга`; actual passage ID `c44b4edc-c544-5fe9-9d42-ad578af43485`; printed pages 309/317; observed data/projection sequence 74618. Exact excerpt, locators and provenance are recorded in the active Slack thread's mock-first evidence message and Handoff section. This live query confirms the existing RKB search service is working; it does not yet prove the Dataset-direct CLI.
+
+Use one source-backed golden fixture shared across providers. Preserve exact request query, document/source IDs, passage ID, verbatim excerpt, locators, provenance, completeness and observed sequence. Synthetic fixtures may cover transport errors, empty results and cancellation only; do not invent corpus passages or mix synthetic text into a positive gold answer.
+
+Existing local CLI unit seam: `scripts/production/rkb_pg_search_cli.py` `search_request(..., search_impl=None)` allows fake search injection; existing `tests/test_rkb_pg_search_cli.py` test `test_search_request_returns_actual_passage_and_source_ids` uses that seam. For Gemini/Gemma, stub provider SDK/client transport to return a function/tool call, route it through a mocked/fixture-backed CLI boundary, and return the fixture result to the same model turn. A live provider smoke must go through the existing common controller and its configured limits; no direct-key bypass. No local PG or local BGE installation is needed for these adapter tests. OpenCode should mock its subprocess boundary in tests; no production mock mode is needed.
+
+Keep mock/contract passes distinct from final product acceptance. Final acceptance still requires all connected models to call the same CLI against PostgreSQL downloaded from the latest Kaggle Dataset and receive actual DB-backed passages/source IDs in their own model turn. Do not edit the PG Steward's dirty worktree from this investigation.
+
 ## Bounded investigation
 
 1. Read the current Slack root, task index, this packet and first Handoff CURRENT OVERRIDE. Do not reread the 2,018-message historical root wholesale.
