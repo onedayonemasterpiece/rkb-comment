@@ -1,4 +1,23 @@
-CURRENT OVERRIDE — 28 December 2026 03:27Z — Main quota P0 identified; Main003 executor BLOCKED; PG publisher /489 RUNNING
+CURRENT OVERRIDE — 28 December 2026 03:44Z — Main quota P0 dispatched; Main local RKB reader unbound; PG publisher /489 RUNNING
+
+## Latest window — 2026-12-28T03:32Z — Main003 desktop dispatch + Main002 consumer binding finding
+
+Launcher window/job `e2124c49-f024-4ca1-95e5-7c892c7509ab`. Global Driver and PG Steward remain separately held by this window; contributor window `5cf710d0-4643-4964-b5d7-5c1f4890701c` took only FIOO and FQO, with disjoint read-only publisher observation. Latest exact canonical Slack ownership update: `1798429270.772789` READY dispatch; sponsor finding `1798429…` was posted in the same root thread.
+
+### Global Driver / Main P0
+- Main kernel `154177798` remains provider COMPLETE at v37, last changed run `2026-12-27T16:36:07.397Z`, but BLOCKED for RKB integration: five monitor outputs only, no source bundle/manifest/export, remote metadata `kernel_sources=[]`, 20 planned RKB intents, 0 actual model-originated RKB calls/passages.
+- Main v37 Notebook SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`. Read-only search finds only the `bind_rkb_local_search` definition (Notebook line 663) and `unbind_rkb_local_search` definition (687); no bind invocation. `RKB_LOCAL_SEARCH=None` line 660; `run_opencode_rkb_screening` reads it at 809 and returns `local_rkb_reader_not_bound`. Remote metadata file SHA256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea` records `kernel_sources=[]` and only key/secret/state Dataset inputs. This is confirmed absence of the Main consumer PG runtime binding, not a SQL query failure. Exact finding posted to Slack and appended to the Main002 investigation packet; Main002 remains IN_PROGRESS.
+- Main worktree exact: `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing dirty tracked files `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py` and 167 untracked paths remain untouched.
+- Main003 attempt 1 (Fregat) remains preserved terminal BLOCKED before writes: request `8b8ba62e-51e5-4afe-bd1f-0c55d91f0030`, job `71d99239-745c-48cd-b4cc-b161c48d1425`, chat `6b31d586-2158-83ed-8d5a-08ecd7e7a98e`. No retry of that attempt.
+- Main003 was moved to READY and a new distinct desktop one-shot was dispatched in this window; canonical main packet commit `afc431ed6626584171cb9324b2d378e80109ca88`, index commit `70c35cdd38a7bd27e7c8cd0ed98e9cdd9e2da887`, request `05e07d53-1432-4c87-981d-637cb8b5a154`, job `c7d6fe48-61c0-42ae-951e-df7f665699a6`, chat `6b31da7d-adb4-83eb-b10e-3e2212b35beb`. Latest Launcher status: `sent`, `execution=awaiting_confirmation`; task is DISPATCHED, not IN_PROGRESS. No task-specific claim/model start is yet confirmed. Only the exact candidate directory is writable by the executor; no code files touched. Required exact worktree and v37/test hashes remain pinned in task packet.
+  
+### PG / independent P0
+- PG Lab `155273942` /18 remains provider COMPLETE but not Stage-C accepted: 65 outputs, no compact source payload/manifest/export; base sequence 70086 vs read-only SQL applied_seq 70104; Stage-C failed before invocation. PG-004 remains the single DISPATCHED/UNKNOWN source export attempt; no duplicate/edit its reserved paths.
+- BGE publisher `zigomaro/rkb-bge-m3-cpu/489`, run `186e91ca-44d1-4704-951d-9c419ef80c2b`, was still RUNNING in latest official read around 03:39Z with outputs empty; contributor window `5cf710d0-4643-4964-b5d7-5c1f4890701c` owns the disjoint read-only observation. Do not duplicate, stop or cancel it.
+  
+### Safety / next step
+- VK writes/posts/comments/replies=0; paid inference=0; production PG writes=0; Dataset mutations=0; credentials/ACL=0; merge/deploy=0. No Kaggle push/run/cancel by this window.
+- Next: reconcile only Main003 job `c7d6fe48-61c0-42ae-951e-df7f665699a6`; require actual model start, exact DevCoveer/worktree/baseline preflight and `[TASK CLAIM RKB-MAIN-003]` before IN_PROGRESS or writes. Independently keep Main002 waiting on the exact PG export/mount artifact; do not duplicate PG-004. Persistent goal remains enabled and unaccepted: `goal_done=false`.
 
 ## Latest window — 2026-12-28T03:06Z — exact Main quota-stop root, one-shot executor capability blocker, PG-001 takeover and live publisher operation
 
