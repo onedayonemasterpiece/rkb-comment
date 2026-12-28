@@ -1,6 +1,6 @@
 ## CURRENT EXECUTION OVERRIDE — 2026-12-28T19:31Z — Kaggle-only Dataset-direct acceptance
 
-**Current status: DISPATCHED. Role sponsor: PG Steward. One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device Маяк. Latest Launcher read: QUEUED / not_started / chat_id=null.** This is a new exact execution attempt; the previous local-host BLOCKED state is superseded.
+**Current status: DISPATCHED. Role sponsor: PG Steward. One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device Маяк. Latest Launcher read: SENT; model_status started at 2026-12-28T19:33:44.559Z; chat_id `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`.** This is a new exact execution attempt; the previous local-host BLOCKED state is superseded.
 
 ### Binding execution-location split
 
