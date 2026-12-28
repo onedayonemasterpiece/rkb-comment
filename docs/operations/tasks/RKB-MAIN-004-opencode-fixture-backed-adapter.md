@@ -6,7 +6,7 @@
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** READY.  
+**Status:** BLOCKED.  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
@@ -15,6 +15,20 @@
 **Target worktree:** /home/dev/projects/regional-knowledge-base, branch main, baseline HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a.  
 **Existing dirty state:** modified tracked paths AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py; untracked runtime artifacts exist and their inventory is truncated. Preserve all. Do not reset, stash, clean, switch branches, overwrite, or claim the checkout is clean.
 
+## Current execution disposition — 2026-12-28T15:32Z — BLOCKED / PRE-EDIT STOP
+
+The owner-approved design artifact for this child exists in this packet on canonical default branch main. The design-only Launcher request dce8f99a-5e1f-45bf-91b5-5f87e7a14d62 / job a212f581-967d-477d-8867-7e54f8959cf7 now returns Job not found; exact Launcher delivery history remains UNKNOWN. The implementation one-shot was nevertheless delivered and reached the executor:
+
+- request_id: rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z
+- job_id: 00d2270c-0ec6-4dbe-a6c9-626a89180455
+- device: Фрегат
+- task claim: Slack 1798471949.355929
+- terminal change result: Slack 1798471962.421739
+- exact Main baseline was revalidated: main@2fe836d741b45c821fbc4ebca245c6e269e0855, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a.
+- executor result: BLOCKED before edits. No source path changed, no commit, no task-created files, focused tests NOT RUN (0/0).
+- blocker: Main executor preflight is BLOCKED before edits. Host inventory returned runtimes=[]; node, npm, bun, opencode, tsx, and @opencode/plugin probes were target_denied/not registered; Main .opencode/, tests/opencode/, package.json, package/package-manager lockfiles, tsconfig.json, node_modules/, and node_modules/@opencode/plugin were not found. The task forbids installing/upgrading runtime or adding a new dependency/framework, so executor correctly stopped with zero changed paths, no commit, and no focused tests. Cheapest next action: make an already-installed Node + OpenCode plugin runtime available as a registered DevCoveer runtime in this Main execution environment, or designate an existing supported runtime; then rerun the exact preflight against a refreshed Main baseline. Do not retry/duplicate this job while the capability is unchanged.
+
+The task lifecycle is therefore BLOCKED, not IN_PROGRESS or DONE. Preserve the request/job IDs and the exact executor result. Do not retry, duplicate, install runtimes, add a package manager/dependency/test framework, or modify any other Main paths. Re-dispatch is permitted only after the runtime capability above is made available and the refreshed preflight passes.
 ## Owner-supported local mock-first override — 2026-12-28
 
 The owner explicitly approved local adapter development/testing against one shared RKB CLI contract with recorded mock search responses; a local PostgreSQL startup is not required for these adapter tests. Evidence: active Slack thread C0C8RT9JB2P message 1798470324.203899 and first CURRENT OVERRIDE in RKB_COMMENTS_HANDOFF.md.
