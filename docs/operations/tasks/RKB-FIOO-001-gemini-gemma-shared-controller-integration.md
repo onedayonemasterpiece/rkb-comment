@@ -79,3 +79,11 @@ A report that merely says "credentials unavailable" is not closure: first reconc
 ## Required continuity
 
 Post `[TASK CLAIM RKB-FIOO-001]` in the active Slack thread before starting substantive work. Use a persistent-goal window or a one-shot investigation executor; record exact job/chat IDs if one-shot. Update this packet and `IMPLEMENTATION_TASKS.md` only on real lifecycle transitions. Read and obey Devserver simplicity before any code changes.
+
+## Dispatch record
+
+- `request_id`: `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`
+- `job_id`: `45e8ba40-ae71-4248-9945-df21b6fa3f88`
+- Created: `2026-12-28T14:37:24.563Z`
+- Launcher delivery at latest reconciliation: `QUEUED`; `model_status=not_started`; `chat_id=null`; `chat_url=null`.
+- Reconcile this exact job only. Do not retry while delivery remains uncertain/queued.
