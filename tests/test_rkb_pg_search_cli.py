@@ -1,0 +1,394 @@
+import json
+import os
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from uuid import uuid4
+
+import pytest
+
+# The product repository intentionally depends on the upstream RKB runtime at
+# execution time. Unit tests use small import stubs when that runtime is absent.
+try:
+    import psycopg  # noqa: F401
+    from psycopg.rows import tuple_row  # noqa: F401
+except ImportError:
+    _psycopg = ModuleType("psycopg")
+
+    class _UnusedAsyncConnection:
+        @classmethod
+        async def connect(cls, **kwargs):
+            raise AssertionError("test must provide a fake PostgreSQL connection")
+
+    _psycopg.AsyncConnection = _UnusedAsyncConnection
+    _psycopg_rows = ModuleType("psycopg.rows")
+    _psycopg_rows.tuple_row = object()
+    sys.modules["psycopg"] = _psycopg
+    sys.modules["psycopg.rows"] = _psycopg_rows
+
+try:
+    from regional_knowledge.kaggle_protocol import QueryFilters  # noqa: F401
+    from regional_knowledge.kaggle_search import fused_search  # noqa: F401
+except ImportError:
+    _rkb = sys.modules.get("regional_knowledge") or ModuleType("regional_knowledge")
+    _rkb.__path__ = []
+    _protocol = ModuleType("regional_knowledge.kaggle_protocol")
+
+    class _QueryFilters:
+        def __init__(self, *, kinds=None, source_ids=None):
+            self.kinds = kinds
+            self.source_ids = source_ids
+
+    _protocol.QueryFilters = _QueryFilters
+    _search = ModuleType("regional_knowledge.kaggle_search")
+
+    async def _unused_fused_search(*args, **kwargs):
+        raise AssertionError("test must inject a search implementation")
+
+    _search.fused_search = _unused_fused_search
+    sys.modules["regional_knowledge"] = _rkb
+    sys.modules["regional_knowledge.kaggle_protocol"] = _protocol
+    sys.modules["regional_knowledge.kaggle_search"] = _search
+
+import scripts.production.rkb_pg_search_cli as cli
+from scripts.production.rkb_pg_search_cli import (
+    open_reader,
+    parse_request,
+    search_request,
+)
+
+
+def request(**changes):
+    value = {
+        "query": "Königsberg old town",
+        "source_ids": None,
+        "invocation_id": str(uuid4()),
+    }
+    value.update(changes)
+    return json.dumps(value, ensure_ascii=False).encode()
+
+
+def snapshot():
+    # Informational source label only; no manifest/version/hash gate.
+    return {"dataset_slug": "zigomaro/rkb-pg-checkpoints"}
+
+
+def test_parse_request_accepts_bounded_context_and_source_filter():
+    source_id = str(uuid4())
+    value = parse_request(request(source_ids=[source_id]))
+    assert value["query"] == "Königsberg old town"
+    assert value["source_ids"] == [source_id]
+    assert "opencode_session_id" not in value
+    assert "opencode_tool_call_id" not in value
+    assert value["invocation_id"]
+
+
+@pytest.mark.parametrize("raw", [
+    b'{"query":"a","query":"b"}',
+    request(query=" "),
+    request(query="x" * 1001),
+    request(source_ids=[]),
+    request(source_ids=["not-a-uuid"]),
+    request(extra="not-allowed"),
+])
+def test_parse_request_rejects_bad_or_ambiguous_input(raw):
+    with pytest.raises((ValueError, json.JSONDecodeError)):
+        parse_request(raw)
+
+
+def test_parser_error_preserves_only_unambiguous_invocation_id():
+    value = json.loads(request(query=""))
+    raw = json.dumps(value).encode()
+    with pytest.raises(ValueError):
+        parse_request(raw)
+
+    correlate = getattr(cli, "correlation_id_from_raw", None)
+    assert callable(correlate)
+    assert correlate(raw) == value["invocation_id"]
+    ambiguous = (b'{"invocation_id":"' + value["invocation_id"].encode()
+                 + b'","invocation_id":"' + value["invocation_id"].encode() + b'"}')
+    assert correlate(ambiguous) is None
+
+
+class FakeCursor:
+    def __init__(self, row):
+        self.row = row
+        self.statements = []
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+    async def execute(self, statement, params=None):
+        self.statements.append(statement)
+
+    async def fetchone(self):
+        return self.row
+
+
+class FakeTransaction:
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+
+class FakeConnection:
+    def __init__(self, row):
+        self.fake_cursor = FakeCursor(row)
+        self.closed = False
+
+    def transaction(self):
+        return FakeTransaction()
+
+    def cursor(self):
+        return self.fake_cursor
+
+    async def close(self):
+        self.closed = True
+
+
+@pytest.mark.asyncio
+async def test_open_reader_accepts_read_only_dataset_database(monkeypatch):
+    connection = FakeConnection(("rkb", "rkb_reader", "on", "170011", True))
+    observed = {}
+
+    async def connect(**kwargs):
+        observed.update(kwargs)
+        return connection
+
+    monkeypatch.setattr("scripts.production.rkb_pg_search_cli.AsyncConnection.connect", connect)
+    result_connection, result_snapshot = await open_reader(
+        socket_dir="/tmp/rkb-pg/socket",
+        port=55439,
+    )
+    assert result_connection is connection
+    assert observed["dbname"] == "rkb"
+    assert observed["user"] == "rkb_reader"
+    assert observed["row_factory"] is not None
+    assert "REPEATABLE READ READ ONLY" in connection.fake_cursor.statements[0]
+    assert "recovery_state" not in " ".join(connection.fake_cursor.statements)
+    assert result_snapshot["postgres_version"] == "170011"
+    assert result_snapshot["pgvector_available"] is True
+    assert result_snapshot["dataset_slug"] == "zigomaro/rkb-pg-checkpoints"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("row", [
+    ("other", "rkb_reader", "on", "170011", True),
+    ("rkb", "other", "on", "170011", True),
+    ("rkb", "rkb_reader", "off", "170011", True),
+    ("rkb", "rkb_reader", "on", "170011", False),
+])
+async def test_open_reader_rejects_non_rkb_or_non_read_only_database(monkeypatch, row):
+    connection = FakeConnection(row)
+
+    async def connect(**kwargs):
+        return connection
+
+    monkeypatch.setattr("scripts.production.rkb_pg_search_cli.AsyncConnection.connect", connect)
+    with pytest.raises(RuntimeError, match="postgres_reader_unavailable"):
+        await open_reader(
+            socket_dir="/tmp/rkb-pg/socket",
+            port=55439,
+        )
+    assert connection.closed is True
+
+
+@pytest.mark.asyncio
+async def test_search_request_does_not_require_snapshot_generation_or_sequence_guard():
+    request_data = parse_request(request())
+    calls = {}
+
+    async def fake_search(connection, query, **kwargs):
+        calls.update(query=query, **kwargs)
+        return SimpleNamespace(evidence=(), incomplete=False, limitation=None)
+
+    result = await search_request(
+        object(), lambda text: [0.0], request_data, snapshot(), search_impl=fake_search
+    )
+
+    assert result["status"] == "no_passages_in_snapshot"
+    assert result["evidence"] == []
+    assert calls["query"] == "Königsberg old town"
+    assert "snapshot_guard" not in calls
+    assert "database_generation" not in result["snapshot"]
+    assert "base_sequence" not in result["snapshot"]
+
+
+@pytest.mark.asyncio
+async def test_search_request_returns_actual_passage_and_source_ids():
+    source_id = str(uuid4())
+    passage_id = str(uuid4())
+    request_data = parse_request(request())
+    calls = {}
+
+    async def fake_search(connection, query, **kwargs):
+        calls.update(query=query, **kwargs)
+        return SimpleNamespace(
+            evidence=(SimpleNamespace(
+                passage_id=passage_id,
+                source_id=source_id,
+                revision=2,
+                locator="p. 14",
+                body="A historically relevant passage.",
+                bibliography="Book title, p. 14",
+                source_provenance={"title": "Book title"},
+            ),),
+            incomplete=True,
+            limitation="bounded_ann_recall_unverified",
+        )
+
+    result = await search_request(
+        object(), lambda text: [0.0], request_data, snapshot(), search_impl=fake_search
+    )
+    assert calls["query"] == "Königsberg old town"
+    assert calls["filters"].kinds == ("source",)
+    assert "snapshot_guard" not in calls
+    assert result["status"] == "evidence_returned"
+    assert result["evidence"][0]["passage_id"] == passage_id
+    assert result["evidence"][0]["source_id"] == source_id
+    assert result["evidence"][0]["locator"] == "p. 14"
+    assert result["evidence"][0]["body"] == "A historically relevant passage."
+    assert result["snapshot"]["dataset_slug"] == "zigomaro/rkb-pg-checkpoints"
+
+
+@pytest.mark.asyncio
+async def test_empty_snapshot_result_is_not_corpus_wide_not_found():
+    request_data = parse_request(request())
+
+    async def fake_search(connection, query, **kwargs):
+        return SimpleNamespace(evidence=(), incomplete=True, limitation="bounded_ann_recall_unverified")
+
+    result = await search_request(
+        object(), lambda text: [0.0], request_data, snapshot(), search_impl=fake_search
+    )
+    assert result["status"] == "no_passages_in_snapshot"
+    assert result["evidence"] == []
+    assert "not_found" not in result["status"]
+
+def test_cli_process_handles_multiple_requests_in_one_persistent_child(tmp_path):
+    cli_path = Path(cli.__file__).resolve()
+    marker = tmp_path / "connection-count.txt"
+    runner_path = tmp_path / "run_cli_with_fakes.py"
+    runner_path.write_text(textwrap.dedent(r"""
+        import asyncio
+        import json
+        import os
+        import runpy
+        import sys
+        import types
+        from pathlib import Path
+
+        marker = Path(os.environ["RKB_TEST_CONNECTION_MARKER"])
+
+        class AsyncContext:
+            async def __aenter__(self):
+                return self
+            async def __aexit__(self, *args):
+                return False
+
+        class Cursor:
+            async def __aenter__(self):
+                return self
+            async def __aexit__(self, *args):
+                return False
+            async def execute(self, statement, params=None):
+                self.statement = statement
+            async def fetchone(self):
+                return ("rkb", "rkb_reader", "on", "170011", True)
+
+        class Connection:
+            def transaction(self):
+                return AsyncContext()
+            def cursor(self):
+                return Cursor()
+            async def close(self):
+                return None
+
+        class AsyncConnection:
+            @classmethod
+            async def connect(cls, **kwargs):
+                previous = marker.read_text() if marker.exists() else ""
+                marker.write_text(previous + "1")
+                return Connection()
+
+        psycopg = types.ModuleType("psycopg")
+        psycopg.AsyncConnection = AsyncConnection
+        rows = types.ModuleType("psycopg.rows")
+        rows.tuple_row = object()
+        sys.modules["psycopg"] = psycopg
+        sys.modules["psycopg.rows"] = rows
+
+        rkb = types.ModuleType("regional_knowledge")
+        rkb.__path__ = []
+        protocol = types.ModuleType("regional_knowledge.kaggle_protocol")
+        class QueryFilters:
+            def __init__(self, *, kinds=None, source_ids=None):
+                self.kinds = kinds
+                self.source_ids = source_ids
+        protocol.QueryFilters = QueryFilters
+
+        search = types.ModuleType("regional_knowledge.kaggle_search")
+        async def fused_search(connection, query, **kwargs):
+            item = types.SimpleNamespace(
+                passage_id="33333333-3333-4333-8333-333333333333",
+                source_id="11111111-1111-4111-8111-111111111111",
+                revision=1,
+                locator="p. 7",
+                body=query,
+                bibliography="Synthetic test source",
+                source_provenance={"title": "Synthetic test source"},
+            )
+            return types.SimpleNamespace(
+                evidence=(item,), incomplete=False, limitation=None
+            )
+        search.fused_search = fused_search
+        sys.modules["regional_knowledge"] = rkb
+        sys.modules["regional_knowledge.kaggle_protocol"] = protocol
+        sys.modules["regional_knowledge.kaggle_search"] = search
+
+        worker = types.ModuleType("bge_kaggle_worker")
+        worker.load_encoder = lambda: (lambda text: [0.1])
+        sys.modules["bge_kaggle_worker"] = worker
+
+        runpy.run_path(sys.argv[1], run_name="__main__")
+    """), encoding="utf-8")
+
+    first = json.loads(request(query="first same-process query").decode("utf-8"))
+    second = json.loads(request(query="second same-process query").decode("utf-8"))
+    env = os.environ.copy()
+    env["RKB_PG_SOCKET_DIR"] = str(tmp_path)
+    env["RKB_TEST_CONNECTION_MARKER"] = str(marker)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+
+    completed = subprocess.run(
+        [sys.executable, str(runner_path), str(cli_path)],
+        input=(
+            json.dumps(first, ensure_ascii=False).encode("utf-8") + b"\n"
+            + json.dumps(second, ensure_ascii=False).encode("utf-8") + b"\n"
+        ),
+        capture_output=True,
+        timeout=15,
+        env=env,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr.decode("utf-8", errors="replace")
+    lines = completed.stdout.decode("utf-8").splitlines()
+    assert len(lines) == 3, lines
+    ready = json.loads(lines[0])
+    results = [json.loads(line) for line in lines[1:]]
+    assert ready["type"] == "ready"
+    assert [item["invocation_id"] for item in results] == [
+        first["invocation_id"], second["invocation_id"]
+    ]
+    assert [item["evidence"][0]["body"] for item in results] == [
+        first["query"], second["query"]
+    ]
+    assert all(item["status"] == "evidence_returned" for item in results)
+    assert marker.read_text(encoding="utf-8") == "1"
