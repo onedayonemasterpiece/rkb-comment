@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -126,3 +126,14 @@ A separate desktop/Маяк ChatGPT conversation is available as a candidate exe
 - After delivery and model start, if and only if preflight passes, post `[TASK CLAIM RKB-MAIN-003]` and then `[CHANGE START]` to the canonical Slack thread before editing. If any capability or pin fails, make no write and report the exact blocker; sponsor then restores BLOCKED with the attempt evidence.
 
 This attempt is READY for exactly one task-specific one-shot using the request_id above. Scope and acceptance remain unchanged from this packet. No Main/PG push, run, cancel, Dataset mutation, production PG write, VK request, inference call, paid model, credentials/ACL change, merge or deploy is authorized.
+
+
+### Attempt 2 dispatch receipt — submitted, queued
+
+- request_id: `05e07d53-1432-4c87-981d-637cb8b5a154`
+- Launcher job_id: `c7d6fe48-61c0-42ae-951e-df7f665699a6`
+- device: desktop / Маяк
+- start action returned `status=queued`, `execution=not_started`; chat_id/chat_url not yet assigned at receipt time.
+- Slack READY/dispatch notice: `1798429270.772789`.
+- This exact queued job is the only attempt 2 delivery. Poll/reconcile only `c7d6fe48-61c0-42ae-951e-df7f665699a6`; do not call start/retry/continue again while queued, sent, uncertain or needs_review.
+- Status is DISPATCHED, not IN_PROGRESS. Wait for actual delivery/model start and a task-specific `[TASK CLAIM RKB-MAIN-003]` only after successful preflight. If exact delivery becomes proven not-sent (blocked/expired/failed), preserve these IDs and correct only the concrete delivery cause before a new one-shot. No self-execution.
