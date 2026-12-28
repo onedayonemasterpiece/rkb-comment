@@ -111,3 +111,10 @@ The original one-shot attempt remains the only attempt:
 - Preserve both IDs. Do not duplicate or claim delivery failed solely from `Job not found`; reconcile only if a later authoritative delivery receipt appears.
 
 Local mock-first work is now in scope, as described above; it can proceed in a separate worktree while this one-shot delivery remains uncertain.
+
+
+## Linked supporting implementation — RKB-FIOO-002
+
+`RKB-FIOO-002` (`inference.googleai.generate-content-function-call-preservation`) is a P0 `SUPPORTING_CODE` child for the verified text-only response-parser gap in the existing ordinary Gemini/Gemma `GoogleAIClient`. It is registered and dispatched from canonical `rkb-comment/main`; the packet defines a mock-only, backward-compatible structured response change. It does not implement the RKB CLI/tool loop and does not prove a live RKB consumer, key-alias pool or provider/account/model policy. Track it in the canonical task index and child packet; parent investigation remains open.
+
+One-shot request `81e3e32e-8c57-49d2-bf31-718f4f12e002`; job `bebbcc6c-8906-4375-b061-4897caf15242`; initial Launcher state `QUEUED/not_started`, no `chat_id`. No duplicate or retry.
