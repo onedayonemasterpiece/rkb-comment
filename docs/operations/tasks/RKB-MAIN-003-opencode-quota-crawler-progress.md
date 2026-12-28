@@ -1,0 +1,92 @@
+# RKB-MAIN-003 — Preserve independent crawler progress after text-pool quota exhaustion
+
+**Task type:** NOTEBOOK_CODE  
+**Problem Key:** `main.opencode-quota-aborts-independent-crawler-progress`  
+**Normalized problem:** When the currently verified zero-cost OpenCode text-model pool is exhausted for triage, Main currently propagates `provider_free_limit` into a cycle-wide stop, abandoning remaining independent VK wall reads and all relation-discovery pages for that run even though those crawler reads do not require inference.  
+**Recognition clues:** `provider_free_limit`; `collect_wall()` writes `metrics["stop_reason"]`; `run_preview_cycle()` breaks the remaining source loop; `if stop_reason is None` gates relation discovery; eight v37 logical `triage_error` rows and nine physical `provider_free_limit` attempts.  
+**Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
+**Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
+**Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
+**Status:** READY  
+**Priority:** P0  
+**Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
+**Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
+**Fresh worktree note:** This checkout contains unrelated dirty/untracked paths. Preserve them byte-for-byte; never reset, stash, clean, switch branch, or edit unrelated `AGENTS.md`, `src/regional_knowledge/server.py`, or existing tests.
+
+## Required product outcome
+
+A zero-cost text-model pool exhaustion must leave the affected post unassessed/retryable and keep the run PARTIAL, but it must not abort unrelated VK source progress. After a post triage call raises `TriageUnavailable("provider_free_limit")`, Main should continue the remaining bounded wall-source reads and available VK relation-discovery pages using the existing request budgets and cursors. It must not issue another external inference call to an already-exhausted model or use a paid model. Pending profile model triage may remain deferred while no compatible inference capacity exists.
+
+## Exact observed defect and evidence
+
+The exact accepted Main v37 Notebook is 300,491 bytes, SHA-256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`. Its metadata pins monitor source commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74`; the exact canonical source at that commit is `prototype/vk_monitor.py`, Git blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`.
+
+In that exact source:
+- `collect_wall()` catches `TriageUnavailable`, stores `exc.reason` in `metrics["stop_reason"]`, and breaks the current page's triage loop (source lines 1661–1673).
+- `run_preview_cycle()` copies that reason into cycle-level `stop_reason` and breaks the entire selected `wall_sources` loop (lines 1763–1775).
+- Relation-discovery queue construction/execution is guarded by `if stop_reason is None` (line 1793 onward), so the quota event skips unrelated community/profile member/follower/friend/subscription discovery pages. Pending profile source sampling is also gated later (line 1833 onward).
+- The same run therefore becomes PARTIAL, but unrelated read-only crawler/discovery work is suppressed by an inference-capacity error.
+
+The v37 terminal receipt/run `rkb-vk-monitor-20261227T163630Z` reports 48 physical model attempts: 39 `inference_ok`, 9 `provider_free_limit`; the nine quota rows all have the same raw context `post 3479`. The logical cohort is 28 posts: 4 keep, 7 maybe, 9 exclude, 8 `triage_error/provider_free_limit`. These grains are not one-to-one; do not assign a physical attempt to another logical post without a receipt. The eight affected posts remain `new_pending` and are retryable in the existing SQLite pending-wall mechanism; they were not marked as excludes. The run's 2,440 deferred run cohort and unfinished tails must remain resumable. This task is not permission to retry those posts now.
+
+The existing test file `artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/tests/test_notebook_wiring.py` is 72,824 bytes, SHA-256 `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`. Its current quota regression at approximately line 970 proves one model's `provider_free_limit` advances to another compatible model inside a single triage call; it does not exercise exhaustion of the entire pool inside `run_preview_cycle()` or prove continued independent crawler/discovery progress.
+
+Main v37 exact SQLite output is 3,219,456 bytes, SHA-256 `83b51420b0b9057acee442e292d7707d28609939ae8c3385155052474fbb1357`. Preserve this checkpoint through the existing checkpoint/backup path. Predecessor state Dataset `zigomaro/rkb-vk-comments-state-26122416448f1c3e@12` is 2,936,832 bytes, SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; do not overwrite or republish it.
+
+## Bounded implementation scope
+
+Read the Devserver simplicity skill before any edit: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. Identify the existing quota stop mechanism and the cheapest discriminating regression before changing code.
+
+Use the current accepted v37 Notebook as a read-only baseline. Create the smallest new candidate under:
+
+`artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/`
+
+Write only the candidate Notebook and its focused tests/build evidence under that new directory (a minimal one-time builder is acceptable only if needed to reproduce the exact candidate). Do not modify the v37 directory, the shared Main source worktree files, Main002 investigation files, PG worktree, PG kernel, PG Dataset or any PG-004 path.
+
+Minimal expected behavior:
+1. Preserve the affected post's existing unassessed/retryable state and current cursor; do not add scan marks or turn quota errors into excludes/maybe.
+2. Keep the final run status PARTIAL and retain `provider_free_limit` as evidence that inference triage could not complete.
+3. Continue remaining bounded wall-source reads and independent relation-discovery pages after this specific pool-wide `provider_free_limit`, respecting the existing VK request budget and pacing.
+4. Reuse the current exhausted-model bookkeeping/rotation. Once the compatible text pool is exhausted, no further OpenCode subprocess/provider request may be issued in this run; no repeated same-model/context call, no new retries, no paid fallback and no pool ceiling.
+5. Preserve existing behavior for unrelated non-quota model failures, VK privacy/rate-limit errors and request-budget exhaustion. Do not weaken existing guards for those cases.
+6. Do not add a queue, lease, timer, service, flag/mode, new persistent state, fallback backend or recovery subsystem. Prefer a small change to the existing stop propagation/conditions.
+
+## Distinguishing regression and tests
+
+Add a deterministic regression exercising the actual embedded Notebook source (not a mock implementation of the policy):
+- Use bounded fake reader/store callbacks and an exhausted text-model pool; the first eligible wall triage raises `TriageUnavailable("provider_free_limit")`.
+- Prove later selected wall sources are still read and bounded relation-discovery pages progress.
+- Prove no additional model subprocess/provider calls are made after pool exhaustion.
+- Prove the failed post remains unscanned/retryable and its cursor/query tail is not advanced or discarded.
+- Prove the final receipt remains PARTIAL with `provider_free_limit` evidence.
+- Add counterexamples proving unrelated `TriageUnavailable` and VK rate-limit/request-budget failures retain their existing stop behavior.
+
+Do not rely only on source-string assertions. Reuse the existing Notebook source extraction/test conventions and deterministic fake seams; no live VK calls or OpenCode calls are needed for this regression. Run the new focused regression, the complete copied `test_notebook_wiring.py` suite where its dependencies resolve, Notebook-cell compilation, and the relevant existing RKB tests. Report exact commands, operation/job IDs, exit codes and test counts. If the copied suite has a pre-existing import/dependency issue in this worktree, report the exact failure separately; do not expand scope to repair unrelated tests.
+
+## Required task execution protocol
+
+Before edits, post `[CHANGE START]` to canonical Slack thread `C0C8RT9JB2P` / root `1798199123.337329`, naming role/sponsor, exact target, observed defect, falsifiable hypothesis, exact worktree/branch/base HEAD/digest, intended new candidate paths and focused check. Then recheck that the new candidate path is still unclaimed and that the exact v37 baseline SHA matches.
+
+After implementation, post `[CHANGE RESULT]` with final branch/commit/HEAD, changed paths and net diff, committed vs untracked state, focused regression/full suite results, exact candidate Notebook SHA, embedded monitor-source SHA and metadata/input pins. Do not call `chatgpt_report` for the creator's Launcher job; report the task's own execution state in its own conversation and Slack.
+
+Executor must post `[TASK CLAIM RKB-MAIN-003]` only after the one-shot delivery and model start are confirmed. If delivery is sent but no task claim exists, keep the task DISPATCHED/UNKNOWN and do not write. If the exact worktree/branch/base or v37 baseline hash differs, stop before editing and report the distinguishing evidence; do not reset or replace the worktree.
+
+## Sponsor integration and acceptance
+
+The Global Driver sponsor owns source/Notebook integration and the authorized official Kaggle push/readback after the executor's changed candidate and tests are accepted. Executor must NOT push, launch, cancel or duplicate any Kaggle run, mutate a Dataset, or modify kernel metadata/input sources as a shortcut. In particular:
+- No numeric Kaggle version field prerequisite; candidate identity is the exact tested Notebook SHA/embedded source SHA plus official DevCoveer push/operation receipt.
+- Do not install/upgrade Kaggle CLI or add a venv/pipx/target overlay.
+- Reuse the existing authenticated `zigomaro` DevCoveer route only at sponsor acceptance, after verifying the exact v37 SQLite checkpoint is still recoverable through the existing contract.
+- No Dataset publish/mutation is authorized by this task. If exact checkpoint continuity cannot be established without a Dataset mutation, stop before provider action and report the exact blocker.
+- A runtime acceptance run must verify the exact changed candidate is observed QUEUED/RUNNING, then terminal; read back the same-run receipt, SQLite bytes/SHA/checkpoint, wall-source and discovery page deltas, backlog deltas and model-attempt ledger. Provider COMPLETE alone is not inner completion.
+
+Safety: VK writes/posts/comments/replies = 0; paid inference = 0; production PG writes = 0; Dataset mutations = 0; credential/ACL changes = 0; merge/deploy = 0.
+
+## Closure
+
+DONE only when the executable Notebook behavior is changed, the distinguishing regression and relevant suite pass, the exact candidate is sponsor-accepted, and the authorized Main runtime run proves the continued independent crawler/discovery progress with resumable quota-failed posts. Local builder/tests/docs alone are not DONE. If the source/test evidence disproves the behavior or an existing runtime mechanism already satisfies it, return an evidence-backed NO_CHANGE proposal to the sponsor; do not manufacture a Notebook edit.
+
+**Created:** 2026-12-28T03:18:45.251Z  
+**Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`  
+**Baseline monitor source:** `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` / blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`  
+**Baseline focused tests SHA-256:** `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`
