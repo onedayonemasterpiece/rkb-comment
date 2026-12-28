@@ -106,6 +106,6 @@ Safety: VK writes/posts/comments/replies = 0; paid inference = 0; production PG 
 DONE only when the executable Notebook behavior is changed, the distinguishing regression and relevant suite pass, the exact candidate is sponsor-accepted, and the authorized Main runtime run proves the continued independent crawler/discovery progress with resumable quota-failed posts. Local builder/tests/docs alone are not DONE. If the source/test evidence disproves the behavior or an existing runtime mechanism already satisfies it, return an evidence-backed NO_CHANGE proposal to the sponsor; do not manufacture a Notebook edit.
 
 **Created:** 2026-12-28T03:18:45.251Z  
-**Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`  
+**Baseline v37 Notebook SHA-256:** `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`  
 **Baseline monitor source:** `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` / blob `4c837df5fe91a72cdc94b98c89429674b50ddb61`  
 **Baseline focused tests SHA-256:** `6604c8c8746714d924b1011fea2611683aefc40ebe2a19aa9cfd6391e7b966c3`
