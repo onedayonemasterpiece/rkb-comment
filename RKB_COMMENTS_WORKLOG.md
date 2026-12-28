@@ -2205,3 +2205,16 @@ Window/job `7d9cb8f0-5988-4bda-b8a6-fd9f1c006a70`; FIOO only. Last FIOO Slack he
 - RKB parent FIOO-001 original one-shot remains separate and unresolved/UNKNOWN; no retry.
 
 Next action: refresh the same executor job and Slack task claim; if the task-specific claim appears, then change canonical row/packet to `IN_PROGRESS` and sponsor-review its isolated baseline/test. Otherwise continue FIOO-only read-only consumer/policy boundary work. Product goal remains incomplete.
+
+### FIOO-002 executor terminal capability blocker — 2026-12-28T16:20Z
+
+Exact terminal executor evidence: request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, job `bebbcc6c-8906-4375-b061-4897caf15242`, chat `6b328bae-ec24-83eb-a599-701d8776a188`, device `Фрегат`. Launcher `chatgpt_task_status` at `2026-12-28T16:19:30.284Z` returned `model_status=blocked`, `execution=blocked`, `model_finished_at=2026-12-28T16:19:30.284Z`. Executor summary:
+- No target repository checkout in active container (`/workspace` empty).
+- DNS/network cannot resolve `github.com` and `raw.githubusercontent.com` (`curl: exit 6`, `Could not resolve host`).
+- No managed-worktree or git-repository execution capability in the executor's tool set.
+- No Slack posting tool installed/available.
+- Therefore canonical packet/AGENTS/feature docs/workflow docs could not be read; offline provider audit was not run; no source changes/tests/commit/push/Slack task claim occurred.
+
+Canonical transition is now `RKB-FIOO-002=BLOCKED` (before edits): packet commit `3f20ce021c5ba7d390560ecfbc5d0a634fd94922`, packet blob `726b180495f474da4465d3a9f0e95fc5dcd8570a`; index commit `a141114051193a071b5bd287cbcd132b02b2d8c4`, index blob `7278c973f8d390245f933107cde2d42fdaf20342`. No retry or second one-shot was sent. Desktop device status shows Маяк online but actively serving book-import tasks; no compatible code executor was provisioned or verified. Required owner-side capability to resume: a distinct executor with authenticated GitHub repository access, managed worktree/git execution, and Slack posting. Once available, refresh canonical baseline, move packet/index BLOCKED→READY, and make one new one-shot dispatch preserving the failed IDs above.
+
+The current FIOO investigation is not complete. Parent `RKB-FIOO-001` remains separate with its earlier one-shot UNKNOWN. The next safe action is to provision the code executor capability, not self-execute this child.
