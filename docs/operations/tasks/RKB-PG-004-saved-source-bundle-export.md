@@ -1,3 +1,13 @@
+# OWNER SCOPE OVERRIDE — SUPERSEDED 2026-12-28
+
+The owner has removed the 252-file source-code bundle exporter from the product requirements. The product consumes the latest PostgreSQL data downloaded from Kaggle Dataset directly; it does not need a PG-kernel output artifact or a Main `kernel_sources` mount. **Do not implement, retry, wait for or revive this exporter.** The canonical task index marks `RKB-PG-004` SUPERSEDED.
+
+Historical delivery evidence is preserved: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`; last status lookup returned `Job not found`. That result leaves delivery UNKNOWN and does not prove that the task executor never received or acted on it. If needed, reconcile only to avoid conflicting writes; do not restart the task or use its reservation to block the Dataset-direct work.
+
+Current owner scope: download the latest Dataset and query its PostgreSQL book data directly via one shared read-only RKB CLI; model callers are OpenCode, Gemini and Gemma through their provider/tool adapters. See active Slack root https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289 and first Handoff CURRENT OVERRIDE.
+
+---
+
 # RKB-PG-004 — Export the exact compact PG source bundle as Kaggle kernel output
 
 - **Task ID:** `RKB-PG-004`
