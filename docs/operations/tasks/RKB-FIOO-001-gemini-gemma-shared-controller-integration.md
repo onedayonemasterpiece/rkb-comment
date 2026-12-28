@@ -145,3 +145,30 @@ One-shot request `81e3e32e-8c57-49d2-bf31-718f4f12e002`; job `bebbcc6c-8906-4375
 Hypothesis: Gemini 3.5 Flash-Lite and hosted Gemma 4 (31B IT / 26B A4B IT) support the required GenerateContent function-call protocol, and the current source default uses Gemini Developer API through the existing GoogleAIClient. Strongest counterargument: active RunCoveer runtime could supply an explicit SDK backend/model/fallback override, and the controller may map aliases to distinct scopes or project limits differently from the source defaults. Cheapest safe discriminator is a controller-owned redacted metadata view returning provider × key alias × model × quota scope × configured limits/accounting, plus active model-route metadata without secret values. No live provider call, credential inspection or controller change was performed.
 
 The child `RKB-FIOO-002` is now dispatched to a newly preflight-verified executor; that child covers response-structure preservation only. Parent investigation remains open until the shared controller's redacted alias/provider/model/limit evidence and, after PG/CLI readiness, actual same-turn Gemini/Gemma calls returning Dataset-backed RKB passages/source IDs are proven.
+
+## Shared-controller registry and model quota evidence — 2026-12-28T18:40Z
+
+Read-only source retrieval from exact `onedayonemasterpiece/events-bot-new` default `main` (`origin/main=b4730f870f83738fe6d0d1d2ce00df1d21b52855`) found the following canonical migrations and current repository contract:
+
+- `supabase/migrations/20260803084716_google_ai_distinct_project_scopes.sql`, blob `f107b9fa83ebdab9e88572d7aee574a45f1d1d74`, explicitly requires six Google env aliases and maps each to a distinct quota scope, based on the recorded operator-confirmed project split dated 2026-08-03:
+  - `GOOGLE_API_KEY` → `google:operator-project-key1-20260803`
+  - `GOOGLE_API_KEY2` → `google:operator-project-key2-20260803`
+  - `GOOGLE_API_KEY3` → `google:operator-project-key3-20260803`
+  - `GOOGLE_API_KEY4` → `google:operator-project-key4-20260803`
+  - `GOOGLE_API_KEY5` → `google:operator-project-key5-20260803`
+  - `GOOGLE_API_KEY6` → `google:operator-project-key6-20260803`
+- The same migration rewrites historical request/attempt/cooldown rows onto those scopes, so project/model atomic admission is intended to count across sibling keys in each actual project rather than per key.
+- Initial alias seed is `supabase/migrations/20260731170100_google_ai_limiter_registry_seed.sql`, blob `425c666f4d77e66b80be9ae5c1f1d9cb6ba68fb4`; KEY6 registration is `supabase/migrations/20260731194800_google_ai_key6_registry.sql`, blob `012f9cff3292525c9fa55291668fd03c0b184674`. KEY6 is recorded as operator-confirmed fresh quota lane at that migration point; the later distinct-project migration normalizes all six final scopes.
+- `supabase/migrations/20260924164000_google_ai_owner_model_limits_full_reconcile.sql`, blob `2dc43dd48fc2729208c338da4a6b1ad5beee7324`, provides the current checked-in model-limit contract: `gemma-4-31b` and `gemma-4-26b-a4b` each `30 RPM / 16,000 TPM / 14,400 RPD`; `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` each `13 RPM / 240,000 TPM / 450 RPD`.
+- `supabase/migrations/20260924173000_google_ai_flash_lite_exact_owner_limits.sql`, blob `39c223249614fd3a38040aef82cf38d5d9fb40d9`, subsequently sets Flash-Lite `3.1` and `3.5` to the exact recorded owner/API Studio cap `15 RPM / 250,000 TPM / 500 RPD` per project.
+- `docs/features/llm-gateway/README.md`, blob `d0f5a7b920c82fbe4e8d8879c8073404045d065c`, describes the six redacted scopes and the limitations: registry counters are application admission, not proof of provider billing tier, active provider-side quota, spend limit or entitlement.
+
+### Evidence boundary
+
+This proves the checked-in canonical controller metadata and owner-confirmed historical mapping. It does NOT prove that these migrations are applied to the currently serving Supabase database, that all six rows remain active there, that runtime environment aliases resolve in the RunCoveer process, or that each external project quota remains available. The safe DevCoveer `product_env` source is absent locally (`/home/dev/projects/events-bot-new/.env` FileNotFoundError); `operator_env` metadata/presence reads for provider names are denied by the exact key allowlist. No DB query or raw environment/credential read was made. Do not equate repository migration state with current live controller state.
+
+### Parent investigation update
+
+Hypothesis refined: the source-level default Google SDK backend is Gemini Developer API/AI Studio; all six aliases have a checked-in, operator-confirmed distinct project scope map; the existing shared controller has finite model limits for Gemini Flash-Lite and hosted Gemma 4. Strongest counterargument remains deployment drift: current live database rows, runtime alias availability, active model overrides and provider entitlement may differ from repository migrations. Cheapest next discriminator is a controller-owned redacted metadata read from the active production controller returning `key_alias`, `env_var_name`, `quota_scope`, `is_active`, provider/model limit rows and recent usage/accounting summaries, without environment secret access. Only then can actual alias × model route use be proven through the controller.
+
+Related child `RKB-FIOO-002` did receive a task claim but was blocked before edits: documented DevCoveer `managed_worktree(mode=create)` creates from the canonical checkout's current branch/HEAD, while that checkout is dirty on another feature branch; no exact-main worktree could be created. Child packet/index are BLOCKED; exact evidence is in its packet and Worklog. Parent remains DISPATCHED/UNKNOWN and accountable; no provider call.
