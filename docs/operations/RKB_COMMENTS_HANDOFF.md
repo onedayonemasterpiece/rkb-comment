@@ -1,6 +1,6 @@
 CURRENT OVERRIDE — 28 December 2026 02:06Z — Main v37 crawler evidence confirmed; Main/PG P0 remain overdue and independent; roles relinquished
 
-Canonical task index: onedayone masterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0. No new Problem Key or lifecycle transition.
+Canonical task index: onedayonemasterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0. No new Problem Key or lifecycle transition.
 
 Role state and next allocation:
 - Window 1944a5b7-7502-45c6-84ac-93fbe51a5cf5 claimed Global Driver/Main at Slack 1798423055.485229 and PG Steward at 1798423215.894769 after Main-first work; both explicitly relinquished without successor at final RESULT/HANDOFF 1798423564.131669.
