@@ -1,18 +1,29 @@
 # RKB-MAIN-004 — Main OpenCode local MCP adapter to shared RKB CLI with fixture-backed test
 
+## OWNER SCOPE OVERRIDE — 2026-12-28 — RKB Comments code belongs in rkb-comment
+
+This supporting implementation is part of the RKB Comments product. The adapter source, fixture and tests must live in `onedayonemasterpiece/rkb-comment`, not in the upstream `regional-knowledge-base` repository. The upstream RKB implementation is an API/data/search dependency only; read its current CLI contract without editing its source or checkout.
+
+The previous write target `/home/dev/projects/regional-knowledge-base` and the three-path Main-worktree write scope are superseded. Do not write to, stage, commit, test by mutating, or create adapter files in the upstream RKB checkout. The intended product paths remain `scripts/production/rkb_opencode_mcp_server.py`, `tests/fixtures/rkb_search_konigsberg.json`, and `tests/test_rkb_opencode_mcp_server.py`, now relative to the `rkb-comment` repository root.
+
+Original implementation dispatch is preserved: request `rkb-main-004-python-mcp-stdio-20261228T1702Z`, job `523293fd-5e43-4722-ade3-557a01945eea`. Its initial Launcher state was QUEUED/no chat ID; a later exact status lookup returned `Job not found`. Delivery and executor terminality are UNKNOWN; do not infer cancellation, no-change or write-scope release, and do not send a duplicate. Before any new implementation dispatch, reconcile this exact attempt and inspect the three intended paths in the correct `rkb-comment` checkout.
+
+Current local target is unavailable: DevCoveer `find_projects` does not resolve `rkb-comment`, and the only attempted deterministic OpenCode task start failed with `OpenCode localhost service is unavailable` before a task was created. No clone, source edit, test, commit or branch update resulted from that attempt. Next executable step is to establish a clean authenticated local checkout at `/home/dev/projects/rkb-comment`, then rebase/reconcile the existing PR stack without deleting its three branches. Only then can this task become READY for a new, non-duplicate implementation attempt after the old reservation is resolved.
+
 **Task type:** SUPPORTING_CODE  
 **Problem Key:** main.opencode.local-rkb-tool-binding  
 **Parent task:** RKB-MAIN-002 (same underlying problem; linked implementation child, not a new problem).  
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** DISPATCHED.  
+**Status:** BLOCKED (owner repository boundary correction; original delegated job preserved; delivery remains UNKNOWN).  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
 **Canonical task source:** onedayonemasterpiece/rkb-comment, default branch main.  
-**Target project:** regional-knowledge-base, Main worktree only.  
-**Target worktree:** /home/dev/projects/regional-knowledge-base, branch main, baseline HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a.  
+**Target repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
+**Required local checkout:** `/home/dev/projects/rkb-comment` (not present at the 2026-12-28 sponsor inventory).  
+**Upstream dependency:** `regional-knowledge-base` only for existing read-only RKB search/CLI/database contracts; this task must not write product code there.  
 **Existing dirty state:** modified tracked paths AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py; untracked runtime artifacts exist and their inventory is truncated. Preserve all. Do not reset, stash, clean, switch branches, overwrite, or claim the checkout is clean.
 
 ## Current execution disposition — 2026-12-28T15:32Z — BLOCKED / PRE-EDIT STOP
