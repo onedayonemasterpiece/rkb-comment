@@ -209,50 +209,13 @@ def collect_rkb_tool_evidence(stdout: Any, expected_queries: Any) -> dict[str, A
             value[key] = item
         return value
 
-    def snapshot_identity(value):
-        if not isinstance(value, Mapping):
-            raise ValueError("snapshot_missing")
-        coverage = value.get("coverage")
-        required = (
-            isinstance(value.get("dataset_slug"), str)
-            and value.get("dataset_slug") == "zigomaro/rkb-pg-checkpoints"
-            and type(value.get("dataset_version")) is int
-            and value["dataset_version"] > 0
-            and isinstance(value.get("manifest_sha256"), str)
-            and len(value["manifest_sha256"]) == 64
-            and all(c in "0123456789abcdef" for c in value["manifest_sha256"])
-            and isinstance(value.get("database_generation"), str)
-            and bool(value["database_generation"])
-            and type(value.get("base_sequence")) is int
-            and value["base_sequence"] >= 0
-            and isinstance(value.get("snapshot_time"), str)
-            and bool(value["snapshot_time"])
-            and isinstance(coverage, Mapping)
-            and type(coverage.get("source_heads")) is int
-            and coverage["source_heads"] > 0
-            and type(coverage.get("min_sequence")) is int
-            and coverage["min_sequence"] >= 0
-            and type(coverage.get("max_sequence")) is int
-            and coverage["min_sequence"] <= coverage["max_sequence"] <= value["base_sequence"]
-            and type(value.get("applied_sequence")) is int
-            and value["applied_sequence"] >= value["base_sequence"]
-            and isinstance(value.get("postgres_version"), str)
-            and value["postgres_version"].startswith("17")
-            and value.get("pgvector_version") == "0.8.4"
-        )
-        if not required:
-            raise ValueError("snapshot_metadata_invalid")
-        return (
-            value["dataset_slug"], value["dataset_version"], value["manifest_sha256"],
-            value["database_generation"], value["base_sequence"], value["snapshot_time"],
-            json.dumps(dict(coverage), sort_keys=True, separators=(",", ":")),
-            value["applied_sequence"], value["postgres_version"], value["pgvector_version"],
-        )
+    def snapshot_observation(value):
+        """Retain optional runtime metadata for diagnostics; never gate evidence on it."""
+        return dict(value) if isinstance(value, Mapping) else None
 
     searches, evidence, passage_ids, invocation_ids = [], [], set(), set()
     seen_queries, seen_tool_ids = set(), set()
     snapshot = None
-    snapshot_key = None
     limitations = []
     any_incomplete = False
     any_snapshot_empty = False
@@ -323,15 +286,13 @@ def collect_rkb_tool_evidence(stdout: Any, expected_queries: Any) -> dict[str, A
         expected_hash = hashlib.sha256(query.encode("utf-8")).hexdigest()
         if result.get("query_sha256") != expected_hash:
             return unavailable("rkb_tool_query_hash_mismatch", searches=searches, evidence=evidence, snapshot=snapshot)
-        result_snapshot = result.get("snapshot")
-        try:
-            current_snapshot_key = snapshot_identity(result_snapshot)
-        except (TypeError, ValueError):
-            return unavailable("rkb_tool_snapshot_invalid", searches=searches, evidence=evidence, snapshot=snapshot)
-        if snapshot_key is not None and current_snapshot_key != snapshot_key:
-            return unavailable("rkb_tool_snapshot_changed_within_run", searches=searches, evidence=evidence, snapshot=snapshot)
-        snapshot_key = current_snapshot_key
-        snapshot = dict(result_snapshot)
+        # Snapshot metadata is optional descriptive context. The caller has
+        # already executed this tool in the current model/Notebook run; passage
+        # identity and the result's same-run call IDs are the evidence contract.
+        # Missing or differing backup/manifest metadata must not reject usable hits.
+        observed_snapshot = snapshot_observation(result.get("snapshot"))
+        if snapshot is None and observed_snapshot is not None:
+            snapshot = observed_snapshot
 
         result_status = result.get("status")
         result_incomplete = result.get("result_incomplete")

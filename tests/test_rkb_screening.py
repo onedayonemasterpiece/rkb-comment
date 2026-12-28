@@ -180,7 +180,8 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
         }
 
     def _event(self, query, *, result_status="evidence_returned", evidence=None,
-               tool_status="completed", result_session="session-1", tool_id="tool-1"):
+               tool_status="completed", result_session="session-1", tool_id="tool-1",
+               snapshot=None):
         invocation_id = str(uuid4())
         result = {
             "codec": "rkb.local-search-result.v1",
@@ -189,7 +190,6 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
             "opencode_session_id": result_session,
             "opencode_message_id": "message-1",
             "opencode_tool_call_id": tool_id,
-            "snapshot": self._snapshot(),
             "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
             "result_incomplete": False,
             "limitation": "bounded_ann_recall_unverified",
@@ -203,6 +203,8 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
                 "bibliography": "Автор, 1890",
             }] if result_status == "evidence_returned" else [],
         }
+        if snapshot is not None:
+            result["snapshot"] = snapshot
         part = {
             "sessionID": "session-1",
             "messageID": "message-1",
@@ -221,7 +223,7 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
     def test_completed_same_run_tool_results_supply_exact_passage_ids(self):
         first = "история конкретного объекта в Кёнигсберге"
         second = "прежнее назначение здания и дата"
-        e1 = self._event(first, tool_id="tool-1")
+        e1 = self._event(first, tool_id="tool-1", snapshot=self._snapshot())
         e2 = self._event(second, tool_id="tool-2", evidence=[{
             "passage_id": "passage-2", "source_id": "source-2", "body": "Исторический факт."
         }])
@@ -230,6 +232,27 @@ class OpenCodeToolEvidenceTests(unittest.TestCase):
         self.assertEqual(result["available_passage_ids"], ["passage-1", "passage-2"])
         self.assertEqual(len(result["tool_invocations"]), 2)
         self.assertEqual(result["snapshot"]["dataset_version"], 42)
+
+    def test_same_run_evidence_does_not_require_snapshot_metadata(self):
+        query = "запрос к актуальной базе без backup metadata"
+        result = collect_rkb_tool_evidence(self._event(query), [query])
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["available_passage_ids"], ["passage-1"])
+        self.assertIsNone(result["snapshot"])
+
+    def test_snapshot_metadata_is_observational_not_a_consistency_gate(self):
+        first = "история конкретного объекта в Кёнигсберге"
+        second = "прежнее назначение здания и дата"
+        e1 = self._event(first, tool_id="tool-1", snapshot={"dataset_version": 7})
+        e2 = self._event(second, tool_id="tool-2", snapshot={
+            "dataset_version": 99, "manifest_sha256": "different"
+        }, evidence=[{
+            "passage_id": "passage-2", "source_id": "source-2", "body": "Другой фрагмент."
+        }])
+        result = collect_rkb_tool_evidence(e1 + "\n" + e2, [first, second])
+        self.assertEqual(result["status"], "ready", result)
+        self.assertEqual(result["available_passage_ids"], ["passage-1", "passage-2"])
+        self.assertEqual(result["snapshot"], {"dataset_version": 7})
 
     def test_empty_snapshot_missing_call_and_tool_error_never_become_not_found(self):
         query = "точный исторический запрос для объекта"
