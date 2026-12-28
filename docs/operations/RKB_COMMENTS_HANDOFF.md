@@ -2,6 +2,13 @@ CURRENT OVERRIDE — 2026-12-28T21:04Z — PG Steward window closed; v20 Kaggle 
 
 ## Owner correction — product repository and workspace boundary (2026-12-28)
 
+## RKB-MAIN-004 scope correction — 2026-12-28
+
+- `RKB-MAIN-004` is now `BLOCKED` in the canonical task index. Its former target `regional-knowledge-base` is superseded; its implementation belongs only in `rkb-comment`. The exact original request/job remain preserved, with delivery/executor terminality `UNKNOWN`; do not duplicate or write to upstream RKB.
+- Packet commit `c5b7f64621a8fa6c621b5d69f58c749a456ef2fd` (blob `e2122dbd1c01e0e9100260ffb1e62c2b7f3722b5`); parent `RKB-MAIN-002` override commit `05e2c33b13f881ad16b3e22ddc925e574b36fae3` (blob `fcfdbab2781c298585ce815b4d2bbe879175af52`); task index commit `0fab1270941d12716e381d2f2e39cce8482895f2` (blob `5a70ad790b71b59da8304d120f9495ea8ed53d33`).
+- The local `rkb-comment` clone is still absent. The one attempt to start a deterministic DevCoveer task returned `OpenCode localhost service is unavailable`; it did not create a task or make a filesystem change.
+
+
 - RKB Comments is an independent product. Its implementation code, monitor/crawler, Notebook, triage, provider adapters and product tests belong in `onedayonemasterpiece/rkb-comment` only.
 - `onedayonemasterpiece/regional-knowledge-base` is a separate upstream RKB product. Reuse its existing data, read-only Dataset/PostgreSQL interfaces, search algorithms and shared CLI contracts. Do not write RKB Comments product code or product-specific docs/tests into the upstream RKB repository. Any genuinely reusable upstream RKB change must have its own RKB scope and explicit authorization; do not use the upstream repo as the host application.
 - Canonical local RKB Comments checkout target is `/home/dev/projects/rkb-comment`. The 2026-12-28 sponsor inventory found no local checkout and DevCoveer `find_projects` could not resolve it. A separate clean clone is still required; do not substitute the upstream RKB checkout or one of its worktrees.
