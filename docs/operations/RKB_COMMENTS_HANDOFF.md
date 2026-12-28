@@ -1,3 +1,23 @@
+CURRENT OVERRIDE — 2026-12-28T22:15Z — PG CLI process protocol reverified; source-owned subprocess test and executor reservation remain unresolved
+
+## PG Steward — latest exact outcome
+
+- PG Steward START/TAKEOVER: Slack 1798496107.120669. Prior PG Steward relinquish: 1798495707.694909. This window owned only PG Steward sponsor scope and now relinquishes without successor.
+- Re-ran the existing persistent-process JSONL harness on exact upstream CLI source SHA-256 b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54. PASS: ready frame; valid request/result; malformed request error frame retains invocation correlation and does not kill the process; a second request runs in the same child process. The Karl Faber fixture returned source/document 3b415103-a921-4008-b5d6-b0d418b06588, passage c44b4edc-c544-5fe9-9d42-ad578af43485, printed pages 309/317, physical indexes 324/332.
+- Exact harness/bundle hashes and run details are appended in root Worklog commit 40b35e9f014abf702e092faa2f469cb1839bce02, new RKB_COMMENTS_WORKLOG.md blob d683028a8ae078610463c765ea480a6f10bc1433.
+- This remains mock-only: psycopg, QueryFilters, fused_search and BGE load_encoder are stubs. The harness is still outside the upstream source-owned tests. Existing unit suite receipt remains 19/19 PASS (operation op_7aa14473dcb03411dd385f2a); process subprocess round-trip is not yet a checked-in reproducible test. Status is CLI process/protocol mock-verified, NOT CLI READY FOR NOTEBOOK INTEGRATION.
+- Do not proceed to Notebook/Kaggle until the CLI-level test is recorded in its authorized source-owned test path and the explicit CLI-ready handoff is issued. This remains the user-requested sequence: CLI debug/result → CLI readiness → Notebook integration → real Dataset PostgreSQL acceptance.
+
+## Executor/write-scope reservation — unchanged
+
+- RKB-PG-001 remains DISPATCHED. Original one-shot request rkb-pg001-kaggle-direct-20261228T1930Z / job 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / chat 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b has no accessible current status (Job not found); that is UNKNOWN, not terminal no-write proof.
+- Existing exact read-only open request job 8f85cd61-9ee4-4f1b-8ed1-fe2c91413230 remains queued at last read. Do not duplicate it. A separate browser inspection of the original chat returned HTTP 403/Cloudflare before content; no challenge was bypassed and the temporary browser session was closed.
+- Original executor worktree/artifact/side-effect disposition remains UNKNOWN. Do not edit the reserved PG CLI/test worktree paths, Notebook or same kernel until an authoritative terminal no-conflict disposition releases the write scope. No source changes, Kaggle push/run/cancel, provider calls, DB/Dataset/VK mutation occurred in this window.
+
+Next action: recover the already-open exact read-only chat result or other authoritative executor terminal evidence. Once write scope is released, land the persistent-process regression in the source-owned CLI tests, run the focused suite, and issue explicit CLI-ready handoff. Product goal remains enabled and incomplete: goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T21:04Z — PG Steward window closed; v20 Kaggle mount error reverified; executor reservation remains UNKNOWN
 
 ## Owner correction — product repository and workspace boundary (2026-12-28)
