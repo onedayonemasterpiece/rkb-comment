@@ -230,7 +230,15 @@ Read-only Kaggle CLI candidate findings: `rkb-search-research` is a historical 2
 
 Next: poll only the exact RKB-FIOO-002 job and canonical Slack task claim; after claim, update lifecycle to `IN_PROGRESS` and review only the executor's isolated scope. Parent FIOO-001 original one-shot remains separate UNKNOWN. `goal_done=false`.
 
-All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
+### FIOO-002 blocked before edits — executor has no repository/worktree/Slack tooling — 2026-12-28T16:20Z
+
+One-shot executor `RKB-FIOO-002`: request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, job `bebbcc6c-8906-4375-b061-4897caf15242`, chat `6b328bae-ec24-83eb-a599-701d8776a188`, device `Фрегат`. It was delivered and model started (`16:18:05Z`) but reported terminal `model_status=blocked`, `execution=blocked` at `16:19:30.284Z` before edits.
+
+Exact summary: `/workspace` empty/no target repository checkout; DNS cannot resolve `github.com` / `raw.githubusercontent.com` (`curl exit 6`); no managed-worktree/git execution capability; no Slack posting tool. The executor could not read canonical packet or target AGENTS/docs, did not run offline audit, and made no edits, tests, commits, pushes or task claim.
+
+Task lifecycle is `RKB-FIOO-002=BLOCKED`: packet commit `3f20ce021c5ba7d390560ecfbc5d0a634fd94922`, packet blob `726b180495f474da4465d3a9f0e95fc5dcd8570a`; index commit `a141114051193a071b5bd287cbcd132b02b2d8c4`, index blob `7278c973f8d390245f933107cde2d42fdaf20342`. Preserve failed request/job/chat IDs; no duplicate or retry. A separate compatible code executor must be provided with authenticated GitHub access, isolated managed worktree/git execution and Slack posting. Only then return packet/index to READY from refreshed `main` and dispatch one new one-shot. The default desktop/Mаяк is online but occupied with current book-import work; no alternate compatible transport verified.
+
+Parent FIOO-001 remains open and separate; persistent product outcome is not complete. Next: owner-side executor capability provisioning, then exact task re-readiness/dispatch.All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
 
