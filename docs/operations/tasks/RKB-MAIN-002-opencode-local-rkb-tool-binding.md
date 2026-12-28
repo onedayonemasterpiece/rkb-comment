@@ -1,3 +1,7 @@
+## OWNER REPOSITORY OVERRIDE — 2026-12-28
+
+All RKB Comments product implementation (Main monitor/crawler code, Notebook source/build, OpenCode/Gemini/Gemma adapters, fixtures and tests) belongs in `onedayonemasterpiece/rkb-comment`. `regional-knowledge-base` is a separate upstream RKB product; this investigation may read/reuse its existing database, Dataset, search and shared CLI contracts, but must not place RKB Comments product code or product-specific docs/tests in that repository. The former Main-worktree references below describe historical/runtime evidence only, not an authorized product-code target. The linked implementation child RKB-MAIN-004 has been re-scoped by the new owner override at the top of its packet and is BLOCKED until a clean local `rkb-comment` checkout exists and its original Launcher reservation is reconciled.
+
 # OWNER SCOPE OVERRIDE — 2026-12-28 (supersedes the historical OpenCode-only / Main-mount acceptance below)
 
 This problem remains valid: the product needs a model-originated tool/function call that reaches the real RKB search implementation and returns passages/source IDs. The provider scope is now shared and provider-neutral: OpenCode, Gemini and Gemma can each be callers; OpenCode is not the sole provider or the mandatory center of the architecture.
