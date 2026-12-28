@@ -6,7 +6,7 @@
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** READY.  
+**Status:** DISPATCHED.  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
@@ -174,3 +174,18 @@ Do not change the Notebook or OpenCode workdir in this supporting-code task. Whe
 - Completion: exact branch/commit/HEAD, all changed paths, net diff lines, committed vs untracked state, focused pytest result/operation, and `[CHANGE RESULT]` in Slack. Sponsor performs readback/acceptance; this mock-backed adapter result is not live RKB retrieval acceptance or parent completion.
 
 **Devserver simplicity check:** one observed user-facing failure (Main triage has no model-originated RKB evidence); root component is missing OpenCode tool registration. Reuse the already installed MCP SDK and existing CLI, with one fake-child boundary test. Deliberately add no Node runtime, package, alternate search engine, production mock mode, persistent state, retry or new service.
+
+
+## New task-specific one-shot dispatch — 2026-12-28T17:01:36Z
+
+The Python MCP stdio implementation task was launched only after this revised packet and its READY row were committed to canonical main.
+
+- request_id: `rkb-main-004-python-mcp-stdio-20261228T1702Z`
+- job_id: `523293fd-5e43-4722-ade3-557a01945eea`
+- initial device: `Маяк`
+- initial delivery: `queued`
+- current chat_id/chat_url: not returned yet
+- exact status read: `queued`, execution `not_started`; do not duplicate this job.
+- Transition: `READY → DISPATCHED`. Do not mark `IN_PROGRESS` until the same job is delivered, model execution starts, and the executor posts `[TASK CLAIM RKB-MAIN-004]` in the canonical Slack thread.
+
+Historical Node/plugin attempt request/job remains preserved above and is not retried.
