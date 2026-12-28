@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2026-12-28T20:57Z — PG Steward result: v20 terminal Dataset-mount error; original executor remains UNKNOWN
+
+Launcher recurring-goal window/job: `bf491ebd-f440-43ff-b304-b16d91d916dc`.
+PG Steward START/TAKEOVER Slack `1798491217.119999`; substantive heartbeat `1798491300.565939`; RESULT/RELINQUISH `1798491454.085889`. This window relinquished PG Steward without successor. Global Driver was separately relinquished at `1798491031.256209`; FIOO remains unheld since `1798487044.413339`; no open FQO task is recorded. Next incoming window must independently re-audit roles and take only the unheld role(s); do not infer ownership from this task handoff.
+
+## PG-001 current product/runtime state
+
+- Canonical index on default `main`, blob SHA `21b24fd0db9d583fd688ccc62ca8831eafd825f5`; task remains `RKB-PG-001=DISPATCHED`. Sole one-shot request `rkb-pg001-kaggle-direct-20261228T1930Z`, Launcher job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b`. Earlier authoritative receipt proves SENT/model-started; current status lookup returns `Job not found`, not pre-delivery proof.
+- Same target `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`. Exact pushed v20 Notebook SHA256 `edce8808e015da3b39ff93fdf8df36bb27fe91e827d251f809cc8eeaae2c5d41`; metadata SHA256 `3c1d1063c9266c1db78f90f343c770c572a5d4e00c7d4ed77bc5b33433d6dc79`, attaching Dataset `zigomaro/rkb-pg-checkpoints`.
+- Fresh official DevCoveer CLI readback (argv-only; profile auto-resolved to `zigomaro`): status exit 0 → `KernelWorkerStatus.ERROR`; logs exit 0 confirm v20 receipt `observed_utc_epoch=1798487482.2861142`, `dataset_input_unresolved`, `kaggle_input=/kaggle/input`, immediate entries only `[[datasets,dir]]`, no `base-manifest.json` candidates, Dataset/DB mutations both 0. Papermill failed in In[1] with `RuntimeError: dataset_input_manifest_not_unique`. Files exit 0 still lists only v19 outputs (09:57 UTC), no v20/v21 artifacts.
+- Therefore v20 fails before PostgreSQL startup/open and before shared RKB CLI. No Dataset-backed query, passage/source/page IDs or same-turn model result exist. This is a concrete Kaggle-runtime failure, not a local DevCoveer storage issue. Do not revive local blob download, scratch-root investigation, restore/replay/parity/export gates.
+- Hypothesis: the mounted `/kaggle/input/datasets` directory may be a symlink whose descendants are missed by recursive `Path.glob`. Counterargument: it may be a real empty directory or a different layout. Cheapest distinguishing test inside Kaggle, after reservation release: inspect `is_symlink()`, `readlink()`/resolved target and bounded nested listing; discover the manifest from observed layout and use symlink-following traversal only if warranted.
+
+## Original executor reservation — do not duplicate or self-execute
+
+- Original one-shot is still the only delegated task. Task-specific claim/result and executor write-scope release are UNKNOWN.
+- Exact read-only reply job `1adead02-cdd4-4bd6-89b8-0421c1e9805e` reached status `read` at `2026-12-28T20:55:21.990Z`, but browser inspection returned `frame_messages=0`, `inaccessible_frames=1`, `reply_text=null`, `last_user_text=null`. Chat inventory still identifies the original chat/source job. Non-mutating open job `9e1644d6-a4cc-4b4d-b80e-4795f0ab4d87` remained QUEUED at last read. No PG-001 task-specific claim/result appeared in the active Slack thread.
+- Distinguish provider operation terminality (v20 ERROR) from original ChatGPT executor terminality (UNKNOWN). Do not touch the exact PG worktree/Notebook, continue the original chat, push v21, create a second executor, or infer release from the provider ERROR. The exact worktree baseline/dirty inventory remains the previous readback in the prior override; refresh only after a readable executor terminal no-change/no-side-effects result or a task-specific claim changes the ownership evidence.
+
+## Next action and durable evidence
+
+1. Reconcile only the exact original chat/job when its readable state changes; require task-specific claim/result or authoritative terminal no-change/no-side-effects evidence before releasing its reservation.
+2. Then sponsor performs the smallest Notebook-only mount-discovery correction, one distinguishing regression and one genuinely changed candidate on the same Kaggle kernel/Dataset. Follow the exact accepted push/run operation to terminal output. Dataset-backed acceptance still requires several real read-only shared-CLI searches with book/document IDs, passage/source IDs, pages/locators/provenance, plus model-originated same-turn calls through OpenCode, Gemini and Gemma.
+3. Root Worklog append is committed on canonical `main`: commit `660b56505c89dd16238ae3134c0bc71b23dc5d1e`, content blob `c4d4b571b7e7bd9a6f5f2d71d889e9db7c7160cc`. Slack RESULT permalink: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798491454085889?thread_ts=1798468236.395289.
+4. No source/worktree/Notebook edit, tests, new Kaggle push/run/cancel/retry, local Dataset blob download, DB/Dataset/VK mutation, provider inference, raw credential access, controller/ACL change, PR merge or deploy in this window. Product acceptance remains open; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T20:42Z — PG Steward: v20 terminal Kaggle ERROR before PostgreSQL; mount discovery unresolved
 
 Launcher persistent-goal window/job: `4c47bb47-3064-4472-9c56-47d111bdfdbe`. PG Steward-only START/TAKEOVER and sponsor claim Slack `1798490158.990289`; heartbeat `1798490282.874269`. Previous PG Steward explicitly relinquished without successor at `1798489105.905949`. Global Driver/Main-002, FIOO and FQO were not taken by this window.
