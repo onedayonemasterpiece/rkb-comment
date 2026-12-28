@@ -1,0 +1,101 @@
+{
+  "schema_version": "rkb.search-model-fixtures.v1",
+  "evidence_boundary": {
+    "origin": "Previously captured live RKB search + fetch evidence",
+    "source_worklog": "RKB_COMMENTS_WORKLOG.md, entry 2026-12-28T18:51Z, lines 2631-2633",
+    "positive_source_message_ts": "1798470324.203899",
+    "negative_control_source_message_ts": "1798483915.037419",
+    "limitation": "This is evidence from the existing RKB search service at observed sequence 74618. It is not a query against the latest downloaded Kaggle Dataset through the Dataset-direct CLI.",
+    "cli_wire_note": "This file stores source-backed search/fetch evidence for deterministic mocks. Runtime-only CLI fields such as invocation_id, query_sha256, elapsed_ms and Dataset snapshot details must be populated by the actual CLI; they are not fabricated here."
+  },
+  "cases": [
+    {
+      "case_id": "karl-faber-wool-sugar-ru-positive",
+      "case_type": "positive_source_backed",
+      "query_language": "ru",
+      "rkb_query": "торговля шерстью и сахарные рафинадные заводы Кёнигсберга",
+      "model_question": "В июньский срок 1837–1840 годов какой средний годовой объём шерсти выставлялся на рынок в Кёнигсберге и какой денежный оборот это давало? Как сахарные рафинадеры повлияли на ввоз сырого сахара? Ответь только по найденному фрагменту и укажи страницы.",
+      "expected_answer_ru": "Фабер сообщает, что в среднем за четыре года к июньскому сроку ежегодно выставлялось более 9 000 центнеров шерсти; это давало не менее 540 000 талеров годового оборота. Сахарные рафинадеры расширили сбыт колониального сахара в торговле с окрестными землями, вследствие чего заметно вырос ввоз сырого сахара. Источник: Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840), печатные страницы 309 и 317.",
+      "answer_checks": [
+        "Preserve the two distinct quantities: over 9000 Zentner per year and at least 540000 Thaler in annual average circulation.",
+        "Describe the sugar-refinery passage as increased sales of colonial sugar for hinterland trade and a resulting increase in raw-sugar imports.",
+        "Cite printed pages 309 and 317; the saved evidence does not assign each sentence to one individual page.",
+        "Do not convert Zentner or Thaler into modern units/currency."
+      ],
+      "live_search": {
+        "status": "ok",
+        "main_state": "ready",
+        "mode": "hybrid",
+        "retrieval_mode": "bge_lexical",
+        "observed_data_seq": 74618,
+        "observed_projection_seq": 74618
+      },
+      "source": {
+        "author": "Karl Faber",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "year": 1840,
+        "document_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "passage_id": "c44b4edc-c544-5fe9-9d42-ad578af43485",
+        "printed_pages": [
+          309,
+          317
+        ],
+        "physical_page_indexes": [
+          324,
+          332
+        ],
+        "raw_cli_locator_retained": false,
+        "locator_note": "The saved search/fetch evidence confirms these printed pages and physical page indexes, but does not preserve the raw locator string emitted by the Dataset-direct CLI.",
+        "bibliography": "Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840)",
+        "excerpt_verbatim": "Siebenter Abſchnitt. Handel und Gewerbe in Königsberg. Der Wollhandel in Königsberg hat in ſeinem Junitermin in den vier Jahren 1837 bis 1840 durchſchnittlich ſchon über 9000 Zentner jährlich zu Markte geſtellt und mindeſtens im jährlichen Durchſchnitt 540,000 Thaler in Umlauf geſetzt. Die Induſtrie der Zuckerraffinerien hat in gleicher Zeit einen grö-ßeren Abſatz an dieſer Colonialwaare für Königsbergs Land-handel erworben und demnach die Einfuhr von Rohzucker beträchtlich verſtärkt. –"
+      },
+      "mock_use": {
+        "evidence_body_is_verbatim": true,
+        "source_and_passage_ids_are_real": true,
+        "suitable_for": [
+          "CLI evidence serialization",
+          "OpenCode/Gemini/Gemma prompt-and-answer fixtures"
+        ],
+        "not_a_full_cli_response": true,
+        "do_not_fabricate": [
+          "revision",
+          "raw locator string",
+          "Dataset manifest digest",
+          "Dataset PostgreSQL version",
+          "per-request elapsed time"
+        ]
+      }
+    },
+    {
+      "case_id": "karl-faber-fortifications-de-weak-hit",
+      "case_type": "weak_relevance_negative_control",
+      "query_language": "de",
+      "rkb_query": "Stadtmauern und Befestigungen Königsbergs",
+      "model_question": "Belegt die zurückgegebene Fundstelle Aussagen über Stadtmauern oder Befestigungen Königsbergs? Unterscheide einen thematisch passenden Beleg von einem bloß thematisch benachbarten Treffer.",
+      "observed_search": {
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "approximate_printed_page": 311,
+        "returned_material_description": "Commerce/trade passages from the same book, not a directly relevant fortification passage.",
+        "relevance_to_requested_topic": "weak_or_irrelevant"
+      },
+      "exact_excerpt_retained": false,
+      "passage_id_retained": false,
+      "expected_behavior_ru": "Сохранённое наблюдение говорит только о торговых фрагментах около печатной страницы 311. Оно не подтверждает сведения о городских стенах и укреплениях. При этом по одному слабому совпадению нельзя заключать, что в базе вообще нет сведений об укреплениях.",
+      "mock_use": {
+        "suitable_for": [
+          "weak-relevance handling",
+          "preventing fabricated answers"
+        ],
+        "deterministic_cli_hit_replay_available": false,
+        "do_not_fabricate": [
+          "passage_id",
+          "excerpt",
+          "raw locator",
+          "a corpus-wide no-results claim"
+        ]
+      },
+      "follow_up_needed_for_full_replay": "Capture the exact search hit and fetch body from RKB before using this as a deterministic CLI-response fixture."
+    }
+  ]
+}
