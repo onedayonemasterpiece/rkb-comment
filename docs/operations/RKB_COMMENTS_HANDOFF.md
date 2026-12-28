@@ -1,56 +1,32 @@
-CURRENT OVERRIDE — 2026-12-28T17:38:48Z — Global Driver / Main-002: OpenCode local MCP wiring boundary confirmed; current window roles relinquished
+CURRENT OVERRIDE — 2026-12-28T17:39Z — PG Steward takeover result: no registered scratch volume; capacity/authority blocker confirmed
 
-Launcher persistent-goal window/job: dde52eaf-4ec5-43db-a690-564f3a8786b8.
-Primary role: Global Driver sponsor for RKB-MAIN-002 (Slack task claim 1798478970.218609; last substantive evidence 1798479264.946549). Temporary independent sponsor coverage was also taken for PG Steward / RKB-PG-001 and FIOO at window START 1798478486.716099; no task executor claim transfers either role. FQO has no open task and was not taken. Final RESULT/HANDOFF/relinquish Slack ts 1798479555.873089 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798479555873089?thread_ts=1798468236.395289). At window exit, Global Driver, PG Steward and FIOO are each relinquished without successor; next window must reconcile the compact thread and assign only the appropriate oldest unheld role. No role is marked completed by this handoff.
+Launcher persistent-goal window/job: c8f0a8d3-2929-4bd0-9090-0505cfa7dac9. Role scope in this window: PG Steward / RKB-PG-001 only. START/TAKEOVER Slack 1798479415.573589; host evidence heartbeat Slack 1798479498.347069. The PG Steward sponsor role is relinquished without successor at the RESULT/HANDOFF message in the compact thread. Do not infer transfer of PG task ownership or role ownership to another executor.
 
-## Global Driver — Main / RKB-MAIN-002
+## Exact host storage / authority result
 
-Main target is Kaggle kernel zigomaro/rkb-vk-comments-monitor, ID 154177798. Exact official read-only RKB Kaggle route was exercised in this window:
-- project regional-knowledge-base, profile/username zigomaro, cwd /home/dev/projects/regional-knowledge-base
-- argv: kernels status zigomaro/rkb-vk-comments-monitor
-- exit code 0; stdout: KernelWorkerStatus.COMPLETE.
+- Resolved host binding: codex-devcoveer-mcp, /home/dev/projects/codex-devcoveer-mcp. Host inventory at 2026-12-28T17:37:22.359242Z reports exactly seven registered roots: codex_sessions, codex_worktrees, home_codex, home_local, projects, runtime, source. There is no separate scratch-root registration.
+- Host resources at 2026-12-28T17:37:29.755347Z: all seven roots share one filesystem, total 136,741,064,704 B and free 9,671,802,880 B; MemAvailable 984,195,072 B, SwapFree 562,077,696 B. This is below the approximately 20 GB temporary space needed for a new 9,238,497,280-byte Dataset archive plus extracted PostgreSQL data and headroom while retaining the old invalid artifact.
+- Host-action describe exposes only artifact_maintenance, daemon_reload, delete_registered_file, restart_service, root_git_sync_exact, run_profile, service_action and write_registered_file. No mount/provision/register-scratch action is available in this binding. No host mutation, deletion, download or workaround was attempted.
+- Previous failed Dataset artifact is preserved unchanged and invalid: 10,096,232,448 B, SHA256 265443c298b37703beb4d9943344a3f1d854613c4262fb9a030d1a1ba2facaa8; .kaggle-partial marker 73 B. Not extracted, queried, replaced or deleted.
 
-Classification is RUN COMPLETE for the existing crawler/triage execution; BLOCKED for the product outcome. The verified /37 run has rkb_search_requests=0 and opencode_rkb_model_request_attempts=0; it does not prove a model-originated RKB CLI call or returned passages/source IDs in that model turn. Its retained log SHA256 is cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f. Runtime in that log is OpenCode v2.6.7, model opencode/big-pickle, environment Kaggle, no API key supplied.
+## PG-001 disposition
 
-Physical Main worktree was read-only refreshed:
-- /home/dev/projects/regional-knowledge-base, branch main
-- HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f
-- tracked workspace digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a
-- pre-existing dirty tracked paths: AGENTS.md, src/regional_knowledge/server.py, tests/test_rkb_contour_import_mcp_contract_20261023.py
-- numerous pre-existing untracked .devcoveer/runtime-tmp/** artifacts.
-All were preserved; this window made no source changes. The tracked digest matched the existing task checkpoint.
+RKB-PG-001 remains BLOCKED solely on provision/exposure/registration of an existing separate scratch volume with at least approximately 20 GB free. The owner-directed Dataset-direct contract remains intact; no restore, journal, pg_verifybackup, generation/sequence parity, version/hash, code-export or ACL gate was revived. Existing provider-neutral CLI and 19/19 focused tests are unchanged and are not live Dataset acceptance. No PG worktree edit, test, DB/Dataset mutation, local PostgreSQL startup or CLI query occurred.
 
-A fresh read-only Kaggle source pull was inspected at .devcoveer/runtime-tmp/main-002-source-pull-20261228T1449Z/rkb-vk-comments-monitor.ipynb: 282,422 bytes, SHA256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95; metadata identifies kernel 154177798 and kernel_sources=[]. The current source creates OPENCODE_WORKDIR = /tmp/rkb-opencode-triage, rejects a symlink, removes an existing directory with shutil.rmtree, then recreates it. The pulled Notebook has no mcp.servers configuration. It defines the local search bridge/binder and screening functions, but the verified /37 run made no RKB search requests or model-side RKB calls. The actual workdir is therefore empty of the needed project MCP registration after startup; an adapter file alone is insufficient.
+Next product action: a host operator with the required storage administration authority exposes/registers an existing separate scratch volume with ≥~20 GB free; then perform one clean official authenticated zigomaro Dataset download to a new path, minimal PostgreSQL extraction/start, and several actual read-only shared-CLI queries returning passages/source IDs/locators.
 
-The exact current Main src/regional_knowledge/server.py is already dirty in the shared worktree and was not modified. It defines KnowledgeMCPServer and uses streamable_http_app under the app's HTTP server on 127.0.0.1:8000; it is not the proposed small Python stdio adapter and should not be repurposed or mutated as part of this child task.
+## Cross-role / exact Launcher state
 
-## Main integration sequence / task delivery
+- At START, Global Driver evidence 1798479264.946549 was still live (~148 s old); Main-002 sponsor scope was not taken. At the end of this window, re-evaluate its age from the exact numeric ts; no Main files/kernel or Main-004 task write scope was touched.
+- FIOO latest substantive evidence at START was 1798478864.063089 (~549 s old); no FIOO takeover was bundled into this PG window. Read-only preflight job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a is now sent / execution unconfirmed, chat 6b329af2-641c-83eb-96d1-7fab6bb05625. It is not a task claim or implementation result.
+- FIOO-001 job 45e8ba40-ae71-4248-9945-df21b6fa3f88 and Main-004 job 523293fd-5e43-4722-ade3-557a01945eea each return Job not found on exact status lookup. Preserve both as delivery UNKNOWN; this does not prove unsent. No retry/duplicate.
+- FQO has no open task; it was not taken. Next arriving window should independently reconcile the four roles and exact current jobs; FIOO is the oldest unheld role in the evidence available here and should receive independent coverage, polling only the existing read-only preflight job.
 
-The existing child RKB-MAIN-004 remains the only dispatched adapter implementation task; its packet/index are already DISPATCHED. Exact one-shot:
-- request ID rkb-main-004-python-mcp-stdio-20261228T1702Z
-- Launcher job 523293fd-5e43-4722-ade3-557a01945eea (device Маяк).
-- Exact chatgpt_task_status returned Job not found; chatgpt_reconcile returned Reconciliation requires an existing start/continue job; no state was changed. This does not prove the delivery was unsent. No repeat delivery, self-execution, source edit or task claim was made; no [TASK CLAIM RKB-MAIN-004] is present in the compact thread.
-- Main-004 remains DISPATCHED; await authoritative delivery/model-start/task-specific claim and then sponsor acceptance of its three-file adapter/fixture/test scope.
+## Durable evidence
 
-After Main-004 is accepted and its exact adapter source pin is known, the next separate Notebook integration task must make the accepted adapter visible to the actual model turn: after the existing /tmp/rkb-opencode-triage cleanup/recreation, write one local OpenCode MCP server config pointing at the adapter and the shared RKB CLI, before the first opencode run. The supported OpenCode local-server contract is mcp.servers, stdio command, and codemode:false for direct native tool visibility (server rkb, tool search exposed as rkb_search). A custom config path via OPENCODE_CONFIG is supported. Because the runtime is v2.6.7, an older v2.3.2 project-config issue is only a counterexample, not proof of failure; acceptance must inspect the exact runtime's MCP discovery (e.g. opencode mcp list) and then prove same-turn tool invocation/result. Do not equate config-file creation with live integration.
-
-## PG Steward — RKB-PG-001
-
-PG remains BLOCKED on the exact host storage capability, not a restore/parity prerequisite. Last retained registered-root evidence: seven roots all share one filesystem, ~9.6 GB free; a clean 9,238,497,280-byte Dataset blob plus ~9.236 GB extracted database needs about 20 GB including safe headroom. No distinct registered scratch volume exists in the last observed inventory. No new Dataset download, extraction, PG startup, DB write or PG worktree operation was made in this window. Next smallest action is external host-operator registration of an existing separate scratch volume with at least ~20 GB free; then perform one official Dataset download to a new path and readonly direct CLI queries.
-
-## FIOO — Gemini/Gemma
-
-Source-backed read-only research confirms events-bot-new/google_ai/client.py blob 93307d8ccc74fb278dc65f4bb7b862590fb2f156 drops structured function_call parts in _extract_text (it only returns text, excluding thought parts), causing tool-only replies to enter the empty-response path. Existing fake SDK tests blob 3dd19e492dbd778b3727ad2e3b807a6606de6bcd already provide an injectable response seam; official Python GenAI SDK source confirms the function-call representation is candidates[].content.parts[].function_call with name/args/id. The existing code path is Gemini Developer API (new_sdk.Client(api_key=...)), not proven Cloud MaaS/Vertex. Static six-alias config and migration rows do not prove active runtime quota/accounting; no secret values were accessed and no provider calls were made. Gemini 3.5 Flash-Lite's malformed/pseudo-tool output reports remain a reliability counterexample requiring live structured-call validation, not a provider SLA.
-
-The sole read-only executor capability preflight remains its exact already-sent job:
-- request rkb-fioo-preflight-fregat-20261228T1709Z
-- job 71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a
-- chat 6b329af2-641c-83eb-96d1-7fab6bb05625
-- latest exact read: sent, execution unconfirmed, no final model result. A separate read-reply job 99b69a76-9051-425d-8053-062cf82b7cb7 later returned Job not found. Do not repeat either delivery. Parent RKB-FIOO-001 is still DISPATCHED/UNKNOWN (job 45e8ba40-ae71-4248-9945-df21b6fa3f88); RKB-FIOO-002 is still BLOCKED pre-edit pending a proven executor/worktree/Slack-read capability.
-
-## Exit / safety
-
-No task-index lifecycle transition. No source or Notebook edits, tests/builds, new service/config write, provider inference, raw secret read, controller bypass, DB/Dataset/VK mutation, Kaggle push/run, PR merge/deploy or ACL change. Existing dirty/untracked workspace state was preserved. The next actionable core work is Main-004 exact delivery reconciliation + sponsor acceptance, then a separate Notebook local-MCP wiring task and actual same-turn acceptance. PG scratch storage and FIOO executor/preflight remain independent open P0s. goal_done=false.
+- Root Worklog append committed on canonical main: commit 6ab7329eedbf3341eae72c15fd83ac62413ddb71; new blob a84d14cb0f121c94d6bf70e45a514276b8ee3609.
+- Compact Slack evidence: START 1798479415.573589; PG storage heartbeat 1798479498.347069. Final RESULT/HANDOFF ts is recorded in the root Worklog after posting.
+- Task index lifecycle unchanged: RKB-PG-001 remains BLOCKED. Persistent goal remains enabled and unaccepted: goal_done=false.
 
 ---
 
