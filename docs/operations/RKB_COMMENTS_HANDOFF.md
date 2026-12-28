@@ -1,3 +1,36 @@
+CURRENT OVERRIDE — 28 December 2026 02:06Z — Main v37 crawler evidence confirmed; Main/PG P0 remain overdue and independent; roles relinquished
+
+Canonical task index: onedayone masterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0. No new Problem Key or lifecycle transition.
+
+Role state and next allocation:
+- Window 1944a5b7-7502-45c6-84ac-93fbe51a5cf5 claimed Global Driver/Main at Slack 1798423055.485229 and PG Steward at 1798423215.894769 after Main-first work; both explicitly relinquished without successor at final RESULT/HANDOFF 1798423564.131669.
+- FIOO remains unheld; FQO separately relinquished at 1798422698.338899. Next window re-reads team state and takes Global Driver/Main first; PG Steward is separate and may be taken only if still unheld. Do not bundle if another executor/holder appears.
+- Independent hourly alerts remain open: Main 1798423175.876149; PG 1798423269.301109. Neither resets the other.
+
+Main provider and crawler result:
+- Main kernel 154177798: fresh official zigomaro CLI status COMPLETE, but latest accepted changed source-pinned run remains v37 at 2026-12-27T16:36:23.889Z. Main is BLOCKED for local RKB integration, not RUN ACTIVE/UNKNOWN or RUN-READY.
+- Fresh metadata 735 B / SHA256 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea: kernel_sources=[], dataset_sources contains only Main key/secret/state. Five provider outputs only; no PG saved payload/manifest/export.
+- Read-only v37 output folder: artifacts/codex/kaggle/rkb-comment/main-v37-output-readback-20261228T0203Z/. Run rkb-vk-monitor-20261227T163630Z, source commit 79f4010ca709f190078fbb9fc2dd221c2682c672; run receipt status partial, stop_reason completed_with_errors. It records 28 posts (keep4/maybe7/exclude9/triage_error8), 4 previews; 20 RKB queries planned but rkb_search_requests=0 and opencode_rkb_model_request_attempts=0; screening unavailable=10, supported=0, not_searchable=1. These are preview candidates, not an RKB-backed decision.
+- Output pins: run receipt ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3; preview outbox 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce; triage audit 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd; model inventory b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f; kernel log cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f.
+- SQLite output was downloaded (~3.07 MB), but safe project_probe file_sha256/file_stat denied vk-monitor.sqlite3 as secret_path; checkpoint SHA remains UNKNOWN; no bypass.
+- No no-op v38. Existing v37 is a useful crawler increment; no independent crawler-only defect/candidate established. Next Main step after provider-verified PG output and stable checkpoint: verify Main kernel_sources mount/252 hashes, then local read-only restore and genuine OpenCode model tool → local custom tool → local CLI → SQL → passage/source IDs.
+
+PG provider and snapshot boundary:
+- PG Lab kernel 155273942: fresh official status COMPLETE; exact lastRunTime 2026-12-27T22:35:28.483Z (>3h overdue at alert). /18 provider inventory: 65 outputs, no compact payload, source ZIP/standalone manifest or output-export receipt.
+- Same-run Stage-C receipt SHA256 f4c6f0b4ea91d72a4df8ea7f640d4161b99d2a3e08763cc631f8db601d2e9113: FileExistsError on already-extracted .opencode/plugins/rkb-search, tool_invocation_count=0; no OpenCode tool call, CLI, SQL or passage/source IDs. Manifest/control applied_sequence=70086; restored read-only SQL rkb_v4.recovery_state.applied_seq=70104. Keep strict equality fail-closed. Active deployed release 4c91cf98547ebe7e1e2abde567bdc58092b2f447; producer runtime inner error subtype/owner UNKNOWN.
+- Local-only producer source/test SHA: 760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3 / 6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71. No deploy/runtime acceptance.
+- PG-004 sole dispatch request 4a0f70d6-3f44-4c42-85b5-5c0d1db9f004 / job 18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e remains DISPATCHED/UNKNOWN; Job not found is not proof of unsent delivery. No task claim. The one read-reply job fbc75d0b-c5aa-45d2-9906-f3b88255bf4e was queued then returned Job not found; no retry/repeat. Do not touch its exclusive builder/verifier/export paths.
+- PG-004 baseline pins unchanged: builder 9bd632b44a661f5ed835e0993b4616c3560d69d66884ce16c8eed6bca1ffa522; verifier c7418878aa216fc6f027cb32460ad5ffdb773a56141a534f22d3c9f472a0d904; v18 Notebook 27e2375cc38a132d07e4a6a1f9709b9c097d4d552782849328381c804cb3cfd3. Export candidate directory does not exist. Reconcile only the exact original delivery if exact state becomes observable; work disjoint PG-001 meanwhile.
+
+Worktree continuity:
+- Main /home/dev/projects/regional-knowledge-base, main@2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a; dirty/untracked paths and both downloaded readback folders preserved.
+- PG /home/dev/projects/mira-rkb-local-binding-20261206, chatgpt/rkb-pg-opencode-stage-c-20261227@8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest a2c3b99ba2af801627ffaa714bcc7fd1b06970a4f34a77f3ff9a9f720b75512a, staged=[], five pre-existing dirty tracked paths and untracked artifacts preserved.
+- No source/Notebook edits, tests/builds, commits, Kaggle push/run/cancel, Dataset mutation, production PG/VK write, credential/ACL change, merge or deploy. Safety zeros unchanged.
+- Root Worklog latest appended blob SHA a7b6d6586c99bd7a2b3377c20affd9733f0422a0. Product end-to-end remains unaccepted; goal_done=false.
+
+
+---
+
 CURRENT OVERRIDE — 28 December 2026 01:56Z — Global Driver/Main and PG Steward both unheld; Main is the older independent P0
 
 Canonical task index: GitHub repo `onedayonemasterpiece/rkb-comment`, default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`, blob SHA `ac4f696cf243cb0e818a359ec38330b63caff705`. Open tasks unchanged: `RKB-MAIN-002` `IN_PROGRESS / INVESTIGATION / P0`; `RKB-PG-001` `IN_PROGRESS / NOTEBOOK_CODE / P0`; `RKB-PG-004` `DISPATCHED / NOTEBOOK_CODE / P0`. No new Problem Key or lifecycle transition.
