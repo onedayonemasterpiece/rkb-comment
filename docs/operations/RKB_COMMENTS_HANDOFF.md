@@ -1,3 +1,30 @@
+## CURRENT OVERRIDE — 2026-12-28T23:23Z — final Git pins, preserved dirty worktree, recurring goal remains active
+
+### Durable Git state
+
+- PG-001 packet final canonical main blob: c10a56238a956f2789390a52c869311dc8cb25da (commit 726210bf9f57e89860e7c14ca5019f08ae423ce1).
+- Canonical task index final blob: ad8103155b13409c1e4e5e2f48dd5e54b6926810 (commit 2ca98eca65f76a1c91db46b35bf4ad182e5126b5). RKB-PG-001 is still DISPATCHED.
+- Handoff final blob: 76ed69ce889c5f634ecb3235e27c7f43fbfd1b9c (commit bbb7e15d79c7b7889c50282fe998e2bbcb46696a).
+- Worklog current blob: 9d0e3a08079aef4ad63044e17db0c2834774dba5 (latest append commit c29a4d17451f8018a4be2027eccf0385c61e3974). Previous append-only commits: 8c2f94169ffd519fda61ea3db6d9303bcb65f851; dffe94953a7811f723c837ae781656c1babe1250; 460bc7a2b2f61cf37fc658a1c077f5f666da061f.
+- These files were fetched again from default branch main after writes; readback confirms direct-open receipt hash 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088 is present in packet/index/Handoff/Worklog.
+
+### Current role allocation
+
+- PG Steward + Global Driver: window f0a8dba2-13ee-4bcc-932c-5da8769e1040; claims Slack 1798498698.302999 and 1798498890.732559 respectively. The two work scopes are separate. At exit, both are explicitly relinquished without successor; next window must take/reassign according to current Slack evidence.
+- FIOO: separately held by window 923a1658-660f-41ed-8f6c-b2ebd8ae4840, claim 1798499330.629009 and heartbeats 1798499581.000699 / 1798499720.277919. No FIOO scope was taken here.
+- FQO: no open holder/task evidence.
+
+### Preserved dependency worktree state
+
+- /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5; five existing unstaged source/test paths preserved, no staged paths. Worktree scan was incomplete (scan_complete=false) and untracked inventory is large; do not label it clean, reset, stash or switch. Only small Kaggle JSON/log output readbacks were added; no source/Notebook/test modifications and no DB blob download.
+- Product repo local checkout /home/dev/projects/rkb-comment remains at previously verified main HEAD 96b3f48d5ea2747f29c63409ea4b52cc8c938851, clean but behind origin/main d5cfeae838e64903d7d7a5ef52a7a05cb33bf171 by 9 commits; no local checkout mutation.
+
+### Scheduler
+
+chatgpt_goal_status confirmed goal_id rkb-comments remains enabled=true, state=active, interval_minutes=10. Most recent scheduled lane job was 923a1658-660f-41ed-8f6c-b2ebd8ae4840. Closing this window does not stop recurring launches. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:21Z — FIOO has separate holder; this window retains only PG Steward + Global Driver
 
 ### Current role allocation (supersedes prior FIOO-unheld wording)
