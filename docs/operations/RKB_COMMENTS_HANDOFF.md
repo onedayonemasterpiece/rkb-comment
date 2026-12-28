@@ -1,4 +1,36 @@
-CURRENT OVERRIDE — 2026-12-28T19:20Z — PG Steward: Dataset-direct runtime blocked by absent registered scratch root
+CURRENT OVERRIDE — 2026-12-28T19:31Z — OWNER CORRECTION: DevCoveer mocks, Kaggle DB runtime; no local scratch blocker
+
+Owner correction is binding and supersedes the older 19:20Z PG handoff below.
+
+## Two independent execution lanes
+
+1. **DevCoveer local development:** implement/test shared RKB CLI adapters and contracts with mocks. Use the actual captured live RKB Search/fetch result as a golden fixture; mock OpenCode's child-process boundary and Gemini/Gemma SDK function-calling transport. Existing CLI focused contract suite is 19/19 PASS; live Karl Faber fixture is ready (document/source `3b415103-a921-4008-b5d6-b0d418b06588`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, printed pp.309/317). This is not yet a local CLI golden-fixture test. No local PostgreSQL/BGE, no 9-GB Dataset blob download to DevCoveer, no scratch-root provisioning/storage investigation.
+2. **Kaggle real acceptance:** attach latest `zigomaro/rkb-pg-checkpoints` to existing PG Lab kernel `155273942`; read/use its files inside Kaggle Notebook compute; perform only minimum mechanical PostgreSQL opening/startup there; run the shared read-only RKB CLI and collect real Russian/German/English passages, source IDs, locators and provenance. DevCoveer official Kaggle CLI can push/run/status/read back the Notebook, but must not download the DB blob onto its own filesystem.
+
+The prior PG-001 conclusion “BLOCKED because DevCoveer has no registered scratch root” was caused by the wrong execution location. It is superseded, not a Kaggle failure. No actual Kaggle-side Dataset open/download failure has been demonstrated after the correction. Preserve the previous local partial blob and receipts as wrong-location historical evidence; do not retry, extract, overwrite or clean it. Only a concrete error inside the Kaggle Notebook runtime can block the Dataset path.
+
+## Active PG-001 dispatch
+
+- Existing PG-001 packet and index are corrected to Kaggle runtime execution.
+- One-shot request: `rkb-pg001-kaggle-direct-20261228T1930Z`; job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`; device **Маяк**.
+- Latest Launcher read when this override was written: `QUEUED / not_started / chat_id=null`. Do not misreport as already model-started; poll this exact job only. Its write scope is PG-001's existing PG worktree/Notebook/kernel. Other windows must choose disjoint scopes.
+- Required result: actual changed PG Lab Notebook candidate, official push/run receipts, terminal status/output/logs and real CLI passage/source/page results, or exact Kaggle-side error. A status/doc-only result is not completion.
+
+## Main/mock-first routing
+
+- Existing `RKB-MAIN-004` design packet exists on canonical main. Its prior design-only job `a212f581-967d-477d-8867-7e54f8959cf7` is delivery UNKNOWN; do not duplicate it.
+- Existing implementation request/job `rkb-main-004-python-mcp-stdio-20261228T1702Z` / `523293fd-5e43-4722-ade3-557a01945eea` is also delivery UNKNOWN (`Job not found`); do not duplicate or claim it was never sent. Main .venv's Python MCP stdio capability has been confirmed; absence of local Node/OpenCode runtime alone is not a blocker. Executor must use the existing Python MCP stdio route and fixture-backed mock tests where it is authorized.
+- Gemini/Gemma remain active through the six existing .env keys and existing shared controller. Do not request new keys, expose secret values or bypass limits. `RKB-FIOO-002` has its separate existing task/write boundary; do not duplicate while its delivery/worktree disposition remains unresolved.
+
+## Product scope exclusions
+
+No Publisher investigation, restore/recovery, journal replay, `pg_verifybackup`, sequence/generation parity, manifest/source-control parity, controller attestation, code-bundle export/`kernel_sources`, OAuth/ReadAuthority/SharedReadAdmission/public_search, user ACL or additional book-data authorization is required. Reuse existing `fused_search` through one shared provider-neutral CLI. SQL remains read-only. No VK writes, raw secrets, Dataset mutations, controller bypass, merge or deploy.
+
+Persistent goal `rkb-comments` remains enabled and `goal_done=false`. The current product outcome is not accepted until Kaggle Dataset-backed CLI retrieval and same-turn model-originated calls from each connected provider are demonstrated.
+
+---
+
+HISTORICAL HANDOFF — 2026-12-28T19:20Z — PG Steward used wrong DevCoveer download location; scratch-root blocker superseded
 
 Launcher persistent-goal window/job: `66daceac-34a8-45eb-a0d2-5a3e66c41dab`. PG Steward-only START/TAKEOVER: Slack `1798485615.252979`; RESULT/HANDOFF/relinquish without successor: `1798485764.177469` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798485764177469?thread_ts=1798468236.395289). Prior PG relinquish: `1798484002.139579`.
 Global Driver remains separate and was relinquished without successor at `1798485095.808299`. FIOO relinquished without successor at `1798483493.147629`; FQO has no open task. This window took no other role.
