@@ -158,3 +158,10 @@ This is sufficient to move from BLOCKED to READY and dispatch one task-specific 
 - Exact `chatgpt_task_status(job_id=88ec2f6a-bbce-4fca-88a1-537c1c26df58)` returned `status=SENT`, `execution=awaiting_confirmation`, chat `6b32abf0-b374-83eb-9d55-49c48970ef08`, delivery reported `2026-12-28T18:35:36.273Z`.
 - Launcher message confirms new chat created via Send button. Model start confirmation is still pending; no task-specific Slack claim observed yet. Keep `DISPATCHED`, do not infer `IN_PROGRESS` from delivery alone.
 - Next: reconcile only this exact job until model start and task-specific Slack claim appear; do not dispatch another attempt.
+
+### Model start readback — 2026-12-28T18:36:15Z
+
+- Exact `chatgpt_task_status(job_id=88ec2f6a-bbce-4fca-88a1-537c1c26df58)` now reports `status=SENT`, `execution=started`, `model_status=started`, `model_started_at=2026-12-28T18:36:15.527Z`, chat `6b32abf0-b374-83eb-9d55-49c48970ef08`.
+- Model progress confirms it will verify the exact project state, create a new isolated managed worktree at the specified base, read skill/docs/packet, and stop before editing on any worktree/coordination blocker.
+- Canonical Slack root was read after delivery; no `[TASK CLAIM RKB-FIOO-002]` or `[CHANGE START]` is present yet. Keep `DISPATCHED`, not `IN_PROGRESS`; no implementation acceptance or worktree receipt is yet available.
+- A read-only reply retrieval was requested once: request `rkb-fioo002-implementation-readback-20261228T1837Z`, read job `7d4e2695-1aeb-4610-81df-72de544cf418`, currently QUEUED. Reconcile this exact read job only if needed; it is not a second implementation dispatch.
