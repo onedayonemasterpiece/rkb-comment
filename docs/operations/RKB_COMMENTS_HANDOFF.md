@@ -1,3 +1,21 @@
+CURRENT OVERRIDE — 2026-12-28T16:22Z — Global Driver #400 / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
+
+Launcher job/window `09a2a389-4bc7-4c5b-b6df-319b80cb3794`. Global Driver / RKB-MAIN-002 held only by this window; claim Slack `1798474457.209799`, latest heartbeat `1798474907.392439`. This window relinquishes Global Driver without successor at exit. PG Steward and FIOO remain independently unheld/stale as stated below; no role bundling.
+
+Main kernel `154177798` /37 is COMPLETE for crawler/triage only and BLOCKED for the required model-originated shared RKB CLI call returning real passages/source IDs in the same model turn. No changed Notebook candidate is RUN-READY; no push or run was attempted. Existing RKB-MAIN-004 one-shot request `rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z` / job `00d2270c-0ec6-4dbe-a6c9-626a89180455` reached Фрегат and terminated pre-edit (claim Slack `1798471949.355929`, block `1798471962.421739`); do not duplicate or retry it.
+
+Exact Main checkout re-read at 16:15:43.628876Z: `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Three pre-existing dirty tracked paths remain `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`; untracked inventory incomplete. Preserved exactly; no edit, checkout switch, cleanup or test.
+
+The prior read-only diagnostic `dvt_92acf400a0694c12b6c9b1f55d9f17b3` is terminal `interrupted`; evidence SHA256 `9f20047ca08f26522b7f979a840e540ca6bab24d005b5ea4a318b8e7799052a8`. It confirms the two installed global `@opencode-ai/plugin` paths and existence of `dist/index.d.ts` / v2 declarations. The final package.json/declaration inspection was aborted, so exact `Plugin.define` compatibility is UNKNOWN. Registered host inventory has no `opencode` runtime, and its allowlisted roots do not expose `/home/dev/.opencode` or `/home/dev/.config/opencode`; exact root-file stats returned `not_found`. The OpenCode systemd service is nevertheless active/running (PID 1380). This does not prove incompatibility or missing package; it is a bounded access-surface limitation. Do not install packages, create sessions/provider calls, or invent runtime registration.
+
+Latest Main hypothesis: existing global plugin may or may not satisfy the PG reference import `@opencode/plugin` / `Plugin.define`, and Main loader resolution is still unproven. Strongest counterargument: a global package directory and declaration file listing do not prove exported API or actual project loader resolution. Cheapest next action: read the exact installed package.json and declarations via an already-authorized read-only surface, then establish Main loader resolution with the smallest distinguishing test. If the surface cannot access those paths, keep RKB-MAIN-004 BLOCKED; only after proof may its packet be updated to READY and a *new* separate implementation one-shot dispatched. Existing implementation job remains historical and is not resent.
+
+Host capacity snapshot at 16:21:02Z: free disk `9,713,549,312` B; MemAvailable `479,571,968` B; SwapFree `9,908,224` B; load 10.66/9.79/9.15. This does not release PG-001's independent scratch-volume/runtime blocker. PG Steward last relinquished without successor at Slack `1798473508.676779`. FIOO latest thread evidence `1798474319.305579` is now >5m old; FQO remains relinquished with no open FQO task. Next arriving window reconciles roles independently and takes only the oldest overdue P0 role; do not bundle all takeovers.
+
+No source/worktree/Notebook/Dataset/DB/VK/provider/credential/ACL mutation; no tests/build/run/push/merge/deploy. Parent RKB-MAIN-002 remains IN_PROGRESS; Main child RKB-MAIN-004 remains BLOCKED; overall `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T16:00Z — #396 Global Driver / Main-002 — OpenCode server and SDK found; exact plugin API UNKNOWN
 
 Launcher job 219a4f1f-deac-4988-99cc-f10747881000. Global Driver / sponsor RKB-MAIN-002 claim Slack 1798472563.859839; evidence heartbeats 1798472840.364769, 1798473328.040289 and 1798473513.595249. This window owns Global Driver only. PG Steward, FIOO and FQO remain separate/unheld and were not bundled.
