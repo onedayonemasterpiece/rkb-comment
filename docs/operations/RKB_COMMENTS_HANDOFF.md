@@ -1,3 +1,34 @@
+## CURRENT OVERRIDE — 2026-12-28T23:13Z — separate Kaggle Dataset PG17 direct-open proof; primary PG and Main reservations retained
+
+### Role ownership and window
+
+- Persistent-goal window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; PG Steward claim Slack 1798498698.302999; Global Driver separately taken after prior relinquish at Slack 1798498890.732559. This window temporarily holds both roles with disjoint PG/Main write scopes because no successor held Global Driver. Latest substantive heartbeat Slack 1798499583.613119.
+- FIOO remains unheld after explicit void/relinquish Slack 1798496421.641789; not taken. FQO has no open task/holder. Next window re-audits independently.
+
+### PG Steward — strong separate-kernel Dataset/PostgreSQL result, not task acceptance
+
+- Primary PG Lab kernel 155273942: v20 terminal KernelWorkerStatus.ERROR at In[1], same-run receipt status dataset_input_unresolved and no manifest candidates; exact receipt SHA b20ac62e20ad6709ec8796a18548b9d65b5659114c46a6ace4308bbd98002126; log SHA 6f193bc5658771d1a592e8aa8e6d936af06489ca0aa98651bb1759fd4031a47a. It never reached PG startup or SQL.
+- New disposable runtime kernel zigomaro/rkb-pg-pg17-runtime-fast-probe-20261229 is COMPLETE; PostgreSQL 17.11 toolchain and pgvector 0.8.4 were extracted from 85 pinned packages, without apt install. Actual JSON readback 5,047 B SHA bae15116ea2da5524cc01264ceb4baa8bd4653009cf1ed001e652f60bba9fdc5; log 7,588 B SHA 92964608e6d011f23046f73372f7f99b7edabf2f610b2f855b24d9c464a21660. Kaggle files listing disagreed (917 B vs downloaded 5,047 B); readback is retained as authoritative local evidence.
+- New disposable direct-open kernel zigomaro/rkb-pg-direct-dataset-pg17-open-20261229 is COMPLETE. It attached zigomaro/rkb-pg-checkpoints at /kaggle/input/datasets/zigomaro/rkb-pg-checkpoints, downloaded/used the blob inside Kaggle, extracted 1,739 PGDATA files / 9,312,515,645 B, launched PG17.11 as rkb_bootstrap over Unix socket only with TCP disabled and default_transaction_read_only=true, then executed a read-only SQL catalog inventory (83 rows) including rkb_v4.passage_search, source_catalog, sources, story_search. Receipt status postgres_open_read_only_sql_pass; elapsed 231.091 s; apt_install_performed=false; maintainer_scripts_executed=false; DB/Dataset mutations 0.
+- Actual receipt readback: artifacts/pg17-direct-open-output-readback-20261229T2311Z/pg_direct_open_receipt.json; 5,119 B SHA 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088. Log 13,054 B SHA 6460fa4aff1c82f66e3bf96643c89c1eb0843f662fa048c5dc5ce84be6a75e63. Source Notebook SHA aebc89c7d2ad1b8db8720fe398f29e96493a37d32743fb4cc2866846f21a5dfc; metadata SHA 15d2ed77f1c26e0e295953a5bbed6a63fc9d7abbc9ab8bc63125244fec48cccb. Provider files listing said receipt 914 B but downloaded readback is 5,119 B; preserve discrepancy and use the exact readback.
+- Interpretation: this confirms Dataset→PostgreSQL open and read-only SQL inside Kaggle, and supersedes only the earlier *separate diagnostic runtime's* missing-PG-binary observation. It does NOT prove shared RKB CLI search or source passage returns and does NOT accept the primary PG Lab kernel 155273942.
+- Original PG-001 request/job/chat rkb-pg001-kaggle-direct-20261228T1930Z / 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f / 6b32b98a-b33c-83eb-80b8-b2174d5d5c2b still returns Job not found (UNKNOWN). Keep DISPATCHED and preserve reservation. PG-specific read/open jobs 5479ae1d-a510-455f-ab81-257cbe85aea4, 59c29275-7426-47b7-a28a-0465d2f51e52, a344c7c4-3a75-4fb0-88b5-956062da4264, 31d327f0-27eb-4888-9330-f23fccd0e851 remain no-reply/unreadable/queued; none establishes terminal/no-write. Main read/open jobs 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2, 4e1801b4-8007-44a8-8fb1-0bd052162c6a and fallback read 686afeab-bece-4a8f-b72d-afd6c5d0f964 are separate Main-004 recovery, never PG evidence.
+- Next: when original PG reservation is authoritatively terminal/no-write, apply the smallest compatible direct-open path to the existing PG Lab kernel and integrate the shared read-only RKB CLI, reusing the existing search implementation. Required evidence remains several real queries with excerpts, document/book IDs, passage/source IDs, pages/locators and provenance. No same-kernel push/run/cancel while reservation unknown.
+
+### Global Driver — Main remains blocked
+
+- Main kernel 154177798's last visible v37 run rkb-vk-monitor-20261227T163630Z is COMPLETE but has no model-originated RKB call, returned passage/source ID or same-turn provenance; no changed candidate/launch-intent exists. Main shared-CLI/model result remains BLOCKED, not RUN-READY.
+- M004 original task job 523293fd-5e43-4722-ade3-557a01945eea remains Job not found/UNKNOWN. Its read 272a2fcb-ca9e-4b70-b8a4-9c8b04644da2 was READ but UI returned history_error=true, frame_messages=0, inaccessible_frames=1; open 4e1801b4-8007-44a8-8fb1-0bd052162c6a was OPENED only; fallback read_reply 686afeab-bece-4a8f-b72d-afd6c5d0f964 remains QUEUED at last poll. No duplicate/continue/self-execution or write to reserved paths.
+- Keep roles separate when another window arrives. Do not take FIOO/FQO. Main next action is reconcile only exact M004 read/open jobs and await authoritative original task delivery/terminal/no-write before code write or dispatch.
+
+### Durable evidence and safety
+
+- PG-001 remains DISPATCHED, not DONE/BLOCKED; original writer reservation UNKNOWN. No task acceptance: current separate-kernel proof is only direct-open + read-only SQL inventory, not shared CLI.
+- Preserve worktree /home/dev/projects/mira-rkb-local-binding-20261206 on branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, existing dirty source/test paths and untracked evidence. New items are small provider JSON/log readbacks only; no PG blob downloaded to DevCoveer.
+- No code/tests, Notebook edits/push/run/cancel on primary kernel, DB/Dataset/VK write, provider inference, raw credentials/controller/ACL change, PR merge/deploy. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-28T23:05Z — PG v20 terminal input failure; Main M004 read-back remains unreadable; reservations retained
 
 ### Window and role ownership
