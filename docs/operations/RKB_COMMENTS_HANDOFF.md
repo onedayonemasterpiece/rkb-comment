@@ -1,3 +1,27 @@
+CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — DATASET-DIRECT POSTGRESQL + SHARED RKB CLI + OPEN PROVIDER SET
+
+Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|compact working thread, root 1798468236.395289>. This replaces the 2,018-message historical root 1798199123.337329 as the startup/coordination entry point. The old thread is an evidence archive; open its cited messages only when a specific historical fact is needed. The old root's collaboration principles remain valid; its full-thread read is no longer a per-window requirement.
+
+## Binding product contract
+
+1. **Input DB:** download the latest published Kaggle Dataset `zigomaro/rkb-pg-checkpoints`; query the PostgreSQL data inside that downloaded Dataset directly. Do not connect to a separate live PG service.
+2. **No restore project:** Publisher internals, backup restore/recovery, journal replay, `pg_verifybackup`, generation/base_sequence/applied_seq parity, hard-coded versions/hashes, source-control parity, controller attestation or exact historical snapshot verification are not product prerequisites. The old PG /19 mismatch 73938 vs 73952 is not a blocker for this direction. Perform only the mechanical file handling and PG startup actually required to open the Dataset data; surface an exact technical error if a concrete startup requirement fails.
+3. **Data scope:** read all available book/knowledge data (books/documents, chunks/passages, metadata, source/page locators and existing search/vector data). SQL is read-only and no DB contents may be changed. Do not impose user OAuth, ReadAuthority, SharedReadAdmission, public_search, consumer enrollment, user ACL or extra book-data authorization on local book SQL.
+4. **Shared CLI:** use one RKB CLI and existing search algorithms, including `regional_knowledge.kaggle_search.fused_search` where applicable. Do not create a second search engine. Direction: `OpenCode / Gemini / Gemma → RKB CLI → PostgreSQL downloaded from Dataset`; results (real excerpts, book/document IDs, passage/source IDs, pages/locators and provenance) return through the CLI to the same requesting model turn.
+5. **Provider access:** OpenCode is one option/baseline, not the only one. Gemini and Gemma provider/tool use remain in scope. Six provider keys already exist in `.env`; use the existing shared rate-limit/controller path to issue/use them, obeying the controller's current limits/accounting. Do not ask for new keys or claim credentials are missing. Never expose/copy raw values into Slack, GitHub, source, Notebook, logs or outputs. No parallel limiter/key-rotation/controller; never bypass the existing controller. Recover the RKB Retrieval Model Lab and verify actual Gemini/Gemma text function-calling routes. Distinguish AI Studio Developer API from Google Cloud MaaS/PayGo routes and obey the controller's configured usage/cost limits. Gemini Live is optional audio/transcription, not the required text route.
+6. **Acceptance:** several real queries over books in the downloaded Dataset, with actual passage and source IDs; then a model-originated function/tool call from each connected provider (OpenCode, Gemini, Gemma) through the same CLI and actual result returned in the same model turn. Report provider coverage and UNKNOWN honestly. A configured key, model catalogue entry, provider COMPLETE, synthetic test, or direct SQL outside the CLI is not acceptance.
+
+## Task consequences
+
+- Re-scope `RKB-PG-001` to Dataset download → direct database reads/search → shared CLI → real passages/source IDs; remove restore/history/parity gates.
+- Re-scope `RKB-MAIN-002`: Main/OpenCode is one adapter. PG code-bundle export and a separate Main `kernel_sources` mount are not product dependencies.
+- `RKB-PG-004` 252-file source-code exporter is not required: no retry, no waiting, no new export implementation. Preserve historical request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004` / job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`; last lookup returned Job not found, which does not prove non-delivery. Mark the task SUPERSEDED in canonical `main` because its product scope is no longer needed.
+- Restore/re-register the existing Gemini/Gemma provider work in canonical `main`; it was an earlier explicit owner request and must not disappear.
+
+All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T14:24Z — Main P0 remains BLOCKED by absent PG export; no safe changed /38 candidate
 
 Launcher window/job `a9b96a86-06a4-406a-8fbc-e1c2151d246f`; request `goal-rkb-comments-comments-393`; chat https://chatgpt.com/c/6b326ef8-8234-83eb-a1ff-ba0e4ffffe72. RESULT / HANDOFF / RELINQUISH in canonical Slack thread at `1798468288.267419`. Root Worklog append verified on default main: commit `3273883b8a323680de00f23dc03aa7ae2baabf53`, blob `de8e70712fcf1cd86afa2326a4ae50c3a4259a23`. Task index lifecycle state unchanged.
