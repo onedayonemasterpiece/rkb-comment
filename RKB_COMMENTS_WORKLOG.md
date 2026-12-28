@@ -2401,3 +2401,28 @@ Launcher persistent-goal window/job: `ed29d940-c45f-4b6b-9b68-7dbc56c64e79`. PG 
 - Final compact Slack RESULT/HANDOFF/relinquish message: ts `1798479632.314249`; URL https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798479632314249?thread_ts=1798468236.395289.
 - Explicitly relinquished PG Steward / RKB-PG-001 without successor. At release, Global Driver last substantive evidence `1798479264.946549` was 366s old; FIOO last substantive evidence `1798478864.063089` was 767s old. Both roles require fresh reconciliation; FIOO has the older evidence clock. No other role was claimed or transferred.
 - Handoff CURRENT OVERRIDE commit `138ff8a9fc053dbe261a05f3b94dbde11b25c21d` (blob `9c50d5465ea94312afdc2eb2cffc830d390bbe88`) and prior detailed Worklog append commit `6ab7329eedbf3341eae72c15fd83ac62413ddb71` (blob `a84d14cb0f121c94d6bf70e45a514276b8ee3609`) were cited in the same Slack result. Canonical task index remains unchanged; PG-001 remains BLOCKED; goal_done=false.
+
+
+## 2026-12-28T17:55Z — Global Driver / RKB-MAIN-002 — exact Main MCP workdir-reset finding
+
+## Global Driver result — 2026-12-28T17:55Z — OpenCode MCP registration is erased before every model turn
+
+Launcher persistent-goal window/job: `8cb93f48-9b89-4d4d-842b-98f869bb0a3b`. Global Driver / RKB-MAIN-002 START/TAKEOVER Slack: `1798480462.167399`. This is a parent investigation update, not a claim on the separate RKB-MAIN-004 implementation write scope.
+
+### Fresh same-target evidence
+
+- Official authenticated Kaggle CLI command `kernels status zigomaro/rkb-vk-comments-monitor` executed successfully at `2026-12-28T17:55:17.950708Z`, profile/user `zigomaro`, exit 0; returned `KernelWorkerStatus.COMPLETE`. Main classification: RUN COMPLETE for crawler/triage, but BLOCKED for the required model-originated shared RKB CLI call returning real passage/source IDs in that same model turn. No changed source-pinned Notebook candidate is RUN-READY.
+- Exact Main worktree re-read at `2026-12-28T17:54:43Z`: `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`. Existing unstaged paths remain `AGENTS.md`, `src/regional_knowledge/server.py`, and `tests/test_rkb_contour_import_mcp_contract_20261023.py`; no staged paths. Untracked scan is incomplete, so clean status is UNKNOWN. No checkout switch, clean/reset/stash, edit, test or build.
+- The accepted Main v37 Notebook file `artifacts/codex/kaggle/rkb-comment/main-v37-source-test-99d295/notebooks/vk-monitor-prototype.ipynb` is 300,491 bytes, SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`.
+- Complete search of this exact Notebook (1 file / 300,491 bytes; scan complete, no skipped files) found `OPENCODE_WORKDIR = Path("/tmp/rkb-opencode-triage")`; startup checks it is not a symlink, removes the existing directory with `shutil.rmtree(OPENCODE_WORKDIR)`, then recreates it with `mkdir`. The same Notebook contains zero `mcp.servers` matches. The actual `opencode run --standalone` process uses that directory as its `cwd`. Thus any MCP config placed there before the reset is deterministically removed; current v37 does not write a replacement after recreation.
+- Exact child delivery lookup for existing RKB-MAIN-004 job `523293fd-5e43-4722-ade3-557a01945eea` returned `Job not found`. This is delivery UNKNOWN, not proof it was unsent. There is still no task-specific `[TASK CLAIM RKB-MAIN-004]` in the compact thread. Keep it DISPATCHED/UNKNOWN; no retry, duplicate delivery or sponsor self-execution.
+
+### Finding, counterargument and next discriminator
+
+Hypothesis supported by the exact Notebook: after the existing Python MCP stdio adapter is accepted, OpenCode still cannot discover it unless the Notebook creates one local MCP server registration *after* recreating `/tmp/rkb-opencode-triage` and *before* the first model turn. The registration should point to the accepted adapter via the current Python executable and exact shared CLI, use local stdio, and disable Code Mode so the native tool is directly exposed. OpenCode server/tool naming should expose `rkb_search`; official contract: https://opencode.ai/docs/mcp-servers.
+
+Strongest counterargument: the adapter itself has not yet been delivered and sponsor-accepted, and actual v2.6.7 config discovery precedence in the Kaggle runtime has not been demonstrated. Do not write a Notebook change ahead of that dependency or treat config-file presence as success.
+
+Cheapest discriminating path: reconcile only the existing RKB-MAIN-004 one-shot until its original delivery/model-start/task-claim state is evidenced; after sponsor acceptance of its three-file adapter and fake-child test, register a separate NOTEBOOK_CODE child for the post-recreation MCP config. Its runtime acceptance must include exact CLI discovery (`opencode mcp list`) and a real model-originated `rkb_search` call returning actual Dataset-backed passages/source IDs in the same model turn. No no-op push or duplicate kernel run.
+
+No task-index lifecycle transition. Main source/Notebook unchanged; no tests/build, provider inference, database/Dataset/VK mutation, Kaggle push/run, credential/ACL change, merge or deploy. Product outcome remains incomplete: `goal_done=false`.
