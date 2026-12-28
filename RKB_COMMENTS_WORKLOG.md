@@ -2969,3 +2969,25 @@ The preceding 23:18Z worklog line stating FIOO remains unheld is superseded by l
 - This window f0a8dba2-13ee-4bcc-932c-5da8769e1040 retains Global Driver/Main and PG Steward/PG roles only, under separate claims 1798498890.732559 and 1798498698.302999. No FIOO/provider/controller work is taken or overlapped.
 - FQO is the only role with no current holder/open task evidence. The correction was posted to Slack 1798499769.067589, superseding the earlier inaccurate phrase in Slack 1798499583.613119.
 - No task/source/runtime/write scope changed as a result of this role correction. PG direct-open evidence, Main recovery UNKNOWNs, original PG reservation, and all safety boundaries remain as already recorded. goal_done=false.
+
+
+## 2026-12-28T23:23Z — final canonical write pins and preserved worktree state
+
+Same window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; claims: PG Steward Slack 1798498698.302999; Global Driver Slack 1798498890.732559. FIOO remains separately held by window 923a1658-660f-41ed-8f6c-b2ebd8ae4840 (claim 1798499330.629009; heartbeats 1798499581.000699 and 1798499720.277919); FQO has no open holder/task evidence. Correction to Slack 1798499583.613119 was posted at 1798499769.067589.
+
+### Canonical GitHub main readback pins
+
+- docs/operations/tasks/RKB-PG-001-stagec-source-envelope.md: previous blob 1ff9161d1a90a95992080f99f012773716151d96 → update commit 726210bf9f57e89860e7c14ca5019f08ae423ce1 → final blob c10a56238a956f2789390a52c869311dc8cb25da.
+- docs/operations/IMPLEMENTATION_TASKS.md: previous blob 46d9fa545f74c485a6bc2e31a7ed34f92550f422 → update commit 2ca98eca65f76a1c91db46b35bf4ad182e5126b5 → final blob ad8103155b13409c1e4e5e2f48dd5e54b6926810. RKB-PG-001 remains DISPATCHED.
+- docs/operations/RKB_COMMENTS_HANDOFF.md: prior 23:13 update commit 64c9aa8efacbad2ca9a6a9fb5abd90243627905f / blob 70f5101e7b5066a4f206ea7202d39d571bd0e9a5; latest role correction/current override commit bbb7e15d79c7b7889c50282fe998e2bbcb46696a / final blob 76ed69ce889c5f634ecb3235e27c7f43fbfd1b9c.
+- Root Worklog: 23:13 append commit dffe94953a7811f723c837ae781656c1babe1250 / blob 6f434ecb2151bcfe18897eb81834b2a9803693f8; 23:18 recovery-poll append commit 460bc7a2b2f61cf37fc658a1c077f5f666da061f / blob 13145b9fa3011cd6798c1107cd3ec21169f8fb8e; 23:21 role correction append commit c29a4d17451f8018a4be2027eccf0385c61e3974 / latest blob 9d0e3a08079aef4ad63044e17db0c2834774dba5.
+- Final remote GitHub Contents API readback verified all four files; all contain the direct-open receipt hash. Canonical index row remains DISPATCHED, not DONE/BLOCKED.
+
+### Preserved upstream dependency worktree
+
+- Exact worktree: /home/dev/projects/mira-rkb-local-binding-20261206; branch chatgpt/rkb-pg-opencode-stage-c-20261227; HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b.
+- Tracked workspace digest remains dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5. Five existing unstaged source/test paths remain: scripts/production/rkb_pg_search_cli.py; src/regional_knowledge/kaggle_bootstrap.py; src/regional_knowledge/kaggle_pg_snapshot_native.py; tests/test_rkb_pg_search_cli.py; tests/test_snapshot_capture_scratch.py. No staged paths.
+- Untracked inventory is large and project_probe reported scan_complete=false; preserve it in place. The only paths intentionally added by this window were small Kaggle JSON/log output readbacks (v20 error, runtime-fast PG17, direct-open). No source files, Notebook inputs, test files or PG blob were modified/downloaded locally. Worktree clean=false/UNKNOWN; do not claim clean or reset/stash it.
+- Product checkout /home/dev/projects/rkb-comment was not mutated or switched; prior known state remains main HEAD 96b3f48d5ea2747f29c63409ea4b52cc8c938851, clean, behind remote main at d5cfeae838e64903d7d7a5ef52a7a05cb33bf171 (9 commits at last exact probe).
+
+Goal scheduler status: rkb-comments remains enabled=true, state=active, interval_minutes=10; latest scheduled lane job reported separately as 923a1658-660f-41ed-8f6c-b2ebd8ae4840. This window's closure does not stop the persistent goal. Product acceptance remains incomplete; goal_done=false.
