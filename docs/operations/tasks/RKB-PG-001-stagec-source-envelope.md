@@ -1,3 +1,15 @@
+## Current execution disposition — 2026-12-28T15:54Z — BLOCKED on scratch capacity
+
+**Status: BLOCKED. Role sponsor: PG Steward. Window/job: `78700bae-5e5f-44c7-80d1-681ec884d9bf`.** This is an environment-capacity blocker, not a change to the Dataset-direct product contract.
+
+- PG-only role claim: Slack `1798473093.726329`; role audit correction `1798473107.335769`; read-only checkpoint/resource heartbeat `1798473273.959669` (<https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798473273959669?thread_ts=1798468236.395289|Slack evidence>).
+- Exact same primary worktree was re-resolved: `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked workspace digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`. It has five unstaged tracked paths (CLI, bootstrap/native snapshot, CLI tests and scratch tests) and many untracked artifacts; scan is incomplete. No checkout switch, edit, cleanup, staging, commit or test was performed.
+- Fresh DevCoveer host inventory at `2026-12-28T15:52:07Z`: `roots=[]`, `runtimes=[]`; registered services are `bge_controller,mcp`. Resource read at `15:53:37Z`: `roots={}`, MemAvailable `883,363,840` B, SwapFree `91,824,128` B. The typed host surface exposes no registered scratch root to use or measure. Earlier last measured free disk was `10,023,202,816` B; that measurement is not refreshed by the current roots-empty probe.
+- The previous local Dataset blob remains preserved and invalid: `10,096,232,448` B vs provider-listed `9,238,497,280` B, 73-byte `.kaggle-partial` marker, SHA256 `265443c298b37703beb4d9943344a3f1d854613c4262fb9a030d1a1ba2facaa8`. It must not be extracted or queried. Keeping it while obtaining a clean 9.24-GB blob and extracting ~9.236 GB needs about 18.5 GB temporary free space plus startup headroom; the last measured disk was short by at least 8.5 GB. Do not retry/download to the occupied or unknown path.
+- No local PG was started, no archive extracted, no Dataset/database/VK mutation, provider inference, secret read, package install, controller bypass, Notebook push/run, merge or deployment. Shared CLI source/tests and their existing 19/19 unit evidence remain unchanged; they are not live Dataset acceptance.
+
+**Exact next operation:** a DevCoveer host operator must expose/register an existing scratch volume with at least approximately 20 GB free for this target. After that root is visible, re-measure its free capacity, then perform one clean official authenticated `zigomaro` Dataset download to a new path, minimally extract the PostgreSQL data and run real read-only CLI queries. Do not add a storage/version gate to the product or install/upgrade tools merely for convenience. Until the scratch root is available, no safe download/extraction/PG-start operation remains.
+
 ## CURRENT OWNER SCOPE OVERRIDE — 2026-12-28 — DATASET-DIRECT SHARED CLI
 
 This section supersedes the historical Stage-C, mounted-snapshot, restore, source-bundle and parity prerequisites below. Keep the older text as historical evidence only; it is not current acceptance.
