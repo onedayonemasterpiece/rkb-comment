@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2026-12-28T19:55Z — Global Driver Main-002 exact OpenCode workdir lifecycle boundary
+
+This Main-only evidence is additive. It does not take PG Steward/FIOO scope or alter PG-001's latest Dataset-direct Kaggle operation.
+
+- Window #424 / Launcher job `284d502f-0946-4316-bc82-345db4689c58`; Global Driver-only takeover and `RKB-MAIN-002` sponsor claim Slack `1798487558.097699`; substantive evidence/heartbeat Slack `1798487768.708089`.
+- Fresh Main kernel status: official DevCoveer CLI `kernels status zigomaro/rkb-vk-comments-monitor` exit 0 → `KernelWorkerStatus.COMPLETE` at 19:53Z. `kernels files ... --page-size 200` showed five outputs (`opencode-model-inventory.json`, `preview-outbox.json`, `run-receipt.json`, `triage-audit.json`, `vk-monitor.sqlite3`) whose provider creationDate is Sunday 27 Dec 2026 16:36 UTC. This is prior crawler output; no changed Main Notebook push/run or RKB acceptance is evidenced.
+- Exact accepted v37 Notebook SHA-256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`, 300,491 bytes. Complete targeted search confirms `OPENCODE_WORKDIR=/tmp/rkb-opencode-triage`; code removes it with `shutil.rmtree` then recreates it (embedded source lines 227–243), and passes it as OpenCode `cwd` at line 557. Complete search of this Notebook confirms no `MCPServer`/stdio/`rkb_search` registration.
+- **Integration consequence:** after M004 adapter acceptance, Main Notebook integration must install/copy it after the OpenCode workdir recreation and before OpenCode startup. A pre-cleanup placement would be deleted each cycle. This establishes the smallest next Main integration point; no new task is READY until the existing M004 output is resolved/accepted.
+- Main primary worktree remains `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63f9dc57d990e6246806c4642986858fe4141a27e4a`; all dirty/untracked paths preserved. The full untracked inventory is still UNKNOWN/incomplete.
+- M004 remains `DISPATCHED/UNKNOWN`, request `rkb-main-004-python-mcp-stdio-20261228T1702Z` / job `523293fd-5e43-4722-ade3-557a01945eea`. Launcher exact status returned `Job not found`; latest 50-chat listing did not surface a matching source job; neither is proof of non-delivery. Three M004 output files are still absent. Do not retry/duplicate, self-execute, or write its reserved files.
+- Main crawler kernel is provider-COMPLETE; Main model-originated RKB call remains BLOCKED, no candidate/push/run was made. Parent `RKB-MAIN-002` remains `IN_PROGRESS`. Goal remains enabled and `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28 — PG-001 Kaggle version 20 pushed; execution still queued
 
 This PG-only receipt supersedes the earlier PG-specific "active dispatch" status where it implied no candidate had yet been pushed. It does not take or rewrite the separate FIOO, Main, or provider workstreams below.
