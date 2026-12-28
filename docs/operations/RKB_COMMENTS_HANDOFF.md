@@ -1,3 +1,22 @@
+CURRENT OVERRIDE — 2026-12-28T19:10Z — Global Driver: Main COMPLETE crawler; model→RKB path blocked on unknown M004 delivery
+
+Launcher persistent-goal window/job: `38b69e67-c5ce-49c9-8d52-8ed6f06729c0`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484977.934839`; result: Slack `1798485095.808299`. This window relinquished Global Driver without successor. PG Steward/FIOO remain separate; FQO has no open task.
+
+## Main P0 disposition
+
+- Current canonical task index default-main blob `58b6f38ef61830e0690faa34a21debf22bf4d610`; no READY implementation task and no lifecycle transition. Main-002 remains IN_PROGRESS; Main-004 DISPATCHED; PG-001 BLOCKED; FIOO-001 DISPATCHED; FIOO-002 BLOCKED.
+- Exact Main child M004 request `rkb-main-004-python-mcp-stdio-20261228T1702Z`, job `523293fd-5e43-4722-ade3-557a01945eea`. Fresh Launcher lookup in this window returned `Job not found`; task packet blob `1d7f9acbc1a366f8c2529f813051b9479f0608a2` still records initial QUEUED/no chat_id, and active Slack has no child task claim/result. Delivery is UNKNOWN, not proof of unsent/expired. Do not retry, duplicate, self-execute or write its three declared paths.
+- Latest official Main kernel readback: Slack `1798484720.715739`, 2026-12-28T19:05:20Z; kernel 154177798 crawler/triage COMPLETE, product model-originated RKB call remains BLOCKED with zero same-run RKB request counters. No changed accepted Notebook candidate exists; no no-op push/run.
+- Main-002 packet default-main blob `ce34bcc54f4bbf73988500e9e7f43ed494626b90`. The real Karl Faber fixture is ready for mock-first adapter tests without local PG. After M004 sponsor acceptance, next independent Main task is to add the local MCP server registration *after* OPENCODE_WORKDIR recreation and before the first model turn; prove `opencode mcp list` and a real same-turn tool result. This dependency must not be bypassed.
+
+## Hypothesis and next action
+
+Immediate blocker is unresolved M004 delivery; strongest counterargument is that the dispatched executor's artifacts may exist outside the one previously inspected Main checkout. Recover the exact original delivery/chat receipt or actual task claim/result. Only a proven pre-delivery terminal failure can return the task to READY and authorize a fresh one-shot. No other safe, non-overlapping Main implementation action remains in this window.
+
+No code/test/Notebook/worktree/kernel/provider/credential/controller/DB/Dataset/VK mutation; no Kaggle push/run/cancel, merge or deploy. Preserve all dirty/untracked Main paths. Overall product remains incomplete: latest Dataset-backed CLI retrieval and same-turn OpenCode/Gemini/Gemma calls are unproven; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T19:01Z — Global Driver: Main kernel COMPLETE; shared-CLI adapter candidate BLOCKED
 
 Launcher persistent-goal window/job: `2f86162d-b4cb-4246-bdbf-9c53fcbb70df`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484364.453619`; exact Main readback and blocker evidence: Slack `1798484720.715739`. This window holds Global Driver through its final result and relinquishes without successor. PG Steward / FIOO are separate and were not taken; FQO has no open task.
