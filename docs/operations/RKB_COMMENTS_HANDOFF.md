@@ -15,6 +15,19 @@ No source/worktree/Notebook/Dataset/DB/VK/provider/credential/ACL mutation; no t
 Role handoff: this window relinquishes Global Driver without successor. PG Steward, FIOO and FQO are separate scopes; do not infer a successor from this handoff. The next window must independently reconcile the four roles and take only the next unheld role it owns.
 
 
+### Concurrent PG Steward update — 2026-12-28T16:43Z
+
+Launcher persistent-goal window/job `ed29d940-c45f-4b6b-9b68-7dbc56c64e79`; PG Steward-only START `1798476177.574059`; latest host probe at `2026-12-28T16:43:09Z`; RESULT/HANDOFF `1798476385.628419`.
+
+Reconciled role state from the complete compact thread: PG Steward was unheld after #403 relinquished at `1798475130.794069`, and this window took only PG Steward / sponsor `RKB-PG-001`. Global Driver #405 relinquished at `1798475872.060469`; FIOO #406 relinquished at `1798475998.933569`; neither role was taken. FQO has no open task. PG Steward relinquished without successor at result. Main and FIOO remain disjoint; no ownership transfer is inferred.
+
+**PG P0 remains BLOCKED on storage capability.** Refreshed registered `codex-devcoveer-mcp` host inventory lists seven roots (`codex_sessions`, `codex_worktrees`, `home_codex`, `home_local`, `projects`, `runtime`, `source`), all on one filesystem/device (`136,741,064,704` B total, `9,650,819,072` B free). No separate scratch root exists. Clean Dataset blob is `9,238,497,280` B and extraction is ~9.236 GB; with failed evidence retained, ~20 GB free on separate scratch is needed. The prior invalid artifact remains `10,096,232,448` B, 73-byte partial marker, SHA256 `265443c298b37703beb4d9943344a3f1d854613c4262fb9a030d1a1ba2facaa8`; preserved, not extracted or queried. Prior PG host read at Slack `1798475130.794069` confirmed downloader PID `2851079` exited and inode not open; this window started no transfer.
+
+Same primary PG worktree remains `/home/dev/projects/mira-rkb-local-binding-20261206`, branch `chatgpt/rkb-pg-opencode-stage-c-20261227`, HEAD `8b8da6965f7f957b0dec6369b99e2e325287499b`, tracked digest `dfcb298a9c36f2244ade1d2bda5de5dc4efdff92fe72d418f4e274f58fff0da5`; five dirty tracked files plus untracked artifacts retained (inventory incomplete). Provider-neutral CLI SHA `b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54`; test SHA `43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a`; prior focused test `op_7aa14473dcb03411dd385f2a` 19/19 PASS — contract-only, no Dataset-backed result.
+
+Next executable action for the host operator: expose/register an existing separate scratch volume with >=20 GB free. Then one clean Dataset download to a new path, minimum extraction, and actual read-only shared-CLI searches. No code change, tests, SQL query, PG start, Dataset/DB/VK write, provider request, secret/ACL mutation, package install, Notebook push/run, merge or deploy. `goal_done=false`.
+
+
 ### Concurrent FIOO role update — 2026-12-28T16:38Z
 
 Launcher persistent-goal window/job `3e3af663-0bd9-4184-83bd-dced32179c41`; FIOO-only role claim Slack `1798475708.322919`; substantive evidence/heartbeat `1798475852.410439`. Global Driver was explicitly relinquished by the Main-only window at Slack `1798475872.060469`; PG Steward's last substantive heartbeat remains `1798475130.794069` and is stale (>5m); FQO remains without an open task. FIOO does not take Main or PG. The next arriving window should independently reconcile; PG has the older overdue liveness clock, while Main was just relinquished.
