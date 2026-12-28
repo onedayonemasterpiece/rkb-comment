@@ -1,3 +1,25 @@
+CURRENT OVERRIDE — 2026-12-28T19:01Z — Global Driver: Main kernel COMPLETE; shared-CLI adapter candidate BLOCKED
+
+Launcher persistent-goal window/job: `2f86162d-b4cb-4246-bdbf-9c53fcbb70df`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484364.453619`; exact Main readback and blocker evidence: Slack `1798484720.715739`. This window holds Global Driver through its final result and relinquishes without successor. PG Steward / FIOO are separate and were not taken; FQO has no open task.
+
+## Main exact run and candidate disposition
+
+- Official DevCoveer Kaggle CLI, profile `zigomaro`, exact argv `kernels status zigomaro/rkb-vk-comments-monitor`: exit 0; exact output `KernelWorkerStatus.COMPLETE`. Main is **BLOCKED**, not RUN ACTIVE/UNKNOWN and not RUN-READY: no accepted changed Notebook candidate with an actual model-originated RKB tool call and same-turn passage/source IDs has been evidenced.
+- Main primary project remains `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`; local tracking ref `origin/main` is `1c56408a9b492077394f17c280c0bdc6c39a7a59` (131 commits ahead). Tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`; existing tracked edits and untracked paths are preserved, complete untracked inventory UNKNOWN. No switch/sync/fetch/cleanup/write.
+- M004 outputs remain absent in that physical worktree: `scripts/production/rkb_opencode_mcp_server.py`, `tests/fixtures/rkb_search_konigsberg.json`, `tests/test_rkb_opencode_mcp_server.py`; local `scripts`/ `src` content search found no `MCPServer.run` across 350 files. This is not a claim about all remote states.
+- Existing one-shot `RKB-MAIN-004` request `rkb-main-004-python-mcp-stdio-20261228T1702Z` / job `523293fd-5e43-4722-ade3-557a01945eea` is still `DISPATCHED/UNKNOWN`: Launcher returns `Job not found`, and the compact Slack thread has no later child task claim/result. Do not retry, duplicate, self-execute, or write its declared paths.
+- Next Main action: reconcile this exact existing M004 executor/artifact evidence; after a valid child acceptance, Global Driver sponsors the smallest Notebook integration task/launch against the shared CLI. The exact Main kernel is COMPLETE now; no no-op push/run. Main remains a P0 and the parent investigation stays open.
+
+## Cross-role continuity and safety
+
+- Global Driver only is held by this window; at final RESULT it is relinquished without successor.
+- PG Steward remains distinct. The latest Dataset-direct host storage boundary from the prior PG handoff remains in effect; no PG worktree/CLI/Dataset action was performed here.
+- FIOO remains distinct. M004 is OpenCode adapter only; no Gemini/Gemma/controller/provider work was performed here.
+- No DB/Dataset/VK mutation, paid provider request, raw credential access, controller/ACL change, Kaggle push/run/cancel, PR merge or deploy. Canonical task-index lifecycle unchanged.
+- Append-only evidence: see the current root Worklog entry dated 2026-12-28T19:01Z. Overall product still requires latest Dataset-backed CLI retrieval and same-turn calls from OpenCode, Gemini and Gemma; persistent goal remains enabled and incomplete, `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-28T18:52Z — PG Steward: real fixture evidence captured; Dataset-direct runtime blocked by exposed host storage capability
 
 Launcher persistent-goal window/job: `08d42c2e-2ba6-4007-8ac2-be3e356c92f4`. PG Steward START/TAKEOVER Slack `1798483754.823379`; RKB-PG-001 task claim `1798483940.434629`; source-backed fixture and host-capability result Slack `1798483915.037419`. This window holds PG Steward only.
