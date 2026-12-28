@@ -167,6 +167,21 @@ Next discriminator: authorized read-only RKB consumer/provider/account/model-pol
 
 Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `31a380e4d34dde0579810d5ac85528bf858bd86c`, blob `30a888500345a5c7beff18d3348157811cd1dd3a`.
 
+### FIOO model-route correction — Gemini Developer API vs Gemma Cloud MaaS — 2026-12-28T15:44Z
+
+Slack correction ts `1798472620.037999` in `C0C8RT9JB2P/1798468236.395289`; this supersedes any implication that Gemini 3.5 Flash-Lite and Gemma 4 necessarily share one API-key model route.
+
+- Google AI for Developers model list includes `gemini-3.5-flash-lite`; its model card marks Function calling supported. The same current Developer API catalogue has no `Gemma 4` / `gemma-4` entry. Official sources: https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite ; https://ai.google.dev/gemini-api/docs/function-calling .
+- Google Cloud Gemini Platform separately offers Gemma 4 26B A4B IT MaaS ID `gemma-4-26b-a4b-it-maas`; model card marks function calling and structured output supported, Standard PayGo supported, launch stage Experimental. MaaS requires the Gemini Platform API and the model's API to be enabled; Google’s SDK example uses `genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)`. Sources: https://docs.cloud.google.com/gemini/platform/models/maas/google/gemma-4-26b-a4b-it ; https://docs.cloud.google.com/gemini/platform/models/open-models/use-maas ; https://docs.cloud.google.com/gemini/platform/models/maas/use-open-models .
+- Current `events-bot-new` `GoogleAIClient` source constructs `new_sdk.Client(api_key=...)` and does not explicitly set `vertexai=True`, project or location. This is not proof of the active runtime endpoint because environment config remains UNKNOWN, but the inspected code does not demonstrate a Cloud MaaS route. Its generic Gemma suffix resolver also appends `-it` to `gemma-*` unless already ending in `-it`; MaaS `-maas` must not be sent through that branch unchanged.
+- Revised route hypothesis: Gemini 3.5 Flash-Lite is a candidate for the existing API-key + shared Supabase Google request ledger, subject to RKB consumer/account/model policy and key-alias pool confirmation; its current `GoogleAIClient` wrapper still needs structured function-call preservation. Gemma 4 needs an expressly configured Cloud MaaS client/project/model route and authoritative quota/accounting coverage for that Cloud project/model. Neither live RKB route is currently established.
+
+Still UNKNOWN: effective RKB process endpoint, RKB consumer/account, exact `google_ai_api_keys` policy for Gemini 3.5, Cloud MaaS project/model enablement and billing/accounting, and a deployed RKB function-call client. The host config source `mcp_service_env` remains unregistered; no env/secret values or live policy rows were read. Owner-confirmed six keys are not missing; key presence is not Cloud MaaS entitlement.
+
+Next discriminator: authorized read-only inventory of RKB consumer + effective API endpoint + exact provider/account/model policies for the Gemini Developer API and Cloud MaaS separately. Then test a small mocked structured-tool roundtrip only on a confirmed existing shared accounting route. No provider request, code change, API enablement, access grant, policy/ACL change or new task packet.
+
+Durable Worklog append: `RKB_COMMENTS_WORKLOG.md`, commit `b48575f64d5f9dc90064593daebc051ae9b6b686`, blob `0e9e3ef38be40522bbe65f94832219fb47b3aa5d`.
+
 All older Handoff sections below are historical evidence. Where they conflict with this override, this override and the active Slack thread govern.
 
 ---
