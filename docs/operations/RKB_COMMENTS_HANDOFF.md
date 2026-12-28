@@ -1,3 +1,36 @@
+CURRENT OVERRIDE — 2026-12-28T18:27Z — FIOO/RKB-FIOO-001: confirmed preferred SDK function-call loss; FIOO-002 acceptance clarified; executor preflight pending
+
+Launcher persistent-goal window/job: `ea8b2374-c59e-49e0-a349-5efccaf2f71c`. FIOO-only START/TAKEOVER and parent task claim: Slack `1798482062.071549` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482062071549?thread_ts=1798468236.395289). Latest substantive evidence heartbeat: Slack `1798482431.823409` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482431823409?thread_ts=1798468236.395289). This window owns FIOO only and will relinquish in its final RESULT/HANDOFF.
+
+## FIOO product and source findings
+
+- Exact `events-bot-new` `origin/main` verified at `b4730f870f83738fe6d0d1d2ce00df1d21b52855`; `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`; tests blob `3dd19e492dbd778b3727ad2e3b807a6606de6bcd`.
+- Production `_call_provider` prefers new `google.genai`: `Client(api_key=...)` → `aio.models.generate_content(...)`. Legacy `google.generativeai.GenerativeModel` is fallback. The production extractor returns visible text and discards `part.function_call`, so tool-only responses collapse to empty text/provider error.
+- Existing `_FakeGenAI` tests only legacy SDK because each injects `client._genai=fake_genai`, intentionally disabling preferred current SDK. A test solely using that fake would miss production. FIOO-002 packet is amended to require a mocked current-SDK Client boundary and structured response fixture, plus legacy tuple compatibility.
+- Packet update: `docs/operations/tasks/RKB-FIOO-002-googleai-structured-function-call-results.md`, commit `f5ef19205c8b590871b2ac51446798306a914cb4`, new blob `1b1159c3499883c1839f9269dba827b82438ac46`. Task index unchanged `ec4be34138a8851346be494ad6b0af8c9b7b932a`; FIOO-002 remains BLOCKED. No code change/test/provider request.
+
+## Roles and scope
+
+- Global Driver / RKB-MAIN-002 held by another window with fresh claim `1798481979.288569`; no Main Notebook/kernel/M004 writes.
+- PG Steward / RKB-PG-001 last relinquished `1798479632.314249`; separate registered scratch volume ≥~20 GB remains external blocker; no PG/Dataset/startup/CLI work.
+- FIOO was unheld after prior relinquish `1798481026.916079`; this window took only FIOO. FQO has no open task.
+- Primary `events-bot-new` checkout `/home/dev/projects/events-bot-new` is dirty on `feature/review-registry-islands-home-20260926`, HEAD `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b`; do not edit, clean, switch or reuse it. Two other DevCoveer-managed worktrees and multiple prior source-handoff worktrees are also not to be repurposed. New isolated managed-worktree creation by a task executor has not yet been demonstrated.
+
+## Exact Launcher UNKNOWNs / queued preflight
+
+- Parent FIOO-001 request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, job `45e8ba40-ae71-4248-9945-df21b6fa3f88`: exact lookup Job not found = delivery UNKNOWN; never duplicate.
+- Prior Fregat preflight job `71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a`: SENT / execution unconfirmed. Exact reconcile job `5e2e8b4c-3cfb-4840-af77-979a3c465c1f` says no positive delivery evidence, original remains SENT/unconfirmed, archived, with zero chat turns; original read-reply job `f253d223-7794-461c-b7f1-1d36ba659953` lookup Job not found. No repeat.
+- Omitted `device_id` caused one additional Fregat-only read-only preflight: request `rkb-fioo002-executor-preflight-desktop-20261228T1823Z`, job `6a8c1081-57bc-480e-aa28-3a2106da0cdb`, remains QUEUED/no chat. Preserve as an accidental duplicate read-only probe; do not use or repeat.
+- Explicit distinct desktop/Маяк preflight: request `rkb-fioo002-executor-preflight-desktop2-20261228T1824Z`, job `eadb92b0-8cff-44d0-9830-0216274a6f98`, remains QUEUED/no chat/model start. Poll only this exact job. The read-only prompt asks for GitHub-main, DevCoveer managed-worktree, Slack-read and skill-read capability proof; no writes/tests/provider calls.
+- FIOO-002's previous one-shot failed BLOCKED before edits: request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, job `bebbcc6c-8906-4375-b061-4897caf15242`, chat `6b328bae-ec24-83eb-a599-701d8776a188`. Preserve exact failure (no repo checkout, DNS, worktree/git, or Slack posting). Current task status remains BLOCKED.
+
+## Next action
+
+Continue polling only desktop preflight job `eadb92b0-8cff-44d0-9830-0216274a6f98`. Do not change FIOO-002 to READY or launch a replacement unless a distinct executor verifies authenticated GitHub default-main access, Slack capability, and safe isolated managed worktree on its own. If successful, update canonical packet/index transition and dispatch one-shot immediately in that same window. If not, record precise failure, keep BLOCKED and advance disjoint FIOO investigation. FIOO-001 remains DISPATCHED/UNKNOWN. Overall product `goal_done=false`.
+
+No code edits, tests/builds, provider inference, raw credential access, controller bypass, DB/Dataset/VK mutation, Kaggle push/run, merge or deploy.
+
+---
 CURRENT OVERRIDE — 2026-12-28T18:20Z — Global Driver/RKB-MAIN-002: Main child M004 delivery UNKNOWN; three target files absent; no retry
 
 Launcher persistent-goal window/job: 90899b61-99e8-484e-950c-0ec227f9f5ed. Global Driver / RKB-MAIN-002 START and sponsor claim: compact Slack 1798481979.288569. RESULT/HANDOFF/relinquish: Slack 1798482144.311999 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482144311999?thread_ts=1798468236.395289). This window held Global Driver only and released it without successor. FIOO and PG were not taken; FQO has no open task.
