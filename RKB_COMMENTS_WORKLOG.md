@@ -2508,3 +2508,38 @@ Hypothesis: after `OPENCODE_WORKDIR` is recreated, the Main Notebook must regist
 - FQO has no open task.
 
 No source/Notebook writes, tests/builds, provider inference, raw credential access, DB/Dataset/VK mutation, ACL changes, Kaggle push/run, PR merge or deploy. `goal_done=false`.
+
+## 2026-12-28T18:27Z — FIOO sponsor advance: current SDK boundary and FIOO-002 test-target correction
+
+Launcher persistent-goal window/job: `ea8b2374-c59e-49e0-a349-5efccaf2f71c`. FIOO-only START/TAKEOVER and parent `[TASK CLAIM RKB-FIOO-001]` posted in compact Slack thread `C0C8RT9JB2P`, root `1798468236.395289`, at `1798482062.071549`. Substantive heartbeat/result evidence at `1798482431.823409`. Global Driver / RKB-MAIN-002 was held by the distinct window with claim `1798481979.288569`; PG was relinquished at `1798479632.314249`; FQO has no open task. This window held FIOO only.
+
+### Exact project and source evidence
+
+- `mcp__Codex_DevCoveer__find_projects` resolved `events-bot-new` to `/home/dev/projects/events-bot-new`. Existing primary checkout is dirty on `feature/review-registry-islands-home-20260926`, HEAD `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b`, with staged, unstaged and untracked work. It was not edited, cleaned, switched or tested. Existing DevCoveer-managed worktrees and old Source Handoff worktrees were not modified.
+- `mcp__Codex_DevCoveer__project_probe(remote_head)` at `2026-12-28T18:24:19.048702Z` verified fresh remote `origin/main` for `onedayonemasterpiece/events-bot-new` as `b4730f870f83738fe6d0d1d2ce00df1d21b52855`, remote URL verified, local tracking ref equal.
+- Canonical GitHub reads at this exact main baseline: `google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`; `tests/test_google_ai_client.py` blob `3dd19e492dbd778b3727ad2e3b807a6606de6bcd`; `docs/features/llm-gateway/README.md` blob `d0f5a7b920c82fbe4e8d8879c8073404045d065c`; `AGENTS.md` blob was read from the same default main. `requirements.txt` declares `google-genai>=1.75.0`.
+- On exact main, `GoogleAIClient._call_provider` prefers `self.genai_new`: `new_sdk.Client(api_key=...)` then `gen_client.aio.models.generate_content(model, contents, config)`. Deprecated `google.generativeai.GenerativeModel` is the fallback. The response extractor collects visible `part.text` and skips thought parts; it does not collect `part.function_call`. A tool-only response therefore cannot reach callers as a structured function call.
+- Current tests' `_FakeGenAI` implements only legacy `GenerativeModel`; tests inject `client._genai=fake_genai`, which explicitly disables preferred new SDK selection. So a regression using only that fake would miss the production route.
+- Sponsor correction added to FIOO-002: test the current `google.genai` path through a fake `Client → aio.models.generate_content`, with response `candidates[].content.parts[]` containing tool-only and mixed visible-text/function-call cases; preserve name/args/order/multiple calls/usage, optional ID only when present, no thought exposure, plus a separate backward-compatibility assertion for legacy `generate_content_async`. No provider request or function execution.
+- Official Google reference documents Python GenerateContent response parts under `candidates[0].content.parts`, including function-call parts; function/tool calls are structured requests for application-side execution and are distinct from the separate Interactions API. Source: https://docs.cloud.google.com/gemini/platform/models/tools/function-calling (read 2026-12-28).
+
+### Canonical packet update
+
+- Updated only `docs/operations/tasks/RKB-FIOO-002-googleai-structured-function-call-results.md` on canonical `main` to add the sponsor source-path correction. Update commit: `f5ef19205c8b590871b2ac51446798306a914cb4`; new blob: `1b1159c3499883c1839f9269dba827b82438ac46`; prior blob: `726b180495f474da4465d3a9f0e95fc5dcd8570a`.
+- Task index `docs/operations/IMPLEMENTATION_TASKS.md` remained unchanged at blob `ec4be34138a8851346be494ad6b0af8c9b7b932a`; no lifecycle transition. `RKB-FIOO-002` remains BLOCKED, no claim, no edits, no tests. Previous blocked attempt is preserved: request `81e3e32e-8c57-49d2-bf31-718f4f12e002`, job `bebbcc6c-8906-4375-b061-4897caf15242`, chat `6b328bae-ec24-83eb-a599-701d8776a188`, model started then BLOCKED pre-edit due missing repo/network/worktree/Slack access.
+
+### Exact Launcher delivery receipts and new executor capability checks
+
+- Parent FIOO-001 original one-shot: request `f17a9d2c-8e61-4d70-9b57-3a4cb6d8e2f1`, job `45e8ba40-ae71-4248-9945-df21b6fa3f88`; exact lookup still `Job not found` = delivery UNKNOWN, do not duplicate.
+- Previous read-only Fregat preflight: request `rkb-fioo-preflight-fregat-20261228T1709Z`, job `71b23b56-d73d-4130-ae8b-ef2e0d8bcc6a`, chat `6b329af2-641c-83eb-96d1-7fab6bb05625`; status SENT / execution unconfirmed. Existing exact reconcile request `rkb-fioo-preflight-reconcile-20261228T1757Z`, job `5e2e8b4c-3cfb-4840-af77-979a3c465c1f`, read receipt says no positive delivery evidence, original job still SENT/unconfirmed and original chat had zero user/assistant turns. Exact old read-reply job `f253d223-7794-461c-b7f1-1d36ba659953` lookup = Job not found. No re-send.
+- Accidental additional read-only preflight was sent to Fregat because omitted device_id routed there: request `rkb-fioo002-executor-preflight-desktop-20261228T1823Z`, job `6a8c1081-57bc-480e-aa28-3a2106da0cdb`. It remains QUEUED / no chat_id / no model start; do not use or duplicate. This attempt does not alter source/task state.
+- Distinct explicit desktop (Маяк) read-only preflight: request `rkb-fioo002-executor-preflight-desktop2-20261228T1824Z`, job `eadb92b0-8cff-44d0-9830-0216274a6f98`. Latest exact status remains QUEUED / no chat_id / execution not_started. The device was last confirmed online at `2026-12-28T18:22:47.984Z` and busy on book import tasks. Do not retry; poll only this exact job.
+- Preflight prompt checks actual GitHub main read, DevCoveer project probe/worktree isolation, Slack read capability and devserver-simplicity skill access, with all mutation/test/provider operations prohibited. Until the desktop executor passes these checks, no distinct compatible implementation executor is verified and no task may move to READY.
+
+### Hypothesis, strongest counterargument, next action
+
+Hypothesis: current production response extraction discards GenerateContent function-call parts; the cheapest valid fix is a small structured result seam in the existing GoogleAIClient, reusing current reserve → mark_sent → provider → finalize accounting, tested through the preferred new SDK mock. Strongest counterargument: the test packet's prior legacy fake misses the production SDK route, and the available task executor has not demonstrated required repository/worktree/Slack capabilities. Distinguishing test is a fake current-SDK Client boundary returning function-call-only `GenerateContentResponse`, plus legacy API compatibility test. No source edits/test/provider action performed.
+
+Next action: reconcile exact desktop preflight job `eadb92b0-8cff-44d0-9830-0216274a6f98`. If it passes all required capabilities including isolated managed worktree, sponsor updates FIOO-002 from BLOCKED to READY on canonical main and dispatches a new task-specific one-shot in that same window. If it fails, keep BLOCKED with precise capability error; do not self-execute, reuse a dirty checkout or send a duplicate. FIOO-001 parent remains DISPATCHED/UNKNOWN. Overall product remains incomplete: `goal_done=false`.
+
+No source writes, tests/builds, live Gemini/Gemma calls, raw credential access, controller changes, RKB/PG/Dataset/VK mutation, Kaggle push/run, PR merge or deploy.
