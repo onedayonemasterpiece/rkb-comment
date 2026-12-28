@@ -2959,3 +2959,13 @@ Same recurring-goal window/job f0a8dba2-13ee-4bcc-932c-5da8769e1040; PG Steward 
 - No new delivery evidence, [TASK CLAIM RKB-MAIN-004] or accepted adapter exists. Main remains BLOCKED; no duplicate prompt/implementation or source write.
 
 No role transfer occurred. FIOO remains unheld after explicit void/relinquish Slack 1798496421.641789; FQO has no open holder/task. PG and Main scopes remain disjoint. goal_done=false.
+
+
+## 2026-12-28T23:21Z — correction: FIOO now has a separate active holder
+
+The preceding 23:18Z worklog line stating FIOO remains unheld is superseded by later evidence in the same compact Slack thread:
+- FIOO-only START/TAKEOVER belongs to recurring-goal window 923a1658-660f-41ed-8f6c-b2ebd8ae4840 at Slack 1798499330.629009.
+- Substantive FIOO heartbeats are Slack 1798499581.000699 and 1798499720.277919. That window owns FIOO sponsor accountability and the separate RKB-FIOO-001 investigation. Its original job 45e8ba40-ae71-4248-9945-df21b6fa3f88 remains Job not found/UNKNOWN; no duplicate.
+- This window f0a8dba2-13ee-4bcc-932c-5da8769e1040 retains Global Driver/Main and PG Steward/PG roles only, under separate claims 1798498890.732559 and 1798498698.302999. No FIOO/provider/controller work is taken or overlapped.
+- FQO is the only role with no current holder/open task evidence. The correction was posted to Slack 1798499769.067589, superseding the earlier inaccurate phrase in Slack 1798499583.613119.
+- No task/source/runtime/write scope changed as a result of this role correction. PG direct-open evidence, Main recovery UNKNOWNs, original PG reservation, and all safety boundaries remain as already recorded. goal_done=false.
