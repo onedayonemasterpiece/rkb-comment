@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** DISPATCHED  
+**Status:** BLOCKED  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -165,3 +165,25 @@ This is sufficient to move from BLOCKED to READY and dispatch one task-specific 
 - Model progress confirms it will verify the exact project state, create a new isolated managed worktree at the specified base, read skill/docs/packet, and stop before editing on any worktree/coordination blocker.
 - Canonical Slack root was read after delivery; no `[TASK CLAIM RKB-FIOO-002]` or `[CHANGE START]` is present yet. Keep `DISPATCHED`, not `IN_PROGRESS`; no implementation acceptance or worktree receipt is yet available.
 - A read-only reply retrieval was requested once: request `rkb-fioo002-implementation-readback-20261228T1837Z`, read job `7d4e2695-1aeb-4610-81df-72de544cf418`, currently QUEUED. Reconcile this exact read job only if needed; it is not a second implementation dispatch.
+
+### Executor terminal blocker — managed worktree create inherited wrong canonical base — 2026-12-28T18:39Z
+
+The task-specific executor successfully posted `[TASK CLAIM RKB-FIOO-002]` at Slack `1798483060.115969`, then invoked `direct_ops_v2(project=events-bot-new, plane=project_action, operation=managed_worktree, mode=create)` exactly once for task_ref `6a5a4ec9-7d6a-4f20-ae31-c1e79b1c9a02`, requesting expected branch `chatgpt/rkb-fioo-002-function-call` and base `b4730f870f83738fe6d0d1d2ce00df1d21b52855`.
+
+Creation reported `status=ok`, `created=true`, operation id `op_1a126215548fa78983f92ac8`, but used current canonical checkout state instead of the requested expectations:
+- Created path: `/home/dev/.codex/worktrees/devcoveer-managed/events-bot-new-6a5a4ec97d6a4f20ae31c1e79b1c9a02`.
+- Actual branch: `chatgpt/devcoveer-events-bot-new-6a5a4ec97d6a4f20ae31c1e79b1c9a02`, not requested branch.
+- Actual target branch/base: `feature/review-registry-islands-home-20260926` / `8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b`, not `origin/main` SHA `b4730f870f83738fe6d0d1d2ce00df1d21b52855`.
+- Executor's own subsequent mode=status op `op_37ddfe392766b3b5e7436225` confirmed `head=8f9f70e267cfd06aaa90d42310d1cf0c0fb4fd9b`, `dirty=false`, canonical target still dirty.
+- Independent sponsor mode=status read at `2026-12-28T18:39Z` returned `status=ok`, `state=active`, exact same path/branch/base/head; operation id for the read `op_10b758a6b6df11c43a95a4d7`. Thus the incorrect worktree is real, registered, clean and still active.
+
+### Root cause from the actual DevCoveer implementation contract
+
+Read-only GitHub source on `onedayonemasterpiece/codex-devcoveer-mcp` default `main`: `runtime/native_managed_worktrees.py` blob `3651b28b18b49f810deac55c317ff74a72e26584`; `docs/managed-native-worktrees.md` blob `92aeba52b6a9b2a1eef416ad9dcda7fe031d4385`.
+
+- `managed_worktree(mode=create)` accepts the task UUID, derives the worktree branch from the project slug + task UUID, and explicitly uses `_branch(root)` and `_head(root)` as target branch/base. It does **not** consume `expected_branch` or `expected_head` in create mode.
+- The documented create payload is only `{mode: "create", task_ref: <exact native task/thread UUID>}` and its worktree intentionally inherits current canonical checkout branch and HEAD.
+- `expected_branch`/`expected_head` belong to `mode=adopt`, where the API verifies an already-existing registered worktree's exact identity. The child prompt incorrectly relied on those fields during `create`, so the strict desired exact-main base cannot be achieved from this project's current canonical root (`feature/review-registry-islands-home-20260926`, dirty, HEAD `8f9f70...`).
+- The wrong worktree must be preserved unchanged for operator inspection. No code edits, CHANGE START, offline audit, tests, commit, push or PR occurred. No retry/new worktree was attempted.
+
+Status is now BLOCKED, not IN_PROGRESS. Required unblock: provide a supported isolated registered worktree at exact `b4730f870f83738fe6d0d1d2ce00df1d21b52855` (e.g. correct canonical project base once safe, or a separately supported exact-base materialization that can be bound using the documented `adopt` contract), without altering/reusing dirty existing checkouts. The current wrong managed worktree remains active and untouched; do not retry create or adopt it.
