@@ -187,3 +187,16 @@ Read-only GitHub source on `onedayonemasterpiece/codex-devcoveer-mcp` default `m
 - The wrong worktree must be preserved unchanged for operator inspection. No code edits, CHANGE START, offline audit, tests, commit, push or PR occurred. No retry/new worktree was attempted.
 
 Status is now BLOCKED, not IN_PROGRESS. Required unblock: provide a supported isolated registered worktree at exact `b4730f870f83738fe6d0d1d2ce00df1d21b52855` (e.g. correct canonical project base once safe, or a separately supported exact-base materialization that can be bound using the documented `adopt` contract), without altering/reusing dirty existing checkouts. The current wrong managed worktree remains active and untouched; do not retry create or adopt it.
+
+### Owner-directed worktree unblock — 2026-12-29
+
+The owner directed active remediation; the prior BLOCKED disposition is superseded for the next one-shot attempt. Do not retry the same managed-worktree create operation and do not touch any existing worktree.
+
+**Supported route to create a distinct exact-base workspace:**
+1. Read current `origin/main` and confirm it is still `b4730f870f83738fe6d0d1d2ce00df1d21b52855`; if it changed, stop and refresh the packet baseline before proceeding.
+2. Use `stage_source_handoff` with that exact base and a unique, temporary bootstrap patch that adds one file under `.devcoveer/runtime-tmp/` (not a product path). This must produce a new, distinct workspace; the previous empty-patch handoff is dirty/unique and must not be reused. Do not reuse the existing handoff `src_6cbade2210d3864cca5462c5`.
+3. Bind that newly created exact-base worktree to this executor's own ChatGPT thread UUID using `managed_worktree(mode=adopt, task_ref=<this thread UUID>, worktree=<new path>, expected_head=b4730f870f83738fe6d0d1d2ce00df1d21b52855)`. Verify the adopt result before source edits. If adoption is not supported or the exact HEAD does not match, stop before editing and report the exact error; do not use another worktree.
+4. Remove only the temporary bootstrap file in the newly adopted worktree, create the task branch from the exact base, then implement the packet scope. No other worktree or root checkout may be touched.
+5. The task claim must identify the actual executor thread/worktree and be posted only after delivery/model start. Run the required audit and tests, commit and push the feature branch, and return exact receipts.
+
+Why this route is permitted: `managed_worktree` supports `mode=adopt` with an explicit worktree path and exact expected HEAD; the previous blocker came from `mode=create` inheriting the dirty root branch. The prior base-only `stage_source_handoff` attempt was rejected because its idempotently reused workspace was no longer exact/clean; its operation was reconciled via `recovery_snapshot` and will not be replayed. A unique non-empty bootstrap patch avoids that stale handoff identity. Keep production scope, +60 net LOC limit, mock-only provider boundary, and all other packet constraints unchanged.
