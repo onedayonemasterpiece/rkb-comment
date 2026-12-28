@@ -8,6 +8,18 @@
 - Next action: reconcile exact job aed7a5af-75bc-46ef-8c1a-80e17c7ab81c; after delivery/model start verify task claim and exact-base adopt, then review/test/accept. Persistent goal active; goal_done=false.
 
 ---
+## CURRENT OVERRIDE — 2026-12-29 — PG CLI process mock now covers malformed-request recovery
+
+- Active product PR #6: https://github.com/onedayonemasterpiece/rkb-comment/pull/6; branch `chatgpt/rkb-pg-cli-source-main-20261229`; current commit `b75643cf27fdf0cf9cebaf33e35b43bbaa82ec85`. PR remains OPEN/DRAFT/MERGEABLE/UNMERGED. Superseded fixture-only PR #4 is CLOSED/UNMERGED; its branch is preserved.
+- Exact blobs at the tested head: CLI `75b9a54b94ba03eb9b89101d4ac61f13dab3ed5a`; fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`; test `2917cf4fcacde7553be735b84727a1ac80f5d521`.
+- Focused validation of those exact remote files: `pytest -q tests/test_rkb_pg_search_cli.py` → **17 passed in 0.69s**, exit 0; operation `op_bf79992343094d537acfa472`. Process test now sends valid → malformed empty-query → valid requests through one persistent child. It checks `ready → evidence_returned → unavailable (query_out_of_bounds, same invocation_id) → evidence_returned`, retained real fixture evidence on both valid responses and exactly one PostgreSQL connection.
+- Serializer now reads actual `source_provenance.catalog.title` and passes the full nested provenance (authors/year); test fixture uses the same structure as upstream `fused_search`.
+- The 491-character Karl Faber excerpt and source/passage UUIDs are from an earlier live RKB search/fetch at observed sequence 74618, not a query against the latest Kaggle Dataset through this CLI. PostgreSQL, `fused_search` and BGE are mocked in this suite.
+- This remains mock/contract readiness only: no latest-Dataset CLI result, PG Lab Notebook integration, or model-originated OpenCode/Gemini/Gemma calls are proven. The original PG-001 executor job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` / chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b` remains `Job not found` / UNKNOWN; keep `RKB-PG-001` DISPATCHED and its upstream write reservation protected. No inference, Kaggle launch, Notebook/DB/Dataset/VK mutation, or raw credential access in this window.
+- Append-only Worklog evidence: commit `3bbf2c5fa3850ac14d7e1122afc570cd7c48f76e`, blob `714bf4769cc8721645a8c4c53587a41da3817582`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T01:09Z — FIOO audit result and role relinquishment
 
 - FIOO-only window/job: 923a1658-660f-41ed-8f6c-b2ebd8ae4840; claim Slack 1798499330.629009; substantive heartbeats 1798499581.000699 / 1798499720.277919; RESULT/HANDOFF/relinquish Slack 1798500111.663079.
