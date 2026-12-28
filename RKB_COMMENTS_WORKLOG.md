@@ -2472,3 +2472,39 @@ Cheapest distinguishing next test after an executor is available: use fake googl
 
 Canonical Slack RESULT/HANDOFF/relinquish message: ts 1798481026.916079; https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798481026916079?thread_ts=1798468236.395289. Releases FIOO without successor. It points to the source audit, pending job/reconcile/read-reply IDs, unchanged FIOO-001 DISPATCHED / FIOO-002 BLOCKED states, and goal_done=false.
 Durable records referenced by that Slack result: Worklog commit 331a163bf395bd83917d3bd20dc0ebc56b38f8f1 / blob 481a6a73ba39a87d73a5ca7b2f7cf5a8896f1bd5; Handoff commit 91f36af9d234fab88beecd45ce1223f601dd88fd / blob b97732b0e53d2a803235d06ad395e6f1c36c140d.
+
+## 2026-12-28T18:20Z — Global Driver / RKB-MAIN-002 result and relinquish
+
+Launcher persistent-goal window/job: `90899b61-99e8-484e-950c-0ec227f9f5ed`.
+- START / Global Driver + RKB-MAIN-002 sponsor claim: compact Slack `1798481979.288569`.
+- RESULT/HANDOFF/relinquish, Global Driver only: Slack `1798482144.311999` — https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482144311999?thread_ts=1798468236.395289.
+- Canonical registry/task packet/lifecycle/Devserver simplicity inputs were read from GitHub default branch `main`. Task index blob remained `ec4be34138a8851346be494ad6b0af8c9b7b932a`; no task lifecycle transition occurred.
+
+### Main target probe (read-only)
+
+DevCoveer `project_probe` at `2026-12-28T18:20:12.033101Z`:
+- Physical target: `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`.
+- Tracked workspace digest: `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.
+- Existing unstaged paths: `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`. No stage changes, checkout switch, cleanup or source edits.
+- `scan_complete=false`, `clean=null`: full untracked inventory is incomplete/UNKNOWN. Existing runtime artifacts were left untouched.
+- Exact `file_stat` on each M004 write target returned `not_found`: `scripts/production/rkb_opencode_mcp_server.py`, `tests/fixtures/rkb_search_konigsberg.json`, `tests/test_rkb_opencode_mcp_server.py`.
+
+### M004 delivery reconciliation and disposition
+
+- Exact request `rkb-main-004-python-mcp-stdio-20261228T1702Z`, job `523293fd-5e43-4722-ade3-557a01945eea`.
+- Exact `chatgpt_task_status` returned `Job not found`. The current compact Slack thread has no executor `[TASK CLAIM RKB-MAIN-004]`. This establishes neither unsent nor expired; delivery remains UNKNOWN.
+- Preserve canonical task status `RKB-MAIN-004=DISPATCHED`. No retry, duplicate delivery, sponsor self-execution or write to the three reserved child paths.
+- Parent `RKB-MAIN-002` remains `IN_PROGRESS`. Last authoritative Main kernel read at `2026-12-28T17:55:17.950708Z` was kernel `154177798` = COMPLETE for crawler/triage only. End-to-end model-originated shared RKB CLI with actual Dataset-backed passages/source IDs in that same turn remains BLOCKED; no changed Notebook candidate was RUN-READY. This window made no Kaggle push/run.
+
+### Hypothesis and next discriminator
+
+Hypothesis: after `OPENCODE_WORKDIR` is recreated, the Main Notebook must register the accepted local MCP stdio server before the first OpenCode model turn. Strongest counterargument: the M004 adapter is not yet sponsor-reviewable; all three exact target files are absent and no task claim exists, while the sole delivery is UNKNOWN. Next: reconcile only the exact existing M004 delivery; when delivery/start/claim are proven, sponsor-read its exact files and run the packet's focused MCP/fake-CLI pytest. Only after acceptance, create/dispatch the separate Notebook wiring task, verify `opencode mcp list`, and require a real same-turn `rkb_search` returning actual passages/source IDs.
+
+### Independent role state and scope
+
+- Global Driver held only in this window; relinquished without successor in Slack `1798482144.311999`.
+- PG Steward last relinquished `1798479632.314249`; host evidence remains seven roots on one filesystem, free `9,671,802,880` B vs approximately `20 GB` required. The host action surface lacks provision/mount/register scratch volume capability. No PG worktree, Dataset, DB, PG startup or CLI action in this window.
+- FIOO relinquished `1798481026.916079`; `RKB-FIOO-001` remains DISPATCHED/UNKNOWN (job `45e8ba40-ae71-4248-9945-df21b6fa3f88`), `RKB-FIOO-002` remains BLOCKED pre-edit. No provider/controller/credential scope touched.
+- FQO has no open task.
+
+No source/Notebook writes, tests/builds, provider inference, raw credential access, DB/Dataset/VK mutation, ACL changes, Kaggle push/run, PR merge or deploy. `goal_done=false`.
