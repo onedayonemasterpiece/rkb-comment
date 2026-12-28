@@ -2338,3 +2338,11 @@ Launcher persistent-goal window/job: `ed29d940-c45f-4b6b-9b68-7dbc56c64e79`. PG 
 ### Current disposition
 
 - Parent RKB-MAIN-002 remains IN_PROGRESS; child RKB-MAIN-004 DISPATCHED/QUEUED; RKB-PG-001 remains BLOCKED. FIOO remains separate; no FQO work. Strongest counterargument/UNKNOWN: the Python MCP transport and official OpenCode config contract are proven, but exact OPENCODE_WORKDIR wiring and real model-originated turn have not been tested; Main child mock acceptance will not prove final retrieval. goal_done=false.
+
+
+## 2026-12-28T17:04Z — Window close / role relinquish and fresh FIOO ownership
+
+- Final exact child-job poll: RKB-MAIN-004 request rkb-main-004-python-mcp-stdio-20261228T1702Z / job 523293fd-5e43-4722-ade3-557a01945eea remains QUEUED, execution not_started, chat_id/chat_url null. No repeated dispatch.
+- Compact Slack thread refresh after the prior heartbeat found a new independent FIOO-only holder at ts 1798477464.744069 (window #409 / job 9552555c-7292-4419-a08d-366d1afc51f2); that holder explicitly does not touch Main or PG. FQO has no open task.
+- This window posted final RESULT/HANDOFF at Slack ts 1798477624.405809 and relinquished Global Driver and temporary PG Steward independently without successor. Next window should independently reconcile and take only the oldest unheld role(s).
+- No further source/runtime/provider/Dataset/Notebook/DB mutation or test was attempted. goal_done=false.
