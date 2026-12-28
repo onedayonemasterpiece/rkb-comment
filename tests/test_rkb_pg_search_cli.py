@@ -384,6 +384,7 @@ def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_pat
     source_id = case["source"]["source_id"]
     query = case["rkb_query"]
     first = json.loads(request(query=query, source_ids=[source_id]).decode("utf-8"))
+    malformed = json.loads(request(query="", source_ids=[source_id]).decode("utf-8"))
     second = json.loads(request(query=query, source_ids=[source_id]).decode("utf-8"))
     env = os.environ.copy()
     env["RKB_PG_SOCKET_DIR"] = str(tmp_path)
@@ -394,6 +395,7 @@ def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_pat
         [sys.executable, str(runner_path), str(cli_path), str(fixture_path)],
         input=(
             json.dumps(first, ensure_ascii=False).encode("utf-8") + b"\n"
+            + json.dumps(malformed, ensure_ascii=False).encode("utf-8") + b"\n"
             + json.dumps(second, ensure_ascii=False).encode("utf-8") + b"\n"
         ),
         capture_output=True,
@@ -403,20 +405,24 @@ def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_pat
     )
     assert completed.returncode == 0, completed.stderr.decode("utf-8", errors="replace")
     lines = completed.stdout.decode("utf-8").splitlines()
-    assert len(lines) == 3, lines
+    assert len(lines) == 4, lines
     ready = json.loads(lines[0])
     results = [json.loads(line) for line in lines[1:]]
     assert ready["type"] == "ready"
     assert [item["invocation_id"] for item in results] == [
-        first["invocation_id"], second["invocation_id"]
+        first["invocation_id"], malformed["invocation_id"], second["invocation_id"]
     ]
-    assert all(item["status"] == "evidence_returned" for item in results)
-    assert [item["evidence"][0]["passage_id"] for item in results] == [record["passage_id"]] * 2
-    assert [item["evidence"][0]["source_id"] for item in results] == [record["source_id"]] * 2
-    assert [item["evidence"][0]["locator"] for item in results] == [record["locator"]] * 2
-    assert [item["evidence"][0]["body"] for item in results] == [record["body"]] * 2
-    assert [item["evidence"][0]["title"] for item in results] == [expected["title"]] * 2
-    assert [item["evidence"][0]["source_provenance"] for item in results] == [expected["source_provenance"]] * 2
-    assert [item["result_incomplete"] for item in results] == [expected_metadata["result_incomplete"]] * 2
-    assert [item["limitation"] for item in results] == [expected_metadata["limitation"]] * 2
+    assert results[1]["status"] == "unavailable"
+    assert results[1]["reason"] == "query_out_of_bounds"
+    assert results[1]["evidence"] == []
+    successful = [results[0], results[2]]
+    assert all(item["status"] == "evidence_returned" for item in successful)
+    assert [item["evidence"][0]["passage_id"] for item in successful] == [record["passage_id"]] * 2
+    assert [item["evidence"][0]["source_id"] for item in successful] == [record["source_id"]] * 2
+    assert [item["evidence"][0]["locator"] for item in successful] == [record["locator"]] * 2
+    assert [item["evidence"][0]["body"] for item in successful] == [record["body"]] * 2
+    assert [item["evidence"][0]["title"] for item in successful] == [expected["title"]] * 2
+    assert [item["evidence"][0]["source_provenance"] for item in successful] == [expected["source_provenance"]] * 2
+    assert [item["result_incomplete"] for item in successful] == [expected_metadata["result_incomplete"]] * 2
+    assert [item["limitation"] for item in successful] == [expected_metadata["limitation"]] * 2
     assert marker.read_text(encoding="utf-8") == "1"
