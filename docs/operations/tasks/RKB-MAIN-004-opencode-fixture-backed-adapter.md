@@ -8,7 +8,7 @@ All RKB Comments Launcher jobs must use `device_id="desktop"` (Маяк); never 
 
 The owner has explicitly authorized parallel/repeated Task Launcher jobs; Launcher is unlimited. The earlier request `rkb-main-004-python-mcp-stdio-20261228T1702Z` / job `523293fd-5e43-4722-ade3-557a01945eea` returns `Job not found`. Preserve its ID as historical UNKNOWN evidence, but it does not reserve these files or block another dispatch. A fresh DevCoveer probe at 2026-12-28T23:43:34Z found all three intended paths absent in `/home/dev/projects/rkb-comment`; tracked main was clean at `fd61a71ece9c1a22b26e9053172541055df6613a` (tracked digest `3dfb04055208f6e830da5e055926ce84586961c8c3d3e8cb27ed318479256577`). One pre-existing untracked file `.tmp_pr6_validation/tests/fixtures/rkb_search_model_cases.json` must be preserved. No live writer on the three target paths was evidenced.
 
-**Fresh owner-authorized implementation dispatch:** request_id `rkb-main004-owner-unblock-parallel-20261229-8f32d2c1`, Launcher job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f`, device Фрегат, initial delivery QUEUED / no chat yet. This is a new job, not a retry of the old delivery. Continue with the three-path implementation; do not wait for or reserve against the old inaccessible job. Keep only the new exact job as the active delivery for this task, and use an isolated worktree only if a real overlapping write is observed.
+**MISROUTED / INVALID attempt (do not execute):** request_id `rkb-main004-owner-unblock-parallel-20261229-8f32d2c1`, Launcher job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f`, was sent to Фрегат in error and remained QUEUED / no chat at last read. It is not a valid RKB dispatch; the available Launcher controls expose no queued-job cancellation action. If it appears, do not claim or execute it. The original `523293fd-5e43-4722-ade3-557a01945eea` remains only historical UNKNOWN and creates no reservation. The task is READY for an independent implementation start on Маяк/desktop only. Launcher is unlimited.
 
 
 ## OWNER SCOPE OVERRIDE — 2026-12-28 — RKB Comments code belongs in rkb-comment
@@ -27,7 +27,7 @@ Current local target is unavailable: DevCoveer `find_projects` does not resolve 
 **Normalized problem:** Main's OpenCode triage cannot make a model-originated local RKB search tool call, so the model cannot receive real RKB passage/source evidence in the same turn.  
 **Recognition clues:** no `.opencode/plugins/rkb-search` in Main; v37 had RKB_LOCAL_SEARCH=None, no binder call or native rkb_search plugin; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; local_rkb_reader_not_bound.  
 **Priority:** P0 (direct supporting implementation on the overdue Main adapter path).  
-**Status:** DISPATCHED (fresh owner-authorized parallel Launcher job; original attempt remains historical UNKNOWN without reservation effect).  
+**Status:** READY (the attempted new dispatch was misrouted to Фрегат and is invalid for RKB execution; corrected dispatch must target Маяк/desktop).  
 **Role sponsor:** Global Driver; sponsor remains responsible for task integration and acceptance.  
 **Executor:** one distinct ChatGPT one-shot task executor; creator must not self-execute.  
 **Execution mode:** one-shot delegated supporting-code implementation.  
