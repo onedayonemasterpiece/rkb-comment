@@ -1,3 +1,15 @@
+# OWNER SCOPE OVERRIDE — 2026-12-28 (supersedes the historical OpenCode-only / Main-mount acceptance below)
+
+This problem remains valid: the product needs a model-originated tool/function call that reaches the real RKB search implementation and returns passages/source IDs. The provider scope is now shared and provider-neutral: OpenCode, Gemini and Gemma can each be callers; OpenCode is not the sole provider or the mandatory center of the architecture.
+
+The database input is the latest Kaggle Dataset download `zigomaro/rkb-pg-checkpoints`, queried directly as PostgreSQL data. No separate live PG service, backup restore/recovery, journal replay, `pg_verifybackup`, sequence/generation parity, fixed Dataset/hash pins, Publisher investigation, PG code-bundle export, Main `kernel_sources` mount, user OAuth, ReadAuthority, SharedReadAdmission, public_search, consumer enrollment or extra book-data ACL gate is a prerequisite. Use one shared read-only RKB CLI, reuse existing RKB search algorithms (`fused_search` where applicable), and return real passages/source IDs/provenance to the model that invoked it.
+
+OpenCode's Main integration may remain one adapter where useful, but do not build a parallel PG consumer or wait for the PG-004 exporter. Gemini/Gemma key use is already supported by six keys in `.env` through the existing common rate-limit/controller; use that path and its configured limits, never expose key values or bypass it. DB contents must not be changed.
+
+The older exact Stage-C snapshot restore, PG-to-Main source bundle transport and OpenCode-only acceptance below are historical and superseded where they conflict. Current product acceptance is documented in the active Slack root https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289 and first Handoff CURRENT OVERRIDE.
+
+---
+
 # RKB-MAIN-002 — Prove the Main OpenCode local RKB custom-tool integration path
 
 **Task type:** INVESTIGATION  
