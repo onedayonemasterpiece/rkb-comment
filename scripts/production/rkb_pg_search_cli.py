@@ -131,12 +131,15 @@ def serialize_result(result, request: dict, snapshot: dict, elapsed_ms: float) -
     evidence = []
     for item in result.evidence[:3]:
         provenance = item.source_provenance if isinstance(item.source_provenance, dict) else {}
+        catalog = provenance.get("catalog")
+        catalog = catalog if isinstance(catalog, dict) else {}
         evidence.append({
             "passage_id": item.passage_id,
             "source_id": item.source_id,
             "revision": item.revision,
             "locator": item.locator,
-            "title": str(provenance.get("title") or "")[:200],
+            "title": str(catalog.get("title") or "")[:200],
+            "source_provenance": provenance,
             "body": item.body[:MAX_BODY_CHARS],
             "bibliography": item.bibliography[:1500],
         })
