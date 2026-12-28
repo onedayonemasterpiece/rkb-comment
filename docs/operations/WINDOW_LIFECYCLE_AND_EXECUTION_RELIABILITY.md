@@ -1,5 +1,14 @@
 # RKB Comments — window lifecycle and execution reliability
 
+## CURRENT OWNER OVERRIDE — 2026-12-28 — compact Slack startup + Dataset-direct multi-provider scope
+
+Active coordination root: <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289>. It is the canonical current Slack working thread. The former root `1798199123.337329` contains 2,018 historical messages and is now an evidence archive; agents must not reread it wholesale every window. Read the compact current thread and follow only its curated links as needed. This supersedes older full-history startup instructions below.
+
+Product scope: download the latest `zigomaro/rkb-pg-checkpoints` Dataset and query the PostgreSQL data inside that download directly. Do not require live PG service connectivity, Publisher investigation, backup restore/recovery, journal replay, `pg_verifybackup`, generation/base_sequence/applied_seq equality, fixed version/hash, source-control parity, or a code-export/Main-kernel-source mount. Use only the mechanical startup required to open downloaded DB files. Read all available book/knowledge data using the existing search algorithms through one shared read-only RKB CLI; do not mutate DB contents or add user OAuth/ACL/consumer gates to book SQL. Correct flow: OpenCode/Gemini/Gemma → CLI → downloaded Dataset DB; real passages/source IDs/locators/provenance return to the requesting model.
+
+Gemini/Gemma access remains an existing owner requirement: six provider keys exist in `.env`; issue/use them only through the existing shared rate-limit/controller mechanism and its limits. Do not ask for new keys, expose values, create another controller or bypass the current controller. Recover the existing RKB Retrieval Model Lab. OpenCode remains an option, not the only provider. See the first CURRENT OVERRIDE in Handoff and the active Slack root for the full acceptance contract.
+
+
 **Canonical copy:** repository `onedayonemasterpiece/rkb-comment`, default branch `main`. Read the registry, this document and first CURRENT OVERRIDE from `main`; feature-branch copies are non-authoritative.
 
 **Updated:** 27 Dec 2026, 17:17 UTC. This document consolidates task-first recurring-window, role-ownership and Notebook-delivery rules. One static Markdown task registry is now the current work index; Slack, Worklog and current Handoff remain evidence/coordination records. This adds no runtime scheduler, queue, lease, watchdog or service.
@@ -8,7 +17,7 @@
 
 The first read-only routing artifact is `docs/operations/IMPLEMENTATION_TASKS.md`, followed by the single selected task packet. This selects the work without a status-history crawl; it does not authorize a claim or side effect.
 
-**Before any project action**, fully read the canonical Slack thread `C0C8RT9JB2P`, root `1798199123.337329`, through all pages/cursors until no more messages remain. Then read this lifecycle document and only the first `CURRENT OVERRIDE` in `docs/operations/RKB_COMMENTS_HANDOFF.md`. Do not begin with old Handoff history. This restores the owner's explicit team-state correction while keeping the task registry as the first task-routing read.
+**Before any project action**, read the compact current Slack working thread linked in the CURRENT OWNER OVERRIDE at the top of this document. The previous 2,018-message thread is historical; open specific messages via curated links only. Then read this lifecycle document and only the first `CURRENT OVERRIDE` in `docs/operations/RKB_COMMENTS_HANDOFF.md`. Do not begin with old Handoff history. This restores the owner's explicit team-state correction while keeping the task registry as the first task-routing read.
 
 After that startup, perform focused reconciliations:
 1. **Role/task ownership:** check Global Driver, PG Steward, FIOO and FQO independently, then the selected task claim and replies newer than its evidence timestamp. Evidence age comes from numeric Slack ts converted to UTC epoch. A task-specific evidence update <=5 minutes old keeps the overlapping write with that holder; an explicit handoff without successor releases it immediately. If stale, reconcile the exact external job/operation before takeover.
