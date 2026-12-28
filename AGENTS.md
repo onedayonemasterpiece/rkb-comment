@@ -2,6 +2,14 @@
 
 These instructions apply to every human or AI agent working in this repository.
 
+## Repository ownership — current owner correction (2026-12-29)
+
+- The authoritative source repository for this product is `onedayonemasterpiece/rkb-comment`; the canonical local root is `/home/dev/projects/rkb-comment`.
+- All RKB Comments product source belongs in a Git worktree of `rkb-comment`: monitor/Notebook source, builders, triage, RKB CLI adapters, provider integrations, fixtures, tests, operational packets and product documentation. Keep the root `main` checkout clean for integration; create/select a dedicated branch/worktree within this repository before implementation.
+- `onedayonemasterpiece/regional-knowledge-base` is an upstream dependency only. Reuse its existing data, read-only Dataset/PostgreSQL interfaces, search algorithms and shared contracts. Its existing DevCoveer/Kaggle CLI route may be used for provider operations, but that does not make its checkout a source workspace for RKB Comments.
+- Historical packets may name an upstream RKB checkout as the place where an earlier candidate was edited or inspected. That path is provenance/read-only context, not continuing write authorization. Never add, edit, test, stage or commit RKB Comments product files in the upstream repository.
+- A genuinely reusable change to RKB itself needs a separately scoped RKB task and owner authorization; it must not be bundled into a RKB Comments change.
+
 ## 1. Restore context before acting
 
 For every recurring RKB Comments window, the first project tool call MUST be a complete read of the canonical Slack thread C0C8RT9JB2P / root 1798199123.337329, limit=1000, following pagination to the terminal cursor. Do not inspect project files, Worklog/Handoff, GitHub, receipts, providers, runtimes or run mutations before that read succeeds. If the read is incomplete or fails, retry it once; if it still fails, stop project work and report the exact read blocker. A memory summary or another window's read is not a substitute.
@@ -126,8 +134,9 @@ Keep older run results as dated history. Do not overwrite or blur previously obs
 
 The RKB Kaggle workflow is launched and controlled from the existing DevCoveer workspace:
 
-- DevCoveer project: regional-knowledge-base.
-- Project workspace: /home/dev/projects/regional-knowledge-base.
+- DevCoveer provider/control-plane project: `regional-knowledge-base` (existing official Kaggle CLI/SDK route only).
+- Provider CLI execution directory: `/home/dev/projects/regional-knowledge-base`; this is not the RKB Comments source workspace and must remain read-only for RKB Comments product work.
+- RKB Comments Notebook, builders, adapters, tests and other product source are maintained only in `onedayonemasterpiece/rkb-comment` (`/home/dev/projects/rkb-comment`).
 - Existing private kernel: zigomaro/rkb-vk-comments-monitor.
 - Keep the kernel slug stable. Reuse the existing launcher, warm execution/control path, official Kaggle Python SDK/CLI and the project's existing artifact/receipt conventions.
 - The active Kaggle control-plane credentials are loaded by the existing RKB launcher from /home/dev/.env using KAGGLE_RKB_USERNAME and KAGGLE_RKB_KEY. The dedicated VK session is VK_USER_TOKEN_RKB_COMMENTS. OpenCode is installed in Kaggle with a fresh signed-out HOME: do not copy OPENCODE_API_KEY, local auth.json or any host OpenCode credential into Kaggle.
