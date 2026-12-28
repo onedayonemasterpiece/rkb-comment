@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma-shared-controller-rkb-tool`  
 **Task type:** `INVESTIGATION`  
 **Priority:** P0 (required multi-provider path to the same RKB knowledge search)  
-**Status:** READY — bounded one-shot investigation; no code implementation is authorized by this packet alone  
+**Status:** DISPATCHED — bounded one-shot investigation; no code implementation is authorized by this packet alone  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
