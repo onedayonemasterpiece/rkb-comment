@@ -7,7 +7,7 @@
 **Related but non-duplicate tasks:** `RKB-MAIN-001` closed attachment-locator acceptance; `RKB-MAIN-002` investigates actual Main-local RKB tool binding. This task is specifically the quota-stop boundary between monitor triage and otherwise-independent crawler/discovery work. It does not reopen either task.  
 **Role sponsor:** Global Driver (accountable for Main Notebook integration, authorized launch/readback and acceptance)  
 **Executor:** one-shot Launcher delegate only; this task claim does not transfer the Global Driver role.  
-**Status:** IN_PROGRESS  
+**Status:** NO_CHANGE  
 **Priority:** P0  
 **Target:** `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, account/profile `zigomaro`  
 **Primary worktree:** project `regional-knowledge-base`, `/home/dev/projects/regional-knowledge-base`, branch `main`, HEAD `2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked workspace digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`.  
@@ -170,3 +170,32 @@ This attempt is READY for exactly one task-specific one-shot using the request_i
 - Preflight evidence in the claim confirms actual DevCoveer project probe + guarded write/test + Slack availability; worktree path, main HEAD, tracked digest, corrected v37 SHA and focused test SHA all match; candidate path was absent before edits; required packet, AGENTS and skills were read.
 - Executor owns only `artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/`; Global Driver sponsor retains integration, launch/readback and acceptance. No candidate file had been written at the moment of claim.
 - Status IN_PROGRESS is now valid. Reconcile this exact job/chat and candidate-only scope; do not duplicate or self-execute.
+
+
+
+## Sponsor acceptance — NO_CHANGE (2026-12-28T04:02Z)
+
+**Disposition:** `NO_CHANGE` accepted for the exact accepted v37 runtime. The requested product behaviour — quota exhaustion must not stop unrelated bounded crawler work — is already present in the executable Notebook. No production edit is warranted on the pinned artifact. This is not a claim that the end-to-end comments product or RKB integration is complete.
+
+### Authoritative executable source and provenance distinction
+
+- Accepted Main v37 Notebook: 300,491 B; SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`.
+- Actual embedded executable `VK_MONITOR_SOURCE`: 146,371 B; SHA-256 `18fba3b1c28268cd93f9d1d6256f91964711c466c3f269a91a44029fdd2c79cb`; Git blob `a6c27566acfb8b974271ba696f8472c351c584cc`.
+- Embedded `collect_wall()` treats `provider_free_limit` as item-local: error count increases, bounded triage budget is reduced, then it continues without setting `stop_reason`. Failed posts remain `new_pending` / retryable; cursors are not advanced over unprocessed items. Later bounded wall sources continue.
+- `run_preview_cycle()` does discovery before source sampling and monitor wall triage. Thus bounded discovery pages have already advanced before a later wall quota error; they are not claimed to run after that quota event. Receipt remains `partial` with quota rejection evidence. Unrelated `TriageUnavailable`, VK rate limit and VK request-budget errors still fail-stop.
+- **Unresolved source provenance:** Notebook metadata points at commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74`, whose `prototype/vk_monitor.py` blob is `4c837df5fe91a72cdc94b98c89429674b50ddb61` (102,661 B); that module has the older stop-on-quota behaviour described by the original packet. It is not the source currently executed by the accepted v37 Notebook. No assumption is made here that metadata blob is runtime authority. This provenance mismatch is now a named risk in the existing Main integration investigation `RKB-MAIN-002`; no silent source replacement or synthetic Notebook was made.
+
+### Verified validation receipts
+
+- Focused functional test command: `pytest -q artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/tests/test_embedded_quota_progress.py`.
+- Exact DevCoveer operation `op_86ec5eb16bd285b750f4a6e5`: completed, exit 0, stdout `.... [100%]`; test count 4 passed. The current final test file is 18,051 B / SHA-256 `5b23e95003c77adf5717ec4b7a148daacf3adcc4a1fd48c9f9ed768ec066e2b7`. (A peer caveat contained a one-character typo in the operation ID; the above exact ID was independently fetched and verified from the direct operation record.)
+- Notebook code-cell compilation: `op_b77f90c0a125e2892001b4c5`, exit 0; five code cells compiled, zero syntax failures. This compiled the exact accepted v37 input Notebook; there is no candidate Notebook.
+- Copied v37 wiring suite: `op_780629b56248bc91881a914d`, exit 1; 39 passed / 6 failed of 45 collected. Failures are incomplete fixture/import bundle paths only: missing `kernel-metadata.template.json`, `prototype/comment_quality.py`, `prototype/vk_monitor.py`, `prototype/rkb_screening.py`, and the absent `prototype` import package. No quota-policy assertion failed. Collect-only: `op_020d6760615e8d8fac0d1167`, exit 0 / 45 collected.
+- No relevant existing main-worktree quota/preview-cycle tests were found after a content search across 408 files; the above focused test exercises the actual embedded functions and bounded fake VK/SQLite/subprocess callbacks.
+- Candidate evidence files only: `NO_CHANGE.md` 10,317 B / SHA-256 `774572d1833138961de40935165c23d3de2fc013536cded6897ce1050959568f`; `build_candidate.py` 6,324 B / SHA-256 `c18898c1fdf42b711b6451150b4648887f3e5d134ab5f420c40000dd9fce7b81`; focused test SHA above. No candidate Notebook generated. Production diff = +0 / −0; no production files added, modified or deleted.
+- Worktree remained `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`; existing dirty/untracked paths preserved. Final full untracked scan was incomplete, so no clean-worktree claim.
+- Safety counters: VK writes/comments/posts/replies=0; paid inference=0; production PG writes=0; Dataset mutation=0; credential/ACL change=0; merge/deploy=0. All Kaggle runtime gates NOT RUN.
+
+### Scope closed and remaining product outcome
+
+This task answers only the quota-stop claim for the exact accepted v37 Notebook. The end-to-end product remains open under `RKB-MAIN-002`: Main still has no model-originated local RKB tool binding or passage/source IDs; PG Lab `/18` has no accepted Stage-C tool result/export. Main002 must resolve the explicit embedded-source-vs-metadata provenance risk before any future Main source synchronization or Notebook rebuild. No provider launch, integration, or runtime acceptance is claimed here.
