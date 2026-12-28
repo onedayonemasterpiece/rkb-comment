@@ -2138,3 +2138,30 @@ Slack correction posted in `C0C8RT9JB2P/1798468236.395289`, reply ts `1798472620
 - Revised route hypothesis: Gemini 3.5 Flash-Lite can be evaluated through the existing API-key + shared Supabase Google quota path once RKB's consumer/account/model policy and `GOOGLE_AI_NORMAL_KEY_ENVS` mapping are authoritatively confirmed; the client still needs a structured function-call contract and cannot currently return tool calls. Gemma 4 requires an explicit Cloud MaaS route and a proven quota/accounting path for that project/model; neither is established by current RKB configuration.
 
 Still UNKNOWN: RKB consumer/account, exact `google_ai_api_keys` policy mapping for Gemini 3.5, Cloud MaaS project/user enablement for Gemma 4, corresponding quota/accounting coverage, effective deployed endpoint, and RKB MCP client binding. The registered host config source cannot read `mcp_service_env`; no secret values or live policy rows were read. No provider calls/cost, tests, code changes, API enablement or access grants occurred.
+
+
+## 2026-12-28T16:00Z — #396 Global Driver / RKB-MAIN-002 — OpenCode runtime scope correction
+
+Launcher job: 219a4f1f-deac-4988-99cc-f10747881000. Global Driver claim Slack ts 1798472563.859839; evidence heartbeats 1798472840.364769, 1798473328.040289 and 1798473513.595249. PG Steward, FIOO and FQO were not taken by this window.
+
+Main checkout preserved: /home/dev/projects/regional-knowledge-base, branch main, HEAD 2fe836d741b45c821fbc4ebca245c6e269e0855f, tracked workspace digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. Existing tracked dirty paths are AGENTS.md, src/regional_knowledge/server.py and tests/test_rkb_contour_import_mcp_contract_20261023.py; untracked inventory remains incomplete (158+). No switch, reset, stash or cleanup. origin/main is 1c56408a9b492077394f17c280c0bdc6c39a7a59 (131 commits ahead); no fast-forward.
+
+Runtime finding correction:
+- Main project host binding still reports runtimes=[] and no project-local .opencode/, tests/opencode/, package.json, package lock, tsconfig.json or node_modules/@opencode/plugin.
+- A separate codex-devcoveer-mcp host binding has active systemd user unit opencode-devcoveer.service, PID 1380, WorkingDirectory=/home/dev/projects, ExecStart=/home/dev/.opencode/bin/opencode serve --hostname 127.0.0.1 --port 4097.
+- Existing binary reports OpenCode 1.18.31, size 180,708,784 B. serve --help includes --pure ("run without external plugins"), proving the installed server has external-plugin support.
+- Both global module roots already contain @opencode-ai/plugin and @opencode-ai/sdk:
+  /home/dev/.config/opencode/node_modules/@opencode-ai/{plugin,sdk}
+  /home/dev/.opencode/node_modules/@opencode-ai/{plugin,sdk}
+  The plugin package includes package.json (1,786 B), dist/index.d.ts (9,285 B), examples, tool declarations and v2 declarations. No install or write occurred.
+- The reference PG plugin imports @opencode/plugin and uses Plugin.define. The installed scope is @opencode-ai. Exact export compatibility and whether the Main project plugin loader resolves this SDK from the global roots remain UNKNOWN; package manifest/type-export inspection was not completed.
+- The OpenCode server configuration references provider/auth environment files; their values were not read. Unauthenticated GET /global/health returned 401. No auth file, provider call or OpenCode session was used.
+- Read-only diagnostic task dvt_92acf400a0694c12b6c9b1f55d9f17b3 was interrupted before final API analysis; preserved evidence SHA256 191a14c7e6a69a1256c0643f260c5fdf6a1b0dd64cc906222aa7380b5219ef9. No repository/host/service/config changes.
+
+Task state:
+- RKB-MAIN-004 remains BLOCKED pre-edit. Existing implementation request rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z / job 00d2270c-0ec6-4dbe-a6c9-626a89180455 reached Фрегат; claim Slack 1798471949.355929; terminal block Slack 1798471962.421739. No edits/tests/commit. Preserve this job; do not duplicate.
+- RKB-MAIN-002 remains IN_PROGRESS. Main /37 is COMPLETE for crawler/triage only, not the model-originated RKB tool path: same-run evidence had zero RKB search requests and no passage/source IDs. No Notebook candidate, push or run in #396.
+- Corrected blocker: not "no OpenCode server or SDK exists". Next discriminator is read-only inspection of installed @opencode-ai/plugin package.json and dist declarations to establish Plugin.define compatibility and project-local resolution. If compatible, adapt the existing child packet/import minimally, re-preflight exact Main baseline, transition to READY and dispatch a new distinct one-shot. If incompatible, retain BLOCKED with exact resolution/export evidence; do not install Node/Bun, a package manager, dependencies or a test framework.
+- Falsified hypothesis: connected model catalogue alone proves native plugin availability. Stronger evidence now shows a plugin-capable server and SDK are globally installed, but their compatibility with the actual Main import is still UNKNOWN.
+
+No source edits, tests/builds, new package installs, plugin load, provider inference, database/Dataset/VK mutation, credential/ACL change, controller bypass, Notebook push/run, PR merge or deploy. Persistent goal remains enabled; goal_done=false.
