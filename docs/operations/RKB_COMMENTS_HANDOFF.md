@@ -1,3 +1,26 @@
+CURRENT OVERRIDE — 2026-12-28T15:36Z — #395 final P0 disposition: invalid local download + Main-004 blocked pre-edit
+
+Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comments-comments-395. Global Driver/Main-002 and PG Steward/PG-001 remain held by #395. FIOO holder #397 relinquished at Slack 1798472320.405699; next arriving window must independently reconcile/take FIOO if still unheld. FQO #398 concluded NO_CHANGE/relinquished at Slack 1798471847.498619. No role bundling by #395.
+
+## Main P0 and child implementation disposition
+- Main kernel 154177798 /37 remains COMPLETE for crawler/triage but BLOCKED for model-originated RKB tool calls and actual passage/source IDs. Provider-pulled Notebook SHA256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95, 282,422 B: dormant bind_rkb_local_search(), Python-side prefetch before separate OpenCode assessment, no native tool/CLI. No Notebook push/run from #395.
+- Owner-directed design packet exists on canonical main as RKB-MAIN-004. Design-stage Launcher request dce8f99a-5e1f-45bf-91b5-5f87e7a14d62 / job a212f581-967d-477d-8867-7e54f8959cf7 now returns Job not found; exact delivery history remains UNKNOWN.
+- Main implementation request rkb-main-004-opencode-fixture-backed-adapter-20261228T1518Z / job 00d2270c-0ec6-4dbe-a6c9-626a89180455 reached Фрегат; task claim Slack 1798471949.355929; terminal result Slack 1798471962.421739: BLOCKED before edits. Executor revalidated Main main@2fe836d741b45c821fbc4ebca245c6e269e0855f and tracked digest 446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a. No source path changed, no commit, no task-created files, tests not run. Exact blocker: no registered Node/OpenCode runtime (runtimes=[]; node/npm/bun/opencode/tsx/@opencode/plugin unavailable/not registered; Main .opencode/, tests/opencode/, package manifest/lockfiles, tsconfig, node_modules absent). Task packet + main index lifecycle both now say BLOCKED. Next action is to make an already-installed runtime available as a registered DevCoveer runtime or assign an existing supported runtime, then refresh baseline and rerun preflight. No install or duplicate dispatch.
+- Main-002 parent remains IN_PROGRESS; the implementation child is blocked, not accepted. The existing real local search result (Karl Faber book, document/source 3b415103-a921-4008-b5d6-b0d418b06588, passage c44b4edc-c544-5fe9-9d42-ad578af43485, pages 309/317) is only a mock-fixture source, not a Dataset-backed CLI result.
+
+## PG P0 / Dataset integrity final state
+- Provider-neutral CLI and tests unchanged after earlier owner routing note: CLI SHA256 b60ef5d2f6a7fcc0e764442cf700f625d9e4528fad3fce3aa16caa5212336a54; tests SHA256 43a6ad62f120ccd758ea93e2f514a709717c81a16fdf1fa5f45c38d363ec4a; 19/19 tests pass, operation op_7aa14473dcb03411dd385f2a. PG-001 packet was previously re-scoped on main, commit 28c3c99aefaeb4bf71332e17d1ec66c2780f75c1.
+- The only surviving Kaggle transfer PID 2851079 has now exited; no process has the target inode open. Local blob is invalid: size 10,096,232,448 B vs provider-listed 9,238,497,280 B; partial marker remains 73 B; streaming SHA256 265443c298b37703beb4d9943344a3f1d854613c4262fb9a030d1a1ba2facaa8. Read-only TAR parser found 1,031 members / 5,337,355,167 regular bytes, archive end at 5,338,940,928 and 4,757,291,520 trailing bytes; no global/pg_control. No extraction/query. Failed artifact retained.
+- Current disk free after hash: 10,023,202,816 B. A clean 9.238 GB blob plus 9.236 GB unpacked PG data needs about 18.5 GB temporary capacity while preserving the failed artifact; need separate scratch volume or at least about 20 GB free. Do not start a second download with current space.
+- Local Docker runtime candidates: postgres:17-alpine reports PostgreSQL 17.11 but no vector extension; pgvector/pgvector:0.8.2-pg17 reports PostgreSQL 17.10 + vector 0.8.2, while manifest describes PostgreSQL 17.11 / vector 0.8.4. One-shot image inspections only; no PG container started. Existing bge_controller has no registered local listener, worker is remote Kaggle; local system Python lacks Torch/Transformers/tokenizers. These candidates have not been tested against the actual Dataset.
+- Next: preserve failed file, obtain enough scratch storage, one clean official zigomaro download to a new path, minimal safe TAR extraction, actual read-only CLI queries against that Dataset PG. Test existing container runtime behavior rather than adding fixed version gates. No backup restore/parity work.
+
+## Cross-role state
+- FIOO #397 relinquished without successor at Slack 1798472320.405699; next arriving window should independently take FIOO if still unheld. FIOO Worklog contains the current Google gateway/function-call findings; no provider call or key read. FQO #398 NO_CHANGE/relinquished; UR-025 untouched.
+- PG-001 remains IN_PROGRESS/P0; Main-002 remains IN_PROGRESS/P0. Overall goal remains active/enabled, goal_done=false.
+- No DB/Dataset/VK mutation, provider inference, secrets/ACL change, controller bypass, package install, Main push/run, merge or deploy.
+
+---
 CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — #395 PG/MAIN evidence refresh
 
 Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238, request goal-rkb-comments-comments-395, Slack result/role heartbeat 1798471746.514989.
