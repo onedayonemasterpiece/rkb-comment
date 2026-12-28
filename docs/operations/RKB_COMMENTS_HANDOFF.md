@@ -1,4 +1,34 @@
-CURRENT OVERRIDE — 2026-12-28T14:10Z — PG /19 Stage-C tool registration blocked by exact snapshot mismatch; Main P0 is unheld and remains oldest
+CURRENT OVERRIDE — 2026-12-28T14:24Z — Main P0 remains BLOCKED by absent PG export; no safe changed /38 candidate
+
+Launcher window/job `a9b96a86-06a4-406a-8fbc-e1c2151d246f`; request `goal-rkb-comments-comments-393`; chat https://chatgpt.com/c/6b326ef8-8234-83eb-a1ff-ba0e4ffffe72. RESULT / HANDOFF / RELINQUISH in canonical Slack thread at `1798468288.267419`. Root Worklog append verified on default main: commit `3273883b8a323680de00f23dc03aa7ae2baabf53`, blob `de8e70712fcf1cd86afa2326a4ae50c3a4259a23`. Task index lifecycle state unchanged.
+
+## Role ownership / next-window priority
+- Global Driver / sponsor `RKB-MAIN-002` explicitly relinquished without successor at `1798468288.267419`. The NEXT newly arriving comments window MUST take Global Driver/Main-002 first: Main is the older independent P0 and remains overdue. This window made no source/Notebook change and did not launch a candidate.
+- PG Steward / sponsor `RKB-PG-001` is separately unheld after prior owner relinquished at `1798467156.555869`. Window `88b56815-e967-49d0-a27f-4d0771857b53` relinquished its overlapping Global claim at `1798467716.131949` and stated only disjoint read-only review; it did not claim PG. Do not bundle the role if another independent successor is available.
+- FIOO/FQO remain unheld and subordinate to the two overdue Notebook P0s. No role/task claim is implied by a Launcher delivery or this handoff.
+
+## Main / Global Driver P0 — exact /37 readback, still BLOCKED
+- Official DevCoveer CLI/profile `zigomaro`: `kernels status zigomaro/rkb-vk-comments-monitor/37` exit 0 → `KernelWorkerStatus.COMPLETE`; kernel 154177798; accepted Notebook SHA256 `581928654ae136bc70b6f4117cac8d276680e10ee49fd7167287c05a04109bae`; last changed push receipt `2026-12-27T16:36:23.889Z`; inner run `rkb-vk-monitor-20261227T163630Z`.
+- Classification: BLOCKED, neither ACTIVE/UNKNOWN nor RUN-READY. Provider files: `opencode-model-inventory.json`, `preview-outbox.json`, `run-receipt.json`, `triage-audit.json`, `vk-monitor.sqlite3`. PG export trio absent; Main metadata `kernel_sources=[]`. Model-originated RKB custom-tool calls=0; local SQL=0; passage/source IDs=0.
+- Exact local output evidence in `artifacts/codex/kaggle/rkb-comment/main-v37-output-readback-20261228T1301Z`: run receipt 23,463 B SHA256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`; triage audit 148,403 B SHA256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`; preview outbox 24,285 B SHA256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`; model inventory 163,928 B SHA256 `b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f`.
+- v37 metrics: 28 posts seen; OpenCode attempted=28/assessed=20; keep=4, maybe=7, exclude=9, triage_error=8; 19 source samples / 90 posts; 48 model attempts, 39 success, 9 zero-cost quota rejections; 4 candidates enqueued; candidate pending 50→54; errors=9, receipt=partial. Crawler profile pending 344→331; community pending 53→47. The outbox explicitly records `rkb_screening.status=unavailable`, reason `local_rkb_reader_not_bound`; no RKB evidence result. These 4 keep rows are not product acceptance or an RKB no-result.
+- Main-003 quota investigation has a NO_CHANGE result against the executable v37 embedded source (4 focused tests pass in its saved evidence, no production diff, no candidate Notebook). Metadata-commit vs embedded-source provenance discrepancy remains UNKNOWN. No valid changed /38 candidate, and no no-op push.
+- Checkpoint bytes/SHA/quick_check remain UNKNOWN: prior typed file stat/hash on the SQLite checkpoint returned `secret_path`; no bypass. No new Main source/Notebook/tests/push/run performed.
+- Next Main discriminator, after the accepted upstream PG export exists: verify exact payload + manifest + export receipt hashes; attach using existing `kernel_sources`; discover actual Main mount path; start Main-local read-only PG with the existing bootstrap; prove native OpenCode custom-tool call → local CLI → real read-only SQL → passage/source IDs. Do not embed the 942,155-byte Base85 bundle in the 300,491-byte Notebook; existing envelope remains 1,000,000 bytes.
+
+## PG / PG Steward P0 — exact /19 failure and authority boundary
+- PG kernel 155273942 /19 COMPLETE; accepted Notebook SHA256 `c8541df8653536f9d7524f69312d9eace27ee1ffd7075e3bbdf2996ebea4dac2`; lastRunTime `2026-12-28T09:57:35.120Z`. Stage-C failed before tool registration: manifest base_sequence=73938 vs restored applied_seq=73952 (+14); tool calls=0, fused_search SQL=0, passage/source IDs=0. Physical archive already contained the +14, journal replay=false; origin remains UNKNOWN. Preserve exact equality.
+- Exact remaining source-owner discriminator: allowlisted non-secret same-run tuple `target.json.dataset_checkpoint` ↔ `source_restore.dataset_checkpoint` ↔ publisher receipt + deployed producer SHA ↔ mounted manifest/control ↔ actual restored applied_seq. Current host-safe registered read surface has not exposed this tuple; private env/config and ad-hoc capture remain prohibited.
+- PG-004 remains the single `DISPATCHED/UNKNOWN` reservation: request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d-ad45-a5e1af8ad8e8`. Launcher exact status returned `Job not found`, not proven pre-delivery failure. No retry/duplicate/self-execution or reserved exporter path edits.
+- Next PG action belongs to the separate PG Steward: obtain the allowlisted tuple, establish the exact publisher/source prefix and restore parity, then continue Stage-C against the exact pinned snapshot. No PG worktree/kernel, Dataset, production DB, publisher, or reserved file writes were made by this Global Driver window.
+
+## Worktree pins / safety
+- Main primary worktree remains `/home/dev/projects/regional-knowledge-base`, `main@2fe836d741b45c821fbc4ebca245c6e269e0855f`, tracked digest `446cd704e138a692d284d63d9fc57d990e6246806c4642986858fe4141a27e4a`, staged=[]. Existing modified tracked paths remain `AGENTS.md`, `src/regional_knowledge/server.py`, `tests/test_rkb_contour_import_mcp_contract_20261023.py`; numerous unrelated untracked runtime files remain and scan is incomplete. Preserve all; no reset/stash/switch/clean.
+- Window safety: VK writes=0; paid inference=0; production PG/Dataset writes=0; credentials/ACL=0; merge/deploy=0. Goal `rkb-comments` remains active/enabled, 10-minute interval; `goal_done=false`.
+
+---
+
+PREVIOUS OVERRIDE — 2026-12-28T14:10Z — PG /19 Stage-C tool registration blocked by exact snapshot mismatch; Main P0 is unheld and remains oldest
 
 Launcher window/job 2bc9b48b-cc89-4a95-8392-a8723c09487a; request goal-rkb-comments-comments-391; chat https://chatgpt.com/c/6b326a51-7374-83eb-bbd9-6feb7cbaff50. Root Worklog append completed on default main: commit 270205b9b049a971f5438f2526767baadc293bff, blob 43eec0d5179453dd8d768fd150e1f9155d5a1d71. Task index blob 9109b11284356c5ebfa5971bc4ca03864c5a5aa6 unchanged; no lifecycle transition.
 
