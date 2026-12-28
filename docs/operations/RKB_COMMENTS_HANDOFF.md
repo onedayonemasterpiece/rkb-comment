@@ -2,7 +2,7 @@
 CURRENT OVERRIDE — 2026-12-28T17:03Z — Global Driver + temporary PG Steward — Python MCP path dispatched; scratch-volume boundary reconfirmed
 
 Launcher goal window/job: cce4815b-34cd-423a-93d0-a842995c1ea5.
-Global Driver / RKB-MAIN-002 claim Slack 1798476750.829909; latest substantive heartbeat/PG Steward takeover Slack 1798477405.436539. This window temporarily holds only Global Driver and PG Steward. FIOO remains separate/unheld since relinquish 1798475998.933569; FQO has no open task (last relinquish 1798471465.046939). No role transfer to the queued Main child executor is inferred.
+Global Driver / RKB-MAIN-002 claim Slack 1798476750.829909; latest substantive heartbeat/PG Steward takeover Slack 1798477405.436539. This window held Global Driver and temporary PG Steward, then relinquished both without successor at Slack RESULT/HANDOFF ts 1798477624.405809. FIOO is now separately held by window #409 / job 9552555c-7292-4419-a08d-366d1afc51f2 from claim ts 1798477464.744069; that holder explicitly leaves Main and PG scopes disjoint. FQO has no open task (last relinquish 1798471465.046939). No role transfer to the queued Main child executor is inferred.
 
 ## Global Driver — Main P0 and RKB-MAIN-004
 Main target zigomaro/rkb-vk-comments-monitor, kernel 154177798. Current exact classification: RUN COMPLETE for crawler/triage / BLOCKED for model-originated shared RKB CLI calls returning real passage/source evidence in the same model turn. Main /37 had rkb_search_requests=0, opencode_rkb_model_request_attempts=0; no changed Notebook candidate or authorized run is ready. No push/run was made.
@@ -17,7 +17,7 @@ Canonical main commits:
 - task packet DISPATCHED: 7238b67cc2bd05c0624af5c103db49f6490ca87b
 - index DISPATCHED: 4095a588e04aa55eb7607b389033d6f07ccf1575
 
-New one-shot: request rkb-main-004-python-mcp-stdio-20261228T1702Z, job 523293fd-5e43-4722-ade3-557a01945eea, assigned device Маяк. Latest exact status: QUEUED / execution not_started / no chat_id. No duplicate. Task remains DISPATCHED until delivered, model started, and executor posts [TASK CLAIM RKB-MAIN-004]. Old TS/Node job/request preserved and not retried. New task writes only three new absent files and stubs only the CLI child in its test; no dependency, Notebook, PG or provider edits. Sponsor progress Slack 1798477338.199319.
+New one-shot: request rkb-main-004-python-mcp-stdio-20261228T1702Z, job 523293fd-5e43-4722-ade3-557a01945eea, assigned device Маяк. Final exact poll before window close: QUEUED / execution not_started / no chat_id. No duplicate. Task remains DISPATCHED until delivered, model started, and executor posts [TASK CLAIM RKB-MAIN-004]. Old TS/Node job/request preserved and not retried. New task writes only three new absent files and stubs only the CLI child in its test; no dependency, Notebook, PG or provider edits. Sponsor progress Slack 1798477338.199319.
 
 ## PG Steward — RKB-PG-001
 PG Steward relinquished without successor at 1798476385.628419; this window temporarily took it at Slack 1798477405.436539 to test one independent host-volume hypothesis. Existing PG worktree/kernel unchanged:
