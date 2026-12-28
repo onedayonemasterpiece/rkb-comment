@@ -1,12 +1,12 @@
-CURRENT OVERRIDE — 2026-12-28T06:13Z — Main /37 and PG /18 are COMPLETE but product BLOCKED; exact BGE /489 is a TargetRuntime consumer, NOT the stable PG checkpoint publisher; configured checkpoint owner remains UNKNOWN; PG-004 remains DISPATCHED/UNKNOWN
+CURRENT OVERRIDE — 2026-12-28T06:14Z — Main /37 and PG /18 remain COMPLETE but product BLOCKED; BGE /489 is not the checkpoint publisher; Global Driver and PG Steward relinquished without successor; FIOO held independently
 
 ## Latest window — 2026-12-28T06:13Z — exact BGE /489 source-owner correction
 
 Launcher goal-window job `c1e94956-0ee1-49ae-990d-6c5a11e1211e`. Canonical index on main SHA `27007e1ada22c9f79970c7f4d95c39e228d86e2c`; lifecycle SHA `94cd8cd887a09823fccb6e5970711ff0f7e42df0`; first CURRENT OVERRIDE read at start SHA `98b0303779ab722c0d5adc9336933a25c21ff9b1`. Canonical Slack `C0C8RT9JB2P` / `1798199123.337329` was fully paginated before project action.
 
-### Roles and task ownership
-- Global Driver + Main-002 sponsor: this window `c1e94956-0ee1-49ae-990d-6c5a11e1211e`; Slack claims `1798437754.388509` / `1798437757.968909`.
-- PG Steward + PG-001 sponsor: same window; Slack claims `1798437756.350159` / `1798437759.843439`.
+### Roles and task ownership at exit
+- Global Driver: relinquished by window `c1e94956-0ee1-49ae-990d-6c5a11e1211e` at Slack `1798438523.445299`; no successor, now unowned. Main-002 task claim was handed off without successor at `1798438526.586469`; task remains IN_PROGRESS.
+- PG Steward: relinquished by the same window at Slack `1798438524.834699`; no successor, now unowned. PG-001 task claim was handed off without successor at `1798438528.276599`; task remains IN_PROGRESS.
 - FIOO: independent window `5e06f444-bd95-47cf-83ba-447f58728e11`, claim Slack `1798438352.071309`. It performs disjoint read-only PG-004 dispatch-reply reconciliation. FQO remains unowned for another independent arrival.
 - PG-004 original dispatch remains request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004` / job `18172ba9-6991-4d9d-ad45-a5e1eaf8ad8e`, `DISPATCHED/UNKNOWN`; `Job not found` is not proof of non-delivery. Do not retry or create another implementation dispatch. Its builder `artifacts/build_pg_lab_stagec_notebook.py`, verifier `artifacts/verify_pg_lab_stagec_compact.py`, and export-candidate directory remain exclusive; the FIOO window is reading dispatch/reply evidence only.
 
