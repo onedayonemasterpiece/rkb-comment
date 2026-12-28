@@ -14,6 +14,7 @@
 
 - Product repository: `onedayonemasterpiece/rkb-comment`; the product code is in the independent product repo, not the upstream RKB implementation repo.
 - Active draft PR #6: https://github.com/onedayonemasterpiece/rkb-comment/pull/6.
+- Latest append-only Worklog correction: commit `e989dff2112a2d904ddb7fe0e69e476afc46501c`, blob `3135525e9fd341e3fb3bdb54219f97109c243592`.
 - Product branch: `chatgpt/rkb-pg-cli-source-main-20261229`; current remote head `2ed1526ea9bd80fa994671eedf351191bcce09c7`. Original product-addition commit `e6c5db171e24e81265dd86e1814c190eca6c0c7f`, followed by nested catalog-provenance and fixture-backed test commits. PR #6 is OPEN/DRAFT/MERGEABLE/UNMERGED. Its base branch has received later documentation commits; do not describe the PR as zero-behind.
 - Superseded PR #5 is closed/unmerged. Its original branch and source commit `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf` remain preserved as an audit trail.
 - Product-owned paths at PR #6 head: `scripts/production/rkb_pg_search_cli.py` (Git blob `75b9a54b94ba03eb9b89101d4ac61f13dab3ed5a`); `tests/fixtures/rkb_search_model_cases.json` (blob `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`); `tests/test_rkb_pg_search_cli.py` (blob `cffd2376f260136d777756867abb6d21d74cf87d`).
