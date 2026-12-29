@@ -6,6 +6,18 @@ A misrouted RKB Comments job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` (`rkb-main00
 
 Keep the separate owner correction intact: Launcher is unlimited; `Job not found` is not a reservation, duplicate lock or task-wide blocker. Parallel/repeated jobs are permitted, but for RKB Comments they all target Маяк/desktop.
 
+## CURRENT OWNER CORRECTION — 2026-12-29 — Launcher executor workspace routing
+
+A ChatGPT Task Launcher job/chat is not a native DevCoveer thread. `managed_worktree` intentionally requires a real native `task_ref` plus its bound `work_id`; never synthesize either from Launcher IDs. **Missing native `task_ref` alone is not a blocker for a Launcher-originated ChatGPT executor.**
+
+Use the existing Source Handoff as the project workspace:
+1. Fetch the exact target repository's `origin/main` (or the task's explicitly pinned base) without changing the protected canonical checkout; read back the exact base SHA.
+2. Call `direct_ops_v2` `project_action/stage_source_handoff` from the canonical project. A SHA-pinned empty patch creates a detached, clean, exact-base workspace. Its response contains a real project selector `handoff:<id>`.
+3. Pass that exact returned selector as `project` to subsequent DevCoveer `project_probe` and `project_action` operations, including writes, tests and Git operations. Keep all task edits in that isolated workspace; do not write to the protected root or another task's handoff. The project selector is the workspace address; it is not a native thread ID.
+4. Use `managed_worktree` only when the executor actually is a native DevCoveer task with a verified native thread `task_ref` and bound `work_id`.
+
+**Parallel isolation:** the current Source Handoff ID is deterministic from project/base/patch. Two independent Launcher jobs using the same empty patch at the same base can therefore collide. `RKB-OPS-001` is registered and dispatched to add optional per-executor `workspace_key`; Launcher executors must use their unique `chatgpt_start.request_id` as that key once the feature is present in the live Direct Ops schema. Different request IDs must produce different workspaces; repeating the same request ID/base/patch must resolve the same workspace without resetting any edits. Until that acceptance is read back, a base-only handoff must be allocated once and assigned exclusively to one task; never share it across independent Launcher jobs. A concrete `stage_source_handoff` or returned-project-selector failure may block; the absence of native `task_ref` may not.
+
 ## HARD PROJECT BOUNDARY — RKB Comments is its own project
 
 RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
