@@ -220,6 +220,7 @@ async def test_search_request_does_not_require_snapshot_generation_or_sequence_g
     assert result["status"] == "no_passages_in_snapshot"
     assert result["evidence"] == []
     assert calls["query"] == "Königsberg old town"
+    assert calls["timeout_seconds"] == 10.0
     assert "snapshot_guard" not in calls
     assert "database_generation" not in result["snapshot"]
     assert "base_sequence" not in result["snapshot"]
