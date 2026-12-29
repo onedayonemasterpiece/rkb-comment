@@ -4,7 +4,7 @@
 **Problem Key:** `launcher.direct-ops.source-handoff-workspace-identity`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DONE — sponsor accepted the exact implementation, test, CI and OPEN/DRAFT/UNMERGED PR receipts on 2026-12-29.  
+**Status:** DONE — implementation merged to DevCoveer main, canonical runtime deployed, live `workspace_key` schema and same-base parallel isolation/dirty replay verified on 2026-12-29.  
 **Role sponsor:** Global Driver (cross-cutting execution-path integration; this packet does not claim or transfer a role)  
 **Product area:** RKB Comments executor reliability  
 **Tool repository:** `onedayonemasterpiece/codex-devcoveer-mcp`  
@@ -129,3 +129,24 @@ Global Driver sponsor accepted the exact implementation and packet criteria. Thi
 - No merge, deploy, restart, Notebook, Kaggle, PostgreSQL, Dataset, provider, credential, controller, VK or ACL mutation occurred. PR #195 intentionally remains draft and unmerged.
 
 **Disposition:** `RKB-OPS-001 = DONE` as a supporting-code deliverable. Runtime availability is not asserted until PR integration/deployment. Main kernel `154177798` remains BLOCKED / not RUN-READY (20 planned RKB queries, 0 actual requests; 10 `local_rkb_reader_not_bound`); next Main action is to use the keyed Launcher handoff after the platform change is available, then prove native OpenCode → shared CLI → same-turn real passages/source IDs. Overall `goal_done=false`.
+
+
+## Final integration and live acceptance — 2026-12-29T21:27Z
+
+**The original PR is now integrated and deployed.**
+- PR #195 was merged to `onedayonemasterpiece/codex-devcoveer-mcp/main`; merge commit `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`. PR state is CLOSED/MERGED (not draft).
+- Source was fetched by official Direct Ops Git fetch without updating the protected dirty checkout. The canonical installer `scripts/install-current-canonical-runtime.sh --defer-restart` was run from a clean exact-main Source Handoff pinned to this merge commit.
+- Installer operation: `op_8dbd2d8f449327d2b2315827`, exit 0. `clean_host_build=PASS`; candidate tool count 27; candidate MCP and canonical wrapper acceptance PASS. Retained evidence: `/home/dev/artifacts/codex-devcoveer-mcp/20261229T211722Z-install-current-runtime`.
+- Canonical MCP tunnel restarted using existing typed host action, operation `op_0fd0ae81788694a891333942`; `codex-devserver-tunnel.service` is active/running, PID `1973432`. OpenCode backend `opencode-devcoveer.service` remained active and was not restarted.
+- Fresh live `direct_ops_v2/describe` schema digest: `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`. The real live `stage_source_handoff` operation accepts optional `workspace_key`.
+
+**Real live RKB acceptance (same exact RKB base, two distinct keys):**
+- Base: `3344de283ae34ede56583d27c8ef04db2db032e9`.
+- Key A selector `handoff:src_a5df9c4cafd3ce0ad29a9828`, stage op `op_f7c3f661fe51fa231c71445a`.
+- Key B selector `handoff:src_1d03a2959a41f86342c71418`, stage op `op_2d10365fe31f3c0527440834`.
+- Same-key A replay returned the same selector with `reused=true`, op `op_84ee97cdddd9ab7bcfee3552`.
+- A real untracked smoke file was written only into A (op `op_61badd9d0410c290f84f00bf`, SHA-256 `910ac1cbc631b3b8620b041038ca66c04d884ea527b6c42a945e4c0708384248`). Same-key replay (op `op_dc080794077ba5b47ca69aee`) preserved that file; B remained clean. Guarded deletion removed the exact file/hash (op `op_574701729347338e68500e97`). Final A and B git_state were both clean at the same base. The canonical RKB root was not changed.
+- This verifies live isolation, replay, preservation of dirty edits, independent clean workspace and cleanup. No additional task infrastructure is required.
+
+**Downstream rule:** every ChatGPT Launcher executor uses its unique `chatgpt_start.request_id` as `workspace_key`, then uses the returned `handoff:<id>` as the project selector for all project operations. Never convert Launcher IDs to native `task_ref`; native `managed_worktree` remains for true native DevCoveer threads only. Preserve one writer per selector.
+
