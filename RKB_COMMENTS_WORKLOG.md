@@ -3553,3 +3553,10 @@ This records a full-suite verification of the existing PR #6 CLI source after th
 - Exact Launcher job `c53b7c67-5591-49ef-a1ed-f0b936bc3a9b` (request `rkb-pg005-wheel-worker-mayak-20261229-0043`, device Маяк/desktop) advanced from QUEUED/claimed to `SENT` at `2026-12-29T01:42:26.680Z`. The chat was created: `6b330ffb-5ee4-83eb-b375-f2f0d2c2780a`, URL https://chatgpt.com/c/6b330ffb-5ee4-83eb-b375-f2f0d2c2780a. Launcher says execution `awaiting_confirmation`; model start is not yet confirmed and no executor task-specific Slack claim is observed. Therefore task remains `DISPATCHED`, not `IN_PROGRESS`. Do not duplicate this one-shot.
 - Canonical index row updated to preserve the exact delivery/chat state. Commit `1e34e13894a9b097d51b429302236904c8cf0f52`; registry blob `adea16f52aeaeccf4d4a1f4cd8aa0637a8f72620`.
 - Next: reconcile this exact Launcher job, then inspect canonical Slack for [TASK CLAIM RKB-PG-005]. When model start + task claim appear, update the row to IN_PROGRESS. No other executor or worktree action is inferred from SENT.
+
+
+## 2026-12-29T01:42:29Z — RKB-PG-005 model start confirmed; executor task claim pending
+
+- Exact one-shot job `c53b7c67-5591-49ef-a1ed-f0b936bc3a9b` / request `rkb-pg005-wheel-worker-mayak-20261229-0043` / chat `6b330ffb-5ee4-83eb-b375-f2f0d2c2780a` is SENT; Launcher status reports `model_status=started` at `2026-12-29T01:42:29.225Z`. The chat's first status update says it is reading the required skill and packet; no project edits yet. Canonical Slack thread has not yet shown `[TASK CLAIM RKB-PG-005]`. Therefore task lifecycle remains `DISPATCHED`, not `IN_PROGRESS`, and there is no evidence of a source write yet. Do not start a duplicate job.
+- Canonical index update recording model start: commit `668678925c1e411bd6a72f40d0a58a2f63ea6fe9`, registry blob `9d1a26cc67d949c6a95e9e2f66c062cd3ee6282b`.
+- Sponsor next action: read exact child claim/results from the canonical Slack thread and reconcile the same chat/job; after claim, inspect the exact isolated upstream worktree before any overlapping action. Parent RKB-PG-001 remains open and no Kaggle runtime action has been performed.
