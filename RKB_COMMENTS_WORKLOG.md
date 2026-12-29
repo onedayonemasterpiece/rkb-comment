@@ -5152,3 +5152,8 @@ This validates the corrected outer batch receipt semantics; it does not reopen R
 - **PG ID correction:** old ID 3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f is historical request rkb-pg001-kaggle-direct-20261228T1930Z, not the current running kernel job; independent Slack fact 1798566403.999009. Later child 5f2cdc65-93fd-4a06-9d49-40984922a6fa is a distinct 29 Dec attempt. CLI did not expose a distinct Kaggle operation UUID; no repeat push/run/cancel made.
 - Global Driver remains held by this window pending its final RESULT/relinquish. PG Steward relinquished at Slack 1798566367.390589; FIOO relinquished at 1798566260.319419; FQO unheld/auxiliary. FIOO-001 live Gemini/Gemma provider/controller acceptance remains open; PG-008 still blocked on existing source-handoff selector. Overall goal_done=false.
 - Safety: VK writes/comments/posts=0; provider inference=0; raw credentials=0; DB/Dataset writes=0; ACL/controller changes=0; PR merges/deploys=0; shared dirty/untracked worktrees preserved.
+
+
+## 2026-12-29 17:51Z — M004 record-head clarification
+
+The M004 preflight ran against the then-current main observed as ff7c53fec985e42c9b61d91f3e1ec732da381988 at 17:48:07.557720Z and found no worktree at that SHA. Subsequent record-only Git commits on main (first 749b44a6d0cc27365486cb22c0b1600fdc8ed500, then 7a05e2d1f620b59bc451145d8271cbacc13c6b7c) updated dispatch and blocker lifecycle evidence only; they did not change product source. The current main advances again with this clarification commit. A future M004 attempt must resolve the then-current origin/main and GitHub refs/heads/main and use that exact fresh base; do not treat ff7 or either intermediate record commit as a permanent base requirement.
