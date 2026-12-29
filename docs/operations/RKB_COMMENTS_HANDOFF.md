@@ -1,7 +1,7 @@
 ## CURRENT OVERRIDE — 2026-12-29 — corrected M004 direct-native-tool dispatch
 
 - Corrected M004 one-shot request: `rkb-main004-direct-native-tool-mayak-20261229-001`; job `4c8cd194-a64b-4248-9ea3-1f732c61d512`; device Маяк (`desktop`).
-- Exact Launcher readback after creation: `QUEUED`, no chat_id, execution `not_started`. Do not repeat; observe this exact job. Queue wait is not a blocker because the Launcher is unlimited.
+- Initial Launcher readback was `QUEUED`/no chat; after an ambiguous UI-control diagnostic, the exact job reconciled to `sent`, `model_status=started`, progress timestamp `2026-12-29T00:15:11.393Z`. Executor confirmed it is reading the updated packet, devserver-simplicity, owner Slack correction and canonical checkout before edits. Do not retry or repeat; observe this exact job. Queue wait is not a blocker because the Launcher is unlimited.
 - This replaces the previous M004 MCP implementation attempt as the next execution action. Previous job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` finished, but its MCP design is unaccepted; corrected architecture is native OpenCode custom tool → shared RKB CLI directly.
 - Owner architecture decision and all provider-specific boundaries are recorded immediately below and in the canonical task packet/index. Product goal stays incomplete.
 
