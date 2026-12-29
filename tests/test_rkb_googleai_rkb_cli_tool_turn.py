@@ -59,13 +59,16 @@ async def test_same_turn_preserves_original_candidate_and_correlates_golden_cli_
     signature = "opaque-thought-signature-sentinel"
     original_candidate = SimpleNamespace(parts=[SimpleNamespace(thought_signature=signature)])
     usage = SimpleNamespace(input_tokens=8, total_tokens=11)
-    function_call = {"name": "rkb_search", "args": {"query": case["rkb_query"], "source_ids": [source_id]}, "id": "google-call-17"}
+    function_calls = [
+        {"name": "rkb_search", "args": {"query": case["rkb_query"], "source_ids": [source_id]}, "id": "google-call-17"},
+        {"name": "rkb_search", "args": {"query": case["rkb_query"], "source_ids": [source_id]}, "id": "google-call-18"},
+    ]
 
     class FakeGoogleAIClient:
         def __init__(self):
             self.requests = []
             self.responses = [
-                SimpleNamespace(text="", usage=usage, function_calls=[function_call], candidate_content=original_candidate),
+                SimpleNamespace(text="", usage=usage, function_calls=function_calls, candidate_content=original_candidate),
                 SimpleNamespace(text="The source describes the wool trade and sugar refineries.", usage=usage, function_calls=(), candidate_content=None),
             ]
 
@@ -92,17 +95,20 @@ async def test_same_turn_preserves_original_candidate_and_correlates_golden_cli_
     assert declarations[0]["parameters"]["required"] == ["query"]
     second_prompt = client.requests[1]["prompt"]
     assert second_prompt[-2] is original_candidate
-    function_response = second_prompt[-1]["parts"][0]["function_response"]
-    assert function_response["name"] == "rkb_search"
-    assert function_response["id"] == "google-call-17"
-    assert function_response["response"] == result.cli_results[0]
+    responses = [part["function_response"] for part in second_prompt[-1]["parts"]]
+    assert [item["name"] for item in responses] == ["rkb_search", "rkb_search"]
+    assert [item["id"] for item in responses] == ["google-call-17", "google-call-18"]
+    assert [item["response"] for item in responses] == list(result.cli_results)
 
     assert len(children) == 1
-    request = children[0].requests[0]
-    assert set(request) == {"query", "source_ids", "invocation_id"}
-    assert request["query"] == case["rkb_query"]
-    assert request["source_ids"] == [source_id]
-    UUID(request["invocation_id"])
+    requests = children[0].requests
+    assert len(requests) == 2
+    for request in requests:
+        assert set(request) == {"query", "source_ids", "invocation_id"}
+        assert request["query"] == case["rkb_query"]
+        assert request["source_ids"] == [source_id]
+        UUID(request["invocation_id"])
+    assert requests[0]["invocation_id"] != requests[1]["invocation_id"]
     evidence = result.cli_results[0]["evidence"][0]
     assert result.text.startswith("The source describes")
     assert evidence["passage_id"] == case["mock_evidence_record"]["passage_id"]
