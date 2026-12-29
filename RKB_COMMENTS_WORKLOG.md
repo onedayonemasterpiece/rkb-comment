@@ -3423,3 +3423,34 @@ Launcher window/job `2a1abe72-6e66-4a90-aa53-a90562f423a9` (Маяк/desktop); S
 - Official OpenCode migration docs now explicitly distinguish the two plugin APIs: V1 custom tools use `tool()` from `@opencode-ai/plugin` and return a `tool` map; V2 uses `Plugin.define`, `@opencode/plugin` and `ctx.tool.transform`. The official docs state V1 object entrypoints are supported from OpenCode `1.18.29`. This establishes viable public API shapes, not which version/package is installed in either current runtime: https://opencode.ai/docs/build/plugins/migrate-v1/ .
 - Hypothesis: the historical blanket conclusion “no OpenCode runtime exists” is too broad. A host service exists, but it is outside the `rkb-comment` project binding; the current actionable local blocker is the absent target runtime binding/package visibility, while Kaggle Main runtime remains a separate UNKNOWN. Strongest counterargument: the Main Notebook may already expose a compatible native plugin environment independently of DevCoveer. Cheapest discriminating action: expose/read-only-register the already-installed Node/OpenCode runtime and plugin package metadata to the `rkb-comment` project, then separately inspect the actual Main Kaggle process version/plugin resolution inside its own runtime before any implementation dispatch.
 - No code, tests, package installs, service restart, provider inference, Kaggle push/run, Notebook edits, PG/DB/Dataset/VK mutation, raw credential access, controller/ACL change, PR merge or deployment. `RKB-MAIN-002` remains `IN_PROGRESS` investigation; `RKB-MAIN-004` remains `BLOCKED`; registry unchanged because no task lifecycle transition occurred. Overall `goal_done=false`.
+
+## 2026-12-29T01:22Z — PG Steward follow-up: full RKB CLI mock suite accepted
+
+This records a full-suite verification of the existing PR #6 CLI source after the session-level read-only fix. It is an evidence update only; it does not change RKB-PG-001 lifecycle status or claim Dataset-backed/runtime/model acceptance.
+
+### Exact source and test receipt
+
+- Repository: onedayonemasterpiece/rkb-comment.
+- Branch: chatgpt/rkb-pg-cli-source-main-20261229.
+- Tested source content was read from the exact product blobs:
+  - scripts/production/rkb_pg_search_cli.py: Git blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed; SHA-256 f817f36a0be4e9727758c56cc7cf1ce3410c2d8bdaa64e4762158734e844fb23.
+  - tests/test_rkb_pg_search_cli.py: Git blob 2d491101098b1cc2ca8659d66ec6b375b1edf298; SHA-256 111e101ff2a1be553c650a7a55e41300641388478c848e6fb1e1f4962ad798f2.
+  - tests/fixtures/rkb_search_model_cases.json: Git blob 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73; SHA-256 e4abbd29288aa7f319b5b415bbd6e49748c3d0cbf376ee1334eadde97b110d23.
+- Execution used an isolated temporary directory /tmp/rkb-pr6-verify.FcYHIA; no existing checkout/worktree was switched or modified.
+- Environment: Python 3.14.4, pytest 9.0.2.
+- Exact command: pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider.
+- Exact output: 19 passed in 1.75s; exit code 0.
+- This supersedes the earlier 17/17 receipt from pre-fix source and the interim 2/2 extracted-function-only harness. The 19/19 suite covers bounded JSONL requests, validation/error correlation, rkb_reader connection checks including persisted session read-only default, upstream search serialization, evidence semantics, weak-relevance no-fabrication boundary, and valid→malformed→valid processing through one persistent child/connection.
+
+### Updated PR/base reconciliation
+
+- The PR branch was non-force synchronized to current canonical main after main advanced; merge commit 7fdee62911b749c2b478faffb1abcbb0f21db081 has parents old tested-source head bcf619854731e6e1fa7bfe235d9d85be35a29d20 and current main 6da48bc3bfa339cfb512ddbe41fc9300aee4251e.
+- Fresh compare before this Worklog write: main...chatgpt/rkb-pg-cli-source-main-20261229 was 11 ahead / 0 behind, with exactly the same three added product paths; all three product blob SHAs remained exactly the tested values above.
+- PR #6 remains draft/open/unmerged. The current PR body records the full 19/19 receipt. No merge or deploy.
+
+### Acceptance boundary
+
+- This completes the full mock/process-contract test suite for PR #6.
+- It does not prove a live PostgreSQL server, latest Kaggle Dataset search, PG Lab runtime dependency availability, native OpenCode/Gemini/Gemma handlers, or same-turn actual Dataset passage/source IDs.
+- The positive fixture remains historical upstream RKB search/fetch evidence at observed sequence 74618, not a CLI call against the latest mounted Dataset. The weak negative control has no retained exact passage ID/excerpt/raw locator and remains observation-only; none were fabricated.
+- No PostgreSQL/Dataset/Kaggle/Notebook mutation, provider inference, raw credential access, controller/ACL change, VK write, PR merge or deployment occurred. RKB-PG-001 remains open / DISPATCHED because runtime acceptance is incomplete, not because of any attempt-level Launcher Job not found.
