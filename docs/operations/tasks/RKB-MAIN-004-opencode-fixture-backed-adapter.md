@@ -1,3 +1,14 @@
+## CURRENT ONE-SHOT DISPATCH — 2026-12-29T09:24:51Z — DISPATCHED
+
+- request_id: `rkb-main004-direct-native-tool-mayak-20261229T0923Z`
+- job_id: `43b6a48d-4158-49ab-8354-fc7100c8f089`
+- device: Маяк (`desktop`)
+- initial delivery: `queued`; `execution=not_started`; `chat_id=null`; `chat_url=null`.
+- This exact distinct attempt was created by recurring-goal window `9d144aa5-cfa8-4c43-8e7a-f5b933ada2b6` after the READY packet/index transition. Reconcile this job only. Do not retry, continue, or create another M004 executor while this delivery is queued/claimed/sent/uncertain/needs_review.
+- Task remains `DISPATCHED`. Move to `IN_PROGRESS` only after exact delivery/model start and executor's own `[TASK CLAIM RKB-MAIN-004]` in the canonical Slack thread. Sponsor remains accountable for integration and acceptance.
+
+---
+
 ## CURRENT OWNER OVERRIDE — 2026-12-29T09:23Z — READY for a fresh desktop-only direct-native attempt
 
 This is the current task lifecycle disposition from the latest top-level owner override in `IMPLEMENTATION_TASKS.md`. It supersedes the older BLOCKED lifecycle summary below for dispatch eligibility only; it does not claim that runtime preflight, implementation or acceptance has passed.
