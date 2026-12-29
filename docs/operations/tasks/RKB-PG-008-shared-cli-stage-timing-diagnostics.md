@@ -2,7 +2,7 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** READY
+**Status:** DISPATCHED
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
@@ -106,3 +106,12 @@ A second delivery was inadvertently started by the sponsor while the first job w
 - First executor attempt `d7ed70a2-a3b4-429e-9f32-f30ffba5373b` ended with [CHANGE RESULT — BLOCKED] at Slack `1798557907.765319`, no source edits/branch/commit/test/PR. The accidental withdrawn delivery `99082f9a-603b-40e9-bdbd-e723fe016383` / chat `6b33d0f2-b9bc-83eb-8cf9-8e953a2f3651` still has no TASK CLAIM or CHANGE START; it remains UNKNOWN and is not counted as an implementation attempt.
 - No task-specific writer is active on either allowed PG-008 file. Current PG Steward sponsor claim is this window, Slack `1798561742.830399`. Executor gets only the two allowed paths in the already verified clean exact-base handoff. No Notebook/Kaggle/PG/DB/Dataset/provider/controller/VK side effect.
 - READY is a lifecycle transition only. The new one-shot executor must post its task-specific claim and CHANGE START before source edits. Preserve the exact timeout `2.0`, expose only the existing upstream stage timing map, and follow the packet's focused test and open/draft/unmerged PR acceptance.
+
+
+## One-shot dispatch — 2026-12-29T16:40Z — DISPATCHED
+
+- Exact request_id: `rkb-pg008-stage-timings-sponsor-window-185737e1-20261229T1636Z`.
+- Launcher job: `ae6a67e5-58c4-4396-a97a-a5f21bcdd469`; device Маяк/`desktop`; effort high.
+- Initial/current status at registry transition: `QUEUED`, `execution=not_started`, `chat_id=null`; no delivery or model start is claimed yet. The exact job will be reconciled; do not create a duplicate. After SENT/model start, require the task-specific Slack `[TASK CLAIM RKB-PG-008]` before IN_PROGRESS.
+- The executor prompt names only the two allowed source paths, exact base/blobs/fixture, existing clean handoff `src_d411afe52b1c1caa2334b269`, required focused test, and OPEN/DRAFT/UNMERGED PR. It explicitly forbids PG-001 Notebook/kernel, Kaggle, DB/Dataset, provider/controller, credential, VK, merge or deployment actions.
+- Sponsor retains PG Steward accountability and final integration/acceptance. This one-shot is not role ownership and does not complete the task.
