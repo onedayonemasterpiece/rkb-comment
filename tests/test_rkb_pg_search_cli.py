@@ -157,7 +157,7 @@ class FakeConnection:
 
 @pytest.mark.asyncio
 async def test_open_reader_accepts_read_only_dataset_database(monkeypatch):
-    connection = FakeConnection(("rkb", "rkb_reader", "on", "170011", True))
+    connection = FakeConnection(("rkb", "rkb_reader", "on", "on", "170011", True))
     observed = {}
 
     async def connect(**kwargs):
@@ -173,7 +173,8 @@ async def test_open_reader_accepts_read_only_dataset_database(monkeypatch):
     assert observed["dbname"] == "rkb"
     assert observed["user"] == "rkb_reader"
     assert observed["row_factory"] is not None
-    assert "REPEATABLE READ READ ONLY" in connection.fake_cursor.statements[0]
+    assert connection.fake_cursor.statements[0] == "SET default_transaction_read_only = on"
+    assert "REPEATABLE READ READ ONLY" in connection.fake_cursor.statements[1]
     assert "recovery_state" not in " ".join(connection.fake_cursor.statements)
     assert result_snapshot["postgres_version"] == "170011"
     assert result_snapshot["pgvector_available"] is True
@@ -182,10 +183,11 @@ async def test_open_reader_accepts_read_only_dataset_database(monkeypatch):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("row", [
-    ("other", "rkb_reader", "on", "170011", True),
-    ("rkb", "other", "on", "170011", True),
-    ("rkb", "rkb_reader", "off", "170011", True),
-    ("rkb", "rkb_reader", "on", "170011", False),
+    ("other", "rkb_reader", "on", "on", "170011", True),
+    ("rkb", "other", "on", "on", "170011", True),
+    ("rkb", "rkb_reader", "off", "on", "170011", True),
+    ("rkb", "rkb_reader", "on", "off", "170011", True),
+    ("rkb", "rkb_reader", "on", "on", "170011", False),
 ])
 async def test_open_reader_rejects_non_rkb_or_non_read_only_database(monkeypatch, row):
     connection = FakeConnection(row)
@@ -276,6 +278,22 @@ async def test_empty_snapshot_result_is_not_corpus_wide_not_found():
     assert result["evidence"] == []
     assert "not_found" not in result["status"]
 
+
+def test_weak_relevance_negative_control_remains_observation_only():
+    fixture_path = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    case = next(item for item in fixture["cases"] if item["case_id"] == "karl-faber-fortifications-de-weak-hit")
+
+    assert case["exact_excerpt_retained"] is False
+    assert case["passage_id_retained"] is False
+    assert case["observed_search"]["approximate_printed_page"] == 311
+    assert case["observed_search"]["relevance_to_requested_topic"] == "weak_or_irrelevant"
+    assert case["mock_use"]["deterministic_cli_hit_replay_available"] is False
+    assert "passage_id" in case["mock_use"]["do_not_fabricate"]
+    assert "a corpus-wide no-results claim" in case["mock_use"]["do_not_fabricate"]
+    assert "нельзя заключать" in case["expected_behavior_ru"]
+
+
 def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_path):
     fixture_path = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
     fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
@@ -317,7 +335,7 @@ def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_pat
             async def execute(self, statement, params=None):
                 self.statement = statement
             async def fetchone(self):
-                return ("rkb", "rkb_reader", "on", "170011", True)
+                return ("rkb", "rkb_reader", "on", "on", "170011", True)
 
         class Connection:
             def transaction(self):
