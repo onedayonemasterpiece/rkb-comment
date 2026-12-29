@@ -4042,3 +4042,32 @@ No source/test/Notebook edits, Kaggle push/run/cancel, provider inference, DB/Da
 - Hypothesis: the missing project-scoped native runtime plus signed-out Kaggle profile prevents native model-originated calls. Strongest counterargument: already-installed runtime or owner-managed auth profile may exist outside exposed binding/log surfaces (UNKNOWN). Distinguishing actions remain external: host/runtime administrator or execution-image owner exposes the already-installed supported Node/OpenCode plugin runtime, exact API/version and test invocation to `rkb-comment`; Main Kaggle profile owner exposes the existing authorized auth/profile route inside kernel `154177798` without credential disclosure. No new owner event or changed input appeared after the 05:29Z handoff; no unchanged host/kernel probe was repeated.
 - PG remains disjoint and blocked at its own boundary (Slack `1798521510.011139`): Dataset mounted in kernel `155273942`, required CLI imports absent, no real passage/source results. Its owner action is an approved artifact path or explicit authorization for tested wheel SHA-256 `87385accc695cad66e9b7126ab6d039e2d0799d08abb9c8fd6acaf6ff4dfb701`; this window did not take PG Steward or touch that kernel.
 - Disposition: authority/capability boundary proven for the Global Driver scope; no remaining safe product-side action can create the missing runtime binding or expose the owner-managed auth profile. Main remains BLOCKED; task index unchanged because no lifecycle transition occurred. No code/tests/Notebook/provider/credential/controller/DB/Dataset/VK/Kaggle/PR/deploy side effects; tests NOT RUN because no authorized executable change was available. Overall `goal_done=false`.
+
+
+## 2026-12-29T06:17Z — Global Driver — fresh Main native-runtime boundary
+
+Window/job: `78a09b0a-05ac-4367-bae8-bdf3d38bdda1` (comments, Маяк/desktop). Global Driver + RKB-MAIN-002 sponsor claim: Slack `1798525014.102869`; result/relinquish: `1798525116.262609`. Only Global Driver was held; PG Steward, FIOO and FQO were not taken.
+
+### Product readback
+
+- Official DevCoveer Kaggle CLI, project `rkb-comment`, profile `zigomaro`, argv `kernels status zigomaro/rkb-vk-comments-monitor`: exit 0; stdout `zigomaro/rkb-vk-comments-monitor has status "KernelWorkerStatus.COMPLETE"`; stderr empty. Main kernel ID `154177798`. Last evidenced inner run remains `rkb-vk-monitor-20261227T163630Z`. The current status read is provider COMPLETE only; it is not acceptance, RUN-READY, or evidence of a current model-originated RKB call. Main is BLOCKED / not RUN-READY; no push or run was issued.
+- Fresh DevCoveer `host_probe(inventory)`, observed `2026-12-29T06:16:59.956385Z`, project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`: `host_binding=false`, `binding_inherited=false`; `services=[]`, `logs=[]`, `roots=[]`, `health=[]`, `runtimes=[]`, `runtime_files=[]`, `host_files=[]`, `config_presence=[]`. Probe operation `main-runtime-inventory-20261229-0617` completed status `ok`, source `trusted-server-config`.
+- Thus the previously reported Node/OpenCode runtime absence is now freshly confirmed for the project's registered host surface. It does not prove that no runtime exists outside that surface; that possibility remains UNKNOWN.
+
+### Owner-side unblock and test
+
+1. DevCoveer host/runtime administrator or execution-image owner must expose/register an already-installed supported Node + OpenCode native-plugin runtime to `rkb-comment`, and provide exact OpenCode build, `@opencode/plugin` version/API, and the existing test invocation.
+2. Main Kaggle profile owner must expose the existing authorized auth/profile route inside kernel `154177798` without disclosing credential values.
+
+After those two conditions, run the minimal native-tool/fake-child contract test, then proceed with source-pinned Main integration and same-turn retrieval. Do not install/upgrade runtimes, request new keys, read or publish secret values, introduce MCP, or issue a no-op Notebook run.
+
+### Cross-task contribution
+
+Read-only check of FIOO verifier `dvt_b2849d2c687248459ad2cf1e79324f3a`: status `running`, provider `busy`, `acceptanceStatus=not_ready`; no test was duplicated. GitHub PR `onedayonemasterpiece/events-bot-new#1168` remains OPEN/UNMERGED, head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`, mergeable=true. No branch/worktree mutation.
+Last PG Steward evidence in the active thread is Slack `1798524310.241279` (06:05:10Z): Dataset mounted/readable, but CLI/runtime imports absent and no real passages/source IDs; owner must identify an already-approved artifact path or explicitly authorize distribution of tested wheel SHA-256 `87385accc695cad66e9b7126ab6d039e2d0799d08abb9c8fd6acaf6ff4dfb701`. PG role/kernel were not taken or rechecked by this window.
+
+### Hypothesis and disposition
+
+Hypothesis: native same-turn registration is blocked by project runtime exposure and the prior observed Kaggle OpenCode profile state `clean_signed_out`, not by a demonstrated SQL/CLI defect. Strongest counterargument: runtime/profile may exist outside surfaced bindings (UNKNOWN). Cheapest discriminator is the two non-secret owner readbacks, followed by one native-tool fake-child contract test.
+
+No product source/test/Notebook changes, Kaggle push/run/cancel, provider inference, wheel/Dataset/SQL/DB/VK mutation, credentials/controller/ACL changes, PR merge or deployment. Canonical task status unchanged: `RKB-MAIN-002 = BLOCKED/P0`; no index lifecycle update. `goal_done=false`. Slack result: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798525116262609?thread_ts=1798468236.395289&cid=C0C8RT9JB2P
