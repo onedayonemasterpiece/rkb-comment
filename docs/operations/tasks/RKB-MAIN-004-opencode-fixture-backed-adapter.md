@@ -4,8 +4,8 @@ The corrected native OpenCode custom-tool implementation has been dispatched as 
 - request_id: `rkb-main004-direct-native-tool-mayak-20261229-001`
 - job_id: `4c8cd194-a64b-4248-9ea3-1f732c61d512`
 - device: Маяк (`desktop`)
-- latest delivery readback: `QUEUED`, no chat_id, execution not_started.
-- Do not repeat this request; reconcile this exact job only. Queue delay is not a blocker; Launcher is unlimited.
+- initial delivery readback: `QUEUED`, no chat_id; the Launcher briefly reported a UI-control error, then exact task status reconciled to `sent` with `model_status=started` at 2026-12-29T00:15:11Z. The executor confirmed start with progress: it is reading the updated packet, devserver-simplicity, owner Slack correction and canonical checkout before edits.
+- Do not repeat this request or call retry; the exact job now reports sent/started. Reconcile this exact job only. Queue delay is not a blocker; Launcher is unlimited.
 - The previous M004 job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` is terminal `model_status=done`, but its MCP implementation is not accepted under the owner's corrected architecture.
 
 ---
