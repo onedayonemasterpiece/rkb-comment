@@ -5157,3 +5157,8 @@ This validates the corrected outer batch receipt semantics; it does not reopen R
 ## 2026-12-29 17:51Z — M004 record-head clarification
 
 The M004 preflight ran against the then-current main observed as ff7c53fec985e42c9b61d91f3e1ec732da381988 at 17:48:07.557720Z and found no worktree at that SHA. Subsequent record-only Git commits on main (first 749b44a6d0cc27365486cb22c0b1600fdc8ed500, then 7a05e2d1f620b59bc451145d8271cbacc13c6b7c) updated dispatch and blocker lifecycle evidence only; they did not change product source. The current main advances again with this clarification commit. A future M004 attempt must resolve the then-current origin/main and GitHub refs/heads/main and use that exact fresh base; do not treat ff7 or either intermediate record commit as a permanent base requirement.
+
+
+## 2026-12-29 17:53Z — Window final Slack RESULT / Global Driver relinquish
+
+Final durable Slack RESULT/HANDOFF/RELINQUISH for window 657dbcc7-5c6f-4af2-9a8e-5b24571b225d was posted in canonical thread C0C8RT9JB2P at Slack ts 1798566798.288749 (permalink https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798566798288749?thread_ts=1798468236.395289&cid=C0C8RT9JB2P). Global Driver was relinquished without successor. Canonical GitHub state cited in that result is main commit a0a3828f78e4754e17e2958dba0238634a4d4874; M004 remains BLOCKED pre-edit and the overall goal remains incomplete.
