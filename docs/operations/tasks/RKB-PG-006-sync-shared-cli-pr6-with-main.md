@@ -1,3 +1,36 @@
+## CURRENT ACCEPTED RESULT — 2026-12-29T13:12Z — DONE
+
+**Disposition: DONE for the PR #6 shared-CLI source-sync task.** The branch now contains the existing three-file CLI contribution on top of current canonical `main`, the exact current branch head passed the focused suite, and the PR remains open/draft/unmerged by design. This closes only RKB-PG-006; it does not claim live Dataset-backed retrieval or provider same-turn integration.
+
+### Exact accepted state
+
+- Repository: `onedayonemasterpiece/rkb-comment`; canonical `main` at acceptance: `5ae1b6a212714570c441d68505d8ea9b846f77dc`.
+- Branch: `chatgpt/rkb-pg-cli-source-main-20261229`; remote HEAD and tested HEAD: `f69e8e7fe39e637e801ef6026f216ec6687a6cd3`.
+- Merge commit tree: `9a9f5e818f3aa320b443d64ae9da79d7d6626a30`; exact ordered parents: [`5ae1b6a212714570c441d68505d8ea9b846f77dc` (current main), `6e00c7e4edbb07f88d36ce72e73fe62cc9da9cf7` (prior PR head)].
+- Only the PR branch ref was changed. GitHub `update_ref` returned success with `force=false` and `expected_sha=6e00c7e4edbb07f88d36ce72e73fe62cc9da9cf7` (operation `op_fb3facc73cdb692ab02b0e2b`). No update to `main`.
+- Exact original blobs retained: CLI `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`; fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`; tests `2d491101098b1cc2ca8659d66ec6b375b1edf298`.
+- Current GitHub `main...branch` compare: `ahead`, 19 ahead / 0 behind; merge base is current main and exactly the three contribution paths are listed.
+- Fresh raw PR read: OPEN, DRAFT, UNMERGED, `mergeable=true`, `mergeable_state=clean`. The PR base object still reports the older `base.sha=ba257e5912247adca4be44fffa5e618e1800faae`, and the PR-files endpoint still lists four already-main documentation changes in addition to the three contribution paths. This is stale PR snapshot metadata: the fresh explicit compare against current `main` is 19/0 with exactly three paths, and GitHub says mergeable/clean. No base retarget or merge was needed or performed.
+- Exact clean test handoff: `src_088cd1c83fe2e0ea1aa5e69a`, project `handoff:src_088cd1c83fe2e0ea1aa5e69a`, detached HEAD `f69e8e7fe39e637e801ef6026f216ec6687a6cd3`, clean before/after, no source changes.
+- Test operation `op_8e3c7173145080f0228770b1`, job `job_5c48e6d435a02d076c36715e`; `/usr/bin/python3`; exact command `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider`; exit 0; **19 passed in 1.74s**.
+- PR description refreshed through `github_pr_update` operation `op_fb3facc73cdb692ab02b0e2b` to show the current branch head, parent order, test receipt and remaining integration boundary.
+
+### Root cause and repeat-prevention lesson
+
+This was a one-off local ref/object-availability failure compounded by an unreliable Launcher fallback, not evidence that the whole DevCoveer tool was unavailable:
+
+1. `stage_source_handoff` rejected a base SHA that was present on GitHub but missing from the project's local object database because local `refs/remotes/origin/main` was stale. The discriminating fix was an ordinary `git_fetch(origin, main)` with `checkout_updated=false`; no checkout switch or cleanup was needed.
+2. One `remote_head` call returned `fresh remote branch response did not contain exactly one commit sha`. Instead of treating that as a task-wide failure, read the exact branch through GitHub REST and used Git Data tree/commit operations.
+3. The Launcher same-chat continuation was blocked before delivery; its single automatic fallback later expired before delivery. That affected the delegated path only. It did not prevent direct DevCoveer/GitHub operations from finishing the work.
+
+**Execution rule for subsequent tasks:** prefer direct deterministic DevCoveer operations for repository facts, Git, GitHub and tests; after any stale/missing-base error, fetch refs without checkout and re-read exact remote/local SHAs; after a malformed probe, use a second direct read surface such as GitHub REST; never infer that one failed probe means the tool/product is down; guard remote branch movement with an expected old SHA; verify remote branch HEAD, commit parents/tree, compare against current main and the exact tested HEAD independently. Do not start a code agent or create a new Launcher child merely to perform deterministic repository operations.
+
+### Scope boundary
+
+RKB-PG-006 is DONE. PR #6 intentionally remains OPEN/DRAFT/UNMERGED; no PR merge, deployment, Kaggle/Notebook, DB/Dataset, provider inference, VK, credential or ACL mutation occurred. PG-001 live Dataset-backed retrieval and native same-turn provider integration remain separate product tasks; this completion must not be used to set the overall persistent RKB product goal to done.
+
+---
+
 ## CURRENT FALLBACK DISPATCH — 2026-12-29T12:52Z — same-chat continuation was blocked; Launcher fallback queued
 
 - Same task / Problem Key: `RKB-PG-006 / pg.shared-cli.pr6-stale-main-branch`; no new ticket.
