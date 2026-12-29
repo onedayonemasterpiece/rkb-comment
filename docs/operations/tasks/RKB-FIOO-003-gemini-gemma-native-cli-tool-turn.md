@@ -174,3 +174,12 @@ Required offline mock coverage:
 ### Reopen/dispatch rule
 
 This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` outcome, not a new problem. The original mock-first acceptance remains historically true; task status is READY only for the additional bounded-generation acceptance above. A task-specific one-shot on Маяк/desktop is required before source mutation. The FIOO role sponsor remains accountable; the executor is not automatically FIOO role holder.
+
+
+### Follow-up dispatch record — 2026-12-29
+
+- request_id: `rkb-fioo003-budget-2gen-mayak-20261229-1600-01`
+- Launcher job_id: `91995039-2fd8-48b8-b902-79c07780c916`
+- Device: Маяк / desktop
+- Initial exact status at `2026-12-29T14:00:33.604Z`: `QUEUED`; execution `not_started`; `chat_id=null`.
+- One task-specific attempt only. Poll/reconcile this exact job; do not duplicate it. Require model start and the executor's Slack task claim / CHANGE START before source mutation. The source branch remains expected at `872f2f4e73ed305a4c2f7257da2cc769f20eb77c` until an attributed result proves otherwise.
