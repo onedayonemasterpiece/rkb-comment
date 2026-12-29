@@ -35,6 +35,53 @@ def _runtime() -> tuple[str, str]:
     return binary, model
 
 
+def _find_result_frame(value):
+    if isinstance(value, dict):
+        if value.get("codec") == "rkb.local-search-result.v1":
+            return value
+        for nested in value.values():
+            found = _find_result_frame(nested)
+            if found is not None:
+                return found
+    elif isinstance(value, list):
+        for nested in value:
+            found = _find_result_frame(nested)
+            if found is not None:
+                return found
+    elif isinstance(value, str) and "rkb.local-search-result.v1" in value:
+        try:
+            return _find_result_frame(json.loads(value))
+        except (json.JSONDecodeError, TypeError):
+            return None
+    return None
+
+
+def _extract_result_frame(transcript: str) -> dict:
+    for line in transcript.splitlines():
+        try:
+            frame = _find_result_frame(json.loads(line))
+        except json.JSONDecodeError:
+            frame = _find_result_frame(line)
+        if frame is not None:
+            return frame
+    frame = _find_result_frame(transcript)
+    if frame is None:
+        raise AssertionError("OpenCode JSON transcript omitted the actual correlated RKB result frame")
+    return frame
+
+
+def _write_receipt(name: str, receipt: dict) -> None:
+    directory = os.environ.get("RKB_OPENCODE_RECEIPT_DIR")
+    if not directory:
+        return
+    root = Path(directory)
+    root.mkdir(parents=True, exist_ok=True)
+    (root / name).write_text(
+        json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+
+
 def _write_fake_cli(path: Path) -> None:
     script = r'''import hashlib
 import json
@@ -95,7 +142,14 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
         self.binary, self.model = _runtime()
         self.timeout = int(os.environ.get("RKB_OPENCODE_TEST_TIMEOUT", "360"))
 
-    def _invoke(self, cli_path: str, *, receipt_path: str | None = None) -> str:
+    def _invoke(
+        self,
+        cli_path: str,
+        *,
+        receipt_path: str | None = None,
+        query: str | None = None,
+    ) -> tuple[str, dict]:
+        query = query or self.fixture["query"]
         with tempfile.TemporaryDirectory(prefix="rkb-opencode-v2-") as raw_dir:
             root = Path(raw_dir)
             workdir = root / "workdir"
@@ -133,7 +187,7 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
 
             prompt = (
                 "You must use the rkb_search tool exactly once. Do not answer from memory. "
-                "Call it with query=" + json.dumps(self.fixture["query"], ensure_ascii=False) +
+                "Call it with query=" + json.dumps(query, ensure_ascii=False) +
                 " and source_ids=[" + json.dumps(self.fixture["source"]["source_id"]) + "]. "
                 "After the tool returns, reply with the exact passage_id, source_id, locator, "
                 "and the exact phrase 'Wollhandel in Königsberg'. Do not invent or alter IDs."
@@ -167,7 +221,7 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
             self.assertIn(PASSAGE_ID, transcript)
             self.assertIn(SOURCE_ID, transcript)
             self.assertIn("Wollhandel in Königsberg", transcript)
-            return transcript
+            return transcript, _extract_result_frame(completed.stdout or "")
 
     def test_native_tool_discovery_exact_request_and_same_turn_mock_result(self) -> None:
         with tempfile.TemporaryDirectory(prefix="rkb-fake-cli-") as raw_dir:
@@ -175,7 +229,7 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
             fake_cli = root / "fake_cli.py"
             receipt = root / "requests.jsonl"
             _write_fake_cli(fake_cli)
-            transcript = self._invoke(str(fake_cli), receipt_path=str(receipt))
+            transcript, frame = self._invoke(str(fake_cli), receipt_path=str(receipt))
 
             records = [
                 json.loads(line)
@@ -188,7 +242,20 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
             self.assertEqual(request["query"], self.fixture["query"])
             self.assertEqual(request["source_ids"], [SOURCE_ID])
             self.assertEqual(str(uuid.UUID(request["invocation_id"])), request["invocation_id"])
-            self.assertIn("rkb.local-search-result.v1", transcript)
+            self.assertEqual(frame["status"], "evidence_returned")
+            self.assertEqual(frame["codec"], "rkb.local-search-result.v1")
+            self.assertEqual(frame["evidence"][0]["passage_id"], PASSAGE_ID)
+            self.assertEqual(frame["evidence"][0]["source_id"], SOURCE_ID)
+            self.assertEqual(frame["evidence"][0]["locator"], self.fixture["evidence"]["locator"])
+            _write_receipt("opencode_rkb_mock_turn.json", {
+                "codec": "rkb.opencode.same-turn-test-receipt.v1",
+                "status": "passed",
+                "model": self.model,
+                "opencode_version": os.environ.get("RKB_OPENCODE_VERSION"),
+                "transcript_sha256": hashlib.sha256(transcript.encode("utf-8")).hexdigest(),
+                "request": request,
+                "result": frame,
+            })
 
     def test_native_tool_same_turn_live_dataset_cli_result(self) -> None:
         cli_path = os.environ.get("RKB_PG_SEARCH_CLI")
@@ -198,15 +265,42 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
                 "Live Dataset test requires RKB_PG_SEARCH_CLI and RKB_PG_SOCKET_DIR from the PG Lab runtime"
             )
 
-        transcript = self._invoke(cli_path)
-        self.assertIn("rkb.local-search-result.v1", transcript)
-        self.assertIn("evidence_returned", transcript)
-        self.assertIn("result_incomplete", transcript)
-        self.assertIn(PASSAGE_ID, transcript)
-        self.assertIn(SOURCE_ID, transcript)
-        self.assertIn("Die Haupt- und Residenz-Stadt Königsberg in Preußen", transcript)
-        self.assertIn("309", transcript)
-        self.assertIn("317", transcript)
+        query = os.environ.get(
+            "RKB_LIVE_TEST_QUERY",
+            "Как Карл Фабер описывает торговлю шерстью и сахаром?",
+        )
+        transcript, frame = self._invoke(cli_path, query=query)
+        self.assertEqual(frame["codec"], "rkb.local-search-result.v1")
+        self.assertEqual(frame["status"], "evidence_returned")
+        self.assertTrue(frame["result_incomplete"])
+        self.assertIsInstance(frame["invocation_id"], str)
+        self.assertEqual(str(uuid.UUID(frame["invocation_id"])), frame["invocation_id"])
+        self.assertGreaterEqual(len(frame["evidence"]), 1)
+        evidence = frame["evidence"]
+        matching = next(
+            (
+                item for item in evidence
+                if item.get("passage_id") == PASSAGE_ID
+                and item.get("source_id") == SOURCE_ID
+            ),
+            None,
+        )
+        self.assertIsNotNone(matching, msg="the live same-turn result omitted the accepted PG passage")
+        self.assertEqual(matching["locator"], "pages 309, 317")
+        self.assertEqual(matching["title"], "Die Haupt- und Residenz-Stadt Königsberg in Preußen")
+        self.assertIn("Wollhandel in Königsberg", matching["body"])
+        self.assertIn("Zuckerraffinerien", matching["body"])
+        _write_receipt("opencode_rkb_pg_live_turn.json", {
+            "codec": "rkb.opencode.same-turn-live-receipt.v1",
+            "status": "passed",
+            "dataset_slug": frame.get("snapshot", {}).get("dataset_slug"),
+            "model": self.model,
+            "opencode_version": os.environ.get("RKB_OPENCODE_VERSION"),
+            "query": query,
+            "transcript_sha256": hashlib.sha256(transcript.encode("utf-8")).hexdigest(),
+            "invocation_id": frame["invocation_id"],
+            "result": frame,
+        })
 
 
 if __name__ == "__main__":
