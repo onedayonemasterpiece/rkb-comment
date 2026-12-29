@@ -5610,3 +5610,21 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 **No false completion:** sponsor source edits 0; tests 0; branches/commits/PRs 0; product code diff 0. No Notebook, Kaggle, DB/Dataset, provider/controller, credential, VK, ACL, merge or deployment side effect. Task is DISPATCHED only, not IN_PROGRESS/DONE. `goal_done=false`.
 
 **Next:** reconcile only job `c53ab53a-8224-4c09-9cae-0b17791f8404`; once its exact delivery/model start and Slack claim appear, sponsor reviews exact two-file diff, 2.0-second contract, focused tests and draft PR readback. Main remains BLOCKED/not RUN-READY; Global Driver's separate RKB-OPS-001 remains IN_PROGRESS on the DevCoveer tool repository; FIOO remains a distinct stale P0 for the next eligible holder.
+
+
+---
+
+## 2026-12-29T20:49Z–20:51Z — RKB-PG-008 pre-delivery Launcher failure and corrected retry
+
+The first one-shot created in this window did not deliver. Exact request `rkb-pg008-stage-timings-mayak-20261229-2047-01`, job `c53ab53a-8224-4c09-9cae-0b17791f8404`, terminal Launcher status `BLOCKED`, `chat_id=null`, `execution=not_started`. Exact error: `The «Размышление» control was not found after a 12-second recheck; task was not sent`. Page state confirmed the prompt remained in the composer, no user/assistant messages, no conversation and no send. This is a proven pre-delivery failure, not executor capability or workspace failure. No DevCoveer project probe/action, workspace read/write, source edits, branch, tests, commit or PR occurred.
+
+**Correction:** the explicit `effort=high` argument caused the Launcher to interact with the missing localized reasoning control. Returned existing task `RKB-PG-008` to READY, preserved that failed attempt's IDs, and made exactly one corrected one-shot with effort unset (Launcher selected default `auto`), while keeping `device_id=desktop`, the same full task scope, exact exclusive handoff and safety limits.
+
+**Corrected one-shot:** request `rkb-pg008-stage-timings-mayak-20261229-2051-02`; job `839d1403-bde4-4ef5-ba8f-e1715cfecf13`; desktop/Маяк; initial `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`. No evidence of delivery/model start/claim yet. Do not retry or create another task job. Require exact SENT/model-start and [TASK CLAIM RKB-PG-008] + [CHANGE START] before IN_PROGRESS.
+
+**Canonical lifecycle:** packet and index on default `main` were updated with both attempts and corrected dispatch:
+- Packet `docs/operations/tasks/RKB-PG-008-shared-cli-stage-timing-diagnostics.md` corrected-dispatch commit `aeaf53905af7b48ba9b7ef2d1c9250a92e4d49dc`, blob `2b91b02f6cae3150dc2ba74b558fca1984f992b6`.
+- Index `docs/operations/IMPLEMENTATION_TASKS.md` corrected DISPATCHED commit `e00911ca5af7108859625532f67db4194773ddf0`, blob `5015f443ef2d8d120878a4552a2c0bc593476483`.
+- Current Handoff updated with corrected job + failed pre-delivery history; commit `abdc96fb78a4eea3da058250584e4ae9bd36a2c1`, blob `67775551ecb6c365e7c22d6862112fb7897f14b1`.
+
+Slack failure/dispatch correction was posted at `1798577443.603749`. Original workspace proof and initial READY/dispatch records remain intact. Sponsor made no product source changes; tests=0; product code diff=0; PR=0. No Notebook/Kaggle/PG kernel/DB/Dataset/provider/controller/secrets/VK/ACL/merge/deployment action. Overall `goal_done=false`.
