@@ -1,0 +1,87 @@
+# RKB-OPS-001 — Launcher-scoped isolated Source Handoff workspaces
+
+**Task ID:** RKB-OPS-001  
+**Problem Key:** `launcher.direct-ops.source-handoff-workspace-identity`  
+**Task type:** SUPPORTING_CODE  
+**Priority:** P0  
+**Status:** READY  
+**Role sponsor:** Global Driver (cross-cutting execution-path integration; this packet does not claim or transfer a role)  
+**Product area:** RKB Comments executor reliability  
+**Tool repository:** `onedayonemasterpiece/codex-devcoveer-mcp`  
+**RKB registry repository:** `onedayonemasterpiece/rkb-comment`
+
+## Observable outcome
+
+Every independent ChatGPT Task Launcher executor can allocate its own clean, exact-base DevCoveer checkout and use it for project reads, edits and tests without requiring a native DevCoveer `task_ref` or `work_id`. Replaying the same Launcher request resolves the same workspace without resetting or overwriting work already in progress. Two different Launcher request IDs at the same repository/base/empty patch receive different workspaces.
+
+The same tool help must teach this route so future executors do not incorrectly stop at the native-only `managed_worktree` precondition.
+
+## Who notices, observed failure, and root
+
+- **Who notices / how often:** every independent ChatGPT Task Launcher executor that needs to change or test repository code; the failure recurs at implementation preflight, before the first source edit.
+- **Observed failures:** RKB-MAIN-004 and RKB-FIOO-007 both ended BLOCKED before edits because the executor had a Launcher job/chat ID but no native DevCoveer thread UUID. RKB-PG-008 separately reported that an existing Source Handoff was not writable through its task route. No production source changes or tests were made in those attempts.
+- **Root cause 1 — discovery:** `project_capabilities()` describes `stage_source_handoff` as inert patch transport but omits that it returns a first-class `handoff:<id>` project selector suitable for subsequent `project_probe` and `project_action` reads/writes/tests.
+- **Root cause 2 — parallel isolation:** `source_handoff._handoff_id()` currently hashes only project ID, base SHA and patch SHA. Two distinct Launcher jobs using the same empty patch at the same base therefore derive the same handoff ID. This is incompatible with the required overlapping independent windows.
+- **Counterargument checked:** `managed_worktree` is correctly native-thread-bound: it verifies a native thread UUID and requires the bound DevCoveer `work_id`. A Launcher ID must not be forged as a native `task_ref`. The existing Source Handoff is the right abstraction; it needs an explicit per-executor identity.
+- **Positive-path evidence:** an empty-patch Source Handoff was created at RKB `main` SHA `0019df902d0754ca7d1b93a9b7097cc3bd1d227a`, and the returned `handoff:<id>` selector successfully performed `git_state`, `write_text`, `delete_file`, and a final clean `git_state` without changing the canonical checkout. The same read/write/delete/clean cycle was verified on the DevCoveer project itself.
+
+## Exact source baseline and worktree
+
+- Repository: `onedayonemasterpiece/codex-devcoveer-mcp`.
+- Exact `origin/main` base: `74b61b11f1c94673c465352c064d3deed8d95056`.
+- Pre-allocated clean task workspace: `handoff:src_2dace778bbd5595255cff65b`.
+- Verified workspace HEAD: `74b61b11f1c94673c465352c064d3deed8d95056`; detached; staged/unstaged/untracked all empty.
+- The canonical DevCoveer root is on a historical branch with preserved dirty/untracked files. Do not select, switch, clean, stash, adopt or write into it.
+- All project probes, actions, Git operations and tests for this task MUST use the exact project selector `handoff:src_2dace778bbd5595255cff65b`. This is a valid existing DevCoveer project selector, not a native task reference.
+
+## Minimal implementation
+
+1. Add optional `workspace_key` to the existing `stage_source_handoff` operation and its strict project-action schema. Validate it as a bounded non-empty opaque correlation string (maximum 128 characters). The Launcher caller supplies its unique `chatgpt_start.request_id`; do not ask for or fabricate a native `task_ref`.
+2. Preserve byte-for-byte legacy identity behavior when `workspace_key` is omitted.
+3. When `workspace_key` is present, derive the handoff ID from the resolved project identity plus a hash of `workspace_key` (not from the patch content alone). Store only the hash of the key in handoff metadata. Different keys at the same project/base/empty patch must allocate different handoff directories/worktrees.
+4. For the same key, same project, same base and same patch, return the existing `handoff:<id>` without resetting, removing, replacing or cleaning its working tree. This includes a retry after the executor has already edited the workspace. A reused key with a different base or patch must fail closed with a clear collision/mismatch error. The same key is one execution identity; a new task/attempt uses a new Launcher request ID.
+5. Update `project_capabilities()` help to explain both supported execution modes:
+   - native DevCoveer executor: `managed_worktree` with a verified native `task_ref` and bound `work_id`;
+   - ChatGPT Launcher executor: `stage_source_handoff` with `workspace_key=request_id`; use the returned `handoff:<id>` selector for all subsequent project probes/actions/tests.
+6. Keep Source Handoff patch transport, cleanup policy, requirement guard, project binding, Git path protections and canonical checkout untouched. No new queue, registry, lease, retry loop, timer, service or persistent workspace manager.
+
+## Allowed paths
+
+- `runtime/source_handoff.py`
+- `runtime/direct_actions.py` (strict `stage_source_handoff` payload schema and dispatch only)
+- `runtime/direct_ops2.py` (capability help only)
+- `tests/test_source_handoff.py`
+- `tests/test_direct_ops_gateway.py`
+- `docs/source-handoff-p0.md`
+
+Do not edit other files without a concrete test failure proving the listed scope is insufficient.
+
+## One distinguishing regression and focused suite
+
+Add one focused regression that fails against the current implementation and proves all of the following in a temporary Git repository:
+
+- same project/base/empty patch + two different workspace keys produce different handoff IDs and separate clean worktrees;
+- editing workspace A then repeating its exact key/base/patch returns A's same selector and preserves the edit;
+- workspace B remains clean and isolated;
+- reusing A's key with a different base or patch is rejected without changing A;
+- calls omitting the new key retain the legacy deterministic identity.
+
+Also assert the public capability help describes the Launcher `handoff:<id>` route and the native-only `managed_worktree` route distinctly.
+
+Run the focused tests:
+```bash
+pytest -q tests/test_source_handoff.py tests/test_direct_ops_gateway.py
+pytest -q tests/test_source_handoff_bridge.py tests/test_direct_actions.py
+```
+Report exact commands, exit codes, test counts and final changed-file list. Do not create a new test harness or helper framework.
+
+## Devserver simplicity and safety
+
+Read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md before changes. This is the distinguishing observed failure; the unique key is justified by collisions between different Launcher executions at the same base, while the key-less legacy behavior remains unchanged.
+
+- No credentials, environment files, secret values, provider calls, runtime deployment, service restart, production rollout, unrelated project changes, PR merge or database/Kaggle/VK operations.
+- Keep the PR open and unmerged. Do not deploy the DevCoveer runtime in this task.
+- No changes to the RKB product repository or Main/PG/FIOO notebooks and provider adapters.
+- Preserve the exact base-only handoff until sponsor acceptance; do not clean it or reuse it for another task.
+
+**Acceptance:** separate Launcher request IDs demonstrably create separate clean workspaces; same-ID replay returns the same workspace without erasing any existing changes; strict schema validates the optional key; capability help describes the correct route; focused regressions pass on the exact final commit; a draft PR is created and read back with exact head/base and changed paths.
