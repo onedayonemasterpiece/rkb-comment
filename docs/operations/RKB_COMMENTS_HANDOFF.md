@@ -1,3 +1,26 @@
+## CURRENT OVERRIDE — 2026-12-29 — shared RKB CLI is called directly; MCP is not required
+
+Owner architecture correction broadcast in the canonical Slack thread at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798503116971579.
+
+**One shared provider-neutral RKB CLI; three native callers:**
+- OpenCode native custom tool/plugin → invoke the existing CLI directly.
+- Gemini native function-call handler → invoke the same CLI directly.
+- Gemma native function-call handler → invoke the same CLI directly.
+
+Each handler sends the unchanged three-field CLI request (`query`, `source_ids`, `invocation_id`) and returns the actual correlated CLI response to that same model turn. The model initiates its own tool/function call. The CLI and search implementation are shared; do not create three search paths.
+
+**MCP is not a product requirement.** Do not insert an MCP server, MCP stdio lifecycle or protocol wrapper as a required intermediate layer. It adds a failure surface and duplicates a boundary the native model tool APIs already provide.
+
+Disposition:
+- PR #6 remains the shared CLI source and its mock/contract validation remains valid, but it does not prove real Dataset acceptance.
+- PR #7 / RKB-MAIN-004's Python MCP server is an unaccepted prototype of the wrong boundary. Do not merge or extend that MCP design. Preserve its history and useful fixture evidence; replace the OpenCode facet with a native custom tool that invokes the shared CLI directly.
+- FIOO implements Gemini/Gemma native function handlers calling the same CLI through the existing provider controller path; no MCP.
+- Final acceptance still needs latest-Dataset-backed CLI searches inside Kaggle and model-originated same-turn source evidence from OpenCode, Gemini and Gemma.
+
+This section supersedes any lower historical handoff text that implies MCP is required. Keep product goal enabled and `goal_done=false` until the complete outcome is verified.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T00:03Z — PG Steward takeover; primary Dataset mount proven, RKB runtime distribution absent
 
 - Launcher persistent-goal window/job: `95506421-9c6e-4aff-b548-bd1ad4285f92`; lane `comments`; PG Steward-only START/TAKEOVER Slack `1798502479.718949`; same-window heartbeat `1798502531.544599`. Prior PG Steward window `a9b542a2-99be-4be7-8640-4745017a9636` posted RESULT/HANDOFF/relinquish at `1798502522.561639` without naming a successor; this window holds PG Steward only.
