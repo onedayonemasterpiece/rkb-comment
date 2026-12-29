@@ -4,7 +4,7 @@
 **Problem Key:** `launcher.direct-ops.source-handoff-workspace-identity`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY  
+**Status:** DISPATCHED — one-shot queued; exact Launcher request/job recorded below.  
 **Role sponsor:** Global Driver (cross-cutting execution-path integration; this packet does not claim or transfer a role)  
 **Product area:** RKB Comments executor reliability  
 **Tool repository:** `onedayonemasterpiece/codex-devcoveer-mcp`  
@@ -85,3 +85,13 @@ Read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/m
 - Preserve the exact base-only handoff until sponsor acceptance; do not clean it or reuse it for another task.
 
 **Acceptance:** separate Launcher request IDs demonstrably create separate clean workspaces; same-ID replay returns the same workspace without erasing any existing changes; strict schema validates the optional key; capability help describes the correct route; focused regressions pass on the exact final commit; a draft PR is created and read back with exact head/base and changed paths.
+
+## Launcher dispatch receipt — 2026-12-29
+
+- request_id: `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01`
+- job_id: `629c29b3-abf5-4404-96bb-40fae4b8fe96`
+- Device: `desktop` / Маяк.
+- Initial status readback: `QUEUED`; chat_id/chat_url not yet assigned; no model start or task claim observed at registration.
+- Assigned DevCoveer project selector: `handoff:src_2dace778bbd5595255cff65b`, exact base `74b61b11f1c94673c465352c064d3deed8d95056`.
+- Pre-dispatch smoke readback: handoff detached/clean; exact-base HEAD verified. Direct Ops `write_text` then guarded `delete_file` succeeded in that selector; final `git_state` returned clean at the same HEAD. The smoke file was removed and no canonical DevCoveer checkout was changed.
+- Lifecycle is DISPATCHED, not IN_PROGRESS. Require exact model start and `[TASK CLAIM RKB-OPS-001]` Slack evidence before marking IN_PROGRESS. Reconcile only this job; do not duplicate it.
