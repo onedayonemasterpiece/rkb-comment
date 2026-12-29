@@ -70,3 +70,12 @@ Target net production change: no more than 8 added lines, no algorithm changes; 
 
 - Created READY on default branch `main` by recurring window `cb56c615-2c6b-4b30-a878-194d03832433`; it must receive exactly one task-specific `chatgpt_start` in this same window.
 - Sponsor will reconcile the exact one-shot and only transition READY → DISPATCHED after delivery; IN_PROGRESS requires a task-specific Slack claim after model start.
+
+
+## Dispatch record — 2026-12-29T15:20Z — DISPATCHED
+
+- Exact one-shot request: `rkb-pg008-stage-timings-mayak-20261229-1630-01`.
+- Launcher job: `d7ed70a2-a3b4-429e-9f32-f30ffba5373b`; delivery status `SENT`; delivered `2026-12-29T15:20:08.611Z`; model started `2026-12-29T15:20:21.093Z`.
+- Exact chat: `6b33cfa2-29b8-83eb-9c83-289fe2b2ea05`, https://chatgpt.com/c/6b33cfa2-29b8-83eb-9c83-289fe2b2ea05; device Маяк/desktop.
+- At canonical Slack thread read through `1798557616.150579`, no `[TASK CLAIM RKB-PG-008]` or `[CHANGE START — RKB-PG-008]` has yet been observed. Therefore task lifecycle is DISPATCHED, not IN_PROGRESS. The next sponsor/window must reconcile this exact job and wait for its exact Slack claim before accepting source edits. Do not duplicate this one-shot.
+- Creator/sponsor window `cb56c615-2c6b-4b30-a878-194d03832433` relinquished Global Driver and PG Steward at Slack `1798557616.150579`. Current PG Steward claim visible after the prior holder's five-minute expiry is window `c7a8b35a-3534-41ab-af3d-7b54ceed7d89` at Slack `1798557561.958749`; the later window `64dc8dcc-3252-4ff1-9b8d-e66878682af2` also posted a later PG START at `1798557578.225469`, and must follow first-live-claim (contributor/reviewer only while c7a8 remains live). Global Driver was relinquished with no successor and remains independently free unless a newer claim appears.
