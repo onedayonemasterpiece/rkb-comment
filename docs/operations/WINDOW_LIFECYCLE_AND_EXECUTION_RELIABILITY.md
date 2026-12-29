@@ -6,17 +6,25 @@ A misrouted RKB Comments job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` (`rkb-main00
 
 Keep the separate owner correction intact: Launcher is unlimited; `Job not found` is not a reservation, duplicate lock or task-wide blocker. Parallel/repeated jobs are permitted, but for RKB Comments they all target Маяк/desktop.
 
-## CURRENT OWNER CORRECTION — 2026-12-29 — Launcher executor workspace routing
+## CURRENT OWNER CORRECTION — 2026-12-29 — LIVE keyed Launcher workspace routing
 
-A ChatGPT Task Launcher job/chat is not a native DevCoveer thread. `managed_worktree` intentionally requires a real native `task_ref` plus its bound `work_id`; never synthesize either from Launcher IDs. **Missing native `task_ref` alone is not a blocker for a Launcher-originated ChatGPT executor.**
+A ChatGPT Task Launcher job/chat is not a native DevCoveer thread. `managed_worktree` intentionally requires a real native `task_ref` plus its bound `work_id`; never synthesize either from Launcher IDs. **Missing native `task_ref` alone is not a BLOCKED reason for a Launcher executor.**
 
-Use the existing Source Handoff as the project workspace:
-1. Fetch the exact target repository's `origin/main` (or the task's explicitly pinned base) without changing the protected canonical checkout; read back the exact base SHA.
-2. Call `direct_ops_v2` `project_action/stage_source_handoff` from the canonical project. A SHA-pinned empty patch creates a detached, clean, exact-base workspace. Its response contains a real project selector `handoff:<id>`.
-3. Pass that exact returned selector as `project` to subsequent DevCoveer `project_probe` and `project_action` operations, including writes, tests and Git operations. Keep all task edits in that isolated workspace; do not write to the protected root or another task's handoff. The project selector is the workspace address; it is not a native thread ID.
-4. Use `managed_worktree` only when the executor actually is a native DevCoveer task with a verified native thread `task_ref` and bound `work_id`.
+**The keyed Source Handoff is merged and deployed.**
+- DevCoveer PR #195 was merged to `codex-devcoveer-mcp/main` at `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`.
+- Canonical runtime was rebuilt from this exact main commit using `scripts/install-current-canonical-runtime.sh --defer-restart`; candidate MCP and canonical wrapper acceptance passed. Evidence: `/home/dev/artifacts/codex-devcoveer-mcp/20261229T211722Z-install-current-runtime`.
+- `codex-devserver-tunnel.service` was restarted through the registered host action and read back active/running. `opencode-devcoveer.service` was not restarted.
+- Fresh live Direct Ops schema digest: `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`.
+- A live RKB validation using one exact base and two distinct keys proved separate handoff IDs; same-key replay after a real untracked write preserved that write; the other handoff remained clean; guarded delete returned both to clean state. The protected canonical RKB checkout was untouched.
 
-**Parallel isolation:** the current Source Handoff ID is deterministic from project/base/patch. Two independent Launcher jobs using the same empty patch at the same base can therefore collide. `RKB-OPS-001` is registered and dispatched to add optional per-executor `workspace_key`; Launcher executors must use their unique `chatgpt_start.request_id` as that key once the feature is present in the live Direct Ops schema. Different request IDs must produce different workspaces; repeating the same request ID/base/patch must resolve the same workspace without resetting any edits. Until that acceptance is read back, a base-only handoff must be allocated once and assigned exclusively to one task; never share it across independent Launcher jobs. A concrete `stage_source_handoff` or returned-project-selector failure may block; the absence of native `task_ref` may not.
+**Mandatory Launcher executor route now:**
+1. Fetch the exact target repository base SHA (`origin/main`, unless the task explicitly pins another ref).
+2. Choose the unique `chatgpt_start.request_id` and call live `stage_source_handoff` from the canonical project with a SHA-pinned empty patch and `workspace_key=<that request_id>`.
+3. Use only the returned `handoff:<id>` as the `project` selector for every `project_probe` / `project_action` read, write, test and Git operation.
+4. For retries/recovery of the SAME task, replay the exact same request_id, base and patch. The same workspace is returned without resetting/cleaning dirty work. A different task or intentional new attempt uses a new request_id and gets a different workspace. Same key with changed base/patch fails closed.
+5. Native DevCoveer executors continue using `managed_worktree` only with a real verified native thread `task_ref` and bound `work_id`.
+
+Never share a returned handoff selector between task writers. Never write into the protected canonical checkout or another task's workspace. Do not retain pre-deployment warning language or ask for native task_ref for Launcher-originated jobs.
 
 ## HARD PROJECT BOUNDARY — RKB Comments is its own project
 
