@@ -1,3 +1,15 @@
+## CURRENT EXECUTOR DISPATCH — 2026-12-29T11:41Z — corrected PG-001 one-shot on Маяк
+
+- Same existing task / Problem Key: RKB-PG-001 / pg.stagec.latest-mounted-dataset. The prior child request rkb-pg001-relative-kaggle-stage-mayak-20261229T1120Z / job ca0776c3-5681-4f3b-9175-a8d9662da395 is terminal expired before delivery (“Chrome did not pick this job up within 15 minutes; nothing was sent”), preserved above; do not retry it.
+- New one-shot request_id: rkb-pg001-relative-kaggle-stage-mayak-20261229T1140Z-retry1.
+- Exact Launcher job_id: 5f2cdc65-93fd-4a06-9d49-40984922a6fa; device desktop / Маяк explicitly.
+- Dispatch result: created 2026-12-29T11:40:52.166Z. Exact status read after dispatch: QUEUED; execution=not_started; chat_id/chat_url null; no model start or TASK CLAIM yet. Canonical Slack dispatch receipt: 1798544461.888649.
+- Task lifecycle is DISPATCHED, not IN_PROGRESS. Do not duplicate or continue while queued/claimed/sent/uncertain; reconcile only this exact job. Task claim and CHANGE START in the canonical compact Slack thread are required before edits. Creator remains PG Steward sponsor and retains integration/acceptance.
+- Target/write scope remains only existing PG Lab kernel 155273942 and the Notebook in .rkb-pg001-primary-155273942/. Root branch/head, tracked digest and all 12 pre-existing Main-004 untracked artifacts remain untouched; only the two pre-existing PG source staging files are present.
+- The one-shot prompt contains exact Notebook/direct-open/CLI pins, same-run Dataset-backed query acceptance, read-only SQL/TCP-off boundaries, no local DB blob, no code/PR/worktree mutation and the mandatory devserver-simplicity skill. Whole product remains goal_done=false.
+
+---
+
 ## CURRENT EXECUTOR DISPOSITION — 2026-12-29T11:38Z — prior retry expired before delivery; task restored to READY
 
 - Existing attempt request rkb-pg001-relative-kaggle-stage-mayak-20261229T1120Z / job ca0776c3-5681-4f3b-9175-a8d9662da395 reached exact Launcher terminal expired at 2026-12-29T11:35:48.969Z. Launcher message: “Chrome did not pick this job up within 15 minutes; nothing was sent”; execution=not_started; no chat_id or chat URL. This proves pre-delivery failure and releases only this attempt's dispatch reservation. Preserve the request/job IDs; never retry the same request.
