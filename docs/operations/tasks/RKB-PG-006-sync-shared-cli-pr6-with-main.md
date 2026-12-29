@@ -1,3 +1,41 @@
+## CURRENT SPONSOR OVERRIDE — 2026-12-29T10:28Z — DevCoveer blocker resolved; PG-006 READY for corrected dispatch
+
+This override is authoritative and supersedes the earlier 10:20Z sponsor note below, the old worktree-preflight blocker appendix, and all instructions to wait for an owner-provided pre-existing PR-head worktree.
+
+### Resolution and corrected interpretation
+- DevCoveer owner confirmed the managed_worktree(create) false-success defect was fixed and deployed by PR #193 at 2026-12-29 09:47:59 UTC, source SHA 0795241cdcacd3cb81bae49be507e85d5e554ed4. Exact owner evidence is canonical Slack ts 1798538870.513869; the 596 passed / 6 skipped CI result and installed module SHA are recorded there.
+- Correct API contract: create takes task_ref only and creates a generated task branch from the canonical checkout's current HEAD. adopt binds an already registered worktree and validates its exact path, branch and HEAD. Passing expected_branch/expected_head to create is rejected before side effects.
+- The previous RKB-PG-006 BLOCKED conclusion treated the resolved API bug as an outstanding requirement and is withdrawn. No further owner-managed runtime/worktree exposure is required. The old wrong-head task-ref worktree from the failed attempt remains preserved; do not clean, delete, adopt or reuse it. This corrected execution creates a fresh worktree under the fixed contract.
+
+### Current exact refs / distinguishing evidence
+- PR #6 remains OPEN / DRAFT / UNMERGED; exact head branch chatgpt/rkb-pg-cli-source-main-20261229 @ 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b; GitHub currently reports mergeable=false.
+- Current canonical main SHA: d1a8812d37a01223770ebc9c4d8728a25431e309; tree SHA: 117f391745fe010b15725a4335ba43985b254d4e.
+- PR head tree SHA: 3324205b318f5cac42cf446e042cdb682dfb3c33. Fresh compare: diverged 17 ahead / 199 behind; merge base 29fea1832579a460cd12f16f71e60c7815ac47ec.
+- All three exact PR contribution paths are still absent on main (fresh Contents API 404 for each) and remain the only three added PR paths:
+  - scripts/production/rkb_pg_search_cli.py (+248; PR blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed)
+  - tests/fixtures/rkb_search_model_cases.json (+171; PR blob 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73)
+  - tests/test_rkb_pg_search_cli.py (+446; PR blob 2d491101098b1cc2ca8659d66ec6b375b1edf298)
+- Fresh refs and 404s were read in the sponsor correction window, then re-read by the executor immediately before any remote mutation. PR branch writes must be guarded by the exact pre-write PR head.
+
+### Corrected bounded execution — one fresh child only
+1. Read the Devserver simplicity skill before any edits; link and scope remain below. Post [TASK CLAIM RKB-PG-006] and [CHANGE START] in the canonical Slack thread before branch mutation.
+2. Call managed_worktree(create) with task_ref only: b59dbfc4-2e51-40b3-b795-a7c19ce70208. Do not pass expected_branch/expected_head. Verify the returned new worktree is clean and its generated branch/HEAD match the create receipt.
+3. Call managed_worktree(adopt) for that newly created registered worktree, supplying its exact returned path, branch and HEAD. This is the supported post-PR-193 binding route. Verify by read-only project/worktree discovery that the isolated checkout is tool-addressable and clean. Do not select or mutate the dirty shared Main-004 root or the preserved old wrong-head task-ref worktree.
+4. In the adopted isolated checkout, fetch the PR #6 target branch and select the exact existing PR branch at its fresh head. Use the supported typed fetch/switch/fast-forward route; no shell/path workaround. Reconfirm this checkout is clean before source test or integration.
+5. The packet's original Step 4 explicitly permits the GitHub Git Data API for the ancestry-preserving merge. This permission remains valid and is reaffirmed here; a stale later sponsor appendix saying 'do not use GitHub Git Data' is superseded. Immediately before using it, re-read main and PR refs and verify all three paths above are still absent from current main. Build a new tree from the fresh main tree plus the three exact PR blobs; create a two-parent merge commit with parents [fresh main SHA, fresh PR head SHA]; update only the existing PR branch with force=false and expected_sha=fresh PR head SHA. If paths overlap, refs change, a conflict is detected or the guarded update is rejected, stop and reconcile; never overwrite, force-update or modify main.
+6. Fast-forward the adopted local isolated PR branch to the accepted new remote commit and run the exact focused test there: pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider. Record interpreter, exit/counts, logs, exact tested HEAD and test operation. No new CI workflow. Do not claim prior 19/19 as current-main integration proof.
+7. Verify remote PR branch HEAD equals the tested merge commit; compare against fresh main is no longer behind; all main files are preserved; the exact three CLI blobs are unchanged; PR #6 remains OPEN / DRAFT / UNMERGED. Do not merge the PR, modify PR #8, or deploy.
+8. Sponsor independently reads back the merge commit parents/tree, exact branch/ref, focused test receipt and PR metadata. Mark DONE only after every criterion; otherwise retain the exact concrete failure state and continue disjointly.
+
+### Dispatch disposition
+- Same task and Problem Key; status is now READY for one distinct task-specific one-shot on device_id=desktop (Маяк). Creator must dispatch in the same window and must not self-execute.
+- Previous attempts are immutable history only: expired job e0396595-46da-412e-851a-e750f9feac9f; terminal pre-claim BLOCKED job e856d1b8-5d20-4540-b749-dd0d88cf97c1 / chat 6b3376ce-0f5c-83eb-bda3-959a99aac27a. Do not retry or continue either.
+- The owner request at Slack 1798539818.716309 is superseded by sponsor correction at Slack 1798540580.575889; no owner-side wait remains.
+- Parent RKB-PG-001 is a separate task and remains BLOCKED on the Kaggle pull-to-isolated-Notebook-edit/push transfer surface. This PG-006 source integration task does not unblock or close PG-001.
+- No PR #6 mutation, test, Kaggle action, provider call, database/Dataset/VK mutation, credential/controller/ACL change, PR merge or deployment has been performed by this sponsor correction. Net production LOC remains 0; no flags, state, retry, queue, cache, service or recovery mechanism has been added. goal_done=false.
+
+---
+
 ## CURRENT SPONSOR UPDATE — 2026-12-29T10:20Z — PR #6 is now 199 behind main; exact-head checkout unavailable
 
 This update supersedes the older worktree-create instructions and corrects the stale 141-behind baseline above. The task remains the same RKB-PG-006 / Problem Key pg.shared-cli.pr6-stale-main-branch; status remains BLOCKED. No duplicate task or executor was created.
