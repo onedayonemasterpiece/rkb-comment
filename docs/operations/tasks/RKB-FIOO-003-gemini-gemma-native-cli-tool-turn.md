@@ -5,7 +5,7 @@
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DONE — mock-first adapter acceptance only; live product integration remains open  
+**Status:** READY — reopened for the owner-requested provider-generation budget follow-up; prior mock-first acceptance remains complete  
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 
@@ -126,3 +126,51 @@ This is mock/contract acceptance only. It does not complete live Gemini/Gemma ac
 - Sponsor diff review confirms one native `rkb_search` tool, one persistent child, exact three-key CLI requests, fresh UUID correlation, fixture-backed passage/source/locator/provenance returned to the same turn, original `candidate_content` forwarded by object identity, and fail-closed before CLI creation when the field is absent. No second retriever, MCP, new controller, credential, provider request or persistence was added.
 - No `[TASK CLAIM RKB-FIOO-003]` or pre-edit `[CHANGE START]` was found in the active Slack thread. This execution-evidence gap is recorded as-is; it is not fabricated. The delivered exact branch/PR/diff/test result is sufficient to accept this narrow mock-first code task; task ownership rules do not make the executor a FIOO role holder.
 - **DONE boundary:** the adapter mock/contract task is complete. It intentionally does not complete live Gemini/Gemma. PR #1168's structured result lacks `candidate_content`; linked P0 follow-up `RKB-FIOO-004` is registered to add that provider contract before the handler can leave fail-closed mode. Parent `RKB-FIOO-001` remains IN_PROGRESS for controller eligibility and real same-turn Dataset-backed results.
+
+
+## Owner-requested follow-up — bounded provider-generation budget (2026-12-29)
+
+**Follow-up status:** READY. This reopens the same Problem Key for a narrowly scoped optimization; it does not invalidate the already accepted mock-first adapter work above.
+
+### Observed inefficiency
+
+The current adapter batches every `rkb_search` function call returned by one model generation into a single CLI process and one combined function-response message, but then loops without a bound. If the model requests more tools after seeing the first result batch, each additional round triggers another GoogleAIClient generation and spends another unit of the existing provider/controller budget.
+
+### Required behavior
+
+- Make the adapter's generation sequence finite and explicit; remove the unbounded `while True`.
+- If the initial model generation returns ordinary text/no function calls, return immediately: one `generate_content_structured_async` invocation, no CLI child.
+- If the initial generation returns one or more `rkb_search` calls, execute **all calls from that response** through the same persistent JSONL CLI child, preserving each exact query/source_ids/invocation_id correlation and function-call ID.
+- Send one combined function-response message with the exact original opaque `candidate_content` object by identity.
+- Make exactly one final `generate_content_structured_async` invocation. On that final generation set Google function-calling mode to `NONE` (the provider-native mode that prohibits further function calls), while retaining the existing tool declaration if needed for the response round-trip. Include a short system instruction on the initial generation that tells the model to batch all independent RKB searches in its first function-call response and synthesize after seeing their combined results.
+- If the final response nevertheless contains function calls, fail closed with a specific exception; do not execute them and do not make a third generation request.
+- The adapter-level ceiling is therefore **one generation when no search is required, at most two generations when search is required**. The first response may contain multiple local CLI calls; they do not each trigger a separate model generation.
+- Preserve the original candidate Content identity/signature boundary, UUID invocation IDs, result evidence, usage collection, and single-child lifecycle.
+- The handler continues using the injected GoogleAIClient/shared controller. Do not change controller retry/fallback/physical-attempt policy, add a second limiter, or claim that this handler-level ceiling overrides any internal retry the shared controller may make.
+
+### Allowed implementation and distinguishing tests
+
+Only these two existing PR #8 paths may change:
+
+1. `scripts/production/rkb_googleai_rkb_cli_tool_turn.py`
+2. `tests/test_rkb_googleai_rkb_cli_tool_turn.py`
+
+Required offline mock coverage:
+
+- For both `gemini-3.5-flash-lite` and `gemma-4-26b-a4b-it`, a first response with two function calls must produce exactly two adapter-level model-generation invocations total, two correlated CLI requests through one child, one combined function-response message, original candidate Content passed by identity, and a final request with function-calling mode `NONE`.
+- A first response with no function calls must return after exactly one model-generation invocation and must not create a CLI child.
+- A defensive fake final response containing function calls must raise the specific fail-closed exception after exactly two model-generation invocations; no third generation or extra CLI call is permitted.
+- Missing `candidate_content` must continue to fail before CLI creation.
+- Retain all existing source-backed fixture assertions, usage evidence, no-secret/no-MCP/no-second-retriever checks and exact three-field CLI request contract.
+
+### Execution boundary
+
+- Work only on existing PR #8 branch `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229`, starting from freshly verified head `872f2f4e73ed305a4c2f7257da2cc769f20eb77c`, stacked on PR #6 head `09da12ccf41f67fffe9550505c9f4fe32f023d33`.
+- Keep PR #8 OPEN / DRAFT / UNMERGED. Use a guarded non-force fast-forward update against the exact freshly observed branch head. No merge, ready-for-review transition, deployment or new PR.
+- Focused validation command: `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings`, run in a clean isolated source handoff at the exact proposed commit; read back the exact tested source blobs from GitHub after update.
+- No changes to PR #6/shared CLI, `events-bot-new` / PR #1168, GoogleAIClient source, controller, credentials, aliases, limits, retries, Notebook, Kaggle, PostgreSQL, Dataset, VK or production runtime.
+- No direct provider inference, raw credential access, new queues, persistent turn state, cache, retry loop, model-call loop, provider framework or alternative transport.
+
+### Reopen/dispatch rule
+
+This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` outcome, not a new problem. The original mock-first acceptance remains historically true; task status is READY only for the additional bounded-generation acceptance above. A task-specific one-shot on Маяк/desktop is required before source mutation. The FIOO role sponsor remains accountable; the executor is not automatically FIOO role holder.
