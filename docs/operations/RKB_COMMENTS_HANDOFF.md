@@ -9,8 +9,6 @@
 
 ---
 
----
-
 ## CURRENT OVERRIDE — 2026-12-29T20:01Z — Gemini Live RKB-FIOO-006 executor claimed and started
 
 - **Role ownership:** FIOO remains held by sponsor window from START Slack 1798574056.232149. Global Driver is independently held by window/job 6acd43a3-4f49-4d86-bf9a-abbf96499d94 (claim Slack 1798574430.007299); do not take or overlap Main. PG Steward remains unheld after 1798570661.990039; FQO unheld.
