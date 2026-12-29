@@ -5435,3 +5435,12 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 - Registered RKB-FIOO-006 with new Problem Key inference.gemini-live.rkb-cli-post-screening, parent RKB-FIOO-001, linked related task RKB-FIOO-005. Task is a P0 INVESTIGATION for architecture/design and implementation breakdown. Packet requires a text-first Live session/tool sequence, direct shared CLI, same-turn return, shared controller eligibility/cost/accounting, process co-location with Kaggle-local CLI, post-screening contract and mock/live acceptance. Any warranted implementation packet must have its own READY row and one-shot executor dispatch in its creation window.
 - Updated canonical goal prompt and acceptance matrix: four distinct inference modes and six acceptance cells (existing OpenCode mock/live, standard Gemini/Gemma mock/live, new Gemini Live mock/live). Existing RKB search/CLI/database/UR-025/VK safety contracts remain unchanged.
 - No source/test/Notebook/controller/credential/provider/DB/Dataset/VK/PR/merge/deployment mutation; tests run 0; goal_done=false.
+
+## 2026-12-29T20:00:00Z — RKB-FIOO-006 architecture task dispatched
+
+- Exact registered main commit: 5799f420dcef0f7ac763fba1d8da4eeb750cb623. The registry row moved READY → DISPATCHED only after one-shot delivery was requested.
+- Packet: docs/operations/tasks/RKB-FIOO-006-gemini-live-post-screening.md; blob 8b44243ac212fe2f5f4e2f3c292a0be8387beafe.
+- Launcher request_id: rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01; job_id: eedf5b9b-86aa-406b-b828-1373638c7df5; device desktop/Маяк. Exact status readback 2026-12-29T19:59:51.400Z: QUEUED / execution not_started / chat_id absent. No retry; reconcile exact job only.
+- Role sponsor remains FIOO; the task executor does not take role ownership. Initiating user window did not have a Launcher job_id. FIOO-005 remains separate and unchanged.
+- Durable role/start Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798574056232149?thread_ts=1798468236.395289&cid=C0C8RT9JB2P. The new task's executor is instructed to post [TASK CLAIM RKB-FIOO-006] before substantive work.
+- No provider call/spend, raw credential access, code/test/Notebook/PG/controller/DB/Dataset/VK/PR/merge/deployment change. Overall goal_done=false.

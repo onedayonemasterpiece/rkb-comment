@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2026-12-29T20:00Z — Gemini Live architecture investigation RKB-FIOO-006 dispatched
+
+- **Role ownership (UTC Slack epochs):** Global Driver remains unheld after relinquish Slack 1798573916.816459; next eligible window takes Main P0 only. PG Steward relinquished at 1798570661.990039; PG-001 remains DONE. FIOO is sponsor-held by the current user-originated window from Slack claim 1798574056.232149; FQO unheld. This sponsor window owns FIOO only and does not take Main, PG or FQO.
+- **Fourth inference mode registered:** Gemini Live (initial candidate gemini-live-1) is now separate from standard Gemini GenerateContent. The canonical goal prompt and acceptance matrix now define four inference modes and six proof cells. Official docs support text input and native function calls; fake microphone input is not needed. AUDIO output, when enabled, is drained/discarded and never persisted or played.
+- **Architecture task:** RKB-FIOO-006, Problem Key inference.gemini-live.rkb-cli-post-screening, packet docs/operations/tasks/RKB-FIOO-006-gemini-live-post-screening.md. Main registration commit 5799f420dcef0f7ac763fba1d8da4eeb750cb623; packet blob 8b44243ac212fe2f5f4e2f3c292a0be8387beafe. Initial status READY; distinct one-shot sent in same creation window.
+- **Exact dispatch:** request rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01; job eedf5b9b-86aa-406b-b828-1373638c7df5; device desktop/Маяк; delivery QUEUED; execution not_started; no chat_id/chat_url yet. Do not retry or create another job. Row is now DISPATCHED; require task-specific [TASK CLAIM RKB-FIOO-006] after delivery before IN_PROGRESS.
+- **Existing FIOO-005:** remains a separate standard Gemini/Gemma handler-to-Kaggle CLI architecture investigation, exact job 2e569ced-f201-41a6-9fa3-f2f5a12a605d, SENT/awaiting_confirmation at last status. Its packet and write scope were not edited or duplicated.
+- **Global acceptance:** six cells: OpenCode mock/live; standard Gemini+Gemma mock/live; Gemini Live mock/live. No implementation result or live provider acceptance yet. No provider send/spend, secret read, code/test/Notebook/controller/credential/DB/Dataset/VK mutation, PR merge or deployment. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T20:35Z — Gemini Live registered as fourth inference mode; architecture/design task READY
 
 - **Role ownership (UTC Slack epochs):** Global Driver last held by window/job 7010bab4-ea0b-4b1d-8691-ac7cdfa961ad and relinquished without successor at Slack 1798573916.816459; Main P0 remains unheld for the next eligible Global Driver. PG Steward relinquished at 1798570661.990039; PG-001 remains DONE. FIOO is held by this user window since START/TAKEOVER Slack 1798574056.232149. FQO remains unheld/auxiliary. This window owns FIOO only and does not take Main, PG or FQO.

@@ -108,3 +108,14 @@ Close DONE only when the exact Live model/API/SDK path, text/audio behavior, nat
 - Post a task-specific [TASK CLAIM RKB-FIOO-006] before substantive execution.
 - Post [INVESTIGATION RESULT RKB-FIOO-006] with the selected API/model/transport, text-vs-audio decision, exact session/tool event sequence, controller/runtime topology, acceptance matrix, counterargument and UNKNOWNs.
 - If a linked implementation task is created, it must have its own READY row and task-specific one-shot Launcher job in the same creation window; record request/job/chat IDs. Never self-execute that implementation task as a substitute.
+
+## Dispatch record — 2026-12-29T19:59Z
+
+- Status: DISPATCHED; one-shot architecture/design investigator on Маяк/desktop.
+- request_id: rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01
+- job_id: eedf5b9b-86aa-406b-b828-1373638c7df5
+- Delivery readback: QUEUED; execution not_started; device Маяк; created 2026-12-29T19:59:51.400Z.
+- chat_id/chat_url: not yet returned; do not invent a URL or repeat the request.
+- Slack thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
+- Dispatch window: user-originated persistent-goal continuation; no recurring Launcher job_id was supplied to the sponsor window.
+- Next: reconcile only job eedf5b9b-86aa-406b-b828-1373638c7df5; await delivery/model start and task-specific [TASK CLAIM RKB-FIOO-006]. Do not mark IN_PROGRESS before the claim appears. The investigator may create and dispatch separately scoped implementation children if design evidence justifies them.
