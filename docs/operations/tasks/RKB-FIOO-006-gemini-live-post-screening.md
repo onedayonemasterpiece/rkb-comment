@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-post-screening  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** READY — bounded architecture/design investigation; one-shot dispatch must follow canonical registration  
+**Status:** IN_PROGRESS — one-shot delivered, model started, and task-specific Slack claim received  
 **Role sponsor:** FIOO  
 **Parent:** RKB-FIOO-001 — existing shared Google controller and Gemini/Gemma RKB integration  
 **Related task:** RKB-FIOO-005 — standard Gemini/Gemma handler-to-Kaggle CLI runtime topology (separate packet/executor; do not duplicate or edit it)  
@@ -118,4 +118,4 @@ Close DONE only when the exact Live model/API/SDK path, text/audio behavior, nat
 - Exact task-specific Slack claim: 1798574449.713589. Task status is IN_PROGRESS (model started + task claim); FIOO sponsor retains integration/acceptance.
 - Slack thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
 - Dispatch window: user-originated persistent-goal continuation; no recurring Launcher job_id was supplied to the sponsor window.
-- Next: reconcile only job eedf5b9b-86aa-406b-b828-1373638c7df5; await delivery/model start and task-specific [TASK CLAIM RKB-FIOO-006]. Do not mark IN_PROGRESS before the claim appears. The investigator may create and dispatch separately scoped implementation children if design evidence justifies them.
+- Current state: model started and task-specific [TASK CLAIM RKB-FIOO-006] received at Slack ts 1798574449.713589; registry status IN_PROGRESS. Continue the bounded architecture/design; create and dispatch separately scoped implementation children only where source/API evidence justifies them. Do not duplicate this job.
