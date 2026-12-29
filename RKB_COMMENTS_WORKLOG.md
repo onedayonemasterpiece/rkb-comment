@@ -6041,3 +6041,32 @@ Reconcile the one queued read job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 for the e
 ### Read-only FIOO-005 reply-job state update — 2026-12-30
 
 - After the original FIOO sponsor RESULT/HANDOFF, the one existing read_reply job `f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2` moved from QUEUED to CLAIMED. Exact latest fields: `local_batch=true`, `claimed_at=2026-12-29T23:10:51.811Z`, `execution=null`; no reply text is available. This is progress of the read operation only; original FIOO-005 executor job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` remains SENT / execution unconfirmed. No second read, resend or continuation. Slack update ts `1798585915.446019`.
+
+
+## 2026-12-29T23:16Z — Global Driver fresh Main readback and quota NO_CHANGE reaffirmation
+
+Window/job: `dc97b043-4777-4238-88f5-366d7ebbb783` (Mayak/desktop). Global Driver claim Slack `1798585970.089649`; result/handoff/relinquish Slack `1798586187.412489`. Only Global Driver was held; PG Steward and FIOO were not taken, FQO stayed auxiliary.
+
+### Official Main kernel readback
+
+Commands were issued through DevCoveer Kaggle CLI with exact `project=rkb-comment`; every response returned cwd `/home/dev/projects/rkb-comment`, authenticated profile `zigomaro`, exit code 0:
+- `kernels status zigomaro/rkb-vk-comments-monitor` → `KernelWorkerStatus.COMPLETE`.
+- `kernels files zigomaro/rkb-vk-comments-monitor --page-size 200` → five outputs: `opencode-model-inventory.json`, `preview-outbox.json`, `run-receipt.json`, `triage-audit.json`, `vk-monitor.sqlite3`; all file creation timestamps are 2026-12-27 16:36 UTC. No newer output/checkpoint was returned.
+- `kernels logs zigomaro/rkb-vk-comments-monitor` → inner run `rkb-vk-monitor-20261227T163630Z`; source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`; embedded hashes: `comment_quality.py` `5b57a322c505972ee334e62b0c5e5d53df36000b490ad77b9f070a80e3abc13b`, `vk_monitor.py` `18fba3b1c28268cd93f9d1d6256f91964711c466c3f269a91a44029fdd2c79cb`, `rkb_screening.py` `7ef46ea66b5b19871cea64b1a45f45765a06d466502fdd0cdc7c0ada4be651ce`. Runtime API loaded; OpenCode `v2.6.7` / `opencode/big-pickle`. Post decisions: 28 (7 maybe / 9 exclude / 4 keep / 8 triage_error); source samples: 19 (7 exclude / 3 include / 9 review); candidates: 4. Log explicitly states no VK comments/posts sent.
+- Existing same-run audit is 20 planned RKB requests / 0 actual CLI calls / 10 `local_rkb_reader_not_bound`; other reported metrics from prior authoritative owner result were 48 model attempts (39 success / 9 provider_free_limit), candidate backlog 50→54, profiles 344→331, communities 53→47. Do not assign attempt-level failures to logical posts without a matching receipt.
+
+### Existing NO_CHANGE review
+
+Re-read canonical packet `RKB-MAIN-003`, blob `40f82aee95211370e424d547125b93a958b457f8`. Its accepted v37 Notebook is 300,491 bytes / SHA-256 `581928654ae136bc70b6f4117cac8d276040e10ee49fd7167287c05a04109bae`; executable embedded `VK_MONITOR_SOURCE` is 146,371 bytes / SHA-256 `18fba3b1c28268cd93f9d1d6256f91964711c466c3f269a91a44029fdd2c79cb`, and the new Kaggle log reports the same `vk_monitor.py` hash. The code treats `provider_free_limit` item-locally: error count increases and bounded triage budget reduces, but the affected post remains pending/retryable, its cursor is not advanced over unprocessed work, and later independent bounded wall/discovery reads continue. The run remains PARTIAL with quota evidence. Regression `pytest -q artifacts/codex/kaggle/rkb-comment/main-v38-quota-progress-20261228/tests/test_embedded_quota_progress.py` was previously accepted at operation `op_86ec5eb16bd285b750f4a6e5`, exit 0, 4 passed. No source or Notebook edit is warranted; RKB-MAIN-003 stays NO_CHANGE.
+
+The task packet notes a source-provenance caveat: Notebook metadata's older commit `03fc3ba08ebb6e7c8adebfcc5953e53b94d1cb74` maps to a different pre-fix source blob, while the actual embedded executable and current run log identify `18fba...` / `79f401...`. Do not replace the executable from the older metadata blob or silently conflate those pins.
+
+### Current disposition
+
+Provider kernel is COMPLETE, inner run is PARTIAL, and output artifacts remain dated 2026-12-27. Main is not RUN-READY because no changed tested candidate or launch-intent exists. The old zero-call Main-local RKB reader count belongs to a superseded approach; current contract keeps the Dataset/PostgreSQL/shared CLI data plane in PG Lab and does not authorize a second Main PG/CLI or HTTP/MCP bridge. No no-op Notebook push/run was made.
+
+RKB-VK-001 job `816860e8-fdfc-40d2-bc9f-bdadb761d03f` was checked once: Launcher status `needs_review`, no chat ID, execution `unknown`, message “Browser delivery claim expired; no further submission permitted.” Do not resend this uncertain delivery.
+
+FIOO remained separately unheld after Slack relinquish `1798585884.747689`; exact read-only reconciliation job `f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2` was CLAIMED with no reply at Slack `1798585915.446019`. Original FIOO-005 job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` remains SENT/execution-unconfirmed and registry DISPATCHED. Next FIOO holder should reconcile only the exact existing read job and must not resend/continue the original task.
+
+No source/Notebook/Kaggle/PG/Dataset/DB/SQL/provider/controller/credential/ACL/PR/deploy/VK side effect occurred. Overall product remains open: `goal_done=false`.
