@@ -3274,3 +3274,33 @@ Exact job `4c8cd194-a64b-4248-9ea3-1f732c61d512` initially showed QUEUED and the
 - This window explicitly relinquished PG Steward, Global Driver and FIOO without naming a successor. Slack RESULT ts 1798503794.306159 is the relinquish evidence. FQO is independently held by window a4538407-832a-4c9d-aa9c-8a6da84467a3 (Slack START 1798503659.938089).
 - Handoff first CURRENT OVERRIDE updated for the relinquish: commit 86a8444f2a9007d9a441aea4f141045ff2d63c5a, blob b45f731bcf065f0309a2cd58edfcb38ba7691f01.
 - No code, tests, provider/Notebook/Kaggle/DB/Dataset/VK mutation, PR merge/deploy, credentials or ACL change occurred.
+
+
+## 2026-12-29T00:38Z — PG Steward: owner Kaggle runtime-artifact inventory
+
+Window/job: `f1413343-bbe2-4755-8488-1e7be4d6e4ac`; PG Steward-only START/TAKEOVER in active Slack thread `1798504683.911119`. The previous holder relinquished PG Steward/Global Driver/FIOO at `1798503794.306159`; FQO relinquished at `1798503729.695919`. FIOO was subsequently taken by a separate sponsor at `1798504316.292529`; this window did not touch it.
+
+### Primary PG Lab state
+
+Official DevCoveer Kaggle CLI, project `regional-knowledge-base` (routed profile `zigomaro`):
+- `kernels status zigomaro/rkb-pg-opencode-lab` → exit 0, `KernelWorkerStatus.COMPLETE`. Read-only status only; no new run.
+- Last accepted same-run PG Lab v21 output receipt: 1,520 B, SHA256 `da3183ab63cffd70d4e8a327200f06732beea0296d1697d3bca1cbbc918f4e19`. It proves `/kaggle/input/datasets/zigomaro/rkb-pg-checkpoints` and the manifest are readable, but the same Kaggle Python 3.13.18 runtime lacks `psycopg`, `regional_knowledge`, `regional_knowledge.kaggle_protocol`, `regional_knowledge.kaggle_search`, and `bge_kaggle_worker`. The PG server/shared CLI never starts; no search, passage or source ID is returned. The COMPLETE provider state is not inner product success.
+
+### New catalog evidence (read-only)
+
+Exact official CLI commands, all via project `regional-knowledge-base`:
+- `kernels status zigomaro/rkb-pg-opencode-lab`: exit 0.
+- `kernels list --user zigomaro --search rkb --page-size 100 --format json`: exit 0. Returned the known PG Lab, Main monitor, RKB search-research, BGE and PG diagnostic kernels; no discovered RKB app-runtime kernel.
+- `kernels list --user zigomaro --search regional_knowledge --page-size 100 --format json`: exit 0. Results limited to `rkb-bge-m3-compute-1`, `rkb-bge-m3-cpu`, and PG Lab; no separate RKB search runtime publication.
+- `datasets list --user zigomaro --search rkb --page-size 100 --format json`: exit 0. Relevant datasets include `rkb-pg-checkpoints`, `rkb-import-bootstrap`, legacy SQLite and book data; no published RKB application package dataset surfaced.
+- `datasets files zigomaro/rkb-import-bootstrap --page-size 100`: exit 0. Five files: `native-manifest.json` (955,336 B), `native-packages.blob` (96,378,880 B), `native084-manifest.json` (955,898 B), `native084-packages.blob` (96,389,120 B), `pyaes-1.6.1-py3-none-any.whl` (26,422 B). These are native dependency bundles and a small wheel; no `regional-knowledge-base` wheel or `bge_kaggle_worker` helper is listed.
+- `kernels files zigomaro/rkb-pg-cli-model-runtime-probe-20261229`: exit 0; one output file `rkb_pg_cli_model_runtime_probe.json` (938 B).
+- `kernels logs zigomaro/rkb-pg-cli-model-runtime-probe-20261229`: exit 0; logged receipt codec `rkb.pg.cli-model-runtime-probe.v1`, status `runtime_inventory_complete`, observed epoch `1798500387.5083556`. Dataset sources are `zigomaro/rkb-pg-checkpoints`, `masterstar/bge-m3`, and `zigomaro/rkb-import-bootstrap`. The installed package inventory reports `psycopg=null`. The BGE Dataset contains model weights/config/tokenizers (including `model.safetensors`), not the Python `bge_kaggle_worker` helper.
+
+No CLI downloads of the PostgreSQL blob, package installation/publication/build, Notebook edit/push/run/cancel, Dataset/database mutation, provider inference, raw credential access, ACL change, VK write, PR merge or deployment occurred. These searches demonstrate only that no app runtime candidate is discoverable in the searched owner catalog; a private/unlisted artifact remains UNKNOWN and is not ruled out.
+
+### Product disposition
+
+The direct Dataset mount is proven in PG Lab, and separate disposable evidence already proves the latest Dataset can be opened as PostgreSQL 17.11 read-only inside Kaggle (83 catalog rows) but not through the shared CLI and not in kernel 155273942. The primary PG Lab still cannot import the pre-existing RKB search/BGE runtime modules. Product/authority boundary is precise: owner must provide the exact approved artifact reference containing those existing modules, or explicitly authorize ordinary versioned wheel/package distribution and installation into PG Lab. Until one of those is supplied, no safe source export/package install/new runtime operation remains. Do not revive the 252-file exporter, source bundle, `kernel_sources`, restore/parity checks, local DB download or parallel retrieval engine.
+
+Keep `RKB-PG-001` open; no task lifecycle transition, so the canonical task index was not changed. Original Launcher job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` is attempt-level UNKNOWN (`Job not found`), not a task reservation. The PR #6 CLI contract suite remains mocked and is not runtime acceptance. Product goal stays enabled, `goal_done=false`.
