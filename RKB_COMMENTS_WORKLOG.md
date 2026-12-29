@@ -5252,3 +5252,64 @@ Disposition: this is a useful unaccepted implementation candidate, not an accept
 The contributor announced intent to target PG Lab kernel `155273942`, but supplied no provider operation/run receipt or PG Steward role claim. This Global Driver window did not read or mutate that kernel after the announcement; its current provider operation state is UNKNOWN, not assumed idle. Any next action against it must be owned by a window that independently takes PG Steward, reads the exact current provider operation, and only then proceeds. Main kernel `154177798` remains BLOCKED/not RUN-READY on the previously recorded same-run receipt/audit (`20` planned RKB queries, `0` requests, `10` `local_rkb_reader_not_bound`); no candidate Notebook or launch-intent was assembled. Main and PG kernel actions were not duplicated.
 
 No source/test/Notebook/provider/credential/controller/DB/Dataset/VK/ACL/PR/deploy change occurred in this contributor-review addendum. Tests run by this window: 0. Production diff by this window: 0. Overall `goal_done=false`.
+
+
+## 2026-12-29T18:53Z — Global Driver — native OpenCode V2 contract reviewed; PG Lab v25 operation in flight
+
+Launcher recurring-goal window/job: `a12c62c6-84fe-421a-8ced-268eaf03d0fe`, lane `comments`. Global Driver claim: Slack `1798569827.339809`; latest substantive heartbeat `1798570312.167459`; doc-only `[CHANGE START]` `1798570401.298419`. This window held Global Driver only.
+
+### Role and task ownership
+
+- **Global Driver:** held by this window/job `a12c62c6-84fe-421a-8ced-268eaf03d0fe`. Scope is Main kernel `154177798`, the native OpenCode adapter and integrated acceptance.
+- **PG Steward:** last explicit relinquish without successor remains Slack `1798567015.891949`. The contributor's PG Lab v25 update is not a PG Steward role claim. This window did not read or mutate PG Lab kernel `155273942`; the next arriving independent window should take PG Steward and reconcile only the exact v25 operation described below.
+- **FIOO:** independent current holder is window/job `4517a71c-0e8b-4599-939a-a837c6e45453`, claim Slack `1798570021.751399`; most recent substantive result update `1798570295.468199`. Not taken or overlapped here.
+- **FQO:** no holder evidence; auxiliary and not taken.
+
+No task claim or task lifecycle transition was made by this Global Driver evidence/review window.
+
+### Main P0 — exact product evidence and classification
+
+Main kernel `154177798` remains **BLOCKED / not RUN-READY**. The latest accepted same-run evidence remains inner run `rkb-vk-monitor-20261227T163630Z`, provider terminal COMPLETE but inner status PARTIAL / `completed_with_errors`. Receipt SHA-256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3` records 20 planned RKB queries and zero search requests; triage audit SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd` contains 10 `local_rkb_reader_not_bound` rows. Kaggle log SHA-256 `cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f` confirms OpenCode v2.6.7 ran inside Kaggle. Signed-out startup did not prevent model decisions; DevCoveer runtime binding denial is not evidence that Kaggle's OpenCode/Bun runtime is absent (owner correction Slack `1798566895.584239`).
+
+No changed Main Notebook candidate or launch-intent was assembled. No Main push/run/cancel was made. A provider COMPLETE result is not inner product acceptance and cannot replace real same-turn RKB passages/source IDs.
+
+### Native OpenCode V2 candidate — compatibility checked, not accepted
+
+Canonical default `main` at this update is `a43ac6a0d3aea8c5ffdb3bfd63bf88cd55bc4a2d`. Candidate branch `chatgpt/rkb-opencode-native-v2-kaggle-20261229` is at `de0bdcca1d06058201bc421ae87733d38f776341`. Against the current main SHA, GitHub compare reports divergent history: 8 commits ahead / 4 behind, merge base `6977fd5197b55ef29338aae5d9547c3c04d9594b`; the diff remains exactly three added files:
+- `.opencode/plugins/rkb-search/index.ts`, blob `b14b43d37b3e885f5b20e80c70c7809213786348` (259 lines);
+- `tests/fixtures/rkb_search_konigsberg.json`, blob `5ac914f61375b57f5e99d53fb587db961ed3ed9e` (71 lines);
+- `tests/opencode/test_rkb_search_plugin_v2.py`, blob `5998bfa8f220d2a847abb308cde03be670aad2c9` (315 lines).
+
+Read-only contract inspection of the exact OpenCode `v2.6.7` tag confirms `@opencode/plugin` version 2.6.7 and that its tool input type accepts JSON Schema. The implementation uses the V2 `Plugin.define` + `ctx.tool.transform` API and the standard `.opencode/plugins/` discovery path; the candidate's config uses plural `permissions` and an explicit allow rule for `rkb_search`. This is structural API compatibility only. It does **not** prove the actual Kaggle OpenCode process loaded the candidate or executed its custom tool.
+
+The contributor's latest Slack update `1798569852.882159` reports Python syntax PASS and a fake CLI process probe PASS (exact three-field JSONL request, UUID, ready frame, correlated result), plus an isolated PG Lab candidate Notebook SHA-256 `f590a0732f3a2149e99a724b57b4c6355990a034388b8f933091b847a3af3bf3` (116,010 bytes, four cells; original v24 cells and CLI retained, one new native OpenCode V2 test cell). These are contributor-reported checks, not independent test receipts from this window.
+
+Test review found the focused mock test still launches the real OpenCode model process and therefore must use the already approved zero-text-cost model; its mock replaces only the CLI child boundary. The test asserts the exact request keys/UUID format and returned passage/source/locator, while the plugin itself checks response-to-request UUID equality. The independent test does not explicitly assert `frame.invocation_id == request.invocation_id`; add that one assertion when the candidate is next verified. The golden fixture originates from a prior live RKB Search service at sequence 74618 and is appropriate only as the recorded mock fixture; it is not evidence from the latest Dataset-direct PG CLI. The live test is separate and must be read from its exact same-run output.
+
+No PR, commit status, push workflow, or native plugin test execution receipt was found for the branch. It remains an unaccepted contributor candidate; no merge, rewrite, or index transition was made. No source was changed by this window.
+
+### PG Lab v25 — independent same-kernel operation, not yet terminal
+
+Slack contributor update `1798569852.882159` reports exactly one official Kaggle push to PG Lab kernel `155273942`, using the project route `rkb-comment` and profile `zigomaro`. Candidate Notebook SHA-256 is `f590a0732f3a2149e99a724b57b4c6355990a034388b8f933091b847a3af3bf3`; push exit 0 was reported, kernel version 25, exact status at that report was `KernelWorkerStatus.QUEUED`, and the exact v25 output fetch returned no files. The candidate uses the reported zero-text-cost OpenCode model `opencode/big-pickle` and intends to test both the fake-child same-turn path and a real Dataset→PG→shared CLI same-turn path. There is no terminal v25 output/result yet.
+
+This window did not call Kaggle against kernel `155273942`, did not inspect v24 outputs as v25 proof, and did not duplicate the push/run. PG Steward should take ownership independently and observe this exact operation to terminal before reading its same-version outputs.
+
+### Write boundary and source simplicity
+
+Project `rkb-comment` resolves to `/home/dev/projects/rkb-comment`. The only root checkout remains protected historical branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` at `fade449786267f5f3a89d6b2dc627755f3076991`, tracked workspace digest `968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930`, with 57 preserved untracked Main/PG/runtime artifacts. No source checkout was selected or changed.
+
+The exact `managed_worktree` contract requires a UUID native DevCoveer `task_ref`; the recurring ChatGPT Launcher job ID is not that identifier and was not substituted. Direct Ops exposes an existing `stage_source_handoff` contract for a ChatGPT-authored patch, but it was not run and is not yet a verified end-to-end execution path. A `work_open` attempt carrying a delivery contract was rejected with `delivery_requirement_missing` because no project requirements contract is configured; a subsequent `recovery_snapshot` returned `uncertain_operations=[]` and `safe_to_start_new_side_effect=true`. No work was created. No code change or executor dispatch was attempted; the implementation task remains BLOCKED in the canonical index.
+
+Simplicity decision: no new state, task registry, runtime, CLI, queue, retry, cache, package or alternate transport was introduced. The only test gap identified is the explicit UUID equality assertion. The actual product defect remains absence of native RKB calls/passages in Main, not missing DevCoveer Node registration, OpenCode sign-in, or the already accepted PG backend.
+
+### Window accounting and next action
+
+Slack evidence:
+- START / Global Driver claim `1798569827.339809`;
+- API/candidate review `1798569975.883189`;
+- independent PG v25 observation `1798570312.167459`;
+- doc-only CHANGE START `1798570401.298419`.
+
+This window made no source/plugin/test/Notebook/runtime/provider/credential/controller/DB/Dataset/VK/ACL/PR/deployment mutation. Tests executed by this window: 0. Production source diff by this window: +0 / -0. Canonical task index and task lifecycle statuses were not changed. Overall `goal_done=false`.
+
+Next actions remain separated by ownership: PG Steward observes the exact PG Lab v25 operation to terminal and captures same-version outputs; Global Driver continues Main native-tool integration, using the existing native V2 candidate only after compliant task execution and focused runtime proof; the independent FIOO holder continues the existing shared-controller route work. All four acceptance paths remain open until their own mock and live same-turn evidence is independently verified.
