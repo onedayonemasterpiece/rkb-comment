@@ -1,0 +1,101 @@
+# RKB-FIOO-003 — Native Gemini/Gemma function-call loop to the shared RKB CLI
+
+**Task ID:** RKB-FIOO-003  
+**Problem Key:** inference.gemini-gemma.native-rkb-cli-tool-turn  
+**Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
+**Task type:** SUPPORTING_CODE  
+**Priority:** P0  
+**Status:** READY — mock-first product adapter  
+**Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
+**Product repository:** onedayonemasterpiece/rkb-comment
+
+## Person-level outcome, observed failure, root cause
+
+A reader asks a factual question in a Gemini or Gemma turn that needs historical RKB evidence and should receive the resulting passage, source/document ID and locator in that same turn. The shared RKB CLI mock/process contract is now complete (19/19 tests), but there is no native Google function-call handler in the product repository that invokes that CLI and returns the evidence to the requesting model turn.
+
+The root is a missing model-to-CLI-to-same-turn orchestration boundary, not a missing search engine and not a need for MCP. The owner architecture requires native Gemini/Gemma function handlers to call the one provider-neutral CLI directly, while provider inference continues through the existing GoogleAIClient/shared controller.
+
+## Required architecture
+
+- One native Gemini/Gemma function handler calls the existing provider-neutral RKB CLI directly as a persistent JSONL child process.
+- Provider inference is injected through the existing GoogleAIClient structured GenerateContent interface. Do not construct another SDK client or bypass reservation, mark-sent, finalization, quota or accounting paths.
+- Expose one function, rkb_search, with query and optional source_ids arguments only.
+- Generate a fresh UUID invocation_id for each CLI request and send the exact provider-neutral three-field contract: query, source_ids, invocation_id. Do not reuse the provider function-call ID as invocation_id.
+- Correlate the CLI response to that exact invocation_id and return actual passages/source IDs/locators/provenance as a function response to the same requesting model turn.
+- Reuse one CLI child process for all JSONL requests within this turn. No MCP server, MCP stdio, HTTP server, second search implementation or protocol wrapper.
+- Gemini and hosted Gemma 4 share the existing Developer API / GoogleAIClient path where the model is permitted by existing controller policy. This adapter does not infer a live model route or make a provider request.
+
+## Provider-native content preservation — hard prerequisite
+
+The structured GenerateContent response must expose the original candidate Content object containing the function-call parts. The caller must pass that same provider-native Content object back unchanged in the subsequent GenerateContent request, next to the function response(s). This preserves SDK content-part metadata including Gemini 3 thought signatures.
+
+- Current events-bot-new PR #1168 returns ordered function_calls with name/args/optional id but does not yet expose the original response.candidates[0].content or its thought_signature metadata.
+- FIOO sponsor was notified in the canonical Slack thread at 1798507641.480859. Do not edit events-bot-new, PR #1168, GoogleAIClient source, controller or the active executor's worktree from this task.
+- The adapter must define an injected result contract with an opaque candidate_content field and fail closed before starting the CLI when it is absent. Do not reconstruct a model message from name/args/id, invent a signature, strip signature metadata or claim Gemini 3 same-turn acceptance.
+- Keep candidate_content transient in memory solely for the immediate provider roundtrip. Never log, persist, print, emit into receipts or expose internal thought text/signature.
+
+Official provider references:
+- Google Gen AI SDK manual function-calling example retains response.candidates[0].content and resends it with the function response: https://googleapis.github.io/python-genai/ (Function Calling → Manually declare and invoke a function).
+- Gemini thinking documentation requires preserving thought-signature metadata exactly across function-call turns: https://ai.google.dev/gemini-api/docs/thought-signatures.
+
+## Exact source dependencies
+
+- Shared CLI PR #6: repository onedayonemasterpiece/rkb-comment; branch chatgpt/rkb-pg-cli-source-main-20261229; exact head at packet creation 3f84d5f446c32bc1cc2349ec6ec74a4f5af80364.
+- CLI file scripts/production/rkb_pg_search_cli.py, blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed.
+- CLI tests tests/test_rkb_pg_search_cli.py, blob 2d491101098b1cc2ca8659d66ec6b375b1edf298; latest full mock receipt 19/19 PASS, Python 3.14.4 / pytest 9.0.2, 1.75 s, exit 0.
+- Golden fixture tests/fixtures/rkb_search_model_cases.json, blob 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73. Its positive case is historical upstream RKB search/fetch evidence at sequence 74618, not a latest-Dataset CLI query.
+- Before mutation, re-read PR #6 head/base. Create an isolated adapter branch from the latest exact PR #6 head and stack the adapter proposal on PR #6; do not copy/fork the CLI.
+- FIOO-002 / PR #1168 is a separate active prerequisite for the real candidate_content field. Its executor and sponsor own that repository/PR; do not modify it here.
+
+## Minimal implementation scope
+
+Production file: scripts/production/rkb_googleai_rkb_cli_tool_turn.py  
+Focused test: tests/test_rkb_googleai_rkb_cli_tool_turn.py
+
+Implement only:
+1. A small dependency-injected client Protocol for generate_content_structured_async, requiring ordered function calls and opaque original candidate_content.
+2. A single rkb_search function declaration and strict validation of query and optional source_ids.
+3. Direct persistent JSONL CLI child-process invocation and exact invocation_id correlation.
+4. A function-response Content appended to the model conversation while reusing the original candidate_content unchanged, including any thoughtSignature metadata. Continue until the model returns text or no further function calls, using the existing shared client for every model call.
+5. A small typed return value containing final model text and actual CLI evidence/usage to the caller; no persisted conversation store.
+
+## One distinguishing mock test
+
+A single end-to-end mocked test must fail if any required link is removed:
+- Fake GoogleAIClient returns a function call plus an opaque candidate_content object with a sentinel thought_signature.
+- Fake CLI child receives exactly query/source_ids/invocation_id and returns a matching invocation_id plus the existing golden source-backed passage.
+- The next GoogleAIClient call receives the exact original candidate_content object unchanged and the matching function response (same provider function-call ID when present).
+- Final model text and actual passage/source ID/locator/provenance are returned to the adapter caller.
+- A second assertion covers missing candidate_content: fail closed before CLI process creation.
+- Assert no MCP import/server/stdio, no direct google.genai SDK/client construction, no credential/environment read and no second retrieval implementation.
+
+## Simplicity and line budget
+
+- Maximum 150 new production LOC across this task's handler/transport additions.
+- Reuse the CLI JSONL protocol and existing GoogleAIClient/controller. No new controller, limiter, queue, retries, timers, registry, persisted turn state, MCP wrapper, HTTP server, plugin framework or fallback transport.
+- One distinguishing integration test as above; do not add a generic provider framework.
+- If the candidate-content interface cannot be obtained without conflicting with active PR #1168, stop before a conflicting edit and report the exact missing field/contract to the FIOO sponsor.
+
+## Explicitly forbidden
+
+- No changes to events-bot-new, PR #1168, GoogleAIClient files, provider controller, migrations, aliases, rate limits, secrets or environment.
+- No direct provider SDK call, raw API key, .env, .env.production, credential read, provider inference or paid smoke request.
+- No Kaggle, PostgreSQL, Dataset, Notebook, database, VK or production runtime mutation.
+- No MCP, MCP server, MCP stdio or other protocol wrapper between Gemini/Gemma and the CLI.
+- No CLI copy/fork, parallel retrieval engine, fabricated passages/source IDs/locators or synthetic thought signatures.
+- No package installation, PR merge or deployment.
+
+## Acceptance and handoff
+
+The mock-first task is complete only when the handler directly calls the exact shared CLI contract, returns correlated fixture-backed passage/source evidence to the same model turn, preserves the original candidate_content object and thoughtSignature metadata exactly, fails closed when candidate_content is absent, passes the focused test, and has exact file hashes/test receipt recorded in a draft PR stacked on PR #6.
+
+This is mock/contract acceptance only. It does not complete live Gemini/Gemma acceptance. Final product acceptance still requires approved runtime availability, active redacted controller eligibility, latest-Dataset-backed CLI search inside Kaggle and actual model-originated same-turn passages/source IDs/locators/provenance.
+
+## Continuity and dispatch
+
+- Parent RKB-FIOO-001 remains IN_PROGRESS. Child parser task RKB-FIOO-002 remains independently owned by FIOO sponsor/executor.
+- Task executor is not automatically FIOO role holder. FIOO sponsor retains review and acceptance.
+- Before mutation, read the current canonical task index, current Slack thread, current PR #6 branch and Devserver simplicity skill.
+- Use an isolated branch from the exact current PR #6 head. Do not switch or dirty the canonical checkout or any existing worktree.
+- Required skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+- No task-specific Launcher attempt exists yet.
