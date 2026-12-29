@@ -5735,3 +5735,11 @@ The current task packet/index were updated on default branch `main` to replace t
 - Main kernel 154177798 remains BLOCKED/not RUN-READY; real native OpenCode → shared CLI → same-turn passage/source proof and changed Main Notebook/runtime acceptance are outstanding.
 - PG-008 child DONE does not mean PG end-to-end Dataset acceptance.
 - No Main Notebook, Kaggle push/run, provider, controller, credential, DB/Dataset, SQL or VK mutation occurred in this tooling window. Overall `goal_done=false`.
+
+
+## 2026-12-29T21:32Z — Main Kaggle read-only permission discriminator
+
+- Read-only call `Kaggle get_notebook_info(userName=zigomaro,kernelSlug=rkb-vk-comments-monitor)` returned exact `Permission 'kernels.get' was denied`. No notebook source/output read, session operation, execution or permission bypass followed.
+- This is not evidence that the actual Kaggle Notebook lacks OpenCode v2.6.7; it is an access denial for this connector operation. DevCoveer project-scoped node/bun/opencode probes remain `target_denied`. Main-002/Main-004 remain BLOCKED on an authorized no-install native plugin/runtime discovery and test route, not on Launcher task_ref/worktree. Do not install runtime/dependencies or substitute MCP.
+- Owner correction Slack `1798579882.558079`; Main-002 packet commit `38761df79a6706ba10cba4c228224ae48b8c3b29`; Main-004 packet commit `bf04a44a78eec14e44bf02db2e9aa9bbb1473f98`; registry commit `03f6f51330eb45a6fe3d3198e583f5fe4610a46e`.
+- RKB-OPS-001 remains DONE and deployed; RKB-FIOO-007 remains IN_PROGRESS under its exact Launcher job/handoff; overall RKB product goal remains `goal_done=false`.
