@@ -1,3 +1,17 @@
+## CURRENT GLOBAL DRIVER RESULT — 2026-12-29T03:24Z — capability-boundary recheck; no safe product-side action
+
+Launcher persistent-goal window/job: `bddedf13-08ea-4879-957e-d4346203fa0b`, lane comments, Маяк/desktop. START/TAKEOVER Slack `1798514654.707809`; RESULT/HANDOFF/RELINQUISH `1798514741.371839`. This window took only Global Driver and relinquished without successor; PG Steward, FIOO and FQO were not taken.
+
+- Fresh DevCoveer host inventory for `rkb-comment`, observed `2026-12-29T03:24:22.705627Z`: cwd `/home/dev/projects/rkb-comment`; `host_binding=false`, `binding_project=rkb-comment`, `binding_inherited=false`; services/logs/roots/health/runtimes/runtime_files/host_files/config_presence all empty, complete=true/status=ok. This is project-scoped DevCoveer evidence only.
+- Fresh official Kaggle CLI readback via project `rkb-comment` (automatic `zigomaro` routing): Main kernel `154177798` status exit 0 → `KernelWorkerStatus.COMPLETE`; logs exit 0. Last actual run remains `rkb-vk-monitor-20261227T163630Z`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`, `runtime_api_loaded=true`. Same log: OpenCode `v2.6.7`, model `opencode/big-pickle`, runtime `kaggle`, `clean_signed_out`, no API key and no pre-existing auth file; 28 post decisions, 19 source samples, 4 candidates; no VK writes.
+- Main remains **BLOCKED / not RUN-READY**: no native same-turn `rkb_search`, no real Dataset-backed passage/source IDs and no accepted changed Notebook candidate/launch-intent. No push/run was made.
+- Hypothesis that either capability had appeared since the 03:18Z readback is not supported. Strongest counterargument: an already-installed native runtime may exist on another host and an owner-managed Kaggle auth profile may exist outside the exposed inventory/log. Cheapest discriminators remain (1) host/runtime admin or execution-image owner exposes the already-installed supported Node/OpenCode native-plugin runtime with exact API/version/test invocation to `rkb-comment`; (2) Main Kaggle profile owner exposes the existing authorized auth/profile route inside kernel `154177798` without credential disclosure. Then prove native tool discovery and same-turn real Dataset-backed passages/source IDs.
+- PG-001 exact job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` was reconciled in this window and returned `Job not found` (attempt-level UNKNOWN only, not a reservation or proof of delivery/non-delivery). No retry/duplicate and no PG kernel/PR #6/Dataset action.
+- No source/test/Notebook/provider/credential/controller/DB/Dataset/VK change, install, service restart, push/run/cancel, PR merge or deployment. Task status remains BLOCKED; goal remains incomplete.
+- Root Worklog: commit `926ca9cbddc59bd0f709e37c31159db1b9f70cbd`, blob `7b5e4320d4899877c7eb9b4ab82cc3644ab14f20`. First Handoff CURRENT OVERRIDE: commit `5f0d7d9f076861f4acee1a0052d9bea71dd36cd7`, blob `eb64b910d1fa76c80c47c2aea8d01fe4499cca3e`. Slack result: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798514741371839?thread_ts=1798468236.395289&cid=C0C8RT9JB2P.
+
+---
+
 ## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — direct native tool calls only
 
 The owner clarified that the shared RKB CLI itself is the common product tool boundary. OpenCode must call it directly through OpenCode's native custom-tool/plugin API; Gemini and Gemma must call the same CLI directly through their native function-call handlers. Do not place an MCP server or other protocol wrapper between any model provider and the CLI.
