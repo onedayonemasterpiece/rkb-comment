@@ -2,11 +2,20 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** READY — fresh exact-base Source Handoff verified; one-shot dispatch follows in this window
+**Status:** DISPATCHED — one-shot queued; exact request/job recorded below.
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
 **Linked predecessor:** RKB-PG-007 (`pg.shared-cli.unfiltered-search-deadline`, SUPERSEDED after its 10-second hypothesis was disproven)
+
+## One-shot dispatch — 2026-12-29T20:48Z — DISPATCHED
+
+- Exact request_id: `rkb-pg008-stage-timings-mayak-20261229-2047-01`.
+- Launcher job_id: `c53ab53a-8224-4c09-9cae-0b17791f8404`; device `desktop` / Маяк; effort high.
+- Initial Launcher result: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`; do not infer delivery or model start. Reconcile only this exact job; do not retry/duplicate.
+- The prompt assigns only the exact DevCoveer project selector `handoff:src_d411afe52b1c1caa2334b269` (exact base/HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`) and two allowed source/test paths. It includes the Devserver simplicity skill and the packet's acceptance/safety boundary.
+- This task-specific job is disjoint from Global Driver's RKB-OPS-001 executor, whose workspace is in the separate repository `codex-devcoveer-mcp`.
+- Require exact SENT/model-start plus Slack `[TASK CLAIM RKB-PG-008]` and `[CHANGE START]` before IN_PROGRESS. PG Steward sponsor retains acceptance and task closeout.
 
 ## LATEST SPONSOR UNBLOCK — 2026-12-29T20:45Z — fresh exact-base Source Handoff selector verified
 
