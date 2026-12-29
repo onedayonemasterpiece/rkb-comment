@@ -2,11 +2,23 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** DISPATCHED
+**Status:** BLOCKED
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
 **Linked predecessor:** RKB-PG-007 (`pg.shared-cli.unfiltered-search-deadline`, SUPERSEDED after its 10-second hypothesis was disproven)
+
+## LATEST SPONSOR DISPOSITION — 2026-12-29T16:54Z — exact existing handoff is not writable through an exposed safe selector
+
+**Disposition: BLOCKED before source edits.** This supersedes the earlier DISPATCHED state for this attempt; the executor reached a terminal blocked result after delivery and did not change the source tree.
+
+- Exact one-shot request `rkb-pg008-stage-timings-sponsor-window-185737e1-20261229T1636Z`, Launcher job `ae6a67e5-58c4-4396-a97a-a5f21bcdd469`, chat `6b33e550-7c64-83eb-863c-6cc62d8287f2`. Status: SENT; model started `2026-12-29T16:52:49.902Z`; terminal `model_status=blocked` at `2026-12-29T16:54:39.295Z`. Task claim Slack `1798563267.929639`; CHANGE START `1798563269.789149`; CHANGE RESULT BLOCKED `1798563271.865419`.
+- Preflight re-read the required existing source handoff `src_d411afe52b1c1caa2334b269`: inactive, process scan complete, clean, `changedFiles=[]`; exact HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`; all 33 tracked files match the required PR #6 base. Exact CLI/test/fixture blobs remain `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`, `2d491101098b1cc2ca8659d66ec6b375b1edf298`, `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`; fixture SHA-256 `e4abbd29288aa7f319b5b415bbd6e49748c3d0cbf376ee1334eadde97b110d23`.
+- The exact handoff ID does not resolve as a project in `find_projects` (`not_found`). The exposed writable project operations resolve to `/home/dev/projects/rkb-comment` and take project-root-relative paths; `worktree_compare` is read-only. The executor did not edit the root checkout, create/adopt another workspace, or mutate any other handoff.
+- The apparent `worktree_reconcile` alternative is not a source-handoff writer. DevCoveer implementation `runtime/direct_ops2_worktrees.py` at blob `5affddc36bbb323c647da4b0590cb9515a349e0b`, `reconcile_worktree` lines 199–265, requires a separate full-capture receipt bound to an external detached runtime worktree and its unchanged captured overlay; it creates a guarded release commit and resets that runtime worktree. It does not expose write access to this source handoff. The source is not given as a full-capture runtime receipt.
+- `managed_worktree(adopt)` is also not a valid substitute: DevCoveer docs `docs/managed-native-worktrees.md` blob `b7cc4e474291f266cc5eeb1e6067055a556139cf` require an exact native Codex thread UUID, the same durable `work_id`, and an approved Git-registered managed worktree. The Launcher chat ID is not a native Codex task reference, and the required existing source handoff is not such a managed-worktree receipt. Do not adopt it by guessing or use a new worktree to evade the specified scope.
+- Result: zero changed files; no branch or commit; focused pytest not run; no PR. The previous unresolved `op_baf8652be4ebd667a67d49b1` was not replayed. Existing source handoff and all unrelated dirty PG/FIOO/Main workspaces remain untouched.
+- **Next action / exact capability needed:** DevCoveer Direct Ops/tool owner must expose a first-class writable/test selector bound to this exact existing `src_d411afe52b1c1caa2334b269` handoff (same HEAD and two allowed paths), without moving, copying, recreating or replacing the workspace. Once this exact capability exists, the sponsor can re-open this same Problem Key and dispatch a fresh one-shot. Do not retry, self-execute, write the shared root, or create a substitute handoff before then.
 
 ## Product result
 
