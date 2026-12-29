@@ -1,0 +1,90 @@
+# RKB-EXP-001 — Four-mode post-screening calibration on a common gold corpus
+
+**Task ID:** RKB-EXP-001  
+**Problem Key:** screening.four-mode-comparative-calibration  
+**Normalized problem:** The project has four required inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
+**Task type:** INVESTIGATION  
+**Priority:** P1  
+**Status:** READY — research plan and acceptance definition await scheduled executor  
+**Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
+**Related tasks:** RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
+**Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
+
+## Owner-relevant result
+
+Produce a reproducible comparative experiment plan that determines which post-screening inference mode(s) find genuinely useful historical/regional comment opportunities without losing valuable uncertain cases. During the initial calibration, compare all four modes on the same posts rather than giving each model a different sample.
+
+The four inference modes are:
+1. OpenCode native tool calling the shared RKB CLI.
+2. Standard Gemini GenerateContent function calling the same CLI.
+3. Hosted Gemma GenerateContent function calling the same CLI.
+4. Gemini Live native session/function calling, covered at the screening boundary by RKB-FIOO-006.
+
+The owner's proposed initial ceiling is **up to 50 logical post-screening invocations per mode**. Treat this as a temporary experiment design parameter, not a permanent production limit or an override of the shared controller's configured quotas, cost policy, or request accounting. Any stricter real controller/provider cap wins. Count and report every attempted logical post×mode invocation, including errors and invalid responses; do not make a failed request disappear from the denominator.
+
+## One primary question
+
+On a common, sequential, verified corpus of 30–50 original VK posts, how accurately and consistently does each of the four modes determine (a) whether the post has a substantive commentable subject and (b) whether RKB evidence can support a useful contribution?
+
+## Person-level outcome, concrete gap and root
+
+- **Who notices/how often:** the owner reviewing candidate post shortlists, for each post selected by the monitoring/filter pipeline.
+- **Concrete gap:** mode coverage is being implemented, but no common labelled benchmark and no comparison of useful-candidate yield, false negatives, abstention, evidence support, latency or cost has been accepted.
+- **Root component:** missing experiment design, gold labels and denominator-backed evaluation; not a reason to build a fifth inference route or change the search engine.
+
+## Scope and method
+
+1. Reuse the existing corpus contract in docs/research/corpus-schema.md. Only a verified original post with an exact permalink, native identity and captured original text counts. Search snippets, TeleMax entries and RKB-only records are not gold-corpus posts.
+2. Use 30–50 consecutive verified posts from the target source, preserving chronological selection. Record source receipt, original text, date, attachments/context where available, and exact post identity.
+3. Run the same eligible post through all four modes with the same semantic instructions, the same provider-neutral RKB CLI contract, the same evidence availability and the same output-decision schema. Keep provider-specific transport differences explicit; do not silently give one mode extra context.
+4. Design an adjudicated gold label set before comparing model outcomes. Define labels for commentability, whether an RKB-backed useful comment is supportable, uncertainty, and abstention. Specify how to handle disagreements, ambiguous posts, media-only posts and incomplete source evidence. Consider independent double-review for a stratified subset and record how adjudication resolves disagreements.
+5. The initial evaluation ceiling is at most 50 logical screening invocations per mode. Prefer one invocation per post per mode. If an invocation needs retries or multiple provider generations/tool turns, log each physical attempt separately and keep the logical invocation correlated. Do not send live provider requests in this investigation.
+6. Keep the four modes separate in the report. An unavailable route is UNKNOWN/unavailable, not a zero-quality model. Mock/contract pass is not live same-turn acceptance.
+7. Preserve UR-025 exactly: decision=keep; history_relevance=strong; historical_anchor=strong; regional_relevance=explicit/implicit/comparison; commentability=high; media_unverified=false. This task must not change prefilters, thresholds, hard exclusions or the live filter behavior.
+
+## Required measures
+
+Design and define the denominator for each:
+- attempted logical post×mode invocations and provider-generation attempts;
+- native tool/function-call success, CLI correlation success and real evidence returned;
+- response-schema/parse validity;
+- precision, recall and false-negative rate for commentability and RKB-supportable usefulness;
+- useful candidates per 50 posts and precision@K of the proposed shortlist;
+- correct abstention and unsupported-assertion rates;
+- result-incomplete/weak-evidence rate;
+- latency and actual controller-accounted cost/usage where lawfully available;
+- quality by meaningful strata (language, topic, post type/media, historical period, source ambiguity, and community where sample size permits).
+
+Do not select a winning mode based only on response speed, successful HTTP status, model self-confidence or raw candidate volume. Specify a decision rule with uncertainty bounds and a clear “insufficient evidence/no winner” outcome.
+
+## Hypotheses, counterargument and cheapest discriminator
+
+- **Hypothesis:** quality and tool reliability differ materially across the modes; the best mode for screening may not be the best for evidence-backed comment generation.
+- **Strongest counterargument:** differences may be small or driven mainly by the selected models, prompts, post mix or incomplete RKB retrieval rather than the inference interface.
+- **Cheapest discriminator:** design one shared labelled 30–50 post corpus and one common request/output contract, then compare paired post×mode outcomes with adjudicated labels. Keep transport failure, retrieval failure and semantic decision quality as separate columns.
+
+## Deliverables
+
+- A frozen, reproducible corpus-selection and label/adjudication protocol.
+- A per-mode experiment matrix, exact logical/physical request-counting rules and the proposed 50-per-mode initial ceiling.
+- A common screening input/output contract and prompt-equivalence rules.
+- A denominator-backed metrics table and decision/stop criteria.
+- An experiment execution plan that names which live provider routes remain UNKNOWN and the required controller eligibility before any call.
+- Evidence-backed implementation follow-ups, if any, registered as separate tasks only after the experiment design identifies a concrete root component and acceptance test.
+
+## Explicit non-goals and safety
+
+- No live provider calls, quota consumption, paid inference, secret-value reads or controller bypass.
+- No changes to RKB search algorithms, provider adapters, model routes, filter thresholds, UR-025 or the monitor Notebook.
+- No VK reads/writes, comments, posts, reply attempts, or publication.
+- No new queue, scheduler, limiter, retry system, cache, database, registry or production mock flag.
+- No model winner selected before measurements.
+
+## Closure criteria
+
+DONE only when the common corpus protocol, label/adjudication method, paired four-mode experiment design, request budget, metrics/denominators and decision rule are complete and independently reviewable; every material UNKNOWN is explicit and any justified development task has been registered. A test plan alone that omits the gold-label process or false-negative measurement is not closure.
+
+## Devserver simplicity
+
+This is research-only. The owner-requested result is an evidence-led comparison, not a production feature. Who notices and the per-post decision gap are stated above. No production state, mode, flag, retry, limit or gate is to be added in this task. If a later child proposes code, it must read the Devserver simplicity skill and include the one distinguishing test, net production LOC, and what was deliberately not added:
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
