@@ -1,18 +1,14 @@
-## CURRENT EXECUTOR RETRY — 2026-12-29T12:23Z — prior one-shot expired before delivery; corrected retry READY
+## CURRENT EXECUTOR DISPATCH — 2026-12-29T12:24Z — corrected exact-main one-shot queued
 
-- Same task / Problem Key: `RKB-PG-006 / pg.shared-cli.pr6-stale-main-branch`. The immediately preceding request `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z`, Launcher job `44e243ea-49ad-4725-bdce-2ef05b6eb9e2`, is terminal `expired` at `2026-12-29T12:21:51.084Z`: `execution=not_started`, `chat_id=null`, explicit message “Chrome did not pick this job up within 15 minutes; nothing was sent”. This proves no child delivery and no source/PR mutation. Preserve the request/job; never retry the same ID.
-- Observed transport correction: earlier desktop/Маяк status showed installed/current revision `5b23ade19170a9890718ba282dbe5adbb5d03910`, updater `error/webexception_timeout`, and runtime loaded at `01:05:18Z`. The exact later device read at `2026-12-29T12:22:22.628Z` reports revision `d12b6e6bcd08b9e2dc96be351c974c4bfd59fbb5`, updater `updated`, runtime loaded at `12:22:19.681Z`, `online=true`, `commands_enabled=true`, `runtime_integrity=ok`. This is the only changed transport condition observed; it justifies one corrected retry, not a guarantee of delivery.
-- Canonical lifecycle is returned to `READY` after the proven pre-delivery expiry. The next eligible creator must start exactly one new task-specific one-shot this same window, with a new idempotent request ID; no self-execution. After delivery/model start, require `[TASK CLAIM RKB-PG-006]` and `[CHANGE START]` before changing the registry to `IN_PROGRESS`. If this corrected attempt also fails before delivery, do not loop; mark `BLOCKED` with the exact transport failure and next capability step.
-- Current task execution scope remains only existing PR #6 branch `chatgpt/rkb-pg-cli-source-main-20261229`, its exact three original blobs, exact-base handoff and focused test. No Notebook/kernel changes; PG-001 remains an independent older P0.
-- Devserver simplicity applied before the prompt:
-  - **Who notices/how often:** OpenCode/Gemini/Gemma model turns attempting to call the provider-neutral RKB CLI; without the source in canonical main there is no shared production target to invoke.
-  - **Concrete observed failure:** current default-main tree does not yet contain the three CLI/fixture/test paths; an open PR #6 branch is diverged and its old 19/19 test is only pre-integration proof.
-  - **Root component:** the shared CLI source is stranded on a stale PR branch, not in canonical `main`; no new retry/state/cache/gate/service is needed.
-  - **Distinguishing acceptance:** refresh main/PR refs and verify the three paths remain absent immediately before write; construct the two-parent merge preserving the three exact blobs; on a fresh base-only handoff at the resulting merge SHA, run `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider`; verify the remote PR branch points to that tested merge SHA and compare is no longer behind.
-  - **Net production line budget:** +0/-0. This is an ancestry-preserving branch sync only; do not modify product code, tests, flags, retries, limits, modes, gates or runtime mechanisms. Deliberately do not merge PR #6, update main, alter PR #8, deploy, or touch PG-001.
-  - Child must include the simplicity skill §6 review table, state what was deliberately not added, and report exact final tested SHA/operation.
-- New one-shot is not yet dispatched at this packet revision. The prior exact-base handoff `handoff:src_6172f9bfcdaf408485b0677a` (base `7514fb36bce39dd08b26adcca88eafdb51d828ac`, three original PR blobs only, patch SHA-256 `6898d984c12e33255c1b046150aa4542e0b01d52e0b4e99a6798c279e49b8b3c`) and pre-integration focused pytest `job_57916b64e32b1a444ee51cdf` / `op_b6a01d6f705aaf25481d7e97` (19 passed in 1.37s) remain historical preflight, not final post-merge acceptance.
-- Product remains `goal_done=false`.
+This is the single corrected retry of the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`. The previous 12:05Z one-shot expired before delivery; observed transport revision/updater recovery justified one retry.
+
+- Previous request/job preserved: `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z` / `44e243ea-49ad-4725-bdce-2ef05b6eb9e2`. Exact terminal `expired` at `2026-12-29T12:21:51.084Z`, `execution=not_started`, `chat_id=null`, “nothing was sent”. No PR/source write; no retry of that request.
+- Corrected retry request: `rkb-pg006-exact-main-handoff-gitdata-20261229T1223Z-retry1`.
+- New Launcher job: `50c698b7-c74e-4836-b8bc-bddabd326b2e`, desktop/Маяк. Immediate exact response: `QUEUED`, `execution=not_started`, `chat_id=null`; dispatch only, not delivered execution or task claim.
+- Device delivery condition observed at 12:22Z: revision `d12b6e6bcd08b9e2dc96be351c974c4bfd59fbb5`, updater `updated`, `online=true`, `commands_enabled=true`, `runtime_integrity=ok`. This was the only observed relevant transport change.
+- Canonical lifecycle is `DISPATCHED`, not `IN_PROGRESS`. Do not launch another child or retry this request. Reconcile only job `50c698b7-c74e-4836-b8bc-bddabd326b2e`; require exact delivery/model start plus `[TASK CLAIM RKB-PG-006]` and `[CHANGE START]` before IN_PROGRESS.
+- No PR #6 ref/tree/commit mutation or final post-integration test has occurred. Sponsor remains PG Steward and retains all acceptance.
+- All implementation constraints remain in the Devserver simplicity and task specification below; PR #6 must remain OPEN/DRAFT/UNMERGED. Overall product remains `goal_done=false`.
 
 
 ---
