@@ -14,9 +14,6 @@ from mcp.server.mcpserver.context import Context
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CLI_PATH = PROJECT_ROOT / "scripts" / "production" / "rkb_pg_search_cli.py"
-READY_TIMEOUT_SECONDS = 30
-
-
 class LocalSearchCLI:
     """One persistent JSONL child process, correlated by invocation_id."""
 
@@ -56,10 +53,7 @@ class LocalSearchCLI:
                 raise RuntimeError("RKB CLI stdio pipes were not created")
 
             try:
-                ready_line = await asyncio.wait_for(
-                    process.stdout.readline(),
-                    timeout=READY_TIMEOUT_SECONDS,
-                )
+                ready_line = await process.stdout.readline()
                 if not ready_line:
                     raise RuntimeError(
                         f"RKB CLI exited before ready (returncode={process.returncode})"
@@ -151,11 +145,7 @@ class LocalSearchCLI:
         if process is not None and process.returncode is None:
             if process.stdin is not None:
                 process.stdin.close()
-            try:
-                await asyncio.wait_for(process.wait(), timeout=2)
-            except TimeoutError:
-                process.kill()
-                await process.wait()
+            await process.wait()
 
         reader_task = self._reader_task
         if reader_task is not None and reader_task is not asyncio.current_task():
