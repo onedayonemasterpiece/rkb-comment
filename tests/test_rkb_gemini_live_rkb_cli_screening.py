@@ -51,7 +51,7 @@ class _FakeLiveSession:
         self.sent = []
         self.receive_calls = 0
         self.complete_calls = 0
-        self.close_calls = 0
+        self.detach_calls = 0
 
     async def send(self, message):
         self.sent.append(message)
@@ -64,8 +64,8 @@ class _FakeLiveSession:
     async def complete(self):
         self.complete_calls += 1
 
-    async def close(self):
-        self.close_calls += 1
+    async def detach(self):
+        self.detach_calls += 1
 
 
 @pytest.mark.asyncio
@@ -136,8 +136,20 @@ async def test_live_post_function_call_cli_correlation_and_evidence_roundtrip(mo
         "source_id": evidence["source_id"], "passage_id": evidence["passage_id"],
         "locator": evidence["locator"],
     }]
-    assert session.receive_calls == 1 and session.complete_calls == 1 and session.close_calls == 1
+    assert session.receive_calls == 1 and session.complete_calls == 1 and session.detach_calls == 1
     assert child.stdin_closed and child.wait_calls == 1
     assert b"audio-must-not-be-buffered" not in repr(result).encode()
     source = Path(screening.__file__).read_text(encoding="utf-8")
     assert all(value not in source for value in ("google.genai", "genai.Client", "interactions.create"))
+
+
+@pytest.mark.asyncio
+async def test_live_session_detaches_once_when_interaction_fails_after_ingress():
+    session = _FakeLiveSession([{"event_type": "error"}])
+    assert not hasattr(session, "close")
+
+    with pytest.raises(RuntimeError, match="live_interaction_error"):
+        await screening.rkb_gemini_live_rkb_cli_screening(session, "candidate post")
+
+    assert session.sent == ["candidate post"]
+    assert session.detach_calls == 1
