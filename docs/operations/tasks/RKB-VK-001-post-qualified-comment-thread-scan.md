@@ -5,7 +5,7 @@
 **Normalized problem:** The product has no accepted, tested read-only contract for retrieving and analysing comments/replies on a post only after the post itself passes screening.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** READY — research plan and safe read test design await scheduled executor  
+**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — research plan and safe read test design await scheduled executor  
 **Role sponsor:** Global Driver (product pipeline accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-MAIN-002, RKB-MAIN-004, RKB-DRAFT-001, RKB-PG-001  
@@ -81,3 +81,17 @@ DONE only when the exact authorized read path, scopes/permissions, comment and n
 
 This is research-only. It must identify the consumer, observed missing behavior and the root component before proposing a code change. Reuse the existing reader and platform pagination. No added state, retries, caches, gates, queues or second transport without a concrete counterexample. Later implementation prompts must link and obey:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+
+## Launcher dispatch record — 2026-12-29
+
+- request_id: rkb-vk001-post-qualified-comment-scan-mayak-20261229-2300-01
+- job_id: 816860e8-fdfc-40d2-bc9f-bdadb761d03f
+- device: desktop / Маяк
+- scheduled_at (Europe/Tallinn): 2026-12-29T23:00:00+02:00
+- scheduled_at (UTC): 2026-12-29T21:00:00Z
+- delivery at dispatch: QUEUED
+- model_status: not_started
+- chat_id / chat_url: not yet assigned; do not infer delivery or model start
+- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
+- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
