@@ -6036,3 +6036,8 @@ Final Slack RESULT/HANDOFF/relinquish is recorded in compact thread at `17985849
 ### Next action
 
 Reconcile the one queued read job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 for the existing FIOO-005 chat; do not resend the original FIOO-005 job. Then continue only through an already-supported read-only PG-Lab runtime/config receipt (package importability, secure-input presence, alias names/presence flags and dedicated-controller readiness, never values). A local CLI output destination error is not authority to inspect storage or to invent another transport. Main and PG role ownership remain separate.
+
+
+### Read-only FIOO-005 reply-job state update — 2026-12-30
+
+- After the original FIOO sponsor RESULT/HANDOFF, the one existing read_reply job `f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2` moved from QUEUED to CLAIMED. Exact latest fields: `local_batch=true`, `claimed_at=2026-12-29T23:10:51.811Z`, `execution=null`; no reply text is available. This is progress of the read operation only; original FIOO-005 executor job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` remains SENT / execution unconfirmed. No second read, resend or continuation. Slack update ts `1798585915.446019`.
