@@ -367,3 +367,18 @@ UNKNOWNs intentionally left open: current production model-limit row and out-of-
 - Slack task claim: `1798574449.713589`.
 - Canonical implementation child dispatch: job `3580d162-36f0-4696-9320-0fede1d43346`, status SENT/model started, awaiting its task-specific claim.
 - The architecture/design investigation is complete. **Overall product goal remains open; production acceptance is not claimed.**
+
+
+
+## Child executor preflight correction — 2026-12-29
+
+The initial FIOO-007 dispatch was subsequently reconciled against the exact Launcher job. Its final report is `model_status=blocked`, `execution=blocked` before edits (finished `2026-12-29T20:16:30.742Z`). The canonical child packet now records the exact blocker and required owner decision.
+
+- No native DevCoveer task exists for RKB-FIOO-007 (`list_tasks(project="rkb-comment", search="RKB-FIOO-007")` returned 0).
+- The supported managed-worktree API requires a native DevCoveer `task_ref` + `work_id`; the ChatGPT Launcher chat ID is not a native task_ref.
+- The exact implementation branch exists at the intended PR #8 base, but a new task-bound clean worktree is not allocatable from the current Launcher chat.
+- The protected/dirty root and a detached handoff belonging to another task were not touched. No [CHANGE START], code edit or test execution occurred.
+
+**Required owner decision/capability:** DevCoveer project/worktree owner must expose a native task-bound clean-worktree allocation for this child (`task_ref` + `work_id`) or an equivalent supported task-bound writer selector. Do not synthesize a task_ref, enter the protected root or write through another task's handoff.
+
+Canonical registry lifecycle for FIOO-007 is now **BLOCKED** pending that capability. The parent RKB-FIOO-006 architecture investigation remains **DONE**; this correction does not change its API/controller/runtime conclusions or imply product acceptance.
