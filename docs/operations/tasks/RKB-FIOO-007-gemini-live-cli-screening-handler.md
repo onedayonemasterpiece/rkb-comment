@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — one narrow corrective attempt is queued on Маяк after the sponsor's SDK lifecycle finding; parent acceptance remains open.  
+**Status:** IN_PROGRESS — corrective executor has model_started, posted its own TASK CLAIM + CHANGE START, and is writing only the two existing PR #11 paths in a fresh keyed handoff; FIOO sponsor retains integration/acceptance.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -233,6 +233,14 @@ Reopen this same RKB-FIOO-007 task (do not create a new Problem Key or alter the
 
 The first child attempt remains preserved above. This is a new bounded corrective attempt under the same Problem Key, not independent product acceptance. FIOO sponsor retains integration/acceptance; real Gemini Live/controller/Kaggle/PG/Dataset same-turn acceptance remains outstanding.
 
+
+## Corrective executor claim and CHANGE START — 2026-12-29T21:43Z
+
+- Executor task claim / CHANGE START Slack ts: `1798580579.803619`.
+- Exact task job `b3f1bf17-24e1-47df-ab22-f6e444c1a60e`; request/workspace_key `rkb-fioo007-live-session-detach-mayak-20261229-2340-01`; model started `2026-12-29T21:41:39.820Z`; chat `6b34290c-e4a8-83eb-8534-81a1be1edbe6`; device desktop/Маяк.
+- Fresh isolated project selector `handoff:src_3c302b50c993710785e25816`; exact detached HEAD/base `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`; clean pre-edit, no staged/unstaged/untracked/conflicts; tracked workspace digest `95dbd3e90101330bb50a902eadf06b6ee959a2c2dff82ed784d1db0e594a0807`.
+- Permitted paths remain exactly `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and `tests/test_rkb_gemini_live_rkb_cli_screening.py`. No source result/test receipt observed yet.
+- Canonical registry transition to IN_PROGRESS: commit `66e32bf798a404da79273ffc3549f021d8438858`, new registry blob `80dce961ff2c8819c3cf795d5f52f1467c6afdcb`.
 
 ## Corrective dispatch receipt — 2026-12-29T21:40Z
 
