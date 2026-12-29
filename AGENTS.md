@@ -38,6 +38,18 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 - **Upstream RKB dependency:** `onedayonemasterpiece/regional-knowledge-base` is a separate upstream product. Reuse its existing data, read-only Dataset/PostgreSQL interfaces, search algorithms and shared CLI contracts. Do not add RKB Comments crawler/monitor, Notebook, triage, provider adapters, tests, operational packets or other product-specific code to that repository. Any genuinely reusable upstream RKB change requires its own independently scoped RKB task and explicit owner authorization; it must not be used as a host for RKB Comments implementation.
 - **Feature branches / PRs:** source code, tests and proposals only. Never make a feature branch the sole home of the live task index.
 
+## HARD PROJECT BOUNDARY — RKB Comments is its own project
+
+RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
+
+For **every** RKB Comments operation through a DevCoveer tool that accepts a project selector — including project/source inspection, host/runtime inspection, direct operations, task start/continuation, tests/builds/Git actions and Kaggle CLI — pass the exact selector `project="rkb-comment"`. Never inherit a default or infer the project from a similar name, a historical task, a Dataset owner, or a library being reused. For every `kaggle_cli` call use `project="rkb-comment"`; check the returned `project` and `cwd` are exactly `rkb-comment` and `/home/dev/projects/rkb-comment` before relying on its result.
+
+`onedayonemasterpiece/regional-knowledge-base` and `/home/dev/projects/regional-knowledge-base` are a separate upstream project, **not** the RKB Comments workspace, parent project, default checkout, worktree base, execution cwd, or destination for comments source, Notebook, adapters, tests, operational packets, logs or generated artifacts. A matching substring in the product names does not create repository ownership. The only shared input explicitly in scope is the published Kaggle Dataset/database; selected algorithms or design decisions may be reused only as documented dependencies/ideas, without moving RKB Comments execution or product files into the upstream project.
+
+If a task genuinely requires a read-only fact from the upstream repository, treat it as a separately scoped upstream read, state why it is necessary, and return to `rkb-comment` for all RKB Comments changes and execution. This narrow exception does not authorize an upstream project selector for routine RKB Comments work. If a DevCoveer operation cannot target `rkb-comment`, stop at that exact capability boundary and report it; **never fall back to `regional-knowledge-base`**.
+
+The verified route is `kaggle_cli(project="rkb-comment")` → `cwd=/home/dev/projects/rkb-comment` → authenticated Kaggle profile `zigomaro`. Both existing RKB Comments kernels were successfully status-read through this route on 2026-12-29.
+
 ## Delivery safeguards
 
 For task-index, task-packet, handoff, Worklog and agent-entrypoint records that MUST live on `main`, use the GitHub Contents API `update_file` with the current file SHA, then fetch and guarded-fast-forward the local `main`. A local Direct Ops `git_commit_push` attempt on this repository's `main` was rejected as `branch_denied` (operation `op_0ca1248cbc5a2f87d387d503`); do not repeat that operation on `main` or create a feature-branch-only registry as a workaround.
