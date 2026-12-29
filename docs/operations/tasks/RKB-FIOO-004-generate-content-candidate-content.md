@@ -1,4 +1,4 @@
-## CURRENT FIOO SPONSOR RECONCILIATION — 2026-12-29T02:42Z — code present in PR, CI/test acceptance missing
+## Historical sponsor reconciliation — 2026-12-29T02:42Z — code present in PR, CI/test acceptance missing
 
 - Current temporary FIOO sponsor holder: persistent-goal window `6e77b794-8bb5-44cd-81b0-66ad7bf4e024`, role claim Slack `1798511894.006349` in current thread `C0C8RT9JB2P` / root `1798468236.395289`. Previous explicit FIOO relinquish was Slack `1798509866.952549`. The current holder is sponsor only; this does not transfer or overwrite the executor's branch-write scope.
 - Current `events-bot-new` PR #1168 is OPEN, not merged, head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd` (branch `fix/rkb-fioo002-google-function-call-20261229-mayak`), base `main@b4730f870f83738fe6d0d1d2ce00df1d21b52855`, 4 files changed / 321 additions / 4 deletions. The current diff extends `GenerateContentResult` with transient opaque `candidate_content`, captures the exact first candidate Content object by identity, omits it from repr, and includes the preferred-SDK identity / thought-signature non-leak regression. This is source progress, not acceptance. No PR reviews or review threads exist.
@@ -6,6 +6,19 @@
 - Separate workflow run `52430248726` (`Static collections quality E2E`) also concluded failure, but it is not the focused FIOO adapter test and must not be used as evidence either for or against candidate Content preservation.
 - Executor reconciliation remains UNKNOWN: original task job `7422dcca-5aa1-49b5-8de9-9dd5bcfe3fc4` status lookup returned Job not found; original chat `6b3312aa-d808-83eb-aaa6-ae528c0549be` could not be read (read job `5a472d79-090d-455e-8405-b237fad8d203` returned no conversation text). Last visible task-specific Slack claim is `1798509303.880179`, stale >5m. GitHub PR last updated `2026-12-29T02:05:00Z`; code is visible, but no terminal CHANGE RESULT is evidenced.
 - Disposition: task remains `IN_PROGRESS`, not DONE/accepted. Do not duplicate the writer, edit PR #1168, merge or deploy. Reconcile only the exact existing executor/branch; obtain a focused test receipt and provider-path audit baseline/delta. Sponsor independently validates exact PR head, tests and no unintended paths before acceptance. No provider requests, raw keys, controller bypass, Notebook/PG/DB/Dataset/VK mutation were made by the sponsor window.
+
+---
+
+## Sponsor acceptance — 2026-12-29T23:51Z — supporting-code task DONE
+
+- **Exact artifact:** `onedayonemasterpiece/events-bot-new`, existing PR #1168, branch `fix/rkb-fioo002-google-function-call-20261229-mayak`, head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`; PR remains OPEN / non-draft / UNMERGED. Exactly four permitted paths: `google_ai/client.py`, `tests/test_google_ai_client.py`, gateway README and `CHANGELOG.md`.
+- **Isolated task diff / line budget:** FIOO-002's endpoint is `f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2`. Comparing that exact endpoint to FIOO-004's current endpoint `f4b3da1c322fa6e5e734f3986b7922263bcc31cd` gives `google_ai/client.py` 23 additions / 2 deletions = **+21 net**, within this task's +30 production-line cap. This is separate from FIOO-002's +59 net / +60 cap. The aggregate PR is +80 net (the two separately budgeted children); do not apply either child budget to the aggregate.
+- **Code contract:** exact preferred-SDK candidate Content object is carried transiently by identity when function calls are returned; it is not reconstructed or serialized; `GenerateContentResult.__repr__` omits it; no-call responses return None. The same result keeps ordered function-call metadata and UsageInfo; legacy `generate_content_async` remains the exact two-item tuple. No function execution or provider call was introduced.
+- **Regression:** independent exact-head `pytest -q tests/test_google_ai_client.py` receipt `op_f6b0f47297c48c6d73bfe567`: **87 passed**, exit 0, mock-only. The preferred-SDK test asserts the same original candidate Content object by identity, thought-signature sentinel does not leak through repr/log/output, original object remains unchanged, and legacy tuple behavior is preserved.
+- **Docs/paths:** README and Unreleased changelog describe the transient structured result; GitHub changed-file readback reports exactly the four permitted paths. Commit range after the FIOO-002 endpoint contains five FIOO-004 commits: `7abd2f96fba41af20ee258476e7c0881fb5d7a45`, `9413163338a0c3cd649f41e18a80da98dbebb861`, `ead87cc64628fe8ace8cd45ced51bb7687b00b4c`, `b0bbd2483ef6812f73209d08b4ad9a68f9705e3a`, `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`.
+- **Audit disposition:** existing CI provider-path audit is RED (`unapproved=18`), but all 18 hits are in two unrelated notebook blobs unchanged across old base/current main/head. Audit script and notebook SHAs: `05bc9c0beeeda282eaaa18c1ec13f16b4037cf2a`, `4a6141c36a976a5d6882b9176526fc888db9ee27`, `bbb58d6db229fc3f524e5f809ef564d0a6b851c2`. This task introduced zero audit findings; it does not claim the repository-wide audit is green. No out-of-scope notebook/audit edits.
+- **Executor evidence limitation:** original Launcher job `7422dcca-5aa1-49b5-8de9-9dd5bcfe3fc4` status lookup returned `Job not found`; that does not prove non-delivery or terminality. Sponsor acceptance is based on independent exact PR artifact/diff/test readback above. No second dispatch/read or branch write was performed.
+- **Disposition:** `RKB-FIOO-004 = DONE` as supporting code only. PR remains open/unmerged and no deploy occurred. This does not prove live Gemini/Gemma inference or same-turn Dataset retrieval; parent `RKB-FIOO-001` remains IN_PROGRESS.
 
 ---
 
@@ -17,7 +30,7 @@
 **Linked tasks:** `RKB-FIOO-002` (structured function-call result), `RKB-FIOO-003` (same-turn Gemini/Gemma CLI handler)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `IN_PROGRESS` — executor posted the task-specific Slack claim  
+**Status:** `DONE` — FIOO sponsor accepted the supporting-code contract on the exact PR head  
 **Role sponsor:** FIOO; sponsor retains integration and acceptance.  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
