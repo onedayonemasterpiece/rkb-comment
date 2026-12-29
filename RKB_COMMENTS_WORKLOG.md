@@ -3509,3 +3509,10 @@ This records a full-suite verification of the existing PR #6 CLI source after th
 - Critical provider-native continuation rule: preserve the original candidate Content (including Gemini 3 thoughtSignature) unchanged through the GenerateContent function-response roundtrip. Current FIOO-002 draft only supplies function name/args/id and does not expose candidate Content. Adapter must require opaque candidate_content and fail closed before CLI process creation if absent. No reconstruction, invented/stripped signature, or claim of Gemini connection.
 - Slack TASK DISPATCH notice posted in active coordination thread at ts 1798507936.601009.
 - No source code, live provider request, secret access, controller change, PostgreSQL/Kaggle/Notebook/Dataset/VK mutation, PR merge or deployment in this registration/dispatch step.
+
+### FIOO-003 delivery update — 2026-12-29T01:33Z
+
+- Launcher job a9008540-7ceb-4999-9195-54e0d3dd6855 transitioned to SENT; model_started_at 2026-12-29T01:33:23.705Z; model_status started; execution started; exact chat_id 6b330dd7-1de4-83eb-844d-89fcca6905b0; URL https://chatgpt.com/c/6b330dd7-1de4-83eb-844d-89fcca6905b0.
+- Canonical child packet and task row updated. Row remains DISPATCHED pending task-specific Slack claim; no FIOO role ownership inferred.
+- PR #6 shared CLI branch was non-force synced to current main after task dispatch. Latest exact head at this readback: daddeae19ee4548c28427ccb52f0b16b901e64c0, base main 941996ef769e1174eb86d2d6ef81fadd2f435f87, compare 15 ahead / 0 behind, exactly three unchanged CLI/test/fixture blobs.
+- Corrective continuation was refused while the exact Launcher chat was actively working; this is not a new job or a blocker. A base-refresh notice was placed in the canonical Slack thread at 1798508085.927619. Executor instructions and packet require re-reading the current PR #6 head before creating the isolated adapter branch. No source changes have been made by the executor as of this delivery receipt.
