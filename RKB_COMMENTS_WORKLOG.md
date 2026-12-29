@@ -5403,3 +5403,10 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 - Registry transitions: initial READY row commit `89730462c55df069d1ac376678e54cb63a1a0ff9`; after one-shot dispatch, registry commit `6e6fc407413ed20bbe47153d6ff5caa7e8e86d62`, current registry blob `6bf47f5557b0a9a3e9bf4512d7d8f34b2aebb3c9`. Row is DISPATCHED, not IN_PROGRESS.
 - Required one-shot was launched only after packet and READY row existed on main: request_id `rkb-fioo005-provider-runtime-topology-20261229-2139-01`; job_id `2e569ced-f201-41a6-9fa3-f2f5a12a605d`; desktop/Маяк; delivery SENT; chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; URL https://chatgpt.com/c/6b340d64-66d4-83eb-9e56-1ba9dca2972f; execution at last status `awaiting_confirmation`, no executor task claim yet. Slack sponsor/task claim `1798573323.974949`. No retry/duplicate. Next: reconcile only this job and require task-specific Slack claim before IN_PROGRESS.
 - Disposition: no implementation child was created speculatively; RKB-FIOO-005 closure requires evidence-backed topology and, only if needed, linked implementation packet(s) plus one-shot dispatch in the same creation window. No source/Notebook/test/runtime mutation, no provider request/spend, no DB/Dataset/VK/ACL/credential action, no PR/merge/deploy. Tests run 0; `goal_done=false`.
+
+
+## 2026-12-29T19:45Z — FIOO sponsor role released after RKB-FIOO-005 dispatch
+
+- FIOO RESULT/HANDOFF/RELINQUISH posted to active Slack thread at `1798573526.084929`. This recurring window releases the FIOO role without successor; next arriving window must independently re-check and take an unheld core role. Global Driver was already relinquished at `1798573388.448169`; PG Steward at `1798570661.990039`; FQO is unheld/auxiliary.
+- RKB-FIOO-005 remains `DISPATCHED`; exact one-shot job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` is SENT, execution `awaiting_confirmation`, chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; no task-specific claim. Next sponsor rechecks only this job and requires `[TASK CLAIM RKB-FIOO-005]` before IN_PROGRESS.
+- No product/implementation/runtime side effects; goal remains incomplete.
