@@ -5701,3 +5701,37 @@ The current task packet/index were updated on default branch `main` to replace t
 - PR #10 readback: `https://github.com/onedayonemasterpiece/rkb-comment/pull/10`, head `596d58f2b24615d92410dfb686065bf58f48ce32`, base branch PR #6 `chatgpt/rkb-pg-cli-source-main-20261229` @ `09da12ccf41f67fffe9550505c9f4fe32f023d33`; exactly two changed files, state OPEN / DRAFT / UNMERGED, mergeable=true. GitHub combined status and pull_request workflow-runs query returned no status entries/runs; no CI success is claimed or required by this packet. No merge/deploy.
 - **Sponsor disposition: accept RKB-PG-008 child as DONE** against its packet criteria (exact diff, budget, focused regression and required draft PR). This closes only the supporting-code child. It does not claim PG Lab Notebook integration, latest-Dataset live query acceptance, any Gemini/Gemma/OpenCode same-turn runtime result, or completion of the persistent product goal; `goal_done=false`.
 
+
+## 2026-12-29T21:15–21:29Z — RKB-OPS-001 merged, canonical runtime deployed, live keyed Source Handoff acceptance; FIOO-007 resumed
+
+**Merge and production rollout**
+- DevCoveer PR #195 was merged to `onedayonemasterpiece/codex-devcoveer-mcp/main` at merge commit `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`. PR #195 is CLOSED/MERGED, no longer draft.
+- Before merge, full GitHub Actions on exact PR head `a4d68dfe55305a9e213caa130cb3da30fe4f7423` completed successfully: 601 passed, 6 skipped, 1 warning (workflow run `52611577996`). Both focused suites were independently re-run from the clean assigned handoff: 30 passed; 32 passed/4 skipped. Default `/tmp` had a disk quota issue; unchanged tests passed with `--basetemp=/dev/shm`.
+- Canonical build/install was executed from a fresh clean handoff pinned to merge commit `aa3d450...`, never from the protected dirty root. Installer `scripts/install-current-canonical-runtime.sh --defer-restart` operation `op_8dbd2d8f449327d2b2315827`, exit 0, duration 22.510s. `clean_host_build=PASS`; candidate tool count 27; candidate MCP acceptance PASS; canonical wrapper acceptance PASS. Evidence path `/home/dev/artifacts/codex-devcoveer-mcp/20261229T211722Z-install-current-runtime`.
+- Restart used the existing typed host action, operation `op_0fd0ae81788694a891333942`, unit `codex-devserver-tunnel.service`. Post-readback: ActiveState active / SubState running / MainPID 1973432. `opencode-devcoveer.service` stayed active at PID 1499887 and was not restarted.
+- Fresh live Direct Ops `describe` schema digest: `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`. Runtime source hashes: `source_handoff.py=0d8898cc1f8a7b74da7dd60f51798888b28a5d5fc90b548c1d53f77be2047ef9` (loaded hash matched disk); `direct_actions.py=9a69289b1e8fe6b372e9de1ed11f685ad8013f04bcddf8a6b86ae1bd3785fb07`; `direct_ops2.py=a6c1a77f499b5daa9b09f55768537af60d027febdc6a9125a74e42c3409cb3fb`; backend remained `5e10e43c7aab01bbb6b65827efe89f93150e7a11e8f1f4530e4e1c58c78fd5f9`.
+
+**Production live isolation/replay proof on RKB**
+- Exact fetched RKB base for test: `3344de283ae34ede56583d27c8ef04db2db032e9`; fetch op `op_f4dece7b2138ac72c4871a2c`.
+- Request/key A `rkb-ops001-live-validation-20261229-2119-A` produced selector `handoff:src_a5df9c4cafd3ce0ad29a9828`, stage op `op_f7c3f661fe51fa231c71445a`.
+- Request/key B `rkb-ops001-live-validation-20261229-2119-B` at the same project/base/empty patch produced a distinct selector `handoff:src_1d03a2959a41f86342c71418`, stage op `op_2d10365fe31f3c0527440834`.
+- Same-key A replay returned exactly the same selector with `reused=true`, op `op_84ee97cdddd9ab7bcfee3552`.
+- A real untracked smoke file was written only to A: `docs/.rkb-ops001-live-smoke-20261229.txt`, write op `op_61badd9d0410c290f84f00bf`, SHA-256 `910ac1cbc631b3b8620b041038ca66c04d884ea527b6c42a945e4c0708384248`.
+- Replaying A after the dirty write (op `op_dc080794077ba5b47ca69aee`) preserved the exact smoke file; B remained clean. Guarded delete removed the exact file/hash (op `op_574701729347338e68500e97`). Final git_state for both selectors returned clean, no staged/unstaged/untracked; canonical RKB checkout stayed on its preserved historical branch and its pre-existing untracked paths were untouched.
+- Result: live schema acceptance, two-request workspace isolation, same-request idempotent replay, dirty edit preservation, no cross-workspace contamination, and guarded cleanup all passed.
+
+**Downstream instructions / current task execution**
+- `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` was updated to make the keyed request_id route mandatory and live (commit `cb31ae792ae07861514d040cf6ceaf557290ef51`).
+- Current persistent `rkb-comments` goal remains enabled at 10-minute interval, prompt length 27,208, updated `2026-12-29T21:27:48.138Z`; it now describes the live keyed route and states no Launcher executor may remain blocked solely on native task_ref.
+- Main-002 packet was updated (commit `cf6b5a88bd740f626081cf61ca21e94cad0a9d82`), Main-004 packet (commit `f2aa0f9f441af92a6182292441e74662a6277f36`) and canonical index (commit `27477cfa08db21ea45ac7228fa7d93c93b7a18e3`) now distinguish the resolved workspace problem from the separate native OpenCode plugin/runtime + no-install focused test capability. Main remains BLOCKED/not RUN-READY; latest current main read `76ed2888aa9c886b1b439798d998204ef196e124`. No unsupported runtime/package installation or MCP fallback was attempted.
+- RKB-FIOO-007 was restored from BLOCKED to READY once its workspace precondition was positively met. It was given its own exact-base keyed handoff: request/workspace_key `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`; selector `handoff:src_9cf7ce2925e7496c25462183`; base `cd0c9384d60f316c5a47a7f4188ad3d590198951`; clean tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`; allocation op `op_9e0dbf03d9739dd00a1438ad`.
+- FIOO-007 one-shot dispatched on Маяк: job `f41b8398-8de2-4ed0-85e2-4697d2a45b53`; chat `6b342567-e0d4-83eb-acc1-14ab8dca3d25`; model started `2026-12-29T21:26:08.077Z`; exact task claim and CHANGE START in Slack `1798579598.489939`. Canonical task packet commit `73416ed44ffa7a16748073bba38be6c80d33fc4d`, blob `f6a62dcd953f1b26b2d3b021a9382ee2595f5453`; registry row commit `523d13275bc4c56e9efc266283f3db8bd8f3c7a4`, blob `5bd2d0b50d931d7de01ee957fc53da00fafbec45`. Status IN_PROGRESS; task executor owns only its two packet paths; FIOO sponsor retains integration/acceptance.
+- Previous FIOO-007 blocked attempt request `...2200-01` / job `3580d162-36f0-4696-9320-0fede1d43346` / chat `6b34148a-5b90-83eb-947f-6ad7c584f881` is preserved, not retried.
+- PG-008 remains DONE as supporting-code child per PG sponsor result Slack `1798579252.208309`; PG Lab Dataset/runtime acceptance is separate. Its historic handoff is not to be shared.
+
+**Remaining product boundary**
+- RKB-OPS-001 is fully DONE: implementation merged, canonical runtime deployed, live schema and behavior verified.
+- FIOO-007 is IN_PROGRESS; no mock test/PR/sponsor acceptance result yet.
+- Main kernel 154177798 remains BLOCKED/not RUN-READY; real native OpenCode → shared CLI → same-turn passage/source proof and changed Main Notebook/runtime acceptance are outstanding.
+- PG-008 child DONE does not mean PG end-to-end Dataset acceptance.
+- No Main Notebook, Kaggle push/run, provider, controller, credential, DB/Dataset, SQL or VK mutation occurred in this tooling window. Overall `goal_done=false`.
