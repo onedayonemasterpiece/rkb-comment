@@ -3186,3 +3186,27 @@ RKB-PG-001 remains open and its Dataset-backed CLI acceptance is not met. A supp
 Next safe step requires an owner decision on whether to authorize an ordinary versioned wheel/package distribution of the existing upstream regional-knowledge-base implementation for installation/use inside Kaggle (not source bundling into the Notebook). Until that is authorized and the runtime is present, do not claim PG CLI acceptance or substitute another retriever. Once an approved distribution is available, attach/use it within Kaggle compute, start PostgreSQL against the attached Dataset read-only, run multiple real CLI searches, and verify actual passage IDs, source/document IDs, pages/locators and provenance.
 
 No upstream source, product CLI source, PR, task index, Kaggle Dataset or DB contents were modified in this window. PG worktree HEAD remains 8b8da6965f7f957b0dec6369b99e2e325287499b; the only files added by this window are the diagnostic Notebook/metadata and small output/log readback under artifacts/pg-kaggle-cli-runtime-probe-20261229*. Preserve all pre-existing dirty/untracked work. Product goal remains goal_done=false.
+
+
+## 2026-12-29T00:14Z — OWNER ARCHITECTURE CORRECTION: shared RKB CLI directly, no mandatory MCP
+
+Owner clarified that the intended RKB Comments architecture is one provider-neutral shared CLI with three native callers. OpenCode invokes the CLI through its native custom tool/plugin API; Gemini and Gemma invoke the same CLI from their native function-call handlers. Each handler passes the unchanged `query` / `source_ids` / `invocation_id` contract and returns the correlated actual CLI result to its own model turn. MCP is not a requirement and must not be added as an intermediate server, stdio transport, or protocol wrapper. This removes an unnecessary runtime/transport failure surface and preserves the CLI as the common search boundary.
+
+**Owner broadcast / PR notices**
+- Broadcast with `reply_broadcast=true` to canonical Slack thread C0C8RT9JB2P root 1798468236.395289; message ts `1798503116.971579`: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798503116971579?thread_ts=1798468236.395289&cid=C0C8RT9JB2P
+- PR #6 comment `8168789027`: retain the shared CLI + mock/contract suite; it is not real Dataset acceptance.
+- PR #7 comment `8168788416`: Python MCP server is an unaccepted prototype of the wrong boundary; do not merge or extend the MCP layer; rework OpenCode as a native custom tool calling the CLI directly.
+
+**Canonical main updates and readback**
+- `docs/operations/IMPLEMENTATION_TASKS.md`: architecture override inserted; M004 row now points at corrected direct-tool work. Latest blob `a33aeaebff6b8e1d97dd01f778167437e4434c4f`.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md`: current architecture override and exact corrected M004 dispatch recorded. Latest blob `6d04b5d683782a553fc05b74db3bd03713c729c7`.
+- `docs/operations/tasks/RKB-MAIN-002-opencode-local-rkb-tool-binding.md`: native OpenCode custom tool requirement recorded. Latest blob `6c3b2dbdb92151277519003b1a1a19e8b7aff1a5`.
+- `docs/operations/tasks/RKB-MAIN-004-opencode-fixture-backed-adapter.md`: all lower MCP-specific implementation directions superseded; direct native OpenCode tool/plugin → CLI, fake-child contract test, no MCP. Latest blob `dcc5e886e7a29688d9f5f873d888b58fa3d59fd8`.
+- `docs/operations/tasks/RKB-PG-001-stagec-source-envelope.md`: direct native callers, one shared CLI; no MCP. Latest blob `3b285acba77ea130298f6642f2e2c5ca5578559f`.
+- `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`: Gemini/Gemma native function handlers directly invoke the shared CLI through the existing provider controller; no MCP. Latest blob `74a89e2152837f755db46c154e2952f6eb50b6f5`.
+
+**Corrected implementation dispatch**
+- Prior M004 job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` is terminal `model_status=done`, but its MCP implementation is not accepted under the corrected architecture.
+- New direct-native-tool task dispatched only to Маяк: request `rkb-main004-direct-native-tool-mayak-20261229-001`, job `4c8cd194-a64b-4248-9ea3-1f732c61d512`, device `desktop`. Latest Launcher status readback at this entry: `claimed`, no `chat_id`, execution `not_started`; delivery is therefore not yet confirmed. Do not duplicate the request; reconcile this exact job.
+- Devserver simplicity skill was read before preparing the corrected executor prompt. No production code, CLI, Notebook, Kaggle kernel, Dataset, PostgreSQL, credentials, controller, VK, merge or deployment was changed in this architecture/dispatch correction.
+- Product goal remains enabled and `goal_done=false`. The current direct-tool implementation and actual Dataset/model-turn acceptance remain outstanding.
