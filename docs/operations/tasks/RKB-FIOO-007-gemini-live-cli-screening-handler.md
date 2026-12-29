@@ -115,6 +115,8 @@ The executor must not self-expand into the controller/session creation or Kaggle
 - Launcher request_id: `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2200-01`
 - Launcher job_id: `3580d162-36f0-4696-9320-0fede1d43346`
 - Explicit routing: `device_id=desktop` / Маяк
-- Initial launcher status: `QUEUED`, `execution=not_started`, `chat_id=null`, created `2026-12-29T20:13:20.398Z`
+- Exact status readback: `SENT`, `model_status=started`, `execution=started`; model started `2026-12-29T20:14:10.718Z`.
+- Chat: `6b34148a-5b90-83eb-947f-6ad7c584f881` — https://chatgpt.com/c/6b34148a-5b90-83eb-947f-6ad7c584f881
 - Slack task thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
-- Lifecycle: `DISPATCHED`; do not mark `IN_PROGRESS` until this exact job reports model start and the executor posts `[TASK CLAIM RKB-FIOO-007]`.
+- The executor-specific `[TASK CLAIM RKB-FIOO-007]` and `[CHANGE START]` had not yet been observed in the thread at this read.
+- Lifecycle remains `DISPATCHED`; do not mark `IN_PROGRESS` until exact task-specific claim and CHANGE START are posted and the executor has verified the clean task-bound worktree.
