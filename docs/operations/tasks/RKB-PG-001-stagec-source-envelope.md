@@ -1,3 +1,16 @@
+## CURRENT EXECUTOR DISPOSITION — 2026-12-29T11:38Z — prior retry expired before delivery; task restored to READY
+
+- Existing attempt request rkb-pg001-relative-kaggle-stage-mayak-20261229T1120Z / job ca0776c3-5681-4f3b-9175-a8d9662da395 reached exact Launcher terminal expired at 2026-12-29T11:35:48.969Z. Launcher message: “Chrome did not pick this job up within 15 minutes; nothing was sent”; execution=not_started; no chat_id or chat URL. This proves pre-delivery failure and releases only this attempt's dispatch reservation. Preserve the request/job IDs; never retry the same request.
+- Current task sponsor/role holder: recurring window 04c0e71c-33a4-4eca-98cb-d166d3f10967; PG Steward START/TAKEOVER Slack 1798544277.610799. The previous PG sponsor explicitly relinquished at 1798543403.508689. FIOO remains separately held; this window owns PG Steward only.
+- Delivery transport discriminator at 11:37:22Z: desktop/Маяк online, commands_enabled=true, runtime_integrity=ok, installed/current revision 5b23ade19170a9890718ba282dbe5adbb5d03910. This is device health only, not proof of child capabilities.
+- Exact staging refresh at 2026-12-29T11:38:13Z via project rkb-comment: kernel-metadata.json is 594 bytes / SHA-256 96ba55989bbff5b5431dacf2ebb7947b345a9578062649493e8f61814a6e6f37; rkb-pg-opencode-lab.ipynb is 3,095 bytes / SHA-256 b0457feeb2c651cb789eb5a28253cfdbbd280c5f43fac0392332d6288f7f9649. Both remain in .rkb-pg001-primary-155273942/. Root remains on Main-004 branch/head chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229 / fade449786267f5f3a89d6b2dc627755f3076991, staged/unstaged tracked paths empty, tracked digest 968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930; 14 untracked paths comprise the twelve pre-existing Main readback artifacts plus the two PG staging files. Preserve all paths.
+- Same Problem Key/task only: status returns to READY for one corrected distinct one-shot on desktop. New attempt must use a new idempotent request ID; after successful chatgpt_start, set DISPATCHED and record its exact request/job/delivery/chat evidence. Do not start a parallel notebook operation or use the expired job.
+- No source Notebook edit, Kaggle push/run, PostgreSQL startup/query, DB/Dataset/VK mutation, provider call, credential/ACL change, PR mutation, worktree mutation or test occurred in this sponsor window before this READY transition.
+- Product hypothesis/counterargument/test remain in the READY packet below: the old failure was Launcher pickup timeout, not a Kaggle or Notebook/runtime failure; strongest counterargument is receiver capability/path access. Verify the receiving context's project_probe + official Kaggle CLI surface and preserve the exact staging scope before implementation. Cheapest product discriminator remains several actual same-run latest-Dataset searches through the shared CLI with current passage/source IDs and locators.
+- Whole product remains open; goal_done=false.
+
+---
+
 ## CURRENT EXECUTOR DISPATCH — 2026-12-29T11:21Z — RKB-PG-001 sent to one distinct executor
 
 - Same existing task and Problem Key: `RKB-PG-001` / `pg.stagec.latest-mounted-dataset`.
