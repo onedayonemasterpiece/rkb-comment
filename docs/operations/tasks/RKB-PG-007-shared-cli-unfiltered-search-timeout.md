@@ -5,7 +5,7 @@
 **Parent:** `RKB-PG-001` (`pg.stagec.latest-mounted-dataset`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (the live Dataset-backed CLI currently fails two of three ordinary searches)  
-**Status:** IN_PROGRESS  
+**Status:** SUPERSEDED  
 **Role sponsor:** PG Steward (current recurring-goal window)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -98,3 +98,12 @@ Use an exact-SHA GitHub branch and sequential Contents API writes, refreshing th
 - Current task lifecycle: DISPATCHED, not IN_PROGRESS. A task-specific `[TASK CLAIM RKB-PG-007]` in the canonical Slack thread has not yet been observed. Keep the status DISPATCHED until that exact claim appears; do not infer liveness from model_status or Launcher delivery.
 - The current PG Steward role sponsor is the later valid holder in window `cb56c615-2c6b-4b30-a878-194d03832433`, role takeover Slack `1798556101.286469`; the dispatching window `b8e869d9-0715-40fa-8a54-57181b2dea49` handed off its sponsor accountability at Slack `1798556705.641559`.
 - One-shot must not be duplicated. Sponsor reconciles this exact job and only takes over after evidence-based stale/failed delivery conditions.
+
+
+## Sponsor disposition — 2026-12-29T15:17Z — candidate rejected; superseded by RKB-PG-008
+
+- Exact child job `d70dc705-14a3-40f7-84e4-b37a1bf5b4f4` reached terminal `model_status=blocked` at `2026-12-29T15:12:08.641Z`. Its CHANGE RESULT is Slack `1798557118.329859`; PR #9 is `OPEN / DRAFT / UNMERGED`, branch head `5e52f2963f0138975367563ea15007d14e5c2cca`. The branch changes exactly the two scoped files: production `timeout_seconds=2.0 → 10.0`, test asserts 10.0. The isolated test was 19 passed but used a non-identical fixture; it is not an exact full-checkout receipt.
+- **Deterministic counterexample:** pinned upstream `regional-knowledge-base@016bbfba7afe01b2767ca1416e902951b0a287c5`, blob `bbb6b2ed5154836e51de86fa47c6fc5e5d88991a`, `_search()` validates `timeout_seconds` and raises `ValueError("deadline must be within 2 seconds")` for any value above 2, before entering the transaction/search path. This makes the PR #9 value fail all queries, including the previously successful source-scoped request. Its fake `search_impl` test cannot detect the upstream contract. The task hypothesis “widen to 10 seconds” is therefore rejected and this task is **SUPERSEDED**, not accepted.
+- Sponsor posted a non-acceptance comment on PR #9 (GitHub issue comment ID `8190139288`); the PR stays open/draft/unmerged and must not be copied into the PG Lab Notebook. We could not submit REQUEST_CHANGES review because the authenticated account owns the PR; the top-level comment records the rejection.
+- The exact upstream function already supports optional `stage_timings: dict[str, float] | None` and writes `encode_ms`, `lexical_ms`, `dense_ms`, `hydrate_ms`. The shared CLI does not pass or expose this existing dictionary. A distinct Problem Key and linked diagnostic task, `RKB-PG-008 / pg.shared-cli-stage-timing-diagnostics`, is registered to expose these timings for success and timeout responses while retaining `timeout_seconds=2.0`. It must not add retries, widen the deadline, change retrieval, or add a new telemetry store.
+- Parent PG-001 remains IN_PROGRESS with real Kaggle evidence 1/3 queries successful; it is not accepted. 
