@@ -244,3 +244,10 @@ The new child owns only the product-side, mock-first same-turn function handler 
 - Critical extension to the parent acceptance: the Google function-call roundtrip must preserve the original provider-native candidate Content, including Gemini 3 thoughtSignature metadata, exactly. Current draft PR #1168 does not yet expose this object; its current name/args/id result is insufficient for a safe Gemini 3 turn. Child must fail closed before CLI process creation if opaque candidate_content is unavailable.
 - The FIOO-003 executor must not change events-bot-new, PR #1168, GoogleAIClient source, provider controller, secrets or the active parser executor's worktree. FIOO sponsor remains responsible for coordinating the candidate_content interface and acceptance.
 - This child is mock/contract implementation only; it does not prove live controller eligibility, latest-Dataset-backed retrieval or a real Gemini/Gemma provider call. Parent RKB-FIOO-001 remains IN_PROGRESS.
+
+
+### RKB-FIOO-003 delivery readback — 2026-12-29T01:33Z
+
+- Child Launcher job a9008540-7ceb-4999-9195-54e0d3dd6855 is SENT/model-started in chat 6b330dd7-1de4-83eb-844d-89fcca6905b0 at 2026-12-29T01:33:23.705Z, on Маяк/desktop.
+- Child registry remains DISPATCHED pending its own task-specific Slack claim; no FIOO role claim is inferred.
+- PR #6 shared CLI branch was synced after dispatch. The exact branch head for the adapter executor is now daddeae19ee4548c28427ccb52f0b16b901e64c0, current main 941996ef769e1174eb86d2d6ef81fadd2f435f87; compare 15 ahead / 0 behind, exactly the same three shared CLI paths. Re-read before creating the isolated adapter branch.
