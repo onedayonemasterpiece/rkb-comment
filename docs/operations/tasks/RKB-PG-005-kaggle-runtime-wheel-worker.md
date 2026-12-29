@@ -1,3 +1,29 @@
+## CURRENT EXECUTION ROUTE OVERRIDE — 2026-12-29T02:41Z — remote GitHub branch + existing PR CI
+
+The previous implementation attempt was correctly blocked before edits because DevCoveer could not create a managed worktree (`op_49d6a37b3a7a11350c4671e4`, “too many active managed worktrees”, `worktree=null`; old one-shot job `c53b7c67-5591-49ef-a1ed-f0b936bc3a9b`). Do not retry that attempt or touch any dirty checkout/handoff. A supported source-isolation and verification route is now established through the existing GitHub integration; local managed-worktree capacity is no longer a prerequisite for this task.
+
+Fresh upstream readback on the default branch:
+- `regional-knowledge-base/main` HEAD: `77aa1a22c85e11474435b47d032ea6703f65502d` (2026-12-29T01:30:56Z).
+- `pyproject.toml` blob: `9fb721e699c75b7e652f0eb4960858a6366327ab`.
+- Existing worker `scripts/production/bge_kaggle_worker.py` blob: `432f1a77d03f6a9c140ee7de417682d6c53ac849`.
+- Existing CI `.github/workflows/ci.yml` blob: `e252c8935cc4fdbdaaba816cf825d9e70a33ef8e`. It triggers on both `push` and `pull_request`, tests Python 3.12/3.13, installs `.[dev,ingest,kaggle]`, and runs `pytest`. Use this existing PR CI; do not add or modify a workflow.
+
+**Execution isolation (remote only):** create a fresh branch directly from the exact current upstream `main` SHA using the GitHub API; proposed branch `chatgpt/rkb-pg005-wheel-worker-20261229-remote`. Write only the two allowed paths below, sequentially, using each fresh blob SHA. Open an unmerged PR to `main`; use the existing `ci.yml` run and its exact job logs as test evidence. Do not create/reuse any local checkout, managed worktree, Source Handoff or temporary clone; do not alter any dirty workspace. The old worktree-capacity denial remains preserved history, not a blocker for this remote-only route.
+
+Required wheel regression:
+1. Build the actual wheel from the exact PR checkout using the standard PEP 517 build path (e.g. `python -m pip wheel --no-deps` into a temporary test directory; build isolation obtains the declared Hatchling backend).
+2. Inspect the built wheel archive: retain `regional_knowledge/kaggle_protocol.py` and `regional_knowledge/kaggle_search.py`, and include exactly the top-level import path `bge_kaggle_worker.py`.
+3. Install that wheel into a temporary target (without loading weights) and import `regional_knowledge.kaggle_protocol`, `regional_knowledge.kaggle_search`, `bge_kaggle_worker`, and `psycopg` in a clean subprocess with the target path first. Assert that importing the worker does not load torch/transformers or BGE weights; model loading remains lazy.
+4. The regression must fail on the baseline wheel and pass on the PR wheel. Run the existing full CI `pytest` workflow on both configured Python versions. Report exact commands, counts, exit codes, workflow/run/job IDs, wheel filename/bytes/SHA-256 and imported module paths.
+
+Hatch's existing public `force-include` mapping can map an existing script to a desired wheel path; use the documented configuration, not a guessed custom build mechanism: https://hatch.pypa.io/dev/config/build/#forced-inclusion. Keep the existing package/dependency declarations unchanged except for the smallest inclusion mapping required. No package version bump.
+
+The Devserver simplicity skill remains mandatory before implementation and is linked here: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. The person-level failure is every PG Lab reader/CLI request that cannot import the existing search and worker modules. The observed root is the wheel's explicit `packages = ["src/regional_knowledge"]` selection excluding the existing worker script; existing GitHub PR isolation + CI is sufficient, so no additional worktree/queue/build infrastructure is justified.
+
+The prior `RKB-PG-005` attempt/job/operation IDs must remain in the dispatch history. This is a new one-shot execution attempt of the same stable Problem Key, not a new task. Sponsor (PG Steward) still owns integration and live Kaggle acceptance. This supporting-code task does not launch or mutate kernel `155273942`; after sponsor acceptance, PG Steward continues the existing primary-kernel integration without a duplicate run.
+
+---
+
 # RKB-PG-005 — Include the existing BGE Kaggle worker in the standard RKB wheel
 
 **Task type:** SUPPORTING_CODE  
@@ -12,7 +38,7 @@
 **Upstream implementation repository:** `onedayonemasterpiece/regional-knowledge-base`, default branch `main`.  
 **Upstream baseline at task creation:** remote `main` = `77aa1a22c85e11474435b47d032ea6703f65502d`.  
 **Baseline sources:** `pyproject.toml` blob `9fb721e699c75b7e652f0eb4960858a6366327ab`; existing `scripts/production/bge_kaggle_worker.py` blob `432f1a77d03f6a9c140ee7de417682d6c53ac849`; CLI consumer in RKB Comments PR #6 imports the worker's `load_encoder`.  
-**Primary worktree:** create a fresh isolated executor worktree from the then-current `origin/main`; do not adopt, modify, clean, switch or reuse `/home/dev/projects/regional-knowledge-base` (dirty main), `/home/dev/projects/mira-rkb-local-binding-20261206` (dirty historical PG branch), or the older clean `rkb-search-serving-restoration-wt` checkout. Record exact base HEAD and worktree digest before edits.
+**Primary execution isolation:** use the remote GitHub branch/PR route from the exact upstream `main` SHA specified in the CURRENT EXECUTION ROUTE OVERRIDE. Do not use any local checkout, managed worktree, Source Handoff or temporary clone; preserve all existing dirty workspaces.
 
 ## Product result
 
@@ -67,9 +93,9 @@ This task does not itself run or mutate Kaggle Notebook 155273942. Sponsor's fol
 
 ## Required execution protocol
 
-Before edits, post `[CHANGE START]` to canonical Slack `C0C8RT9JB2P` / root `1798468236.395289`: sponsor PG Steward, task ID, exact upstream repository and fresh isolated worktree/base SHA, concrete packaging defect, falsifiable hypothesis, exact allowed paths, and focused regression.
+Before edits, post `[CHANGE START]` to canonical Slack `C0C8RT9JB2P` / root `1798468236.395289`: sponsor PG Steward, task ID, exact upstream repository, exact remote branch/base SHA, concrete packaging defect, falsifiable hypothesis, exact allowed paths, and focused wheel regression. Confirm GitHub connector access before claiming.
 
-After tests, post `[CHANGE RESULT]` with final branch/commit/HEAD, net diff lines, actual wheel path/name/bytes/SHA256, test commands/results, and any UNKNOWN. No source merge or deployment. Return task to sponsor for exact readback.
+After tests, post `[CHANGE RESULT]` with final branch/commit/HEAD, net diff lines, actual wheel path/name/bytes/SHA256, test commands/results, and any UNKNOWN. No source merge or deployment. Return task to sponsor for exact PR/CI readback.
 
 ## Acceptance
 
