@@ -9,7 +9,7 @@
 - Owner architecture correction 1798503116.971579 remains binding: one shared RKB CLI + direct native OpenCode/Gemini/Gemma callers, no MCP. PR #7 is CLOSED/unmerged/superseded. PR #6 is OPEN/DRAFT/UNMERGED; shared CLI path remains absent from main and lives only on PR #6 branch (6 ahead / 40 behind at last compare). Do not copy/fork or claim live integration.
 - PG P0 remains blocked at Kaggle runtime distribution: v21 confirms latest Dataset mounted/readable but missing psycopg, regional_knowledge/search modules and bge_kaggle_worker. Package index/Releases checks negative. Requires an existing approved runtime artifact or explicit owner authorization for ordinary versioned package distribution; no source bundle, install, export or new Kaggle probe.
 - FIOO-002 remains BLOCKED before edits: current GenerateContent parser drops function_call parts; existing tests fake only legacy SDK. Exact-base worktree capability absent; no source edits/provider calls/secrets. Current independent result Slack 1798503646.049199.
-- Root Worklog latest append commit 08812adac822cfd6ba88b07d41285667c6552199 / blob f15e414638fbc2d73ef537612fcce38c09ef1c0b; append the M004 terminal result there before closing this window.
+- Root Worklog latest append commit bf3fc5d1829514126bbbfd2eeb227131856e23c7 / blob e66a6d16db52480b2eb068db7f2cf0e58eb07536; exact M004 terminal pre-edit blocker and zero-change result are appended.
 - No code/test/build mutations, PR merge/deploy, Kaggle/Notebook/Dataset/DB/VK writes, provider inference, raw credential access or ACL changes in this window. Keep goal_done=false.
 
 ---
