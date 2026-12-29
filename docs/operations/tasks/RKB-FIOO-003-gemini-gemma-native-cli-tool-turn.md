@@ -5,7 +5,7 @@
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — reopened for the owner-requested provider-generation budget follow-up; prior mock-first acceptance remains complete  
+**Status:** DONE — mock-first adapter and bounded provider-generation budget accepted; live provider integration and Dataset-backed acceptance remain open  
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 
@@ -29,7 +29,7 @@ The root is a missing model-to-CLI-to-same-turn orchestration boundary, not a mi
 
 The structured GenerateContent response must expose the original candidate Content object containing the function-call parts. The caller must pass that same provider-native Content object back unchanged in the subsequent GenerateContent request, next to the function response(s). This preserves SDK content-part metadata including Gemini 3 thought signatures.
 
-- Current events-bot-new PR #1168 returns ordered function_calls with name/args/optional id but does not yet expose the original response.candidates[0].content or its thought_signature metadata.
+- At the original mock-first implementation point, events-bot-new PR #1168 did not expose the original response.candidates[0].content or its thought_signature metadata. A later separate PR #1168 update added the opaque candidate_content field to GenerateContentResult; that PR remains OPEN/UNMERGED and no live provider request was made. This provider-client work remains a separate integration prerequisite and is not part of this PR #8 handler change.
 - FIOO sponsor was notified in the canonical Slack thread at 1798507641.480859. Do not edit events-bot-new, PR #1168, GoogleAIClient source, controller or the active executor's worktree from this task.
 - The adapter must define an injected result contract with an opaque candidate_content field and fail closed before starting the CLI when it is absent. Do not reconstruct a model message from name/args/id, invent a signature, strip signature metadata or claim Gemini 3 same-turn acceptance.
 - Keep candidate_content transient in memory solely for the immediate provider roundtrip. Never log, persist, print, emit into receipts or expose internal thought text/signature.
@@ -183,3 +183,48 @@ This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` out
 - Device: Маяк / desktop
 - Initial exact status at `2026-12-29T14:00:33.604Z`: `QUEUED`; execution `not_started`; `chat_id=null`.
 - One task-specific attempt only. Poll/reconcile this exact job; do not duplicate it. Require model start and the executor's Slack task claim / CHANGE START before source mutation. The source branch remains expected at `872f2f4e73ed305a4c2f7257da2cc769f20eb77c` until an attributed result proves otherwise.
+
+
+## Sponsor acceptance — bounded provider-generation budget (2026-12-29)
+
+**Follow-up status: DONE.** This is a mock-first adapter-level budget guarantee; it does not claim that provider/controller retries, live inference, or Dataset-backed product acceptance are complete.
+
+### Implemented behavior
+
+- Removed the unbounded model-generation loop.
+- The initial generation exposes one `rkb_search` declaration, sets `automatic_continuation=False` in the Google Gen AI config, and asks the model to return all independent searches together in its first function-call response.
+- When no function call is returned, the handler returns the model text immediately: one adapter-level generation and no CLI child.
+- When one or more function calls are returned, all are validated first and executed through one persistent RKB CLI child. Each call retains the exact three-field JSONL protocol, fresh UUID and correlated response; provider function-call IDs remain attached.
+- The original opaque `candidate_content` object is returned by identity with all function responses together in one Content message.
+- Exactly one final generation is made with `tool_config.function_calling_config.mode=NONE` and `automatic_continuation=False`. If this final response nevertheless includes function calls, `UnexpectedFinalFunctionCall` is raised and no third generation or additional CLI execution occurs.
+
+### Request budget
+
+| Path | Adapter-level model generations | CLI process |
+|---|---:|---|
+| No RKB tool required | 1 | 0 |
+| One or more independent RKB searches | 2 maximum | 1 |
+| More than one independent search | Still 2 maximum | Same one process |
+
+The cap is on calls initiated by this handler. Existing shared GoogleAIClient/controller reservation, retry, fallback, accounting and quota policy is unchanged; `automatic_continuation=False` additionally disables Google Gen AI SDK-managed continuation inside each generation call. It does not override retries/fallbacks performed by the shared controller.
+
+### Exact source and validation
+
+- Existing PR #8 branch: `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229`.
+- New commit: `20274794d2bd88f649a4f672c9a96680cc46d3dd`; parent: `872f2f4e73ed305a4c2f7257da2cc769f20eb77c`; tree: `4f890a4341a95508b006746e30ef0dba74cc2a57`.
+- Exactly two file blobs changed:
+  - `scripts/production/rkb_googleai_rkb_cli_tool_turn.py`: blob `51da6ff6059ce71b03be9263b40fa90c414fa41e`; SHA-256 `6e0afb4310c908e91d085c1c2710e030af8eeccf2048cc4fe58f461c93691b73`.
+  - `tests/test_rkb_googleai_rkb_cli_tool_turn.py`: blob `c1241e4e79a93e27cf75fce7f11f308f12443cf7`; SHA-256 `3072319c9bf048e4d8f82146ff202a161079b4a52129619a15ef7295b0055b69`.
+- Isolated exact-base handoff: `src_5763ef7fb966fda4470c7811`, HEAD `872f2f4e73ed305a4c2f7257da2cc769f20eb77c`. Test operation `op_3e486cb474e895d5a2be3ed4`; command `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings`; executable `/usr/bin/python3`; **5 passed in 0.07 s, exit 0**. GitHub readback proves the two committed file blobs equal the exact file bytes tested in that isolated handoff.
+- PR #8 compare against current shared CLI PR #6 branch head `09da12ccf41f67fffe9550505c9f4fe32f023d33`: **5 ahead / 0 behind**, exactly the two intended file paths. PR #8 remains **OPEN / DRAFT / UNMERGED**. PR #6 remains **OPEN / DRAFT / UNMERGED**. This repository has no CI workflow for this task; no CI run is claimed.
+- No live provider request, direct credential access, controller/rate-limit change, Kaggle/Notebook/PostgreSQL/Dataset/VK mutation, PR merge, ready-for-review transition or deployment occurred.
+
+### Late one-shot delivery reconciliation
+
+- Task-specific one-shot request `rkb-fioo003-budget-2gen-mayak-20261229-1600-01`, job `91995039-2fd8-48b8-b902-79c07780c916`, was initially QUEUED / not_started / no chat at `2026-12-29T14:00:33.604Z`.
+- It was delivered only after the direct owner-authorized implementation had committed: chat `6b33c035-065c-83eb-95ab-da676bd0b4dc`, model started `2026-12-29T14:14:32.510Z`. Its prompt pinned the old source head `872f2f4...`; Slack CHANGE RESULT `1798553732.535439` explicitly required read-only reconciliation only, no source mutation. The guarded branch update already moved the ref to `20274794...`.
+- Direct executor-only TASK CLAIM / CHANGE START: Slack `1798553194.898589`. Result and exact evidence posted in the same canonical thread at `1798553732.535439`.
+
+### Acceptance boundary
+
+The bounded provider-generation mock task is complete. Parent RKB-FIOO-001 remains open for shared-controller/provider route and quota evidence, and final acceptance still requires actual Gemini/Gemma model-originated function calls through the shared CLI against the latest downloaded Kaggle Dataset with real passage/source/page locator/provenance in the same turn. PR #8 is deliberately left open/draft/unmerged pending its separate provider-client dependency and sponsor review.
