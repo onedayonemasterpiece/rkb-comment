@@ -13,6 +13,22 @@ This owner correction supersedes lower text that prescribes MCP.
 
 ---
 
+## CURRENT GLOBAL DRIVER EVIDENCE — 2026-12-29T02:34Z — OpenCode exists in Kaggle but is signed out
+
+The new official Kaggle readback supersedes the older inference that Kaggle Main lacked an OpenCode executable:
+
+- Kernel `154177798`, `kernels status zigomaro/rkb-vk-comments-monitor`: exit 0, `KernelWorkerStatus.COMPLETE`.
+- `kernels logs zigomaro/rkb-vk-comments-monitor`: exit 0. Last log-recorded run ID `rkb-vk-monitor-20261227T163630Z`; embedded source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`; `runtime_api_loaded=true`.
+- The actual Kaggle environment reports OpenCode CLI `v2.6.7`, model `opencode/big-pickle`, runtime `kaggle`, `auth_mode=clean_signed_out`, `api_key_supplied=false`, `auth_file_preexisting=false`. Last recorded output has 28 posts, 19 source samples and 4 candidates; no VK writes.
+- A separate DevCoveer `host_probe(project=rkb-comment, inventory)` at `2026-12-29T02:34:40.489678Z` reports `host_binding=false` and empty DevCoveer roots/runtimes/runtime files. This is only the DevCoveer project binding and must not be used to claim OpenCode/Node is absent inside Kaggle.
+- Main remains BLOCKED / not RUN-READY: no accepted changed Notebook/launch-intent and no model-originated native RKB CLI call returning real Dataset-backed passages/source IDs to that same turn. Historical same-run metrics remain 20 planned queries, `rkb_search_requests=0`, `opencode_rkb_model_request_attempts=0`, 10 `local_rkb_reader_not_bound`; they are not asserted as counters from the new log read.
+- Root hypothesis is corrected: the observed Main runtime boundary is signed-out OpenCode auth and no evidenced native RKB CLI tool binding, not a missing Kaggle OpenCode executable. A possible counterexample is an already-authorized owner-managed profile/account path not visible in this run. Cheapest discriminator: inspect/use only such an existing non-secret auth path once made available, then verify native tool discovery/call and actual same-turn passages/source IDs.
+- Next action: retain Global Driver sponsor accountability and establish the existing owner-authorized OpenCode auth/profile route for this Kaggle runtime; continue direct native OpenCode tool → shared RKB CLI. No raw credential request/disclosure, new key, controller bypass, MCP wrapper, package install, service restart or no-op Notebook run is authorized.
+
+This is evidence from the recurring-goal window `6e77b794-8bb5-44cd-81b0-66ad7bf4e024`, Slack claim `1798511673.341559`. The current task remains INVESTIGATION / IN_PROGRESS; this is a corrected hypothesis and a concrete authority boundary, not product acceptance or goal completion.
+
+---
+
 ## OWNER REPOSITORY OVERRIDE — 2026-12-28
 
 All RKB Comments product implementation (Main monitor/crawler code, Notebook source/build, OpenCode/Gemini/Gemma adapters, fixtures and tests) belongs in `onedayonemasterpiece/rkb-comment`. `regional-knowledge-base` is a separate upstream RKB product; this investigation may read/reuse its existing database, Dataset, search and shared CLI contracts, but must not place RKB Comments product code or product-specific docs/tests in that repository. The former Main-worktree references below describe historical/runtime evidence only, not an authorized product-code target. The linked implementation child RKB-MAIN-004 has been re-scoped by the new owner override at the top of its packet and is BLOCKED until a clean local `rkb-comment` checkout exists and its original Launcher reservation is reconciled.
