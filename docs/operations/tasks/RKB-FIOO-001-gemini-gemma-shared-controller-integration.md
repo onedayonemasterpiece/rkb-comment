@@ -15,7 +15,7 @@ A supported isolated route is now registered and dispatched: GitHub remote branc
 Canonical child packet `RKB-FIOO-002` is now `DISPATCHED`, not `BLOCKED`:
 - packet READY correction commit `4926721bda4936a6464eb9791d1dc27ffb127534`; blob `eef72c971d9cb822708e734ace615ab361f6ad81`;
 - latest dispatch request `rkb-fioo002-remote-gh-branch-mayak-20261229-0030`, Launcher job `d2369630-f5b7-4fc9-b345-51e4be42bfa2`, Маяк/desktop;
-- initial status `QUEUED`, then `CLAIMED`; latest status read still `execution=not_started`, `chat_id=null`. No executor model start or new task-specific claim is confirmed yet. Do not duplicate the job.
+- Launcher now confirms `SENT`, chat `6b330029-0138-83eb-a734-8921711a2fcd`, `model_started_at=2026-12-29T00:35:00.363Z`, and executor task claim Slack `1798504530.173789`; child lifecycle is `IN_PROGRESS`. The executor is reviewing the canonical packet/skill before branch creation. Do not duplicate the job.
 - The previous local worktree/source-handoff errors remain attempt-level history only. No source changes/provider calls occurred in the new attempt at the time of this correction.
 
 This does not close the parent investigation or establish model-originated RKB acceptance. The actual remaining FIOO work is safe redacted live-controller metadata for alias/provider/quota-scope/model eligibility/caps/usage, then same-turn Gemini and Gemma calls through the common controller and the shared CLI once Dataset-backed PG acceptance is ready. Keep all existing secret and cost boundaries intact.
