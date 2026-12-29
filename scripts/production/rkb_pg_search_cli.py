@@ -129,7 +129,7 @@ async def open_reader(*, socket_dir: str, port: int):
         raise
 
 
-def serialize_result(result, request: dict, snapshot: dict, elapsed_ms: float) -> dict:
+def serialize_result(result, request: dict, snapshot: dict, elapsed_ms: float, stage_timings) -> dict:
     evidence = []
     for item in result.evidence[:3]:
         provenance = item.source_provenance if isinstance(item.source_provenance, dict) else {}
@@ -154,13 +154,15 @@ def serialize_result(result, request: dict, snapshot: dict, elapsed_ms: float) -
         "result_incomplete": result.incomplete,
         "limitation": result.limitation,
         "elapsed_ms": round(elapsed_ms, 3),
+        "stage_timings_ms": stage_timings,
         "evidence": evidence,
     }
 
 
-async def search_request(connection, encode, request: dict, snapshot: dict, *, search_impl=None) -> dict:
+async def search_request(connection, encode, request: dict, snapshot: dict, *, search_impl=None, stage_timings=None) -> dict:
     search_impl = search_impl or fused_search
     started = time.monotonic()
+    stage_timings = {} if stage_timings is None else stage_timings
     filters = QueryFilters(
         kinds=("source",),
         source_ids=tuple(request["source_ids"]) if request["source_ids"] is not None else None,
@@ -174,8 +176,9 @@ async def search_request(connection, encode, request: dict, snapshot: dict, *, s
         top_k=3,
         candidate_budget=100,
         timeout_seconds=2.0,
+        stage_timings=stage_timings,
     )
-    return serialize_result(result, request, snapshot, (time.monotonic() - started) * 1000)
+    return serialize_result(result, request, snapshot, (time.monotonic() - started) * 1000, stage_timings)
 
 
 async def serve() -> int:
@@ -202,10 +205,11 @@ async def serve() -> int:
     sys.stdout.flush()
     try:
         for raw in sys.stdin.buffer:
+            stage_timings = {}
             request = None
             try:
                 request = parse_request(raw)
-                result = await search_request(connection, encode, request, snapshot)
+                result = await search_request(connection, encode, request, snapshot, stage_timings=stage_timings)
             except Exception as error:
                 result = {
                     "codec": "rkb.local-search-result.v1",
@@ -216,6 +220,7 @@ async def serve() -> int:
                     ),
                     "error_type": type(error).__name__,
                     "reason": str(error)[:200],
+                    "stage_timings_ms": stage_timings,
                     "snapshot": snapshot,
                     "evidence": [],
                 }
@@ -226,6 +231,7 @@ async def serve() -> int:
                     "status": "unavailable",
                     "invocation_id": result.get("invocation_id"),
                     "reason": "result_too_large",
+                    "stage_timings_ms": stage_timings,
                     "snapshot": snapshot,
                     "evidence": [],
                 }, separators=(",", ":")).encode()
