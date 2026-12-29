@@ -104,17 +104,19 @@ async def open_reader(*, socket_dir: str, port: int):
     try:
         async with connection.transaction():
             async with connection.cursor() as cursor:
+                await cursor.execute("SET default_transaction_read_only = on")
                 await cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
                 await cursor.execute(
                     """SELECT current_database(), current_user,
                               current_setting('transaction_read_only'),
+                              current_setting('default_transaction_read_only'),
                               current_setting('server_version_num'),
                               EXISTS (SELECT 1 FROM pg_extension WHERE extname='vector')"""
                 )
                 row = await cursor.fetchone()
-        database, role, read_only, pg_version, vector_available = row
+        database, role, read_only, default_read_only, pg_version, vector_available = row
         if (database != "rkb" or role != "rkb_reader" or read_only != "on"
-                or vector_available is not True):
+                or default_read_only != "on" or vector_available is not True):
             raise RuntimeError("postgres_reader_unavailable")
         runtime_info = {
             "dataset_slug": "zigomaro/rkb-pg-checkpoints",
