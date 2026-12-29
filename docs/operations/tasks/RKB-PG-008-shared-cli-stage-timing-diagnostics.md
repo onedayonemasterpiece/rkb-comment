@@ -2,7 +2,7 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** READY — prior one-shot conclusively blocked before delivery; one corrected retry is required in this window.
+**Status:** DISPATCHED — corrected one-shot queued with Launcher effort unset.
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
@@ -16,6 +16,15 @@
 - The prompt assigns only the exact DevCoveer project selector `handoff:src_d411afe52b1c1caa2334b269` (exact base/HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`) and two allowed source/test paths. It includes the Devserver simplicity skill and the packet's acceptance/safety boundary.
 - This task-specific job is disjoint from Global Driver's RKB-OPS-001 executor, whose workspace is in the separate repository `codex-devcoveer-mcp`.
 - Require exact SENT/model-start plus Slack `[TASK CLAIM RKB-PG-008]` and `[CHANGE START]` before IN_PROGRESS. PG Steward sponsor retains acceptance and task closeout.
+
+## Corrected one-shot dispatch — 2026-12-29T20:51Z — DISPATCHED
+
+- Exact new request_id: `rkb-pg008-stage-timings-mayak-20261229-2051-02`.
+- Launcher job_id: `839d1403-bde4-4ef5-ba8f-e1715cfecf13`; device `desktop` / Маяк; effort was left unset (Launcher selected default `auto`).
+- Initial Launcher result: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`. Do not infer delivery or model start. Reconcile only this new exact job; do not retry/duplicate.
+- Corrective change: omit explicit `effort=high` because the prior attempt proved the localized `Размышление` control was not found and the prompt was never sent. Task prompt, target, request-bound scope, safety limits and `device_id=desktop` are otherwise unchanged.
+- Previous pre-delivery attempt `c53ab53a-8224-4c09-9cae-0b17791f8404` remains BLOCKED with chat=null and no project/workspace access. Older attempt IDs remain preserved above.
+- This remains one task-specific executor; require exact model start and Slack `[TASK CLAIM RKB-PG-008]` + `[CHANGE START]` before IN_PROGRESS. Sponsor acceptance only after the actual diff/tests/PR.
 
 ## PRE-DELIVERY FAILURE / CORRECTED RETRY — 2026-12-29T20:50Z
 
