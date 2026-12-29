@@ -1,3 +1,34 @@
+## CURRENT SPONSOR OVERRIDE — 2026-12-29T10:53Z — fresh task_ref after terminal reused-registration result
+
+This is the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`; it supersedes the 10:38Z dispatch as the current attempt and preserves that attempt as immutable evidence.
+
+### Exact terminal prior attempt
+- Request `rkb-pg006-pr193-create-adopt-main-merge-pytest-20261229-1028`; Launcher job `b022079f-000d-4758-a4c4-18f38b07d8c2`; chat `6b338f91-e194-83eb-bb29-9ae325935175`; device Маяк/`desktop`.
+- Model reached terminal `blocked` at `2026-12-29T10:52:12.464Z`. Slack claim/start/result: `1798541479.142619`, `1798541485.730999`, `1798541511.263289`.
+- Exact `managed_worktree(create)` operation `op_dbc3894c5b49296a124f2a0a`, task_ref only: status `ok`, `reused=true`. Returned preserved historical wrong-head worktree at `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-b59dbfc42e5140b3b795a7c19ce70208`, generated branch `chatgpt/devcoveer-rkb-comment-b59dbfc42e5140b3b795a7c19ce70208`, Main-004 target/base/HEAD `fade449786267f5f3a89d6b2dc627755f3076991`.
+- Executor correctly did **not** call adopt, inspect/mutate that old worktree, use the dirty Main-004 root, change remote refs, create a merge commit, fast-forward or run pytest. No source/artifact/worktree mutation occurred; net production LOC 0. Preserve this prior job/chat/operation and old task_ref as historical evidence.
+
+### Minimal correction for the next one-shot
+- Root cause for this attempt: the old task_ref is already bound to the preserved historical registration; repeating that same create would return the same wrong worktree. The deployed create(task_ref only) route is idempotent for that registration; do not ask it to replace/clean the existing one.
+- Retire task_ref `b59dbfc4-2e51-40b3-b795-a7c19ce70208` for all future PG-006 execution. Keep its old registered worktree untouched.
+- New task_ref: `b4a1dd1e-6cc5-4f82-9a9b-99aeef7c4c10`. A read-only `managed_worktree(status)` returned `not_found` (operation `op_3fac31fd767296eacb3ed35d`), so no registration/worktree exists for this new ref at packet preparation.
+- Next executor uses the existing managed-worktree mechanism only: `create(mode=create, task_ref=<new UUID>)`; require a genuinely new registration (`reused=false`), clean exact returned path/branch/HEAD, and tool-addressability before calling `adopt` on those exact returned fields. If the new create is reused, wrong-head, dirty or not tool-addressable, do not adopt, retry, clean or switch; record the exact receipt and stop for DevCoveer managed-worktree operator correction.
+- Once the fresh worktree is adopted and clean, continue the already-authorized sequence below: fetch/select the exact existing PR #6 branch; re-read current main/PR refs and confirm the three PR contribution paths are absent immediately before Git Data mutation; create the ancestry-preserving two-parent merge [fresh main, fresh PR head] from the exact original blobs; update only the PR branch with force=false / expected_sha; fast-forward the adopted local branch; run `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider`; independently verify remote head/tested HEAD and keep PR #6 OPEN/DRAFT/UNMERGED. Do not merge/deploy.
+
+### Fresh sponsor baseline (must refresh immediately before mutation)
+- Canonical main at packet preparation: `fa0c50dde232eaf814a754a115d477aeab739a15`.
+- PR #6 branch/head: `chatgpt/rkb-pg-cli-source-main-20261229` @ `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`; PR OPEN/DRAFT/UNMERGED.
+- Compare: diverged 17 ahead / 209 behind; merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`.
+- Three unchanged contribution blobs: CLI `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`; fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`; tests `2d491101098b1cc2ca8659d66ec6b375b1edf298`. All three paths remain 404 on canonical main at this baseline. Re-read refs and path absence in the adopted worktree immediately before any mutation.
+
+### Lifecycle
+- Task status: READY for one new distinct task-specific one-shot on Маяк/`device_id=desktop`; creator must dispatch in this same window after this packet and READY row are on canonical main.
+- Sponsor: PG Steward remains accountable for integration/acceptance. A task_ref or task claim does not transfer role ownership.
+- PG-001 remains independently BLOCKED on the Kaggle-pull-to-addressable-Notebook transfer surface; Main, FIOO and FQO are separate.
+- Simplicity: no new service, state/flag, retry loop, cache, queue, gate or recovery path. Net production LOC 0 for this packet correction. No PR/source/Notebook/Kaggle/DB/Dataset/VK mutation. Product `goal_done=false`.
+
+---
+
 ## CURRENT EXECUTOR DISPATCH — 2026-12-29T10:38Z — corrected PR #193 route sent to Маяк
 
 - Task status: DISPATCHED (not IN_PROGRESS until the exact child model starts and posts [TASK CLAIM RKB-PG-006]).
@@ -85,7 +116,7 @@ This update supersedes the older worktree-create instructions and corrects the s
 **Priority:** P0 (shared CLI is the single retrieval boundary for OpenCode, Gemini and Gemma).  
 **Role sponsor:** PG Steward. Sponsor remains accountable for source integration and final acceptance; this executor task does not claim the PG Steward role.  
 **Executor:** exactly one task-specific Launcher child; owns only PR #6 branch synchronization and exact-source tests.  
-**Task ref for isolated worktree:** b59dbfc4-2e51-40b3-b795-a7c19ce70208.  
+**Task ref for isolated worktree:** b4a1dd1e-6cc5-4f82-9a9b-99aeef7c4c10. (The previous `b59dbfc4-2e51-40b3-b795-a7c19ce70208` registration is retired and preserved; see the current sponsor override.)  
 **Parent/link:** linked follow-up to RKB-PG-001; it does not replace or close that task and does not remove its separate Kaggle runtime-distribution authority boundary.  
 **Canonical task source:** onedayonemasterpiece/rkb-comment, default branch main.  
 **Target repository:** onedayonemasterpiece/rkb-comment.  
