@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-29 — PG-001 DISPATCHED on corrected desktop one-shot after proven prior pre-delivery expiry; PG-006 BLOCKED on wrong-base create; Main-004 remains BLOCKED on native runtime/profile capability
+**Updated:** 2026-12-29 — PG-001 IN_PROGRESS (child execution unconfirmed; no Dataset-backed receipts); PG-006 DISPATCHED to its exact fallback (queued; PR #6 still needs current-main ancestry sync); Main-002 / Main-004 BLOCKED on native runtime and authorized profile capabilities
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** open actionable implementation tasks plus a compact, permanent index of resolved problems and their outcomes for persistent goal `rkb-comments`. This is the single lookup point for both current work and prior decisions; it is not a runtime queue, scheduler, lease, role registry or narrative history log. Detailed evidence remains in each packet, Worklog and linked receipts. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
