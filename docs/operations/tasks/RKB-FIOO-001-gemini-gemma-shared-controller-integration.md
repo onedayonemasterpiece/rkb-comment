@@ -233,3 +233,14 @@ FIOO-001 remains IN_PROGRESS. Closure still requires live controller metadata an
 Canonical child packet: [RKB-FIOO-003 — native Gemini/Gemma function-call loop to shared RKB CLI](RKB-FIOO-003-gemini-gemma-native-cli-tool-turn.md).
 
 The new child owns only the product-side, mock-first same-turn function handler in rkb-comment. It depends on the shared CLI in PR #6 and the structured GenerateContent client from FIOO-002. Additional hard requirement identified during sponsor review: preserve and resend the original provider-native candidate Content, including Gemini 3 thoughtSignature metadata, as an opaque transient value. The current draft FIOO-002 response shape (name/args/id only) does not yet satisfy that continuation contract; the child must fail closed before CLI execution until candidate_content is available. The FIOO-002 executor/repository/PR/controller remain outside this child’s write scope. Task status is READY pending its separate task-specific one-shot dispatch.
+
+
+## Current child dispatch — RKB-FIOO-003 — 2026-12-29
+
+- Child packet: RKB-FIOO-003-gemini-gemma-native-cli-tool-turn.md.
+- Problem Key: inference.gemini-gemma.native-rkb-cli-tool-turn.
+- Status: DISPATCHED; exact request rkb-fioo003-native-gemini-cli-mayak-20261229-0130; Launcher job a9008540-7ceb-4999-9195-54e0d3dd6855; Маяк/desktop; initial QUEUED, execution not_started, chat_id not yet returned.
+- Scope: only a native mock-first same-turn function-call adapter and focused test in rkb-comment, reusing PR #6 shared CLI and injected GoogleAIClient.
+- Critical extension to the parent acceptance: the Google function-call roundtrip must preserve the original provider-native candidate Content, including Gemini 3 thoughtSignature metadata, exactly. Current draft PR #1168 does not yet expose this object; its current name/args/id result is insufficient for a safe Gemini 3 turn. Child must fail closed before CLI process creation if opaque candidate_content is unavailable.
+- The FIOO-003 executor must not change events-bot-new, PR #1168, GoogleAIClient source, provider controller, secrets or the active parser executor's worktree. FIOO sponsor remains responsible for coordinating the candidate_content interface and acceptance.
+- This child is mock/contract implementation only; it does not prove live controller eligibility, latest-Dataset-backed retrieval or a real Gemini/Gemma provider call. Parent RKB-FIOO-001 remains IN_PROGRESS.

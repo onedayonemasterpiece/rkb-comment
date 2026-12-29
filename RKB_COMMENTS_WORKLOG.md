@@ -3495,3 +3495,17 @@ This records a full-suite verification of the existing PR #6 CLI source after th
 ### Registry and acceptance
 - Canonical index on main remains unchanged because no task lifecycle transition occurred: `RKB-MAIN-002=IN_PROGRESS`, `RKB-MAIN-004=BLOCKED`, `RKB-PG-001=DISPATCHED`, `RKB-FIOO-002=IN_PROGRESS`. No new speculative task was created.
 - No source/test/package mutation, provider call, Kaggle push/run/cancel, Notebook or DB/Dataset/VK mutation, credential/ACL change, PR merge or deployment. Global Driver, FIOO and PG Steward were explicitly relinquished with no successor. Overall `goal_done=false`.
+
+## 2026-12-29T01:32Z — RKB-FIOO-003 registered and dispatched
+
+- Product repository: onedayonemasterpiece/rkb-comment.
+- Canonical child packet: docs/operations/tasks/RKB-FIOO-003-gemini-gemma-native-cli-tool-turn.md.
+- Problem Key: inference.gemini-gemma.native-rkb-cli-tool-turn; parent RKB-FIOO-001.
+- Canonical task-index row now records DISPATCHED.
+- Launcher request_id: rkb-fioo003-native-gemini-cli-mayak-20261229-0130.
+- Launcher job_id: a9008540-7ceb-4999-9195-54e0d3dd6855; device Маяк/desktop; initial status QUEUED; execution not_started; chat_id null. Do not duplicate; reconcile this exact attempt.
+- Dispatch base dependency: PR #6 branch chatgpt/rkb-pg-cli-source-main-20261229 at head 89da02224c0c8acb969a64b34dac13e743203883 (current at dispatch), default main 50d21e712cdedb85f429fe865c8ac6bbff23c9c6; compare 14 ahead / 0 behind, exactly three shared CLI paths. Adapter executor must create its own isolated branch from that CLI head and stack a draft PR on it.
+- Task scope is limited to two new paths in rkb-comment: scripts/production/rkb_googleai_rkb_cli_tool_turn.py and tests/test_rkb_googleai_rkb_cli_tool_turn.py. Maximum 150 added production LOC. No change to PR #6 source, events-bot-new, PR #1168, GoogleAIClient/controller/keys, Main/PG Notebook, existing worktrees or upstream RKB.
+- Critical provider-native continuation rule: preserve the original candidate Content (including Gemini 3 thoughtSignature) unchanged through the GenerateContent function-response roundtrip. Current FIOO-002 draft only supplies function name/args/id and does not expose candidate Content. Adapter must require opaque candidate_content and fail closed before CLI process creation if absent. No reconstruction, invented/stripped signature, or claim of Gemini connection.
+- Slack TASK DISPATCH notice posted in active coordination thread at ts 1798507936.601009.
+- No source code, live provider request, secret access, controller change, PostgreSQL/Kaggle/Notebook/Dataset/VK mutation, PR merge or deployment in this registration/dispatch step.

@@ -5,7 +5,7 @@
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — mock-first product adapter  
+**Status:** DISPATCHED — one-shot executor queued; awaiting confirmed delivery  
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 
@@ -99,3 +99,11 @@ This is mock/contract acceptance only. It does not complete live Gemini/Gemma ac
 - Use an isolated branch from the exact current PR #6 head. Do not switch or dirty the canonical checkout or any existing worktree.
 - Required skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 - No task-specific Launcher attempt exists yet.
+
+## Dispatch record — 2026-12-29
+
+- request_id: rkb-fioo003-native-gemini-cli-mayak-20261229-0130
+- Launcher job_id: a9008540-7ceb-4999-9195-54e0d3dd6855
+- Device: Маяк / desktop
+- Initial exact status: QUEUED; model execution not_started; chat_id not yet available.
+- Do not duplicate this attempt. Poll/reconcile this exact job; preserve DISPATCHED until delivery/start/claim evidence supports a lifecycle transition.
