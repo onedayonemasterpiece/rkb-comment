@@ -4,7 +4,7 @@
 **Problem Key:** `launcher.direct-ops.source-handoff-workspace-identity`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — one-shot queued; exact Launcher request/job recorded below.  
+**Status:** IN_PROGRESS — exact Launcher model start, task claim and CHANGE START recorded below.  
 **Role sponsor:** Global Driver (cross-cutting execution-path integration; this packet does not claim or transfer a role)  
 **Product area:** RKB Comments executor reliability  
 **Tool repository:** `onedayonemasterpiece/codex-devcoveer-mcp`  
@@ -91,7 +91,7 @@ Read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/m
 - request_id: `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01`
 - job_id: `629c29b3-abf5-4404-96bb-40fae4b8fe96`
 - Device: `desktop` / Маяк.
-- Initial status readback: `QUEUED`; chat_id/chat_url not yet assigned; no model start or task claim observed at registration.
+- Initial status readback: `QUEUED`; later delivered `SENT`, model started `2026-12-29T20:41:21.888Z`; chat `6b341adb-f9d0-83eb-89d8-748b44143ce1`.
 - Assigned DevCoveer project selector: `handoff:src_2dace778bbd5595255cff65b`, exact base `74b61b11f1c94673c465352c064d3deed8d95056`.
 - Pre-dispatch smoke readback: handoff detached/clean; exact-base HEAD verified. Direct Ops `write_text` then guarded `delete_file` succeeded in that selector; final `git_state` returned clean at the same HEAD. The smoke file was removed and no canonical DevCoveer checkout was changed.
-- Lifecycle is DISPATCHED, not IN_PROGRESS. Require exact model start and `[TASK CLAIM RKB-OPS-001]` Slack evidence before marking IN_PROGRESS. Reconcile only this job; do not duplicate it.
+- Lifecycle is IN_PROGRESS after model start plus task-specific claim. `[TASK CLAIM RKB-OPS-001]` Slack ts `1798576957.844929`; `[CHANGE START RKB-OPS-001]` Slack ts `1798576959.533799`. Exact job `629c29b3-abf5-4404-96bb-40fae4b8fe96` is the sole authorized writer. Sponsor accepts only exact implementation/test/PR evidence; do not duplicate it.
