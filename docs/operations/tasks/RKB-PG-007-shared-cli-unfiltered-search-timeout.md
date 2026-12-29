@@ -5,7 +5,7 @@
 **Parent:** `RKB-PG-001` (`pg.stagec.latest-mounted-dataset`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (the live Dataset-backed CLI currently fails two of three ordinary searches)  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Role sponsor:** PG Steward (current recurring-goal window)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -77,3 +77,15 @@ Use an exact-SHA GitHub branch and sequential Contents API writes, refreshing th
 - PR remains OPEN / DRAFT / UNMERGED.
 - No external runtime/database/provider side effect.
 - PG Steward sponsor reads back exact source/test blobs, diff and test evidence before marking this supporting task DONE.
+
+
+## Dispatch record — 2026-12-29T15:05Z
+
+- Canonical READY packet and index row were committed to default `main` before dispatch. Packet add commit: `16aedef98993b9c0ada96d0a372b3aa134dac8e3`; canonical index update commit: `18944126d21c2f9d35e835ae77dbe7823915ace1`; latest main HEAD at dispatch readback: `af8eccb79ec11f6437acde90edd14f4ab803e4f4`.
+- One-shot `request_id`: `rkb-pg007-fused-search-timeout-mayak-20261229-1628-01`.
+- Launcher `job_id`: `d70dc705-14a3-40f7-84e4-b37a1bf5b4f4`.
+- Device: Маяк / desktop.
+- Exact status: SENT; `model_started_at=2026-12-29T15:05:06.034Z`; chat `6b33cc13-efb0-83eb-ae5c-2b42564ef7c0`; URL: https://chatgpt.com/c/6b33cc13-efb0-83eb-ae5c-2b42564ef7c0.
+- Current task lifecycle: DISPATCHED, not IN_PROGRESS. A task-specific `[TASK CLAIM RKB-PG-007]` in the canonical Slack thread has not yet been observed. Keep the status DISPATCHED until that exact claim appears; do not infer liveness from model_status or Launcher delivery.
+- The current PG Steward role sponsor is the later valid holder in window `cb56c615-2c6b-4b30-a878-194d03832433`, role takeover Slack `1798556101.286469`; the dispatching window `b8e869d9-0715-40fa-8a54-57181b2dea49` handed off its sponsor accountability at Slack `1798556705.641559`.
+- One-shot must not be duplicated. Sponsor reconciles this exact job and only takes over after evidence-based stale/failed delivery conditions.
