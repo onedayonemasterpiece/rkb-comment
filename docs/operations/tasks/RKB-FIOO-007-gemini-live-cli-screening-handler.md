@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — sponsor review found one concrete SDK lifecycle mismatch; reopen the same task for a narrow corrective attempt before acceptance.  
+**Status:** DISPATCHED — one narrow corrective attempt is queued on Маяк after the sponsor's SDK lifecycle finding; parent acceptance remains open.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -232,3 +232,14 @@ Reopen this same RKB-FIOO-007 task (do not create a new Problem Key or alter the
 5. Run `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider` on the exact new commit; record operation/exit/pass count, changed blob SHAs, branch/commit, and clean workspace readback. Push only the exact follow-up commit to the existing PR #11 branch; do not create another PR, merge or deploy.
 
 The first child attempt remains preserved above. This is a new bounded corrective attempt under the same Problem Key, not independent product acceptance. FIOO sponsor retains integration/acceptance; real Gemini Live/controller/Kaggle/PG/Dataset same-turn acceptance remains outstanding.
+
+
+## Corrective dispatch receipt — 2026-12-29T21:40Z
+
+- Same task / Problem Key: RKB-FIOO-007 / inference.gemini-live.rkb-cli-screening-handler.
+- request_id and workspace_key: `rkb-fioo007-live-session-detach-mayak-20261229-2340-01`.
+- Launcher job_id: `b3f1bf17-24e1-47df-ab22-f6e444c1a60e`.
+- Device: Маяк / `desktop`.
+- First readback: `status=queued`, `execution=not_started`, `chat_id=null`; workspace not yet allocated/confirmed. Observe this exact job and do not duplicate.
+- Registry CAS intent and post-start transition are recorded on canonical `main`; registry commit `2c45735617dcbf1b0557b0d87a2d53e528c18c76`.
+- Executor instructions: continue the existing PR #11 branch at exact head `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`, allocate a new keyed empty-patch handoff and touch only the existing handler/test files. Old workspace remains exclusive to the first attempt.
