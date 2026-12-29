@@ -1,3 +1,18 @@
+## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — direct native tool calls only
+
+The owner clarified that the shared RKB CLI itself is the common product tool boundary. OpenCode must call it directly through OpenCode's native custom-tool/plugin API; Gemini and Gemma must call the same CLI directly through their native function-call handlers. Do not place an MCP server or other protocol wrapper between any model provider and the CLI.
+
+For Global Driver/Main:
+- Require native OpenCode tool discovery and invocation from the model's own turn.
+- The tool handler directly invokes the existing shared CLI and returns the unmodified correlated CLI result to that same turn.
+- The current M004 PR #7 Python MCP server is not accepted; it is a prototype of the wrong boundary. Do not merge or use it as a product dependency.
+- Keep the CLI implementation and three-field request contract in RKB-PG-001 / PR #6. Main adapter must not copy or fork the search backend.
+- Verify with a native-tool fake-child contract test locally; later Main Notebook/runtime acceptance remains a separate live execution against the accepted shared CLI and real Dataset-backed passages/source IDs.
+
+This owner correction supersedes lower text that prescribes MCP.
+
+---
+
 ## OWNER REPOSITORY OVERRIDE — 2026-12-28
 
 All RKB Comments product implementation (Main monitor/crawler code, Notebook source/build, OpenCode/Gemini/Gemma adapters, fixtures and tests) belongs in `onedayonemasterpiece/rkb-comment`. `regional-knowledge-base` is a separate upstream RKB product; this investigation may read/reuse its existing database, Dataset, search and shared CLI contracts, but must not place RKB Comments product code or product-specific docs/tests in that repository. The former Main-worktree references below describe historical/runtime evidence only, not an authorized product-code target. The linked implementation child RKB-MAIN-004 has been re-scoped by the new owner override at the top of its packet and is BLOCKED until a clean local `rkb-comment` checkout exists and its original Launcher reservation is reconciled.
