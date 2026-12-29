@@ -77,7 +77,7 @@ def _write_receipt(name: str, receipt: dict) -> None:
     root = Path(directory)
     root.mkdir(parents=True, exist_ok=True)
     (root / name).write_text(
-        json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+        json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
     )
 
