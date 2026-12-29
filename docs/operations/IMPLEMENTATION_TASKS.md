@@ -1,6 +1,6 @@
 # RKB Comments — implementation task registry
 
-**Updated:** 2026-12-29 — RKB-PG-006 BLOCKED by managed-worktree resolver creating wrong-head checkout; owner action requested
+**Updated:** 2026-12-29 — RKB-PG-001 DISPATCHED on primary Kaggle kernel 155273942; Main-004 and PG-006 remain BLOCKED on their distinct runtime/worktree capabilities
 **Canonical location:** GitHub repository `onedayonemasterpiece/rkb-comment`, default branch `main`; always read/write this file and active packets here, without a branch override. Feature-branch copies are non-authoritative.  
 **Scope:** open actionable implementation tasks plus a compact, permanent index of resolved problems and their outcomes for persistent goal `rkb-comments`. This is the single lookup point for both current work and prior decisions; it is not a runtime queue, scheduler, lease, role registry or narrative history log. Detailed evidence remains in each packet, Worklog and linked receipts. The four role owners remain accountable as sponsors; task executors are delegated implementers.
 
