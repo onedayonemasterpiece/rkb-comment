@@ -3304,3 +3304,63 @@ No CLI downloads of the PostgreSQL blob, package installation/publication/build,
 The direct Dataset mount is proven in PG Lab, and separate disposable evidence already proves the latest Dataset can be opened as PostgreSQL 17.11 read-only inside Kaggle (83 catalog rows) but not through the shared CLI and not in kernel 155273942. The primary PG Lab still cannot import the pre-existing RKB search/BGE runtime modules. Product/authority boundary is precise: owner must provide the exact approved artifact reference containing those existing modules, or explicitly authorize ordinary versioned wheel/package distribution and installation into PG Lab. Until one of those is supplied, no safe source export/package install/new runtime operation remains. Do not revive the 252-file exporter, source bundle, `kernel_sources`, restore/parity checks, local DB download or parallel retrieval engine.
 
 Keep `RKB-PG-001` open; no task lifecycle transition, so the canonical task index was not changed. Original Launcher job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` is attempt-level UNKNOWN (`Job not found`), not a task reservation. The PR #6 CLI contract suite remains mocked and is not runtime acceptance. Product goal stays enabled, `goal_done=false`.
+
+
+## 2026-12-29T00:44Z — PG Steward: shared CLI source refreshed onto current canonical main
+
+Window/job: `835053bd-cf48-458c-91da-75e06eec2008`; PG Steward-only role START/TAKEOVER in active Slack thread `1798504879.586849`; evidence writeback START `1798505061.311299`. The current registry was read from default main and remains unchanged because no task lifecycle transition occurred.
+
+### Shared CLI source integration
+
+- Current canonical main at integration time: commit `6233f88acfb794b56c7c8155b834991163ff330f`, tree `8b5fc5b7c2e0f0e9429e762b4a3c274d1d81485a`.
+- Existing PR #6 source branch before refresh: `7a0749da6a27d76a822578923b87008b38bd5b98`.
+- Refreshed branch commit: `3921547108366f910a5d17346d76880310dc80ef`, tree `82a47053e3581c272442ca321d10170bc7707fbf`; parents are current main first and prior PR head second. The branch update used non-force fast-forward with expected previous head.
+- Direct compare current main → branch: `status=ahead`, `ahead_by=7`, `behind_by=0`, merge base exactly `6233f88acfb794b56c7c8155b834991163ff330f`; exactly three added product paths:
+  - `scripts/production/rkb_pg_search_cli.py` — blob `75b9a54b94ba03eb9b89101d4ac61f13dab3ed5a`
+  - `tests/fixtures/rkb_search_model_cases.json` — blob `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`
+  - `tests/test_rkb_pg_search_cli.py` — blob `2917cf4fcacde7553be735b84727a1ac80f5d521`
+- The three blob SHAs are unchanged from the already-tested content. No source lines were edited by this refresh (net production code +0/-0). No local checkout/worktree was switched, no dirty/untracked file was modified, and the upstream `regional-knowledge-base` dirty worktree was not touched.
+
+### Verification boundary / unresolved presentation issue
+
+- Existing focused test receipts for this exact source content: 17/17 pass in 1.39s, job `job_055ab982081c4f19599ec642`; independent 17/17 pass in 0.69s, operation `op_bf79992343094d537acfa472`. These are fixture-backed mock tests (PostgreSQL, upstream RKB fused_search and BGE are mocked), not Dataset-backed query proof.
+- PR #6 remains open/draft/unmerged. The direct current-main compare says only the three product files are added. However, the PR REST metadata still reports old base SHA `225996cc6689575ec858e8572747bb78b87d4fa5`, and the PR-specific changed-file enumeration/patch lists nine historical doc/worklog/task paths as well as the three product paths. This discrepancy is unresolved; do not treat the PR display as reconciled or merge it.
+- For new head `3921547108366f910a5d17346d76880310dc80ef`, the pull_request workflow-runs query returned zero runs and combined statuses returned no checks. The local project root has no `.github` directory. CI/current-base rerun is UNKNOWN, not PASS.
+- A read-only local project probe found `/home/dev/projects/rkb-comment` clean but on the unrelated Main-004 branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` at `fade449786267f5f3a89d6b2dc627755f3076991`. Several additional managed worktrees are registered. No checkout or worktree was switched or modified.
+
+### PG P0 result and next step
+
+Primary PG Lab kernel `155273942` remains at the previously recorded v21 runtime receipt `da3183ab63cffd70d4e8a327200f06732beea0296d1697d3bca1cbbc918f4e19`: latest Dataset mounted/readable, but `psycopg`, `regional_knowledge`/search modules and `bge_kaggle_worker` are absent in Kaggle. No shared-CLI DB query, passage/source ID, locator, or real OpenCode/Gemini/Gemma same-turn call is demonstrated. Previous read-only artifact inventory did not find a runtime package; private/unlisted approved artifact remains UNKNOWN. Next PG action needs the exact approved Kaggle artifact ref or an owner authorization for normal versioned package distribution/install of the existing modules; no exporter, `kernel_sources`, local DB download or parallel retrieval engine.
+
+No Notebook/Kaggle push/run, Dataset or DB mutation, VK write, provider inference, credential read, controller/ACL change, PR merge or deployment. `RKB-PG-001` remains open / `DISPATCHED`; goal remains enabled and `goal_done=false`. Global Driver remains unheld, FIOO is separately held, and FQO was stale at this window's role audit. PG Steward is relinquished in the final Slack RESULT/HANDOFF without successor.
+
+
+## 2026-12-29 — RKB CLI mock-contract continuation: persistent read-only session
+
+This is a focused continuation of the existing RKB PG CLI source work on PR #6; it is not a role claim or task-lifecycle transition.
+
+### Implementation
+
+- Canonical product repo: `onedayonemasterpiece/rkb-comment`; branch `chatgpt/rkb-pg-cli-source-main-20261229`.
+- Branch head after the change: `36817feaab7b3be22cb42800176949e83b4d7b5f`.
+- Corrected `scripts/production/rkb_pg_search_cli.py`: bootstrap used to set only `SET TRANSACTION ... READ ONLY`, which is scoped to the bootstrap transaction. The connection is reused by later `fused_search` calls, so subsequent transactions were not guaranteed read-only. The CLI now also sets `default_transaction_read_only=on` at session scope before the explicit bootstrap transaction, reads both settings back, and rejects the connection unless both are `on`.
+- Updated `tests/test_rkb_pg_search_cli.py`: valid session row now carries both read-only settings; rejection cases include current transaction read-only while session default is off; the subprocess fake returns the same row shape; and a weak-relevance negative-control test asserts that unretained passage/excerpt/locator values and corpus-wide absence are not fabricated.
+- Kept `tests/fixtures/rkb_search_model_cases.json` unchanged because the source observation does not retain an exact weak-hit passage ID, excerpt, or raw locator.
+
+### Exact GitHub state
+
+- PR: https://github.com/onedayonemasterpiece/rkb-comment/pull/6 — open, draft, unmerged.
+- Source blob: `scripts/production/rkb_pg_search_cli.py` = `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`.
+- Test blob: `tests/test_rkb_pg_search_cli.py` = `2d491101098b1cc2ca8659d66ec6b375b1edf298`.
+- Fixture blob: `tests/fixtures/rkb_search_model_cases.json` = `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`.
+- Direct compare to current main `6233f88acfb794b56c7c8155b834991163ff330f`: `ahead_by=9`, `behind_by=0`, exactly three product paths.
+- PR description refreshed to distinguish source-backed mocks from latest-Dataset/Kaggle/Notebook acceptance and to remove the obsolete idea that a missing Launcher job record reserves files or worktrees.
+- Slack CHANGE START and CHANGE RESULT were posted in the existing canonical thread `C0C8RT9JB2P`, root `1798468236.395289`; RESULT ts `1798505345.638239`.
+
+### Verification and remaining boundary
+
+- Prior pre-fix suite receipt: 17/17 (job `job_055ab982081c4f19599ec642`, 1.39s; repeat operation `op_bf79992343094d537acfa472`, 0.69s). These results belong to the previous source, not this head.
+- Updated source: isolated pytest harness against the exact extracted `open_reader()` implementation rerun in this window: **2 passed in 0.09s**. It covers session-default application/persistence and rejection plus connection close when the session default is off.
+- Current test source contains 10 test functions / 19 parametrized cases, but the complete `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` has **not** been rerun against this head. There is no discovered repository CI workflow/run for this path. Do not report the updated 19-case suite as PASS.
+- Mock scope only: psycopg, upstream `fused_search`/QueryFilters and BGE remain mocked. The positive fixture is older live RKB Search/fetch evidence at observed sequence 74618, not a CLI query against the latest Kaggle Dataset. No PG Lab/Kaggle latest-Dataset run or native same-turn OpenCode/Gemini/Gemma call is proven here.
+- No DB/Dataset/Notebook mutation, provider inference, raw credential access, VK write, PR merge or deployment. PR remains draft/open/unmerged. The separate latest-Dataset / Notebook / native-handler integration work is not closed by this mock-contract change.
