@@ -21,8 +21,14 @@ This is the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch
 - Compare: diverged 17 ahead / 209 behind; merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`.
 - Three unchanged contribution blobs: CLI `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`; fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`; tests `2d491101098b1cc2ca8659d66ec6b375b1edf298`. All three paths remain 404 on canonical main at this baseline. Re-read refs and path absence in the adopted worktree immediately before any mutation.
 
+### Latest one-shot dispatch (current)
+- Request_id `rkb-pg006-fresh-worktree-taskref-b4a1dd1e-20261229T1055Z`; Launcher job `2f9a9d5a-0b66-4548-bd35-fc987a6396da`; device Маяк/`desktop`.
+- Dispatch Slack receipt `1798541796.744219`. Immediate status: `QUEUED`, execution `not_started`, no chat_id/chat_url issued yet.
+- This is a new distinct one-shot using the fresh unregistered task_ref `b4a1dd1e-6cc5-4f82-9a9b-99aeef7c4c10`; do not repeat or continue the terminal prior job `b022079f-000d-4758-a4c4-18f38b07d8c2`.
+- Task lifecycle is `DISPATCHED`; wait for this exact job's model start and [TASK CLAIM RKB-PG-006] before treating it as IN_PROGRESS.
+
 ### Lifecycle
-- Task status: READY for one new distinct task-specific one-shot on Маяк/`device_id=desktop`; creator must dispatch in this same window after this packet and READY row are on canonical main.
+- Task status: DISPATCHED. The exact new request/job above owns only fresh managed-worktree creation, PR #6 branch sync and focused test; the first attempt is terminal BLOCKED and preserved below.
 - Sponsor: PG Steward remains accountable for integration/acceptance. A task_ref or task claim does not transfer role ownership.
 - PG-001 remains independently BLOCKED on the Kaggle-pull-to-addressable-Notebook transfer surface; Main, FIOO and FQO are separate.
 - Simplicity: no new service, state/flag, retry loop, cache, queue, gate or recovery path. Net production LOC 0 for this packet correction. No PR/source/Notebook/Kaggle/DB/Dataset/VK mutation. Product `goal_done=false`.
