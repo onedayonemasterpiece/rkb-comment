@@ -6,7 +6,7 @@
 **Linked tasks:** `RKB-FIOO-002` (structured function-call result), `RKB-FIOO-003` (same-turn Gemini/Gemma CLI handler)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `READY`  
+**Status:** `DISPATCHED` — sent/model started; awaiting task-specific Slack claim  
 **Role sponsor:** FIOO; sponsor retains integration and acceptance.  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -77,3 +77,15 @@ Existing mechanism: the same GenerateContent response object already contains `c
 The task is accepted when the preferred-SDK regression proves exact object-identity preservation while keeping opaque signature data out of representations/logs, legacy tuple compatibility remains exact, the focused suite passes, docs/changelog match the API, and the change is read back on the exact PR #1168 head with only allowed paths changed.
 
 This unblocks the mock adapter contract in RKB-FIOO-003, but does **not** prove a live provider request. Final RKB-FIOO-001 acceptance still needs the latest Kaggle Dataset PostgreSQL shared-CLI path, approved live shared-controller model/key eligibility and actual Gemini and Gemma same-turn Dataset-backed passages/source IDs/locators/provenance.
+
+
+## Dispatch record — 2026-12-29
+
+- request_id: `rkb-fioo004-candidate-content-mayak-20261229T0152Z`
+- Launcher job_id: `7422dcca-5aa1-49b5-8de9-9dd5bcfe3fc4`
+- Device: Маяк / desktop
+- Delivery: `SENT` at `2026-12-29T01:53:53.447Z`
+- Chat ID: `6b3312aa-d808-83eb-aaa6-ae528c0549be`; URL: https://chatgpt.com/c/6b3312aa-d808-83eb-aaa6-ae528c0549be
+- Model started: `2026-12-29T01:53:54.874Z`; initial model progress says it is verifying canonical docs, PR head/writer boundary and Slack thread before edits.
+- The executor has not yet posted `[TASK CLAIM RKB-FIOO-004]` in the canonical Slack thread. Keep lifecycle `DISPATCHED` until that exact task claim appears; do not infer FIOO role ownership.
+- One-shot dispatch request is idempotent and must not be duplicated.
