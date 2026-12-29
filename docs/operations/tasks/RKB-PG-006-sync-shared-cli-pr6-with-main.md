@@ -1,3 +1,22 @@
+## CURRENT SPONSOR OVERRIDE — 2026-12-29T11:16Z — new registration still targets Main-004; BLOCKED
+
+This is the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`. It supersedes the 10:53Z sponsor override only for the current attempt; all prior attempts remain immutable history.
+
+### Exact terminal evidence
+- Request `rkb-pg006-fresh-worktree-taskref-b4a1dd1e-20261229T1055Z`; Launcher job `2f9a9d5a-0b66-4548-bd35-fc987a6396da`; chat `6b339569-a52c-83eb-a9af-5769bded907c`; device Маяк/`desktop`.
+- Model started `2026-12-29T11:11:48.936Z`, terminal `model_status=blocked` at `2026-12-29T11:13:17.977Z`. Slack [TASK CLAIM]/[CHANGE START] `1798542741.985919`; terminal [CHANGE RESULT] `1798542791.576369`.
+- Exact operation `op_82788711222b1eb74f58c5d0`: `managed_worktree(create)`, task_ref `b4a1dd1e-6cc5-4f82-9a9b-99aeef7c4c10`; returned `status=ok`, `state=active`, `created=true`, `replayed=false`. The response did not contain a `reused` field. Returned path `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-b4a1dd1e6cc54f829a9b99aeef7c4c10`, generated branch `chatgpt/devcoveer-rkb-comment-b4a1dd1e6cc54f829a9b99aeef7c4c10`.
+- **Incorrect base:** `target_branch=chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229`, `base_sha=fade449786267f5f3a89d6b2dc627755f3076991`, `needs_integration=true`; exact current canonical `main` read by executor was `11f6ee613af568e4f3f26f5f816f4330f7c42af1`.
+- Executor stopped before adopt. It did not inspect the returned worktree, retry, switch, clean or use another checkout. No GitHub blob/tree/commit/ref mutation, PR branch update, local checkout change, source edit, fast-forward or pytest occurred. PR #6 remains OPEN/DRAFT/UNMERGED at `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`.
+
+### Root cause and next action
+The same deployed `managed_worktree(create)` path anchored a **new** task_ref to the currently resolved Main-004 checkout rather than canonical `main`. This is a base-resolution defect, not a CLI test failure or GitHub permission failure. The first attempt's old task_ref reuse was a separate observed failure; this second result shows that merely supplying a fresh UUID does not correct the base. The exact returned worktree is left untouched; no more PG-006 task_ref/create attempts are authorized until the DevCoveer managed-worktree service owner fixes the create base-resolution contract or exposes its existing supported exact-base route. Do not retry create, adopt this registration, or fall back to the Main-004 root.
+
+- Hypothesis: create resolves from the selected project checkout's current HEAD (Main-004) instead of the canonical branch head. Counterargument: a service-level base-selection mechanism may exist but is not present in the create schema used by the executor. Cheapest discriminator: service owner supplies a corrected typed operation/receipt showing a new worktree based on the then-current canonical `main`; no speculative task_ref or alternate checkout.
+- Sponsor remains PG Steward; executor claim did not transfer the role. Task lifecycle is **BLOCKED**. Parent product goal remains `goal_done=false`.
+
+---
+
 ## CURRENT SPONSOR OVERRIDE — 2026-12-29T10:53Z — fresh task_ref after terminal reused-registration result
 
 This is the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`; it supersedes the 10:38Z dispatch as the current attempt and preserves that attempt as immutable evidence.
