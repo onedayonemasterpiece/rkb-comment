@@ -1,3 +1,15 @@
+## CORRECTED DIRECT-TOOL DISPATCH — 2026-12-29 — Маяк only
+
+The corrected native OpenCode custom-tool implementation has been dispatched as a new independent one-shot:
+- request_id: `rkb-main004-direct-native-tool-mayak-20261229-001`
+- job_id: `4c8cd194-a64b-4248-9ea3-1f732c61d512`
+- device: Маяк (`desktop`)
+- latest delivery readback: `QUEUED`, no chat_id, execution not_started.
+- Do not repeat this request; reconcile this exact job only. Queue delay is not a blocker; Launcher is unlimited.
+- The previous M004 job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` is terminal `model_status=done`, but its MCP implementation is not accepted under the owner's corrected architecture.
+
+---
+
 ## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — direct native OpenCode tool; no MCP
 
 This section supersedes every lower section that describes an MCP server, MCP stdio transport, MCP SDK, MCP session, or MCP adapter as the implementation target.
