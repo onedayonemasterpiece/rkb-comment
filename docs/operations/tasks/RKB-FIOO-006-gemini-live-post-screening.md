@@ -114,8 +114,8 @@ Close DONE only when the exact Live model/API/SDK path, text/audio behavior, nat
 - Status: DISPATCHED; one-shot architecture/design investigator on Маяк/desktop.
 - request_id: rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01
 - job_id: eedf5b9b-86aa-406b-b828-1373638c7df5
-- Delivery readback: QUEUED; execution not_started; device Маяк; created 2026-12-29T19:59:51.400Z.
-- chat_id/chat_url: not yet returned; do not invent a URL or repeat the request.
+- Initial delivery readback: QUEUED / not_started at 2026-12-29T19:59:51.400Z. Reconciled same exact job to SENT/model_status=started at 2026-12-29T20:00:41.416Z, device Маяк, chat_id 6b34115b-1738-83eb-bcd0-8834cf4dbf41, chat_url https://chatgpt.com/c/6b34115b-1738-83eb-bcd0-8834cf4dbf41.
+- Exact task-specific Slack claim: 1798574449.713589. Task status is IN_PROGRESS (model started + task claim); FIOO sponsor retains integration/acceptance.
 - Slack thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
 - Dispatch window: user-originated persistent-goal continuation; no recurring Launcher job_id was supplied to the sponsor window.
 - Next: reconcile only job eedf5b9b-86aa-406b-b828-1373638c7df5; await delivery/model start and task-specific [TASK CLAIM RKB-FIOO-006]. Do not mark IN_PROGRESS before the claim appears. The investigator may create and dispatch separately scoped implementation children if design evidence justifies them.

@@ -5444,3 +5444,10 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 - Role sponsor remains FIOO; the task executor does not take role ownership. Initiating user window did not have a Launcher job_id. FIOO-005 remains separate and unchanged.
 - Durable role/start Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798574056232149?thread_ts=1798468236.395289&cid=C0C8RT9JB2P. The new task's executor is instructed to post [TASK CLAIM RKB-FIOO-006] before substantive work.
 - No provider call/spend, raw credential access, code/test/Notebook/PG/controller/DB/Dataset/VK/PR/merge/deployment change. Overall goal_done=false.
+
+## 2026-12-29T20:01:00Z — RKB-FIOO-006 delivery started and task claim observed
+
+- Reconciled exact Launcher request rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01 / job eedf5b9b-86aa-406b-b828-1373638c7df5. Initial status was QUEUED/not_started; later readback is SENT, model_status=started at 2026-12-29T20:00:41.416Z, device desktop/Маяк, chat 6b34115b-1738-83eb-bcd0-8834cf4dbf41, URL https://chatgpt.com/c/6b34115b-1738-83eb-bcd0-8834cf4dbf41.
+- Executor posted exact [TASK CLAIM RKB-FIOO-006] at Slack ts 1798574449.713589. Canonical registry lifecycle therefore advanced DISPATCHED → IN_PROGRESS. No duplicate request.
+- Global Driver independently claimed by job 6acd43a3-4f49-4d86-bf9a-abbf96499d94 at Slack 1798574430.007299; sponsor remains FIOO only. PG Steward and FQO remain unheld.
+- Architecture task remains read-only. No Live API send/spend, secret read, controller, code, tests, Notebook, Kaggle, PostgreSQL, Dataset, VK, PR merge or deployment mutation. goal_done=false.

@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2026-12-29T20:01Z — Gemini Live RKB-FIOO-006 executor claimed and started
+
+- **Role ownership:** FIOO remains held by sponsor window from START Slack 1798574056.232149. Global Driver is independently held by window/job 6acd43a3-4f49-4d86-bf9a-abbf96499d94 (claim Slack 1798574430.007299); do not take or overlap Main. PG Steward remains unheld after 1798570661.990039; FQO unheld.
+- **RKB-FIOO-006 lifecycle:** canonical packet docs/operations/tasks/RKB-FIOO-006-gemini-live-post-screening.md; request rkb-fioo006-gemini-live-post-screening-architecture-mayak-20261229-2035-01; Launcher job eedf5b9b-86aa-406b-b828-1373638c7df5; device desktop/Маяк; delivery SENT; model_status started at 2026-12-29T20:00:41.416Z; chat 6b34115b-1738-83eb-bcd0-8834cf4dbf41, https://chatgpt.com/c/6b34115b-1738-83eb-bcd0-8834cf4dbf41. Task-specific [TASK CLAIM RKB-FIOO-006] Slack ts 1798574449.713589. Registry status IN_PROGRESS.
+- **Scope:** read-only architecture/design for Gemini Live fourth inference mode, not code execution. Executor must resolve Live text input/tool events, output audio drain, shared controller eligibility/accounting, same-process Kaggle-local CLI path, same-turn post-screening contract and any evidence-justified implementation child tasks. No provider send/spend, secret read, Notebook/controller/runtime/DB/Dataset/VK mutation.
+- **Related FIOO-005 remains separate:** job 2e569ced-f201-41a6-9fa3-f2f5a12a605d; do not duplicate or edit it. FIOO-006 has its own new Problem Key and scope.
+- **Global acceptance:** four inference modes and six proof cells; current acceptance is not yet complete. goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T20:00Z — Gemini Live architecture investigation RKB-FIOO-006 dispatched
 
 - **Role ownership (UTC Slack epochs):** Global Driver remains unheld after relinquish Slack 1798573916.816459; next eligible window takes Main P0 only. PG Steward relinquished at 1798570661.990039; PG-001 remains DONE. FIOO is sponsor-held by the current user-originated window from Slack claim 1798574056.232149; FQO unheld. This sponsor window owns FIOO only and does not take Main, PG or FQO.
