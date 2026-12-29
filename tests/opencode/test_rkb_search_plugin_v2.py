@@ -200,6 +200,11 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
         self.assertIn("rkb.local-search-result.v1", transcript)
         self.assertIn("evidence_returned", transcript)
         self.assertIn("result_incomplete", transcript)
+        self.assertIn(PASSAGE_ID, transcript)
+        self.assertIn(SOURCE_ID, transcript)
+        self.assertIn("Die Haupt- und Residenz-Stadt Königsberg in Preußen", transcript)
+        self.assertIn("309", transcript)
+        self.assertIn("317", transcript)
 
 
 if __name__ == "__main__":
