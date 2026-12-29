@@ -62,3 +62,12 @@ Close DONE only when the exact execution topology is supported by source and/or 
 - Before any future executor prompt or code change, read and obey [Devserver simplicity](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md).
 - No implementation in this investigation. If a future implementation task is justified, its prompt must include who notices/how often, the exact observed failure/root component, a single distinguishing test, a small line budget and explicit exclusions.
 - Post [TASK CLAIM RKB-FIOO-005] before substantive execution and [INVESTIGATION RESULT] with the decision, evidence, dissent/UNKNOWNs and child-task disposition.
+
+## Dispatch record — 2026-12-29T19:43Z
+
+- Status: DISPATCHED; one-shot investigation executor, Маяк/desktop.
+- request_id: `rkb-fioo005-provider-runtime-topology-20261229-2139-01`
+- job_id: `2e569ced-f201-41a6-9fa3-f2f5a12a605d`
+- delivery: SENT; exact chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; URL https://chatgpt.com/c/6b340d64-66d4-83eb-9e56-1ba9dca2972f
+- Last delivery readback: execution awaiting_confirmation; task-specific Slack claim not yet observed. Do not mark IN_PROGRESS before `[TASK CLAIM RKB-FIOO-005]` appears in the active thread. Reconcile this exact job only; no duplicate.
+- Sponsor claim: current FIOO role holder/window `6c5faf13-f62a-46fe-a3b0-8842bb87bd39`, Slack `1798573323.974949`.
