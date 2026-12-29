@@ -5,7 +5,7 @@
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — one-shot executor queued; awaiting confirmed delivery  
+**Status:** DISPATCHED — sent/model started; awaiting task-specific Slack claim  
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 

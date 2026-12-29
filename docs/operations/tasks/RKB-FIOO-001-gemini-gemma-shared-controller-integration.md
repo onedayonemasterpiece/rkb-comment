@@ -251,3 +251,10 @@ The new child owns only the product-side, mock-first same-turn function handler 
 - Child Launcher job a9008540-7ceb-4999-9195-54e0d3dd6855 is SENT/model-started in chat 6b330dd7-1de4-83eb-844d-89fcca6905b0 at 2026-12-29T01:33:23.705Z, on Маяк/desktop.
 - Child registry remains DISPATCHED pending its own task-specific Slack claim; no FIOO role claim is inferred.
 - PR #6 shared CLI branch was synced after dispatch. The exact branch head for the adapter executor is now daddeae19ee4548c28427ccb52f0b16b901e64c0, current main 941996ef769e1174eb86d2d6ef81fadd2f435f87; compare 15 ahead / 0 behind, exactly the same three shared CLI paths. Re-read before creating the isolated adapter branch.
+
+
+### RKB-FIOO-003 shared CLI base refresh — 2026-12-29T01:38Z
+
+- The PR #6 branch was synchronized to latest main after task/worklog records: exact current CLI branch head observed before this packet/index commit is 7cf79f771d1f030bac838d36fda85870ff92f9b3.
+- PR #6 base was main@dacab9e11d531cca57f2e950ce18bd531edca575; compare 16 ahead / 0 behind; exactly 3 unchanged source/test/fixture paths; PR open/draft/unmerged and mergeable.
+- FIOO-003 has SENT/model-started chat 6b330dd7-1de4-83eb-844d-89fcca6905b0; exact job a9008540-7ceb-4999-9195-54e0d3dd6855. It remains DISPATCHED pending the executor's own task-specific Slack claim.
