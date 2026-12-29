@@ -3752,3 +3752,29 @@ This records a full-suite verification of the existing PR #6 CLI source after th
 - Task index remains RKB-PG-005 DISPATCHED under the uncertain new request `rkb-pg005-wheel-remote-20261229-0242` / job `fcfd0a2c-66ba-4860-9b2e-30845d18ab9f`; no retry/duplicate. The previous row/packet still say initial QUEUED then Job not found/UNKNOWN.
 - PG-001 and FIOO-004 remain unaccepted; no role takeover or task completion is implied by these relinquishes. No source, package, Notebook, Kaggle operation, DB/Dataset/VK mutation, provider call, credential read, PR merge or deployment occurred.
 - Overall product goal remains incomplete; `goal_done=false`.
+
+
+## 2026-12-29 02:44Z — Global Driver / RKB-MAIN-002 authority boundary
+
+Launcher window/job: 5f631618-7a1e-44d3-84b8-e764ce49d6ac, lane comments, Маяк/desktop. START and task claim Slack: 1798512243.570959 in C0C8RT9JB2P / root 1798468236.395289.
+
+### Exact new observations
+- DevCoveer project resolution: rkb-comment → /home/dev/projects/rkb-comment.
+- Direct typed host_probe inventory, inner observation 2026-12-29T02:44:18.148691Z, status ok, source trusted-server-config, complete=true: host_binding=false, binding_inherited=false; services=[], logs=[], roots=[], health=[], runtimes=[], runtime_files=[], host_files=[], config_presence=[]. This is project-scoped DevCoveer evidence only, not a claim that Kaggle or every host lacks Node/OpenCode.
+- Official DevCoveer Kaggle CLI read-only: kernels status zigomaro/rkb-vk-comments-monitor exit 0 → KernelWorkerStatus.COMPLETE; kernels logs zigomaro/rkb-vk-comments-monitor exit 0. Exact last log-recorded run rkb-vk-monitor-20261227T163630Z; source commit 79f4010ca709f190078fbb9fc2dd221c2682c672; runtime_api_loaded=true.
+- Same logs identify OpenCode CLI v2.6.7, model opencode/big-pickle, runtime kaggle, auth_mode=clean_signed_out, api_key_supplied=false, auth_file_preexisting=false. Last recorded output: candidate_count=4; 28 post decisions (maybe=7, exclude=9, keep=4, triage_error=8); 19 source samples (exclude=7, include=3, review=9). Log explicitly: no VK comments/posts were sent.
+- Earlier v37-only RKB counters are not attributed to this later log read. No new same-turn RKB CLI call, passage ID, source ID or locator is evidenced. Main kernel remains BLOCKED / not RUN-READY: no accepted changed Notebook/launch-intent; no candidate push/run was made.
+
+### Hypothesis, counterargument and discriminating action
+Hypothesis: direct-native integration is still the correct product architecture, but local native-plugin contract testing cannot begin until the already-installed supported runtime is exposed to the rkb-comment DevCoveer project; the actual Kaggle OpenCode process is present but currently logged out. Strongest counterargument: a non-secret owner-managed auth/profile binding or a separate already-installed runtime could exist outside the surfaces inspected here. Cheapest discriminator is read-only exposure of the existing runtime/API/test command to rkb-comment and the existing authorized auth/profile route to Main Kaggle; afterward verify native rkb_search discovery and a real same-turn shared-CLI result.
+
+### Required authority action and disposition
+1. DevCoveer host/runtime administrator or execution-image owner: expose/register an already-installed supported Node + OpenCode native-plugin runtime for project rkb-comment, with exact build, plugin package/API version and existing test invocation.
+2. Owner of the Main Kaggle OpenCode execution/profile binding: make the already-authorized auth/profile route available inside kernel 154177798 without exposing/copying key material.
+No new credential, package installation/upgrade, service restart, MCP boundary, direct-key/controller bypass, provider inference, Notebook no-op, DB/Dataset/VK mutation, PR merge or deployment is authorized or needed for this evidence window.
+
+Canonical-main changes in this window:
+- Main-002 task packet: commit 89a05022bca8d360b814efd6672fa7f401186b79, blob 779cac7b9c798eaaa679110e634a80e7b3f3a81c; includes exact new evidence and authority actions.
+- Task index: RKB-MAIN-002 transitioned IN_PROGRESS → BLOCKED; commit d46fdb903af00f91989e4446351315397d58e810, blob c0ad66f4806b9c7a915211fdd4993edb3ea5a38a. The task is not complete; the external capabilities are required before continuing its native-caller preflight.
+- This root Worklog append is followed by the first CURRENT OVERRIDE update in Handoff.
+No source/test/Notebook/Kaggle push/run/cancel/provider inference/credential/controller/DB/Dataset/VK/ACL mutation; no PR merge/deploy. Overall product remains incomplete; goal_done=false.
