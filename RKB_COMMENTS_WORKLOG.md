@@ -3333,3 +3333,34 @@ Window/job: `835053bd-cf48-458c-91da-75e06eec2008`; PG Steward-only role START/T
 Primary PG Lab kernel `155273942` remains at the previously recorded v21 runtime receipt `da3183ab63cffd70d4e8a327200f06732beea0296d1697d3bca1cbbc918f4e19`: latest Dataset mounted/readable, but `psycopg`, `regional_knowledge`/search modules and `bge_kaggle_worker` are absent in Kaggle. No shared-CLI DB query, passage/source ID, locator, or real OpenCode/Gemini/Gemma same-turn call is demonstrated. Previous read-only artifact inventory did not find a runtime package; private/unlisted approved artifact remains UNKNOWN. Next PG action needs the exact approved Kaggle artifact ref or an owner authorization for normal versioned package distribution/install of the existing modules; no exporter, `kernel_sources`, local DB download or parallel retrieval engine.
 
 No Notebook/Kaggle push/run, Dataset or DB mutation, VK write, provider inference, credential read, controller/ACL change, PR merge or deployment. `RKB-PG-001` remains open / `DISPATCHED`; goal remains enabled and `goal_done=false`. Global Driver remains unheld, FIOO is separately held, and FQO was stale at this window's role audit. PG Steward is relinquished in the final Slack RESULT/HANDOFF without successor.
+
+
+## 2026-12-29 — RKB CLI mock-contract continuation: persistent read-only session
+
+This is a focused continuation of the existing RKB PG CLI source work on PR #6; it is not a role claim or task-lifecycle transition.
+
+### Implementation
+
+- Canonical product repo: `onedayonemasterpiece/rkb-comment`; branch `chatgpt/rkb-pg-cli-source-main-20261229`.
+- Branch head after the change: `36817feaab7b3be22cb42800176949e83b4d7b5f`.
+- Corrected `scripts/production/rkb_pg_search_cli.py`: bootstrap used to set only `SET TRANSACTION ... READ ONLY`, which is scoped to the bootstrap transaction. The connection is reused by later `fused_search` calls, so subsequent transactions were not guaranteed read-only. The CLI now also sets `default_transaction_read_only=on` at session scope before the explicit bootstrap transaction, reads both settings back, and rejects the connection unless both are `on`.
+- Updated `tests/test_rkb_pg_search_cli.py`: valid session row now carries both read-only settings; rejection cases include current transaction read-only while session default is off; the subprocess fake returns the same row shape; and a weak-relevance negative-control test asserts that unretained passage/excerpt/locator values and corpus-wide absence are not fabricated.
+- Kept `tests/fixtures/rkb_search_model_cases.json` unchanged because the source observation does not retain an exact weak-hit passage ID, excerpt, or raw locator.
+
+### Exact GitHub state
+
+- PR: https://github.com/onedayonemasterpiece/rkb-comment/pull/6 — open, draft, unmerged.
+- Source blob: `scripts/production/rkb_pg_search_cli.py` = `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`.
+- Test blob: `tests/test_rkb_pg_search_cli.py` = `2d491101098b1cc2ca8659d66ec6b375b1edf298`.
+- Fixture blob: `tests/fixtures/rkb_search_model_cases.json` = `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`.
+- Direct compare to current main `6233f88acfb794b56c7c8155b834991163ff330f`: `ahead_by=9`, `behind_by=0`, exactly three product paths.
+- PR description refreshed to distinguish source-backed mocks from latest-Dataset/Kaggle/Notebook acceptance and to remove the obsolete idea that a missing Launcher job record reserves files or worktrees.
+- Slack CHANGE START and CHANGE RESULT were posted in the existing canonical thread `C0C8RT9JB2P`, root `1798468236.395289`; RESULT ts `1798505345.638239`.
+
+### Verification and remaining boundary
+
+- Prior pre-fix suite receipt: 17/17 (job `job_055ab982081c4f19599ec642`, 1.39s; repeat operation `op_bf79992343094d537acfa472`, 0.69s). These results belong to the previous source, not this head.
+- Updated source: isolated pytest harness against the exact extracted `open_reader()` implementation rerun in this window: **2 passed in 0.09s**. It covers session-default application/persistence and rejection plus connection close when the session default is off.
+- Current test source contains 10 test functions / 19 parametrized cases, but the complete `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` has **not** been rerun against this head. There is no discovered repository CI workflow/run for this path. Do not report the updated 19-case suite as PASS.
+- Mock scope only: psycopg, upstream `fused_search`/QueryFilters and BGE remain mocked. The positive fixture is older live RKB Search/fetch evidence at observed sequence 74618, not a CLI query against the latest Kaggle Dataset. No PG Lab/Kaggle latest-Dataset run or native same-turn OpenCode/Gemini/Gemma call is proven here.
+- No DB/Dataset/Notebook mutation, provider inference, raw credential access, VK write, PR merge or deployment. PR remains draft/open/unmerged. The separate latest-Dataset / Notebook / native-handler integration work is not closed by this mock-contract change.
