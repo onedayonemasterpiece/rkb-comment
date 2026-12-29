@@ -1,3 +1,13 @@
+## CURRENT PG STEWARD EVIDENCE — 2026-12-29T02:42Z — primary Lab still lacks runtime package imports
+
+- Current temporary PG Steward holder is persistent-goal window `6e77b794-8bb5-44cd-81b0-66ad7bf4e024`, role claim Slack `1798511892.309999` in `C0C8RT9JB2P` / root `1798468236.395289`. Previous PG Steward window `81452c58-4fa9-4af2-bd45-e119507230a1` explicitly relinquished at `1798511143.645369`; this window took the role because no successor was live. No claim is made over the unrelated Main Notebook or FIOO branch.
+- Primary kernel `155273942` / `zigomaro/rkb-pg-opencode-lab`: official Kaggle CLI `kernels status` exit 0 = `KernelWorkerStatus.COMPLETE`; `kernels logs` exit 0. Last embedded probe has `observed_utc_epoch=1798502097.9286342` (2026-12-28T23:54:57.928Z), status `runtime_dependency_or_input_missing`. Latest Dataset `zigomaro/rkb-pg-checkpoints` exists at `/kaggle/input/datasets/zigomaro/rkb-pg-checkpoints`, `base-manifest.json` is readable and the PG blob is 9,315,246,080 bytes. Modules `psycopg`, `regional_knowledge`, `regional_knowledge.kaggle_protocol`, `regional_knowledge.kaggle_search`, and `bge_kaggle_worker` are unavailable. Package installs=0, database mutations=0, Dataset mutations=0.
+- No shared CLI search, actual passage/source IDs, pages/locators or provenance were returned. Kernel status COMPLETE is not Dataset/CLI acceptance. No duplicate run/launch was made.
+- `RKB-PG-005` remains the linked supporting implementation for the observed wheel omission. A new remote-only GitHub branch + existing `.github/workflows/ci.yml` route was registered; task is `DISPATCHED` to a distinct executor under request `rkb-pg005-wheel-remote-20261229-0242` / job `fcfd0a2c-66ba-4860-9b2e-30845d18ab9f`. Initial response QUEUED; later status lookup Job not found; no chat ID is confirmed. Treat this exact delivery as UNKNOWN and do not duplicate. Its prior pre-edit managed-worktree denial is preserved and is no longer a blocker for the remote route.
+- Next: reconcile only the exact RKB-PG-005 Launcher job and its task claim/branch; sponsor verifies wheel/CI before any PG runtime integration. Then continue on the existing primary kernel `155273942` when the required existing modules are importable, using multiple actual read-only shared-CLI searches and source-backed results. No local DB/blob, restore, export, package install on Kaggle, duplicate kernel run, DB/Dataset/VK mutation, PR merge or deployment.
+
+---
+
 ## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — CLI is the shared tool boundary; no MCP
 
 The owner explicitly clarified that the product is one provider-neutral RKB CLI, called directly by the native tool/function handler of each model environment:
