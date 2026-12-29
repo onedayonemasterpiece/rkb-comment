@@ -5584,3 +5584,29 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 - **Main product state:** still BLOCKED / not RUN-READY on kernel `154177798`; last accepted inner run `rkb-vk-monitor-20261227T163630Z`; receipt `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3` records 20 planned RKB queries / 0 actual requests; audit `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd` records 10 `local_rkb_reader_not_bound`. No changed Notebook candidate/launch-intent exists; no no-op push/run. PG-001 remains DONE (separate v23 Dataset-direct 9-passage acceptance and v25 OpenCode same-turn proof), no PG Lab kernel action.
 - **Work performed by this sponsor window:** read-only evidence collection and GitHub lifecycle metadata updates to the existing packet/index only. No DevCoveer source write/test/branch/commit/PR; no Main/PG Notebook or kernel changes; no Kaggle push/run/cancel; no provider/controller/credential, SQL/DB/Dataset/VK/ACL, deployment or merge action. Tests run: 0. Product source diff: 0. `goal_done=false`.
 - **Next action:** reconcile only canonical job `629c29b3-abf5-4404-96bb-40fae4b8fe96`; sponsor verifies exact final source diff, focused pytest receipts, draft PR head/base/changed paths and final worktree. Only after RKB-OPS-001 acceptance/availability should Main-004 receive a distinct task-specific exact-main Source Handoff using its own request ID; Main kernel remains blocked until native OpenCode tool → shared CLI → same-turn passage/source proof and a valid changed Notebook delivery.
+
+
+---
+
+## 2026-12-29T20:45Z–20:48Z — PG Steward / RKB-PG-008 unblock and one-shot dispatch
+
+**Window/job:** `72973677-8da6-4731-a83e-a0d90f62273a` (comments, Маяк/desktop). Took PG Steward only; canonical Slack claim/START `1798577044.885629`. Global Driver remained held by `d89c326a-2c8b-4511-a9f6-ab59b61bbf0a`; FIOO was stale (claim `1798574056.232149`, latest result `1798575511.792249`) and intentionally left for a separate holder; FQO auxiliary.
+
+**Product result:** Reopened the existing `RKB-PG-008` / `pg.shared-cli-stage-timing-diagnostics` P0 after resolving its exact write-workspace blocker. Did not create a duplicate Problem Key or task.
+
+**Fresh workspace evidence:** Live Direct Ops project-action schema `ab20b3a8fe0f7527dc5ebda9a45ec57e9e25f5055e05da5b450e45934ed65d18` exposes `stage_source_handoff` but not `workspace_key`. The earlier handoff path had been auto-GC'd; complete inventory showed it absent. Created a new base-only exact PR #6 handoff:
+- operation `op_121c727201fdf4def71c0c89`; handoff `src_d411afe52b1c1caa2334b269`; selector `handoff:src_d411afe52b1c1caa2334b269`; `reused=false`, empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Exact detached HEAD/base `09da12ccf41f67fffe9550505c9f4fe32f023d33`; cwd `/home/dev/.local/share/openai-codex-mcp/handoffs/src_d411afe52b1c1caa2334b269/worktree`; clean, zero staged/unstaged/untracked; tracked digest `b9e89531aed5b37f0122c93f10a426293155861dab464bff0985d8a22d90188c`.
+- Exact handoff `AGENTS.md` SHA-256 `6563c47884aeb5b5e38d96b26fd17060a327b81dff550ece43f6c8dacf544604`.
+- Existing dirty PG/FIOO workspaces and the protected RKB root were not modified. The new base-only handoff is exclusive to this one child; no second task may share it.
+
+**Canonical lifecycle:** packet and index were updated on GitHub default branch `main`:
+- packet `docs/operations/tasks/RKB-PG-008-shared-cli-stage-timing-diagnostics.md`: READY evidence recorded, then DISPATCHED; dispatch commit `5a1405d8abeb6e286e6134f8683db6b5f79530df`, blob `50d990f5a1c05802689b530e15946db932e6dec5`.
+- index `docs/operations/IMPLEMENTATION_TASKS.md`: PG-008 DISPATCHED row; commit `ccddb77e252a0375efaebdad34b8d2f92a7899e0`, blob `b128ddbb2b6564cbe255a83149ec260013ba3eca`.
+- current Handoff updated to include this PG role/task state; commit `d79b9f8d9ee00cc3637c9df0e19d43e3f83ebab8`, blob `fe59dfeaed4c25404505d5d6b41bad45d4659e13`.
+
+**One-shot child:** request `rkb-pg008-stage-timings-mayak-20261229-2047-01`; job `c53ab53a-8224-4c09-9cae-0b17791f8404`; initial Launcher receipt `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`; device desktop/Маяк. The prompt specifies only two write paths (`scripts/production/rkb_pg_search_cli.py`, `tests/test_rkb_pg_search_cli.py`), exact baseline pins and original fixture, fixed 2.0-second deadline, pass-through of existing `stage_timings` only, success/partial-timeout regression, focused pytest, OPEN/DRAFT/UNMERGED PR. It includes the mandatory Devserver simplicity skill. It forbids Notebook/Kaggle/PG/DB/Dataset/provider/controller/credential/VK/merge/deployment actions. Require model start and task-specific Slack `[TASK CLAIM RKB-PG-008]` + `[CHANGE START]` before IN_PROGRESS. No duplicate or retry; old attempt IDs preserved.
+
+**No false completion:** sponsor source edits 0; tests 0; branches/commits/PRs 0; product code diff 0. No Notebook, Kaggle, DB/Dataset, provider/controller, credential, VK, ACL, merge or deployment side effect. Task is DISPATCHED only, not IN_PROGRESS/DONE. `goal_done=false`.
+
+**Next:** reconcile only job `c53ab53a-8224-4c09-9cae-0b17791f8404`; once its exact delivery/model start and Slack claim appear, sponsor reviews exact two-file diff, 2.0-second contract, focused tests and draft PR readback. Main remains BLOCKED/not RUN-READY; Global Driver's separate RKB-OPS-001 remains IN_PROGRESS on the DevCoveer tool repository; FIOO remains a distinct stale P0 for the next eligible holder.
