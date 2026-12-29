@@ -4530,3 +4530,35 @@ Recurring-goal window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, �
 - Final sponsor RESULT/HANDOFF and PG Steward relinquish posted in canonical thread `C0C8RT9JB2P`, root `1798468236.395289`, message ts `1798539315.152689`: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798539315152689?thread_ts=1798468236.395289&cid=C0C8RT9JB2P.
 - The same task remains BLOCKED on the unexposed isolated file-transfer surface; no implementation, Notebook edit, provider call, database query or mutation occurred. `goal_done=false`.
 - Canonical readback refs: registry commit `04c5ff54285dba60c49e26466403a787bc41e1cd`; packet commit `145176fc704edadc12aeb9d0db2824d7bb05cd7a`; prior Worklog entry commit `67bcbf9412863e51091c41e05cbfe3fd71cc952e`; Handoff override at that point commit `ca560b047dd60dd7651944602973af74ffbd95e8`.
+
+
+## 2026-12-29T10:20Z — PG Steward RKB-PG-006 post-PR #193 capability reconciliation — window dffb3905-8629-43e2-8791-def13ec39449
+
+### Result and role
+- Working result: reconciled the exact PR #6 target and the currently deployed DevCoveer managed-worktree contract. No clean, tool-addressable checkout exists at the target PR branch/head, so the existing RKB-PG-006 remains BLOCKED. No new task or child dispatch.
+- PG Steward only: START/TAKEOVER Slack ts 1798539640.903649; final RESULT/HANDOFF/relinquish ts 1798539863.353729 in C0C8RT9JB2P / root 1798468236.395289. Global Driver, FIOO sponsor and FQO were not taken.
+
+### Exact GitHub state
+- PR #6: OPEN / DRAFT / UNMERGED, GitHub mergeable=false; branch chatgpt/rkb-pg-cli-source-main-20261229; head 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b.
+- Current default main SHA d1a8812d37a01223770ebc9c4d8728a25431e309. Fresh compare: diverged, 17 ahead / 199 behind; merge base 29fea1832579a460cd12f16f71e60c7815ac47ec. Exactly three added paths: scripts/production/rkb_pg_search_cli.py (+248), tests/fixtures/rkb_search_model_cases.json (+171), tests/test_rkb_pg_search_cli.py (+446).
+- No Git branch write, PR update, test, or CI run.
+
+### Exact DevCoveer contract and workspace state
+- Read Devserver simplicity skill, blob dbc6271eecf2ba12a261bdcf6f009424cc432412.
+- Current project-probe schema digest c9b8faa24ffbf7634302508b8f2f46557603d7ed8cca4dbada11ebc45f27ba57; project-action schema digest ab20b3a8fe0f7527dc5ebda9a45ec57e9e25f5055e05da5b450e45934ed65d18.
+- managed_worktree contract: create takes task_ref only and branches from canonical checkout HEAD; adopt attaches an already registered worktree after validating exact path/branch/HEAD. create expected_branch/expected_head is obsolete and unsupported.
+- Read-only project_probe at 2026-12-29T10:20:56.188690Z found 8 physical worktrees; only /home/dev/projects/rkb-comment is tool_addressable. It remains dirty-preserved Main-004 branch chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229 at HEAD fade449786267f5f3a89d6b2dc627755f3076991, tracked digest 968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930, with existing untracked Main outputs untouched. source_handoff_list count=0.
+- Existing task-ref managed-worktree status operation op_1fb7af96a50ee8e8c1095d13 remains active, but is the generated Main-004 branch at fade449..., dirty=false / target_dirty=true; it is not the PR #6 checkout and must not be deleted/adopted/switched/reused.
+- These results support a concrete isolated-workspace capability boundary. They do not prove GitHub permission failure or test failure.
+
+### Owner action and next step
+- Corrected owner action posted to active Slack thread at ts 1798539818.716309, replacing stale request 1798535120.239849: expose/register a clean existing checkout already at exact PR branch/head and make it addressable by supported adopt, with read-only path/branch/HEAD/clean proof.
+- Once available, refresh PR/main refs, use a new distinct one-shot on Маяк/desktop, non-force sync latest main into PR #6, run exact focused command pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider, and retain OPEN/DRAFT/UNMERGED. Preserve expired prior job e0396595-46da-412e-851a-e750f9feac9f and terminal pre-claim BLOCKED job e856d1b8-5d20-4540-b749-dd0d88cf97c1/chat 6b3376ce-0f5c-83eb-bda3-959a99aac27a; do not retry either.
+- PG-001 remains independently BLOCKED on the pull-to-addressable isolated edit/push file-transfer surface. Full shared-CLI/Dataset/model-turn outcome remains incomplete.
+- Safety: no Main-004 checkout changes, source or Notebook changes, tests, Kaggle push/run, PG startup/query, DB/Dataset/VK mutation, provider call, credential/controller/ACL changes, PR merge or deployment. Tests NOT RUN; net production LOC 0; goal_done=false.
+
+### Canonical default-main writes
+- PG-006 packet update commit: 6105dc09489f0621433311619ec7f41b2e7fb5a4; content blob: e006c5b066b6ae61e7e673e955fdf70b9eba7ef2.
+- Handoff update commit: 82f24efaab51ff59067622e8ad38a2ec71275ba2; content blob: 92754651ff33e7bc682c7e6a0057ce008e1b216c.
+- This Worklog append is committed below by the current GitHub Contents API update.
+
