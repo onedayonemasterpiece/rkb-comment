@@ -5782,3 +5782,22 @@ The current task packet/index were updated on default branch `main` to replace t
 
 **Window accounting**
 - No code source file, Main Notebook, PG Notebook, Kaggle run/push/cancel, provider call, credential/controller/ACL, SQL/DB/Dataset/VK, PR merge/deployment mutation by this window. Supporting implementation itself is not done until M004 executor posts/finishes; all Main/four-provider acceptance remains outstanding. goal_done=false.
+
+
+## 2026-12-29T21:33–21:35Z — FIOO-007 child completed + independently verified; Main-004 dispatched
+
+**RKB-FIOO-007 — child result and verification**
+- Launcher request/workspace_key `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`; job `f41b8398-8de2-4ed0-85e2-4697d2a45b53`; chat `6b342567-e0d4-83eb-acc1-14ab8dca3d25`; model terminal done `2026-12-29T21:33:12.233Z`.
+- Executor CHANGE RESULT Slack `1798579988.320889`.
+- Commit/head `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`, remote branch readback same; exact base `cd0c9384d60f316c5a47a7f4188ad3d590198951`; PR #11 OPEN/DRAFT/UNMERGED. Exactly two paths: handler blob `4c3739f32be7c97c92701a9914d708debb017a76` / SHA256 `5903c72c665a16dc8f84d36c47c17b45f7154db47a09b73a3821b67c141dc365`; test blob `69a9c85b13998097ce8911abbecc176b68b82d84` / SHA256 `a1390f524d560f0c7c609ecb0e483fb1b99a703f36c519559f291e4dd44f2bb5`.
+- Production net +105 LOC, under 120 budget. Executor focused test operation `op_38db75d18213386bc0b3a2ea`: 1 passed, exit 0.
+- Independent read-only source/diff/hash check was completed in the assigned handoff. Independent rerun of `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider` operation `op_1e428f0d1ebb76df8486a4b6`: 1 passed, exit 0. Final worktree clean; digest `95dbd3e90101330bb50a902eadf06b6ee959a2c2dff82ed784d1db0e594a0807`.
+- Canonical index/packet lifecycle moved to VERIFY; packet verification commit `62cc596413e7d4188a7c844a193d8b944ab467e3`, blob `ff05e4d58708295618109993d298657520de1d90`; registry transition commit `93d6218a7c0e4304c76a0fbe83ecf60ac48fb0d6`, blob `4f88dfd71a021949ec587ae8b042f3c7d89dda3b`.
+- FIOO sponsor retains acceptance and must review PR #11 and §6 keep/delete table. No real Gemini Live/provider/controller/runtime/Dataset acceptance is claimed. No merge/deploy. Owner notification Slack `1798580132.208579`.
+
+**RKB-MAIN-004 — one-shot dispatch**
+- Existing PG Lab v25 result Slack `1798570661.990039` supplied positive mock native OpenCode + live Dataset→PostgreSQL→shared CLI same-turn evidence; exact candidate has three tested files/blobs as recorded in M004 packet. Do not wholesale merge the old divergent branch.
+- Canonical task transitioned READY → DISPATCHED by Global Driver CAS and exact one-shot: request `rkb-main004-opencode-native-v2-mayak-20261229-2132-01`, job `24aa43ba-416d-4edb-bc42-6c3b8586e946`, chat `6b342720-40fc-83eb-95bc-2fb5bfaa96a1`, desktop/Маяк; delivery SENT, model started `2026-12-29T21:33:32.186Z`. No executor task claim/CHANGE START was yet observed at this Worklog update; therefore status is DISPATCHED, not IN_PROGRESS. No duplicate/continuation with a new request ID.
+- Before source writes, executor must fetch fresh current `rkb-comment/origin/main` (last owner read was `c5b35e7c6c56e6055d4bdaf156ad5f9a9a337d31`; local tracking is stale), allocate exclusive keyed handoff with this exact request_id, and port ONLY the three PG Lab v25-tested plugin/test/fixture blobs. No PG CLI, MCP, whole-branch merge, Notebook/Kaggle/provider action.
+- M004 packet dispatch commit `27af1f7c1e4659defc8c654cb737f80a5493e534`, blob `e435e7f601897aedf1b9341418daa810d38a25c9`; Handoff current override commit `e75bf8796b817f437ee1410c4a46dfd6c89adfbc`, blob `d5251e9dc831119cebb8369218c3b562776cbcc5`.
+- Main kernel 154177798 still needs its own real v2.6.7 same-turn result and Notebook/product acceptance. Supporting child port/PR does not close Main or overall RKB. `goal_done=false`.
