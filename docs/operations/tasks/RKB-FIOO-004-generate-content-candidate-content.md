@@ -6,7 +6,7 @@
 **Linked tasks:** `RKB-FIOO-002` (structured function-call result), `RKB-FIOO-003` (same-turn Gemini/Gemma CLI handler)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `DISPATCHED` — sent/model started; awaiting task-specific Slack claim  
+**Status:** `IN_PROGRESS` — executor posted the task-specific Slack claim  
 **Role sponsor:** FIOO; sponsor retains integration and acceptance.  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -89,3 +89,5 @@ This unblocks the mock adapter contract in RKB-FIOO-003, but does **not** prove 
 - Model started: `2026-12-29T01:53:54.874Z`; initial model progress says it is verifying canonical docs, PR head/writer boundary and Slack thread before edits.
 - The executor has not yet posted `[TASK CLAIM RKB-FIOO-004]` in the canonical Slack thread. Keep lifecycle `DISPATCHED` until that exact task claim appears; do not infer FIOO role ownership.
 - One-shot dispatch request is idempotent and must not be duplicated.
+
+- Task-specific Slack claim: `1798509303.880179`. Executor owns only the four permitted provider-client/docs/test paths on the existing PR #1168 branch; no source edits had begun at the time of claim. The FIOO sponsor retains integration and acceptance.
