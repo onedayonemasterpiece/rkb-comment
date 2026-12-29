@@ -1,0 +1,110 @@
+# RKB-FIOO-007 — mock-first Gemini Live screening handler over the shared RKB CLI
+
+**Task ID:** RKB-FIOO-007  
+**Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
+**Task type:** SUPPORTING_CODE  
+**Priority:** P0  
+**Status:** READY — registered on canonical main; one-shot dispatch follows in this creation window  
+**Role sponsor:** FIOO  
+**Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
+**Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
+**Related implementation baseline:** RKB-FIOO-003 / PR #8 (read-only dependency; do not edit its branch or files)  
+**Product repository:** onedayonemasterpiece/rkb-comment
+
+## Observable outcome and concrete root gap
+
+For one candidate post, a mockable Gemini Live session adapter must:
+1. send the post as discrete text to an already-open Live Interactions session;
+2. accept the model-originated native `function_call` for `rkb_search`;
+3. invoke the existing RKB CLI directly using the already implemented child-process protocol;
+4. correlate the child response with the fresh CLI `invocation_id`;
+5. send the matching `function_result` with the original Live `call_id` and tool name;
+6. return the same Live turn's strict post-screening decision, including exact evidence references.
+
+The root gap is the missing Live event-loop adapter. The provider-neutral CLI and GenerateContent adapter already exist as source on the separate PR #6/#8 branches; this task must reuse them, not fork the process protocol or retrieval.
+
+## Ownership and boundary
+
+- FIOO sponsor retains integration and product acceptance.
+- This executor owns only one Live session event-handler module and its focused mock test.
+- It does **not** create an SDK client, create/authenticate a real provider session, read keys, call the provider, or integrate the Google controller. Those are currently unproven and remain with the FIOO sponsor/controller owner.
+- This task does not establish that the handler can run in Kaggle. FIOO-005 remains the independent runtime topology investigation; do not edit, wait on, or duplicate that task.
+- No changes to PR #6, PR #8, PR #1168, FIOO-002, FIOO-004, shared controller, CLI schema/search, Notebook, PostgreSQL, Dataset, Kaggle or VK.
+
+## Exact source baseline and isolated worktree
+
+- Repository: `onedayonemasterpiece/rkb-comment`.
+- Implementation branch: `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229`.
+- Exact source base: PR #8 current head `cd0c9384d60f316c5a47a7f4188ad3d590198951` (PR #8 is open/draft/unmerged at dispatch time).
+- Reuse the provider-neutral CLI at `scripts/production/rkb_pg_search_cli.py` and the already implemented process helpers in `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` (`_start_cli`, `_cli_search`, `_close_cli`, and argument validation). Do not copy or reimplement those helpers.
+- Allocate a **new clean task-bound DevCoveer worktree** for `project="rkb-comment"` and this exact branch/base. Do not use, switch, clean, stash or adopt the preserved project root or any other task's worktree. Record the actual worktree path and initial `git status`/HEAD in the result. If no supported task-bound clean worktree can be allocated, stop before edits and report that precise capability boundary.
+- The canonical task registry and this packet remain on `main`; the implementation branch is not a registry substitute.
+
+## Ordered implementation
+
+1. **[CHANGE START]** Post the task-specific claim and exact base/worktree readback before the first source edit. Confirm branch `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229` is exactly at `cd0c9384d60f316c5a47a7f4188ad3d590198951` and the new task worktree is clean.
+2. Add only `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and `tests/test_rkb_gemini_live_rkb_cli_screening.py`.
+3. Define a narrow injected Live-session Protocol. The caller supplies an already-open session configured with the `rkb_search` function declaration; this task must not instantiate `google.genai`, call `interactions.create`, resolve credentials, or connect to a real endpoint.
+4. Send the one-post text using the Live SDK session's documented text form (`await session.send(post_text)`). Do not send `input.audio.append`, PCM, fake microphone data or VAD signals.
+5. Handle exactly one supported `function_call` named `rkb_search`. Validate its `query` and optional `source_ids` using the existing PR #8 validation helper. Reuse the existing CLI child helpers directly; each CLI request must contain exactly `query`, `source_ids`, `invocation_id`, where the CLI helper supplies a fresh UUID and validates the echoed UUID. The Live `call_id` is separate and must not replace `invocation_id`.
+6. Send a manual Live `function_result` with the exact originating `call_id` and `name`, `is_error=false`, and the actual CLI JSON response as `result`. Do not manufacture evidence or substitute mock data in production code.
+7. Collect only final model transcript text (`source="model"`, `transcription_type="final"`). Drain/ignore `output.audio.append` without storing or playing it. Treat `output.audio.stop` as an audio-stream boundary only. After `interaction.status_update.status == "idle"`, call `session.complete()` and continue receiving until `interaction.completed`; do not treat disconnect/detach as server-side completion.
+8. Parse and validate the model's compact JSON screening decision:
+   - `substantive_subject: boolean`
+   - `rkb_evidence_supports_useful_comment: boolean`
+   - `reason: non-empty concise grounded string`
+   - `evidence_refs: [{source_id, passage_id, locator}]`
+   Evidence refs must be an exact subset of the passage/source/locator tuples returned by this invocation's CLI result. If there was no tool call or no supporting returned evidence, the result must not claim evidence-backed comment support and must have no evidence refs. A non-substantive subject cannot claim RKB support.
+9. Close/release the injected session context and CLI child on both success and failure. Do not add retries, polling, another call loop, persistent session state or fallback paths.
+
+## One distinguishing test
+
+One focused mock test must drive the complete boundary:
+
+`post text → fake Live session receives text → native function_call(call_id) → fake direct CLI child receives exact three-key request with fresh UUID → child echoes UUID and golden RKB evidence → adapter sends matching function_result(call_id,name) → fake session emits final model JSON decision with only exact fixture passage/source/locator refs → idle → complete → completed`.
+
+Assert:
+- the actual direct child helper path is used (inject a fake CLI process; do not fake a higher-level retrieval result);
+- request keys are exactly `query`, `source_ids`, `invocation_id`;
+- `invocation_id` is a fresh UUID and exact child-response correlation succeeds;
+- Live `call_id` is echoed unchanged in `function_result` and is not used as the CLI UUID;
+- final evidence refs are verified against the returned fixture-backed CLI result;
+- no audio bytes are accumulated, no provider/network client is constructed, and no second tool invocation/retry occurs;
+- completion uses `idle` → `session.complete()` → `interaction.completed`.
+
+The test is mock/fixture acceptance only. It must not be described as real Gemini Live, controller, Kaggle, PostgreSQL or Dataset acceptance.
+
+## Production LOC budget
+
+Target **≤120 net production LOC** across the one new handler file. Add no new runtime dependency. If the required validation demonstrably exceeds this budget, stop and request sponsor review before expanding it.
+
+## Devserver simplicity review (§6 keep/delete table)
+
+| added element | concrete failure it handles (observed) | existing mechanism checked and why it is not enough | kept / deleted |
+|---|---|---|---|
+| One Live event adapter | There is no product handler for Live `function_call` → direct RKB CLI → matching Live `function_result`. | PR #8 `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` handles GenerateContent `function_calls` and candidate Content roundtrip; those are not Live Interactions JSON events. | Keep one injected Live session handler; no Google client construction. |
+| Reuse of the existing CLI helpers | Tool results must come from the same shared process, with a fresh CLI UUID and response correlation. | PR #8 `_start_cli` / `_cli_search` / `_close_cli` already implement the process and exact three-field JSONL protocol. | Reuse them directly; delete any copied CLI process/JSONL implementation. |
+| One-call fail-closed boundary | This is one candidate post; unexpected additional tool calls must not silently become an unbounded tool loop. | Live event stream can emit multiple calls; no existing post-screening handler bounds them. | Keep one supported `rkb_search` call; fail closed on unknown or additional calls. |
+| Strict result/ref validation | The post-screening decision must not cite invented or unrelated passages. | CLI output contains actual passage/source/locator tuples, but no existing Live screening-result schema checks the model response against them. | Keep minimal schema/subset validation; delete any extra filter, ranking or policy layer. |
+| Text-only ingress and discarded audio | User requested text input and no microphone simulation; output audio has no product use. | The Live Interactions SDK accepts discrete text input; audio chunks can be ignored without a playback/persistence path. | Keep text send and discard; delete PCM generation, mic/VAD, audio buffers, recording and playback. |
+
+## Explicit non-goals
+
+No real provider call/spend; raw key, `.env` or `.env.production` reads; auth-token minting; controller/alias/model-registry/quota/limit changes; second limiter/controller; direct SDK/client creation; remote bridge, MCP, HTTP sidecar or alternate transport; copied CLI or search algorithm; retry/poll/session registry/queue/cache; local PG/Dataset; SQL/DB/Dataset writes; VK writes; Notebook edits; Kaggle push/run/cancel; PR merge/deploy; changes to FIOO-005 or active FIOO-002/004/PR #1168 scopes.
+
+## Acceptance and handoff
+
+- **PASS (mock only):** the single distinguishing test above passes on the exact final commit, with exact production/test blob SHAs and test command/exit code recorded.
+- **NOT ACCEPTANCE:** mock success does not establish model eligibility, controller admission/accounting, API-key scope, usage/cost policy, runtime co-location or real same-turn Dataset-backed evidence.
+- **Later live acceptance prerequisites:** FIOO sponsor must first obtain safe redacted confirmation that the shared controller authorizes `gemini-live-1` for the intended Google project/key alias/quota scope and defines one session's create/mark-sent/usage_update/finalize semantics; FIOO-005 must establish an already-supported process in which Live handler and CLI can directly reach the Kaggle-mounted Dataset PostgreSQL. No implementation here may bypass these prerequisites.
+- Preserve UR-025 and every current triage filter/exclusion unchanged.
+- Report source/branch/worktree/test evidence and explicit UNKNOWNs to the FIOO sponsor; do not merge or deploy.
+
+## Required prerequisite and executor instructions
+
+Before any design or child prompt, read and obey the exact Devserver Simplicity skill:
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+This task is code change work. The executor must post **[CHANGE START]** before the first edit and include the exact base SHA/worktree in that message. Use the one distinguishing test above. Net production LOC target is ≤120. The §6 keep/delete table above is mandatory and must remain in the task result.
+
+The executor must not self-expand into the controller/session creation or Kaggle runtime path. If the clean task-bound worktree or any read-only base precondition fails, stop before editing and report the exact evidence and smallest owner capability needed.
