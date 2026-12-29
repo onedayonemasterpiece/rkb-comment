@@ -6,6 +6,18 @@ A misrouted RKB Comments job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` (`rkb-main00
 
 Keep the separate owner correction intact: Launcher is unlimited; `Job not found` is not a reservation, duplicate lock or task-wide blocker. Parallel/repeated jobs are permitted, but for RKB Comments they all target Маяк/desktop.
 
+## HARD PROJECT BOUNDARY — RKB Comments is its own project
+
+RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
+
+For **every** RKB Comments operation through a DevCoveer tool that accepts a project selector — including project/source inspection, host/runtime inspection, direct operations, task start/continuation, tests/builds/Git actions and Kaggle CLI — pass the exact selector `project="rkb-comment"`. Never inherit a default or infer the project from a similar name, a historical task, a Dataset owner, or a library being reused. For every `kaggle_cli` call use `project="rkb-comment"`; check the returned `project` and `cwd` are exactly `rkb-comment` and `/home/dev/projects/rkb-comment` before relying on its result.
+
+`onedayonemasterpiece/regional-knowledge-base` and `/home/dev/projects/regional-knowledge-base` are a separate upstream project, **not** the RKB Comments workspace, parent project, default checkout, worktree base, execution cwd, or destination for comments source, Notebook, adapters, tests, operational packets, logs or generated artifacts. A matching substring in the product names does not create repository ownership. The only shared input explicitly in scope is the published Kaggle Dataset/database; selected algorithms or design decisions may be reused only as documented dependencies/ideas, without moving RKB Comments execution or product files into the upstream project.
+
+If a task genuinely requires a read-only fact from the upstream repository, treat it as a separately scoped upstream read, state why it is necessary, and return to `rkb-comment` for all RKB Comments changes and execution. This narrow exception does not authorize an upstream project selector for routine RKB Comments work. If a DevCoveer operation cannot target `rkb-comment`, stop at that exact capability boundary and report it; **never fall back to `regional-knowledge-base`**.
+
+The verified route is `kaggle_cli(project="rkb-comment")` → `cwd=/home/dev/projects/rkb-comment` → authenticated Kaggle profile `zigomaro`. Both existing RKB Comments kernels were successfully status-read through this route on 2026-12-29.
+
 # RKB Comments — window lifecycle and execution reliability
 
 ## CURRENT OWNER OVERRIDE — 2026-12-28 — compact Slack startup + Dataset-direct multi-provider scope
