@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** IN_PROGRESS — exact Launcher delivery, model start, task claim and CHANGE START verified; FIOO sponsor retains integration/acceptance.  
+**Status:** VERIFY — executor implementation and independent focused-test/source checks passed; FIOO sponsor acceptance remains outstanding.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -180,4 +180,33 @@ The earlier native-task-bound worktree blocker is resolved. The DevCoveer Source
 - Executor posted `[TASK CLAIM RKB-FIOO-007]` and `[CHANGE START]` together at Slack `1798579598.489939`, confirming exact workspace/base/digest and two-file scope.
 
 Lifecycle: IN_PROGRESS. Reconcile only Launcher job `f41b8398-8de2-4ed0-85e2-4697d2a45b53`. Do not dispatch another attempt, use another workspace, or touch PR #8/FIOO-005/controller/Kaggle/PG/Dataset scope. FIOO sponsor retains integration and acceptance.
+
+
+
+## Executor result and independent verification — 2026-12-29T21:34Z
+
+**Executor result (child implementation only):**
+- Launcher request / workspace key: `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`
+- Job: `f41b8398-8de2-4ed0-85e2-4697d2a45b53`; chat `6b342567-e0d4-83eb-acc1-14ab8dca3d25`; model finished `2026-12-29T21:33:12.233Z`.
+- Result Slack: `1798579988.320889`.
+- Workspace: `handoff:src_9cf7ce2925e7496c25462183`.
+- Branch: `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229`.
+- Exact base: PR #8 source head `cd0c9384d60f316c5a47a7f4188ad3d590198951`.
+- Commit/head: `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`; remote branch head independently read as the same SHA.
+- Exactly two allowed paths:
+  - `scripts/production/rkb_gemini_live_rkb_cli_screening.py`, Git blob `4c3739f32be7c97c92701a9914d708debb017a76`, content SHA-256 `5903c72c665a16dc8f84d36c47c17b45f7154db47a09b73a3821b67c141dc365`.
+  - `tests/test_rkb_gemini_live_rkb_cli_screening.py`, Git blob `69a9c85b13998097ce8911abbecc176b68b82d84`, content SHA-256 `a1390f524d560f0c7c609ecb0e483fb1b99a703f36c519559f291e4dd44f2bb5`.
+- Production net change +105 LOC (budget ≤120).
+- PR #11: https://github.com/onedayonemasterpiece/rkb-comment/pull/11 — OPEN / DRAFT / UNMERGED, base/head exact as above; changed_files=2; PR #8 untouched.
+- Executor focused test: `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider` — exit 0, 1 passed, 0.10s; operation `op_38db75d18213386bc0b3a2ea`.
+- Full mock path checked: post text → native `rkb_search` function call → shared CLI helper + mocked child → exact three-key request and UUID correlation → matching Live `function_result` → exact fixture evidence refs → idle → complete → completed. It asserts call_id/UUID separation, one child call, discarded audio and no SDK/provider construction.
+
+**Independent sponsor-side verification (Global Driver; not product-role acceptance):**
+- Pre-test readback: exact HEAD/branch as above, clean staged/unstaged/untracked state; tracked digest `95dbd3e90101330bb50a902eadf06b6ee959a2c2dff82ed784d1db0e594a0807`.
+- Handler SHA-256 readback: `5903c72c665a16dc8f84d36c47c17b45f7154db47a09b73a3821b67c141dc365`, 5,055 bytes.
+- Test SHA-256 readback: `a1390f524d560f0c7c609ecb0e483fb1b99a703f36c519559f291e4dd44f2bb5`, 5,537 bytes.
+- Independent rerun of the exact focused command: exit 0, **1 passed in 0.05s**, operation `op_1e428f0d1ebb76df8486a4b6`.
+- Post-test readback: same commit/head, clean staged/unstaged/untracked; tracked digest unchanged at `95dbd3e90101330bb50a902eadf06b6ee959a2c2dff82ed784d1db0e594a0807`.
+
+**Disposition:** move task lifecycle to VERIFY. The FIOO sponsor still must explicitly review PR #11, the §6 added-element table, exact scope and mock-only acceptance boundary, then ACCEPT or REJECT. Do not mark DONE, merge or deploy before that disposition. No real Gemini Live/provider/controller/Kaggle/PG/Dataset acceptance is claimed.
 
