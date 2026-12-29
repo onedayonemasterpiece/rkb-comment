@@ -71,3 +71,31 @@ Close DONE only when the exact execution topology is supported by source and/or 
 - delivery: SENT; exact chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; URL https://chatgpt.com/c/6b340d64-66d4-83eb-9e56-1ba9dca2972f
 - Last delivery readback: execution awaiting_confirmation; task-specific Slack claim not yet observed. Do not mark IN_PROGRESS before `[TASK CLAIM RKB-FIOO-005]` appears in the active thread. Reconcile this exact job only; no duplicate.
 - Sponsor claim: current FIOO role holder/window `6c5faf13-f62a-46fe-a3b0-8842bb87bd39`, Slack `1798573323.974949`.
+
+
+## Sponsor reconciliation — 2026-12-29T22:15Z — executor delivery UNKNOWN; local CLI co-location confirmed, controller placement unresolved
+
+**Sponsor window:** recurring comments job `9f97877c-7811-4e54-b636-e8bd9e1f207d`, FIOO-only role claim Slack `1798582332.390219`, heartbeat `1798582375.972769`. This is a sponsor evidence update, not an executor task claim and not a task status transition.
+
+### Exact existing dispatch reconciliation
+
+- Original request `rkb-fioo005-provider-runtime-topology-20261229-2139-01`, Launcher job `2e569ced-f201-41a6-9fa3-f2f5a12a605d`, chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; most recent exact status remains SENT / execution unconfirmed. Current compact Slack root contained sponsor claim `1798573323.974949`, but no executor-owned `[TASK CLAIM RKB-FIOO-005]` or investigation result.
+- One read-only reconcile of that exact job: request `rkb-fioo005-reconcile-20261230-window-9f97877`, job `95c6f45d-109b-4a21-8035-e121a7fae52e`; result `reconcile_status=sent`, `reconcile_evidence=unconfirmed`, message “Exact conversation is not uniquely available; no tab was opened or focused.”
+- One read-only open of its exact chat ID: request `rkb-fioo005-open-20261230-window-9f97877`, job `7e2cf930-2065-459f-9fcb-71342a8b2a54`; state OPENED; message explicitly says no prompt submitted and no model response read.
+- One read-only reply read: request `rkb-fioo005-read-20261230-window-9f97877`, job `14d475da-fc78-46ac-9320-979b85492b34`; terminal `needs_review`, `reply_text=null`, `last_user_text=null`, error “Frame with ID 0 was removed; tab unavailable.” No original prompt resend, no continuation and no duplicate child.
+- **Disposition:** preserve row as DISPATCHED. Delivery is SENT; actual model execution, executor claim and investigation answer remain UNKNOWN. Do not mark IN_PROGRESS/DONE or clear the intent from sponsor evidence alone.
+
+### Additional source-level topology evidence (read-only)
+
+1. RKB-FIOO-003 is DONE only for mock-first adapter behavior. RKB Comments PR #8 is OPEN/DRAFT/UNMERGED, current head `cd0c9384d60f316c5a47a7f4188ad3d590198951`, base shared CLI PR #6 head `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`, mergeable=true. The handler is dependency-injected with `GoogleAIClient.generate_content_structured_async`; it does not instantiate an SDK client or controller. It starts the adjacent shared `rkb_pg_search_cli.py` via `subprocess.Popen`, sends the exact JSONL request fields `query/source_ids/invocation_id`, matches the returned invocation UUID, and feeds the actual CLI result into the same model turn. Mock focused suite: 5 passed; no provider request, Dataset/Kaggle runtime, CI or deployment is proven.
+2. `events-bot-new/main/google_ai/client.py` blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156` defines `GoogleAIClient` as an in-process Python client initialized with an injected `supabase_client` and `secrets_provider`. Its standard request/accounting lifecycle is `google_ai_reserve → google_ai_mark_sent → provider → google_ai_finalize`. The legacy `generate_content_async` contract returns `(text, UsageInfo)`. This source read establishes no network callback service or remote CLI executor. PR #1168 on events-bot-new is OPEN/non-draft/unmerged at head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`; only four approved paths changed. Sponsor review reports exact-head mocked client suite 87 passed, operation `op_f6b0f47297c48c6d73bfe567`; provider-path audit CI run `52430248738` failed with `unapproved=18` confined to two unchanged Kaggle notebook paths outside the PR diff, and separate job `162187626767` failed at final-ingestion contract. Exact-base audit baseline is absent; the workflow is not green and this is not a live request.
+3. **Runtime inference:** a direct local subprocess call means the Google/Gemma native handler and CLI executable need to be co-located in the Kaggle runtime/filesystem that can open the mounted Dataset, unless an already-supported in-scope execution path proves otherwise. The injected GoogleAIClient must also be constructible in that runtime with existing shared controller and secret-provider context. This is a placement requirement from the existing code path, not authorization for a new bridge.
+
+### Remaining UNKNOWNs and cheapest discriminator
+
+- Does the existing PG Lab Kaggle runtime contain/import the supported `GoogleAIClient` / structured GenerateContent client and its existing Supabase + secret-provider setup? Does it see the six owner-confirmed key aliases through the current secure issuance route and its configured project/model quotas? No raw env inspection and no direct-key checks.
+- Can that client issue Gemini and hosted Gemma standard GenerateContent requests from inside the Kaggle-side handler while preserving the original native candidate Content and returning the CLI function result into that same turn?
+- Cheapest safe discriminator: locate an existing, already-authorized Kaggle-side client construction/runtime receipt or exact supported deployment source; correlate it to the same PG Lab runtime and alias-only controller metadata. Do not send live inference until eligibility/accounting is actually established. If the code/runtime has no existing surface, report the exact capability owner and boundary; do not design HTTP/MCP/remote CLI/sidecar, copy the Dataset, or add a new controller.
+- Gemini Live is optional under the latest owner correction; no RKB-FIOO-007/PR #11 action is needed to satisfy standard Gemini/Gemma text acceptance.
+
+No source edits, provider calls/spend, secret reads, controller changes, Notebook/Kaggle operation, SQL/DB/Dataset/VK mutation, PR merge or deployment occurred in this sponsor reconciliation. Overall product remains `goal_done=false`.
