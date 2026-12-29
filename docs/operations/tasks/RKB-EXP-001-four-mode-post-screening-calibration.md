@@ -70,7 +70,7 @@ Do not select a winning mode based only on response speed, successful HTTP statu
 - A common screening input/output contract and prompt-equivalence rules.
 - A denominator-backed metrics table and decision/stop criteria.
 - An experiment execution plan that names which live provider routes remain UNKNOWN and the required controller eligibility before any call.
-- Evidence-backed implementation follow-ups, if any, registered as separate tasks only after the experiment design identifies a concrete root component and acceptance test.
+- List evidence-backed implementation deltas and distinguishing tests for RKB-PIPE-001. Do not register implementation tasks in this investigation; the architecture synthesis creates justified development tasks after comparing all research outputs.
 
 ## Explicit non-goals and safety
 
