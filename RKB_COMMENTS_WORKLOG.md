@@ -5628,3 +5628,12 @@ The first one-shot created in this window did not deliver. Exact request `rkb-pg
 - Current Handoff updated with corrected job + failed pre-delivery history; commit `abdc96fb78a4eea3da058250584e4ae9bd36a2c1`, blob `67775551ecb6c365e7c22d6862112fb7897f14b1`.
 
 Slack failure/dispatch correction was posted at `1798577443.603749`. Original workspace proof and initial READY/dispatch records remain intact. Sponsor made no product source changes; tests=0; product code diff=0; PR=0. No Notebook/Kaggle/PG kernel/DB/Dataset/provider/controller/secrets/VK/ACL/merge/deployment action. Overall `goal_done=false`.
+
+
+### RKB-PG-008 corrected job — delivery and model start confirmed (2026-12-29T20:51:43Z)
+
+- Exact Launcher job `839d1403-bde4-4ef5-ba8f-e1715cfecf13`, request `rkb-pg008-stage-timings-mayak-20261229-2051-02`, changed to `SENT`; model_status `started`; execution `started`; model_started_at `2026-12-29T20:51:43.877Z`; chat `6b341d53-a0bc-83eb-a29b-0e5390ce80a6`; URL https://chatgpt.com/c/6b341d53-a0bc-83eb-a29b-0e5390ce80a6; Launcher message confirms: New chat created via Send button. Reasoning mode enabled and verified.
+- Last model progress: “Starting RKB-PG-008. Will verify canonical main packet, Devserver simplicity, exact exclusive handoff state before any write.”
+- Full current Slack thread was re-read through 795 messages after dispatch; no `[TASK CLAIM RKB-PG-008]` or `[CHANGE START RKB-PG-008]` was present at readback. Thus task lifecycle remains `DISPATCHED`, not `IN_PROGRESS`, despite delivery/model start. No code change/test/branch/PR is evidenced yet.
+- Canonical packet updated with exact sent/start/chat receipt: commit `1ed723a839a3b39ca457ea642cffb5ca67d352aa`, blob `26e685fea2f40242e0ac3f8428b9858a90c5f9ee`. Canonical index row remains DISPATCHED, with same exact IDs: commit `4f062df475e2c4f1c6ff5a1f9ce1846693afe18e`, blob `c4a657c6ee3bcfa749002dbe1a2aebb40bcc72f8`. Current Handoff updated: commit `2b0fb350749d4e0cd249e744c74ead0a6f095d94`, blob `10bbedadddb4e57cb46aa6e3bfad6d880da1c07a`.
+- Next sponsor action: reconcile only this exact job and wait for evidence-bearing task claim/CHANGE START before marking IN_PROGRESS or accepting source changes. No further retry/duplicate. The first attempt `c53ab53a-8224-4c09-9cae-0b17791f8404` remains a proven not-sent BLOCKED attempt.
