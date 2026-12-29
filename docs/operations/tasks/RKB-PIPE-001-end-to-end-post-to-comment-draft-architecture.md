@@ -5,7 +5,7 @@
 **Normalized problem:** The product needs one integrated, evidence-backed architecture and implementation roadmap covering collection through post screening, comment-thread analysis and owner-reviewable comment/reply drafts.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** READY — scheduled synthesis after the bounded research tasks  
+**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — scheduled synthesis after the bounded research tasks  
 **Role sponsor:** Global Driver (Product Value Owner accountability)  
 **Related tasks:** RKB-MAIN-002/004; RKB-PG-001; RKB-FIOO-001–006; RKB-EXP-001; RKB-VK-001; RKB-DRAFT-001; RKB-LIVE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
@@ -94,3 +94,17 @@ DONE only when the integrated architecture, stage contracts, metrics, test/accep
 The user-level outcome is a shortlist containing original posts and useful evidence-backed proposed comments/replies. Every stage must reuse the simplest existing mechanism that achieves it. Do not introduce new states, queues, retry loops, caches, modes or checks without an observed gap. Before any later implementation prompt, read:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 and state the person-level need, concrete failure/root, one distinguishing test, net lines and what is deliberately not added.
+
+
+## Launcher dispatch record — 2026-12-29
+
+- request_id: rkb-pipe001-end-to-end-architecture-mayak-20261230-0030-01
+- job_id: 45f253a2-22a3-490e-b218-bb7a54dfd1a7
+- device: desktop / Маяк
+- scheduled_at (Europe/Tallinn): 2026-12-30T00:30:00+02:00
+- scheduled_at (UTC): 2026-12-29T22:30:00Z
+- delivery at dispatch: QUEUED
+- model_status: not_started
+- chat_id / chat_url: not yet assigned; do not infer delivery or model start
+- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
+- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
