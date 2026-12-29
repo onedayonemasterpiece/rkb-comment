@@ -1,3 +1,31 @@
+## CURRENT SPONSOR UPDATE — 2026-12-29T10:20Z — PR #6 is now 199 behind main; exact-head checkout unavailable
+
+This update supersedes the older worktree-create instructions and corrects the stale 141-behind baseline above. The task remains the same RKB-PG-006 / Problem Key pg.shared-cli.pr6-stale-main-branch; status remains BLOCKED. No duplicate task or executor was created.
+
+### Fresh GitHub refs
+- PR #6 remains OPEN / DRAFT / UNMERGED; GitHub currently reports mergeable=false.
+- Exact PR branch/head: chatgpt/rkb-pg-cli-source-main-20261229 @ 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b.
+- Current canonical main from GitHub default branch: d1a8812d37a01223770ebc9c4d8728a25431e309.
+- Fresh compare: diverged, 17 ahead / 199 behind; merge base 29fea1832579a460cd12f16f71e60c7815ac47ec.
+- The PR contribution remains exactly three added files: scripts/production/rkb_pg_search_cli.py (+248), tests/fixtures/rkb_search_model_cases.json (+171), tests/test_rkb_pg_search_cli.py (+446). No branch write, PR update or test was performed.
+
+### Current supported DevCoveer workspace contract and readback
+- Read Devserver simplicity skill before any change/prompt; skill blob remains dbc6271eecf2ba12a261bdcf6f009424cc432412.
+- Current project_probe schema digest: c9b8faa24ffbf7634302508b8f2f46557603d7ed8cca4dbada11ebc45f27ba57. Current project_action schema digest: ab20b3a8fe0f7527dc5ebda9a45ec57e9e25f5055e05da5b450e45934ed65d18.
+- The deployed managed_worktree contract after DevCoveer PR #193 is: create accepts task_ref only and creates a generated task branch from the canonical checkout's current HEAD; adopt only binds an already registered worktree after exact path/branch/HEAD validation. Passing expected_branch/expected_head to create is not a supported operation.
+- Read-only project_probe at 2026-12-29T10:20:56.188690Z found 8 physical worktrees, but only /home/dev/projects/rkb-comment is tool_addressable=true. That root is the preserved Main-004 checkout: branch chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229, HEAD fade449786267f5f3a89d6b2dc627755f3076991, tracked workspace digest 968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930, clean=false due preserved untracked Main evidence. Do not modify, switch, clean or stash it.
+- source_handoff_list returned count=0.
+- Existing task-ref managed-worktree status operation op_1fb7af96a50ee8e8c1095d13 remains active but points at generated Main-004-based branch and HEAD fade449786267f5f3a89d6b2dc627755f3076991, dirty=false / target_dirty=true. It is not the PR #6 worktree. Do not delete, adopt, switch or reuse it.
+- No exact PR #6 branch/head checkout is currently tool-addressable. Therefore this is a real isolated-workspace capability boundary, not a GitHub permission or test failure.
+
+### Corrected owner action / lifecycle
+- Updated owner request posted in canonical thread at Slack ts 1798539818.716309: expose/register an existing clean worktree already at exact PR branch/head so supported adopt can address it, and provide read-only path/branch/HEAD/clean verification. This replaces the obsolete request at 1798535120.239849, which assumed create could honor expected_branch/expected_head.
+- Keep this same task BLOCKED. Do not use the unsupported create arguments, the wrong Main-004 worktree, GitHub Git Data as an unapproved substitute, or any alternate path not already authorized by the task.
+- After the owner exposes a clean addressable exact-head worktree: refresh main and PR refs; post CHANGE START; dispatch one new distinct Маяк/desktop one-shot; non-force sync current main into this PR branch; run pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider; sponsor verifies exact tested branch HEAD/compare and keeps PR OPEN/DRAFT/UNMERGED.
+- Prior attempts remain historical: request 6ecbc416-e83e-41db-a4a3-3f7b5877da09 / job e0396595-46da-412e-851a-e750f9feac9f expired before delivery; corrected request rkb-pg006-pr6-sync-mayak-20261229-0900-5d4fb21a / job e856d1b8-5d20-4540-b749-dd0d88cf97c1 / chat 6b3376ce-0f5c-83eb-bda3-959a99aac27a reached terminal BLOCKED before claim/source write. Do not retry either.
+- This window performed no source or Notebook change, branch/PR write, pytest/CI, Kaggle push/run, PG startup/query, DB/Dataset/VK mutation, provider call, credential/controller/ACL change, merge or deployment. Tests: NOT RUN because the exact isolated worktree is not available. Net production LOC: 0. No new state, flag, retry, queue, cache, service or recovery mechanism was added.
+- Overall product acceptance remains open; goal_done=false.
+
 # RKB-PG-006 — Synchronize the shared RKB CLI PR #6 with canonical main and validate the exact integrated source
 
 **Task type:** SUPPORTING_CODE  
