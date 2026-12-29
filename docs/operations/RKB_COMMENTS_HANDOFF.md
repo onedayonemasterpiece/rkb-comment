@@ -1,3 +1,12 @@
+## CURRENT OVERRIDE — 2026-12-29 — corrected M004 direct-native-tool dispatch
+
+- Corrected M004 one-shot request: `rkb-main004-direct-native-tool-mayak-20261229-001`; job `4c8cd194-a64b-4248-9ea3-1f732c61d512`; device Маяк (`desktop`).
+- Exact Launcher readback after creation: `QUEUED`, no chat_id, execution `not_started`. Do not repeat; observe this exact job. Queue wait is not a blocker because the Launcher is unlimited.
+- This replaces the previous M004 MCP implementation attempt as the next execution action. Previous job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` finished, but its MCP design is unaccepted; corrected architecture is native OpenCode custom tool → shared RKB CLI directly.
+- Owner architecture decision and all provider-specific boundaries are recorded immediately below and in the canonical task packet/index. Product goal stays incomplete.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29 — shared RKB CLI is called directly; MCP is not required
 
 Owner architecture correction broadcast in the canonical Slack thread at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798503116971579.
