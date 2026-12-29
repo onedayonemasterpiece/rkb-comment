@@ -92,12 +92,19 @@ async def test_same_turn_preserves_original_candidate_and_correlates_golden_cli_
 
     assert len(client.requests) == 2
     assert all(request["model"] == model for request in client.requests)
-    declarations = client.requests[0]["generation_config"]["tools"][0]["function_declarations"]
-    assert client.requests[0]["generation_config"]["automatic_continuation"] is False
+    first_config = client.requests[0]["generation_config"]
+    declarations = first_config["tools"][0]["function_declarations"]
+    assert first_config["automatic_continuation"] is False
+    system_instruction = first_config["system_instruction"]
+    assert "one rkb_search query if sufficient" in system_instruction
+    assert "all independent RKB searches in your first response" in system_instruction
+    assert "multiple calls only for distinct evidence needs" in system_instruction
+    assert "synthesize the answer" in system_instruction
     assert len(declarations) == 1 and declarations[0]["name"] == "rkb_search"
     assert set(declarations[0]["parameters"]["properties"]) == {"query", "source_ids"}
     assert declarations[0]["parameters"]["required"] == ["query"]
     second_config = client.requests[1]["generation_config"]
+    assert second_config["system_instruction"] == system_instruction
     assert second_config["tool_config"]["function_calling_config"]["mode"] == "NONE"
     assert second_config["automatic_continuation"] is False
     second_prompt = client.requests[1]["prompt"]
@@ -179,7 +186,10 @@ async def test_no_tool_call_uses_one_generation_and_never_starts_cli():
     assert result.cli_results == ()
     assert result.usage == (usage,)
     assert len(client.requests) == 1
-    assert client.requests[0]["generation_config"]["automatic_continuation"] is False
+    first_config = client.requests[0]["generation_config"]
+    assert first_config["automatic_continuation"] is False
+    assert "system_instruction" in first_config
+    assert "one rkb_search query if sufficient" in first_config["system_instruction"]
     assert starts == []
 
 

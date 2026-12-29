@@ -11,6 +11,11 @@ from typing import Any, Callable, Mapping, Protocol, Sequence
 from uuid import UUID, uuid4
 
 _MISSING = object()
+_SYSTEM_INSTRUCTION = (
+    "Use one rkb_search query if sufficient; otherwise issue all independent RKB searches in your first response, "
+    "with multiple calls only for distinct evidence needs. After their combined results arrive, synthesize the "
+    "answer without further searches."
+)
 _TOOL = {"function_declarations": [{
     "name": "rkb_search",
     "description": ("Search historical RKB sources and return passages with source IDs and locators. "
@@ -124,7 +129,11 @@ async def rkb_googleai_rkb_cli_tool_turn(
         first = await client.generate_content_structured_async(
             model=model,
             prompt=contents,
-            generation_config={"tools": [_TOOL], "automatic_continuation": False},
+            generation_config={
+                "tools": [_TOOL],
+                "system_instruction": _SYSTEM_INSTRUCTION,
+                "automatic_continuation": False,
+            },
         )
         usage.append(_field(first, "usage"))
         calls = _field(first, "function_calls", ()) or ()
@@ -160,6 +169,7 @@ async def rkb_googleai_rkb_cli_tool_turn(
             prompt=contents,
             generation_config={
                 "tools": [_TOOL],
+                "system_instruction": _SYSTEM_INSTRUCTION,
                 "tool_config": {"function_calling_config": {"mode": "NONE"}},
                 "automatic_continuation": False,
             },
