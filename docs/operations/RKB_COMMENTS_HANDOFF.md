@@ -12,7 +12,7 @@ CURRENT OVERRIDE — 2026-12-29T02:45Z — Main passed to successor; PG/FIOO/FQO
   - PG-001 runtime evidence: commit `fbee9bb008ce4f4e646fb8a1d71fdb39acebebcb`, blob `0a89b4a70c282f9d1294151b5c86307efd46839e`.
   - FIOO-004 sponsor reconciliation: commit `2aac971780ad26a6fb9414d2c70306d3cc5195ca`, blob `ed70b322437cb8ff0c83b68c7058ef16550b535f`.
   - Main-002 corrected runtime evidence: commit `ea3c83e01136d0d77a4641eb77dbc7fc61b948a9`, blob `8aa2d4548dc3bf8716578193bc48279f5644fbf3`.
-  - Root append-only Worklog: commit `02831f2e123a02e6354bd82846b25a0ad3f28349`, blob `0121eb6e44fad74ab08289a365b9d542a86416f6`. A final role-release entry follows this Handoff update.
+  - Root append-only Worklog including final role-release entries: commit `52e9d229790cafb4bb5420253d2085bce17a3cbb`, blob `29213540f234c8fd8b844dea779b6b4ec4f9ac7c`.
 - The preceding window performed no source/runtime/Notebook/Dataset/DB/VK/provider/credential/controller mutation, package install, PR merge or deployment. Overall product result remains incomplete; `goal_done=false`.
 
 ---
