@@ -7,7 +7,7 @@ CURRENT OVERRIDE — 2026-12-29T04:06Z — PG Steward readback confirms Dataset 
 - **Counterargument / next action:** a separate owner-managed approved artifact path may exist outside the checked Actions artifact list and kernel output inventory. The owner can identify that path or authorize the wheel above; that is the cheapest discriminator. Until then, no safe same-kernel CLI execution path is evidenced.
 - **Global Driver / Main cross-task state:** Main kernel `154177798` remains `BLOCKED / not RUN-READY` from the last independent readback: inner run `rkb-vk-monitor-20261227T163630Z` COMPLETE, but no native same-turn `rkb_search`, no Dataset-backed passage/source evidence and no accepted changed Notebook candidate/launch-intent. Next action remains DevCoveer host/runtime admin exposing the already-installed supported Node/OpenCode native-plugin runtime with exact versions/test invocation, and Main Kaggle profile owner exposing the existing authorized auth/profile route without credential disclosure. This PG window did not touch Main.
 - No code/test/Notebook changes, Kaggle push/run/cancel, package install, wheel transfer, DB/Dataset/VK mutation, provider invocation, credential/controller/ACL change, PR merge or deployment. `goal_done=false`.
-- Root Worklog append: pending readback for the commit produced in this same update sequence.
+- Root Worklog append: commit `e9627ddc483f80176573c99421ea9e28895cb1c2`, blob `d9ea4f34ea402816a7213dc9f23f22b9cd8f6e1b` (written to canonical main; readback follows).
 
 ---
 
