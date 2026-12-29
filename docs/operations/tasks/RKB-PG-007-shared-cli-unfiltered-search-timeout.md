@@ -5,9 +5,18 @@
 **Parent:** `RKB-PG-001` (`pg.stagec.latest-mounted-dataset`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (the live Dataset-backed CLI currently fails two of three ordinary searches)  
-**Status:** DISPATCHED  
+**Status:** IN_PROGRESS  
 **Role sponsor:** PG Steward (current recurring-goal window)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+
+
+## Current executor claim — 2026-12-29T15:06Z — IN_PROGRESS
+
+- Exact one-shot request: `rkb-pg007-fused-search-timeout-mayak-20261229-1628-01`; Launcher job `d70dc705-14a3-40f7-84e4-b37a1bf5b4f4`; chat `6b33cc13-efb0-83eb-ae5c-2b42564ef7c0`; device Маяк/desktop.
+- Launcher read: `SENT`, `model_status=started`, `model_started_at=2026-12-29T15:05:06.034Z`; task-specific Slack `[TASK CLAIM RKB-PG-007]` at `1798556756.503049` and `[CHANGE START — RKB-PG-007]` at `1798556768.437709`.
+- This satisfies the exact transition condition from DISPATCHED to IN_PROGRESS. Executor owns only the two paths already defined above. PG Steward sponsor remains `cb56c615-2c6b-4b30-a878-194d03832433`; sponsor observes this exact job and accepts source/test/PR evidence before returning to Kaggle.
+- No retry or duplicate dispatch. No Notebook/Kaggle/DB/provider/credential/VK/ACL/merge/deployment scope is transferred to this executor.
 
 ## Product outcome and observed defect
 
