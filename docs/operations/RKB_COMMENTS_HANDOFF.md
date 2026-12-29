@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2026-12-29T01:15Z — Main native-plugin runtime scope refined; no target runtime registered
+
+- Persistent-goal window/job: `1903e1ed-1a44-4153-a67e-6e3afe398ab9`, lane `comments`, device Маяк/desktop; `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. Global Driver role claim `1798506705.966829`; RKB-MAIN-002 investigation task claim `1798506925.054559`.
+- Role audit: Global Driver is held by this window only. PG Steward relinquished at `1798506598.173789`; FIOO relinquished at `1798505853.001279`; FQO remains unheld after `1798503729.695919`. This window does not take PG, FIOO or FQO.
+- Main `154177798`: last documented run is terminal COMPLETE; no changed compatible Notebook/launch-intent exists; no model-originated RKB CLI passage/source result. Main is not RUN-READY; product path remains BLOCKED/incomplete.
+- Exact DevCoveer target probe for `rkb-comment` at `2026-12-29T01:14:11.587992Z`: `host_binding=false`, with no project-registered services, roots, runtimes, runtime files or host files. Git checkout is clean but on the obsolete PR #7 branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` / HEAD `fade449786267f5f3a89d6b2dc627755f3076991`; do not reuse or edit it.
+- A separate service exists under `codex-devcoveer-mcp`: `opencode-devcoveer.service` active, PID `3909194`, executable `/home/dev/.opencode/bin/opencode`, loopback listener `127.0.0.1:4097`. This does not register that runtime to `rkb-comment` or prove the Main Kaggle runtime is compatible.
+- Installed plugin manifest/type reads through the registered roots returned `not_found`; absolute path denied; loopback health returned 401. No auth was attempted. Current executable version and installed package exports remain UNKNOWN. Official docs distinguish V1 `tool()` / `@opencode-ai/plugin` from V2 `Plugin.define` / `@opencode/plugin`, and state V1 object entrypoints are supported since 1.18.29: https://opencode.ai/docs/build/plugins/migrate-v1/ . This is API-shape evidence only, not a local version confirmation.
+- Main investigation hypothesis: blanket “no OpenCode service anywhere” was incorrect, but the actual `rkb-comment` target has no registered host runtime; Main Kaggle runtime remains a separate unobserved environment. Next discriminator: make the already-installed Node/OpenCode runtime and package metadata available read-only to the `rkb-comment` project binding, then inspect the Main Kaggle process from inside its own runtime. No installation or service restart.
+- Do not modify the old M004 branch, PR #7, PG-owned PR #6/CLI/kernel `155273942`, FIOO files/controller/PR #1168 or FQO filters. No code/tests/packages, provider calls, Kaggle action, Notebook/DB/Dataset/VK mutation, secrets/ACL, PR merge or deploy in this window. `RKB-MAIN-002` remains `IN_PROGRESS` investigation; `RKB-MAIN-004` remains `BLOCKED`; no task-index lifecycle change.
+- The previous PG P0 distribution boundary remains in the next Handoff override below; its owner-directed next action is unchanged. No overall product acceptance claimed.
+
+---
+
 CURRENT OVERRIDE — 2026-12-29T01:09Z — PG P0 runtime distribution boundary
 
 - Persistent-goal window/job: `9cec6fb4-d30a-421c-845e-c2ec82a7296c`, lane `comments`, device Маяк/desktop; `goal_done=false`. Canonical active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. PG Steward takeover claim `1798506136.588649`, task claim `1798506257.914419`; latest PG evidence heartbeat `1798506540.409999`.
