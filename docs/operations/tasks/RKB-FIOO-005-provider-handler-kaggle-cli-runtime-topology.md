@@ -173,3 +173,34 @@ This is a FIOO sponsor evidence update, not an executor TASK CLAIM and not a tas
 - The exact remaining discriminator is a supported read-only receipt for PG Lab kernel `155273942` showing `google_ai` importability, presence of the existing secure-input mechanism, alias names/presence flags only, and dedicated shared-limiter configuration presence/readiness. Never expose secret values, reserve quota or send a provider request merely to test presence.
 - **Owner action required:** provide an already-generated, supported read-only PG-Lab runtime/configuration receipt with only presence/alias metadata, or authorize the existing Kaggle `kernels.get` output-read capability for the connected Kaggle identity so those current output receipts can be inspected. Do not add a new service, transport, permission bypass, secret export, Notebook cell or credential mechanism.
 - Until that existing read surface is available, this sponsor window cannot establish exact PG-Lab secure runtime readiness and cannot safely proceed to Gemini/Gemma live function-call acceptance. Overall product remains `goal_done=false`.
+
+
+## Sponsor evidence update — 2026-12-30 — filtered official output retrieval stopped before content
+
+This is a FIOO sponsor evidence update, not an executor TASK CLAIM and not a lifecycle transition. RKB-FIOO-005 remains DISPATCHED.
+
+### Exact new discriminating attempt
+
+- Window/job: 1faaa2f5-8979-4cec-8acd-cbb3d643427e; FIOO-only sponsor START/TAKEOVER Slack 1798585448.095489.
+- Used the already authenticated official DevCoveer Kaggle CLI route (project rkb-comment, profile zigomaro) and its supported kernels output --file-pattern option to request only three existing small receipts from zigomaro/rkb-pg-opencode-lab: pg_direct_open_receipt.json, rkb_opencode_native_tool_receipt.json and rkb_pg_cli_search_receipt.json. Destination: unique temporary path /tmp/rkb-fioo005-1faaa2f5. No Dataset or database file was requested.
+- Exact operation returned exit code 1, empty stdout and stderr [Errno 122] Disk quota exceeded; no receipt bytes were returned. The error occurred in the local DevCoveer CLI output destination before contents were delivered. This is not a Kaggle runtime error and does not prove that packages, secure inputs, aliases or limiter configuration are absent.
+- No retry and no local disk/cleanup/storage investigation. No raw secret values, provider request/reservation, Notebook edit/push/run, Dataset/DB/SQL mutation or permission/ACL change.
+
+### Reconciliation of the one existing FIOO-005 executor
+
+- Original request/job/chat remain rkb-fioo005-provider-runtime-topology-20261229-2139-01 / 2e569ced-f201-41a6-9fa3-f2f5a12a605d / 6b340d64-66d4-83eb-9e56-1ba9dca2972f. Original status remains SENT / execution unconfirmed; no executor-owned TASK CLAIM or terminal investigation result is evidenced. Keep canonical state DISPATCHED; do not resend or continue.
+- One read-only read_reply was issued to the exact known chat using request rkb-fioo005-readreply-1faaa2f5-20261230; read job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 returned QUEUED on initial and subsequent status reads. No reply content is available. Do not duplicate the read request; reconcile this exact read job only.
+
+### Code-side sponsor review — no branch writes
+
+- RKB Comments PR #8 remains OPEN / DRAFT / UNMERGED at cd0c9384d60f316c5a47a7f4188ad3d590198951; its focused mock adapter suite passed 5 tests (operation op_3e486cb474e895d5a2be3ed4). Its Gemini/Gemma turn handler expects an injected structured GenerateContent result, passes the original opaque candidate Content object through unchanged and returns correlated shared-CLI function responses in the same model turn.
+- Provider-client candidate is external events-bot-new PR #1168, OPEN / not draft / UNMERGED at f4b3da1c322fa6e5e734f3986b7922263bcc31cd, based on main@b4730f870f83738fe6d0d1d2ce00df1d21b52855, exactly four permitted paths. Current head supplies ordered function-call metadata and the exact first candidate Content object by identity, while the legacy API remains a two-item tuple. Compare f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2 → f4b3da1c322fa6e5e734f3986b7922263bcc31cd is 5 commits / 0 behind / exactly those four paths; google_ai/client.py delta is +23/-2 = +21 net production LOC, within FIOO-004's +30 child budget.
+- Exact-head focused client tests have two independent mock-only receipts: 87 passed in 1.10s (operation op_f6b0f47297c48c6d73bfe567) and 87 passed in 1.55s (operation op_7f53e60498a1c4ae689ed1e1). No live provider request was made.
+- CI is not green. Run 52430248738, python-ci job 162187627145, fails at the provider-path audit: 1,268 files scanned; approved_gateway=10, approved_dependency_probe=3, allowlisted_debt=0, unapproved=18. All 18 hits are in two unchanged notebooks outside the four PR paths: kaggle/GuideExcursionsMonitor/guide_excursions_monitor.ipynb and kaggle/TelegramMonitor/telegram_monitor.ipynb. No exact-base audit run establishes a before/after delta, so do not claim a green audit or assert regression/inheritance as proven. Separate E2E run 52430248726 fails an unrelated tests/test_event_update_merge.py::test_smart_update_unknown_keeps_legacy_free_then_ordinary_merge_corrects_paid assertion (1 failed / 169 passed); it is not evidence against the provider-client diff.
+- RKB-FIOO-002 and RKB-FIOO-004 remain IN_PROGRESS / not sponsor-accepted in the canonical index; no task lifecycle transition is made here. Parent RKB-FIOO-001 remains open pending live Gemini and hosted Gemma calls through the existing shared controller and actual Dataset-backed passages/source IDs in each same model turn.
+
+### Exact next action / boundary
+
+- Reconcile only the queued read job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 for the one already-known FIOO-005 chat; do not repeat it or resend the original executor job.
+- Continue to require an existing supported read-only PG-Lab runtime/config receipt (importability, secure-input presence, alias names/presence only and dedicated controller configuration readiness), without exposing secret values, reserving quota or sending inference. The filtered CLI attempt failed locally before contents were obtained; no new authority or runtime fact is inferred.
+- No source, branch, PR, Notebook, Dataset, database, controller, credential, ACL, deployment or VK mutation occurred in this update. Overall product remains goal_done=false.
