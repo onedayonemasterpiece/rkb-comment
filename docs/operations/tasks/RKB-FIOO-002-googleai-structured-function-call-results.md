@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** DISPATCHED  
+**Status:** IN_PROGRESS  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -251,3 +251,12 @@ Sponsor result Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798
 - Task status is DISPATCHED, not IN_PROGRESS. No model start or new task-specific claim is evidenced yet. Reconcile this exact job only; do not duplicate it.
 - Executor is explicitly instructed to use the exact-SHA GitHub branch + sequential Contents API + unmerged PR/CI route. It must not use local DevCoveer managed worktrees, Source Handoff, or touch any existing local checkout/worktree.
 - Existing previous jobs and local-worktree failures remain historical attempt evidence. They are not a current task-wide blocker and are not deleted.
+
+
+### Executor delivery and task claim — 2026-12-29T00:35Z
+
+- Exact one-shot request: `rkb-fioo002-remote-gh-branch-mayak-20261229-0030`; Launcher job `d2369630-f5b7-4fc9-b345-51e4be42bfa2`.
+- Launcher exact status: SENT; device Маяк/desktop; chat `6b330029-0138-83eb-a734-8921711a2fcd`; `model_started_at=2026-12-29T00:35:00.363Z`; latest status reports `execution=started`.
+- Task-specific executor claim in canonical Slack thread: `[TASK CLAIM RKB-FIOO-002]` at ts `1798504530.173789` (2026-12-29 02:35:30 EET). The executor confirms remote exact-SHA GitHub branch work, four-path scope, legacy tuple preservation, preferred SDK offline fake, +60 production LOC cap, unmerged PR/CI and no local checkout/worktree or provider call.
+- Canonical lifecycle is now `IN_PROGRESS`. FIOO sponsor remains accountable for integration, verification and acceptance.
+- No source code changes, provider call, credential access, DB/Dataset/Notebook/VK mutation, PR merge or deployment had been reported at this status transition. Reconcile this exact job and wait for its CHANGE RESULT; do not dispatch another executor for the same Problem Key.
