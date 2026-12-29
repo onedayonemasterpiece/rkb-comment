@@ -3364,3 +3364,36 @@ This is a focused continuation of the existing RKB PG CLI source work on PR #6; 
 - Current test source contains 10 test functions / 19 parametrized cases, but the complete `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` has **not** been rerun against this head. There is no discovered repository CI workflow/run for this path. Do not report the updated 19-case suite as PASS.
 - Mock scope only: psycopg, upstream `fused_search`/QueryFilters and BGE remain mocked. The positive fixture is older live RKB Search/fetch evidence at observed sequence 74618, not a CLI query against the latest Kaggle Dataset. No PG Lab/Kaggle latest-Dataset run or native same-turn OpenCode/Gemini/Gemma call is proven here.
 - No DB/Dataset/Notebook mutation, provider inference, raw credential access, VK write, PR merge or deployment. PR remains draft/open/unmerged. The separate latest-Dataset / Notebook / native-handler integration work is not closed by this mock-contract change.
+
+
+## 2026-12-29T00:56Z — RKB Comments Global Driver + FIOO sponsor window
+
+Launcher window/job `2a1abe72-6e66-4a90-aa53-a90562f423a9` (Маяк/desktop); Slack root `C0C8RT9JB2P` / `1798468236.395289`. Goal remains `goal_done=false`.
+
+### Global Driver — Main run reconciliation and classification
+
+- Official DevCoveer Kaggle CLI/profile `zigomaro`: `kernels status zigomaro/rkb-vk-comments-monitor` exit 0, status `KernelWorkerStatus.COMPLETE`; `kernels logs` exit 0.
+- Exact last monitor run shown in logs: `rkb-vk-monitor-20261227T163630Z`; source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`; embedded `vk_monitor.py` SHA256 `18fba3b1c28268cd93f9d1d6256f91964711c466c3f269a91a44029fdd2c79cb`; OpenCode v2.6.7, `opencode/big-pickle`, Kaggle runtime, `clean_signed_out`, `opencode_api_key_supplied=false`.
+- Last logged output: 4 candidates; 28 post decisions (maybe 7, exclude 9, keep 4, triage_error 8); 19 source samples (include 3, exclude 7, review 9; profile 1/4/8, community 2/3/1). Yandex backup not configured. Explicit stdout states no VK comments/posts sent.
+- Canonical task index retains v37 counters `rkb_search_requests=0`, `opencode_rkb_model_request_attempts=0`. Thus kernel status COMPLETE is not proof of model-originated RKB tool calls or current product acceptance.
+- Host inventory `mcp__Codex_DevCoveer__host_probe` at `2026-12-29T00:53:43.457568Z`, project `rkb-comment`, returned `runtimes=[]`, `runtime_files=[]`, `host_files=[]`, services/logs/roots/health empty. Project resolution is exact `/home/dev/projects/rkb-comment`.
+- RKB-MAIN-004 exact one-shot `4c8cd194-a64b-4248-9ea3-1f732c61d512` remained terminal `model_status=blocked`: the environment had no registered Node/Bun/OpenCode plugin runtime; no code was edited and no test ran. This window made no source changes or kernel actions. Main classification: BLOCKED, no active run and no RUN-READY compatible changed Notebook candidate. No duplicate launch/push.
+- PR #7 verified CLOSED/UNMERGED/SUPERSEDED; owner architecture correction explicitly rejects MCP; native OpenCode tool must call the common CLI directly once runtime is available.
+
+### FIOO sponsor — PR #1168 verification
+
+- Sponsor takeover claim Slack `1798505680.443459` after last FIOO sponsor evidence `1798504546.336649` aged past 5m. FIOO-002 executor job `d2369630-f5b7-4fc9-b345-51e4be42bfa2` had completed; its source PR is `onedayonemasterpiece/events-bot-new#1168`, branch `fix/rkb-fioo002-google-function-call-20261229-mayak`, head `f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2`, OPEN/UNMERGED.
+- Diff is exactly four allowed paths: `google_ai/client.py`, `tests/test_google_ai_client.py`, `docs/features/llm-gateway/README.md`, `CHANGELOG.md`. Production file delta +63/-4 = net +59 LOC (under +60). Adds `GenerateContentResult` + `generate_content_structured_async` preserving ordered function-call names/args/optional IDs, excluding thoughts; legacy `generate_content_async` tuple API remains. No calls executed and no live provider call.
+- GitHub Actions for exact head: CI run #2100 / run ID `52418927203`; `python-ci` job ID `162149588927` completed FAILURE. Step 10 incident regression tests: `623 passed in 57.28s`.
+- Step 11 audit command `python scripts/inspect/audit_google_ai_provider_paths.py --root .` failed: scanned 1,268 files; `approved_gateway=10`, `approved_dependency_probe=3`, `allowlisted_debt=0`, `unapproved=18`. All 18 findings are in existing, unmodified PR paths `kaggle/GuideExcursionsMonitor/guide_excursions_monitor.ipynb` and `kaggle/TelegramMonitor/telegram_monitor.ipynb`; changed `google_ai/client.py` appears among approved gateways. Do not change those other notebooks within this task.
+- Shell stopped on audit exit 1 before running its following `pytest -q tests/test_google_ai_client.py` command. The fetched job log contains the command but no test output/result. Record target pytest as UNKNOWN/not run, not PASS. Provider-path audit is FAIL. No live Gemini/Gemma calls, no raw credentials.
+- No PR merge, deployment, code changes or new executor dispatch in this sponsor-verification window. PR remains open; FIOO-002 remains not accepted pending exact-head focused pytest and separate resolution of baseline audit debt.
+
+### Role state and next actions
+
+- Global Driver and FIOO were held by this window; both are relinquished in the final Slack RESULT without successor. PG Steward remains held by `835053bd-cf48-458c-91da-75e06eec2008`, claim `1798504879.586849`; its PR #6/kernel work was untouched. FQO was not taken.
+- Main: wait for the already-installed supported Node + OpenCode plugin runtime to be registered/provided on DevCoveer, then re-dispatch native OpenCode tool work on a fresh branch; no runtime installation is authorized.
+- FIOO-002: obtain an exact-head `pytest -q tests/test_google_ai_client.py` receipt through an existing supported execution path; keep the audit fail and the 18 untouched Notebook findings visible; no merge before sponsor acceptance.
+- PG: current owner must obtain exact approved Kaggle runtime artifact or owner authorization for ordinary versioned distribution of the existing RKB search/BGE helper; only then run shared CLI against latest Dataset in kernel 155273942.
+- Overall product goal remains incomplete. No VK, DB/Dataset, Notebook, credential, controller/ACL, PR merge or deployment mutations occurred.
+
