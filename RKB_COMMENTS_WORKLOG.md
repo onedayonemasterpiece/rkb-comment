@@ -3889,3 +3889,14 @@ Launcher recurring-goal window/job: `7158dc73-f46f-4d31-a298-c356bc9a55d0`, comm
 - **Cross-role state:** Main/Global Driver was not taken. Last independent Main state remains `BLOCKED / not RUN-READY` at kernel `154177798`; next action remains the external runtime administrator providing the already-installed supported Node/OpenCode native-plugin capability and exact API/version/test invocation, plus the Main Kaggle profile owner exposing the existing authorized auth route without revealing credentials. FIOO/FQO were not taken; their rotation remains subordinate to overdue core P0 execution.
 - No code, tests, Notebook source, branch, package, Dataset or database changed. No Kaggle push/run/cancel, provider invocation, credential/controller/ACL action, VK write, PR merge or deployment occurred. Main and PG product acceptance remain incomplete; `goal_done=false`.
 - Slack START/TAKEOVER: `1798517096.185199`; PG evidence/heartbeat: `1798517141.729099`; role collision clarification: `1798517177.346159`. The current thread contains all three records.
+
+
+## 2026-12-29T04:07Z — per-window Main classification refresh
+
+- Same persistent-goal window `82925ab3-9347-4f0d-b556-82f4d01651e0`; PG Steward remains its only claimed role. This is a read-only cross-task classification, not a Global Driver takeover.
+- Official DevCoveer Kaggle CLI via project `rkb-comment` / profile `zigomaro`:
+  - `kernels status zigomaro/rkb-vk-comments-monitor` exit 0 → `KernelWorkerStatus.COMPLETE`.
+  - `kernels logs zigomaro/rkb-vk-comments-monitor` exit 0; last actual inner run `rkb-vk-monitor-20261227T163630Z`; source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`; `runtime_api_loaded=true`.
+  - OpenCode CLI `v2.6.7`, model `opencode/big-pickle`, runtime `kaggle`, `auth_mode=clean_signed_out`, API key supplied=false, existing auth file=false. Existing run reported 28 post decisions, 19 source samples, 4 candidates; explicitly no VK comments/posts were sent.
+- Classification required by the product operating model: Main = **BLOCKED / not RUN-READY**, not RUN ACTIVE/UNKNOWN. KernelWorkerStatus.COMPLETE is provider state only; no native same-turn `rkb_search`, no Dataset-backed passage/source evidence and no accepted changed Notebook candidate/launch-intent. The exact next external actions remain: DevCoveer host/runtime admin or execution-image owner exposes an already-installed supported Node/OpenCode native-plugin runtime with exact versions/API/test invocation; Main Kaggle profile owner exposes the existing authorized auth/profile route inside kernel `154177798` without credential disclosure. This PG window did not write or run Main.
+- Slack cross-task readback: `1798517276.529439`. No provider, credential, controller, VK write, source change, Notebook push/run/cancel, PR merge or deploy occurred.
