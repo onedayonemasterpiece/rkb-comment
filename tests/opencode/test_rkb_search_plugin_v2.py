@@ -107,7 +107,9 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
 
             config = {
                 "$schema": "https://opencode.ai/config.json",
-                "permission": {"rkb_search": "allow"},
+                "permissions": [
+                    {"action": "rkb_search", "resource": "*", "effect": "allow"}
+                ],
             }
             (workdir / "opencode.json").write_text(
                 json.dumps(config, separators=(",", ":")) + "\n",
