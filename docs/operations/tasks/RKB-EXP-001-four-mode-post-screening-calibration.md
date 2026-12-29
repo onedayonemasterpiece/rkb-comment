@@ -5,7 +5,7 @@
 **Normalized problem:** The project has four required inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** READY — research plan and acceptance definition await scheduled executor  
+**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — research plan and acceptance definition await scheduled executor  
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
 **Related tasks:** RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
@@ -88,3 +88,17 @@ DONE only when the common corpus protocol, label/adjudication method, paired fou
 
 This is research-only. The owner-requested result is an evidence-led comparison, not a production feature. Who notices and the per-post decision gap are stated above. No production state, mode, flag, retry, limit or gate is to be added in this task. If a later child proposes code, it must read the Devserver simplicity skill and include the one distinguishing test, net production LOC, and what was deliberately not added:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+
+## Launcher dispatch record — 2026-12-29
+
+- request_id: rkb-exp001-four-mode-calibration-mayak-20261229-2230-01
+- job_id: 321015db-1693-4242-a85f-5cf8d25d4e62
+- device: desktop / Маяк
+- scheduled_at (Europe/Tallinn): 2026-12-29T22:30:00+02:00
+- scheduled_at (UTC): 2026-12-29T20:30:00Z
+- delivery at dispatch: QUEUED
+- model_status: not_started
+- chat_id / chat_url: not yet assigned; do not infer delivery or model start
+- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
+- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
