@@ -21,7 +21,7 @@
 
 - Exact new request_id: `rkb-pg008-stage-timings-mayak-20261229-2051-02`.
 - Launcher job_id: `839d1403-bde4-4ef5-ba8f-e1715cfecf13`; device `desktop` / Маяк; effort was left unset (Launcher selected default `auto`).
-- Initial Launcher result: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`. Do not infer delivery or model start. Reconcile only this new exact job; do not retry/duplicate.
+- Exact latest Launcher readback: `SENT`; model_status `started` at `2026-12-29T20:51:43.877Z`; execution `started`; chat_id `6b341d53-a0bc-83eb-a29b-0e5390ce80a6`; chat_url `https://chatgpt.com/c/6b341d53-a0bc-83eb-a29b-0e5390ce80a6`. Model progress: preflight of canonical packet, simplicity skill and exact exclusive handoff. Slack `[TASK CLAIM RKB-PG-008]` and `[CHANGE START]` are not yet observed, so task remains DISPATCHED (not IN_PROGRESS). Reconcile only this exact job; do not retry/duplicate.
 - Corrective change: omit explicit `effort=high` because the prior attempt proved the localized `Размышление` control was not found and the prompt was never sent. Task prompt, target, request-bound scope, safety limits and `device_id=desktop` are otherwise unchanged.
 - Previous pre-delivery attempt `c53ab53a-8224-4c09-9cae-0b17791f8404` remains BLOCKED with chat=null and no project/workspace access. Older attempt IDs remain preserved above.
 - This remains one task-specific executor; require exact model start and Slack `[TASK CLAIM RKB-PG-008]` + `[CHANGE START]` before IN_PROGRESS. Sponsor acceptance only after the actual diff/tests/PR.
