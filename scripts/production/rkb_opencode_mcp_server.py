@@ -20,55 +20,48 @@ class LocalSearchCLI:
     def __init__(self) -> None:
         self._process: asyncio.subprocess.Process | None = None
         self._reader_task: asyncio.Task[None] | None = None
-        self._start_lock = asyncio.Lock()
         self._write_lock = asyncio.Lock()
         self._pending: dict[str, asyncio.Future[dict[str, Any]]] = {}
         self._closed = False
 
     async def start(self) -> None:
-        async with self._start_lock:
-            if self._closed:
-                raise RuntimeError("local RKB CLI client is closed")
-            if (
-                self._process is not None
-                and self._process.returncode is None
-                and self._reader_task is not None
-                and not self._reader_task.done()
-            ):
-                return
-            if not CLI_PATH.is_file():
-                raise FileNotFoundError(f"shared RKB CLI not found: {CLI_PATH}")
+        if self._closed:
+            raise RuntimeError("local RKB CLI client is closed")
+        if self._process is not None:
+            raise RuntimeError("local RKB CLI process was already started")
+        if not CLI_PATH.is_file():
+            raise FileNotFoundError(f"shared RKB CLI not found: {CLI_PATH}")
 
-            process = await asyncio.create_subprocess_exec(
-                sys.executable,
-                str(CLI_PATH),
-                cwd=str(PROJECT_ROOT),
-                stdin=asyncio.subprocess.PIPE,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=None,
-            )
-            if process.stdout is None or process.stdin is None:
+        process = await asyncio.create_subprocess_exec(
+            sys.executable,
+            str(CLI_PATH),
+            cwd=str(PROJECT_ROOT),
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=None,
+        )
+        if process.stdout is None or process.stdin is None:
+            process.kill()
+            await process.wait()
+            raise RuntimeError("RKB CLI stdio pipes were not created")
+
+        try:
+            ready_line = await process.stdout.readline()
+            if not ready_line:
+                raise RuntimeError(
+                    f"RKB CLI exited before ready (returncode={process.returncode})"
+                )
+            ready = json.loads(ready_line)
+            if not isinstance(ready, dict) or ready.get("type") != "ready":
+                raise RuntimeError("RKB CLI did not emit the expected ready frame")
+        except BaseException:
+            if process.returncode is None:
                 process.kill()
-                await process.wait()
-                raise RuntimeError("RKB CLI stdio pipes were not created")
+            await process.wait()
+            raise
 
-            try:
-                ready_line = await process.stdout.readline()
-                if not ready_line:
-                    raise RuntimeError(
-                        f"RKB CLI exited before ready (returncode={process.returncode})"
-                    )
-                ready = json.loads(ready_line)
-                if not isinstance(ready, dict) or ready.get("type") != "ready":
-                    raise RuntimeError("RKB CLI did not emit the expected ready frame")
-            except BaseException:
-                if process.returncode is None:
-                    process.kill()
-                await process.wait()
-                raise
-
-            self._process = process
-            self._reader_task = asyncio.create_task(self._read_responses(process))
+        self._process = process
+        self._reader_task = asyncio.create_task(self._read_responses(process))
 
     async def _read_responses(self, process: asyncio.subprocess.Process) -> None:
         failure: BaseException | None = None
@@ -109,9 +102,14 @@ class LocalSearchCLI:
                 future.set_exception(error)
 
     async def search(self, query: str, source_ids: list[str] | None) -> dict[str, Any]:
-        await self.start()
         process = self._process
-        if process is None or process.returncode is not None or process.stdin is None:
+        if (
+            process is None
+            or process.returncode is not None
+            or process.stdin is None
+            or self._reader_task is None
+            or self._reader_task.done()
+        ):
             raise RuntimeError("RKB CLI process is not running")
 
         invocation_id = str(uuid4())
@@ -160,6 +158,7 @@ class LocalSearchCLI:
 async def server_lifespan(_: MCPServer) -> AsyncIterator[dict[str, LocalSearchCLI]]:
     cli = LocalSearchCLI()
     try:
+        await cli.start()
         yield {"cli": cli}
     finally:
         await cli.close()
