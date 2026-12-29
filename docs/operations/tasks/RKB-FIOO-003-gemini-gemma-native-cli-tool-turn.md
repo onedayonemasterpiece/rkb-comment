@@ -107,3 +107,12 @@ This is mock/contract acceptance only. It does not complete live Gemini/Gemma ac
 - Device: Маяк / desktop
 - Initial exact status: QUEUED; model execution not_started; chat_id not yet available.
 - Do not duplicate this attempt. Poll/reconcile this exact job; preserve DISPATCHED until delivery/start/claim evidence supports a lifecycle transition.
+
+
+### Delivery readback — 2026-12-29T01:33Z
+
+- Exact Launcher job a9008540-7ceb-4999-9195-54e0d3dd6855 is SENT.
+- Chat ID: 6b330dd7-1de4-83eb-844d-89fcca6905b0; URL https://chatgpt.com/c/6b330dd7-1de4-83eb-844d-89fcca6905b0.
+- model_started_at: 2026-12-29T01:33:23.705Z; model_status started; execution started.
+- No task-specific Slack claim is present yet. Keep registry status DISPATCHED until the executor posts its exact task claim; do not infer FIOO role ownership from this job.
+- PR #6 branch was synced after dispatch. Latest exact shared CLI head before any adapter branch creation is daddeae19ee4548c28427ccb52f0b16b901e64c0, with base main 941996ef769e1174eb86d2d6ef81fadd2f435f87, compare 15 ahead / 0 behind, exactly the three unchanged CLI/test/fixture blobs. New adapter branch must use daddeae... (or re-read a newer exact head immediately before branch creation), not the earlier dispatch-time snapshot.
