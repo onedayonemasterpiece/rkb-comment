@@ -173,7 +173,7 @@ Required offline mock coverage:
 
 ### Reopen/dispatch rule
 
-This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` outcome, not a new problem. The original mock-first acceptance remains historically true; task status is READY only for the additional bounded-generation acceptance above. A task-specific one-shot on Маяк/desktop is required before source mutation. The FIOO role sponsor remains accountable; the executor is not automatically FIOO role holder.
+This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` outcome, not a new problem. The original mock-first acceptance remains historically true. This section records the dispatch rule that applied before execution; it is superseded by the completed sponsor acceptance below. A task-specific one-shot on Маяк/desktop is required before source mutation. The FIOO role sponsor remains accountable; the executor is not automatically FIOO role holder.
 
 
 ### Follow-up dispatch record — 2026-12-29
@@ -182,7 +182,7 @@ This follow-up is the same `inference.gemini-gemma.native-rkb-cli-tool-turn` out
 - Launcher job_id: `91995039-2fd8-48b8-b902-79c07780c916`
 - Device: Маяк / desktop
 - Initial exact status at `2026-12-29T14:00:33.604Z`: `QUEUED`; execution `not_started`; `chat_id=null`.
-- One task-specific attempt only. Poll/reconcile this exact job; do not duplicate it. Require model start and the executor's Slack task claim / CHANGE START before source mutation. The source branch remains expected at `872f2f4e73ed305a4c2f7257da2cc769f20eb77c` until an attributed result proves otherwise.
+- One task-specific attempt only. Poll/reconcile this exact job; do not duplicate it. Initial rule: require model start and task claim / CHANGE START before source mutation. The source branch was subsequently advanced under a guarded update to `20274794d2bd88f649a4f672c9a96680cc46d3dd`; the late-delivered executor was explicitly restricted to read-only reconciliation and must not mutate source.
 
 
 ## Sponsor acceptance — bounded provider-generation budget (2026-12-29)
