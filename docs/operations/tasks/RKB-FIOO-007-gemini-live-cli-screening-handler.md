@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** VERIFY — executor implementation and independent focused-test/source checks passed; FIOO sponsor acceptance remains outstanding.  
+**Status:** READY — sponsor review found one concrete SDK lifecycle mismatch; reopen the same task for a narrow corrective attempt before acceptance.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -210,3 +210,25 @@ Lifecycle: IN_PROGRESS. Reconcile only Launcher job `f41b8398-8de2-4ed0-85e2-469
 
 **Disposition:** move task lifecycle to VERIFY. The FIOO sponsor still must explicitly review PR #11, the §6 added-element table, exact scope and mock-only acceptance boundary, then ACCEPT or REJECT. Do not mark DONE, merge or deploy before that disposition. No real Gemini Live/provider/controller/Kaggle/PG/Dataset acceptance is claimed.
 
+
+## Sponsor review — concrete SDK cleanup mismatch (2026-12-29)
+
+The original child result and its mock-only focused test were read back independently. The selected Google API is correctly Live Interactions v1beta WebSocket: Google's current Live skill documents discrete text input, native `function_call` / `function_result`, output transcript deltas, `interaction.status_update` with `idle`, and `session.complete()` followed by server completion. The relevant wire-event reference is https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md (Wire Events Reference; verified 2026-12-29).
+
+**Observed defect:** the current handler declares `LiveSession.close()` and unconditionally runs `await session.close()` in `finally`. The real Python SDK Live Interactions WebSocket session object `InteractionWebSocketConnection` in `google/genai/_interactions_websocket.py` (googleapis/python-genai current default-branch blob SHA `753d70a4e41962585586cd6bec0262650cf18a5f`) exposes `send`, `receive`, `complete`, `cancel` and `detach`, but no `close`. Its async context manager `InteractionWebSocketConnectionContext.__aexit__` performs cleanup by calling `detach()`. The official Live skill also documents `session.detach()` for the Live Interactions connection (reconnection section).
+
+**Why the current test missed it:** `_FakeLiveSession` implements a synthetic `close()` method, so the focused mock test does not model the public SDK lifecycle. With the actual SDK session passed directly, the handler's `finally` raises `AttributeError` on success and may mask an earlier failure.
+
+**Sponsor disposition:** PR #11 cannot be accepted as-is. A GitHub REQUEST_CHANGES review was rejected by GitHub because the authenticated repository owner is also the PR author (HTTP 422, `Review Can not request changes on your own pull request`). The same finding is recorded as a PR conversation comment: https://github.com/onedayonemasterpiece/rkb-comment/pull/11#issuecomment-8200700504.
+
+## Corrective attempt — same task and Problem Key
+
+Reopen this same RKB-FIOO-007 task (do not create a new Problem Key or alter the Live event contract). The corrective executor may modify only the two existing PR #11 files and must continue the existing PR branch from exact current head `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`:
+
+1. Align the injected session Protocol and `finally` cleanup with the SDK's supported `detach()` lifecycle; do not introduce a wrapper unless an observed caller boundary requires one.
+2. Update the session fake to expose the SDK-shaped lifecycle (including `detach`, not a synthetic `close`) and verify teardown after both a successful completed interaction and a failure event.
+3. Preserve the existing text/function-call/function-result/transcript/idle/completed behavior, shared CLI helper usage, exact request and evidence validation. No SDK client creation, credentials, controller/provider calls, transport, retries, session registry, Kaggle/Notebook/PostgreSQL/Dataset/VK work.
+4. Production diff should be a minimal rename of the cleanup API (target net production LOC 0; hard maximum +2). No new dependencies or files. The one distinguishing regression is that the SDK-shaped session fake has no `close()`, yet successful and failing handler paths both release it using `detach()`.
+5. Run `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider` on the exact new commit; record operation/exit/pass count, changed blob SHAs, branch/commit, and clean workspace readback. Push only the exact follow-up commit to the existing PR #11 branch; do not create another PR, merge or deploy.
+
+The first child attempt remains preserved above. This is a new bounded corrective attempt under the same Problem Key, not independent product acceptance. FIOO sponsor retains integration/acceptance; real Gemini Live/controller/Kaggle/PG/Dataset same-turn acceptance remains outstanding.
