@@ -1,12 +1,15 @@
-## CORRECTED DIRECT-TOOL DISPATCH — 2026-12-29 — Маяк only
+## CURRENT EXECUTION OVERRIDE — RKB-MAIN-004 — one-shot pre-edit BLOCKED — 2026-12-29
 
-The corrected native OpenCode custom-tool implementation has been dispatched as a new independent one-shot:
-- request_id: `rkb-main004-direct-native-tool-mayak-20261229-001`
-- job_id: `4c8cd194-a64b-4248-9ea3-1f732c61d512`
-- device: Маяк (`desktop`)
-- initial delivery readback: `QUEUED`, no chat_id; the Launcher briefly reported a UI-control error, then exact task status reconciled to `sent` with `model_status=started` at 2026-12-29T00:15:11Z. The executor confirmed start with progress: it is reading the updated packet, devserver-simplicity, owner Slack correction and canonical checkout before edits.
-- Do not repeat this request or call retry; the exact job now reports sent/started. Reconcile this exact job only. Queue delay is not a blocker; Launcher is unlimited.
-- The previous M004 job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` is terminal `model_status=done`, but its MCP implementation is not accepted under the owner's corrected architecture.
+- Exact corrected one-shot request: rkb-main004-direct-native-tool-mayak-20261229-001; job 4c8cd194-a64b-4248-9ea3-1f732c61d512; device Маяк/desktop.
+- Delivery SENT 2026-12-29T00:14:55.438Z; model started 2026-12-29T00:15:11.393Z; task claim [TASK CLAIM RKB-MAIN-004] Slack 1798503372.920039; terminal model_status=blocked at 2026-12-29T00:20:44.440Z.
+- CHANGE START Slack 1798503621.266639; CHANGE RESULT Slack 1798503641.846759.
+- Disposition: BLOCKED before edits. No source edits, branch/worktree creation, commit, test or provider call. Changed paths 0; net diff +0/-0; focused test 0 executed.
+- Exact preflight: DevCoveer host inventory returned runtimes=[]; node, bun, opencode probes each returned target_denied / runtime is not registered. The installed OpenCode build and bundled @opencode/plugin version cannot be inspected; native-plugin test invocation cannot be determined. Official documentation supports the native plugin API pattern but does not prove an installed runtime exists.
+- The only inspected /home/dev/projects/rkb-comment checkout is clean but remains the preserved old PR #7 MCP branch, HEAD fade449786267f5f3a89d6b2dc627755f3076991; it is not an edit target. Fresh origin/main at preflight was 43493a361ed5760e11c1b1b616ea22bee30549bc. No separate clean M004 task worktree from that main existed; no new worktree/branch was created.
+- Shared CLI scripts/production/rkb_pg_search_cli.py remains absent from current main and exists only on open draft PR #6; do not copy/fork it, merge PR #6, or extend MCP. Owner architecture remains one shared CLI and three direct native callers, no MCP.
+- Exact unblock owner/action: DevCoveer host/runtime administrator or owner controlling the execution image must expose/register an already-installed supported Node + OpenCode plugin runtime to this project and provide the exact OpenCode build, @opencode/plugin version and existing test command. No runtime installation or package-manager change is authorized by this task.
+- After that capability exists, refresh current main and the isolated workspace, then create a fresh clean branch/worktree and continue this same problem through a new task-specific one-shot. Do not retry job 4c8cd194-a64b-4248-9ea3-1f732c61d512, edit/reuse the PR #7 branch, substitute MCP, or claim acceptance before native discovery → direct CLI request → same-call correlated fixture passage/source result is tested.
+- Overall product goal remains enabled and goal_done=false.
 
 ---
 
