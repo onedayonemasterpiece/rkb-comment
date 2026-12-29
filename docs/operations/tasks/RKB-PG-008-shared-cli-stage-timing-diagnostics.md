@@ -1,0 +1,72 @@
+# RKB-PG-008 — Expose existing fused-search stage timings in the shared CLI
+
+**Task ID:** RKB-PG-008  
+**Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
+**Status:** READY  
+**Type / priority:** SUPPORTING_CODE / P0  
+**Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
+**Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
+**Linked predecessor:** RKB-PG-007 (`pg.shared-cli.unfiltered-search-deadline`, SUPERSEDED after its 10-second hypothesis was disproven)
+
+## Product result
+
+For each request, the existing provider-neutral RKB CLI exposes the upstream fused-search stage measurements that were already collected by `fused_search`. Both successful results and timeout/unavailable results must carry the partial timing map so the PG Steward can tell which stage exhausted the existing deadline. This is diagnostic metadata on the same JSONL response; it is not a second retrieval path or a telemetry store.
+
+## Who notices, observed failure, and root component
+
+- **Who notices / how often:** the PG Steward reading each response during the live three-query Kaggle PG acceptance run; the information is required on every request that succeeds or times out.
+- **Observed defect:** on the exact PG Lab v22 run, the source-scoped Russian query returned 3 actual passages in 866.9 ms, while the unfiltered German and English requests returned `TimeoutError` at the 2-second limit. The current CLI error result includes `error_type` and reason but no per-stage timing data.
+- **Root component:** the pinned upstream already exposes a `stage_timings` dictionary, but `scripts/production/rkb_pg_search_cli.py` does not pass one to `fused_search` and does not preserve the dictionary in its JSONL success/error results.
+- **Exact upstream API:** `regional-knowledge-base@016bbfba7afe01b2767ca1416e902951b0a287c5`, source blob `bbb6b2ed5154836e51de86fa47c6fc5e5d88991a`. `fused_search(..., stage_timings: dict[str, float] | None = None)` writes existing keys `encode_ms`, `lexical_ms`, `dense_ms`, `hydrate_ms`. The same pinned `_search()` rejects any `timeout_seconds > 2` with `ValueError("deadline must be within 2 seconds")` before transaction/search work. Therefore increasing the CLI value to 10 seconds is invalid; PR #9 is expressly not accepted.
+
+## Exact scope and source baseline
+
+- Repository: `onedayonemasterpiece/rkb-comment`.
+- Branch to create from exact PR #6 head: `chatgpt/rkb-pg-cli-source-main-20261229` @ `09da12ccf41f67fffe9550505c9f4fe32f023d33`.
+- New branch: `chatgpt/rkb-pg-stage-timings-diagnostic-20261229`.
+- Allowed write paths only:
+  1. `scripts/production/rkb_pg_search_cli.py`, base blob `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`.
+  2. `tests/test_rkb_pg_search_cli.py`, base blob `2d491101098b1cc2ca8659d66ec6b375b1edf298`.
+- The prior PR #9 branch `chatgpt/rkb-pg-unfiltered-search-deadline-20261229` at `5e52f2963f0138975367563ea15007d14e5c2cca` is a rejected, terminal candidate. Do not edit, rebase, merge, or copy it. Use the exact PR #6 source baseline.
+
+## Minimal implementation target
+
+- Create one per-request timing dictionary and pass it to the existing `search_impl(..., timeout_seconds=2.0, stage_timings=...)` call. Keep the 2-second deadline unchanged.
+- Surface the same dictionary as an additive `stage_timings_ms` field in both the success serialization and the `unavailable` error response produced by the existing per-request exception handler. If a timeout occurs partway through search, retain only the keys the upstream implementation actually populated; do not fabricate missing stage values or reclassify the timeout as success.
+- Keep the existing per-request lifetime: no module-global timing state, no cross-request accumulation, no persistent telemetry. Preserve all query parsing, filters, source IDs, top_k=3, candidate_budget=100, SQL, retrieval logic, result/error status, evidence fields and the shared JSONL process contract.
+- The upstream contract itself already handles the global deadline; no wider timeout, retry, polling loop, parallel call, fallback mode or new deadline is permitted.
+
+## Devserver simplicity
+
+Read and apply [devserver-simplicity](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md) before edits and in the PR description.
+
+| added element | concrete failure it handles (observed) | existing mechanism checked and why it is not enough | kept / deleted |
+|---|---|---|---|
+| Per-request `stage_timings` pass-through and additive result field | Live German/English calls timed out; current CLI returns no stage breakdown | Upstream `fused_search` already records the four timings, but the CLI never asks for or serializes them | keep; no new storage |
+| One focused success + timeout test | Existing fake test only verifies search arguments and cannot verify timings in error output | No existing CLI test exercises partial timing propagation through both response paths | keep; one distinguishing regression |
+
+Target net production change: no more than 8 added lines, no algorithm changes; tests only as needed for the single distinguishing test. Report net additions/deletions and what was deliberately not added.
+
+## Focused regression and acceptance
+
+- Command: `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` in a clean full checkout at the exact final branch HEAD. Record exact repo HEAD, base, Python executable/version, pytest version, exit code and pass/fail/skip counts.
+- The distinguishing test must prove:
+  - the CLI keeps `timeout_seconds == 2.0`;
+  - the existing `stage_timings` dict is passed to the injected search function;
+  - a successful fake search exposes populated timings on the normal result;
+  - a fake `TimeoutError` after populating a subset exposes the subset in the `unavailable` response, with `evidence=[]` and `error_type=TimeoutError`.
+- The test must use the exact branch CLI/test source and the actual repository fixture bytes, not a copied/hand-reconstructed fixture. Run with the pinned upstream contract (or an exact contract check copied from its pinned source) to prove no value above 2 is passed. The previous PR #9 harness did not meet this.
+- Open a new draft PR targeting PR #6 branch `chatgpt/rkb-pg-cli-source-main-20261229`; leave OPEN / DRAFT / UNMERGED. Do not merge or modify PR #6/#8/#9.
+- Executor acceptance is the exact two-file diff and focused test only. PG Steward sponsor owns later Notebook integration and runtime proof; the task is not complete until sponsor accepts it.
+
+## Explicit non-goals / safety
+
+- No PostgreSQL/BGE or Dataset blob on DevCoveer; no Kaggle push/run from this executor; no DB/Dataset/VK mutation.
+- No credentials/provider/controller/OAuth/ACL changes; no model-key or inference route changes.
+- No timeout widening, SQL/search algorithm/filter/candidate change, retry, cache, queue, flag, mode, fallback, telemetry store, global state, or parallel retrieval path.
+- No edit to PR #9; no merge/deployment. The primary PG Notebook remains sponsor-owned and is not in this executor's write scope.
+
+## Dispatch and sponsor
+
+- Created READY on default branch `main` by recurring window `cb56c615-2c6b-4b30-a878-194d03832433`; it must receive exactly one task-specific `chatgpt_start` in this same window.
+- Sponsor will reconcile the exact one-shot and only transition READY → DISPATCHED after delivery; IN_PROGRESS requires a task-specific Slack claim after model start.
