@@ -226,3 +226,10 @@ The source-level defect remains the child task's exact scope: the current text e
 Hypothesis now supported: Gemini 3.1/3.5 Flash-Lite and Gemma 4 26B/31B can all use one Gemini Developer API client path with the six-key shared controller; no MaaS-only route is required. Strongest counterargument: current RunCoveer configuration/controller rows may override or disallow an otherwise compatible model. Cheapest discriminator: obtain a controller-owned redacted metadata read for alias name, quota_scope, is_active, active model override, effective model caps and recent usage/accounting counters from the production RunCoveer controller, without exposing environment values. No provider request, spend, secret read, source edit or DB write occurred.
 
 FIOO-001 remains IN_PROGRESS. Closure still requires live controller metadata and, after PG Dataset/CLI readiness, same-turn Gemini and Gemma tool calls returning actual Dataset-backed passages/source IDs. Sponsor result Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798502401671129?thread_ts=1798468236.395289.
+
+
+## Linked supporting implementation — RKB-FIOO-003
+
+Canonical child packet: [RKB-FIOO-003 — native Gemini/Gemma function-call loop to shared RKB CLI](RKB-FIOO-003-gemini-gemma-native-cli-tool-turn.md).
+
+The new child owns only the product-side, mock-first same-turn function handler in rkb-comment. It depends on the shared CLI in PR #6 and the structured GenerateContent client from FIOO-002. Additional hard requirement identified during sponsor review: preserve and resend the original provider-native candidate Content, including Gemini 3 thoughtSignature metadata, as an opaque transient value. The current draft FIOO-002 response shape (name/args/id only) does not yet satisfy that continuation contract; the child must fail closed before CLI execution until candidate_content is available. The FIOO-002 executor/repository/PR/controller remain outside this child’s write scope. Task status is READY pending its separate task-specific one-shot dispatch.
