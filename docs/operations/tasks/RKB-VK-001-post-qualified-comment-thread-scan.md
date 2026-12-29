@@ -63,7 +63,7 @@ https://github.com/VKCOM/vk-api-schema/blob/master/wall/methods.json
 - A pagination/thread/reply completeness strategy and rate-limit accounting.
 - The post-pass → comment scan → relevant-comment detection → shared CLI evidence → reply-draft handoff sequence.
 - A fixture corpus plan and one safe live read-only acceptance test.
-- Any implementation follow-ups as new bounded tasks on main, only if a concrete code/root change is proven.
+- List exact implementation deltas and tests for RKB-PIPE-001. Do not register implementation tasks in this investigation; defer development-task creation to the architecture synthesis.
 
 ## Explicit non-goals and safety
 
