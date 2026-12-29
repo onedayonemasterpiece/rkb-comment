@@ -161,8 +161,16 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
 
             config = {
                 "$schema": "https://opencode.ai/config.json",
+                "websearch": False,
                 "permissions": [
-                    {"action": "rkb_search", "resource": "*", "effect": "allow"}
+                    {"action": "shell", "resource": "*", "effect": "deny"},
+                    {"action": "webfetch", "resource": "*", "effect": "deny"},
+                    {"action": "websearch", "resource": "*", "effect": "deny"},
+                    {"action": "rkb_search", "resource": "*", "effect": "allow"},
+                ],
+                "policies": [
+                    {"action": "tool.use", "resource": "websearch:*", "effect": "deny"},
+                    {"action": "tool.use", "resource": "webfetch:*", "effect": "deny"},
                 ],
             }
             (workdir / "opencode.json").write_text(
