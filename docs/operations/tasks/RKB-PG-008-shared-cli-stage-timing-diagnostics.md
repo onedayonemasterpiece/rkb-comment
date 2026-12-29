@@ -2,7 +2,7 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** DISPATCHED
+**Status:** BLOCKED
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
@@ -79,3 +79,14 @@ Target net production change: no more than 8 added lines, no algorithm changes; 
 - Exact chat: `6b33cfa2-29b8-83eb-9c83-289fe2b2ea05`, https://chatgpt.com/c/6b33cfa2-29b8-83eb-9c83-289fe2b2ea05; device Маяк/desktop.
 - At canonical Slack thread read through `1798557616.150579`, no `[TASK CLAIM RKB-PG-008]` or `[CHANGE START — RKB-PG-008]` has yet been observed. Therefore task lifecycle is DISPATCHED, not IN_PROGRESS. The next sponsor/window must reconcile this exact job and wait for its exact Slack claim before accepting source edits. Do not duplicate this one-shot.
 - Creator/sponsor window `cb56c615-2c6b-4b30-a878-194d03832433` relinquished Global Driver and PG Steward at Slack `1798557616.150579`. Current PG Steward claim visible after the prior holder's five-minute expiry is window `c7a8b35a-3534-41ab-af3d-7b54ceed7d89` at Slack `1798557561.958749`; the later window `64dc8dcc-3252-4ff1-9b8d-e66878682af2` also posted a later PG START at `1798557578.225469`, and must follow first-live-claim (contributor/reviewer only while c7a8 remains live). Global Driver was relinquished with no successor and remains independently free unless a newer claim appears.
+
+
+## Sponsor reconciliation — 2026-12-29T15:27Z
+
+**Disposition: BLOCKED after exact executor preflight; no implementation accepted.**
+
+The first task-specific one-shot was request `rkb-pg008-stage-timings-mayak-20261229-1630-01`, Launcher job `d7ed70a2-a3b4-429e-9f32-f30ffba5373b`, chat `6b33cfa2-29b8-83eb-9c83-289fe2b2ea05`. The executor posted [TASK CLAIM] Slack `1798557861.412569`, [CHANGE START] `1798557871.574919`, and [CHANGE RESULT — BLOCKED] `1798557907.765319`. Its exact-base detached handoff `src_23b6d85cdb8ee335ede94d4d` was at the correct commit but had two unrelated local-only modifications: `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` and `tests/test_rkb_googleai_rkb_cli_tool_turn.py`. The shared root checkout belongs to another workstream and remains untouched. The actual repository fixture existed in the dirty handoff (blob `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`, SHA-256 `e4abbd29288aa7f319b5b415bbd6e49748c3d0cbf376ee1334eadde97b110d23`, 11,075 bytes). No source path was changed; no new branch, commit, test result or PR exists.
+
+A second delivery was inadvertently started by the sponsor while the first job was still in the Launcher queue: request `rkb-pg008-stage-timings-mayak-20261229-1520-01`, job `99082f9a-603b-40e9-bdbd-e723fe016383`, chat `6b33d0f2-b9bc-83eb-8cf9-8e953a2f3651`. Its model started at `2026-12-29T15:25:55.492Z`; it is not the canonical task attempt and was explicitly withdrawn in Slack `1798558150.715699`. Launcher rejected a continuation/stop action because this second chat is still started/unconfirmed. It has not posted a task claim as of this reconciliation. Treat its no-write stop acknowledgement as UNKNOWN until independently observed; do not assign it the task or allow source changes.
+
+**Next action:** sponsor must produce a genuinely clean isolated full checkout at exact base `09da12ccf41f67fffe9550505c9f4fe32f023d33`, preserving the real repository fixture and both existing dirty workspaces. Reconcile this clean handoff before returning the task to READY and dispatching a single successor. Do not copy the PR #9 10-second candidate, widen the 2s limit, self-execute, modify the Notebook, or run Kaggle/PG/Dataset/provider/VK operations from this task.
