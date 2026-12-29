@@ -1,0 +1,68 @@
+# RKB-PG-006 — Synchronize the shared RKB CLI PR #6 with canonical main and validate the exact integrated source
+
+**Task type:** SUPPORTING_CODE  
+**Problem Key:** pg.shared-cli.pr6-stale-main-branch  
+**Normalized problem:** The only provider-neutral shared RKB CLI implementation is currently in an OPEN/DRAFT PR branch that has diverged from canonical rkb-comment/main by 17 commits ahead and 141 behind. The branch's 19/19 focused-test receipt is historical to its old base; the exact current PR head has no workflow runs, and the three CLI/test files are absent from canonical main. The shared CLI is therefore not yet an integrated, current-main-tested product component.  
+**Recognition clues:** PR #6; branch chatgpt/rkb-pg-cli-source-main-20261229; head 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b; recorded PR base 29fea1832579a460cd12f16f71e60c7815ac47ec; canonical main at creation efc5ea43a8156b384d0fdcc338a852374162fb9e; compare diverged, 17 ahead / 141 behind, merge-base 29fea1832579a460cd12f16f71e60c7815ac47ec; no PR reviews, review threads, CI runs, or .github/workflows on main.  
+**Priority:** P0 (shared CLI is the single retrieval boundary for OpenCode, Gemini and Gemma).  
+**Role sponsor:** PG Steward. Sponsor remains accountable for source integration and final acceptance; this executor task does not claim the PG Steward role.  
+**Executor:** exactly one task-specific Launcher child; owns only PR #6 branch synchronization and exact-source tests.  
+**Task ref for isolated worktree:** b59dbfc4-2e51-40b3-b795-a7c19ce70208.  
+**Parent/link:** linked follow-up to RKB-PG-001; it does not replace or close that task and does not remove its separate Kaggle runtime-distribution authority boundary.  
+**Canonical task source:** onedayonemasterpiece/rkb-comment, default branch main.  
+**Target repository:** onedayonemasterpiece/rkb-comment.  
+**Existing target PR:** https://github.com/onedayonemasterpiece/rkb-comment/pull/6  
+**Target branch / baseline:** chatgpt/rkb-pg-cli-source-main-20261229 at 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b; base snapshot 29fea1832579a460cd12f16f71e60c7815ac47ec; canonical main at task creation efc5ea43a8156b384d0fdcc338a852374162fb9e. Refresh both refs immediately before any write.  
+**Current PR contribution:** exactly three added files: scripts/production/rkb_pg_search_cli.py (blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed), tests/fixtures/rkb_search_model_cases.json (blob 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73), tests/test_rkb_pg_search_cli.py (blob 2d491101098b1cc2ca8659d66ec6b375b1edf298). Each path returned 404 on canonical main at task creation.  
+**Simplicity prerequisite:** Devserver simplicity skill was read by the sponsor before preparing this task; executor must read and apply it before write: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md (blob dbc6271eecf2ba12a261bdcf6f009424cc432412).
+
+## Product result
+
+Bring the existing shared CLI PR branch up to current canonical main without changing the provider-neutral CLI contract, then prove the exact resulting source with the existing focused CLI tests. Keep PR #6 open, draft, and unmerged. This is source-integration readiness only; it is not live Kaggle retrieval acceptance.
+
+## Observed defect and evidence
+
+- GitHub PR #6 is OPEN / DRAFT / UNMERGED; head is 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b, recorded base 29fea1832579a460cd12f16f71e60c7815ac47ec.
+- Current canonical main at task creation is efc5ea43a8156b384d0fdcc338a852374162fb9e; compare result is diverged, 17 ahead / 141 behind, merge base 29fea1832579a460cd12f16f71e60c7815ac47ec.
+- All three PR paths above are absent from main (exact Contents API 404) and present on PR #6 with the exact blob SHAs above. This permits a normal non-force merge of main into the PR branch without overlaying or replacing any existing main file.
+- Exact PR head 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b has no GitHub workflow runs. The repository's .github/workflows directory is absent on main. Do not claim CI success or invent a new CI workflow.
+- PR #6 has no submitted reviews or review threads. A previous isolated receipt of 19 tests passing predates the current 141-commit divergence and is not sufficient current-main integration evidence.
+- The CLI source preserves the provider-neutral request query/source_ids/invocation_id, uses existing regional_knowledge.kaggle_search.fused_search, returns passage/source IDs, locators and provenance, and enforces a read-only rkb_reader transaction. Do not fork the search engine or insert MCP between native model callers and this CLI.
+- The primary project worktree /home/dev/projects/rkb-comment is currently on chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229 at fade449786267f5f3a89d6b2dc627755f3076991, with untracked Main readback artifacts. Do not switch, clean, stash, or otherwise touch it. A similarly named local branch chatgpt/rkb-pg-cli-source-transfer-20261229 at 47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf is not the PR #6 branch; do not adopt it.
+
+## Bounded execution
+
+1. Re-read the canonical index and this packet from default main; read the active Slack thread and first CURRENT OVERRIDE per the lifecycle. Confirm no task-specific writer/claim has appeared for PR #6 since the recorded baseline.
+2. Before any branch update, create a dedicated isolated managed worktree for task ref b59dbfc4-2e51-40b3-b795-a7c19ce70208 using the existing managed-worktree mechanism, pinned to the exact PR branch/head. Do not use the dirty project root or adopt an unrelated worktree. Verify the resulting worktree is clean and its HEAD matches the target PR head. Confirm the focused test environment is available before mutating the PR branch. If worktree creation is denied (including capacity), or the exact clean environment cannot be established, stop before branch mutation and report BLOCKED with the exact error; do not bypass the limit or use another task's checkout.
+3. Refresh current canonical main SHA and PR branch SHA. If PR branch head changed from the baseline, reconcile the exact new commit and any task-specific writer; do not overwrite or race it. If any of the three allowed paths now exists on main, stop and report the exact overlap for sponsor review.
+4. Synchronize latest main into the existing PR branch using a non-force merge. Preserve all main content and the three PR file blobs. Do not force-push/rebase-rewrite. GitHub Git Data API is an acceptable remote route only after verifying that all three paths remain absent on current main: build the merge tree from the fresh main tree plus the three exact PR blobs, create a two-parent merge commit (parents: latest main and current PR head), then update the existing PR branch with a fast-forward ref update guarded by expected_sha=current PR head. A clean dedicated local worktree plus ordinary git merge main is also acceptable. If a collision/conflict occurs, stop and preserve it; do not delete, overwrite or silently resolve unrelated main changes.
+5. The only allowed content paths for any necessary minimal repair are the three existing PR #6 paths listed above. Do not add a workflow, new dependency, MCP layer, parallel retrieval code, new mock mode, state/queue/retry/gate or unrelated documentation. Prefer no source-code changes; the primary deliverable is an ancestry-preserving merge of current main into the existing branch.
+6. Run the exact focused regression against the resulting branch HEAD in the isolated worktree:
+   pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider
+   Record exact command, interpreter/runtime, exit code, collected/passed/skipped/failed counts and exact resulting HEAD. If there is a concrete test failure, make only the smallest justified repair within the three allowed paths and rerun. No CI workflow exists in this repository; do not claim remote CI or add one.
+7. Push/update only the existing PR #6 branch using a non-force fast-forward update. Verify from GitHub that branch HEAD equals the tested commit, its compare against latest main is no longer behind, and PR #6 remains OPEN / DRAFT / UNMERGED. Do not mark ready, merge, deploy, or modify PR #8 (which is based on PR #6).
+8. Sponsor independently reads back the new commit/tree, compare, exact test receipt and PR state. Only then can this task become DONE. RKB-PG-001 remains BLOCKED until its separate runtime distribution authority/path is resolved and primary kernel 155273942 returns multiple real Dataset-backed CLI searches.
+
+## Explicit non-goals and safety
+
+- No changes to canonical main; no PR merge/deploy. Updating PR #6 branch with a merge of main is allowed; merging PR #6 itself is not.
+- No PR #8 or PR #7 changes; preserve all dependent branches and any other task's work.
+- No PG Lab or Main Notebook edit/push/run/cancel; no Kaggle package transfer/install, no Dataset download, no database mutation, no SQL write, no source export, and no provider inference.
+- No use of the dirty primary project worktree or unrelated managed worktrees; no stash/reset/clean/force-push.
+- No credentials, controller/ACL changes, external MCP dependency, VK writes or public publishing.
+- Do not interpret absence of GitHub CI as a failure; the exact local regression in a clean isolated checkout is the required test for this repository.
+
+## Required execution and evidence protocol
+
+- Before branch writes, post [CHANGE START — RKB-PG-006] in canonical Slack C0C8RT9JB2P / root 1798468236.395289, including exact task/role, target branch, fresh main/PR HEAD, hypothesis, allowed paths and test. The task executor owns only this branch-sync scope; PG Steward sponsor retains integration/acceptance.
+- After delivery/model start, post [TASK CLAIM RKB-PG-006] before the task is IN_PROGRESS. A model-status result or Launcher delivery does not renew liveness.
+- Post [CHANGE RESULT — RKB-PG-006] with merge commit SHA/parents/tree SHA, resulting branch HEAD, exact compare, path-level diff, test operation/log and counts, PR state, and any UNKNOWN/BLOCKED condition.
+- Sponsor will reconcile the exact Launcher job, read back the remote branch/PR, review the actual changed tree and tests, then record DONE/BLOCKED in the canonical task index as a lifecycle transition.
+
+## Acceptance
+
+- The PR #6 branch contains the latest main as an ancestor via a non-force, non-destructive merge; no main file is lost and the three original CLI/fixture/test paths remain intact.
+- Exact branch HEAD is tested after synchronization: focused CLI regression exits 0 with counts and logs.
+- PR #6 remains OPEN / DRAFT / UNMERGED; no PR #8 or unrelated branch is modified.
+- No Kaggle, DB, Dataset, Notebook, controller, credential, provider, VK or deployment side effect.
+- Sponsor readback confirms exact tested bytes and results. Parent RKB-PG-001 remains open until real Kaggle Dataset-backed model-turn acceptance.
