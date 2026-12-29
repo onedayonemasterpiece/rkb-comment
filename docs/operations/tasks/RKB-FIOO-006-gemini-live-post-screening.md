@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-post-screening  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** IN_PROGRESS — one-shot delivered, model started, and task-specific Slack claim received  
+**Status:** DONE — architecture/design investigation complete; mock-first implementation child RKB-FIOO-007 is separately DISPATCHED. This closes only the investigation, not Gemini Live production acceptance.  
 **Role sponsor:** FIOO  
 **Parent:** RKB-FIOO-001 — existing shared Google controller and Gemini/Gemma RKB integration  
 **Related task:** RKB-FIOO-005 — standard Gemini/Gemma handler-to-Kaggle CLI runtime topology (separate packet/executor; do not duplicate or edit it)  
@@ -119,3 +119,251 @@ Close DONE only when the exact Live model/API/SDK path, text/audio behavior, nat
 - Slack thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
 - Dispatch window: user-originated persistent-goal continuation; no recurring Launcher job_id was supplied to the sponsor window.
 - Current state: model started and task-specific [TASK CLAIM RKB-FIOO-006] received at Slack ts 1798574449.713589; registry status IN_PROGRESS. Continue the bounded architecture/design; create and dispatch separately scoped implementation children only where source/API evidence justifies them. Do not duplicate this job.
+
+
+
+---
+
+# Investigation result — 2026-12-29
+
+## Executive decision
+
+**Protocol decision: VIABLE. Production integration decision: NOT YET AUTHORIZED / NOT PROVEN.**
+
+Use **Gemini Live 1, exact model ID `gemini-live-1`, through Live Interactions API over WebSocket, API version `v1beta`**, not BidiGenerateContent for this new server-side handler. Live Interactions is explicitly the WebSocket path for server-to-server Python services; it exposes explicit `input`, `function_call`, `function_result`, status, usage and completion events. Gemini Live 1 also supports BidiGenerateContent, but Bidi is not the selected new implementation path because Live Interactions more directly matches the requested one-post JSON event exchange.
+
+Separate the support claims:
+- **Model:** Stable / GA.
+- **Live Interactions endpoint and SDK public schema:** `v1beta`, subject to API evolution.
+- **Minimum Python SDK for public typed Live Interactions schemas/events:** `google-genai >=3.11.0`. The current upstream Python SDK release visible on 2026-12-29 is `3.12.0` (released 2026-12-18).
+- **Existing shared controller dependency:** its repository only declares `google-genai>=1.75.0`; that lower bound does not guarantee the Live Interactions typed API. Actual installed package in any Kaggle/runtime image was not inspected and remains UNKNOWN.
+
+Google sources:
+- [Live API overview/model and transport matrix](https://ai.google.dev/gemini-api/docs/live-api) — `gemini-live-1` Stable/GA and Live Interactions + Bidi support.
+- [Live Interactions API](https://ai.google.dev/gemini-api/docs/live-api/live-interactions) — `v1beta`, SDK `>=3.11.0`, discrete text turns, server-side WebSocket, authentication and event protocol.
+- [Live API tools](https://ai.google.dev/gemini-api/docs/live-api/tools) — native functions supported; client must manually execute and send function responses.
+- [Gemini Live 1 model page and prices](https://ai.google.dev/gemini-api/docs/models/gemini-live-1).
+- [Python SDK release history](https://github.com/googleapis/python-genai/releases).
+- Exact Python SDK implementation of `session.send(str)`: [`_serialize_client_payload` lines 1634–1645](https://github.com/googleapis/python-genai/blob/main/google/genai/_interactions_websocket.py#L1634-L1645).
+
+## Exact one-post session and function sequence
+
+The session configuration contains one native custom function `rkb_search(query, source_ids?)`. The system instruction tells the model to first decide if the candidate is substantively historical/regional/factual; only when RKB retrieval can materially support a useful comment should it call `rkb_search`. This is a one-post interaction, not a conversational session.
+
+1. **Controller admission, if and only if the owner first approves it.** Proposed sequence is to reserve one `gemini-live-1` interaction using the existing shared Google controller, resolve only the leased existing key, and mark the provider send before creating the interaction. This task did not call `reserve_external_call`, resolve a key or send a provider request.
+2. **Create one interaction.** Python SDK shape:
+   ```python
+   interaction = await client.aio.interactions.create(
+       model="gemini-live-1",
+       store=False,
+       system_instruction=POST_SCREENING_INSTRUCTIONS,
+       tools=[RKB_SEARCH_DECLARATION],
+       generation_config={"thinking_level": "minimal"},
+       api_version="v1beta",
+   )
+   ```
+   The model's Live Interactions session must use `store=False`.
+3. **Attach one server-side WebSocket** with `client.aio.interactions.connect(interaction.id, api_version="v1beta")`. Server WebSocket authentication is `x-goog-api-key`; the current controller must approve the existing key/project for both the create and Live transport. This is not a new-key request.
+4. **Send only text.** `await session.send(post_text)`. The current Python SDK serializes this exact string form to:
+   ```json
+   {"event_type":"input","content":[{"type":"text","text":"...post text..."}]}
+   ```
+   This is the documented Live Interactions discrete `input` turn. No audio bytes, PCM, microphone, VAD or synthetic audio loop is involved.
+5. **Receive a model-originated `function_call`.** Accept only function name `rkb_search`; read the function's `call_id`, `name`, and `arguments.query` / optional `arguments.source_ids`. Reject unexpected function names or extra calls; do not start a second search/agent loop.
+6. **Invoke the existing CLI directly in the same process environment.** Construct the exact JSONL request keys `query`, `source_ids`, `invocation_id`. Generate a fresh UUID for `invocation_id`; it is distinct from the Live `call_id`. The CLI echoes the UUID; verify exact equality before accepting the response. `source_ids` is present as a key even when null. Do not add a different retrieval path.
+7. **Manually return the tool result to the same Live session:**
+   ```json
+   {
+     "event_type": "function_result",
+     "call_id": "<exact function_call.call_id>",
+     "name": "rkb_search",
+     "is_error": false,
+     "result": { "...": "actual RKB CLI JSON response" }
+   }
+   ```
+   The Live call ID correlates the model function event; the independent CLI UUID correlates the process request and response. Live does not automatically execute client functions.
+8. **Receive the same-turn model decision.** Read only model-originated final transcript events (`output.transcript.delta` / `output.transcript.stop`, `source="model"`, `transcription_type="final"`). Ignore user/interim transcript events. If audio output events are emitted, drain `output.audio.append` without buffering, persisting, recording or playing the PCM. `output.audio.stop` marks an audio segment boundary, not the end of multi-step thinking.
+9. **Turn/session completion.** After the model has returned its final decision and `interaction.status_update.status == "idle"`, send `session.complete()` (wire event `interaction.complete`) and keep receiving until terminal `interaction.completed`. Only then close/exit the session context. Do not mistake disconnect/detach for server-side completion.
+10. **Finalize controller accounting** with the Live interaction ID, terminal state and total usage only after controller ownership defines how to aggregate all `usage_update` deltas and handle interrupted/lost usage. This is a design prerequisite, not implemented here.
+
+The Live Interactions docs state that `function_call` includes `call_id/name/arguments`; `function_result` must match `call_id` and `name`; `interaction.status_update` reports `idle`; `interaction.complete` requires waiting for `interaction.completed`; `usage_update` emits incremental per-turn token usage on token-billed `gemini-live-1`. References:
+- [Client/server event reference](https://ai.google.dev/gemini-api/docs/live-api/live-interactions#wire-events).
+- [Function calling example and exact response matching](https://ai.google.dev/gemini-api/docs/live-api/live-interactions#tools).
+- [Python SDK string serialization](https://github.com/googleapis/python-genai/blob/main/google/genai/_interactions_websocket.py#L1634-L1645).
+
+## Audio and cost conclusion
+
+- **Input audio is unnecessary and must not be fabricated.** `gemini-live-1` explicitly supports discrete text input. `gemini-live-duplex-1` does not accept mid-session discrete text; it is not the appropriate model for this task.
+- **Output audio can be discarded operationally**, but discarding it does not make the audio generation free. The model page describes audio plus transcript output and lists paid output token rates of $12.00/1M audio tokens and $4.50/1M text tokens. Google support guidance on native-audio Live variants further says output transcription text is billed in addition to audio output; its model-specific examples discuss earlier Live models and identify `gemini-live-1` as the audio-only-response replacement. Therefore, treat audio/transcript billing as a material cost risk; do not quote an exact per-post cost until the Live `usage_update` payload and production pricing path are approved and measured.
+- No audio file, output recording, playback or synthetic microphone input is warranted.
+
+## Post-screening result contract
+
+The Live model must return one strict JSON object, not draft a VK comment:
+
+```json
+{
+  "substantive_subject": true,
+  "rkb_evidence_supports_useful_comment": true,
+  "reason": "Concise explanation grounded in the post and returned passages.",
+  "evidence_refs": [
+    {
+      "source_id": "exact CLI source ID",
+      "passage_id": "exact CLI passage ID",
+      "locator": "exact CLI page/section/locator"
+    }
+  ]
+}
+```
+
+Validation rules:
+- Both booleans are mandatory.
+- `reason` is non-empty and concise; it must explain the positive/negative screening decision without importing unsupported facts.
+- Every `evidence_refs` triple must exactly match a passage/source/locator tuple in this invocation's CLI result. No inferred or fabricated page/source references.
+- `rkb_evidence_supports_useful_comment=true` requires `substantive_subject=true` and at least one exact supporting CLI passage.
+- No tool call, empty retrieval or no relevant passage means the evidence-support boolean is false and `evidence_refs=[]`.
+- A non-substantive post cannot claim RKB-supported commentability.
+- This is a screening result only; downstream comment generation/writes remain separate and are not authorized here.
+
+**UR-025 and every current triage filter/exclusion remain unchanged.** This new decision does not relax UR-025, promote a candidate by itself, or bypass existing media, region, quality and commentability filters.
+
+## Shared controller investigation — read-only source evidence
+
+Inspected the separate shared controller repository `onedayonemasterpiece/events-bot-new`, default `main`, source HEAD `cb37b77d72b7c6f6d935bf9b63dfa0e515362c04`. Read source only; did not open `.env` / `.env.production`, read credential values, query the live limiter database, reserve quota, mark a send or call a provider.
+
+| Component | Source evidence | What it proves / does not prove |
+|---|---|---|
+| Lease shape | `google_ai/client.py#L256-L315` | `ExternalCallLease` is explicitly for one strictly-accounted external provider POST. It stores env-var name/alias metadata, not the secret. Does not itself model a long-lived Live WebSocket. |
+| Controller contract | `client.py#L393-L399` | Requires `google_ai_project_model_atomic_v1` and `rolling_60s_pacific_day_v2` capabilities; older ledger contract fails closed. |
+| Model normalization | `client.py#L424-L438` | Normalizes a `models/` prefix and Gemma `-it`; `gemini-live-1` otherwise remains unchanged. This is not proof of registry eligibility. |
+| Reserve / key / sent | `client.py#L1318-L1456` | Explicit allow-listed key env pool, project/model reservation, no default/emergency fallback; leased key is resolved only at send and `mark_external_call_sent` is required. No reserve was called as a probe. |
+| Finalize / usage | `client.py#L1457-L1537` | `google_ai_finalize_interaction` records provider ID, terminal state, semantic state, input/output/total tokens, duration and error fields. Does not show how Live `usage_update` deltas should be aggregated or what to do when a stream terminates before final usage is observed. |
+| Current standard Google provider path | `client.py#L2897-L3030` | Creates `gen_client.aio.models.generate_content(...)`; no Live Interactions `aio.interactions.create/connect` session handler exists in this client. |
+| Existing Interactions class | `google_ai/interactions.py#L268-L400`, `#L548-L649` | `AntigravityInteractionsClient` is hard-coded to `antigravity-preview-05-2026`, REST create/get/poll and uses the same lease lifecycle. It is not Gemini Live Interactions and is not reusable as a Live WebSocket implementation without a separately designed adapter. |
+| Other Live-named file | `google_ai/live_resources.py#L1-L50` | Separate Live resource/authorization control; not Gemini Live model-session support. |
+| SDK floor | `requirements.txt#L31-L34` | Current declared `google-genai>=1.75.0` is below Live Interactions public typed-schema floor `>=3.11.0`; no lock/pin or actual runtime version evidence was read. |
+| Model limit seed | `migrations/001_google_ai.sql#L1-L30`; `migrations/009_google_ai_project_scope_atomic_reserve.sql#L18-L31` | Checked-in migration history seeds Gemma/Gemini GenerateContent model IDs and later Gemma 4; search of migrations 001–010 found no `gemini-live-1` row. This is evidence only about repository migration history; it does not prove the current production DB lacks an out-of-band row. |
+
+**Controller conclusion: UNKNOWN / not production-authorized.** The source code has a reusable reservation/key/sent/finalize pattern for one provider POST, but there is no Live session client or demonstrated model/quota row. A plausible design is one lease around the interaction-create POST and the corresponding WebSocket session, aggregating all Live token deltas and finalizing once at terminal completion; that is only a hypothesis. A function result is not a second provider reservation. The controller owner must explicitly approve the lease boundary, key/project scope, quota accounting, aggregation, terminal/error mapping and interrupted-session handling.
+
+**Exact controller-owner capability needed:** a safe read-only, secret-free runtime report confirming (a) the intended Google Cloud project and existing key alias/quota_scope mapping, (b) `gemini-live-1` registration and its approved RPM/TPM/RPD/project caps, (c) Live API eligibility for the existing key/project, (d) actual deployed `google-genai` version, and (e) documented create → WebSocket → `usage_update` aggregation → finalize semantics including partial/failed/interrupted sessions. If registration or semantics are absent, the controller owner must propose the smallest existing-controller extension through the parent FIOO-001 process; this task did not create a controller ticket or modify controller code/metadata.
+
+## Runtime placement and FIOO-005 boundary
+
+The current product contract requires the Live function handler and the existing shared CLI child to run in a supported process/runtime that can access the Kaggle-attached Dataset PostgreSQL. There is no accepted evidence for that co-location yet.
+
+| Runtime component | Evidence | Status |
+|---|---|---|
+| RKB CLI process protocol | PR #8 contains the provider-neutral CLI and GenerateContent process helper; CLI JSONL request is `query/source_ids/invocation_id`. PR #8 head at investigation: `cd0c9384d60f316c5a47a7f4188ad3d590198951`, OPEN/DRAFT/UNMERGED. | Source-level implementation exists on an unmerged PR branch; not a current-main/deployed runtime proof. |
+| Actual Dataset PostgreSQL read path | Accepted PG-001 / PG v25 proves OpenCode in the separate PG Lab kernel can call its shared CLI and obtain real Dataset-backed passages/source IDs/locators/provenance. | Proven only for the OpenCode path in that PG Lab kernel. Do not rerun or touch kernel `155273942`. |
+| Gemini/Gemma function handler process | FIOO-005 independently traces this standard provider route. Its job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` remained `SENT / awaiting_confirmation`; no executor task-specific claim or result was visible in the current thread at this investigation close. | UNKNOWN. Do not infer Live placement from mocks or OpenCode proof. |
+| Gemini Live handler + SDK deployment | No accepted Kaggle/process image readback or same-process proof. Controller repo minimum SDK is `>=1.75.0`, not enough to assert Live Interactions typed API. | UNKNOWN. |
+| Shared controller connectivity from the process holding the Dataset | No traced callsite proves that the existing Google controller can authorize a Live session from inside that same process without an unsupported bridge. | UNKNOWN. |
+
+No HTTP/MCP/sidecar bridge, copied CLI, local Dataset/PG, or remote call path is proposed. Production acceptance requires proving the handler and existing CLI child are directly co-located in the already-supported Kaggle process, with the Dataset mounted there. If FIOO-005 proves the standard provider process is elsewhere, this investigation does not authorize creating a bridge; the owner must identify an already-supported same-process execution path or report the capability gap.
+
+## Component and runtime matrix
+
+| Component | Selected design | Current state |
+|---|---|---|
+| Model | `gemini-live-1` | API Stable/GA; controller model/project eligibility UNKNOWN |
+| API/transport | Live Interactions `v1beta`, WebSocket | Officially supported for server-side Python; API surface is beta |
+| Python SDK | `google-genai>=3.11.0`; current release `3.12.0` | Existing controller floor `>=1.75.0`; deployed runtime version UNKNOWN |
+| Post ingress | `session.send(post_text)` discrete text `input` event | Official SDK serialization verified; no PCM |
+| Tool | One native `rkb_search` function, manual matching `function_result` | API capability verified; RKB Live event adapter absent on main |
+| Search execution | Existing direct RKB CLI child, exact three-key request | PR #6/#8 source exists but PR #8 is unmerged; no Live handler integration |
+| Evidence return | Same-turn final transcript JSON, exact source/passage/locator subset | Contract specified; no Live result receipt yet |
+| Accounting | One controller-approved interaction lease, summed `usage_update` deltas, one terminal finalize | Existing single-POST methods only; Live lifecycle not implemented/approved |
+| Runtime | Handler + CLI child in same Dataset-attached Kaggle process | UNKNOWN; FIOO-005 is separate and not yet complete |
+| Triage | Preserve UR-025 and all existing filters | No changes made |
+
+## Sequence diagram
+
+```mermaid
+sequenceDiagram
+    participant T as Triage
+    participant C as Shared Google Controller
+    participant L as Live Interactions WebSocket
+    participant H as Live function handler
+    participant CLI as Existing RKB CLI child
+    participant DB as Kaggle-mounted Dataset PostgreSQL
+
+    T->>C: reserve one approved gemini-live-1 interaction (future, owner-gated)
+    C-->>H: existing leased auth metadata (never expose key)
+    H->>L: create interaction (store=false, v1beta, rkb_search tool)
+    H->>L: connect(interaction.id), WebSocket
+    H->>L: input {content:[{type:text,text:post}]}
+    L-->>H: function_call(call_id, name, arguments)
+    H->>CLI: JSONL {query, source_ids, invocation_id=fresh UUID}
+    CLI->>DB: direct read-only RKB search
+    DB-->>CLI: real passages/source IDs/locators/provenance
+    CLI-->>H: JSON result + echoed invocation_id
+    H->>L: function_result(matching call_id/name, result)
+    L-->>H: final model transcript JSON + usage_update deltas
+    H->>L: interaction.complete after status_update=idle
+    L-->>H: interaction.completed
+    H->>C: finalize once with aggregated usage + terminal state
+    H-->>T: validated post-screening decision/evidence refs
+```
+
+This diagram distinguishes the **target architecture** from the **currently proven implementation**. Controller/session creation, runtime co-location and final accounting remain unimplemented/UNKNOWN. No line in the diagram is evidence of a provider call in this investigation.
+
+## Capability and acceptance matrix
+
+| Acceptance cell | Current result | Evidence required to change to PASS |
+|---|---|---|
+| Stable model selection | PASS | Model documentation identifies `gemini-live-1` Stable/GA. |
+| Live Interactions WebSocket transport | PASS (API capability) | No production call needed for protocol claim; production still requires key/project approval. |
+| Text-only post ingress | PASS (API/SDK capability) | Mock event test must assert exact SDK text serialization and absence of PCM. |
+| Native tool call + manual result | PASS (API capability) | Mock test must verify exact `call_id/name` echo and same interaction. |
+| Same-turn final screening response | DESIGN DEFINED; no product test | Mock session test plus later approved live provider test returning fixture-backed Dataset passages. |
+| Existing controller authorization/model row | UNKNOWN / NOT ACCEPTED | Safe redacted project/key-alias/quota/model evidence; owner approval; no reserve probe. |
+| Usage, pricing, quota and session finalization | UNKNOWN / NOT ACCEPTED | Controller owner documents one lease across create/WebSocket, delta aggregation, finalization and interrupted-session policy. |
+| Handler and CLI in same Kaggle process | UNKNOWN / NOT ACCEPTED | FIOO-005 exact source/runtime trace and a real existing-runtime acceptance, without bridge. |
+| Same-turn real Dataset passage/source IDs | NOT TESTED | After prerequisites, provider-approved test in the supported Kaggle process. |
+| UR-025 and existing filters | PRESERVED | No change requested or made. |
+| Live mode production-ready | NO | All unknown controller/runtime and real evidence cells must pass independently. |
+
+## Hypotheses, counterarguments and cheapest discriminating tests
+
+| Hypothesis | Strongest counterargument / dissent | Cheapest safe test |
+|---|---|---|
+| H1 — Live Interactions can perform the desired text → function → result → final decision without audio input. | BidiGenerateContent also supports the model; an existing SDK might expose a different interface or older deployed SDK may not contain the new schemas. | Single offline SDK/event mock verifying `session.send(str)` serializes to the exact `input` text event and one matched function_result; no provider call. |
+| H2 — Existing controller can account for a Live session as one lease. | Current lease contract is explicitly one POST, and Live uses a create POST plus persistent WebSocket and incremental usage events. GenerateContent client has no Live path. | Controller-owner review of redacted metadata + pure fake usage_update aggregation against the existing finalize input type; do not call reserve or finalize against production. |
+| H3 — Live handler can be colocated with CLI in Kaggle. | Google handlers may run in a different process than the Kaggle-mounted Dataset; OpenCode/PG v25 does not prove Gemini. | Complete only FIOO-005's source/runtime trace and identify the existing process callsites. Then, if supported, run the smallest mock child-process test in that exact Kaggle process; no bridge. |
+| H4 — Text transcripts are an acceptable result surface despite native audio output. | Audio and transcript output have token costs; discarding audio does not discard its cost. Actual token breakdown and project pricing/caps are not visible in the repository. | Inspect redacted documented `usage_update` event payload under an approved test, calculate cost from the current official price table, and have owner set per-post budget before live acceptance. No provider send in this task. |
+
+No dissenting owner instruction against the selected API/model was recorded in the read Slack thread. The strongest technical counterarguments are recorded above.
+
+## Implementation child disposition
+
+A separate, distinct implementation child is justified because the Live event handler is a new, testable component, while the existing shared CLI process protocol already exists on the PR #8 base.
+
+- **RKB-FIOO-007** — Problem Key `inference.gemini-live.rkb-cli-screening-handler`; SUPPORTING_CODE / P0.
+- Packet: [docs/operations/tasks/RKB-FIOO-007-gemini-live-cli-screening-handler.md](RKB-FIOO-007-gemini-live-cli-screening-handler.md).
+- Canonical registry: `docs/operations/IMPLEMENTATION_TASKS.md`, status `DISPATCHED`.
+- Code branch: `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229`, created at exact PR #8 head `cd0c9384d60f316c5a47a7f4188ad3d590198951`.
+- Launcher request `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2200-01`; job `3580d162-36f0-4696-9320-0fede1d43346`; explicit `device_id=desktop` / Маяк.
+- Exact Launcher readback: `status=SENT`, `model_status=started`, `execution=started`, chat `6b34148a-5b90-83eb-947f-6ad7c584f881`. The executor's separate `[TASK CLAIM RKB-FIOO-007]` / `[CHANGE START]` had not yet appeared in Slack at the close of this investigation. Therefore registry remains **DISPATCHED**, not IN_PROGRESS.
+- Child scope is strictly mock-first: injected Live session only; existing CLI process helpers reused; one distinguishing test; target ≤120 net production LOC; no Google client/controller/session creation, provider call, runtime change or actual Kaggle data access. It cannot close controller/runtime UNKNOWNs.
+- No controller or runtime child was created: controller ownership/capability evidence is not sufficient and FIOO-002/004 scopes are active; FIOO-005 is already separately dispatched and unfinished. Creating parallel guesses would violate the no-duplicate/simplicity boundary.
+
+## Remaining owner actions / explicit UNKNOWNs
+
+1. **FIOO sponsor + shared-controller owner (integration/acceptance accountable):** obtain the secret-free Live project/key-alias/model/quota and SDK-version evidence; decide the one-lease accounting model; do not use reserve as a test.
+2. **FIOO-005 executor/sponsor:** finish the standard Gemini/Gemma runtime trace. Do not assume its result applies to Live unless the process placement, controller client and CLI callsites are the same.
+3. **FIOO-007 executor:** complete the mock-first adapter only after its task-specific claim and CHANGE START in the prescribed clean task worktree. Sponsor reviews the focused test and output. Mock pass is not live/provider/Kaggle acceptance.
+4. **Product owner:** accept the Live audio/transcript per-post cost exposure and budget based on verified model usage; no precise cost was estimated here.
+
+UNKNOWNs intentionally left open: current production model-limit row and out-of-band updates; active Google project's Live API permission/tier/key alias; quota scope and precise caps; actual installed SDK version in the target runtime; Live session-to-controller lease lifecycle; aggregation/recovery of partial usage on abrupt disconnect; exact process/runtime that can host both the authorized Live session and CLI alongside the Kaggle-mounted Dataset; final same-turn evidence from a real Live model.
+
+## Investigation safety and closeout
+
+- No live provider request, Live session, key resolution, reserve, mark-sent or finalize operation.
+- No raw `.env` / `.env.production` or credential-value reads.
+- No controller/runtime/Notebook/Dataset/PostgreSQL/SQL/VK writes, Kaggle push/run/cancel, PR edit/merge or deployment.
+- No changes to FIOO-005, FIOO-002, FIOO-004, PR #6, PR #8 or PR #1168.
+- Devserver Simplicity was read before design work; no synthetic audio, second controller/limiter, bridge, queue, retry/poll/session registry or new process state was added.
+- Slack task claim: `1798574449.713589`.
+- Canonical implementation child dispatch: job `3580d162-36f0-4696-9320-0fede1d43346`, status SENT/model started, awaiting its task-specific claim.
+- The architecture/design investigation is complete. **Overall product goal remains open; production acceptance is not claimed.**
