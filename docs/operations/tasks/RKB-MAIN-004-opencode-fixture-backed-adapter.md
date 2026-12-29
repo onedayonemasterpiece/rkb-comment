@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2026-12-29T21:46Z — pin tested source files to commit de0bd, not moving branch tip
+
+- Verified independently by fetching both refs from GitHub:
+  - Exact PG Lab v25 source/tested commit: `de0bdcca1d06058201bc421ae87733d38f776341`.
+  - The three blobs at that commit exactly match the previously accepted evidence: plugin `b14b43d37b3e885f5b20e80c70c7809213786348`; test `5998bfa8f220d2a847abb308cde03be670aad2c9`; fixture `5ac914f61375b57f5e99d53fb587db961ed3ed9e`.
+  - The branch name `chatgpt/rkb-opencode-native-v2-kaggle-20261229` is moving and now contains one additional commit on top of `de0bd...` changing ONLY the fixture to blob `11193881693ad60777df1e085a9045d23f4347eb`. That post-v25 fixture change is not part of the evidence-backed source set.
+- Required source selection: read the three exact files from ref `de0bdcca1d06058201bc421ae87733d38f776341` (or verify their resulting Git blobs equal the three exact hashes above). Never copy the current branch tip's changed fixture and label it as v25-tested.
+- This correction was sent to the sole active executor in canonical Slack at `1798580425.249049`. The executor remains job `24aa43ba-416d-4edb-bc42-6c3b8586e946` / chat `6b342720-40fc-83eb-95bc-2fb5bfaa96a1`; no duplicate/continuation was sent. Workspace `handoff:src_d43fefbfb56628404b92abce` remains exclusively owned by it.
+- Lifecycle remains IN_PROGRESS; no code result, test result, commit or PR from this M004 child has been accepted yet.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T21:42Z — M004 executor claimed; IN_PROGRESS on isolated keyed handoff
 
 - **Lifecycle: IN_PROGRESS.** Exact Launcher request `rkb-main004-opencode-native-v2-mayak-20261229-2132-01`; job `24aa43ba-416d-4edb-bc42-6c3b8586e946`; chat `6b342720-40fc-83eb-95bc-2fb5bfaa96a1`; model started `2026-12-29T21:33:32.186Z`. Executor's own `[TASK CLAIM RKB-MAIN-004]` + `[CHANGE START]` are Slack `1798580226.069379`; canonical registry transition to IN_PROGRESS commit `51e5dcb8b5a704333ab9e494f4b014f466d73496`.
