@@ -1,19 +1,17 @@
-## CURRENT EXECUTOR CLAIM — 2026-12-29T12:31Z — corrected retry delivered; IN_PROGRESS
+## CURRENT BLOCKED RESULT — 2026-12-29T12:34Z — exact-current-main source handoff unavailable
 
 - Same task / Problem Key: `RKB-PG-006 / pg.shared-cli.pr6-stale-main-branch`.
-- Prior attempt `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z` / job `44e243ea-49ad-4725-bdce-2ef05b6eb9e2` remains preserved as expired pre-delivery at `12:21:51.084Z`, `execution=not_started`, `chat_id=null`, “nothing was sent”.
-- Corrected retry: request `rkb-pg006-exact-main-handoff-gitdata-20261229T1223Z-retry1`; job `50c698b7-c74e-4836-b8bc-bddabd326b2e`; chat `6b33a7aa-fe40-83eb-877a-f7c99d5da979`; SENT and model-started `2026-12-29T12:29:48.530Z`; latest model progress `12:31:15.990Z`.
-- Exact task-specific Slack ownership/start:
-  - `[TASK CLAIM RKB-PG-006]` at `1798547471.848839`.
-  - `[CHANGE START — RKB-PG-006]` at `1798547474.000609`.
-  - Child explicitly owns task scope only, not PG Steward or PG-001 sponsor role. Canonical lifecycle is now `IN_PROGRESS`.
-- Fresh ref/absence preflight recorded by child at `2026-12-29T12:30:52.039Z`: main `e9c02a1b3b3fabbc30bb49142a47d94882a510ea`; PR branch `chatgpt/rkb-pg-cli-source-main-20261229` head `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`; compare diverged 17 ahead / 267 behind, merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`; PR #6 OPEN/DRAFT/UNMERGED. All three current-main file reads returned 404; PR-branch file reads matched the original blobs exactly:
-  - `scripts/production/rkb_pg_search_cli.py`: `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`
-  - `tests/fixtures/rkb_search_model_cases.json`: `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`
-  - `tests/test_rkb_pg_search_cli.py`: `2d491101098b1cc2ca8659d66ec6b375b1edf298`
-- No Git Data merge or PR branch ref update is yet evidenced. The child is preparing the exact-main source handoff and guarded ancestry-preserving merge. No write can proceed without the immediate fresh ref + path absence + PR head guard from the packet.
-- Sponsor will accept only after the actual merge commit has ordered parents [fresh main, fresh PR head], its tree contains fresh main plus only those three unchanged blobs, remote PR branch points to tested merge SHA, the final focused pytest passes on a new base-only handoff at that exact SHA, compare is no longer behind, and PR remains OPEN/DRAFT/UNMERGED.
-- Production line budget +0/-0; no flags, retries, queues, caches, gates, recovery paths, new worktree registration, main update, PR merge, PR #8 mutation, deployment or PG-001 Notebook/kernel changes. Parent product remains `goal_done=false`.
+- Corrected child request `rkb-pg006-exact-main-handoff-gitdata-20261229T1223Z-retry1`; Launcher job `50c698b7-c74e-4836-b8bc-bddabd326b2e`; chat `6b33a7aa-fe40-83eb-877a-f7c99d5da979`; delivered and model started `12:29:48.530Z`; terminal model state `blocked`, finished `12:34:27.638Z`; exact `[CHANGE RESULT — RKB-PG-006]` Slack `1798547665.705739`. This was a real child execution, not a pre-delivery failure. The earlier request/job `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z` / `44e243ea-49ad-4725-bdce-2ef05b6eb9e2` remains preserved as expired pre-delivery.
+- **Exact blocking operation:** attempted the supported existing `stage_source_handoff` at freshly read canonical-main base `66882e82e9796141dbb3d74b78c69f831ffc291e`, tree `fb73ca0a1b2f85475483fec1df8d84253bb94766`, with the three permitted PR paths only. Tool returned `INVALID_ARGUMENT: base commit is not available in the project repository`. No handoff/project ID or operation ID was returned.
+- Read-only `source_handoff_list` at `12:33:52Z` showed only previous handoff `src_6172f9bfcdaf408485b0677a`, base `7514fb36bce39dd08b26adcca88eafdb51d828ac`, inactive/dirty with unique changes and not cleanup-safe. It was not modified/reused. Recovery snapshot attempt returned `UNAVAILABLE: Connection failed`, no recovery operation ID.
+- **Final GitHub readback (12:33:30Z–12:33:50Z):** latest `main` `976f8fa47921527705f1fb4e567f079cec168473`; PR branch `chatgpt/rkb-pg-cli-source-main-20261229` unchanged `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`; PR #6 OPEN/DRAFT/UNMERGED, compare diverged 17 ahead / 273 behind, merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`. On latest main, all three permitted paths still return Contents 404; PR blobs unchanged:
+  - CLI `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`
+  - fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`
+  - test `2d491101098b1cc2ca8659d66ec6b375b1edf298`
+- **No remote write occurred:** merge/tree/commit SHA N/A; parents N/A; update_ref N/A; PR branch unchanged; 0 changed files / 0 insertions / 0 deletions; production lines +0/-0. Focused `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` NOT RUN because no exact merge SHA/handoff existed. Historical 19 passed/1.37s was pre-integration old-base preflight only.
+- **Canonical lifecycle:** transition `IN_PROGRESS → BLOCKED` because the child reached the task-specific source-handoff API and got an explicit reproducible base-availability error before GitHub writes. No third dispatch; no alternate dirty checkout; no managed-worktree create/adopt/fetch workaround; no force update; no PR merge/deploy; no PG-001 Notebook/Kaggle/DB/Dataset/VK/provider writes.
+- **Required next action:** DevCoveer service/operator owner must repair or restore the existing `stage_source_handoff` route so it can resolve a fresh canonical `main` commit in the project repository (the error is not caused by PR contents). After that exact route is verified against the current main base, a later authorized task executor can repeat the existing packet’s fresh path-absence/ref guards, stage only the same three blobs, create the two-parent Git Data merge, guarded update_ref PR #6, and run final focused pytest at an exact resulting SHA. Do not retry until this transport condition has changed and been tested.
+- Devserver simplicity: no new state, flag, retry, queue, cache, gate, recovery route or code change proposed; root failure is existing source-handoff’s inability to resolve current remote main into project repo. Repair the existing route only. Product remains `goal_done=false`.
 
 
 ---
