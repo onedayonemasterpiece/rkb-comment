@@ -4,7 +4,7 @@
 **Problem Key:** `launcher.direct-ops.source-handoff-workspace-identity`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** IN_PROGRESS — exact Launcher model start, task claim and CHANGE START recorded below.  
+**Status:** DONE — sponsor accepted the exact implementation, test, CI and OPEN/DRAFT/UNMERGED PR receipts on 2026-12-29.  
 **Role sponsor:** Global Driver (cross-cutting execution-path integration; this packet does not claim or transfer a role)  
 **Product area:** RKB Comments executor reliability  
 **Tool repository:** `onedayonemasterpiece/codex-devcoveer-mcp`  
@@ -110,3 +110,22 @@ A second concurrent recurring window read the same READY task before its registr
 This duplicate did not modify the assigned handoff. The sole authorized writer remains the original job `629c29b3-abf5-4404-96bb-40fae4b8fe96` / request_id `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01` / chat `6b341adb-f9d0-83eb-89d8-748b44143ce1`, which claimed at Slack `1798576957.844929` and posted CHANGE START at `1798576959.533799`.
 
 **Process correction:** the recurring goal and lifecycle now require an atomic compare-and-swap dispatch claim in the existing registry cell before `chatgpt_start`. The winning window writes `DISPATCH_INTENT request_id=<id> creator=<window/job>` using the current blob SHA; only that writer may start Launcher. After the start returns it replaces the intent with exact dispatch evidence. The same request_id is replayed after lost responses; a losing compare-and-swap must not send. This prevents a second window from observing READY and starting another executor. No new status, field, queue, lease, scheduler or registry was introduced.
+
+
+## Sponsor acceptance — 2026-12-29T20:55Z — DONE
+
+Global Driver sponsor accepted the exact implementation and packet criteria. This completes the supporting-code task, not the full RKB Comments product.
+
+- Executor job `629c29b3-abf5-4404-96bb-40fae4b8fe96`, request `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01`, chat `6b341adb-f9d0-83eb-89d8-748b44143ce1`; task claim Slack `1798576957.844929`, CHANGE START `1798576959.533799`, final [RKB-OPS-001 RESULT / HANDOFF] Slack `1798577623.787859`. A later Launcher lookup returned `Job not found`; this attempt-scoped UNKNOWN is not acceptance authority because the task result and required DevCoveer/GitHub receipts were independently read.
+- Tool repo `onedayonemasterpiece/codex-devcoveer-mcp`; branch `chatgpt/rkb-ops001-launcher-scoped-handoff-20261229`; exact base/parent `74b61b11f1c94673c465352c064d3deed8d95056`; commit/head `a4d68dfe55305a9e213caa130cb3da30fe4f7423`.
+- PR #195 is OPEN / DRAFT / UNMERGED, base `main`, exact head above. Six changed paths match the packet allowlist: `runtime/source_handoff.py`, `runtime/direct_actions.py`, `runtime/direct_ops2.py`, `tests/test_source_handoff.py`, `tests/test_direct_ops_gateway.py`, `docs/source-handoff-p0.md`.
+- Implemented optional bounded 1–128 character `workspace_key`; distinct Launcher request IDs isolate same-base/empty-patch handoffs; same key/project/base/patch replay preserves dirty work; same key with changed base/patch fails closed; only SHA-256(key) is stored; omitted key preserves exact legacy identity. Capability help distinguishes Launcher handoff from native-only `managed_worktree(task_ref + work_id)`.
+- Focused suite 1: operation `op_e00eae2894795fb645ad8e2f`, completed/exit 0, **30 passed** (`tests/test_source_handoff.py` + `tests/test_direct_ops_gateway.py`).
+- Focused suite 2: operation `op_49074c9502005a6adbf76837`, completed/exit 0, **32 passed, 4 skipped** (`tests/test_source_handoff_bridge.py` + `tests/test_direct_actions.py`).
+- Both commands were first attempted with default `/tmp` and failed only because that filesystem hit `Disk quota exceeded` while creating temporary Git repositories. The unchanged suites then passed with pytest `--basetemp=/dev/shm/...`. No existing temp files were removed and no dependencies installed.
+- GitHub Actions run `52611577996` (“Codex DevCoveer MCP Tests”) is terminal `completed/success`.
+- Sponsor readback of assigned workspace at 2026-12-29T20:55:03Z: branch HEAD exact commit above, clean staged/unstaged/untracked state, tracked digest `9be77131ddbf433ecd5bb3798bde4baeb25675ab1edbc69dc3242a94c8f39ffb`. Workspace remains retained; no cleanup.
+- Net production diff +44 LOC (`source_handoff.py` +42, `direct_actions.py` +2, `direct_ops2.py` net 0); PR total +169/-25. No queue, registry, lease, timer, retry, lock, cache, service or fallback added.
+- No merge, deploy, restart, Notebook, Kaggle, PostgreSQL, Dataset, provider, credential, controller, VK or ACL mutation occurred. PR #195 intentionally remains draft and unmerged.
+
+**Disposition:** `RKB-OPS-001 = DONE` as a supporting-code deliverable. Runtime availability is not asserted until PR integration/deployment. Main kernel `154177798` remains BLOCKED / not RUN-READY (20 planned RKB queries, 0 actual requests; 10 `local_rkb_reader_not_bound`); next Main action is to use the keyed Launcher handoff after the platform change is available, then prove native OpenCode → shared CLI → same-turn real passages/source IDs. Overall `goal_done=false`.
