@@ -1,14 +1,19 @@
-## CURRENT EXECUTOR DISPATCH — 2026-12-29T12:24Z — corrected exact-main one-shot queued
+## CURRENT EXECUTOR CLAIM — 2026-12-29T12:31Z — corrected retry delivered; IN_PROGRESS
 
-This is the single corrected retry of the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`. The previous 12:05Z one-shot expired before delivery; observed transport revision/updater recovery justified one retry.
-
-- Previous request/job preserved: `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z` / `44e243ea-49ad-4725-bdce-2ef05b6eb9e2`. Exact terminal `expired` at `2026-12-29T12:21:51.084Z`, `execution=not_started`, `chat_id=null`, “nothing was sent”. No PR/source write; no retry of that request.
-- Corrected retry request: `rkb-pg006-exact-main-handoff-gitdata-20261229T1223Z-retry1`.
-- New Launcher job: `50c698b7-c74e-4836-b8bc-bddabd326b2e`, desktop/Маяк. Immediate exact response: `QUEUED`, `execution=not_started`, `chat_id=null`; dispatch only, not delivered execution or task claim.
-- Device delivery condition observed at 12:22Z: revision `d12b6e6bcd08b9e2dc96be351c974c4bfd59fbb5`, updater `updated`, `online=true`, `commands_enabled=true`, `runtime_integrity=ok`. This was the only observed relevant transport change.
-- Canonical lifecycle is `DISPATCHED`, not `IN_PROGRESS`. Do not launch another child or retry this request. Reconcile only job `50c698b7-c74e-4836-b8bc-bddabd326b2e`; require exact delivery/model start plus `[TASK CLAIM RKB-PG-006]` and `[CHANGE START]` before IN_PROGRESS.
-- No PR #6 ref/tree/commit mutation or final post-integration test has occurred. Sponsor remains PG Steward and retains all acceptance.
-- All implementation constraints remain in the Devserver simplicity and task specification below; PR #6 must remain OPEN/DRAFT/UNMERGED. Overall product remains `goal_done=false`.
+- Same task / Problem Key: `RKB-PG-006 / pg.shared-cli.pr6-stale-main-branch`.
+- Prior attempt `rkb-pg006-exact-main-handoff-gitdata-20261229T1205Z` / job `44e243ea-49ad-4725-bdce-2ef05b6eb9e2` remains preserved as expired pre-delivery at `12:21:51.084Z`, `execution=not_started`, `chat_id=null`, “nothing was sent”.
+- Corrected retry: request `rkb-pg006-exact-main-handoff-gitdata-20261229T1223Z-retry1`; job `50c698b7-c74e-4836-b8bc-bddabd326b2e`; chat `6b33a7aa-fe40-83eb-877a-f7c99d5da979`; SENT and model-started `2026-12-29T12:29:48.530Z`; latest model progress `12:31:15.990Z`.
+- Exact task-specific Slack ownership/start:
+  - `[TASK CLAIM RKB-PG-006]` at `1798547471.848839`.
+  - `[CHANGE START — RKB-PG-006]` at `1798547474.000609`.
+  - Child explicitly owns task scope only, not PG Steward or PG-001 sponsor role. Canonical lifecycle is now `IN_PROGRESS`.
+- Fresh ref/absence preflight recorded by child at `2026-12-29T12:30:52.039Z`: main `e9c02a1b3b3fabbc30bb49142a47d94882a510ea`; PR branch `chatgpt/rkb-pg-cli-source-main-20261229` head `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`; compare diverged 17 ahead / 267 behind, merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`; PR #6 OPEN/DRAFT/UNMERGED. All three current-main file reads returned 404; PR-branch file reads matched the original blobs exactly:
+  - `scripts/production/rkb_pg_search_cli.py`: `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`
+  - `tests/fixtures/rkb_search_model_cases.json`: `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`
+  - `tests/test_rkb_pg_search_cli.py`: `2d491101098b1cc2ca8659d66ec6b375b1edf298`
+- No Git Data merge or PR branch ref update is yet evidenced. The child is preparing the exact-main source handoff and guarded ancestry-preserving merge. No write can proceed without the immediate fresh ref + path absence + PR head guard from the packet.
+- Sponsor will accept only after the actual merge commit has ordered parents [fresh main, fresh PR head], its tree contains fresh main plus only those three unchanged blobs, remote PR branch points to tested merge SHA, the final focused pytest passes on a new base-only handoff at that exact SHA, compare is no longer behind, and PR remains OPEN/DRAFT/UNMERGED.
+- Production line budget +0/-0; no flags, retries, queues, caches, gates, recovery paths, new worktree registration, main update, PR merge, PR #8 mutation, deployment or PG-001 Notebook/kernel changes. Parent product remains `goal_done=false`.
 
 
 ---
