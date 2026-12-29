@@ -1,3 +1,38 @@
+## CURRENT SPONSOR OVERRIDE — 2026-12-29T12:02Z — exact main-based handoff verified; READY for one new executor
+
+This override supersedes the earlier current notes that prohibited further PG-006 work pending a managed-worktree service-owner repair. No service-owner repair or new managed-worktree registration is needed: the deployed managed-worktree contract intentionally creates from the resolved checkout's current HEAD, which is the preserved Main-004 root in this project. The existing `stage_source_handoff` mechanism provides the required exact-main detached checkout.
+
+### Exact workspace evidence
+
+- Canonical repository: `onedayonemasterpiece/rkb-comment`; current default-main SHA at preflight: `7514fb36bce39dd08b26adcca88eafdb51d828ac`.
+- Existing PR #6 branch `chatgpt/rkb-pg-cli-source-main-20261229` was fetched at `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`; its last preflight compare to main was diverged, 17 ahead / 236 behind, merge base `29fea1832579a460cd12f16f71e60c7815ac47ec`. Refresh all refs immediately before any write.
+- DevCoveer `git_fetch` operations: main `op_899e4c2c4a7cf93754fba226`, PR branch `op_26a06d627992b17c5e444c77`; both explicitly returned `checkout_updated=false`.
+- The existing `stage_source_handoff` operation created `handoff:src_6172f9bfcdaf408485b0677a` with `baseSha=7514fb36bce39dd08b26adcca88eafdb51d828ac`, `reused=false`, exactly these paths: CLI, fixture and focused test. Patch SHA-256: `6898d984c12e33255c1b046150aa4542e0b01d52e0b4e99a6798c279e49b8b3c`.
+- Read-only `project_probe(git_state)` on that handle proved detached HEAD `7514fb36bce39dd08b26adcca88eafdb51d828ac`, no unstaged changes and no untracked files; only the three intended PR paths are staged. The dirty Main-004 canonical root and the two invalid historical managed-worktree registrations remain untouched.
+- Pre-integration focused preflight: DevCoveer job `job_57916b64e32b1a444ee51cdf`, operation `op_b6a01d6f705aaf25481d7e97`, command `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider`, executable `/usr/bin/python3`, exit 0, **19 passed in 1.37s**. This is explicitly a pre-integration check only; it is not acceptance for the eventual merge commit.
+
+### Corrected execution route
+
+1. Keep the two historical wrong-base managed-worktree registrations and all their task refs as immutable evidence. Do not retry `managed_worktree(create)`, call `adopt` on either historical worktree, use the Main-004 root, or switch/clean/stash any shared checkout.
+2. One new task-specific executor must re-read this packet, canonical index, active Slack and Devserver simplicity skill; post `[TASK CLAIM RKB-PG-006]` and `[CHANGE START]` before the PR branch mutation. The sponsor remains PG Steward and owns final acceptance.
+3. Immediately before Git Data mutation, refresh canonical `main`, the PR #6 branch and PR metadata. Confirm the three exact paths below still do not exist on current main, and confirm the PR head is still the freshly read SHA. If paths overlap or refs move, stop and reconcile; do not overwrite or force-update.
+4. Use the already-authorized ancestry-preserving GitHub Git Data route: start from the fresh main tree, add only the three original PR blobs unchanged, create a merge commit with ordered parents `[fresh main SHA, fresh PR head SHA]`, then update only `chatgpt/rkb-pg-cli-source-main-20261229` using non-force `update_ref` guarded by `expected_sha=fresh PR head`. Never update main, merge PR #6, modify PR #8, or deploy.
+5. The three exact original blob SHAs must remain unchanged:
+   - `scripts/production/rkb_pg_search_cli.py`: `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`
+   - `tests/fixtures/rkb_search_model_cases.json`: `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`
+   - `tests/test_rkb_pg_search_cli.py`: `2d491101098b1cc2ca8659d66ec6b375b1edf298`
+6. After the guarded remote update, create a **new base-only** `stage_source_handoff` at the exact resulting merge-commit SHA (empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). Run `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` inside that exact detached handoff and record the actual tested HEAD and terminal output. Do not test only against the old pre-integration handoff. The typed `git_switch_ff` operation explicitly rejects handoff projects; no workaround is needed because an exact-base handoff is available.
+7. Sponsor independently verifies merge commit tree and two parents, remote PR branch HEAD equals tested merge SHA, compare against latest main is no longer behind, the three blobs remain exact, and PR #6 is OPEN / DRAFT / UNMERGED. Only then can PG-006 become DONE. This is source-integration readiness, not live Kaggle Dataset retrieval acceptance.
+
+### Lifecycle and preserved failures
+
+- Same task and Problem Key `pg.shared-cli.pr6-stale-main-branch`; task lifecycle is **READY** for one new distinct one-shot. The next valid action is a task-specific executor dispatch from this same window. No existing PG-006 task-specific writer/claim is active.
+- Historical attempts remain preserved: job `b022079f-000d-4758-a4c4-18f38b07d8c2` / operation `op_dbc3894c5b49296a124f2a0a` reused old Main-004 registration; job `2f9a9d5a-0b66-4548-bd35-fc987a6396da` / operation `op_82788711222b1eb74f58c5d0` created another Main-004-based worktree. Neither was adopted or mutated. The old task refs/worktrees are not inputs to the corrected route.
+- No PR #6 branch mutation, merge commit, source code change, final post-integration test, Kaggle operation, database/Dataset/VK mutation, provider call, credential/controller/ACL change, PR merge or deployment has occurred in this window at this transition.
+- The PG-001 child `5f2cdc65-93fd-4a06-9d49-40984922a6fa` independently owns the PG Lab Notebook `155273942`; do not overlap its file/kernel. Its last exact Launcher poll remains SENT / model-started and latest Slack claim/start remain `1798545042.888169` / `1798545045.062189`. Product remains `goal_done=false`.
+
+---
+
 ## CURRENT SPONSOR OVERRIDE — 2026-12-29T11:16Z — new registration still targets Main-004; BLOCKED
 
 This is the same `RKB-PG-006` / Problem Key `pg.shared-cli.pr6-stale-main-branch`. It supersedes the 10:53Z sponsor override only for the current attempt; all prior attempts remain immutable history.
