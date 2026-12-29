@@ -1,11 +1,14 @@
-## CURRENT DISPATCH — 2026-12-29T09:44Z — RKB-PG-001 one-shot on Маяк
+## CURRENT EXECUTION — 2026-12-29T09:55Z — RKB-PG-001 claimed and started on Маяк
 
-- Canonical READY packet/index commits: packet `a8a14e6b120b12056243941bc596a8af8062966a`; index `e741848bc287ada3f8bd8ed1efc1fb539edec038`.
-- One-shot request_id: `rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z`.
-- Launcher job_id: `28445143-15b0-4b4f-adb9-b29b7437deee`; device `desktop` / Маяк.
-- Dispatch result: `queued`, execution `not_started`; no chat_id/chat_url at initial receipt. Dispatch Slack record `1798537499.707059`.
-- Scope: existing PG Lab kernel `155273942` only. No PR/source repository writes, no Dataset/DB mutations, no other kernel or provider scope.
-- Current task lifecycle: **DISPATCHED**. Reconcile this exact job only. Require delivery + model start and a task-specific `[TASK CLAIM RKB-PG-001]` before IN_PROGRESS. Do not duplicate the job.
+- Exact one-shot: `rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z`; Launcher job `28445143-15b0-4b4f-adb9-b29b7437deee`; device `desktop` / Маяк.
+- Delivery chronology: created `2026-12-29T09:44:51.274Z`; claimed `2026-12-29T09:54:33.813Z`; SENT and chat created `2026-12-29T09:55:05.755Z`; model started `2026-12-29T09:55:07.502Z`. Model chat: [`6b338372-a43c-83eb-82ec-b9f0aec26c81`](https://chatgpt.com/c/6b338372-a43c-83eb-82ec-b9f0aec26c81).
+- Executor task claim and `[CHANGE START]` are present in canonical Slack thread at `1798538152.965529`. The claim is task-scoped and does not transfer PG Steward.
+- Current lifecycle: **IN_PROGRESS** (delegated one-shot execution). Sponsor PG Steward is window/job `cb14c8a0-caff-4037-a51b-d84bceb7ce77`, role START at Slack `1798538140.526519`.
+- Exact scope remains only existing PG Lab Notebook/kernel `zigomaro/rkb-pg-opencode-lab` / `155273942` and its Kaggle working/output area. No GitHub source/PR/worktree write, no other kernel or provider scope, no DB/Dataset/VK mutation. The child has not yet reported a Notebook edit, official push/run receipt or new runtime output; those remain pending, not assumed.
+- Child `CHANGE START` states the observed probe-only behavior and missing `regional_knowledge`, `bge_kaggle_worker`, `psycopg`; the primary hypothesis is that the pinned direct-open routine + exact upstream package/worker + unchanged CLI will make the attached latest Dataset searchable. Distinguishing acceptance: same-run real JSONL calls for at least three distinct queries with current Dataset passages, book/document IDs, passage/source IDs, pages/locators and provenance.
+- Next: executor reads/applies the devserver-simplicity skill before Notebook edits, then makes the smallest changed Notebook candidate and follows its exact official push/operation/run to terminal. Sponsor verifies exact SHA/receipt/output and real same-run source evidence. Do not duplicate/continue the exact job.
+
+---
 ---
 
 ## CURRENT OWNER OVERRIDE — 2026-12-29T09:43Z — PG-001 READY via public pinned runtime delivery
