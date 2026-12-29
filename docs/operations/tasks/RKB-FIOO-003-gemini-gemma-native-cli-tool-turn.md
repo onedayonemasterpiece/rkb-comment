@@ -5,7 +5,7 @@
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — sent/model started; awaiting task-specific Slack claim  
+**Status:** DONE — mock-first adapter acceptance only; live product integration remains open  
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 
@@ -116,3 +116,13 @@ This is mock/contract acceptance only. It does not complete live Gemini/Gemma ac
 - model_started_at: 2026-12-29T01:33:23.705Z; model_status started; execution started.
 - No task-specific Slack claim is present yet. Keep registry status DISPATCHED until the executor posts its exact task claim; do not infer FIOO role ownership from this job.
 - PR #6 branch was synced after dispatch. Latest exact shared CLI head before any adapter branch creation is daddeae19ee4548c28427ccb52f0b16b901e64c0, with base main 941996ef769e1174eb86d2d6ef81fadd2f435f87, compare 15 ahead / 0 behind, exactly the three unchanged CLI/test/fixture blobs. New adapter branch must use daddeae... (or re-read a newer exact head immediately before branch creation), not the earlier dispatch-time snapshot.
+
+
+## Sponsor acceptance — 2026-12-29
+
+- Exact one-shot job `a9008540-7ceb-4999-9195-54e0d3dd6855` (Маяк/desktop) reports `model_status=done`, finished `2026-12-29T01:46:30.751Z`; its final Slack result is `1798508784.555429`.
+- Exact draft PR #8 readback: branch `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229`, base PR #6 head `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`, head `83e5184536d828758bdc6360aa5bb595f7078fa1`; OPEN / DRAFT / UNMERGED; exactly two added files. GitHub-read file blobs match executor receipts: production `b67195df1efc1fb8ef068f3f0e4d813dc14b4f89`, test `07faa2b220cda41d14b2020520d72bdb1f4eacc2`.
+- Focused executor receipt: `python -m pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings` → 2 passed, exit 0; `py_compile` passed. No PR workflow/CI runs were returned. This is the exact scoped mock acceptance, not independent live-provider acceptance.
+- Sponsor diff review confirms one native `rkb_search` tool, one persistent child, exact three-key CLI requests, fresh UUID correlation, fixture-backed passage/source/locator/provenance returned to the same turn, original `candidate_content` forwarded by object identity, and fail-closed before CLI creation when the field is absent. No second retriever, MCP, new controller, credential, provider request or persistence was added.
+- No `[TASK CLAIM RKB-FIOO-003]` or pre-edit `[CHANGE START]` was found in the active Slack thread. This execution-evidence gap is recorded as-is; it is not fabricated. The delivered exact branch/PR/diff/test result is sufficient to accept this narrow mock-first code task; task ownership rules do not make the executor a FIOO role holder.
+- **DONE boundary:** the adapter mock/contract task is complete. It intentionally does not complete live Gemini/Gemma. PR #1168's structured result lacks `candidate_content`; linked P0 follow-up `RKB-FIOO-004` is registered to add that provider contract before the handler can leave fail-closed mode. Parent `RKB-FIOO-001` remains IN_PROGRESS for controller eligibility and real same-turn Dataset-backed results.
