@@ -2,20 +2,29 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** DISPATCHED — one-shot queued; exact request/job recorded below.
+**Status:** READY — prior one-shot conclusively blocked before delivery; one corrected retry is required in this window.
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
 **Linked predecessor:** RKB-PG-007 (`pg.shared-cli.unfiltered-search-deadline`, SUPERSEDED after its 10-second hypothesis was disproven)
 
-## One-shot dispatch — 2026-12-29T20:48Z — DISPATCHED
+## Previous one-shot dispatch — 2026-12-29T20:48Z — BLOCKED before delivery
 
 - Exact request_id: `rkb-pg008-stage-timings-mayak-20261229-2047-01`.
 - Launcher job_id: `c53ab53a-8224-4c09-9cae-0b17791f8404`; device `desktop` / Маяк; effort high.
-- Initial Launcher result: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`; do not infer delivery or model start. Reconcile only this exact job; do not retry/duplicate.
+- Launcher status sequence: initial `QUEUED`, then exact final `BLOCKED`; `execution=not_started`, `chat_id=null`, no model start, no task claim and no delivery. Exact error: `The «Размышление» control was not found after a 12-second recheck; task was not sent`. The Launcher page state showed the prompt still in the composer, no user/assistant messages, and no send operation. This proves pre-delivery failure; no project/workspace action occurred.
 - The prompt assigns only the exact DevCoveer project selector `handoff:src_d411afe52b1c1caa2334b269` (exact base/HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`) and two allowed source/test paths. It includes the Devserver simplicity skill and the packet's acceptance/safety boundary.
 - This task-specific job is disjoint from Global Driver's RKB-OPS-001 executor, whose workspace is in the separate repository `codex-devcoveer-mcp`.
 - Require exact SENT/model-start plus Slack `[TASK CLAIM RKB-PG-008]` and `[CHANGE START]` before IN_PROGRESS. PG Steward sponsor retains acceptance and task closeout.
+
+## PRE-DELIVERY FAILURE / CORRECTED RETRY — 2026-12-29T20:50Z
+
+- Preserve the failed attempt: request `rkb-pg008-stage-timings-mayak-20261229-2047-01`; job `c53ab53a-8224-4c09-9cae-0b17791f8404`; status `BLOCKED`; `chat_id=null`; execution `not_started`; Launcher explicitly confirms nothing was sent.
+- Exact failure was the explicit `effort=high` UI interaction: Launcher could not find the localized `Размышление` control after its 12-second recheck, and left the full prompt in the composer. This is a delivery-control failure, not a task capability or workspace failure.
+- Corrective change for the one permitted retry: leave `effort` unset so ChatGPT retains its current reasoning level and the Launcher does not need to interact with that missing control. Keep the mandatory `device_id=desktop`; use the same assigned exclusive Source Handoff selector and exact prompt scope. Do not retry the same request; a new one-shot uses a new unique request_id.
+- The previous job caused no delivery, source/worktree reads or writes, tests, branch, commit or PR. Preserve its IDs; no duplicate is active.
+
+**Disposition:** return READY after this proven pre-delivery failure and dispatch exactly one corrected one-shot in the same window. Require fresh exact model start and task-specific Slack claim/CHANGE START before IN_PROGRESS.
 
 ## LATEST SPONSOR UNBLOCK — 2026-12-29T20:45Z — fresh exact-base Source Handoff selector verified
 
