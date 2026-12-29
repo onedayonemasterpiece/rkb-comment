@@ -173,7 +173,7 @@ async def search_request(connection, encode, request: dict, snapshot: dict, *, s
         filters=filters,
         top_k=3,
         candidate_budget=100,
-        timeout_seconds=2.0,
+        timeout_seconds=10.0,
     )
     return serialize_result(result, request, snapshot, (time.monotonic() - started) * 1000)
 
