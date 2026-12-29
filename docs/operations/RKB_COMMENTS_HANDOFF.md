@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2026-12-29T00:00:01Z — FIOO route matrix and FIOO-002 worktree blocker
+
+- Launcher goal window/job: `c230a4a0-77e3-430e-8edf-538ce8dd2d08`; FIOO sponsor/task claim Slack `1798501879.103389`; result Slack `1798502401.671129`. Keep `goal_done=false`.
+- Role audit: Global Driver is active on RKB-MAIN-004 (claims `1798502106.811009` / `1798502131.121519`); PG Steward is active on primary kernel `155273942` (heartbeat `1798501829.479749`); this window held only FIOO; FQO had no confirmed holder and was not bundled. RKB Launcher remains Маяк/desktop only per the override immediately below.
+- Verified provider route: Gemini 3.1/3.5 Flash-Lite and Gemma 4 26B/31B all have hosted Gemini Developer API routes with Function Calling. Gemma route uses `gemma-4-26b-a4b-it` / `gemma-4-31b-it`, AI Studio API key and the same GenerateContent endpoint as Gemini; no Cloud MaaS/ADC prerequisite. The same existing GoogleAIClient/controller can serve both. See parent packet FIOO-001 sponsor route verification and root Worklog entry dated 2026-12-29T00:00:01Z.
+- Live RunCoveer alias/model/quota/usage state remains UNKNOWN; do not infer from checked-in migrations or retired Fly config, do not inspect/print raw `.env.production` values. No provider call or secret read occurred.
+- FIOO-002 is BLOCKED at executor workspace setup, not source/test: source handoff `src_e599054cc1dd1d26f0d8e9ff` was not a registered Git worktree beneath allowed adoption roots; `managed_worktree(adopt)` rejected it. Native `create` inherits dirty root HEAD and cannot produce required origin/main base. Preserve all wrong-base/dirty worktrees. Next exact action: make available a Git-worktree-add capability for one true registered worktree at exact `b4730f870f83738fe6d0d1d2ce00df1d21b52855`, then bind with `managed_worktree(adopt)`; no retry/duplicate before this capability is available.
+- Parent `RKB-FIOO-001` is IN_PROGRESS; child `RKB-FIOO-002` is BLOCKED. PG/Main P0 ownership remains independent. No database/Dataset/VK mutation, Kaggle operation, Main kernel work, provider request or code edit in this window.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29 — RKB Comments Launcher device is Маяк only
 
 **Every ChatGPT Task Launcher job started or continued for RKB Comments MUST use `device_id="desktop"` (device name **Маяк**). Never route RKB Comments work to Фрегат or another device.** Apply this to implementation executors, recurring-goal child jobs and every continuation. Do not rely on the Launcher's default device: pass `device_id="desktop"` explicitly. The only exception is a later explicit owner change to this routing rule.
