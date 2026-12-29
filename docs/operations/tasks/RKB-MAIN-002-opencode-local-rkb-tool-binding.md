@@ -691,3 +691,22 @@ Read-only review of the exact PR #2 branch artifacts on 2026-12-28T23:31Z:
 - The PR #2 tests prove parser behavior on constructed JSONL events, including optional snapshot metadata. They do not prove OpenCode has a registered tool, that a tool event can actually occur, or that the current provider-neutral CLI result passes the parser. Thus the PR's reported 150/150 suite cannot be treated as model-originated runtime acceptance.
 
 **Updated interpretation:** PR #2 contains a potentially reusable same-run evidence parser, but not a working tool integration. Preserve only the parser/evidence-validation idea for a later source-owned integration; do not promote the old Notebook or merge/rebase the stale branch. The current Main path remains blocked on the accepted M004 MCP adapter plus PG CLI readiness, followed by a separately scoped changed Notebook task and real same-turn Kaggle proof.
+
+
+## Global Driver investigation update — 2026-12-29T01:15Z — native-plugin runtime boundary refined
+
+Launcher persistent-goal window/job: `1903e1ed-1a44-4153-a67e-6e3afe398ab9`; Global Driver role claim Slack `1798506705.966829`; RKB-MAIN-002 task claim Slack `1798506925.054559`.
+
+### New direct evidence
+
+- `host_probe(project="rkb-comment", inventory)` observed at `2026-12-29T01:14:11.587992Z`: no host binding, services, roots, runtimes, runtime files or host files. The repo project resolves to `/home/dev/projects/rkb-comment`.
+- Separate `codex-devcoveer-mcp` inventory found an existing OpenCode service, `opencode-devcoveer.service`, active/running, PID `3909194`, executable `/home/dev/.opencode/bin/opencode`, listener `127.0.0.1:4097`. This is not a registered runtime for `rkb-comment` and is not the Kaggle Main OpenCode process.
+- Targeted package manifest/type reads via currently registered host roots returned `not_found`; absolute path read was denied. Loopback health endpoint returned HTTP 401. No authentication or bypass was attempted. Exact installed OpenCode/package versions, exports and package resolution remain UNKNOWN.
+- The only current `rkb-comment` checkout is clean but on old PR #7 branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229`, HEAD `fade449786267f5f3a89d6b2dc627755f3076991`; it is not reused or modified.
+- Current official OpenCode docs confirm V1 custom tools use `tool()` from `@opencode-ai/plugin` and return a tool map; V2 uses `Plugin.define`/ `@opencode/plugin` and `ctx.tool.transform`. V1 object entrypoints are supported from `1.18.29`: https://opencode.ai/docs/build/plugins/migrate-v1/ . This distinguishes API families but does not confirm the installed target runtime.
+
+### Interpretation and next discriminator
+
+The prior broad statement “no OpenCode service exists” is withdrawn: one separate DevCoveer host service exists. The exact RKB project blocker is narrower and still real: no runtime/package roots are registered to the `rkb-comment` project, and the separate service does not prove that the Main Kaggle Notebook process can load a native plugin. The strongest counterargument is that the Main Kaggle process may already expose an independently compatible plugin API. The cheapest discriminating action is to expose the already-installed Node/OpenCode runtime and plugin metadata read-only to the `rkb-comment` project binding, then inspect `opencode --version` and plugin resolution from inside the actual Main Kaggle runtime before dispatching a native-tool implementation.
+
+No code, tests, packages, service restart, provider calls, Kaggle push/run, Notebook, PG/DB/Dataset/VK, secret, controller/ACL, PR merge or deployment mutation. Parent investigation remains `IN_PROGRESS`; M004 remains `BLOCKED`; registry has no lifecycle transition. Product goal remains incomplete.
