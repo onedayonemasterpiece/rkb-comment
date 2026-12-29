@@ -5547,3 +5547,29 @@ No source/Notebook/test changes; tests run by this window 0; production diff +0/
 - RKB-FIOO-007 remains under its FIOO sponsor; its previous pre-edit BLOCKED attempt is preserved. No FIOO task/provider/controller scope was taken.
 - RKB-PG-008 remains under PG sponsor; its previously cited `src_d411...` handoff was safely auto-collected and must be restaged at its exact task base after workspace_key support is available.
 - No DB/Dataset/VK/credential/controller/ACL mutation, no PR merge, no deployment, no Main/PG/FIOO product edits. Overall product goal remains `goal_done=false`.
+
+
+## 2026-12-29T20:42–20:46Z — RKB-OPS-001 duplicate dispatch contained; atomic dispatch claim fixed in instructions
+
+**Primary executor / accepted task ownership**
+- The designated SUPPORTING_CODE / P0 executor is Launcher request `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01`, job `629c29b3-abf5-4404-96bb-40fae4b8fe96`, chat `6b341adb-f9d0-83eb-89d8-748b44143ce1`, device Маяк/desktop.
+- Primary model started `2026-12-29T20:41:21.888Z`; task claim Slack `1798576957.844929`; CHANGE START `1798576959.533799`. It confirmed the exact assigned DevCoveer handoff `handoff:src_2dace778bbd5595255cff65b`, HEAD/base `74b61b11f1c94673c465352c064d3deed8d95056`, clean detached state, with no staged/unstaged/untracked paths. Only this chat/job may edit that handoff.
+- Canonical registry now shows RKB-OPS-001 IN_PROGRESS with the primary request/job/chat and task-claim/change-start timestamps. Packet status IN_PROGRESS.
+
+**Duplicate dispatch incident**
+- A second independent goal window started the same READY task before the first window had changed the registry row to DISPATCHED. Duplicate request `rkb-ops001-source-handoff-workspace-key-mayak-20261229-2240-01`, job `5e7dc74b-7198-4b9e-a710-89627bfa8b9c`, chat `6b341b3b-6844-83eb-9c60-5280a55388d4`.
+- Duplicate executor posted explicit stop result Slack `1798576996.497309`: it read the canonical thread, identified the earlier designated writer, and stopped before any DevCoveer project probe/action. No source/file read/write, tests, branch, commit, PR, task claim or CHANGE START occurred; no product/provider/Kaggle/PG/FIOO action occurred.
+- Sponsor's urgent stop alert is Slack `1798577009.862889`. Duplicate job's final Launcher receipt is no longer retrievable (`Job not found`); that attempt receipt is UNKNOWN, but the executor's explicit Slack result confirms no workspace/project action. The duplicate chat must remain a terminal no-write attempt and must never be continued/retried.
+- The intended primary job `629c29b3-abf5-4404-96bb-40fae4b8fe96` remains sole writer on the assigned DevCoveer handoff.
+
+**Systemic correction: atomic pre-dispatch claim**
+- Root cause: two recurring windows can read the same READY row concurrently and both invoke `chatgpt_start` before either writes DISPATCHED. This is a real time-of-check/time-of-use race in the operating procedure, independent of the Source Handoff identity collision.
+- Updated `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` with an atomic compare-and-swap requirement using the existing `Launcher job / execution` cell: writer fetches latest canonical blob SHA, writes `DISPATCH_INTENT request_id=<id> creator=<window/job>` with SHA precondition, and only the update winner may call Launcher. It then replaces the intent with exact job/chat/delivery evidence and DISPATCHED. Lost response replays the same request_id. If the SHA guard loses, do not send. A proven pre-delivery failure can clear the intent through another guarded update. No extra field/status/queue/lease/registry was added.
+- Lifecycle commit `410d021fbff823035622e429b0c5776d187478ed`, blob `81b39337271c36e7910a86f601c15a29fff3bbea`.
+- Persistent goal `rkb-comments` remained enabled, interval 10 minutes, desktop, and was updated with the same compare-and-swap rule. Goal prompt now 26,488 characters, within the 28,000 limit. Last accepted goal_set readback: updated_at `2026-12-29T20:43:53.681Z`, run_count 571.
+- RKB-OPS-001 packet updated with the duplicate IDs and terminal no-write result; commit `3fb05c7a17d8cd8bcc6d4eecfabd1b381e2a0daa`, final blob `acc7c1d987cebafe0300da192c7b5f909478577d`.
+- This process correction is independent of the tool-level per-executor `workspace_key` fix. Both are required: atomic dispatch prevents double-starting one task; workspace_key keeps legitimately different simultaneous tasks from sharing a handoff.
+
+**Boundaries**
+- No RKB product source/Notebook/Main/PG/FIOO adapter/provider/credential/controller/Dataset/PostgreSQL/VK change by the sponsor window. Only Direct Ops tooling task is in progress under its separate executor.
+- No PR merge, runtime deployment, service restart or live provider inference. Product goal `goal_done=false`.
