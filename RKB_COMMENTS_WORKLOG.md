@@ -3137,3 +3137,52 @@ The original PG-001 executor reservation remains UNKNOWN (`3c4917cf-45e3-4c4d-b4
 - FIOO-002 exact worktree blocker: job `aed7a5af-75bc-46ef-8c1a-80e17c7ab81c`, request `rkb-fioo002-owner-unblock-20261229T0115Z`, Slack terminal block `1798501745.472659`. New Source Handoff `src_e599054cc1dd1d26f0d8e9ff` was exact-base detached, but its path is not a Git worktree registered under canonical `events-bot-new` and is outside allowed adoption roots; `managed_worktree(adopt)` rejected it. Direct source `codex-devcoveer-mcp/runtime/native_managed_worktrees.py` blob `3651b28b18b49f810deac55c317ff74a72e26584` confirms adoption requires exact Git registration/path/branch/SHA; native create derives base from dirty root branch/HEAD and ignores supplied expected SHA. No code edit, test, branch, commit or provider call occurred. Exact evidence and safe next capability are recorded in child packet.
 - No repeat dispatch. Existing wrong-base managed worktree, staged handoff and all dirty paths were left untouched. Next child action: a compatible capability to create a genuine Git-registered worktree at exact origin/main beneath an adoption root, then bind it to executor thread via managed_worktree(adopt); do not repeat Source Handoff adoption or native create.
 - The same-turn RKB CLI loop remains unproven: parser preservation is only a child scope, and PG Dataset/CLI acceptance remains owned by the active PG Steward. Product goal stays incomplete.
+
+
+## 2026-12-29 — PG Steward: primary PG Lab Dataset/runtime dependency proof (window a9b542a2-99be-4be7-8640-4745017a9636)
+
+Role scope: PG Steward only. Task: RKB-PG-001. Target: existing Kaggle PG Lab kernel zigomaro/rkb-pg-opencode-lab (kernel ID 155273942), latest input Dataset zigomaro/rkb-pg-checkpoints. No Main/FIOO/FQO scope was taken.
+
+### Product result delivered in this window
+
+An exact diagnostic Notebook was pushed through the authenticated official Kaggle CLI/profile zigomaro to the existing PG Lab kernel. The primary kernel's previous terminal v20 failure dataset_input_unresolved was distinguished from the current input state.
+
+Candidate files in the PG worktree:
+- artifacts/pg-kaggle-cli-runtime-probe-20261229/rkb-pg-cli-runtime-probe.ipynb: SHA256 8af0ae29f4c6e39905dae0aade4004b4abb36ec0d4aa334a99e2f9c8601c32fc, 3,607 bytes.
+- artifacts/pg-kaggle-cli-runtime-probe-20261229/kernel-metadata.json: SHA256 4c6fed937a880b819f404f83a760489f4fb845351b1cf77f1e210ea0a97ab444, 412 bytes.
+- Official push: kaggle kernels push -p artifacts/pg-kaggle-cli-runtime-probe-20261229; exit 0; provider receipt: “Kernel version 21 successfully pushed.” This is a readback/runtime diagnostic, not PG CLI acceptance.
+- Exact same-kernel provider status reached terminal KernelWorkerStatus.COMPLETE; kernels logs and kernels output both returned exit 0.
+- Output readback: artifacts/pg-kaggle-cli-runtime-probe-20261229-output/pg_cli_runtime_probe.json, 1,520 bytes, SHA256 da3183ab63cffd70d4e8a327200f06732beea0296d1697d3bca1cbbc918f4e19; accompanying rkb-pg-opencode-lab.log, 3,858 bytes.
+
+The same-run receipt proves the latest Dataset is visible in the primary PG Lab runtime at /kaggle/input/datasets/zigomaro/rkb-pg-checkpoints; base-manifest.json is readable; the input contains one PostgreSQL blob of 9,315,246,080 bytes. The runtime is Python 3.13.18. This resolves the input-path question for v21: Dataset mount and slug are correct in this run.
+
+The same receipt also proves the remaining runtime dependency failure:
+- psycopg: unavailable (module_not_found).
+- regional_knowledge: unavailable (module_not_found).
+- regional_knowledge.kaggle_protocol: ModuleNotFoundError: No module named 'regional_knowledge'.
+- regional_knowledge.kaggle_search: ModuleNotFoundError: No module named 'regional_knowledge'.
+- bge_kaggle_worker: unavailable (module_not_found).
+Receipt status: runtime_dependency_or_input_missing. No PostgreSQL startup or shared RKB CLI query occurred.
+
+The diagnostic code itself did not install packages, start PostgreSQL, download/load BGE weights, or mutate the database/Dataset: package_installs=0, database_mutations=0, dataset_mutations=0. The 9.3-GB DB blob was not downloaded to DevCoveer. The run is a completed diagnostic result, not a successful knowledge query.
+
+### Runtime distribution investigation and authority boundary
+
+Read the upstream package declaration in the already selected code workspace (no source edits):
+- pyproject.toml declares package regional-knowledge-base, version 0.1.0, Hatchling build backend, with wheel package src/regional_knowledge and dependency psycopg[binary,pool].
+- Existing authoritative search implementation is src/regional_knowledge/kaggle_search.py (SHA256 d713a6d9ac7315882c3a85ffa81bab344b6422b75bc3b4ce3743bf664ca7da58), which implements the current lexical+dense fused search and passage hydration. The product CLI must reuse it; no parallel search engine was made.
+- Existing BGE worker is scripts/production/bge_kaggle_worker.py (SHA256 dba47e8bc0fa2f14378a469b2a8890fb2c04843f1c4bf85f9db74ce9c1069fa9).
+- Kaggle-owned dataset and RKB-kernel listings did not reveal an existing published regional_knowledge runtime package. zigomaro/rkb-import-bootstrap contains native dependency manifests/blobs and a small wheel, but no RKB source package or BGE worker.
+- Read-only package-index probe through the configured pip index: operation op_928cdfd9b7a9cca45b11a756, pip index versions regional-knowledge-base, exit 1, ERROR: No matching distribution found for regional-knowledge-base.
+- Project workflow inventory found no existing PyPI/package publication workflow or package distribution path.
+- Historical Stage-C bundler packs upstream regional_knowledge modules, CLI and BGE worker into a Notebook source ZIP and bootstraps wheels. That is the superseded source-export path; it was not rerun or adapted. Task RKB-PG-004 remains SUPERSEDED. No kernel_sources, 252-file exporter, alternate retriever or notebook-inline copy of upstream product code was introduced.
+
+A prior disposable Kaggle diagnostic independently opened the same Dataset as PostgreSQL 17.11 and completed a read-only SQL inventory (83 rows); its runtime receipt SHA256 is 2121a1acbffb66c0a64de3c20917cd78b5440e80ca6da6abad87cf4cfff71088. This remains direct-open/SQL evidence only, not shared-CLI evidence.
+
+### Exact next action / acceptance boundary
+
+RKB-PG-001 remains open and its Dataset-backed CLI acceptance is not met. A supported, already-authorized runtime distribution for the exact existing regional_knowledge search package, its psycopg runtime dependency and BGE helper has not been found. The only previously assembled route is the explicitly superseded source-export path.
+
+Next safe step requires an owner decision on whether to authorize an ordinary versioned wheel/package distribution of the existing upstream regional-knowledge-base implementation for installation/use inside Kaggle (not source bundling into the Notebook). Until that is authorized and the runtime is present, do not claim PG CLI acceptance or substitute another retriever. Once an approved distribution is available, attach/use it within Kaggle compute, start PostgreSQL against the attached Dataset read-only, run multiple real CLI searches, and verify actual passage IDs, source/document IDs, pages/locators and provenance.
+
+No upstream source, product CLI source, PR, task index, Kaggle Dataset or DB contents were modified in this window. PG worktree HEAD remains 8b8da6965f7f957b0dec6369b99e2e325287499b; the only files added by this window are the diagnostic Notebook/metadata and small output/log readback under artifacts/pg-kaggle-cli-runtime-probe-20261229*. Preserve all pre-existing dirty/untracked work. Product goal remains goal_done=false.
