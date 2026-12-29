@@ -5743,3 +5743,42 @@ The current task packet/index were updated on default branch `main` to replace t
 - This is not evidence that the actual Kaggle Notebook lacks OpenCode v2.6.7; it is an access denial for this connector operation. DevCoveer project-scoped node/bun/opencode probes remain `target_denied`. Main-002/Main-004 remain BLOCKED on an authorized no-install native plugin/runtime discovery and test route, not on Launcher task_ref/worktree. Do not install runtime/dependencies or substitute MCP.
 - Owner correction Slack `1798579882.558079`; Main-002 packet commit `38761df79a6706ba10cba4c228224ae48b8c3b29`; Main-004 packet commit `bf04a44a78eec14e44bf02db2e9aa9bbb1473f98`; registry commit `03f6f51330eb45a6fe3d3198e583f5fe4610a46e`.
 - RKB-OPS-001 remains DONE and deployed; RKB-FIOO-007 remains IN_PROGRESS under its exact Launcher job/handoff; overall RKB product goal remains `goal_done=false`.
+
+ 
+## 2026-12-29T21:36Z — Global Driver: PG Lab v25 native OpenCode proof reconciled; M004 dispatched
+
+**Window / role / ownership**
+- Recurring goal window/job: 5525e2ba-5f3e-4e1e-825c-7561a8464b3c, goal window #574, request goal-rkb-comments-comments-574, Mayak/desktop; model started 2026-12-29T21:23:55.902Z.
+- Took Global Driver only: START Slack 1798579529.904619; M002 sponsor/task continuity claim 1798579531.432599. Prior Global Driver explicitly relinquished at 1798578655.959639; PG Steward relinquished after PG-008 sponsor acceptance 1798579252.208309; FIOO remains separately owned and FIOO-007 executor is independently active. FQO auxiliary. No role bundling.
+- Read canonical IMPLEMENTATION_TASKS.md, M002/M004 packets and first Handoff CURRENT OVERRIDE from repo onedayonemasterpiece/rkb-comment default main; no local regional-knowledge-base index use. Read Devserver Simplicity skill from onedayonemasterpiece/codex-devcoveer-mcp main, SHA dbc6271eecf2ba12a261bdcf6f009424cc432412.
+
+**Main classification / evidence**
+- Main kernel 154177798 remains BLOCKED / not RUN-READY. Official Kaggle CLI kernels status zigomaro/rkb-vk-comments-monitor returned provider KernelWorkerStatus.COMPLETE; accepted inner run remains rkb-vk-monitor-20261227T163630Z = PARTIAL / completed_with_errors.
+- Receipt SHA-256 ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3: rkb_queries_planned=20, rkb_search_requests=0. Audit SHA-256 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd: 10 local_rkb_reader_not_bound. No new Main Notebook candidate, launch intent, changed run or same-turn result exists.
+- Read-only Kaggle metadata call get_notebook_info(userName=zigomaro,kernelSlug=rkb-vk-comments-monitor) returned exact Permission 'kernels.get' was denied (Slack 1798579882.558079). This is a connector access denial, not proof the Main v2.6.7 OpenCode executable/plugin runtime is absent; no bypass, alternate account or package installation.
+
+**Independent PG Lab v25 positive evidence (not Main acceptance)**
+- PG Steward terminal result is Slack 1798570661.990039; exact kernel 155273942, notebook SHA-256 f590a0732f3a2149e99a724b57b4c6355990a034388b8f933091b847a3af3bf3, OpenCode v2.7.0, model opencode/big-pickle, provider_cost=0.
+- Dataset zigomaro/rkb-pg-checkpoints attached and PostgreSQL 17.11 opened inside Kaggle; default_transaction_read_only=true, role rkb_reader; no DB/Dataset mutation. Shared CLI source commit 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b, blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed, runtime SHA-256 f817f36a0be4e9727758c56cc7cf1ce3410c2d8bdaa64e4762158734e844fb23.
+- 3 correlated RU/DE/EN searches returned 9 real passage/source entries. Example actual evidence: Karl Faber, Die Haupt- und Residenz-Stadt Königsberg in Preußen (1840), source/document 3b415103-a921-4008-b5d6-b0d418b06588, passage c44b4edc-c544-5fe9-9d42-ad578af43485, printed pages 309, 317.
+- Native rkb_search mock same-turn and live Dataset→PostgreSQL→shared CLI same-turn tests both PASS. Exact command python -m unittest discover -s tests/opencode -p test_rkb_search_plugin_v2.py -v, exit 0, 2 passed / 0 skipped / 43.294s. Mock receipt SHA-256 ba25bfcd35235d9a69cb6ccbd4db8794f5b20ae2132bf5775d4bc5564600dae9; live receipt SHA-256 d760c931c246312264b11ab1129bdd7532e93d0a98839ad71b82f17daf99876b. This removes the prior supporting-code no-install test-route blocker but does not prove Main v2.6.7 same-turn execution.
+
+**RKB-MAIN-004 supporting-code child lifecycle / dispatch**
+- Candidate source branch chatgpt/rkb-opencode-native-v2-kaggle-20261229 @ de0bdcca1d06058201bc421ae87733d38f776341; only three added files vs merge base 6977fd5197b55ef29338aae5d9547c3c04d9594b. Compare to then-current main 0ed591b752797375e2712f51d44f09bbbe1b0e5b: diverged 8 ahead / 130 behind, precisely these three files; never merge/cherry-pick the whole stale branch.
+  - Plugin .opencode/plugins/rkb-search/index.ts, blob b14b43d37b3e885f5b20e80c70c7809213786348.
+  - Test tests/opencode/test_rkb_search_plugin_v2.py, blob 5998bfa8f220d2a847abb308cde03be670aad2c9.
+  - Fixture tests/fixtures/rkb_search_konigsberg.json, blob 5ac914f61375b57f5e99d53fb587db961ed3ed9e.
+- M004 packet first override updated to explain the new positive v25 evidence and narrowly scope the exact-main three-file port: commit 8ce6479625e47f0a67e91cf388510aaa48604fe5, blob 4b7bd7a0553b1293ca3959c2e42cabd7b16dc80a.
+- Registry RKB-MAIN-004 moved BLOCKED→READY only after the positive existing runtime/test evidence. READY index/row normalization commit c767d13e5cac19b2bd8c7d03b34a9de448a496e0, content blob 9f2a0ff19c2768edd2aef4f6f381a641b0be6aa0.
+- Dispatch claim was CAS-written in the existing Launcher field; unique request rkb-main004-opencode-native-v2-mayak-20261229-2132-01, creator this recurring window. Dispatch-intent commit 03bacd32845ffd37867f46842db7392770b5d732. Launcher exact job 24aa43ba-416d-4edb-bc42-6c3b8586e946 on desktop/Маяк; delivery QUEUED → CLAIMED (claimed_at=2026-12-29T21:33:02.389Z) → SENT; model started 2026-12-29T21:33:32.186Z; chat 6b342720-40fc-83eb-95bc-2fb5bfaa96a1. Registry Launcher evidence commit after SENT aeddaa473e01cf8b15bcf2f2cd0d8c08aa631be2, blob fe1df030e3390c83eb069272e8349b4d06e7cac4.
+- As of latest active-thread read, executor had not yet posted its own [TASK CLAIM RKB-MAIN-004] / [CHANGE START]. Therefore registry correctly remains DISPATCHED, not IN_PROGRESS. No executor source edit/test is attributed. Do not retry/duplicate this job; next window must reconcile this exact job and inspect this same Slack thread.
+- Executor is instructed to fetch current origin/main immediately before staging; use unique request_id as workspace_key to keyed Source Handoff; use only the returned handoff:<id> for all project actions. Fresh remote main observed at 21:34:12Z was aeddaa473e01cf8b15bcf2f2cd0d8c08aa631be2 (subsequent Docs-only commits can move it again). It must transplant only the three exact byte-identical tested files, open one PR, no merge. No CLI copy/edit; shared CLI is PG-owned. No PG kernel/Kaggle/Notebook/provider/credential/DB/Dataset/VK mutation.
+
+**Parent M002 and continuity**
+- Parent M002 remains BLOCKED until Main kernel 154177798 uses the native adapter + shared read-only CLI and returns actual passage/source evidence in that same Main model turn. v25 PG Lab proof is supporting evidence, not Main acceptance. Main OpenCode v2.6.7 needs live proof; earlier structural type review is Slack 1798570551.878109; v25 runtime itself was v2.7.0.
+- M002 packet top CURRENT OVERRIDE updated with the v25 proof and exact M004 job/next action: commit 7bc0953b971c3264b64363149bc6ffef454e4507, blob 0791161c21b0aa8e524945cc64fe377013e9cd64.
+- Registry M002 remains BLOCKED; new evidence/action commit 94264bbc26257b06b45965e536d9233ca2aeb951, blob b7c17f22b2762c2386cc8ad1b405fe26629b2896.
+- Role audit: Global Driver was held by this window only and is relinquished in final handoff; PG Steward unheld after PG-008; FIOO separate (RKB-FIOO-007 job f41b8398-8de2-4ed0-85e2-4697d2a45b53, chat 6b342567-e0d4-83eb-acc1-14ab8dca3d25, result Slack 1798579988.320889, PR #11 OPEN/DRAFT/UNMERGED, mock test 1 passed); FQO auxiliary. No scope overlap.
+
+**Window accounting**
+- No code source file, Main Notebook, PG Notebook, Kaggle run/push/cancel, provider call, credential/controller/ACL, SQL/DB/Dataset/VK, PR merge/deployment mutation by this window. Supporting implementation itself is not done until M004 executor posts/finishes; all Main/four-provider acceptance remains outstanding. goal_done=false.
