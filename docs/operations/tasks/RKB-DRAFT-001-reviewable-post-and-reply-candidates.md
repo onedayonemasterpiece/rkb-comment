@@ -5,7 +5,7 @@
 **Normalized problem:** The product needs a reviewable shortlist that shows the exact original post (text and permalink) beside an evidence-backed proposed comment, and a distinct reply candidate attached to a specific existing comment.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** READY — artifact/contract design awaits scheduled executor  
+**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — artifact/contract design awaits scheduled executor  
 **Role sponsor:** Global Driver (product-value and end-to-end integration accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-VK-001, RKB-PG-001, RKB-FQO-001, RKB-FIOO-001, RKB-LIVE-001  
@@ -84,3 +84,17 @@ DONE only when the exact record and presentation contracts are specified, existi
 
 The user-visible failure is an incomplete or unverifiable draft that cannot be reviewed as a real proposed comment. Reuse the existing corpus/outbox and add nothing whose failure is not demonstrated. Later development must read:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+
+## Launcher dispatch record — 2026-12-29
+
+- request_id: rkb-draft001-reviewable-comment-candidates-mayak-20261229-2330-01
+- job_id: f0a837b6-8a93-4898-bc78-938c54481373
+- device: desktop / Маяк
+- scheduled_at (Europe/Tallinn): 2026-12-29T23:30:00+02:00
+- scheduled_at (UTC): 2026-12-29T21:30:00Z
+- delivery at dispatch: QUEUED
+- model_status: not_started
+- chat_id / chat_url: not yet assigned; do not infer delivery or model start
+- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
+- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
