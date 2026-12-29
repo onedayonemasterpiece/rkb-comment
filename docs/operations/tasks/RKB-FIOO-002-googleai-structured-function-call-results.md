@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** READY  
+**Status:** DISPATCHED  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -240,3 +240,14 @@ Why this route is permitted: `managed_worktree` supports `mode=adopt` with an ex
 - Status remains BLOCKED until a distinct executor has that exact Git-worktree creation capability. Preserve all prior request/job/chat/operation IDs. No code change, provider call, dependency install, audit or test occurred. The parser fix remains the original unique Problem Key; do not create a duplicate ticket.
 
 Sponsor result Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798502401671129?thread_ts=1798468236.395289.
+
+
+### New owner-corrected one-shot dispatch — remote GitHub branch path — 2026-12-29T00:34:15Z
+
+- Canonical packet and index were changed to READY on default main before this dispatch. Packet update commit: 4926721bda4936a6464eb9791d1dc27ffb127534; packet blob: eef72c971d9cb822708e734ace615ab361f6ad81. Index READY update commit: 47dce5ceb1f91980c019cb93c909c62e63009272; index blob: 5f0bdd85aae71456c2e5624e9906a15558b66834.
+- New one-shot request_id: rkb-fioo002-remote-gh-branch-mayak-20261229-0030.
+- Launcher job_id: d2369630-f5b7-4fc9-b345-51e4be42bfa2.
+- Device: desktop / Маяк. Initial status: QUEUED, execution=not_started, chat_id=null, chat_url=null (2026-12-29T00:34:15.366Z).
+- Task status is DISPATCHED, not IN_PROGRESS. No model start or new task-specific claim is evidenced yet. Reconcile this exact job only; do not duplicate it.
+- Executor is explicitly instructed to use the exact-SHA GitHub branch + sequential Contents API + unmerged PR/CI route. It must not use local DevCoveer managed worktrees, Source Handoff, or touch any existing local checkout/worktree.
+- Existing previous jobs and local-worktree failures remain historical attempt evidence. They are not a current task-wide blocker and are not deleted.
