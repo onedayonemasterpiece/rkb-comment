@@ -3602,3 +3602,11 @@ This records a full-suite verification of the existing PR #6 CLI source after th
 
 - The exact one-shot request `rkb-fioo004-candidate-content-mayak-20261229T0152Z`, Launcher job `7422dcca-5aa1-49b5-8de9-9dd5bcfe3fc4`, desktop/Маяк transitioned to `SENT` at `2026-12-29T01:53:53.447Z`; model started `2026-12-29T01:53:54.874Z`; chat `6b3312aa-d808-83eb-aaa6-ae528c0549be` / https://chatgpt.com/c/6b3312aa-d808-83eb-aaa6-ae528c0549be. Model reports preflight reads of canonical docs, PR head/writer boundary and Slack before edits. No task-specific Slack `[TASK CLAIM RKB-FIOO-004]` is yet observed. Lifecycle remains `DISPATCHED`, not `IN_PROGRESS`; do not duplicate this job.
 - Packet now records exact delivery/job/chat/model timestamps (commit `99b53bc9776c883d49371a1c140b2ba2b39126f0`, blob `f527ddb0ac877ca9fdb380ef46c17e8c59255bd1`). Canonical index row transitioned READY→DISPATCHED only after SENT/model-start evidence (commit `0f5d59d33c9572037b82eb39ad072159191ac25d`, blob `19f287e3b69f61d4b61077421a69dd45465c770c`). Task-specific claim is still required before executor write ownership is treated as IN_PROGRESS.
+
+
+## 2026-12-29T01:55Z — RKB-FIOO-004 task claim received; lifecycle IN_PROGRESS
+
+- Executor posted the required exact Slack task claim `[TASK CLAIM RKB-FIOO-004]` at `1798509303.880179` after the one-shot was SENT/model-started; chat `6b3312aa-d808-83eb-aaa6-ae528c0549be`. The claim states ownership only of the four specified paths in the existing events-bot-new PR #1168 branch, with no source edits yet; it explicitly does not claim the FIOO role.
+- Updated packet status to `IN_PROGRESS`: commit `6b0093d435fd905a0de1ed697b55968ba387b649`, blob `f445e9bc0eddfa62cdb34c38d38b984cc428f8bd`.
+- Updated canonical task row `RKB-FIOO-004` to `IN_PROGRESS` only after observing model start plus the task-specific claim: commit `0416bcc8ae1525f857709068b177147484b1e59c`, blob `d4acc290e0dee5c6f82d3a3425a4c23216b54a72`.
+- Before edits the executor must still post `[CHANGE START]` with the exact refreshed PR branch/head, defect, distinguishing identity/repr/legacy test and allowed paths. FIOO sponsor remains accountable for integration, verification and close-out.
