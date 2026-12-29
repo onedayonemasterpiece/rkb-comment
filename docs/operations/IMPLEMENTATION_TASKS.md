@@ -6,6 +6,18 @@
 
 > **Startup rule:** this file and its packets are canonical on GitHub `main` in `onedayonemasterpiece/rkb-comment`; omit `ref` when using GitHub Contents API. Read this registry and the selected packet first as read-only task routing. Before any project action, read active compact Slack thread `C0C8RT9JB2P` / root `1798468236.395289` through current replies, then `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` and only the first CURRENT OVERRIDE in `RKB_COMMENTS_HANDOFF.md`. The old root `1798199123.337329` (2,018 messages) is historical evidence; do not reread it wholesale. This does not require bulk-reading Worklog or historical Restore Context.
 
+## HARD PROJECT BOUNDARY — RKB Comments is its own project
+
+RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
+
+For **every** RKB Comments operation through a DevCoveer tool that accepts a project selector — including project/source inspection, host/runtime inspection, direct operations, task start/continuation, tests/builds/Git actions and Kaggle CLI — pass the exact selector `project="rkb-comment"`. Never inherit a default or infer the project from a similar name, a historical task, a Dataset owner, or a library being reused. For every `kaggle_cli` call use `project="rkb-comment"`; check the returned `project` and `cwd` are exactly `rkb-comment` and `/home/dev/projects/rkb-comment` before relying on its result.
+
+`onedayonemasterpiece/regional-knowledge-base` and `/home/dev/projects/regional-knowledge-base` are a separate upstream project, **not** the RKB Comments workspace, parent project, default checkout, worktree base, execution cwd, or destination for comments source, Notebook, adapters, tests, operational packets, logs or generated artifacts. A matching substring in the product names does not create repository ownership. The only shared input explicitly in scope is the published Kaggle Dataset/database; selected algorithms or design decisions may be reused only as documented dependencies/ideas, without moving RKB Comments execution or product files into the upstream project.
+
+If a task genuinely requires a read-only fact from the upstream repository, treat it as a separately scoped upstream read, state why it is necessary, and return to `rkb-comment` for all RKB Comments changes and execution. This narrow exception does not authorize an upstream project selector for routine RKB Comments work. If a DevCoveer operation cannot target `rkb-comment`, stop at that exact capability boundary and report it; **never fall back to `regional-knowledge-base`**.
+
+The verified route is `kaggle_cli(project="rkb-comment")` → `cwd=/home/dev/projects/rkb-comment` → authenticated Kaggle profile `zigomaro`. Both existing RKB Comments kernels were successfully status-read through this route on 2026-12-29.
+
 ## CURRENT OWNER OVERRIDE — 2026-12-29 — RKB Comments Launcher device is Маяк only
 
 Every ChatGPT Task Launcher job started or continued for RKB Comments MUST pass `device_id="desktop"` (Маяк). Never use Фрегат or another device; apply this to every implementation child, recurring-goal child job, and continuation. Do not rely on the Launcher's default device. The attempted M004 job `1afed30c-a410-4d7e-83f1-cc89c8ed4e6f` / request `rkb-main004-owner-unblock-parallel-20261229-8f32d2c1` was misrouted to Фрегат, remained QUEUED/no chat at last read, and is invalid for RKB execution; do not claim or execute it if it appears. M004 is READY for corrected dispatch on Маяк only. Launcher remains unlimited; Job not found is not a reservation or task-wide blocker.
