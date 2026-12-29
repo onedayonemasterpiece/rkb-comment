@@ -5678,3 +5678,12 @@ Working window/job: `c24fcaec-8801-4b54-8ef4-ebaa76e748b9`, lane comments, Ма�
 - No code, tests, Notebook, Kaggle push/run, provider/controller/credential, PostgreSQL/DB/Dataset, VK, ACL, PR, merge or deployment mutation. No source handoff was created because the remaining runtime/test capability is not exposed and preflight is not ready. Overall `goal_done=false`.
 
 **Next distinct role action:** Main remains an external capability boundary, so the next eligible independent window should advance the stale P0 PG Steward sponsor review separately (RKB-PG-008 child result Slack `1798578039.116789`, commit `596d58f2b24615d92410dfb686065bf58f48ce32`, draft PR #10; 20 focused tests passed with `--basetemp=/dev/shm`, sponsor acceptance still outstanding). Do not inspect/share its exclusive handoff. FIOO remains a separate stale P0; do not bundle role takeovers.
+
+
+### Canonical Main task records refreshed — 2026-12-29T21:08Z
+
+The current task packet/index were updated on default branch `main` to replace the superseded "no task-addressable checkout" blocker with the fresh native-plugin runtime capability finding. No task lifecycle status or Launcher dispatch field changed; M002 and M004 remain BLOCKED.
+- `docs/operations/tasks/RKB-MAIN-002-opencode-local-rkb-tool-binding.md`: commit `002c289841424e9b7313df22d844b6b19f093440`, new blob `a5561ac81f6e066be4d6ac7284e4c5743ebab96a`.
+- `docs/operations/tasks/RKB-MAIN-004-opencode-fixture-backed-adapter.md`: commit `da5767da614dc35e0245d81719b38844f88557e4`, new blob `2ebbbfbf8e701962fd62dcc57d550b1a27eb3152`.
+- `docs/operations/IMPLEMENTATION_TASKS.md`: commit `e89706be56d2328738f37ce6c2fd9f57f8792fdc`, new blob `91f88ebd5acff2dd889fe0e7ec65c03c7297355f`. Existing rows remain BLOCKED; only their immediate next-action fields were corrected.
+- The first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md` and the root Worklog contain the exact fresh remote SHA, host inventory/probe results, protected-root boundary, external owner capability request, and next role action. No code, tests, handoff allocation, Launcher dispatch, Notebook, Kaggle, DB/Dataset, provider/controller or VK action occurred.
