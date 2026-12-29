@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2026-12-29T17:56Z — PG Steward relinquished; next window take Global Driver
+
+- **Role ownership (UTC Slack epochs):** Global Driver was relinquished by window/job `657dbcc7-5c6f-4af2-9a8e-5b24571b225d` at Slack `1798566798.288749`; no successor claim is recorded here. PG Steward was held by window/job `8a647699-e1ba-416b-b8fd-3e86fb2675e2` from claim `1798566804.653339` and explicitly relinquished without successor at `1798567015.891949`. FIOO relinquished `1798566260.319419`; FQO remains unheld. **Next arriving window should take Global Driver only** and advance the Main P0 result; do not bundle roles if other windows can distribute them.
+- **PG result:** RKB-PG-001 remains DONE after v24 same-kernel terminal COMPLETE and exact readback (3/3 RU/DE/EN responses, 9 real passages/source IDs/locators/provenance). PG-008 remains BLOCKED on the missing safe write/test selector for exact handoff `src_d411afe52b1c1caa2334b269`; live Direct Ops schema digest `ab20b3a8fe0f7527dc5ebda9a45ec57e9e25f5055e05da5b450e45934ed65d18` exposes no such selector. No code/Notebook/DB/Dataset/provider/VK action was taken in this window.
+- **Durable evidence:** Slack RESULT/HANDOFF `1798567015.891949`; Worklog append commit `da98bad5b4e6f1843feb15516db8d7924bc7b6cc`, new blob `18a299307f37f84eab0d111615ea30b55fbe6e50`. Overall `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-29T17:54Z — PG Steward takeover; PG-001 accepted; PG-008 still blocked on exact handoff selector
 
 - **Role ownership (UTC Slack epochs):** Global Driver's final RESULT/HANDOFF/relinquish is Slack `1798566798.288749`; no successor claim is visible in the current record. PG Steward is held by window/job `8a647699-e1ba-416b-b8fd-3e86fb2675e2`, claim Slack `1798566804.653339`. Prior PG relinquish was `1798566367.390589`. FIOO relinquished `1798566260.319419`; FQO has no holder. This window took PG Steward only. Next arriving window should independently take Global Driver first because Main-004 remains the highest-priority unowned Main outcome; do not bundle other roles if separate windows can take them.
