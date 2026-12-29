@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma-shared-controller-rkb-tool`  
 **Task type:** `INVESTIGATION`  
 **Priority:** P0 (required multi-provider path to the same RKB knowledge search)  
-**Status:** DISPATCHED — bounded one-shot investigation; no code implementation is authorized by this packet alone  
+**Status:** IN_PROGRESS — sponsor-owned bounded investigation in recurring window c230a4a0-77e3-430e-8edf-538ce8dd2d08; original one-shot attempt remains delivery UNKNOWN.  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -172,3 +172,32 @@ This proves the checked-in canonical controller metadata and owner-confirmed his
 Hypothesis refined: the source-level default Google SDK backend is Gemini Developer API/AI Studio; all six aliases have a checked-in, operator-confirmed distinct project scope map; the existing shared controller has finite model limits for Gemini Flash-Lite and hosted Gemma 4. Strongest counterargument remains deployment drift: current live database rows, runtime alias availability, active model overrides and provider entitlement may differ from repository migrations. Cheapest next discriminator is a controller-owned redacted metadata read from the active production controller returning `key_alias`, `env_var_name`, `quota_scope`, `is_active`, provider/model limit rows and recent usage/accounting summaries, without environment secret access. Only then can actual alias × model route use be proven through the controller.
 
 Related child `RKB-FIOO-002` did receive a task claim but was blocked before edits: documented DevCoveer `managed_worktree(mode=create)` creates from the canonical checkout's current branch/HEAD, while that checkout is dirty on another feature branch; no exact-main worktree could be created. Child packet/index are BLOCKED; exact evidence is in its packet and Worklog. Parent remains DISPATCHED/UNKNOWN and accountable; no provider call.
+
+## Sponsor route verification — 2026-12-29T00:00:01Z — FIOO role window c230a4a0-77e3-430e-8edf-538ce8dd2d08
+
+The sponsor took FIOO with task claim in the current thread at Slack ts 1798501879.103389. This is substantive sponsor investigation in the persistent-goal window; the original one-shot FIOO-001 job 45e8ba40-ae71-4248-9945-df21b6fa3f88 remains attempt-level UNKNOWN (prior QUEUED; later Job not found), not a duplicate lock.
+
+### Confirmed Developer API route for both model families
+
+- Gemini 3.1 Flash-Lite and Gemini 3.5 Flash-Lite model cards explicitly list Function Calling support on Gemini Developer API: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite and https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite.
+- Important Gemma route correction: current official Google Gemma docs in google-gemma/docs explicitly document hosted Gemma 4 via the Gemini Developer API: model IDs `gemma-4-31b-it` and `gemma-4-26b-a4b-it`; Google AI Studio Gemini API key; Python `google.genai.Client()`; `client.models.generate_content(...)`; REST endpoint `generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`; and `response.function_calls` carrying function name, ID and args. Sources: https://gemma.ai/deployment/gemini-api/ and https://github.com/google-gemma/docs/blob/main/docs/deployment/gemini-api.md.
+- Therefore Gemini and Gemma can share the existing Developer API transport and the existing GoogleAIClient/controller ledger. Cloud MaaS model ID `gemma-4-26b-a4b-it-maas` is a distinct optional route, not a prerequisite. Its Cloud API/IAM/ADC/Billing prerequisites must not be added to the baseline Developer API path. Google Cloud MaaS docs: https://docs.cloud.google.com/gemini/platform/models/maas/capabilities/function-calling.
+- Source inspection of `GoogleAIClient._call_provider` confirms the default current SDK branch constructs `google.genai.Client(api_key=...)` and calls `aio.models.generate_content`; there is no `vertexai=True`, Cloud project/location or MaaS Chat Completions transport in that client. The existing ledger remains `google_ai_reserve → google_ai_mark_sent → provider → google_ai_finalize`, requiring `google_ai_project_model_atomic_v1` and `rolling_60s_pacific_day_v2`.
+- This route proof establishes compatible provider capability and the source-level default transport. It does NOT prove that current RunCoveer has these model IDs selected, that each alias is active, or that its live quota/accounting policy currently admits every model.
+
+### Live runtime and credential-evidence boundary
+
+- `events-bot-new/AGENTS.md` on main identifies production as RunCoveer and its environment file as `/opt/runcoveer/events/.env.production`; Fly is retired, so `fly.toml` is not production route evidence.
+- The DevCoveer local `product_env` presence probe for the six alias names failed because `/home/dev/projects/events-bot-new/.env` does not exist. The corresponding `operator_env` query was denied by the exact key allowlist. No key value was read or emitted. This does not contradict the owner's confirmation that six aliases exist in the shared environment.
+- The canonical migrations already map all six alias names to six distinct quota scopes and specify model caps. That is repository policy/history, not proof of current live Supabase rows, RunCoveer environment aliases, active model overrides or recent controller accounting.
+- Current production alias → quota-scope → is_active → model/cap/usage mapping remains UNKNOWN because no safe redacted production-controller metadata surface was available in this window. Do not read or print `.env.production`, do not request new keys, and do not infer active eligibility from migrations or legacy Fly config.
+
+### Existing code defect and current task boundary
+
+The source-level defect remains the child task's exact scope: the current text extractor drops provider function-call parts; a tool-only response reaches the empty-text error path. FIOO-002 preserves structured GenerateContent function-call data while maintaining the legacy text+UsageInfo tuple. That alone does not execute the RKB CLI or prove same-turn passage/source IDs. The later Google adapters must use the same provider-neutral CLI and return the actual Dataset-backed passages, source IDs, locators and provenance to the initiating model turn.
+
+### Hypothesis / counterargument / cheapest next discriminator
+
+Hypothesis now supported: Gemini 3.1/3.5 Flash-Lite and Gemma 4 26B/31B can all use one Gemini Developer API client path with the six-key shared controller; no MaaS-only route is required. Strongest counterargument: current RunCoveer configuration/controller rows may override or disallow an otherwise compatible model. Cheapest discriminator: obtain a controller-owned redacted metadata read for alias name, quota_scope, is_active, active model override, effective model caps and recent usage/accounting counters from the production RunCoveer controller, without exposing environment values. No provider request, spend, secret read, source edit or DB write occurred.
+
+FIOO-001 remains IN_PROGRESS. Closure still requires live controller metadata and, after PG Dataset/CLI readiness, same-turn Gemini and Gemma tool calls returning actual Dataset-backed passages/source IDs. Sponsor result Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798502401671129?thread_ts=1798468236.395289.
