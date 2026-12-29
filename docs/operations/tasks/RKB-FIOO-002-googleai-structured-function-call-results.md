@@ -5,9 +5,28 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** BLOCKED  
+**Status:** READY  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+
+## OWNER CORRECTION — 2026-12-29 — exact-SHA GitHub branch is the execution path; local worktree is not a blocker
+
+The prior `BLOCKED` disposition was too broad. It accurately records that DevCoveer's `managed_worktree(create)` inherits the dirty canonical checkout's branch/HEAD and that the Source Handoff path was rejected by `managed_worktree(adopt)`; those facts describe limitations of those two local helper routes only. They do **not** prevent this change.
+
+A supported isolated path has now been verified:
+1. GitHub can create a named branch directly from an exact commit SHA using the repository branch API.
+2. GitHub Contents API can commit each allowed file update to that named branch. Update files sequentially using the latest returned content SHA; do not make concurrent writes to the same path.
+3. Opening a pull request to `main` triggers the repository's existing `.github/workflows/ci.yaml` (`pull_request: branches: [main]`). Its `python-ci` job runs `scripts/inspect/audit_google_ai_provider_paths.py --root .` and `pytest -q tests/test_google_ai_client.py` (plus existing limiter/audit regressions). The workflow was read at blob `4858e669b72f36714b351871543130ee7f50d22f`.
+4. The verified upstream baseline at this correction was `origin/main=b4730f870f83738fe6d0d1d2ce00df1d21b52855`. The executor must refresh the default-branch SHA immediately before creating its branch and record the actual base in the result; use that exact SHA. No local worktree is required.
+
+Executor workflow:
+- Create branch `fix/rkb-fioo002-google-function-call-20261229` from the exact current `events-bot-new/main` commit SHA (use a unique suffix only if that branch already exists).
+- Update only the four allowed paths below through GitHub Contents API. Each successful update returns the new blob SHA; fetch/use the current SHA before each sequential update.
+- Open an unmerged PR to `main`; confirm the expected `python-ci` workflow ran for its head SHA and record workflow/run ID and exact job conclusion. Do not merge or deploy.
+- If GitHub branch/file write or PR-triggered CI actually fails, report that exact failure and stage; do not fall back to a dirty checkout or reintroduce the old local-worktree gate.
+
+This owner correction supersedes the local-managed-worktree prerequisite above and every historical packet instruction that treated that helper limitation as a task-wide blocker. Preserve all prior job/worktree/source-handoff errors below as attempt-level history; do not erase or reinterpret them. The task is now READY for the existing Problem Key.
 
 ## Person-level outcome and observed defect
 
@@ -26,7 +45,7 @@ Baseline evidence on current `origin/main`:
 
 ## Minimal scope
 
-Target repository: `onedayonemasterpiece/events-bot-new`. Start from the exact fresh `origin/main` baseline above in a **new isolated managed worktree** bound to the executor's own task/thread. The existing main checkout is dirty on `feature/review-registry-islands-home-20260926`; two other managed worktrees have separate changes; old Source Handoff worktrees have unique unsaved changes. Do not edit, reuse, clean, switch or reset any of them. If a distinct clean worktree cannot be created from the stated SHA, mark BLOCKED before edits with the exact failure.
+Target repository: `onedayonemasterpiece/events-bot-new`. Use an isolated **GitHub remote branch created from the exact fresh `origin/main` commit SHA**, then apply the four allowed file updates to that branch through the GitHub Contents API and open an unmerged PR to `main`. This avoids every local checkout/worktree and must not touch, clean, switch, reset, reuse or delete the dirty canonical checkout, any existing managed worktree, or any Source Handoff. Do not require a local DevCoveer managed worktree for this task.
 
 Allowed write paths only:
 - `google_ai/client.py`
