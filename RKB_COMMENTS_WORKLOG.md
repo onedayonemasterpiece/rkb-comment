@@ -4437,3 +4437,12 @@ Recurring-goal window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, �
 ### Safety and cross-task status
 - Sponsor changed task metadata and evidence only. No Notebook source change, Kaggle push/run/cancel, package installation, DB/Dataset/VK mutation, raw credential access, controller/ACL change, provider inference, PR merge or deployment. 9.315-GB blob was not downloaded to DevCoveer.
 - Main/M004 remains BLOCKED before edits on project-native OpenCode runtime and exact-base worktree capabilities; PG-006 remains BLOCKED on the task-bound managed-worktree resolver; FIOO PR #1168 and its existing verifier/CI facts were not changed/retried; FQO/UR-025 unchanged.
+
+
+## 2026-12-29T09:48Z — final RESULT/HANDOFF/relinquish — window f15bff54-da5d-47f1-9a2c-2f88484e5d2f
+
+- Final exact poll for RKB-PG-001 child request `rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z`, job `28445143-15b0-4b4f-adb9-b29b7437deee`: still `queued`, `execution=not_started`, `chat_id=null`, `chat_url=null`. No model start, task claim or Notebook operation. No duplicate/continuation was launched.
+- Final durable Slack RESULT/HANDOFF/relinquish: `1798537681.633179`. PG Steward relinquished without successor; Global Driver, FIOO and FQO were already unheld/relinquished by prior window `9d144aa5-cfa8-4c43-8e7a-f5b933ada2b6` at Slack `1798536714.002259`. Next RKB window must independently re-audit roles and take only unheld roles; it should take PG Steward and reconcile the exact queued child.
+- First Handoff CURRENT OVERRIDE was advanced to this relinquish state in commit `a4b8997aad69880c088b87182bc8b40157509414`; all prior handoff history preserved below.
+- The task remains `DISPATCHED`, not `IN_PROGRESS`, until exact job is delivered/model-started and the child posts `[TASK CLAIM RKB-PG-001]`. Keep exact request/job IDs and don't retry absent proven pre-delivery failure/expiry. Task packet/index current commits remain packet `68c38ca32d4546b6d86174d97895afdb03f56b5e`, index `ff48e76e6f03c5999eaed06cb3eaf4016149ed6d`, index update header `5617d8296eea31fa2b744dd53e003963e656e6d5`.
+- Primary kernel 155273942 remains COMPLETE with only the old diagnostic output; no Notebook edit/push/run, runtime install, real CLI query, database/Dataset mutation or provider call occurred in sponsor window. Public pinned source route and auxiliary direct-open evidence are preserved in the previous Worklog entry. Complete product lane remains unaccepted; `goal_done=false`.
