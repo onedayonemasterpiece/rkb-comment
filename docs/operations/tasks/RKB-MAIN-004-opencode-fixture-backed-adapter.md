@@ -1,3 +1,12 @@
+## CURRENT OVERRIDE — 2026-12-29T21:31Z — exact runtime access boundary updated after keyed-workspace deployment
+
+- The Launcher workspace issue is DONE and live: DevCoveer PR #195 merged at `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`; canonical runtime deployed; live Direct Ops schema `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546` accepts `workspace_key`. Use a unique request_id + returned `handoff:<id>`; no native task_ref is required for Launcher jobs.
+- Latest RKB current-main read: `76ed2888aa9c886b1b439798d998204ef196e124`. Any Main source task must use its own fresh exact-base keyed handoff; old `src_bec...` is stale and protected root remains untouched.
+- **Additional read-only access evidence:** Kaggle connector `get_notebook_info(userName=zigomaro,kernelSlug=rkb-vk-comments-monitor)` returned exact denial `Permission 'kernels.get' was denied`. No write, run, cancel or download was attempted. This denial is an external connector permission boundary, not evidence that the OpenCode runtime is absent; do not bypass it or use an unauthorized alternate account.
+- Existing same-run Main evidence remains: 20 planned RKB queries, 0 actual RKB search requests, 10 `local_rkb_reader_not_bound` audit rows. Main kernel 154177798 is BLOCKED/not RUN-READY.
+- The remaining discriminator must use a supported, authorized, no-install route to inspect the actual Kaggle Notebook's existing OpenCode v2.6.7 plugin discovery/test capability, or have the owner grant the appropriate read-only Kaggle metadata access. DevCoveer project-scoped Node/Bun/OpenCode probes previously returned target_denied; do not install dependencies, add a second runtime, or substitute MCP. Product architecture remains direct native OpenCode custom tool/plugin → shared RKB CLI → real correlated same-turn passage/source IDs.
+- The workspace/tooling problem is not an outstanding blocker; keep it closed. No task retry or no-op Notebook push/run based solely on metadata denial.
+
 ## CURRENT OVERRIDE — 2026-12-29T21:29Z — Launcher workspace is live; preserve separate native plugin capability boundary
 
 - **No native task_ref is needed.** ChatGPT Launcher executor uses the deployed keyed Source Handoff: unique `workspace_key=chatgpt_start.request_id`, then exact returned `handoff:<id>` for all DevCoveer operations. PR #195 merged to `codex-devcoveer-mcp/main` at `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`; production runtime rebuilt and tunnel restarted. Live schema digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`.
