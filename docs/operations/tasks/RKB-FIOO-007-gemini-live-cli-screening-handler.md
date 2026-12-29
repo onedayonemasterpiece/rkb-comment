@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** BLOCKED — one-shot delivered and model started, but executor stopped before edits because no supported task-bound clean DevCoveer worktree can be allocated from this Launcher chat.  
+**Status:** READY — the Launcher-scoped Source Handoff route is now deployed and a fresh keyed exact-base workspace has been verified; the previous blocked attempt remains preserved below.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -37,12 +37,12 @@ The root gap is the missing Live event-loop adapter. The provider-neutral CLI an
 - Implementation branch: `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229`.
 - Exact source base: PR #8 current head `cd0c9384d60f316c5a47a7f4188ad3d590198951` (PR #8 is open/draft/unmerged at dispatch time).
 - Reuse the provider-neutral CLI at `scripts/production/rkb_pg_search_cli.py` and the already implemented process helpers in `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` (`_start_cli`, `_cli_search`, `_close_cli`, and argument validation). Do not copy or reimplement those helpers.
-- Allocate a **new clean task-bound DevCoveer worktree** for `project="rkb-comment"` and this exact branch/base. Do not use, switch, clean, stash or adopt the preserved project root or any other task's worktree. Record the actual worktree path and initial `git status`/HEAD in the result. If no supported task-bound clean worktree can be allocated, stop before edits and report that precise capability boundary.
+- This is a ChatGPT Launcher executor, not a native DevCoveer thread. Never substitute its job/chat ID for `managed_worktree.task_ref` and do not require a native `work_id`. The assigned isolated workspace was allocated through the now-live `stage_source_handoff` using `workspace_key=chatgpt_start.request_id`: selector `handoff:src_9cf7ce2925e7496c25462183`, exact detached HEAD/base `cd0c9384d60f316c5a47a7f4188ad3d590198951`, clean tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`. Use this exact selector for every `project_probe` / `project_action` / read / write / test / Git operation. The request ID used to allocate it is `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`; repeat that exact key/base/empty patch only to resolve this same workspace without resetting edits. Never share this workspace with another task or write into the protected canonical root.
 - The canonical task registry and this packet remain on `main`; the implementation branch is not a registry substitute.
 
 ## Ordered implementation
 
-1. **[CHANGE START]** Post the task-specific claim and exact base/worktree readback before the first source edit. Confirm branch `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229` is exactly at `cd0c9384d60f316c5a47a7f4188ad3d590198951` and the new task worktree is clean.
+1. **[TASK CLAIM RKB-FIOO-007]** and **[CHANGE START]** in the canonical Slack thread before the first source edit. Record the exact selector `handoff:src_9cf7ce2925e7496c25462183`, HEAD/base `cd0c9384d60f316c5a47a7f4188ad3d590198951`, tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`, and clean state.
 2. Add only `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and `tests/test_rkb_gemini_live_rkb_cli_screening.py`.
 3. Define a narrow injected Live-session Protocol. The caller supplies an already-open session configured with the `rkb_search` function declaration; this task must not instantiate `google.genai`, call `interactions.create`, resolve credentials, or connect to a real endpoint.
 4. Send the one-post text using the Live SDK session's documented text form (`await session.send(post_text)`). Do not send `input.audio.append`, PCM, fake microphone data or VAD signals.
@@ -107,7 +107,7 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 
 This task is code change work. The executor must post **[CHANGE START]** before the first edit and include the exact base SHA/worktree in that message. Use the one distinguishing test above. Net production LOC target is ≤120. The §6 keep/delete table above is mandatory and must remain in the task result.
 
-The executor must not self-expand into the controller/session creation or Kaggle runtime path. If the clean task-bound worktree or any read-only base precondition fails, stop before editing and report the exact evidence and smallest owner capability needed.
+The executor must not self-expand into controller/session creation or Kaggle runtime. The workspace capability is already available; do not report absence of native `task_ref` as a blocker. If the exact returned selector/base/digest fails preflight, stop before edits and report the concrete error without falling back to the protected root.
 
 
 ## Dispatch receipt — 2026-12-29
@@ -138,3 +138,26 @@ Observed blocker from executor:
 **Exact capability/decision required from the DevCoveer project/worktree owner:** expose a supported task-bound clean worktree allocation for this child (native `task_ref` + `work_id` binding), or an equivalent supported task-bound writer selector. Do not synthesize a task_ref from the Launcher chat ID and do not write into the protected root or another task's handoff.
 
 Lifecycle: `BLOCKED`. Re-dispatch only after the owner exposes the capability and a clean exact-base task worktree is independently verified. The single distinguishing test and ≤120 net production LOC scope remain unchanged.
+
+
+## Launcher-scoped workspace and corrected dispatch — 2026-12-29
+
+**Previous blocked attempt (preserved; not retried):**
+- request `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2200-01`
+- job `3580d162-36f0-4696-9320-0fede1d43346`, chat `6b34148a-5b90-83eb-947f-6ad7c584f881`
+- terminal before edits: `model_status=blocked`, no [CHANGE START], no file edits/tests/branch/commit.
+- Its only stated blocker was missing native `task_ref + work_id`; that requirement is now superseded for Launcher-originated jobs.
+
+**Current deployed capability:**
+- DevCoveer PR #195 was merged to `codex-devcoveer-mcp/main` at `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`.
+- Canonical runtime was rebuilt from that exact main commit and `codex-devserver-tunnel.service` restarted. Live Direct Ops accepts `workspace_key`.
+- A live same-base isolation/replay/dirty-edit test passed against `rkb-comment/origin/main=3344de283ae34ede56583d27c8ef04db2db032e9`: keys A/B produced separate selectors, same-key replay reused A, preserved a real untracked smoke edit, and left B clean; smoke edit was deleted and both workspaces returned to clean. This test is independent of the FIOO task workspace below.
+
+**FIOO-007 assigned workspace:**
+- Launcher request / `workspace_key`: `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`
+- operation: `op_9e0dbf03d9739dd00a1438ad`
+- project selector: `handoff:src_9cf7ce2925e7496c25462183`
+- exact base/HEAD: `cd0c9384d60f316c5a47a7f4188ad3d590198951`
+- pre-write state: detached, clean, no staged/unstaged/untracked; tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`.
+- Use only this selector for this one executor. No other task may share it.
+
