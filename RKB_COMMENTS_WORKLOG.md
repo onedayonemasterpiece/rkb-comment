@@ -5345,3 +5345,34 @@ Hypothesis: after PG v25 proves a native plugin→shared CLI→Dataset query, Ma
 
 No source/plugin/test/Notebook/Kaggle/provider/credential/controller/DB/Dataset/VK/ACL/PR/deployment mutation. Tests executed by this window: 0. Production diff: +0/-0. No task lifecycle transition, dispatch or canonical task-index update. Overall `goal_done=false`.
 
+
+
+## 2026-12-29T19:22Z — Global Driver — Main current-main writer boundary revalidated; no safe product write
+
+Launcher window/job: ebe3fb5d-e8be-4641-b496-64fb8bc7455f, lane comments, device Маяк/desktop. Role START/TAKEOVER Slack 1798571884.630629; evidence-only CHANGE START Slack 1798572062.506169. Took only Global Driver. PG Steward relinquished at 1798570661.990039; FIOO relinquished at 1798570549.650629; FQO unheld. No other Main claimant appeared after this window's START.
+
+### Product result and exact Main readback
+
+The Main kernel remains zigomaro/rkb-vk-comments-monitor, kernel 154177798. Through the authenticated Kaggle CLI routed by exact project rkb-comment and profile zigomaro:
+- kernels status zigomaro/rkb-vk-comments-monitor: exit 0, KernelWorkerStatus.COMPLETE.
+- kernels files zigomaro/rkb-vk-comments-monitor --page-size 200: exit 0; only five output files remain, all created 27-Dec-2026 16:36 UTC: model inventory, preview outbox, run receipt, triage audit and SQLite.
+- No active operation and no new Main output/receipt. Last known inner run is rkb-vk-monitor-20261227T163630Z, source commit 79f4010ca709f190078fbb9fc2dd221c2682c672.
+- Existing accepted same-run receipt ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3 records 20 planned RKB queries / 0 requests. Triage audit 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd has 10 local_rkb_reader_not_bound rows. Kaggle log cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f confirms OpenCode v2.6.7 in Kaggle and model decisions; signed-out mode is not the root cause.
+- Classification: BLOCKED / not RUN-READY. Terminal COMPLETE is not product acceptance. No changed Main Notebook candidate/launch-intent exists; a no-op push/run was not attempted.
+
+### Exact project/worktree and authority evidence
+
+Fresh project-scoped DevCoveer probes (project rkb-comment) observed at 2026-12-29T19:18:11.688010Z:
+- find_projects("rkb-comment") resolves only the direct root /home/dev/projects/rkb-comment.
+- Fresh origin/main SHA is 8aa6986026c1f0d0387ff85667482770c1e4e6f8; local tracking remains stale at 96faefd0823d789543cdd8561e7f50ad555bef13.
+- Root worktree is still branch chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229 @ fade449786267f5f3a89d6b2dc627755f3076991, tracked digest 968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930, staged/unstaged empty and 91 untracked historical evidence/runtime files. It is not a clean current-main writer and was not modified.
+- No worktree at current main was found. Other managed worktrees are not project-resolved by find_projects. The prior Main adapter checkout at 96b3f48d5ea2747f29c63409ea4b52cc8c938851 is an ancestor 554 commits behind current main (GitHub compare status behind, 0 ahead / 554 behind); a local comparison in that old worktree cannot resolve the current remote commit object. It is not a compliant writer for current main.
+- Direct Ops project_action schema exposes managed_worktree with mandatory task_ref (UUID); the DevCoveer task contract binds this to a native task/thread identity. This Launcher goal window has only Launcher job ID ebe3fb5d-e8be-4641-b496-64fb8bc7455f, not a native task_ref. Passing that job UUID as native task_ref would be false identity and is prohibited. No task-bound clean current-main checkout can be created or selected through the current window.
+
+### Hypothesis and disposition
+
+Hypothesis: after PG Lab v25 established the native OpenCode→shared CLI→Dataset/PostgreSQL pattern in a distinct kernel, the remaining Main product failure is still the local native tool binding; the immediate blocker is the lack of a safe task-addressable write/test checkout at fresh current main. Strongest counterargument: a separately exposed native task context or Main checkout may exist outside the current Launcher binding, but none appears in current exact tool results. The cheapest discriminator is for the DevCoveer worktree/project-tools owner to expose the supported native task_ref/work_id-bound checkout at then-current main. Then prove plugin discovery and one same-turn OpenCode v2.6.7→shared CLI→real Dataset-backed passage/source result in Main. Do not substitute stale worktrees, create temporary handoffs, write to the protected root, repeat the Kaggle operation, add MCP or alternative retrieval.
+
+PG-001 remains DONE for the distinct PG Lab Dataset-direct acceptance; its v25 live proof does not imply Main integration. PG-008 remains independently BLOCKED. FIOO-001 is still IN_PROGRESS/unheld and requires redacted controller metadata plus live Gemini/Gemma same-turn proof. This window did not take FIOO/PG/FQO roles.
+
+No source/Notebook/test changes; tests run by this window 0; production diff +0/-0. No Kaggle push/run/cancel, provider/controller/credential, SQL/DB/Dataset/VK/ACL, PR merge/deploy mutation. The canonical task index remains unchanged because no lifecycle transition occurred; M002/M004 remain BLOCKED. Overall goal_done=false.
