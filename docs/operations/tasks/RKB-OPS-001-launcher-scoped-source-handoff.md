@@ -95,3 +95,18 @@ Read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/m
 - Assigned DevCoveer project selector: `handoff:src_2dace778bbd5595255cff65b`, exact base `74b61b11f1c94673c465352c064d3deed8d95056`.
 - Pre-dispatch smoke readback: handoff detached/clean; exact-base HEAD verified. Direct Ops `write_text` then guarded `delete_file` succeeded in that selector; final `git_state` returned clean at the same HEAD. The smoke file was removed and no canonical DevCoveer checkout was changed.
 - Lifecycle is IN_PROGRESS after model start plus task-specific claim. `[TASK CLAIM RKB-OPS-001]` Slack ts `1798576957.844929`; `[CHANGE START RKB-OPS-001]` Slack ts `1798576959.533799`. Exact job `629c29b3-abf5-4404-96bb-40fae4b8fe96` is the sole authorized writer. Sponsor accepts only exact implementation/test/PR evidence; do not duplicate it.
+
+
+## Duplicate dispatch attempt — stopped before project actions (2026-12-29)
+
+A second concurrent recurring window read the same READY task before its registry dispatch transition and accidentally launched a duplicate:
+- Duplicate request_id: `rkb-ops001-source-handoff-workspace-key-mayak-20261229-2240-01`
+- Duplicate Launcher job: `5e7dc74b-7198-4b9e-a710-89627bfa8b9c`
+- Duplicate chat: `6b341b3b-6844-83eb-9c60-5280a55388d4`
+- Duplicate model terminal: `model_status=failed`; Launcher receipt later became unavailable (`Job not found`), so the receipt's current status is UNKNOWN.
+- Executor's explicit duplicate-stop result in canonical Slack: `1798576996.497309`. It states it stopped after reading the canonical thread; it did not inspect the DevCoveer workspace, post a task claim or CHANGE START, read/write source files, run tests, create a branch/commit/PR, or perform any product/provider/Kaggle action.
+- Sponsor's urgent stop alert: Slack `1798577009.862889`. No second writer is authorized.
+
+This duplicate did not modify the assigned handoff. The sole authorized writer remains the original job `629c29b3-abf5-4404-96bb-40fae4b8fe96` / request_id `rkb-ops001-launcher-scoped-handoff-mayak-20261229-2040-01` / chat `6b341adb-f9d0-83eb-89d8-748b44143ce1`, which claimed at Slack `1798576957.844929` and posted CHANGE START at `1798576959.533799`.
+
+**Process correction:** the recurring goal and lifecycle now require an atomic compare-and-swap dispatch claim in the existing registry cell before `chatgpt_start`. The winning window writes `DISPATCH_INTENT request_id=<id> creator=<window/job>` using the current blob SHA; only that writer may start Launcher. After the start returns it replaces the intent with exact dispatch evidence. The same request_id is replayed after lost responses; a losing compare-and-swap must not send. This prevents a second window from observing READY and starting another executor. No new status, field, queue, lease, scheduler or registry was introduced.
