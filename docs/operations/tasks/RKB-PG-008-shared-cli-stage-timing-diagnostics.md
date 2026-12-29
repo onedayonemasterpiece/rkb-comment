@@ -2,13 +2,27 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** BLOCKED
+**Status:** READY — fresh exact-base Source Handoff verified; one-shot dispatch follows in this window
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
 **Linked predecessor:** RKB-PG-007 (`pg.shared-cli.unfiltered-search-deadline`, SUPERSEDED after its 10-second hypothesis was disproven)
 
-## LATEST SPONSOR DISPOSITION — 2026-12-29T16:54Z — exact existing handoff is not writable through an exposed safe selector
+## LATEST SPONSOR UNBLOCK — 2026-12-29T20:45Z — fresh exact-base Source Handoff selector verified
+
+**Disposition: READY — the exact PR #6 base now has a fresh, clean, task-exclusive project-addressable handoff.** The previous blocker was the removed/inaccessible handoff selector, not the source change or the two-file scope.
+
+- Existing task and Problem Key are reused: `RKB-PG-008` / `pg.shared-cli-stage-timing-diagnostics`; no duplicate packet or new Problem Key.
+- GitHub PR #6 remains OPEN / DRAFT / UNMERGED. Its current head and the pinned task base are both `09da12ccf41f67fffe9550505c9f4fe32f023d33`; the allowed source/test blob SHAs and original fixture remain those recorded below.
+- New Source Handoff operation: `op_121c727201fdf4def71c0c89`; `handoffId=src_d411afe52b1c1caa2334b269`; returned selector `handoff:src_d411afe52b1c1caa2334b269`; `baseOnly=true`; empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; `reused=false`. The old handoff with this ID was absent from the immediately preceding complete handoff inventory; this is a newly staged workspace, not a reuse of the deleted path.
+- Exact selector readback at `2026-12-29T20:45:28.982723Z`: cwd `/home/dev/.local/share/openai-codex-mcp/handoffs/src_d411afe52b1c1caa2334b269/worktree`; detached HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`; staged/unstaged/untracked all empty; `clean=true`; tracked workspace digest `b9e89531aed5b37f0122c93f10a426293155861dab464bff0985d8a22d90188c`.
+- Exact project `AGENTS.md` was read in this handoff: SHA-256 `6563c47884aeb5b5e38d96b26fd17060a327b81dff550ece43f6c8dacf544604`. The live Direct Ops action schema exposes `stage_source_handoff` but not `workspace_key`; therefore this base-only handoff is assigned exclusively to this one PG-008 task/executor and must not be shared. Existing dirty handoffs `src_23b6d85cdb8ee335ede94d4d` (two FIOO files) and the other PG/FIOO candidates were left untouched.
+- The separate RKB-OPS-001 executor is working in `onedayonemasterpiece/codex-devcoveer-mcp`, selector `handoff:src_2dace778bbd5595255cff65b`; it does not share this repository, base, paths or handoff. No overlap with Main kernel `154177798`, PG Lab kernel `155273942`, provider/client writes, Dataset or DB.
+- No RKB-PG-008 source edits, branch/commit, tests or PR were made by the sponsor. Product scope, 2-second search deadline and the two allowed source paths remain unchanged.
+
+**Next action:** launch one new, distinct Mayak/desktop executor using the task-specific packet and this exact selector. It alone may write the two allowed paths, run the focused tests and create the specified OPEN/DRAFT/UNMERGED PR. Require its exact model start and `[TASK CLAIM RKB-PG-008]` before the lifecycle becomes IN_PROGRESS. Do not retry the old request or use the deleted/dirty workspaces.
+
+## PRIOR SPONSOR DISPOSITION — 2026-12-29T16:54Z — exact existing handoff is not writable through an exposed safe selector
 
 **Disposition: BLOCKED before source edits.** This supersedes the earlier DISPATCHED state for this attempt; the executor reached a terminal blocked result after delivery and did not change the source tree.
 
