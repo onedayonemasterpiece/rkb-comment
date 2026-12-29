@@ -6,6 +6,17 @@ Do not insert MCP, an MCP server, MCP stdio, or another protocol wrapper between
 
 This owner correction supersedes lower text if it implies MCP is required.
 
+## OWNER CORRECTION — 2026-12-29 — Gemini Live is a required fourth inference mode
+
+The owner has explicitly added Gemini Live to the same end-to-end product outcome as a fourth inference type (distinct from standard Gemini GenerateContent and hosted Gemma GenerateContent). The earlier scope note describing Gemini Live as optional audio/transcription and outside required text acceptance is superseded.
+
+- Live task: RKB-FIOO-006, Problem Key inference.gemini-live.rkb-cli-post-screening, linked to this parent. It owns Live API model/API selection, text-vs-audio behavior, native tool-call/session lifecycle, shared-controller eligibility/accounting, Kaggle-local CLI topology, post-screening result contract and implementation breakdown.
+- Official Live API documentation currently demonstrates text input and native function calling for Gemini Live 1; therefore do not create fabricated microphone audio by default. If audio output is emitted, consume/discard it without recording or playback.
+- Required Live acceptance is two separate cells: mock Live session/tool-call → fake CLI child → same-turn response; and real gemini-live-1 through the existing shared controller → same CLI → latest Dataset PostgreSQL inside Kaggle → actual evidence in the same Live turn.
+- Six proof cells now span four inference modes. The original OpenCode and standard Gemini/Gemma requirements remain unchanged. Global Driver remains Product Value Owner; FIOO owns Live implementation and shared-controller integration.
+- Do not bypass the existing controller, read secrets, mutate PG/Dataset/VK, add a CLI fork/MCP/HTTP wrapper or use local PostgreSQL. See RKB-FIOO-006 and the updated RKB_COMMENTS_FOUR_PATHS_ACCEPTANCE.md.
+
+
 ## CURRENT OWNER CORRECTION — 2026-12-29 — RKB-FIOO-002 is no longer blocked by local worktree tooling
 
 The prior RKB-FIOO-002 `BLOCKED` decision was too broad. The failed DevCoveer managed-worktree create/adopt calls prove only that those local helper routes cannot produce the requested exact-main worktree from the dirty canonical checkout. They do not block the code change.
