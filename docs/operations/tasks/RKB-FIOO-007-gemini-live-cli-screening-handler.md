@@ -108,3 +108,13 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 This task is code change work. The executor must post **[CHANGE START]** before the first edit and include the exact base SHA/worktree in that message. Use the one distinguishing test above. Net production LOC target is ≤120. The §6 keep/delete table above is mandatory and must remain in the task result.
 
 The executor must not self-expand into the controller/session creation or Kaggle runtime path. If the clean task-bound worktree or any read-only base precondition fails, stop before editing and report the exact evidence and smallest owner capability needed.
+
+
+## Dispatch receipt — 2026-12-29
+
+- Launcher request_id: `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2200-01`
+- Launcher job_id: `3580d162-36f0-4696-9320-0fede1d43346`
+- Explicit routing: `device_id=desktop` / Маяк
+- Initial launcher status: `QUEUED`, `execution=not_started`, `chat_id=null`, created `2026-12-29T20:13:20.398Z`
+- Slack task thread: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289
+- Lifecycle: `DISPATCHED`; do not mark `IN_PROGRESS` until this exact job reports model start and the executor posts `[TASK CLAIM RKB-FIOO-007]`.
