@@ -1,3 +1,13 @@
+## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — native function handlers call CLI directly
+
+Gemini and Gemma must each use their native function-calling interface. Their function-call handlers invoke the single shared provider-neutral RKB CLI directly and return its actual correlated passages/source IDs/locators/provenance to the same requesting model turn. The handler retains the existing shared rate-limit/controller path for provider inference; the CLI remains the one search/database boundary.
+
+Do not insert MCP, an MCP server, MCP stdio, or another protocol wrapper between Gemini/Gemma and the CLI. Do not add provider-specific search implementations or alter the three-field CLI request contract (`query`, `source_ids`, `invocation_id`). OpenCode uses the same CLI via its own native custom tool/plugin API. Preserve all existing shared-controller reservation/accounting/cost rules; this correction changes only the model→CLI invocation boundary.
+
+This owner correction supersedes lower text if it implies MCP is required.
+
+---
+
 # RKB-FIOO-001 — Connect Gemini and Gemma through the existing shared controller to the RKB CLI
 
 **Task ID:** `RKB-FIOO-001`  
