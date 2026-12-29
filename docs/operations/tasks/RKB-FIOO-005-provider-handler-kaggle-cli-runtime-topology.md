@@ -99,3 +99,52 @@ Close DONE only when the exact execution topology is supported by source and/or 
 - Gemini Live is optional under the latest owner correction; no RKB-FIOO-007/PR #11 action is needed to satisfy standard Gemini/Gemma text acceptance.
 
 No source edits, provider calls/spend, secret reads, controller changes, Notebook/Kaggle operation, SQL/DB/Dataset/VK mutation, PR merge or deployment occurred in this sponsor reconciliation. Overall product remains `goal_done=false`.
+
+
+## Sponsor evidence update — 2026-12-30 — Kaggle-side shared-client precedent found; PG Lab-specific inputs remain UNKNOWN
+
+This is a sponsor evidence update to the existing investigation, **not** an executor TASK CLAIM and not a lifecycle transition. The registry row remains `DISPATCHED`.
+
+### Exact executor/read reconciliation
+
+- Original dispatch remains request `rkb-fioo005-provider-runtime-topology-20261229-2139-01`, job `2e569ced-f201-41a6-9fa3-f2f5a12a605d`, chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`. Latest `chatgpt_task_status` still reports SENT / execution unconfirmed; current compact Slack root contains no executor-owned `[TASK CLAIM RKB-FIOO-005]` or investigation result.
+- One exact read-only browser open job `1151496c-82e1-4da3-83e1-d9e67e0906cb` opened that chat without submitting a prompt. Read job `95aa81da-327d-4ffc-a3f1-bfb97a2a686d` terminated `read`, but returned `frame_messages=0`, `inaccessible_frames=1`, no user/assistant messages, `reply_text=null`, `answering=false`. This is not a readable transcript or evidence of executor completion/no-write.
+- **Disposition:** preserve the existing registry state `DISPATCHED`. Delivery is still SENT; actual model execution, executor claim and answer remain UNKNOWN. No resend, continuation or duplicate was attempted.
+
+### Stronger supported topology evidence (source-level; read-only)
+
+- Existing Kaggle consumer `events-bot-new/main/kaggle/TelegramMonitor/telegram_monitor.py`, blob `c0d1129978ef8d3804b422e08494f66b67e0b26e`, already constructs and calls the shared Python `GoogleAIClient` from inside the Kaggle process:
+  - `_build_supabase_client()` calls `build_google_ai_limiter_supabase_client(require_configured=True)` (around lines 1488–1491).
+  - `_get_gemma_client()` constructs `GoogleAIClient(supabase_client=_get_supabase_client(), secrets_provider=_TelegramSecretsProviderAdapter(SecretsProvider()), ...)` (around lines 1566–1588).
+  - The Kaggle producer invokes `client.generate_content_async(...)` in its model-call path (around line 2040).
+  - It bootstraps the `google_ai` source bundle in the Kaggle execution environment; startup already decrypts its configured private Kaggle input bundle and exposes only presence/alias diagnostics, not raw values.
+- A second independent precedent exists in `events-bot-new/main/kaggle/GuideExcursionsMonitor/guide_excursions_monitor.py`, blob `ed15af6b3d1f6e74a4ba63e734da99f731177df7`: `_build_supabase_client()` uses the same strict shared-limiter helper (around lines 417–427), and `_get_gemma_client()` constructs the local `GoogleAIClient` with `SecretsProvider` (around lines 461–480).
+- `events-bot-new/main/google_ai/secrets.py`, blob `fbc47f15fc1eacabc80c8a648c5f3960d74b1376`, has an existing `SecretsProvider` fallback through process environment, Kaggle Secrets and encrypted Kaggle input datasets. `events-bot-new/main/google_ai/limiter_supabase.py`, blob `7d54d8a01ff49861bab333bf1274ba492b2c82de`, accepts the dedicated Google-AI-limiter URL/service-key pair and fails closed if it is incomplete; the relevant consumers call it with `require_configured=True`.
+- These sources prove a supported *deployment pattern*: the native Gemini/Gemma handler can run in Kaggle beside the existing CLI and mounted Dataset, while the existing shared GoogleAIClient makes outbound provider calls and performs reservation/accounting through its Supabase-backed controller. The controller client is an in-process Python library, not a remote callback/CLI execution service. No HTTP, MCP, remote CLI bridge, sidecar or second data plane is needed or justified.
+
+### Provider and adapter implementation prerequisites still not accepted
+
+- RKB-FIOO-003 / PR #8 remains OPEN / DRAFT / UNMERGED and is mock-first only. Its handler uses injected `GoogleAIClient.generate_content_structured_async`, starts the adjacent shared `rkb_pg_search_cli.py` with local `subprocess.Popen`, uses the existing JSONL request fields `query/source_ids/invocation_id`, correlates the CLI response and returns it to the same model turn. Its focused mock suite passed 5 tests; this is not live Gemini/Gemma acceptance.
+- The current `events-bot-new/main/google_ai/client.py` legacy `generate_content_async` API returns `(text, UsageInfo)`. The structured native function-call API and opaque original candidate Content roundtrip are proposed in PR #1168, head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`, OPEN / non-draft / UNMERGED, four files. The exact-head mock client suite reported 87 passed, but workflow run `52430248738` is FAILURE: provider-path audit job `162187627145` reported 18 hits in two unchanged Kaggle notebook files outside the PR diff (exact-base audit baseline not produced); separate job `162187626767` failed an unrelated final-ingestion contract. Do not call CI green, merge this PR, or treat its structured API as deployed mainline.
+- Thus the **architecture/topology is now supported**, but its current exact implementation is not yet a live same-turn Gemini/Gemma result. The structured client change and the RKB native handler are still unmerged candidate code and must be integrated/tested under their own task scopes.
+
+### Current placement and acceptance matrix
+
+| Component / edge | Current evidence | Disposition |
+|---|---|---|
+| Latest Dataset and PostgreSQL | PG Lab kernel `155273942`, latest attached Dataset; PostgreSQL 17.11, read-only SQL, TCP disabled | Proven inside Kaggle |
+| Shared RKB CLI and local invocation | FIOO-003 mock adapter starts adjacent CLI with `subprocess.Popen`; PG v25 runs shared CLI against Dataset | Local CLI boundary and Dataset search proven; Gemini/Gemma live invocation unproven |
+| Existing controller client inside Kaggle | TelegramMonitor and GuideExcursionsMonitor already construct local `GoogleAIClient` + strict Supabase limiter + `SecretsProvider` | Supported deployment precedent; not yet evidenced in the exact PG Lab environment |
+| Gemini native function call → CLI → same turn | Adapter and structured-content contracts in open PRs #8 and #1168 | Mock/candidate only; not deployed/live accepted |
+| Hosted Gemma native function call → CLI → same turn | Same handler/controller pattern is applicable; no live same-turn result surfaced | UNKNOWN / unaccepted |
+| Exact PG Lab secure runtime configuration | No authorized, source-backed read of this kernel's attached secure inputs, alias-only key inventory or limiter config was completed | UNKNOWN; raw secret values must remain unread |
+| Controller quotas/accounting for the six owner-confirmed aliases in this exact runtime | User confirms the six existing keys and shared controller policy; sister Kaggle consumers prove that strict path exists | Exact PG Lab alias availability, provider/model route and accounting receipts still unverified |
+| Returned evidence quality | PG v25 OpenCode same-turn returns real passage/source/page/provenance; receipt keeps `result_incomplete=true` | OpenCode proven with bounded-recall qualification; Gemini/Gemma unproven |
+
+### Cheapest next discriminator and exact boundary
+
+- The remaining discriminator is **PG-Lab-specific runtime readiness**, not whether Kaggle can host the shared controller client. Use an existing supported read-only runtime/source receipt to establish package importability, presence of the existing secure-input mechanism, alias names/presence flags, and availability of the dedicated controller configuration without reading or printing secret values and without creating a reservation or sending inference.
+- A `kernels pull` of the PG Lab notebook source/metadata was attempted through the official authenticated Kaggle CLI using a temporary DevCoveer destination. The local DevCoveer filesystem returned `[Errno 122] Disk quota exceeded` before source content was returned. This is a local tooling/storage error, **not** a Kaggle-runtime error or evidence that the Kaggle kernel lacks any component. No retry or storage investigation is in scope.
+- If the exact PG Lab runtime can reuse the existing bundle/secret-provider and dedicated limiter configuration, the compatible deployment is to run the native handler and local CLI in that same Kaggle process, keeping provider calls/accounting on the existing GoogleAIClient. The remaining work is then the separate structured-client + RKB handler integration and zero-bypass same-turn smoke, under the existing FIOO child tasks.
+- If that exact secure runtime configuration is absent, do not invent a bridge or inspect secret values. Report the specific missing *existing supported input/configuration capability* to the owner and register only the narrow task warranted by that observed runtime fact.
+- No live provider request/reservation, Notebook edit/push/run/cancel, credential or secret-value read, controller/config/ACL mutation, SQL/DB/Dataset/VK mutation, PR mutation/merge or deployment occurred in this evidence update. PG v25 remains the only accepted Dataset/CLI runtime; OpenCode is the only currently accepted native model same-turn path. Overall `goal_done=false`.
