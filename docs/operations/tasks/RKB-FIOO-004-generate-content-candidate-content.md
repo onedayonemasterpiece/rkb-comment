@@ -1,0 +1,79 @@
+# RKB-FIOO-004 — Preserve the original provider Content in structured GenerateContent results
+
+**Task ID:** `RKB-FIOO-004`  
+**Problem Key:** `inference.googleai.generate-content-candidate-content-preservation`  
+**Parent:** `RKB-FIOO-001` — `inference.gemini-gemma-shared-controller-rkb-tool`  
+**Linked tasks:** `RKB-FIOO-002` (structured function-call result), `RKB-FIOO-003` (same-turn Gemini/Gemma CLI handler)  
+**Task type:** `SUPPORTING_CODE`  
+**Priority:** P0  
+**Status:** `READY`  
+**Role sponsor:** FIOO; sponsor retains integration and acceptance.  
+**Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Person-level outcome and observed defect
+
+A reader requests historical RKB evidence through Gemini or hosted Gemma. The native handler in RKB-FIOO-003 must resend the exact provider-native model `Content` that contains the function calls before appending the correlated function response. Reconstructing that object from function name/arguments/call ID is not equivalent: it drops provider-native thought-signature metadata and can make the next model turn invalid.
+
+Exact current evidence:
+- `events-bot-new` PR #1168, head `f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2`, adds `GenerateContentResult(text, usage, function_calls)`.
+- The PR parser reads `response.candidates[].content.parts[]` to extract calls but does not return the original `response.candidates[0].content` object.
+- RKB Comments PR #8, head `83e5184536d828758bdc6360aa5bb595f7078fa1`, has a native same-turn handler that intentionally fails closed unless `candidate_content` exists. Its exact test asserts the original object is passed by identity and a missing field starts zero CLI children.
+- Searches of the canonical RKB Comments default-branch task index/packets and the events-bot-new default-branch code search found no separate registered implementation for this response-content preservation contract.
+
+**Concrete root component:** `onedayonemasterpiece/events-bot-new/google_ai/client.py`, the shared `GoogleAIClient.generate_content_structured_async` response contract and its preferred `google.genai` GenerateContent parser. The existing parser already has the provider response object at the extraction boundary; the original candidate Content is simply not exposed to the structured caller.
+
+## Minimal change
+
+Target repository: `onedayonemasterpiece/events-bot-new`. Continue the existing FIOO-002 branch/PR #1168 after reconciling its exact current head and confirming no active writer; keep one writer for the shared files. The last observed branch is `fix/rkb-fioo002-google-function-call-20261229-mayak`, head `f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2`. Refresh the remote PR head immediately before writing; if it moved, use the new exact head. Do not create a second competing PR or overwrite a moved head blindly.
+
+Allowed paths only:
+- `google_ai/client.py`
+- `tests/test_google_ai_client.py`
+- `docs/features/llm-gateway/README.md`
+- `CHANGELOG.md` (`[Unreleased]`)
+
+Add one opaque field (preferred name `candidate_content`) to the new structured result. For a tool-call response, it must be the exact original first candidate `Content` object from the preferred SDK response — same object identity, not a reconstruction, serialization or copy. No function is executed in this task. Keep that object transient in memory for the immediate model turn only; never log, persist, stringify, scrub, normalize or store its thought-signature parts. Keep the structured result's representation/loggable summary from exposing the opaque Content or its signature. When there is no candidate/tool-call response, return `None`.
+
+Preserve the current ordered `function_calls` name/args/optional-ID behavior and `UsageInfo`. Preserve the legacy `generate_content_async` public signature and exact `(text, UsageInfo)` tuple behavior; do not attach the opaque Content to or change the legacy result. The normal Google request ledger remains unchanged: `google_ai_reserve → google_ai_mark_sent → provider → google_ai_finalize`.
+
+## Required distinguishing regression
+
+Use the preferred `google.genai.Client(...).aio.models.generate_content(...)` fake boundary (not only the legacy `_FakeGenAI`). Return a tool-call response whose first candidate has a concrete Content object containing a sentinel thought-signature attribute. Assert:
+1. `generate_content_structured_async` returns the exact Content object by identity (`result.candidate_content is original_content`).
+2. Its ordered function-call metadata and UsageInfo remain intact.
+3. The sentinel thought-signature is not included in `repr(result)` or any new log/output; the Content object itself remains unchanged.
+4. The legacy method still returns an exact two-item tuple and does not expose candidate Content.
+5. The test makes no network/provider call and executes no function; use only the existing dummy fake credential and mocked ledger.
+
+## Required verification
+
+- Read current `AGENTS.md`, `docs/features/llm-gateway/README.md`, `docs/operations/repository-workflow.md` and the Devserver simplicity skill before edits. The skill is mandatory: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+- Post `[TASK CLAIM RKB-FIOO-004]` after delivery/model start and `[CHANGE START]` in the canonical Slack thread before the first source edit. CHANGE START must state the role, defect, distinguishing test, exact remote branch/head and four allowed paths.
+- Create/update the existing PR #1168 branch by exact-SHA GitHub branch/Contents API operations. Refresh before every write; perform sequential same-path writes using the latest returned content SHA. Do not require a dirty local checkout or a managed worktree. No force-push.
+- Run `pytest -q tests/test_google_ai_client.py` against the exact resulting head. Run the existing offline provider-path audit before/after and compare to the exact baseline; earlier PR #1168 CI showed 18 unapproved findings confined to the two unchanged Kaggle Notebook paths `kaggle/GuideExcursionsMonitor/guide_excursions_monitor.ipynb` and `kaggle/TelegramMonitor/telegram_monitor.ipynb`. Do not modify those files or widen scope to silence inherited findings. Report exact audit counts/delta and whether the focused suite ran independently; do not claim a green audit if it remains nonzero.
+- Update the existing feature README and `[Unreleased]` changelog with the real structured-result contract.
+- Record exact branch/HEAD, all changed paths, net production LOC, Git blob SHAs, local SHA-256, test command/result, audit baseline/result, PR URL and CI run/job IDs. Do not merge or deploy.
+
+## Simplicity decision and line budget
+
+Who notices/how often: every Gemini/Gemma model turn that asks the RKB CLI to execute a function call and then continue the same provider turn.
+
+Observed behavior/root: PR #1168 returns parsed function names/arguments/IDs but drops the provider's original candidate Content. PR #8 consequently fails closed before CLI process creation.
+
+Existing mechanism: the same GenerateContent response object already contains `candidates[0].content`; reuse it and return a transient reference alongside the existing structured result. Reuse the current Google client, SDK call, limiter ledger and existing test fake. Do not introduce a second client, request controller, transport, signature encoder or persistence layer.
+
+**Production-code budget:** at most +30 net production lines. If the smallest correct implementation cannot fit, report the exact deficit before exceeding the budget.
+
+## Explicitly forbidden
+
+- No live Gemini/Gemma request, diagnostic SDK/HTTP request, provider spend, raw environment/credential reads or secret disclosure.
+- No direct-key bypass, new limiter/controller, local fallback, retry/poll loop, key rotation, new flags, new state/mode or quota gate.
+- No MCP, adapter/tool-loop/CLI executor changes, RKB Comments repository edits, Main or PG Notebook/kernel/Dataset changes, PostgreSQL access, DB writes or VK writes.
+- Do not reconstruct or serialize candidate Content, log thought signatures, persist provider-native thought metadata, or fabricate an ID/signature.
+- No dependency installation/upgrade, PR merge, deployment or any write outside the four allowed paths.
+
+## Acceptance and dependency
+
+The task is accepted when the preferred-SDK regression proves exact object-identity preservation while keeping opaque signature data out of representations/logs, legacy tuple compatibility remains exact, the focused suite passes, docs/changelog match the API, and the change is read back on the exact PR #1168 head with only allowed paths changed.
+
+This unblocks the mock adapter contract in RKB-FIOO-003, but does **not** prove a live provider request. Final RKB-FIOO-001 acceptance still needs the latest Kaggle Dataset PostgreSQL shared-CLI path, approved live shared-controller model/key eligibility and actual Gemini and Gemma same-turn Dataset-backed passages/source IDs/locators/provenance.
