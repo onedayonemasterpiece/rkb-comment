@@ -4257,3 +4257,38 @@ Recurring-goal window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, �
 - Canonical records were read back: index blob acdb49c976c693c90eadff34090eb0b31ff4598e; packet blob 07ec002048c0bfbdb95ea1771170c5bdbf4391fa; prior Worklog blob 6df38887f9dcf1f43f5b81055248666ab8eb2190; prior Handoff blob 94157c0c1f0df3eab1f00458dfffe547c19dfe44.
 - Overall product outcome not accepted; goal_done=false.
 - Slack result: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798533858429269?thread_ts=1798468236.395289&cid=C0C8RT9JB2P
+
+
+## 2026-12-29T08:47Z — persistent RKB comments window 94ed26bc-53b3-429f-b867-38607da33ad8
+
+**Outcome framing:** Main native OpenCode→shared RKB CLI still BLOCKED on external capability exposure; sponsor independently reconciled FIOO PR #1168 and corrected parent/child LOC baselines; no exact-head focused test result yet. Product goal remains incomplete.
+
+### Roles and lifecycle
+- Global Driver claimed at Slack 1798533546.544739 and relinquished without successor in RESULT/HANDOFF at Slack 1798534057.657529. Main-002 sponsor scope only.
+- FIOO sponsor claimed at Slack 1798533752.030059; heartbeats/review at 1798533827.338889 and 1798533942.457479; relinquished without successor in the same result. Sponsor-only; no child branch write scope taken.
+- PG Steward separately relinquished without successor at Slack 1798533858.429269. This window did not take PG Steward or touch PG kernel/PR/worktree. FQO not taken.
+- Latest compact-thread evidence shows no newer owner-managed Main capability exposure or successor PG claim at close.
+
+### Main / Global Driver
+- Target `zigomaro/rkb-vk-comments-monitor`, kernel 154177798: required native model→CLI result remains **BLOCKED / not RUN-READY**. Last exact inner run `rkb-vk-monitor-20261227T163630Z` is terminal COMPLETE; no accepted changed Notebook candidate/launch-intent, no native same-turn `rkb_search`, and no Dataset-backed passage/source IDs/locators/provenance.
+- Exact remaining owner-managed prerequisites: (1) DevCoveer host/runtime admin or execution-image owner exposes an already-installed supported Node/OpenCode native-plugin runtime to project `rkb-comment`, plus exact build/API/version/test invocation; (2) Main Kaggle profile owner exposes the already-authorized auth/profile route inside kernel 154177798 without disclosing credentials.
+- No repeat unchanged host/Kaggle probe, no no-op push/run, install/upgrade, service/config mutation, auth/key request, provider inference or Notebook action. Hypothesis remains a project/runtime capability boundary rather than a crawler/search defect; a hidden owner-managed exposure remains the counterargument. Cheapest discriminator is the exact owner exposure.
+
+### FIOO sponsor review — events-bot-new PR #1168
+- PR remains OPEN / unmerged / draft=false / mergeable=true, head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`, base main `b4730f870f83738fe6d0d1d2ce00df1d21b52855`, branch `fix/rkb-fioo002-google-function-call-20261229-mayak`; four files changed, no reviews.
+- Exact commit comparison establishes separate task budgets: FIOO-002 baseline `b4730f870f83738fe6d0d1d2ce00df1d21b52855`→pre-child head `f4548cfddf9ab37faecd5c1fd12f46ea5e06dfe2`: `google_ai/client.py` +63/−4 = +59 net, within +60. FIOO-004 child baseline `f4548cf...`→current `f4b3da1...`: +23/−2 = +21 net, within +30. Combined +80 net versus main is the sum of those two increments; earlier +80-vs-child-cap rejection is withdrawn. No packet amendment or owner waiver required.
+- Exact CI run 52430248738, job 162187627145: provider-path audit step failed with `unapproved=18`, all 18 in unchanged `kaggle/GuideExcursionsMonitor/guide_excursions_monitor.ipynb` and `kaggle/TelegramMonitor/telegram_monitor.ipynb`. Neither notebook nor the audit script is in the four changed paths, so the exact audit inputs are unchanged from base; this is inherited baseline debt, not introduced by PR #1168. Do not edit the notebooks or claim audit green.
+- The CI shell short-circuited before `tests/test_google_ai_client.py`; there is no focused CI receipt. The exact sponsor verifier `dvt_b2849d2c687248459ad2cf1e79324f3a` remains RUNNING/provider busy with a long-running bash call and no stdout/exit. Its known temp worktree `/tmp/rkb-fioo002-verify-20261229-4016100` was detached at old head `f4548cf...`; a read-only compare to current `f4b3da1...` failed `local commit object is absent`. Do not touch the temp checkout or duplicate its verifier until exact process/checkout state is reconciled.
+- Original FIOO-002 and FIOO-004 Launcher job lookups returned Job not found (attempt-level UNKNOWN, not proof of terminal/no-write). Read-only chat-read jobs: `1ad64132-d76c-43ed-9b7b-5aa2cee19d7e` CLAIMED and `838ec296-b21f-43a7-a2b6-cd2979647f39` QUEUED; do not repeat. FIOO-001/002/004 lifecycle remains IN_PROGRESS; acceptance not claimed. No provider request, secret access, controller bypass, branch/PR write, merge or deployment.
+- Strongest counterargument is that the fake preferred-SDK regression may pass when independently executed; cheapest discriminator is the exact verifier's terminal stdout/exit and tested HEAD. No focused test was run by this sponsor window.
+
+### PG cross-role handoff
+- PG-001 remains BLOCKED in kernel 155273942: Dataset attachment/manifest readable, but required imports `regional_knowledge`, Kaggle protocol/search modules, `bge_kaggle_worker`, and `psycopg` remain absent; no real Dataset-backed CLI query/passages/source IDs/locators. Exact owner action remains authorization to distribute wheel SHA256 `87385accc695cad66e9b7126ab6d039e2d0799d08abb9c8fd6acaf6ff4dfb701` to that kernel or supply an already-approved accessible artifact URI/path. No transfer/install or DB/Dataset write.
+- PG-006 packet and READY row exist on canonical main. Request `6ecbc416-e83e-41db-a4a3-3f7b5877da09`, job `e0396595-46da-412e-851a-e750f9feac9f`, device desktop; exact latest status QUEUED / execution `not_started` / `chat_id=null`. No duplicate dispatch. Registry row remains READY although an exact job exists; lifecycle's DISPATCHED definition covers job-present/delivery-unresolved. The prior PG handoff retained READY pending delivery. PG sponsor should reconcile that status at the next lifecycle transition and reconcile this exact job before any new action. Parent PG-001 remains open.
+- Prior PG Steward relinquished at Slack 1798533858.429269. This window did not take PG role or touch PR #6, PG worktree, kernel, Dataset or database.
+
+### Side effects / overall disposition
+- No product source/test/Notebook/runtime/wheel/Dataset/database/VK change; no provider inference, raw credential access, controller/ACL mutation, PR merge or deployment.
+- Canonical task index lifecycle statuses were not edited; no task reached DONE/NO_CHANGE or verified acceptance.
+- Durable Slack RESULT/HANDOFF: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798534057657529?thread_ts=1798468236.395289&cid=C0C8RT9JB2P
+- `goal_done=false`; recurring product goal remains enabled.
