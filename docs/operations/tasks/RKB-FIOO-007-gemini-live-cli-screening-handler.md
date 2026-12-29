@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** IN_PROGRESS — corrective executor has model_started, posted its own TASK CLAIM + CHANGE START, and is writing only the two existing PR #11 paths in a fresh keyed handoff; FIOO sponsor retains integration/acceptance.  
+**Status:** DONE — FIOO sponsor accepted the corrected two-file mock-only supporting-code child; real provider/controller/Kaggle/Dataset same-turn acceptance remains outside this task.
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -251,3 +251,20 @@ The first child attempt remains preserved above. This is a new bounded correctiv
 - First readback: `status=queued`, `execution=not_started`, `chat_id=null`; workspace not yet allocated/confirmed. Observe this exact job and do not duplicate.
 - Registry CAS intent and post-start transition are recorded on canonical `main`; registry commit `2c45735617dcbf1b0557b0d87a2d53e528c18c76`.
 - Executor instructions: continue the existing PR #11 branch at exact head `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`, allocate a new keyed empty-patch handoff and touch only the existing handler/test files. Old workspace remains exclusive to the first attempt.
+
+
+## Sponsor acceptance — corrective SDK lifecycle fix (2026-12-30)
+
+**Disposition: ACCEPTED — RKB-FIOO-007 is DONE as mock-first supporting code only.** FIOO sponsor reviewed the exact published PR-head commit and its two-file diff. This is not live Gemini Live/provider/controller/Kaggle/PG/Dataset acceptance.
+
+- Sponsor window/job: `09f3e070-0a02-4583-b8e5-0afe018e248b`; FIOO-only role claim Slack `1798584136.034079`; sponsor acceptance comment on PR #11: https://github.com/onedayonemasterpiece/rkb-comment/pull/11#issuecomment-8202305167.
+- Corrective executor request: `rkb-fioo007-live-session-detach-mayak-20261229-2340-01`; job `b3f1bf17-24e1-47df-ab22-f6e444c1a60e`; chat `6b34290c-e4a8-83eb-8534-81a1be1edbe6`; device desktop/Маяк; original task claim/CHANGE START Slack `1798580579.803619`. Launcher status lookup for this old job now returns `Job not found`; the chat remains visible as a SENT delivery. This is not used as acceptance evidence.
+- The executor publication report says its model job reached terminal BLOCKED at the publication stage. The artifact was subsequently published independently to the **existing** PR #11 branch using a Git data commit and expected-old-head CAS; no new PR and no branch force rewrite.
+- Exact PR #11 branch head: `6602f724800dd9b223e16c89f7430b9b7b348013`; parent `70b4e0ca04d8cb50a77386ed9e99cf28977af3f2`. Exact changed paths only:
+  - `scripts/production/rkb_gemini_live_rkb_cli_screening.py`, blob `0c1f6ddcca2c2dce68c35db0629368717f353bd0` — `LiveSession.detach()` and `await session.detach()`; no `close()`.
+  - `tests/test_rkb_gemini_live_rkb_cli_screening.py`, blob `413010dc9d239fb8a99b7056b15a8fdc6fae5c06` — SDK-shaped fake exposes detach only; explicit failure-path test verifies detach exactly once. Success path also asserts one detach.
+- Corrective production patch is two API-name substitutions, net production LOC 0; no new file/dependency. Existing CLI process/UUID correlation, one-call boundary, evidence validation and idle→complete→completed contract remain unchanged.
+- Exact focused command: `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider`; exit 0, **2 passed**; operation `op_55a859acc0330afb2b4faae9`, job `job_2161bfbeda71dba714ba9755`. The two published blob SHAs were fetched at the exact PR head and match the corrected content.
+- PR #11 remains OPEN / DRAFT / UNMERGED; PR body has been corrected to report detach and the two-test receipt; sponsor ACCEPTED comment is `8202305167`. No merge/deploy.
+- The old corrective handoff `handoff:src_3c302b50c993710785e25816` remains preserved; its staged changes were not cleaned/reset after publication. Do not reuse or clean it.
+- **Not accepted here:** live Gemini Live API call/spend, shared-controller authorization/accounting, Kaggle co-location, real Dataset-backed passage/source result or same-turn production acceptance. FIOO-005 remains separately DISPATCHED / execution UNKNOWN; no resend. Standard Gemini and Gemma same-turn paths remain required. Overall `goal_done=false`.
