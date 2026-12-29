@@ -13,7 +13,9 @@ from uuid import UUID, uuid4
 _MISSING = object()
 _TOOL = {"function_declarations": [{
     "name": "rkb_search",
-    "description": "Search historical RKB sources and return passages with source IDs and locators.",
+    "description": ("Search historical RKB sources and return passages with source IDs and locators. "
+        "Issue all independent searches as separate calls in your first response; do not make a "
+        "search that depends on another search result."),
     "parameters": {"type": "OBJECT", "properties": {
         "query": {"type": "STRING"},
         "source_ids": {"type": "ARRAY", "items": {"type": "STRING"}},
@@ -49,6 +51,10 @@ class RKBGoogleAITurnResult:
 
 class MissingCandidateContent(RuntimeError):
     """The provider-native function-call Content was not preserved by the client."""
+
+
+class UnexpectedFinalFunctionCall(RuntimeError):
+    """The provider requested another tool after the one permitted search batch."""
 
 
 def _field(value: Any, key: str, default: Any = None) -> Any:
@@ -107,44 +113,65 @@ async def rkb_googleai_rkb_cli_tool_turn(
     client: GoogleAIClient, prompt: Any, *, model: str,
     cli_factory: Callable[[], CLIProcess] = _start_cli,
 ) -> RKBGoogleAITurnResult:
-    """Run native rkb_search calls and return their evidence to this model turn."""
+    """Run one batched native RKB tool response and one tool-disabled final generation."""
     contents = list(prompt) if isinstance(prompt, (list, tuple)) else [prompt]
     child: CLIProcess | None = None
     cli_results: list[dict[str, Any]] = []
     usage: list[object] = []
     try:
-        while True:
-            response = await client.generate_content_structured_async(
-                model=model, prompt=contents, generation_config={"tools": [_TOOL]}
+        # Disable SDK-managed continuation so one generation call is not silently
+        # expanded into extra provider requests. Shared-controller policy is unchanged.
+        first = await client.generate_content_structured_async(
+            model=model,
+            prompt=contents,
+            generation_config={"tools": [_TOOL], "automatic_continuation": False},
+        )
+        usage.append(_field(first, "usage"))
+        calls = _field(first, "function_calls", ()) or ()
+        if not calls:
+            return RKBGoogleAITurnResult(
+                _field(first, "text", "") or "", tuple(cli_results), tuple(usage)
             )
-            usage.append(_field(response, "usage"))
-            calls = _field(response, "function_calls", ()) or ()
-            if not calls:
-                return RKBGoogleAITurnResult(_field(response, "text", "") or "", tuple(cli_results), tuple(usage))
-            candidate_content = _field(response, "candidate_content", _MISSING)
-            if candidate_content is _MISSING or candidate_content is None:
-                raise MissingCandidateContent("candidate_content_required_for_function_response")
-            prepared = []
-            for call in calls:
-                name = _field(call, "name")
-                if name != "rkb_search":
-                    raise ValueError("unsupported_function_call")
-                prepared.append((call, *_validated_args(_field(call, "args", {}))))
-            if child is None:
-                child = await asyncio.to_thread(cli_factory)
-            async def rkb_search(query: str, source_ids: list[str] | None = None) -> dict[str, Any]:
-                query, source_ids = _validated_args({"query": query, "source_ids": source_ids})
-                result = await asyncio.to_thread(_cli_search, child, query, source_ids)
-                cli_results.append(result)
-                return result
 
-            parts = []
-            for call, query, source_ids in prepared:
-                function_response = {"name": "rkb_search", "response": await rkb_search(query, source_ids)}
-                if (call_id := _field(call, "id")) is not None:
-                    function_response["id"] = call_id
-                parts.append({"function_response": function_response})
-            contents.extend((candidate_content, {"role": "user", "parts": parts}))
+        candidate_content = _field(first, "candidate_content", _MISSING)
+        if candidate_content is _MISSING or candidate_content is None:
+            raise MissingCandidateContent("candidate_content_required_for_function_response")
+
+        prepared = []
+        for call in calls:
+            if _field(call, "name") != "rkb_search":
+                raise ValueError("unsupported_function_call")
+            prepared.append((call, *_validated_args(_field(call, "args", {}))))
+
+        child = await asyncio.to_thread(cli_factory)
+        parts = []
+        for call, query, source_ids in prepared:
+            result = await asyncio.to_thread(_cli_search, child, query, source_ids)
+            cli_results.append(result)
+            function_response = {"name": "rkb_search", "response": result}
+            if (call_id := _field(call, "id")) is not None:
+                function_response["id"] = call_id
+            parts.append({"function_response": function_response})
+
+        # Preserve provider-native candidate Content verbatim, including thought signatures.
+        contents.extend((candidate_content, {"role": "user", "parts": parts}))
+        final = await client.generate_content_structured_async(
+            model=model,
+            prompt=contents,
+            generation_config={
+                "tools": [_TOOL],
+                "tool_config": {"function_calling_config": {"mode": "NONE"}},
+                "automatic_continuation": False,
+            },
+        )
+        usage.append(_field(final, "usage"))
+        if _field(final, "function_calls", ()) or ():
+            raise UnexpectedFinalFunctionCall(
+                "rkb_tool_call_requested_after_search_budget_exhausted"
+            )
+        return RKBGoogleAITurnResult(
+            _field(final, "text", "") or "", tuple(cli_results), tuple(usage)
+        )
     finally:
         if child is not None:
             await asyncio.to_thread(_close_cli, child)

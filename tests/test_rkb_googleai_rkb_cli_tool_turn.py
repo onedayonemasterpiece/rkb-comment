@@ -8,6 +8,7 @@ import pytest
 
 from scripts.production.rkb_googleai_rkb_cli_tool_turn import (
     MissingCandidateContent,
+    UnexpectedFinalFunctionCall,
     rkb_googleai_rkb_cli_tool_turn,
 )
 
@@ -92,9 +93,13 @@ async def test_same_turn_preserves_original_candidate_and_correlates_golden_cli_
     assert len(client.requests) == 2
     assert all(request["model"] == model for request in client.requests)
     declarations = client.requests[0]["generation_config"]["tools"][0]["function_declarations"]
+    assert client.requests[0]["generation_config"]["automatic_continuation"] is False
     assert len(declarations) == 1 and declarations[0]["name"] == "rkb_search"
     assert set(declarations[0]["parameters"]["properties"]) == {"query", "source_ids"}
     assert declarations[0]["parameters"]["required"] == ["query"]
+    second_config = client.requests[1]["generation_config"]
+    assert second_config["tool_config"]["function_calling_config"]["mode"] == "NONE"
+    assert second_config["automatic_continuation"] is False
     second_prompt = client.requests[1]["prompt"]
     assert second_prompt[-2] is original_candidate
     responses = [part["function_response"] for part in second_prompt[-1]["parts"]]
@@ -142,3 +147,96 @@ async def test_missing_candidate_content_fails_before_cli_creation():
             MissingContentClient(), "Find sources", model="gemini-test", cli_factory=make_child
         )
     assert starts == []
+@pytest.mark.asyncio
+async def test_no_tool_call_uses_one_generation_and_never_starts_cli():
+    usage = SimpleNamespace(input_tokens=4, total_tokens=7)
+
+    class NoToolClient:
+        def __init__(self):
+            self.requests = []
+
+        async def generate_content_structured_async(self, **request):
+            self.requests.append(request)
+            return SimpleNamespace(
+                text="No historical lookup is needed.",
+                usage=usage,
+                function_calls=(),
+                candidate_content=None,
+            )
+
+    starts = []
+
+    def make_child():
+        starts.append(True)
+        raise AssertionError("CLI must not start when the model does not request a tool")
+
+    client = NoToolClient()
+    result = await rkb_googleai_rkb_cli_tool_turn(
+        client, "Explain the term", model="gemini-test", cli_factory=make_child
+    )
+
+    assert result.text == "No historical lookup is needed."
+    assert result.cli_results == ()
+    assert result.usage == (usage,)
+    assert len(client.requests) == 1
+    assert client.requests[0]["generation_config"]["automatic_continuation"] is False
+    assert starts == []
+
+
+@pytest.mark.asyncio
+async def test_final_function_call_fails_closed_after_exactly_two_generations():
+    case = next(x for x in json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
+                if x["case_id"] == "karl-faber-wool-sugar-ru-positive")
+    source_id = case["source"]["source_id"]
+    original_candidate = SimpleNamespace(parts=[SimpleNamespace(thought_signature="opaque")])
+    usage = SimpleNamespace(input_tokens=8, total_tokens=11)
+
+    class UnexpectedFinalClient:
+        def __init__(self):
+            self.requests = []
+            self.responses = [
+                SimpleNamespace(
+                    text="",
+                    usage=usage,
+                    function_calls=[{
+                        "name": "rkb_search",
+                        "args": {"query": case["rkb_query"], "source_ids": [source_id]},
+                        "id": "google-call-first",
+                    }],
+                    candidate_content=original_candidate,
+                ),
+                SimpleNamespace(
+                    text="",
+                    usage=usage,
+                    function_calls=[{
+                        "name": "rkb_search",
+                        "args": {"query": "another query"},
+                        "id": "google-call-too-late",
+                    }],
+                    candidate_content=SimpleNamespace(),
+                ),
+            ]
+
+        async def generate_content_structured_async(self, **request):
+            self.requests.append(request)
+            return self.responses.pop(0)
+
+    children = []
+
+    def make_child():
+        child = _FakeCLI(case)
+        children.append(child)
+        return child
+
+    client = UnexpectedFinalClient()
+    with pytest.raises(UnexpectedFinalFunctionCall, match="search_budget_exhausted"):
+        await rkb_googleai_rkb_cli_tool_turn(
+            client, "Find one source", model="gemma-test", cli_factory=make_child
+        )
+
+    assert len(client.requests) == 2
+    assert client.requests[1]["generation_config"]["tool_config"]["function_calling_config"]["mode"] == "NONE"
+    assert client.requests[1]["generation_config"]["automatic_continuation"] is False
+    assert client.requests[1]["prompt"][-2] is original_candidate
+    assert len(children) == 1
+    assert len(children[0].requests) == 1
