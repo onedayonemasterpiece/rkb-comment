@@ -5,7 +5,7 @@
 **Normalized problem:** It is unknown whether a Gemini Live session produces better or more useful reviewable comment drafts than standard text generation once the RKB passages are already available.  
 **Task type:** INVESTIGATION  
 **Priority:** P2  
-**Status:** READY — optional feasibility/evaluation study awaits scheduled executor  
+**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — optional feasibility/evaluation study awaits scheduled executor  
 **Role sponsor:** Global Driver (product choice); FIOO is a read-only technical collaborator for existing Live/controller behavior  
 **Parent:** RKB-DRAFT-001 / RKB-PIPE-001  
 **Related task:** RKB-FIOO-006 (post-screening Live route; separate active packet and executor—do not duplicate or edit it)  
@@ -78,3 +78,17 @@ DONE only when the Live-vs-standard text comparison is evidence-backed, total co
 
 The owner-relevant failure would be adding a more expensive audio session without a drafting-quality benefit. Keep this study read-only. Any later code task must state the concrete measured value, use one distinguishing test and obey:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+
+## Launcher dispatch record — 2026-12-29
+
+- request_id: rkb-live001-gemini-live-draft-eval-mayak-20261230-0000-01
+- job_id: bbd7b7ac-16d4-4d6c-b55c-caf04384a898
+- device: desktop / Маяк
+- scheduled_at (Europe/Tallinn): 2026-12-30T00:00:00+02:00
+- scheduled_at (UTC): 2026-12-29T22:00:00Z
+- delivery at dispatch: QUEUED
+- model_status: not_started
+- chat_id / chat_url: not yet assigned; do not infer delivery or model start
+- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
+- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
