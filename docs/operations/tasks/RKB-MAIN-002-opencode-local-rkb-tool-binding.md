@@ -12,6 +12,16 @@ For Global Driver/Main:
 This owner correction supersedes lower text that prescribes MCP.
 
 
+## CURRENT GLOBAL DRIVER RESULT — 2026-12-29T03:18Z — Main remains BLOCKED on two existing-capability boundaries
+
+Launcher persistent-goal window/job: `e1f22f3a-79b4-4952-88a4-7c668c0f3abc`, lane comments, Маяк/desktop. Global Driver START/TAKEOVER and RKB-MAIN-002 sponsor claim: Slack `1798514281.749379` in `C0C8RT9JB2P` / root `1798468236.395289`. Previous Global Driver evidence was stale (>5m); this window took only Global Driver. PG Steward, FIOO and FQO remain unheld after their explicit independent relinquishes; this window did not take those roles.
+
+- Fresh DevCoveer `host_probe inventory` observed `2026-12-29T03:18:05.566909Z` for project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`: status=ok, complete=true, `host_binding=false`, `binding_inherited=false`; services/logs/roots/health/runtimes/runtime_files/host_files/config_presence all empty. This proves no project-scoped DevCoveer Node/OpenCode native-plugin test runtime is exposed. It does not prove that no runtime exists inside Kaggle or another host.
+- Fresh official Kaggle CLI read-only calls against `zigomaro/rkb-vk-comments-monitor` / kernel `154177798`: `kernels status` exit 0 → `KernelWorkerStatus.COMPLETE`; `kernels logs` exit 0. Last inner run is `rkb-vk-monitor-20261227T163630Z`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`, `runtime_api_loaded=true`. OpenCode CLI `v2.6.7` / `opencode/big-pickle` exists in Kaggle but is `clean_signed_out`; API key supplied=false and auth file preexisting=false. Exposed runtime API list: `Portfolio`, `VKReader`, `run_preview_cycle`, `collect_wall`, `summarize_opencode_model_usage`. The logged run reports 28 post decisions, 19 source samples, 4 candidates and no VK comments/posts sent. Main has no accepted changed Notebook candidate/launch-intent or same-turn native RKB CLI result; classification is BLOCKED / not RUN-READY. No push/run was made.
+- Hypothesis: the already-installed project-scoped Node/OpenCode plugin runtime may have been registered since the prior 02:44Z probe. Fresh inventory falsified that for this project binding. Strongest counterargument: the test runtime may exist in another host/Kaggle context, and an owner-managed Kaggle auth profile may exist outside the exposed log. Cheapest distinguishing tests are external capability actions: DevCoveer host/runtime administrator or execution-image owner exposes/registers the already-installed supported Node + OpenCode plugin runtime and exact API/version/test invocation; owner of the Main Kaggle profile binding exposes the existing authorized auth/profile route inside kernel `154177798` without credential disclosure.
+- No source edits, tests, Notebook changes, Kaggle push/run/cancel, provider calls, credential reads, controller changes, DB/Dataset/VK/ACL mutations, PR merge or deployment. The exact corrected M004 attempt `4c8cd194-a64b-4248-9ea3-1f732c61d512` remains terminal BLOCKED before edits per its packet; no retry or PR #7 branch reuse. No PG kernel `155273942` operation was performed.
+- Disposition: authority boundary proven for this Global Driver scope; no remaining safe product-side action can create the missing runtime binding or expose the existing authorized Kaggle auth route. Keep RKB-MAIN-002 and M004 BLOCKED; goal remains incomplete (`goal_done=false`). Resume native tool discovery → direct shared CLI → same-turn real passage/source acceptance once the two external prerequisites are satisfied.
+
 ## CURRENT GLOBAL DRIVER RESULT — 2026-12-29T02:44Z — Main native caller blocked on two existing-capability boundaries
 
 Launcher recurring-goal window/job: 5f631618-7a1e-44d3-84b8-e764ce49d6ac, lane comments, device Маяк/desktop. START + RKB-MAIN-002 task claim Slack ts 1798512243.570959 in C0C8RT9JB2P / root 1798468236.395289.
@@ -78,7 +88,7 @@ No production mock mode, second CLI/search backend, network listener, dependency
 **Recognition clues:** RKB_LOCAL_SEARCH = None; bind_rkb_local_search has no invocation; local_rkb_reader_not_bound; rkb_search_requests=0; opencode_rkb_model_request_attempts=0; no .opencode/plugins/rkb-search in the Main OpenCode project.
 
 **Priority:** P0 (directly on the end-to-end Main → OpenCode → RKB product path)  
-**Status:** IN_PROGRESS  
+**Status:** BLOCKED  
 **Role sponsor:** Global Driver (accountable for Main monitor integration, Notebook delivery and acceptance)  
 **Investigator / task executor:** persistent-goal-window `bc8dd142-64db-42d2-80a3-3e949500ade1`; current task claim Slack `1798464007.518969` (Global Driver role claim remains a separate Slack event `1798463680.029539`). This is the current investigation/task scope and remains separate from the Global Driver role claim.  
 **Execution mode:** analysis-only investigation in the recurring goal window; no implementation dispatch is required for this INVESTIGATION.  
