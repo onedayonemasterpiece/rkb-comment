@@ -1,3 +1,15 @@
+## CURRENT GLOBAL DRIVER RESULT — 2026-12-29T12:27Z — fresh native-runtime probes; Main remains BLOCKED
+
+Launcher recurring-goal window/job: `b9592d16-ac13-4b7f-974d-43acc88cf7b1`, lane comments, Маяк/desktop. START/TAKEOVER Slack `1798547057.285309`; heartbeat `1798547340.247529`.
+
+- Main kernel `154177798` remains terminal COMPLETE on the last authoritative official Kaggle CLI read; latest identified inner run `rkb-vk-monitor-20261227T163630Z`. OpenCode `v2.6.7` was `clean_signed_out`, with no supplied API key and no pre-existing auth file in that run. No accepted changed Notebook candidate/launch-intent, native `rkb_search`, or same-turn Dataset-backed passage/source result exists. Main is **BLOCKED / not RUN-READY**; no push/run is appropriate.
+- Fresh project-scoped DevCoveer host inventory (12:26:36Z) is complete/status=ok and returns `host_binding=false`, `runtimes=[]`, `services=[]`, `logs=[]`, `roots=[]`, `health=[]`, `runtime_files=[]`, `host_files=[]`, `config_presence=[]`. Independent `runtime(node)` and `runtime(opencode)` probes at 12:27:29–12:27:31Z each return `target_denied: runtime is not registered`. The missing native runtime is freshly confirmed.
+- The deployed DevCoveer managed-worktree correction is reported in active Slack message `1798546825.953889`: PR #194 merged at `74b61b11f1c94673c465352c064d3deed8d95056`, CI `52515739889` passed, production service rebuilt/ready, installed runtime source SHA-256 `27fd5ed429afa85730c521d40cb9fb9f5b202409011432139218eb05d83a4ac8`. Its current API requires the current native-thread `task_ref` and bound `work_id`, with expected branch/head. Positive create for an RKB task remains unverified; this recurring ChatGPT goal window has no native task UUID, so no fake task ref was passed.
+- Prior blocker B (the stale shared-root HEAD being used as the task base) has a deployed corrective mechanism, but its positive RKB proof is UNKNOWN. It does not resolve blocker A (Node/OpenCode plugin runtime not registered) or the separate Main Kaggle authorized profile/auth route. Keep M002/M004 BLOCKED until those actual capabilities exist. Do not install, switch/clean existing worktrees, reuse retired refs, or substitute MCP.
+- This window owns Global Driver only. PG Steward is independently held by `8f119ffd-0e7a-4b57-a4e3-c3d4fb4205f6`; PG-001 and PG-006 operations remain disjoint. No source/test/Notebook/Kaggle/provider/credential/DB/Dataset/VK/ACL/PR change. `goal_done=false`.
+
+---
+
 ## CURRENT GLOBAL DRIVER RESULT — 2026-12-29T03:24Z — capability-boundary recheck; no safe product-side action
 
 Launcher persistent-goal window/job: `bddedf13-08ea-4879-957e-d4346203fa0b`, lane comments, Маяк/desktop. START/TAKEOVER Slack `1798514654.707809`; RESULT/HANDOFF/RELINQUISH `1798514741.371839`. This window took only Global Driver and relinquished without successor; PG Steward, FIOO and FQO were not taken.
