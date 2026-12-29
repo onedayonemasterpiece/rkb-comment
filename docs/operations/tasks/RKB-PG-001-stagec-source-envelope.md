@@ -1,3 +1,16 @@
+## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — CLI is the shared tool boundary; no MCP
+
+The owner explicitly clarified that the product is one provider-neutral RKB CLI, called directly by the native tool/function handler of each model environment:
+- OpenCode native custom tool/plugin → shared RKB CLI.
+- Gemini native function-call handler → the same shared RKB CLI.
+- Gemma native function-call handler → the same shared RKB CLI.
+
+MCP is not required and must not be added as a mandatory intermediate server, stdio transport, protocol wrapper or product dependency. Do not change the CLI's provider-neutral three-field JSONL contract to accommodate MCP or provider-specific event IDs. Each native handler supplies `query`, optional `source_ids`, and its UUID `invocation_id`, invokes the same CLI, and returns the correlated actual result to its own model turn.
+
+PR #6 remains the common CLI implementation with valid mock/contract tests. PR #7's Python MCP server is not part of the accepted architecture and must not become a prerequisite. Real acceptance remains multiple read-only searches through this CLI inside Kaggle against the latest mounted Dataset, returning actual book/document, passage/source IDs, pages/locators and provenance.
+
+---
+
 ## CURRENT OWNER OVERRIDE — 2026-12-29 — `Job not found` is not a reservation; product CLI source is available in PR #6
 
 - Owner correction Slack `1798501306.034729` supersedes lower/historical interpretations that an inaccessible Launcher job creates a file/worktree/task lock. Launcher capacity is unlimited; a missing job record says only that the attempt's delivery/execution is UNKNOWN. It does not prove a running process, a no-write result, or a reservation.
