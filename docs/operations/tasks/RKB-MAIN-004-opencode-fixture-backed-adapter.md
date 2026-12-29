@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2026-12-29T21:29Z — Launcher workspace is live; preserve separate native plugin capability boundary
+
+- **No native task_ref is needed.** ChatGPT Launcher executor uses the deployed keyed Source Handoff: unique `workspace_key=chatgpt_start.request_id`, then exact returned `handoff:<id>` for all DevCoveer operations. PR #195 merged to `codex-devcoveer-mcp/main` at `aa3d450a7199a524a3cad7c39f772f0ce7dc3ab8`; production runtime rebuilt and tunnel restarted. Live schema digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`.
+- **Fresh exact RKB main:** `76ed2888aa9c886b1b439798d998204ef196e124` at latest owner read. Any future M004 attempt must allocate a fresh exclusive keyed handoff from that current SHA. Do not use prior Main `src_bec...`, PG-008's workspace or protected canonical checkout.
+- **Previous M004 job** `583f8acb-d22e-4adb-85fa-19bc7157ca92` remains terminal pre-edit BLOCKED and is preserved; do not retry that job.
+- **Current M004 disposition remains BLOCKED only on the separate native OpenCode plugin/test capability.** DevCoveer project inventory for `rkb-comment` did not expose a supported no-install OpenCode/Bun/Node plugin test runtime; this is a tooling-binding limitation, not proof the Kaggle Main OpenCode v2.6.7 runtime is absent. Do not install packages/runtimes and do not substitute MCP. Follow the direct native caller architecture and prove the exact existing OpenCode plugin discovery + CLI child contract using an already-supported route.
+- Main kernel 154177798 remains not RUN-READY: 20 planned RKB requests / 0 actual requests / 10 local_rkb_reader_not_bound; real same-turn passage/source evidence is still required.
+
+---
+
 ## CURRENT EXECUTION OVERRIDE — RKB-MAIN-004 — 2026-12-29T21:08Z — BLOCKED on native plugin test runtime; checkout blocker superseded
 
 - **Lifecycle / prior attempt:** `BLOCKED`. Last corrected M004 one-shot request `rkb-main004-direct-native-tool-mayak-20261229T1744Z-657dbcc7`, job `583f8acb-d22e-4adb-85fa-19bc7157ca92`, chat `6b33f1b3-7598-83eb-aff4-bfea52392257`; model terminal `blocked` at 17:48:23.699Z. No [TASK CLAIM RKB-MAIN-004] / [CHANGE START], no edits, branches or tests. Preserve this attempt; do not retry it.
