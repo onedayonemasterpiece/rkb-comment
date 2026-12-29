@@ -47,7 +47,7 @@ Do not infer that a particular Live model or cloud route is enabled for the proj
 5. Trace the existing shared Google controller/model registry and confirm whether the candidate Live route is eligible/accounted for there. If this is not provable, keep it UNKNOWN and specify the controller owner's smallest safe read-only evidence request; no reservation call as a read probe.
 6. Design a paired comparison on identical post/comment + RKB passage inputs. Measure factual correctness, citation fidelity, unsupported assertions, originality/non-duplication, Russian style, schema validity, latency, full billed usage and owner preference.
 7. Evaluate whether Live adds any actual product value over standard text generation for this one-shot draft task. A negative decision is valid and may be preferable if Live only adds audio cost/complexity without better drafts.
-8. If an implementation experiment is justified, define a later mock-first test with the SDK/session boundary mocked and the common RKB evidence fixture held fixed. Any real provider smoke is a separately authorized stage after controller eligibility is proven.
+8. If an implementation experiment is justified, define a later mock-first test with the SDK/session boundary mocked and the common RKB evidence fixture held fixed. Pass the proposed implementation delta and acceptance test to RKB-PIPE-001; do not register development tasks here. Any real provider smoke is a separately authorized stage after controller eligibility is proven.
 
 ## Hypotheses, counterargument and cheapest test
 
