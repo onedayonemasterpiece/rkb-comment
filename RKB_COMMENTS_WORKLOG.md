@@ -4562,3 +4562,18 @@ Recurring-goal window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, �
 - Handoff update commit: 82f24efaab51ff59067622e8ad38a2ec71275ba2; content blob: 92754651ff33e7bc682c7e6a0057ce008e1b216c.
 - This Worklog append is committed below by the current GitHub Contents API update.
 
+
+
+## 2026-12-29T10:38Z — PG-006 blocker correction and fresh dispatch after DevCoveer PR #193
+
+- User challenged the lingering BLOCKED status. Re-read the exact owner message at canonical Slack ts 1798538870.513869. It states the managed_worktree(create) false-success defect was fixed/deployed by PR #193; create accepts task_ref only, adopt binds an already registered worktree. The prior 10:20Z sponsor conclusion that an owner-supplied PR-head worktree was still required was incorrect. The owner request at 1798539818.716309 was explicitly superseded by sponsor correction Slack ts 1798540580.575889.
+- Fresh GitHub verification: PR #6 remains OPEN / DRAFT / UNMERGED, head 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b; main d1a8812d37a01223770ebc9c4d8728a25431e309; compare diverged 17 ahead / 199 behind, merge base 29fea1832579a460cd12f16f71e60c7815ac47ec. Main tree 117f391745fe010b15725a4335ba43985b254d4e; PR tree 3324205b318f5cac42cf446e042cdb682dfb3c33. Contents API returned 404 for each of the three PR contribution paths on main, freshly proving they remain add-only.
+- Corrected same packet RKB-PG-006 / Problem Key pg.shared-cli.pr6-stale-main-branch. New top sponsor override supersedes the earlier incorrect 10:20Z BLOCKED note and stale worktree/Git Data prohibitions. The original task Step 4 explicitly permits a Git Data two-parent merge after the three absent-path checks; this route is now made explicit with parents [fresh main, fresh PR head], guarded force=false / expected_sha update, local fast-forward and exact focused pytest.
+- Canonical index transitioned BLOCKED → READY (commit fc5c99a53d88bc53e84330e1cbf3a56ec796a090, blob b9a4cafb93d7d797e9a1ab557b39f14c16c712be), then READY → DISPATCHED (commit 13b91544b9ea4b58f0605cfe0584654a5134d267, blob 7bf4ac37d8c43dd285416806361b94731031e861).
+- Packet current override commit f037776bed749ed1c0339d614653533a8c651f61 / blob 72e38824b06e092bb362ae9cd508a3f42bb3f200. Packet dispatch receipt commit 16973ce6fe41be69ba69bfa1719a39b488999eb5 / blob cc2d755d0cb23126d83259cfeb7581d48f25d7b0.
+- New distinct task-specific one-shot on Маяк/desktop: request_id rkb-pg006-pr193-create-adopt-main-merge-pytest-20261229-1028; Launcher job b022079f-000d-4758-a4c4-18f38b07d8c2. Immediate status QUEUED / execution not_started / no chat_id. Slack dispatch ts 1798540677.288109. No model start/TASK CLAIM/PR mutation/test assumed yet; task remains DISPATCHED until exact model start + claim.
+- Previous attempts retained: expired job e0396595-46da-412e-851a-e750f9feac9f and terminal pre-claim BLOCKED job e856d1b8-5d20-4540-b749-dd0d88cf97c1 / chat 6b3376ce-0f5c-83eb-bda3-959a99aac27a; neither retried.
+- The previous follow-up's 10:20Z packet/handoff assertion that PR-branch access needed owner provisioning was erroneous. Correct path is deployed create(task_ref only) → adopt(exact registered result) then isolated branch handling. Old wrong-head worktree remains preserved, untouched.
+- PG-001 remains separately BLOCKED on Kaggle pull-to-isolated-Notebook edit/push; no PG Lab kernel action in this follow-up. No main/PR source, notebook, test, Kaggle, DB/Dataset/VK, provider, credential, controller, ACL, merge/deploy action occurred. goal_done=false.
+- Handoff refresh commit: cb80fe26106397fae0a4ad1a5b3f72176fad0a4e, blob e7849ebaa48b464caa8f161fcdf389b147afe35a.
+
