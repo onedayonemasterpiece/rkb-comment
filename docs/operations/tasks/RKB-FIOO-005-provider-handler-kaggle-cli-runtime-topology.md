@@ -204,3 +204,8 @@ This is a FIOO sponsor evidence update, not an executor TASK CLAIM and not a lif
 - Reconcile only the queued read job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 for the one already-known FIOO-005 chat; do not repeat it or resend the original executor job.
 - Continue to require an existing supported read-only PG-Lab runtime/config receipt (importability, secure-input presence, alias names/presence only and dedicated controller configuration readiness), without exposing secret values, reserving quota or sending inference. The filtered CLI attempt failed locally before contents were obtained; no new authority or runtime fact is inferred.
 - No source, branch, PR, Notebook, Dataset, database, controller, credential, ACL, deployment or VK mutation occurred in this update. Overall product remains goal_done=false.
+
+
+### Read-only reply-job state update — 2026-12-30
+
+- After the original sponsor result, the same read job `f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2` advanced from `QUEUED` to `CLAIMED`; latest receipt has `local_batch=true`, `claimed_at=2026-12-29T23:10:51.811Z`, `execution=null`, and no reply text. This updates only the read operation, not the original executor job or its `SENT` / execution-unconfirmed disposition. No second read request was issued. Slack read-state correction: `1798585915.446019`.
