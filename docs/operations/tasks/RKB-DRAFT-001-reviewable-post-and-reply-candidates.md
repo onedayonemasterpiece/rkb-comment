@@ -66,7 +66,7 @@ What is the smallest source-backed candidate record and review presentation that
 - A review-screen/list or deterministic export mock specification, with a concrete example containing original post text, permalink and proposed text.
 - A source/provenance and uncertainty display contract.
 - A no-publication/no-VK-write safety boundary for the entire current review path.
-- A bounded read-only acceptance test and any justified implementation tasks.
+- A bounded read-only acceptance test and implementation deltas/tests to hand to RKB-PIPE-001. Do not register development tasks before the end-to-end architecture is synthesized.
 
 ## Explicit non-goals and safety
 
