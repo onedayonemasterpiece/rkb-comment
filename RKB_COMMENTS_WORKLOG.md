@@ -5198,3 +5198,38 @@ Canonical updates committed on main:
 - IMPLEMENTATION_TASKS.md: 6c5fc16a6065d57e06d311729db17bafad8d50b0
 
 No source/Notebook/test change, no new branch, no Kaggle push/run/cancel, provider/controller/credential action, DB/Dataset/VK mutation, PR update/merge or deployment. goal_done=false.
+
+
+## 2026-12-29T18:25Z — Global Driver — refreshed Main current-main checkout/task-addressability proof
+
+Window/job: `efaea925-5478-4e1a-b677-6c6722bb7463`, comments lane, Маяк/desktop. Global Driver claim Slack `1798568733.243479`; substantive worktree/task-selector heartbeat Slack `1798568860.976999` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798568860976999?thread_ts=1798468236.395289&cid=C0C8RT9JB2P). This window took Global Driver only. PG Steward was explicitly relinquished at `1798567015.891949`; FIOO's latest holder start is `1798568078.600329` (window `a55ba80d-19d4-4cb7-8ee1-659e4f866b34`) with no later substantive evidence in the complete 722-message current thread, so FIOO is >5m stale. FQO has no current holder. Main P0 takes precedence; FIOO remains separately visible for an independent next window.
+
+### Canonical state and product result already accepted
+
+Canonical index was fetched from repository `onedayonemasterpiece/rkb-comment`, default branch `main`, no ref override: blob `149f25ca1563e870d0bae6c9bb2d360ab727fbb7`; main commit `f5dd97b32534f23b82c0d9f043505e94264d203b`. Main-002 packet blob `7189bfdef9994f680fdbf31b4058c4f41742ec7c`; Main-004 packet blob `de37e4ac45bcf8818d3c2389a8582e113a665844`; first Handoff CURRENT OVERRIDE blob `a72c7c917b1dcb87dddf2f15c12d068b1f4ef46a`. No task lifecycle transition occurred, so the task index was not changed.
+
+PG-001 remains DONE: latest Dataset PostgreSQL was opened inside Kaggle and queried read-only through the shared CLI; v24 same-kernel result has 3/3 RU/DE/EN responses and 9 real passages with document/source IDs, pages/locators and provenance. The existing `bounded_candidate_fusion_unverified` / `result_incomplete=true` limitation remains explicit; no exhaustive-recall claim. PG-008 remains BLOCKED on its separate existing-handoff writer selector.
+
+### Main P0 — exact refreshed workspace proof
+
+Fresh complete DevCoveer read-only project probe at `2026-12-29T18:25:54Z`, explicitly `project="rkb-comment"`, cwd `/home/dev/projects/rkb-comment`:
+- Verified remote `origin/main` is `f5dd97b32534f23b82c0d9f043505e94264d203b`. The local `refs/remotes/origin/main` tracking ref remains stale at `96faefd0823d789543cdd8561e7f50ad555bef13`.
+- The only current root checkout is the preserved historical branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` @ `fade449786267f5f3a89d6b2dc627755f3076991`, tracked-workspace digest `968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930`. It has no staged/unstaged tracked changes, but contains numerous pre-existing untracked Main and PG readback receipts/notebooks/SQLite artifacts. It was not switched, cleaned, staged, or written.
+- The complete inventory shows no tool-addressable worktree at current main `f5dd97b...`. Eight managed worktrees are at older SHAs; seven detached source handoffs are at older SHAs. The three clean handoffs are at `09da12ccf41f67fffe9550505c9f4fe32f023d33`, `cd0c9384d60f316c5a47a7f4188ad3d590198951`, and `5e52f2963f0138975367563ea15007d14e5c2cca`, all older than current main. Other handoffs carry unique PG/FIOO changes and are not substitutes.
+- Current Direct Ops schema digest remains `ab20b3a8fe0f7527dc5ebda9a45ec57e9e25f5055e05da5b450e45934ed65d18`. Its `managed_worktree` action requires `task_ref` (UUID); the checked-in DevCoveer tool contract states that managed worktrees bind to a native DevCoveer thread ID. This recurring ChatGPT Task Launcher job ID is not a native DevCoveer thread/task ID. No valid native `task_ref` is available in this window. Do not substitute/fabricate the Launcher UUID, adopt an unrelated old checkout, or invoke `worktree_reconcile` as a writer: its contract is detached-runtime reconciliation, not source editing/testing.
+
+### Product defect and disposition
+
+Main kernel `154177798` is provider-terminal COMPLETE on the last known status, but its exact inner run `rkb-vk-monitor-20261227T163630Z` is PARTIAL / `completed_with_errors`. Same-run receipt SHA-256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3` records 20 planned RKB queries and zero RKB search requests; audit SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd` records 10 `local_rkb_reader_not_bound` items. Kaggle log SHA-256 `cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f` establishes OpenCode v2.6.7 running in Kaggle; the `clean_signed_out` marker is not the root blocker because that same run produced model decisions and quota-limited failures explicitly marked `provider_free_limit`. Owner correction Slack `1798566895.584239` remains binding: DevCoveer `runtime(node/opencode)` denial does not prove Kaggle's OpenCode/Bun runtime is absent.
+
+Main remains BLOCKED / not RUN-READY: no accepted changed Notebook candidate/launch-intent, no native RKB tool result, and no safe current-main write checkout. Previous corrected M004 one-shot request `rkb-main004-direct-native-tool-mayak-20261229T1744Z-657dbcc7`, job `583f8acb-d22e-4adb-85fa-19bc7157ca92`, reached terminal pre-edit BLOCKED; it made no task claim/source edits/tests and must not be retried. No Kaggle push/run/cancel was appropriate.
+
+Hypothesis: current immediate blocker is the absence of a task-addressable clean write checkout at exact current main; the model defect remains local RKB reader/native-tool binding. Strongest counterargument: the DevCoveer worktree owner could provide a native task_ref or a supported ChatGPT-bound write selector that was not exposed in the current inventory. Cheapest distinguishing test after that capability appears: native plugin discovery in the actual Kaggle OpenCode process, followed by one exact three-field CLI request `{query, source_ids, invocation_id}` and a correlated fixture-backed passage/source response in the same model turn. Do not add MCP, keys, packages, retries, queues, caches, DB writes or a parallel search engine.
+
+### Exact next action / remaining role
+
+DevCoveer worktree/project-tools owner must expose a supported task-addressable clean ChatGPT-executor checkout at the then-current `main`, or a valid native `task_ref` binding accessible to the distinct executor. Once available, re-resolve main and checkout state, post task-specific CHANGE START, and follow the existing M004 packet's native OpenCode → shared CLI fixture test. Preserve the existing blocked attempt IDs; no duplicate delivery or self-execution substitute.
+
+FIOO is a separate overdue P0: a subsequent independent window should take FIOO only and continue `RKB-FIOO-001` with safe redacted live controller alias/provider/quota-scope/model/caps/usage evidence, without raw keys; then actual Gemini/Gemma same-turn Dataset-backed calls through the same CLI/controller. Its sponsor window `a55ba80d-19d4-4cb7-8ee1-659e4f866b34` last posted at `1798568078.600329`; no later substantive heartbeat/result exists in the compact thread. PG Steward remains unheld; PG-001 DONE and PG-008 BLOCKED.
+
+No source, test, Notebook, runtime, provider, credential, controller, DB, Dataset, VK, PR, deploy or ACL mutation occurred. Tests run 0; net production diff 0. Overall `goal_done=false`.
