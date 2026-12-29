@@ -1,3 +1,14 @@
+## CURRENT EXECUTOR DISPATCH — 2026-12-29T11:21Z — RKB-PG-001 sent to one distinct executor
+
+- Same existing task and Problem Key: `RKB-PG-001` / `pg.stagec.latest-mounted-dataset`.
+- One-shot request_id: `rkb-pg001-relative-kaggle-stage-mayak-20261229T1120Z`.
+- Exact Launcher job: `ca0776c3-5681-4f3b-9175-a8d9662da395`, device Маяк/`desktop`; dispatch receipt Slack `1798543250.414329`.
+- Immediate exact status read: `QUEUED`, `execution=not_started`, no `chat_id`/`chat_url`. Do not send a duplicate. The task is **DISPATCHED**, not IN_PROGRESS until the same job is delivered, model starts and the executor posts `[TASK CLAIM RKB-PG-001]` in the canonical Slack thread.
+- The one-shot owns only the existing PG Lab Notebook/kernel `155273942` and project-relative staging directory `.rkb-pg001-primary-155273942/`. It must not use managed_worktree, touch Main-004 readback artifacts, modify tracked repository files/branch, switch worktrees, access local PostgreSQL/BGE, download the Dataset blob, or mutate DB/Dataset/VK/provider/credentials/ACL/PR.
+- Sponsor PG Steward remains responsible for exact push/run/output readback and acceptance; child task claim does not transfer role ownership. Full product remains `goal_done=false`.
+
+---
+
 ## CURRENT SPONSOR OVERRIDE — 2026-12-29T11:18Z — project-relative Kaggle pull succeeds; PG-001 READY
 
 This is the same `RKB-PG-001` / Problem Key `pg.stagec.latest-mounted-dataset`; it supersedes the 11:10Z BLOCKED disposition for the current execution path. It does not erase the previous failed attempts or their receipts.
