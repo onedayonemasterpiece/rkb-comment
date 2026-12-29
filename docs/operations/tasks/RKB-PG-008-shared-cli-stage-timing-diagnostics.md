@@ -2,7 +2,7 @@
 
 **Task ID:** RKB-PG-008  
 **Problem Key:** `pg.shared-cli-stage-timing-diagnostics`  
-**Status:** BLOCKED
+**Status:** READY
 **Type / priority:** SUPPORTING_CODE / P0  
 **Sponsor:** PG Steward (current window at registration: `cb56c615-2c6b-4b30-a878-194d03832433`)  
 **Parent:** RKB-PG-001 (`pg.stagec.latest-mounted-dataset`)  
@@ -90,3 +90,19 @@ The first task-specific one-shot was request `rkb-pg008-stage-timings-mayak-2026
 A second delivery was inadvertently started by the sponsor while the first job was still in the Launcher queue: request `rkb-pg008-stage-timings-mayak-20261229-1520-01`, job `99082f9a-603b-40e9-bdbd-e723fe016383`, chat `6b33d0f2-b9bc-83eb-8cf9-8e953a2f3651`. Its model started at `2026-12-29T15:25:55.492Z`; it is not the canonical task attempt and was explicitly withdrawn in Slack `1798558150.715699`. Launcher rejected a continuation/stop action because this second chat is still started/unconfirmed. It has not posted a task claim as of this reconciliation. Treat its no-write stop acknowledgement as UNKNOWN until independently observed; do not assign it the task or allow source changes.
 
 **Next action:** sponsor must produce a genuinely clean isolated full checkout at exact base `09da12ccf41f67fffe9550505c9f4fe32f023d33`, preserving the real repository fixture and both existing dirty workspaces. Reconcile this clean handoff before returning the task to READY and dispatching a single successor. Do not copy the PR #9 10-second candidate, widen the 2s limit, self-execute, modify the Notebook, or run Kaggle/PG/Dataset/provider/VK operations from this task.
+
+
+## Sponsor unblock — 2026-12-29T16:36Z — READY
+
+**Disposition: READY — the exact clean base workspace now exists and was verified read-only.** The previous executor's blocker was specifically the absence of an eligible clean full checkout at the exact base. It is removed by reusing the already existing isolated source handoff; no new workspace/handoff operation was created.
+
+- Existing handoff: `src_d411afe52b1c1caa2334b269`, path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_d411afe52b1c1caa2334b269/worktree`. Source-handoff inventory observed 2026-12-29T16:31:41Z: `workspaceExists=true`, `active=false`, `processScanComplete=true`, `clean=true`, `changedFiles=[]`, `currentChangeCount=0`, `cleanupSafe=true`.
+- Exact base: HEAD `09da12ccf41f67fffe9550505c9f4fe32f023d33`. Independent worktree compare found all 33 tracked paths `same_as_target`; only the two allowed source paths and original fixture were revalidated:
+  - CLI `scripts/production/rkb_pg_search_cli.py`: blob `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`.
+  - Test `tests/test_rkb_pg_search_cli.py`: blob `2d491101098b1cc2ca8659d66ec6b375b1edf298`.
+  - Actual repo fixture `tests/fixtures/rkb_search_model_cases.json`: blob `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`, SHA-256 `e4abbd29288aa7f319b5b415bbd6e49748c3d0cbf376ee1334eadde97b110d23`, 11,075 bytes.
+- The previously dirty `src_23b6d85cdb8ee335ede94d4d` (two unrelated FIOO files), `src_b380...`, `src_6172...`, `src_ee2...` (PR #9 10-second candidate) and `src_402...` (two Gemini files) remain untouched. The shared root checkout remains on its Main-004 branch with all untracked evidence preserved.
+- Historical handoff operation `op_baf8652be4ebd667a67d49b1` still reports `outcome_unknown/SourceHandoffError`; it was not replayed. That uncertainty is scoped to the old operation: the exact clean handoff needed for this task exists, is inactive and was inspected directly. No equivalent new handoff/workspace side effect is needed.
+- First executor attempt `d7ed70a2-a3b4-429e-9f32-f30ffba5373b` ended with [CHANGE RESULT — BLOCKED] at Slack `1798557907.765319`, no source edits/branch/commit/test/PR. The accidental withdrawn delivery `99082f9a-603b-40e9-bdbd-e723fe016383` / chat `6b33d0f2-b9bc-83eb-8cf9-8e953a2f3651` still has no TASK CLAIM or CHANGE START; it remains UNKNOWN and is not counted as an implementation attempt.
+- No task-specific writer is active on either allowed PG-008 file. Current PG Steward sponsor claim is this window, Slack `1798561742.830399`. Executor gets only the two allowed paths in the already verified clean exact-base handoff. No Notebook/Kaggle/PG/DB/Dataset/provider/controller/VK side effect.
+- READY is a lifecycle transition only. The new one-shot executor must post its task-specific claim and CHANGE START before source edits. Preserve the exact timeout `2.0`, expose only the existing upstream stage timing map, and follow the packet's focused test and open/draft/unmerged PR acceptance.
