@@ -1,3 +1,13 @@
+## CURRENT DISPATCH — 2026-12-29T09:44Z — RKB-PG-001 one-shot on Маяк
+
+- Canonical READY packet/index commits: packet `a8a14e6b120b12056243941bc596a8af8062966a`; index `e741848bc287ada3f8bd8ed1efc1fb539edec038`.
+- One-shot request_id: `rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z`.
+- Launcher job_id: `28445143-15b0-4b4f-adb9-b29b7437deee`; device `desktop` / Маяк.
+- Dispatch result: `queued`, execution `not_started`; no chat_id/chat_url at initial receipt. Dispatch Slack record `1798537499.707059`.
+- Scope: existing PG Lab kernel `155273942` only. No PR/source repository writes, no Dataset/DB mutations, no other kernel or provider scope.
+- Current task lifecycle: **DISPATCHED**. Reconcile this exact job only. Require delivery + model start and a task-specific `[TASK CLAIM RKB-PG-001]` before IN_PROGRESS. Do not duplicate the job.
+---
+
 ## CURRENT OWNER OVERRIDE — 2026-12-29T09:43Z — PG-001 READY via public pinned runtime delivery
 
 This override is based on the owner's direct 2026-12-29 persistent-goal instruction in the current ChatGPT conversation and supersedes the older manual wheel-approval/artifact-path blocker recorded below. The owner directs the PG Steward to attach/use the latest Dataset in existing Kaggle compute, perform only minimum file handling and PostgreSQL startup inside Kaggle, continue unless an observed Kaggle-runtime error blocks, use read-only SQL, and not use `kernel_sources` code export. The current instruction supplies the authority to perform this minimum runtime setup; do not ask for a second approval or invent another manual gate.
