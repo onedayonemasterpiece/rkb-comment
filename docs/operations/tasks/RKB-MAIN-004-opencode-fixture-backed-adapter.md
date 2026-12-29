@@ -1,4 +1,24 @@
-# RKB-MAIN-004 — Main OpenCode local MCP adapter to shared RKB CLI with fixture-backed test
+## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — direct native OpenCode tool; no MCP
+
+This section supersedes every lower section that describes an MCP server, MCP stdio transport, MCP SDK, MCP session, or MCP adapter as the implementation target.
+
+**Required architecture:** the OpenCode model invokes a native OpenCode custom tool/plugin. That tool's execute handler invokes the existing provider-neutral RKB CLI directly as a local child process (or other already-supported direct CLI invocation) and returns the CLI response to the same OpenCode model turn. Do not insert a Python MCP server or any MCP protocol/lifecycle between OpenCode and the CLI.
+
+**Product reason / observed defect:** Main v37 recorded zero model-originated RKB tool calls and zero returned passages/source IDs. The missing component is discoverable native OpenCode tool registration connected to the shared CLI. MCP is not required by the owner and adds a second server/transport lifecycle without product value.
+
+**Target implementation and test scope:**
+1. Add the smallest native OpenCode custom tool/plugin in the product repository, preferably under `.opencode/plugins/rkb-search/index.ts` following the supported OpenCode plugin API, after verifying the exact API/version and runtime available in the target OpenCode environment.
+2. It must invoke the existing `scripts/production/rkb_pg_search_cli.py` from PR #6 directly; do not copy, fork, modify or wrap it in another protocol server.
+3. Reuse `tests/fixtures/rkb_search_konigsberg.json` if its provenance limitations remain explicit. Add a focused test that exercises native tool registration/execution with only the CLI process boundary faked, asserts the exact three-field JSONL contract (`query`, `source_ids`, `invocation_id`), and proves the matching fixture-backed passage/source result returns to that tool call.
+4. Do not add a package manager, dependency, runtime install, second transport, HTTP listener, queue, retry, cache, persistent state store, provider controller or production mock flag. Use the already-supported OpenCode runtime. If the required native runtime is genuinely unavailable, report the exact observed preflight result and the smallest supported path; do not substitute MCP.
+
+**Disposition of prior result:** PR #7 (`rkb_opencode_mcp_server.py`) is an unaccepted MCP prototype of the wrong integration boundary. Do not merge or extend that MCP implementation. Preserve its branch/PR and useful fixture/test evidence; the corrected direct-tool implementation must be a separate clean proposal against current `main`. The previous M004 executor job `ee5f263a-27f2-40b0-a7e5-c1f4bdb7662e` is terminal `model_status=done`, but its MCP implementation does not satisfy this corrected acceptance. A new task-specific one-shot on Маяк is required for the corrected implementation.
+
+**Simplicity review:** user/triager needs source-backed RKB passages on each relevant Main triage turn; observed runtime had zero model-originated RKB calls. Root cause is absent native tool registration. Existing OpenCode native custom-tool API is the mechanism to reuse; MCP is an unnecessary additional layer. Distinguishing test: native tool discovery → direct shared CLI request → same-turn correlated fixture result.
+
+---
+
+# RKB-MAIN-004 — Main OpenCode native tool adapter to shared RKB CLI with fixture-backed test
 
 ## Corrected one-shot dispatch — 2026-12-29 — Маяк only
 
