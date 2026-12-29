@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-post-screening  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** DONE — architecture/design investigation complete; mock-first implementation child RKB-FIOO-007 is separately DISPATCHED. This closes only the investigation, not Gemini Live production acceptance.  
+**Status:** DONE — architecture/design investigation complete; mock-first implementation child RKB-FIOO-007 was registered and dispatched, then BLOCKED before edits by the missing native DevCoveer task-bound worktree capability. This closes only the investigation, not Gemini Live production acceptance.  
 **Role sponsor:** FIOO  
 **Parent:** RKB-FIOO-001 — existing shared Google controller and Gemini/Gemma RKB integration  
 **Related task:** RKB-FIOO-005 — standard Gemini/Gemma handler-to-Kaggle CLI runtime topology (separate packet/executor; do not duplicate or edit it)  
@@ -341,10 +341,10 @@ A separate, distinct implementation child is justified because the Live event ha
 
 - **RKB-FIOO-007** — Problem Key `inference.gemini-live.rkb-cli-screening-handler`; SUPPORTING_CODE / P0.
 - Packet: [docs/operations/tasks/RKB-FIOO-007-gemini-live-cli-screening-handler.md](RKB-FIOO-007-gemini-live-cli-screening-handler.md).
-- Canonical registry: `docs/operations/IMPLEMENTATION_TASKS.md`, status `DISPATCHED`.
+- Canonical registry: `docs/operations/IMPLEMENTATION_TASKS.md`, status `BLOCKED`.
 - Code branch: `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229`, created at exact PR #8 head `cd0c9384d60f316c5a47a7f4188ad3d590198951`.
 - Launcher request `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2200-01`; job `3580d162-36f0-4696-9320-0fede1d43346`; explicit `device_id=desktop` / Маяк.
-- Exact Launcher readback: `status=SENT`, `model_status=started`, `execution=started`, chat `6b34148a-5b90-83eb-947f-6ad7c584f881`. The executor's separate `[TASK CLAIM RKB-FIOO-007]` / `[CHANGE START]` had not yet appeared in Slack at the close of this investigation. Therefore registry remains **DISPATCHED**, not IN_PROGRESS.
+- Exact final Launcher readback: delivery `SENT`, `model_status=blocked`, `execution=blocked`, chat `6b34148a-5b90-83eb-947f-6ad7c584f881`, finished `2026-12-29T20:16:30.742Z`. The executor found no native DevCoveer task_ref/work_id task-bound clean worktree and correctly stopped before CHANGE START/edits. Exact capability needed from the DevCoveer project/worktree owner: expose native task-bound clean worktree allocation or equivalent task-bound writer selector. Registry is **BLOCKED**.
 - Child scope is strictly mock-first: injected Live session only; existing CLI process helpers reused; one distinguishing test; target ≤120 net production LOC; no Google client/controller/session creation, provider call, runtime change or actual Kaggle data access. It cannot close controller/runtime UNKNOWNs.
 - No controller or runtime child was created: controller ownership/capability evidence is not sufficient and FIOO-002/004 scopes are active; FIOO-005 is already separately dispatched and unfinished. Creating parallel guesses would violate the no-duplicate/simplicity boundary.
 
