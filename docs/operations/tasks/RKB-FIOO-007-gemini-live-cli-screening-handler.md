@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.rkb-cli-screening-handler  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — the Launcher-scoped Source Handoff route is now deployed and a fresh keyed exact-base workspace has been verified; the previous blocked attempt remains preserved below.  
+**Status:** IN_PROGRESS — exact Launcher delivery, model start, task claim and CHANGE START verified; FIOO sponsor retains integration/acceptance.  
 **Role sponsor:** FIOO  
 **Parent investigation:** RKB-FIOO-006 — Gemini Live post-screening architecture  
 **Product parent:** RKB-FIOO-001 — shared Google controller and provider integration  
@@ -160,4 +160,24 @@ Lifecycle: `BLOCKED`. Re-dispatch only after the owner exposes the capability an
 - exact base/HEAD: `cd0c9384d60f316c5a47a7f4188ad3d590198951`
 - pre-write state: detached, clean, no staged/unstaged/untracked; tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`.
 - Use only this selector for this one executor. No other task may share it.
+
+
+
+## Corrected Launcher dispatch and task claim — 2026-12-29T21:26Z
+
+The earlier native-task-bound worktree blocker is resolved. The DevCoveer Source Handoff route is merged and live; the actual live schema accepts `workspace_key`. The previous blocked delivery remains historical and is not retried.
+
+- request_id and workspace_key: `rkb-fioo007-gemini-live-cli-screening-mayak-20261229-2130-01`
+- Launcher job_id: `f41b8398-8de2-4ed0-85e2-4697d2a45b53`
+- Device: Маяк / desktop
+- Delivery: `SENT`; model_status `started`; execution `started`
+- model_started_at: `2026-12-29T21:26:08.077Z`
+- chat_id: `6b342567-e0d4-83eb-acc1-14ab8dca3d25`
+- chat URL: https://chatgpt.com/c/6b342567-e0d4-83eb-acc1-14ab8dca3d25
+- Exact project selector: `handoff:src_9cf7ce2925e7496c25462183`
+- Exact base/HEAD: `cd0c9384d60f316c5a47a7f4188ad3d590198951`
+- Pre-edit workspace: detached, clean, staged/unstaged/untracked empty; tracked digest `1a1bc1204e50d15f429ff9aad9ef00b64f19e213ede37c736cc72e6d92d7d1d3`.
+- Executor posted `[TASK CLAIM RKB-FIOO-007]` and `[CHANGE START]` together at Slack `1798579598.489939`, confirming exact workspace/base/digest and two-file scope.
+
+Lifecycle: IN_PROGRESS. Reconcile only Launcher job `f41b8398-8de2-4ed0-85e2-4697d2a45b53`. Do not dispatch another attempt, use another workspace, or touch PR #8/FIOO-005/controller/Kaggle/PG/Dataset scope. FIOO sponsor retains integration and acceptance.
 
