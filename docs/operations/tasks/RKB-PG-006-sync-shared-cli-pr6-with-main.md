@@ -1,3 +1,15 @@
+## CURRENT EXECUTOR DISPATCH — 2026-12-29T10:38Z — corrected PR #193 route sent to Маяк
+
+- Task status: DISPATCHED (not IN_PROGRESS until the exact child model starts and posts [TASK CLAIM RKB-PG-006]).
+- New idempotent request_id: rkb-pg006-pr193-create-adopt-main-merge-pytest-20261229-1028.
+- Exact Launcher job: b022079f-000d-4758-a4c4-18f38b07d8c2; device desktop / Маяк.
+- Initial immediate status: QUEUED; execution not_started; chat_id/chat_url absent. No model start, child task claim, branch mutation, merge or test is assumed.
+- Dispatch receipt posted in canonical Slack thread at ts 1798540677.288109. Corrected executor prompt includes exact deployed create(task_ref only) → adopt path, fresh refs/path absence, authorized two-parent Git Data merge, force=false / expected_sha guard, exact focused pytest and safety scope.
+- Earlier attempts remain preserved and are not retried: expired job e0396595-46da-412e-851a-e750f9feac9f; terminal pre-claim BLOCKED job e856d1b8-5d20-4540-b749-dd0d88cf97c1 / chat 6b3376ce-0f5c-83eb-bda3-959a99aac27a.
+- Parent PG-001 and Main/FIOO/FQO scopes remain separate. No PR #6 mutation or test has happened yet.
+
+---
+
 ## CURRENT SPONSOR OVERRIDE — 2026-12-29T10:28Z — DevCoveer blocker resolved; PG-006 READY for corrected dispatch
 
 This override is authoritative and supersedes the earlier 10:20Z sponsor note below, the old worktree-preflight blocker appendix, and all instructions to wait for an owner-provided pre-existing PR-head worktree.
