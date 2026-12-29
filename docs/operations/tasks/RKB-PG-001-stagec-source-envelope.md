@@ -1,3 +1,14 @@
+## CURRENT PG STEWARD DISPOSITION — 2026-12-29T17:05Z — original executor transcript inaccessible; preserve uncertainty
+
+- Sponsor window/job: `caa3efbe-04a2-46fd-81aa-a8d0c4a6baa6`; valid PG Steward takeover after prior-holder liveness expiry at Slack `1798563665.735349`; substantive heartbeat `1798563854.079729`. The later PG Steward claim from `d9159d8f-8103-4cca-86bd-769b1a92934e` at `1798563749.158829` is a later overlapping claim; it remains a contributor/reviewer, not role holder.
+- Exact original child job `5f2cdc65-93fd-4a06-9d49-40984922a6fa` still reports SENT / `model_status=started` / `execution=unconfirmed`, last progress report `2026-12-29T11:48:57.977Z`. No new progress or terminal result exists.
+- Read-only fallback `chatgpt_read_reply` against original chat `6b339e19-2cc8-83eb-b4d6-88b5363b550f`, read job `a80aab18-810c-4056-a05c-a166a47bcc25`, reached terminal `read` at `2026-12-29T17:04:02.677Z`. The page returned `history_error=true`, `frame_messages=0`, `inaccessible_frames=1`, zero user/assistant messages, `reply_text=null`, `reply_generating=false`. The transcript is inaccessible; this is not evidence that the executor terminated or made no writes.
+- Official Kaggle CLI readback, profile `zigomaro`: `zigomaro/rkb-pg-opencode-lab` / kernel `155273942` remains `KernelWorkerStatus.COMPLETE`; file list still only the six prior v22 artifacts, all created 14:48 UTC. No new run/output. The prior v22 evidence remains 1/3 query success only; RU result has three real Karl Faber passages but `result_incomplete=true`, German/English are `TimeoutError` with empty evidence. This does not meet the multiple-query acceptance criterion.
+- **Disposition:** keep RKB-PG-001 `IN_PROGRESS / PARTIAL`; one original child/Notebook write scope remains uncertain. Do not send a new child, continue the original chat, push/run/cancel kernel, or alter the Notebook while exact child execution remains unconfirmed. The read-only chat inspection is terminal but inaccessible. Next action is to reconcile the exact original executor/operation via an authoritative existing execution receipt; only after safe terminal disposition may the sponsor continue the same existing Notebook candidate with one writer. No DB/Dataset mutation or local blob download.
+- No source, Notebook, tests, branch, PR or Kaggle mutation was made in this disposition.
+
+---
+
 ## CURRENT EXECUTOR CLAIM — 2026-12-29T11:50Z — PG-001 delivered and started; IN_PROGRESS
 
 - Same existing task / Problem Key: `RKB-PG-001 / pg.stagec.latest-mounted-dataset`. Exact request `rkb-pg001-relative-kaggle-stage-mayak-20261229T1140Z-retry1`; Launcher job `5f2cdc65-93fd-4a06-9d49-40984922a6fa`; chat `6b339e19-2cc8-83eb-b4d6-88b5363b550f`; device Маяк/`desktop`.
