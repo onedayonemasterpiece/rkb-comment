@@ -1,3 +1,39 @@
+## CURRENT PRODUCER-FIRST INPUT CLASSIFICATION — 2026-12-30
+
+This correction supersedes only the historical statement that the owner must supply both a public-read receipt and a positive-post locator. It preserves the read-only scope, all identity/completeness requirements, the prohibition on alternate API probes, and the existing BLOCKED state. Task-specific correction claim: Slack `1798648486.737689` (Launcher window/job `c3d7cfdd-fc1e-417d-9f62-9aad67e6d88e`).
+
+### A. Parent-post locator is a product-generated output, not an owner input
+
+The exact eligible parent `(owner_id, post_id)`, permalink and captured original are produced by `RKB-SCREEN-001` when its positive evidence-backed registry is accepted. Its canonical packet requires full original text, native IDs, permalink, source/capture provenance, screening decision and RKB passage/source/page locators. Therefore:
+
+- Do not ask the owner to supply a post locator, permalink or export.
+- Do not invent a locator or read comments before the exact parent row exists in the positive registry.
+- Treat that row as the upstream product dependency from SCREEN-001. Its absence today is not an external gate and does not make SCREEN-001's producer work an owner task.
+- This remains a separate optional comment-context extension; it is not a prerequisite for SCREEN-001 or core product acceptance.
+
+### B/C. Exact current read-capability boundary
+
+The current registered provider-neutral inventory was rechecked without making a VK call:
+
+- `social_content_thread` is exposed only as a generic summary reader explicitly described as returning comment/reaction summaries **without native identifiers**. Its visible contract does not establish exact comment/reply identity, parent linkage, pagination or completeness.
+- `social_comment_hints_list` is a bounded notification/mention-hints page with opaque item/root refs; it is not a complete per-parent comment/reply listing.
+- `social_content_search`, `social_content_feed` and `social_content_item` do not expose a complete identity-preserving per-post thread contract.
+- VKCOM `wall.getComments` schema documents an API method and response shape, but it does not create an executable, currently authorized project route. A `read_access=public` enum or a schema declaration is not proof of the active principal's grant.
+- No current redacted receipt proves an authorized public-read principal/route for a complete identity-preserving comment/thread read. The prior denied `social_capabilities(platform=vk)` route is exhausted and must not be repeated.
+
+This is the actual remaining capability/authorization boundary under the currently supported surface; it is not evidence that a positive parent locator must come from the owner. Do not bridge to another provider/API, infer permission from tool presence, expose credentials, or change ACLs. Preserve exact UNKNOWNs until an existing approved reader and its current public-read authorization are source-proven.
+
+### Reactivation condition
+
+Re-evaluate this task only when both conditions are met:
+
+1. SCREEN-001 has generated an exact positive registry row; use its own `(owner_id, post_id)`, permalink and provenance without requesting an owner export.
+2. An existing supported route and current redacted authorization evidence establish an identity-preserving full comment/thread response with exact comment/reply IDs, parent relationships, pagination and completeness semantics.
+
+Only then run the already-specified single bounded read-only discriminator against that exact positive post. Until both conditions are evidenced, make no VK request. The task remains `BLOCKED / INVESTIGATION / P1`; no implementation child is justified by the present evidence.
+
+---
+
 ## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — read-only context for positive candidates only
 
 This task performs only bounded, read-only acquisition of comment/thread context for a parent post already admitted to the positive candidate registry by SCREEN-001. Preserve exact post/comment identities, full text, replies/ancestor relationships, timestamps, pagination and completeness/error provenance, and attach the resulting context to that parent candidate. This task does **not** select or rank reply opportunities, classify comments for reply usefulness, invoke RKB search for an individual comment, produce reply candidates, draft/generate comment text, create review artifacts, invoke ChatGPT or publish. This override supersedes older paragraphs below that describe comment selection, per-comment RKB retrieval or a reply-draft handoff; those are not current deliverables.
