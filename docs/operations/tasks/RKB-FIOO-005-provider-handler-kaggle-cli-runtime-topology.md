@@ -457,3 +457,99 @@ The canonical task index commit `0b3e50de9a945da88a4cb186c734aed25b51c258` retur
 Re-enter FIOO-005's Main topology qualification only after the new INT-001 attempt delivers terminal same-run integration evidence and explicitly releases its writer. Confirm the real Main CLI result/locators/provenance and exact compatible handler/client pins; then FIOO-008 owns the separate standard Gemini and hosted Gemma same-turn calls, with their ordinary guarded calls producing the redacted shared-controller reservation/mark-sent/call/finalize/usage evidence. No separate readiness reservation or owner-supplied receipt is required.
 
 No code, test, Notebook, Kaggle operation, provider request/reservation/spend, secret read, controller/ACL, SQL/DB/Dataset, VK, PR, merge, deployment or workspace mutation was made by this evidence reconciliation. Source attribution remains the Slack/runtime report above; this window made a documentation update only.
+
+ 
+## Executor source-topology deliverable — 2026-12-30T15:49:31Z — current Main-default caller sequences
+
+This task-only continuation fills the packet's per-caller sequence deliverable using existing exact source blobs and the already-recorded Main /39 same-run receipts. This is source/design work only: no Main Notebook, runtime, provider, controller, Dataset, database, SQL, VK, PR or deployment action was taken. The FIOO sponsor role and INT-001's exclusive Main writer remain untouched.
+
+### Current placement matrix
+
+| Component | Required placement / interaction | Exact evidence | Disposition for Main 154177798 |
+|---|---|---|---|
+| Monitor, mounted Dataset and PostgreSQL | The monitor's normal Main cycle owns the single runtime. The current published zigomaro/rkb-pg-checkpoints Dataset is attached there; PostgreSQL opens within that kernel with TCP disabled and read-only SQL. | Main /39 pg_direct_open_receipt.json SHA-256 3ced41fe8c8434edd885ed03b022562de30ef53f0cf0b1261d95d92241ac254b: PostgreSQL 17.11, default_transaction_read_only=true, SQL exit 0 / 83 catalogue rows, Dataset/DB mutations 0 (Slack runtime report 1798643284.837069). | Dataset attachment and read-only PG startup are proven for /39; successful CLI search, checkpoint bytes/SHA and end-to-end acceptance are not. |
+| Provider-neutral RKB CLI | A local child process in the Dataset-bearing kernel. The Gemini/Gemma handler resolves rkb_pg_search_cli.py next to its own source and starts it using the current Python executable. The CLI connects locally to the rkb database as rkb_reader and returns a bounded evidence envelope. | RKB PR #8 handler blob 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae, lines 88–109; shared CLI blob 6b3d8db338f70c4cfd0751d0ca2b935998d036ed, lines 94–100, 140–158 and 161–176. | Source contract is exact. Main /39 invoked the OpenCode path but returned TimeoutError with evidence=[]; no successful Main CLI passage envelope was read back. |
+| OpenCode caller | The native OpenCode tool/plugin uses the same local CLI JSONL contract and correlates each result by its generated invocation_id; the result is returned to the calling OpenCode turn. | Native plugin source blob b14b43d37b3e885f5b20e80c70c7809213786348, lines 107–121 and 154–203. PG Lab v25 has an accepted same-turn result; Main /39 receipt 2b9e263e6a7c14ec150c1e6bacbddbde0652a677db11896646d3baa9cff53028 shows tool discovery/invocation but a timeout and empty evidence. | PG Lab component path proven; Main same-turn result not accepted. The timeout's exact slow stage remains UNKNOWN. |
+| Gemini / hosted Gemma native handler | The handler must execute in the same Main kernel filesystem/runtime as the mounted Dataset and adjacent CLI. It receives an injected GoogleAIClient; it does not create a second SDK client/controller or a remote CLI gateway. | Candidate RKB handler blob 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae, lines 31–42, 88–109 and 117–188; PR #8 remains OPEN/DRAFT/UNMERGED. | Source/mock contract only; handler is not proven integrated or live in Main. |
+| Existing GoogleAIClient / shared controller | Construct the existing client inside the Kaggle runtime with its strict Supabase limiter client and existing SecretsProvider; the client performs provider inference/accounting through its ordinary shared lifecycle. The controller/ledger backend may remain external; the CLI/PostgreSQL boundary does not. | Existing Kaggle consumer precedent, blob c0d1129978ef8d3804b422e08494f66b67e0b26e, lines 1488–1490 and 1561–1567. Structured client candidate blob dba3f62b5441fefd5b61a6a83a2139daf1c61472, lines 146–150, 1590–1619 and 3215–3286. | Existing source and sibling Kaggle placement precedent are proven; this does not prove Main currently imports/configures it or that a model is eligible there. |
+| Gemini / Gemma provider | Standard Gemini GenerateContent and hosted Gemma GenerateContent are independent outbound provider calls made by the existing client. The handler/CLI/PG remain local to Main; no provider-side process must mount the Dataset. | Shared client candidate resolves model names and makes the SDK GenerateContent call at blob dba3f62b5441fefd5b61a6a83a2139daf1c61472, lines 2971–3044; existing client call/accounting boundary is reused. | No Main Gemini or Gemma request has been made; model route, alias eligibility and same-turn outputs remain UNKNOWN until FIOO-008's ordinary calls. |
+| Safe accounting evidence | Ordinary provider calls produce the redacted reservation, mark-sent, provider result, finalize and usage/accounting evidence. No standalone readiness endpoint, credential inventory or preflight reservation is needed. | Current producer-first correction in this packet and parent FIOO-001; shared client blob above; ordinary google_ai.reserve_ok / google_ai.call_ok evidence is read only after FIOO-008's calls. | Product-generated; not an owner-supplied input. Not yet produced for Main because FIOO-008 has not run. |
+
+### Caller sequence — OpenCode native tool
+
+    Main monitor / OpenCode host
+      -> OpenCode model turn
+      -> native RKB tool/plugin
+      -> local shared RKB CLI
+         request: query, source_ids, invocation_id
+      -> PostgreSQL on Main Dataset (rkb_reader; read-only)
+      <- evidence envelope: passages, source IDs, locators, provenance, same invocation_id
+      <- correlated native tool result in the same OpenCode model turn
+      -> final OpenCode model response
+
+Evidence status: this is the target path already accepted in PG Lab v25. In Main /39, Dataset attachment and PostgreSQL startup passed, and the OpenCode native tool was discovered/invoked, but the same-run result was TimeoutError, evidence=[], with the separate CLI receipt JSONL at 0 bytes. Therefore the final Main result and same-turn return are not proven for Main. Do not equate PG Lab's accepted component result with Main acceptance, and do not infer the exact timeout phase from the blank reason.
+
+### Caller sequence — standard Gemini GenerateContent
+
+    Main monitor cycle
+      -> local Gemini native handler
+      -> existing GoogleAIClient.generate_content_structured_async (tool declaration)
+         -> shared controller: reserve / validate policy
+         <- redacted reservation metadata
+         -> existing SecretsProvider resolves selected secret (value remains opaque)
+         -> shared controller: mark sent
+         -> Gemini GenerateContent request
+         <- function call + opaque original candidate Content + usage
+         -> shared controller: finalize attempt / usage
+      <- ordered function call and original candidate Content
+      -> adjacent shared RKB CLI via local subprocess
+         request: query, source_ids, invocation_id
+      -> Main Dataset PostgreSQL, local read-only search
+      <- actual passages, source IDs, locators and provenance
+      <- correlated CLI result with matching invocation_id
+      -> GoogleAIClient second generation with original candidate Content + function response; tools NONE
+         -> ordinary shared-controller lifecycle for this provider request
+         -> final Gemini GenerateContent request
+         <- final text + usage
+      <- final same-turn result plus correlated CLI evidence
+
+Source contract: the structured client method delegates to the same internal GenerateContent request core and captures ordered function calls plus the original first-candidate Content (blob dba3f62b5441fefd5b61a6a83a2139daf1c61472, lines 1613–1619 and 3215–3286). The RKB adapter validates that the opaque candidate Content exists, invokes the adjacent CLI with subprocess.Popen, matches invocation_id, returns the function response with the original Content unchanged, and performs one tool-disabled final generation (blob 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae, lines 88–109 and 129–183). The existing Kaggle consumer pattern constructs the strict limiter and GoogleAIClient with SecretsProvider in the same runtime (blob c0d1129978ef8d3804b422e08494f66b67e0b26e, lines 1488–1490 and 1561–1567).
+
+Evidence status: source/mock topology only. RKB PR #8 is OPEN/DRAFT/UNMERGED; the structured GoogleAIClient candidate in events-bot-new PR #1168 is OPEN/non-draft/UNMERGED. No standard Gemini Main request, same-turn CLI result, Main reservation/call/finalize receipt or provider usage readback exists yet.
+
+### Caller sequence — hosted Gemma GenerateContent
+
+The hosted Gemma path uses the same local placement and adapter sequence, but it is a separate provider-specific request and acceptance record. The selected model resolves through the existing GoogleAIClient to the hosted Gemma route; the request still uses the shared reservation/mark-sent/provider/finalize lifecycle. Its native function call is correlated to a new CLI invocation_id; the exact original candidate Content is forwarded unchanged with the correlated function response; the final tool-disabled generation returns to that Gemma turn. It must not be inferred from a Gemini success.
+
+    Main monitor cycle
+      -> local hosted-Gemma handler
+      -> existing GoogleAIClient structured GenerateContent
+         -> shared controller: reserve / validate policy
+         -> existing SecretsProvider resolution; mark sent; hosted Gemma GenerateContent
+         <- function call + original candidate Content + usage
+         -> shared controller: finalize attempt / usage
+      <- structured function call and opaque candidate Content
+      -> adjacent shared RKB CLI via local subprocess
+         request: query, source_ids, invocation_id
+      -> Main Dataset PostgreSQL, local read-only search
+      <- actual passages, source IDs, locators and provenance
+      <- correlated CLI result
+      -> original candidate Content + function response; tools NONE
+      -> existing GoogleAIClient final hosted Gemma GenerateContent
+         -> ordinary shared-controller lifecycle
+         <- final text + usage
+      <- final same-turn result plus correlated CLI evidence
+
+Evidence status: not live-tested in Main. The same candidate adapter contains the model-parameterized handler contract, and the existing Kaggle consumer demonstrates an in-runtime Gemma client construction. There is no hosted Gemma Main request, same-turn evidence result, or controller receipt yet.
+
+### Source-level decision, rejected alternatives and exact remaining work
+
+- Selected H1 remains the minimum supported design: OpenCode, standard Gemini and hosted Gemma each use their native caller interface; each invokes the one shared provider-neutral CLI in the Dataset-bearing Main runtime and receives the actual correlated result in its own model turn. The two Google callers reuse the existing in-process GoogleAIClient and shared controller. The PostgreSQL Dataset and local CLI are not moved to DevCoveer or a second kernel.
+- The handler's local Path(__file__).with_name("rkb_pg_search_cli.py") + subprocess.Popen boundary means the native handler and CLI need the same local runtime filesystem as the mounted Dataset. The provider endpoint and shared accounting backend remain remote services reached through the existing client; no separate remote CLI service is implied.
+- Rejected: remote CLI gateway, MCP/HTTP/socket bridge, second Google client/controller/limiter, provider-specific search implementation, Dataset copy, standalone readiness artifact, separate reservation/preflight or secret inventory. The current source path already covers the calls; these additions have no observed missing mechanism to solve.
+- Main runtime evidence remains bounded: /39 proves Dataset attachment and read-only PostgreSQL startup only. The OpenCode search returned a timeout with no evidence; Main checkpoint/SQLite bytes and SHA were not obtained; Gemini/Gemma were not run. PR #8 and PR #1168 source remain unmerged candidates. No line in these diagrams upgrades these UNKNOWNs to accepted runtime facts.
+- Producer-first evidence: the ordinary standard Gemini and hosted Gemma requests owned by FIOO-008 produce the safe alias/model/quota/reservation/call/finalize/usage evidence in the same Main run. Read back those records together with each same-turn CLI result. Do not add a separate preflight reservation or ask for an owner-supplied artifact.
+- Next executable dependency: INT-001 attempt #3 is the single staged Main implementation attempt (request/workspace key f3cda9d1-1b64-47ac-9fe5-7b6e4a8f3c12, Source Handoff src_839563529940d90270396895, Launcher job 96f7eb76-e52b-46b1-9bbf-0ee027849892). The latest authoritative Slack read at 1798645484.755799 records it claimed at 2026-12-30T15:44:01.987Z, but execution=not_started, chat_id=null, and no task-specific child claim. This is not a delivered/model-started child and not acceptance; preserve it and do not resend/poll from FIOO-005. FIOO-005 remains BLOCKED until INT-001 has terminal same-run Main acceptance and explicitly releases its writer. Then requalify the exact integrated handler/client/CLI pins and Main call results; FIOO-008 owns the two live provider turns.
+- No new task is justified: the source and mock contracts already exist in FIOO-002/FIOO-003 and the parent FIOO-001; the missing live outputs are produced by INT-001 and FIOO-008. No external owner input/permission is required.
+
+No code or tests were run in this continuation. No Notebook, Kaggle, provider request/reservation/spend, secret read, controller/ACL, Dataset/DB/SQL, VK, PR, branch, merge, deployment or root-worktree mutation occurred. The investigation remains BLOCKED on the existing INT-001 producer/one-writer prerequisite; this source-topology deliverable does not claim FIOO-005 DONE or overall product acceptance.
