@@ -605,3 +605,44 @@ The common method is straightforward: establish what happened; trace execution t
 - No additional task-executor behavior restrictions, statuses, queues, retry mechanisms, timers or coordination infrastructure were introduced by the final simplification.
 - The post-change behavioral evaluation remains pending: prompt readback is not evidence that subsequent executor behavior improved.
 
+
+
+
+### ORG-004 post-change evaluation progress — 2026-12-30T21:35:53Z
+
+**Disposition:** still PENDING; first qualifying post-change exposure recorded, **1/3 completed windows and 1/3 real classification exposures**. No retention/success conclusion yet.
+
+- Task-goal window `e477935c-7ed4-4502-a538-24cf3d7a7d0d` started at `2026-12-30T21:06:03.132Z` and finished at `2026-12-30T21:15:15.340Z`; task result Slack `1798665299.370549`.
+- Its result identified the prior Main `/42` native same-turn `TimeoutError` / `evidence=[]` as an unresolved execution failure, not proof of an external/provider block. With attempt #4's writer released as stale, it treated INT-001 as READY, performed the exact guarded reservation/dispatch and staged a fresh isolated handoff. It did not claim a code fix or acceptance.
+- Canonical evidence: guarded registry commit `04ef174c69b4db4d09798864c6a12baebfac254b`; child dispatch job `75bbdba1-5241-41d4-9fa8-bf0c6adf36a2`; handoff operation `op_fcccb90fae51183584a93bbe`; handoff `src_eb95022ed632e48d0fde1df0`; exact base `f6d01b90d0dd8d9d151fe358c6fbdff5cc52d7dc`; clean, empty-patch readback. The parent result records no Notebook edit, regression test, push or runtime attempt.
+- This is a conforming classification/dispatch exposure, but its primary window outcome is HANDOFF_ONLY. It does not show that the corrected rule produced a verified implementation result. Keep evaluating until at least three completed task-goal windows and three genuine failure/status-classification exposures; preserve writer, safety and no-duplicate-operation guardrails. No task-goal prompt edit is made.
+
+---
+
+## SIG-005 — Launcher model-complete windows lack task-result readback in the authorized active thread
+
+**Status:** REPEATED OBSERVABILITY / CLOSEOUT SIGNAL; root cause UNKNOWN; not yet confirmed as an instruction defect. No prompt change.
+
+**Observed:** review window `ddde5aa8-be33-4c10-83ae-66e7be549bc8`, 2026-12-30T21:35:53Z UTC.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Affected process:** durable task-result closeout and independent verification of recurring windows.
+
+### Exact evidence
+
+- The target-only Launcher activity log at `2026-12-30T21:35:53.125Z` returned rows with exact `related_id=rkb-comments-tasks`.
+- Three independent jobs reported `model_status=done` and `execution=done`, each with model start/finish and a Launcher report marker:
+  - `07f56614-a42c-4d57-9328-29feeecc2620`: model `20:46:53.960Z → 20:53:30.520Z`; report marker `20:46:48.868Z`.
+  - `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4`: model `20:57:22.321Z → 21:04:22.434Z`; report marker `20:57:22.321Z`.
+  - `d3cae0b8-e3b1-4cc4-9429-23dc179d1cc2`: model `21:18:04.699Z → 21:22:20.421Z`; report marker `21:18:01.544Z`.
+- Incremental read of the specifically authorized thread `C0C8RT9JB2P / 1798468236.395289`, after watermark `1798662722.958159`, returned only the task result for `e477935c-7ed4-4502-a538-24cf3d7a7d0d` and its child claim/CHANGE START (`1798665299.370549`, `1798665441.339429`, `1798665445.556379`); `has_more=false`. No task-specific terminal result or canonical task readback for the three model-complete jobs was present in that authorized evidence stream.
+- These three jobs therefore remain unclassified and excluded from the completed-reviewable denominator. Do not infer their task IDs, outcomes, absence of product work, or failure from the missing thread records. Their window states for this review are INCOMPLETE / missing authorized terminal result and readback.
+
+### Causal assessment and counterargument
+
+The repeated gap prevents reliable task-graph attribution and outcome scoring even though Launcher reports model completion. The current task-goal prompt already requires every window to leave a durable task RESULT/HANDOFF in this same thread with exact task, artifact and verification evidence. Therefore the evidence does not justify adding another closeout instruction or changing the prompt.
+
+Possible causes remain UNKNOWN: result routing/thread migration, a report not delivered to this thread, or execution windows that closed without the required task-specific record. The strongest counterargument is that the results may exist in another thread or channel after a working-thread transition; the review is not authorized to search alternate threads or infer content. This is an evidence-stream gap, not proof that the underlying product actions did not occur.
+
+### Next observation
+
+At the next review, compare newly model-complete exact-related Launcher rows with the same authorized thread after this watermark. Reconcile any late matching result only when exact job ID and canonical artifact/readback are present. Keep the unreported jobs unscored; do not poll their chats, search unrelated threads, or change task instructions based on this signal alone.
