@@ -1,3 +1,12 @@
+CURRENT OVERRIDE — 2026-12-30T17:43Z — RKB-MAIN-006 source-pin and registry sync complete
+
+RKB-MAIN-006 is `IN_PROGRESS / NOTEBOOK_CODE / P0`. Child task claim Slack `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`; Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, model progress last reported `2026-12-30T17:42:12.283Z`. Child has pinned exact Main Notebook `rkb-vk-comments-monitor.ipynb` (412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`) in exclusive handoff `src_6990858ac94ddb5de9918270`, base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`. Child is still auditing the callback/audit schema before the first edit; no code/test result yet.
+
+Canonical registry updated after this source-pin packet: `docs/operations/IMPLEMENTATION_TASKS.md` commit `6d9da2de64f76185511b08272b21f538ae38c7fa`, fetched-back blob `71e0cc870507ac6dd9420a6adfbfe29d79ef8864`, exact row `IN_PROGRESS`, includes child claim/CHANGE START, job/chat, source SHA/digest and packet pointer. Packet commit `d6f45627d733b7574995e779fa3758421efc131a`, blob `05fcd1881d8c001e8ec523a4571cf853bdda289e`; Worklog append commit `a7387dee461aa6c01a1bb1ec90d546a71f163b34`, blob `47d6451bb65ffe60d6608f733d7e3af1ced743fa`.
+
+Main /40 remains terminal error and is not retried. No changed-version Main push/run, provider request, DB/Dataset/VK mutation, PR merge or deployment. Product acceptance remains open; `goal_done=false`.
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:42Z — RKB-MAIN-006 child CHANGE START and exact Main source pin verified
 
 Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; START/claim Slack `1798652169.550629`. Child task-specific claim `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`. Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, desktop/Маяк; execution is underway.
