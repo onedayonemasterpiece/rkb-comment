@@ -5,7 +5,7 @@
 **Normalized problem:** The product needs a reviewable shortlist that shows the exact original post (text and permalink) beside an evidence-backed proposed comment, and a distinct reply candidate attached to a specific existing comment.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
+**Status:** BLOCKED — the field-level contract and artifact mapping are documented below; the required read-only export/zero-VK-write acceptance test needs one real target `verified_post` plus an identity-preserving nested-comment read receipt from VK-001. Preserve all prior Launcher IDs below; no new child dispatch.
 **Role sponsor:** Global Driver (product-value and end-to-end integration accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-VK-001, RKB-PG-001, RKB-EXP-001 (FQO/measurement), RKB-FIOO-001, RKB-LIVE-001  
@@ -108,3 +108,45 @@ Exact original job `f0a837b6-8a93-4898-bc78-938c54481373` now returns delivery `
 ## Reverse-planned implementation successor — 2026-12-30
 
 DRAFT-002 is registered as conditional DRAFT. It depends on this packet's post/reply field and review contract, SCREEN-001 and VK-002's exact reply-target identity. It must create real post-level and reply-level drafts with latest-Dataset evidence, run changed Notebooks in Main 154177798 and PG Lab 155273942 as applicable, debug generation/persistence in Kaggle and independently read back both records. No VK publication.
+
+
+## Investigation result — 2026-12-30 — artifact-backed post/reply contract
+
+**Current disposition:** BLOCKED only at the missing real target post/comment fixture required to exercise the read-only export and zero-write acceptance test. This is not a request for a new Launcher attempt. Existing attempts and their IDs remain in the reconciliation history above.
+
+### Exact Main artifact evidence
+
+Read-only official DevCoveer CLI:
+- Project/cwd: `rkb-comment` / `/home/dev/projects/rkb-comment`; authenticated profile `zigomaro`.
+- Command: `kernels output zigomaro/rkb-vk-comments-monitor/37 --file-pattern '^(preview-outbox|triage-audit)\\.json$' --path .rkb-draft001-readback`; exit 0.
+- Inner run: `rkb-vk-monitor-20261227T163630Z`; embedded source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`.
+- `preview-outbox.json`: 24,285 bytes; SHA-256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`.
+- `triage-audit.json`: 148,403 bytes; SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`.
+- Run log: 4,564 bytes; SHA-256 `cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f`; states candidate_count=4 and “No VK comments or posts were sent.”
+
+The exact outbox contains four **post shortlist** records. Each has `candidate_id`, native `owner_id/post_id`, `permalink`, full `original_text`, attachments, `published_at`, `source_title/source_type`, and nested OpenCode decision/reason/model/query data. All four have `comments: 0`; complete searches of the outbox and audit found no target handle `eto_koenig` or title «Это Кёниг». Their nested `rkb_screening` is unavailable with reason `local_rkb_reader_not_bound`.
+
+Complete content searches over both JSON outputs (172,688 bytes) found no `draft_comment`, `draft_reply`, `comment_id`, `reply_to_comment`, `parents_stack`, `rkb_sources`, `source_receipt`, `captured_at`, or `source_method`. Thus the current emitted output is neither a post draft nor a reply candidate and carries no RKB passage/source/page proof. Do not label these four candidates owner-reviewable or synthesize missing drafts.
+
+### Field mapping and minimum contract
+
+**Post-level:** retain the existing `candidates` shape and reuse the post corpus fields already defined in `docs/research/corpus-schema.md`: `permalink`, `vk_owner_id/vk_post_id`, `published_at/captured_at`, `source_method/source_receipt`, `community`, `text_original`, `attachments`, `strategy`, `draft_comment`, `rkb_queries/rkb_sources` (citation, author, year, printed page, passage ID and exact support), `abstain_reason`, and `review_status`. The current outbox already supplies the native post key, link, full text and attachment references, but it does not populate the schema's capture receipt, draft text or RKB source fields. No additional post-level field or post review state is justified by this evidence; populate the existing contract.
+
+**Reply-level:** the existing post corpus schema and Main outputs have no comment identity, full comment text, reply-parent chain or reply draft. UR-017 and the exact observed absence justify one distinct `reply_candidates` collection in the review/export artifact while leaving the existing post `candidates` collection unchanged. It is a projection, not a new database table, queue or state machine. Minimum fields:
+- deterministic candidate identity derived from `(vk_owner_id, vk_post_id, comment_id)`, plus a link to the parent post `candidate_id`;
+- exact parent post identity, permalink and full original text for review context;
+- exact target `comment_id`, full `text_original`, `reply_to_comment` and `parents_stack` (never infer the target from `reply_to_user`);
+- the existing `source_method/source_receipt` semantics and original page parameters/completeness needed to know which thread was actually read;
+- `draft_reply`, strategy/value rationale, `rkb_queries/rkb_sources`, uncertainty and `abstain_reason`;
+- reuse the existing `review_status` vocabulary; do not add a reply-only state machine or treat “owner approved” as permission to publish (UR-009 still requires a separate explicit owner command).
+
+**Review presentation:** show post drafts and reply drafts as distinct items. A post item places exact full post text/permalink/native IDs beside proposed comment and its actual RKB excerpt, source/passage ID, printed page/locator and provenance. A reply item additionally places the exact target comment ID/full text and parent/thread chain beside the proposed reply and the evidence supporting that reply. Show uncertainty and abstention plainly. The current review path has no publish operation.
+
+### Hypothesis, counterargument and discriminator
+
+- **Supported hypothesis:** post-level identity/text is already present in the Main preview record; the persisted post corpus schema already defines draft and RKB-evidence fields, so no additional post fields are needed.
+- **Observed gap:** those draft/evidence fields are not emitted in the inspected Main outputs, and there is no comment-level shape at all.
+- **Strongest counterargument:** this is one historical Main v37 run, its four posts are from other communities, and it does not prove what a future integrated runtime will emit. The absence claim is limited to these exact output bytes and the canonical schema.
+- **Cheapest next test:** when VK-001 supplies one real target `verified_post` plus a nested-comment read receipt with exact IDs/text/parent chain and pagination completeness, exercise the read-only exporter with real RKB source evidence; assert exact post permalink/full text/proposed text, exact reply comment linkage and source/page/provenance, and zero VK writer calls. Do not invent a fixture, comment, citation or proposal.
+
+No source or Notebook code was changed. No Kaggle push/run, provider generation, VK read/write, DB/Dataset write, PR, merge or deployment occurred in this investigation.
