@@ -50,3 +50,52 @@ Job 881530ec-e876-49fb-ba12-84b5d3621498 began at 11:33:20.449Z, after that prom
 ### Next observation
 
 Read only the new task-goal Slack messages and completed Launcher rows after this timestamp. Verify whether the post-intervention executor chose an immediately executable task (for example, existing v37 reconciliation under RKB-METRIC-001) and produced new raw/source evidence or a substantive blocker reduction. Do not poll Main /38 as part of this review. Do not change the prompt again until the intervention is evaluated or a decisive counterexample appears.
+
+
+## Entry 0002 — post-intervention active-window observation; no completed post-change window
+
+**Observed at:** 2026-12-30T11:40:45.557709Z (latest new Slack message); Launcher snapshot 2026-12-30T11:40:37.895Z.  
+**Prior review watermark:** 2026-12-30T11:34:57.072Z / Slack oldest filter 1798630497.072000.  
+**Scope:** only persistent Goal rkb-comments-tasks, lane tasks; Launcher activity 180 minutes, filtered to exact related_id=rkb-comments-tasks. No full-thread replay.
+
+### Goal and prompt readback
+
+- Goal ID and lane unchanged: rkb-comments-tasks / tasks; interval 8 minutes; device desktop; enabled=true; state=active; run_count=7; done_at=null.
+- Status readback updated_at=2026-12-30T11:33:17.459Z; next_launch_at=2026-12-30T11:41:17.459Z; lane last_job_id=5ae233d4-61a2-4208-9016-8a378771e606.
+- Saved prompt length=15,375 characters, matching the revision recorded in Entry 0001. No prompt write was made; no Goal metadata changed.
+
+### Exact related Launcher activity
+
+The bounded activity response contained seven records with related_id exactly rkb-comments-tasks: the same five completed pre-intervention jobs already listed in Entry 0001, plus the active post-intervention job and the next preloaded job. No additional completed task-goal window appeared after the prior watermark.
+
+| Job | Scheduled | Created / claimed | Model start | Model finish | State at observation |
+|---|---|---|---|---|---|
+| 881530ec-e876-49fb-ba12-84b5d3621498 | 2026-12-30T11:32:15.753Z | created 11:24:36.131Z; claimed 11:24:45.151Z | 11:33:20.449Z | UNKNOWN | status=sent; model_status=started; execution=started; INCOMPLETE |
+| 5ae233d4-61a2-4208-9016-8a378771e606 | 2026-12-30T11:41:17.459Z | created 11:33:33.886Z; claimed 11:33:45.279Z | UNKNOWN | UNKNOWN | status=claimed; execution=not_started; preloaded, not yet due; INCOMPLETE |
+
+For 881530ec-e876-49fb-ba12-84b5d3621498, reported_at=11:33:17.459Z; exact delivery timestamp=UNKNOWN; model_work_ms=437,446, browser_action_ms=512,308 and elapsed_ms=961,764 at the 11:40:37.895Z snapshot. These are an active snapshot, not terminal durations. No status polling was performed after observing it active. For 5ae233d4-61a2-4208-9016-8a378771e606, delivery/model start/model finish remain UNKNOWN; it was scheduled for 11:41:17.459Z, later than this observation.
+
+### New task-thread evidence and canonical readback
+
+Only new Slack messages after the watermark were read:
+
+- 1798630542.708749 — task claim for RKB-METRIC-001, continuation/takeover after stale evidence. It identifies immediate work on the existing v37 readback/worktree/source and explicitly says not to launch or duplicate /38.
+- 1798630771.238129 — progress: accepted v37 raw JSON artifacts and v37 and /38 Notebook source pulls were re-read and SHA-verified; eight triage_error records and ten local_rkb_reader_not_bound rows were identified; four preview candidates mapped to keep but still lacked RKB screening evidence; RKB_LOCAL_SEARCH=None returns before search; the protected SQLite checkpoint path returned secret_path and was not bypassed. The message says canonical packet/registry evidence update is being completed.
+- 1798630845.557709 — separate Global Driver result for job fde03c5a-96ee-486c-8fbf-46c5f21567d5, not a task-goal Launcher record. It reports packet/worklog writes and relinquishes to the later task holder. This result is context only and is not credited to the rkb-comments-tasks window.
+
+Canonical main readback: IMPLEMENTATION_TASKS.md blob remains 16f0dcd021cdc1ae5b59c11fbaf676d21e47b695, unchanged from Entry 0001. RKB-METRIC-001 remains IN_PROGRESS; its immediate remaining work is the independent FQO denominator/quality review and a permitted resolution of the candidate_queue_pending_after_claim definition (otherwise preserve UNKNOWN). The current task packet blob read back as 8a0d3054327e342f91f024a013f10dc56f745244 and contains the expanded v37/v38 metric dictionary and raw reconciliation. The separate Global Driver result claims that packet write; it is not treated as an output of the still-active task-goal job.
+
+### Window classification and measures
+
+- **New completed windows after prior watermark:** 0. The only post-intervention execution observed, 881530ec-e876-49fb-ba12-84b5d3621498, is INCOMPLETE; the next job is only preloaded. Neither is scored.
+- **Substantive window share / value-bearing delivery rate:** N/A for this review increment (completed reviewable denominator=0), not 0%.
+- **Evidence completeness:** no terminal task-goal outcome to score. Its active progress has exact task ID, Slack timestamps and protected-boundary details, but no terminal result/readback attributable to this job.
+- **Task-graph movement attributable to this Goal:** no verified status/acceptance transition; registry blob and RKB-METRIC-001 status are unchanged. The packet currently contains richer evidence, but the available Slack record attributes its write to the separate Global Driver job, so it is not credited here.
+- **Wait/repeat waste:** no new completed WAIT_ONLY/STATUS_ONLY/HANDOFF_ONLY window. The active progress reports substantive raw/source reads and no repeated operation polling; because the window is incomplete, this is provisional, not a scored outcome.
+- **H1 exposure:** one provisional relevant exposure observed — the active task claim proceeds from existing v37 evidence and explicitly avoids launching/duplicating /38. Whether this fully exercises the changed same-window pivot rule remains provisional until the task-goal window terminates and its exact next action/result is known. Evaluation remains PENDING; completed post-change windows=0/3 and relevant exposures=1/3 provisional.
+- **Guardrails:** no duplicate /38 launch or cancellation is reported; the denied checkpoint path was not bypassed. No VK/DB/Dataset writes are reported. A possible overlap in the timing of the separate Global Driver packet update versus the task-goal takeover cannot be reconstructed from available timestamps; overlapping writers=UNKNOWN, not asserted zero.
+- **Review overhead/displacement:** exact review-job work time is not measured in the permitted target-only activity slice; no evidence of task-goal schedule displacement was observed. Overhead=UNKNOWN.
+
+### Next observation
+
+Keep H1 pending and make no further prompt change. At the next review, inspect only new messages after Slack timestamp 1798630845.557709 and exact related_id=rkb-comments-tasks activity. Score 881530ec-e876-49fb-ba12-84b5d3621498 only after its terminal execution is independently visible; then continue until at least three post-change completed windows and three genuine decision-rule exposures are available. Do not poll the active job or infer its final outcome.
