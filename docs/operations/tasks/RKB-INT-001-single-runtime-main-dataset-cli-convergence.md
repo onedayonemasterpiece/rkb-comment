@@ -1,3 +1,25 @@
+## CURRENT OWNER DECISION — 2026-12-30 — Main is the default integration target; no owner-choice gate
+
+The owner's instruction in the current `rkb-comments-tasks` window resolves the target direction: use Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` as the default implementation target because it already owns the monitor/crawler and resumable SQLite/checkpoint/outbox state. Do not pause this task for another Product Value Owner selection or treat the old selection request below as a prerequisite. Re-evaluate the target only if fresh technical evidence proves Main infeasible or the owner explicitly changes the product direction. This target direction is not integrated-runtime acceptance and does not relax any safety, one-writer, technical-input or same-run acceptance requirement.
+
+### Current source/input qualification (read-only evidence, 2026-12-30)
+
+- Official Kaggle CLI, project `rkb-comment`, profile `zigomaro`: Main kernel status returned `KernelWorkerStatus.COMPLETE` (exit 0). A read-only `kernels pull` fetched the exact current source; file SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`, 282,422 bytes; bounded local read reported `changed_during_read=false`. This is a source pin, not a new run or proof of retrieval integration.
+- Main `kernel-metadata.json` SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`, 735 bytes. It identifies kernel `154177798`; `dataset_sources` currently contains only `zigomaro/rkb-vk-comments-key-26122416448f1c3e`, `zigomaro/rkb-vk-comments-secret-26122416448f1c3e`, and `zigomaro/rkb-vk-comments-state-26122416448f1c3e`; `kernel_sources=[]`. Thus the latest RKB PostgreSQL Dataset and a CLI source package are **not currently attached** to Main.
+- The current official CLI listing for `zigomaro/rkb-pg-checkpoints` includes `pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob` (9,315,246,080 bytes), `journal-control.json` (1,871,842,809 bytes), `journal-delta.json` (189,262,373 bytes), `base-manifest.json` (2,769 bytes) and `source-control.json` (19,478 bytes); listing timestamps are 2026-12-28 19:43:56–19:46:03. Dataset slug and named files are pinned; no local blob download or Dataset mutation occurred. The listing does not supply an independently verified file SHA or numeric Dataset version, and neither is invented here.
+- A read-only pull of PG Lab kernel `155273942` returned Notebook SHA-256 `5f2b88874a32d312008ec46f2a03a89b7d0148f3a76bab01cd8690a903bba49b` (113,685 bytes) and metadata SHA-256 `96ba55989bbff5b5431dacf2ebb7947b345a9578062649493e8f61814a6e6f37` (594 bytes). Its metadata attaches `zigomaro/rkb-pg-checkpoints` and has `kernel_sources=[]`. This is a component reference only; it does not make PG Lab the target or prove monitor co-location.
+- Shared CLI source candidate: RKB Comments PR #6 remains OPEN / UNMERGED. Its current source branch HEAD is `09da12ccf41f67fffe9550505c9f4fe32f023d33`; `scripts/production/rkb_pg_search_cli.py` blob `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`; its pinned focused test passed 19/19. The CLI imports existing `regional_knowledge.kaggle_protocol`, `regional_knowledge.kaggle_search`, `psycopg` and the existing BGE worker; these imports are not yet proven in Main.
+- Native OpenCode adapter candidate: RKB Comments PR #12 remains OPEN / UNMERGED. Exact head `b30f61de30f94c252bd37225432c92ee47c5179f`; plugin blob `b14b43d37b3e885f5b20e80c70c7809213786348`; focused native suite previously passed 2/2 in PG Lab v25, not Main. It requires the existing CLI path/environment and does not prove Main same-turn execution.
+- Upstream package candidate: RKB-PG-005 records regional-knowledge-base PR #998 head `016bbfba7afe01b2767ca1416e902951b0a287c5`, still OPEN / UNMERGED / undeployed; actual wheel `regional_knowledge_base-0.1.0-py3-none-any.whl`, 1,144,414 bytes, SHA-256 `87385accc695cad66e9b7126ab6d039e2d0799d08abb9c8fd6acaf6ff4dfb701`; existing CI passed 4,644 tests on each of Python 3.12 and 3.13. This proves wheel packaging/import tests, not that the wheel is installed or importable in Main.
+
+### Readiness disposition
+
+Main is the default target and the target-selection/owner-vote gate is removed. `RKB-INT-001` remains DRAFT because exact source candidates and the Dataset identity are not the same as a compatible, ready Main runtime input: Main currently has no `rkb-pg-checkpoints` Dataset attachment; same-runtime importability of `psycopg`, `regional_knowledge`, `rkb_reader` and the BGE worker is UNKNOWN; Main's installed OpenCode CLI/plugin runtime and its ability to perform the native same-turn call are not proven. The next actionable prerequisite is a bounded Main-specific dependency/launchability qualification using existing authorized, redacted/runtime-source evidence, then a changed Notebook candidate that attaches the Dataset and carries the pinned CLI/adapter inputs. Do not re-run the unchanged Notebook, copy the PostgreSQL blob to DevCoveer, infer a live PASS from PR/CI/mock/PG-Lab receipts, or start provider requests. FIOO-008 remains the separate owner of Gemini/Gemma live same-turn eligibility/proof for this same Main target.
+
+No code, Notebook, kernel, Dataset, database, SQL, provider, VK, secret, PR, merge or deployment mutation was performed during this qualification. The temporary source pulls are read-only source evidence only.
+
+---
+
 ## CURRENT OWNER GRAPH CORRECTION — 2026-12-30 — INT-000 is the explicit runtime-selection predecessor
 
 RKB-PIPE-001 is DONE for architecture and stage contracts; it did not select the final kernel. RKB-INT-000 is DONE for the evidence-backed candidate comparison and recommends Main 154177798 first to preserve the existing monitor/crawler and resumable state; PG Lab 155273942 remains the proven retrieval baseline. The Product Value Owner's explicit final-kernel selection is still pending. RKB-INT-001 remains DRAFT until the owner records the selected kernel and exact compatible source/Notebook/Dataset pins are available.
@@ -18,7 +40,7 @@ RKB-PIPE-001 is DONE for the architecture/investigation deliverable. It establis
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** DRAFT — PIPE-001 architecture is accepted, but no final kernel is selected. Do not dispatch until one supported kernel and its exact compatible source/runtime inputs are confirmed.  
+**Status:** DRAFT — Main kernel 154177798 is the default integration target by current owner direction; no additional owner selection is required. Do not dispatch until the Main-specific Dataset/package/import inputs, one-writer state and execution prerequisites are technically qualified.  
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
