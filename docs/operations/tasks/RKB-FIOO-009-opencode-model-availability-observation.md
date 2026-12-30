@@ -4,7 +4,7 @@
 **Problem Key:** `inference.opencode.kaggle-egress-model-availability`  
 **Task type:** `INVESTIGATION`  
 **Priority:** `P0`  
-**Status:** `READY`  
+**Status:** `IN_PROGRESS`  
 **Role sponsor:** FIOO  
 **Parent:** `RKB-INT-001` (`product.single-runtime.dataset-postgres-shared-cli.native-callers`)  
 **Related task:** `RKB-MAIN-004` (native OpenCode tool contract; supporting-code acceptance only)  
@@ -68,9 +68,40 @@ A catalogue entry, a connected flag, a free label or a tool-call capability flag
 - If no ordinary value-bearing Main run has occurred yet, keep runtime qualification open and identify the exact next product-generated observation; do not mark DONE or claim a permanent region block.
 - Any future Main Notebook change, push/run/debug and same-run output readback remain under the separate INT-001/Global Driver task scope. FIOO remains sponsor/accountability owner; this task executor does not take the FIOO role.
 
-## Initial candidate assessment — before execution claim
+## 2026-12-30 — task-window execution evidence
 
-The current DevCoveer catalogue exposes `opencode/mimo-v2.6-flash-free` and `opencode/deepseek-v4.1-flash-free` as free, tool-call-capable candidates; their runtime health and actual Main/Kaggle regional availability were not yet verified at this packet revision. `opencode/big-pickle` is the model observed failing in `/40`. Re-query the catalogue after the task claim and record the actual response fields; do not promote a candidate based only on this initial read.
+**Window/job:** `57860eec-1139-49b8-9140-8bf3dfae5362`  
+**Task claim:** Slack `1798650330.398919` in thread `C0C8RT9JB2P` / root `1798468236.395289`.  
+**Registry at claim:** main blob `f325e5ebc23354dba61731a736a653dabb9dd054`.  
+**Packet at claim:** blob `27a06f753e029f7d710a98e61569d9e39d7f55fb`.  
+**Elapsed time:** UNKNOWN; no reliable start/end pair was returned by the catalogue source.
+
+### Chronological trace
+
+1. **START / selection.** Selected this newly registered P0 INVESTIGATION because Main `/40` terminated at the OpenCode provider step and exact provider/model availability was now the earliest unresolved discriminator for the required OpenCode caller. RKB-INT-001 remained BLOCKED after the terminal /40 result. No repeat of /40 was considered.
+2. **Ownership / executability.** The new task had no prior task-specific claim or writer. Global Driver had explicitly relinquished Main scope at Slack `1798649853.680019`. A separate FIOO sponsor-role holder started at Slack `1798650123.708029`; this window did not take that role and did not issue provider requests or touch Main. Task-only claim was posted at Slack `1798650330.398919` after the scope check.
+3. **Read-only catalogue check.** After the claim, called the supported DevCoveer OpenCode model catalogue with both `verified_only=false` and `verified_only=true`. Both calls returned `status=ok`, `count=96`, `probesPerformed=false`, `verifiedAt=null`, and warning: `Inference-verification receipt is unavailable; live catalogs remain visible.` The `verified_only=true` response therefore did not provide a verified subset.
+4. **Candidate matrix.** The catalogue reported these nine entries with `free=true`, `capabilities.toolcall=true`, `catalogStatus=active`, `availability=connected_catalog_active`, `providerConnected=true` and `taskRoutingReady=true`:
+   - `opencode/big-pickle`
+   - `opencode/deepseek-v4.1-flash-free`
+   - `opencode/flint-v1.1-free`
+   - `opencode/hy4-flash-free`
+   - `opencode/iceman-free`
+   - `opencode/mimo-v2.6-flash-free`
+   - `opencode/muse-ember-1.1-free`
+   - `opencode/nemotron-3.5-lightning-free`
+   - `opencode/nemotron-3.5-super-vl-free`
+5. **Decisive observation.** For every candidate, `verifiedAt=null`, `runtimeHealth.currentRuntimeStatus=unknown`, last success/failure timestamps were null, and attempt/success counters were zero in the reported 1h and 3h windows. Thus none is runtime-qualified by this catalogue. The catalogue cannot distinguish which candidate is region-available; no evidence-based ranking is possible from these fields.
+6. **Decision / rejected paths.** Retain the exact `big-pickle` 403 as a failure in Main `/40`, not a permanent OpenCode/model or country-wide block. The strongest counterargument is the provider's explicit “not available in your country” response; that establishes rejection for this exact request context, but not for other models or later Kaggle egress contexts. Do not select `mimo` or `deepseek` as “available” from catalogue flags alone. Do not send a local/standalone inference request, create a no-op Kaggle run, retry /40, or add fallback/rotation logic.
+7. **Verification / outcome.** This task window independently verified only the catalogue metadata response. It did not perform inference, a native function call, a shared CLI invocation, a Kaggle operation, a Notebook edit, a DB/Dataset write or any VK action. Same-turn passage/source/page/provenance acceptance remains UNKNOWN.
+8. **CLOSE / next action.** RKB-FIOO-009 remains `IN_PROGRESS`, with the candidate matrix and the exact missing proof recorded. On an already-justified, value-bearing Main product cycle, capture the exact selected model, kernel version/run locator, provider outcome, native tool-call stage and same-run RKB CLI passage/source/page/provenance. Do not create an attempt solely for this measurement. The separate FIOO sponsor role remains with its current holder.
+
+### Evidence classification
+
+- **Runtime output:** Main `/40` log SHA-256 `ab307de560ba7c4cd5938d006059af1c603378e8bd28cdd9103186073e185321`; model inventory artifact SHA-256 `ec635f3aca43dbaf5eee1550265fb266b697c09062f15de432d6b2216d96b8ce`.
+- **Read-only DevCoveer catalogue:** two calls after task claim; no model inference or provider probe was performed by the catalogue tool.
+- **Owner statement:** previous OpenCode runs existed; the `RegionError` first appeared in this observed run, and Kaggle may use different egress IPs. No IP value or independently captured egress identity was used.
+- **UNKNOWN:** which candidate will be accepted by the provider from the next Main egress context; whether it will issue the required native function call; actual same-turn CLI result.
 
 ## Execution and continuity
 
