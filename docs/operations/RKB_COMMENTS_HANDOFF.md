@@ -1,3 +1,26 @@
+## CURRENT OVERRIDE — 2026-12-30T22:33Z — INT-001 partial candidate provenance ambiguous; #7 needs_review
+
+Active coordination thread: `C0C8RT9JB2P / 1798653918.246599`; predecessor root `1798468236.395289` remains archival.
+
+### Role ownership
+- **Global Driver / sponsor:** recurring comments window/job `b78e4a38-31f4-4252-969e-a9952211825f`; START/TAKEOVER `1798668474.804289`; latest substantive correction `1798669943.521709`. Owns sponsor review, Main Notebook integration/push/run/readback. No other role transferred.
+- **PG Steward:** separate short review window `e8681afe-8ccc-4f42-906b-d52b2cd169ec` claimed `1798669222.969519` and relinquished `1798669251.825859`; currently unheld, not taken.
+- **FIOO:** last explicit relinquish `1798663978.172299`; unheld, not taken.
+- **FQO:** last explicit relinquish `1798665931.990399`; unheld, not taken.
+
+### INT-001 / P0 task state
+- **Canonical task status:** IN_PROGRESS. No accepted source candidate, test receipt or Main runtime acceptance.
+- Original one-shot #6 job `ae0b0f4a-cd59-4b6f-9bf3-c10f121b1f1a`, chat `6b357d1e-76f8-83eb-aa39-9f340bc66215`, request key `rkb-int001-pg008-stage-timings-20261230T2128Z-06`, original task claim `1798667861.173449` / CHANGE START `1798667865.870209`, handoff `src_4b1295589d9901e5e7b4e37a`, base `a45bdd7aee1da3cf56c29c1cd29688b6876db82c`. Launcher remains SENT / model_status=started / execution=unconfirmed; last model report `21:52:53.866Z`.
+- Separate recurring task-selector window `4c0ca38e-1453-41bd-a99f-060f498db815` posted same-handoff takeover at `1798669397.007519`. The sponsor has issued STOP/preserve/no-push requests at `1798669639.981869` and `1798669943.521709`, because NOTEBOOK_CODE implementation must be executed by a one-shot Launcher, not directly by the recurring selector. A definitive CHANGE RESULT/relinquish is not visible.
+- Latest same-handoff compare `2026-12-30T22:29:18.939436Z`, `currentChangeCount=4`, `active=false/processScanComplete=true/cleanupSafe=false`: Notebook changed from /42 to 413,740 B / SHA-256 `5791c3a769cd63b087d05b408076dd22a50873b5e5f956f86a7e246bcc641ffb`; exactly matches an earlier attempt #5 candidate, so whether independently reproduced or copied is UNKNOWN. Metadata unchanged 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed`. Helper `tests/_apply_int001_stage_timings.py` 14,424 B / SHA-256 `4538ebbbfd9716bb3dc2c835f8b96062fb754b1971ad6a0d89327f54d6ce24496`; test `tests/test_rkb_main_cli_stage_timings.py` 11,961 B / SHA-256 `a0a50f4e4044bbf6eceb9018bb8e52385bb5e846d4228a7fe7624f0e0a7e6fdc` at compare.
+- Subsequent exact read_text at `2026-12-30T22:32:05.384641Z` showed test 11,877 B / SHA-256 `2bd6275bfa76e0aeac8e966c0417d4efe91b6b7ef4c969c0ed2bbe615444ca54`, mtime `22:31:12.098764Z`; helper mtime `22:27:37.146705Z`, SHA-256 `4538ebbbfd9716bb3dc2c835f8b96062fb754b1971ad6a0d89327f54d6ce24496`. First 45 test lines contain temporary DEBUG prints. This is unaccepted partial output, not a passed test. No test receipt/result or source release is present. We do not know whether original child or selector window made latest edits; no further actor may edit until release and sponsor reconciliation. Preserve bytes.
+- #7 queue item `b70b0c96-5f17-4d01-8ae6-cec30c37a0e2`, key `rkb-int001-pg008-stage-timings-20261231T0015CET-b78e4a38-07`, new handoff `src_3d8bf2da4c1432a5c3235403`, base `e92aa67720b2d2e299dac386ee84326341f12ecc`, stage operation `op_157c3b9cc4df1dbae49e3b5d`. Launcher changed to `needs_review` at `2026-12-30T22:28:17.347Z` with `Frame with ID 0 was removed.; tab unavailable`, no chat_id, execution=unknown. Read-only reconcile job `ce991111-82e0-4bda-924c-614a3be14716` queued at `22:28:33.354Z`, was still queued at last poll. Do not resend, continue or hand off blindly; poll exact reconcile and inspect original #7 job.
+- No Launcher cancel function exposed; #7 has not been cancelled. Its isolated handoff remained clean/base-only at last observation; keep preserved and do not edit while delivery is unknown.
+
+### Product outcome / next step
+- Main kernel `154177798` remains default integrated target; PG Lab `155273942` is component baseline only. Main /42 invocation `c6f81730-4ef6-4973-ae57-024892510898` returned TimeoutError/evidence=[]; provider/model attribution unknown. No real same-turn passages/source IDs/page locators/provenance yet.
+- Freeze the ambiguous same-handoff candidate. Obtain factual STOP/CHANGE RESULT/relinquish from window `4c0...`, reconcile #7 read-only, then validate the exact candidate's Notebook JSON/all-cell AST, focused regression, metadata equality, embedded source/pin, +8 LOC budget and provenance; only then can sponsor decide the next guarded single Main run. No copy of attempt #5 unless provenance/scope authorize it. No test/runtime acceptance or Main/provider/DB/Dataset/VK action in this window; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2026-12-30T22:27Z — INT-001 partial same-handoff takeover halted; #7 queue held
 
 Active coordination thread: `C0C8RT9JB2P / 1798653918.246599`; predecessor root `1798468236.395289` remains archival.
