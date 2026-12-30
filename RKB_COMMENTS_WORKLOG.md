@@ -6908,3 +6908,12 @@ The six-file architecture commit is dec5193ab0389d18486d8240f275bf39a75c6a97 (pa
 - One immediate desktop Launcher child was started with the exact request ID (no scheduled_at): job `31b29bb7-3f53-46ba-9c40-29964880b01f`, device Маяк, created `2026-12-30T17:37:51.130Z`. Exact status readback at `17:38:03.472Z` is `claimed`, `execution=not_started`, no chat ID. This is not delivery/model start and no task-specific child claim exists yet. Do not duplicate while this job is claimed; remain DISPATCHED until a specific claim/terminal lifecycle result.
 - Canonical first CURRENT OVERRIDE updated and fetched back: Handoff commit `84396efcf9b9e6ca18088608ed4837379c90d86f`, blob `5620731b793264e39181f0834a65fcf51ba081cd`. It records the newly verified schema and exact child lifecycle; previous override/history preserved below the new first entry.
 - No Notebook/source edit, tests, Kaggle push/run/cancel/retry, provider inference/spend, SQL/DB/Dataset/VK mutation, raw credential access, controller/ACL change, PR/merge/deployment or shared-worktree cleanup. Main /40 remains terminal; product acceptance and goal remain open (`goal_done=false`).
+
+
+## 2026-12-30T17:39:01Z — RKB-MAIN-006 child delivery / model start
+
+- Same recurring window/job `d9dd9657-b327-470d-8833-127db16820f5`; Global Driver only. Slack HEARTBEAT posted at `1798652412.958149` with exact Launcher and canonical receipt facts.
+- Launcher status advanced from claimed/no-chat to `sent`: job `31b29bb7-3f53-46ba-9c40-29964880b01f`; chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`; `model_status=started` / `execution=started` at `2026-12-30T17:39:01.040Z`; request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`; device desktop/Маяк. Exact isolated project selector `handoff:src_6990858ac94ddb5de9918270`, base SHA `39424057c3bef4828f58d7c979e82d9289e7cef7`, staging op `op_a27d0f36abb9c1f2737a1b11`.
+- No child-specific TASK CLAIM / CHANGE START had yet been observed at this receipt. Do not mark `IN_PROGRESS` before the task-specific claim. Do not duplicate or enter the child workspace. Main /40 remains terminal; no new Kaggle operation.
+- Handoff updated first CURRENT OVERRIDE and independently fetched back: commit `0f40afd4e0896d7f023055a66215ef1bd59b7357`, blob `ecb666bd97aea4376af578dace8a75fd79add4db`.
+- No source/Notebook code edits, tests, provider request/spend, Kaggle push/run/cancel, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree cleanup. Product goal remains open; `goal_done=false`.
