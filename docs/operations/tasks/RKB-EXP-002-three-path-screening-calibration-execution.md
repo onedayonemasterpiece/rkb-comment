@@ -3,9 +3,9 @@
 **Task ID:** RKB-EXP-002  
 **Problem Key:** screening.three-path-live-calibration  
 **Task type:** RUNTIME_DELIVERY / P1  
-**Status:** DRAFT — not dispatchable until a Main-produced corpus is captured and validated, the frozen EXP-001 protocol is applied/adjudicated to that corpus, INT-001 is accepted, and all three required live same-turn callers are accepted.  
+**Status:** DRAFT — not dispatchable until a Main-produced corpus is captured and validated, EXP-001's protocol is frozen, EXP-005 has applied and independently read back the blind gold labels on that exact corpus, INT-001 is accepted, and all three required live same-turn callers are accepted.  
 **Role sponsor:** FQO  
-**Dependencies:** RKB-EXP-004 (Main pre-filter capture) → RKB-EXP-003 (source-continuity and corpus validation); RKB-EXP-001 (frozen admission, blinded labels/adjudication and paired protocol applied to the validated corpus); RKB-INT-001 (Main integrated Dataset/PG/shared CLI/monitor); RKB-FIOO-008 (live Gemini and hosted Gemma through the existing shared controller); accepted OpenCode native same-turn Main path; current controller policy and budgets.
+**Dependencies:** RKB-EXP-004 (Main pre-filter capture) → RKB-EXP-003 (source-continuity and corpus validation); RKB-EXP-001 (frozen admission, label taxonomy/adjudication method and paired protocol); RKB-EXP-005 (two-reviewer gold-label artifact and third-review adjudication on the exact EXP-003 corpus); RKB-INT-001 (Main integrated Dataset/PG/shared CLI/monitor); RKB-FIOO-008 (live Gemini and hosted Gemma through the existing shared controller); accepted OpenCode native same-turn Main path; current controller policy and budgets.
 
 ## Outcome
 
@@ -14,7 +14,7 @@ Choose the production post-screening route using paired evidence about candidate
 ## Entry conditions
 
 - EXP-004 has produced the pre-filter sequence through the ordinary Main source acquisition path, and EXP-003 has independently validated/pinned its 30–50 consecutive original records, source-native continuity and complete later-decision join. A smaller corpus is allowed only when justified by the exact source's available consecutive sequence; an owner-supplied export is not a prerequisite.
-- EXP-001's common protocol, admission rules, blind-review/adjudication method, paired request accounting, denominators and stop rules are frozen; its gold labels are applied and adjudicated on the exact EXP-003-validated corpus SHA and sequence manifest before live calls.
+- EXP-001's common protocol, admission rules, blind-review/adjudication method, paired request accounting, denominators and stop rules are frozen. EXP-005 has applied that method to the exact EXP-003-validated corpus SHA and sequence manifest; the two original blind labels per post, adjudication records, derived gold classes and complete denominator reconciliation are frozen and independently read back before any live calls.
 - INT-001 has integrated the latest Dataset-backed read-only PostgreSQL, shared CLI and monitor in Main kernel `154177798` (the default target; no owner kernel vote is pending).
 - OpenCode native tool, standard Gemini GenerateContent and hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma use the existing shared controller; its stricter configured policy always overrides the proposed ceiling. FIOO-008 owns the separate Gemini/Gemma live proof; it can advance in parallel with corpus capture once INT-001's Main runtime is accepted.
 - The validated corpus artifact and its source/continuity receipt have an explicit supported input path into the selected runtime. Use that single-runtime input path; no Main→PG-Lab handoff, PIPE-002 or cross-kernel transport is a dependency.
@@ -27,8 +27,13 @@ All three runs/paths execute in Main kernel `154177798` against the same SHA-pin
 
 ## Acceptance
 
-All three required modes are compared on the same 30–50 verified posts (or fewer if stricter source/controller limits require it, with reason and adjusted denominators); all generations/retries/tool turns/CLI calls/usage/errors are accounted; false negatives and uncertain candidates are reviewed; UR-025 remains unchanged; exact selected-kernel Notebook SHA, corpus SHA, Dataset identity, operation/run IDs and output hashes are independently read back. An unavailable route is UNKNOWN, not a zero-quality score.
+All three required modes are compared on the same 30–50 verified posts (or fewer if stricter source/controller limits require it, with reason and adjusted denominators); the exact EXP-003 corpus SHA and EXP-005 gold-label artifact SHA are independently read back before calls; all generations/retries/tool turns/CLI calls/usage/errors are accounted; false negatives and uncertain candidates are reviewed; UR-025 remains unchanged; exact selected-kernel Notebook SHA, corpus SHA, Dataset identity, operation/run IDs and output hashes are independently read back. An unavailable route is UNKNOWN, not a zero-quality score.
 
 ## Closure
 
 DONE only with paired live results, complete denominators, false-negative review and a defensible selection rule. This task does not select or mutate the final kernel; INT-000 established Main `154177798` as the default and INT-001 owns its integration. No cross-kernel bridge, second runtime or transport may be introduced.
+
+
+## 2026-12-30 — gold-label producer ownership
+
+The frozen annotation method is owned by EXP-001; its application to the exact SHA-pinned corpus is owned by EXP-005. EXP-005 is a distinct DRAFT INVESTIGATION prerequisite so gold labels can be completed/read back as soon as EXP-003 validates the corpus, without waiting for OpenCode/Gemini/Gemma live-call readiness. EXP-002 remains the owner of the subsequent paired live experiment and must not issue its first provider call until the exact EXP-005 artifact is frozen and read back.
