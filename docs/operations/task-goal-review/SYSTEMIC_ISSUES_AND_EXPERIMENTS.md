@@ -503,3 +503,44 @@ These rules require current ownership evidence but do not explicitly define a ju
 **Baseline and evaluation rule:** baseline is two independently observed stale-snapshot cases (2/2 in the specifically identified signal set), with no confirmed missed executable task. Do not patch from this evidence alone. First finish ORG-001/H1's existing post-change evaluation (three completed windows and at least three qualifying exposures, or a decisive counterexample); its counter is now 2/3. If an H3 patch is later authorized, evaluate at least three completed windows and three real claim/no-candidate boundary exposures; count stale snapshots, invalid claims/retractions, newly actionable branches recovered, model/browser overhead, and guardrail regressions. Retain only if the stale-decision pattern disappears without status-only overhead or safety regressions.
 
 **Current decision:** register as suspected process-level issue and keep H3 PENDING. Do not edit rkb-comments-tasks.goal_prompt now. H1's recorded evaluation gate remains unmet; no decisive H1 counterexample occurred. H2/ORG-002 remains independently resolved/rejected for its observed three-point sample.
+
+
+---
+
+## ORG-004 — native-tool execution failure misclassified as BLOCKED, suppressing implementation dispatch
+
+**Status:** OWNER-CORRECTED CLASSIFICATION ERROR; narrow task-executor clarification APPLIED and read back; recurrence/effect evaluation PENDING (one directly observed decision, not yet a systemic-rate claim).  
+**Observed:** 2026-12-30, task-goal decision in window `3bf6d375-fdcf-4646-9ab1-9531370ffdc0`.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Affected product path:** P0 `RKB-INT-001`, Main 154177798 native RKB same-turn retrieval.
+
+### Exact evidence
+
+1. Main `/42` completed its monitor cycle (`cycle_complete`, inner run terminal COMPLETE). Separately, native invocation `c6f81730-4ef6-4973-ae57-024892510898` returned `TimeoutError`, `status=unavailable`, `evidence=[]`. Its receipt says `providerCall.executed=false` and `providerResult.executed=false`; provider/model attribution is UNKNOWN. Same-run PostgreSQL direct-open and read-only SQL succeeded (83 rows). This does **not** establish provider outage, credential/permission failure, DB startup failure, or an owner-exclusive input. It establishes an unresolved same-turn tool/integration execution failure; the exact failing stage remains UNKNOWN.
+2. Task-goal window `3bf6d375-fdcf-4646-9ab1-9531370ffdc0` claimed INT-001 at Slack `1798661832.172669` and closed at `1798662220.784309`. At selection it described INT-001 as `BLOCKED / NOTEBOOK_CODE / P0`. Its result explicitly reasoned that no A/B implementation action was executable because INT-001 was “BLOCKED (not dispatchable as READY)”; it selected a read-only source discriminator and packet update, with no code dispatch, code diff, regression test or new runtime attempt. The read-only discriminator was useful evidence, but treating BLOCKED as a dispatch prohibition prevented that window from attempting the specified implementation path.
+3. Subsequent canonical-main registry read (blob `ece5e2803461205ffa018edcc15cdf138d875261`) shows INT-001 `READY`, with a bounded implementation action consuming the already accepted PG-008 timing producer, preserving the 2.0-second deadline. Attempt #4 has exact handoff `src_ada59e13ebcfa0601104476a`, request `rkb-int001-pg008-stage-timings-20261230T2044Z-01`, stage operation `op_9eec6c6ec9b6545d9b419c21` and queued Launcher job `d666382a-92a0-4905-b690-17f3191f9ca2` at the recorded snapshot. This is a ready implementation attempt, not a terminal result or product acceptance.
+
+### Causal assessment
+
+The error itself was treated as if it proved an external hard boundary. Because the implementation dispatch rule requires a complete packet in `READY`, that status interpretation made the implementation route appear unavailable. The actual evidence only showed that one native invocation failed before any provider call/result was reported; it did not identify an external cause. The correct response is to diagnose the exact call path/stage (or preserve UNKNOWN), debug the in-scope integration, and keep the task actionable. An execution attempt can fail while the product task remains executable.
+
+**Strongest counterargument:** the timeout may ultimately be caused by a host/native-tool boundary outside the Notebook code. That possibility is not ruled out. It is a reason to identify the boundary with a discriminating test, not to label it proven before the receipt shows where execution stopped. A runtime error becomes BLOCKED only if follow-up evidence establishes a genuine external/capability/access/policy/owner-input boundary and no safe in-scope action remains.
+
+### Owner correction and minimal instruction change
+
+At `2026-12-30T20:48:36.639Z`, the saved `rkb-comments-tasks.goal_prompt` was updated by replacing only the opening BLOCKED-status sentence. Prompt length changed **27,675 → 27,975 characters**; exact Goal readback confirmed the new text and preservation of goal ID, lane `tasks`, interval 8 minutes, desktop, enabled=true and run_count=74.
+
+Added rule:
+
+> BLOCKED only for a proven external/capability/access/policy/owner-input boundary with no in-scope action. A Notebook/runtime/tool TimeoutError, exception, nonzero exit, failed test, KernelWorkerStatus.ERROR or empty evidence is an execution failure, not BLOCKED: diagnose exact stage (or UNKNOWN), debug; keep IN_PROGRESS while owned, READY for a guarded attempt after terminal/released writer.
+
+No other task-goal instruction, role, parent Goal, schedule, product scope or registry/task packet was changed by this correction.
+
+### Evaluation
+
+- Baseline: **1 directly observed misclassification decision** (`3bf6d375…`); this is not a frequency estimate over all task-goal windows.
+- Post-change rule: evaluate at least **three completed task-goal windows and three real failure/status-classification exposures**. Record whether an internal runtime/Notebook/tool failure is diagnosed rather than treated as an external block; whether the task remains IN_PROGRESS/READY when in-scope work exists; whether genuine external boundaries are still respected; and whether duplicate side effects/overlapping writers remain at zero.
+- Do not retry Main `/42`, infer provider attribution, raise the 2.0-second deadline, start standalone provider probes, add retries/controllers/retrievers/bridges, or relax existing safety/one-writer constraints for this evaluation.
+- Retain the clarification only if later windows apply it correctly without turning real external boundaries into READY work or causing duplicate operations. Revert/narrow only on a demonstrated causal regression.
+
+**Current decision:** treat the user's correction as authoritative; the previous `BLOCKED` label was not justified by the observed `TimeoutError` receipt. Current canonical INT-001 is `READY` in the latest registry read. Product acceptance remains unproven. H1/H2/H3 counters and conclusions remain independent; this issue is not counted as an H1/H2/H3 exposure.
