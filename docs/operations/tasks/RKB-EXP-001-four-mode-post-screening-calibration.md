@@ -9,7 +9,7 @@ The mandatory calibration paths are OpenCode native tool, standard Gemini Genera
 **Normalized problem:** The project has three required text inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — research plan and acceptance definition await scheduled executor  
+**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
 **Related tasks:** RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
