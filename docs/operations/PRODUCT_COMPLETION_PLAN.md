@@ -96,25 +96,12 @@ SCREENING QUALITY / CORPUS ROOTS           |
   INT-001 IN_PROGRESS: release Main writer |
        |                                   |
        v                                   |
-  EXP-004 DRAFT: Main pre-filter sequence capture
-       |
-       v
-  EXP-003 BLOCKED: validate/pin Main-generated 30–50 originals
-       |                         ^
-       |                         |
-       v                         |
-  EXP-005 DRAFT: apply two blind gold labels per original,
-       |          third-review adjudication and freeze artifact
-       ^                         |
-       |                         |
-  EXP-001 BLOCKED: freeze admission, label taxonomy,
-                   adjudication method and paired protocol
-       |
-       +-------------------------+
-                 |
-                 v
-  EXP-002 DRAFT: three-caller paired live calibration
-       |
+  EXP-004 -> EXP-003: produce and validate the source-complete pre-filter corpus
+  EXP-001 -> EXP-005 <- EXP-003: freeze the protocol and apply blind gold labels
+  EXP-003 + EXP-005 + INT-001 + FIOO-008/OpenCode -> EXP-002:
+      execute the paired three-caller live calibration
+  EXP-002 -> SCREEN-001: enable the evidence-backed positive candidate registry
+
   SCREEN-001 DRAFT: positive evidence-backed post registry;
        |             native IDs/text/permalink + real RKB provenance;
        |             idempotent checkpoint persistence
