@@ -1,6 +1,6 @@
 CURRENT OVERRIDE — 2026-12-30T19:14Z — MAIN-007 child delivered/model-started; task claim still pending
 
-Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67; Global Driver only. Latest parent heartbeat Slack 1798658104.366279. PG Steward remains relinquished at 1798654351.165249; a separate FIOO-only successor window/job bb22079f-87a5-4cf8-85e5-cafd6b6b40ad claimed FIOO at Slack 1798658070.826439; FQO remains unheld/stale. This window remains Global Driver only.
+Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67; Global Driver only. Latest Global Driver heartbeat Slack 1798658104.366279; explicit MAIN-007 sponsor/task claim posted at Slack 1798658163.576709. PG Steward remains relinquished at 1798654351.165249; a separate FIOO-only successor window/job bb22079f-87a5-4cf8-85e5-cafd6b6b40ad claimed FIOO at Slack 1798658070.826439; FQO remains unheld/stale. This window remains Global Driver only.
 
 RKB-MAIN-007 remains NOTEBOOK_CODE / P0 / DISPATCHED in default-main registry. Latest registry blob 5cbdb35da12cd198ed628e0b12073f67d7facdc8; latest task packet blob f0e14e749c7be6293d6345988a991eb358d00861. One child attempt only:
 - Request/workspace key rkb-main007-post-triage-error-20261230-1906z-01.
