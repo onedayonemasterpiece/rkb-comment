@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2026-12-30T17:42Z — RKB-MAIN-006 child CHANGE START and exact Main source pin verified
+
+Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; START/claim Slack `1798652169.550629`. Child task-specific claim `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`. Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, desktop/Маяк; execution is underway.
+
+**RKB-MAIN-006 current source pin:** exact Main Notebook `rkb-vk-comments-monitor.ipynb` pulled read-only using official Kaggle CLI with project `rkb-comment`; cwd verified `/home/dev/projects/rkb-comment`; materialized into the one isolated handoff. Size 412,537 B; SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Handoff `src_6990858ac94ddb5de9918270`, detached HEAD/base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked workspace digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`. Child's intended sole production path is this Notebook. It is pinning the precise source callback, source-audit schema and screening peer before edit. No code change/test receipt yet.
+
+**Ownership:** child alone owns the isolated handoff and implementation. Parent Global Driver reviews candidate/integrates and controls any Main push/run after independent evidence. PG Steward/FIOO remain unheld; FQO has not been taken. No other write scopes transferred.
+
+**Current execution constraints:** Main /40 is terminal `KernelWorkerStatus.ERROR`; do not repeat or cancel. Preserve existing Dataset/PG read-only SQL + CLI READY as component evidence only; no same-turn passage/provenance or inner monitor/checkpoint acceptance exists. SQLite/checkpoint bytes/SHA remain UNKNOWN behind `secret_path`. No provider request, DB/Dataset/VK mutation, PR merge or deployment. Product acceptance remains open; `goal_done=false`.
+
+**Canonical source/packet records:** RKB-MAIN-006 packet updated with this pin at commit `d6f45627d733b7574995e779fa3758421efc131a`, fetched-back blob `05fcd1881d8c001e8ec523a4571cf853bdda289e`. Registry is IN_PROGRESS after task claim Slack `1798652397.334069`; exact latest row/index sync to follow this packet revision.
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:40Z — RKB-MAIN-006 child task-specific claim received; implementation IN_PROGRESS
 
 Global Driver window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; its START/claim is Slack `1798652169.550629`. Child task-specific claim is Slack `1798652397.334069`, from desktop/Mаяк Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`. Exact Launcher model start: `2026-12-30T17:39:01.040Z`; execution started.
