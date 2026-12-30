@@ -109,7 +109,7 @@ The “80/20” reference is a qualitative Pareto heuristic, **not** a literal p
 
 ## ORG-003 — routine engineering blockers are misclassified as owner-approval gates
 
-**Status:** CONFIRMED SYSTEMIC DOCUMENTATION / AUTHORITY-BOUNDARY FAILURE; corrective task-executor instruction APPLIED; post-change evaluation PENDING.  
+**Status:** CONFIRMED SYSTEMIC DOCUMENTATION / AUTHORITY-BOUNDARY FAILURE. Task-executor correction APPLIED and RETAINED after three completed decision exposures (two conforming windows after one initial counterexample and canonical-document correction). Parent four-role prompt and canonical instruction alignment APPLIED; parent-role post-change evaluation PENDING.  
 **First confirmed:** 2026-12-30, after explicit owner clarification.  
 **Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
 **Impact:** a P0 single-runtime integration prerequisite remains DRAFT and is repeatedly parked as though the Product Value Owner must make a routine technical choice, despite an existing product contract and a completed candidate comparison. This prevents the autonomous tasker from doing the very work it was assigned: resolving the blocker and finding the implementation path.
@@ -155,7 +155,15 @@ OWNER-GATE VALIDATION / AUTONOMOUS ENGINEERING DECISIONS: Never accept an `owner
 3. Retain the change only if the false gate is removed, the next safe technical step advances, and genuine owner-only boundaries remain intact. Narrow/revert only on a demonstrated safety, authority or material product regression.
 4. Keep H1 and H2 counters/conclusions separate; an H3 observation is not automatically an H1/H2 exposure.
 
-**Current evaluation:** PENDING — prompt patch is persisted, but no post-change task-goal window has yet completed against the new rule. Job `5807f960-a950-4f92-8619-514586b5b1e7` was active at the latest Launcher snapshot; job `6467ba9d-93c5-453f-98bc-076b547a28c0` was claimed/not started. Neither is evidence of post-change behavior.
+**Current evaluation — task-executor rule: RETAINED; parent-role rule: PENDING.** Three completed task-goal windows have now exercised the saved owner-gate rule:
+
+- **Counterexample:** job `a3e3fa9b-93c5-453f-98bc-076b547a28c0`, model start/finish `12:56:31.436Z / 13:00:16.502Z`, Slack result `1798635606.872339`. It treated the obsolete INT-001 owner-choice text as a genuine blocker and closed HANDOFF_ONLY. This occurred while canonical plan/registry/packet still encoded the false gate.
+- **Conforming exposure 1:** job `f80f9a7c-174a-45fd-b429-63adad505c02`, model start/finish `13:05:06.518Z / 13:18:28.997Z`, Slack claim/result `1798636083.122759 / 1798636691.070969`. It treated Main `154177798` as the default, qualified exact Main/PG/Dataset/source evidence, removed the owner-choice gate from INT-001/plan/registry and left INT-001 DRAFT only for real Dataset/package/import/one-writer prerequisites. It did not launch a runtime operation.
+- **Conforming exposure 2:** job `6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2`, model start/finish `13:13:56.392Z / 13:21:40.672Z`, Slack claim/result `1798636585.608619 / 1798636874.540089`. It investigated the Main output inventory for FIOO-005, preserved the exact absence-vs-UNKNOWN distinction, kept FIOO-005 BLOCKED on technical Main readiness (not owner input), and aligned its current packet/registry target to Main without provider or runtime side effects.
+
+The three-window / three-exposure threshold is met for the task-executor rule. The observed sequence is one counterexample while obsolete canonical docs still overrode the prompt, followed by two conforming windows that used Main-default engineering judgement and corrected those documents. **Retain the task-executor prompt patch**; the false owner gate is now removed from the current canonical plan, registry, Handoff, INT/FIOO packets and existing-thread direction. This is not product acceptance: INT-001 remains DRAFT for concrete Main technical pins/readiness; FIOO-001/005 remain BLOCKED on Main controller/runtime evidence; FIOO-008 remains DRAFT until those proofs exist.
+
+**Parent-role instruction evaluation remains PENDING.** The parent `rkb-comments` prompt and embedded PG Steward/ROLE REVIEW rules were aligned on 2026-12-30, preserving all four roles and interval 15m, but no completed post-change parent-role window has yet been independently verified. Do not claim that the parent-role change is validated until a ROLE REVIEW / Global Driver result applies the new instruction and no routine owner-choice request recurs. Keep the parent goal enabled.
 
 ---
 
@@ -183,6 +191,30 @@ A subsequent claim at Slack `1798636083.122759` belongs to active job `f80f9a7c-
 H3 therefore has **one completed post-change exposure/counterexample** and one additional active, unscored exposure; the protocol requires at least three completed windows and three genuine exposures. Keep the patch pending, make no further prompt edit, and decide retention/narrowing only after the remaining completed observations and graph effects are available. No unsafe operation, policy bypass or false product acceptance was evidenced in this increment.
 
 ---
+
+
+### System-wide owner-directed correction — 2026-12-30
+
+The owner directed a system-wide fix so the same false runtime-choice escalation would not recur through a parent role after the tasker prompt changed. The correction was applied without changing product scope, four-role structure, role names, schedules, lane IDs, enabled states, safety policies or runtime/provider operations.
+
+**Saved parent Goal `rkb-comments` readback:** prompt 28,000 → 27,991 characters; enabled=true; interval=15m; device=desktop; lane `comments`; all four roles `Global Driver / PG Steward / FIOO / FQO` preserved. PG Steward now owns Dataset/PostgreSQL/CLI component contracts and disjoint source work while Global Driver owns the one integrated Main Notebook/kernel. ROLE REVIEW validates alleged owner/sponsor gates against explicit product requirements and escalates only genuinely reserved policy/scope/access/safety/budget/credential decisions or unique owner-only inputs. Lane identity and run counter were preserved by the update; subsequent scheduled delivery changed the run count normally.
+
+**Task-executor readback:** prompt 18,812 → 20,997 characters; enabled=true; interval=8m; device=desktop; lane `tasks`; autonomous owner-gate validation rule remains present. Later scheduled executions changed the run count normally; no update reset was observed.
+
+**Canonical main alignment and fetch-back:**
+- `docs/operations/PRODUCT_COMPLETION_PLAN.md`: blob `eb32527c9a6f966edc8922fde3784229ef3481ca`, commit `d6ab7a0d26822daceed9e7aec4741b388bb1ca69`. G3 and downstream provider target remain Main-default; owner vote is not a dependency.
+- `docs/operations/IMPLEMENTATION_TASKS.md`: blob `c93d9dac5ec3e120b27f1d0fb8da16a94111cf5d`, commit `d93efcccefe90fde7f9ce1a765ca36ee9caac39b`. INT-000, INT-001, PIPE-001, FIOO-001/005/008, SCREEN-001, PROD-001 and generic BLOCKED handling aligned to Main-default / technical proof gates; statuses and historical attempt IDs preserved.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md`: first CURRENT OVERRIDE blob `85b4fdece7acf7d7ac24fef9bc035b49f60e2f6b`, commit `f8814d2dd31a8a50bc9664945e3590347c5dd084`; all history after the first separator was verified byte-for-byte unchanged.
+- `docs/operations/tasks/RKB-INT-000-single-runtime-target-selection.md`: blob `0c664c577d584919b0a68f8f3da491701318c5bf`, commit `a9c190f6f5ffbe58c782de5210c401daf1219c45`.
+- `docs/operations/tasks/RKB-INT-001-single-runtime-main-dataset-cli-convergence.md`: tasker-authored Main-default evidence/input qualification blob `bef5562e724b3f3dece2ac5e87a062d2080626c4`, commit `9e8e4d71190a0f21adf3143d908175a093221312`.
+- `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`: blob `1d43bc4ce4a1ddc019798567bca214cd04036908`, commit `9907d15253f6e00ee600e3b61aa3428d66f749aa`.
+- `docs/operations/tasks/RKB-FIOO-005-provider-handler-kaggle-cli-runtime-topology.md`: Main-default technical readiness packet blob `030aba8132f5838ef00d0b19492b01dfc341148c`, commit `6ed39aa6d3648308b2e4f0fd726c0b1f03118183`.
+- `docs/operations/tasks/RKB-FIOO-008-gemini-gemma-live-same-turn-kaggle-acceptance.md`: blob `c678a9d2edd8d2a8599f727240abab0005303aec`, commit `14664b8a584b91ef6e87deb0d83b0c30621bc8dc`.
+- Existing Slack thread owner correction at `1798636863.627179` explicitly supersedes PG Steward's older kernel-choice request `1798635961.329849`.
+
+**Non-goals preserved:** Main integration is not yet accepted. No task status was falsely promoted; INT-001 remains DRAFT until actual compatible source/Notebook/Dataset pins, importability, same-runtime CLI/data-plane, one-writer and safety prerequisites are proven. FIOO-001/005 remain BLOCKED on Main-specific technical eligibility; FIOO-008 remains DRAFT. No Kaggle push/run, provider send/spend, VK read/write, DB/SQL/Dataset mutation, secret read, controller/ACL change, PR merge or deployment was performed by this corrective review.
+
+**Remaining evaluation:** the tasker rule passed its 3-window/3-exposure threshold and is retained. The parent role prompt/doc alignment has not yet had a confirmed completed post-change ROLE REVIEW / Global Driver exposure; continue monitoring without changing roles or schedules.
 
 ## Watchlist — not yet systemic issues
 
