@@ -4,21 +4,21 @@
 **Problem Key:** product.single-runtime.target-selection.compatibility  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** DONE — the read-only capability comparison and sponsor recommendation are complete. The Product Value Owner's final kernel selection remains an explicit gate before RKB-INT-001 can become READY.  
+**Status:** DONE — the read-only capability comparison is complete. Under the owner's explicit delegation of ordinary engineering decisions, Main `154177798` is the default integration target; this task creates no further owner-approval gate. RKB-INT-001 remains gated only by concrete Main-specific source/input/compatibility evidence.  
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch `main`.
 
 ## Outcome
 
-Produce an evidence-backed, owner-decidable selection of the one Kaggle kernel that will host the final RKB Comments product: monitor/crawler + latest Dataset-backed read-only PostgreSQL + one shared RKB CLI + native OpenCode, standard Gemini and hosted Gemma callers.
+Produce an evidence-backed comparison and recommended default for the one Kaggle kernel that will host the final RKB Comments product: monitor/crawler + latest Dataset-backed read-only PostgreSQL + one shared RKB CLI + native OpenCode, standard Gemini and hosted Gemma callers. The owner defines this product outcome; routine target selection is delegated engineering work.
 
-This is the missing decision-producing predecessor to RKB-INT-001. RKB-PIPE-001 is DONE for architecture only; it accepted one runtime but did not select a kernel. RKB-INT-001 therefore remains DRAFT until this task produces the exact candidate comparison and the Product Value Owner records the final selection. Do not silently select a kernel or treat this task's recommendation as owner approval.
+This was the missing comparison prerequisite to RKB-INT-001. RKB-PIPE-001 accepted the one-runtime architecture; this task completed the source-backed candidate comparison. The owner has delegated the technical choice: use Main `154177798` by default because it preserves monitor/crawler and resumable product state. Reconsider only if fresh technical evidence proves Main infeasible or the owner changes the product contract. This default does not imply integration acceptance or waive source/input/safety/runtime checks.
 
 ## Current candidates and evidence boundary
 
 - **Main** `zigomaro/rkb-vk-comments-monitor`, kernel `154177798`: owns the existing monitor/crawler and its SQLite/checkpoint/output contract. Its last observed official kernel status is COMPLETE; the current official output listing has five monitor artifacts. Existing accepted monitor evidence is historical and does not prove a current integrated retrieval runtime.
 - **PG Lab** `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`: accepted temporary Dataset→read-only PostgreSQL→shared CLI→OpenCode baseline. PG-001 v23 Notebook SHA-256 `aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128`; three RU/DE/EN queries returned nine real passages. The latest Dataset blob used there remains present in the published Dataset. Its current official output listing has 13 PG/CLI/OpenCode artifacts. It does not prove monitor/crawler integration.
-- Neither output listing, a provider COMPLETE status, a mock suite or an open PR proves that one kernel already hosts all required components. Main is the natural first candidate because it owns the monitor; PG Lab is the strongest retrieval baseline. Neither is preselected.
+- Neither output listing, a provider COMPLETE status, a mock suite or an open PR proves that one kernel already hosts all required components. Main is the default implementation target because it owns the monitor/crawler and resumable state; PG Lab is the retrieval component baseline. Main's integrated product acceptance remains unproven.
 
 ## Required read-only comparison
 
@@ -69,7 +69,7 @@ A single matrix must identify for every row: evidence source/date, exact kernel,
 
 **Strongest counterargument:** PG Lab already proves four closely related components (Dataset, PostgreSQL, shared CLI and OpenCode). The actual engineering effort of attaching the Dataset and bringing the reviewed CLI/native tool into Main versus integrating the monitor into PG Lab has not been measured in source LOC or a runtime experiment. This comparison therefore supports a recommendation, not a proof that Main has lower implementation cost.
 
-**Exact Product Value Owner decision required:** explicitly select either (A) Main `154177798` as the final integrated runtime (recommended), or (B) PG Lab `155273942` with the monitor/crawler and its resumable persistence integrated there. The owner decision must name the exact kernel and rationale in this canonical task/plan. Do not treat this recommendation as approval. RKB-INT-001 remains DRAFT until the selection and exact compatible source/Notebook/Dataset pins are recorded. After selection, FIOO sponsor must revalidate shared-controller and native handler eligibility in that exact kernel; PG-Lab-specific receipts do not transfer to Main.
+**Delegated technical default:** Main `154177798` is the implementation target under the owner's current instruction. Do not request an owner vote between Main and PG Lab. Re-evaluate only if new technical evidence proves Main infeasible; any alternative must preserve the one-runtime product contract and be documented with the exact counterevidence and least-risk path. RKB-INT-001 stays DRAFT until compatible source/Notebook/Dataset pins, Main runtime inputs and safety/one-writer prerequisites are proven. FIOO must revalidate controller and native handler eligibility in Main; PG-Lab-specific receipts remain component evidence only.
 
 **Safety / side effects:** no kernel push/run/cancel, Dataset attach/detach, DB/SQL, provider call/spend, secret read, controller/ACL, VK, PR, source or Notebook mutation was made. This is read-only comparison only.
 
@@ -80,11 +80,11 @@ A single matrix must identify for every row: evidence source/date, exact kernel,
 DONE only when:
 - Both candidate kernels have a source-backed capability matrix with no invented PASS and explicit UNKNOWNs.
 - A defensible recommendation is stated, including the minimum value-bearing integration delta and why the alternative is not preferred.
-- The exact decision required from the Product Value Owner is stated; the owner's final selected kernel and rationale are recorded in the canonical task/plan before RKB-INT-001 moves to READY.
-- The registry and PRODUCT_COMPLETION_PLAN point RKB-INT-001 to this task and the owner-selection gate.
+- The evidence-backed Main default and rationale are recorded in canonical main. No additional owner selection is required; RKB-INT-001 moves only when technical input/compatibility prerequisites are proven.
+- The registry and PRODUCT_COMPLETION_PLAN point RKB-INT-001 to the Main-default integration path and its concrete technical prerequisites.
 - No kernel, Dataset, database, provider, controller, credential, ACL, VK, PR, Notebook or runtime mutation was made.
 
-If existing evidence cannot distinguish the candidates, close this investigation only with the exact UNKNOWN and smallest authorized in-Kaggle discriminator; request the Product Value Owner's selection rather than fabricate a choice. RKB-INT-001 stays DRAFT until that selection and exact compatible source/input pins are recorded.
+If evidence cannot establish Main compatibility, preserve the exact UNKNOWN and identify the smallest supported discriminator or technical alternative. Do not turn uncertainty into a request for an owner choice. RKB-INT-001 remains DRAFT only until the specific source/input/runtime prerequisites are proven.
 
 ## Safety and simplicity
 
