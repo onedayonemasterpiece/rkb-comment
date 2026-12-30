@@ -6420,3 +6420,14 @@ Latest exact Launcher status checks show all five replacement jobs have been sen
 - VK-001: 5c988794-df3c-4713-861f-b2c6f1a41e3f / chat 6b34d0e3-1c00-83eb-a0e1-92665b879b71.
 - DRAFT-001: ce2e115c-107a-493c-ab7f-3a2f5a877860 / chat 6b34d103-b61c-83eb-a42d-61f68f14c763.
 This supersedes the earlier QUEUED/CLAIMED snapshots. No duplicate start was issued. All are fresh immediate desktop/Mayak starts with unique request IDs and no future scheduled_at. Task results remain pending; this is delivery/claim evidence only.
+
+
+## Root investigation lifecycle transitions after task claims — 2026-12-30
+
+Following exact Launcher delivery/model start and task-specific Slack claims, the task lifecycle rows were updated from DISPATCHED to IN_PROGRESS (not DONE):
+- FIOO-005: sponsor's independent lifecycle transition, exact task claim Slack 1798623416.733739; job 925de682-7741-4136-856e-ab464f2ac698.
+- PIPE-001: executor task claim Slack 1798623553.514179; job 3b2a4ae5-d34d-45bf-931f-53673745ebbc.
+- EXP-001: executor task claim Slack 1798623442.491939; job d9e19fbd-39e1-41c7-b93e-45cdada1559b.
+- VK-001: executor task claim Slack 1798623480.469189; job 5c988794-df3c-4713-861f-b2c6f1a41e3f.
+- DRAFT-001: executor task claim Slack 1798623510.741969; job ce2e115c-107a-493c-ab7f-3a2f5a877860.
+These are five independent read-only executor scopes on desktop/Mayak. They do not transfer the Global Driver, FIOO, PG Steward or FQO roles. Exact per-job chat IDs and start timestamps are retained in the registry. The investigations are still running; no acceptance result is claimed.
