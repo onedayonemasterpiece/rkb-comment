@@ -1620,3 +1620,48 @@ Use 1798661913.213269 as the next Slack watermark. Let 3bf6d375-fdcf-4646-9ab1-9
 - No Review Goal product-task claim, task mutation, Notebook write, Kaggle/provider operation, SQL/DB/Dataset/VK mutation, PR, merge, deployment, cleanup or infrastructure change occurred in this continuation.
 - Product status: INT-001 remains unaccepted; current registry says READY, and its queued child/result must be judged from subsequent canonical evidence, not from this instruction update.
 
+
+
+## Entry 0023 — researched debugging method encoded in executor and review Goals
+
+**Observed at:** 2026-12-30T20:59:20.141Z UTC (Review Goal status readback after prompt update).  
+**Review-window job:** this is an owner-directed continuation in the current conversation, not a scheduled review job; no scheduled review-job ID is claimed.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default `main`.
+
+### Research performed before editing
+
+Read and reconciled:
+- Google SRE, *Effective Troubleshooting*, Chapter 12: expected/actual report; triage by impact; examine component state, logs and telemetry; simplify/divide a layered system; formulate and test competing hypotheses; use controlled experiments; preserve negative results.
+- Microsoft DebugMCP `debug-live` skill: symptom vs root cause; trace backwards through the call stack; inspect runtime values with breakpoints/stepping; repeat until the origin condition is found.
+- Project Devserver Simplicity `SKILL.md`: observed failure/root cause before change, reuse existing mechanisms, one distinguishing test; reject speculative retries, polling, timers, extra states/gates and recovery mechanisms.
+- OpenTelemetry observability primer: use existing traces, metrics and logs to answer “why” and find novel failure modes.
+
+Relevant source revisions:
+- Devserver Simplicity blob `dbc6271eecf2ba12a261bdcf6f009424cc432412`.
+- Microsoft DebugMCP skill blob `cf66b615c952e796553ff41cdf1da91b86cb59a2`.
+- Google SRE chapter: https://sre.google/sre-book/effective-troubleshooting/
+- OpenTelemetry primer: https://opentelemetry.io/docs/concepts/observability-primer/
+
+### Instruction changes
+
+- Task executor Goal `rkb-comments-tasks`: replaced the short status correction and duplicated generic blocker wording with a six-step debug loop: exact symptom/context capture; boundary-by-boundary call-path trace; ranked falsifiable hypotheses; cheapest safe one-variable discriminator; use negative results to update the next test; root-cause fix plus formerly-failing regression, relevant suite and exact runtime readback. It explicitly says debugging remains active execution and limits BLOCKED to a proven critical external/security/access/policy/owner-exclusive condition that removes every safe in-scope path.
+- Safety nuance: an irreversible/dangerous side effect may be paused, but only that side effect; safe read-only/isolated debugging continues.
+- Review Goal `rkb-comments-task-review`: added a debugging-quality rubric so subsequent reviews judge evidence capture, boundary tracing, hypotheses, test selection, negative-result use, root-cause fix and runtime acceptance instead of copying a registry BLOCKED label.
+- The procedure does not create a new status, queue, retry loop, timer, service or coordination mechanism.
+
+### Exact saved state
+
+| Goal | Prompt length before → after | Interval | Enabled | Lane | Device |
+|---|---:|---:|---|---|---|
+| `rkb-comments-tasks` | 27,975 → 27,852 | 8 min | true | tasks | desktop |
+| `rkb-comments-task-review` | 19,853 → 21,792 | 35 min | true | review | desktop |
+
+Immediate Goal-status readback confirmed both exact new sections, both Goals active/enabled, and the same lane IDs, intervals and devices. Run counters at readback were 75 (task) and 25 (review); they advanced naturally during the update and were not set by the prompt change.
+
+### Documentation readback and evaluation boundary
+
+- ORG-004 was expanded from a one-sentence classification correction into the research-backed debugging procedure and explicit exception threshold.
+- Issue ledger update commit `f7f26d396e52d8c84bbf89f624c26631c2ff4f59`, blob `5b27c1306258d4f8731343129050178c0187512b`; fetch-back SHA matched exactly.
+- The three-window / three-exposure post-change evaluation has **not** occurred. Prompt presence/readback is not proof of behavior change. Track whether future failures are handled as evidence for another diagnostic/fix step, whether a minimal root-cause fix is tested and read back, and whether genuine critical external boundaries and one-writer/safety constraints remain respected.
+- No RKB product task was executed or mutated in this documentation/update continuation. No Notebook/Kaggle/provider/DB/Dataset/VK side effect, retry, merge, deployment, cleanup or infrastructure change occurred.
+
