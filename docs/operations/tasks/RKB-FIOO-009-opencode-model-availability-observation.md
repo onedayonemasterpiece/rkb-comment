@@ -186,3 +186,25 @@ A narrowly scoped read-only trace was performed in `onedayonemasterpiece/codex-d
 ### Verification and non-actions
 
 This was a source-only investigation. No inference, provider reservation/request/spend, catalogue re-query, credential/secret read, controller/ACL change, Kaggle push/run/cancel, Main Notebook/source write, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree change occurred. No tests were warranted for read-only source inspection. No code/config change is justified by this mismatch alone; the adaptive route already selects a catalog item, while changing the constant would not prove runtime availability. FIOO sponsor ownership was relinquished in the RESULT at `1798652953.454269`; task remains open for ordinary Main same-turn evidence.
+
+
+## 2026-12-30T19:18Z — Main /41 provider and native-tool evidence (FIOO window)
+
+Window/job: bb22079f-87a5-4cf8-85e5-cafd6b6b40ad; task claim Slack 1798658070.826439; evidence/RESULT Slack 1798658331.762069 in active root C0C8RT9JB2P / 1798653918.246599. This window took FIOO only. Global Driver/Main-007 remained separately held by bdcb232c-abfa-49bb-98ae-4cbcbd612d67; PG Steward and FQO were not taken.
+
+Read-only inspection used the existing selector handoff:src_4f630545e72be8671d0debc8 at HEAD 24621c54f1a93e7f1a3f88069327a2bf990e7371, tracked digest 0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3. No worktree/source mutation.
+
+Exact artifact receipts (all independently re-hashed; changed_during_read=false):
+- .rkb-main006-output-41/rkb-vk-comments-monitor.log — 29,355 B, SHA-256 253e4681682692a3d32f3b5aa577a47c9224941e3f8589a83a26ae48458ff108.
+- .rkb-main006-output-41/pg_direct_open_receipt.json — 5,120 B, SHA-256 e8d6a699793b3592e8a43c0b7b9a5ef8edb016885478ae126836aff3cb391764.
+- .rkb-main006-output-41/opencode-model-inventory.json — 165,191 B, SHA-256 24b3732ac73ead5c83998938549c3d3235dfefe1428d1ffbc7a0a38bbbbd36bc; capture time 2026-12-30T18:38:38Z.
+
+Main kernel 154177798 /41 has prior official exact-version terminal status KernelWorkerStatus.ERROR (from current Handoff; this window did not re-run Kaggle status). Log shows OpenCode v2.7.0 selected opencode/big-pickle; at 2026-12-30T18:47:56.478Z provider returned HTTP 403 provider.auth with nested RegionError: “This model is not available in your country”. It escaped run_opencode_post_triage → _run_opencode_json at Papermill In[6], post 362951. This is a rejection of that exact model/request/run context, not proof of global OpenCode/country unavailability. Log also reports opencode_auth_mode=clean_signed_out, no API key supplied and no pre-existing auth file; these are context diagnostics, not grounds to override the explicit provider response. Inventory lists 94 chat models and 10 zero-cost text candidates; catalogue is not runtime-success evidence and no alternative model was invoked.
+
+Same run emitted RKB_MAIN_DATASET_PG_READY and RKB_MAIN_SHARED_CLI_READY. Receipt status postgres_open_read_only_sql_pass; Dataset zigomaro/rkb-pg-checkpoints attached; PostgreSQL 17.11, socket-only/TCP disabled, default_transaction_read_only=true; SQL inventory exit 0 / 83 rows; database_mutations=0, dataset_mutations=0. This proves Dataset-backed PG startup/read-only inventory and shared CLI readiness, not a model search result.
+
+Full 29,355-B log scan found zero rkb_search, rkb.local-search-result, tool/function-call, passage/source ID, page-locator or RKB_CLI_RESULT markers. Copied CLI artifact exists, but no evidence the model invoked it. Provider acceptance=rejected; native tool call=not observed/reached; same-turn CLI result=absent; real passage/source/page/provenance=absent. No inner monitor completion/checkpoint, crawler/page or backlog deltas are evidenced. Protected SQLite content/hash was not read and remains UNKNOWN.
+
+Competing hypotheses H1 (run/egress-context variation), H2 (model-specific rejection), H3 (broader restriction) remain unresolved. Strongest counterargument: the provider explicitly said this model was unavailable in the country, which establishes rejection for this request; owner context says OpenCode has worked before and Kaggle egress may vary. No egress identity was captured and no IP should be collected. Cheapest valid discriminator: on the next independently justified value-bearing Main cycle after Global Driver integrates Main-007, capture that same run's selected model, provider response, native tool event, adjacent shared-CLI invocation/result and actual latest-Dataset-backed passages/source IDs/page locators/provenance in the same model turn. No separate provider probe or repeat-only Kaggle run.
+
+No provider request/probe, Kaggle operation, Notebook/source edit, SQL/DB/Dataset/VK mutation, credential read, controller change, PR, merge or deployment occurred in this FIOO window. No tests were warranted for read-only evidence classification. RKB-FIOO-009 remains IN_PROGRESS / INVESTIGATION / P0; no registry lifecycle transition. Overall goal_done=false.
