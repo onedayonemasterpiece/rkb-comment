@@ -1,3 +1,9 @@
+## CURRENT OWNER PRODUCT GATE CORRECTION — 2026-12-30 — optional positive-post context extension
+
+The product's core output is the positive evidence-backed post-candidate registry. The owner-level plan says the product **may also** attach comment/nested-reply context, only for posts already admitted by SCREEN-001. Therefore RKB-VK-001/002 form a conditional optional extension, not a prerequisite for RKB-PROD-001's core registry acceptance. Do not fetch any comments unless the Product Value Owner has enabled this extension and VK-001's exact authorized read route/verified target are accepted. When enabled, this packet's positive-only, identity-preserving and read-only requirements remain mandatory.
+
+---
+
 ## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — read-only context for positive candidates only
 
 This task performs only bounded, read-only acquisition of comment/thread context for posts already admitted to the positive candidate registry by SCREEN-001. It does not select reply opportunities, classify comments with a model, draft replies, generate comment text, call ChatGPT or publish anything. The full comment data is context attached to the parent post candidate; it is not a second reply-candidate registry.
