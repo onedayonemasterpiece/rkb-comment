@@ -51,7 +51,7 @@ What is the smallest source-backed candidate record and review presentation that
 4. Design a review presentation that keeps the original text, source link and proposed wording adjacent and readable; distinguish post drafts from comment-reply drafts. State exactly which fields a reviewer must see without opening logs.
 5. Reuse the current schema where possible. If it lacks a material field, state the observed failure that field prevents and propose the smallest extension; do not invent review statuses, queues, flags or database tables.
 6. Define quality checks: factual support for every substantive statement, no citation without source evidence, no overstated certainty, strategy diversity, useful non-duplicative contribution, correct language/tone, and abstention where evidence is weak.
-7. Decide how to represent draft generation from standard Gemini/Gemma/OpenCode versus the optional Gemini Live drafting experiment; keep this independent of the four-mode post-screening decision.
+7. Decide how to represent draft generation from standard Gemini/Gemma/OpenCode versus the optional Gemini Live drafting experiment; keep this independent of the three-required-path text-screening decision.
 8. Define read-only export/preview acceptance: each candidate must be independently traceable to original post and exact RKB provenance, and no path from viewing a candidate can call a VK write method.
 
 ## Hypotheses, counterargument and cheapest test
