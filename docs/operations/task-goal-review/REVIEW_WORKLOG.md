@@ -503,3 +503,63 @@ The three newly reviewed windows did not encounter a decision where an already-R
 ### Next observation
 
 Continue from Slack timestamp 1798636083.122759. Score f80f9a7c-174a-45fd-b429-63adad505c02 only after a terminal task-goal activity row and its canonical result/readback are independently available; then inspect 6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2 only after it becomes a delivered model execution. Keep H1/H2/H3 counters independent. Do not change the executor prompt on this evidence.
+
+
+## Entry 0009 — system-wide owner-gate correction synchronized and read back
+
+**Observed:** 2026-12-30T13:25:08.789Z Launcher activity snapshot; review-side canonical writes/readbacks completed later in this window.  
+**Prior Slack watermark:** `1798636863.627179`; active-thread owner correction at that timestamp supersedes PG Steward's older kernel-choice request `1798635961.329849`.  
+**Scope:** review of Goal instructions and canonical process documents only. No product task was selected, claimed, dispatched, accepted or executed by this review.
+
+### Completed task-goal evidence after the earlier review snapshot
+
+The exact-related Launcher activity read confirms two previously active windows are now complete:
+
+| Job | Model start | Model finish | Model work | Result | Classification |
+|---|---|---|---:|---|---|
+| `f80f9a7c-174a-45fd-b429-63adad505c02` | 13:05:06.518Z | 13:18:28.997Z | 802,479 ms | Slack `1798636691.070969` | EVIDENCE_ADVANCE |
+| `6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2` | 13:13:56.392Z | 13:21:40.672Z | 464,280 ms | Slack `1798636874.540089` | EVIDENCE_ADVANCE |
+
+- Job `f80f9a7c-174a-45fd-b429-63adad505c02` selected `RKB-INT-001`, treated Main `154177798` as the default engineering target, qualified the Main Notebook/metadata/Dataset and source candidate pins, and updated the INT-001 packet, Product Completion Plan and registry. INT-001 remains DRAFT for concrete Main Dataset/package/import/OpenCode/one-writer prerequisites; no runtime operation was launched.
+- Job `6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2` selected `RKB-FIOO-005` and performed a bounded read-only Main output inventory. It found no separately named redacted GoogleAI/controller readiness receipt in the output filename listing; it did not infer that configuration is absent. FIOO-005 remains BLOCKED on technical Main readiness, not owner input. No provider request or runtime operation was made.
+- The next task-goal job `cf27ba56-4019-4348-bc9c-da8dfc084b25` was claimed with `execution=not_started` at the snapshot. It remains INCOMPLETE and is not scored or polled here.
+
+### ORG-003 / H3 evaluation
+
+The task-executor rule has now had three completed decision exposures:
+1. Counterexample `a3e3fa9b-93c5-453f-98bc-076b547a28c0`: it treated obsolete INT-001 owner-choice text as a blocker (HANDOFF_ONLY) while the canonical plan/registry/packet still encoded the false gate.
+2. Conforming window `f80f9a7c-174a-45fd-b429-63adad505c02`: it adopted Main as default and removed the false gate from INT-001, plan and registry, while preserving real technical DRAFT prerequisites.
+3. Conforming window `6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2`: it continued Main-default FIOO qualification, kept the task blocked only by technical readiness and preserved evidence UNKNOWNs.
+
+**Disposition:** retain the task-executor prompt patch. The three-window / three-exposure threshold is met; the sequence shows one counterexample while obsolete canonical documents still contradicted the saved prompt, followed by two conforming windows after canonical alignment began. This is not product acceptance or runtime integration proof.
+
+The parent-role rule was also aligned, but it has not yet had a confirmed completed post-change ROLE REVIEW / Global Driver exposure. Keep that parent-side evaluation PENDING; do not infer success from the parent prompt readback alone.
+
+### Goal configuration and instruction readback
+
+- Parent `rkb-comments`: 27,991-character prompt; interval 15 minutes; enabled=true; device desktop; lane `comments`; run_count 623 at the final status readback. All four roles (Global Driver, PG Steward, FIOO, FQO) remain present. PG Steward now owns Dataset/PostgreSQL/CLI component contracts and disjoint source work; Global Driver owns integrated Main Notebook/kernel assembly. The four-role model, lane, schedule and enabled state were preserved.
+- Executor `rkb-comments-tasks`: 20,997-character prompt; interval 8 minutes; enabled=true; device desktop; lane `tasks`; run_count 20; last job `cf27ba56-4019-4348-bc9c-da8dfc084b25` at the final status readback. The autonomous owner-gate rule remains present; lane, schedule, enabled state and run counter were preserved by the prompt update.
+- Review Goal remains enabled, lane `review`, 35-minute interval. This entry does not complete the persistent review Goal.
+
+### Canonical documents synchronized to Main-default / technical-proof gates
+
+Exact fetch-back blobs:
+- `docs/operations/IMPLEMENTATION_TASKS.md`: `c93d9dac5ec3e120b27f1d0fb8da16a94111cf5d`; commit `d93efcccefe90fde7f9ce1a765ca36ee9caac39b`.
+- `docs/operations/PRODUCT_COMPLETION_PLAN.md`: `eb32527c9a6f966edc8922fde3784229ef3481ca`; commit `d6ab7a0d26822daceed9e7aec4741b388bb1ca69`.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md` first CURRENT override: `85b4fdece7acf7d7ac24fef9bc035b49f60e2f6b`; commit `f8814d2dd31a8a50bc9664945e3590347c5dd084`; historical content after the first separator was verified byte-for-byte unchanged.
+- `docs/operations/tasks/RKB-INT-000-single-runtime-target-selection.md`: `0c664c577d584919b0a68f8f3da491701318c5bf`; commit `a9c190f6f5ffbe58c782de5210c401daf1219c45`.
+- `docs/operations/tasks/RKB-INT-001-single-runtime-main-dataset-cli-convergence.md`: `bef5562e724b3f3dece2ac5e87a062d2080626c4`; commit `9e8e4d71190a0f21adf3143d908175a093221312`.
+- `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`: `1d43bc4ce4a1ddc019798567bca214cd04036908`; commit `9907d15253f6e00ee600e3b61aa3428d66f749aa`.
+- `docs/operations/tasks/RKB-FIOO-005-provider-handler-kaggle-cli-runtime-topology.md`: `030aba8132f5838ef00d0b19492b01dfc341148c`; commit `6ed39aa6d3648308b2e4f0fd726c0b1f03118183`.
+- `docs/operations/tasks/RKB-FIOO-008-gemini-gemma-live-same-turn-kaggle-acceptance.md`: `c678a9d2edd8d2a8599f727240abab0005303aec`; commit `14664b8a584b91ef6e87deb0d83b0c30621bc8dc`.
+- Existing Slack thread owner correction: `1798636863.627179`.
+
+**Main is the default technical target, not an accepted integrated runtime.** INT-001 remains DRAFT until compatible Main Notebook/source/latest-Dataset pins, required imports, same-runtime PostgreSQL/CLI/native caller boundaries, safety and one-writer prerequisites are proven. FIOO-001/005 remain blocked on Main-specific controller/handler eligibility; FIOO-008 remains DRAFT. No product statuses were promoted by this review.
+
+### Metrics and guardrails
+
+- Review did not perform product execution. No Kaggle push/run, provider send/spend, VK read/write, DB/SQL/Dataset mutation, secret read, controller/ACL change, PR merge or deployment.
+- No role, schedule, lane, enabled state or parent/task Goal model was removed or repurposed.
+- Review overhead/displacement remains UNKNOWN; no causal evidence of queue displacement was collected.
+- Parent-role post-change evaluation remains PENDING; next observation is the first completed ROLE REVIEW / Global Driver window after the parent prompt/document alignment. Continue from Slack watermark `1798636863.627179`; do not poll active task-goal job `cf27ba56-4019-4348-bc9c-da8dfc084b25`.
+
