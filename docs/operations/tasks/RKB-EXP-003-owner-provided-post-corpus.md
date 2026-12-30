@@ -1,70 +1,68 @@
-# RKB-EXP-003 — Validate an owner-provided original-post corpus artifact
+# RKB-EXP-003 — Validate and pin the Main-produced pre-filter post corpus
 
-**Task ID:** RKB-EXP-003
-**Problem Key:** screening.gold-corpus.owner-provided-source-artifact
-**Task type:** INVESTIGATION
-**Priority:** P1
-**Status:** BLOCKED — awaiting one pre-existing, already-authorized source export/receipt from the project owner.
-**Role sponsor:** FQO (measurement/corpus accountability; no FQO role claim is implied)
-**Related tasks:** RKB-EXP-001, RKB-EXP-002, RKB-VK-001
-**Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
+**Task ID:** RKB-EXP-003  
+**Problem Key:** screening.gold-corpus.main-prefilter-sequence-validation  
+**Task type:** INVESTIGATION  
+**Priority:** P1  
+**Status:** BLOCKED — the owner-export dependency is superseded. The source investigation is complete; the narrowly scoped Main capture prerequisite RKB-EXP-004 is registered as DRAFT and depends on RKB-INT-001 releasing its active Main Notebook writer.  
+**Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
+**Related tasks:** RKB-EXP-004 (producer capture), RKB-INT-001 (Main writer release), RKB-EXP-001 (three-path protocol), RKB-EXP-002 (paired execution).  
+**Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
+
+## Current owner correction — producer-first, no owner-export prerequisite
+
+The owner's explicit direction in Slack `1798639828.201149` (2026-12-30T14:10:28Z) supersedes every historical instruction below that asks for an owner-supplied export. The 30–50 consecutive originals are a product output from the ordinary authorized Main monitor/crawler. Capture the full source sequence before deterministic pre-filtering or model screening, then attach screening outcomes. Preserve negative, uncertain, unavailable, media-unverified, error and not-processed rows; a positives-only shortlist is not a calibration corpus.
+
+No owner-exclusive input or approval is required for the technical capture design. Use Main kernel `154177798` by default. Do not repeat the exhausted Library inventory, request an owner export, discover a public URL, use an alternate provider/API route, or overlap the separate INT-001 Main writer.
 
 ## Owner-relevant result
 
-Deliver a frozen, reproducible corpus of 30–50 consecutive original posts from «Это Кёниг, детка!» that satisfies docs/research/corpus-schema.md. This task validates and packages an owner-supplied artifact from a source that was already authorized before delivery. It does not discover or invoke a new VK/provider access route.
+Validate and freeze 30–50 consecutive original wall posts from «Это Кёниг, детка!» in the existing Main output path, with exact native identity, unmodified text, permalink, publication/capture times, source receipt, page/sequence continuity and one reconciled screening disposition per original. Produce a normalized, schema-valid corpus and independent validation report only after the actual source artifact is read back. The corpus then unlocks EXP-001's paired three-path calibration; EXP-002 remains downstream and must not treat a source sample or positive-only shortlist as the gold denominator.
 
-## Exact blocker
+## Source investigation — 2026-12-30
 
-RKB-EXP-001 inspected canonical main, the TeleMax index, the VK access audit, the Main v37 Notebook and available Main JSON outputs. The admissible count is 0/30–50. TeleMax has snippets only. Main triage-audit has no original_text field; its four preview-outbox full-text candidates belong to other communities. The Main SQLite file is present but its contents were denied by the local safety guard; that guard must not be bypassed. The VK-001 packet independently reports no approved identity-preserving read receipt/locator and prohibits using provider discovery as a permission workaround.
+**Canonical inputs:** registry was fetched from current GitHub default `main` (before this packet/index update, blob `8fc3dd161ef3a3aa90ef623acdccd9a99ad77636`); Product Completion Plan current blob `eb32527c9a6f966edc8922fde3784229ef3481ca`; lifecycle guidance blob `5b71de30ce568eb86cdac24c49dd00c4f5df4276`; first CURRENT OVERRIDE in `RKB_COMMENTS_HANDOFF.md` blob `fbcfbe1c5d26aacc4eca83e4a60508ec56faa889`. The current Main target/source and one-writer contract were also checked against the full INT-001 packet blob `919249ef52556ac69e0ffcd464b6382a258944fd`.
 
-## Required owner input
+1. **Main source identity:** official-source pull/readback Notebook SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95` (282,422 bytes); metadata SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`; target kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`. This is source evidence, not a new run or acceptance.
+2. **Existing pre-filter callback:** in cell 4, `record_post_audit` (lines 147–182) already records owner_id, post_id, permalink, published_at, source identity, original_text, effective repost text, copy history, attachment references, deterministic prefilter and screening result. Embedded `collect_wall` calls it for `prefilter_excluded` posts at lines 2177–2184 and after triage at lines 2204–2205. Therefore it is incorrect to say the current source has no pre-filter original-text capture at all.
+3. **Actual missing capture behavior:** Main cell 4 line 210 clamps `posts_per_source_per_run` to **1**. Embedded `collect_wall` accepts up to 20 but starts with `remaining_budget=max_new_posts` (line 2049). When that budget is exhausted, unprocessed page rows are retained as ID-only `new_pending` at lines 2236–2254; their original text and pre-filter disposition are not emitted. Existing audit rows also have no source-native wall-page offset or within-page sequence position. The per-run audit list is newly initialized each run, so no complete cross-run original sequence exists.
+4. **Target source is already present in Main state:** read-only inspection of v38 checkpoint `vk-monitor.sqlite3` (3,293,184 bytes) found `sources` row owner_id `-128773382`, title `Это Кёниг, детка!`, kind `community`, state `included`, source_origin `manual`. It is not a guide_registry row, but the existing monitor selects all included sources and the target ranked 10th in the 243-row included-source order at that snapshot. Do not create a duplicate source or perform provider discovery. The target had no wall_cursors row, one `kept` scan mark, and 21 existing `posts` rows; those are already-screened storage and do not prove a contiguous pre-filter corpus.
+5. **Old runtime artifacts are not acceptance:** v37 triage audit SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd` and v38 SHA-256 `cae8b0d9289096fe4b2c8583be4cf61b5f10f9e117cac92e6a27eb96456d0261` each contain 28 audit rows without an `original_text` key. Those outputs do not prove execution of the currently read source that contains the field, and neither contains a verified 30–50 target sequence. The exact source-selection outcome for target in those runs is UNKNOWN because the receipts do not list every selected wall source.
+6. **Test inventory:** three bounded source searches for collect_wall capture, prefilter/original-text audit and wall sequence/offset tests each completed with zero matches; 155 files scanned, 9 skipped. No existing distinguishing test was found.
+7. **One-writer boundary:** INT-001 remains `IN_PROGRESS`, task-specific child job `0dbb19f1-d766-4872-9076-42b1f28262ab`, chat `6b350e7f-48b8-83eb-9a34-4b28d094aed7`, request `7b4a12d8-6c47-4dca-bd31-90b3ddad6e32`, exclusive Source Handoff `src_596b169c84b26776178cb898`. This investigation did not read or mutate that handoff and did not edit or push the Main Notebook.
 
-Supply one file or durable artifact reference from a pre-existing, already-authorized source. It must include 30–50 consecutive posts from the exact community and a manifest proving the contiguous source window (for example stable export ordering/sequence positions, start/end timestamps and capture time). The export/receipt must contain no tokens, cookies or raw secret values.
+## Smallest missing prerequisite and graph
 
-## Per-post admission contract
+RKB-EXP-004 is now registered as a linked `NOTEBOOK_CODE / P1 / DRAFT` task: [RKB-EXP-004](RKB-EXP-004-main-prefilter-sequence-capture.md). It reuses the ordinary Main wall acquisition and existing triage-audit artifact to capture one bounded 30–50-row contiguous source page before filtering, then attaches actual outcomes or `NOT_PROCESSED`. It adds no new database table, persistent state, source registry, provider route or inference budget. Its only dispatch dependency is RKB-INT-001 reaching terminal acceptance and releasing its Main Notebook writer. No task-specific EXP-004 claim was posted and no implementation dispatch was made because that gate is not met.
 
-Every record must satisfy docs/research/corpus-schema.md:
+After EXP-004 has a verified same-run source artifact, EXP-003 will validate source/community identity, all per-post schema fields, original-text fidelity, sequence continuity, row-level outcome reconciliation and denominators; then it will pin the source receipt, normalized corpus and validation report. Until then, admitted `verified_post` remains **0/30–50**. This is a technical dependency, not an owner-controlled gate.
 
-- exact, reproducible individual VK wall permalink;
-- native vk_owner_id and vk_post_id from a trusted source;
-- original published_at timestamp and timezone where available;
-- captured_at;
-- exact source_method and source_receipt with secrets removed;
-- verified community title and handle;
-- unmodified text_original with punctuation and line breaks preserved;
-- attachments and attachment references where available.
+## Validation and acceptance
 
-Do not infer missing IDs from a URL, snippets, summaries or derived model output. Do not mix other communities, select only promising posts, or claim a contiguous sample without sequence evidence. Only records that pass all required fields may be labelled verified_post.
+1. Read the actual Main same-run audit/output and its source/run receipt; do not infer acceptance from Notebook source, a local fixture, a provider status or v37/v38 historical outputs.
+2. Require 30–50 consecutive posts from exactly «Это Кёниг, детка!» with native owner_id/post_id, exact permalink, published_at, captured_at, unmodified text_original, attachments/context where available, verified community identity and source provenance.
+3. Require page offset/within-page position or other source-native continuity evidence sufficient to prove the sequence. Record any cursor field not exposed as UNKNOWN; never invent it.
+4. Reconcile every captured row to exactly one actual screening disposition: positive/keep, negative/exclude, uncertain/maybe, unavailable/error, media-unverified or not processed. No post-filter-only or positive-only sample may be promoted.
+5. Check duplicates, gaps, count, text fidelity, required fields and row-outcome reconciliation. Only qualifying records may be labelled `verified_post`; unsupported properties remain explicit UNKNOWN.
+6. Pin raw source receipt and bytes/hash, create normalized JSONL and a validation report, then independently read them back. DONE only with 30–50 fully admissible consecutive records and complete provenance/continuity.
 
 ## Scope and prohibited actions
 
-- Read and validate only the owner-provided artifact and its provenance manifest.
-- No live VK read, provider discovery call, social_capabilities call, alternate provider route, browser login, token use or access-scope change.
-- No VK write, SQL/database write, credential/secret read, controller bypass, model-generation call, filter/threshold change, UR-025 change, PR merge or deployment.
-- Preserve the original owner-supplied artifact bytes and record its SHA-256; create a normalized corpus artifact only after admission succeeds.
+- Investigate and validate the ordinary Main product-generated source artifact. No owner-provided export prerequisite and no repeat of prior Library inventory.
+- No separate VK/API/provider discovery, public URL harvesting, login or alternate access route. The capture prerequisite may use only the ordinary authorized Main monitor path.
+- No VK writes, SQL/PostgreSQL writes, direct/manual SQLite/database edits, credential/secret reads, shared-controller bypass, provider generations, filter/threshold/UR-025 changes, new source registration, PR merge, deployment, destructive cleanup or dirty-worktree overwrite.
+- Do not touch the Main Notebook/kernel/runtime while INT-001 holds the exclusive writer scope.
 
-## Outputs and acceptance
+## Current task disposition
 
-1. A SHA-pinned source receipt and contiguous-window manifest.
-2. A normalized JSONL corpus of 30–50 records with all required admission fields and chronological sequence order.
-3. Exact denominator accounting: total rows received, unique native post IDs, duplicate/incomplete rows, count admitted as verified_post, and shortfall if fewer than 30.
-4. A validation report proving source/community identity, permalink structure, timestamps, text fidelity, field completeness and sequence continuity.
-5. An explicit UNKNOWN for any property the supplied artifact cannot establish; never upgrade candidate_only or rkb_evidence_only to verified_post.
+**BLOCKED** only on the linked producer prerequisite RKB-EXP-004 and its explicit INT-001 writer-release dependency. The old owner-export/Library-inventory blocker is superseded. The next executable implementation task is RKB-EXP-004 after INT-001 is terminal and Main write ownership is released. EXP-001 remains blocked on this verified 30–50 corpus plus its separate Main provider/caller acceptance; EXP-002 remains DRAFT until corpus and provider dependencies are accepted.
 
-The task is DONE only when at least 30 and at most 50 consecutive records are independently validated as verified_post and the normalized artifact plus its source/continuity receipts are committed to this canonical repository. Otherwise remain BLOCKED with exact row counts and the smallest missing owner input.
+## Current window execution evidence
 
-## Dependency and downstream gate
-
-RKB-EXP-002 (paired three-required-path live calibration) must remain DRAFT until this task is DONE and the separate Gemini/Gemma live same-turn controller prerequisites are accepted. OpenCode's existing PG Lab retrieval proof is not a substitute for a calibrated post-screening decision.
-
-## Current evidence pointers
-
-- RKB-EXP-001 result packet: docs/operations/tasks/RKB-EXP-001-four-mode-post-screening-calibration.md.
-- Corpus schema: docs/research/corpus-schema.md.
-- TeleMax/index receipt: docs/research/2026-12-22-telemax-post-index.md.
-- VK access audit: docs/research/2026-12-22-vk-access-audit.md.
-- Current VK read-boundary audit: docs/operations/tasks/RKB-VK-001-post-qualified-comment-thread-scan.md.
-- Main output evidence: receipt SHA-256 ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3; triage SHA-256 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd; preview-outbox SHA-256 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce.
+- Selected and claimed EXP-003 in Slack thread `C0C8RT9JB2P` / `1798468236.395289`: claim `1798640297.940679`; the previous EXP-003 claim/result sequence ended at `1798639153.067489` / `1798639253.415149` and was stale when checked.
+- Read-only Main source analysis used the current pulled Notebook and existing v37/v38 outputs; local scratch probes were written only under `.devcoveer/runtime-tmp/` in a dirty/untracked-preserved checkout, executed locally, and not committed.
+- SQLite snapshot was opened with `mode=ro&immutable=1`; no DB rows were written. No VK/provider API request, Kaggle operation, Notebook/kernel write, secret read, PR, merge or deployment occurred.
+- Created the new EXP-004 task packet on current GitHub default `main`; no child dispatch/claim occurred because INT-001 remains IN_PROGRESS.
 
 ## Existing Library source-discovery check — 2026-12-30
 
