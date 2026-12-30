@@ -334,3 +334,36 @@ This protocol increment does not remove either live prerequisite:
 2. `RKB-INT-001` must complete the changed Main runtime integration; `RKB-FIOO-001/005/008` must then establish normal shared-controller eligibility and the independent live Gemini/Gemma same-turn paths in Main. Open PRs, mocks, PG-Lab component receipts and model catalogues are not live Main acceptance.
 
 **Disposition remains BLOCKED.** The protocol/annotation/metric decision portion is now explicit, but the paired experiment is not executable until both exact inputs above are evidenced. No claim is made that any provider was tested or any quality metric measured.
+
+
+## 2026-12-30 — producer-complete pre-filter denominator contract
+
+This is a benchmark-input acceptance clarification for the ordinary authorized source producer. It does not assign EXP-003's source-path investigation or Main runtime ownership to EXP-001, and it does not authorize any additional source access, production schema, database, queue, service or Notebook change. EXP-003 owns discovery of the actual acquisition/pagination mechanism and any justified capture prerequisite; this packet defines what EXP-001 can accept as a denominator-complete corpus.
+
+### Source-window completeness
+
+The frozen corpus must be a complete, chronological slice of originals captured at the producer's acquisition boundary **before screening, filtering, deduplication into the positive shortlist, or model adjudication**. The source receipt set must cover the entire selected window, not only rows that later pass the screen.
+
+The sequence manifest must record, where exposed by the authorized source:
+- the exact source/community identity, acquisition method and capture time;
+- every source response/page receipt reference and its content hash or other stable receipt identity;
+- source page/offset/continuation state at each boundary, including the input and returned cursor or next-page token when the source provides one;
+- the provider-supported ordering key and ordered native `(vk_owner_id, vk_post_id)` identities, with first/last boundaries and per-page counts;
+- the terminal/exhaustion signal for the selected window, and the total raw rows, unique native identities, duplicates and any source-reported skips;
+- an explicit `not_exposed` plus reason for any page/cursor field the source does not provide. Do not invent cursor values or infer a gap-free sequence from timestamps or record counts alone.
+
+Continuity is accepted only when the captured receipts and source-native ordering/boundary evidence establish that every page/batch in the selected window joins to the next without an unexplained gap or overlap. If the supported source has no cursor/page primitive, the producer must preserve its actual ordering/continuation primitive and explicitly state the limitation; the manifest must not claim stronger continuity than that evidence proves. Unknown or unverifiable continuity means the sample is not admitted.
+
+### Complete decision join (no positives-only denominator)
+
+For every unique original in the pre-filter source slice, retain exactly one identity-linked screening outcome (or an explicit absence of one): `POSITIVE`, `NEGATIVE`, `UNCERTAIN`, `UNAVAILABLE`, or `NOT_PROCESSED`. Join on the trusted native `(vk_owner_id, vk_post_id)` key and the frozen corpus record; preserve the decision/filter/model version and available invocation/receipt references. A missing decision is `NOT_PROCESSED`, never an omitted row.
+
+The readback must reconcile:
+`unique_pre_filter_originals = POSITIVE + NEGATIVE + UNCERTAIN + UNAVAILABLE + NOT_PROCESSED`
+with mutually exclusive terminal categories and an explicit duplicate count outside that equation. Any mismatch, orphan decision, duplicate identity with conflicting original text, or source row missing from the denominator invalidates that corpus export until explained. Model outputs and RKB evidence are attached after this source-complete capture; they must not determine which originals enter the denominator.
+
+### Distinguishing acceptance for EXP-003 → EXP-001
+
+Admit a corpus only after independent readback verifies: (1) the full pre-filter original sequence and exact text/identities; (2) receipt-backed page/cursor or source-native continuation continuity, including an explicit explanation of non-exposed fields; (3) one-to-one post-screen outcome coverage for every original, including negatives and uncertain/unavailable/not-processed cases; and (4) reconciled counts and SHA-pinned manifest/export. A small fixture used by a future implementation must reject a missing page transition/receipt, a skipped original, an orphan decision, and a decision-only positive sample; it must accept an explicitly documented source with no cursor field only when its alternative source-native continuity evidence is sufficient.
+
+No model calls, VK reads, database writes, Notebook/Kaggle operation or filter/UR-025 change are implied by this contract. The corpus denominator remains 0/30–50 until these producer outputs are actually generated and independently read back.
