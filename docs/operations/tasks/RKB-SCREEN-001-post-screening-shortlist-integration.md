@@ -4,17 +4,17 @@ The product output is a durable, machine-readable **registry of original VK post
 
 The registry is available for a separate downstream workflow, but this product does not read it with ChatGPT, ask ChatGPT to write comment text, store post-comment/reply drafts, build an owner-review UI or publish. Those activities are outside scope. Only posts admitted to this positive registry may trigger the separate bounded read-only comment/thread acquisition in RKB-VK-002.
 
-The final runtime remains the one kernel selected by the PIPE-001 owner decision; RUN-001's Main measurements do not select that runtime. Preserve UR-025 exactly. No new queue, DB table, dashboard, metric service or second data plane without a demonstrated defect and a separate accepted packet.
+Main kernel `154177798` is the default integrated runtime under INT-000 and the owner's explicit engineering direction; PG Lab `155273942` is a retrieval component baseline only. No owner kernel vote remains. Preserve UR-025 exactly. No new queue, DB table, dashboard, metric service or second data plane without a demonstrated defect and a separate accepted packet.
 
 # RKB-SCREEN-001 — Persist recall-first positive post candidates
 
 **Task ID:** RKB-SCREEN-001  
 **Problem Key:** screening.monitor-to-ranked-shortlist  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** DRAFT — wait for RKB-INT-001, live required callers, calibration and source/corpus entry contracts.  
+**Status:** DRAFT — wait for accepted INT-001 Main integration, FIOO-008 live callers, EXP-002 paired calibration (including EXP-004→EXP-003 corpus and EXP-001 labels/protocol), and the monitor baseline.  
 **Role sponsor:** Global Driver; FQO quality review  
-**Dependencies:** RKB-INT-000 owner-approved target selection; RKB-INT-001 single-runtime convergence; FIOO-008 live Gemini/Gemma; EXP-002 paired calibration; EXP-001/EXP-003 corpus/labels; accepted monitor baseline. METRIC-001 provides validated operational denominators and counter definitions but does not replace these screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
-**Target:** the single final runtime selected by the PIPE-001 sponsor. Main 154177798 remains the first candidate to assess; PG Lab 155273942 is the temporary retrieval/debug baseline. Neither is silently selected.
+**Dependencies:** RKB-INT-001 Main integrated runtime; FIOO-008 live three native callers in Main; EXP-002 paired calibration (which consumes EXP-004→EXP-003 and EXP-001); accepted monitor baseline. METRIC-001 provides component counter definitions and must be revalidated against same-run integrated evidence; it does not replace screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
+**Target:** integrated Main kernel `154177798` by default; PG Lab `155273942` remains a retrieval/debug component baseline only. Reconsider Main only on fresh technical infeasibility evidence or an explicit owner direction change.
 
 ## Outcome
 

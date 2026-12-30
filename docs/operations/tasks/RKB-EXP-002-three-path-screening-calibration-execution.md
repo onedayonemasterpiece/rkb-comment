@@ -3,9 +3,9 @@
 **Task ID:** RKB-EXP-002  
 **Problem Key:** screening.three-path-live-calibration  
 **Task type:** RUNTIME_DELIVERY / P1  
-**Status:** DRAFT — not dispatchable until EXP-001 freezes the corpus/label protocol, INT-001 integrates the one selected runtime, and all three required live callers have accepted same-turn paths.  
+**Status:** DRAFT — not dispatchable until a Main-produced corpus is captured and validated, the frozen EXP-001 protocol is applied/adjudicated to that corpus, INT-001 is accepted, and all three required live same-turn callers are accepted.  
 **Role sponsor:** FQO  
-**Dependencies:** EXP-001; EXP-003; INT-001; FIOO-008; accepted OpenCode same-turn path; current shared-controller policy and budgets.
+**Dependencies:** RKB-EXP-004 (Main pre-filter capture) → RKB-EXP-003 (source-continuity and corpus validation); RKB-EXP-001 (frozen admission, blinded labels/adjudication and paired protocol applied to the validated corpus); RKB-INT-001 (Main integrated Dataset/PG/shared CLI/monitor); RKB-FIOO-008 (live Gemini and hosted Gemma through the existing shared controller); accepted OpenCode native same-turn Main path; current controller policy and budgets.
 
 ## Outcome
 
@@ -13,17 +13,17 @@ Choose the production post-screening route using paired evidence about candidate
 
 ## Entry conditions
 
-- EXP-003 has validated and committed 30–50 consecutive original posts as `verified_post`, or a smaller corpus is explicitly justified by the exact source's available consecutive sequence.
-- EXP-001 has frozen the exact corpus SHA, sequence manifest, label/adjudication procedure, request-count/stop rules and denominators.
-- INT-001 has integrated the latest Dataset-backed read-only PostgreSQL, shared CLI and monitor in the single INT-000-selected runtime.
-- OpenCode native tool, standard Gemini GenerateContent and hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI. Gemini/Gemma must use the existing shared controller; the controller's stricter configured policy always overrides the proposed ceiling.
+- EXP-004 has produced the pre-filter sequence through the ordinary Main source acquisition path, and EXP-003 has independently validated/pinned its 30–50 consecutive original records, source-native continuity and complete later-decision join. A smaller corpus is allowed only when justified by the exact source's available consecutive sequence; an owner-supplied export is not a prerequisite.
+- EXP-001's common protocol, admission rules, blind-review/adjudication method, paired request accounting, denominators and stop rules are frozen; its gold labels are applied and adjudicated on the exact EXP-003-validated corpus SHA and sequence manifest before live calls.
+- INT-001 has integrated the latest Dataset-backed read-only PostgreSQL, shared CLI and monitor in Main kernel `154177798` (the default target; no owner kernel vote is pending).
+- OpenCode native tool, standard Gemini GenerateContent and hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma use the existing shared controller; its stricter configured policy always overrides the proposed ceiling. FIOO-008 owns the separate Gemini/Gemma live proof; it can advance in parallel with corpus capture once INT-001's Main runtime is accepted.
 - The validated corpus artifact and its source/continuity receipt have an explicit supported input path into the selected runtime. Use that single-runtime input path; no Main→PG-Lab handoff, PIPE-002 or cross-kernel transport is a dependency.
 
 ## Execution and Kaggle debugging
 
 Run each same post through all three callers with equivalent instructions, identical RKB evidence availability and a common output schema. Count logical post×mode separately from physical model generations, tool follow-ups, retries, CLI calls and costs. Preserve positive/negative/uncertain/abstain decisions and immutable UR-025. Audit false negatives with stratified independent adjudication. Report precision/recall, false-negative rate, evidence fidelity, validity, abstention, latency, request count and controller usage/cost by mode.
 
-All three runs/paths execute in the same INT-000-selected final runtime against the same SHA-pinned corpus and latest Dataset. Inspect real Kaggle logs and outputs; distinguish model quota, malformed output, controller, CLI and PostgreSQL errors. Produce a defensible production-mode recommendation. Debug only observed failures and read back the exact same-run receipts/outputs/checkpoints. Mock/offline replay is supporting evidence, not acceptance.
+All three runs/paths execute in Main kernel `154177798` against the same SHA-pinned EXP-003 corpus and latest Dataset. Inspect real Kaggle logs and outputs; distinguish model quota, malformed output, controller, CLI and PostgreSQL errors. Produce a defensible production-mode recommendation. Debug only observed failures and read back the exact same-run receipts/outputs/checkpoints. Mock/offline replay is supporting evidence, not acceptance.
 
 ## Acceptance
 
@@ -31,4 +31,4 @@ All three required modes are compared on the same 30–50 verified posts (or few
 
 ## Closure
 
-DONE only with paired live results, complete denominators, false-negative review and a defensible selection rule. This task does not select or mutate the final kernel; INT-000/INT-001 own that target decision/integration. No cross-kernel bridge, second runtime or transport may be introduced.
+DONE only with paired live results, complete denominators, false-negative review and a defensible selection rule. This task does not select or mutate the final kernel; INT-000 established Main `154177798` as the default and INT-001 owns its integration. No cross-kernel bridge, second runtime or transport may be introduced.
