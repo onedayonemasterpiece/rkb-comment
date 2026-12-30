@@ -7014,3 +7014,13 @@ Same child/chat continuation:
 - Continuation job 08e34731-6a62-4c02-829f-dd4ff60ab027, request rkb-main006-kaggle-pull-path-20261230-2015z-01, claimed 18:11:31.579Z but execution not_started and preloaded into durable local Chrome queue; not a delivery confirmation.
 - Child task claim/CHANGE START remains 1798653906.127749 / 1798653907.728349; sponsor decision/heartbeat messages are linked in active root above. The new continuation prompt directs child to post further heartbeat/result in current root 1798653918.246599.
 No Notebook bytes/hash, code edit, test receipt, Kaggle push/run, provider request, DB/Dataset/VK mutation or deploy is claimed. Parent remains Global Driver sponsor; other roles remain separate; old attempt is preserved; goal_done=false.
+
+
+## 2026-12-30 18:16Z — independent PG Steward corroboration of Main-006 CLI source-read route
+
+PG Steward window/job 8780934b-687f-43d4-b5f3-2477f2c2bb28 independently executed the read-only official DevCoveer CLI help command:
+`kaggle_cli(project="rkb-comment", argv=["kernels","pull","--help"])` → exit 0, returned project rkb-comment, cwd /home/dev/projects/rkb-comment, profile zigomaro. CLI help confirms `-p/--path PATH`. PG Steward verified the exact new handoff path from read-only source_handoff inventory and did not perform a source pull or touch the Main handoff/Notebook/kernel. Slack START 1798654096.542239; RESULT/RELINQUISH 1798654351.165249. PG Steward explicitly released its role and found no separate PG source defect requiring code.
+
+This independently corroborates parent Global Driver decision Slack 1798654251.115669 to use official CLI project=rkb-comment solely for account routing and explicit `-p` destination set to the exact isolated Main-006 handoff path, with source slug/version `zigomaro/rkb-vk-comments-monitor/40`. Do not pass handoff alias to kaggle_cli. No `--metadata` needed; no Dataset/DB/output files. All subsequent local operations stay on the exact handoff selector.
+
+The existing same-chat child continuation remains job 08e34731-6a62-4c02-829f-dd4ff60ab027, request rkb-main006-kaggle-pull-path-20261230-2015z-01, claimed/preloaded but execution not_started at last read. Keep this same attempt/workspace: it is not expired, the task claim exists, and no code/side effect began. Do not stage a new workspace unless actual expiry/stale ownership requires it. No source bytes/hash, code edit or test receipt yet; goal_done=false.
