@@ -413,7 +413,7 @@ This is a FIOO sponsor evidence update to the existing Problem Key. It does not 
 
 - Sponsor window/job: `14b0da35-ebac-44b8-9bd6-54e9ea414cb8`; FIOO-only role claim in the active Slack thread at `1798623323.936179`. Global Driver's root-task dispatch work remains disjoint; no Global Driver, PG Steward or FQO role was claimed.
 - Child `RKB-FIOO-005`: request `rkb-fioo005-provider-runtime-topology-retry-20261230-01`; Launcher job `925de682-7741-4136-856e-ab464f2ac698`; delivered `SENT`; chat `6b34d09c-5b60-83eb-a45a-b2afab5275ae`; `model_started_at=2026-12-30T09:36:42.810Z`; execution `started`. The executor's exact `[TASK CLAIM RKB-FIOO-005]` is in Slack at `1798623416.733739`. Its scope is the read-only topology investigation described in its packet. Sponsor ownership does not transfer; this window did not continue/resend/reconcile the child or write its packet/worktree.
-- Child transition is supported by the exact claim; the current static registry snapshot still showed the row as `DISPATCHED` before that claim appeared. Do not infer completion. Registry synchronization is deferred while the Global Driver's dispatch work is active on the same registry file; no concurrent index write was made.
+- Child transition is supported by the exact executor claim. After that claim, the canonical `docs/operations/IMPLEMENTATION_TASKS.md` row was atomically transitioned from `DISPATCHED` to `IN_PROGRESS` on default `main`: commit `63dec2b36e780fcf87b6ed0972df623b70040c35`, new index blob `8ccf07b68224e599f782b74675da0410403a373a`. This is not completion; the executor is still investigating.
 
 ### Fresh exact-head provider integration evidence
 
