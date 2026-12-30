@@ -2,6 +2,15 @@
 
 This repository is `onedayonemasterpiece/rkb-comment`; its GitHub default branch is `main`.
 
+
+## CURRENT OWNER OVERRIDE — 2026-12-30 — task-first execution and productive role windows
+
+The persistent RKB Comments goal runs every 12 minutes. Each window reads the FULL nonterminal task index and chooses exactly one primary mode: TASK MODE (default whenever any pre-existing task is actionable; advance the highest-priority item) OR ROLE REVIEW MODE (only when no task is actionable; review one least-covered role and decompose all justified gaps). Do not mix modes or use role review as a substitute for open-task execution. Every role-owner window must make a concrete product advance in that same turn; role claims, status checks, inventories, plans, Launcher dispatches and handoffs alone do not count.
+
+Keep Task Launcher intact as the supported mechanism for a role owner to register and delegate newly discovered implementation child tasks. Preserve task packets, canonical-main registry updates, atomic dispatch intent/request_id, capability/worktree preflight, exact delivery/claim evidence and sponsor acceptance. This mandatory dispatch applies to newly created child tasks; it must not prevent recurring windows from advancing tasks already present in the registry. Do not add per-task schedules, recurring lanes, queues or registries.
+
+Global Driver's product obligation includes actual Main monitor/crawler Notebook execution: while runnable, obtain a changed, tested Notebook, authorized Kaggle push/run, terminal status, version-qualified outputs and inner metrics/checkpoint at least every 60 minutes. FQO filter work is not accepted on offline holdout or code-only evidence alone: after denominator-backed holdout/false-negative review, require integration and a real Main Kaggle run proving changed candidate decisions; FQO sponsor stays accountable while coordinating Global Driver as the single Main-kernel writer. PG Steward and FIOO similarly require their real Dataset/provider runtime acceptance, not mock-only evidence. Preserve one-writer, read-only DB, no VK writes, controller/cost and all other safety boundaries.
+
 ## Canonical task-index location
 
 The single authoritative task index is:
@@ -79,6 +88,6 @@ A READY implementation task without an exact existing Launcher job must receive 
 - IN_PROGRESS ownership is live only with task-specific evidence-bearing Slack activity no older than 5 minutes. A stale claim permits takeover after reconciling the exact external side effect, same worktree and dirty state. Launcher/model status alone does not renew task ownership.
 - VERIFY is actionable work: the sponsor performs the packet's exact acceptance/readback. It must not be used as a parking state after implementation.
 - Each window must make a concrete disposition of the highest-priority actionable open task: execute, dispatch to a distinct executor, continue a live exact job, take over stale work, perform acceptance, or record the precise external blocker and advance a disjoint task. Status-only inspection is never a disposition.
-- A READY task must not remain unclaimed through a full subsequent 10-minute goal cycle when an eligible executor or current-window capacity exists. If it cannot advance, write the exact reason and next executable action to the registry/Handoff. Do not grow a speculative backlog: create a task only when its scope, owner sponsor, next action, test and acceptance are concrete.
+- A READY task must not remain unclaimed through a full subsequent 12-minute goal cycle when an eligible executor or current-window capacity exists. If it cannot advance, write the exact reason and next executable action to the registry/Handoff. Do not grow a speculative backlog: create a task only when its scope, owner sponsor, next action, test and acceptance are concrete.
 
 The role model is unchanged: task claim is not role claim; the role sponsor remains accountable for integration and acceptance. The recurring goal continues whole-product research and may record evidence-backed NO_CHANGE, but concrete development tasks must be executed or explicitly blocked—not merely accumulated in Markdown.
