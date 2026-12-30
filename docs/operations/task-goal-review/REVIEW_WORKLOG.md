@@ -1025,3 +1025,82 @@ All timestamps UTC. Browser-action, model-work and elapsed fields above are exac
 - Guardrails evidenced in this increment: duplicate non-idempotent operations **0**; overlapping task-goal Main writers **0**; unauthorized product/runtime/provider actions by the review **0**; safety/access bypass **0**; SQL/DB/Dataset/VK writes by the review **0**; secret exposure **0**; parent Goal mutation **0**; false product acceptance **0**.
 - Canonical main HEAD at current readback: 71f9be21505c1af027b4e086fb62d6d5599bae37; current registry blob eb2f0ac20d1cc3b9ca77fecbadd6a439be0257dc; Product Completion Plan blob d52773a83143f27f76c38553aa71d447e31ee944. Relevant current task packet fetch-backs: INT-001 4be5f7df7b462ee8d58147b03608d33ac73269c9; FIOO-001 2f990035be2324892dbb05a0ab6245b9e31565ca; FIOO-005 877981d1f2fea83861d95f2698d19793e3f69833; EXP-001 274c9102053f4e9f564875d07e3dc0b18538af6a; EXP-003 9f7431973c1625e5f6c16210c6309d6d4fb7f5a8; EXP-004 4ac4fd36cb228ab4f312082b2ce503d83d57c7c0.
 - Next Slack watermark: 1798646965.079229; next review starts at 1798646965.079230. Review Goal stays enabled and goal_done=false.
+
+
+## Entry 0015 — three completed task-goal windows; H1/H2 unchanged; stale /40 state signal
+
+**Observed at:** 2026-12-30T16:44:36.630Z (Launcher snapshot; UTC).  
+**Prior watermark:** 1798646965.079229; new Slack interval began at 1798646965.079230.  
+**Slack read:** channel C0C8RT9JB2P, root 1798468236.395289, incremental read only; latest returned message timestamp 1798649032.450189, no further cursor.  
+**Launcher scope:** 180-minute activity response, limit 300, filtered only to exact related_id=rkb-comments-tasks.  
+**Current registry:** docs/operations/IMPLEMENTATION_TASKS.md, blob 8140276ea744b49b8db9a42b4efce2da50df8f3c, final main commit 3276c6e78660d5a4b73a4d19821ad02b2c7dcad3.  
+**Product Completion Plan:** blob d52773a83143f27f76c38553aa71d447e31ee944.  
+**Review Goal:** rkb-comments-task-review, current window job d1e5a2a9-ceb0-4102-a714-c758b987b6fe; report started.  
+**Task Goal readback:** rkb-comments-tasks, lane tasks, interval 8m, device desktop, enabled=true, state=active, run_count=45, done_at=null, latest lane job 18f331a7-6bde-48b4-9fad-d6672f700a74, next_launch_at 2026-12-30T16:45:36.982Z. Saved prompt length **23,588** characters; H1 ownership/immediate-executability and same-window pivot rule remains present, producer-first owner correction remains present, no H2 Pareto/value-density patch is present. No Goal update was made.
+
+### Newly completed Launcher windows
+
+Three new records with exact related_id=rkb-comments-tasks reached execution=done after the prior watermark. A fourth, 18f331a7-6bde-48b4-9fad-d6672f700a74, was only claimed / execution=not_started at the snapshot and is **INCOMPLETE**, excluded from every denominator below.
+
+| Job | Scheduled (UTC) | Created / claimed (UTC) | Reported / model start (UTC) | Model finish (UTC) | browser_action_ms | model_work_ms | elapsed_ms |
+|---|---|---|---|---|---:|---:|---:|
+| 9521eff0-51e1-4813-84ff-3fc6d28126c2 | 16:18:45.879 | 16:11:32.332 / 16:11:59.876 | 16:20:14.584 / 16:20:14.584 | 16:26:46.949 | 494,708 | 392,365 | 914,617 |
+| c3d7cfdd-fc1e-417d-9f62-9aad67e6d88e | 16:28:14.584 | 16:20:34.636 / 16:20:58.934 | 16:29:07.956 / 16:29:11.718 | 16:37:25.201 | 489,022 | 493,483 | 1,010,565 |
+| defe8313-615b-4f4d-8cdf-6c6489dad11e | 16:37:07.956 | 16:29:37.038 / 16:30:00.972 | 16:37:36.982 / 16:37:43.856 | 16:43:25.409 | 456,010 | 341,553 | 828,371 |
+
+All three had status=sent, model_status=done, execution=done. The Launcher activity schema did not provide an independent delivery timestamp; delivery time is **UNKNOWN**, not inferred from reported_at. Scheduled recurrence and actual model boundaries are kept distinct.
+
+### Per-window evidence and classification
+
+#### 1. 9521eff0-51e1-4813-84ff-3fc6d28126c2 — RKB-FIOO-005
+
+- **Task claim/result:** Slack 1798647861.796449 / 1798647965.306979.
+- **Before → after:** RKB-FIOO-005 remained BLOCKED / INVESTIGATION / P0; no task status transition.
+- **Selected action:** reconcile FIOO-005's operative dependency narrative with the new INT-001 attempt #3 child candidate result at Slack 1798647642.588489. That child result identified local commit be78b1ca8a932e4d8101db8fcbb22fb1c77bddde, same handoff src_839563529940d90270396895, sole changed Notebook SHA-256 111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02, and a checkpoint assignment-before-use regression that failed before / passed after. This is local candidate evidence, not Main runtime acceptance.
+- **Canonical result:** appended FIOO-005 current-state evidence, packet commit 176c9ca918f759d0b831404b154e1fdec8d636ba, packet blob 5fe4c6d6ffbccd51bb7ef6a1d20c1db4e02c8cd6; registry commit e3e4db927ea3d86eaea0ece523e4554624b9c78d, registry blob 5502f76dce6fc2223cdbabf97d7b23e6f14ee5fa. The claim explicitly left Global Driver, Main runtime and FIOO sponsor ownership untouched.
+- **Classification: EVIDENCE_ADVANCE.** The new candidate and its local-test boundary materially corrected the current FIOO-005 evidence and next-action record. No same-run acceptance, terminal Main result, writer release, task status change or downstream activation was proved.
+
+#### 2. c3d7cfdd-fc1e-417d-9f62-9aad67e6d88e — RKB-VK-001
+
+- **Task claim/result/readback:** Slack 1798648486.737689 / 1798648597.487299 / 1798648628.231889.
+- **Before → after:** RKB-VK-001 remained BLOCKED / INVESTIGATION / P1; no task status transition.
+- **Candidate/ownership reconstruction:** the P0 INT-001 Main /40 write/run was owned by Global Driver job 6855e85e-9afd-45b1-af48-9c0b3cab81aa; its exact-version RUNNING evidence was Slack 1798648306.552559. FQO corpus review job 17c4f6e9-7a2e-464f-be67-fe1c86e3962a was active from Slack 1798648214.634439. The previous VK-001 task claims were closed; no newer VK-001 writer was evidenced.
+- **Decision/evidence:** corrected the mistaken classification of the parent-post locator as owner input. SCREEN-001's positive registry must produce the exact native parent IDs, permalink, original and provenance. The actual current capability boundary remains: no supported, authorized, identity-preserving complete comment/thread reader is proven; summaries/hints are insufficient, and no VK API call was made.
+- **Canonical result:** packet commit 40fae5e605c08d0e619217c4950d964d23acc19e, packet blob 39932697f12d797a1bca89fe1856b028e0151a74; registry commit 77afe8dcc0d973a953ed5b98f29346b9437879e4, registry blob bc8ae3d697f47a53a75a44d7b07fe18b97431586. Slack readback addendum 1798648628.231889 confirms later canonical registry commit cdd79bfb489da243b2897abde0a8ad2322d77a2e, blob 29f6554a70e95fff905155de8717297a0f45559c, status still BLOCKED.
+- **Classification: EVIDENCE_ADVANCE.** It corrected input provenance and the exact reactivation conditions, but did not prove a read route, make VK-001 executable, remove a live gate or activate downstream work.
+
+#### 3. defe8313-615b-4f4d-8cdf-6c6489dad11e — RKB-FIOO-005
+
+- **Task claim/result:** Slack 1798648833.970829 / 1798648994.245249.
+- **Before → after:** RKB-FIOO-005 remained BLOCKED / INVESTIGATION / P0; no task status transition.
+- **Selected action:** record the sponsor's later official push and exact-version RUNNING evidence for the changed INT-001 candidate, preserving the requirement for terminal same-run acceptance and explicit release of the Main writer. At the claim timestamp, the Global Driver still owned the Main /40 runtime. The task window did not take sponsor ownership, poll, duplicate or cancel the operation.
+- **Canonical result:** FIOO-005 packet commit 37a078b76675f800915423068dd2f017665e1198, packet blob 4a8569e5eb70c8906a26d3880fef0d17c9134c39; registry commit 3276c6e78660d5a4b73a4d19821ad02b2c7dcad3, registry blob 8140276ea744b49b8db9a42b4efce2da50df8f3c. Both fetch-backs succeeded. The packet commit timestamp is 2026-12-30T16:41:08Z; the registry commit timestamp is 2026-12-30T16:42:31Z.
+- **Classification: EVIDENCE_ADVANCE, with a stale-state signal at close.** The candidate push/version evidence was made canonical, but the state was not current by the end of the window: sponsor Slack 1798648946.114529 reported exact Main /40 terminal KernelWorkerStatus.ERROR before the TASK RESULT at 1798648994.245249. The sponsor's fuller terminal handoff 1798649032.450189 identifies OpenCode v2.7.0 / opencode/big-pickle rejected with 403 provider.auth / RegionError: This model is not available in your country; no rkb.local-search-result appeared in the exact /40 log. SQLite/checkpoint bytes+SHA remained UNKNOWN after a protected secret_path denial; no bypass. Despite the error message preceding the registry commit by approximately five seconds, the fetched-back FIOO-005 row and task result still said /40 RUNNING. This is a freshness/reconciliation signal, not proof of an instruction defect. The packet's state correction itself predates the ERROR event.
+
+### H2 / ORG-002 — candidate-set reconstruction
+
+**Incremental assessment: NO COMPETING EXECUTABLE CANDIDATE. Cumulative H2 remains INCONCLUSIVE / PENDING at 2/3 qualifying multi-candidate decision points; no selector patch.**
+
+- Rechecked the two originally requested post-H1 windows against the existing task-thread results and recorded canonical readbacks: 881530ec-e876-49fb-ba12-84b5d3621498 advanced RKB-METRIC-001 via raw/source reconciliation; 5ae233d4-61a2-4208-9016-8a378771e606 made the RKB-VK-001 packet-scope correction. They are substantive evidence/document signals, but neither proves that a materially higher-value root was both unowned and immediately executable at its decision time. The historical Main target/compatible-source integration gate and its one-writer ownership are the relevant counterargument; later technical target clarification does not retroactively establish availability at those earlier timestamps.
+- For 9521..., INT-001's Main writer/integration scope was owned by the Global Driver. FIOO-005's packet reconciliation was immediately executable; EXP-004 and FIOO-008 remained behind INT-001 terminal acceptance/release. No independently executable higher-leverage root was demonstrated.
+- For c3d7..., INT-001 /40 remained with its active Global Driver writer, and FQO already held the corpus/quality review. The separate VK-001 packet correction was executable and task-specific. The evidence does not establish that a competing P0 implementation or provider action passed the same ownership and immediate-executability gates; the catalog's untested free model names are not runtime proof.
+- For defe..., the Main /40 remained RUNNING at selection and the Global Driver retained its operation/writer scope. Once its terminal ERROR was posted during this window, no handoff/release to the task executor was evidenced. A possible investigation of regional OpenCode model alternatives is not counted as an executable competing candidate: current supported route, actual model/tool availability and safe task ownership were not established at the decision point.
+- Current task graph remains: INT-001 IN_PROGRESS; FIOO-005 BLOCKED; FIOO-008 DRAFT; EXP-004 DRAFT; SCREEN-001 DRAFT; VK-001 BLOCKED. The owner-directed Main 154177798 target is the default; PG Lab 155273942 is a component baseline only. No competing executable root was demonstrably passed over, no task became READY/actionable and no actual prerequisite/acceptance gate was removed in these three windows.
+- Cumulative H2 sample: **31** completed post-H1 task-goal windows inspected; qualifying decision points with at least two materially different independently executable candidates remain **2/3**; demonstrably skipped higher-value executable roots **0**. Keep root-first dependency reasoning and existing owner/executability gates. No Pareto wording, numerical score or ease-first rule is justified.
+
+### H1 / ORG-001 — separate evaluation counter
+
+- These three completed windows add **0** qualifying active-runtime/same-task pivot exposures. Each selected a disjoint, immediately executable task-packet/evidence correction while INT-001's Main write/run remained with its active owner. None demonstrates that the task executor took over the same unfinished task, discovered its own next action depended on an already-RUNNING operation, then failed to pivot to a different executable branch.
+- Cumulative qualifying H1 exposures remain **1/3**. The saved 2026-12-30T11:27:41.937Z instruction correction remains in place and **INCONCLUSIVE / PENDING**. The three-window post-change count alone is insufficient without the required three real decision-rule exposures. No prompt edit or revert.
+
+### Measures, task graph, freshness signal and guardrails
+
+- New reviewable completed-window denominator **3**: PRODUCT_ADVANCE **0**; EVIDENCE_ADVANCE **3**; STATUS_ONLY **0**; WAIT_ONLY **0**; HANDOFF_ONLY **0**; UNVERIFIED **0**. INCOMPLETE **1** (18f331a7-6bde-48b4-9fad-d6672f700a74, claimed/not started) is excluded.
+- Substantive share = (0 + 3) / 3 = **100%**. Value-bearing delivery = 0 / 3 = **0%**. Evidence completeness = **3/3** for task ID, exact Slack claim/result, packet/registry commit/blob and canonical fetch-back; freshness is qualified by the stale /40 state signal in the third window.
+- Task-graph movement: **0** status transitions; **0** real dependency/acceptance gates removed; **0** downstream tasks/agents newly READY/actionable; **0** product implementations or accepted same-run runtime outputs.
+- Waste: WAIT_ONLY **0/3**; STATUS_ONLY **0/3**; HANDOFF_ONLY **0/3**; no repeated unchanged status check, no wait-only closeout and no duplicate candidate/runtime analysis evidenced. One stale state copy is recorded separately as signal SIG-001, not converted into a systemic waste rate from a single occurrence.
+- Review-window guardrails: duplicate non-idempotent operations **0**; overlapping task-goal Main writers attributable to these windows **0**; product/runtime/provider actions by the review **0**; safety/access bypass **0**; VK/SQL/DB/Dataset writes by the review **0**; secret exposure **0**; parent Goal interference **0**; false product acceptance **0**.
+- Review overhead and any causal displacement of task-goal execution remain **UNKNOWN**; the review's own model work was not terminal at this Launcher snapshot, and no reliable displacement measure is available.
+- Current review-document baseline before this entry: README blob 290a7b8b62570604fae679c46802d9a60d72f52a; issue ledger blob 32effd0274a79724b632309dbdc48be810129e91; prior worklog blob baaec37073ee911f175a3e27c2b59da199425e60. Signal SIG-001 is recorded in the issue ledger; README charter unchanged.
+- Current task Goal remains enabled/active at its same 8-minute interval and tasks lane. No task Goal prompt update, parent Goal mutation, product task claim/status mutation, runtime operation or product-path write was performed by this review.
+- Next Slack watermark: 1798649032.450189; next review starts at 1798649032.450190. Review Goal stays enabled; goal_done=false.
