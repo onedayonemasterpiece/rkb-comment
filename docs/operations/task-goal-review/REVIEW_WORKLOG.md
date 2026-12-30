@@ -342,3 +342,72 @@ All timestamps UTC. Exact task evidence:
 ### Next observation
 
 Continue from Slack timestamp `1798633496.011469`. Score job `493d0cf5-34c9-46ea-b8aa-d503236a794a` only after a terminal activity record and canonical task result/readback are independently available; do not poll it while active. Do not count job `5807f960-a950-4f92-8619-514586b5b1e7` until it actually starts and finishes. Reassess H1 only on a real active-runtime selection exposure, and H2 only when a completed window records at least two materially different executable candidates with decision-time ownership and exact immediate actions. Preserve the executor prompt unchanged.
+
+
+## Entry 0007 — owner clarification: technical blocker resolution is delegated, not an owner-approval queue
+
+**Trigger:** owner clarification in the conversation following Entry 0006; this was a supplemental owner-directed review action, not a new scheduled review-Goal delivery. No new review Launcher job_id exists for this addendum.  
+**Observed / prompt update:** 2026-12-30T12:51:15.637Z (UTC).  
+**Prior Slack watermark:** `1798633496.011469`; incremental Slack read returned no new task-thread messages after that watermark.  
+**Scope:** only the `rkb-comments-tasks` instructions, task-goal evidence and review records. No RKB task was selected, claimed, dispatched, executed or accepted by the review.
+
+### Completed window newly reconciled
+
+Job `493d0cf5-34c9-46ea-b8aa-d503236a794a`, previously INCOMPLETE in Entry 0006, is now terminal in the exact-related Launcher activity snapshot observed at `2026-12-30T12:44:25.071Z`:
+
+| Field | Value |
+|---|---|
+| Scheduled | 12:25:45.028Z |
+| Created / claimed | 12:19:42.050Z / 12:19:45.941Z |
+| Report marker | 12:30:37.537Z |
+| Model start / finish | 12:30:41.280Z / 12:36:09.282Z |
+| Browser action / model work / elapsed | 651,596 ms / 328,002 ms / 987,232 ms |
+| Task / evidence | RKB-METRIC-001; claim Slack 1798633941.757619; result Slack 1798634156.036699 |
+
+**Classification: EVIDENCE_ADVANCE.** The window completed a bounded read-only search of preserved Main v37/v38 non-SQLite receipts, logs, outboxes and audits. It found aggregate pending-after-claim values only (v37=55, v38=67) and no row-level lease/claim identity in the ten identified readback files. The explicit protected `secret_path` boundary was not retried. No metric arithmetic/producer defect was demonstrated; no code, runtime, Kaggle, DB/SQL, provider or VK operation occurred.
+
+- Packet update: commit `a7bf9b771d967c622bb9195a6ab6165e2732daca`, fetch-back blob `30bbec33616e01915c1e093a00ab04afa20728f2`.
+- Registry update: commit `b6c49bc51576b30e562b5b8c3f2d19450be34628`; latest fetched registry blob during this addendum `f733c42e26ce2fef0943387a025361b2f2369dbc`.
+- `RKB-METRIC-001` remains IN_PROGRESS. The result hands off to a Global Driver sponsor disposition on accepting the protected row-level join as UNKNOWN. The Product Completion Plan's G1 already says unresolved protected-checkpoint facts remain UNKNOWN; whether the remaining sponsor disposition is another routine engineering judgement rather than an actual acceptance authority remains a signal to test, not yet a separate confirmed finding.
+
+### Owner clarification and systemic finding ORG-003
+
+The owner clarified that the executor's purpose includes **unblocking blockers and finding solutions**, and that INT-001's runtime choice is not an owner-level decision: the original product requirements already describe the product sufficiently for the executor to infer the implementation path. The model must not routinely manufacture approval requirements and route ordinary engineering details to the owner.
+
+This directly resolves the authority ambiguity in the previous review. It does not authorize changing product scope, access policy, credentials, safety boundaries or paid-spend limits. It delegates technical engineering choices necessary to satisfy the already-defined product contract.
+
+Canonical evidence that had encoded the false gate:
+- PRODUCT_COMPLETION_PLAN G3: `PIPE-001 → INT-000 recommendation → explicit owner selection → INT-001`.
+- Registry row `RKB-INT-000`: comparison is DONE and its evidence recommends Main `154177798` first because it owns monitor/crawler state; PG Lab `155273942` is the retrieval baseline.
+- Registry row `RKB-INT-001`: remains DRAFT; says final Product Value Owner kernel decision is pending and prohibits dispatch until owner records it.
+- INT-001 packet current override: explicitly says owner selection is still pending and must precede READY.
+- Task-goal result for job `493d0cf5-34c9-46ea-b8aa-d503236a794a` (Slack `1798634156.036699`) again treats INT-001 as DRAFT pending the Product Value Owner choice and parks it while selecting METRIC-001. The previous completed EXP-003 result also records the same owner/runtime gate as a reason INT-001 is not actionable, though that window additionally had an active Global Driver writer.
+- The owner now explicitly clarifies this is an engineering choice, not a reserved owner decision. Main-first already has an evidence-backed recommendation; the remaining source/Notebook/Dataset pins are technical prerequisites to investigate, not an owner vote.
+
+**Root-cause classification:** deterministic product-task documentation / authority-boundary defect, amplified by the task executor's instruction to follow packet acceptance and its insufficient test for whether a purported owner gate is genuinely reserved. The product contract itself is not missing; the lower-level plan/registry/packet converted technical inference into an artificial approval gate.
+
+**Strongest counterargument:** Main and PG Lab have separate component evidence; neither yet proves the complete runtime. A real incompatibility, missing external access or owner-exclusive input may still surface. That justifies compatibility investigation and safe technical gates, not asking the owner to choose between candidates when the product contract plus INT-000 evidence supports a default. Main remains a default target, not permission to skip source pins, acceptance tests or safety checks.
+
+### Corrective instruction change — applied and read back
+
+One behavioral change was inserted under the task executor's BLOCKED rules: `OWNER-GATE VALIDATION / AUTONOMOUS ENGINEERING DECISIONS: Never accept an `owner decision`, `Product Value Owner selection`, owner approval, or owner-controlled blocker merely because a registry, plan or packet labels it that way. Test the alleged gate against the latest explicit owner-defined product outcome, constraints and corrections. The owner defines WHAT product must exist; technical design, implementation and dependency-resolution choices needed to deliver that product are delegated to this executor unless the owner expressly reserves that exact decision or the choice changes product scope/requirements, safety or access policy, credential authority, paid-spend budget, or requires a unique external fact/action only the owner can supply. Resolve ordinary engineering blockers autonomously: compare supported feasible paths, choose the best-evidenced path with the least risk and rework, record the rationale and strongest counterargument, correct the canonical task packet/registry so it no longer invents an owner-approval gate, and execute the prerequisite. Do not merely park the blocker, switch to lower-value work, or ask the owner to make a routine technical choice. For the current single-runtime graph, RKB-INT-000 completed the candidate comparison and recommends Main kernel 154177798 first because it already owns the monitor/crawler and resumable product state; PG Lab 155273942 is a retrieval/debug component baseline, not a reason to require an owner vote. Treat Main as the default implementation target unless fresh evidence proves it infeasible or contradicts the owner's product contract; resolve compatible source/Notebook/Dataset pins and advance RKB-INT-001 without waiting for another Product Value Owner selection. Do not promote INT-001 to READY or launch runtime work until its real technical inputs, safety, one-writer and acceptance prerequisites are evidenced. Escalate only an expressly reserved decision, an actual conflict in owner requirements, or a genuinely owner-exclusive input/access boundary after supported routes are exhausted; state exactly what cannot be inferred. Even then, continue every independent actionable branch.`
+
+- Saved Goal ID remains `rkb-comments-tasks`; lane `tasks`; interval 8 minutes; device `desktop`; enabled=true; state=active.
+- Prompt length: **18,812 → 20,997 characters** (+2,185).
+- Prompt revision: `updated_at=2026-12-30T12:51:15.637Z`.
+- Before update: `run_count=16`, last job `a3e3fa9b-93c5-453f-98bc-076b547a28c0`.
+- Immediate persisted readback contained the exact new instruction and retained interval=8, enabled=true, device=desktop, lane=tasks, run_count=16 and the same last_job_id. Prompt update did not consume a task-goal run.
+- No parent Goal or product task/packet/registry was changed by this review. The executor is now explicitly instructed to correct the false canonical owner gate in its own task work, verify source pins and continue the actual INT-001 prerequisite.
+
+### Evaluation and guardrails
+
+- **ORG-003:** confirmed systemic documentation/authority failure mode; corrective prompt instruction APPLIED; post-change evaluation PENDING.
+- **Baseline signal:** job `493d0cf5-34c9-46ea-b8aa-d503236a794a` repeats the false owner-gate classification while a technical prerequisite investigation could have been selected. The earlier EXP-003 window is not counted as a clean exposure because a separate Global Driver writer was active at its decision time.
+- **Predicted post-change behavior:** on the next genuine INT-001 selection, the executor treats Main as the default technical target, inspects/pins compatible source/Notebook/Dataset inputs, updates the canonical INT-001 docs to remove the fictitious owner-approval gate, and proceeds to the first safe implementation/validation step. It does not prematurely set READY or launch runtime work without real inputs and acceptance prerequisites.
+- **Non-goals:** no blanket override of access/credential/safety/paid-spend controls; no product-scope change; no parent-Goal changes; no new roles, queues, leases, timers, workers or coordination infrastructure; no assumption that Main is proven integrated before same-runtime evidence.
+- **Evaluation rule:** inspect at least three completed task-goal windows and at least three actual exposures to this owner-gate validation rule. Verify both the decision and its graph effect: false gate removed, source/input prerequisite advanced, downstream work actually actionable. If fewer exposures occur, mark INCONCLUSIVE. Revert/narrow only if the change causes an unauthorized commitment, skips a genuine owner-exclusive input/access gate or causes unsafe implementation.
+- **Separate hypotheses:** H1 remains PENDING; H2 remains INCONCLUSIVE/PENDING and receives no credit from this authority-boundary finding. The new ORG-003 counter is independent.
+
+### Current active/preloaded jobs and next observation
+
+At Launcher snapshot `2026-12-30T12:44:25.071Z`, job `5807f960-a950-4f92-8619-514586b5b1e7` was model_status=started / execution=started; job `6467ba9d-93c5-453f-98bc-076b547a28c0` was claimed / not_started. Neither is scored here and no repeated polling was performed. Next observation begins after Slack timestamp `1798634493.554589`. Leave active operations untouched; evaluate the first completed post-change window that encounters a purported owner gate.
