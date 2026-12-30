@@ -44,6 +44,51 @@ This ledger records only materially evidenced process problems. A single anomalo
 
 ---
 
+## ORG-002 — executable-task selection may underweight expected value and unlock leverage
+
+**Status:** OWNER-PROPOSED HYPOTHESIS; NOT CONFIRMED; no task-executor instruction change approved.  
+**Proposed:** 2026-12-30.  
+**Affected Goal:** rkb-comments-tasks / lane tasks.  
+**Question:** after tracing root dependencies and immediate executability, does the selector choose the action with the greatest expected product value per unit of effort and the greatest downstream unlock leverage—or does its current P0/P1 then oldest-work ordering leave high-leverage technical work behind in favor of locally convenient, lower-impact actions?
+
+### Signal and evidence limits
+
+- The current saved selector explicitly ranks by product priority (P0/P1/P2) and then oldest relevant work in the outcome chain. It requires root-dependency tracing, ownership and immediate executability, but it does not explicitly compare expected product value, effort to a verified result, confidence, or the number of downstream tasks/agents an action would unblock.
+- Two completed post-H1 task-goal windows provide a reason to test this: job `881530ec-e876-49fb-ba12-84b5d3621498` advanced `RKB-METRIC-001` through raw/source reconciliation and found no demonstrated metric-code defect; job `5ae233d4-61a2-4208-9016-8a378771e606` made a canonical packet-scope correction to `RKB-VK-001`. Both were substantive evidence/document outcomes, but neither directly advanced the single-runtime implementation.
+- Current product context is a strong counterargument to premature attribution: `RKB-INT-001` remains DRAFT because the owner has not selected the final runtime and exact compatible source/input pins. A high-leverage implementation may therefore not yet be an executable candidate. The two observed windows do not prove that the selector passed over a more valuable executable action.
+- This is a hypothesis suggested by the owner, not a confirmed issue or an instruction defect. Do not label document work intrinsically low-value; a document change can remove a real gate or unlock implementation.
+
+### Hypothesis H2 — root-first selection with Pareto-style value-density and unlock leverage
+
+**Hypothesis:** after tracing the relevant root dependency chain and applying the existing ownership and immediate-executability gates, the executor should compare the currently executable actions by (a) expected contribution to the intended product outcome, (b) downstream unlock leverage—the number and importance of tasks/agents that become independently actionable if the action succeeds, (c) effort to reach a verifiable result, and (d) evidence/confidence. It should prefer the small set of actions that plausibly delivers most of the available product value for the effort, while keeping root-first dependency reasoning primary.
+
+The “80/20” reference is a qualitative Pareto heuristic, **not** a literal percentage, quota, numerical score requirement or assumption that effort/value follows a measured power law. It must not become “always choose the easiest task.” A difficult root action can dominate when it removes a shared blocker; a small prerequisite can dominate when it opens several important branches.
+
+**Predicted observable behavior:**
+- At genuine competing decision points, the selected action has the strongest evidence-backed expected product value per effort and/or unlock leverage among the actions that are safe and executable now.
+- Successful actions remove named dependency gates or make additional downstream tasks/agents actually READY/actionable—not merely add more task rows or status messages.
+- The executor still chooses an upstream root prerequisite over an attractive leaf task when the root action is executable and materially unlocks the same high-priority outcome.
+
+**Strongest counterargument:** the current bottleneck may be owner-controlled runtime selection rather than poor task ranking. When the best root is not executable, the remaining document/investigation work may be the only safe progress. In that case, adding value scoring would add overhead without unlocking implementation and could encourage speculative task switching.
+
+**Evaluation protocol:**
+1. Review at least three completed task-goal windows that contain at least three genuine decision points where two or more materially different candidate actions are independently executable. If these exposures do not occur, mark H2 INCONCLUSIVE and continue observing; do not manufacture a comparison from tasks that fail the executability gate.
+2. For each decision, record the relevant root/dependency chain, candidate task/action IDs, priority and state, owner/conflict evidence, immediate action and acceptance evidence, expected product contribution, downstream tasks/agents that could be unblocked, estimated effort/uncertainty, selected candidate and reason the alternatives were parked.
+3. After execution, verify actual artifacts and graph effects: which dependency gates were removed, which downstream tasks became actionable, whether another agent could actually start, and whether the predicted product value materialized. Keep expected leverage distinct from realized leverage.
+4. Compare with the prior root-first/P0-first selection behavior using explicit denominators. Track value-bearing product/evidence advances, verified root-gate removals, downstream tasks newly actionable, effort only when supported by real timestamps, and low-leverage or document-only actions taken despite a better executable alternative. Do not invent numeric value or effort scores.
+5. Retain the root-first rule. Only recommend a minimal selection-instruction change if evidence shows that a materially higher-value, higher-leverage root/prerequisite was executable but repeatedly passed over. If the owner-controlled runtime gate is the actual blocker or no competing executable actions exist, reject the instruction-change premise or leave H2 inconclusive.
+
+**Guardrails / non-goals:**
+- No change to parent `rkb-comments`, its roles or schedule; no change to the task Goal's interval, lane, enabled state or product scope.
+- No unsafe/duplicate runtime or provider work, no bypass of owner decisions, access boundaries or one-writer rules.
+- No unrelated lower-priority work merely because it is easy; candidates must contribute to the same intended high-priority product outcome.
+- No forced numerical Pareto model, rigid 80/20 target, new scoring service, registry, queue, dashboard or coordination infrastructure.
+- Do not change the executor prompt merely because H2 was recorded. Any future prompt patch requires measured evidence and a separate, one-variable decision.
+
+**Current evaluation:** PENDING. Two completed post-H1 windows are signals, not sufficient competing-candidate exposures; the current DRAFT/owner-selection gate for INT-001 is a material counterargument. The next review must test whether a higher-leverage action was actually executable and available at each observed selection point.
+
+---
+
 ## Watchlist — not yet systemic issues
 
 | Signal | Why monitor | Do not change until |
