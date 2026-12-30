@@ -13,13 +13,13 @@ Each review item contains the exact original text, native IDs, permalink and tim
 
 The required inference callers are exactly three: OpenCode native tool, standard Gemini GenerateContent function calling, and hosted Gemma GenerateContent function calling. Each initiates the same provider-neutral RKB CLI and receives real results in that same model turn. Gemini and Gemma use the existing shared controller/accounting path.
 
-## Architecture correction: one runtime, kernel identity not yet pinned
+## Architecture decision: one runtime; exact kernel remains unselected
 
-The final product must converge the monitor/crawler, the latest Dataset-backed read-only PostgreSQL data, the shared RKB CLI and all native model callers into **one cohesive production runtime**. The requirement for one runtime is accepted; the exact Kaggle kernel ID is not yet pinned. Main kernel 154177798 is the natural first candidate because it owns the existing monitor. PG Lab kernel 155273942 is the current proven Dataset/PG/CLI/OpenCode debug baseline and a second candidate to assess. Neither is silently selected as the final target.
+The final product must converge the monitor/crawler, latest Dataset-backed read-only PostgreSQL, the one shared RKB CLI and all native model callers into **one cohesive production runtime**. The one-runtime topology is accepted; the exact Kaggle kernel remains UNKNOWN pending supported runtime/input evidence. Main kernel 154177798 is the first candidate because it owns the monitor. PG Lab kernel 155273942 is the proven Dataset/PG/CLI/OpenCode debug baseline and could become final only if the monitor is integrated there. Existing receipts prove these components in separate kernels, not together.
 
-RKB-PIPE-001 has reported this owner topology correction but remains an active architecture task. Its sponsor must record the exact final kernel, the evidence for choosing it and how the monitor/crawler, Dataset PostgreSQL, shared CLI and three native callers coexist there. Only after that decision should RKB-INT-001 become READY. No Main-to-PG transport, kernel_sources code bundle, MCP/HTTP/socket bridge, second DB, second CLI, queue, daemon or service is required or permitted.
+RKB-PIPE-001 is DONE for stage architecture, boundaries, metrics, acceptance matrix and dependency roadmap. Its runtime finding is that there is no product requirement for a Main-to-PG-Lab transfer: choose one kernel and co-locate monitor, Dataset PostgreSQL, shared CLI and three native callers. RKB-INT-001 remains DRAFT until owner/runtime selection is supported by actual inputs and exact compatible source revisions. No kernel is silently selected.
 
-RKB-PIPE-002 remains **DRAFT / HELD / NOT READY** while PIPE-001's sponsor reconciles the final runtime decision. Do not dispatch or implement the old Main-to-PG-Lab transfer. If the single-runtime target is accepted, PIPE-001 sponsor may close PIPE-002 as SUPERSEDED and point to RKB-INT-001; this closure is not recorded here before that sponsor reconciliation.
+RKB-PIPE-002 is **SUPERSEDED**: a cross-kernel handoff implements the wrong product topology. Preserve its packet as history; do not dispatch or implement it. No kernel_sources code bundle, MCP/HTTP/socket bridge, second DB/CLI/controller, queue, daemon or service is required or permitted.
 
 ## Reverse acceptance gates
 
@@ -45,8 +45,8 @@ ACCEPTED BASELINES
   FIOO-002/003/004 DONE: structured client and Gemini/Gemma mock contracts only
 
 ROOT INPUTS / BLOCKERS
-  PIPE-001 IN_PROGRESS: integrated stage contract and architecture synthesis
-      (do not require a cross-kernel handoff)
+  PIPE-001 DONE: accepted stage contracts, metrics, acceptance matrix and roadmap;
+      exact final kernel remains UNKNOWN; no cross-kernel transport
   FIOO-001 + FIOO-005 BLOCKED: existing shared-controller and native handler
       eligibility/topology must be proven for the final Main runtime
   EXP-001 BLOCKED + EXP-003 BLOCKED: common 30–50-post gold corpus unavailable;
@@ -57,9 +57,9 @@ ROOT INPUTS / BLOCKERS
       examples and exact post/comment evidence
 
 PRODUCTION CONVERGENCE
-  INT-001 DRAFT: after PIPE-001 pins one final runtime, attach latest Dataset
-      there, open/query it read-only, register the existing shared CLI and
-      native OpenCode tool, preserve monitor/crawler/checkpoint behavior; prove in Kaggle
+  INT-001 DRAFT: select one supported final kernel (Main 154177798 first
+      candidate; PG Lab 155273942 proven retrieval baseline), then co-locate
+      Dataset/PostgreSQL/shared CLI/native OpenCode with monitor; prove in Kaggle
       |
       +--> FIOO-008 DRAFT: standard Gemini + hosted Gemma live same-turn
       |    receipts through the existing shared controller and same CLI
@@ -82,7 +82,7 @@ PRODUCTION CONVERGENCE
 
 Additional edges: FIOO-008 requires FIOO-001/005, INT-001, PG-001 baseline and accepted FIOO-002/003 support. EXP-002 requires EXP-001 and EXP-003, INT-001, PG-001 baseline and all three live callers; the common corpus stays blocked until the authorized export exists. SCREEN-001 requires INT-001, FIOO-008, EXP-002 and the monitor baseline in the selected final runtime. VK-002 requires VK-001 plus SCREEN-001's positive-post gate. DRAFT-002 requires DRAFT-001, SCREEN-001, VK-002, FIOO-008 and INT-001. PROD-001 requires every preceding gate and exact accepted revisions.
 
-**Held path:** PIPE-002 (Main→PG-Lab artifact handoff) remains DRAFT / NOT READY pending PIPE-001 sponsor reconciliation. Do not dispatch or implement it. If PIPE-001 confirms the one-runtime product topology, supersede PIPE-002 explicitly; if the architecture decision differs, update the graph before any implementation. No speculative bridge is allowed.
+**Superseded path:** PIPE-002 (Main→PG-Lab artifact handoff) is SUPERSEDED by the accepted one-runtime product topology. Preserve its packet for history; do not dispatch or implement it. No speculative bridge is allowed.
 
 ## Existing evidence and current limitations
 
@@ -127,3 +127,10 @@ One final production runtime in the exact kernel selected by PIPE-001 sponsor; o
 - The new INT-001 implementation packet remains DRAFT until its architecture/source/runtime inputs are accepted. No new Launcher job is justified in this window; launching it now would create an implementation task whose target/source bundle is not yet pinned.
 - When a complete implementation packet becomes READY, use one immediate task-specific ChatGPT Launcher start on device desktop/Mayak in that same window; never future-date a preclaimed task. Use a unique request ID and do not self-execute the implementation child.
 - Product completion requires PROD-001's real Kaggle execution in the PIPE-001-selected final runtime, at least two sequential normal cycles and independent readback, not task counts, mocks, PRs or provider status.
+
+
+### PIPE-001 sponsor reconciliation — 2026-12-30
+
+The end-to-end architecture deliverable is accepted and RKB-PIPE-001 is DONE. The final kernel is still deliberately unselected: Main 154177798 owns the monitor; PG Lab 155273942 proves Dataset/PostgreSQL/shared CLI/OpenCode, but no existing receipt proves either kernel can host the entire product. INT-001 remains DRAFT until one supported target and exact inputs/source revisions are evidenced. PIPE-002 is SUPERSEDED because a cross-kernel handoff is not part of the single-runtime design.
+
+The remaining graph is conditional, not a second architecture project: INT-001 → FIOO-008 and EXP-002 → SCREEN-001 → VK-002/DRAFT-002 → PROD-001, with EXP-003→EXP-001, VK-001 and DRAFT-001 as explicit input gates. See the accepted PIPE-001 packet for all fifteen stage and acceptance contracts.

@@ -9,7 +9,7 @@ The core end-to-end product has three required inference callers: OpenCode, stan
 **Normalized problem:** The product needs one integrated, evidence-backed architecture and implementation roadmap covering collection through post screening, comment-thread analysis and owner-reviewable comment/reply drafts.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
+**Status:** DONE — sponsor accepted the complete architecture/investigation deliverable on 2026-12-30. Original Launcher attempts and their uncertainty are preserved below; they are attempt history, not task reservations. 
 **Role sponsor:** Global Driver (Product Value Owner accountability)  
 **Related tasks:** RKB-MAIN-002/004; RKB-PG-001; RKB-FIOO-001–006; RKB-EXP-001; RKB-VK-001; RKB-DRAFT-001; RKB-LIVE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
@@ -142,3 +142,126 @@ No source/Notebook/Kaggle/Dataset/DB/SQL/provider/controller/VK/PR mutation; no 
 ## Reverse-planned successor chain — 2026-12-30
 
 The downstream implementation/runtime chain is indexed at docs/operations/PRODUCT_COMPLETION_PLAN.md. PIPE-002 (existing Main→PG-Lab artifact handoff only), FIOO-008 (live Gemini/Gemma same-turn Kaggle proof), EXP-002 (paired three-path calibration), SCREEN-001 (Main screening/shortlist), VK-002 (conditional comment/thread scan), DRAFT-002 (reviewable post/reply drafts) and PROD-001 (final dual-kernel acceptance) are registered as DRAFT. Do not promote PIPE-002 to READY without evidence of an already-supported route. All runtime children require actual Kaggle execution/debug/readback in their target kernels.
+
+
+
+## SPONSOR-ACCEPTED END-TO-END ARCHITECTURE — 2026-12-30
+
+**Disposition:** RKB-PIPE-001 = DONE for architecture/investigation only. This closes the stage-contract, metrics, acceptance/rollout and dependency-roadmap deliverable; it does not accept production runtime behavior. RKB-INT-001 remains DRAFT. The exact final Kaggle kernel is deliberately UNKNOWN / unselected: Main monitor kernel 154177798 is first candidate because it owns monitoring; PG Lab 155273942 is the proven Dataset/PG/CLI/OpenCode debug baseline and could be selected only if the entire monitor product is integrated there. Current receipts prove components in separate kernels, not together. Do not infer co-location.
+
+The accepted topology is one cohesive production runtime: monitor/crawler + latest Dataset-backed read-only PostgreSQL + one existing provider-neutral RKB CLI/search implementation + three required native callers + conditional comment reads + draft/review artifacts. Gemini Live is optional. No Main-to-PG-Lab transport, cross-kernel bridge, code bundle, MCP/HTTP/socket/service, second DB/CLI/controller, or local Dataset blob download. Kernel selection is an open decision, not a reason to implement transport.
+
+### 1. Stage map and accountability
+| Stage | Existing component / result owner | Output |
+|---|---|---|
+| Source inventory/original-post monitor | Main monitor/crawler; Global Driver | Persisted per-source cursor/checkpoint and original posts |
+| Recall-first prefilter | Existing deterministic prefilter; FQO | Keep / safely exclude / uncertain pass-through |
+| Three-path screening | Native OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent; FIOO route, FQO measurement | Per-post positive / negative / uncertain / unavailable result with request provenance |
+| Shortlist ranking | Existing shortlist/outbox; Global Driver, FQO review | Ranked eligible posts with evidence/reach reasons |
+| Conditional comment/thread read | Existing authorized VK read route; Global Driver | Exact post-qualified comments/replies and pagination completeness |
+| Comment opportunity | Existing model/retrieval workflow; Global Driver, FIOO route | Exact factual question/claim selected or abstention |
+| RKB retrieval | One shared RKB CLI/search; PG Steward data/CLI, FIOO callback | Correlated real passages/source IDs/pages/provenance |
+| Draft generation | Existing persistence/output path; Global Driver, FIOO provider route | Separate post-comment and reply-to-exact-comment records |
+| Owner review | Read-only preview/export; Global Driver/Product Value Owner | Source-adjacent review item with uncertainty and explicit disposition |
+
+Roles are rotating result-owner accountabilities; task execution does not transfer role sponsorship. No coordination service is required.
+
+### 2. Shared stage contracts
+At every boundary preserve native identity, original text, capture/run provenance, model/contract version, actual request/usage receipt, uncertainty and freshness. A stage may be partial; never coerce unavailable/timeout/quota/malformed or incomplete input into a negative or an empty result. Downstream eligibility is explicit. Post ID and comment ID remain distinct.
+
+| Contract | Identity / provenance | Failure / eligibility |
+|---|---|---|
+| Post | (vk_owner_id, vk_post_id), permalink, published/captured timestamps, community, source method/redacted receipt, exact text_original, attachments, inner run + Notebook/source SHA + cursor/checkpoint | Acquisition failure remains item/source-local; don't drop unresolved items or advance beyond source cursor |
+| Screen attempt | Post key + caller + prompt/contract version; distinct attempt/request and usage receipt | Positive / negative / uncertain / unavailable; quota, timeout, malformed output or missing route is not hard negative |
+| Ranked candidate | Post key + shortlist revision; screen decision, evidence quality and measured reach source | Missing reach is UNKNOWN, not synthetic zero; uncertainty remains visible |
+| Comment | (vk_owner_id, vk_post_id, comment.id), post link, reply_to_comment, parents_stack, timestamp, page params/read receipt | Positive posts only; distinguish empty/deleted/disabled/inaccessible/transient/partial; count mismatch means incomplete |
+| Retrieval | Existing CLI request query, source_ids, invocation_id; fresh UUID per invocation | Correlate request/result; zero/weak/disputed or result_incomplete=true may require abstention |
+| Draft | Post key + post-comment, or post key + comment key + reply; evidence/prompt version and provider receipt | No post-only evidence for reply; weak/disputed/incomplete evidence abstains |
+| Review | Stable candidate/revision reference with exact post and optional exact comment target | Read-only; owner approval never authorizes publication |
+
+### 3. Monitor/crawler
+Keep the existing single-Notebook/private checkpoint/SQLite design as MVP. Separate source discovery, original-post acquisition and post triage. Preserve source-specific cursors, exact VK post keys, text and attachments. Use native post identity + persisted source cursor for deduplication and existing checkpoint/outbox persistence. Errors remain item/source-local; unrelated work continues and unresolved items remain resumable. Acceptance requires a fresh changed Notebook in the chosen integrated runtime, real sequential intake and exact same-run output/checkpoint readback for at least two normal cycles. Latest evidence is still Main v37 from 2026-12-27; this is a requirement, not fresh acceptance.
+
+### 4. Recall-first prefilter
+UR-025 is immutable: decision=keep; history_relevance=strong; historical_anchor=strong; regional_relevance=explicit/implicit/comparison; commentability=high; media_unverified=false. Only already-proven deterministic exclusions may be hard exclusions. Ambiguous, attachment-only, media-unverified or weakly parsed records remain pass-through/uncertain. Model judgment handles semantic commentability and historical/regional value. No regex, score threshold or new hard reject without denominator-backed holdout, reviewed false negatives and live exclusion validation.
+
+### 5. Three required text callers/calibration
+Required callers: OpenCode native custom tool/plugin; standard Gemini GenerateContent native function calling; hosted Gemma GenerateContent native function calling. Each independently calls the same local RKB CLI and gets real results in its own model turn. Gemini/Gemma use the existing shared controller/accounting path and configured per-provider/project limits. Gemini Live is optional audio/transcription research, not a fourth required text caller.
+
+Calibration uses the same chronological set of 30–50 verified_post records with exact permalink, native IDs, timestamp, capture/source receipt, verified community and unmodified full text. Compare paired decisions per post/caller; adjudicate labels and report precision, recall, false negatives, abstention, evidence rate, latency and cost. Proposed ceiling: up to 50 actual model generations per caller including retries and tool-result follow-up; any stricter existing controller/provider limit wins. Count logical post×caller separately from physical generations; count CLI calls separately. Model unavailability is uncertain/unavailable, never rejection. Current admissible denominator is 0/30–50; no live Gemini/Gemma same-turn Dataset proof is accepted. No provider generations before FIOO confirms existing controller eligibility for the selected runtime.
+
+### 6. Ranking/shortlist
+Eligibility and evidence quality precede expected utility/reach; diversify communities only when quality is comparable. Preserve exact permalink/text/native IDs/date/community, screen decision/reason, inference provenance and source metrics when present. Missing reach is UNKNOWN. Keep uncertainty visible; no synthetic zero or arbitrary draft quota. Deduplicate using existing native post key and shortlist revision; no new queue or ranking state machine.
+
+### 7. Conditional comment/thread acquisition
+Only a positive post with exact (owner_id, post_id), permalink and already-authorized public-read principal/receipt can trigger a read. Use the existing approved route; no admin/publish resolver or alternate API workaround. Preserve comment IDs/text, reply_to_comment, parents_stack, page parameters, totals and source receipt. Full text requires the documented full-text request setting. Distinguish known-empty, inaccessible, deleted, disabled, transient and pagination-incomplete. VK schema supports page counts up to 100 and embedded nested-thread count up to 10; do not claim longer-thread completeness until exact route semantics are verified. No bulk scan of unqualified posts. VK-001 remains BLOCKED: no approved identity-preserving route and exact verified_post target; schema alone is not authorization.
+
+### 8. Comment-level opportunity
+Treat each exact comment as a separate target: identify a substantive factual question/claim where RKB can add non-duplicative historical/regional value. A positive parent-post screen does not imply replying to every comment. Preserve exact parent post, comment ID/text, reply-to-comment and ancestor chain. Output selected claim + rationale or abstention (off-topic, no claim, duplicate value, weak/absent evidence, disputed source, incomplete thread). Never infer a parent comment from reply_to_user or aggregate counts.
+
+### 9. Shared RKB retrieval
+Post and comment claims both use the same provider-neutral CLI and existing search implementation against latest published Dataset PostgreSQL inside the final single Kaggle runtime. Request remains query, source_ids, invocation_id; correlated result is rkb.local-search-result.v1 with excerpt, book/document IDs, passage/source IDs, printed page/locator, bibliography/provenance and truthful incomplete status. No parallel retrieval engine or MCP/HTTP wrapper. SQL remains read-only. PG-001 accepted component baseline: PG Lab v23 SHA-256 aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128; 3 RU/DE/EN queries returned 9 real passages. This is not final-runtime integration; bounded-candidate recall remains incomplete.
+
+### 10. Draft generation
+Keep post-comment and reply-to-comment outputs separate. Post draft inputs: exact post, positive screen/rank and post-claim RKB evidence. Reply draft additionally requires exact target comment ID/full text/parent chain and comment-specific RKB evidence. Use existing persistence and post fields. Minimal reply representation is a separate reply_candidates projection keyed by (vk_owner_id, vk_post_id, comment_id), linked to the parent post. Preserve draft_reply, strategy, RKB queries/sources, uncertainty/abstain reason and existing review status. Weak/disputed/incomplete/absent evidence abstains. No new DB table, queue or review state is justified.
+
+### 11. Owner-review output
+Show exact original post text, direct permalink and native IDs adjacent to proposed post-comment text, rationale and cited evidence. Reply additionally shows exact target comment text/ID, parent/thread link and completeness adjacent to proposed reply. Show real book/document/passage/source IDs, printed pages/locators, excerpts/provenance, selected provider/model, uncertainty and abstain reason. Reuse existing review labels/statuses and persistence. Owner can inspect, approve, revise or abstain without logs. Review is a read-only projection; no control can publish.
+
+### 12. No-publication boundary
+Current product ends at owner-readable review artifacts. No VK post/comment/reply action exists in screening, retrieval, drafting or review. Any future publication is a distinct product operation requiring separate explicit owner directive and exact target, outside this goal. Current and acceptance-path VK writes = 0; database writes = 0; secret values exposed = 0.
+
+### 13. Metrics/operational budgets
+Use existing receipts/counters; add no metrics service or queue:
+- Monitor: source polls/pages, originals acquired, cursor/checkpoint advancement, backlog/output freshness, item/source errors by reason.
+- Prefilter/screen: eligible denominator by stratum; pass/exclude/uncertain/unavailable counts; per-caller × model × task × contract × attempt status; tool success, same-turn evidence success, parse/quota/timeout categories.
+- Calibration: paired post×caller denominator and labels; precision/recall/FN/abstention/evidence-support rate; model generations including retries/follow-ups; RKB CLI calls separately; token/cost/latency from controller receipts.
+- Ranking: eligible count, evidence-quality reason, reach source/availability and community coverage.
+- Comment scan: positive posts scanned, read calls/pages/items, total-vs-returned count, duplicates, nested-reply completeness and partial/error reasons.
+- RKB: invocation counts, source-scope, passage/source/document/page coverage, zero-result/disputed/incomplete frequency.
+- Draft/review: post drafts, reply drafts, abstentions, duplicate/revision behavior, owner approve/revise/abstain; publication invariant VK writes=0.
+Use existing controller accounting, Notebook output receipts, SQLite/checkpoint and review fields only. ≤50-generation ceiling is experiment-only; controller limits take precedence. No new hard production quota is inferred.
+
+### 14. Acceptance matrix/rollout
+| Proof class | What it proves | Acceptance evidence / current state |
+|---|---|---|
+| Local fixture/contract tests | CLI correlation; OpenCode child-process boundary; Gemini and Gemma handler boundaries independently | Supporting only; tests do not prove live retrieval |
+| Dataset-backed CLI | Latest Dataset mounted; PostgreSQL read-only; multiple RU/DE/EN queries return actual passages/source IDs/pages | PG-001 accepted in PG Lab; final runtime not accepted |
+| OpenCode same-turn | Native custom tool calls same CLI and returns Dataset passages in same turn | PG Lab v25 baseline accepted; final integrated runtime not accepted |
+| Gemini + Gemma same-turn | Each provider independently calls same CLI under shared controller/accounting | No accepted live result; FIOO-001/005 BLOCKED, FIOO-008 DRAFT |
+| Gold-corpus calibration | Same 30–50 verified posts, adjudicated labels, paired three-caller metrics/FN audit | 0/30–50 eligible posts; EXP-001/003 BLOCKED |
+| Comment/thread read | Exact positive verified post, authorized identity-preserving read, full IDs/parent chain/pagination | No accepted route/target; VK-001 BLOCKED |
+| Draft/review | Real post and exact-comment reply drafts with real RKB evidence, persisted/read back | DRAFT-001 BLOCKED; DRAFT-002 DRAFT |
+| Repeatability | ≥2 sequential normal cycles, fresh outputs/checkpoint, no duplicate loss, item-local errors, zero writes | PROD-001 DRAFT; no integrated runtime acceptance |
+
+Rollout and existing ownership:
+1. INT-001: select one final Kaggle kernel from supported runtime inputs, then converge Dataset/PostgreSQL/shared CLI/native OpenCode with monitor; stay DRAFT until target/source/input pins ready.
+2. FIOO-001/005 sponsor confirms controller eligibility/co-location; FIOO-008 proves separate live Gemini and hosted Gemma same-turn calls.
+3. EXP-003 owner-provided corpus → EXP-001 freeze/adjudicate → EXP-002 paired calibration.
+4. SCREEN-001 integrates calibrated recall-first decisions and ranked shortlist.
+5. VK-001 authorized route/target receipt → VK-002 conditional positive-post comment reads/thread completeness.
+6. DRAFT-001 record/review contract → DRAFT-002 durable separate post/reply drafts and read-only review.
+7. PROD-001 proves at least two sequential normal cycles and independent same-run output/checkpoint readback.
+
+No implementation child is newly justified: the implementation children above already have canonical packets/registry rows, and their entry conditions remain unmet where listed. Do not dispatch merely because architecture is complete.
+
+### 15. Runtime boundary and explicit UNKNOWNs
+One final runtime is required; no Main-to-PG-Lab handoff is part of the product. Main 154177798 owns the monitor and is first candidate. PG Lab 155273942 proves Dataset/PostgreSQL/shared CLI/OpenCode but not monitor integration. Existing receipts do not prove either kernel hosts both sets. Exact final kernel remains UNKNOWN pending owner/runtime selection backed by supported inputs and in-Kaggle proof. This does not block the architecture decision that no cross-kernel service/transport is required.
+
+Open/blocked inputs:
+- Exact final kernel and compatible source revisions / Dataset attachment inputs for INT-001.
+- FIOO-001/005: existing shared controller importability, aliases/policy/model eligibility and native handler topology in selected runtime.
+- FIOO-008: live standard Gemini and hosted Gemma same-turn Dataset-backed receipts.
+- EXP-003: one pre-existing owner-supplied 30–50 consecutive verified-post artifact; admissible denominator is 0/30–50.
+- VK-001: one exact verified_post plus already-authorized identity-preserving comment/thread read receipt and completeness behavior.
+- DRAFT-001: representative real post/comment/RKB evidence unavailable; Main v37 four unrelated candidates are not valid fixtures.
+- Fresh integrated runtime output/checkpoint and two-cycle proof.
+No credential value, new authorization, second reader, bridge, queue, retry controller, filter change or publication permission is inferred.
+
+### Evidence references/status boundary
+- Active claim/result/stage contract Slack: 1798624544.323539 / 1798624779.196959 / 1798624814.964459.
+- Main v37 inner run rkb-vk-monitor-20261227T163630Z; Notebook SHA-256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95; metadata SHA-256 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea; 20 planned RKB calls / 0 actual / 10 local_rkb_reader_not_bound.
+- PG-001 baseline Notebook v23 SHA-256 aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128; OpenCode v25 live same-turn receipt d760c931c246312264b11ab1129bdd7532e93d0a98839ad71b82f17daf99876b; 3 RU/DE/EN queries → 9 passages; bounded-candidate result incomplete.
+- Attempts preserved, not reservations: original PIPE job 45f253a2-22a3-490e-b218-bb7a54dfd1a7 (needs_review/no chat), retry 8ead04cb-26ec-4145-a996-27c9730b5f8b (Job not found), earlier attempt 3b2a4ae5-d34d-45bf-931f-53673745ebbc (last progress 09:50:53Z). No external operation was duplicated.
+
+**Closure boundary:** RKB-PIPE-001 is DONE for the architecture/investigation deliverable, with final kernel and listed source/runtime/user inputs explicitly UNKNOWN or blocked. Product/runtime acceptance remains open and is not implied by this task disposition.

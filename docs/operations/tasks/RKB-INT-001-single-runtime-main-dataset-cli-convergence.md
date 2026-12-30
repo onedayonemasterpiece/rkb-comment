@@ -1,10 +1,14 @@
+## CURRENT OWNER CORRECTION — 2026-12-30 — PIPE-001 done; runtime selection still open
+
+RKB-PIPE-001 is DONE for the architecture/investigation deliverable. It establishes one final integrated runtime and explicitly removes Main-to-PG-Lab transport. It does not select the final kernel: Main 154177798 is first candidate because it owns the monitor; PG Lab 155273942 is the proven retrieval/debug baseline. Neither is proven to contain the whole product. Keep this task DRAFT until the owner/runtime selection, compatible source revisions and exact Dataset/Notebook inputs are evidenced. This override supersedes lower packet text that says PIPE-001 is still in progress; it does not authorize implementation dispatch.
+
 # RKB-INT-001 — Converge the full RKB knowledge path into one selected Kaggle runtime
 
 **Task ID:** RKB-INT-001  
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** DRAFT — not READY until the PIPE-001 sponsor explicitly pins the final single-runtime kernel, the current source revisions and the runtime inputs are confirmed.  
+**Status:** DRAFT — PIPE-001 architecture is accepted, but no final kernel is selected. Do not dispatch until one supported kernel and its exact compatible source/runtime inputs are confirmed.  
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 

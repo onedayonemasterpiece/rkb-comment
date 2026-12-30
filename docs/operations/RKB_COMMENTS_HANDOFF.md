@@ -1,3 +1,33 @@
+## CURRENT OVERRIDE — 2026-12-30 — PIPE-001 architecture accepted; final runtime remains UNKNOWN
+
+RKB-PIPE-001 is DONE for its investigation/architecture scope. This override supersedes the older first override below, which still shows PIPE-001 active and the pre-acceptance owner snapshot. The final product requires one integrated runtime; **the exact Kaggle kernel is not selected**. Main monitor kernel 154177798 is the first candidate because it owns the monitor. PG Lab kernel 155273942 is the proven Dataset/PostgreSQL/shared-CLI/OpenCode debug baseline; neither current receipt proves the entire product co-located in one kernel. Do not assume Main or PG Lab is final without the owner/runtime decision and actual compatible inputs.
+
+### Current architecture and task dispositions
+- One runtime must contain monitor/crawler, latest Dataset-backed read-only PostgreSQL, the one existing shared RKB CLI/search implementation, native OpenCode + standard Gemini GenerateContent + hosted Gemma GenerateContent callers, conditional comment reads, evidence-backed post/reply drafts and read-only owner review.
+- No Main-to-PG-Lab transfer, cross-kernel bridge, MCP/HTTP/socket relay, second DB/CLI/controller, kernel_sources bundle, local Dataset download, queue, daemon or service.
+- Three required text callers; Gemini Live optional. Gemini/Gemma remain on the existing shared controller/accounting path.
+- RKB-PIPE-001 DONE (architecture only); RKB-PIPE-002 SUPERSEDED; RKB-INT-001 DRAFT until exact runtime and source/input pins are ready.
+- FIOO-001/005 BLOCKED; FIOO-008 DRAFT. EXP-001/003 BLOCKED; EXP-002 DRAFT. VK-001 BLOCKED; VK-002 DRAFT. DRAFT-001 BLOCKED; DRAFT-002 DRAFT. SCREEN-001 and PROD-001 DRAFT. No product completion.
+
+### PIPE-001 evidence and remaining UNKNOWNs
+- Main v37 / inner run rkb-vk-monitor-20261227T163630Z: Notebook SHA-256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95; metadata SHA-256 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea; 20 planned RKB calls / 0 actual / 10 local_rkb_reader_not_bound.
+- PG Lab v23 Notebook SHA-256 aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128; 3 RU/DE/EN queries → 9 real passages. PG Lab v25 OpenCode same-turn receipt d760c931c246312264b11ab1129bdd7532e93d0a98839ad71b82f17daf99876b; passage c44b4edc-c544-5fe9-9d42-ad578af43485; source 3b415103-a921-4008-b5d6-b0d418b06588; pages 309/317; result incomplete remains true.
+- No receipt establishes monitor + Dataset PostgreSQL + shared CLI + all three callers co-located. The exact final kernel and selected source/input pins remain UNKNOWN.
+- No accepted live Gemini/Gemma same-turn evidence; no admissible corpus (0/30–50 verified posts); no approved exact post + identity-preserving comment-read receipt; no real post/reply draft fixture; no two-cycle integrated runtime proof.
+- PIPE-001 attempt history retained: original job 45f253a2-22a3-490e-b218-bb7a54dfd1a7; 8ead04cb-26ec-4145-a996-27c9730b5f8b; 3b2a4ae5-d34d-45bf-931f-53673745ebbc. They do not reserve the completed investigation.
+
+### Role handoff
+- Global Driver: current window/job cc4cb05d-a673-4aa4-ae37-6762a4990d10; claim Slack 1798626387.687039; CHANGE START Slack 1798626515.410289; this sponsor releases Global Driver at terminal RESULT/HANDOFF in active thread. No successor appointed.
+- PG Steward: unheld per last explicit relinquish 1798594609.766149; no PG/Dataset/DB/Notebook work was taken.
+- FIOO: unheld per last explicit relinquish 1798623679.120609; no provider/controller/credential work was taken.
+- FQO: unheld per last explicit relinquish 1798590847.418019; no UR-025/filter/holdout work was taken.
+Each role remains independent; a task executor does not take a role.
+
+### Next action
+The next eligible window takes only its own unheld role and advances the highest-priority actionable task. Global Driver's next task is INT-001 source/runtime input reconciliation after final kernel selection; do not dispatch INT-001 while it remains DRAFT. FIOO independently resolves controller eligibility then FIOO-008. FQO continues corpus/calibration blockers when admissible data exists. Goal remains goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30 — reverse-planned product chain; final kernel selection remains open
 
 This override records the Global Driver result from the direct recurring-goal window and supersedes the previous first override. The historical Handoff remains intact after the first separator.
