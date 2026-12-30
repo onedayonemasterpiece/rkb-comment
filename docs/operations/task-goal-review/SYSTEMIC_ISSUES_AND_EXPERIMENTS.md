@@ -85,6 +85,15 @@ The “80/20” reference is a qualitative Pareto heuristic, **not** a literal p
 - No forced numerical Pareto model, rigid 80/20 target, new scoring service, registry, queue, dashboard or coordination infrastructure.
 - Do not change the executor prompt merely because H2 was recorded. Any future prompt patch requires measured evidence and a separate, one-variable decision.
 
+### Initial evidence-based review — 2026-12-30
+
+- `881530ec-e876-49fb-ba12-84b5d3621498`: **INCONCLUSIVE**. METRIC-001 was a substantive, immediately actionable evidence path, but the exact-time owner/conflict snapshot for all alternatives is incomplete; no higher-value executable root is shown to have been skipped.
+- `5ae233d4-61a2-4208-9016-8a378771e606`: **COUNTERARGUMENT DOMINATES (provisional)**. METRIC-001 had task-specific activity less than five minutes before this window's model start, while INT-001's final-runtime/source-input decision remained owner-controlled. The exact selection timestamp is UNKNOWN, so the fresh-owner evidence is a counterargument, not proof of the complete candidate set.
+- `a8277abb-dc5c-49a1-8c37-0186f765bd8e`: **INCONCLUSIVE**. FIOO-005 and METRIC-001 each have a claim/result attributed to the same Launcher job ID. Their timestamps indicate sequential actions within one model interval, not two separate windows; the conflict prevents a reliable single-decision reconstruction.
+- **Counters:** completed task-goal windows inspected = 3/3 requested; confirmed decision points with at least two materially different independently executable candidates = 0/3 required; higher-leverage executable roots demonstrably skipped = 0; verified dependency gates removed = 0; downstream tasks/agents newly actionable = 0. Zero means not evidenced in this sample, not that no future path exists.
+- **Initial disposition:** INCONCLUSIVE / PENDING. There is no SUPPORTED SIGNAL. The current owner-controlled INT-001 final-kernel/source-input decision, FIOO-005's PG-Lab-specific runtime/controller evidence, and owner-provided corpus/read prerequisites are material gates. The FIOO host-probe result did not prove Kaggle runtime readiness; the METRIC denominator review did not make downstream calibration/screening READY; the VK-001 scope correction did not remove its reader/positive-post gates.
+- Do not change the executor prompt on this evidence. Preserve root-first reasoning and existing ownership/immediate-executability tests. Continue until three separate completed windows supply three genuine multi-executable-candidate decision points; if those exposures do not occur, close H2 as INCONCLUSIVE rather than manufacture them.
+
 **Current evaluation:** PENDING. Two completed post-H1 windows are signals, not sufficient competing-candidate exposures; the current DRAFT/owner-selection gate for INT-001 is a material counterargument. The next review must test whether a higher-leverage action was actually executable and available at each observed selection point.
 
 ---
