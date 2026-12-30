@@ -2,6 +2,14 @@
 
 **Updated:** 2026-12-30 — owner scope correction and value-bearing Kaggle delivery rule. Canonical repository: `onedayonemasterpiece/rkb-comment`, default branch `main`. This is a static product/dependency plan, not a scheduler, queue, lease, role registry or service.
 
+## CURRENT OWNER DECISION — 2026-12-30 — Main is the default integration target
+
+The owner instruction in the current `rkb-comments-tasks` window designates Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` as the default implementation target because it already owns the monitor/crawler and resumable SQLite/checkpoint/outbox state. Do not wait for another Product Value Owner selection. Re-evaluate only if fresh technical evidence proves Main infeasible or the owner explicitly changes the product direction. This resolves the target-choice gate, not runtime acceptance: Main still needs the latest RKB Dataset attached, the pinned shared CLI/OpenCode inputs qualified in that kernel, real read-only PostgreSQL startup and same-run passage/source/checkpoint readback. The PG Lab kernel `155273942` remains a temporary retrieval/OpenCode comparison baseline, not a second production runtime.
+
+Current qualification pins are recorded in `tasks/RKB-INT-001-single-runtime-main-dataset-cli-convergence.md` (INT-001 packet blob `bef5562e724b3f3dece2ac5e87a062d2080626c4`). Main's current source is SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`; metadata SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea` currently lists no `rkb-pg-checkpoints` Dataset and no `kernel_sources`. The latest published Dataset listing and exact candidate CLI, OpenCode adapter and upstream wheel revisions are pinned in that packet. Main-specific imports and runtime eligibility remain UNKNOWN; INT-001 stays DRAFT until those technical prerequisites are qualified. No code/Notebook/Kaggle/provider/DB/VK action is authorized by this direction alone.
+
+---
+
 ## Final product result
 
 For every normal monitoring cycle, the product produces a fresh, durable, machine-readable **registry of original VK posts that passed positive screening and are suitable for later comment composition**. Each record is independently traceable to exact native post identity, permalink, full original text, attachments/references, community and timestamps, capture provenance, screening decision/reason/model path, actual RKB document/book/passage/source IDs, printed-page locators, excerpts, uncertainty and incomplete/abstention semantics. Candidate records are idempotently persisted and survive subsequent cycles.
@@ -12,17 +20,17 @@ The registry is a product output. A later workflow may read the list and attempt
 
 The required inference callers for post screening are exactly three: OpenCode native tool, standard Gemini GenerateContent function calling, and hosted Gemma GenerateContent function calling. Each independently initiates the same provider-neutral RKB CLI and receives real results in that same model turn. Gemini and Gemma use the existing shared controller/accounting path. Gemini Live is optional research, not a required text caller.
 
-## Architecture decision: one runtime; target selection is an explicit P0 gate
+## Architecture decision: one runtime; Main is the default integration target
 
-The final product must converge the monitor/crawler, latest Dataset-backed read-only PostgreSQL, one shared RKB CLI and all required native model callers into **one cohesive Kaggle runtime**. The one-runtime topology is accepted; the exact kernel is still UNKNOWN.
+The final product must converge the monitor/crawler, latest Dataset-backed read-only PostgreSQL, one shared RKB CLI and all required native model callers into **one cohesive Kaggle runtime**. The one-runtime topology is accepted. Under the current owner instruction, Main kernel 154177798 is the default integration target; this is a target-selection direction, not same-run runtime acceptance.
 
 Two candidates have non-overlapping accepted evidence:
 - Main kernel 154177798 owns the monitor/crawler and has five current monitor outputs. A fresh official CLI read on 2026-12-30 returned `KernelWorkerStatus.COMPLETE`; its output listing is the monitor bundle only.
 - PG Lab kernel 155273942 proves the Dataset→read-only PostgreSQL→shared CLI→OpenCode path: PG-001 v23 Notebook SHA-256 `aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128`, three RU/DE/EN queries and nine real passages. A fresh official CLI read on 2026-12-30 returned `KernelWorkerStatus.COMPLETE`; its output listing is the PG/CLI/OpenCode bundle only.
 
-Neither status nor either output listing proves that one kernel already hosts both sets of components plus live Gemini/Gemma. Main is the natural first candidate because it owns the monitor; PG Lab is the strongest retrieval baseline. Neither is silently selected.
+Neither status nor either output listing proves that one kernel already hosts both sets of components plus live Gemini/Gemma. Main is the default integration target because it owns the monitor; PG Lab is the strongest retrieval baseline. The target direction is explicit, but the integrated runtime remains unproven.
 
-**Missing decision gate found by the gap audit:** RKB-PIPE-001 is DONE for architecture only; it did not select the runtime. RKB-INT-001 had no executable predecessor to produce the evidence matrix/recommendation, so it remained DRAFT waiting on a sponsor decision with no registered decision task. **RKB-INT-000 is now DONE / INVESTIGATION / P0** for the read-only capability comparison and sponsor recommendation: Main 154177798 is recommended first to preserve the existing monitor/crawler and resumable state; PG Lab 155273942 remains the proven retrieval baseline. The Product Value Owner's explicit final-kernel decision is still pending. RKB-INT-001 stays DRAFT until that decision and compatible source/Notebook/Dataset pins are recorded.
+**Decision-producing prerequisite closed:** RKB-PIPE-001 is DONE for architecture; RKB-INT-000 is DONE / INVESTIGATION / P0 for the source-backed capability comparison. Its Main-first recommendation is adopted as the default implementation target by the current owner instruction; no additional Product Value Owner vote is a task dependency. RKB-INT-001 stays DRAFT for concrete Main-specific Dataset/package/import and one-writer qualification, not for a missing target-choice decision.
 
 RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources code bundle, local Dataset copy, queue, daemon or service is required or permitted. PG Lab remains a temporary debug baseline unless the owner explicitly selects it as the single integrated runtime and the monitor is integrated there.
 
@@ -34,7 +42,7 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G0 — Value-bearing runtime delivery | Every real Kaggle run carries a functional integration/fix, a concrete instrumentation change, or a predeclared controlled experiment; accepted components are carried forward; affected stages are debugged; same-run outputs/checkpoints are independently read back | Existing NOTEBOOK_CODE / RUNTIME_DELIVERY tasks |
 | G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; unresolved protected-checkpoint facts remain UNKNOWN | METRIC-001; conditional METRIC-002 only for a proven field-level defect |
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
-| G3 — Runtime target + integrated data plane | INT-000 produces a capability matrix/recommendation; owner selects one supported kernel; that kernel attaches the latest Dataset, opens PostgreSQL read-only and runs one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 DONE (recommendation) → explicit owner selection → INT-001 |
+| G3 — Runtime target + integrated data plane | Main 154177798 is the default target under the current owner instruction; attach the latest Dataset, open PostgreSQL read-only and run one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 DONE (comparison) → Main default target → INT-001 |
 | G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same local CLI and receive actual evidence in their own same model turn; Gemini/Gemma use the existing shared controller/accounting | INT-001 + target-specific FIOO-001/005 eligibility → FIOO-008 live Gemini/Gemma acceptance |
 | G5 — Positive post candidates | Recall-first calibrated decisions; positive, evidence-supported posts are persisted in an idempotent registry; negatives/uncertainties remain in audit | EXP-003/EXP-001 → EXP-002 → SCREEN-001 |
 | G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
@@ -53,15 +61,15 @@ ACCEPTED COMPONENT BASELINES (not final product acceptance)
   PG-006 DONE; FIOO-002/003/004 DONE: supporting CLI/provider source contracts
               (open PRs/mock tests are not deployed runtime acceptance)
 
-ARCHITECTURE → EXPLICIT TARGET DECISION → INTEGRATION
+ARCHITECTURE → MAIN DEFAULT INPUT QUALIFICATION → INTEGRATION
   PIPE-001 DONE: one-runtime architecture and stage contract
        |
        v
-  INT-000 DONE / P0: evidence matrix complete; Main recommended first;
-       |              explicit Product Value Owner selection is still pending
+  INT-000 DONE / P0: evidence matrix complete; Main recommended first
+       |
        v
-  OWNER SELECTION: exact one kernel and rationale recorded,
-       |            with compatible source/Notebook/Dataset pins
+  OWNER DIRECTION: Main 154177798 is the default implementation target;
+       |             no additional owner-choice gate
        v
   INT-001 DRAFT → READY: integrate monitor + latest Dataset PG +
        |                 one shared CLI + OpenCode in that same kernel
@@ -115,7 +123,7 @@ PARALLEL METRIC / OPERATIONS EVIDENCE
 ```
 
 Dependency rules:
-- INT-001 cannot become READY from PIPE-001 alone. INT-000's comparison and the Product Value Owner's explicit one-kernel selection are mandatory.
+- INT-001 cannot become READY from architecture/comparison alone. Main 154177798 is the default target under the current owner direction; before READY, pin the actual Main Notebook/Dataset/source inputs, qualify the Main import/runtime boundary, verify one-writer and safety prerequisites, and complete the task-specific execution packet. Do not wait for another owner selection.
 - FIOO-008 requires INT-001 plus FIOO sponsor confirmation of controller/alias/model eligibility **in the selected kernel**; the former PG-Lab-specific evidence is only a component baseline.
 - EXP-002 requires EXP-003 + EXP-001, INT-001 and all three required live same-turn callers. The validated corpus is an explicit input artifact; no PIPE-002 or cross-kernel transport is used.
 - SCREEN-001 requires the selected runtime, three live callers, accepted paired calibration and the monitor baseline.
@@ -130,7 +138,7 @@ Dependency rules:
 - The current published Dataset still lists the exact PostgreSQL blob consumed by PG Lab v23: `pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob`, 9,315,246,080 B. Dataset freshness is not the current integration blocker.
 - Main's accepted v37 run had 20 RKB searches planned / 0 actual and ten `local_rkb_reader_not_bound` audit rows. Current monitor output and PG Lab output remain separate; no same-kernel integrated runtime is accepted.
 - Main PR #12 and provider/CLI support PRs remain candidates where not merged/deployed. Supporting task DONE means scoped code/tests are accepted, not that those sources are present in the final Notebook/runtime.
-- RKB-INT-000 is DONE for the candidate comparison/recommendation; it recommends Main 154177798 first, but the Product Value Owner's final kernel selection remains pending. INT-001 stays DRAFT until that exact decision is recorded.
+- RKB-INT-000 is DONE for the candidate comparison. The current owner direction adopts Main 154177798 as the default implementation target; there is no further selection gate. INT-001 remains DRAFT only while Main-specific Dataset attachment, package/import compatibility and execution preconditions remain unproven.
 - FIOO-001/005 remain blocked on exact runtime/controller eligibility. The six provider keys are owner-confirmed present; this is not a missing-credentials task. Once INT-000 selects the target, FIOO sponsor must re-evaluate the exact target; PG-Lab metadata is not proof for Main.
 - EXP-001/003 remain blocked because the admissible 30–50 consecutive target-group original-post denominator is currently 0/30–50; only a compliant pre-existing owner-supplied export/receipt may satisfy it.
 - VK-001 remains blocked on exact eligible positive post and authorized identity-preserving read receipt, but that branch is optional and does not block the core candidate registry unless enabled.
@@ -142,8 +150,8 @@ Dependency rules:
 
 | Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
-| INT-000 | DONE | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Capability comparison and Main-first recommendation completed; explicit Product Value Owner selection remains a gate before INT-001 READY | Read-only official CLI/source/output receipts; no push/run or mutation |
-| INT-001 | DRAFT | INT-000 accepted matrix + explicit owner-selected kernel + exact compatible source/Notebook/Dataset pins | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in one runtime | Changed exact-SHA Notebook, official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
+| INT-000 | DONE | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Capability comparison completed; Main-first direction adopted by current owner instruction, no additional owner vote | Read-only official CLI/source/output receipts; no push/run or mutation |
+| INT-001 | DRAFT | Main default target + exact current Main Notebook, latest Dataset and candidate CLI/OpenCode/wheel source pins; Main-specific import/package/one-writer qualification | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in Main kernel 154177798 | Changed exact-SHA Notebook, official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
 | METRIC-001 | NO_CHANGE | Existing v37/v38 outputs and Notebook source; FQO denominator review COMPLETE; bounded non-SQLite scan complete | Sponsor accepted the bounded component metric contract; exact protected queue-row identities remain UNKNOWN under G1; no producer defect demonstrated | No code/Notebook/run change; revalidate same metric contract in the PIPE-001-selected integrated runtime |
 | METRIC-002 | DRAFT | METRIC-001 proves an exact field-level instrumentation defect and pins source | Implement the smallest counter/metric fix and verify actual raw-to-emitted reconciliation | Required only if warranted: changed exact-SHA Notebook, official Kaggle run, in-Kaggle debug and same-run readback |
 | TUNE-001 | DRAFT | METRIC-001 validates metrics and identifies a named existing parameter bottleneck/hypothesis | Controlled comparison of an existing monitor/crawler setting, or evidence-backed NO_CHANGE | Real treatment/control and readback only if a measured hypothesis warrants it |
@@ -162,7 +170,7 @@ RKB-PIPE-002 is SUPERSEDED by the accepted one-runtime design. RKB-DRAFT-001, RK
 ## Mandatory Kaggle execution and real-debug policy
 
 - **No standalone replay series:** RUN-001 is superseded. The already-started Main version `/38` used the unchanged v37 Notebook SHA and had no functional delta or metric-debug hypothesis; it may be read to terminal for audit but does not count as a value-bearing iteration. No further unchanged-source launch is authorized merely to accumulate run IDs. A no-change run is admissible only as a necessary matched control/repeatability/variance observation inside a named experiment, with a specific comparison and stop criterion.
-- **Final product:** one kernel selected by the PIPE-001 owner decision. Main 154177798 is the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline. INT-001, FIOO-008, EXP-002, SCREEN-001 and PROD-001 must run in that selected runtime wherever runtime behavior is changed or accepted. VK-002 uses the same runtime only if the optional comment-context extension is enabled.
+- **Final product:** one integrated runtime, currently targeted at Main kernel 154177798 under the owner's default-target instruction; PG Lab 155273942 remains a retrieval/debug baseline only. INT-001, FIOO-008, EXP-002, SCREEN-001 and PROD-001 must target Main wherever runtime behavior is changed or accepted, unless fresh technical evidence proves Main infeasible or the owner explicitly changes direction. VK-002 uses the same runtime only if the optional comment-context extension is enabled.
 - For each runtime-delivery change: use a genuinely changed exact-SHA-pinned Notebook, official DevCoveer/Kaggle push receipt, follow that operation to terminal, debug the actual failing stage inside Kaggle, and independently read back the same-run outputs/checkpoint. Capture Notebook SHA-256, Dataset identity, kernel/run/operation IDs, logs, output names/bytes/SHA-256, request/invocation IDs, actual passage/source IDs/pages and controller usage/accounting. Do not require a numeric Kaggle version metadata field.
 - DevCoveer mock/fixture tests are supporting evidence only; they never replace actual Kaggle runtime behavior and readback.
 - Respect configured VK/API rate limits, existing zero-cost/shared-controller policy, no DB writes, no VK writes and no raw-secret exposure. Never fabricate an observation or convert inaccessible output into zero.
