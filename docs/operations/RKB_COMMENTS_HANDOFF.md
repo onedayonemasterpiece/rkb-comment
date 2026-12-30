@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2026-12-30T18:13Z — Main-006 CLI source-read route resolved; same child continuation queued
+
+Active Slack thread: C0C8RT9JB2P / root `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`; sponsor decision on source-read path Slack `1798654251.115669`; latest sponsor heartbeat/continuation pointer `1798654278.996309`.
+
+RKB-MAIN-006 remains NOTEBOOK_CODE / P0 / IN_PROGRESS. Initial child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` / chat `6b3547b0-4d30-83eb-9ca4-89d8691dee9e` returned model_status=blocked at `2026-12-30T18:08:12.105Z` before source pin/edit; its exact summary reported the Kaggle CLI rejecting a handoff selector. New handoff `src_4f630545e72be8671d0debc8` was still clean at base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, tracked digest `0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3`; no Notebook source or code/test result.
+
+Sponsor verified official CLI `kernels pull --help` with `project=rkb-comment`: profile resolves to `zigomaro`; `-p / --path PATH` explicitly sets the download folder. Decision: same child must pull only exact failed Notebook source `zigomaro/rkb-vk-comments-monitor/40` using output path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree`. The normal `rkb-comment` project selector is used only for CLI/account routing; the explicit output path confines writes to the exclusive handoff. All subsequent project probes/reads/writes/tests/Git must use `handoff:src_4f630545e72be8671d0debc8`. No Dataset/DB/output pull, no Kaggle push/run. If the exact path fails, stop; no alternate location.
+
+Same-chat continuation: Launcher job `08e34731-6a62-4c02-829f-dd4ff60ab027`, request `rkb-main006-kaggle-pull-path-20261230-2015z-01`, chat `6b3547b0-4d30-83eb-9ca4-89d8691dee9e`, status claimed `2026-12-30T18:11:31.579Z` / execution not_started / preloaded to durable local Chrome queue. Not yet a delivery confirmation; do not duplicate. Old child attempt/handoff `src_6990858ac94ddb5de9918270` remains untouched. Parent retains integration/Main runtime ownership, other roles remain separate.
+
+No candidate source bytes/SHA, code edits or tests yet; no external provider/Kaggle kernel/DB/Dataset/VK side effect. Main /40 is terminal and must not be repeated. `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:07Z — compact active Slack thread adopted; Main-006 child started in new keyed workspace
 
 **Active coordination point:** Slack channel C0C8RT9JB2P, new root `1798653918.246599` (RKB COMMENTS — ACTIVE COORDINATION — 30 December 2026). The previous working root `1798468236.395289` is now historical (1,240 replies; do not reread wholesale). Keep exact message links there for prior claims/results; new START/HEARTBEAT/TAKEOVER/RESULT/HANDOFF posts go in the compact active root. This is the same channel; no new channel or coordination infrastructure.
