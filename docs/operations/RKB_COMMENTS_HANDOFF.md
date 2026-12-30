@@ -1,3 +1,13 @@
+CURRENT OVERRIDE — 2026-12-30T18:15Z — Main-006 fallback delivered to successor chat; same handoff
+
+Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
+
+RKB-MAIN-006 remains NOTEBOOK_CODE / P0 / IN_PROGRESS. Same implementation request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`; exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`; exclusive handoff `src_4f630545e72be8671d0debc8`. Old attempt/job `31b29bb7-3f53-46ba-9c40-29964880b01f` / handoff `src_6990858ac94ddb5de9918270` remains untouched. Initial new child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` blocked before source pin/edit. Continuation `08e34731-6a62-4c02-829f-dd4ff60ab027` was not sent because old chat was unavailable; Launcher autonomously created fallback `cd9b37fa-9d9d-495f-b234-232e99c47c45`, now delivered to chat `6b354a2a-b910-83eb-ba0e-ebb88e7bc9da` (fallback_of `08e...`, claimed 18:14:35.808Z, delivered 18:15:15.839Z), initially awaiting_confirmation. Follow only this successor. Slack delivery receipt `1798654524.921769`.
+
+Sponsor-provided official source-read route remains: `kaggle_cli(project="rkb-comment", argv=["kernels","pull","zigomaro/rkb-vk-comments-monitor/40","-p","/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree"])`; exact CLI help and PG Steward independently confirm `-p/--path`, profile zigomaro. No source pull, Notebook SHA, code edit or test receipt yet. All local ops after pull remain on `handoff:src_4f630545e72be8671d0debc8`. No Kaggle push/run, provider, DB/Dataset/VK mutation. Product goal open; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:14Z — Main-006 continuation redirected to Launcher fallback; do not duplicate
 
 Active coordination root: Slack C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
