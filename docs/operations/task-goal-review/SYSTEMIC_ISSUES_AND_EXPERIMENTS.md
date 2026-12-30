@@ -426,3 +426,25 @@ Worklog Entry 0016 records the four completed windows, exact Launcher timing fie
 **Classification and causal limits:** possible cross-role packet/index synchronization drift plus one stale closeout snapshot. This is not yet an instruction/selection defect: the packet update was performed by a separate sponsor context, the registry was a shared write target, and the strongest counterargument is legitimate single-writer exclusion with no demonstrated product-path unlock. One occurrence does not establish a systemic pattern. No new issue-level prompt hypothesis is justified.
 
 **Next observation:** on a later completed task-goal window, check whether (a) the FIOO-009 index pin is reconciled to the latest packet after the shared registry writer is released, and (b) a no-candidate closeout uses a current incremental Slack view when its candidate set depended on a live task writer. Reopen as systemic only if the stale snapshot or pin drift repeats independently, or a concrete missed executable action is demonstrated. Do not change the product registry or add coordination infrastructure from this review.
+
+
+### SIG-003 — task registry / packet lifecycle status synchronization lag
+
+**Status:** SUSPECTED PROCESS-LEVEL ISSUE; two status-divergence observations; task-executor instruction causation NOT ESTABLISHED; no prompt change.  
+**Observed:** 2026-12-30 review window, confirmed against default main through 2026-12-30T19:49:25Z.  
+**Affected path:** lifecycle-state continuity for RKB-MAIN-007; task selection and handoff readers that consult both the registry and task packet.
+
+**Exact evidence:**
+
+- Earlier independent window bbe23eb8-ccc5-4780-95f1-75407b6fcf83 found the RKB-MAIN-007 packet header at READY while the registry and active child claim/CHANGE START showed IN_PROGRESS. Its exact task result is Slack 1798658697.988159; packet correction commit 65ec698c5c79368b05c216d302a23013499e4174 (2026-12-30T19:24:30Z) changed the packet header READY → IN_PROGRESS and recorded the existing child ownership. The result states that the registry was already IN_PROGRESS and was not rewritten.
+- The current registry row is now VERIFY in docs/operations/IMPLEMENTATION_TASKS.md, blob 9f2d14dd0bab73f72c96cae5e2c97ceaa0c783df, at main HEAD b1aecb30638738af897122d415c894cc6eb38bd5. The registry transition was commit 339f22dceba4e2d0d249bc34542c8e4c9835f737 (19:35:03Z), titled “tasks: move MAIN-007 to VERIFY for Main v42 acceptance”; its diff changes the registry status to VERIFY.
+- The current MAIN-007 packet remains blob c49ab7dac86860bd859b4411a0aa928f9f9cb0eb, last updated by commit 2516fcea4333181d3071c91efd877106cb4d9867 (19:34:33Z). Its header remains IN_PROGRESS while its body records the same changed Main /42 as RUNNING and says terminal runtime/readback criteria remain outstanding. Thus the packet update preceded the registry VERIFY transition by 30 seconds; the two current status labels differ.
+- A contemporaneous counterexample shows that cross-document synchronization is possible: EXP-006's packet was moved to IN_PROGRESS in commit e0a01def1093e36d0f66806c00b8ec12beb99752 (19:48:40Z), then its registry row was moved to IN_PROGRESS in commit d1710d559c5754e36e57a979c903833aedf56b32 (19:48:43Z). Current EXP-006 packet blob 795f024fd9f957caaa1e017231a72937defb0909 and registry blob 9f2d14dd0bab73f72c96cae5e2c97ceaa0c783df agree on IN_PROGRESS.
+
+**Impact and causal assessment:**
+
+Two independent windows surfaced packet/registry lifecycle-label divergence. If the labels are intended to be identical, this can make readers misinterpret whether a task is ready, actively being implemented, or awaiting verification. However, the strongest counterargument is semantic: registry VERIFY may be the sponsor's current acceptance phase, while the packet's IN_PROGRESS may mean the task remains incomplete until its exact runtime acceptance criteria pass. MAIN-007's packet body explicitly preserves that pending state. The evidence therefore supports a synchronization signal, not a confirmed task-selector defect or a deterministic prompt failure. The later EXP-006 two-step sync is a counterexample to a universal failure.
+
+No task-goal prompt edit is justified. The review did not modify the product registry or any task packet.
+
+**Next observation:** when MAIN-007 next changes lifecycle stage, compare the registry and packet header plus their stated next actions. Determine whether VERIFY is intentionally registry-only or whether the packet header should transition with it. Reclassify only from that later exact diff/readback; do not infer task-executor fault from a cross-role write sequence.
