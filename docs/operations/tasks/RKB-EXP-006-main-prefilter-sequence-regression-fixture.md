@@ -4,7 +4,7 @@
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-regression-fixture  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P1  
-**Status:** READY — isolated test-fixture work only; no Main Notebook/kernel/runtime write is required.  
+**Status:** IN_PROGRESS — the isolated tests-only child was delivered and model-started; its exact task claim and Launcher/chat receipt are recorded below. Main Notebook/kernel/runtime write remains excluded.  
 **Role sponsor:** FQO (corpus and measurement accountability; no FQO role takeover is implied).  
 **Dependencies:** None.  
 **Related task:** RKB-EXP-004 (the fixture is a prerequisite input to its one distinguishing behavioral test).  
@@ -66,3 +66,11 @@ This task's person-level outcome, observed evidence and root cause are stated ab
 | Fixture-integrity pytest | No test currently validates the 35-item fixture or a complete disposition sidecar | Existing tests exercise the OpenCode→CLI adapter, not source-native wall-page shape or capture expectations | Keep one bounded fixture-shape assertion; no production code |
 
 Report net production lines (must be 0), test lines vs 100-line budget, the exact pytest result, what was deliberately not added, and the commit/diff identity. This task does not claim Main runtime acceptance or EXP-004 behavioral acceptance.
+
+
+## Confirmed Launcher child start — 2026-12-30T19:41Z
+
+- Exact task claim: Slack `1798659594.752829` in active root `C0C8RT9JB2P / 1798653918.246599`.
+- Request/workspace key: `rkb-exp006-35row-fixture-20261230-1937z-01`; Launcher job `4fedffeb-b02c-40fd-a0d2-51539e3fa8b3`; created `2026-12-30T19:40:46.712Z`; model started `2026-12-30T19:41:39.777Z`; delivery `sent`; execution `started`; chat `6b355e68-479c-83eb-95c4-c92fc33ae633`; device `desktop` / Маяк.
+- Isolated handoff `src_0ec0a642399467f5f21db224`, exact base `339f22dceba4e2d0d249bc34542c8e4c9835f737`; exclusive targets remain only `tests/fixtures/rkb_main_prefilter_sequence_page_35.json` and `tests/test_rkb_main_prefilter_sequence_fixture.py`.
+- This is a confirmed task start, not code/test acceptance. No handoff inspection, file edit or test was performed by the sponsor in this window; preserve the child as sole writer until its CHANGE RESULT/relinquish.
