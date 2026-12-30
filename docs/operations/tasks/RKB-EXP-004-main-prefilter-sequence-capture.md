@@ -1,0 +1,81 @@
+# RKB-EXP-004 — Capture a Main-produced pre-filter original-post sequence
+
+**Task ID:** RKB-EXP-004  
+**Problem Key:** screening.gold-corpus.main-prefilter-sequence-capture  
+**Task type:** NOTEBOOK_CODE  
+**Priority:** P1  
+**Status:** DRAFT — blocked from dispatch only by the active RKB-INT-001 Main Notebook writer. Do not edit or push the Main Notebook until INT-001 is terminal and its exclusive write scope is released.  
+**Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
+**Dependencies:** RKB-INT-001 Main Notebook integration and writer release.  
+**Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  
+**Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
+
+## Owner-visible result
+
+The normal Main monitor produces one auditable sample of 30–50 consecutive original wall posts from «Это Кёниг, детка!» before deterministic pre-filtering or model screening. The existing per-run triage audit contains every captured original, exact source-native identity/text and sequence continuity evidence. Screening results are attached to the same records when the ordinary monitor processes them; any row not screened in that cycle is explicitly `NOT_PROCESSED`, never silently omitted or counted as a negative. This gives EXP-003 a product-generated source artifact rather than requiring an owner-supplied export.
+
+**Who notices / how often:** the owner and FQO reviewer, once for the initial calibration corpus and whenever the benchmark corpus must be reproduced.
+
+## Observed failure and root
+
+The current Main Notebook source is SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95` (282,422 bytes), read from the exact Main source pull. In its current source:
+
+- Main runner cell 4 clamps `posts_per_source_per_run` to **1** (cell 4, line 210).
+- Embedded `collect_wall` validates `max_new_posts` up to 20 (embedded source line 2018), but initializes `remaining_budget = max_new_posts` (line 2049); the caller currently supplies one.
+- The audit callback records full original text, native owner/post IDs, permalink, publication time, attachments and pre-filter decision for processed posts (`record_post_audit`, cell 4 lines 147–182). It is called for processed `prefilter_excluded` posts before that branch continues (embedded source lines 2177–2184), and after model triage for other processed posts (lines 2204–2205).
+- Rows not reached because the per-source budget is exhausted are retained by ID as `new_pending` (embedded source lines 2236–2254); they are not sent through the full-text audit callback. The audit row does not carry the wall page offset/sequence position needed to prove continuity.
+- The existing output is initialized per run; there is no cumulative cross-run raw sequence in the current triage-audit artifact.
+
+A read-only SQLite inspection of the v38 output checkpoint found the exact target community already present and included: owner_id `-128773382`, title `Это Кёниг, детка!`, kind `community`, source_origin `manual`, state `included`. It is selectable through the existing included-source monitor path; it is not one of the guide_registry rows. The target had no wall cursor in that readback, one `kept` scan mark, and 21 rows in the already-screened `posts` table. Those 21 rows are not a consecutive pre-filter corpus. In the 243-row included-source ordering, the target was rank 10; the run output did not record source IDs for every selected wall, so the exact v38 target-selection outcome remains UNKNOWN.
+
+Two accepted v37/v38 audit artifacts had 28 post rows each and no `original_text` field. They predate or do not prove execution of the currently read source that contains `original_text`; they are not acceptance evidence for this task. Three bounded source searches found no existing dedicated test for this capture/sequence path (155 files scanned, 9 skipped; all three searches completed with zero matches).
+
+**Root cause:** the ordinary monitor only invokes its full-text audit callback for the small subset of wall rows processed within the per-source screening budget. The remaining page rows are retained as ID-only pending work. The existing audit callback is already pre-filter for processed rows; the missing behavior is a bounded, complete pre-filter page capture with source-native sequence metadata and per-row screening disposition.
+
+## Implementation contract
+
+1. After INT-001 releases the Main Notebook write scope, use Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` as the target. Re-read the current Notebook and metadata from the official Kaggle source before editing; do not assume the source SHA above is still current.
+2. Reuse the ordinary monitor's existing source selection and wall response for the existing included target source. Capture 30–50 consecutive rows from one source-native wall page/sequence **before** deterministic pre-filtering or OpenCode screening. Do not fetch a separate alternate export or invoke a new provider/API route.
+3. Extend the existing per-run triage-audit artifact/path rather than adding a second corpus service. Preserve, without rewriting: verified community identity; native owner_id/post_id; exact wall permalink; published_at; capture time; unmodified original text; attachments/repost context where present; source receipt/run identity; source-native page offset, page size and within-page sequence position (or an explicit, evidence-backed statement that a cursor/field is not exposed). Keep provider/native order and do not cherry-pick by predicted quality.
+4. Attach each row's actual deterministic pre-filter and screening result when the normal monitor reaches it. For captured rows not processed by the ordinary per-source budget, record the explicit outcome `NOT_PROCESSED`; do not increase the shared model/inference budget or imply a model decision. Preserve negative, uncertain, unavailable, media-unverified and error outcomes without dropping their original posts.
+5. The artifact must reconcile sequence count, unique native post IDs, sequence positions, duplicates/gaps, raw-text presence, and per-row screening disposition. Do not infer IDs, missing text or continuity from snippets, summaries or model output.
+6. Keep the existing source selection, VK request pacing, monitor checkpoint/cursor behavior, deterministic filters, UR-025 and shared inference quotas unchanged. Do not create a new state table, persisted mode/flag, queue, retry, polling loop, timer, watchdog, controller, transport, MCP/HTTP bridge or cross-kernel mechanism.
+7. Push and run only a genuinely changed Notebook through the official Kaggle CLI with project=`rkb-comment`, profile=`zigomaro`, kernel=`154177798`. Debug the actual Main run, then read back the exact same-run receipt, audit artifact, logs and checkpoint. Record Notebook SHA, official operation/run identity, terminal status, output names/bytes/SHA-256 and exact readback. A local fixture, code diff, task status, provider COMPLETE or old v37/v38 output is not acceptance.
+
+## One distinguishing test
+
+One focused test with a single fake source-native wall page containing 35 ordered posts and mixed deterministic-prefilter/screening dispositions must prove that all 35 originals are captured before filtering, exact text/native IDs/permalinks are preserved, sequence positions are contiguous and unique, processed rows receive their actual outcomes, and unprocessed rows remain present as `NOT_PROCESSED`. The test must not issue VK/provider calls or change quotas. Reuse the closest existing test convention; do not create a broad test suite.
+
+## Line budget and development-simplicity requirement
+
+Maximum net production change: **60 lines**. If the correct minimal implementation cannot fit, report the exact additional lines and reason before exceeding the budget. Test lines are reported separately.
+
+Before planning or writing code, read and obey:  
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+This task's person-level outcome, observed failure and root cause are stated above. Prefer the existing `collect_wall` page and existing triage-audit artifact; do not build a parallel pipeline.
+
+## Explicit non-goals and safety
+
+- No owner-provided export prerequisite; no Library re-inventory; no public URL search or VK discovery route.
+- No extra VK request beyond the ordinary Main monitor's existing wall acquisition for the selected source.
+- No increase to per-run or shared model/provider generation budgets; captured but unscreened rows are `NOT_PROCESSED`.
+- No changes to deterministic prefilters, screening prompts, UR-025, ranking, candidate acceptance or comment/reply behavior.
+- No direct/manual SQLite or database edits; no SQL/PostgreSQL writes; preserve only the existing normal monitor checkpoint behavior.
+- No VK posts/comments/replies/reactions/deletes, no raw credential/secret values, no shared-controller bypass, no owner approval gate, no second runtime, no destructive cleanup, no overwriting dirty/untracked work, no PR merge or deployment.
+- No Main Notebook, kernel or runtime write while INT-001's exclusive writer remains active.
+
+## Pre-PR self-check (mandatory)
+
+| added element | concrete failure it handles (observed) | existing mechanism checked (file:line) and why it is not enough | kept / deleted |
+|---|---|---|---|
+| Capture all rows from the selected page in the existing audit | The current per-source budget is 1 and rows left in the page are retained only as `new_pending` IDs, not originals | Main Notebook cell 4 line 210; embedded `collect_wall` lines 2049 and 2236–2254. Existing `audit_post` handles only processed rows | Keep only the smallest in-memory capture of the one selected source page; no second pipeline |
+| Sequence-position/source-page fields in existing audit rows | Existing audit rows lack page offset/within-page position, so continuity cannot be independently established | `record_post_audit`, cell 4 lines 147–182, records identity/text/triage but not page position | Keep only fields needed to identify the native page slice; add no persisted state |
+| One distinguishing fixture | No matching dedicated capture/continuity test was found in the complete bounded source searches | Existing search completed across 155 files with 9 skipped and zero matching tests; confirm the current test layout before coding | Keep one focused 35-row test; delete no unrelated test suite |
+
+Before PR, report net production lines (+/−) against the 60-line budget, what was deliberately not added, what was deleted, and how the owner can see the real result live. PR, merge and green CI do not mean Kaggle deployment. No PR merge or deployment is allowed in this task.
+
+## Closure
+
+DONE only after the distinguishing test passes, one genuinely changed Main Notebook is pushed/run/debugged via the official Kaggle CLI, and exact same-run output readback proves 30–50 consecutive original pre-filter rows plus complete disposition accounting and source-native sequence continuity. EXP-003 then independently validates/pins the corpus. Until the INT-001 writer releases Main and this runtime evidence exists, keep this task DRAFT and undispatched.
+
