@@ -42,3 +42,16 @@ The already accepted version `/38` may be observed once to terminal and its outp
 ## Safety / closure boundary
 
 No further unmodified Notebook push/run is authorized by this superseded packet. No VK reads/comments/writes, provider requests/spend, SQL/DB/Dataset writes, secret/ACL changes, PR merge or deployment. Preserve exact attempt history and do not count task status, a push receipt or provider COMPLETE as a product result.
+
+
+## Window observation — 2026-12-30 — exact v38 source readback succeeded; run still active
+
+- **Observation timestamp (UTC):** 2026-12-30T11:15:31.862Z.
+- **Window/job:** fde03c5a-96ee-486c-8fbf-46c5f21567d5; Slack START / claim 1798628931.391899 in active thread C0C8RT9JB2P / root 1798468236.395289.
+- **Task lifecycle:** RKB-RUN-001 remains INVESTIGATION/P0/IN_PROGRESS. No child Launcher job; read-only investigation is owned by recurring window. Registry is unchanged because no lifecycle transition occurred.
+- **Exact deployed source readback:** official kaggle kernels pull zigomaro/rkb-vk-comments-monitor/38 -p .devcoveer/runtime-tmp/rkb-run001-v38-readback-fde03c5a -m exited 0 via project rkb-comment, profile zigomaro, cwd /home/dev/projects/rkb-comment. rkb-vk-comments-monitor.ipynb: 282,422 bytes, SHA-256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95; kernel-metadata.json: 735 bytes, SHA-256 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea. Direct project readback confirmed unchanged-during-read for both files.
+- **Metadata:** kernel zigomaro/rkb-vk-comments-monitor, ID 154177798; code file rkb-vk-comments-monitor.ipynb; 3 Dataset sources; kernel_sources=[]. No secret values were read. These SHA values now have a fresh exact-version /38 source readback, not merely historical handoff provenance.
+- **Exact operation state:** subsequent official kernels status .../38 returned KernelWorkerStatus.RUNNING, exit 0, timed_out=false. Version 38 remains the only operation to observe; do not duplicate or relaunch it. No terminal inner run ID, same-run outputs or checkpoint hashes yet; qualifying terminal run count remains 0.
+- **Readback route correction:** previous pull to /tmp failed [Errno 122] Disk quota exceeded; the version-qualified pull succeeded in the project runtime-tmp path (and also once in /dev/shm). Keep the successful project-local readback path for same-run outputs after terminal. No cleanup/reset/stash or other checkout mutation.
+- **Next action:** observe the exact /38; once terminal, use official output retrieval to the same project-local runtime-tmp area and capture same-run logs, outputs/checkpoint, byte counts/SHA-256 and metrics.
+- **Safety:** Notebook/code edits=0; tests not run (no code changed); VK reads/comments/writes=0; provider inference/spend=0; SQL/DB/Dataset writes=0; credential/controller/ACL mutation=0; PR merge/deploy=0. Overall goal remains open; goal_done=false.
