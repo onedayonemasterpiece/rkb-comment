@@ -19,9 +19,9 @@ This correction aligns this runtime-delivery packet with the producer-first FIOO
 **Task ID:** `RKB-FIOO-008`  
 **Problem Key:** `inference.gemini-gemma-shared-controller-rkb-tool`  
 **Task type:** `RUNTIME_DELIVERY / P0`  
-**Status:** DRAFT — not dispatchable until RKB-INT-001 pins and integrates the Main default runtime, and FIOO-001 / FIOO-005 confirm the existing controller route and handler/CLI topology there. No Product Value Owner kernel choice is required.  
+**Status:** DRAFT — not dispatchable until RKB-INT-001 pins and integrates the Main default runtime and completes terminal same-run acceptance/release, and FIOO-005 qualifies the existing handler/CLI same-process topology there. FIOO-001 is supporting source/controller contract evidence, not a separate readiness receipt or dispatch gate. No Product Value Owner kernel choice is required.  
 **Role sponsor:** FIOO  
-**Dependencies:** RKB-INT-001 Main-default runtime integration and compatible source/input pins; FIOO-001 controller/runtime eligibility in Main; FIOO-005 Main same-runtime topology; FIOO-002 structured Google client; FIOO-003 mock handler contract; PG-001 Dataset-direct CLI component baseline.
+**Dependencies:** RKB-INT-001 Main-default runtime integration and compatible source/input pins; FIOO-005 Main same-runtime topology; FIOO-002 structured Google client; FIOO-003 mock handler contract; PG-001 Dataset-direct CLI component baseline. FIOO-001 source/controller contract is supporting evidence; Main alias/model eligibility is produced and read back from this task's ordinary guarded provider calls, not as a precondition.
 
 ## Current target rule
 
@@ -37,7 +37,7 @@ Standard Gemini GenerateContent and hosted Gemma GenerateContent each originate 
 
 1. RKB-INT-000's source-backed comparison is complete and Main is the default technical target under the owner's current direction; no owner approval step remains.
 2. RKB-INT-001 has pinned compatible Notebook/source/latest-Dataset inputs and integrated the Dataset, read-only PostgreSQL, shared CLI and monitor into Main; the same-runtime CLI/data-plane path is available for provider handler co-location.
-3. FIOO-001 has confirmed the existing shared GoogleAIClient/controller/SecretsProvider route, alias presence (names and booleans only), configured Gemini Developer API vs hosted Gemma model route, normal policy/quota eligibility and accounting in Main. Use the existing six owner-confirmed aliases opaquely; no raw values, direct-key bypass or new credentials.
+3. FIOO-001's source/controller contract review supports the existing shared GoogleAIClient/SecretsProvider/strict-controller route; it is not a separate Main-readiness gate. The first ordinary Gemini call below produces the Main-specific selected alias/model, quota and usage eligibility evidence through its successful `google_ai.reserve_ok` before provider send. Capture the subsequent redacted mark-sent/call/finalize and usage events with the same-turn CLI result. If strict initialization or reservation rejects, capture the exact safe failure and keep the provider unsent. Use the existing six owner-confirmed aliases opaquely; no raw values, direct-key bypass, secret inventory or separate preflight reservation.
 4. FIOO-005 has confirmed that the native Gemini/Gemma handler and adjacent RKB CLI execute in the same Dataset-bearing runtime/process and return the correlated result to the same turn. No MCP, HTTP, socket, network listener or other transport.
 5. Exact handler, Google client and CLI source revisions are pinned and reviewed against the current RKB PR #8 and events-bot PR #1168 candidates. Preserve public API compatibility, original candidate Content, the generation budget and the three-field CLI request contract (`query`, `source_ids`, `invocation_id`). PRs/CI are candidates/evidence only; do not call them merged, deployed or CI-green.
 6. PG-001's latest-Dataset read-only PostgreSQL + shared CLI result remains a component baseline. Main must independently mount/open its Dataset and return real passages; PG Lab outputs are not substituted for integrated-runtime evidence.
