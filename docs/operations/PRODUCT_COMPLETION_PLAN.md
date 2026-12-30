@@ -26,15 +26,15 @@ PG-001 DONE: latest Dataset -> read-only PostgreSQL -> shared CLI; OpenCode base
   |
   +-> FIOO-001 BLOCKED: PG-Lab runtime/controller eligibility
         |
-        +-> FIOO-005 DISPATCHED: exact handler/CLI co-location
+        +-> FIOO-005 BLOCKED: H1 co-location source-supported; PG-Lab redacted runtime receipt unavailable
               |
               +-> FIOO-008 DRAFT: live Gemini + hosted Gemma same-turn Kaggle proof
 
-PIPE-001 DISPATCHED: integrated architecture + supported-handoff decision
+PIPE-001 IN_PROGRESS: integrated architecture + supported-handoff decision
   |
   +-> PIPE-002 DRAFT: implement only an existing, evidenced Main <-> PG-Lab artifact route
 
-EXP-001 DISPATCHED: gold corpus, labels, metrics and experiment protocol
+EXP-001 IN_PROGRESS: gold corpus, labels, metrics and experiment protocol
   + FIOO-008 + PG-001 + PIPE-002 if corpus transfer is needed
   |
   +-> EXP-002 DRAFT: paired live 3-path calibration in Kaggle
@@ -59,7 +59,7 @@ VK-002 also depends on SCREEN-001's positive-post gate. DRAFT-002 additionally r
 - MAIN-004 is OpenCode supporting code only; PR #12 remains open/unmerged. Main kernel 154177798 has no accepted Main-to-PG-Lab handoff or fresh RKB-screened runtime result.
 - MAIN-005 is NO_CHANGE for monitor code, not product completion. It found crawler progress but no actual Main RKB CLI calls in the inspected run and a local_rkb_reader_not_bound gap.
 - FIOO-001 is BLOCKED on PG-Lab-specific redacted runtime/controller eligibility evidence. Six keys are owner-confirmed present; this is not a missing-credentials task.
-- FIOO-005 and the four root investigations have prior attempts. Preserve their exact attempt IDs. The latest owner directive says expired pre-claims are attempt history, not task locks: retry read-only investigations immediately with fresh request IDs, desktop/Mayak and no future scheduled_at.
+- Current root lifecycle at the latest verified readback: FIOO-001 BLOCKED on PG-Lab-specific runtime/controller evidence; FIOO-005 BLOCKED after source-backed topology investigation because the existing Kaggle runtime read surfaces did not yield an authorized redacted configuration receipt; VK-001 BLOCKED because no identity-preserving public comment reader plus exact verified_post locator is available; PIPE-001, EXP-001 and DRAFT-001 are IN_PROGRESS in their own claimed chats. Exact request/job/chat IDs and results are in IMPLEMENTATION_TASKS.md and RKB_COMMENTS_HANDOFF.md. Expired prior attempts remain preserved as history; replacement starts were immediate, on desktop/Mayak, with unique request IDs and no future scheduled_at.
 
 ## Seven conditional successor tasks
 
@@ -90,3 +90,16 @@ One Dataset-backed read-only PostgreSQL data plane in PG Lab; one provider-neutr
 ## Dispatch and completion
 
 Expired pre-claims for read-only investigations must be immediately retried with fresh request IDs, device desktop and no future scheduled_at; preserve old attempt IDs. Do not repeat possibly-live paid provider or Kaggle side effects. Dispatch the seven DRAFT successors only after parent tasks pin their contracts. Product completion requires PROD-001 with real Kaggle execution and independent readback, not task counts, mocks, PRs or provider status.
+
+
+## Latest root evidence snapshot — 2026-12-30
+
+| Root task | Current disposition | Exact finding / next input |
+|---|---|---|
+| FIOO-001 / FIOO-005 | BLOCKED | Source-supported topology is native handler + adjacent shared CLI co-located inside PG Lab, with outbound GoogleAIClient using the existing shared controller. PG-Lab kernel 155273942 still lacks an authorized redacted receipt proving package importability, secure-input/alias presence, dedicated limiter readiness, model routing and active eligibility. Kaggle session-status returned Unauthenticated; prior kernels.get denial and local disk-quota error remain unretried. Next input: existing redacted PG-Lab runtime/controller receipt or access to the already-existing safe read surface. |
+| VK-001 | BLOCKED | Current social-content tools expose comment summaries/hints without full post/comment/thread native IDs and pagination; no exact verified_post locator plus authorized identity-preserving public-read route is evidenced. Next input: existing approved redacted public-read route/receipt plus permalink and owner_id/post_id. Historical publisher/admin resolver denial is not proof of public-read denial. |
+| PIPE-001 | IN_PROGRESS | Integrated stage contracts and supported Main→PG-Lab handoff decision under investigation. PIPE-002 stays DRAFT until an existing supported artifact route is evidenced; do not invent transport. |
+| EXP-001 | IN_PROGRESS | Gold-corpus, adjudication, denominators and paired three-required-path calibration protocol under investigation. No live provider calls in this investigation. |
+| DRAFT-001 | IN_PROGRESS | Exact post/reply candidate record and owner-review presentation contract under investigation. |
+
+The downstream implementation/runtime packets remain DRAFT. Do not start FIOO-008 or EXP-002 before runtime/provider prerequisites; do not start VK-002 before a verified read route and positive-screen gate; do not start PIPE-002 unless PIPE-001 proves an existing supported handoff. Runtime acceptance still requires real Kaggle execution/debug/readback in kernels 155273942 and/or 154177798 as specified in each packet.
