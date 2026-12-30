@@ -4,7 +4,7 @@
 **Problem Key:** `main.source-triage.provider-error-isolation`  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0 — Main is the production monitor/crawler and must preserve a completed, resumable cycle when one model decision is unavailable.  
-**Status:** DISPATCHED — the former Source Handoff schema blocker has been resolved by the current cache-resistant Direct Ops schema; one immediate desktop child is claimed but has not yet started execution.  
+**Status:** IN_PROGRESS — the former Source Handoff schema blocker is resolved; the request-keyed desktop child has started and posted a task-specific claim. Global Driver remains the sponsor for candidate review and Main runtime acceptance.  
 **Role sponsor:** Global Driver (Main Notebook integration, run ownership and acceptance).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -56,7 +56,7 @@ The former blocker below is retained as historical diagnosis, but is no longer c
 - Exact current default-main base: `39424057c3bef4828f58d7c979e82d9289e7cef7`; fetched through the supported project `git_fetch origin main` operation `op_13192028aacdecc13b91b803` without switching or modifying the checkout.
 - Unique `chatgpt_start.request_id=workspace_key`: `rkb-main006-source-error-isolation-20261230-1738z-01`.
 - Staged handoff: `src_6990858ac94ddb5de9918270`, project selector `handoff:src_6990858ac94ddb5de9918270`; exact empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; staging operation `op_a27d0f36abb9c1f2737a1b11`; `baseOnly=true`, `reused=false`.
-- One immediate desktop Launcher child: job `31b29bb7-3f53-46ba-9c40-29964880b01f`, created `2026-12-30T17:37:51.130Z`, claimed `17:38:03.472Z`. The latest exact status was `claimed`, `execution=not_started`, no chat ID and no task-specific claim. Keep the row `DISPATCHED`; do not duplicate or treat this as model execution. After a child task claim, sponsor may treat the implementation as `IN_PROGRESS`.
+- One immediate desktop Launcher child: job `31b29bb7-3f53-46ba-9c40-29964880b01f`, created `2026-12-30T17:37:51.130Z`, claimed `17:38:03.472Z`, sent/model started `17:39:01.040Z`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`; child-specific TASK CLAIM Slack `1798652397.334069`. Canonical task is now `IN_PROGRESS`; the child owns only its isolated implementation workspace, while the parent Global Driver remains sponsor for candidate review and Main push/readback.
 - Canonical registry transition: commit `c62fdcd22ddf7c5f6b29447272b2dc9efd87cdda`, blob `1b46bb5c6b7c2754af6474169af27be4ba7b1152`; current Handoff and Worklog record the attempt.
 - No second handoff, old INT-001 handoff, shared checkout or different task workspace was used. No Notebook edit, tests or Kaggle operation has yet occurred.
 
