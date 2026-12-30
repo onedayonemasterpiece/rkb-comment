@@ -18,6 +18,8 @@ All core dependencies are accepted with exact source/runtime pins; the latest Da
 
 ## Acceptance run
 
+Every Kaggle execution in this acceptance is attached to a value-bearing integrated feature, metric/debug fix or predeclared controlled hypothesis. An unchanged control is allowed only as part of a named experiment, not as a standalone sampling run.
+
 Pin Notebook SHA and Dataset identity for the selected kernel; push only a changed, reviewed candidate through official Kaggle. Execute at least two consecutive normal integrated cycles and capture:
 - source polls, profile/community acquisition, wall pages/items, unique originals, duplicate/skipped counts, cursors and checkpoint changes;
 - three required native caller outcomes and shared-controller accounting, real RKB CLI invocation counts and actual passages/source IDs/pages/provenance;
