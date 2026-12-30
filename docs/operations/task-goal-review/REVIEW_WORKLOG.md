@@ -1782,3 +1782,74 @@ Issue ledger correction commit/blob is recorded in the issue ledger; the updated
 
 The saved wording is now intentionally smaller. Future evaluation must examine actual debugging behavior rather than whether the prompt contains a detailed checklist. No product task was executed or mutated by this correction.
 
+
+
+## Entry 0025 — one reviewable handoff-only task window; three completed Launcher windows lack authorized closeout evidence
+
+**Observed at:** 2026-12-30T21:35:53.125Z UTC (target-only Launcher snapshot).  
+**Review-window job:** `ddde5aa8-be33-4c10-83ae-66e7be549bc8` (started report confirmed).  
+**Prior Slack watermark:** `1798662722.958159`; authorized thread `C0C8RT9JB2P / 1798468236.395289`.  
+**Incremental Slack read:** after the saved watermark; parent + 3 new replies, latest `1798665445.556379`, `has_more=false`. No historical thread replay.  
+**Launcher source:** 180-minute activity log, limit 300, filtered only to exact `related_id=rkb-comments-tasks`.  
+**Scope:** organization and task-executor instructions only. No product task was selected, claimed, dispatched, executed, accepted or mutated by this review.
+
+### Task Goal readback
+
+- `rkb-comments-tasks` remains `active`, `enabled=true`, lane `tasks`, interval **8 minutes**, device `desktop`, `done_at=null`.
+- Status readback: `updated_at=2026-12-30T21:27:08.505Z`; `run_count=78`; `last_job_id=dafda6c6-4cf7-4574-8d0d-580654f1f643`; `next_launch_at=2026-12-30T21:35:08.505Z`.
+- Exact persisted prompt length **27,183** characters, matching Entry 0024's simplified revision. The current text retains the ownership/immediate-executability and same-window pivot rule, the debugging/FAILED-vs-BLOCKED clarification and the required same-thread task RESULT/HANDOFF. No prompt or Goal metadata update was made by this review.
+
+### Exact related Launcher activity and scoring boundary
+
+Delivery timestamps are not supplied by these records and remain **UNKNOWN**. Preserve report markers separately from model-start/finish; do not infer model work from elapsed time.
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start → finish | Browser / model work / elapsed (ms) | Review disposition |
+|---|---|---|---|---|---:|---|
+| `fc207228-2a4d-40ae-8c2d-2b9814a2cc42` | 20:36:59.708 | 20:29:31.685 / 20:29:44.537 | 20:38:02.865 | 20:38:24.551 → UNKNOWN | 498,328 / 3,270,977* / 3,803,843* | INCOMPLETE; active, no terminal result |
+| `07f56614-a42c-4d57-9328-29feeecc2620` | 20:46:02.865 | 20:38:35.531 / 20:38:46.461 | 20:46:48.868 | 20:46:53.960 → 20:53:30.520 | 482,407 / 396,560 / 894,989 | INCOMPLETE; model done, no authorized task result/readback |
+| `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4` | 20:54:48.868 | 20:47:40.380 / 20:48:01.304 | 20:57:22.321 | 20:57:22.321 → 21:04:22.434 | 561,017 / 420,113 / 1,002,054 | INCOMPLETE; model done, no authorized task result/readback |
+| `e477935c-7ed4-4502-a538-24cf3d7a7d0d` | 21:05:22.321 | 20:57:42.135 / 20:58:30.978 | 21:06:03.132 | 21:06:03.132 → 21:15:15.340 | 452,154 / 552,208 / 1,053,205 | HANDOFF_ONLY; one reviewable terminal result |
+| `d3cae0b8-e3b1-4cc4-9429-23dc179d1cc2` | 21:14:03.132 | 21:06:40.011 / 21:09:04.746 | 21:18:01.544 | 21:18:04.699 → 21:22:20.421 | 536,798 / 255,722 / 940,410 | INCOMPLETE; model done, no authorized task result/readback |
+| `367ff962-3a89-450a-ab3d-1649b9c93594` | 21:26:01.544 | 21:18:46.434 / 21:19:01.572 | 21:27:08.505 | 21:27:21.803 → UNKNOWN | 486,933 / 511,322* / 1,026,691* | INCOMPLETE; active |
+| `dafda6c6-4cf7-4574-8d0d-580654f1f643` | 21:35:08.505 | 21:27:13.781 / 21:27:32.412 | UNKNOWN | UNKNOWN → UNKNOWN | 500,713 / UNKNOWN / 519,344 | INCOMPLETE; claimed/preloaded, not started |
+
+`*` Active-snapshot accumulation, not terminal duration. The `fc207...` work/elapsed snapshot was returned in the preceding 21:32 activity read; it was still without a terminal result in this observation. Three independent model-complete jobs (`07f...`, `cfc6...`, `d3ca...`) cannot be task-classified because their exact task IDs, terminal task results and canonical artifact readbacks are absent from the authorized thread. Do not infer their outcomes or that no product work occurred. A Launcher model/execution `done` marker alone is not sufficient. The active jobs were not polled.
+
+### The one reviewable window — `e477935c-7ed4-4502-a538-24cf3d7a7d0d` — HANDOFF_ONLY
+
+- Exact parent task result: Slack `1798665299.370549`, task `RKB-INT-001`, Problem Key `product.single-runtime.dataset-postgres-shared-cli.native-callers`, `NOTEBOOK_CODE / P0 / READY`.
+- Decision-time source pins in the result: main HEAD `f6d01b90d0dd8d9d151fe358c6fbdff5cc52d7dc`; registry blob `807838e8b64d464cb136ef7a7cf62db941835c15`. Attempt #4's child writer was explicitly released as stale at `2026-12-30T21:02:50.329475Z`; the old handoff was preserved and not reused.
+- The window made a guarded reservation against the exact registry blob, commit `04ef174c69b4db4d09798864c6a12baebfac254b`, then started child job `75bbdba1-5241-41d4-9fa8-bf0c6adf36a2` at `2026-12-30T21:10:53.344Z`. The child posted its task-specific claim and CHANGE START in the same authorized thread at `1798665441.339429` and `1798665445.556379`.
+- New isolated handoff: operation `op_fcccb90fae51183584a93bbe`; handoff `src_eb95022ed632e48d0fde1df0`; exact base/HEAD `f6d01b90d0dd8d9d151fe358c6fbdff5cc52d7dc`; empty-patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. The read-only inventory showed clean=true, currentChangeCount=0, inactive and process scan complete.
+- The result explicitly records no Notebook source edit, no regression test, no Kaggle source pull/push/run, no provider/DB/Dataset/VK action and no acceptance. The guarded claim, dispatch and clean handoff are coordination/ownership transitions, not product/evidence progress under the charter. **Primary outcome: HANDOFF_ONLY**, not PRODUCT_ADVANCE or EVIDENCE_ADVANCE.
+- H1 / ORG-001: zero new qualifying same-task active-runtime/takeover/pivot exposures. Cumulative remains **2/3**, INCONCLUSIVE/PENDING; no prompt edit or revert.
+- H2 / ORG-002: the two specifically requested historical windows were rechecked. `881530ec-e876-49fb-ba12-84b5d3621498` is the METRIC-001 raw/source reconciliation signal, assessed INCONCLUSIVE because its exact-time alternative owner/executability snapshot is incomplete. `5ae233d4-61a2-4208-9016-8a378771e606` is the VK-001 scope correction, with the fresh METRIC-001 writer and owner-controlled INT-001 runtime/source-input gate the strongest counterargument. Neither is proof that a higher-value root passed both gates and was skipped. The later formal H2 sample in Entry 0016 reached **3/3** genuine multi-candidate decision points; the three comparisons (FIOO-005 vs FIOO-001; FIOO-005 vs EXP-003; EXP-001/EXP-005 producer vs METRIC-002 conditional NO_CHANGE) found zero demonstrably skipped higher-value executable roots and zero realized product gates removed. H2 remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES. This window adds no qualifying H2 point and does not reopen it; no Pareto or value-scoring patch.
+- ORG-004: this is **one** qualifying post-change failure/status-classification exposure. The unresolved Main /42 native `TimeoutError` was not misclassified as a proven external block; after the previous writer was released, INT-001 remained READY and a guarded implementation attempt was dispatched. This is a conforming classification/dispatch signal, but this window itself is HANDOFF_ONLY and has no code/test result. Record ORG-004 at **1/3** qualifying post-change windows/exposures, still PENDING; do not claim the correction improved product delivery yet.
+- ORG-003 stale-snapshot hypothesis: no new independently evidenced stale-claim/retraction or missed executable branch. Keep PENDING. SIG-004's single full-thread-read signal did not recur: this review used an incremental read and received only three new messages.
+
+### Current canonical product graph (read-only)
+
+- Latest fetched `main` HEAD: `3c944b028b0b5edefd4b1d0eac9f8c5ce1d2d6bb`, commit time `2026-12-30T21:33:15Z`, message “Reserve RKB-INT-001 immediate attempt #6”.
+- Current `IMPLEMENTATION_TASKS.md` blob: `0952abb66b68938116d39c7a1dbf97f694147b16`; `PRODUCT_COMPLETION_PLAN.md` blob: `806297e99102dfe2174a844c466dd367efe03614`; current INT-001 packet blob: `9ab1e12e7d4fd34b25d9f92f9200258468554c75`.
+- INT-001 remains the P0 Main 154177798 implementation prerequisite. The latest row records a new `DISPATCH_INTENT` by active task-goal job `367ff962-3a89-450a-ab3d-1649b9c93594`; that window is still active and is not scored. Do not inspect/poll it as part of this review.
+- EXP-006 is now DONE: its 35-row synthetic fixture and focused test are present on main (fixture commit `ad82ddd452344ab1a0ac0b7d782f4208c447147f` / blob `2b9eb1ee9f3ce3ff4e332aa215843431e9f7f876`; test commit `cacf0e03cba30b4098dd1bb51b6c65d81cb29aea` / blob `52e3fba80941f92c7cd1b58fa164e77108479707`; accepted pytest operations `op_0bd436a4517c14ce705e8771` and `op_552aba09c6dab77d08da2d76`). This removed the fixture prerequisite for EXP-004, but it is sponsor acceptance from a different task/result and is not credited to this review increment.
+- EXP-004 remains DRAFT / NOTEBOOK_CODE / P1, dependent on INT-001 and EXP-006; it cannot edit the Main Notebook until INT-001 reaches terminal acceptance and releases its exclusive writer. FIOO-009 remains IN_PROGRESS under FIOO; METRIC-001 is NO_CHANGE pending integrated-Main revalidation; VK-001 remains BLOCKED on positive post locator and authorized identity-preserving reader.
+- No task-Goal-owned accepted artifact, verified dependency/acceptance gate removal, downstream task made READY by the `e477...` window, or accepted same-run runtime output is evidenced. The separate EXP-006 prerequisite acceptance is acknowledged but not attributed to this window.
+
+### Metrics and review disposition
+
+- **Completed, reviewable task-goal denominator: 1.** PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**0**; HANDOFF_ONLY=**1**; STATUS_ONLY=**0**; WAIT_ONLY=**0**; UNVERIFIED=**0. Three model-complete jobs without authorized task-result/readback remain INCOMPLETE and excluded.
+- **Substantive window share:** (0 + 0) / 1 = **0%**. **Value-bearing delivery:** 0 / 1 = **0%**.
+- **Evidence completeness:** **1/1** for the one reported result's task ID, Launcher ID, source/base/registry commit, handoff operation/ID, exact Slack timestamps and canonical main readback. This is report completeness, not substantive progress.
+- **Task-graph movement attributable to the one reviewable window:** product acceptance gates removed **0**; downstream tasks/agents newly READY **0**; accepted runtime outputs **0**; code/test changes **0**. EXP-006's separately accepted fixture gate is already reflected in current main and not credited here.
+- **Unreviewable model-complete activity:** 3 jobs / 3 (the rows named above) lack a matching task-specific result/readback in the authorized thread; outcome and task identity UNKNOWN. Active/preloaded rows: 3 (fc207..., 367ff..., dafd...); all INCOMPLETE.
+- **Waste:** HANDOFF_ONLY 1/1 among reviewable windows; WAIT_ONLY 0/1; STATUS_ONLY 0/1. No repeated unchanged runtime check or full-thread Slack replay by this review.
+- **Guardrails:** product-task claims/status writes by review **0**; parent Goal changes **0**; runtime/provider/VK/DB/Dataset side effects by review **0**; duplicate non-idempotent operations or overlapping writers caused by review **0 evidenced**; safety/access bypass and false acceptance claims **0**.
+- Review overhead and any causal displacement of task execution remain **UNKNOWN**; the allowed exact-related activity slice cannot establish review-lane cost or queue displacement.
+
+### Review document persistence and next intervention
+
+- README charter unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- Issue ledger appended ORG-004's first post-change evaluation exposure (**1/3**) and SIG-005's repeated missing-closeout evidence. Issue update commit `548f2f6365113f1aefcae2b99377aa35043df8fb`; resulting issue-ledger blob `df904af4d1bb374c13b8e491a4e1185a56cce0ca`.
+- This worklog entry is appended without changing prior entries. It records exact source IDs and the issue-ledger readback. Final worklog blob and final main commit are confirmed in the immediate post-write fetch-back/closeout.
+- **Single intervention path: TEST.** No causal task-prompt defect is supported for H1/H2; H1's explicit evaluation gate forbids another edit, H2 is closed, and ORG-004 is not yet at its minimum sample. The next cheapest discriminating observation is to compare newly model-complete exact-related Launcher rows with the same authorized Slack thread after watermark `1798665445.556379`, verifying exact result/readback presence without polling the three active/preloaded jobs. Keep ORG-004 separate at 1/3, H1 at 2/3 and H2 closed. Review Goal remains enabled; `goal_done=false`.
