@@ -1,0 +1,70 @@
+# RKB-RUN-001 — Real monitor/crawler execution series and operational baseline
+
+**Task ID:** RKB-RUN-001  
+**Problem Key:** monitor.real-run-series.and-crawler-baseline  
+**Normalized problem:** Fresh repeated runtime observations are missing, so crawler throughput, source coverage, error rates, candidate yield and operating limits are discussed from stale single-run evidence rather than measured workloads.  
+**Task type:** INVESTIGATION  
+**Priority:** P0  
+**Status:** READY — execute the first fresh diagnostic Kaggle cycle immediately; this task is intentionally not gated on final one-runtime kernel selection.  
+**Role sponsor:** Global Driver  
+**Target:** existing Main monitor/crawler kernel `zigomaro/rkb-vk-comments-monitor`, kernel ID `154177798`, project `rkb-comment`, profile `zigomaro`. This is a component-measurement target only, not a decision that Main is the final integrated production runtime.  
+**Last known source reference:** Main v37 Notebook SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`; last known inner run `rkb-vk-monitor-20261227T163630Z`. Re-read current kernel/version/source before acting; do not assume v37 is still deployed.
+
+## Owner-visible outcome
+
+Produce a trustworthy multi-run empirical baseline for the existing VK monitor/crawler. Replace one-run anecdotes and status-only checks with raw, independently readable Kaggle execution receipts and comparable per-cycle measurements. The result states what the monitor actually polls, fetches, advances, skips, retains, screens, fails on and how its backlog changes.
+
+This measures the existing component. It does not claim that Main is the final one-runtime product or that its currently missing Dataset/CLI integration is accepted.
+
+## Immediate execution rule
+
+1. Read the current Main kernel operation state and exact deployed Notebook/version/source metadata through the approved DevCoveer/Kaggle route. Verify `project="rkb-comment"`, `cwd="/home/dev/projects/rkb-comment"`, profile `zigomaro`, kernel ID and exact active operation before doing anything.
+2. If a run is active or its outcome is uncertain, observe that exact operation to terminal; do not create a duplicate run on the same kernel.
+3. Otherwise start a **fresh real diagnostic execution** of the existing monitor using the official Kaggle/DevCoveer path. An unchanged Notebook SHA is permitted for this explicitly diagnostic run: it measures current runtime behavior, not an implementation change, code-fix proof or final product acceptance. A status read, stale output replay, local fixture or no-op build is not a run.
+4. Continue in later recurring windows until at least **10 distinct terminal Kaggle run/operation IDs** have been captured across at least **three separate operational windows**. Respect existing monitor cadence, VK/API rate limits, configured zero-cost/shared-controller policy and budgets. Do not hammer the source or repeat the same input window merely to inflate the sample. Keep partial runs and classify them.
+5. The first run should be executed in the next eligible window. A Launcher child is not required for this read-only `INVESTIGATION`; the recurring window must perform/reconcile the actual run, not dispatch another planning task.
+
+## Per-run evidence contract
+
+For every distinct run, retain:
+- local and UTC start/end timestamps; kernel ID; official Kaggle operation/run/version identifiers as actually returned; inner run ID; terminal state and partial/error status;
+- exact Notebook SHA-256, metadata/source SHA, embedded source commit and Dataset identity if attached; state clearly when a component run has no Dataset/CLI integration;
+- output names, byte counts and SHA-256; log/traceback artifacts; exact independent readback operation and whether it returned same-run outputs/checkpoint;
+- monitor/source discovery: profiles and communities separately; polls/attempts/completions/acquisition errors; source counts before/after; cursor/checkpoint before/after;
+- wall collection: pages requested/returned, wall items received, new/duplicate/skipped items, pagination/partial errors;
+- sampling: profile/community samples attempted/completed, sampling cap actually applied, unique original posts acquired;
+- source triage and post screening separately: logical items, physical model generations, retries/follow-up turns, successes, quota rejections, malformed/timeout/error categories and unknowns;
+- RKB screening separately: logical requests planned, actual shared CLI invocations, successes/zero results, result-incomplete flag, unbound/unavailable reasons; planned is never actual;
+- candidate registry: eligible positives inserted, updated, deduplicated and retained; negative/uncertain decisions remain in audit, not the positive registry;
+- comments: before VK-002 is accepted, report NOT ENABLED/NOT RUN rather than a synthetic zero; after it is accepted, count only positive-screen posts submitted for comment reads, requests/pages/items and completeness/errors;
+- per-stage durations where the runtime emits start/end evidence; output freshness and checkpoint continuity.
+
+Logical post/source decisions must never be conflated with physical model requests, retries, tool turns, CLI calls, pages or wall items. Distinguish source-acquisition errors from source-triage errors, and a post-screening quota failure from crawler failure.
+
+## Required run summary
+
+After each run, append an evidence row to the existing append-only Worklog and link the exact receipt in the registry/task packet. After the series, report for each metric its denominator, valid sample count, missing/partial count, min/median/p90/max where meaningful, observed trend and confidence limitation. Separate actual facts, hypotheses and UNKNOWNs.
+
+Do not create a new metrics database, queue, scheduler, telemetry service or dashboard. Use existing Kaggle outputs, logs, SQLite/checkpoint and the Worklog.
+
+## Existing historical baseline — comparison only
+
+Main v37's 2026-12-27 inner run `rkb-vk-monitor-20261227T163630Z` recorded 28 monitored wall pages, 2,512 wall items, 37 skipped, 90 sampled posts (60 profile + 30 community), 19 source-triage attempts, one separate community acquisition error (7 attempted / 6 completed), 8 logical post `provider_free_limit` errors among 48 physical model attempts (39 success / 9 quota rejections), 20 RKB searches planned / 0 actual, and candidate queue 50→54. This is a single stale run, not a stable baseline and not evidence that counters are complete.
+
+## Safety and non-goals
+
+- Read-only VK use only; no posts, comments, replies, likes or other VK writes.
+- PostgreSQL/Dataset/SQL writes = 0; raw secrets exposed = 0.
+- Do not bypass the existing shared controller or configured zero-cost inference policy. Do not trigger paid inference to fill a sample.
+- No changes to UR-025, screening thresholds, sampling caps, retry policy or Notebook source in this investigation.
+- No local-only fixture, model mock or status-only COMPLETE counts as a real run.
+- Do not read comment threads in this task. That is downstream work gated by a positive candidate and VK-002.
+- Do not treat this Main component series as final integrated product acceptance.
+
+## Closure criteria
+
+DONE only after at least 10 distinct terminal real Kaggle run/operation IDs across three or more operational windows have exact same-run output/checkpoint readbacks and the per-run evidence contract is complete enough to compare the monitor/crawler's actual throughput, source coverage, freshness, backlog and failure classes. If external capability or policy prevents a qualifying run, preserve the exact error/operation and next executable action; do not close as a successful baseline. Incomplete instrumentation remains explicitly incomplete and feeds METRIC-001.
+
+## Next action
+
+Read the exact current Main operation/source state, then execute or observe the first fresh official Kaggle diagnostic run in kernel `154177798`. Do not spend the window merely re-reading the old v37 receipt.
