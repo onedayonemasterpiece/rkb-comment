@@ -1,18 +1,15 @@
-## CURRENT OWNER RUNTIME-TARGET CORRECTION — 2026-12-30 — bind Gemini/Gemma evidence to the selected single runtime
+## CURRENT OWNER TARGET CORRECTION — 2026-12-30 — Main default; no owner-choice gate
 
-The only live acceptance target for FIOO-001, FIOO-005 and FIOO-008 is the exact single Kaggle kernel selected by the Product Value Owner through the current decision chain: RKB-INT-000 (candidate comparison) → owner records the final selection → RKB-INT-001 pins compatible source/Notebook/Dataset inputs and integrates the selected runtime. RKB-INT-000 is currently READY; the owner has not selected a kernel. The final target is therefore UNKNOWN. Do not assume Main 154177798 or PG Lab 155273942.
+The owner's explicit direction delegates ordinary engineering/runtime selection to RKB executors. Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` is the default integrated target because it already owns the monitor/crawler and resumable state; RKB-INT-000's comparison recommends Main first. PG Lab `155273942` / PG-001 v23 remains a retrieval component baseline, not a second production runtime. Do not ask the owner to choose or wait for approval.
 
-PG Lab 155273942 remains the proven Dataset→PostgreSQL→shared CLI/OpenCode development baseline only. It becomes the final provider target only if the owner explicitly selects it through INT-000 and INT-001 establishes monitor co-location there. Its past receipt, configuration probes and kernel-specific access denial do not establish or block a different selected target.
+FIOO-001/005/008 must qualify the existing Gemini/Gemma caller and shared-controller path against Main once INT-001 pins compatible inputs and integrates the Dataset/CLI/monitor. Until then, continue safe, disjoint source/contract work that does not require the live target; do not treat PG-Lab-specific receipts or denied PG-Lab access routes as Main evidence, and do not retry those historical routes.
 
-Accordingly:
-- Replace the old PG-Lab-only receipt prerequisite with evidence from the exact selected target runtime, using only existing supported runtime/controller sources and the existing shared GoogleAIClient, SecretsProvider, limiter and accounting path.
-- Do not retry the denied PG-Lab `kernels.get` read, PG-Lab-only host/config probes, or local Dataset/download routes. Their results are historical; they are not current-target blockers.
-- Do not issue Gemini/Gemma provider requests until the normal shared-controller route for the selected target is established. Use the existing six owner-confirmed aliases opaquely; never request new keys, inspect or disclose values, or bypass controller policy.
-- Keep the native Gemini GenerateContent and hosted Gemma GenerateContent calls separate. Each must call the one provider-neutral RKB CLI from the same Dataset-bearing runtime and return real passages/source IDs/locators/provenance to its own model turn.
-- Do not introduce a second runtime/data plane, remote CLI transport, MCP/HTTP/socket bridge, provider-specific search implementation, controller, limiter, queue, retry/gate or local Dataset copy.
+- Verify the existing GoogleAIClient, SecretsProvider, shared controller, limiter/accounting, configured Gemini Developer API vs hosted Gemma model route, alias presence and normal policy/quota eligibility using supported evidence in Main. Keep the six aliases opaque; never read or reveal credential values.
+- No Gemini/Gemma provider request before the normal existing controller route and eligibility are established in the actual target runtime. No direct-key bypass, new keys, controller, limiter, transport or Dataset copy.
+- Each provider must independently call the shared RKB CLI in the same Dataset-bearing runtime and return real passages/source IDs/locators/provenance to its own model turn.
+- The default target does not waive exact source/input pins, one-writer coordination, safety checks, real same-run acceptance or any actual technical prerequisite.
 
-This correction supersedes lower packet text that makes PG Lab 155273942 the required runtime. It does not change task lifecycle status or claim live provider acceptance.
-
+This override supersedes every lower paragraph that requires a Product Value Owner kernel vote. It changes no provider policy or acceptance criterion and does not claim live provider acceptance.
 ---
 
 ## CURRENT OWNER PRODUCT ACCEPTANCE CORRECTION — 2026-12-30 — three required callers; Gemini Live optional
@@ -73,7 +70,7 @@ This does not close the parent investigation or establish model-originated RKB a
 **Problem Key:** `inference.gemini-gemma-shared-controller-rkb-tool`  
 **Task type:** `INVESTIGATION`  
 **Priority:** P0 (required multi-provider path to the same RKB knowledge search)  
-**Status:** BLOCKED — RKB-INT-000 has not yet produced the owner-recorded final-kernel selection; after INT-000/INT-001 pin the selected target, validate the existing shared-controller route/eligibility and same-turn handler topology in that exact runtime. PG-Lab-only receipt and denied `kernels.get` routes are historical and must not be retried. Parent sponsor remains FIOO.  
+**Status:** BLOCKED — Main is the default target, but INT-001 must first pin compatible Main source/Notebook/Dataset inputs and qualify the integrated runtime. Then validate the existing shared-controller route/eligibility and same-turn handler topology in Main. No owner kernel selection is pending; PG-Lab-only receipt and denied `kernels.get` routes remain historical and must not be retried. Parent sponsor remains FIOO.  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
