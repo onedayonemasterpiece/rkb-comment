@@ -5,13 +5,13 @@ The mandatory calibration paths are OpenCode native tool, standard Gemini Genera
 # RKB-EXP-001 — Three-required-path post-screening calibration on a common gold corpus
 
 **Task ID:** RKB-EXP-001  
-**Problem Key:** screening.four-mode-comparative-calibration  
+**Problem Key:** screening.three-path-comparative-calibration  
 **Normalized problem:** The project has three required text inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
+**Status:** BLOCKED — the fresh immediate retry was delivered, started and task-claimed, but no existing authorized source produced the required 30–50 consecutive original posts from the target community. Exact source inventory and the owner-supplied artifact prerequisite are recorded below; follow-up RKB-EXP-003 is registered. No FQO role claim or provider read is implied. 
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
-**Related tasks:** RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
+**Related tasks:** RKB-EXP-003; RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
 
 ## Owner-relevant result
@@ -22,7 +22,7 @@ The three required inference paths are:
 1. OpenCode native tool calling the shared RKB CLI.
 2. Standard Gemini GenerateContent function calling the same CLI.
 3. Hosted Gemma GenerateContent function calling the same CLI.
-4. Gemini Live native session/function calling, covered at the screening boundary by RKB-FIOO-006.
+Gemini Live is optional research only and does not participate in this mandatory three-path decision.
 
 The owner's proposed initial ceiling is **up to 50 actual provider/model inference-generation requests per mode**. Count every billable or controller-accounted model generation: initial generation, retry, continuation and any additional model turn required after a tool/function response. Treat this as a temporary experiment design parameter, not a permanent production limit or an override of the shared controller's configured quotas, cost policy or request accounting. Any stricter real controller/provider cap wins. Also count logical post×mode screening invocations separately. RKB CLI/database calls are measured separately from model-generation requests. A multi-generation flow consumes more of the 50-request ceiling, so the number of distinct posts must be reduced as needed.
 
@@ -152,3 +152,67 @@ Exact original job `321015db-1693-4242-a85f-5cf8d25d4e62` now returns delivery `
 ## Reverse-planned execution successor — 2026-12-30
 
 EXP-002 is registered as a conditional DRAFT execution child. It depends on this packet's frozen corpus/labels/adjudication rules and on FIOO-008 proving all three required text callers live. It requires real paired generations and shared-CLI evidence in Kaggle with full denominators, actual debug logs and independent output readback. Gemini Live is optional.
+
+
+## Retry result — 2026-12-30 — no admissible existing gold-corpus source
+
+### Attempt and ownership
+
+- Fresh owner-authorized request_id: rkb-exp001-postscreen-calibration-retry-20261230-01.
+- Launcher job_id: d9e19fbd-39e1-41c7-b93e-45cdada1559b; device desktop / Маяк; the canonical registry records delivery SENT, model_status started, execution started, and chat_id 6b34d0bb-f004-83eb-b4e7-723549de6e84.
+- The required task-specific Slack claim was posted in C0C8RT9JB2P, root 1798468236.395289; message ts 1798623442.491939: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798623442491939?thread_ts=1798468236.395289&cid=C0C8RT9JB2P.
+- Older attempt 321015db-1693-4242-a85f-5cf8d25d4e62 and its request history remain unchanged below as attempt history. It no longer reserves this read-only investigation.
+- No sponsor role was acquired. No provider model generation, VK-provider call, VK write, SQL/database write, credential/secret read, controller bypass, filter/threshold change, UR-025 change, PR, merge or deployment occurred.
+
+### Source inventory inspected
+
+1. Canonical GitHub main: base readback commit d6ed09aa0959da2e339f7c34c9ce5e7363a9db3d; preceding tree readback 4b5afed02608903066f25518b0a0b21fd1f5e1ee contained 57 paths and no corpus or original-post dataset file. The registry blob before this result was c431261780a25b77956154f5b18bf1f9fd31ea2e; this packet's prior blob was 5b1ff8c34529d1afb98677e0c58591b69775c9fa.
+2. Corpus contract: docs/research/corpus-schema.md, blob fdaaa8d65649213350ac9618d95f2571b8c5398c. Admission requires exact individual VK wall permalink, native vk_owner_id/vk_post_id, original published_at, captured_at, source_method, source_receipt, verified community title/handle, and exact text_original. Only verified_post counts; candidate_only and rkb_evidence_only do not.
+3. TeleMax index: docs/research/2026-12-22-telemax-post-index.md, blob ca690685b50f2a7c00aad91e33b888946c151321. Ten candidate snippets are listed; the index has no individual wall permalink, native owner/post IDs or full original text, and the page redirects to a TeleMax login. Admitted count: zero.
+4. VK access audit: docs/research/2026-12-22-vk-access-audit.md, blob de13e149620d4b18ee503b94520de6171e4f5470. Existing operation op_156efaeb55544aceadef4e3b4f631238 was BLOCKED/provider_access_denied while resolving the community root URL through a publisher/admin destination resolver. This does not prove a direct-post read is denied; however, no approved exact-post read receipt or public-read principal was evidenced, and the target alias was not in the destination allowlist.
+5. Current VK-001 read-surface packet: blob 4e6810dcab09be6aeff5229b988e666bb71b608b. It records no live discriminator, no approved exact post locator, and no current permission receipt for an identity-preserving public comment reader. Installed summary/hints do not establish native post/comment/thread IDs plus complete pagination. Its decision boundary explicitly forbids using tool discovery or another provider API as a permission workaround.
+6. Initial RKB evidence: docs/research/initial-rkb-evidence.md, blob c0c92d4bbd95bcee8f5c3faf5edd455ed1036e76. It contains RKB historical source evidence, not matched VK post originals or a post corpus.
+7. Current four-path acceptance artifact: docs/operations/RKB_COMMENTS_FOUR_PATHS_ACCEPTANCE.md, blob d114f17a0ddeefe80998acc6d4a9d18a5cdd3df4. It confirms the three mandatory callers (OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent); Gemini Live is optional.
+
+### Main kernel/source/output readback
+
+- Official Kaggle CLI was used with project=rkb-comment, profile zigomaro, cwd /home/dev/projects/rkb-comment. Kernel zigomaro/rkb-vk-comments-monitor (154177798) currently reports COMPLETE, but kernels files lists five outputs with creation date 2026-12-27 16:36 UTC; it does not show a new Dec 30 output.
+- Exact Main Notebook readback SHA-256: cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95, 282422 bytes. It matches the Main v37 source pin in the RKB-MAIN-005 record. Kernel metadata SHA-256: 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea; kernel_sources is empty. The Notebook's opening contract says texts/attachments of posts not passing the high-confidence gate are not archived in SQLite; the run audit retains decisions/provenance, not full original text for every crawled post.
+- Run receipt SHA-256: ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3. Its metrics report crawler_sample_posts_fetched=90 (60 profiles + 30 communities), new_posts_seen=28, opencode_attempted=28, opencode_assessed=20, opencode_model_request_attempts=48, successful requests=39, quota rejections=9, and candidate_count=4. These counts are Main monitoring/triage activity, not common-corpus calibration calls.
+- Triage audit SHA-256: 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd (148403 bytes). It has decision/provenance/post-locator fields but no original_text field. A full content search found zero occurrences of eto_koenig or 'Это Кёниг' in four Main JSON readback artifacts, across 468672 scanned bytes.
+- Preview outbox SHA-256: 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce (24285 bytes). It contains four original_text records, for other sources (including Fort 1 Штайн, Studtur/Кирха Шёнвальде, Светлогорск and Черняховск/Инстербург); none is from the target community. The outbox is not a consecutive target-community corpus.
+- OpenCode model inventory SHA-256: b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f; it is an inventory receipt, not post source data.
+- The Main SQLite output file exists, but project_probe file_stat and file_sha256 returned the explicit safety result denied/secret_path. Its contents were not read or bypassed; any additional target rows inside that database remain UNKNOWN and are not counted as verified records.
+
+### Exact denominator and paired-path accounting
+
+| Source / class | Records observed | Admissible target verified_post records | Reason excluded |
+|---|---:|---:|---|
+| TeleMax/index shortlist | 10 candidate snippets | 0 | No exact wall permalink, native IDs or full original text |
+| Main triage-audit JSON | 28 OpenCode attempts reported by run receipt | 0 | No original_text field; no target community identity match |
+| Main preview outbox | 4 full original_text candidates | 0 | All four belong to other communities; not a consecutive target slice |
+| Initial RKB evidence | RKB-only evidence items | 0 | No corresponding verified VK posts |
+| Canonical main repository data files | 0 corpus files | 0 | No stored 30–50 original-post corpus |
+| Main SQLite raw output | Present, not inspected | UNKNOWN | Safety guard denied file-level access; no alternate read attempted |
+| **Admissible denominator** |  | **0 / 30 minimum (0 / 50 upper target)** | **Deficit: 30–50 consecutive originals** |
+
+Calibration call accounting for this investigation: OpenCode logical post×mode calls=0 and model-generation requests=0; standard Gemini=0 and 0; hosted Gemma=0 and 0; tool-follow-up/retry generations=0; calibration RKB CLI calls=0. The Main receipt's 48 OpenCode attempts (39 successful, 9 quota rejected) belong to unrelated crawler/source/post triage and must not be reclassified as paired calibration.
+
+No precision, recall, false-negative rate, shortlist precision, abstention rate, supported-evidence rate, latency or per-mode cost can be estimated with denominator zero. No winning mode or threshold decision is supported.
+
+### Executability decision and exact blocker
+
+The paired OpenCode / standard Gemini / hosted Gemma screening calibration is NOT executable now. There are two independent gates: (1) no admissible 30–50-post common corpus; (2) live standard Gemini and hosted Gemma same-turn Dataset-backed calls through the existing shared controller remain unaccepted (FIOO-001/FIOO-005 are BLOCKED and FIOO-008 remains DRAFT). OpenCode's PG Lab v25 live same-turn retrieval proof is a data-plane baseline, not a screening calibration result. No provider-generation request was attempted in this investigation.
+
+Smallest concrete prerequisite for the corpus: the project owner must provide one pre-existing, already-authorized export/receipt containing 30–50 consecutive original posts from the exact target community, plus a sequence manifest that proves one contiguous chronological slice. Each record must populate the schema fields above, especially exact permalink, vk_owner_id, vk_post_id, published_at, captured_at, source_method, source_receipt, verified community, and unmodified text_original. The artifact must not contain credentials, cookies or secret values. No new VK-provider request or alternate provider route is authorized by this result.
+
+Follow-up RKB-EXP-003 is registered as BLOCKED on that exact owner-supplied artifact; it will validate and freeze the corpus, not call VK providers or infer missing fields. RKB-EXP-002 remains DRAFT and now explicitly depends on EXP-003 as well as the existing live-provider prerequisites.
+
+### Safety and verification
+
+- No social_capabilities(platform=vk) request was repeated; no alternate VK-provider API was used; no VK writes were issued.
+- No database/SQL writes, raw secret reads, controller changes, filter/threshold edits or UR-025 changes occurred.
+- No code tests were run because this was a read-only evidence investigation and no code changed. Official Kaggle status/files reads exited 0; Main artifact content searches completed with zero target-group matches.
+- Shared Worklog and Handoff were not modified. No PR was opened, merged or deployed.
+
+**Final disposition:** BLOCKED on the precise owner-supplied source artifact above. Resume only after RKB-EXP-003 receives that artifact; then freeze the 30–50 records before scheduling any paired model generations under the existing controller ceilings.
