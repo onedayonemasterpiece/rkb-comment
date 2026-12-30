@@ -1,3 +1,24 @@
+CURRENT OVERRIDE — 2026-12-30T17:27:48.563Z — fresh OpenCode catalogue reconciliation; no runtime-qualified candidate
+
+Product acceptance remains open. The one integrated Main runtime must return latest-Dataset-backed PostgreSQL passages, source IDs, page locators and provenance to the same OpenCode/Gemini/Gemma model turns while preserving monitor/crawler progress and resumable checkpoint evidence. The latest accepted Main evidence remains /40 terminal KernelWorkerStatus.ERROR. This window did not obtain a fresh Main status readback: the exposed Kaggle CLI status attempt was rejected before execution with INVALID_ARGUMENT (unexpected fields; use the live operation schema). Therefore a newer Main operation/status is UNKNOWN, not assumed absent.
+
+Canonical default-main registry was fetched without a ref: docs/operations/IMPLEMENTATION_TASKS.md blob 68dbc5b1676107378351dc0028f93b0c91555b65. RKB-INT-001 remains BLOCKED / NOTEBOOK_CODE / P0. RKB-FIOO-009 remains IN_PROGRESS / INVESTIGATION / P0; no task lifecycle transition occurred and the registry was not rewritten. Its updated packet is docs/operations/tasks/RKB-FIOO-009-opencode-model-availability-observation.md, commit b5452edf93006406f87ebc49ae3983c59e1e679a, fetched-back blob 2e28875add21c4743cdf807aef77d7784459472c.
+
+FIOO recurring window/job ebd808e4-bcdd-409a-a5e1-718f3732d48e took only the FIOO sponsor role at Slack START/TAKEOVER 1798651450.162809 and relinquished it in RESULT/HANDOFF 1798651668.563019. Its task-only RKB-FIOO-009 claim is the same START message. The window did not take Global Driver, PG Steward or FQO.
+
+Fresh read-only DevCoveer list_models(provider=opencode) with verified_only=false and true returned status=ok/count=96 in both calls; verifiedAt=null, probesPerformed=false and warning that the inference-verification receipt is unavailable. The verified_only=true response still contained all 96 rows. Nine free+toolcall candidates remain catalogue-connected but runtimeStatus=unknown, verifiedAt=null and zero attempts/successes over the returned 1h/3h/5h windows. The configured defaultOpenCodeModel is opencode/nemotron-3-ultra-free, but no matching ID or nemotron-3.*ultra entry appears among those 96 rows. Treat this strictly as an unresolved catalogue/configuration discrepancy, not provider proof. No candidate can be ranked or called qualified.
+
+Strongest counterargument: defaultOpenCodeModel may be an independently resolved alias outside the catalog response. The mapping is not exposed. The next discriminator is only the next independently justified, value-bearing Main cycle: read the exact selected model from that run, then capture provider outcome, native tool callback, adjacent shared CLI invocation and same-turn real passage/source/page/provenance. Do not send standalone or paid probes, create a no-op run, or repeat /40.
+
+ROLE STATE at relinquish:
+- Global Driver: latest START/TAKEOVER Slack 1798650953.795999 (window/job 21dab457-1e42-4fa2-8417-d1ce15704326); its last stated action was read-only Main status reconciliation. No newer substantive evidence was found in the thread read. Not taken by this window.
+- PG Steward: explicit relinquish Slack 1798647244.816499; no successor found. Not taken.
+- FIOO: relinquished by this window at Slack 1798651668.563019; no successor.
+- FQO: latest located START Slack 1798648214.634439; no newer substantive heartbeat/result was found in the read thread. Not taken.
+No Main Notebook/kernel write or launch, PG/CLI source write, FQO/filter work, inference/provider request, SQL/DB/Dataset/VK mutation, credential read, controller/ACL change, PR/merge/deployment or shared-worktree change occurred. Persistent goal remains enabled; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:11:46.457Z — FIOO review relinquished; RKB-INT-001 remains P0 and runtime route qualification awaits an ordinary value-bearing Main cycle
 
 Product acceptance remains open. Main kernel 154177798 must, in one integrated Dataset-bearing runtime, return actual PostgreSQL-backed passages, source IDs, page locators and provenance to the same OpenCode/Gemini/Gemma model turns, while monitor/crawler progress and resumable checkpoint evidence remain intact. Main /40 is terminal ERROR; no full acceptance.
