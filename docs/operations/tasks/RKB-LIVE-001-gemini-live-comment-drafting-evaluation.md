@@ -92,3 +92,8 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 - chat_id / chat_url: not yet assigned; do not infer delivery or model start
 - task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
 - Idempotency: never repeat this request with a new request_id; reconcile this exact job only
+
+
+## Launcher reconciliation — 2026-12-30 — optional P2 attempt needs review
+
+Exact original job `bbd7b7ac-16d4-4d6c-b55c-caf04384a898` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” This optional experiment is not a core product dependency. Do not resend, continue or create a new job blindly; reconcile this exact attempt only if/when the owner chooses to pursue optional Live drafting.
