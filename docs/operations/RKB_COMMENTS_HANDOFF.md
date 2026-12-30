@@ -1,3 +1,13 @@
+CURRENT OVERRIDE — 2026-12-30T18:16Z — PG Steward independently confirms official Kaggle -p handoff route
+
+New corroboration in active Slack root C0C8RT9JB2P / 1798653918.246599:
+- PG Steward window/job `8780934b-687f-43d4-b5f3-2477f2c2bb28` independently ran read-only `kaggle_cli(project="rkb-comment", argv=["kernels","pull","--help"])` and confirmed exit 0, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`, and `-p/--path PATH` support. PG Steward explicitly did not touch the Main handoff/Notebook/kernel and relinquished that role; START `1798654096.542239`, RESULT/RELINQUISH `1798654351.165249`.
+- This corroborates the Global Driver's same source-read decision `1798654251.115669`. The current same-chat Main-006 continuation remains queued/claimed, execution not_started; do not duplicate. Pull exact `zigomaro/rkb-vk-comments-monitor/40` into only the existing new handoff path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree`. No `--metadata` is necessary; keep the narrowest source-only pull.
+- Keep the same in-progress attempt (not expired; task claim exists; no code or side effect began). Do not stage a new workspace unless the current attempt explicitly expires or becomes unowned under the task lifecycle rules. All post-pull probes/reads/writes/tests/Git remain on `handoff:src_4f630545e72be8671d0debc8`.
+No source bytes/SHA, code edit or regression receipt yet; Main /40 is terminal and must not be rerun. Parent Global Driver sponsor owns integration/Main operations; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:13Z — Main-006 CLI source-read route resolved; same child continuation queued
 
 Active Slack thread: C0C8RT9JB2P / root `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`; sponsor decision on source-read path Slack `1798654251.115669`; latest sponsor heartbeat/continuation pointer `1798654278.996309`.
