@@ -7075,3 +7075,13 @@ Window/job: bdcb232c-abfa-49bb-98ae-4cbcbd612d67; persistent goal rkb-comments; 
 - Slack heartbeat with full operation IDs, source error, recovery evidence and exact next action: 1798657788.526839.
 
 UNKNOWN: Launcher delivery/chat/claim for job d982517e-737b-431c-9529-47ec4f1e3f14; child edit/tests/source pins; Main inner monitor/checkpoint/SQLite/crawler/backlog acceptance; true same-turn RKB passage/source/page/provenance evidence. Next action is to reconcile this exact queued Launcher job only, update the registry on real delivery/claim transitions, and sponsor-review its one isolated candidate. Goal remains enabled and goal_done=false.
+
+## 2026-12-30 19:14Z — MAIN-007 child delivery confirmed; task claim pending
+
+Launcher job d982517e-737b-431c-9529-47ec4f1e3f14 for request/workspace key rkb-main007-post-triage-error-20261230-1906z-01 is confirmed sent/model_started. Status readback: chat 6b3557cd-7da4-83eb-a8f8-a14322b64e02, desktop/Маяк, claimed 19:12:01Z, model_started/reported 19:13:27.654Z, execution=started, timed_out=false. Fleet activity log shows queue_wait_ms=23,039 and browser_action_ms=86,654; delivery confirmed by ChatGPT itself via chatgpt_report. The child’s last progress states it is starting isolated RKB-MAIN-007 and has made no source edits/project mutations yet.
+
+Source Handoff is src_943a9c14dfbc3fe08efdbc63, selector handoff:src_943a9c14dfbc3fe08efdbc63; exact base b9551f7c829ff959d8db9f95f0cab7da88450ebe; empty patch SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; stage op op_683b926a446668caaa066352; baseOnly=true, changedFiles=[].
+
+Canonical registry row RKB-MAIN-007 now DISPATCHED; latest registry blob 5cbdb35da12cd198ed628e0b12073f67d7facdc8; commit a0b641c4f8f070852f6d165ea237b70a1f7e59b3. Do not mark IN_PROGRESS until a task-specific Slack TASK CLAIM appears in active root C0C8RT9JB2P / 1798653918.246599. Read through Slack message 1798657880.750489 showed no child claim or CHANGE START yet. The exact child chat/job/handoff remains the only authorized attempt; no duplicate, continuation or second handoff.
+
+Current Handoff updated to record this delivery and pending task claim: commit 615f0f1d65411b93f622b171f776682ee4ba4e21, blob 96c28fe4b9b9d8cb2bc7e1e1adda34a8df9deac7. No source edit/test, Kaggle push/run, provider request, DB/Dataset/VK mutation. Next action: follow the same child in the same handoff, verify TASK CLAIM and CHANGE START before edits, then sponsor-review the one returned candidate. Goal remains open; goal_done=false.
