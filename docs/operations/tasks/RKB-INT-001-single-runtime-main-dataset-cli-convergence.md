@@ -30,7 +30,7 @@ RKB-PIPE-001 and RKB-INT-000 establish the one-runtime architecture and Main `15
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — attempt #4 one-shot Launcher job d666382a-92a0-4905-b690-17f3191f9ca2 was delivered/model-started at 2026-12-30T20:47:31.079Z in chat 6b356dd7-bac4-83eb-ab33-585072489202; waiting for the child’s exact task-specific Slack claim and CHANGE START before edits. No source changes or tests are claimed yet.
+**Status:** IN_PROGRESS — exact child task claim and CHANGE START received in active Slack root at 1798663759.020919 for attempt #4, Launcher job d666382a-92a0-4905-b690-17f3191f9ca2 / chat 6b356dd7-bac4-83eb-ab33-585072489202. Child owns only embedded CLI + focused regression in keyed handoff src_ada59e13ebcfa0601104476a; Global Driver sponsor retains Main integration and runtime acceptance. No candidate diff or test result is accepted yet.
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
@@ -219,3 +219,11 @@ No code, Notebook, Kaggle push/run, Dataset, DB/SQL, provider/controller, secret
 - Contributor RESULT/ROLE RELINQUISH Slack 1798663674.566949 confirms the prior Global Driver window is now contributor and did not dispatch an implementation child, edit Notebook, mutate Main, or update registry/Handoff/Worklog. Its distinct read-only handoff src_767f06a0d387aae2500a27ba remains preserved.
 - One-shot child dispatch: request/workspace key rkb-int001-pg008-stage-timings-20261230T2044Z-01; Source Handoff src_ada59e13ebcfa0601104476a; exact base a38d24294b550039d41a91ba614187f0f4f96726; Launcher job d666382a-92a0-4905-b690-17f3191f9ca2, delivery SENT, model started 2026-12-30T20:47:31.079Z, chat 6b356dd7-bac4-83eb-ab33-585072489202, device desktop/Маяк. Task-specific child claim and CHANGE START are not yet visible, so state is DISPATCHED, not IN_PROGRESS. No duplicate child or new handoff.
 - Child may write only inside handoff:src_ada59e13ebcfa0601104476a. Sponsor retains Main assembly, integration, push/run/readback and acceptance; no Kaggle push/run, provider request or data mutation is part of the child. Keep upstream timeout 2.0s exactly.
+
+
+## 2026-12-30T20:49Z — attempt #4 child claim confirmed; IN_PROGRESS
+
+- Exact task-specific child claim and [CHANGE START] Slack message: 1798663759.020919. Launcher job d666382a-92a0-4905-b690-17f3191f9ca2; request/workspace key rkb-int001-pg008-stage-timings-20261230T2044Z-01; model-started 2026-12-30T20:47:31.079Z; chat 6b356dd7-bac4-83eb-ab33-585072489202; desktop/Маяк.
+- Exclusive child selector: handoff:src_ada59e13ebcfa0601104476a; absolute worktree /home/dev/.local/share/openai-codex-mcp/handoffs/src_ada59e13ebcfa0601104476a/worktree; exact base/HEAD a38d24294b550039d41a91ba614187f0f4f96726. [CHANGE START] reports tracked worktree clean; only initial untracked files are exact Main /42 Notebook (413,793 B / SHA-256 8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d) and metadata (770 B / SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6a0e66fd5a095f42a0a8ed).
+- Child plans only the embedded shared CLI path and smallest focused regression, reusing accepted PG-008 timing behavior with timeout_seconds=2.0. No Main runtime, Kaggle operation, provider request, DB/Dataset/SQL/VK mutation, PR, merge or deployment in child scope. No candidate diff or tests are yet reported.
+- Canonical registry transition DISPATCHED→IN_PROGRESS committed as 10a1e90338d56e6730de52a69b728deec21cb1d0; registry blob 33616e4693b79c9884d72f721e6597fe6174bcd7. This packet update preserves exact task claim evidence. Global Driver sponsor window/job 94accc60-8e1b-4e5b-b9e4-bce4cf1c3aad retains integration/runtime acceptance scope; no role transfer.
