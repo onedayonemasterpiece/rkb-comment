@@ -1,4 +1,22 @@
 # RKB Comments — implementation task registry
+
+## CURRENT OWNER DIRECTIVE — 2026-12-30 — finite Launcher attempts; no task-level UNKNOWN
+
+The owner explicitly authorizes repeated task attempts: a task must never stop moving because one Launcher delivery is uncertain. Attempt-level history may retain uncertainty, but the live task must always have a concrete actionable disposition.
+
+**Observed root cause, not a hypothesis:** five one-shot jobs for EXP-001, VK-001, DRAFT-001, PIPE-001 and optional LIVE-001 were claimed together at 2026-12-29 20:14:32–20:15:01 UTC, then given future scheduled times from 20:30 through 22:30 UTC. Launcher claims expire after 15 minutes. The claim therefore expired before each future start; each job ended `needs_review`, without a chat ID or task claim. This was self-inflicted by future-dating preclaimed child jobs.
+
+**Dispatch rule:** never pass future `scheduled_at` to an RKB task-specific `chatgpt_start` or `chatgpt_continue`. Dispatch the child immediately in the window that claims it, with `device_id="desktop"`; do not pre-claim a batch for later windows. The recurring goal's own 10-minute scheduler remains unchanged. This changes no role, registry, queue, scheduler or task type.
+
+**Bounded recovery using the existing lifecycle:**
+- `needs_review` / `execution=unknown` is attempt-level only, not a task-wide lock or permanent `DISPATCHED` state. Preserve its request/job/chat evidence in the existing Launcher cell. On explicit browser-claim expiry, or after the 15-minute claim lifetime with no task-specific claim, return the task to `READY` by guarded update and start a fresh immediate attempt with a new request ID. Do not spend another window repeating reconciliation.
+- For read-only `INVESTIGATION` work, repeat the task immediately when delivery is unconfirmed; redundant analysis is preferable to a stalled task. For code/supporting tasks, each new attempt gets its own unique request ID and keyed Source Handoff workspace; never share workspaces. Sponsor reviews the candidates and integrates only one. Preserve all prior attempts.
+- A `sent` job with a chat ID but no task-specific claim gets at most five minutes for the claim. If no claim arrives, start a fresh isolated attempt; the old chat is retained as attempt history, not a task reservation. A confirmed task claim keeps ownership only while its substantive evidence is at most five minutes old.
+- Do not repeat a possibly-live non-idempotent external side effect (same Kaggle kernel operation or paid provider request). Read the exact provider state; retry once it is terminal or proven not accepted. If the provider state is genuinely inaccessible, block only that specific side effect with the exact capability/error and next action, while continuing disjoint tasks and product work. Existing no-VK-write, read-only-DB and shared-controller/cost rules remain binding.
+- `DISPATCHED` is only a bounded active delivery attempt. Never leave a task `DISPATCHED` solely because an old attempt is `needs_review`. Use existing statuses only: `READY` for another attempt, `IN_PROGRESS` after task claim, `VERIFY` for sponsor acceptance, `BLOCKED` only for a concrete external/capability boundary, and evidence-backed `DONE` / `NO_CHANGE`. Do not add a status or coordination mechanism.
+
+Every recurring window must advance an existing task, start its immediate retry, perform sponsor acceptance, or make one exact blocker smaller. ROLE REVIEW is allowed only after all existing actionable tasks—including bounded retries—have been considered.
+
 **Updated:** 2026-12-30 — RKB-MAIN-005 closed as evidence-backed NO_CHANGE for Main monitor code; three required callers remain OpenCode/Gemini/Gemma; Main→PG-Lab handoff remains unresolved in existing RKB-PIPE-001.
 
 
