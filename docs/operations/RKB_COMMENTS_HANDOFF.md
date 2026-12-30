@@ -1,3 +1,19 @@
+## CURRENT OVERRIDE — 2026-12-30T19:30Z — RKB-MAIN-007 candidate verified; Main /42 queued
+
+Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring comments window/job 83080677-6c0f-4c5f-b73e-d70e9df33832; Global Driver only. START/TAKEOVER and task claim Slack 1798658717.730209. PG Steward relinquished 1798654351.165249; FIOO relinquished 1798658508.977169; FQO has no current claim. Do not bundle unrelated role takeovers; overdue Main P0 takes precedence.
+
+RKB-MAIN-007 remains IN_PROGRESS / NOTEBOOK_CODE / P0. Current task packet blob before update bf2cfad45af5aa8c40aa958c70086203cd05944d. Existing child job d982517e-737b-431c-9529-47ec4f1e3f14 / chat 6b3557cd-7da4-83eb-a8f8-a14322b64e02 had task claim 1798658175.456869 and CHANGE START 1798658176.899119, but claim became stale. Reconciled exact existing handoff src_943a9c14dfbc3fe08efdbc63: process scan complete, inactive, workspace exists, cleanupSafe=false; unique source/helper changes retained. No new child, handoff, cleanup or worktree reset.
+
+Source candidate: handoff:src_943a9c14dfbc3fe08efdbc63, detached HEAD/base b9551f7c829ff959d8db9f95f0cab7da88450ebe, tracked digest fbee05ed4a0690859e2a361aab417f34b8db6628748f48950d02d1050258726c. Notebook 413,793 B SHA-256 8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d; metadata 770 B SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed. Edit script pinned the exact previous /41 Notebook source SHA eaed5dd1a888400b0d528c29bcfdee874d7f0bdde87924cb4d4194c7bf48d62e and enforced one replacement in cell 5. Reviewed call site run_opencode_post_triage: the exact recognized 403/provider.auth/RegionError/country-unavailable exception alone yields conservative review with existing attempted model ID and fixed reason; unrelated runtime failures propagate. Net production lines +10. No new state, retry, fallback, controller, quota or audit schema.
+
+Focused regression operation op_f093186b9dab92568966cfb0 / job_bc35db5aef36279fb0cdef70 exited 0. Assertions: exact provider error→review; next post processed; unrelated RuntimeError propagated unchanged; audit has safe fields and excludes raw provider response and raw post text; normal successful triage unchanged; Notebook JSON/metadata and all 8 code cells compile. No tests/ directory exists in this handoff tree; no framework was added. Upload folder .rkb-main007-kaggle-push contains only Notebook+metadata with exact verified pins.
+
+Main kernel 154177798 pre-push status terminal KernelWorkerStatus.ERROR (/41). One official changed push via DevCoveer Kaggle CLI (project=rkb-comment; cwd=/home/dev/projects/rkb-comment; profile=zigomaro; /home/dev/.local/bin/kaggle) returned exit 0, timed_out=false, "Kernel version 42 successfully pushed". Immediate and subsequent authoritative status: KernelWorkerStatus.QUEUED. CLI logs for exact /42 report empty while queued/running. This is the one active same-kernel operation. Do not duplicate, cancel or re-push. Next action: continue status/log observation for exact /42; on terminal, fetch same-version outputs and verify inner monitor/checkpoint/SQLite integrity, crawler/page/source/backlog deltas and any actual same-turn RKB passages/source/page/provenance. Do not claim acceptance from push or provider status alone.
+
+No VK writes, DB/Dataset mutations, paid inference, credential/controller/ACL changes, PR/merge/deploy. Overall product outcome remains open; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30 — Kaggle CLI / Source Handoff selector correction (cross-cutting)
 
 This override corrects the earlier inaccurate shorthand in the RKB-MAIN-006 blocker report. The failed request supplied `handoff:<id>` as `kaggle_cli.project`; DevCoveer rejected it during argument/project-ID validation before the Kaggle executable ran. It was **not** a Kaggle CLI, Kaggle API, account-authentication, or regional/provider failure. No Kaggle request occurred on that failed attempt.
