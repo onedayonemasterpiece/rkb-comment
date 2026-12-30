@@ -1,3 +1,20 @@
+## CURRENT OVERRIDE — 2026-12-30 — no repeat-only Kaggle runs; value-bearing increments only
+
+**Owner correction:** the previous RKB-RUN-001 decomposition was wrong. The user's requirement is to accumulate real operational statistics while integrating already developed product stages and debugging runtime/metrics, not by repeating an unchanged old Notebook. The arbitrary 10-run / three-window target is withdrawn. RKB-RUN-001 is now SUPERSEDED as a standalone repeat-only task.
+
+**Required rule for every future Kaggle execution:** carry forward all accepted compatible components and include the next concrete functional integration/fix, a specific metric/counter/instrumentation change, or a predeclared controlled parameter experiment. Before push, state the change, exact source SHA, run hypothesis, expected observable outcome, stage metrics/denominators, and failure/stop criterion. Then use a genuinely changed exact-SHA Notebook, official Kaggle push/run, debug the affected stages inside the actual Kaggle runtime, and independently read back same-run outputs/checkpoint. Append comparable per-stage statistics, keeping different source versions and input strata separate.
+
+An unchanged version is admissible only as a necessary matched control/repeatability/variance observation inside a named experiment, with a specific comparison and stop criterion. It is never a standalone work item, baseline-count exercise, or substitute for implementation.
+
+**Legacy Main /38:** Main kernel 154177798 version /38 was already pushed before the correction using the unchanged v37 Notebook SHA cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95 and metadata SHA 79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea. Last official status observation returned RUNNING. Exact version source readback has since succeeded into .devcoveer/runtime-tmp/rkb-run001-v38-readback-fde03c5a; the Notebook/metadata hashes match above. It has no new product delta or named metric-debug hypothesis, so it is **not a qualifying product iteration**. Preserve this one operation and observe it to terminal once for audit; no duplicate, cancellation or further unchanged-source push. At last evidence, terminal inner run ID, same-run outputs/checkpoint hashes and metrics were still NOT VERIFIED.
+
+**Immediate next task:** RKB-METRIC-001 is READY / INVESTIGATION / P0. Reconcile already available accepted v37 raw outputs and Notebook instrumentation now; do not wait for /38 or a multi-run sample. Identify exact valid counters/denominators, missing or misleading fields, and evidence-backed NO_CHANGE or narrow implementation child (conditional RKB-METRIC-002 only when a specific defect is proven). RKB-TUNE-001 stays DRAFT until there is a measured existing parameter bottleneck and a falsifiable treatment/control hypothesis. RKB-PROD-001 depends on validated metrics, not RKB-RUN-001.
+
+The product boundary remains unchanged: durable positive post-candidate registry; comment context read only for those positive candidates; ChatGPT comment generation/reply writing outside scope. One final integrated runtime remains required, exact kernel still UNKNOWN. VK writes=0, DB writes=0, raw secrets exposed=0.
+
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30 — RKB-RUN-001 version 38 RUNNING; exact source readback verified
 
 - **Last updated (UTC):** 2026-12-30T11:15:53.460Z. Current window/job: fde03c5a-96ee-486c-8fbf-46c5f21567d5; Global Driver only; TASK mode; device desktop/Маяк. Slack START / RKB-RUN-001 claim: active thread C0C8RT9JB2P, root 1798468236.395289, message 1798628931.391899. This window has not taken PG Steward, FIOO or FQO.
