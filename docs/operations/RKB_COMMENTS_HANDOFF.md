@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-30 16:11Z — Global Driver relinquished; INT-001 child candidate remains active
+
+**Role ownership at window exit.** Global Driver was held only by recurring window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 after START Slack 1798646282.824949. This window explicitly relinquished without successor in RESULT/HANDOFF Slack 1798647060.554399. Global Driver is now unheld. Next eligible window takes only Global Driver, posts its own START/TAKEOVER, and independently checks the exact same-kernel operation before any Main launch. PG Steward/FIOO/FQO are unchanged and were not held or transferred by this window.
+
+**Task owner is separate from role ownership.** RKB-INT-001 remains IN_PROGRESS / NOTEBOOK_CODE / P0. Child fallback job c3500b5d-37f3-4d51-94a6-38c2d789775a / chat 6b352b6e-d2a4-83eb-b7b5-b812d60dda0c has task-specific CHANGE START Slack 1798646781.642879 and digest correction Slack 1798646965.079229. It owns only the existing candidate handoff src_839563529940d90270396895; it does not hold Global Driver, Main kernel/Notebook assembly, Kaggle push/run or acceptance. Parent sponsor role is now unheld; do not infer it transferred to the child.
+
+**Exact candidate / next action.** Same attempt #3 request/workspace key f3cda9d1-1b64-47ac-9fe5-7b6e4a8f3c12, base a119bc0f6a3a52536142628a16c42ffdf74f5075, tracked digest cb7fb8ea63f59fb14f80f92ab85d8a7d3403a4ba42a528f7caec5413a61e9dfd; source Notebook SHA edc6019f393c6f8eaed3d8485c8cc5054ed2ab76275f17e059370086a31a7d1f, metadata SHA de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed. Child inspects exact checkpoint_integrity ordering, makes only a source-proven minimal correction, runs distinguishing regression and relevant suite, and posts CHANGE RESULT. No candidate diff/test result yet at sponsor exit. Fresh Main Notebook has no stage_timings symbol; timeout phase UNKNOWN, preserve 2.0s.
+
+**Canonical main state.** Last task evidence commit 71f9be21505c1af027b4e086fb62d6d5599bae37; registry remains IN_PROGRESS. Previous override with exact source-seeding records remains below as history. This product is not accepted; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30 16:09Z — INT-001 attempt #3 resumed; child has claimed exact candidate scope
 
 **Global Driver / role state.** Window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 holds only Global Driver; START/TAKEOVER Slack 1798646282.824949. Prior Global Driver d4198693-b18f-45e2-9ae5-9d583f08e877 relinquished without successor at 1798646390.785079. This window owns sponsor/integration/acceptance until its final RESULT, then relinquishes without successor. PG Steward, FIOO and FQO are not taken.
