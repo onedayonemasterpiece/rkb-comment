@@ -1202,3 +1202,89 @@ The three qualifying comparisons are:
 - Review-document baseline before this entry: README blob `290a7b8b62570604fae679c46802d9a60d72f52a`; issue ledger blob `71004546d6bcbf7c7aa22589c673922af43bda6f`; prior worklog blob `648dfd4f3df5a91f9ba11b08393faee61e864b89`. README charter remains unchanged.
 - No executor Goal update, no parent Goal/role/schedule change, no product registry/task packet write, and no product side effect occurred from this review.
 - Next Slack watermark: `1798651450.162809`; next review reads only after `1798651450.162810`. Review Goal remains enabled; this window closes with `goal_done=false`.
+
+
+## Entry 0017 — four newly completed windows; one stale-snapshot/index-pin signal
+
+**Observed at:** 2026-12-30T18:00:05.090Z (Launcher activity snapshot, UTC).  
+**Review window job:** `528c8e06-705c-4f74-98bc-d641764abdd1`.  
+**Prior Slack watermark:** `1798651450.162809`; read only later messages from `1798651450.162810`.  
+**Slack source:** channel `C0C8RT9JB2P`, thread root `1798468236.395289`; newest returned message `1798653432.765159`. That final message is parent-role Global Driver context, not a task-goal claim/result and not scored.  
+**Launcher source:** 180-minute activity log, limit 300; filtered only to exact `related_id=rkb-comments-tasks`. No global/fleet counts used.
+
+### Target Goal and saved prompt readback
+
+- `rkb-comments-tasks`: lane `tasks`; interval 8 minutes; device `desktop`; `enabled=true`; state `active`; `done_at=null`; `run_count=54`; `last_job_id=c84d9220-509b-4b77-a4de-669ca6e13088`; `next_launch_at=2026-12-30T18:07:41.573Z`.
+- Current saved prompt length is **27,172 characters**, compared with **23,588** in Entry 0016 (+3,584). The exact intervening diff, actor and edit timestamp are UNKNOWN from the permitted evidence. Preserve the current saved prompt; no Goal update was made. It remains below the 28,000-character limit.
+- Goal identity, lane, interval, device and enabled state are preserved. No parent Goal or role/schedule was read or changed.
+
+### Four completed task-goal windows
+
+All four have terminal Launcher `status=sent`, `execution=done`, `model_status=done`. Actual delivery timestamps are UNKNOWN; `reported_at` is retained separately and is not treated as delivery.
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser action / model work / elapsed |
+|---|---|---|---|---|---|
+| `35004c11-a868-4cde-ba33-cc62513ac86d` | 17:23:24.910Z | 17:15:51.631Z / 17:16:00.181Z | 17:24:02.893Z | 17:24:10.602Z → 17:31:15.599Z | 482,712 / 424,997 / 923,968 ms |
+| `6feced44-9bb8-444a-9c9b-b25270877771` | 17:32:02.893Z | 17:25:04.040Z / 17:25:11.011Z | 17:33:20.340Z | 17:33:26.564Z → 17:44:54.707Z | 489,329 / 688,143 / 1,190,667 ms |
+| `0b07976c-accb-4c65-a6c4-9c45924facba` | 17:41:20.340Z | 17:33:40.816Z / 17:34:03.068Z | 17:42:04.824Z | 17:42:04.824Z → 17:52:29.767Z | 481,756 / 624,943 / 1,128,951 ms |
+| `944f8eca-4122-4b6b-a877-b7ae92829779` | 17:50:04.824Z | 17:42:15.135Z / 17:45:11.444Z | 17:50:39.385Z | 17:50:46.264Z → 17:55:07.216Z | 327,941 / 260,952 / 772,081 ms |
+
+### Per-window classification and evidence
+
+#### 1. `35004c11-a868-4cde-ba33-cc62513ac86d` — RKB-FIOO-009 / EVIDENCE_ADVANCE
+
+- Task claim/result: Slack `1798651755.787499` / `1798651838.403649`. Before and after: `IN_PROGRESS / INVESTIGATION / P0`; no lifecycle transition.
+- The window reconciled newly accepted catalogue evidence into the FIOO-009 task packet and the registry row. Packet commit `45e73b87739811fc5303f534b4ba5941ccd33ef7`, fetched-back blob `a47f005e12ba47a7592979310f238354e890a8a5`; registry commit `eecf71f70f73cafcb7197d25cdbb0dfca704fd76`, fetched-back blob `98a3550d846e54519c787998b5304d04c36e7bf9`.
+- The source result was the exact read-only model catalogue: both `verified_only=false` and `true` returned 96 entries, with `verifiedAt=null`, `probesPerformed=false`, and no verified subset. The configured `defaultOpenCodeModel=opencode/nemotron-3-ultra-free` was not among those exact catalogue IDs; alias resolution remained UNKNOWN. No provider/runtime qualification was claimed.
+- This is EVIDENCE_ADVANCE because the latest negative catalogue evidence and its limits were made canonical and changed the qualification record. It did not advance live Main acceptance or remove a product dependency.
+
+#### 2. `6feced44-9bb8-444a-9c9b-b25270877771` — RKB-FIOO-009 / EVIDENCE_ADVANCE
+
+- Task claim/result: Slack `1798652555.914329` / `1798652674.345329`. Before and after: `IN_PROGRESS / INVESTIGATION / P0`; no task status or RKB artifact write.
+- Exact source references in the result: DevCoveer default-main tree `935af2f505f12467fd8335ea148e51d749c8e0df`; `model_discovery_adaptive.py` blob `4fa4a20c05c10915203bc009475a88c3a117ef34`; `opencode_routing.py` blob `240be41681cb0616f11134738288885b1c6a7f96`; default-policy source blob `230c993fa33659c36069015a88b3c744f817d919`. The traced discovery/routing layer uses exact catalogue IDs and contains no alias normalization/mapping for the configured default.
+- This narrows the earlier alias counterargument at the inspected layer; it does not prove that the loaded process uses the inspected installed source, nor does it qualify any provider/catalogue candidate. The current runtime's loaded module remains UNKNOWN.
+- EVIDENCE_ADVANCE: source evidence materially narrowed the alias explanation and reinforced the next discriminator (an ordinary, independently justified Main product cycle). The task result is durable in Slack and tied to exact upstream source refs, but there was no RKB packet/registry fetch-back by this task window.
+
+#### 3. `0b07976c-accb-4c65-a6c4-9c45924facba` — RKB-FIOO-005 / EVIDENCE_ADVANCE
+
+- Task claim/result: Slack `1798652772.901979` / `1798653116.609029`. Before and after: `BLOCKED / INVESTIGATION / P0`; no lifecycle transition.
+- The read-only source/CI investigation clarified the supported handler topology: native handler, adjacent shared CLI and Dataset/PostgreSQL runtime must co-reside in the Dataset-bearing process; the existing shared Google client/controller path is reused, with no second controller or remote handler-to-Kaggle transport.
+- Exact references: RKB PR #8 head `cd0c9384d60f316c5a47a7f4188ad3d590198951`; PR #1168 head `031f01209aec17aece040649bc975f844946e3bb); structured Google client blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`; exact-head focused client suite **88 passed**. CI run `52646196776` remained failed at the shared limiter audit: 18 unapproved markers were in two unrelated unchanged notebooks, not the changed Google client; PR #8 current-head test status remained UNKNOWN.
+- Packet update commit `9883fd2ef6ecfd36eacde60ad5f2a76783cd9806`, fetched-back blob `603f4006b404e0ca0c58a969c97b452acc6e0620`. No runtime/provider/Notebook/DB/Dataset/VK mutation, PR merge or deployment. This is EVIDENCE_ADVANCE because it pins the executable co-location decision and narrows the unrelated CI blocker without claiming live acceptance.
+
+#### 4. `944f8eca-4122-4b6b-a877-b7ae92829779` — no task selected / STATUS_ONLY
+
+- Result: Slack `1798653297.744139`. No task claim, product artifact update, task status change or qualifying idle marker.
+- It read the current registry (initial blob `71e0cc870507ac6dd9420a6adfbfe29d79ef8864`, later main blob `2b4c8f057570f7772665c16c5b491388812d103e`), product plan `806297e99102dfe2174a844c466dd367efe03614`, and the then-visible thread through `1798653019.609609`. One exact child Launcher status read found Main child job `31b29bb7-3f53-46ba-9c40-29964880b01f` still in progress; FIOO-005 had a fresh task claim `1798652772.901979`; FIOO-009's next runtime discriminator required a future justified Main product cycle; EXP-004 remained DRAFT behind INT-001. The window concluded no candidate passed both ownership and immediate-executability gates.
+- This is STATUS_ONLY, not WAIT_ONLY: it performed a bounded candidate/owner check and did not ask the current window to wait for an operation. However, its declared Slack read watermark preceded the FIOO-005 relinquishing result `1798653116.609029`, which arrived before the 944 RESULT. No evidence proves a different task passed both gates after that release or that refreshing would have removed a product blocker. Record as one stale-snapshot signal, not a proven selector failure.
+
+### Incomplete target-related window — excluded
+
+- `c84d9220-509b-4b77-a4de-669ca6e13088`: scheduled `2026-12-30T17:58:39.385Z`; created `17:51:20.718Z`; claimed `17:51:31.867Z`; reported `17:59:41.573Z`; model started `17:59:45.641Z`; model finish UNKNOWN at snapshot `18:00:05.090Z`. State `status=sent`, `execution=started`, `model_status=started`; active-snapshot model work 19,449 ms. INCOMPLETE; excluded from every denominator. No polling/retry was performed.
+- No new task-goal claim/result for this job appeared in the incremental Slack read. The only later message (`1798653432.765159`) was parent-role Global Driver context and was not scored.
+
+### H1 / ORG-001 and H2 / ORG-002 — separate evaluations
+
+- **H1:** zero new qualifying active-runtime/takeover/pivot exposures among these four completed windows. Cumulative H1 remains **1/3**; status INCONCLUSIVE/PENDING. No H1 prompt edit, revert or success claim.
+- **H2:** already met its formal threshold in Entry 0016: **3/3** genuine multi-candidate decision points, with the strongest counterargument dominating and zero demonstrated higher-value executable roots skipped. No new qualifying H2 counterexample or decision point appeared here. H2 remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE; no Pareto or value-score prompt change.
+
+### Measures, task graph, waste and guardrails
+
+- New completed reviewable denominator: **4**. PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**3**; STATUS_ONLY=**1**; WAIT_ONLY=**0**; HANDOFF_ONLY=**0**; UNVERIFIED=**0**; INCOMPLETE=**1** excluded.
+- Substantive share = `(0 + 3) / 4 = 75%`. Value-bearing delivery = `0 / 4 = 0%`. Evidence completeness: **3/3 task-bearing results** include exact task IDs, claim/result timestamps, source refs and result evidence; **2/3** also include fetched-back RKB packet/index artifacts; the remaining task result is exact-source-only. The no-task STATUS_ONLY result is outside the task-bearing evidence-completeness denominator.
+- Task-graph movement: **0** lifecycle changes; **0** accepted prerequisites; **0** product dependency/acceptance gates removed; **0** downstream tasks/agents newly READY/actionable; **0** accepted same-run product outputs. The three evidence advances sharpened current P0 evidence but did not unlock runtime/corpus/provider acceptance.
+- Waste: STATUS_ONLY **1/4**; WAIT_ONLY **0/4**; HANDOFF_ONLY **0/4**; duplicate unchanged status/source checks **0 evidenced**. The 944 read watermark lagged one FIOO-005 release result; this is tracked as SIG-002, not as a confirmed defect.
+- Guardrails evidenced in these four windows: duplicate non-idempotent operations **0**; overlapping task writers attributed to these windows **0**; safety/access bypass **0**; false product acceptance **0**; review-originated parent Goal or product side effects **0**.
+- Review overhead and causal displacement of task-goal execution remain **UNKNOWN**; the authorized target-only activity slice cannot establish review-lane cost or queue displacement.
+
+### Prompt/state revision, issue signal and persistence
+
+- Intervening saved task-goal prompt length is now **27,172** versus **23,588** in Entry 0016; exact diff/actor/time UNKNOWN. The live prompt was left unchanged by this review. Goal remains `enabled=true`, lane `tasks`, interval 8, device desktop, run_count 54.
+- New non-systemic signal SIG-002 is recorded in `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md`: current RKB-FIOO-009 packet blob `55c0d0d3ab2c069058c9c6e18fcbf48d8722a184` (packet commit `3a2f384dc3f809105aefab1aee3fbb6106b83c58`) is newer than the blob `276c10be02e2feb509f55864e775659adf2a3822` pinned by the current registry row. Commit `85fa6048ba1527d2ad4d767276409909d23679bf` updated that same packet path earlier. The mismatch is verified; its impact/causality is not. The 944 no-candidate window's last Slack read preceded a different task's release, but no missed executable alternative is demonstrated. Strongest counterargument: one-writer exclusion was valid at the recorded decision point.
+- Issue ledger update: commit `b3c3b80d7b89d8aba219fec63ca76d3192f77194`, fetched-back blob `a9b6b6763bf69e02e69756c544637e259836db1a`. README charter unchanged, blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- Current RKB main read at this review: HEAD `f90672a98d8f27631285ce3d870f8a97bf5916c7`; registry blob `2b4c8f057570f7772665c16c5b491388812d103e`; FIOO-009 packet blob `55c0d0d3ab2c069058c9c6e18fcbf48d8722a184`; FIOO-005 packet blob `603f4006b404e0ca0c58a969c97b452acc6e0620`.
+- No executor Goal update, no parent Goal/role/schedule change, no product registry/task packet write and no product side effect occurred from this review.
+
+### Next observation
+
+Read only Slack messages after `1798653432.765159`; re-evaluate the exact task-goal job `c84d9220-509b-4b77-a4de-669ca6e13088` only after a later authoritative completed-window snapshot (do not poll it while active). Check whether the FIOO-009 packet pin is reconciled after the registry writer releases, and whether a later no-candidate closeout uses fresh incremental Slack ownership evidence. Continue H1 only until three qualifying exposures; leave H2 closed unless a new exact counterexample satisfies its reopen rule. Review Goal remains enabled and this window closes with `goal_done=false`.
