@@ -46,7 +46,7 @@ This ledger records only materially evidenced process problems. A single anomalo
 
 ## ORG-002 — executable-task selection may underweight expected value and unlock leverage
 
-**Status:** OWNER-PROPOSED HYPOTHESIS; INCONCLUSIVE FOR CURRENT SAMPLE (2/3 qualifying decision points); no task-executor instruction change approved.  
+**Status:** RESOLVED / REJECTED FOR THE OBSERVED DECISION SAMPLE — COUNTERARGUMENT DOMINATES (3/3 qualifying decision points); no selector defect substantiated and no task-executor instruction change approved. Reopen only on a new timestamped case where a materially higher-contribution/unlock action passes ownership and immediate-executability gates but is skipped.  
 **Proposed:** 2026-12-30.  
 **Affected Goal:** rkb-comments-tasks / lane tasks.  
 **Question:** after tracing root dependencies and immediate executability, does the selector choose the action with the greatest expected product value per unit of effort and the greatest downstream unlock leverage—or does its current P0/P1 then oldest-work ordering leave high-leverage technical work behind in favor of locally convenient, lower-impact actions?
@@ -369,7 +369,7 @@ The append-only review record for this evaluation is REVIEW_WORKLOG.md Entry 001
 
 ## SIG-001 — stale Main /40 state copied into FIOO-005 closeout
 
-**Status:** SINGLE-WINDOW SIGNAL; NOT A CONFIRMED SYSTEMIC ISSUE; instruction causation UNKNOWN.  
+**Status:** RESOLVED AS RECONCILED SINGLE-WINDOW SIGNAL; NOT A CONFIRMED SYSTEMIC ISSUE; no repeated pattern or instruction causation established.  
 **Observed:** 2026-12-30 review window; task-goal job `defe8313-615b-4f4d-8cdf-6c6489dad11e`.  
 **Affected path:** RKB-INT-001 → RKB-FIOO-005 → RKB-FIOO-008.
 
@@ -387,3 +387,24 @@ This is evidence of a freshness/reconciliation gap in one window, not proof of a
 ### Next observation
 
 Check whether a later completed task-goal window reconciles the /40 ERROR and the region-specific OpenCode blocker from the newest sponsor evidence before using that state in a closeout. Keep this as a signal unless the same freshness failure recurs in another independent window or a deterministic instruction is shown to cause it. Do not patch the executor prompt from this single event. No product registry/task packet was changed by this review.
+
+
+### H2 review update — 2026-12-30T17:25:34.835Z — three-point evaluation completed
+
+**Disposition: COUNTERARGUMENT DOMINATES; H2 resolved/rejected for the observed decision sample.** The formal exposure requirement is now met: 35 completed post-H1 task-goal windows inspected, with 3/3 genuine decision points containing at least two materially different, independently executable candidates. No materially higher-value executable root was demonstrably passed over. This does not claim that a selector can never fail in a future graph.
+
+- **Point 1 — job `6cedb4bf-28af-40a0-a23b-7913badd1cad`:** selected FIOO-005's bounded Main `run-receipt.json` read over the independent FIOO-001 source/controller audit. Both were unclaimed and immediately executable. The comparison's ex-ante value dominance was uncertain; later FIOO-001 confirmed reuse of the existing shared controller but did not make Main runtime inputs/model eligibility or live caller acceptance actionable. No gate removal.
+- **Point 2 — job `42ae80fe-8256-4c29-8cf5-220a8cebadb4`:** selected P0 FIOO-005 Main topology/evidence reconciliation over P1 EXP-003 validation of the already-downloaded /39 audit. Both actions were independently executable; INT-001's owned Main writer/operation was explicitly not a candidate. The selected path had the more direct connection to the P0 integrated Gemini/Gemma caller path. Later EXP-003 validation still did not yield the source-complete 30–50-post corpus. No Main or corpus gate removed.
+- **Point 3 — job `c84fb5b1-8aa4-4c81-8250-ee8340266931`:** selected EXP-001's creation of the missing EXP-005 blind-label producer over the independently executable METRIC-002 conditional `NO_CHANGE` closeout. At selection, METRIC-001's accepted `NO_CHANGE` and METRIC-002's own closure clause made the disposition executable, with no fresh task-specific writer. The subsequent completed job `6cb9fc4c-e7dd-4eda-844e-096d386fd207` executed that parked closeout (`DRAFT → NO_CHANGE`), confirming it was real and bounded. That action prevents unsupported instrumentation/no-op work but produces no product artifact or downstream unlock. EXP-005 is a missing prerequisite for paired calibration and has greater eventual product-path/unlock relevance, although its actual corpus input and execution remain gated. The selected action therefore has the stronger product-leverage rationale; no proof shows the easier closeout was the higher-value choice.
+
+**Realized-effect check:** across the three points, selected work removed **0** integrated product dependency/acceptance gates; downstream tasks/agents newly READY/actionable **0**; accepted same-run product outputs **0**. EXP-005 remains DRAFT behind accepted EXP-001 protocol and a source-complete EXP-003 corpus; the corpus remains 0/30–50 and INT-001's Main path remains owner/writer/runtime-gated. Parked alternatives likewise did not unlock the product path. No numeric effort/value estimate is inferred from model/elapsed time. The no-gate-removal result prevents claims of realized value, but it does not demonstrate a skipped higher-value executable root.
+
+**Decision:** resolve/reject H2 for this observed three-point sample; no Pareto wording, score, quota or prompt patch. Reopen only if a future exact, timestamped candidate set proves a materially higher-contribution or higher-unlock action was safe, unowned and immediately executable but passed over. Preserve root-first reasoning and existing owner/executability gates. H1 remains independent and INCONCLUSIVE at 1/3; no H1 prompt change.
+
+### SIG-001 closure — stale /40 state reconciled
+
+SIG-001's specified next observation was satisfied by the later completed FIOO-005 task window `18f331a7-6bde-48b4-9fad-d6672f700a74`. The exact task claim/result at Slack `1798649387.135999` / `1798649467.559539` corrected the previous `/40 RUNNING` copy to the sponsor-reported terminal `KernelWorkerStatus.ERROR`. FIOO-005 packet commit `b8827bcdaa040bfa3d55234a4df2157d249d7629`, fetched-back blob `3777c78cdb97f807b5707ad4d60b8db3a7cdc9cd`; registry commit `99a41b94662ba66cd227ad40950862d2b5330c50`, fetched-back blob `db2339bd943dc153c79a7b64c83f2db7f4854ca7`. The state was reconciled in the subsequent completed window; no second stale-copy event is evidenced. Close SIG-001 as a resolved single-window freshness signal, not a systemic instruction defect. The underlying OpenCode 403 blocker remains a product/runtime fact, not an instruction issue. No review-side product path was changed.
+
+### Durable review cross-reference
+
+Worklog Entry 0016 records the four completed windows, exact Launcher timing fields, Slack claims/results, candidate-set reconstruction, artifact pins, metrics, incomplete jobs and next watermark. It was appended to `REVIEW_WORKLOG.md` on default main in commit `3b1e2444ea8e6df2d520a00f4a25da3b1246eb03`, fetched-back blob `89ff3a8528bd3a9031e2d1e8cf77401636d799a1`. README charter remains unchanged (blob `290a7b8b62570604fae679c46802d9a60d72f52a`). This review made no task-executor prompt change and no parent Goal mutation.
