@@ -6409,3 +6409,14 @@ The earlier shorthand “source triage errors 0/19” is correct, but it does no
 ## FIOO registry lifecycle correction — 2026-12-30T09:39Z
 
 The earlier sponsor entry above recorded the registry's pre-claim DISPATCHED snapshot and deferred the lifecycle sync while the Global Driver dispatch pass was active. After the exact executor task claim became visible in Slack (`1798623416.733739`) and Launcher confirmed SENT/model_started/execution=started, the sponsor performed the guarded lifecycle transition on canonical default branch `main`: `RKB-FIOO-005` is now `IN_PROGRESS`. Registry commit `63dec2b36e780fcf87b6ed0972df623b70040c35`; new registry blob `8ccf07b68224e599f782b74675da0410403a373a`. The row preserves the exact request, job, chat, model-start timestamp and executor claim. This is not a terminal result; do not retry/continue the child attempt. Parent RKB-FIOO-001 remains BLOCKED on PG-Lab-specific redacted runtime/controller evidence or authorization for the existing read surface.
+
+
+## Root retry confirmation after local Chrome batch — 2026-12-30
+
+Latest exact Launcher status checks show all five replacement jobs have been sent and are model-started:
+- FIOO-005: 925de682-7741-4136-856e-ab464f2ac698 / chat 6b34d09c-5b60-83eb-a45a-b2afab5275ae; lifecycle is separately being updated IN_PROGRESS by FIOO sponsor after its task claim.
+- PIPE-001: 3b2a4ae5-d34d-45bf-931f-53673745ebbc / chat 6b34d12e-03a0-83eb-9d3f-c547c4825b7f.
+- EXP-001: d9e19fbd-39e1-41c7-b93e-45cdada1559b / chat 6b34d0bb-f004-83eb-b4e7-723549de6e84.
+- VK-001: 5c988794-df3c-4713-861f-b2c6f1a41e3f / chat 6b34d0e3-1c00-83eb-a0e1-92665b879b71.
+- DRAFT-001: ce2e115c-107a-493c-ab7f-3a2f5a877860 / chat 6b34d103-b61c-83eb-a42d-61f68f14c763.
+This supersedes the earlier QUEUED/CLAIMED snapshots. No duplicate start was issued. All are fresh immediate desktop/Mayak starts with unique request IDs and no future scheduled_at. Task results remain pending; this is delivery/claim evidence only.
