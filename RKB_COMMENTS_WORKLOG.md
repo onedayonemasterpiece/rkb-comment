@@ -7093,3 +7093,11 @@ Active Slack root 1798653918.246599 now includes a separate FIOO-only START/clai
 Persistent goal status verified via Launcher: goal_id rkb-comments, state active, enabled=true, interval_minutes=10; current scheduled lane next launch at 2026-12-30T19:22:41.627Z. No goal setting was changed.
 
 Current Handoff updated to reflect FIOO successor and latest parent heartbeat: commit 93814f126637429501e36ca767130e41a541306f, blob bbd1b8131f11e29f31993cd34a8b8d8f7e45b7b5. Main-007 remains DISPATCHED; no child task-specific claim/source edit/test yet.
+
+## 2026-12-30 19:16Z — explicit MAIN-007 sponsor claim posted
+
+Global Driver parent window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67 posted an explicit [TASK CLAIM — RKB-MAIN-007 sponsor / Global Driver] in active Slack root C0C8RT9JB2P / 1798653918.246599 at 1798658163.576709. Sponsor remains accountable for candidate review, integration and Main runtime acceptance; child d982517e-737b-431c-9529-47ec4f1e3f14 owns only the isolated candidate/regression in src_943a9c14dfbc3fe08efdbc63. This does not transfer PG Steward/FIOO/FQO roles or overlap their write scopes.
+
+Claim includes hypothesis (missing narrow provider.auth 403/RegionError containment in post callback), strongest counterargument (do not swallow unrelated runtime/schema errors), and minimal discriminator (recognized 403 becomes review; following post continues; unrelated errors propagate; success unchanged). Child claim/CHANGE START is still required before its source edits; registry stays DISPATCHED until task claim appears.
+
+Current Handoff updated with parent sponsor claim timestamp: commit 51e1701d7cbc46408e20873d790c17a6f72e0e10, blob 4869f8302cff4f8d56659a9e8068291db120749a.
