@@ -16,7 +16,7 @@ PG Lab kernel 155273942 is the accepted development/debug reference for Datasetâ
 
 ## Observed failure and root
 
-The last accepted Main inner run rkb-vk-monitor-20261227T163630Z planned 20 RKB searches, executed 0 actual RKB CLI calls and recorded 10 local_rkb_reader_not_bound audit rows. Main's existing Notebook did not attach the Dataset and did not expose the shared local CLI to its OpenCode process. The separate PG Lab v25 run proves that the Dataset, PostgreSQL and CLI can work together in Kaggle, but does not place that path in Main's production monitor runtime.
+The last accepted Main inner run rkb-vk-monitor-20261227T163630Z planned 20 RKB searches, executed 0 actual RKB CLI calls and recorded 10 local_rkb_reader_not_bound audit rows. the existing Main Notebook did not attach the Dataset and did not expose the shared local CLI to its OpenCode process. The separate PG Lab v25 run proves that the Dataset, PostgreSQL and CLI can work together in Kaggle, but does not place that path in Main's production monitor runtime.
 
 **Who notices / how often:** the owner of the comments product, on every monitoring cycle that should screen posts using historical/regional RKB evidence.
 
