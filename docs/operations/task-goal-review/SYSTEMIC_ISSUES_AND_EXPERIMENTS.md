@@ -544,3 +544,30 @@ No other task-goal instruction, role, parent Goal, schedule, product scope or re
 - Retain the clarification only if later windows apply it correctly without turning real external boundaries into READY work or causing duplicate operations. Revert/narrow only on a demonstrated causal regression.
 
 **Current decision:** treat the user's correction as authoritative; the previous `BLOCKED` label was not justified by the observed `TimeoutError` receipt. Current canonical INT-001 is `READY` in the latest registry read. Product acceptance remains unproven. H1/H2/H3 counters and conclusions remain independent; this issue is not counted as an H1/H2/H3 exposure.
+
+
+---
+
+## SIG-004 — full Slack working-thread read may add recurring task-window overhead
+
+**Status:** SINGLE-WINDOW SIGNAL ONLY; recurrence and instruction causation NOT ESTABLISHED; no prompt change.  
+**Observed:** task-goal job `34bf9da7-fd36-4978-bf0d-512f83e76e26`, completed 2026-12-30T20:32:12.120Z.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Affected process:** reading task-specific coordination evidence before task selection.
+
+### Exact evidence
+
+- The task-goal result at Slack `1798662722.958159` states that it read thread `C0C8RT9JB2P / 1798468236.395289` and received **1,001 messages**. It notes the migration notice at `1798653924.268399` and says no other Slack thread was read.
+- The persisted task-goal prompt asks the executor to read “only task-specific claims/results” in that thread, but does not state a saved message watermark, an incremental `oldest` boundary, or a bounded read of messages since the previous task window.
+- The same Launcher row records `browser_action_ms=508,666`, `model_work_ms=187,392`, and `elapsed_ms=703,836`. These are whole-window timings; the evidence does **not** attribute those durations to the Slack read or permit an inference about token cost.
+- This was the only completed, reviewable task-goal result available in the active thread after the prior review watermark in this increment. Two other related executions lacked a task-specific terminal result in the authorized thread; one remained active and one was only claimed. Therefore the observed frequency is **1/1 visible completed result**, not a rate across all task-goal windows.
+
+### Causal assessment and counterargument
+
+The prompt's lack of an incremental boundary may permit a full-thread reread on recurring windows, even when only new task-specific claims/results can affect selection. Repeating a 1,001-message read could consume context and browser/model time without improving the candidate set.
+
+The strongest counterargument is that this may have been a one-time catch-up after the working-thread migration, with historical context required to establish the new root and migration notice. No independent second occurrence is evidenced, and the whole-window timing fields cannot isolate Slack-read cost. This is not yet a systemic instruction defect.
+
+### Next observation
+
+For the next completed task-goal result visible in the active thread, record the exact message count, oldest/latest timestamps and whether the read was incremental from a prior watermark. Reopen this signal as a systemic issue only if a second independent full-history read occurs without a concrete migration/recovery need, or if a deterministic prompt step is shown to require it. No task-goal prompt edit is justified by this single observation; the existing ORG-001/H1 evaluation gate remains independent and unfinished.
