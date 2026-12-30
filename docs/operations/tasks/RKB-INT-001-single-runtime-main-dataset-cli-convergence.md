@@ -30,7 +30,7 @@ RKB-PIPE-001 and RKB-INT-000 establish the one-runtime architecture and Main `15
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — attempt #5 Launcher job is SENT and model-started; latest model_status is progress (last report 2026-12-30T21:12:22.526Z). Chat is 6b357388-7ed8-83eb-a627-73cf5f6bdedf. Exact keyed Source Handoff is src_eb95022ed632e48d0fde1df0 (workspace_key=request_id rkb-int001-pg008-stage-timings-20261230T211048125Z-01), base/HEAD f6d01b90d0dd8d9d151fe358c6fbdff5cc52d7dc. No task-specific child claim/[CHANGE START] is visible in the active Slack root yet, so the task remains DISPATCHED, not IN_PROGRESS. Do not resend. Preserve attempt #4 and all earlier workspaces unchanged; no implementation or test result is claimed.
+**Status:** READY — attempt #5 expired for task-claim purposes at 2026-12-30T21:24:28Z. Its Launcher job `75bbdba1-5241-41d4-9fa8-bf0c6adf36a2` remains `sent / model_status=progress` (last report 21:12:22.526Z; chat `6b357388-7ed8-83eb-a627-73cf5f6bdedf`), but its claim/CHANGE START (`1798665441.339429` / `1798665445.556379`) landed only in archived Slack root `1798468236.395289`. The authoritative active root is `1798653918.246599`, where no attempt-#5 claim exists. Exact handoff `src_eb95022ed632e48d0fde1df0` is inactive, process-scan complete, clean and has zero changes. Preserve all attempt IDs and workspace; no candidate/test was produced. Task is READY for a new immediate attempt with a new request_id and isolated keyed workspace.
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
