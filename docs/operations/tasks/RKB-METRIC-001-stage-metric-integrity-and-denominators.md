@@ -5,7 +5,7 @@
 **Normalized problem:** Existing Main run reports contain useful counts, but their counters/denominators are not fully reconciled to raw same-run artifacts, so throughput, errors and candidate yield can be misclassified.  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** READY — start from already available v37 raw outputs and source now; do not wait for an arbitrary number of new runs.  
+**Status:** IN_PROGRESS — task claimed in the 2026-12-30 recurring window; preliminary reconciliation from already accepted v37 evidence is recorded below. Raw-byte/source re-verification remains open.  
 **Role sponsor:** Global Driver; FQO performs independent quality/denominator review.  
 **Inputs:** accepted Main v37 output/checkpoint artifacts and exact Notebook/source; supplementary version /38 artifacts only if its already-started operation becomes terminal and safely readable. The old /38 operation is not a dependency.  
 **Target:** Main monitor/crawler as a component measurement target; later revalidate definitions in the PIPE-001-selected integrated runtime.
@@ -52,3 +52,43 @@ This investigation does not authorize another unchanged Kaggle run. Use accepted
 ## Closure
 
 DONE when the current accepted artifacts have been reconciled, missing/incorrect metric behavior is precisely identified, every warranted instrumentation fix is registered as a concrete implementation packet (or NO_CHANGE is justified), and the cumulative metric contract is usable by subsequent feature and runtime deliveries.
+
+
+## 2026-12-30 — recurring-window progress; preliminary accepted-v37 reconciliation
+
+**Task claim:** active Slack thread `C0C8RT9JB2P`, root `1798468236.395289`, task claim `1798629717.072469`. This is an analysis-only investigation; no child Launcher is required.
+
+**Evidence used in this progress pass (canonical main):**
+- Accepted v37 exact run/output and checkpoint evidence: `RKB-MAIN-001` packet blob `dc2e4c32ff0c03da49082c2826d1c5d556e95530`.
+- Independent error/freshness classification and raw output references: `RKB-MAIN-005` packet blob `635d80f62b50daf5dbd40d8502ea25dcf16105ba`.
+- Five accepted v37 output files and hashes (from MAIN-001): `run-receipt.json` 23,463 B / `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`; `preview-outbox.json` 24,285 B / `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`; `vk-monitor.sqlite3` 3,219,456 B / `83b51420b0b9057acee442e292d7707d28609939ae8c3385155052474fbb1357`; `opencode-model-inventory.json` 163,928 B / `b4944a3e2fc8bc873f0e4a9b36c8ca71ef68776167af86ba11c7b7b00021565f`; `triage-audit.json` 148,403 B / `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`.
+- Exact Main Notebook/source baseline recorded in the accepted packets: Notebook 282,422 B / SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`; metadata 735 B / SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`; embedded monitor module SHA-256 `18fba3b1c28268cd93f9d1d6256f91964711c466c3f269a91a44029fdd2c79cb`; source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`.
+
+**Preliminary metric dictionary and reconciliation** (counts inherited from accepted exact-v37 readback in the packets above; this window has not independently reopened the raw files):
+| Metric | Value | Grain / denominator | Interpretation and limitation |
+|---|---:|---|---|
+| Monitored wall pages | 28 | Completed wall pages in the run | Count only; elapsed-time denominator not present here, so no page/minute throughput claim. |
+| Wall items fetched / skipped | 2,512 / 37 | Wall items / skipped items | The packets report counts, but do not expose a page-to-unique-post join here. Do not label 2,512 as unique posts. |
+| Crawler sample posts | 90 | Sampled posts: 60 profile + 30 community | Separate from wall-item counts and model-decision counts. |
+| Source acquisition | 20 attempted; 19 completed; 1 error | Source-acquisition attempts: profiles 13/13, communities 6/7 | Acquisition error is a single community-source failure; do not merge it into source-triage error totals. |
+| Source triage | 19 decisions: 7 exclude, 3 include, 9 review; 0 errors | Completed source samples / triage decisions = 19 | The missing twentieth acquisition did not enter the triage denominator. |
+| Post triage | 28 decisions: 7 maybe, 9 exclude, 4 keep, 8 triage_error | Logical post decisions = 28 | Eight logical errors are post decisions, not physical model calls. Descriptive outcome mix only; no gold labels means no precision/recall/FNR claim. |
+| Physical inference attempts | 48 total: 39 inference_ok, 9 provider_free_limit | Physical model attempts; task-type split: 29 post, 19 source | Physical attempts/retries must not be added to logical decisions. The aggregate does not identify which post produced the extra physical attempt. |
+| RKB evidence calls | 20 planned / 0 actual; 0 OpenCode RKB-evidence model attempts | Planned requests versus actual CLI invocations | Planned is not executed. The 10 `unavailable` statuses are separately attributed to `local_rkb_reader_not_bound`; no actual passages/source IDs are proven. |
+| RKB screening statuses | 9 not_applicable, 8 not_recorded, 1 not_searchable, 10 unavailable | 28 post-decision records | Categories sum to the 28 logical post decisions. `unavailable` is an unbound local reader, not a failed PostgreSQL search. |
+| Candidate queue | 50 → 54; 4 enqueued; 4 preview claims | Pending queue count and candidate events | Net delta is +4; exact insert/update/dedup/carry-forward split is not available in the packet excerpt. Duplicate pairs = 0 does not itself prove persistence semantics. |
+| UR-025 / VK writes | UR-025 71/71; VK write rows 0 | Separate acceptance/test count and side-effect count | 71/71 is not a production-screening quality denominator; no VK writes occurred. |
+
+**Reconciled distinctions:**
+1. `8` logical post triage errors versus `9` physical quota rejections are separate grains. The source branch had 19 completed triage outcomes and 0 source-triage errors; the single failed community acquisition belongs to acquisition, not triage.
+2. Crawler progress is demonstrated by 28 wall pages, 2,512 fetched items, 90 sampled posts and 19 source triage outcomes. It is not accurate to say the crawler stopped; post screening and RKB retrieval are separate downstream stages.
+3. RKB evidence is a demonstrated gap: 20 planned requests, 0 actual CLI calls, and `local_rkb_reader_not_bound` on 10 post records. The Notebook's `run_opencode_rkb_screening()` checks `RKB_LOCAL_SEARCH` and returns unavailable when it is not callable; the current six-cell Main Notebook does not bind that symbol to the accepted shared CLI. This is not evidence that PostgreSQL returned zero passages.
+4. Candidate queue net growth is reported, but the available packet summaries do not reconcile each candidate identity through raw outbox → SQLite checkpoint → preview claim. That join remains open.
+
+**Exact remaining work / read boundary:**
+- The raw v37 files were previously read, integrity-checked and byte/hash-verified by the MAIN-001 acceptance. This window relied on those canonical accepted measurements and did not independently reopen the bytes.
+- The prescribed DevCoveer project probe and Kaggle CLI route are currently unavailable at the transport layer: calls return `NOT_FOUND: Tunnel-client did not poll after this request was enqueued`. No project result was returned, so this is not a Kaggle permission denial or a result from the runtime. Do not repeat this unchanged route until the DevCoveer tunnel is observed connected again.
+- On restored connectivity, continue read-only in project `rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`: inventory the exact accepted v37 readback directory; stat/hash and read the five files; inspect the exact v37 Notebook/receipt metric fields; reconcile representative candidate IDs across outbox, audit and SQLite checkpoint. Preserve every byte and existing untracked path. Do not inspect SQLite by writing/opening it read-write; use the documented read-only route.
+- No implementation child is justified yet: the RKB reader-binding gap is already an integration-boundary issue under `RKB-INT-001`, not evidence for a standalone counter patch. Only create conditional `RKB-METRIC-002` if direct source/raw comparison proves a field-level counter defect distinct from the existing unbound-reader integration gap.
+
+**Safety/result for this window:** no code or Notebook edit; no test or Kaggle push/run; no DB/Dataset/SQL write; no provider request/spend; no VK read/write; no secret/controller/ACL mutation; no PR merge/deployment. This is partial INVESTIGATION progress, not task closure. `goal_done=false`.
