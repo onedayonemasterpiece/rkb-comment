@@ -1,37 +1,35 @@
 # RKB Comments — product completion plan
 
-**Updated:** 2026-12-30 — reverse-planned single-runtime target. Canonical repository: onedayonemasterpiece/rkb-comment, default branch main. This is a static product/dependency plan, not a scheduler, queue, lease, role registry or service.
+**Updated:** 2026-12-30 — owner scope correction and empirical operations chain. Canonical repository: `onedayonemasterpiece/rkb-comment`, default branch `main`. This is a static product/dependency plan, not a scheduler, queue, lease, role registry or service.
 
 ## Final product result
 
-For every normal monitoring cycle, the owner receives a fresh, auditable shortlist of original VK posts and can review two distinct outputs:
+For every normal monitoring cycle, the product produces a fresh, durable, machine-readable **registry of original VK posts that passed positive screening and are suitable for later comment composition**. Each record is independently traceable to exact native post identity, permalink, full original text, attachments/references, community and timestamps, capture provenance, screening decision/reason/model path, actual RKB document/book/passage/source IDs, printed-page locators, excerpts, uncertainty and incomplete/abstention semantics. Candidate records are idempotently persisted and survive subsequent cycles.
 
-1. A proposed comment for a suitable original post.
-2. A proposed reply attached to one exact existing comment and its parent post/thread.
+The product may also acquire and attach exact comments/nested replies to a candidate post, but **only after that parent post passed the positive screen and entered the candidate registry**. It preserves exact comment IDs, full text, parent/reply identity, timestamps, pagination and completeness/error metadata.
 
-Each review item contains the exact original text, native IDs, permalink and timestamp; the proposed wording and rationale; real RKB document/book, passage and source IDs; printed-page locators; excerpts and provenance; selected model path; uncertainty, incomplete evidence and abstention. The owner reviews; the system never publishes to VK.
+The registry is a product output. A later workflow may read the list and attempt to compose comments, but that workflow is explicitly outside this product: no ChatGPT list processing, generated comment/reply text, draft persistence, reply-opportunity selection, owner-review UI/workflow or VK publication.
 
-The required inference callers are exactly three: OpenCode native tool, standard Gemini GenerateContent function calling, and hosted Gemma GenerateContent function calling. Each initiates the same provider-neutral RKB CLI and receives real results in that same model turn. Gemini and Gemma use the existing shared controller/accounting path.
+The required inference callers for post screening are exactly three: OpenCode native tool, standard Gemini GenerateContent function calling, and hosted Gemma GenerateContent function calling. Each independently initiates the same provider-neutral RKB CLI and receives real results in that same model turn. Gemini and Gemma use the existing shared controller/accounting path. Gemini Live is optional research, not a required text caller.
 
 ## Architecture decision: one runtime; exact kernel remains unselected
 
-The final product must converge the monitor/crawler, latest Dataset-backed read-only PostgreSQL, the one shared RKB CLI and all native model callers into **one cohesive production runtime**. The one-runtime topology is accepted; the exact Kaggle kernel remains UNKNOWN pending supported runtime/input evidence. Main kernel 154177798 is the first candidate because it owns the monitor. PG Lab kernel 155273942 is the proven Dataset/PG/CLI/OpenCode debug baseline and could become final only if the monitor is integrated there. Existing receipts prove these components in separate kernels, not together.
+The final product must converge the monitor/crawler, latest Dataset-backed read-only PostgreSQL, the one shared RKB CLI and all required native model callers into **one cohesive production runtime**. The one-runtime topology is accepted; the exact Kaggle kernel remains UNKNOWN pending supported runtime/input evidence. Main kernel 154177798 is the first candidate because it owns the monitor. PG Lab kernel 155273942 is the proven Dataset/PG/CLI/OpenCode debug baseline. Neither is silently selected.
 
-RKB-PIPE-001 is DONE for stage architecture, boundaries, metrics, acceptance matrix and dependency roadmap. Its runtime finding is that there is no product requirement for a Main-to-PG-Lab transfer: choose one kernel and co-locate monitor, Dataset PostgreSQL, shared CLI and three native callers. RKB-INT-001 remains DRAFT until owner/runtime selection is supported by actual inputs and exact compatible source revisions. No kernel is silently selected.
+RKB-PIPE-001 is DONE for stage architecture and dependency design, but its original draft-generation/review sections are superseded by this owner scope correction. The accepted architecture does not require Main-to-PG-Lab transfer. RKB-INT-001 remains DRAFT until owner/runtime selection and exact compatible source revisions/inputs are evidenced. RKB-PIPE-002 is SUPERSEDED; no cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources bundle, local Dataset copy, queue, daemon or service is required or permitted.
 
-RKB-PIPE-002 is **SUPERSEDED**: a cross-kernel handoff implements the wrong product topology. Preserve its packet as history; do not dispatch or implement it. No kernel_sources code bundle, MCP/HTTP/socket bridge, second DB/CLI/controller, queue, daemon or service is required or permitted.
+## Product acceptance gates
 
-## Reverse acceptance gates
-
-| Gate | Final evidence | Work |
+| Gate | Required evidence | Work |
 |---|---|---|
-| G0 — Owner review | Two distinct durable review items (post-comment and reply-to-exact-comment), exact targets, RKB support, provenance, uncertainty/abstention, zero VK writes | DRAFT-001 → DRAFT-002 |
-| G1 — Integrated data plane | The PIPE-001-selected runtime attaches latest Dataset, opens PostgreSQL read-only, executes one shared CLI and returns actual passages/source IDs/page locators | PG-001 baseline → INT-001 |
-| G2 — Native model turns | OpenCode, standard Gemini and hosted Gemma each initiate their own native call to the same local CLI and receive actual evidence in the same model turn | INT-001 + FIOO-001/005 → FIOO-008 |
-| G3 — Eligible post | Recall-first positive/negative/uncertain decisions, ranked shortlist, denominator-backed false-negative review on one common corpus | EXP-001 + EXP-003 → EXP-002 → SCREEN-001 |
-| G4 — Exact reply target | Only positive posts trigger comment reads; exact native comment/reply IDs, parent/thread links and pagination completeness are proven | VK-001 → VK-002 after SCREEN-001 |
-| G5 — Fresh intake and persistence | The monitor in the selected runtime keeps collecting original posts, source IDs, candidates and checkpoints while item-local failures remain isolated | Existing monitor + INT-001 + SCREEN-001 |
-| G6 — Repeatability | At least two sequential normal cycles in the selected runtime, fresh readback, idempotency, persistence, no duplicates, error isolation and truthful partial status | PROD-001 |
+| G0 — Component operating baseline | A real multi-run Main monitor/crawler baseline with unique terminal Kaggle run IDs, raw outputs/checkpoints and per-run measures of source acquisition, crawl progress, freshness, backlog and stage errors | RUN-001 |
+| G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; discrepancies are fixed or explicitly UNKNOWN | METRIC-001 |
+| G2 — Effective operating settings | Existing operational parameters are compared in controlled real Kaggle runs; changes improve throughput/freshness without coverage, quality, API or quota regression, or evidence proves NO_CHANGE | TUNE-001 |
+| G3 — Integrated data plane | Selected runtime attaches latest Dataset, opens PostgreSQL read-only, executes one shared CLI and returns actual passages/source IDs/page locators | PG-001 baseline → INT-001 |
+| G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each initiate their own native call to the same local CLI and receive actual evidence in the same model turn | INT-001 + FIOO-001/005 → FIOO-008 |
+| G5 — Positive post candidates | Recall-first calibrated decisions; positive, evidence-supported posts are persisted in an idempotent candidate registry; negatives/uncertainties remain in audit | EXP-001/003 → EXP-002 → SCREEN-001 |
+| G6 — Conditional comment reads | Only candidate-registry positive posts trigger authorized comment reads; exact native IDs, full text, nested parent chain, pagination and completeness are read back | VK-001 → VK-002 |
+| G7 — Repeatable product | At least two sequential normal cycles in the selected single runtime, fresh same-run outputs/checkpoints, correct counters, persistent candidates and positive-only comment-read gating | PROD-001 |
 
 ## Dependency graph
 
@@ -39,98 +37,92 @@ RKB-PIPE-002 is **SUPERSEDED**: a cross-kernel handoff implements the wrong prod
 ACCEPTED BASELINES
   PG-001 DONE: temporary PG Lab Dataset -> read-only PostgreSQL -> shared CLI;
               3 RU/DE/EN queries, 9 real passages; OpenCode same-turn baseline
-  MAIN-001 DONE / MAIN-005 NO_CHANGE: Main monitor/locator baseline,
-              but last accepted Main run has 20 RKB requests planned / 0 actual
-  MAIN-004 DONE: native OpenCode supporting adapter only; Main runtime not accepted
+  MAIN-001 DONE / MAIN-005 NO_CHANGE: Main monitor/locator baseline;
+              one historical run only, not a stable operational baseline
+  MAIN-004 DONE: native OpenCode supporting adapter only
   FIOO-002/003/004 DONE: structured client and Gemini/Gemma mock contracts only
 
-ROOT INPUTS / BLOCKERS
-  PIPE-001 DONE: accepted stage contracts, metrics, acceptance matrix and roadmap;
-      exact final kernel remains UNKNOWN; no cross-kernel transport
-  FIOO-001 + FIOO-005 BLOCKED: existing shared-controller and native handler
-      eligibility/topology must be proven for the final Main runtime
-  EXP-001 BLOCKED + EXP-003 BLOCKED: common 30–50-post gold corpus unavailable;
-      consume only a pre-existing, already-authorized owner export
-  VK-001 BLOCKED: no exact verified_post plus approved identity-preserving
-      public comment-read route/receipt
-  DRAFT-001 BLOCKED: record/review contract needs the required real target
-      examples and exact post/comment evidence
+PARALLEL ROOT WORK
+  RUN-001 READY: execute >=10 distinct real Main diagnostic runs across
+      >=3 operational windows; collect same-run receipts and stage counters
+      |
+      +--> METRIC-001 DRAFT: reconcile all important counters/denominators
+      |        against raw artifacts; debug gaps in real Kaggle
+      |
+      +--> TUNE-001 DRAFT: controlled empirical tuning of existing
+               crawler/sampling/batch/cadence/concurrency settings
 
-PRODUCTION CONVERGENCE
-  INT-001 DRAFT: select one supported final kernel (Main 154177798 first
-      candidate; PG Lab 155273942 proven retrieval baseline), then co-locate
-      Dataset/PostgreSQL/shared CLI/native OpenCode with monitor; prove in Kaggle
+INPUT / INTEGRATION ROOTS
+  PIPE-001 DONE: one integrated runtime accepted architecturally;
+      exact final kernel UNKNOWN
+  INT-001 DRAFT: pin supported final kernel and co-locate monitor, Dataset PG,
+      one shared CLI and three native callers in Kaggle
+  FIOO-001/005 BLOCKED: existing shared controller and native handler
+      eligibility must be proven in the selected runtime
+  EXP-001/003 BLOCKED: authorized consecutive 30-50 original-post corpus
+      is not present (current denominator 0/30-50)
+  VK-001 BLOCKED: exact verified_post plus approved identity-preserving
+      public comment-read route/receipt is not established
+
+PRODUCTION PATH
+  INT-001 + FIOO-008 + EXP-002
       |
-      +--> FIOO-008 DRAFT: standard Gemini + hosted Gemma live same-turn
-      |    receipts through the existing shared controller and same CLI
-      |
-      +--> EXP-002 DRAFT: paired three-path calibration on the same
-      |    verified corpus, after EXP-001/003 and FIOO-008
+      +--> SCREEN-001 DRAFT: calibrated positive decisions and durable,
+      |    idempotent registry of positive original posts
       |       |
-      |       +--> SCREEN-001 DRAFT: calibrated recall-first decisions
-      |              and ranked shortlist persisted in the selected runtime
-      |                 |
-      |                 +--> VK-002 DRAFT: read comments only for positive
-      |                 |    posts; exact comment/thread identity + pagination
-      |                 |
-      |                 +--> DRAFT-002 DRAFT: separate post-comment and
-      |                      reply-to-exact-comment review artifacts
-      |                         |
-      |                         +--> PROD-001 DRAFT: repeatable single-runtime
-      |                              product acceptance over >=2 cycles
+      |       +--> VK-002 DRAFT: read comments/nested replies ONLY for
+      |            posts in that positive candidate registry
+      |
+      +--> PROD-001 DRAFT: final repeatable single-runtime acceptance;
+           also requires RUN-001 + METRIC-001 + TUNE-001 disposition
 ~~~
 
-Additional edges: FIOO-008 requires FIOO-001/005, INT-001, PG-001 baseline and accepted FIOO-002/003 support. EXP-002 requires EXP-001 and EXP-003, INT-001, PG-001 baseline and all three live callers; the common corpus stays blocked until the authorized export exists. SCREEN-001 requires INT-001, FIOO-008, EXP-002 and the monitor baseline in the selected final runtime. VK-002 requires VK-001 plus SCREEN-001's positive-post gate. DRAFT-002 requires DRAFT-001, SCREEN-001, VK-002, FIOO-008 and INT-001. PROD-001 requires every preceding gate and exact accepted revisions.
-
-**Superseded path:** PIPE-002 (Main→PG-Lab artifact handoff) is SUPERSEDED by the accepted one-runtime product topology. Preserve its packet for history; do not dispatch or implement it. No speculative bridge is allowed.
+Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FIOO-002/003 support contracts. EXP-002 requires EXP-001/003, INT-001 and all three required live callers. SCREEN-001 requires INT-001, FIOO-008, EXP-002 and a monitor baseline. VK-002 requires VK-001 plus SCREEN-001's positive registry. PROD-001 requires all core product gates and a completed empirical operating chain (TUNE-001 may close NO_CHANGE only with measured evidence).
 
 ## Existing evidence and current limitations
 
-- PG-001 is DONE for its scoped baseline: the latest Dataset was opened read-only as PostgreSQL in PG Lab kernel 155273942; three RU/DE/EN shared-CLI queries returned nine real passages. Its per-query bounded-candidate-recall limitation remains explicit; do not claim unbounded recall.
-- Main's last accepted run remains stale/partial: 20 RKB requests planned, 0 actual CLI calls and 10 local_rkb_reader_not_bound audit rows. MAIN-005 is NO_CHANGE for monitor code only, not product completion. Main is a candidate runtime to assess first; final kernel selection remains open.
-- MAIN-004 is supporting code only; PR #12 remains open/unmerged and no Main same-turn result is accepted.
-- FIOO-002/003/004 are supporting/mock-contract results. PR #8 and events-bot-new PR #1168 remain open/unmerged. The recorded #1168 workflow is failed on 18 audit findings in two unchanged notebook files outside the PR diff; do not call it green or deployed.
-- FIOO-001/005 are blocked on the existing shared-controller and safe runtime-eligibility evidence. The six provider keys are owner-confirmed present; this is not a missing-credentials task. Re-scope the runtime evidence to the PIPE-001-selected final kernel after it is pinned; do not repeat denied PG-Lab reads or bypass the controller.
-- EXP-001 and EXP-003 are blocked because no admissible 30–50 consecutive original posts from the target community are available in the approved evidence. EXP-003 requires a pre-existing owner-supplied export/receipt; no VK API discovery or token workaround.
-- VK-001 is blocked because no exact verified_post locator and approved identity-preserving public-read route/receipt are available. An admin/publisher resolver error is not proof public-read is denied.
-- DRAFT-001 is blocked on the real exact post/comment inputs needed for a representative review contract; do not fabricate drafts or target IDs.
-- PIPE-001 remains a separate active read-only architecture synthesis. Its result may refine stage contracts, but it does not authorize an invented bridge.
+- PG-001 is DONE for its scoped baseline: the latest Dataset was opened read-only as PostgreSQL in PG Lab kernel 155273942; three RU/DE/EN shared-CLI queries returned nine real passages. Its per-query bounded-candidate-recall limitation remains explicit.
+- Main's last accepted run remains a single stale/partial observation: 28 wall pages, 2,512 wall items, 90 sampled posts, 19 source-triage attempts, one community acquisition error, eight logical post quota errors among 48 physical model attempts, 20 RKB requests planned / 0 actual, and candidate queue 50→54. These are not a statistically useful baseline. RUN-001 is explicitly created to gather repeated fresh observations.
+- RUN-001 can measure the current Main monitor component while INT-001's final kernel selection remains open. Main 154177798 is a measurement target only, not a pre-approved final runtime.
+- Main RKB screening remains unavailable in the last accepted run: `local_rkb_reader_not_bound`. The current component run must not claim Dataset/CLI integration or use planned request counts as actual CLI calls.
+- FIOO-001/005 remain blocked on safe existing shared-controller/runtime eligibility. The six provider keys are owner-confirmed present; this is not a missing-credentials task.
+- EXP-001/003 remain blocked because the admissible 30-50 consecutive target-group original-post denominator is currently 0/30-50; only a pre-existing owner-supplied export/receipt may satisfy it.
+- VK-001 remains blocked because no exact verified_post plus authorized identity-preserving public comment-read receipt has been accepted.
+- The previous four Main outbox candidates are not target-community calibration fixtures and did not have working RKB evidence.
+- DRAFT-001/DRAFT-002/LIVE-001 comment-authoring work is superseded and outside the RKB Comments product scope; preserve their packets as history. DRAFT-001's observed post identity/full-text fields are reused by SCREEN-001; its draft/reply presentation is not a product requirement.
+- No final integrated runtime, positive candidate registry, authorized comment-thread read or two-cycle product acceptance is currently proven.
 
 ## Successor task register
 
-| Task | Status | Depends on | Purpose | Kaggle runtime proof |
+| Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
-| INT-001 | DRAFT | PIPE-001 sponsor pins exact final runtime; PG-001 and accepted monitor/CLI/OpenCode contracts | Converge Dataset/PostgreSQL/shared CLI/native OpenCode with the monitor in the one selected runtime | **Required:** changed Notebook in the exact selected kernel; official push/run, in-Kaggle PG/CLI/OpenCode debug and same-run readback |
-| FIOO-008 | DRAFT | FIOO-001/005, INT-001, PG-001 baseline, FIOO-002/003 | Two independent live Gemini/Gemma native same-turn results through the existing controller and CLI | **Required:** exact selected final kernel, two real provider turns, controller accounting, in-Kaggle debug and output readback |
-| EXP-002 | DRAFT | EXP-001, EXP-003, INT-001, FIOO-008 | Paired three-path calibration on the same 30–50 verified posts (or fewer if stricter controller limits require it) | **Required:** exact selected final kernel, actual three-caller generations, cost/error ledger, false-negative audit and readback |
-| SCREEN-001 | DRAFT | INT-001, FIOO-008, EXP-002, monitor baseline | Persist positive/negative/uncertain screening and ranked shortlist | **Required:** changed Notebook in the selected final runtime, real candidates, checkpoint continuity and in-Kaggle debug |
-| VK-002 | DRAFT | VK-001, SCREEN-001 | Authorized bounded comment/nested-reply reads only for positively screened posts | **Required:** changed Notebook in the selected final runtime, real authorized read, exact IDs/pagination and debug/readback |
-| DRAFT-002 | DRAFT | DRAFT-001, SCREEN-001, VK-002, FIOO-008, INT-001 | Persist separate post and exact-comment reply drafts plus owner review | **Required:** real post/comment/RKB evidence in the selected final runtime, persistence and review output debug/readback |
-| PROD-001 | DRAFT | INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002, DRAFT-002 | Final repeatable product acceptance | **Required:** selected final kernel; at least two sequential changed/real cycles and independent readback |
+| RUN-001 | READY | Existing Main monitor kernel and exact current source/version readback | At least 10 fresh distinct monitor/crawler diagnostic runs across three windows; produce a per-run empirical baseline | **Required:** official terminal Kaggle operations, exact Notebook/source pins, logs, raw same-run output/checkpoint hashes and independent readback. Unchanged source is allowed only for this diagnostic measurement, not code acceptance. |
+| METRIC-001 | DRAFT | RUN-001 multi-run sample | Validate stage counters, units, denominators, logical/physical counts, errors and freshness against raw same-run evidence; create narrow child tasks for proven instrumentation defects | **Required:** independently derive counts from real Kaggle outputs and reproduce any discrepancy in the runtime. |
+| TUNE-001 | DRAFT | RUN-001 + METRIC-001 | Controlled comparison of existing monitor/crawler settings; change only parameters supported by repeated measurements, or evidence-backed NO_CHANGE | **Required:** changed exact-SHA Notebook, official push/run, in-Kaggle debug and independent output/checkpoint readback for every adopted setting. |
+| INT-001 | DRAFT | PIPE-001 owner selects one supported final kernel and exact source/input pins; PG-001 plus monitor/CLI/OpenCode contracts | Converge Dataset/PostgreSQL/shared CLI/native OpenCode with monitor in one runtime | **Required:** changed Notebook in exact selected kernel; real Dataset/PG/CLI/OpenCode debug and readback. |
+| FIOO-008 | DRAFT | FIOO-001/005, INT-001, FIOO-002/003 | Two independent live Gemini/Gemma native same-turn results through existing controller and CLI | **Required:** selected final kernel, two real provider turns, controller accounting, in-Kaggle debug and output readback. |
+| EXP-002 | DRAFT | EXP-001, EXP-003, INT-001, FIOO-008 | Paired three-path calibration on same authorized 30-50 verified posts (or fewer if stricter controller limits require it) | **Required:** selected final kernel, real three-caller generations, cost/error ledger, false-negative audit and readback. |
+| SCREEN-001 | DRAFT | INT-001, FIOO-008, EXP-002, monitor baseline | Persist the positive-only, evidence-backed original-post candidate registry | **Required:** selected final kernel, real candidates, idempotent checkpoint continuity, actual RKB provenance and in-Kaggle debug/readback. |
+| VK-002 | DRAFT | VK-001, SCREEN-001 | Read comment/nested-reply context only for positive candidate posts; attach exact IDs/text/pagination to parent candidate | **Required:** selected final kernel, actual authorized read, exact IDs/pagination and debug/readback. |
+| PROD-001 | DRAFT | RUN-001, METRIC-001, TUNE-001, INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002 | Final repeatable single-runtime candidate-registry product acceptance | **Required:** at least two sequential integrated cycles, same-run outputs/checkpoints, positive-only comment reads, exact metric denominators and zero writes. |
 
-These successor packets are not automatically READY. Do not start FIOO-008 until controller eligibility and INT-001 runtime inputs are proven; do not start EXP-002 until its corpus and all live callers are available; do not start VK-002 until VK-001 and the positive-screen gate pass; do not start DRAFT-002 until the exact post/comment contracts and inputs exist. RKB-INT-001 is registered DRAFT and must not be dispatched as an implementation before PIPE-001's architecture result is reviewed and its exact source/runtime inputs are pinned.
+RKB-PIPE-002 is SUPERSEDED by the accepted one-runtime design. RKB-DRAFT-001, RKB-DRAFT-002 and RKB-LIVE-001 are SUPERSEDED by this owner scope correction. Do not dispatch, implement or treat them as dependencies. Their historical packets and attempt IDs remain preserved.
 
-## Mandatory Kaggle real-debugging
+## Mandatory Kaggle execution and real-debug policy
 
-- **Production target: one kernel explicitly selected by PIPE-001 sponsor.** Main 154177798 is the first candidate to assess; PG Lab 155273942 is the proven retrieval baseline. INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002, DRAFT-002 and PROD-001 require actual Kaggle execution in the selected runtime wherever they change or accept runtime behavior. A candidate is not accepted by local tests, a notebook build, a provider COMPLETE status or a PR.
-- **PG Lab 155273942:** retain as temporary baseline/debug accelerator. Its existing Dataset/PG/CLI/OpenCode receipts are reusable evidence for components and regression comparisons. It becomes a final runtime only if the PIPE-001 sponsor explicitly selects it and the entire monitor/crawler product is integrated there.
-- For every runtime-delivery task: use a genuinely changed exact-SHA-pinned Notebook, official DevCoveer/Kaggle push receipt, follow that same operation to terminal, debug the actual failing stage inside Kaggle, capture the inner result/logs/output artifacts, and independently read back the same-run outputs and checkpoint. Record Notebook SHA-256, Dataset input identity, kernel/run/operation IDs, output names/bytes/SHA-256, request/invocation IDs, actual passage/source IDs/pages and controller usage/accounting. Do not use a numeric Kaggle version field as a prerequisite. No-op push/run does not count.
-- DevCoveer mock/fixture tests are supporting evidence only; they never replace actual runtime behavior and readback in the PIPE-001-selected kernel.
+- **Component measurement now:** RUN-001 is intentionally independent of final kernel selection. It uses existing Main monitor kernel 154177798 to gather repeated real operational observations. A run with the existing unchanged Notebook may count as a diagnostic measurement only if it has a fresh official Kaggle run/operation ID, terminal state and independently read back same-run artifacts. It never counts as a code change, integration proof or final acceptance.
+- **Final product:** one kernel selected by the PIPE-001 owner decision. Main 154177798 is the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline. INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002 and PROD-001 must run in that selected runtime wherever runtime behavior is changed or accepted.
+- For each runtime-delivery change: use a genuinely changed exact-SHA-pinned Notebook, official DevCoveer/Kaggle push receipt, follow that operation to terminal, debug the actual failing stage inside Kaggle, and independently read back the same-run outputs/checkpoint. Capture Notebook SHA-256, Dataset identity, kernel/run/operation IDs, logs, output names/bytes/SHA-256, request/invocation IDs, actual passage/source IDs/pages and controller usage/accounting. Do not require a numeric Kaggle version metadata field.
+- DevCoveer mock/fixture tests are supporting evidence only; they never replace actual Kaggle runtime behavior and readback.
+- Respect configured VK/API rate limits, existing zero-cost/shared-controller policy, no DB writes, no VK writes and no raw-secret exposure. Never fabricate an observation or convert inaccessible output into zero.
 
 ## Invariants
 
-One final production runtime in the exact kernel selected by PIPE-001 sponsor; one Dataset-backed read-only PostgreSQL data plane in that runtime; one provider-neutral RKB CLI; existing retrieval implementation; exact three-field CLI request (query, source_ids, invocation_id). Required callers are OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent; Gemini Live is optional. Existing shared Google controller only. UR-025 immutable. Preserve uncertain positives and item-local failures. Comment reads only after a positive screen. Reply drafts bind to exact comment/thread IDs. Review-only product: VK writes=0, DB writes=0, raw secrets exposed=0. No local Dataset copy to DevCoveer, permanent second PG-Lab data plane, Main→PG-Lab bridge, MCP/HTTP/socket transport, second DB, queue, daemon or service.
+One final production runtime in the exact kernel selected by the PIPE-001 owner; one Dataset-backed read-only PostgreSQL data plane; one provider-neutral RKB CLI; required callers are OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent; Gemini Live optional. UR-025 is immutable. Negative/uncertain posts stay in audit and never enter the positive candidate registry or trigger comment reads. Comments are fetched only after a positive registry entry exists. The positive candidate registry is the product output. ChatGPT processing of that registry, comment/reply generation, draft records, review UI and VK publication are outside scope. VK writes=0, DB writes=0, raw secrets exposed=0. No permanent second data plane, bridge, MCP/HTTP/socket transport, second DB/CLI/controller, queue, daemon or service.
 
 ## Dispatch and completion
 
-- Existing active roots PIPE-001 and the blocked/source-boundary roots EXP-001, EXP-003, VK-001, DRAFT-001 and FIOO-001/005 retain their exact independent ownership and attempt history. Do not duplicate their live jobs or repeat closed reads.
-- The new INT-001 implementation packet remains DRAFT until its architecture/source/runtime inputs are accepted. No new Launcher job is justified in this window; launching it now would create an implementation task whose target/source bundle is not yet pinned.
-- When a complete implementation packet becomes READY, use one immediate task-specific ChatGPT Launcher start on device desktop/Mayak in that same window; never future-date a preclaimed task. Use a unique request ID and do not self-execute the implementation child.
-- Product completion requires PROD-001's real Kaggle execution in the PIPE-001-selected final runtime, at least two sequential normal cycles and independent readback, not task counts, mocks, PRs or provider status.
-
-
-### PIPE-001 sponsor reconciliation — 2026-12-30
-
-The end-to-end architecture deliverable is accepted and RKB-PIPE-001 is DONE. The final kernel is still deliberately unselected: Main 154177798 owns the monitor; PG Lab 155273942 proves Dataset/PostgreSQL/shared CLI/OpenCode, but no existing receipt proves either kernel can host the entire product. INT-001 remains DRAFT until one supported target and exact inputs/source revisions are evidenced. PIPE-002 is SUPERSEDED because a cross-kernel handoff is not part of the single-runtime design.
-
-The remaining graph is conditional, not a second architecture project: INT-001 → FIOO-008 and EXP-002 → SCREEN-001 → VK-002/DRAFT-002 → PROD-001, with EXP-003→EXP-001, VK-001 and DRAFT-001 as explicit input gates. See the accepted PIPE-001 packet for all fifteen stage and acceptance contracts.
+- RUN-001 is an analysis-only `INVESTIGATION` and is READY now. The next eligible recurring window must execute/reconcile a fresh real Kaggle diagnostic run, not merely write a plan, check provider status or request another task.
+- METRIC-001 remains DRAFT until there is a real multi-run sample. TUNE-001 remains DRAFT until RUN-001 and METRIC-001 provide validated baseline metrics.
+- When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
+- Product completion requires PROD-001's actual two-cycle run and independent readback in the PIPE-001-selected final runtime, plus the separately accepted empirical operating chain. Task count, stale output, mocks, PRs or provider status are not completion.
