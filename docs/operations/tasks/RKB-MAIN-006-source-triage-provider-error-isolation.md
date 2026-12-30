@@ -4,7 +4,8 @@
 **Problem Key:** `main.source-triage.provider-error-isolation`  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0 — Main is the production monitor/crawler and must preserve a completed, resumable cycle when one model decision is unavailable.  
-**Status:** IN_PROGRESS — the former Source Handoff schema blocker is resolved; the request-keyed desktop child has started and posted a task-specific claim. Global Driver remains the sponsor for candidate review and Main runtime acceptance.  
+**Status:** DONE — sponsor accepted source-triage error isolation after the same changed Main `/42` completed. The previously failing source owner `2443721` is recorded as `review` / `opencode_provider_unavailable`; 20 source triage attempts completed with `source_triage_errors=0`, and the inner run reached `cycle_complete`. The distinct post-triage guard is tracked/accepted in RKB-MAIN-007. Dataset/PG startup does not substitute for the still-open native RKB same-turn proof under INT-001.
+
 **Role sponsor:** Global Driver (Main Notebook integration, run ownership and acceptance).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -176,3 +177,10 @@ Correct selector contract: use `project="rkb-comment"` for `kaggle_cli` account/
 Successful read-only source receipt: `kaggle_cli(project="rkb-comment", argv=["kernels","pull","zigomaro/rkb-vk-comments-monitor/40","-p","/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree"])`; executable `/home/dev/.local/bin/kaggle`; exit code 0; `timed_out=false`; stdout identified the exact handoff destination; stderr empty. Notebook `rkb-vk-comments-monitor.ipynb`: 412,537 bytes, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Slack child result/readback: `1798655065.872599`. No Kaggle push/run, provider request, DB/Dataset/VK mutation occurred in this source-read operation.
 
 Future diagnosis rule: do not label a DevCoveer selector-validation error as a Kaggle/API/authentication/region outage. Record whether the wrapper invoked the CLI (provider/executable reached) before assigning the failure to Kaggle.
+
+## 2026-12-30T20:06Z — Sponsor acceptance from Main /42
+
+- Same exact changed Main kernel 154177798 /42, Notebook SHA-256 8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d, completed terminally. Inner run rkb-vk-monitor-20261230T193456Z reached status=complete, stop_stage=cycle_complete, errors=0.
+- The prior failing source callback item is explicitly reproduced in the audit: source owner 2443721, decision=review, reason=opencode_provider_unavailable. The receipt records source_triage_attempted=20, source_triage_assessed=20, source_triage_errors=0, sources_reviewed=14, sources_included=3, sources_excluded=3.
+- Audit SHA-256 a2bb09a8f1d5144cbebc44cc3a9ca8e25cbf2ff6c301b4c787ed6edf00b3970b; run receipt SHA-256 c674a20ff703324771e11569c4a70ca71aee48f71e206fcdca8856b6442eeec4. This satisfies MAIN-006's distinct source-callback runtime discriminator after MAIN-007 integration. No /41 retry or additional run.
+- Remaining product blocker is not this callback: the same run's native OpenCode RKB adapter live test invoked rkb_search and returned TimeoutError, evidence=[]; live test failed while mock same-turn test passed. Preserve INT-001/FIOO as open.

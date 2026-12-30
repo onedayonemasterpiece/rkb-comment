@@ -1,3 +1,27 @@
+## CURRENT OVERRIDE — 2026-12-30T20:06Z — Main /42 COMPLETE; MAIN-006/007 accepted; live RKB same-turn still failing
+
+Active Slack root C0C8RT9JB2P / 1798653918.246599. Current recurring comments window/job 3fe67224-4364-4e5e-ada3-03fc63467fad; lane comments; Global Driver only; START/TASK CLAIM Slack 1798660575.593139. PG Steward remains relinquished at 1798654351.165249; FIOO remains relinquished at 1798659403.118939; FQO has no fresh current claim. Do not bundle those roles into this Global Driver result.
+
+Main kernel 154177798, exact changed Notebook /42, candidate Notebook SHA-256 8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d; metadata SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed. Official CLI status (project=rkb-comment, profile zigomaro) returned KernelWorkerStatus.COMPLETE, exit 0, timed_out=false; same-version output download returned exit 0. Do not repeat, cancel or re-push /42.
+
+Inner run rkb-vk-monitor-20261230T193456Z: status=complete, stop_stage=cycle_complete, errors=0, blocked=0. Exact readback:
+- run-receipt.json: 26,403 B, SHA-256 c674a20ff703324771e11569c4a70ca71aee48f71e206fcdca8856b6442eeec4.
+- triage-audit.json: 104,659 B, SHA-256 a2bb09a8f1d5144cbebc44cc3a9ca8e25cbf2ff6c301b4c787ed6edf00b3970b.
+- checkpoint-integrity.json: 396 B, SHA-256 5e8d911f4d90841bc59e22ce7de8afcac700ffa1d3df4915c0aad49ee56086b1.
+- pg_direct_open_receipt.json: 5,120 B, SHA-256 415d86e244085ba5c18626a2d1dba5688a83f6e33a05faa5ff8fed0cfd8a747c.
+- rkb_opencode_native_tool_receipt.json: 5,292 B, SHA-256 b36c3b4e1826aeda3996a205fffea43e37be96d05557173868fd16934f64c2d1.
+- rkb-vk-comments-monitor.log: 23,829 B, SHA-256 7fc4343a6edc208a485d97ea22c34595601061b9834e27a912abb5a9c91da73a.
+
+Accepted task results: Main-007's previously failing post 362951 is present in same-run audit as decision=review, reason=opencode_provider_unavailable; 28/28 post decisions are review, and the inner cycle completed. Main-006's previously failing source owner 2443721 is present in same-run audit as decision=review, reason=opencode_provider_unavailable; source triage attempted/assessed 20 and had zero errors. Both distinct P0 source/post isolation tasks are moved to DONE in their packets; update the canonical index in a separate guarded commit once the current EXP-006 lifecycle writer has released it.
+
+Checkpoint receipt reports vk-monitor.sqlite3 output bytes 3,203,072 and SHA-256 10178de2efa2f66f766eb8d5ee00d98025158f108e78bcdc6feea03da206d7f6; restored input 2,936,832 B / SHA-256 2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd. Direct local hash/stat probes on the downloaded DB artifact returned secret_path; no policy bypass. Use the same-run integrity receipt as authoritative output evidence.
+
+Metrics: 28 new posts; 95 samples fetched (60 profile / 35 community); 13/13 profile and 7/7 community sample completions; zero sample errors; 28 wall pages, 2,513 wall items fetched, 38 skipped; profile pending 344→331, community pending 53→46; monitored profiles 103→104, monitored communities 137→139. Candidate count 0, candidate queue 50→50, no posts/comments sent.
+
+Main /42 also attached Dataset zigomaro/rkb-pg-checkpoints, opened PostgreSQL 17.11, read-only SQL exit 0 / 83 rows, default_transaction_read_only=true, TCP disabled; DB/Dataset writes 0. But live RKB result is not accepted: native tools.rkb_search call invocation c6f81730-4ef6-4973-ae57-024892510898 returned TimeoutError, status=unavailable, evidence empty; live adapter test failed (1 of 2; mock passed). Same-turn passage ID c44b4edc-c544-5fe9-9d42-ad578af43485 was not returned by the live call. Run receipt has rkb_native_live_turn=null, native call/evidence counts 0, RKB search requests 0. INT-001/FIOO remain open and must own the live shared-CLI/model-turn bottleneck; no new model/provider probe or Main rerun is authorized by this evidence alone. Overall goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T19:33Z — Main /42 exact operation RUNNING; no saved log/output
 
 Active Slack root C0C8RT9JB2P / 1798653918.246599. Current recurring comments window/job 83080677-6c0f-4c5f-b73e-d70e9df33832; Global Driver has now relinquished in its RESULT. Previous current override (19:30Z) records the MAIN-007 candidate, source/test receipts and the single authorized push. No new task/job/workspace was created.
