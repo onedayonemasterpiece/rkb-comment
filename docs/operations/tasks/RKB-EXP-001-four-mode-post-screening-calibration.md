@@ -1,3 +1,20 @@
+## CURRENT OWNER CORRECTION — 2026-12-30 — corpus is a product-generated pre-filter output
+
+The latest owner directive in the active RKB Comments thread (Slack `1798639828.201149`, 2026-12-30T14:10:28Z) supersedes every lower instruction in this packet that asks the owner to supply a pre-existing gold-corpus export.
+
+The 30–50 consecutive original posts are a **product output**. They must be captured through the ordinary authorized Main monitor/crawler path, not provided manually as a prerequisite. The complete consecutive sequence must be captured **before any screening/filter**, then have the screening decisions attached. A positives-only shortlist cannot form the calibration corpus because it excludes the negatives/uncertain cases needed to measure false negatives and recall.
+
+Consequences for this task and its graph:
+- The gold-label, adjudication, common three-caller protocol, denominator, paired comparison, request budget and stop rule are specified in the protocol addendum below. Keep this analytical work independent of corpus-production/runtime ownership.
+- `RKB-EXP-003` must trace whether the target community is in the existing Main source registry and what the current crawler captures/persists; identify the earliest missing link in source inclusion → pre-filter original-post capture → durable full-text/provenance persistence → contiguous sequence/cursor receipt → later attachment of screening decisions. Stop repeating Library inventories and do not request an owner export.
+- If the existing path does not preserve the required pre-filter sequence, EXP-003 must define the smallest missing capture/export prerequisite with a testable acceptance contract, linked to INT-001 and the existing owner/sponsor roles. No Main Notebook, kernel or runtime write may overlap the active INT-001 child; prepare and qualify the independent design now, then sequence any implementation after that writer releases the Main scope.
+- Current admissible denominator remains **0/30–50** until an actual contiguous pre-filter sequence is produced and read back with native IDs, full text, permalink, timestamps, source receipt, page/cursor continuity and provenance. Do not treat the existing 4-item positive outbox, TeleMax snippets, RKB-only records or post-filter candidates as the gold sample.
+- The paired live comparison also remains dependent on INT-001 and the separately accepted OpenCode, standard Gemini and hosted Gemma same-turn paths through the existing controller. No model request is authorized by this protocol addendum.
+
+**Status interpretation:** EXP-001 remains `BLOCKED` for live paired execution only. The missing corpus is not an owner-controlled gate; it is an unfinished producer deliverable in EXP-003. The earlier packet text requiring an owner-provided export/receipt is superseded by this correction. No VK read/write, provider call/spend, SQL/DB/Dataset write, secret read, threshold change or UR-025 change is authorized or performed here.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2026-12-30 — three required text paths; Gemini Live optional
 
 The mandatory calibration paths are OpenCode native tool, standard Gemini GenerateContent and hosted Gemma GenerateContent. Compare these three on the same verified consecutive 30–50-post gold corpus. Gemini Live is optional research only and is outside this P1 task's mandatory completion/selection decision; if included, report it as a separate exploratory arm. This correction supersedes older four-mode wording below. The ≤50 actual model-generation request ceiling and all stricter existing controller policy remain unchanged. This investigation itself makes no live provider calls.
