@@ -65,3 +65,17 @@ RKB-EXP-002 (paired three-required-path live calibration) must remain DRAFT unti
 - VK access audit: docs/research/2026-12-22-vk-access-audit.md.
 - Current VK read-boundary audit: docs/operations/tasks/RKB-VK-001-post-qualified-comment-thread-scan.md.
 - Main output evidence: receipt SHA-256 ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3; triage SHA-256 59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd; preview-outbox SHA-256 3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce.
+
+## Existing Library source-discovery check — 2026-12-30
+
+A bounded read-only search was performed against the existing user Library because this task's only permitted source is a pre-existing, already-authorized owner export/receipt. No VK/provider/API access or alternate source discovery was performed.
+
+- Search scope: Files Library only (`scope.surfaces=["library"]`); no conversation-only files were searched.
+- Search batch 1 (3 semantic queries; `top_k=10`): (1) “30–50 consecutive original VK posts from «Это Кёниг, детка!» with exact wall permalinks native owner_id post_id original text and sequence manifest”; (2) “owner-supplied authorized VK export or read receipt for the community Это Кёниг детка, contiguous post sequence”; (3) “verified_post gold corpus JSONL manifest permalink text_original vk_owner_id vk_post_id”. Ten ranked results returned; `next_cursor=null`, no warnings.
+- Search batch 2 (3 exact-name/schema queries; `top_k=15`): (1) “Это Кёниг, детка! VK оригинальные посты полный текст permalink экспорт последовательность”; (2) “verified_post vk_owner_id vk_post_id VK corpus”; (3) “Это Кёниг wall permalink text_original original posts”. Ten ranked results returned; `next_cursor=null`, no warnings.
+- Result assessment: neither batch surfaced a corpus/export/receipt containing the required consecutive target-community originals and sequence manifest. Returned results were unrelated historical/code/media artifacts. No result was opened or materialized as a candidate corpus, because none matched the required artifact identity.
+- Evidence limit: these were semantically ranked Library search results, not a byte-level or exhaustive inventory of all Library content. The absence of a match in these result sets does not prove that no artifact exists elsewhere or outside the indexed/searchable Library.
+- Admission count and lifecycle: no source rows were received or validated in this check; admitted `verified_post` count remains **UNKNOWN for this search**, and the previously established canonical evidence baseline remains 0 qualifying records. No record was promoted. Task remains `BLOCKED`; registry status is unchanged.
+- Exact unblock condition remains: the owner supplies one pre-existing, already-authorized export/receipt with 30–50 consecutive target-community originals plus sequence manifest and all per-post schema fields. No new VK read, provider discovery, login, token or alternate route is authorized by this result.
+
+No file was materialized, no JSONL corpus was created, and no tests or code/runtime operations were run. VK/provider/DB/SQL/Kaggle actions and writes: 0. Secret reads: 0. PR merge/deployment: 0.
