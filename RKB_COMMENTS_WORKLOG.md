@@ -7036,3 +7036,10 @@ Do not retry jobs b30c9d0f... or 08e34731... and do not create a new workspace. 
 ## 2026-12-30 18:15Z — Launcher fallback delivery for RKB-MAIN-006
 
 The continuation job 08e34731-6a62-4c02-829f-dd4ff60ab027 was proven not sent: old child chat unavailable, blank composer, no user/assistant messages. Launcher generated fallback job cd9b37fa-9d9d-495f-b234-232e99c47c45, fallback_of 08e..., sent/delivered at 2026-12-30T18:15:15.839Z to new chat 6b354a2a-b910-83eb-ba0e-ebb88e7bc9da, claimed at 18:14:35.808Z, execution initially awaiting_confirmation. Slack active root 1798653918.246599 message 1798654524.921769. This is the same task/workspace key rkb-main006-source-error-isolation-20261230-2005z-02 and same handoff src_4f630545e72be8671d0debc8; do not retry predecessor jobs or stage another workspace. No source pull/edit/test confirmation at this entry. No runtime/provider/DB/Dataset/VK side effect. goal_done=false.
+
+
+## 2026-12-30 18:16Z — exact Main /40 Notebook hash read back from child handoff
+
+Read-only parent probe of handoff src_4f630545e72be8671d0debc8 (selector handoff:src_4f630545e72be8671d0debc8) observed one new untracked file rkb-vk-comments-monitor.ipynb, 412,537 bytes. file_sha256 read at 2026-12-30T18:16:27.430677Z returned SHA-256 111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02, changed_during_read=false. This matches the earlier exact /40 candidate. git_state at 18:16:18.463800Z: detached HEAD 24621c54f1a93e7f1a3f88069327a2bf990e7371; tracked digest 0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3; no staged/unstaged tracked modifications/conflicts; one untracked Notebook. Child owns edits; parent did not mutate the file. Slack active root source-pin readback message 1798654603.727959.
+
+Current fallback child job cd9b37fa-9d9d-495f-b234-232e99c47c45 / chat 6b354a2a-b910-83eb-ba0e-ebb88e7bc9da model started 18:15:19.942Z; still no diff/test result. No Kaggle push/run, provider, DB/Dataset/VK mutation. goal_done=false.
