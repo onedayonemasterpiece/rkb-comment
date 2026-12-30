@@ -6997,3 +6997,20 @@ RKB-MAIN-006 new child delivery transition:
 - Exact request_id/workspace_key rkb-main006-source-error-isolation-20261230-2005z-02; base 24621c54f1a93e7f1a3f88069327a2bf990e7371; isolated handoff src_4f630545e72be8671d0debc8; stage op op_8976ccc81fcbcca04ab9a547. No code change/test receipt yet when recorded. Parent sponsor window/job 21456fe4-2f2b-4d94-bb06-4da67bedc7ef retains Global Driver integration/Main runtime ownership, other roles remain separate.
 
 Durable refs after thread handoff: registry commit 03c5d562527c0c9c47a160d2ce33957464c5baa0 / blob b9340d32a9df2dce8df7cd93f150b300911d3813; packet commit 4393776ee0e11986ed1f38c76f14324fdf773f19 / blob 942de5a7ab0b5fc8b7a86c8399364fc032127d16; first current Handoff override commit d82c0eb58c9e4acde91b61f36aa936f034973d80 / blob cc5a5af8a78f2db172d62a6df879feffc08d6979. Previous child attempt remains preserved; no overlapping workspace takeover beyond the new handoff, no Kaggle/provider/DB/Dataset/VK side effect. Product outcome remains open; goal_done=false.
+
+
+## 2026-12-30 18:12Z — RKB-MAIN-006 child source-read blocker resolved via official Kaggle CLI -p
+
+Original child job b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7 returned model_status=blocked at 18:08:12.105Z before source pin/edit; summary cited Kaggle CLI rejecting handoff selector. The new handoff remained clean at base 24621c54f1a93e7f1a3f88069327a2bf990e7371, with no Notebook bytes or code/test changes.
+
+Parent verified the official DevCoveer Kaggle CLI no-side-effect help invocation:
+- project=rkb-comment, argv=["kernels","pull","--help"], resolved profile zigomaro, executable /home/dev/.local/bin/kaggle, exit code 0.
+- Supported CLI output argument: -p / --path PATH.
+Parent decision posted at active Slack C0C8RT9JB2P/root 1798653918.246599, message 1798654251.115669. Use the same CLI tool with project=rkb-comment for profile routing and explicit -p absolute destination /home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree to pull only zigomaro/rkb-vk-comments-monitor/40. This is source-code retrieval only, not a kernel mutation. All later probes/reads/writes/tests/Git remain on exact project selector handoff:src_4f630545e72be8671d0debc8. Do not pull dataset/database/output artifacts or use an alternate destination. If this path fails, stop and return the exact error.
+Exact current devserver-simplicity skill was fetched from upstream main, blob dbc6271eecf2ba12a261bdcf6f009424cc432412.
+
+Same child/chat continuation:
+- Original implementation attempt remains request/workspace key rkb-main006-source-error-isolation-20261230-2005z-02, handoff src_4f630545e72be8671d0debc8, job b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7, chat 6b3547b0-4d30-83eb-9ca4-89d8691dee9e.
+- Continuation job 08e34731-6a62-4c02-829f-dd4ff60ab027, request rkb-main006-kaggle-pull-path-20261230-2015z-01, claimed 18:11:31.579Z but execution not_started and preloaded into durable local Chrome queue; not a delivery confirmation.
+- Child task claim/CHANGE START remains 1798653906.127749 / 1798653907.728349; sponsor decision/heartbeat messages are linked in active root above. The new continuation prompt directs child to post further heartbeat/result in current root 1798653918.246599.
+No Notebook bytes/hash, code edit, test receipt, Kaggle push/run, provider request, DB/Dataset/VK mutation or deploy is claimed. Parent remains Global Driver sponsor; other roles remain separate; old attempt is preserved; goal_done=false.
