@@ -571,3 +571,12 @@ The strongest counterargument is that this may have been a one-time catch-up aft
 ### Next observation
 
 For the next completed task-goal result visible in the active thread, record the exact message count, oldest/latest timestamps and whether the read was incremental from a prior watermark. Reopen this signal as a systemic issue only if a second independent full-history read occurs without a concrete migration/recovery need, or if a deterministic prompt step is shown to require it. No task-goal prompt edit is justified by this single observation; the existing ORG-001/H1 evaluation gate remains independent and unfinished.
+
+
+### ORG-001 / H1 evaluation counter reconciliation — 2026-12-30T20:56:27.925Z
+
+The earlier ORG-001 section's **1/3** counter is superseded by the append-only Worklog Entry 0021, which recorded **2/3 qualifying post-change exposures**. The second exposure is task-goal job `c7c40a98-e60b-42d8-9575-81582dc1a737`: it explicitly parked the active, separately owned Main `/42` operation and executed the independent EXP-006 fixture-integrity test instead (task result Slack `1798660688.913679`; exact pytest operation `op_0bd436a4517c14ce705e8771`, exit 0, 1 passed). It did not take over Main, wait on it, or duplicate its operation.
+
+This review increment adds **zero** further H1 exposures. Job `34bf9da7-fd36-4978-bf0d-512f83e76e26` closed with no task passing both gates and no active-runtime pivot decision; `fc207228-2a4d-40ae-8c2d-2b9814a2cc42` remained active; `07f56614-a42c-4d57-9328-29feeecc2620` had no task-specific terminal result in the authorized active thread; and `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4` was only claimed/preloaded. These are not qualifying H1 exposures.
+
+**Current H1 disposition:** INCONCLUSIVE / PENDING at **2/3**. Retain the 2026-12-30T11:27:41.937Z correction; do not claim success or revert. No task-executor prompt edit is made in this review.
