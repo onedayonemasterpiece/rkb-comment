@@ -5,7 +5,7 @@
 **Normalized problem:** It is unknown whether a Gemini Live session produces better or more useful reviewable comment drafts than standard text generation once the RKB passages are already available.  
 **Task type:** INVESTIGATION  
 **Priority:** P2  
-**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — optional feasibility/evaluation study awaits scheduled executor  
+**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
 **Role sponsor:** Global Driver (product choice); FIOO is a read-only technical collaborator for existing Live/controller behavior  
 **Parent:** RKB-DRAFT-001 / RKB-PIPE-001  
 **Related task:** RKB-FIOO-006 (post-screening Live route; separate active packet and executor—do not duplicate or edit it)  
