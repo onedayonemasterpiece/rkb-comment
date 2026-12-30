@@ -98,3 +98,24 @@ This is additional read-only evidence from the prior pinned Main candidate, not 
 Old child attempt `31b29bb7-3f53-46ba-9c40-29964880b01f` / chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7` last substantive report `2026-12-30T17:42:12.283Z`; after exact handoff/process verification it is stale for task ownership. Preserve old workspace `src_6990858ac94ddb5de9918270` and all its untracked candidate/diagnostic files untouched. Do not merge any candidate until sponsor review.
 
 New immediate implementation attempt: request_id/workspace_key `rkb-main006-source-error-isolation-20261230-2005z-02`; exact default-main base `24621c54f1a93e7f1a3f88069327a2bf990e7371`; handoff `src_4f630545e72be8671d0debc8`; stage op `op_8976ccc81fcbcca04ab9a547`; Launcher job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` was queued at `2026-12-30T18:03:49.226Z` (delivery/model start and child task claim still pending at this packet revision). Parent recurring window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef` holds Global Driver sponsor responsibility only; PG Steward, FIOO and FQO are not transferred. Parent owns Main integration and all push/run/readback decisions. No Kaggle/provider/DB/Dataset/VK side effect or code change is claimed. Product goal stays open.
+
+
+## 2026-12-30 18:12Z — child delivery blocker and sponsor-resolved source-read path
+
+The first child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` returned `model_status=blocked` at `2026-12-30T18:08:12.105Z`, before it pinned the Main Notebook or edited/tests anything. Exact summary: Kaggle CLI rejected the `handoff:` project selector; the child's `kaggle_profiles` lookup returned Unknown tool; new handoff remained clean at base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, no candidate Notebook, no code/tests. This was an interface mismatch, not a product/runtime incompatibility and not a reason to request owner permission to change selector scope.
+
+The Global Driver sponsor verified official DevCoveer CLI syntax in this window:
+- Safe help command through `mcp__Codex_DevCoveer__kaggle_cli`, `project=rkb-comment`, argv `kernels pull --help`: resolved profile `zigomaro`, executable `/home/dev/.local/bin/kaggle`, exit code 0.
+- Help confirms `kernels pull` accepts `-p / --path PATH` as its explicit destination folder.
+- Sponsor decision at active Slack root `1798653918.246599`, message `1798654251.115669`: invoke official CLI with normal `project=rkb-comment` solely for account routing (which resolves zigomaro), while passing the exact absolute handoff worktree path as `-p`. This is a read-only source acquisition into the isolated handoff, not a Kaggle kernel mutation:
+  `kernels pull zigomaro/rkb-vk-comments-monitor/40 -p /home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree`.
+  Do not fetch Dataset/DB/output files or use another destination. All subsequent project probes/reads/writes/tests/Git continue exclusively on `handoff:src_4f630545e72be8671d0debc8`; verify the protected shared checkout stayed unchanged. If this CLI command fails, stop and report exact error without alternate destination.
+- The exact skill was independently read from current upstream default main: blob `dbc6271eecf2ba12a261bdcf6f009424cc432412`.
+
+The same implementation child/chat is continued, with no new handoff or implementation request key:
+- Original child Launcher job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7`, chat `6b3547b0-4d30-83eb-9ca4-89d8691dee9e`, task request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`.
+- Continuation Launcher job `08e34731-6a62-4c02-829f-dd4ff60ab027`, continuation request `rkb-main006-kaggle-pull-path-20261230-2015z-01`, same chat and handoff. Status at 18:11:31.579Z was `claimed`, execution `not_started`, preloaded to durable local Chrome queue; this is NOT delivery confirmation. Do not create a duplicate while queued.
+- Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`; sponsor decision `1798654251.115669`, sponsor continuation heartbeat `1798654278.996309`.
+- No candidate Notebook bytes/hash, callback re-pin, code edit or regression receipt exists yet. The initial handoff was clean/no changes at `2026-12-30T18:07:19.757535Z`, base SHA above, tracked digest `0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3`.
+
+Parent remains Global Driver sponsor and owns review/integration/Main push/run/readback. PG Steward, FIOO and FQO are not transferred. Old child/handoff `src_6990858ac94ddb5de9918270` remains preserved. No code/test, provider request, Kaggle push/run, DB/Dataset/VK mutation, PR, merge or deploy is claimed. Product goal stays open; `goal_done=false`.
