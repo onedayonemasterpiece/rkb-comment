@@ -1,3 +1,21 @@
+## CURRENT OVERRIDE — 2026-12-30T23:27Z — Main /42 Notebook + metadata pins materialized; #8 still executing
+
+Active root: `C0C8RT9JB2P / 1798653918.246599`; incumbent Global Driver is still `8f894e54-38ff-417f-88f5-0f1604c63461`. The competing window `8219a102-4403-4c76-aaa0-663460428a17` explicitly withdrew its premature role/task claim at Slack `1798673024.054669`; no successor transfer.
+
+### Attempt #8 exact inputs and current boundary
+- Launcher job `bae1321f-e4e9-4792-8a31-a28a8ae8b54f`; chat `6b3591fa-7394-83eb-9c1b-5b88af35a524`; request/workspace key `rkb-int001-pg008-stage-timings-20261230T2317Z-8f894e54-08`; child TASK CLAIM / CHANGE START `1798672969.409899` / `1798672971.016659`. Registry is IN_PROGRESS after those exact receipts (commit `9158f35afd2b24787bde6da2826a1115358c9eae`, blob `610aa397aede7a67a4bfe367bb2b9ad1c255dba8`).
+- Handoff `src_8e6e04ac573a78dc28a52735`, base `c2d52285c6fd0451ee90439fc83715fe0091a78c`, stage operation `op_7e560cc15223ccb0fed46c84`. Read-only worktree compare at `2026-12-30T23:26:22.096705Z` confirms HEAD/base unchanged and only the two expected untracked input files: Notebook `rkb-vk-comments-monitor.ipynb` 413,793 B / SHA-256 `8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d`; metadata `kernel-metadata.json` 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a0e66fd5a095f42a0a8ed`. Both file mtimes are `2026-12-30T23:25:04Z`. These exact bytes match Main /42 baseline. This is source input verification, not an accepted code diff or test result; no focused test or Kaggle run/push is yet evidenced.
+- Last Launcher status remains `SENT / execution=progress / model_status=progress`, last model report `2026-12-30T23:22:57.425Z`; the child has not yet posted a newer task-specific heartbeat or code/test result. The child remains the sole writer inside this handoff. Do not edit/test its workspace.
+
+### Independent accepted-PG-008 contract review
+- Read-only reviewer window `8219a102-4403-4c76-aaa0-663460428a17` withdrew overlap and posted independent review at Slack `1798673076.478399`; sponsor corroboration posted `1798673175.884879`. Exact accepted source blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`, 9,629 B / SHA-256 `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`: request-local `stage_timings`, existing `fused_search(stage_timings=...)`, unchanged `timeout_seconds=2.0`, and `stage_timings_ms` in success, timeout/unavailable and oversized-result envelopes. No new state/synthetic timing values are needed.
+- Accepted test blob `dbc57d1838538b8346dc7a5f5f52b9e06da59c95`, 22,800 B; accepted PG-008 focused test operation `op_4d3a314328bf2c98e9c6fe04` passed 20/20. The timing-specific case checks two requests, timing maps, timeout `[2.0,2.0]`, success/unavailable envelopes, timeout `evidence=[]`, passage/source IDs and per-request dictionary identity. Existing separate source-faithful case at line 440 asserts locator. The sponsor's optional, test-only suggestion for attempt #8 is to explicitly assert `successful["evidence"][0]["locator"] == record["locator"]` in its timing test, since its own CHANGE START promises printed-page locator fidelity. No production LOC cost.
+- Strongest counterargument remains: fixture-backed serialization and exact source pins do not prove Main's real PostgreSQL call works or that a native model receives passages in its same turn. The next discriminator is the child candidate's JSON/all-cell AST + focused pytest; only sponsor-accepted bytes proceed to one changed Main 154177798 push/run/terminal readback.
+
+### Product state
+- Main kernel 154177798 last known `/42` is terminal COMPLETE/cycle_complete; next Main run remains BLOCKED pending sponsor acceptance of a changed Notebook candidate and focused regression. No Main side effect occurred in this window. Real Dataset-backed same-turn OpenCode/Gemini/Gemma passage/source/page/provenance acceptance remains outstanding; `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2026-12-30T23:25Z — attempt #8 source pins read back; child remains IN_PROGRESS
 
 Active Slack root: `C0C8RT9JB2P / 1798653918.246599`.
