@@ -46,7 +46,7 @@ PARALLEL ROOT WORK
   RKB-RUN-001 SUPERSEDED: the old unchanged-Notebook 10-run series was
       the wrong decomposition. Main v38 is preserved as a legacy in-flight
       observation only; it is not a qualifying product increment.
-  METRIC-001 READY: reconcile the already available v37 raw outputs and
+  METRIC-001 IN_PROGRESS: directly re-read/hash-verify the accepted v37 JSON outputs and Notebook source; the exact candidate→audit join and logical/physical denominator dictionary are now recorded, while the intermediate queue-after-claim meaning/checkpoint join remains UNKNOWN under an explicit secret_path read denial.
       Notebook instrumentation now; identify concrete counter/denominator
       defects or evidence-backed NO_CHANGE.
       |
@@ -101,7 +101,7 @@ Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FI
 | Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
 | RUN-001 | SUPERSEDED | Historical only; Main version /38 was pushed unchanged and remains a legacy in-flight observation | Repeat-only run series withdrawn; no arbitrary 10-run / three-window target | Preserve exact version/attempt history; it does not count as a value-bearing product increment. |
-| METRIC-001 | READY | Existing v37 raw outputs, accepted Notebook source and audit artifacts; /38 is supplementary only after terminal/readback | Reconcile stage counters, units, denominators, logical/physical grains and errors; create one narrow metric-instrumentation child only for a proven defect | Start from existing artifacts; any new run must test the concrete metric/instrumentation change or a named measurement hypothesis. |
+| METRIC-001 | IN_PROGRESS | Existing v37 raw outputs, accepted Notebook source and audit artifacts; terminal /38 output is preserved as supplementary observation only | Direct raw JSON/source reconciliation complete for accessible artifacts; checkpoint queue semantics and independent FQO review remain open; only create a narrow metric-instrumentation child for a proven defect | Do not launch an unchanged run; any future run must test a concrete changed metric/integration increment or named experiment. |
 | METRIC-002 | DRAFT | METRIC-001 proves exact field-level instrumentation defect and pins source | Implement the smallest counter/metric fix and verify actual raw-to-emitted reconciliation | **Required if warranted:** changed exact-SHA Notebook, official Kaggle run, in-Kaggle debug and same-run output/checkpoint readback. |
 | TUNE-001 | DRAFT | METRIC-001 validated metrics and one named existing parameter bottleneck/hypothesis | Controlled comparison of an existing monitor/crawler setting, or evidence-backed NO_CHANGE | Actual treatment change and justified control must use real Kaggle runs, in-Kaggle debugging and independent readback; sample size follows the experiment's variance. |
 | INT-001 | DRAFT | PIPE-001 owner selects one supported final kernel and exact source/input pins; PG-001 plus monitor/CLI/OpenCode contracts | Converge Dataset/PostgreSQL/shared CLI/native OpenCode with monitor in one runtime | **Required:** changed Notebook in exact selected kernel; real Dataset/PG/CLI/OpenCode debug and readback. |
@@ -128,7 +128,7 @@ One final production runtime in the exact kernel selected by the PIPE-001 owner;
 ## Dispatch and completion
 
 - RKB-RUN-001 is SUPERSEDED. Preserve the already-started Main version `/38` as a legacy observation; observe it to terminal once if needed, but do not launch another unchanged Notebook run.
-- METRIC-001 is READY and should reconcile the existing v37 raw artifacts and Notebook/source first. It determines whether metric instrumentation is already valid or what precise code change is needed; no new run is required just to begin this analysis.
+- METRIC-001 is IN_PROGRESS: accepted v37 raw JSON and Notebook source have been directly re-read/hash-verified, and v38 terminal evidence has been recorded as a supplementary observation. The candidate→audit join and logical/physical denominators are reconciled; the queue-after-claim/checkpoint interpretation remains UNKNOWN under the protected SQLite read boundary. No unchanged Kaggle run is authorized.
 - TUNE-001 remains DRAFT until METRIC-001 validates a specific existing parameter bottleneck and states a falsifiable treatment/control hypothesis.
 - When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
 - Product completion requires PROD-001's actual two-cycle run and independent readback in the PIPE-001-selected final runtime, plus the separately accepted empirical operating chain. Task count, stale output, mocks, PRs or provider status are not completion.
