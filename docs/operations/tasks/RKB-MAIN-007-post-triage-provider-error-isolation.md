@@ -4,7 +4,7 @@
 **Problem Key:** `main.post-triage.provider-auth-error-isolation`
 **Task type:** NOTEBOOK_CODE
 **Priority:** P0 — one unavailable post decision currently terminates the entire Main monitor cycle before resumable progress/checkpoint output.
-**Status:** READY — exact fresh Main `/41` failure is observed; no child implementation attempt has started.
+**Status:** IN_PROGRESS — the isolated child attempt is confirmed delivered/model-started and has posted its task-specific claim and `[CHANGE START]`. Launcher job `d982517e-737b-431c-9529-47ec4f1e3f14`; chat `6b3557cd-7da4-83eb-a8f8-a14322b64e02`; request/workspace key `rkb-main007-post-triage-error-20261230-1906z-01`; exclusive Source Handoff `src_943a9c14dfbc3fe08efdbc63` at base `b9551f7c829ff959d8db9f95f0cab7da88450ebe`. Read-only `/41` source and metadata pins are recorded in the registry and active Slack thread. At the latest thread read (2026-12-30 21:21:48 EET), the child still owned the Notebook candidate and focused regression; no source-edit/test receipt had been posted. Global Driver sponsor retains candidate review, integration, and all Main runtime/acceptance. Do not duplicate the child, enter its handoff, or repeat `/41`.
 **Role sponsor:** Global Driver (Main Notebook integration, run ownership and acceptance).
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
