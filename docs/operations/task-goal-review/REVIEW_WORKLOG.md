@@ -1738,3 +1738,13 @@ No status polling or conversation inspection was performed for any incomplete ro
 ### Next observation
 
 Use Slack `1798662722.958159` as the next watermark on active root `1798468236.395289`. Review only subsequent task-specific results and changed canonical artifacts. Do not poll `fc207...`, inspect the `07f566...` chat, or poll `cfc6...`. Continue H1 until a third qualifying active-runtime/pivot exposure (or decisive counterexample); keep H2 closed; observe whether the full-thread read repeats; and begin ORG-004 evaluation only on completed windows/exposures that actually start after the 20:48:36.639Z prompt update. Review Goal remains persistent; goal_done=false.
+
+
+### Post-snapshot owner-update addendum — 2026-12-30T20:59:20.141Z
+
+A final Goal-state read after Entry 0023's 20:56:27.925Z measurement snapshot detected owner-directed instruction updates made after that snapshot. These are not changes performed by this review and do not alter the classifications or metrics above.
+
+- Task executor Goal `rkb-comments-tasks`: still enabled/active, lane `tasks`, interval 8 minutes, desktop, done_at=null. Updated at `2026-12-30T20:59:14.989Z`; prompt length **27,975 → 27,852**; run_count advanced **74 → 75**; next launch `2026-12-30T21:05:22.321Z`. The owner replaced the short ORG-004 BLOCKED clarification/duplicate rule with a six-step operational debugging loop and a critical-only BLOCKED threshold. The persisted prompt readback contains `DEBUGGING IS ACTIVE EXECUTION; BLOCKED IS EXCEPTIONAL`. No Goal metadata was changed.
+- Review Goal `rkb-comments-task-review`: still enabled/active, lane `review`, interval **35 minutes**, desktop, done_at=null. Updated at `2026-12-30T20:59:20.141Z`; prompt length **19,853 → 21,792**; run_count **25**; last job `ddde5aa8-be33-4c10-83ae-66e7be549bc8`; next launch `2026-12-30T21:30:02.175Z`. The owner added the “DEBUGGING QUALITY REVIEW — FAILURE IS INPUT, NOT A TERMINAL STATE” evaluation criteria. Goal state remains active.
+- ORG-004's earlier short rule is now superseded by the full debugging method. Preserve the existing baseline of one directly evidenced misclassification. Restart its post-change evaluation against the **20:59:14.989Z** revision: at least three completed task-goal windows and three real debugging/failure-classification exposures are required. No effect claim is made from the saved prompt's presence.
+- These updates arrived after the task-goal/Launcher/Slack measurement snapshot used for Entry 0023. They do not retroactively change the HANDOFF_ONLY result for job `34bf9da7-fd36-4978-bf0d-512f83e76e26`, the three INCOMPLETE rows, H1 2/3, H2's resolved 3/3 sample, or the one-off SIG-004 observation. No prompt edit or Goal mutation was made by this review.
