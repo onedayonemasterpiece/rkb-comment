@@ -7101,3 +7101,13 @@ Global Driver parent window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67 posted an e
 Claim includes hypothesis (missing narrow provider.auth 403/RegionError containment in post callback), strongest counterargument (do not swallow unrelated runtime/schema errors), and minimal discriminator (recognized 403 becomes review; following post continues; unrelated errors propagate; success unchanged). Child claim/CHANGE START is still required before its source edits; registry stays DISPATCHED until task claim appears.
 
 Current Handoff updated with parent sponsor claim timestamp: commit 51e1701d7cbc46408e20873d790c17a6f72e0e10, blob 4869f8302cff4f8d56659a9e8068291db120749a.
+
+## 2026-12-30 19:17Z — MAIN-007 child task claim and CHANGE START verified
+
+Active Slack root C0C8RT9JB2P / 1798653918.246599 now contains child TASK CLAIM at 1798658175.456869 and CHANGE START at 1798658176.899119. Parent Global Driver sponsor claim is at 1798658163.576709. Child executor/job d982517e-737b-431c-9529-47ec4f1e3f14 / chat 6b3557cd-7da4-83eb-a8f8-a14322b64e02 has only the isolated Source Handoff src_943a9c14dfbc3fe08efdbc63 and owns RKB-MAIN-007 candidate/regression scope. Parent sponsor owns review, Main integration and runtime acceptance.
+
+Child confirms target Main /41 source + metadata were read with official Kaggle CLI into the exact handoff (read-only; exit 0, not timed out). Notebook 413,173 bytes SHA-256 eaed5dd1a888400b0d528c29bcfdee874d7f0bdde87924cb4d4194c7bf48d62e; kernel-metadata.json 770 bytes SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed. Initial handoff HEAD/base b9551f7c829ff959d8db9f95f0cab7da88450ebe; initial tracked digest fbee05ed4a0690859e2a361aab417f34b8db6628748f48950d02d1050258726c; initial clean tree.
+
+Task status advanced to IN_PROGRESS only after child claim. Canonical registry commit bcb2e973b6931128e4edaac258f8b82a6be54793, new registry blob 1e6b24b7ee4fb762eb7aa3032e9459855424e76f. The child is first checking existing post callback, audit/model-attempt ledger and regression conventions. No source edit or test receipt yet. No child Kaggle push/run/provider request/DB/Dataset/VK mutation. No second request, handoff or continuation.
+
+Current Handoff updated to reflect actual child claim/start, source pins and initial digest: commit 8e1cc52c5d58b4bb628ab9573cb521ef7dfef13e, blob fb41d5af56b9e6d05a3f6b6beb6e407b31dc1a17. Goal remains enabled and goal_done=false.
