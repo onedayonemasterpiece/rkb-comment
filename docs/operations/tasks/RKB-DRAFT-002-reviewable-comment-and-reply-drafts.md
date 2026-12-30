@@ -1,9 +1,13 @@
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — ChatGPT comment/reply generation is outside product scope
+
+**Current disposition: SUPERSEDED.** This product stops at the durable, positive post-candidate registry and (where enabled) read-only comment/thread context for its positive parent posts. It does not generate post-comment or comment-reply text, persist drafts, ask ChatGPT to process the registry or implement an owner-review UI. A separate later ChatGPT workflow may consume the registry, but it is not an RKB Comments product dependency. Preserve this packet as historical scope only; do not dispatch or implement it.
+
 # RKB-DRAFT-002 — Deliver evidence-backed post/reply drafts and owner review
 
 **Task ID:** RKB-DRAFT-002  
 **Problem Key:** comment.reviewable-evidence-backed-candidate  
 **Task type:** NOTEBOOK_CODE / P1  
-**Status:** DRAFT — not READY until record/review contract, RKB-INT-001 and both upstream post/comment evidence paths are accepted.  
+**Status:** SUPERSEDED — comment/reply text generation and owner-review output are outside product scope.  
 **Role sponsor:** Global Driver  
 **Dependencies:** DRAFT-001 contract; RKB-INT-001; SCREEN-001 eligible post and evidence; VK-002 exact reply target; FIOO-008 live providers. PG-001 is a temporary evidence baseline; PIPE-002 is superseded.
 
