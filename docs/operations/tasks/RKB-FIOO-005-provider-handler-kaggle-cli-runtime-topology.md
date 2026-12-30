@@ -367,3 +367,20 @@ This continuation tested whether the project-scoped DevCoveer host-probe surface
 - No new authorized route was discovered. The exact unblock condition remains an already-existing redacted PG-Lab runtime/controller receipt supplied through an authorized route, or sponsor-arranged permission for the existing `kernels.get` output-read surface with identification of that small redacted artifact. Prior denied/failed routes remain closed and were not retried.
 
 No provider request/reservation/spend, secret or raw configuration read, Kaggle status/files/output call, Notebook/run/push/cancel, SQL/DB/Dataset/VK mutation, PR/branch write, merge or deployment occurred in this continuation. Task status remains `BLOCKED`; this addendum records a bounded capability check, not product acceptance.
+
+## Main runtime output-inventory check — recurring task window 2026-12-30
+
+**Window:** persistent goal `rkb-comments-tasks`, Launcher job `6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2`. Task-only claim in the active Slack thread: `1798636585.608619`. This was a read-only FIOO-005 investigation; no FIOO sponsor role or INT-001 write/runtime scope was taken.
+
+**Current target:** Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`, the owner-directed default integration target. The Product Value Owner kernel-vote gate is removed by the current top-level override above. PG Lab `155273942` remains a component/debug baseline only.
+
+**Exact command and receipt (official DevCoveer Kaggle CLI):**
+- Arguments: `kernels files zigomaro/rkb-vk-comments-monitor --page-size 200`.
+- Returned route: `project=rkb-comment`, `profile=zigomaro`, executable `/home/dev/.local/bin/kaggle`, cwd `/home/dev/projects/rkb-comment`.
+- Result: `exit_code=0`, `timed_out=false`, empty stderr. The CLI did not expose a separate operation ID. Execution wall timestamp: UNKNOWN; timestamps in the returned listing were 2026-12-30 10:58 UTC.
+- Exact five outputs listed: `opencode-model-inventory.json` (899 B), `preview-outbox.json` (869 B), `run-receipt.json` (860 B), `triage-audit.json` (863 B), and `vk-monitor.sqlite3` (870 B).
+- No separately named redacted GoogleAI/controller/alias-readiness receipt appears in this output listing. This is strictly a filename-inventory observation; it does **not** prove that runtime configuration or aliases are absent inside the kernel. No output contents, secrets, environment values or SQLite content were read.
+
+**Interpretation / disposition:** The source-level H1 topology remains the only supported design: native Gemini/Gemma handler and adjacent shared CLI must run in the same Dataset-bearing Kaggle process; provider inference/accounting continues through the existing GoogleAIClient/shared-controller path. This command does not prove that these components are deployed in Main. The contemporaneous INT-001 packet/readback records that Main metadata currently lacks the `rkb-pg-checkpoints` Dataset and a CLI source package; PR #6/#8 and upstream PR #1168 remain unmerged. Therefore FIOO-005 remains **BLOCKED** on actual Main integration inputs and a supported redacted controller/eligibility receipt, not on another owner kernel choice. No live Gemini/Gemma request, quota reservation, Kaggle push/run, Dataset/DB/SQL mutation, VK action, code change, PR mutation, merge or deployment occurred.
+
+**Next executable boundary:** Continue the existing INT-001 Main input qualification/integration. Once the Main runtime carries its accepted Dataset and compatible CLI/handler inputs, inspect only an already-supported redacted readiness/eligibility source in that exact runtime, then validate separate Gemini and hosted Gemma same-turn calls through the existing shared controller. Do not repeat PG-Lab-only denied reads, host probes or output-download routes; do not infer config absence from this filename list.
