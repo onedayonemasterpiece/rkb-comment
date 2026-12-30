@@ -286,3 +286,8 @@ The cheapest valid discriminator remains an already-supported read-only PG-Lab r
 - Do not resend, continue, issue another read-reply/reconcile job, or transition the task to IN_PROGRESS/terminal from sponsor-only evidence. Keep RKB-FIOO-005=DISPATCHED; parent RKB-FIOO-001 remains IN_PROGRESS. No new implementation child is justified until the exact PG-Lab runtime discriminator is available.
 
 No source/branch/PR write, provider request/reservation/spend, secret read, controller/ACL mutation, Kaggle/Notebook/Dataset/DB/SQL mutation, VK write, PR merge or deployment occurred in this update. Overall goal_done=false.
+
+
+## Product dependency successor — 2026-12-30
+
+The current attempt is the fresh immediate retry: request rkb-fioo005-provider-runtime-topology-retry-20261230-01 / job 925de682-7741-4136-856e-ab464f2ac698, device desktop/Mayak; old job 2e569ced-f201-41a6-9fa3-f2f5a12a605d is retained as historical sent/no-claim attempt. Do not duplicate the retry. Its result is a prerequisite of FIOO-008, which is registered as DRAFT and requires live Gemini/Gemma same-turn proof with real Kaggle debugging/readback in PG Lab 155273942.

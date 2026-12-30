@@ -103,3 +103,8 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 ## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
 
 Exact original job `f0a837b6-8a93-4898-bc78-938c54481373` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer and no user/assistant messages; that does not prove non-delivery. Do not resend, continue or create a new job blindly. Reconcile this exact attempt before restarting the candidate-design investigation. The canonical registry preserves the original request/job IDs and needs_review state.
+
+
+## Reverse-planned implementation successor — 2026-12-30
+
+DRAFT-002 is registered as conditional DRAFT. It depends on this packet's post/reply field and review contract, SCREEN-001 and VK-002's exact reply-target identity. It must create real post-level and reply-level drafts with latest-Dataset evidence, run changed Notebooks in Main 154177798 and PG Lab 155273942 as applicable, debug generation/persistence in Kaggle and independently read back both records. No VK publication.

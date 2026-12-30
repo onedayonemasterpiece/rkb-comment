@@ -100,3 +100,8 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 ## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
 
 Exact original job `816860e8-fdfc-40d2-bc9f-bdadb761d03f` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer and no user/assistant messages; this does not prove non-delivery. Do not resend, continue or create a new job blindly. Reconcile this exact attempt before restarting the read-route investigation. No VK write occurred.
+
+
+## Reverse-planned implementation successor — 2026-12-30
+
+VK-002 is registered as conditional DRAFT, dependent on this investigation's proof of the existing authorized public read route and exact API/thread pagination semantics plus SCREEN-001's positive-post gate. It requires one actual bounded public comment-thread read/debug/readback in Main Kaggle kernel 154177798; PG Lab 155273942 is also required wherever comment-level RKB retrieval executes. No VK writes.

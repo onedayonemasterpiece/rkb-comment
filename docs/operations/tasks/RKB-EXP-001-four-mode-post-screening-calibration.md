@@ -147,3 +147,8 @@ Exact original job `321015db-1693-4242-a85f-5cf8d25d4e62` now returns delivery `
 - **Calibration accounting for this window:** qualifying posts admitted 0; logical post×mode screening invocations OpenCode 0 / Gemini 0 / Gemma 0; actual provider-generation requests OpenCode 0 / Gemini 0 / Gemma 0; retries 0; RKB CLI invocations for this calibration 0. The proposed per-mode ceiling remains at most 50 actual generations including retries/follow-up generations, subject to any stricter controller cap. No request cap was consumed. Precision, recall, false-negative rate, useful-candidate yield, shortlist precision, abstention and latency/cost comparisons are **NOT ESTIMABLE**. No winner or filter/UR-025 change is justified.
 - **Safety/outcome:** no VK read or write, no posts/comments/replies, no DB/Dataset/SQL mutation, no production change, no secret/controller bypass, no provider inference/reservation/quota use, no PR merge/deploy. No results or call outcomes were fabricated. Next executable prerequisite: a source-backed, schema-compliant 30–50-post gold corpus with original text and exact locators; independently, the existing owner/controller path must provide an authorized redacted route-eligibility receipt before Gemini/Gemma live calls.
 
+
+
+## Reverse-planned execution successor — 2026-12-30
+
+EXP-002 is registered as a conditional DRAFT execution child. It depends on this packet's frozen corpus/labels/adjudication rules and on FIOO-008 proving all three required text callers live. It requires real paired generations and shared-CLI evidence in Kaggle with full denominators, actual debug logs and independent output readback. Gemini Live is optional.
