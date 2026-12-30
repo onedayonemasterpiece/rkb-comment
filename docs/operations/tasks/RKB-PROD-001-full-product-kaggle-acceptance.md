@@ -5,7 +5,7 @@
 **Task type:** RUNTIME_DELIVERY / P0  
 **Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies and operational evidence are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; METRIC-001; and TUNE-001 only when a measured parameter hypothesis warrants it (otherwise evidence-backed NO_CHANGE); all exact source/runtime revisions. RKB-RUN-001's repeat-only run series is SUPERSEDED and is not a dependency. DRAFT-001 and DRAFT-002 are SUPERSEDED and are not dependencies.  
+**Core dependencies:** RKB-INT-000 (owner-approved runtime selection); RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; METRIC-001; and TUNE-001 only when a measured parameter hypothesis warrants it (otherwise evidence-backed NO_CHANGE); all exact source/runtime revisions. **Optional extension:** VK-001 → VK-002 only when positive-post comment/thread context is enabled; it is not a blocker for core positive-candidate-registry acceptance. RKB-RUN-001's repeat-only run series is SUPERSEDED and is not a dependency. DRAFT-001 and DRAFT-002 are SUPERSEDED and are not dependencies.  
 **Target:** one integrated production runtime, with exact kernel ID pinned by PIPE-001 sponsor. Main 154177798 remains the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline only.
 
 ## Outcome
@@ -14,7 +14,7 @@ During normal monitoring the product produces a fresh, durable registry of origi
 
 ## Entry conditions
 
-All core dependencies are accepted with exact source/runtime pins; the latest Dataset is attached and queried read-only inside the PIPE-001-selected kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; the positive candidate registry is persisted and idempotent; VK-001's public read route is authorized; comment reads are gated exclusively by positive candidate entries; METRIC-001's counter/denominator contract is accepted; and any TUNE-001 experiment is completed or evidence-backed NO_CHANGE where a measured parameter bottleneck exists. Every Kaggle execution during development must accompany a value-bearing functional integration, instrumentation/debug fix or predeclared experiment, carrying forward previously accepted compatible components.
+All core dependencies are accepted with exact source/runtime pins; the latest Dataset is attached and queried read-only inside the INT-000-selected kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; the positive candidate registry is persisted and idempotent; METRIC-001's counter/denominator contract is accepted; and any TUNE-001 experiment is completed or evidence-backed NO_CHANGE where a measured parameter bottleneck exists. If the optional comment-context extension is enabled, VK-001's public read route must be authorized and VK-002 must prove positive-registry-only reads. Every Kaggle execution during development must accompany a value-bearing functional integration, instrumentation/debug fix or predeclared experiment, carrying forward previously accepted compatible components.
 
 ## Acceptance run
 
@@ -25,7 +25,7 @@ Pin Notebook SHA and Dataset identity for the selected kernel; push only a chang
 - three required native caller outcomes and shared-controller accounting, real RKB CLI invocation counts and actual passages/source IDs/pages/provenance;
 - positive/negative/uncertain screening decisions with correct denominators and a persistent positive post-candidate registry;
 - exact candidate identity, idempotent upsert and independent same-run output/checkpoint readback;
-- only-positive-post comment reads, exact comment/nested reply IDs and text, parent identity, page/cursor/total counts and completeness/partial semantics;
+- if the optional comment-context extension is enabled: only-positive-post comment reads, exact comment/nested reply IDs and text, parent identity, page/cursor/total counts and completeness/partial semantics; otherwise verify comment reads remain zero;
 - stage latency/failure isolation, output freshness, backlog deltas and validated metric consistency;
 - proof that negative/uncertain/unavailable posts trigger zero comment reads, and that no duplicate candidates/threads are created.
 
@@ -41,4 +41,4 @@ DB/SQL writes 0; VK post/comment/reply writes 0; raw secrets exposed 0. No direc
 
 ## Closure
 
-DONE only when all gates pass with exact Git, Notebook and Kaggle receipts, logs, hashes and independent same-run readback; at least two sequential normal integrated cycles are repeatable and positive-only comment gating is verified.
+DONE only when all core gates pass with exact Git, Notebook and Kaggle receipts, logs, hashes and independent same-run readback; at least two sequential normal integrated cycles are repeatable and the positive candidate registry is correct. If the optional comment-context extension is enabled, its positive-only gating and complete readback must also pass; otherwise no comment reads are part of core closure.
