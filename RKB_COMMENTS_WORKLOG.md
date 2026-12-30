@@ -7466,3 +7466,12 @@ The first CURRENT OVERRIDE was corrected for exact parent attribution and curren
 - Canonical registry remains `IN_PROGRESS` for `RKB-INT-001` from commit `ab634867a37f157b0c01293fbdb1285739341ce7`, blob `f6e2dbd13fdd1a923d0adaedd451a211b6f9d317`. Latest product state remains Main `154177798` terminal /42 `cycle_complete`, next Main run blocked pending sponsor acceptance of a changed candidate and focused regression. The full latest-Dataset-backed shared CLI and same-turn OpenCode/Gemini/Gemma path is not accepted. `goal_done=false`.
 - No sponsor code/Notebook/test changes, Kaggle push/run, provider, SQL/DB/Dataset/VK mutation, PR, merge or deployment occurred in this window. All prior attempts, jobs, chats, workspaces and files remain preserved.
 
+
+
+## 2026-12-30T23:50Z — task packet and current override aligned to attempt #9 IN_PROGRESS
+
+- The selected active packet was refreshed with a top-of-file lifecycle override (preserving the earlier queued-state evidence as history): commit `58d11194b4d5956d97706ff132c0d28216bf111a`, packet blob `e135d8dfbfcc5a252906a5d56d8b58eb6ef223c5`.
+- First CURRENT Handoff override heading now explicitly states attempt #9 `IN_PROGRESS` and Global Driver released at closeout: commit `5e1d3cd92e9225a1827df104e1fa68778b9ca93f`, Handoff blob `d82cce431b8caeb5c9a7bf1959d05a745f4a123b`.
+- Registry remains `IN_PROGRESS` at commit `ab634867a37f157b0c01293fbdb1285739341ce7`, blob `f6e2dbd13fdd1a923d0adaedd451a211b6f9d317`. Exact child job/chat/request, task claim and CHANGE START remain the authoritative child ownership receipts.
+- Sponsor RESULT/relinquish is Slack `1798674482.614629`. No successor is named; next eligible window takes Global Driver only. Attempt #9 remains in its unique handoff with no sponsor edits. Overall goal remains open; `goal_done=false`.
+
