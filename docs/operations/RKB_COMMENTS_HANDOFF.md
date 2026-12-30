@@ -1,3 +1,40 @@
+## CURRENT OVERRIDE — 2026-12-30T23:45Z — INT-001 attempt #9 child started; Global Driver sponsor active
+
+Active coordination root: `C0C8RT9JB2P / 1798653918.246599`.
+
+### Role ownership
+- Global Driver sponsor: current recurring comments window/job `48e7102c-0bc9-4af3-8456-a93170673fcd`; START/TAKEOVER Slack `1798674011.997379`. The previous holder's latest evidence `1798673311.796499` was >5 minutes old at takeover. This window owns integration/acceptance only; it is not the child code writer.
+- PG Steward explicitly relinquished at `1798669251.825859`; FIOO at `1798673467.665469`; FQO at `1798665931.990399`. They remain separately unheld. P0 INT-001 execution takes precedence over FIOO/FQO rotation; do not bundle roles.
+- Independent task-selector parent is Launcher job `b2263f63-aeb7-48ed-9081-ba5ccb6834d6` (goal `rkb-comments-tasks`, lane `tasks`). It owns task selection/lifecycle update; its child has a separate exclusive handoff below.
+
+### Main runtime and product state
+- Official DevCoveer Kaggle CLI, project `rkb-comment`, profile `zigomaro`, queried Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`: exit 0, `KernelWorkerStatus.COMPLETE`. Last accepted Main inner run remains `rkb-vk-monitor-20261230T193456Z`, `cycle_complete`; no active same-kernel run was observed.
+- Main is **BLOCKED for the next launch** until sponsor review accepts attempt #9's exact Notebook candidate and focused regression. Do not repeat /42 or issue a no-op push/run. No Main push/run occurred in this sponsor window.
+- Baseline /42 Notebook SHA-256 `8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d` (413,793 B); metadata SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6a0e66fd5a095f42a0a8ed` (770 B). These are input pins, not candidate acceptance.
+
+### RKB-INT-001 — P0 NOTEBOOK_CODE
+Task: `product.single-runtime.dataset-postgres-shared-cli.native-callers`; Main `154177798` is the default final runtime. PG Lab `155273942` remains component baseline only. Product acceptance still requires latest Dataset PostgreSQL read-only query → existing shared RKB CLI → real passage/source/page locator/provenance in native OpenCode, Gemini and Gemma same turns while monitor/checkpoint progress is preserved.
+
+#### Attempt #8 — stale and preserved
+- Child job `bae1321f-e4e9-4792-8a31-a28a8ae8b54f`, chat `6b3591fa-7394-83eb-9c1b-5b88af35a524`, request/workspace key `rkb-int001-pg008-stage-timings-20261230T2317Z-8f894e54-08`, task claim/CHANGE START `1798672969.409899` / `1798672971.016659`, last Launcher model report `2026-12-30T23:22:57.425Z`.
+- At 23:39–23:42Z, Launcher still exposed no newer report; handoff `src_8e6e04ac573a78dc28a52735` was `active=false`, process scan complete, `currentChangeCount=2`, `cleanupSafe=false`; targeted worktree compare found HEAD/base `c2d52285c6fd0451ee90439fc83715fe0091a78c`, tracked paths unchanged. Two unique work entries remain preserved. No cleanup or reuse.
+- Stale #8 was superseded for ownership only. Its job/chat/request/workspace and all files remain retained; there is no candidate/test/runtime acceptance from #8.
+
+#### Attempt #9 — current child executor
+- Parent task-selector window/job `b2263f63-aeb7-48ed-9081-ba5ccb6834d6` posted the stale #8 takeover/task claim at Slack `1798674099.501379`.
+- Exact fresh default-main base `a56a042c1e4e116e2048b128424aae4f6b1b356b`; new isolated keyed handoff `src_92f9cd098f45138a7904e66c`; stage operation `op_447598c9fdb97e9552d48abe`; request_id = workspace_key `rkb-int001-pg008-stage-timings-20261231T0132CET-6f43b2a1-09`. Prior stage op `op_486003108ed8cc250dcd718e` was reconciled with no workspace created; non-checkout-changing fetch `op_bc5c49164eff73fd34c23479` preceded the successful stage. No prior handoff is reused.
+- Launcher child job `ddf4e175-adec-4b3c-b3df-7564d5cd1f37`, chat `6b359707-e8e4-83eb-b0c6-5d6619039c7d`, delivery SENT, execution/model_status=started at `2026-12-30T23:43:17.100Z`, desktop/Маяк. Exact child TASK CLAIM `1798674208.212099`; [CHANGE START] `1798674210.276499`.
+- Child scope is only: official read-only Main /42 pull into this handoff; minimal embedded Main cell-4 stage-timing pass-through reusing accepted PG-008 semantics; exactly one focused success + partial-timeout regression. Keep `timeout_seconds=2.0`, preserve request-local timing identity and source/locator fidelity, production net LOC ≤ +8, metadata byte-identical. No debug/helper/forced assertions, retry/polling/controller/transport/state changes.
+- No Main push/run, provider call, SQL/DB/Dataset/VK mutation, PR, merge or deployment in the child scope. Sponsor owns exact candidate review, focused regression acceptance and any later single changed Main push/run/terminal readback.
+- Canonical registry currently records `DISPATCHED` in blob `61a6feed56a1008129393b16c1e7d3a3cfadb0c8`; the child claim/start now satisfy the `DISPATCHED → IN_PROGRESS` criterion. The task-selector parent is responsible for the CAS registry refresh with job/chat/claim/start receipts; sponsor explicitly avoids a competing registry write. Latest sponsor coordination is Slack `1798674272.319169`.
+
+### Evidence and unresolved product criteria
+- Accepted PG-008 source blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`, 9,629 B / SHA-256 `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`; accepted PG-008 test blob `dbc57d1838538b8346dc7a5f5f52b9e06da59c95`, 22,800 B, focused test operation `op_4d3a314328bf2c98e9c6fe04` passed 20/20. Reuse these exact component facts; timeout remains 2.0s.
+- Strongest counterargument: fixture/structural checks do not prove a live Dataset-backed Main query or same-turn native model result. Sponsor must inspect the exact candidate bytes and post-edit pytest receipt, then decide whether a changed Main runtime can be launched.
+- The full product path is still unaccepted: latest Dataset not yet accepted in Main for a real CLI query, and no real same-turn OpenCode/Gemini/Gemma passage/source/page/provenance evidence. No provider, SQL/DB/Dataset or VK mutation occurred in this window. `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T23:27Z — Main /42 Notebook + metadata pins materialized; #8 still executing
 
 Active root: `C0C8RT9JB2P / 1798653918.246599`; incumbent Global Driver is still `8f894e54-38ff-417f-88f5-0f1604c63461`. The competing window `8219a102-4403-4c76-aaa0-663460428a17` explicitly withdrew its premature role/task claim at Slack `1798673024.054669`; no successor transfer.
