@@ -1288,3 +1288,75 @@ All four have terminal Launcher `status=sent`, `execution=done`, `model_status=d
 ### Next observation
 
 Read only Slack messages after `1798653432.765159`; re-evaluate the exact task-goal job `c84d9220-509b-4b77-a4de-669ca6e13088` only after a later authoritative completed-window snapshot (do not poll it while active). Check whether the FIOO-009 packet pin is reconciled after the registry writer releases, and whether a later no-candidate closeout uses fresh incremental Slack ownership evidence. Continue H1 only until three qualifying exposures; leave H2 closed unless a new exact counterexample satisfies its reopen rule. Review Goal remains enabled and this window closes with `goal_done=false`.
+
+
+## Entry 0018 — one new reviewable task window; two completed model windows lack task-result readback
+
+**Observed at:** 2026-12-30T18:32:39.443Z UTC (Launcher activity snapshot).  
+**Review window job:** `5f00d5e8-86f4-4554-aeee-2fac1783ca99`.  
+**Prior Slack watermark:** `1798653432.765159`; the previous entry had requested reads only after `1798653432.765160`.  
+**Launcher source:** 180-minute activity log, 2026-12-30T15:32:39.443Z–18:32:39.443Z, limit 300; filtered only to exact `related_id=rkb-comments-tasks` (22 matching timeline rows). No global/fleet metrics used.
+
+### Target Goal and prompt readback
+
+- `rkb-comments-tasks`: lane `tasks`; interval 8 minutes; device `desktop`; `enabled=true`; state active; `done_at=null`; `run_count=58`; `last_job_id=92974c41-0a81-443a-b13e-a7be4a9cc459`; next launch `2026-12-30T18:33:22.283Z`.
+- Persisted prompt length remains **27,172 characters**, the same length recorded in Entry 0017. No prompt revision was made by this review. Goal ID, lane, interval, device and enabled state were not changed.
+- H1 / ORG-001 remains **INCONCLUSIVE / PENDING at 1/3 qualifying exposures**. H2 / ORG-002 remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3 qualifying decision points)**. The live prompt was left byte-for-byte unchanged.
+
+### Incremental Slack read and thread migration
+
+- Read the predecessor thread `C0C8RT9JB2P / 1798468236.395289` only after the stored watermark. The task-goal claim for job `c84d9220-509b-4b77-a4de-669ca6e13088` is at `1798653705.576279`; its precise `RKB-MAIN-006` blocked-result message is at `1798654090.410309`.
+- The predecessor thread announced migration at `1798653924.268399` to active root `1798653918.246599`. Read that new root incrementally from the stored watermark; it returned **0 replies**, no next cursor. No task-specific result for the later model-completed jobs `934ceaaf-1ee0-47aa-b3b0-032d253e69c8` or `5c66b930-3f59-4fec-87ec-07307637b799` was present in the permitted active-thread read.
+- New Slack watermark: `1798654090.410309`; next read begins at `1798654090.410310` from the active root `1798653918.246599`. Do not resume bulk reads of the predecessor root.
+
+### Newly reviewed target-related Launcher windows
+
+Exact timestamps are UTC. Delivery time is UNKNOWN for all rows; the Launcher `reported_at` field is not treated as actual delivery.
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser action / model work / elapsed (ms) | Classification |
+|---|---|---|---|---|---|---|
+| `c84d9220-509b-4b77-a4de-669ca6e13088` | 17:58:39.385 | 17:51:20.718 / 17:51:31.867 | 17:59:41.573 | 17:59:45.641 → 18:11:39.265 | 489,706 / 713,624 / 1,218,547 | **EVIDENCE_ADVANCE** |
+| `934ceaaf-1ee0-47aa-b3b0-032d253e69c8` | 18:16:19.016 | 18:08:38.845 / 18:08:59.953 | 18:16:53.730 | 18:17:00.938 → 18:20:58.609 | 473,777 / 237,671 / 739,764 | **INCOMPLETE** — model finished, but no task-specific terminal result/readback in the active thread |
+| `5c66b930-3f59-4fec-87ec-07307637b799` | 18:24:53.730 | 18:17:04.334 / 18:17:34.073 | 18:25:22.283 | 18:25:26.031 → 18:29:58.300 | 468,210 / 272,269 / 773,966 | **INCOMPLETE** — model finished, but no task-specific terminal result/readback in the active thread |
+| `ad30e1c0-b132-4d18-8f6d-ab2ea2b214d6` | 18:07:41.573 | 18:00:29.412 / 18:00:37.255 | 18:08:19.016 | 18:08:24.133 → UNKNOWN | 461,761 / 1,455,310 / 1,930,031 (active snapshot) | **INCOMPLETE** — execution/model still started at snapshot; do not poll |
+| `92974c41-0a81-443a-b13e-a7be4a9cc459` | 18:33:22.283 | 18:25:45.902 / 18:27:45.823 | UNKNOWN | UNKNOWN → UNKNOWN | 293,620 / UNKNOWN / 413,541 (claimed snapshot) | **INCOMPLETE** — claimed, not started at snapshot |
+
+The prior `4eeb2f0f-b18e-4d3d-afca-d1b11cc80c23` needs-review/unknown-delivery attempt remains as recorded in Entry 0017; it was not re-counted. The two completed-model rows above are not scored as completed reviewable task windows because their task-specific terminal outcome is missing from the permitted Slack source. The active and claimed rows are not polled.
+
+### Window classification and candidate reconstruction
+
+#### `c84d9220-509b-4b77-a4de-669ca6e13088` — RKB-MAIN-006 / EVIDENCE_ADVANCE
+
+- Task claim/result: Slack `1798653705.576279` / `1798654090.410309`. Target task `RKB-MAIN-006` (`main.source-triage.provider-error-isolation`) remained `IN_PROGRESS / NOTEBOOK_CODE / P0`; no task lifecycle transition or product artifact change by this window.
+- The task-only takeover was scoped to request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`, exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, handoff `src_4f630545e72be8671d0debc8`, stage operation `op_8976ccc81fcbcca04ab9a547`. The previous child/handoff was reported stale/inactive and preserved; no overlapping workspace edit was made.
+- The official DevCoveer `kaggle_cli` call rejected the handoff selector when supplied as its `project` argument: `project must be a single DevCoveer project id, not a path`. A preceding request carrying `profile=zigomaro` was rejected as an unexpected field; the schema-corrected call then failed on the path-as-project discriminator. Both failures occurred before CLI execution. No Notebook bytes were obtained by this task window, no source edit or regression ran, no commit was created, and no Kaggle push/run, provider, DB, Dataset or VK side effect occurred.
+- This is **EVIDENCE_ADVANCE**, not PRODUCT_ADVANCE: it established an exact tool-routing boundary and a concrete safe next route (use the supported project ID `rkb-comment` and pass the handoff worktree as the CLI pull destination). The current canonical task packet subsequently records the supported command, sponsor read-only pin of the exact 412,537-byte Notebook (`111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`) and a fallback child attempt; those later sponsor/child actions are product context, **not** attributed as output of this task-goal window. The packet's current blob is `a0bdc416d6ef366f5b79d1c9f9d29346e061ee1c`.
+- The window did not wait on an already-running runtime and did not exercise the H1 failure mode. Its blocker is a tool-argument/selector boundary, not evidence that the executor prompt's active-runtime branch-pivot rule failed.
+
+#### H2 candidate set at the only newly reviewable decision point
+
+- The only demonstrated P0 action in the same Main integration/error-recovery path that passed the decision-time task/ownership screen was the bounded source-pin step for `RKB-MAIN-006`. Its specific `handoff:...`-as-project invocation then failed at the tool boundary.
+- The remaining current graph did not provide a second materially different action proven immediately executable and unowned at that decision time: `RKB-INT-001` was blocked after the Main `/40` terminal OpenCode 403 RegionError and same-turn passage proof was absent; `RKB-FIOO-009` remained an investigation whose next discriminator requires an ordinary justified Main product cycle (not a standalone catalogue/probe); `RKB-FIOO-008` remained DRAFT behind INT-001/FIOO-005; `RKB-EXP-004` remained DRAFT behind INT-001; `RKB-EXP-003` and `RKB-EXP-001` were blocked upstream of the source-complete corpus; `RKB-EXP-005` depended on EXP-001/003; `RKB-EXP-002`, `RKB-SCREEN-001` and `RKB-PROD-001` remained DRAFT; `RKB-VK-001` lacked its positive parent locator and supported reader. `RKB-METRIC-001/002` remained NO_CHANGE absent a newly demonstrated integrated-Main defect.
+- **H2 disposition for this new point: NO COMPETING EXECUTABLE CANDIDATE.** It is not a qualifying multi-candidate decision point and does not reopen the already-completed 3/3 evaluation. No materially higher-value executable prerequisite was demonstrated as skipped. No Pareto/value-density prompt edit.
+- **H1:** zero new qualifying active-runtime/takeover/pivot exposures. Cumulative counter remains **1/3**; evaluation remains INCONCLUSIVE/PENDING. No H1 edit, revert or success claim.
+
+### Current main graph and evidence pins
+
+- Repository default branch remains `main`. Current HEAD: `7500422f450cf1a75f2d022f7b7bd3c50a9f13cd` (2026-12-30T18:18:55Z). The previous reviewed HEAD was `f90672a98d8f27631285ce3d870f8a97bf5916c7`; compare reports 30 commits ahead, with the six changed paths limited to the top-level worklog, implementation registry, RKB handoff, the two review records and the MAIN-006 task packet. No product code/Notebook path changed in that comparison.
+- Current registry blob: `b072eb04e0db603d23b8b0afdf26b0b99dad4518` (previous review blob `2b4c8f057570f7772665c16c5b491388812d103e`; relevant registry rows reconciled). Product plan blob remains `806297e99102dfe2174a844c466dd367efe03614`.
+- Relevant current packet blobs: MAIN-006 `a0bdc416d6ef366f5b79d1c9f9d29346e061ee1c`; INT-001 `ab86cbfa7b7599456eaa887d39b0ad17f430759c`; FIOO-009 `55c0d0d3ab2c069058c9c6e18fcbf48d8722a184`.
+- Current status/evidence remains: MAIN-006 `IN_PROGRESS` under its exact isolated fallback child; INT-001 `BLOCKED` pending an available OpenCode model/tool route and real same-turn RKB passage; FIOO-009 `IN_PROGRESS` with catalogue/source evidence only; downstream FIOO-008, EXP-002, SCREEN-001 and PROD-001 remain DRAFT, corpus tasks remain gated. No product acceptance criterion or downstream dependency gate was removed by the reviewed task-goal window.
+
+### Measures, waste, guardrails and persistence
+
+- New completed reviewable denominator: **1**. PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**1**; STATUS_ONLY=**0**; WAIT_ONLY=**0**; HANDOFF_ONLY=**0**; UNVERIFIED=**0. The four incomplete rows above are excluded from the denominator.
+- Substantive share = `(0 + 1) / 1 = 100%`; value-bearing delivery = `0 / 1 = 0%`. Evidence completeness = **1/1** for the one scored result: exact task ID, Launcher ID, Slack claim/result, request/workspace/stage-operation IDs and canonical MAIN-006 packet readback.
+- Task-graph movement: **0** task lifecycle transitions by the reviewed window; **0** accepted prerequisites; **0** product dependency/acceptance gates removed by the task-goal result; **0** downstream tasks/agents newly READY/actionable; **0** accepted same-run product outputs.
+- Waste: WAIT_ONLY **0/1**; STATUS_ONLY **0/1**; HANDOFF_ONLY **0/1**; unchanged duplicate checks **0 evidenced**. Tool/schema rejection is counted as a narrowed blocker, not as a second completed reviewable window. No non-idempotent retry, duplicate runtime, provider spend, overlapping writer, safety/access bypass, VK/SQL/DB/Dataset write, secret exposure or false acceptance claim was attributed to this window.
+- Review overhead and causal displacement of task-goal execution remain **UNKNOWN**; the authorized target-only activity slice cannot establish review-lane cost or queue displacement.
+- Review docs before this append: README blob `290a7b8b62570604fae679c46802d9a60d72f52a`; issue ledger blob `a9b6b6763bf69e02e69756c544637e259836db1a`; worklog blob `55b10756f1245c16df72261e18b2f9bfb2d21dd0`. No new systemic issue or hypothesis transition is supported, so the issue ledger remains unchanged; README charter remains unchanged.
+- No task-executor Goal update, no parent Goal/role/schedule change, no product registry/task-packet write and no product side effect occurred from this review. This review updated only its append-only worklog. Review Goal remains open; `goal_done=false`.
+
+### Next observation
+
+Use active Slack root `1798653918.246599` and read only messages after `1798654090.410309`. Reassess the two model-completed but unreported jobs only if a task-specific terminal result and canonical readback appear. Do not poll the live `ad30...` child or the claimed `92974...` window. Keep H1 pending at 1/3; keep H2 closed unless a new exact case demonstrates a materially higher-value candidate passing both ownership and immediate-executability gates but being skipped.
