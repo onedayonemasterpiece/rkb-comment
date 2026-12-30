@@ -408,3 +408,21 @@ SIG-001's specified next observation was satisfied by the later completed FIOO-0
 ### Durable review cross-reference
 
 Worklog Entry 0016 records the four completed windows, exact Launcher timing fields, Slack claims/results, candidate-set reconstruction, artifact pins, metrics, incomplete jobs and next watermark. It was appended to `REVIEW_WORKLOG.md` on default main in commit `3b1e2444ea8e6df2d520a00f4a25da3b1246eb03`, fetched-back blob `89ff3a8528bd3a9031e2d1e8cf77401636d799a1`. README charter remains unchanged (blob `290a7b8b62570604fae679c46802d9a60d72f52a`). This review made no task-executor prompt change and no parent Goal mutation.
+
+
+### SIG-002 — possible task-packet/index pin drift with a stale no-candidate snapshot
+
+**Status:** SINGLE-WINDOW SIGNAL; NOT CONFIRMED SYSTEMIC; attribution unresolved; no prompt change.  
+**Observed:** 2026-12-30T18:00:05.090Z UTC review snapshot.  
+**Affected path:** task-goal selection and evidence continuity for RKB-FIOO-009; shared registry write-scope coordination.
+
+**Exact evidence:**
+
+- Current canonical main HEAD at review: `f90672a98d8f27631285ce3d870f8a97bf5916c7`; current `IMPLEMENTATION_TASKS.md` blob: `2b4c8f057570f7772665c16c5b491388812d103e`.
+- The current `RKB-FIOO-009` registry row still pins packet commit `85fa6048ba1527d2ad4d767276409909d23679bf`, blob `276c10be02e2feb509f55864e775659adf2a3822`. The current packet path independently fetches as blob `55c0d0d3ab2c069058c9c6e18fcbf48d8722a184`, produced by commit `3a2f384dc3f809105aefab1aee3fbb6106b83c58`; that commit changes the FIOO-009 packet path. The current packet contains the later installed-resolver/source analysis. Thus the index pin is behind the current packet revision; this is a verified revision mismatch, not proof that its status or next action is wrong.
+- Task-goal window `944f8eca-4122-4b6b-a877-b7ae92829779` reported a no-candidate closeout at Slack `1798653297.744139`. Its declared latest Slack read was `1798653019.609609`. The active FIOO-005 task-goal window `0b07976c-accb-4c65-a6c4-9c45924facba` posted its relinquishing RESULT at `1798653116.609029`, after that read watermark but before the 944 result. The 944 window had selected no task and made no write; the FIOO-005 result's release was therefore not represented in its recorded last Slack snapshot.
+- FIOO-005's task claim `1798652772.901979` and result `1798653116.609029` bracketed the shared registry writer scope. The 944 window's decision to avoid a concurrent registry edit was consistent with the one-writer rule at its recorded selection snapshot. No evidence proves that a second executable candidate passed both gates after the FIOO-005 release, or that a refreshed snapshot would have changed the 944 decision.
+
+**Classification and causal limits:** possible cross-role packet/index synchronization drift plus one stale closeout snapshot. This is not yet an instruction/selection defect: the packet update was performed by a separate sponsor context, the registry was a shared write target, and the strongest counterargument is legitimate single-writer exclusion with no demonstrated product-path unlock. One occurrence does not establish a systemic pattern. No new issue-level prompt hypothesis is justified.
+
+**Next observation:** on a later completed task-goal window, check whether (a) the FIOO-009 index pin is reconciled to the latest packet after the shared registry writer is released, and (b) a no-candidate closeout uses a current incremental Slack view when its candidate set depended on a live task writer. Reopen as systemic only if the stale snapshot or pin drift repeats independently, or a concrete missed executable action is demonstrated. Do not change the product registry or add coordination infrastructure from this review.
