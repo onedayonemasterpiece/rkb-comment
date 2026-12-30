@@ -276,3 +276,69 @@ All times UTC. Exact task claims/results and independently fetched current-main 
 ### Next observation
 
 Continue from Slack timestamp `1798633229.523299`. Score job `3806b12c-36a2-4161-aaca-31aa7f5dec4f` only after a terminal activity record and canonical task result/readback are independently available; do not poll it while active. Reassess H1 only when a real active-runtime/dependency decision is observed, and H2 only when a completed window records a timestamped candidate set with at least two materially different executable actions and the exact reason for parking one. Leave the task executor prompt unchanged.
+
+
+## Entry 0006 — one newly completed task window; H2 had no competing executable candidate
+
+**Observed at:** 2026-12-30T12:32:11.849Z (Launcher activity snapshot).  
+**Prior review watermark:** Slack `1798633229.523299`; new-slice watermark: `1798633496.011469` (`has_more=false`).  
+**Launcher scope:** 180 minutes, 2026-12-30T09:32:11.849Z–12:32:11.849Z; exactly 14 rows with `related_id=rkb-comments-tasks`. Other Goals, parent roles and independent jobs were excluded from task-goal metrics.  
+**Scope:** only task-goal instructions and review records; no product task selected, claimed, dispatched, accepted or executed by this review.
+
+### Goal and prompt readback
+
+- Target Goal: `rkb-comments-tasks`; lane `tasks`; interval 8 minutes; device `desktop`; `enabled=true`; state `active`; `run_count=14`; last job `5807f960-a950-4f92-8619-514586b5b1e7`; next launch `2026-12-30T12:38:37.537Z`; `done_at=null`.
+- Saved prompt length: **18,812 characters**, equal to the last recorded length. The dual ownership/immediate-executability gate and same-window pivot away from an already-RUNNING operation remain present. The prior review did not store a byte digest, so exact byte-for-byte identity with that earlier revision is UNKNOWN. This review made no prompt update.
+- Goal state/readback is consistent with the task lane still enabled. No parent Goal, lane, device, interval, run counter or completion state was changed.
+
+### Newly completed task-goal window
+
+Only one additional task-goal window became completed/reviewable after the previous watermark. Earlier completed jobs are not rescored.
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start | Model finish | Browser action | Model work | Elapsed | Outcome |
+|---|---|---|---|---|---|---:|---:|---:|---|
+| `3806b12c-36a2-4161-aaca-31aa7f5dec4f` | 12:15:55.615Z | 12:08:27.027Z / 12:08:47.281Z | 12:16:51.337Z | 12:17:45.028Z | 12:24:18.514Z | 484,056 ms | 393,486 ms | 951,487 ms | EVIDENCE_ADVANCE |
+
+All timestamps UTC. Exact task evidence:
+
+- **Task:** `RKB-EXP-003`, INVESTIGATION / P1 / BLOCKED; status remained BLOCKED. Task claim Slack `1798633229.523299`; task result Slack `1798633422.719049`; timestamp correction Slack `1798633446.148199`.
+- **Substantive work:** performed read-only recursive metadata listings and bounded Library search to inspect whether a pre-existing, already-authorized 30–50-post owner export/receipt was present. The review result distinguishes inspected folders and returned search pages from a complete inventory: root metadata and semantic search had continuation cursors, and no global absence claim is supported. Thirteen matching filename hits in the returned metadata page were image assets, not a corpus; five strong-term search hits were unrelated event/publication snippets. Unenumerated Library contents remain UNKNOWN.
+- **Canonical proof:** packet first append commit `7caa7757f76b4bf5eb8660568270ef6303319e23`, interim blob `6cc6c46498ceb9e6f8df3210ef95e81703bed97e`; final folder cross-check commit `2effe1f80d400b9c55a926c71144b94b66eb1c85`, final packet blob `b496f0eded9b4f23022c4034a22df3cf0ae90230`. Current-main fetch-back returned the exact final blob.
+- **Why EVIDENCE_ADVANCE:** the recursive metadata route was executed and its bounded findings/limitations were pinned to the canonical packet. The next discriminator is the exact owner-provided export/receipt, not repeating the same bounded searches or inferring that no artifact exists.
+- **Product outcome:** no qualifying corpus was found; `RKB-EXP-003` remains BLOCKED, no `verified_post` was admitted, and `EXP-001/002/SCREEN-001` did not become actionable. No prerequisite gate was removed and no downstream task/agent became newly actionable. No VK/provider, Kaggle, DB/SQL/Dataset, credential, controller or code operation occurred.
+
+### H2 candidate reconstruction for job 3806
+
+**Window-specific assessment: NO COMPETING EXECUTABLE CANDIDATE.** This is not a qualifying H2 exposure and is not proof of selector failure.
+
+- Decision evidence is the task claim at `1798633229.523299` (12:20:29.523Z), after model start at 12:17:45.028Z. The claim records why each plausible alternative was not a safe, independently executable candidate at that decision:
+  - `RKB-METRIC-001` had a fresh task-specific result at `1798632813.686509` (12:13:33.686Z); its job finished at 12:13:48.637Z, less than five minutes before this task window started. Avoiding overlapping writes was consistent with the five-minute freshness/one-writer rule.
+  - `RKB-INT-001` remained DRAFT behind the Product Value Owner's final-kernel/source-input decision. A separate Global Driver dependency-graph window was already active from `1798632502.233489` (12:08:22.233Z); its later INT-000 claim `1798633322.591329` occurred after the EXP-003 task claim and is not retroactively counted as a free candidate.
+  - FIOO sponsor ownership was active: role START `1798632789.780029`; FIOO documentation change START `1798633004.464739`. The executor correctly avoided the sponsor's packet/Worklog write scope.
+  - `RKB-EXP-001` depended on the same absent corpus; `RKB-VK-001` lacked an exact eligible positive-post locator and authorized identity-preserving reader. Neither supplied an alternative immediate action for this decision.
+  - `RKB-EXP-003` had a concrete, permitted next action: inspect existing Library metadata without new source access or side effects.
+- Subsequent canonical-main evidence, not used to rewrite the earlier decision-time candidate set: registry blob `8529edc57a6fb418ace9a5d14b06f7bbe86aaf70`, registry commit `cd10c88e61c42cf1252f3e09b1312d7cbc231a19`; Product Completion Plan blob `474445622f4751c6b0c90b1b9d79bbf6ff79ee24`. The graph now records `RKB-INT-000=DONE` for the comparison/recommendation, but `RKB-INT-001=DRAFT` because the explicit owner-selected final kernel and compatible pins remain pending. `METRIC-001` remains IN_PROGRESS; `FIOO-005` remains BLOCKED; the corpus and downstream screening gates remain open. These registry/plan changes were made by the separate Global Driver, not by job 3806.
+- Expected leverage remains qualitative; no other executable action was demonstrated. Realized dependency unlocks: 0. Therefore this window does not support a Pareto/value-density prompt patch.
+
+### Active and preloaded task-goal jobs — not scored
+
+- Job `493d0cf5-34c9-46ea-b8aa-d503236a794a`: status=sent, model_status=started, execution=started; scheduled 12:25:45.028Z; created 12:19:42.050Z; claimed 12:19:45.941Z; report marker 12:30:37.537Z; model start 12:30:41.280Z; model finish UNKNOWN at snapshot; browser_action_ms=651,596; model_work_ms=90,569 accumulated at snapshot; elapsed_ms=749,799. INCOMPLETE; do not score or poll while active.
+- Job `5807f960-a950-4f92-8619-514586b5b1e7`: status=claimed, execution=not_started; scheduled 12:38:37.537Z; created 12:30:43.907Z; claimed 12:31:09.696Z; model start/finish UNKNOWN. INCOMPLETE; not counted as model work.
+- These exact-related rows are retained for continuity only. The remaining activity rows were previously reviewed; no duplicate scoring.
+
+### Metrics and hypothesis counters
+
+- **Completed reviewable windows added this period:** 1.
+- **Substantive window share:** 1/1 = 100% (PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=1).
+- **Value-bearing delivery rate:** 0/1 = 0%.
+- **Evidence completeness:** 1/1 = 100% (exact task ID, Slack claim/result, commits, final blob and canonical fetch-back).
+- **Task-graph movement:** 0 verified prerequisite gates removed; 0 downstream tasks/agents newly actionable; no task status transition. The Library evidence boundary became more precise, but the owner corpus blocker remains.
+- **Waste:** WAIT_ONLY=0/1; STATUS_ONLY=0/1; HANDOFF_ONLY=0/1; UNVERIFIED=0/1. No repeated unchanged operation poll or duplicate task-result analysis is evidenced.
+- **Guardrails:** no duplicate non-idempotent operation, overlapping task-packet writer, safety-boundary bypass, parent-Goal interference or false acceptance claim is evidenced in this task-goal result.
+- **Review overhead/displacement:** UNKNOWN; the permitted exact-related task activity filter does not provide the review Goal's time denominator or causal displacement evidence.
+- **H1 / ORG-001:** completed post-change windows now total 6. This window did not encounter an already-RUNNING runtime that forced a same-window pivot, so qualifying H1 exposures remain 1/3 from the prior review. No H1 counterexample or safety regression is observed; keep PENDING and do not claim success.
+- **H2 / ORG-002:** six completed post-H1 windows have now been reviewed. This new decision was **NO COMPETING EXECUTABLE CANDIDATE**; confirmed decisions with at least two materially different, independently executable candidates remain 0/3 required. No higher-leverage executable root was demonstrably passed over; verified dependency gates removed by these task-goal windows remain 0, and downstream tasks/agents newly actionable remain 0. Keep H2 INCONCLUSIVE / PENDING; no executor-prompt edit is justified.
+
+### Next observation
+
+Continue from Slack timestamp `1798633496.011469`. Score job `493d0cf5-34c9-46ea-b8aa-d503236a794a` only after a terminal activity record and canonical task result/readback are independently available; do not poll it while active. Do not count job `5807f960-a950-4f92-8619-514586b5b1e7` until it actually starts and finishes. Reassess H1 only on a real active-runtime selection exposure, and H2 only when a completed window records at least two materially different executable candidates with decision-time ownership and exact immediate actions. Preserve the executor prompt unchanged.
