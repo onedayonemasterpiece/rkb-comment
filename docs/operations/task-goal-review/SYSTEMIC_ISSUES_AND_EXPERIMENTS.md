@@ -4,7 +4,7 @@ This ledger records only materially evidenced process problems. A single anomalo
 
 ## ORG-001 — executor spends a window waiting on an active runtime instead of advancing another branch
 
-**Status:** CONFIRMED SYSTEMIC FAILURE MODE; corrective prompt change APPLIED; post-change evaluation PENDING.  
+**Status:** CONFIRMED SYSTEMIC FAILURE MODE; corrective prompt change APPLIED; post-change evaluation INCONCLUSIVE at 1/3 qualifying exposures; continue monitoring.  
 **First observed:** 2026-12-30.  
 **Affected Goal:** rkb-comments-tasks / lane tasks.  
 **Impact:** owner-reported three consecutive eight-minute windows without product advancement; 24 minutes of scheduled windows consumed without new value.
@@ -46,7 +46,7 @@ This ledger records only materially evidenced process problems. A single anomalo
 
 ## ORG-002 — executable-task selection may underweight expected value and unlock leverage
 
-**Status:** OWNER-PROPOSED HYPOTHESIS; NOT CONFIRMED; no task-executor instruction change approved.  
+**Status:** OWNER-PROPOSED HYPOTHESIS; INCONCLUSIVE FOR CURRENT SAMPLE (2/3 qualifying decision points); no task-executor instruction change approved.  
 **Proposed:** 2026-12-30.  
 **Affected Goal:** rkb-comments-tasks / lane tasks.  
 **Question:** after tracing root dependencies and immediate executability, does the selector choose the action with the greatest expected product value per unit of effort and the greatest downstream unlock leverage—or does its current P0/P1 then oldest-work ordering leave high-leverage technical work behind in favor of locally convenient, lower-impact actions?
@@ -304,3 +304,33 @@ This increment records three completed `rkb-comments-tasks` Launcher windows. It
 - Six other exact-related_id Launcher attempts were incomplete or not model-started at the 14:56:45.088Z snapshot; they remain excluded from completed-window and hypothesis counters. No repeated polling was performed.
 - Saved executor prompt remains 23,588 characters, with no Pareto/value-density rule. Goal remains `rkb-comments-tasks`, lane `tasks`, eight-minute interval, desktop, enabled=true; review made no Goal update.
 - Current canonical RKB main HEAD `226b266632e9ce371f2948bf022053fb1c0b87f8`; current registry blob `24ceaf1e56ffdde1a27bbd21fb6c9debe67eac3f`. No README charter update or product-path edit was made by this review.
+
+
+
+## Review update — 2026-12-30T15:32:35.052Z — five completed task-goal windows
+
+### ORG-001 / H1 — no qualifying exposure added
+
+**Disposition: INCONCLUSIVE; 1/3 qualifying active-runtime pivot exposures.** The five completed windows in this review increment add zero qualifying H1 exposures. Two claims (d4cc6983-09be-418b-b9f7-5910af714af8, Slack 1798642779.653009; and ded4b3b0-884d-447a-a6eb-534e8f18505a, Slack 1798643205.044909) explicitly parked the active Main /39 writer/runtime and completed disjoint packet work. They do not qualify as H1 decision exposures: the task selected in each window was itself immediately executable as a read/packet reconciliation, while Main integration had a fresh exclusive writer. The executor did not take over that runtime task and then pivot because its own next action was blocked. The remaining three windows occurred after /39 was terminal ERROR and INT-001 attempt #2 was reserved under its separate owner with an outcome-unknown handoff that prohibited a new side effect; these are not active-RUNNING pivot tests either.
+
+No wait-only or duplicate-runtime behavior appeared in the five-window sample. This is not proof the instruction change succeeded: the exposure requirement remains unmet. Keep the saved H1 patch in place, make no further edit, and continue monitoring for genuine same-task active-runtime decision points.
+
+### ORG-002 / H2 — one additional genuine candidate comparison; still inconclusive
+
+**Cumulative sample:** 24 completed task-goal windows inspected (19 through Worklog Entry 0012 plus five in this increment); **2/3** qualifying decision points with at least two materially different, independently executable candidates; **0** demonstrably skipped higher-value executable roots.
+
+The new qualifying comparison occurred in job 42ae80fe-8256-4c29-8cf5-220a8cebadb4 (RKB-FIOO-005; claim/result Slack 1798643811.991119 / 1798643897.300969). At selection, FIOO-005's read-only same-run Main topology/evidence reconciliation and EXP-003's read-only validation of the already-downloaded /39 triage audit were both available, unclaimed by a fresh task-specific writer, and could update separate packets without touching the Main writer. FIOO-005 was selected (P0) to record the integrated-runtime boundary feeding the Gemini/Gemma caller path; EXP-003 was a materially different P1 corpus-validation action. INT-001 itself was **not** a candidate: the Main writer and Global Driver held that scope, and the fresh attempt #2 handoff was still outcome-unknown with safe_to_start_new_side_effect=false. The selection was defensible by priority and downstream product relevance; no evidence shows that the parked EXP-003 action had greater expected product contribution or unlock leverage. Later completion of EXP-003's validation does not retroactively prove the selector erred at the earlier decision.
+
+The other four windows do not create further qualifying comparisons:
+- d4cc... reconciled FIOO-001's source/controller support contract while Main /39 remained with its exclusive owner; the same result also corrected FIOO-008's producer-first wording. No second materially different executable candidate is evidenced at that selection.
+- ded4... corrected residual contradictions inside the FIOO-008 packet. Main topology/runtime qualification still depended on INT-001's owned Main write scope; no independent higher-leverage root is shown as immediately executable then.
+- 8e972... validated the completed /39 triage audit for EXP-003. EXP-004's NOTEBOOK_CODE implementation remained DRAFT behind INT-001's writer-release gate, so it was not an executable alternative.
+- 2b1... copied the already verified EXP-003 negative corpus baseline into the EXP-004 producer packet. This was a low-value repeat (STATUS_ONLY), but the sample does not identify a higher-value, unowned, immediately executable root passed over.
+
+No task status changed; INT-001 remains DISPATCHED under its owner, FIOO-001/FIOO-005 remain BLOCKED, FIOO-008 remains DRAFT, EXP-003 remains BLOCKED and EXP-004 remains DRAFT. The FIOO-001/FIOO-008 corrections remove an obsolete packet-level preflight wording contradiction, not the real INT-001/FIOO-005 technical integration gates. No downstream task/agent became newly actionable and no acceptance criterion was met. H2 therefore remains **INCONCLUSIVE**, not a confirmed systemic selector defect. Do not add Pareto language or value scoring to the executor prompt on this evidence. Continue only until a third genuine multi-candidate decision point is observed; otherwise close the hypothesis INCONCLUSIVE under its protocol.
+
+### Guardrails and review-level conclusion
+
+Across the five completed windows: no duplicate non-idempotent runtime/provider operation, no overlapping Main writer attributable to the task-goal windows, no safety/access bypass, no VK/SQL/DB/Dataset write, no secret exposure, no PR merge/deployment and no parent Goal mutation was evidenced. One repeated evidence-copy action (2b1...) is a single waste signal, not a systemic pattern. Review overhead and causal displacement of task-goal execution remain UNKNOWN; this evidence does not establish a queue-displacement effect.
+
+The saved rkb-comments-tasks prompt remains 23,588 characters and unchanged. Its Goal ID, tasks lane, eight-minute interval, desktop device, enabled state and run count were preserved by this review. No task-executor or parent Goal update was made.
