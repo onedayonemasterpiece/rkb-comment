@@ -107,6 +107,58 @@ The “80/20” reference is a qualitative Pareto heuristic, **not** a literal p
 
 ---
 
+## ORG-003 — routine engineering blockers are misclassified as owner-approval gates
+
+**Status:** CONFIRMED SYSTEMIC DOCUMENTATION / AUTHORITY-BOUNDARY FAILURE; corrective task-executor instruction APPLIED; post-change evaluation PENDING.  
+**First confirmed:** 2026-12-30, after explicit owner clarification.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Impact:** a P0 single-runtime integration prerequisite remains DRAFT and is repeatedly parked as though the Product Value Owner must make a routine technical choice, despite an existing product contract and a completed candidate comparison. This prevents the autonomous tasker from doing the very work it was assigned: resolving the blocker and finding the implementation path.
+
+### Evidence and root cause
+
+- Product Completion Plan G3 requires one integrated runtime and records `INT-000 → explicit owner selection → INT-001`. Registry row `RKB-INT-000` is DONE with a Main-first recommendation; row `RKB-INT-001` says DRAFT until the owner records the kernel. The current INT-001 packet repeats that a Product Value Owner selection must precede READY.
+- Main kernel `154177798` owns the existing monitor/crawler and resumable state; PG Lab `155273942` proves only the retrieval component baseline. INT-000's comparison already recommends Main first to avoid moving the existing product state; it records no evidence that the whole runtime is already integrated in either kernel.
+- The executor's completed window `493d0cf5-34c9-46f8-a652-ec5a6455268d` (canonical exact job: `493d0cf5-34c9-46ea-b8aa-d503236a794a`; claim Slack `1798633941.757619`, result Slack `1798634156.036699`) explicitly parked INT-001 as DRAFT pending the owner choice and selected METRIC-001 instead. The preceding EXP-003 result `3806b12c-36a2-4161-aaca-31aa7f5dec4f` also cited the INT/runtime gate, although its decision point additionally had a live Global Driver writer and is not counted as an independent clean exposure.
+- The owner explicitly clarified that INT-001's kernel/runtime decision is **not owner-level**: the product was already specified, and the tasker is expected to infer the engineering path from those requirements and resolve the blocker autonomously. The owner also clarified the intended tasker mandate is blocker resolution and solution-finding, not repeated escalation of small technical details.
+- **Root cause:** product plan, registry and task packet elevated a technical design choice into a fictitious approval requirement; the executor was further told to follow packet acceptance without a sufficiently strong check that the alleged owner-only boundary was actually reserved. This is not a missing product requirement.
+- **Strongest counterargument:** Main and PG Lab have non-overlapping component evidence; neither is proven fully integrated. Real source/input incompatibility or a genuine owner-exclusive access boundary may still appear. These require investigation and evidence, not an owner vote on routine target choice.
+- **Frequency / denominator:** two recent task-goal results mention the gate, but only the METRIC-001 decision point is counted as a clean pre-change exposure; the EXP-003 decision had a separate active writer. No claim is made that every task-goal window failed this way. The deterministic repeated contract text in the plan, registry and packet is the systemic mechanism.
+- **Affected product path:** G3 one-runtime convergence → INT-001 → FIOO-008 native Gemini/Gemma caller acceptance → downstream calibrated screening and positive candidate registry.
+- **Safety implications:** do not confuse autonomy with permission to bypass source/input compatibility, supported runtime access, one-writer, credentials, safety, budget or real acceptance checks. No runtime operation is authorized until its actual technical inputs and safety prerequisites are proven.
+
+### Hypothesis H3 — validate owner gates against product intent and autonomously resolve engineering choices
+
+**Hypothesis:** if the executor compares every alleged owner/sponsor approval gate against the latest owner-defined product contract, it will classify ordinary technical design and dependency-resolution choices as delegated engineering work, choose the best-supported implementation path and remove artificial approval blockers from canonical task documents. It will still preserve genuinely owner-exclusive facts and policy boundaries.
+
+**Predicted observable behavior:**
+- For the current single-runtime chain, Main `154177798` is treated as the default technical target based on INT-000's recommendation and existing product-state ownership, unless fresh evidence proves it infeasible.
+- The executor investigates and SHA-pins compatible source/Notebook/Dataset inputs, corrects the false owner-approval text in INT-001's packet and registry, and advances the earliest actual technical prerequisite. It does not prematurely mark INT-001 READY or start an unqualified runtime operation.
+- Ordinary engineering decisions are not escalated to the owner; genuine product scope, policy, budget, safety/access, credential authority or owner-exclusive input decisions remain protected.
+- A successful result removes the artificial gate and makes the next technically qualified step genuinely actionable; simply changing DRAFT to READY or posting a handoff does not count.
+
+**Strongest counterargument:** the Main-first recommendation may be invalidated by new compatibility evidence. If so, the executor must investigate the technical reason and choose the next best supported path; it must not treat the default as irrevocable.
+
+**Minimal one-variable prompt change APPLIED:**
+- Goal ID `rkb-comments-tasks` unchanged; lane `tasks`; interval 8m; device `desktop`; enabled=true.
+- Saved at `2026-12-30T12:51:15.637Z`. Prompt length `18,812 → 20,997` characters (+2,185).
+- Exact added decision rule:
+
+```text
+OWNER-GATE VALIDATION / AUTONOMOUS ENGINEERING DECISIONS: Never accept an `owner decision`, `Product Value Owner selection`, owner approval, or owner-controlled blocker merely because a registry, plan or packet labels it that way. Test the alleged gate against the latest explicit owner-defined product outcome, constraints and corrections. The owner defines WHAT product must exist; technical design, implementation and dependency-resolution choices needed to deliver that product are delegated to this executor unless the owner expressly reserves that exact decision or the choice changes product scope/requirements, safety or access policy, credential authority, paid-spend budget, or requires a unique external fact/action only the owner can supply. Resolve ordinary engineering blockers autonomously: compare supported feasible paths, choose the best-evidenced path with the least risk and rework, record the rationale and strongest counterargument, correct the canonical task packet/registry so it no longer invents an owner-approval gate, and execute the prerequisite. Do not merely park the blocker, switch to lower-value work, or ask the owner to make a routine technical choice. For the current single-runtime graph, RKB-INT-000 completed the candidate comparison and recommends Main kernel 154177798 first because it already owns the monitor/crawler and resumable product state; PG Lab 155273942 is a retrieval/debug component baseline, not a reason to require an owner vote. Treat Main as the default implementation target unless fresh evidence proves it infeasible or contradicts the owner's product contract; resolve compatible source/Notebook/Dataset pins and advance RKB-INT-001 without waiting for another Product Value Owner selection. Do not promote INT-001 to READY or launch runtime work until its real technical inputs, safety, one-writer and acceptance prerequisites are evidenced. Escalate only an expressly reserved decision, an actual conflict in owner requirements, or a genuinely owner-exclusive input/access boundary after supported routes are exhausted; state exactly what cannot be inferred. Even then, continue every independent actionable branch.
+```
+
+- Immediate `chatgpt_goal_status` readback confirmed the exact patch; interval=8, enabled=true, desktop, lane=tasks, run_count=16 and last_job_id preserved. No task-goal run was consumed by the update.
+
+**Evaluation protocol:**
+1. Inspect at least three completed task-goal windows and at least three real exposures to this owner-gate validation rule. If the exposures do not occur, mark H3 INCONCLUSIVE.
+2. At every exposure, record the exact alleged owner gate, owner-contract evidence, concrete technical action available, source pins, alternative path, selection and actual artifact/graph result.
+3. Retain the change only if the false gate is removed, the next safe technical step advances, and genuine owner-only boundaries remain intact. Narrow/revert only on a demonstrated safety, authority or material product regression.
+4. Keep H1 and H2 counters/conclusions separate; an H3 observation is not automatically an H1/H2 exposure.
+
+**Current evaluation:** PENDING — prompt patch is persisted, but no post-change task-goal window has yet completed against the new rule. Job `5807f960-a950-4f92-8619-514586b5b1e7` was active at the latest Launcher snapshot; job `6467ba9d-93c5-453f-98bc-076b547a28c0` was claimed/not started. Neither is evidence of post-change behavior.
+
+---
+
 ## Watchlist — not yet systemic issues
 
 | Signal | Why monitor | Do not change until |
