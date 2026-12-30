@@ -6440,3 +6440,39 @@ These are five independent read-only executor scopes on desktop/Mayak. They do n
 - PIPE-001 / EXP-001 / DRAFT-001 remain IN_PROGRESS with separate exact job/chat IDs and Slack task claims. Their scopes remain disjoint and read-only.
 - Dependency consequences: FIOO-008 remains DRAFT behind FIOO-001/005; PIPE-002 remains DRAFT and must not run unless an already-supported handoff is proven; EXP-002 waits for EXP-001 + all three live callers; SCREEN-001 waits for calibration + handoff; VK-002 waits for authorized reader + positive-screen gate; DRAFT-002 waits for screen + exact reply target; PROD-001 remains the final dual-kernel gate.
 - No product runtime changed, no provider send/spend, no secret read, no Kaggle push/run, no DB/Dataset write, no VK write, no PR merge/deployment. goal_done=false.
+
+
+## 2026-12-30T10:18Z — RKB-DRAFT-001 artifact-backed post/reply contract — BLOCKED on exact thread input
+
+**Window / ownership**
+- Recurring goal window/job: `0b00f104-74a8-4241-ae85-b8e93b01c354`; mode TASK; selected existing `RKB-DRAFT-001` (INVESTIGATION / P1, Global Driver sponsor).
+- Global Driver sponsor takeover/task claim: Slack `1798625308.619509`; substantive artifact evidence: `1798625793.225029`; documentation CHANGE START: `1798625848.221459`.
+- Only Global Driver was held. PG Steward, FIOO and FQO were left unheld; no role or write-scope transfer was made to them. Prior Launcher request/job/chat IDs for DRAFT-001 are retained in its packet and registry; no new child Launcher job was created for this read-only investigation.
+
+**Source and artifact receipt**
+- Canonical files were read from `onedayonemasterpiece/rkb-comment/main`; source tree/branch at investigation start was main commit `841a160fbc9ef255d90d5516f9c453a0cb543ab6`.
+- Official read-only DevCoveer Kaggle CLI, project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`: `kernels output zigomaro/rkb-vk-comments-monitor/37 --file-pattern '^(preview-outbox|triage-audit)\\.json$' --path .rkb-draft001-readback`; exit code 0.
+- Inner Main run: `rkb-vk-monitor-20261227T163630Z`; embedded source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`.
+- `preview-outbox.json`: 24,285 bytes; SHA-256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`.
+- `triage-audit.json`: 148,403 bytes; SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`.
+- downloaded run log: 4,564 bytes; SHA-256 `cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f`. Log says `candidate_count=4` and “No VK comments or posts were sent.”
+- One initial non-authoritative Kaggle connector output-download call returned exact permission denial `kernels.get`; it was not retried. The supported authenticated DevCoveer CLI route above read the same version successfully, so this connector denial is not the task blocker.
+
+**Exact output facts**
+- The four preview candidates are post-only records. Each has `candidate_id`, native `owner_id/post_id`, permalink, full `original_text`, attachments, `published_at`, source title/type, and OpenCode screening decision/reason/model/query fields.
+- All four report `comments: 0`. Searches across the complete outbox + audit (172,688 bytes) found no `eto_koenig` or «Это Кёниг» match.
+- Their RKB screening reports `unavailable / local_rkb_reader_not_bound`.
+- Complete searches found no `draft_comment`, `draft_reply`, `comment_id`, `reply_to_comment`, `parents_stack`, `rkb_sources`, `source_receipt`, `captured_at` or `source_method` in these two output files. This is a bounded claim about these exact output bytes, not a claim about all future builds.
+- The downloaded files were left in a new untracked evidence directory `.rkb-draft001-readback/`. Read-only project probe at `2026-12-30T10:14:07.551307Z` showed local branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` @ `fade449786267f5f3a89d6b2dc627755f3076991`, tracked workspace digest `968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930`, staged/unstaged tracked paths empty. Pre-existing untracked files were preserved; no cleanup/reset/stash or source-worktree edit occurred.
+
+**Field-level decision**
+- Post-level: reuse the existing schema unchanged — permalink, native VK IDs, published/captured timestamps, source method/receipt, community, exact text, attachments, strategy, draft comment, RKB queries/sources (citation/author/year/printed page/passage/exact support), abstain reason and review status. The Main outbox currently fills only some of these; it has no draft text, capture receipt or RKB source passages. No additional post-level schema field is justified.
+- Reply-level: the corpus schema and inspected Main artifacts have no comment identity, full comment text, reply-parent chain or reply draft. UR-017 requires every reply to bind to one exact existing comment. The minimal proposed contract is a separate `reply_candidates` collection in the review/export projection, leaving current post `candidates` untouched; derive identity from `(vk_owner_id, vk_post_id, comment_id)`; link to the parent post candidate; preserve exact comment ID/text, `reply_to_comment`, `parents_stack`, existing source receipt + pagination completeness; carry `draft_reply`, strategy, RKB queries/sources, uncertainty/abstain reason and the existing review status. No DB table, queue, state machine or new review status.
+- Review must display post/comment target text and identity adjacent to proposed wording, plus real passage/source/page/provenance and uncertainty. “Owner approved” is not a VK write permission; UR-009 remains in force.
+- `RKB-DRAFT-002` already contains the implementation outcome (separate post/reply drafts, exact targets, RKB source/page provenance, persistence/readback and zero writes) and remains DRAFT behind its existing dependencies. No duplicate child task was created.
+
+**Blocker / next discriminator**
+- The exact Main v37 run is historical (2026-12-27), its four candidates are not from the target community, it has no comments to reply to and RKB is unavailable. It cannot satisfy the real candidate export test.
+- `RKB-VK-001` independently concluded that no currently evidenced route reads a complete public-post comment thread with exact native identities and pagination. DRAFT-001 therefore remains BLOCKED until one real target `verified_post` plus an identity-preserving nested-comment read receipt is available; then run the read-only export test with real RKB evidence and assert zero VK writer calls. Do not fabricate posts, comments, drafts or citations.
+- No code, Notebook, runtime, Dataset, database, provider, VK, PR, merge or deployment mutation was performed. No Kaggle push/run or paid inference. Main remains BLOCKED / not RUN-READY for a fresh unified-product delivery; the last evidenced monitor run is v37 and not a product acceptance.
+- Product goal remains `goal_done=false`.
