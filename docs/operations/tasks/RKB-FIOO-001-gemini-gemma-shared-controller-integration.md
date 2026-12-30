@@ -1,3 +1,19 @@
+## CURRENT OWNER PRODUCT ACCEPTANCE CORRECTION — 2026-12-30 — three required callers; Gemini Live optional
+
+The current RKB Comments product acceptance has exactly **three required inference callers**:
+
+1. OpenCode native custom tool/plugin.
+2. Standard Gemini GenerateContent native function calling.
+3. Hosted Gemma GenerateContent native function calling.
+
+Each caller must independently invoke the one shared provider-neutral RKB CLI and receive actual latest-Dataset-backed PostgreSQL passages, source IDs, locators and provenance in its own same model turn. Gemini and Gemma must retain the existing shared controller and accounting path.
+
+**Gemini Live is optional audio/transcription experimentation.** It is not a required fourth caller, not part of mandatory text calibration, not a P0/P1 prerequisite for the core product, and must not displace or block standard Gemini/Gemma GenerateContent work. RKB-FIOO-006/007 remain optional Live-specific investigation/supporting work; their status does not change the three-caller acceptance.
+
+This 2026-12-30 correction supersedes the lower 2026-12-29 section titled “OWNER CORRECTION — Gemini Live is a required fourth inference mode”. Preserve that older section as historical evidence, but do not follow its conflicting requirement. The canonical registry's CURRENT PRODUCT ACCEPTANCE OVERRIDE and the current active Slack owner direction are authoritative.
+
+---
+
 ## CURRENT OWNER ARCHITECTURE OVERRIDE — 2026-12-29 — native function handlers call CLI directly
 
 Gemini and Gemma must each use their native function-calling interface. Their function-call handlers invoke the single shared provider-neutral RKB CLI directly and return its actual correlated passages/source IDs/locators/provenance to the same requesting model turn. The handler retains the existing shared rate-limit/controller path for provider inference; the CLI remains the one search/database boundary.
