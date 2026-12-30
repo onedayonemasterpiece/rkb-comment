@@ -1,0 +1,483 @@
+{
+  "fixture_purpose": "synthetic_test_input_only_not_product_corpus_or_runtime_acceptance",
+  "source_identity": {
+    "owner_id": -190000006
+  },
+  "source_page": {
+    "count": 35,
+    "items": [
+      {
+        "owner_id": -190000006,
+        "id": 9100001,
+        "date": 1767139200,
+        "text": "Synthetic RKB-EXP-006 post 00: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100002,
+        "date": 1767135600,
+        "text": "Synthetic RKB-EXP-006 post 01: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100003,
+        "date": 1767132000,
+        "text": "Synthetic RKB-EXP-006 post 02: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100004,
+        "date": 1767128400,
+        "text": "Synthetic RKB-EXP-006 post 03: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100005,
+        "date": 1767124800,
+        "text": "Synthetic RKB-EXP-006 post 04: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100006,
+        "date": 1767121200,
+        "text": "Synthetic RKB-EXP-006 post 05: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100007,
+        "date": 1767117600,
+        "text": "Synthetic RKB-EXP-006 post 06: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100008,
+        "date": 1767114000,
+        "text": "Synthetic RKB-EXP-006 post 07: source-native wall-page fixture text.",
+        "attachments": [
+          {
+            "type": "photo",
+            "photo": {
+              "description": "Synthetic attachment description for fixture post 07"
+            }
+          }
+        ],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100009,
+        "date": 1767110400,
+        "text": "Synthetic RKB-EXP-006 post 08: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100010,
+        "date": 1767106800,
+        "text": "Synthetic RKB-EXP-006 post 09: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100011,
+        "date": 1767103200,
+        "text": "Synthetic RKB-EXP-006 post 10: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100012,
+        "date": 1767099600,
+        "text": "Synthetic RKB-EXP-006 post 11: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100013,
+        "date": 1767096000,
+        "text": "Synthetic RKB-EXP-006 post 12: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100014,
+        "date": 1767092400,
+        "text": "Synthetic RKB-EXP-006 post 13: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100015,
+        "date": 1767088800,
+        "text": "Synthetic RKB-EXP-006 post 14: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": [
+          {
+            "owner_id": -190000006,
+            "id": 9900014,
+            "date": 1767088800,
+            "text": "Synthetic repost text retained only to represent the native copy_history shape.",
+            "attachments": []
+          }
+        ]
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100016,
+        "date": 1767085200,
+        "text": "Synthetic RKB-EXP-006 post 15: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100017,
+        "date": 1767081600,
+        "text": "Synthetic RKB-EXP-006 post 16: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100018,
+        "date": 1767078000,
+        "text": "Synthetic RKB-EXP-006 post 17: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100019,
+        "date": 1767074400,
+        "text": "Synthetic RKB-EXP-006 post 18: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100020,
+        "date": 1767070800,
+        "text": "Synthetic RKB-EXP-006 post 19: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100021,
+        "date": 1767067200,
+        "text": "Synthetic RKB-EXP-006 post 20: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100022,
+        "date": 1767063600,
+        "text": "Synthetic RKB-EXP-006 post 21: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100023,
+        "date": 1767060000,
+        "text": "Synthetic RKB-EXP-006 post 22: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100024,
+        "date": 1767056400,
+        "text": "Synthetic RKB-EXP-006 post 23: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100025,
+        "date": 1767052800,
+        "text": "Synthetic RKB-EXP-006 post 24: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100026,
+        "date": 1767049200,
+        "text": "Synthetic RKB-EXP-006 post 25: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100027,
+        "date": 1767045600,
+        "text": "Synthetic RKB-EXP-006 post 26: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100028,
+        "date": 1767042000,
+        "text": "Synthetic RKB-EXP-006 post 27: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100029,
+        "date": 1767038400,
+        "text": "Synthetic RKB-EXP-006 post 28: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100030,
+        "date": 1767034800,
+        "text": "Synthetic RKB-EXP-006 post 29: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100031,
+        "date": 1767031200,
+        "text": "Synthetic RKB-EXP-006 post 30: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100032,
+        "date": 1767027600,
+        "text": "Synthetic RKB-EXP-006 post 31: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100033,
+        "date": 1767024000,
+        "text": "Synthetic RKB-EXP-006 post 32: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100034,
+        "date": 1767020400,
+        "text": "Synthetic RKB-EXP-006 post 33: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      },
+      {
+        "owner_id": -190000006,
+        "id": 9100035,
+        "date": 1767016800,
+        "text": "Synthetic RKB-EXP-006 post 34: source-native wall-page fixture text.",
+        "attachments": [],
+        "copy_history": []
+      }
+    ]
+  },
+  "expected_dispositions": [
+    {
+      "post_id": 9100001,
+      "expected_source_position": 0,
+      "expected_disposition": "deterministic_prefilter_excluded"
+    },
+    {
+      "post_id": 9100002,
+      "expected_source_position": 1,
+      "expected_disposition": "processed_keep"
+    },
+    {
+      "post_id": 9100003,
+      "expected_source_position": 2,
+      "expected_disposition": "processed_review"
+    },
+    {
+      "post_id": 9100004,
+      "expected_source_position": 3,
+      "expected_disposition": "processed_exclude"
+    },
+    {
+      "post_id": 9100005,
+      "expected_source_position": 4,
+      "expected_disposition": "deterministic_prefilter_excluded"
+    },
+    {
+      "post_id": 9100006,
+      "expected_source_position": 5,
+      "expected_disposition": "processed_keep"
+    },
+    {
+      "post_id": 9100007,
+      "expected_source_position": 6,
+      "expected_disposition": "processed_review"
+    },
+    {
+      "post_id": 9100008,
+      "expected_source_position": 7,
+      "expected_disposition": "processed_exclude"
+    },
+    {
+      "post_id": 9100009,
+      "expected_source_position": 8,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100010,
+      "expected_source_position": 9,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100011,
+      "expected_source_position": 10,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100012,
+      "expected_source_position": 11,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100013,
+      "expected_source_position": 12,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100014,
+      "expected_source_position": 13,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100015,
+      "expected_source_position": 14,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100016,
+      "expected_source_position": 15,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100017,
+      "expected_source_position": 16,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100018,
+      "expected_source_position": 17,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100019,
+      "expected_source_position": 18,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100020,
+      "expected_source_position": 19,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100021,
+      "expected_source_position": 20,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100022,
+      "expected_source_position": 21,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100023,
+      "expected_source_position": 22,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100024,
+      "expected_source_position": 23,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100025,
+      "expected_source_position": 24,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100026,
+      "expected_source_position": 25,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100027,
+      "expected_source_position": 26,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100028,
+      "expected_source_position": 27,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100029,
+      "expected_source_position": 28,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100030,
+      "expected_source_position": 29,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100031,
+      "expected_source_position": 30,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100032,
+      "expected_source_position": 31,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100033,
+      "expected_source_position": 32,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100034,
+      "expected_source_position": 33,
+      "expected_disposition": "NOT_PROCESSED"
+    },
+    {
+      "post_id": 9100035,
+      "expected_source_position": 34,
+      "expected_disposition": "NOT_PROCESSED"
+    }
+  ]
+}
