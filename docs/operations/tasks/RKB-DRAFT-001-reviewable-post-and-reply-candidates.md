@@ -8,7 +8,7 @@
 **Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — artifact/contract design awaits scheduled executor  
 **Role sponsor:** Global Driver (product-value and end-to-end integration accountability)  
 **Parent:** RKB-PIPE-001  
-**Related tasks:** RKB-VK-001, RKB-PG-001, RKB-FQO-001, RKB-FIOO-001, RKB-LIVE-001  
+**Related tasks:** RKB-VK-001, RKB-PG-001, RKB-EXP-001 (FQO/measurement), RKB-FIOO-001, RKB-LIVE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
 
 ## Owner-requested result
@@ -98,3 +98,8 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 - chat_id / chat_url: not yet assigned; do not infer delivery or model start
 - task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
 - Idempotency: never repeat this request with a new request_id; reconcile this exact job only
+
+
+## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
+
+Exact original job `f0a837b6-8a93-4898-bc78-938c54481373` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer and no user/assistant messages; that does not prove non-delivery. Do not resend, continue or create a new job blindly. Reconcile this exact attempt before restarting the candidate-design investigation. The canonical registry preserves the original request/job IDs and needs_review state.
