@@ -5,7 +5,7 @@
 **Normalized problem:** The product has no accepted, tested read-only contract for retrieving and analysing comments/replies on a post only after the post itself passes screening.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — research plan and safe read test design await scheduled executor  
+**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
 **Role sponsor:** Global Driver (product pipeline accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-MAIN-002, RKB-MAIN-004, RKB-DRAFT-001, RKB-PG-001  
