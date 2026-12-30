@@ -30,7 +30,7 @@ RKB-PIPE-001 and RKB-INT-000 establish the one-runtime architecture and Main `15
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** READY — Main kernel `154177798` is the default integration target under INT-000 and explicit owner direction; the exact published Dataset slug/current file set, Main Internet setting, source candidates and public wheel/install path are qualified. The changed Notebook implementation is now executable. Runtime package importability, read-only PostgreSQL startup, native OpenCode tool load and same-turn real passage return remain the required live acceptance outcomes of that changed Main run, not extra pre-dispatch gates.  
+**Status:** IN_PROGRESS — one immediate NOTEBOOK_CODE child owns the exclusive Main candidate in keyed Source Handoff `src_596b169c84b26776178cb898`. Main `154177798` is the default integration target. One changed Notebook push `/39` has been accepted and its same-run operation was last observed RUNNING; live Dataset/PG/CLI/OpenCode proof and output readback remain pending.  
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
@@ -137,3 +137,10 @@ Historical disposition superseded by the final READY addendum below: this earlie
 **Simplicity / acceptance:** every Main triage cycle needing historic evidence is affected; actual prior failure is 20 planned RKB requests / 0 actual and 10 `local_rkb_reader_not_bound` rows; root is missing native tool/CLI binding. Reuse existing `fused_search`, one shared CLI, native plugin and existing package; add no second retriever, transport, MCP, bridge, queue, retry, cache, controller or local DB. One distinguishing Main run must attach the latest Dataset, open PostgreSQL read-only, call the shared CLI from a native OpenCode model turn and return real passages/source IDs/page locators in that same turn, while preserving monitor/crawler checkpoint/outbox. Gemini/Gemma remain FIOO-owned and are not requested in this child attempt.
 
 No code, Notebook, Kaggle push/run, Dataset, DB/SQL, provider/controller, secret, VK, PR/branch/merge/deployment or root-worktree mutation occurred in this documentation transition. Dirty/untracked root checkout was preserved exactly.
+
+## 2026-12-30 — changed Main `/39` push accepted; same operation RUNNING
+
+- Exclusive child: job `0dbb19f1-d766-4872-9076-42b1f28262ab`, request `7b4a12d8-6c47-4dca-bd31-90b3ddad6e32`, chat `6b350e7f-48b8-83eb-9a34-4b28d094aed7`, keyed Source Handoff `src_596b169c84b26776178cb898`; task claim Slack `1798639258.343919`.
+- Official Kaggle push receipt: Main kernel `154177798`, `Kernel version 39 successfully pushed`, CLI exit 0, Slack `1798641490.132919`. The first status read was QUEUED; the same operation was subsequently `KernelWorkerStatus.RUNNING` (exit 0, no timeout) at Slack `1798641784.892609`. No second push/run or cancellation.
+- Exact pushed Notebook: 431,651 B / SHA-256 `51cf9da14a3fd70cb75cbefc2bc997d458a04614ac73791c5f2d921f732ccd35`. Metadata: 771 B / SHA-256 `87adeefe3be484005b83943a59d23a28e424707a1e420b01c9bbaebc5d2d62ad`; preserves three existing datasets, appends only `zigomaro/rkb-pg-checkpoints`, and keeps `kernel_sources=[]`.
+- Local exact-adapter mock regression passed; all 7 Python code cells compile. This is supporting source evidence only. Same-run inner result, actual Dataset/PG imports and read-only state, real native OpenCode same-turn passages/source IDs/locators, monitor/checkpoint continuity and outputs are still UNKNOWN until terminal readback. The exclusive child retains the Main writer/operation observation; no other window duplicates or modifies it.
