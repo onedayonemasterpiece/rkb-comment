@@ -55,6 +55,8 @@ If a task genuinely requires a read-only fact from the upstream repository, trea
 
 The verified route is `kaggle_cli(project="rkb-comment")` → `cwd=/home/dev/projects/rkb-comment` → authenticated Kaggle profile `zigomaro`. Both existing RKB Comments kernels were successfully status-read through this route on 2026-12-29.
 
+**Kaggle CLI vs Source Handoff selector — mandatory distinction (verified 2026-12-30):** The `kaggle_cli` argument `project` must be the canonical DevCoveer project ID `rkb-comment` (cwd `/home/dev/projects/rkb-comment`; auto-routed Kaggle profile `zigomaro`). Never pass `handoff:<id>` as `kaggle_cli.project`: that selector is only for local `project_probe`/`project_action` operations. To pull a Kaggle Notebook source into an isolated handoff, invoke `kaggle_cli(project="rkb-comment", argv=["kernels","pull","<owner>/<kernel>/<version>","-p","<absolute path to that exact handoff worktree>"])`; `--path` is equivalent. Verify the returned project/cwd/profile and the file in that handoff, then use `handoff:<id>` for all subsequent local probes/edits/tests/Git. A wrapper rejection of `handoff:<id>` is a DevCoveer argument-validation error before the Kaggle CLI runs, not a Kaggle outage, authentication failure, or regional/provider rejection.
+
 # RKB Comments — window lifecycle and execution reliability
 
 ## CURRENT OWNER OVERRIDE — 2026-12-28 — compact Slack startup + Dataset-direct multi-provider scope
