@@ -26,7 +26,7 @@ The mandatory calibration paths are OpenCode native tool, standard Gemini Genera
 **Normalized problem:** The project has three required text inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** BLOCKED — the fresh immediate retry was delivered, started and task-claimed, but no existing authorized source produced the required 30–50 consecutive original posts from the target community. Exact source inventory and the owner-supplied artifact prerequisite are recorded below; follow-up RKB-EXP-003 is registered. No FQO role claim or provider read is implied. 
+**Status:** BLOCKED for live paired execution only — the three-path protocol and denominator contract are specified, but the admitted source-complete pre-filter corpus remains 0/30–50 and the required live caller paths remain unaccepted. The corpus is a product-generated output: after INT-001 releases the Main Notebook writer, EXP-004 captures the consecutive pre-filter originals and EXP-003 validates/pins the resulting artifact. No owner-supplied export is a gate. No FQO role claim or provider read is implied. 
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
 **Related tasks:** RKB-EXP-003; RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
@@ -221,9 +221,9 @@ No precision, recall, false-negative rate, shortlist precision, abstention rate,
 
 The paired OpenCode / standard Gemini / hosted Gemma screening calibration is NOT executable now. There are two independent gates: (1) no admissible 30–50-post common corpus; (2) live standard Gemini and hosted Gemma same-turn Dataset-backed calls through the existing shared controller remain unaccepted (FIOO-001/FIOO-005 are BLOCKED and FIOO-008 remains DRAFT). OpenCode's PG Lab v25 live same-turn retrieval proof is a data-plane baseline, not a screening calibration result. No provider-generation request was attempted in this investigation.
 
-Smallest concrete prerequisite for the corpus: the project owner must provide one pre-existing, already-authorized export/receipt containing 30–50 consecutive original posts from the exact target community, plus a sequence manifest that proves one contiguous chronological slice. Each record must populate the schema fields above, especially exact permalink, vk_owner_id, vk_post_id, published_at, captured_at, source_method, source_receipt, verified community, and unmodified text_original. The artifact must not contain credentials, cookies or secret values. No new VK-provider request or alternate provider route is authorized by this result.
+Producer prerequisite (the current owner correction supersedes the earlier owner-supplied-export framing): after INT-001 releases the Main Notebook writer, RKB-EXP-004 must produce one read-only source receipt/artifact through the ordinary authorized Main monitor/crawler path, containing 30–50 consecutive original posts from the exact target community plus a sequence manifest proving one contiguous chronological slice. Each record must populate the schema fields above, especially exact permalink, vk_owner_id, vk_post_id, published_at, captured_at, source_method, source_receipt, verified community, and unmodified text_original. The artifact is a product-generated output, not an owner-controlled input, and must not contain credentials, cookies or secret values. No new VK-provider request or alternate provider route is authorized by this result.
 
-Follow-up RKB-EXP-003 is registered as BLOCKED on that exact owner-supplied artifact; it will validate and freeze the corpus, not call VK providers or infer missing fields. RKB-EXP-002 remains DRAFT and now explicitly depends on EXP-003 as well as the existing live-provider prerequisites.
+RKB-EXP-003 validates and freezes the artifact produced by EXP-004; it is BLOCKED only on that product-generated producer deliverable and the INT-001 Main-writer release, not on an owner-supplied export. EXP-003 performs no VK provider call and does not infer missing fields. RKB-EXP-002 remains DRAFT and depends on EXP-003 plus the existing live-provider prerequisites.
 
 ### Safety and verification
 
@@ -232,7 +232,7 @@ Follow-up RKB-EXP-003 is registered as BLOCKED on that exact owner-supplied arti
 - No code tests were run because this was a read-only evidence investigation and no code changed. Official Kaggle status/files reads exited 0; Main artifact content searches completed with zero target-group matches.
 - Shared Worklog and Handoff were not modified. No PR was opened, merged or deployed.
 
-**Final disposition:** BLOCKED on the precise owner-supplied source artifact above. Resume only after RKB-EXP-003 receives that artifact; then freeze the 30–50 records before scheduling any paired model generations under the existing controller ceilings.
+**Final disposition (current):** BLOCKED on the EXP-004 producer output and INT-001 Main-writer release, not on an owner-supplied artifact. After EXP-004 produces the complete pre-filter sequence, EXP-003 validates and pins it; paired model generations remain prohibited until the corpus/labels and all three required live caller paths are accepted under the existing controller ceilings.
 
 ## Protocol increment — 2026-12-30 — gold labels, paired accounting and decision rule
 
@@ -330,7 +330,7 @@ Report strata (language, topic, post/media type, historical period, source ambig
 The protocol identifies no justified production-code delta at this point. Before any implementation is proposed, use the existing native callers and shared CLI; a distinguishing test should verify that the same post and frozen prompt/schema go to each caller, invocation IDs correlate tool results to the same turn, unavailable/abstain states remain distinct, and a positive decision without a resolvable source/passage/page reference cannot be counted as evidence-backed. Do not add a new experiment harness, queue, retry layer, database, metric service, registry, controller, transport, production flag or filter gate merely to carry out this study.
 
 This protocol increment does not remove either live prerequisite:
-1. `RKB-EXP-003` must receive and validate the already-authorized 30–50-post export/receipt plus the contiguous sequence manifest. At current evidence, admitted denominator remains **0/30–50**.
+1. After INT-001 releases the Main writer, `RKB-EXP-004` must produce the source-complete 30–50-post pre-filter artifact and continuity receipt; `RKB-EXP-003` then validates and pins it. This is a product-generated output, not an owner-supplied export. At current evidence, admitted denominator remains **0/30–50**.
 2. `RKB-INT-001` must complete the changed Main runtime integration; `RKB-FIOO-001/005/008` must then establish normal shared-controller eligibility and the independent live Gemini/Gemma same-turn paths in Main. Open PRs, mocks, PG-Lab component receipts and model catalogues are not live Main acceptance.
 
 **Disposition remains BLOCKED.** The protocol/annotation/metric decision portion is now explicit, but the paired experiment is not executable until both exact inputs above are evidenced. No claim is made that any provider was tested or any quality metric measured.
