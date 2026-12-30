@@ -580,3 +580,31 @@ The earlier ORG-001 section's **1/3** counter is superseded by the append-only W
 This review increment adds **zero** further H1 exposures. Job `34bf9da7-fd36-4978-bf0d-512f83e76e26` closed with no task passing both gates and no active-runtime pivot decision; `fc207228-2a4d-40ae-8c2d-2b9814a2cc42` remained active; `07f56614-a42c-4d57-9328-29feeecc2620` had no task-specific terminal result in the authorized active thread; and `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4` was only claimed/preloaded. These are not qualifying H1 exposures.
 
 **Current H1 disposition:** INCONCLUSIVE / PENDING at **2/3**. Retain the 2026-12-30T11:27:41.937Z correction; do not claim success or revert. No task-executor prompt edit is made in this review.
+
+
+### Research-based debugging procedure — instruction update at 2026-12-30T20:59Z
+
+The owner asked for the debugging method to be studied before another wording change. The following engineering references were read and reconciled:
+
+- Google SRE, *Effective Troubleshooting*, Chapter 12: hypothetico-deductive troubleshooting; capture expected vs actual behavior; examine telemetry/logs/state; simplify and reduce a multilayer path; test competing causes with controlled, risk-aware experiments; record both positive and negative outcomes. A proximate safe fix need not wait for a perfect postmortem. Source: https://sre.google/sre-book/effective-troubleshooting/
+- Microsoft DebugMCP live-debugging skill: distinguish symptom from root cause; trace backward from the first wrong value/exception; inspect runtime state using breakpoints, stepping and selected variable inspection; repeat “why” until the source condition is found; verify the chain from root cause to symptom. Retrieved source blob: `microsoft/DebugMCP/skills/debug-live/SKILL.md`, `cf66b615c952e796553ff41cdf1da91b86cb59a2`.
+- Project Devserver Simplicity skill: begin from a concrete observed failure and root cause; reuse working mechanisms; one distinguishing test; do not add retries, polling, timers, flags, gates or recovery paths without proof that existing behavior cannot handle the failure. Retrieved source blob: `onedayonemasterpiece/codex-devcoveer-mcp/skills/devserver-simplicity/SKILL.md`, `dbc6271eecf2ba12a261bdcf6f009424cc432412`.
+- OpenTelemetry observability primer: useful diagnosis relies on traces, metrics and logs already emitted by components; the goal is to answer “why”, including previously unknown behavior. Source: https://opentelemetry.io/docs/concepts/observability-primer/
+
+**Applied task-executor debugging loop:**
+1. Preserve exact expected/actual behavior, request/job/run/version, inputs/environment, source/config SHA, timestamp and authoritative error/receipt.
+2. Trace the intended and actual path at each component boundary; mark reached/not reached and the last proven stage; correlate existing telemetry by stable IDs and retain UNKNOWN where not observed.
+3. Rank falsifiable causes; examine likely layers and relevant recent changes/configuration without anchoring on a previous incident.
+4. Choose the cheapest safe discriminating test, vary one factor and reproduce with matching context; use fixtures/unit/integration/target runs and live debugger inspection where supported.
+5. Treat failed tests and negative experiments as useful evidence; eliminate/refine hypotheses and select the next test. No blind identical retries, duplicate live non-idempotent operations, or new logs before checking existing observability.
+6. Trace symptom to origin; make the smallest root-cause correction; prove the formerly failing test now passes plus relevant regressions; then perform exact deployed-version/same-run readback where runtime acceptance requires it. Test success, runtime completion and product acceptance remain separate.
+
+**Blocker boundary:** BLOCKED is not a debug phase or a synonym for error. It is allowed only when exact evidence proves a critical external, security/access/policy or owner-exclusive prerequisite makes every safe in-scope diagnostic, fix, workaround and alternative impossible after supported routes are exhausted. A failed experiment, one denied route, transient outage, empty evidence or UNKNOWN cause does not meet that test. When a critical safety risk requires pausing an irreversible/dangerous side effect, only that side effect is paused; safe read-only/isolated debugging continues.
+
+### Final saved prompt update and readback — 2026-12-30T20:59Z
+
+- `rkb-comments-tasks.goal_prompt`: replaced the earlier short BLOCKED clarification plus duplicated generic BLOCKED rule with the above six-step operating debug loop and strict exception threshold. Prompt length changed **27,975 → 27,852** characters (net **−123**); exact Goal status readback confirms `DEBUGGING IS ACTIVE EXECUTION; BLOCKED IS EXCEPTIONAL`, the complete debug loop and critical-only BLOCKED condition.
+- `rkb-comments-task-review.goal_prompt`: added `DEBUGGING QUALITY REVIEW — FAILURE IS INPUT, NOT A TERMINAL STATE`, requiring reviewers to assess failure capture, boundary tracing, hypothesis quality, discriminating tests, use of negative results, root-cause correction and runtime readback. Prompt length changed **19,853 → 21,792** characters.
+- Final status readback: task Goal `rkb-comments-tasks` remains enabled/active, lane `tasks`, interval 8 minutes, desktop, prompt length 27,852; review Goal `rkb-comments-task-review` remains enabled/active, lane `review`, interval 35 minutes, desktop, prompt length 21,792. Run counters continued normally during the update (75 and 25 respectively); no lane/schedule/enabled-state change was requested.
+- The previous shorter ORG-004 rule was superseded by this complete method. The baseline remains one observed misclassification; the post-change outcome still requires at least three completed task-goal windows and three real debugging/failure-classification exposures. No improvement is claimed from prompt presence alone.
+
