@@ -13,7 +13,7 @@ No HTTP, MCP, socket, second DB, kernel_sources, remote CLI gateway or new queue
 **Task ID:** RKB-PIPE-002  
 **Problem Key:** main.pg-lab-evidence-handoff  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** DRAFT — conditional; not READY until PIPE-001 proves and pins an existing supported handoff contract.  
+**Status:** DRAFT / HELD — not READY; do not dispatch or implement unless PIPE-001 sponsor explicitly records a need for a supported cross-kernel route. If a single-runtime topology is accepted, supersede this packet.  
 **Role sponsor:** Global Driver  
 **Dependencies:** PIPE-001 architecture and supported-route decision; MAIN-005 monitor investigation (NO_CHANGE for code, not product acceptance); PG-001 accepted PG Lab data plane.  
 **Targets:** Main kernel 154177798 and PG Lab kernel 155273942.
