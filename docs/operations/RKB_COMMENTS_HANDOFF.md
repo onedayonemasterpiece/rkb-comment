@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-30T18:16Z — Main /40 source pinned; child owns Notebook write scope
+
+Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
+
+Current task remains `RKB-MAIN-006`, `NOTEBOOK_CODE / P0 / IN_PROGRESS`. The same implementation attempt uses request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`, exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, exclusive handoff `src_4f630545e72be8671d0debc8`. Original child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` blocked before source pin/edit. Same-chat continuation `08e34731-6a62-4c02-829f-dd4ff60ab027` could not be sent because prior chat was unavailable (zero messages); Launcher created fallback job `cd9b37fa-9d9d-495f-b234-232e99c47c45`, now delivered to successor chat `6b354a2a-b910-83eb-ba0e-ebb88e7bc9da`, model started `18:15:19.942Z`. Follow only the fallback chat.
+
+**Exact source pin:** child-owned handoff contains `rkb-vk-comments-monitor.ipynb`, 412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Parent read-only `file_sha256` at `18:16:27.430677Z` returned `changed_during_read=false`; file-list read at `18:16:18.293936Z` showed it as the only new untracked file. Git at `18:16:18.463800Z` remained detached HEAD `24621c54f1a93e7f1a3f88069327a2bf990e7371`, tracked digest `0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3`, no tracked/staged/unstaged changes. Slack readback message `1798654603.727959`.
+
+Child remains the only Notebook writer. Parent does not edit this file; parent owns independent review and any later Main integration/push/run/readback. Callback/audit re-pin, diff, tests and result remain pending. No Kaggle push/run, provider request, DB/Dataset/VK mutation. Goal remains open; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:15Z — Main-006 fallback delivered to successor chat; same handoff
 
 Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
