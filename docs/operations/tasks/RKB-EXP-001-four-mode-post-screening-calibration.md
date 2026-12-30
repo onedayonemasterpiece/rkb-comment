@@ -111,3 +111,28 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 ## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
 
 Exact original job `321015db-1693-4242-a85f-5cf8d25d4e62` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer, zero user messages and zero assistant messages; this is not proof the prompt was never sent. Do not resend, continue or create a new job blindly. Reconcile this exact attempt from available task/chat/report evidence before restarting the investigation. The canonical registry preserves this state and the original request/job IDs.
+
+
+## FQO corpus-readiness audit — 2026-12-30 (evidence only; no task lifecycle transition)
+
+**Question.** Does canonical `main` contain a usable gold corpus of 30–50 consecutive `verified_post` records satisfying `docs/research/corpus-schema.md` and this packet's admission rule (exact reproducible individual VK wall permalink plus captured original post text)?
+
+**Finding.** No qualifying gold-corpus records are present in the canonical repository evidence inspected for this audit. This is a repository-evidence count, not a claim that no suitable VK posts exist outside the repository.
+
+- Current default-branch recursive tree SHA: `1cadce08ad2625733a4354243552df26f91fe3ed`. The current tree contains 45 paths and no corpus, gold-set, or original-post record file. It also contains no `docs/operations/FILTER_QUALITY_ROLE.md`, although older role instructions refer to that document.
+- `docs/research/2026-12-22-telemax-post-index.md` (current blob `ca690685b50f2a7c00aad91e33b888946c151321`) explicitly says no exact VK wall permalink, native owner/post IDs, or complete original post text were obtained. Its shortlist/topic and date information therefore does not qualify as corpus records.
+- `docs/research/2026-12-22-vk-access-audit.md` (current blob `de13e149620d4b18ee503b94520de6171e4f5470`) records that 30–50 permalinks/texts were not verified and no exact-post-permalink read was tested. The community root URL is not an individual post permalink.
+- `docs/research/initial-rkb-evidence.md` (current blob `c0c92d4bbd95bcee8f5c3faf5edd455ed1036e76`) explicitly distinguishes RKB source evidence from a verified VK post sample.
+- `docs/research/corpus-schema.md` (current blob `fdaaa8d65649213350ac9618d95f2571b8c5398c`) requires an exact permalink and original captured text; snippets, TeleMax entries and RKB-only records do not count.
+
+**Denominator result.** Canonical repository evidence currently contains **0 qualifying verified-post corpus records out of the required 30–50**. Therefore precision, recall, false-negative rate, stratified exclusion quality and shortlist precision cannot be estimated from the currently available canonical evidence. This does not imply zero eligible posts exist in VK or elsewhere.
+
+**Decision / filter quality.** No filter, score, threshold, regex, hard-exclusion or UR-025 change is justified. Preserve UR-025 exactly: `decision=keep`; `history_relevance=strong`; `historical_anchor=strong`; `regional_relevance=explicit/implicit/comparison`; `commentability=high`; `media_unverified=false`. Do not turn missing corpus evidence into a negative label or an exclusion.
+
+**Strongest counterargument.** Qualifying original posts and their captured bodies may exist in an authorized source outside this repository; this audit did not inspect private VK or Telegram inventories and makes no claim about their contents.
+
+**Next executable action.** Obtain a read-only source receipt containing exact individual post permalinks, native owner/post IDs, original timestamps and captured original text through an already-authorized read surface; then freeze 30–50 consecutive records under the existing corpus schema, preserving media/context and source receipts. Only after labels/adjudication exist should the three required text paths be compared and false negatives measured. No VK write or provider inference is part of this prerequisite action.
+
+**Dispatch/lifecycle.** The existing `RKB-EXP-001` attempt remains `DISPATCHED`: job `321015db-1693-4242-a85f-5cf8d25d4e62` returned `needs_review`, `execution=unknown`, no chat ID and “Browser delivery claim expired; no further submission permitted.” The empty-composer diagnostic is not proof of non-delivery. Do not resend, continue or create a replacement attempt from this audit. Task status and original request/job identifiers are unchanged.
+
+**Scope.** This is an FQO evidence update only. No code, filter, Notebook, Kaggle, Dataset, database, provider, credential, controller, VK or PR mutation; no tests or runtime acceptance are claimed.
