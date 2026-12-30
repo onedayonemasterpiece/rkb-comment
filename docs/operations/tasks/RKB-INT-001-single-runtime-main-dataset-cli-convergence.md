@@ -1,7 +1,7 @@
 # RKB-INT-001 — Converge the full RKB knowledge path into one selected Kaggle runtime
 
 **Task ID:** RKB-INT-001  
-**Problem Key:** product.main-runtime.dataset-postgres-shared-cli  
+**Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
 **Status:** DRAFT — not READY until the PIPE-001 sponsor explicitly pins the final single-runtime kernel, the current source revisions and the runtime inputs are confirmed.  
