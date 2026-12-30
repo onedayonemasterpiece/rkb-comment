@@ -1,44 +1,41 @@
-# RKB-TUNE-001 — Empirically tune monitor/crawler operating parameters
+# RKB-TUNE-001 — Controlled empirical tuning of existing monitor/crawler settings
 
 **Task ID:** RKB-TUNE-001  
 **Problem Key:** monitor.crawler.empirical-parameter-calibration  
-**Normalized problem:** Existing monitor/crawler settings have not been compared under repeated real workloads, so throughput, source coverage, freshness and backlog are not known to be operating near an effective balance.  
+**Normalized problem:** Existing settings should be adjusted only when real product runs show a measurable bottleneck or a clear parameter hypothesis; repeated launches of the unchanged old Notebook are not tuning.  
 **Task type:** RUNTIME_DELIVERY  
 **Priority:** P1  
-**Status:** DRAFT — wait for the real RUN-001 baseline and accepted metric definitions from METRIC-001.  
-**Role sponsor:** Global Driver; FQO reviews quality-preservation constraints.  
-**Dependencies:** RKB-RUN-001; RKB-METRIC-001; exact current Main Notebook/source pins and access to the same Kaggle component runtime. Final production promotion remains subject to INT-001's one-runtime decision.
+**Status:** DRAFT — wait for RKB-METRIC-001's validated denominator contract and one concrete parameter hypothesis.  
+**Role sponsor:** Global Driver; FQO reviews coverage/quality preservation.  
+**Dependencies:** RKB-METRIC-001; a value-bearing accepted Notebook revision (e.g. RKB-METRIC-002 or another mature feature integration); exact current parameter/source pins. Final promotion remains subject to INT-001's one-runtime decision.
 
-## Owner-visible outcome
+## Outcome
 
-Choose empirically supported operating values for existing monitor/crawler parameters, improving useful throughput and freshness without sacrificing coverage, creating backlog loss, triggering provider/API limits or weakening screening quality. Any setting retained must be backed by before/after real Kaggle runs and reproducible evidence.
+Improve a specific measured operating constraint (e.g. crawl freshness, unique post throughput, profile/community coverage, backlog drain or failure recovery) by changing an existing parameter, without weakening coverage, evidence quality, rate limits or safety.
 
-This is a controlled parameter-calibration task, not a redesign or a new runtime subsystem.
+This is not a generic “run the old Notebook several times” task.
 
-## Scope of tunable settings
+## Entry contract
 
-Inspect the actual pinned Notebook and identify only parameters that already exist, such as source/profile/community sampling caps, wall page/batch sizes, lookback/crawl interval, per-cycle work budgets, concurrency, timeout, retry/backoff or checkpoint batch size. The exact eligible parameter list must be copied from the tested source; do not invent settings or tune undocumented values.
+Before any treatment/control run, record:
+- a quantified bottleneck/hypothesis and the metric definition/denominator from METRIC-001;
+- exact source cell/parameter and current value;
+- proposed value and technical rationale based on current implementation;
+- primary success metric, guardrails, comparable source/time window, expected confounders and explicit stop/reject criterion;
+- why an unchanged control observation is necessary and what it will be compared against.
 
-Do not tune UR-025, semantic screening thresholds, hard exclusions, model/provider selection, shared-controller quotas or safety boundaries. Semantic thresholds require the independent gold-corpus calibration in EXP-002. Do not optimize raw candidate count at the expense of evidence quality.
+Only parameters that actually exist in the pinned Notebook may be tuned: sampling caps, wall page/batch size, crawl lookback/cadence, per-cycle work budget, concurrency, timeout, retry/backoff or checkpoint batch size. Do not invent settings or tune semantic screening thresholds, UR-025, provider selection, shared-controller quotas or safety boundaries.
 
 ## Experimental method
 
-1. Use the validated RUN-001 baseline and METRIC-001 dictionary. Pin the exact Notebook SHA, current parameter values, kernel and external-policy limits before the first treatment.
-2. Change one parameter at a time (or a tightly coupled set only when a single-variable experiment is technically impossible, with that limitation stated). Preserve a baseline control.
-3. For each configuration, collect at least **three distinct terminal real Kaggle runs** using comparable source windows and normal cadence. Increase the sample if variance or external conditions prevent a defensible comparison. Do not run repeated copies against the same source window merely to inflate N.
-4. Compare per-run and aggregate source coverage, page/item throughput, unique originals, duplicate/skipped rate, checkpoint/cursor advancement, backlog delta, freshness, wall/API errors, provider attempts/quota errors, candidate-registry yield and resource/cost use where actually measured.
-5. Check every candidate setting against coverage and error guardrails. No claimed improvement is accepted if it merely increases retries, duplicates, quota rejects, failed pages or unreviewable candidates.
-6. For every adopted change, create a genuinely changed exact-SHA-pinned Notebook, use the official DevCoveer/Kaggle push route, follow the same operation to terminal, debug actual behavior inside Kaggle and independently read back same-run outputs/checkpoint. Retain before/after Notebook SHA, official operation/run IDs and all output hashes.
-7. If evidence shows the existing defaults are already effective, return an evidence-backed NO_CHANGE instead of forcing a parameter edit.
+1. Start from an accepted value-bearing Notebook revision; never tune against an unpinned or stale source.
+2. Change one parameter at a time unless technically inseparable. Each treatment run uses a genuinely changed exact-SHA Notebook and official Kaggle execution.
+3. Use a matched unchanged control only when needed to distinguish a parameter effect from source/time variance. It is part of the same experiment, not a standalone deliverable.
+4. Select the number of comparable observations based on the hypothesis, observed variance and available independent source/time windows. Do not impose an arbitrary universal run count or repeat identical work to inflate N.
+5. Compare the chosen primary metric and all guardrails: profile/community coverage, pages and unique originals, duplicates/skips, cursor/checkpoint movement, freshness, backlog, API/provider failures, quotas, candidate quality and resource/cost use where measured.
+6. Every execution appends the same stage metrics to the cumulative evidence set. For changes, push the genuinely changed Notebook, observe the exact operation to terminal, debug actual behavior inside Kaggle and independently read back same-run outputs/checkpoint.
+7. Reject or roll back settings that improve raw volume only by increasing retries, duplicates, quota rejects, failed pages or low-quality candidates. Evidence-backed NO_CHANGE is acceptable.
 
-## Required report
+## Closure
 
-For every tested configuration record exact parameter name/value and source line/cell; Notebook SHA and kernel; unique Kaggle operation/run and inner run IDs; run timestamps and source-window comparability; per-run metric numerators/denominators and output/checkpoint hashes; observed effect and variability; regressions/confounders; adopted/rejected value and reason.
-
-## Safety / non-goals
-
-Respect configured VK/API rate limits, existing shared inference controller, zero-cost/provider policy and run cadence. Do not increase request intensity beyond existing authorization. No direct-key bypass, paid inference, VK writes, PostgreSQL/Dataset writes, secret reads, new queue, scheduler, service, DB, controller or CLI. UR-025 and all semantic exclusions remain unchanged. The Main component experiment is not final integrated product acceptance.
-
-## Closure criteria
-
-DONE only when every adopted setting has repeated real-run Kaggle evidence and same-run readback, metric definitions are validated, and no coverage/quality/safety guardrail regresses. NO_CHANGE is allowed only with a measured comparison showing current values are adequate. A code/Notebook change must be independently reviewed, specifically dispatched under existing Launcher rules, and accepted from exact Kaggle receipts; documentation or local tests alone are insufficient.
+DONE only when the named operational hypothesis is resolved by comparable real Kaggle evidence, the adopted value (or NO_CHANGE) respects all guardrails, and exact before/after source/Notebook hashes plus operation/run/output receipts are independently read back. No run without an explicit comparison question.
