@@ -1590,3 +1590,33 @@ Do not poll either active window; only a later authoritative terminal result may
 ### Next observation
 
 Use 1798661913.213269 as the next Slack watermark. Let 3bf6d375-fdcf-4646-9ab1-9531370ffdc0 and 992d8dc8-cc1a-41d2-906d-e3c007851997 finish through their normal execution; do not poll. Review only their terminal task-specific results and changed canonical artifacts. Continue H1 until a third qualifying active-runtime/branch-pivot exposure occurs (or a decisive counterexample resolves it). Continue ORG-003 observation for another independent stale-snapshot claim/no-candidate decision. H2 remains closed unless a new exact timestamped higher-value executable candidate is skipped. Review Goal remains persistent; goal_done=false.
+
+
+## Entry 0022 — owner-directed runtime-failure / BLOCKED classification correction
+
+**Observed at:** 2026-12-30T20:48:36.639Z UTC (saved task-goal update timestamp).  
+**Review-window job:** NONE — this is an owner-directed continuation in the current conversation, not a scheduled Review Goal window; no Launcher review job ID is claimed.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default `main`.
+
+### Evidence and decision
+
+- Re-examined the completed task-goal window `3bf6d375-fdcf-4646-9ab1-9531370ffdc0`: task claim Slack `1798661832.172669`; result Slack `1798662220.784309`. It called INT-001 `BLOCKED` and explicitly treated that status as “not dispatchable as READY”, so no implementation child was dispatched from that window. It did perform a bounded read-only source discriminator and updated the packet; this entry does not erase that work.
+- The underlying Main `/42` monitor cycle completed, but separate native RKB invocation `c6f81730-4ef6-4973-ae57-024892510898` returned `TimeoutError / unavailable / evidence=[]`. Receipt metadata says `providerCall.executed=false` and `providerResult.executed=false`; provider/model attribution is UNKNOWN. Same-run PG read-only SQL succeeded (83 rows). These facts do not prove an external provider outage or hard access boundary.
+- The immediate next action was a technical discriminator/debug path using the accepted PG-008 request-local timing producer, preserving the 2.0-second timeout contract. Latest canonical registry row read at blob `ece5e2803461205ffa018edcc15cdf138d875261` shows INT-001 `READY`; attempt #4 had exact handoff `src_ada59e13ebcfa0601104476a` and queued child job `d666382a-92a0-4905-b690-17f3191f9ca2` at the readback snapshot. This later READY state is not product acceptance.
+- Decision: the old BLOCKED disposition was not supported. An unresolved execution error inside the system's own integration/debug path must be diagnosed; it is not automatically an external dependency. Exact failing stage remains UNKNOWN until a discriminating run proves it.
+
+### Saved instruction correction and verification
+
+- Updated `rkb-comments-tasks.goal_prompt` at `2026-12-30T20:48:36.639Z`.
+- One sentence replaced; prompt length **27,675 → 27,975** characters.
+- Exact persisted rule is recorded under ORG-004 in SYSTEMIC_ISSUES_AND_EXPERIMENTS.md.
+- Immediate status readback: goal ID `rkb-comments-tasks`; lane `tasks`; interval 8 minutes; device `desktop`; enabled=true; state=active; run_count=74 unchanged; last job `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4`; exact new sentence present and previous sentence absent.
+- Review issue-ledger write/readback: commit `92177015d8351f1ac7047f814630a4d2ec0f0850`, blob `b5d246fb6ec8682ebfb7a92be0d53d442bbdd317`; fetched back from default main and exact appended ORG-004 section matched.
+
+### Review state and next evaluation
+
+- ORG-004 baseline: one directly evidenced status/dispatch misclassification; no population frequency inferred. The three-window / three-exposure post-change evaluation has not occurred.
+- H1 / ORG-001 remains at its last recorded 2/3 qualifying exposures; H2 / ORG-002 remains rejected for its observed 3/3 sample; H3 / stale-snapshot ORG-003 remains pending. None of those counters is advanced by this owner-directed example.
+- No Review Goal product-task claim, task mutation, Notebook write, Kaggle/provider operation, SQL/DB/Dataset/VK mutation, PR, merge, deployment, cleanup or infrastructure change occurred in this continuation.
+- Product status: INT-001 remains unaccepted; current registry says READY, and its queued child/result must be judged from subsequent canonical evidence, not from this instruction update.
+
