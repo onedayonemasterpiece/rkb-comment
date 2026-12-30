@@ -421,3 +421,39 @@ The missing readiness artifact is product-generated evidence, not an external in
 ### Current task disposition and next action
 
 RKB-FIOO-005 remains BLOCKED / INVESTIGATION / P0 only on the active technical prerequisite RKB-INT-001 (Main Dataset/CLI integration and release of its exclusive writer), not on any owner action. Source inspection has established the supported co-location design; FIOO-008 owns live same-turn runtime acceptance and the safe reservation/accounting readback. Once INT-001 is terminal, re-evaluate Main's exact integrated inputs and complete the topology handoff into FIOO-008. Preserve the existing PG-Lab baseline and all prior attempt IDs. No code change, provider request/reservation, secret-value read, Kaggle/Notebook/Dataset/DB/SQL mutation, VK action, PR mutation, merge or deployment was made by this packet correction.
+
+
+
+## Main /39 same-runtime evidence update — 2026-12-30T15:08–15:14Z — Dataset/PG passes; search return and caller acceptance remain open
+
+This task-scoped evidence reconciliation uses the exact same-run output readback reported by the Global Driver in the active coordination thread. It is not a new Kaggle operation or an independent runtime read by this FIOO-005 window. The task remains `BLOCKED / INVESTIGATION / P0`; no FIOO sponsor role or Main writer scope is taken.
+
+### Exact same-run Main observations
+
+Source: Global Driver's runtime-output report at Slack `1798643284.837069` (2026-12-30T15:08:04.837Z). The later stale-attempt takeover/ownership reconciliation is Slack `1798643670.583779` (2026-12-30T15:14:30.583Z).
+
+| Edge / artifact | Same-run evidence | Disposition |
+|---|---|---|
+| Latest Dataset attached in Main | `zigomaro/rkb-pg-checkpoints` is attached to Main `154177798`; `pg_direct_open_receipt.json` SHA-256 `3ced41fe8c8434edd885ed03b022562de30ef53f0cf0b1261d95d92241ac254b` | Proven for this run |
+| PostgreSQL startup/read-only state | PostgreSQL 17.11 started; TCP disabled; `default_transaction_read_only=true`; SQL exit 0 / 83 catalogue rows; Dataset and DB mutations 0 | Proven for this run |
+| Main native OpenCode discovery/call | `rkb_opencode_native_tool_receipt.json` SHA-256 `2b9e263e6a7c14ec150c1e6bacbddbde0652a677db11896646d3baa9cff53028`; native tool discovered and invoked, but Main `rkb_search` returned `status=unavailable`, `TimeoutError`, `evidence=[]`; CLI tool-receipt JSONL is 0 bytes | Invocation path reached; actual CLI result/passage return failed, not accepted |
+| OpenCode integration test | 1 passed / 1 failed, 67.955s | Not accepted; the passing mock is not live proof |
+| Notebook terminal result | Monitor log SHA-256 `270f6856bd2f6d788ce7d63a25b707bcff5d35ee62f8d2b532d5fc172d91169c`; Papermill failed in cell `In [7]`, line 357, `NameError: name 'checkpoint_integrity' is not defined` | Terminal Notebook failure; separate from the CLI `TimeoutError` |
+| Checkpoint / SQLite readback | No checkpoint/SQLite bytes or SHA were reported in the exact output summary | UNKNOWN / not read back |
+| Gemini / hosted Gemma | No provider request, native function-call result, controller reservation/call/finalize receipt or same-turn passage output reported | Not run / not accepted |
+
+### Topology interpretation and limits
+
+The run proves that Main can attach the latest PostgreSQL Dataset and start its read-only PostgreSQL process in the monitor runtime. That removes Dataset attachment and PostgreSQL startup as unproven assumptions for this particular run. It does **not** prove a successful Main shared-CLI search: the native OpenCode tool was discovered and invoked, but the CLI path returned a timeout with no evidence. It also does not prove that the candidate Gemini/Gemma handler and structured Google client are deployed/importable in Main or that their ordinary shared-controller calls are eligible.
+
+Keep the selected H1 deployment design: a native model handler and the shared RKB CLI execute beside the Dataset in the same Kaggle runtime; the existing `GoogleAIClient` remains the in-process outbound provider/controller path. No remote CLI gateway, MCP/HTTP bridge, second controller or Dataset copy is warranted. The current Main run is consistent with that placement, but a failed CLI invocation cannot establish the remaining Gemini/Gemma process placement or same-turn behavior.
+
+The exact cause of the OpenCode timeout remains **UNKNOWN** in this packet. The Global Driver's next-window note at Slack `1798643670.583779` identifies the embedded `fused_search(timeout_seconds=2.0)` budget as a hypothesis to verify against the observed timeout, not as a proven root cause. The `checkpoint_integrity` undefined-name failure is a distinct, directly reported terminal error. Do not collapse the two defects into one cause or infer that raising a timeout alone will fix the final Notebook failure.
+
+### Dependency and next executable handoff
+
+The canonical task index commit `0b3e50de9a945da88a4cb186c734aed25b51c258` returns INT-001 attempt #1 to `READY` after recording Main `/39` as terminal `KernelWorkerStatus.ERROR`; its previous child job `0dbb19f1-d766-4872-9076-42b1f28262ab` remains historical attempt evidence, not an accepted delivery. The Global Driver takeover at Slack `1798643670.583779` states that the old keyed handoff `src_596b169c84b26776178cb898` is inactive/process-scan-complete and that a fresh attempt #2 is being reserved. This FIOO-005 window does not access that old handoff, claim Main, start another kernel operation or overlap the new INT-001 writer.
+
+Re-enter FIOO-005's Main topology qualification only after the new INT-001 attempt delivers terminal same-run integration evidence and explicitly releases its writer. Confirm the real Main CLI result/locators/provenance and exact compatible handler/client pins; then FIOO-008 owns the separate standard Gemini and hosted Gemma same-turn calls, with their ordinary guarded calls producing the redacted shared-controller reservation/mark-sent/call/finalize/usage evidence. No separate readiness reservation or owner-supplied receipt is required.
+
+No code, test, Notebook, Kaggle operation, provider request/reservation/spend, secret read, controller/ACL, SQL/DB/Dataset, VK, PR, merge, deployment or workspace mutation was made by this evidence reconciliation. Source attribution remains the Slack/runtime report above; this window made a documentation update only.
