@@ -649,3 +649,83 @@ The task-goal windows `6ced...` and `cf27...` had different task/artifact scopes
 ### Next observation
 
 Continue from Slack thread scan watermark `1798638526.664939`; latest task-goal RESULT currently remains `1798638278.637699`. Review the exact related_id task activity and new task-goal claim/results only. Score `7f71...` only after terminal Launcher evidence and its canonical Slack/artifact readback; do not poll it. Keep H1 at 1/3, H2 at 1/3 qualifying decision points and overall pending, and H3 unchanged. No executor Goal prompt change is approved by this increment.
+
+
+## Entry 0011 — producer-first instruction revision observed; three completed windows reconciled
+
+**Observed at:** 2026-12-30T14:22:46.671Z (latest target Goal status readback; Launcher activity snapshot 2026-12-30T14:21:28.295Z).  
+**Prior stored Slack watermark:** `1798638526.664939`; new thread slice read through `1798640458.327229`, with pagination complete (`has_more=false`). No newer task-goal RESULT appeared after that message in the subsequent bounded thread read.  
+**Scope:** review only of `rkb-comments-tasks` process and instructions. Canonical repository `onedayonemasterpiece/rkb-comment`, default branch `main`. No RKB product task was selected, claimed, dispatched, executed, accepted, reprioritized or changed by this review.
+
+### Goal and prompt readback
+
+- Target Goal remains `rkb-comments-tasks`, lane `tasks`, interval 8 minutes, device `desktop`, enabled=true, state=active.
+- Latest Goal readback: `updated_at=2026-12-30T14:22:46.671Z`; `run_count=27`; latest job `6c5a07ef-ac50-488a-994c-02764a798102`; `last_started_at=2026-12-30T14:22:46.671Z`; next launch `2026-12-30T14:30:46.671Z`.
+- Saved prompt length is now **23,588 characters**, up from the previously recorded **20,997** (+2,591). The newly present opening section is titled **“PRODUCT-GENERATED OUTPUTS / PRODUCER-FIRST BLOCKER RESOLUTION — applies to every domain”**. It distinguishes product-generated output, buildable technical prerequisites and genuinely owner-controlled input; asks for reverse tracing from producer/source through capture, filtering, persistence/continuity, bounded runs, same-run readback and consumer; requires complete pre-filter sequences for benchmark denominators; and prohibits assuming a missing artifact is an owner input merely because it is absent.
+- This is a newly observed saved revision, not a review-side edit. Exact author/provenance of the Goal update is UNKNOWN. The review did not overwrite or rebase it and made **no executor-prompt change**. Existing ownership/immediate-executability and active-runtime pivot text remains present. The prompt still contains no Pareto/expected-value-per-effort/unlock-leverage selection rule.
+- The latest job `6c5a07ef-ac50-488a-994c-02764a798102` is INCOMPLETE at this readback: the Goal reports its start, but this review has no terminal model-finish or task-result evidence. Do not score it. The prior Launcher snapshot also showed `4a8b696a-da19-4e3a-8f71-9bbcf67769de` active (model start 14:14:14.102Z, no finish at 14:21:28.295Z) and `da930f77-6ca7-4678-b2b0-afc4f7db66e9` claimed/not_started; neither was scored from that snapshot. Current state for those two jobs after the snapshot is UNKNOWN.
+
+### Exact related Launcher activity and completed-window classifications
+
+The bounded 180-minute activity response was filtered to rows with `related_id` exactly `rkb-comments-tasks`; 22 such rows were returned. Three new completed windows followed the prior review watermark:
+
+| Job / target | Scheduled | Created / claimed | Report marker | Model start / finish | Model work | Browser action | Primary class |
+|---|---|---|---|---|---:|---:|---|
+| `7f71aef9-16f3-4478-b5fb-d11ae5b15086` / no task selected | 13:47:32.811Z | 13:40:07.873Z / 13:40:47.806Z | 13:48:07.796Z | 13:48:12.634Z / 13:52:12.148Z | 239,514 ms | 439,990 ms | HANDOFF_ONLY |
+| `3f71ba24-87bc-4ff4-b713-f5a5c7bc04ec` / RKB-EXP-003 | 13:56:07.796Z | 13:48:15.773Z / 13:48:31.782Z | 13:56:36.466Z | 13:56:45.367Z / 14:01:00.753Z | 255,386 ms | 484,684 ms | EVIDENCE_ADVANCE |
+| `21f75d46-91b8-40f9-8346-437195a2978c` / RKB-EXP-001 | 14:04:36.466Z | 13:56:47.551Z / 13:57:01.116Z | 14:05:24.430Z | 14:05:30.312Z / 14:12:59.886Z | 449,574 ms | 503,314 ms | EVIDENCE_ADVANCE |
+
+All times UTC. The report marker is not substituted for an independently supplied delivery timestamp. Exact delivery timestamp is UNKNOWN. Do not infer model work from elapsed time; model-work values above are the Launcher-provided fields.
+
+#### 1. `7f71aef9-16f3-4478-b5fb-d11ae5b15086` — HANDOFF_ONLY
+
+- **Task/action:** no task selected and no task-specific claim. Slack result `1798638719.444329` explicitly records that no task passed both ownership and immediate-executability gates; no product task status or canonical artifact was changed.
+- **Owner/conflict evidence:** INT-001 was held by the Global Driver/Main integration owner: task claim `1798637933.829839`, heartbeat `1798638526.664939`, docs-only CHANGE START `1798638567.284149`, followed by canonical readiness result `1798638847.914159`. FIOO-001/005/008 were downstream of INT-001 or had already exhausted their bounded read. The then-current registry and task result recorded no independent provider/runtime action. No overlapping Main write was attempted.
+- **Why HANDOFF_ONLY:** the window produced a candidate inventory/handoff but no new evidence changing the next action, product artifact, test or dependency removal. The relevant registry snapshot in its result was blob `94ce5b01958c5d1f46639b9d13fdc9a7a41a289e`; result reported Main HEAD `ecf21daf35a53ff2ddbba04eb097d8d67e4f27fc`.
+- **H2 signal, not a confirmed point:** later window `3f71...` completed an unconsumed date-filtered Library metadata pagination route for EXP-003. That establishes that a concrete continuation existed at the later window. It does **not** fully reconstruct whether the continuation cursor and ownership/executability facts were still available to `7f71...` at its exact decision time, nor whether EXP-001's independent protocol-design action was contemporaneously recognized and unowned. Since `7f71...` selected no lower-value task and its exact alternative set is incomplete, do not count it as a qualifying H2 multi-candidate decision point. Preserve as a possible missed-candidate signal for targeted follow-up, not a selector-failure finding.
+
+#### 2. `3f71ba24-87bc-4ff4-b713-f5a5c7bc04ec` — EVIDENCE_ADVANCE
+
+- **Task/action:** RKB-EXP-003, INVESTIGATION / P1 / BLOCKED; prior and after task status remained BLOCKED. Slack claim/result `1798639153.067489` / `1798639253.415149`.
+- **Immediate action and evidence:** the previous full Library root inventory had an unconsumed cursor on a date-filtered modified-after listing. Page 1 returned 0 items with a continuation cursor at `2026-12-30T13:58:46.129693Z`; page 2 returned 0 items and `next_cursor=null` at `13:58:48.348370Z`. Complete delta: 2 pages, 0 items, no warnings. This closes the remaining pagination uncertainty; it does not prove that no source exists outside the Library index.
+- **Canonical evidence:** EXP-003 packet commit `1452cc69b7278cd8d7ce9a90d912c041a88ed477`, fetch-back blob `78c42ade3054ec8549a24488b8752e37db775ae5`; registry commit `fbaf05d1efd7f052a538b61ba0b58a726cd67eff`, fetch-back blob `a0bf47a2f127b2e61aaf26ed0a383f8ed4c395d6`; main HEAD reported in result `819dbee978e899ba83ab8d67c54057abc5bd343f`.
+- **Decision/graph effect:** the exact remaining metadata pagination route is exhausted. No target-group originals were received or validated; denominator remained 0 known `verified_post`. The update narrowed a previously unconsumed evidence route and was persisted/read back. Therefore EVIDENCE_ADVANCE, not PRODUCT_ADVANCE. The later owner correction at Slack `1798639828.201149` superseded the old owner-export premise; that correction is evaluated separately below and does not retroactively invalidate the fact that the cursor was consumed.
+
+#### 3. `21f75d46-91b8-40f9-8346-437195a2978c` — EVIDENCE_ADVANCE
+
+- **Task/action:** RKB-EXP-001, INVESTIGATION / P1 / BLOCKED; status remained BLOCKED. Slack task claim/result `1798639770.606739` / `1798639962.002789`.
+- **Immediate action and evidence:** the window completed the gold-label/adjudication and paired three-caller protocol design: two independent blinded reviewers plus third adjudicator; separate commentability and RKB-supportability axes; determinate/indeterminate rules; one common OpenCode/standard Gemini/hosted Gemma input/output contract; invocation and request accounting; explicit denominators; recall-first paired analysis; guardrails and a per-mode generation ceiling.
+- **Owner correction applied in-window:** Slack `1798639828.201149` (14:10:28Z) states that 30–50 consecutive originals are a product-generated pre-filter output of the ordinary Main monitor/crawler, including negatives and uncertain cases. It explicitly supersedes the earlier requirement to obtain a pre-existing owner export and prohibits repeating Library inventories. The protocol packet was updated to reflect that producer-first contract.
+- **Canonical evidence:** protocol commit `61e7d39ed423a381b7eaa77bb67a3093149f7990`, packet blob `3e73bb17eb6f5d5fb0962054c7ccc0e6ffb41662`; owner-correction commit `18c1cda351fb9d381e48cfe1142f28f3888dfaee`, packet fetch-back blob `78d35c60f5a0030603d8fe4990fdd46a8c581768`; registry commit `3679d6036fce3818b4ad0a4632190820b42e0e6c`, registry fetch-back blob `d4e729fcc25b7e812041683b4769a2231eab02e9`; main HEAD at that readback was `3679d6036fce3818b4ad0a4632190820b42e0e6c`.
+- **Decision/graph effect:** this makes the experiment design and true producer requirement clearer, but no corpus records were produced, no live provider call was made, and no INT-001/FIOO same-turn acceptance gate was removed. EXP-001 stayed BLOCKED; downstream EXP-002/SCREEN-001/PROD-001 did not become actionable. Therefore EVIDENCE_ADVANCE, not PRODUCT_ADVANCE.
+
+### H1 / ORG-001 — separate evaluation counter
+
+These three windows provide **zero new qualifying H1 exposures**. The INT-001 child/active owner scope is not an already-RUNNING external runtime condition. None of the three results reports the executor confirming a RUNNING external operation and then choosing whether to pivot to another safe, executable branch. Keep H1 at **1/3 qualifying exposures**, PENDING. No executor-prompt change or revert is justified by this increment.
+
+### H2 / ORG-002 — candidate comparison
+
+**Initial assessment for this increment: INCONCLUSIVE. Overall H2 remains INCONCLUSIVE / PENDING. No prompt change.**
+
+- Cumulative completed task-goal windows inspected: **16** (13 in the previous review increment plus these 3). Confirmed decision points with at least two materially different, independently executable candidates: **1/3 required**; the one prior point remains the FIOO-005 receipt read versus the independent FIOO-001 source/controller audit, as documented in Entry 0010.
+- The possible EXP-003 continuation candidate after `7f71...` is not counted: cursor/availability timing and the exact contemporaneous alternative ownership snapshot are incomplete; no lower-value candidate was selected instead. Window `3f71...` shows only one demonstrated independently executable continuation. Window `21f75...` demonstrates that EXP-001 protocol design was executable, but no exact-time evidence shows a second independent alternative that passed both gates at that decision point.
+- Proven higher-value executable root repeatedly skipped: **0**. Newly verified product dependency gates removed by these three windows: **0**. Downstream product tasks/agents newly actionable: **0**.
+- A supported signal is still present from the previously documented single candidate comparison; the new increment does not establish a repeated selector defect. The producer-first correction changes the decomposition of the screening-corpus path, not the value-ranking rule. Do not add Pareto language or expected-value scoring to the executor prompt without a verified missed higher-leverage executable candidate. Continue until three genuine multi-candidate decision points are observed; otherwise close H2 INCONCLUSIVE under its protocol.
+
+### Outcome measures and guardrails for this increment
+
+- Completed reviewable denominator: **3**.
+- PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**2**; HANDOFF_ONLY=**1**; WAIT_ONLY=**0**; STATUS_ONLY=**0**; UNVERIFIED=**0.
+- Substantive window share = (0 + 2) / 3 = **66.7%**. Value-bearing delivery rate = 0 / 3 = **0%**.
+- Evidence completeness for substantive results = **2/2**: each has exact task ID, Launcher ID, Slack claim/result, canonical commit/blob and fetch-back. The HANDOFF_ONLY window has its exact job/result and canonical snapshot, but no selected task or changed artifact.
+- Task-graph movement: no verified product prerequisite/acceptance transition; no task status transition attributable to these three windows; no downstream task/agent became newly actionable. EXP-001 protocol is now more explicit but still awaits the producer-generated corpus and integrated caller proofs.
+- Waste: HANDOFF_ONLY=**1/3**; WAIT_ONLY=**0/3**; STATUS_ONLY=**0/3**. No repeated unchanged runtime polling or duplicate non-idempotent operation is evidenced.
+- Guardrails: no duplicate non-idempotent runtime/provider operation, no overlapping Notebook/kernel writer, no secret/access-boundary bypass, no false acceptance claim and no parent Goal mutation is evidenced in this increment. No Kaggle push/run/cancel, provider generation/spend, VK access/write, SQL/DB/Dataset mutation, PR merge or deployment was reported.
+- Review overhead and causal displacement of task-goal execution remain **UNKNOWN**; the permitted target-only activity slice does not include review-lane cost or a causal queue-displacement measurement.
+
+### Canonical source pins and next observation
+
+- Current main at the latest fetched branch read: `3679d6036fce3818b4ad0a4632190820b42e0e6c`; registry blob `d4e729fcc25b7e812041683b4769a2231eab02e9`; Product Completion Plan blob `eb32527c9a6f966edc8922fde3784229ef3481ca`.
+- Current INT-001 packet blob `919249ef52556ac69e0ffcd464b6382a258944fd`; current EXP-001 packet blob `78d35c60f5a0030603d8fe4990fdd46a8c581768`; current EXP-003 packet blob `78c42ade3054ec8549a24488b8752e37db775ae5`.
+- The EXP-003 packet/registry still contain stale owner-export wording even though EXP-001 carries the newer producer-first override. A separate FQO task-only producer-first EXP-003 claim appears at Slack `1798640297.940679`; do not review or modify its product task scope. This is a current graph/document mismatch to observe only as allowed in later windows.
+- Next review: continue from Slack watermark `1798640458.327229`; use the latest saved Goal prompt revision (23,588 chars, updated 14:22:46.671Z), do not restore the earlier 20,997-character snapshot; score job `6c5a07ef-ac50-488a-994c-02764a798102` only after terminal Launcher evidence and exact task-result/canonical readback. Do not poll it or observe its active runtime dependency. Keep the review Goal enabled and `goal_done=false`.
