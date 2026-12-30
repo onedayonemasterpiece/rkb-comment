@@ -1853,3 +1853,76 @@ Delivery timestamps are not supplied by these records and remain **UNKNOWN**. Pr
 - Issue ledger appended ORG-004's first post-change evaluation exposure (**1/3**) and SIG-005's repeated missing-closeout evidence. Issue update commit `548f2f6365113f1aefcae2b99377aa35043df8fb`; resulting issue-ledger blob `df904af4d1bb374c13b8e491a4e1185a56cce0ca`.
 - This worklog entry is appended without changing prior entries. It records exact source IDs and the issue-ledger readback. Final worklog blob and final main commit are confirmed in the immediate post-write fetch-back/closeout.
 - **Single intervention path: TEST.** No causal task-prompt defect is supported for H1/H2; H1's explicit evaluation gate forbids another edit, H2 is closed, and ORG-004 is not yet at its minimum sample. The next cheapest discriminating observation is to compare newly model-complete exact-related Launcher rows with the same authorized Slack thread after watermark `1798665445.556379`, verifying exact result/readback presence without polling the three active/preloaded jobs. Keep ORG-004 separate at 1/3, H1 at 2/3 and H2 closed. Review Goal remains enabled; `goal_done=false`.
+
+
+## Entry 0026 — no reviewable task-goal closeout; H2 ledger reconciled; executor prompt unchanged
+
+**Observed at:** 2026-12-30T22:11:24.735Z UTC.  
+**Review-window job:** 440c0b25-649a-4026-b33c-f0976584ee8e; chatgpt_report(started) and progress were confirmed.  
+**Prior Slack watermark:** 1798665445.556379; active thread C0C8RT9JB2P / 1798468236.395289.  
+**Incremental Slack read:** oldest=1798665445.556380; one new reply, no further cursor. No historical thread replay and no old root 1798199123.337329 read.  
+**Launcher source:** 180-minute activity log, limit 300; filtered only to exact related_id=rkb-comments-tasks.  
+**Authority:** review of executor organization/instructions only. No product task was selected, claimed, dispatched, executed, accepted or mutated by this review.
+
+### Goal and saved prompt readback
+
+- rkb-comments-tasks: goal ID unchanged; lane tasks; interval **8 minutes**; device desktop; enabled=true; state=active; done_at=null. Status read at 22:11:24Z: updated_at=2026-12-30T22:09:29.472Z; run_count=85; last job f69cb1de-36a6-4f9c-bab0-85e153370c5f; next launch 2026-12-30T22:17:29.472Z. Saved prompt length **27,183** characters; the current saved body still contains the H1 ownership/immediate-executability and same-window pivot rule, with no Pareto/value-density clause. No task-goal prompt write or metadata mutation.
+- rkb-comments-task-review: enabled=true; lane review; interval **35 minutes**; state=active; run_count=27; done_at=null. No review Goal metadata change.
+- Current task-goal prompt and Goal readback are authoritative for this window; no state from a preloaded job was treated as a started execution.
+
+### New Slack evidence
+
+The only new reply after the watermark was 1798667694.482449, a child [CHANGE RESULT RKB-INT-001] for separate one-shot Launcher job 75bbdba1-5241-41d4-9fa8-bf0c6adf36a2, request/workspace rkb-int001-pg008-stage-timings-20261230T211048125Z-01, handoff src_eb95022ed632e48d0fde1df0. It reports a candidate Notebook with SHA-256 5791c3a769cd63b087d05b408076dd22a50873b5e5f956f86a7e246bcc641ffb, a focused test passing **1/1**, and unchanged metadata. The child explicitly reports **no candidate commit, branch, push, Main run or product acceptance**. This is a separate child job, not a recurring task-goal window and not a same-run integrated product result; it is not credited to the recurring-window denominator. The canonical INT-001 packet/registry has since advanced to attempt #6; attempt #5's candidate remains distinct from the current active writer.
+
+### Exact new Launcher activity after Entry 0025
+
+Launcher delivery timestamps are not exposed and remain **UNKNOWN**. Preserve report markers separately from model boundaries. Only rows with exact related_id=rkb-comments-tasks are listed.
+
+| Job | Scheduled | Created / claimed | Report marker | Model start → finish | Browser / model work / elapsed (ms) | Disposition |
+|---|---|---|---|---|---:|---|
+| 134100cb-009a-476e-ba86-5471244d78a3 | 21:44:06.600 | 21:36:24.055 / 21:36:43.500 | 21:45:17.319 | 21:45:20.959 → 21:50:16.392 | 513,819 / 295,433 / 832,337 | Launcher/model done, but no matching task-specific terminal result/readback in the authorized incremental Slack slice; **INCOMPLETE / unreviewable** |
+| e727a8a4-feb1-4cc8-a060-8d590c6413f4 | 21:53:17.319 | 21:46:21.064 / 21:46:32.970 | 21:53:55.857 | UNKNOWN → UNKNOWN | 442,887 / UNKNOWN / 454,793 | BLOCKED before model start: “Размышление” control disabled; **not a started execution** |
+| f1944b48-2e4d-4bdb-8712-540f3f488f38 | 21:53:17.319 | 21:54:16.524 / 21:55:28.174 | 21:56:48.114 | UNKNOWN → UNKNOWN | 79,940 / UNKNOWN / 151,590 | BLOCKED before model start: control not found after 12-second recheck; **not a started execution** |
+| 11f7e16d-358d-41e4-bdb2-26610820596f | 21:53:17.319 | 21:57:19.707 / 21:57:30.141 | 21:58:24.208 | 21:58:24.208 → 22:03:13.667 | 54,067 / 289,459 / 353,960 | Launcher/model done, but no matching task-specific terminal result/readback in the authorized incremental Slack slice; **INCOMPLETE / unreviewable** |
+| 4c0ca38e-1453-41bd-a99f-060f498db815 | 22:06:24.208 | 21:59:22.690 / 21:59:38.786 | 22:07:28.953 | 22:08:01.430 → UNKNOWN | 470,167 / 195,487* / 714,227* | Active at snapshot; **INCOMPLETE**, not polled |
+| 202fe649-3702-44c9-9002-f2bc4ba1cb24 | 22:06:24.208 | 22:07:34.127 / 22:07:48.370 | 22:09:29.472 | 22:09:29.472 → UNKNOWN | 101,102 / 107,445* / 222,790* | Active at snapshot; **INCOMPLETE**, not polled |
+| f69cb1de-36a6-4f9c-bab0-85e153370c5f | 22:17:29.472 | 22:09:31.768 / 22:09:41.503 | UNKNOWN | UNKNOWN → UNKNOWN | 95,414 / UNKNOWN / 105,149 | Claimed/preloaded, execution=not_started; **INCOMPLETE**, not a model execution |
+
+* Active-snapshot accumulation, not terminal duration. The two Launcher/model-complete rows lack an authorized task-specific closeout and canonical readback; do not treat execution=done alone as sufficient. The two UI-blocked rows never reached model start. Active jobs were not polled, and no child conversation was inspected. The activity API's reported_at is not a delivery timestamp.
+
+### Current main graph and product boundary
+
+- Canonical main HEAD before review-document writes: 1720917927d9ca32817a92b552836ef746920861. Current IMPLEMENTATION_TASKS.md blob: 552808424df557554dcd2004e214e514135e4a51; PRODUCT_COMPLETION_PLAN.md blob: 806297e99102dfe2174a844c466dd367efe03614.
+- Current INT-001 packet blob: bd1da4ce02e2fb1f0dbba21bbec286a259d4ba59. INT-001 remains P0 / NOTEBOOK_CODE / IN_PROGRESS on the owner-directed Main (154177798) path. Attempt #6 child claim/CHANGE START are confirmed at Slack 1798667861.173449 / 1798667865.870209; child job ae0b0f4a-cd59-4b6f-9bf3-c10f121b1f1a is model-started with exclusive handoff src_4b1295589d9901e5e7b4e37a. The current writer/sponsor boundary remains in force; this review did not inspect or poll it.
+- INT-001's Main target-selection gate is already removed by owner direction; Main is the default final runtime and PG Lab 155273942 is only a component/debug baseline. Integrated Main acceptance still requires the actual attached Dataset/shared CLI, native callers, and same-run outputs/readback.
+- FIOO-009 remains a P0 investigation whose route evidence must come from ordinary justified Main product cycles; no standalone probes or repeat-only runs. FIOO-008 remains downstream of accepted INT-001 and its own Main topology/source prerequisites.
+- EXP-004 remains DRAFT until INT-001 terminal acceptance releases the exclusive Main Notebook writer; EXP-006 fixture prerequisite is already accepted. EXP-003 still awaits the source-complete Main-produced corpus. EXP-001 protocol and EXP-005 blind labels, then EXP-002 calibration, remain downstream of the accepted corpus; SCREEN-001 and PROD-001 are not READY. METRIC-001/002 remain NO_CHANGE absent an integrated-Main defect. VK-001 remains an optional extension gated by an eligible positive post and authorized identity-preserving reader.
+- No current graph evidence turns the attempt #5 child candidate into an accepted Main integration result. No same-run final runtime, corpus, calibrated callers or positive candidate registry is established.
+
+### H2 / ORG-002 — initial signals reconciled against the completed sample
+
+**Initial assessment requested by the owner: COUNTERARGUMENT DOMINATES for the two specified signals; no supported selector defect. Overall H2 remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE at 3/3 qualifying decision points.**
+
+- 881530ec-e876-49fb-ba12-84b5d3621498 selected P0 METRIC-001 for raw/source reconciliation (claim 1798630542.708749, progress 1798630771.238129). It identified concrete source/output facts and protected UNKNOWNs, but the exact-time candidate/owner snapshot for INT-001, FIOO-005 and other alternatives is incomplete. The record therefore remains **INCONCLUSIVE as an individual H2 exposure**; it does not prove a higher-leverage root passed both gates and was skipped.
+- 5ae233d4-61a2-4208-9016-8a378771e606 selected the RKB-VK-001 packet-scope correction (commit eb68d364756300a731b567e9489cdaace4a6c9e1, packet blob 4d685df3faae931c384ef959153a4ec2f0903f8e). METRIC-001 had task-specific activity at 1798630771.238129, about 2m26s before this window's model start, which is a material fresh-writer counterargument; at that historical point INT-001 also had the then-current owner-controlled target/input gate, FIOO-005 lacked its required runtime receipt, and EXP-003 lacked the corpus. Exact selection time is UNKNOWN. The VK packet correction itself was executable, but removed no reader/positive-post gate. Classify **COUNTERARGUMENT DOMINATES (provisional)**, not a missed executable root.
+- The later completed H2 comparison sample, already preserved in Worklog Entry 0016 and reconfirmed in Entry 0025, contains three genuine decision points with at least two materially different candidates passing both gates: (1) 6cedb4bf-28af-40a0-a23b-7913badd1cad, FIOO-005 Main receipt read vs FIOO-001 source/controller audit; (2) 42ae80fe-8256-4c29-8cf5-220a8cebadb4, FIOO-005 Main topology evidence vs EXP-003 /39 audit validation; (3) c84fb5b1-8aa4-4c81-8250-ee8340266931, EXP-001/EXP-005 missing gold-label producer vs METRIC-002 conditional NO_CHANGE closeout. The selected actions had defensible P0/root-path or prerequisite leverage; no materially higher-value/unlock root was demonstrably skipped.
+- Across those 3/3 qualifying points, realized product dependency/acceptance gates removed = **0**; downstream tasks/agents newly READY/actionable = **0**; accepted same-run product outputs = **0**. Expected leverage did not materialize as a runtime/product acceptance, but the counterfactual of a better executable candidate was not supported. This is a rejection of the selection-defect hypothesis for this sample, **not** a claim that the product advanced or that H2 can never recur.
+- The current issue ledger contained an obsolete trailing “1/3 / PENDING” evaluation despite its own opening 3/3 resolved status and the later Worklog Entries 0016/0025. The ledger was corrected in this window; historical initial 0/3 and interim 1/3 observations were retained as dated history. See issue-ledger commit/blob below.
+
+### Independent hypotheses, measures and intervention decision
+
+- **H1 / ORG-001:** remains INCONCLUSIVE / PENDING at **2/3** qualifying post-change active-runtime/pivot exposures. This window adds **0**; neither of the two model-complete but unreported rows has an authorized task-level decision/result. Keep the 11:27 correction; no new edit or success claim.
+- **H2 / ORG-002:** remains RESOLVED / REJECTED FOR OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (**3/3**). This window adds **0** new H2 points and no contrary candidate comparison.
+- **ORG-004:** remains PENDING at **1/3** post-change debugging/failure-classification exposure; no new reviewable task-goal result permits another counter update.
+- Newly completed, reviewable task-goal denominator in this increment: **0**. Model/Launcher-complete but missing task-result/readback: **2**; pre-model UI-blocked attempts: **2**; active rows: **2**; preloaded/not-started rows: **1**. Thus substantive share and value-bearing delivery are **N/A (denominator 0)**, not 0%. No new task-graph movement can be attributed to a reviewable recurring window.
+- New incremental Slack result count: **1**, a separate one-shot child result; recurring task-goal closeout count: **0**. No repeated unchanged status poll by this review. Review overhead and any causal displacement of task-goal execution remain **UNKNOWN**.
+- Guardrails attributed to this review: product task claim/status/dispatch/acceptance writes **0**; parent Goal modifications **0**; task-executor Goal metadata changes **0**; Kaggle/provider/DB/Dataset/VK side effects **0**; duplicate non-idempotent operations or overlapping product writers caused by this review **0 evidenced**; false product acceptance claims **0**.
+
+**Single intervention path: NO CHANGE to rkb-comments-tasks.goal_prompt.** H2's 3/3 sample rejects the selector-defect premise; H1 remains below its mandatory 3-window/3-exposure evaluation gate; no new decision evidence supports a fresh instruction edit. The only document correction is stale review-ledger reconciliation. Keep both persistent Goals enabled. goal_done=false.
+
+### Review-document persistence
+
+- README charter unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: corrected only the stale final H2 evaluation paragraph. Commit 4b74f788ab501e07b2ee985e2203859ae084aa3a; fetched-back blob 5837aaec4d34885fa5a840218665c3a2c2a85154. Exact content equality was verified.
+- This worklog entry is appended after the previous file content without rewriting prior entries. Final worklog blob/commit and final main HEAD are recorded in the immediate post-write readback.
+- Next Slack watermark: 1798667694.482449; next incremental read starts at 1798667694.482450. Continue to evaluate only new terminal task-specific results and changed canonical artifacts. Do not poll the active jobs named above. H1, H2 and ORG-004 counters remain separate; review Goal stays enabled.
