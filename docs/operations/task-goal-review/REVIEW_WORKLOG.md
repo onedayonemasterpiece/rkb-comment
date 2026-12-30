@@ -1515,3 +1515,78 @@ All timestamps above are UTC on 2026-12-30. These are four completed task-goal e
 ### Next observation
 
 Read only active Slack root 1798653918.246599 after 1798660101.384580. Treat task-goal job 3bcac58d-3191-424c-a37a-4b2622c8e6e0 as INCOMPLETE (model-started 19:45:45.251Z, no finish/result at snapshot); c7c40a98-e60b-42d8-9575-81582dc1a737 is only claimed/preloaded and has no model start. Do not poll either. Reconcile RKB-EXP-006's isolated candidate only after its sponsor records an exact review/acceptance result and canonical commit/readback; do not treat the child Slack result as a committed main artifact. Continue H1 at 1/3; H2 remains resolved/rejected for its observed sample. Recheck whether MAIN-007's registry VERIFY and packet IN_PROGRESS statuses are intentionally distinct or are synchronized on its next lifecycle transition. No executor prompt edit is justified. Review Goal remains enabled; goal_done=false.
+
+
+## Entry 0021 — three completed windows; one evidence advance; stale-snapshot signal; no prompt edit
+
+**Observed at:** 2026-12-30T20:21:11.516Z UTC (latest target-only Launcher activity snapshot).  
+**Review window job:** 68ef43cc-e945-4b8a-b63a-b4468c815fee.  
+**Prior Slack watermark:** 1798660101.384579; active thread C0C8RT9JB2P / root 1798653918.246599.  
+**Incremental Slack read:** after 1798660101.384580, then continued after 1798660688.913680; 13 new replies in this increment, no further cursor. Latest new thread message 1798661913.213269.  
+**Launcher source:** 180-minute target-only activity view 2026-12-30T17:21:11.516Z–20:21:11.516Z, limit 300. Filtered only rows with related_id exactly rkb-comments-tasks; five rows matched the five job IDs below. No global/fleet metric was used.
+
+### Target Goal and canonical product snapshot
+
+- rkb-comments-tasks remains goal_id=rkb-comments-tasks, lane=tasks, interval=8 minutes, device=desktop, enabled=true, state=active, done_at=null, run_count=70. Goal status last_job_id=992d8dc8-cc1a-41d2-906d-e3c007851997; last_started_at=2026-12-30T20:11:42.496Z; next_launch_at=2026-12-30T20:19:42.496Z.
+- The exact saved executor prompt is 27,675 characters, unchanged in length from Entry 0020. The preceding review did not preserve a prompt hash, so byte-for-byte equality versus that prior body is UNKNOWN. Current saved prompt still contains the H1 ownership/immediate-executability and same-window pivot instructions. This review made no Goal update; no lane, interval, device, enabled-state, run-count or completion-state mutation.
+- Default-main HEAD before review-document writes: 5aba540eae8f8ae3f0e15002a3de1fa1a6633868. Current registry blob: f795693f9b356a78cfd4331a4d5cd6fd526efef0. Product Completion Plan blob: 806297e99102dfe2174a844c466dd367efe03614. README charter remains blob 290a7b8b62570604fae679c46802d9a60d72f52a.
+- Current relevant registry rows: MAIN-006 DONE; MAIN-007 DONE; INT-001 BLOCKED; EXP-004 DRAFT; EXP-006 VERIFY; FIOO-009 IN_PROGRESS. Current packet blobs read: MAIN-007 02300205856181c8f49649071d6f114c29ab9963; EXP-006 66a287458ac9512ec8ca34c60d2c883786863c9b. The current EXP-006 packet requires FQO sponsor acceptance; its candidate is two untracked tests-only files in preserved handoff src_0ec0a642399467f5f21db224, not a canonical-main code commit. EXP-004 still requires both INT-001 Main writer/acceptance release and EXP-006 sponsor acceptance. Main /42 evidence is already accepted for MAIN-006/007; the separate native RKB same-turn call still returned TimeoutError with evidence=[] and does not satisfy INT-001's passage/source/page acceptance.
+
+### Exact related Launcher activity and completed-window classifications
+
+All timestamps below are UTC on 2026-12-30. Launcher delivery time was not exposed; delivery_at remains UNKNOWN. reported_at is retained separately and is not treated as delivered_at. Browser/model/elapsed figures are the exact source timing_ms fields; elapsed_ms is not substituted for model_work_ms.
+
+| Launcher job | Scheduled | Created / claimed | reported_at | Model start → finish | Browser / model work / elapsed (ms) | Outcome |
+|---|---|---|---|---|---:|---|
+| 3bcac58d-3191-424c-a37a-4b2622c8e6e0 | 19:45:01.347 | 19:37:17.708 / 19:37:29.976 | 19:45:40.700 | 19:45:45.251 → 19:50:32.927 | 490,724 / 287,676 / 795,219 | STATUS_ONLY |
+| c7c40a98-e60b-42d8-9575-81582dc1a737 | 19:53:40.700 | 19:46:20.410 / 19:46:29.999 | 19:54:14.702 | 19:54:14.702 → 19:58:26.164 | 464,703 / 251,462 / 725,754 | EVIDENCE_ADVANCE |
+| e083cad9-eb2b-4fbe-b87d-e75b0e9449ea | 20:02:14.702 | 19:54:22.056 / 19:54:30.997 | 20:02:54.151 | 20:02:57.928 → 20:16:49.549 | 503,154 / 831,621 / 1,347,493 | STATUS_ONLY |
+
+Queue wait was 12,268 ms, 9,589 ms and 8,941 ms respectively. All three are completed (model_status=done, execution=done).
+
+#### 1. 3bcac58d-3191-424c-a37a-4b2622c8e6e0 — STATUS_ONLY
+
+- Task result Slack 1798660227.612049. The window reconciled the confirmed EXP-006 child start into the product packet/index: packet commit e0a01def1093e36d0f66806c00b8ec12beb99752, packet blob 795f024fd9f957caaa1e017231a72937defb0909; registry correction commit 0f57cc114143d427a8fb0d0fce7f484ce7d1ef99, registry blob af8d56368f8181b529c5d418814edcc53cc55c95. It corrected DISPATCHED / not_started to IN_PROGRESS using the already existing child claim/job/start evidence.
+- The result explicitly reports no source/test/runtime implementation, no test run, no new child job and no product acceptance. The child fixture/test remained owned by its exact child job. This is a lifecycle synchronization, not new evidence that changed the product decision or a task-graph acceptance. No task prerequisite was accepted and no downstream task became READY.
+
+#### 2. c7c40a98-e60b-42d8-9575-81582dc1a737 — EVIDENCE_ADVANCE
+
+- Task claim Slack 1798660567.051869; result Slack 1798660688.913679. Selected the independent EXP-006 fixture-integrity verification while P0 MAIN-007's /42 operation remained under the separately owned Global Driver/Main writer boundary. This is one exposure to the H1 active-runtime branch-pivot decision; it did not take over the Main task or wait on /42.
+- Exact same-handoff readback: fixture tests/fixtures/rkb_main_prefilter_sequence_page_35.json, 13,506 B, SHA-256 97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0; test tests/test_rkb_main_prefilter_sequence_fixture.py, 43 lines / 1,588 B, SHA-256 42f91e2d1956ee2b5c6705611ed9ef3b7bfaede58545fcf2ec2bb5db31590b28. The fixture readback contains 35 synthetic source-page rows and a one-to-one 35-row disposition sidecar with contiguous positions.
+- Independent exact test operation op_0bd436a4517c14ce705e8771 exited 0: pytest -q tests/test_rkb_main_prefilter_sequence_fixture.py → 1 passed in 0.02s. Child test operation op_7d718eeb36c6e32daa78d20c had also passed 1 test in 0.08s.
+- Canonical lifecycle readback: packet commit 71e51a3741db6a31655f5f433c30a23c930a2a92, packet blob 66a287458ac9512ec8ca34c60d2c883786863c9b; registry commit/final main at that point f466ee3678de78b6825e6022bf9bc65add970c7f, registry blob b5c783583b2404a91cbd3a28a237ac45c11b6dbb. EXP-006 moved to VERIFY for FQO sponsor acceptance. The fixture files remain untracked in the isolated handoff; no code commit or canonical-main readback of those two files exists. This validates fixture integrity only, not the real Main collect_wall/record_post_audit behavior, source-complete calibration corpus, or runtime acceptance. EXP-004 remains DRAFT behind INT-001 and sponsor acceptance. No product dependency gate was removed.
+
+#### 3. e083cad9-eb2b-4fbe-b87d-e75b0e9449ea — STATUS_ONLY
+
+- Task claim Slack 1798661335.453239; result Slack 1798661799.530249. The task window claimed MAIN-007 using initial registry blob b5c783583b2404a91cbd3a28a237ac45c11b6dbb and Handoff snapshot 88ef0b757657cdfaf57f2c8dcdf720b376600d4. The parent Global Driver's newer result at Slack 1798661310.839619 had already recorded MAIN-006/007 DONE, current index commit f9a7c20a2d006dfd16f66269993bad37f5867c3c, registry blob f795693f9b356a78cfd4331a4d5cd6fd526efef0, and Handoff synchronization commit 5826eb4eda720adbbbc456c819e91380aaad018c / Handoff blob cdf71b1189f2e02ceb8536ea71608b4139c4b649.
+- The task claim was therefore stale by the time it was posted. The window later reread the fresh Handoff and canonical main, recognized MAIN-007 was already DONE (packet blob 02300205856181c8f49649071d6f114c29ab9963; registry blob f795693f9b356a78cfd4331a4d5cd6fd526efef0), relinquished the invalid claim and made no packet/registry/Handoff/Worklog write. It fetched the exact already-completed Main /42 outputs into a new subdirectory of preserved handoff src_943a9c14dfbc3fe08efdbc63; this duplicated the owner readback and did not change the next decision. No source path, test, new run, or product artifact advanced. No overlapping writer or non-idempotent duplicate operation occurred.
+
+### Incomplete target windows — not scored
+
+| Launcher job | Scheduled | Created / claimed | Model start | Finish | State / task evidence |
+|---|---|---|---|---|---|
+| 3bf6d375-fdcf-4646-9ab1-9531370ffdc0 | 20:10:54.151 | 20:03:24.889 / 20:03:30.993 | 20:11:43.777 | UNKNOWN | model_status=started, execution=started; Slack task claim 1798661832.172669 names RKB-INT-001; no terminal result at snapshot |
+| 992d8dc8-cc1a-41d2-906d-e3c007851997 | 20:19:42.496 | 20:12:27.521 / 20:12:31.907 | 20:20:17.963 | UNKNOWN | model_status=started, execution=started; no task-specific claim/result in the increment; task ID UNKNOWN |
+
+Do not poll either active window; only a later authoritative terminal result may change its classification.
+
+### Hypothesis and issue evaluation
+
+- **H1 / ORG-001:** remains INCONCLUSIVE. The qualifying exposure count advances from 1/3 to **2/3**: c7c40 explicitly parked the active/owned Main /42 action and executed the independently actionable EXP-006 fixture test instead. This shows the expected branch-pivot behavior once, without a duplicate Main operation. The exposure is not a direct reproduction of the original same-task takeover-then-wait failure. The other two completed windows do not qualify: 3bcac found no independent unowned candidate; e083 dealt with an already-completed Main task and a stale snapshot, not an active runtime. Three new completed windows were reviewed, but a third qualifying exposure is still required. No H1 success claim, revert or prompt edit.
+- **H2 / ORG-002:** remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3 qualifying points). None of these windows adds a qualifying multi-candidate decision point. At c7c, the Main operation failed the ownership gate and EXP-006 was the only independent executable candidate; it is not evidence that a better executable root was skipped. No reopening and no Pareto wording.
+- **New stale-snapshot signal:** two independent task-goal windows now exhibit stale candidate/ownership snapshots: 944f8eca-4122-4b6b-a877-b7ae92829779 (Slack snapshot 1798653019.609609; another writer relinquished at 1798653116.609029 before the no-candidate result 1798653297.744139) and e083cad9-eb2b-4fbe-b87d-e75b0e9449ea (stale registry/Handoff snapshot; parent completion result 1798661310.839619 preceded invalid task claim 1798661335.453239). Treat as a suspected process-level freshness issue, not a confirmed instruction defect. e083 self-corrected and released; the 944 case did not prove that a newly available candidate passed both gates. Issue/hypothesis detail is in ORG-003 below in the issue ledger. No prompt edit is justified, and H1's incomplete evaluation independently precludes another edit now.
+
+### Metrics for this increment
+
+- Completed reviewable denominator: **3**. PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**1**; STATUS_ONLY=**2**; WAIT_ONLY=**0**; HANDOFF_ONLY=**0**; UNVERIFIED=**0. Two additional windows are INCOMPLETE and excluded.
+- Substantive window share = (0 + 1) / 3 = **33.3%**. Value-bearing delivery = 0 / 3 = **0%**.
+- Evidence completeness: **1/1** evidence-advance window has exact task ID, file SHA-256 values, pytest operation/result and full isolated-handoff readback. Canonical-main source integration of the fixture itself remains **0/1**; do not equate exact handoff evidence with a committed product artifact.
+- Task-graph movement: EXP-006 moved to VERIFY, but prerequisites accepted **0**, actual product dependency gates removed **0**, downstream tasks/agents newly READY **0**, accepted same-run product outputs **0**.
+- Waste: STATUS_ONLY **2/3**; WAIT_ONLY **0/3**; HANDOFF_ONLY **0/3**. One redundant same-version Main /42 output readback occurred in e083; one other window only reconciled the already confirmed child lifecycle state. No repeated active-runtime polling loop.
+- Guardrails attributed to these windows: duplicate non-idempotent operations **0**; overlapping writers **0**; safety/access bypass **0**; VK/SQL/DB/Dataset writes **0**; false product acceptance claims **0**; parent Goal interference by this review **0**; review-originated product side effects **0**.
+- Review overhead and any causal displacement of task-goal execution remain **UNKNOWN**; the authorized target-only activity view cannot quantify review-lane cost or queue displacement.
+- No README charter change. No RKB product registry/task-packet write from this review. No target Goal prompt edit.
+
+### Next observation
+
+Use 1798661913.213269 as the next Slack watermark. Let 3bf6d375-fdcf-4646-9ab1-9531370ffdc0 and 992d8dc8-cc1a-41d2-906d-e3c007851997 finish through their normal execution; do not poll. Review only their terminal task-specific results and changed canonical artifacts. Continue H1 until a third qualifying active-runtime/branch-pivot exposure occurs (or a decisive counterexample resolves it). Continue ORG-003 observation for another independent stale-snapshot claim/no-candidate decision. H2 remains closed unless a new exact timestamped higher-value executable candidate is skipped. Review Goal remains persistent; goal_done=false.
