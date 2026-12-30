@@ -6204,3 +6204,13 @@ No source/Notebook/Kaggle/PG/Dataset/DB/SQL/provider/controller/credential/ACL/P
 - **Existing follow-up, no duplicate:** update `RKB-PIPE-001` packet with these exact Main-side findings. Its original job `45f253a2-22a3-490e-b218-bb7a54dfd1a7` / request `rkb-pipe001-end-to-end-architecture-mayak-20261230-0030-01` remains `needs_review` / execution UNKNOWN / no chat ID. No resend or blind continuation. That packet already requires proving the existing Main→PG-Lab artifact/handoff and expressly forbids assuming shared runtime or inventing a bridge.
 - **Canonical packet receipts:** Main-005 append commit `f08adad16845ae5abd61862761623101409c3c03`, verified blob `234efd09fc9ffc2c145e5913d01f5b0a61edbd4d`; PIPE-001 evidence append commit `c32bb37966b26fe72ae3acb92f6b771559e32f28`, verified blob `14de233867d0b9ea1aa3f19acc8d00f43a62cb27`.
 - No Notebook, kernel, Dataset, database, SQL, provider, credentials/controller, VK, PR merge or deployment mutation; no runtime acceptance or test pass claimed. Overall `goal_done=false`.
+
+
+## 2026-12-30 — Main receipt metric clarification: one community acquisition error
+
+A closer read of the authoritative per-stage run-receipt counters distinguishes acquisition failures from model triage errors:
+- Profile sample acquisition: 13 attempts, 13 completed, 0 acquisition errors; 13 triage attempts, 0 triage errors.
+- Community sample acquisition: 7 attempts, 6 completed, **1 acquisition error**; the 6 completed community samples had 6 triage attempts and 0 triage errors.
+- Total crawler sample posts fetched = 90 (60 profiles + 30 communities); 19 source samples reached model triage, with 0 source-triage errors.
+
+The earlier shorthand “source triage errors 0/19” is correct, but it does not mean every source acquisition succeeded. The single community acquisition error is separate from the eight post-level `provider_free_limit` triage errors. The evidence-backed Main-005 `NO_CHANGE` disposition remains unchanged.
