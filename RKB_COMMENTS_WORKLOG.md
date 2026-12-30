@@ -6934,3 +6934,11 @@ The six-file architecture commit is dec5193ab0389d18486d8240f275bf39a75c6a97 (pa
 - Isolated handoff `src_6990858ac94ddb5de9918270`, project selector `handoff:src_6990858ac94ddb5de9918270`, detached HEAD/base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked workspace digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`. Child states the sole intended production path is this Notebook and is verifying the exact callback, existing audit fields and screening peer before editing.
 - Canonical packet updated/fetched back with source pin and CHANGE START evidence: commit `d6f45627d733b7574995e779fa3758421efc131a`, blob `05fcd1881d8c001e8ec523a4571cf853bdda289e`. Handoff first CURRENT OVERRIDE updated/fetched back: commit `ee539d1953818fdc852b9b4ddd60869fa4939f9b`, blob `fdb84d40d13acb8da795c6629daffd2b7eedf5fa`.
 - No candidate code edit, focused test receipt, Kaggle push/run, provider request/spend, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree cleanup is claimed yet. Main /40 remains terminal; no repeat.
+
+
+## 2026-12-30T17:43Z — canonical registry synchronized to source-pinned child
+
+- RKB-MAIN-006 remains IN_PROGRESS after child claim + CHANGE START. Exact source SHA and workspace digest are recorded above; child still pins callback/audit contract before edit.
+- Registry fetch-back now includes the updated packet revision, child claim/CHANGE START, job/chat, exact Notebook SHA and handoff digest: commit `6d9da2de64f76185511b08272b21f538ae38c7fa`, blob `71e0cc870507ac6dd9420a6adfbfe29d79ef8864`.
+- Handoff first CURRENT OVERRIDE reconciled to that exact registry and source-pin evidence: commit `92a5cff8bdfaa86a897353b83566db07e1c703c2`, blob `55b38bf5c0076041001eab244b248c2a92e60af5`.
+- No candidate code change or test result yet; no Kaggle push/run, provider, SQL/DB/Dataset or VK side effect.
