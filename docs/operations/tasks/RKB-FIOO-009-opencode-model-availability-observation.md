@@ -153,3 +153,36 @@ No inference, provider reservation/request, Kaggle push/run/cancel, Notebook or 
 ### Durable RESULT cross-reference — current window close
 
 The full chronological RESULT/HANDOFF for Launcher window/job `35004c11-a868-4cde-ba33-cc62513ac86d` was posted to the canonical Slack task thread `C0C8RT9JB2P` / root `1798468236.395289` at message `1798651838.403649`. The task claim is `1798651755.787499`. This closes the claim/result reference for this reconciliation; task state remains `IN_PROGRESS`, and the durable registry row is updated to point at this packet revision. The index update already performed immediately before the RESULT was commit `eecf71f70f73cafcb7197d25cdbb0dfca704fd76`, blob `98a3550d846e54519c787998b5304d04c36e7bf9`; the final packet pin is recorded by the subsequent registry fetch/update.
+
+
+## 2026-12-30T17:49Z — installed OpenCode resolver source trace (FIOO window)
+
+**Window/job:** `3ad715e9-ea11-4251-8a1d-b8793ebd20d0`  
+**FIOO sponsor/task claim:** active Slack thread `C0C8RT9JB2P`, root `1798468236.395289`, claim `1798652761.200699`.  
+**RESULT / role relinquish:** Slack `1798652953.454269`; FIOO role relinquished without successor.  
+**Task disposition:** `RKB-FIOO-009` remains `IN_PROGRESS / INVESTIGATION / P0`. No Registry lifecycle transition; the registry row was intentionally not changed.
+
+### Exact upstream source and installed runtime evidence
+
+A narrowly scoped read-only trace was performed in `onedayonemasterpiece/codex-devcoveer-mcp`, current default branch `main`; the recursive Git tree was SHA `935af2f505f12467fd8335ea148e51d749c8e0df` (`truncated=false`).
+
+- `runtime/bridge_fragments/model_discovery_adaptive.py`, blob `4fa4a20c05c10915203bc009475a88c3a117ef34`: response field `defaultOpenCodeModel` is set directly from `DEFAULT_OPENCODE_MODEL` (line 195). Model records are separately assembled from the backend catalog.
+- `runtime/opencode_routing.py`, blob `240be41681cb0616f11134738288885b1c6a7f96`: the constant is only a ranking tie-breaker in `candidates()` (lines 40–43); no alias resolver is present in this module.
+- `scripts/install-default-opencode-policy.py`, blob `230c993fa33659c36069015a88b3c744f817d919`: the ordinary omitted-provider/omitted-model path obtains the first `routing.suggestedSelections` entry from the actual catalog and passes that exact candidate to `resolve_model` (around lines 97–115). This adaptive path does not require the hard-coded default ID to exist in the catalog.
+- `tests/test_default_opencode_policy.py`, blob `24bc0ff93fcc260e266f9e01193ca431b7f74d51`, verifies the adaptive selection contract.
+- The current upstream tree does not track `runtime/opencode_backend.py`; a separate installed runtime file was therefore inspected read-only through the registered host runtime source. Exact path `/home/dev/.local/libexec/openai-codex-mcp/opencode_backend.py`, 32,200 bytes, SHA-256 `5e10e43c7aab01bbb6b65827efe89f93150e7a11e8f1f4530e4e1c58c78fd5f9`.
+  - Installed source declares `DEFAULT_OPENCODE_MODEL = "opencode/nemotron-3-ultra-free"` at line 34.
+  - Its `catalog()` constructs each selection as the exact `provider_id/model_id` from `GET /config/providers` (around lines 288–342), and returns those catalog records without an alias table.
+  - Its `resolve_model()` (around lines 344–356) uses the constant only when explicit `provider="opencode"` is supplied with no model, then selects by exact equality against `item["id"]` or `item["nativeModelId"]`. No match raises `OpenCode model is unavailable`; multiple matches raise `ambiguous_model`. No alias normalization or mapping is implemented in this resolver.
+
+### Interpretation, dissent and boundary
+
+**Supported conclusion:** the installed-disk resolver has no alias mapping for `opencode/nemotron-3-ultra-free`. Given the preceding FIOO-009 catalogue observation (96 entries; no exact `nemotron-3-ultra-free` record), the explicit `provider="opencode", model=None` resolver path cannot resolve that constant from that catalog. This does **not** show that normal OpenCode default routing is broken: the standard no-provider/no-model path adaptively selects an actual catalog candidate. Nor does it prove provider availability or same-turn RKB retrieval.
+
+**Strongest counterargument / UNKNOWN:** host runtime-file metadata reports `loaded_process_state=not_observable`, `loaded_module=null`, `loaded_process_sha256=null`, and `disk_matches_loaded_process=null`. The current service's loaded in-memory module therefore cannot be tied to the installed-disk SHA; its live resolver behavior remains UNKNOWN. The 96-row catalog is metadata, not a successful inference receipt.
+
+**Cheapest next discriminator:** only on a future independently justified, value-bearing Main product cycle owned by Global Driver, capture the effective selected model from that same run, its provider result, native tool-call stage, shared CLI invocation, and real same-turn Dataset-backed passage/source/page/provenance. Do not create a no-op run or standalone provider probe for this measurement. The prior /40 `opencode/big-pickle` 403 remains a single model/request/run-context rejection, not a global region/provider conclusion.
+
+### Verification and non-actions
+
+This was a source-only investigation. No inference, provider reservation/request/spend, catalogue re-query, credential/secret read, controller/ACL change, Kaggle push/run/cancel, Main Notebook/source write, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree change occurred. No tests were warranted for read-only source inspection. No code/config change is justified by this mismatch alone; the adaptive route already selects a catalog item, while changing the constant would not prove runtime availability. FIOO sponsor ownership was relinquished in the RESULT at `1798652953.454269`; task remains open for ordinary Main same-turn evidence.
