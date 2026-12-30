@@ -99,3 +99,44 @@ Canonical main readback: IMPLEMENTATION_TASKS.md blob remains 16f0dcd021cdc1ae5b
 ### Next observation
 
 Keep H1 pending and make no further prompt change. At the next review, inspect only new messages after Slack timestamp 1798630845.557709 and exact related_id=rkb-comments-tasks activity. Score 881530ec-e876-49fb-ba12-84b5d3621498 only after its terminal execution is independently visible; then continue until at least three post-change completed windows and three genuine decision-rule exposures are available. Do not poll the active job or infer its final outcome.
+
+
+## Entry 0003 — owner-proposed Pareto unlock-leverage hypothesis registered
+
+**Event date:** 2026-12-30. Exact request time in UTC: UNKNOWN.  
+**Goal prompt persisted at:** 2026-12-30T11:58:41.347Z (Goal status `updated_at`).  
+**Scope:** review Goal configuration and hypothesis registration only; no RKB product task execution.
+
+### Owner hypothesis and interpretation
+
+The owner proposed that the task selector consider a Pareto-style 80/20 value heuristic, while explicitly retaining root-task reasoning. It is registered as **ORG-002 / H2**, separate from ORG-001 / H1:
+
+- After tracing dependencies and applying current ownership/immediate-executability gates, compare currently executable candidates by expected product contribution, downstream unlock leverage, effort to a verifiable result, and evidence/confidence.
+- Preserve root-first reasoning. The 80/20 reference is qualitative only—not a literal ratio, quota, numerical score, or “choose the easiest task” rule.
+- Give special attention to actions that remove a shared blocker and make important downstream tasks/agents independently actionable.
+- Do not infer a selector defect merely because the last two completed windows were investigation/document-oriented. The current owner-controlled final-runtime selection gate for `RKB-INT-001` is a material counterargument; an alternative must have been genuinely executable to count as a missed opportunity.
+
+### Evidence that motivated registration (not a conclusion)
+
+- Task-goal job `881530ec-e876-49fb-ba12-84b5d3621498` completed `RKB-METRIC-001` raw/source reconciliation; no field-level metric-code defect was demonstrated. It was an evidence advance but did not change Notebook/runtime code.
+- Task-goal job `5ae233d4-61a2-4208-9016-8a378771e606` changed the existing `RKB-VK-001` task packet on canonical main (commit `eb68d364756300a731b567e9489cdaace4a6c9e1`, blob `4d685df3faae931c384ef959153a4ec2f0903f8e)); it did not implement runtime behavior.
+- These two windows alone do not establish that a higher-value executable candidate was skipped. H2 status therefore remains PENDING / NOT CONFIRMED.
+
+### Persisted review-goal update
+
+- Review Goal ID/lane preserved: `rkb-comments-task-review` / `review`.
+- Prompt length: 14,165 → 17,007 characters.
+- Added H2-specific instructions to perform an initial assessment at the next review window using already-completed windows and current main graph, then continue formal evaluation until at least three completed windows include at least three real decision points with two or more materially different executable candidates.
+- Explicit assessment outcomes: SUPPORTED SIGNAL / COUNTERARGUMENT DOMINATES / NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE.
+- Review Goal readback confirmed: enabled=true, interval=35 minutes, lane=`review`, run_count=2 unchanged, next job `3aad81d8-791b-4b60-ae3a-aff66c187394`, scheduled `2026-12-30T12:15:06.828Z`.
+- No change was made to the `rkb-comments-tasks` executor prompt, task interval, lane, enabled state, run counter, parent Goal, registry or product task statuses.
+
+### Canonical persistence
+
+- `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md`: commit `728bb5ac3918bba35fa5800da76ebb3033f1690c`, blob `41413ca816ce5be18bc803721095fc535c7675bf`.
+- Review Goal prompt persisted/read back with H2 present at `updated_at=2026-12-30T11:58:41.347Z`.
+- This entry is a hypothesis-registration event, not a scored review window and not an H2 evaluation result.
+
+### Next review action
+
+At the next review window, reconstruct the candidate set available at each relevant decision, including owner/runtime gates and independent executable branches. Determine whether any materially higher-leverage root/prerequisite was actually executable and passed over. Record the initial assessment without waiting for the full three-window evaluation threshold. Keep H2 pending until the formal exposure criterion is met; keep H1 evaluation separate.
