@@ -150,3 +150,20 @@ Exact reactivation condition remains: one pre-existing, already-authorized owner
 - Admitted `verified_post` count remains **0 known qualifying records**. No rows were received, validated or promoted; the `EXP-001` gold denominator remains 0/30–50.
 - Keep `RKB-EXP-003` `BLOCKED`. Reactivation condition is unchanged: one pre-existing, already-authorized owner export/receipt for `Это Кёниг, детка!`, containing 30–50 consecutive original posts, the continuity/sequence manifest, and every required native identity, permalink, timestamp, full-text and provenance field. Do not substitute generic VK files, public URL discovery, unrelated archives, or live VK/provider access.
 - No VK/API/provider calls, secret reads, file materialization, DB/SQL/Dataset writes, Kaggle/runtime operation, code edit, test, PR/branch mutation, merge, deployment or cleanup occurred. Product goal and task-goal lane remain open; `goal_done=false`.
+
+
+## Date-filtered Library metadata continuation after exhaustive root scan — 2026-12-30
+
+**Purpose and scope.** Complete the previously unexhausted metadata-only query for files modified after the exhaustive Library root inventory completed at `2026-12-30T12:53:38.908818Z`. This is a delta check, not a repeat of the 3,890-entry root scan and not a content search.
+
+**Exact request.** Files Library surface; root path `/`; recursive; files only (folders excluded); page limit 200; sorted by `modified_at` descending; filter `modified_after=2026-12-30T12:53:38.908818Z`. The same request shape was retained when following the provider cursor.
+
+**Read-only result.**
+- Page 1 response: `2026-12-30T13:58:46.129693Z`; 0 metadata items; a continuation cursor was returned.
+- Page 2 response: `2026-12-30T13:58:48.348370Z`; 0 metadata items; `next_cursor=null`.
+- Combined: 2 pages, 0 items, no warnings. No `total_count` was supplied.
+- No candidate filename/path matching the target community or the corpus/export vocabulary was returned. No file content was opened, downloaded, materialized or copied.
+
+**Decision / remaining boundary.** The date-filtered Library delta route is now exhausted for files modified after the prior exhaustive scan. This reduces the previous continuation-cursor uncertainty; it does not prove that an owner-controlled source outside the Library exists or does not exist. No post rows were received or validated; admitted `verified_post` remains 0 known qualifying records. Keep this task `BLOCKED`: reactivate only on the exact pre-existing, already-authorized owner export/receipt with 30–50 consecutive originals from `Это Кёниг, детка!`, a continuity manifest, trusted native IDs, permalinks, timestamps, unmodified full text and provenance. Do not reopen generic archives or use VK/provider discovery as a substitute.
+
+No content read/materialization, VK/provider call, Kaggle/runtime operation, SQL/DB/Dataset write, secret read, code change, test, PR/merge/deployment or cleanup occurred.
