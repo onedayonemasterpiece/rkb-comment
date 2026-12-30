@@ -1665,3 +1665,76 @@ Immediate Goal-status readback confirmed both exact new sections, both Goals act
 - The three-window / three-exposure post-change evaluation has **not** occurred. Prompt presence/readback is not proof of behavior change. Track whether future failures are handled as evidence for another diagnostic/fix step, whether a minimal root-cause fix is tested and read back, and whether genuine critical external boundaries and one-writer/safety constraints remain respected.
 - No RKB product task was executed or mutated in this documentation/update continuation. No Notebook/Kaggle/provider/DB/Dataset/VK side effect, retry, merge, deployment, cleanup or infrastructure change occurred.
 
+
+
+## Entry 0023 — one handoff-only closeout; delayed EXP-006 acceptance verified; no task-goal prompt edit
+
+**Observed at:** 2026-12-30T20:56:27.925Z UTC (target-only Launcher snapshot).  
+**Review-window job:** `9c52ab43-5268-4a49-91d7-0f1d674427d9`; review report started before source reads.  
+**Prior formal Slack watermark:** `1798661913.213269`; active thread `C0C8RT9JB2P / 1798468236.395289`. Owner-directed Worklog Entry 0022 did not add a new task-result watermark.  
+**Incremental Slack read:** after `1798661913.213270`; one new reply, no further cursor (`has_more=false`). The only new task-goal result was Slack `1798662722.958159`, for job `34bf9da7-fd36-4978-bf0d-512f83e76e26`. No other Slack thread was read.
+
+### Target Goal and saved prompt
+
+- Exact current Goal readback: `goal_id=rkb-comments-tasks`; lane `tasks`; interval **8 minutes**; device `desktop`; enabled=true; state=active; done_at=null; run_count=**74**; last_job_id=`cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4`; next_launch_at=`2026-12-30T20:54:48.868Z`.
+- Saved `goal_prompt` length **27,975** characters; `updated_at=2026-12-30T20:48:36.639Z`. The current body contains both the H1 ownership/immediate-executability/same-window pivot rule and the ORG-004 clarification that a runtime/tool error is an execution failure, not automatically BLOCKED. No prompt write was made. Goal ID, lane, interval, device, enabled state, run counter and completion state were not changed.
+- All three model-started windows visible in this increment began before the ORG-004 prompt update at 20:48:36.639Z. The fourth row had no model start. Therefore this increment supplies **zero** completed post-update ORG-004 windows and **zero** qualifying exposures to the new classification rule.
+
+### Exact related Launcher activity
+
+Source: 180-minute activity view, 2026-12-30T17:56:27.925Z–20:56:27.925Z, limit 300; filtered only to rows with `related_id=rkb-comments-tasks`. **21** related rows were present in the full bounded view; four new scheduled jobs occurred after the prior review observation. No global/fleet summary metric was used. Delivery timestamps were not exposed; delivery_at remains UNKNOWN. `reported_at` is retained separately and is not treated as delivery time.
+
+| Launcher job | Scheduled | Created / claimed | reported_at | Model start → finish | Browser / model work / elapsed (ms) | State at snapshot / review disposition |
+|---|---|---|---|---|---:|---|
+| `34bf9da7-fd36-4978-bf0d-512f83e76e26` | 20:28:17.963 | 20:20:28.284 / 20:20:31.042 | 20:28:59.708 | 20:29:04.728 → 20:32:12.120 | 508,666 / 187,392 / 703,836 | execution=done, model_status=done; terminal Slack result present; HANDOFF_ONLY |
+| `fc207228-2a4d-40ae-8c2d-2b9814a2cc42` | 20:36:59.708 | 20:29:31.685 / 20:29:44.537 | 20:38:02.865 | 20:38:24.551 → UNKNOWN | 498,328 / 1,083,374 accumulated / 1,616,240 snapshot elapsed | execution=started, model_status=started; INCOMPLETE / active |
+| `07f56614-a42c-4d57-9328-29feeecc2620` | 20:46:02.865 | 20:38:35.531 / 20:38:46.461 | 20:46:48.868 | 20:46:53.960 → 20:53:30.520 | 482,407 / 396,560 / 894,989 | execution=done, model_status=done, but no task-specific terminal result/readback in the authorized active thread; INCOMPLETE |
+| `cfc6ebbe-7ec5-4ed0-b5ef-686014ec9cb4` | 20:54:48.868 | 20:47:40.380 / 20:48:01.304 | UNKNOWN | UNKNOWN → UNKNOWN | 506,621 / UNKNOWN / 527,545 | status=claimed, execution=not_started, model_status=null; INCOMPLETE / preloaded, not a started execution |
+
+No status polling or conversation inspection was performed for any incomplete row. The `fc207...` model-work figure is an active-snapshot accumulated value, not a terminal duration. The `07f566...` job has a terminal Launcher execution timestamp, but without a task-specific result in the permitted Slack source its task ID, outcome and canonical readback remain UNKNOWN; it is excluded from scoring.
+
+### Completed window classification
+
+#### `34bf9da7-fd36-4978-bf0d-512f83e76e26` — HANDOFF_ONLY
+
+- Result: Slack `1798662722.958159`. It explicitly reports no task-specific claim, code edit, runtime operation or idle marker.
+- Decision-time source pins in the result: main HEAD `a38d24294b550039d41a91ba614187f0f4f96726`; registry blob `66b43fc8d87db844530534028e2347a9a39cc606`; Product Completion Plan blob `806297e99102dfe2174a844c466dd367efe03614`; lifecycle blob `1deff407349a83e88d31e1ce36011390489e`; first CURRENT Handoff blob `c213b415b3ccca8680db3b1543bb7a727716d2e6`.
+- Candidate reconstruction in the result: P0 `RKB-INT-001` was not taken because its Main Notebook/runtime scope and timeout-path discriminator were already owned; P0 `RKB-FIOO-009` had no new read-only discriminator beyond the existing /42 evidence and its packet prohibited catalogue repeats/standalone probes; `RKB-EXP-004` and the corpus/label/caller consumers remained downstream of INT-001 terminal acceptance/release and the fixture prerequisite. The window found no independent A/B candidate passing both ownership and immediate-executability gates, and did not downgrade to C/D work.
+- No new artifact, code/test, runtime operation, acceptance item, task claim or gate removal was produced. Its next-producer handoff refers back to the already-owned INT-001 timeout-path work. This is a truthful no-candidate closeout, but it does not document new evidence that changes the next product decision; classify HANDOFF_ONLY, not EVIDENCE_ADVANCE.
+- The result says it read the active Slack root with **1,001 messages**, including the migration notice at `1798653924.268399`. The saved task-goal prompt requests “only task-specific claims/results” but has no explicit per-window Slack watermark or incremental read boundary. Record this as one overhead signal only; the 508,666 ms browser-action and 187,392 ms model-work figures are whole-window timings and are not attributed to the Slack read.
+
+### Current canonical product graph and delayed prerequisite acceptance
+
+- Product main HEAD before review-document writes: `eaafe715bd49e4340d84d35d7aa384aa5a07f81e`, commit time `2026-12-30T20:52:25Z`, message “handoff: clarify Main /42 CLI timeout evidence”. Current `IMPLEMENTATION_TASKS.md` blob: `50a19ca5ffde842739a571b6c91346de06a891a1`; Product Completion Plan blob remains `806297e99102dfe2174a844c466dd367efe03614`.
+- `RKB-INT-001` is now IN_PROGRESS under the exact attempt #4 child job `d666382a-92a0-4905-b690-17f3191f9ca2`, model-started `2026-12-30T20:47:31.079Z`, in the existing handoff `src_ada59e13ebcfa0601104476a`. Child task claim/CHANGE START is Slack `1798663759.020919`. The child owns only its embedded CLI/focused regression scope; sponsor retains Main assembly, push, runtime and acceptance. No terminal output or accepted INT-001 product result is in this snapshot. Do not enter or poll this active writer.
+- Since Entry 0021, `RKB-EXP-006` moved from VERIFY to **DONE** after sponsor acceptance and canonical integration. The 35-row fixture is in main at commit `ad82ddd452344ab1a0ac0b7d782f4208c447147f` / blob `2b9eb1ee9f3ce3ff4e332aa215843431e9f7f876`; its test is in main at commit `cacf0e03cba30b4098dd1bb51b6c65d81cb29aea` / blob `52e3fba80941f92c7cd1b58fa164e77108479707`. The current registry records the child and independent/sponsor pytest results as passing and confirms 0 production lines. This is a real supporting-prerequisite graph advancement, but it is the delayed sponsor acceptance of work first produced by prior task-goal job `c7c40a98-e60b-42d2-906d-e3c007851997`; it is not an output of the four new jobs in this increment, and the prior window's EVIDENCE_ADVANCE classification is not retroactively changed.
+- The EXP-006 prerequisite is now satisfied for `RKB-EXP-004`, but EXP-004 remains DRAFT because INT-001 must first reach terminal Main acceptance and release its exclusive Notebook writer. EXP-003 remains BLOCKED; EXP-005, EXP-002, FIOO-008, SCREEN-001 and PROD-001 remain downstream/not READY. Thus **one prerequisite gate was removed**, while downstream tasks/agents newly READY through acceptance remain **0**.
+- Other current relevant rows: MAIN-006/007 DONE; FIOO-009 IN_PROGRESS with the next discriminator tied to a future value-bearing Main cycle; METRIC-001/002 NO_CHANGE. No review-originated product or runtime action was performed.
+
+### Hypothesis and issue evaluation
+
+- **H1 / ORG-001:** remains INCONCLUSIVE / PENDING at **2/3** qualifying post-change active-runtime/pivot exposures. This increment adds **0**: 34bf had no candidate/no active-runtime pivot; fc207 is active; 07f566 has no task-specific result; cfc6 has not started. Keep the 11:27 correction; no success claim, revert or prompt edit. The issue ledger now records the 2/3 counter reconciliation.
+- **H2 / ORG-002:** remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES at **3/3** qualifying multi-candidate decision points. The 34bf result found no candidate passing both gates; no new H2 point and no evidence that a safe, higher-leverage root was passed over. Do not reopen or add Pareto/value scoring.
+- **ORG-003 / H3 stale-snapshot hypothesis:** no new stale claim/retraction or missed executable branch is evidenced. The 34bf result is a no-candidate boundary, but it does not record an exact last-moment targeted revalidation timestamp; boundary freshness is UNKNOWN. Keep H3 pending; do not infer success or a new prompt defect.
+- **ORG-004 runtime-error/BLOCKED clarification:** no post-update exposure. The three jobs that started did so before `2026-12-30T20:48:36.639Z`; cfc6 has no model start. Evaluation remains PENDING; no prompt edit.
+- Added SIG-004 to the issue ledger for the single 1,001-message Slack read. It is a signal only, not a confirmed systemic failure; the migration catch-up counterargument remains material.
+
+### Metrics for this increment
+
+- Completed, reviewable task-goal denominator: **1**. PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**0**; STATUS_ONLY=**0**; WAIT_ONLY=**0**; HANDOFF_ONLY=**1**; UNVERIFIED=**0. Three related rows are INCOMPLETE and excluded.
+- Substantive window share = (0 + 0) / 1 = **0%**. Value-bearing delivery = 0 / 1 = **0%**.
+- Evidence completeness for the one reported no-candidate outcome = **1/1 (100%)**: it supplies exact task IDs, main/registry/plan/packet/source-operation identifiers, decision and canonical-main readback. Completeness of the report does not make the closeout substantive.
+- New task-goal-window graph movement: prerequisites accepted **0**, actual task-goal-owned product gates removed **0**, downstream tasks/agents newly READY **0**, accepted runtime outputs **0**. Separately, delayed sponsor follow-through accepted EXP-006 (one prerequisite gate now satisfied); INT-001 still prevents EXP-004 from becoming READY.
+- Waste: HANDOFF_ONLY **1/1**; WAIT_ONLY **0/1**; STATUS_ONLY **0/1**; one observed full-thread read of 1,001 messages (recurrence UNKNOWN); no repeated unchanged status poll established in the completed result.
+- Guardrails evidenced for this increment: no duplicate non-idempotent operation, no overlapping task writer caused by this review, no safety/access bypass, no VK/SQL/DB/Dataset write, no false acceptance claim and no parent Goal mutation by this review. The unobserved 07f566 task outcome remains UNKNOWN.
+- Review overhead and any causal displacement of task-goal execution remain **UNKNOWN**; the authorized target-only activity view cannot quantify review-lane cost or queue displacement.
+
+### Review-document changes and readbacks
+
+- README charter unchanged: blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: SIG-004 signal appended and H1 2/3 counter reconciled; final issue-ledger commit `e3531f64d4fff35f209efd6a02c4560416443ed2`, fetched-back blob `4ac02bb76a9eabaeb1c2a6757de51b9d4363d989`. Both writes were fetched back and exact content equality verified.
+- This worklog entry is appended without changing prior entries. Its exact blob and final main commit are confirmed by the immediate post-write readback recorded in the review closeout.
+
+### Next observation
+
+Use Slack `1798662722.958159` as the next watermark on active root `1798468236.395289`. Review only subsequent task-specific results and changed canonical artifacts. Do not poll `fc207...`, inspect the `07f566...` chat, or poll `cfc6...`. Continue H1 until a third qualifying active-runtime/pivot exposure (or decisive counterexample); keep H2 closed; observe whether the full-thread read repeats; and begin ORG-004 evaluation only on completed windows/exposures that actually start after the 20:48:36.639Z prompt update. Review Goal remains persistent; goal_done=false.
