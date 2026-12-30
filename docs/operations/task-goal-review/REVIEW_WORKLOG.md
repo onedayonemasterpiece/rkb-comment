@@ -1748,3 +1748,37 @@ A final Goal-state read after Entry 0023's 20:56:27.925Z measurement snapshot de
 - Review Goal `rkb-comments-task-review`: still enabled/active, lane `review`, interval **35 minutes**, desktop, done_at=null. Updated at `2026-12-30T20:59:20.141Z`; prompt length **19,853 → 21,792**; run_count **25**; last job `ddde5aa8-be33-4c10-83ae-66e7be549bc8`; next launch `2026-12-30T21:30:02.175Z`. The owner added the “DEBUGGING QUALITY REVIEW — FAILURE IS INPUT, NOT A TERMINAL STATE” evaluation criteria. Goal state remains active.
 - ORG-004's earlier short rule is now superseded by the full debugging method. Preserve the existing baseline of one directly evidenced misclassification. Restart its post-change evaluation against the **20:59:14.989Z** revision: at least three completed task-goal windows and three real debugging/failure-classification exposures are required. No effect claim is made from the saved prompt's presence.
 - These updates arrived after the task-goal/Launcher/Slack measurement snapshot used for Entry 0023. They do not retroactively change the HANDOFF_ONLY result for job `34bf9da7-fd36-4978-bf0d-512f83e76e26`, the three INCOMPLETE rows, H1 2/3, H2's resolved 3/3 sample, or the one-off SIG-004 observation. No prompt edit or Goal mutation was made by this review.
+
+
+## Entry 0024 — removed over-prescriptive debugging wording
+
+**Observed at:** 2026-12-30T21:15Z UTC, after owner feedback in the current conversation.  
+**Review-window job:** NONE — owner-directed correction, not a scheduled Review Goal window.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default `main`.
+
+### Owner correction
+
+The owner correctly identified that the previous debugging prompt expansion added too many new prohibitions. The first detailed version made individual engineering considerations (retries, telemetry/instrumentation, experiment selection) read like additional hard policy. That was unnecessary and risked distracting the executor from the actual debugging work.
+
+### Corrective edit
+
+Replaced the added sections rather than appending another layer:
+
+- Task executor now has a compact positive loop: capture expected/actual behavior and run context; trace the call path to the last proven stage; form plausible causes; choose a distinguishing test; use its result to choose the next step; fix the cause and verify.
+- Review Goal now checks whether those core diagnostic actions happened and whether the result changed the next step.
+- Kept the narrow distinction that an error/failed test/UNKNOWN cause is not BLOCKED; that status requires a critical external boundary removing every safe in-scope path.
+- Did not retain the extra prescriptive debug-specific bans from the previous draft.
+
+### Final saved Goal readback
+
+| Goal | Prompt length before → after simplification | Interval | Enabled | Lane | Run count |
+|---|---:|---:|---|---|---:|
+| `rkb-comments-tasks` | 27,852 → 27,183 | 8 min | true | tasks | 76 |
+| `rkb-comments-task-review` | 21,792 → 20,518 | 35 min | true | review | 25 |
+
+Both exact new sections were read back from Goal status; both Goals remained active/enabled, and their lane IDs, intervals and devices were preserved.
+
+Issue ledger correction commit/blob is recorded in the issue ledger; the updated file was fetched from canonical main and the final simplified section is present.
+
+The saved wording is now intentionally smaller. Future evaluation must examine actual debugging behavior rather than whether the prompt contains a detailed checklist. No product task was executed or mutated by this correction.
+
