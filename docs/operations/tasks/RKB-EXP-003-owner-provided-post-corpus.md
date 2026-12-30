@@ -79,3 +79,20 @@ A bounded read-only search was performed against the existing user Library becau
 - Exact unblock condition remains: the owner supplies one pre-existing, already-authorized export/receipt with 30–50 consecutive target-community originals plus sequence manifest and all per-post schema fields. No new VK read, provider discovery, login, token or alternate route is authorized by this result.
 
 No file was materialized, no JSONL corpus was created, and no tests or code/runtime operations were run. VK/provider/DB/SQL/Kaggle actions and writes: 0. Secret reads: 0. PR merge/deployment: 0.
+
+
+## Additional Library metadata inventory — 2026-12-30
+
+A further read-only discovery pass was performed after the two semantic searches above. It inspected metadata only and did not open candidate contents or materialize files.
+
+- Claim / scope: the existing RKB-EXP-003 task claim is Slack `1798633229.523299` in thread `C0C8RT9JB2P` / `1798468236.395289`. The search was limited to the already-existing Files Library; no VK/provider/API access, login, token use, or external source discovery was performed.
+- Targeted recursive folder listing at `2026-12-30T12:21:18.368668Z`: `/Projects/rkb-comment` returned 0 items, no cursor and no warnings.
+- Targeted recursive folder listing at `2026-12-30T12:21:20.614184Z`: `/RKB` contained its `Handoffs` directory and one file, `rkb-rif-177-review-fixes.patch`; no post export/corpus/sequence artifact was present in that folder listing.
+- Targeted recursive folder listing at `2026-12-30T12:21:23.862349Z`: `/Публикации в соцсети` contained nine image assets (PNG/JPEG); no text/JSON/CSV export or manifest was listed.
+- Targeted recursive folder listing at `2026-12-30T12:21:27.867334Z`: `/Handoffs` contained one `lovekgd-design-system` handoff markdown file and its folder; the title/path is unrelated to the requested target-community corpus, so its contents were not opened.
+- Root recursive metadata page at `2026-12-30T12:21:34.191766Z`, requested with `limit=1000`, returned 200 items, no warnings, no `total_count`, and a non-null `next_cursor`. The 13 entries matching VK/post-related filename terms in that returned page were image assets (numbered VK-format JPG/PNG files), not text exports. This is a partial page, not an exhaustive root listing.
+- A broader four-query Library search with `top_k=50` returned 50 ranked results and a non-null continuation cursor. Filtering those returned records for the exact target community and corpus field vocabulary surfaced five strong-term matches, but these were old event/publication integration snippets (including general VK repost/comment code), not a 30–50-post target-community source artifact. No result established the target community, native post IDs, captured original text, or a contiguous sequence manifest.
+- No candidate file content was opened; no file was materialized; no corpus rows were received, validated, or promoted. The canonical admitted-corpus baseline therefore remains 0 known qualifying `verified_post` records. The presence/absence of an export in the unenumerated remainder of the Library remains UNKNOWN because the root listing is paginated and the broad semantic search also has a continuation cursor.
+- Decision: the metadata-only route found no qualifying artifact in the directly relevant project, RKB handoff, social-publication and general handoff folders, and no strong candidate in the first 50 broader ranked results. Do not treat this as proof that no owner artifact exists anywhere. The exact unblock condition remains one pre-existing, already-authorized owner export/receipt with 30–50 consecutive target-community originals, a continuity manifest, and every per-post schema field. No denied capability or external access route was repeated.
+
+No source bytes were copied or altered; no JSONL was created; no tests, code/runtime operations, Kaggle runs, provider generations, VK reads/writes, SQL/DB/Dataset writes, secret reads, PR merge or deployment occurred.
