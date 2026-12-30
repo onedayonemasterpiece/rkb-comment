@@ -1,3 +1,25 @@
+## CURRENT OVERRIDE — 2026-12-30T20:21:37Z — RKB-EXP-006 fixture accepted and integrated; INT-001 remains the P0 product bottleneck
+
+Active Slack root `C0C8RT9JB2P / 1798653918.246599`. Recurring comments window/job `e657a3d2-aa49-4037-b255-a0cc25efd1ec`, lane comments, FQO only. FQO claim Slack `1798661913.213269`; [CHANGE START] `1798662015.033159`. Previous Global Driver/FIOO relinquish `1798661680.675499`; PG Steward relinquish `1798654351.165249`. This window relinquishes FQO at RESULT; no other role is held or transferred.
+
+### RKB-EXP-006 — DONE (fixture integrity only)
+The synthetic source-page fixture and bounded pytest were independently sponsor-accepted and integrated into canonical `main`, no branch/PR:
+- Fixture `tests/fixtures/rkb_main_prefilter_sequence_page_35.json`: 13,506 B, SHA-256 `97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0`, Git blob `2b9eb1ee9f3ce3ff4e332aa215843431e9f7f876`, Contents commit `ad82ddd452344ab1a0ac0b7d782f4208c447147f`.
+- Test `tests/test_rkb_main_prefilter_sequence_fixture.py`: 43 lines / 1,588 B, SHA-256 `42f91e2d1956ee2b5c6705611ed9ef3b7bfaede58545fcf2ec2bb5db31590b28`, Git blob `52e3fba80941f92c7cd1b58fa164e77108479707`, Contents commit `cacf0e03cba30b4098dd1bb51b6c65d81cb29aea`.
+- Sponsor full-data validation: 35 synthetic native-order items, one owner, 35 unique IDs, exactly 35 sidecar identities/positions 0–34; counts 2 deterministic_prefilter_excluded, 2 processed_keep, 2 processed_review, 2 processed_exclude, 27 NOT_PROCESSED.
+- Exact pytest `pytest -q tests/test_rkb_main_prefilter_sequence_fixture.py`: `op_552aba09c6dab77d08da2d76`, exit 0, `1 passed in 0.05s`; prior child and independent checks also passed. Production lines changed: 0.
+- Handoff `src_0ec0a642399467f5f21db224` preserved unchanged (inactive, process scan complete, not cleanup-safe due unique files); exact candidate source and content were read back, then canonical-main additions independently fetched and exact-matched.
+
+EXP-006 is DONE for fixture integrity; it does not execute Main `collect_wall`/`record_post_audit`, prove source-page capture, produce a 30–50-post corpus, accept EXP-004, or complete the product.
+
+### Product-critical state carried forward
+- Main kernel `154177798 /42` remains the only accepted changed Main cycle, inner run `rkb-vk-monitor-20261230T193456Z`, `cycle_complete`, errors=0. MAIN-006/007 are DONE. Do not repeat/push/run/cancel /42.
+- INT-001 remains BLOCKED / NOTEBOOK_CODE / P0 for live shared-CLI same-turn RKB passage retrieval. The /42 native OpenCode tool call `c6f81730-4ef6-4973-ae57-024892510898` returned `TimeoutError`, `evidence=[]`; no actual passage/source/page/provenance returned. A separate read-only INT-001 task claim at Slack `1798661832.172669` owns its bounded timeout-path discriminator; do not duplicate.
+- FIOO-009 remains IN_PROGRESS / INVESTIGATION / P0; /42 inventory and attempt matrix are recorded in prior Handoff override. Catalog flags/inference successes do not qualify a same-turn CLI route. Gemini/Gemma live same-turn paths remain unaccepted.
+- EXP-004 remains DRAFT pending INT-001 terminal acceptance and release of the single Main Notebook writer, plus this now-DONE fixture. It must still run one distinguishing behavioral test against actual Main capture path and deliver 30–50 consecutive originals before screening.
+
+Canonical packet/index/Worklog/Handoff changes for EXP-006 are recorded in this window's RESULT. Overall product `goal_done=false`; keep the persistent comments goal enabled.
+---
 ## CURRENT OVERRIDE — 2026-12-30T20:12Z — FIOO-009 records Main /42 model matrix; INT-001 same-turn RKB still unaccepted
 
 Active Slack root `C0C8RT9JB2P / 1798653918.246599`. Current recurring comments window/job `782e751b-b64b-44db-963a-0252e5c04e57`, lane comments. This window claimed Global Driver at Slack `1798661307.343159` and FIOO separately at `1798661396.627049`; evidence heartbeat `1798661537.638689`. PG Steward was not taken (last relinquish `1798654351.165249`); FQO remains separate (independent EXP-006 verification result `1798660688.913679`). This window releases its temporary Global Driver and FIOO holdings in its RESULT; no successor is claimed here.
