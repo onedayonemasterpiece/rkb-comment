@@ -1,8 +1,16 @@
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — candidate registry is the product result; drafting is out of scope
+
+The owner clarified that the in-scope durable output is a registry of original VK **posts** that positively passed screening and have actual RKB evidence for later comment composition. Persist exact native post identity, permalink/full text, source/capture provenance, screening/model outcome, RKB passage/source/document/page locators, excerpts, uncertainty and idempotent persistence. Negative/uncertain/unavailable cases remain in the audit and are not positive registry entries.
+
+Comment threads are read **only for parent posts already present in that positive candidate registry**. Preserve exact comment IDs, text, parent/reply chain, timestamps, pagination and completeness as read-only context attached to the parent post. The product does not select reply targets, generate comment or reply text, ask ChatGPT to process the registry, persist drafts, build an owner-review workflow/UI or publish to VK. A downstream ChatGPT authoring workflow is explicitly outside scope. This correction supersedes the older §10 Draft generation and §11 Owner-review output deliverables below; the original architecture investigation remains DONE and its historical notes are preserved.
+
+A newly explicit empirical operations chain is required because a single stale monitor receipt is not a usable operating baseline: RKB-RUN-001 executes at least 10 distinct real Main diagnostic Kaggle runs across at least three operational windows; RKB-METRIC-001 reconciles stage counters/denominators to their raw outputs; RKB-TUNE-001 empirically compares existing operational settings. RUN-001 is a component-measurement task only and does not select Main as the final one-runtime kernel. No plan, status read or local mock substitutes for a real Kaggle run.
+
 ## CURRENT OWNER CORRECTION — 2026-12-30 — three required text callers; Gemini Live optional
 
 The core end-to-end product has three required inference callers: OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent. Gemini Live is an optional independent audio/transcription experiment, not part of mandatory text screening or a P0 prerequisite. This supersedes conflicting lower four-mode/Live-required wording in this packet. Post-qualified comment scan, RKB evidence, draft and owner-review requirements remain unchanged.
 
-# RKB-PIPE-001 — End-to-end architecture from monitoring to reviewable comment drafts
+# RKB-PIPE-001 — End-to-end architecture from monitoring to positive post-candidate registry
 
 **Task ID:** RKB-PIPE-001  
 **Problem Key:** pipeline.postscreen-comment-reply-to-review  
