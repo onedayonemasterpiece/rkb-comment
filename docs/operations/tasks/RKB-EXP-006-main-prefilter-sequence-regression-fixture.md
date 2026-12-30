@@ -4,7 +4,7 @@
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-regression-fixture  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P1  
-**Status:** VERIFY — the isolated tests-only candidate and independent fixture-integrity check pass; awaiting FQO sponsor acceptance. Main Notebook/kernel/runtime write remains excluded.  
+**Status:** DONE — FQO sponsor independently accepted the exact two-file fixture-integrity candidate and integrated both files into canonical default `main`. Main Notebook/kernel/runtime write remains excluded.  
 **Role sponsor:** FQO (corpus and measurement accountability; no FQO role takeover is implied).  
 **Dependencies:** None.  
 **Related task:** RKB-EXP-004 (the fixture is a prerequisite input to its one distinguishing behavioral test).  
@@ -89,3 +89,18 @@ Both files were independently read in full at those hashes. The fixture JSON par
 **Independent distinguishing check for this task:** reran the exact command `pytest -q tests/test_rkb_main_prefilter_sequence_fixture.py` in the same handoff, with guarded HEAD and tracked-workspace digest. Operation `op_0bd436a4517c14ce705e8771`, exit 0, output `1 passed in 0.02s`. This is independent of the child pytest `op_7d718eeb36c6e32daa78d20c` (`1 passed in 0.08s`). Test source is 43/100 lines; net production-code change is 0. No production source path is changed.
 
 **Disposition:** the fixture and fixture-integrity acceptance criteria are met; task moves to `VERIFY` for FQO sponsor acceptance. No commit was created in the handoff; its only two changes remain untracked and preserved. No Main Notebook, Main `/42`, Kaggle, VK, model/provider, SQL/DB/Dataset, secret/controller, PR, merge, deployment, or cleanup operation was performed. In particular this does **not** execute Main `collect_wall`/`record_post_audit`, establish pre-filter capture behavior, create the 30–50-original calibration corpus, or constitute product/runtime acceptance. The independent evidence makes the exact fixture available for downstream RKB-EXP-004 once INT-001 releases the Main writer; it does not remove that separate dependency.
+
+
+## 2026-12-30T20:21:37Z — FQO sponsor acceptance and canonical-main integration
+
+Sponsor Launcher window/job: `e657a3d2-aa49-4037-b255-a0cc25efd1ec`; FQO task/role claim Slack `1798661913.213269`; [CHANGE START] Slack `1798662015.033159`.
+
+**Independent candidate acceptance:** The exact isolated handoff `src_0ec0a642399467f5f21db224` remained detached at base/HEAD `339f22dceba4e2d0d249bc34542c8e4c9835f737`, tracked digest `daeea071f8aa2de58c1949d6373389dfc96c2d2bda2ed14bf437d6cfbab955e6`, with exactly the two target files untracked and no staged/unstaged tracked changes or conflicts. Full fixture readback and independent checks confirmed 35 synthetic native-order items; one source owner; 35 unique IDs; actual source field shape (`owner_id`, `id`, `date`, `text`, `attachments`, `copy_history`); 35 one-to-one ordered sidecar entries at positions 0–34; exact disposition counts: 2 deterministic-prefilter exclusions, 2 processed keep, 2 processed review, 2 processed exclude, 27 `NOT_PROCESSED`. All original text is synthetic.
+
+**Exact test:** `pytest -q tests/test_rkb_main_prefilter_sequence_fixture.py` — operation `op_552aba09c6dab77d08da2d76`, exit 0, `1 passed in 0.05s`. Previous independent verification `op_0bd436a4517c14ce705e8771` also passed (`1 passed in 0.02s`); child test `op_7d718eeb36c6e32daa78d20c` passed (`1 passed in 0.08s`). Test source is 43 lines of 100 allowed; net production changes: 0.
+
+**Canonical default-main integration:** only these two exact verified paths were added, each via GitHub Contents API (no branch/PR):
+- `tests/fixtures/rkb_main_prefilter_sequence_page_35.json`: 13,506 B; SHA-256 `97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0`; commit `ad82ddd452344ab1a0ac0b7d782f4208c447147f`; fetched-back blob `2b9eb1ee9f3ce3ff4e332aa215843431e9f7f876`; exact content match.
+- `tests/test_rkb_main_prefilter_sequence_fixture.py`: 1,588 B / 43 lines; SHA-256 `42f91e2d1956ee2b5c6705611ed9ef3b7bfaede58545fcf2ec2bb5db31590b28`; commit `cacf0e03cba30b4098dd1bb51b6c65d81cb29aea`; fetched-back blob `52e3fba80941f92c7cd1b58fa164e77108479707`; exact content match.
+
+**Disposition:** RKB-EXP-006 is DONE for the exact reusable synthetic fixture and fixture-integrity test. It does NOT run Main `collect_wall`/`record_post_audit`, establish pre-filter capture behavior, create the 30–50-original calibration corpus, accept EXP-004 or prove runtime/product completion. EXP-004 remains DRAFT pending INT-001 terminal Main integration and writer release. No Main Notebook/kernel/Kaggle/provider/DB/Dataset/VK mutation, PR, merge, deploy, credential/controller action or cleanup occurred. The candidate handoff remains preserved; no files outside its two target paths were changed.
