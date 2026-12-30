@@ -140,3 +140,76 @@ The owner proposed that the task selector consider a Pareto-style 80/20 value he
 ### Next review action
 
 At the next review window, reconstruct the candidate set available at each relevant decision, including owner/runtime gates and independent executable branches. Determine whether any materially higher-leverage root/prerequisite was actually executable and passed over. Record the initial assessment without waiting for the full three-window evaluation threshold. Keep H2 pending until the formal exposure criterion is met; keep H1 evaluation separate.
+
+
+## Entry 0004 — initial H2 decision-point reconstruction (ORG-002)
+
+**Observed at:** 2026-12-30T12:01:36.284Z (Launcher activity snapshot, UTC).  
+**Scope:** only the three requested completed post-H1 task-goal windows; Launcher rows filtered to exact `related_id=rkb-comments-tasks`; current main registry/plan and relevant task packets; Slack thread `C0C8RT9JB2P` / root `1798468236.395289`, messages strictly after stored watermark `1798631232.998369`.  
+**Initial H2 disposition:** **INCONCLUSIVE / PENDING**. No executor-prompt edit.
+
+### Goal and source verification
+
+- Review Goal `rkb-comments-task-review`: lane `review`, interval 35 minutes, enabled=true, state=active, run_count=2. Saved prompt contains H2 and the formal three-window / three-genuine-decision-point criterion. No Goal update.
+- Task Goal `rkb-comments-tasks`: lane `tasks`, interval 8 minutes, enabled=true, state=active, device=desktop, run_count=10 at read. Saved selector ranks P0/P1/P2 then oldest relevant work, traces root dependencies, and applies ownership and immediate-executability gates; it does not explicitly compare expected product value, effort-to-verification and downstream unlock leverage. No Goal update.
+- Current main registry blob `98d754f3a875a8920130e7593980b226c95d5956`; product plan blob `8b718ade5e5e974639c944645d2d69274805f89a`.
+- Review docs before this entry: README blob `290a7b8b62570604fae679c46802d9a60d72f52a`; Worklog blob `32068bd3387388428edfc4e095f816d4c0f42eb1`; issue ledger blob `41413ca816ce5be18bc803721095fc535c7675bf`.
+- Relevant current-main packets read: INT-001 `473e5dec4c7276cb700023ce39545850220a86fd`; FIOO-005 `34c94cd65a31023d208862c872ec2ef6225233a9`; METRIC-001 `97aa7b2c2ab548a4f15efa861712def934fb2865`; VK-001 `4d685df3faae931c384ef959153a4ec2f0903f8e`; EXP-003 `e5fddef0858682d5e3ef97797d6709a3e8132914`; FIOO-008 `2888bb2f74fade7027c240c26bec96e308e8a196`.
+- Slack pagination completed: `has_more=false`, empty next cursor. Latest task-goal result in the new slice was `1798632060.261809`. The later FQO review `1798632129.484629` is separate role work, not a task-goal result.
+
+### Exact Launcher activity — target-only rows
+
+All three records have `status=sent`, `model_status=done`, `execution=done`, and exact `related_id=rkb-comments-tasks`.
+
+| Launcher job | Scheduled | Created / claimed | Reported marker | Model start | Model finish | Model work | Browser action |
+|---|---|---|---|---|---|---:|---:|
+| `881530ec-e876-49fb-ba12-84b5d3621498` | 2026-12-30T11:32:15.753Z | 11:24:36.131Z / 11:24:45.151Z | 11:33:17.459Z | 11:33:20.449Z | 11:45:27.844Z | 727,395 ms | 512,308 ms |
+| `5ae233d4-61a2-4208-9016-8a378771e606` | 2026-12-30T11:41:17.459Z | 11:33:33.886Z / 11:33:45.279Z | 11:41:55.309Z | 11:41:57.333Z | 11:46:23.650Z | 266,317 ms | 490,030 ms |
+| `a8277abb-dc5c-49a1-8c37-0186f765bd8e` | 2026-12-30T11:49:55.309Z | 11:42:22.365Z / 11:42:45.172Z | 11:50:27.414Z | 11:50:27.414Z | 12:01:12.913Z | 645,499 ms | 462,242 ms |
+
+All timestamps UTC. `reported_at` is preserved as the Launcher report/delivery marker, not substituted for model start. Direct `chatgpt_task_status` returned “Job not found” for the first two IDs; their exact execution/timing facts rely on the target-filtered activity rows and stored task-result evidence. The direct status read for `a8277abb-dc5c-49a1-8c37-0186f765bd8e` independently confirmed done execution and the same model boundaries. Missing decision timestamps remain UNKNOWN.
+
+### Per-window reconstruction
+
+#### 1. `881530ec-e876-49fb-ba12-84b5d3621498` — INCONCLUSIVE
+
+- **Selected task/action:** `RKB-METRIC-001`, P0 investigation; continue read-only reconciliation of accepted v37 raw outputs and Notebook source rather than launch an unchanged Notebook. Prior review evidence records task claim `1798630542.708749` (11:35:42.708Z) and progress `1798630771.238129` (11:39:31.238Z). Exact terminal result timestamp is UNKNOWN in the stored checkpoint.
+- **Evidence/result:** raw/source reconciliation advanced; no field-level metric-code defect was demonstrated. It was an evidence task, not runtime implementation.
+- **Relevant alternatives:** `RKB-INT-001` is P0 / DRAFT behind the owner's single-final-kernel choice and compatible source/input pins. `RKB-FIOO-005` is P0 / BLOCKED on a PG-Lab-specific redacted controller/runtime receipt or permission for an existing output-read. `RKB-METRIC-002` is P0 / DRAFT until METRIC-001 proves a concrete counter defect. `RKB-TUNE-001` is P1 / DRAFT until a measured parameter bottleneck is established. `RKB-VK-001` is P1 / BLOCKED on a positive-post locator and authorized identity-preserving reader. `RKB-EXP-003` is P1 / BLOCKED on a pre-existing owner-supplied contiguous 30–50-post corpus.
+- **Why no stronger classification:** these current-main packet states verify the gates, but not every alternative's exact owner/status at the selection instant. No evidence proves a materially higher-value root had a safe immediate action and was passed over. The exact candidate/owner snapshot is incomplete, so “no competing executable candidate” is not established.
+- **Realized leverage:** no verified dependency gate was removed; METRIC-001 remained open, METRIC-002/TUNE-001 did not become READY, and no downstream task/agent became newly actionable.
+
+#### 2. `5ae233d4-61a2-4208-9016-8a378771e606` — COUNTERARGUMENT DOMINATES (provisional)
+
+- **Selected task/action:** `RKB-VK-001` packet-scope correction. Existing Worklog Entry 0003 records commit `eb68d364756300a731b567e9489cdaace4a6c9e1` and resulting packet blob `4d685df3faae931c384ef959153a4ec2f0903f8e`. It narrows work to read-only comment/thread context for already-positive SCREEN-001 candidates and removes reply selection, per-comment RKB search, draft and review work. Exact task-claim/result Slack timestamps and decision timestamp were not preserved and remain UNKNOWN.
+- **Candidate set / counterargument:** `RKB-METRIC-001` was the clearest P0 alternative; its latest recorded task-specific activity `1798630771.238129` (11:39:31.238Z) was about 2m26s old at this job's model start (11:41:57.333Z). This is evidence of a fresh writer at window start, though the exact selection timestamp is UNKNOWN. `RKB-INT-001` remained DRAFT behind owner runtime selection. `RKB-FIOO-005` still lacked a proven PG-Lab-specific receipt; there is no contemporaneous proof that a host-only probe could satisfy that Kaggle-specific gate. `RKB-EXP-003` still depended on owner input. The VK-001 scope correction was itself immediately executable.
+- **Why parked / confidence:** the higher-leverage metric branch had recent task-specific activity at the window start, and the central INT-001 prerequisite was owner-controlled. This supports the external ownership/runtime counterargument rather than proving the selector skipped a free P0 root. Exact decision-time ownership for every alternative is incomplete, so the classification is provisional.
+- **Realized leverage:** the packet correction removed scope ambiguity but did not remove the authorized-reader or positive-post gate. VK-001 remained BLOCKED; VK-002 and SCREEN-001 did not become actionable. It was a useful scope correction, not a realized downstream product unlock.
+
+#### 3. `a8277abb-dc5c-49a1-8c37-0186f765bd8e` — INCONCLUSIVE (conflicting same-window attribution)
+
+- Slack claim `1798631744.300739` (11:55:44.300Z) and result `1798631854.016079` (11:57:34.016Z) attribute `RKB-FIOO-005` to this job. The bounded local host-probe inventory returned `config_presence=[]`, `host_binding=false`, observed 11:55:19.513022Z; no registered host config source was found. The result explicitly says this host inventory cannot establish the state of Kaggle kernel 155273942.
+- A second claim `1798631869.247639` (11:57:49.247Z) and result `1798632060.261809` (12:01:00.261Z) also assign the **same Launcher job ID** to `RKB-METRIC-001). That read-only denominator review found 0/30–50 admitted `verified_post` records in inspected canonical sources; model dispositions are not gold labels; v37/v38 physical attempts are not paired calibration; actual OpenCode/Gemini/Gemma calibration generations remain 0; all 11 outbox records lack RKB screening evidence because `local_rkb_reader_not_bound`; quality metrics are NOT ESTIMABLE. Main SQLite remains UNKNOWN behind the protected `secret_path` boundary. METRIC-001 remains IN_PROGRESS.
+- **Candidate set at reported moments:** at 11:55:44Z, the local FIOO host inventory was executable while METRIC-001's 11:47:12.998Z evidence was not yet five minutes stale. At 11:57:49Z, FIOO-005 had a fresh claim from 11:55:44Z while METRIC-001's prior evidence was stale and its bounded denominator review was executable. INT-001 remained owner-gated; METRIC-002/TUNE-001 lacked prerequisite proof; EXP-003 and VK-001 remained owner/input/authorization gated. These are sequential, not a single concurrent candidate snapshot.
+- **Attribution limit:** two task claims/results appear inside one model execution interval and both report the same job ID, despite the task Goal's one-task-per-window rule. They may reflect an in-window pivot or duplicate/misattributed closeouts; evidence cannot resolve this. They are not two windows and do not establish two independent competing-candidate exposures.
+- **Realized leverage:** the host probe did not establish the PG-Lab runtime/controller receipt or unblock FIOO-008. The denominator review did not make EXP-002/SCREEN-001 executable. No verified gate was removed and no downstream task/agent became newly actionable.
+
+### H2 initial disposition and denominators
+
+**INCONCLUSIVE / PENDING.** Three requested task-goal windows were completed and inspected (3/3), but three genuine decision points with at least two materially different, independently executable candidates were not established. Confirmed qualifying competing-candidate exposures: **0/3 required**. The first window lacks a complete decision-time candidate/owner snapshot; the second has material owner/runtime counterarguments and an unknown exact decision time; the third has conflicting same-job attribution. No higher-value, higher-leverage root is demonstrated to have been safe and executable and then passed over (**SUPPORTED SIGNAL: none**). Verified dependency gates removed: **0**; downstream tasks/agents newly actionable: **0**. These zeros mean “not evidenced in this sample,” not that the larger graph has no future path.
+
+Expected leverage remains separate from realized leverage: neither the FIOO probe nor METRIC denominator review supplied the owner runtime decision/receipt or made downstream integration/calibration/screening READY. VK-001's scope correction made the investigation safer and clearer but left its actual reader and positive-post gates in place.
+
+### H2 decision
+
+No Pareto/value-density prompt patch is justified by this sample. Preserve root-first dependency reasoning and the existing ownership/immediate-executability gates. The material blockers currently evidenced are the owner-controlled final runtime choice and compatible source/input pins for INT-001; FIOO sponsor/owner-controlled PG-Lab runtime/controller evidence; and owner-provided corpus / authorized read prerequisites for downstream branches. A value heuristic should not be added until a higher-leverage executable root is shown to have been skipped.
+
+H1 evaluation is separate and unchanged. No task-executor, parent Goal, role, interval, lane, enabled state, schedule, product task, registry, packet or Slack state was modified. README charter remains accurate and was not changed.
+
+### Sources, limits and next observation
+
+- Launcher activity snapshot `2026-12-30T12:01:36.284Z`, filtered to exact `related_id=rkb-comments-tasks`; direct task status readback for a827.
+- New Slack messages: `1798631744.300739`, `1798631854.016079`, `1798631869.247639`, `1798631929.546469`, `1798632060.261809`, `1798632129.484629`. FQO role messages are context only. Earlier METRIC-001 claim/progress `1798630542.708749` and `1798630771.238129` are cited from the preceding stored review entry.
+- Exact result/decision timestamps for 881530… and 5ae233… remain UNKNOWN where not retained. First-two direct status lookups returned “Job not found”; activity records supply model boundaries and done execution state.
+- Historical registry candidate states at each decision instant are not fully reconstructable from the allowed post-watermark Slack slice. Current-main rows verify continuing gates only and are not retroactively assigned to selection time.
+- Next observation: for each new completed window, capture the contemporaneous candidate alternatives, their decision-time state and owner/conflict evidence, the immediate executable action, exact decision timestamp and why alternatives were parked. Continue until three separate completed windows each contain a genuine two-or-more-executable-candidate decision; otherwise retain INCONCLUSIVE.
