@@ -60,6 +60,14 @@ The former blocker below is retained as historical diagnosis, but is no longer c
 - Canonical registry transition: commit `c62fdcd22ddf7c5f6b29447272b2dc9efd87cdda`, blob `1b46bb5c6b7c2754af6474169af27be4ba7b1152`; current Handoff and Worklog record the attempt.
 - No second handoff, old INT-001 handoff, shared checkout or different task workspace was used. No Notebook edit, tests or Kaggle operation has yet occurred.
 
+## Child CHANGE START and exact current Main source pin — 2026-12-30T17:42Z
+
+Child executor task claim Slack `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`. Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, unique request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`.
+
+The exact current Main Notebook was pulled read-only using official Kaggle CLI with `project=rkb-comment`, cwd verified as `/home/dev/projects/rkb-comment`, then materialized into the dedicated handoff: `rkb-vk-comments-monitor.ipynb`, 412,537 bytes, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Exclusive handoff `src_6990858ac94ddb5de9918270`, detached HEAD/base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked workspace digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`.
+
+Intended sole production path is this Notebook. The executor is now pinning the exact `run_opencode_source_triage` callback, existing source-audit fields and screening peer before any edit. No code edit, test receipt, Kaggle push/run, provider request or other side effect is claimed yet. Candidate implementation remains limited to the observed 403 provider-unavailability failure; exact audit contract and exception class determine the narrow catch. Parent Global Driver remains sponsor/reviewer; child alone owns the isolated handoff writes.
+
 ## Historical execution and workspace blocker (superseded by current execution correction)
 
 This is an implementation task, so it must run as one immediate desktop Launcher child after the existing READY row is atomically claimed and a unique keyed Source Handoff workspace is created using that same `chatgpt_start.request_id` as `workspace_key`. A separate workspace is required for this attempt; never reuse an existing handoff.
