@@ -5,7 +5,7 @@ The latest owner directive in the active RKB Comments thread (Slack `1798639828.
 The 30–50 consecutive original posts are a **product output**. They must be captured through the ordinary authorized Main monitor/crawler path, not provided manually as a prerequisite. The complete consecutive sequence must be captured **before any screening/filter**, then have the screening decisions attached. A positives-only shortlist cannot form the calibration corpus because it excludes the negatives/uncertain cases needed to measure false negatives and recall.
 
 Consequences for this task and its graph:
-- The gold-label, adjudication, common three-caller protocol, denominator, paired comparison, request budget and stop rule are specified in the protocol addendum below. Keep this analytical work independent of corpus-production/runtime ownership.
+- The gold-label/adjudication **method**, common three-caller protocol, denominator, paired comparison, request budget and stop rule are specified in the protocol addendum below. Applying that method to the future SHA-pinned corpus is separately owned by `RKB-EXP-005`; keep annotation independent of live provider/caller readiness and Main runtime ownership.
 - `RKB-EXP-003` must trace whether the target community is in the existing Main source registry and what the current crawler captures/persists; identify the earliest missing link in source inclusion → pre-filter original-post capture → durable full-text/provenance persistence → contiguous sequence/cursor receipt → later attachment of screening decisions. Stop repeating Library inventories and do not request an owner export.
 - If the existing path does not preserve the required pre-filter sequence, EXP-003 must define the smallest missing capture/export prerequisite with a testable acceptance contract, linked to INT-001 and the existing owner/sponsor roles. No Main Notebook, kernel or runtime write may overlap the active INT-001 child; prepare and qualify the independent design now, then sequence any implementation after that writer releases the Main scope.
 - Current admissible denominator remains **0/30–50** until an actual contiguous pre-filter sequence is produced and read back with native IDs, full text, permalink, timestamps, source receipt, page/cursor continuity and provenance. Do not treat the existing 4-item positive outbox, TeleMax snippets, RKB-only records or post-filter candidates as the gold sample.
@@ -367,3 +367,16 @@ with mutually exclusive terminal categories and an explicit duplicate count outs
 Admit a corpus only after independent readback verifies: (1) the full pre-filter original sequence and exact text/identities; (2) receipt-backed page/cursor or source-native continuation continuity, including an explicit explanation of non-exposed fields; (3) one-to-one post-screen outcome coverage for every original, including negatives and uncertain/unavailable/not-processed cases; and (4) reconciled counts and SHA-pinned manifest/export. A small fixture used by a future implementation must reject a missing page transition/receipt, a skipped original, an orphan decision, and a decision-only positive sample; it must accept an explicitly documented source with no cursor field only when its alternative source-native continuity evidence is sufficient.
 
 No model calls, VK reads, database writes, Notebook/Kaggle operation or filter/UR-025 change are implied by this contract. The corpus denominator remains 0/30–50 until these producer outputs are actually generated and independently read back.
+
+
+## 2026-12-30 — separate gold-label artifact prerequisite
+
+The source-backed dependency review found that the protocol and adjudication method were already specified here, but `RKB-EXP-002` requires an actual blind-labelled artifact tied to the exact validated corpus before any model calls. No existing task owned producing that artifact. To avoid conflating protocol design with corpus annotation or holding annotation behind live caller readiness, the narrowly scoped `RKB-EXP-005` task was registered:
+
+- Problem Key: `screening.gold-corpus.blind-label-adjudication`.
+- Type/status/priority: `INVESTIGATION / DRAFT / P1`; sponsor: FQO (no sponsor-role takeover).
+- Dependencies: this frozen EXP-001 protocol and the accepted EXP-003 corpus/sequence manifest.
+- Output: a versioned, independently read-back gold-label sidecar tied to the exact corpus and manifest SHA; two blind labels per post, third-review adjudication for disagreements, and explicit unresolved `INDETERMINATE` cases.
+- It does not create a new source acquisition route, database, service or runtime and it sends no provider calls.
+
+**Responsibility boundary:** EXP-001 owns the frozen protocol and acceptance semantics. EXP-005 owns applying the method to the actual EXP-003 corpus. EXP-002 owns the subsequent paired three-caller live experiment after it receives that frozen label artifact and all runtime/caller prerequisites are accepted. EXP-001 remains `BLOCKED` for the live calibration chain; no corpus or model-quality result is claimed here.
