@@ -9,7 +9,7 @@ The core end-to-end product has three required inference callers: OpenCode, stan
 **Normalized problem:** The product needs one integrated, evidence-backed architecture and implementation roadmap covering collection through post screening, comment-thread analysis and owner-reviewable comment/reply drafts.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — scheduled synthesis after the bounded research tasks  
+**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
 **Role sponsor:** Global Driver (Product Value Owner accountability)  
 **Related tasks:** RKB-MAIN-002/004; RKB-PG-001; RKB-FIOO-001–006; RKB-EXP-001; RKB-VK-001; RKB-DRAFT-001; RKB-LIVE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
