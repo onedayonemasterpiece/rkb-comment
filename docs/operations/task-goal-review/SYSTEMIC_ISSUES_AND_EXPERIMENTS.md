@@ -646,3 +646,13 @@ Possible causes remain UNKNOWN: result routing/thread migration, a report not de
 ### Next observation
 
 At the next review, compare newly model-complete exact-related Launcher rows with the same authorized thread after this watermark. Reconcile any late matching result only when exact job ID and canonical artifact/readback are present. Keep the unreported jobs unscored; do not poll their chats, search unrelated threads, or change task instructions based on this signal alone.
+
+
+### Additional observation — 2026-12-30T23:07:32.740Z UTC
+
+- Two task-goal windows that were active at the Entry 0026 snapshot have since reached model completion, but still have no matching task-specific result/readback in the authorized thread:
+  - `4c0ca38e-1453-41bd-a99f-060f498db815`: scheduled `2026-12-30T22:06:24.208Z`; created/claimed `21:59:22.690Z / 21:59:38.786Z`; report marker `22:07:28.953Z`; model `22:08:01.430Z → 22:18:04.954Z`; `model_status=done`, `execution=done`, `model_work_ms=603524`.
+  - `202fe649-3702-44c9-9002-f2bc4ba1cb24`: scheduled `2026-12-30T22:06:24.208Z`; created/claimed `22:07:34.127Z / 22:07:48.370Z`; report marker/model start `22:09:29.472Z`; model finish `22:13:03.231Z`; `model_status=done`, `execution=done`, `model_work_ms=213759`.
+- Incremental read of `C0C8RT9JB2P / 1798468236.395289` after the saved watermark `1798667694.482449` (oldest `1798667694.482450`) returned no new replies: parent only, `has_more=false`, thread last-read remained `1798667694.482449`. No exact task ID, terminal task result, canonical artifact or readback was supplied for either job.
+- Both remain **INCOMPLETE / unreviewable** for outcome scoring despite Launcher/model completion. Do not infer their task IDs, product outcomes, or absence of work; do not inspect alternate threads/chats or poll them.
+- This adds two further repeated observations to SIG-005, but does not identify whether the cause is result routing/thread migration, missing delivery, or executor closeout omission. The saved executor prompt already requires a task-specific RESULT/HANDOFF with exact artifact and readback in the authorized thread. Therefore this is not evidence for another prompt edit; root cause remains **UNKNOWN** and the signal remains open.
