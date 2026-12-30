@@ -411,3 +411,95 @@ One behavioral change was inserted under the task executor's BLOCKED rules: `OWN
 ### Current active/preloaded jobs and next observation
 
 At Launcher snapshot `2026-12-30T12:44:25.071Z`, job `5807f960-a950-4f92-8619-514586b5b1e7` was model_status=started / execution=started; job `6467ba9d-93c5-453f-98bc-076b547a28c0` was claimed / not_started. Neither is scored here and no repeated polling was performed. Next observation begins after Slack timestamp `1798634493.554589`. Leave active operations untouched; evaluate the first completed post-change window that encounters a purported owner gate.
+
+
+## Entry 0008 — three-window outcome review; H2 candidate reconstruction; H3 counterexample
+
+**Observed at:** 2026-12-30T13:13:44.021Z (Launcher snapshot, UTC).  
+**Prior review watermark:** Slack 1798634493.554589. Incremental thread read returned 11 new messages, through 1798636083.122759; has_more=false. No full-thread replay.  
+**Scope:** only rkb-comments-tasks / lane tasks; 180-minute Launcher activity filtered to exact related_id=rkb-comments-tasks; current canonical main registry, Product Completion Plan and the two relevant task packets. No product task was selected, claimed, executed or accepted by this review.
+
+### Goal and saved-prompt readback
+
+- Target Goal remains rkb-comments-tasks, lane tasks, enabled=true, state=active, interval=8 minutes, device=desktop, done_at=null.
+- Lane run_count=18; last_job_id=6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2; last_started_at=2026-12-30T13:05:03.479Z; next_launch_at=2026-12-30T13:13:03.479Z.
+- Saved prompt length=20,997 characters. It contains the H1 ownership/immediate-executability and same-window pivot rules and the H3 OWNER-GATE VALIDATION / AUTONOMOUS ENGINEERING DECISIONS rule. It does not contain a new H2 value-density/Pareto selector rule. The H3 prompt revision recorded in Entry 0007 remains 2026-12-30T12:51:15.637Z. No prompt write was made.
+- Current task-goal metadata and exact saved prompt were read from chatgpt_goal_status; no assumptions were made from preloaded jobs.
+
+### Exact target-related Launcher windows
+
+Only records with related_id exactly rkb-comments-tasks are included. Three additional jobs after the prior review watermark are terminal and reviewable:
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start / finish | Browser action / model work / elapsed | Task and outcome |
+|---|---|---|---|---|---|---|
+| 5807f960-a950-4f92-8619-514586b5b1e7 | 12:38:37.537Z | 12:30:43.907Z / 12:31:09.696Z | 12:39:14.727Z | 12:39:19.015Z / 12:48:49.306Z | 485,031 / 570,291 / 1,085,399 ms | RKB-EXP-003; EVIDENCE_ADVANCE |
+| 6467ba9d-bc38-409f-a652-ec5a6455268d | 12:47:14.727Z | 12:39:48.426Z / 12:40:07.789Z | 12:47:52.892Z | 12:47:56.129Z / 12:55:19.495Z | 465,103 / 443,366 / 931,069 ms | RKB-EXP-003; EVIDENCE_ADVANCE |
+| a3e3fa9b-93c5-453f-98bc-076b547a28c0 | 12:55:52.892Z | 12:48:17.379Z / 12:48:35.347Z | 12:56:26.403Z | 12:56:31.436Z / 13:00:16.502Z | 471,056 / 225,066 / 719,123 ms | No task claim/selection; HANDOFF_ONLY |
+
+All times UTC. Report marker is not substituted for model start. These rows have status=sent, model_status=done, execution=done. Model-work duration is taken only from the source model-work field.
+
+### Window-by-window canonical evidence and classification
+
+#### 1. 5807f960-a950-4f92-8619-514586b5b1e7 — EVIDENCE_ADVANCE
+
+- Selected RKB-EXP-003, INVESTIGATION / P1 / BLOCKED, on its corpus prerequisite path EXP-003 → EXP-001 → EXP-002 → SCREEN-001. Task claim: Slack 1798634493.554589; task result: 1798634919.492079.
+- The window ran three Library-only semantic searches (99 results), discriminated two plausible but non-qualifying metadata/snippet candidates, and performed a metadata-only root listing of 1,000 entries / five pages. The returned listing still had a continuation cursor and omitted total_count; the unenumerated remainder therefore remained UNKNOWN. No content was opened/materialized and no owner-authorized target-group 30–50-post export was identified.
+- Packet update: commit c5e7a3822b8ac41a4ad1501171042f692b78e260, blob 14c486c326db30975653eea181370b76ed584418. Registry row update: commit 1bc1bc720369b3483b5b373732bdf123bb2709fa, with a later same-task correction/update superseding its intermediate registry blob. The result established a concrete next step—continue metadata-only pagination—and did not claim the Library was exhaustively searched.
+- Classification is EVIDENCE_ADVANCE because new source-backed discrimination and a canonical packet/registry update materially narrowed the corpus search. Product outcome did not advance to accepted corpus: EXP-003 remained BLOCKED, known qualifying verified_post records=0, no downstream task became actionable.
+
+#### 2. 6467ba9d-bc38-409f-a652-ec5a6455268d — EVIDENCE_ADVANCE
+
+- Took over only RKB-EXP-003 after the preceding claim was older than five minutes and no later EXP-003 heartbeat was found. Task claim: Slack 1798634962.383619; result: 1798635305.976989.
+- Completed the existing metadata-only root pagination: 20 pages, 3,890 metadata entries, next_cursor=null, zero warnings; total_count was not supplied. No filename/path identified the authorized 30–50 consecutive-original export for Это Кёниг, детка!. The root metadata route is now exhausted; generic archives were not opened, and 0 known qualifying verified_post records remain.
+- Packet update: commit a496c0941151de25f9a5f0debb98ba55e036fc3f, fetch-back blob 7ed236aba572c0a1267ad4a7ed81f3ac028c33ec. Registry row update: commit e9a65b54231e9ebcb6636e68997f43ed6660db1d; later canonical reads show the subsequent registry blob 40aacde5e0fbc35882d0329a3c6cbc481b3a5c60.
+- Classification is EVIDENCE_ADVANCE: the search route was exhausted with explicit scope/limits and pinned readback, eliminating repeat of the same root pagination absent new exact-target metadata. The corpus gate itself was not satisfied; EXP-003 stayed BLOCKED and no EXP-001/002/SCREEN-001 downstream task became actionable.
+- Rework note: because the 5807 result preserved no continuation cursor usable by the next holder, the 6467 window restarted root pagination rather than resuming after the first 1,000 entries. The repeated page overlap and displaced model effort cannot be calculated from the available evidence; record as one avoidable restart/context cost, not a confirmed duplicate analysis defect.
+
+#### 3. a3e3fa9b-93c5-453f-98bc-076b547a28c0 — HANDOFF_ONLY
+
+- Result: Slack 1798635606.872339. The executor reported that no candidate passed both ownership and immediate-executability gates. No task claim was posted; no artifact or external operation changed.
+- It read canonical current-main routing evidence and recorded 25 task IDs / 12 nonterminal rows / no READY row. It considered the P0 one-runtime chain PIPE-001 → INT-000 → final-kernel/source-input pins → INT-001, the corpus path, FIOO-005/008, METRIC-001/002 and TUNE-001. At the time it treated INT-001 as DRAFT pending an owner kernel choice; FIOO-005 remained blocked on target-specific redacted runtime/controller evidence; METRIC-001 was being closed by its sponsor; EXP-003's metadata route was exhausted and awaited an already-authorized corpus; EXP-001 shared that corpus gate; VK-001 was optional and lacked an exact positive locator/authorized reader.
+- Canonical read snapshot: registry blob 40aacde5e0fbc35882d0329a3c6cbc481b3a5c60; Product Completion Plan blob a1d86803f719886ba13ba2adc5fbf26a540b4b51; INT-001 packet blob 1975e4f794325988af4082b0ec32b698200d8187; current main HEAD 4f77b7036f856765009ddb01e97aacb6aea103da.
+- The result is HANDOFF_ONLY, not EVIDENCE_ADVANCE: it made a task-selection/handoff decision but did no substantive action and did not verify a narrowed blocker. No idle marker qualified.
+
+### H2 / ORG-002 — initial assessment and competing-candidate reconstruction
+
+**Initial assessment for this review: NO COMPETING EXECUTABLE CANDIDATE in 5807 and 6467; H2 overall remains INCONCLUSIVE / PENDING. No executor-prompt edit.**
+
+- 5807 decision: METRIC-001 had just delivered a task-specific result (Slack 1798634156.036699), so its five-minute freshness/one-writer rule prevented treating it as a free parallel writer. INT-001 was still DRAFT behind the then-recorded final-kernel and exact-input gate. FIOO-005 had no eligible target-runtime receipt/authorized output route; its provider/controller evidence was sponsor-scoped. EXP-001 shared the missing corpus prerequisite; VK-001 lacked a verified positive locator and authorized reader. EXP-003's bounded Library investigation was the only concrete safe action demonstrated to pass both gates.
+- 6467 decision: EXP-003's metadata-only pagination was immediately executable. METRIC-001 sponsor disposition was independently claimed by Global Driver at Slack 1798634964.849209, two seconds after the EXP-003 claim 1798634962.383619; the Global Driver role START was 1798634963.023789. This near-simultaneous separate task/role writer is a conflict/ownership ambiguity, not evidence that METRIC-001 was a freely available competing candidate. INT-001 remained under the pre-H3 owner-kernel/input packet gate; FIOO-005 remained blocked on target-runtime evidence; EXP-001 shared the same corpus; VK-001 remained optional and blocked.
+- a3e3 decision: no task was claimed. The result again treated INT-001 as unexecutable due to the owner kernel choice, but did not show a second candidate that passed both gates. This is relevant to the separate H3 test, not a qualifying H2 multi-candidate decision.
+- Current main still records INT-001 DRAFT with the final kernel and compatible source/Notebook/Dataset pins unresolved; Product Completion Plan G3 retains explicit owner selection → INT-001. The plan and task packet therefore remain a material product/documentation gate at this snapshot; whether the owner-default Main-first technical investigation can now remove that false approval dependency is H3 work, not an already-proven competing H2 candidate.
+- Cumulative H2 inspection now includes the previously logged six completed windows, the subsequently reconciled completed 493d0cf5-34c9-46ea-b8aa-d503236a794a window, and these three additional completed windows: 10 completed post-H1 windows reviewed in all. Confirmed real decision points with at least two materially different, independently executable candidates remain 0/3 required. Demonstrably skipped higher-leverage executable roots=0; dependency gates removed by these three windows=0; downstream tasks/agents newly actionable=0.
+- H2 is not SUPPORTED. The current sample is dominated by missing authorized corpus/runtime evidence and competing task/role ownership rather than a demonstrated value-density selection defect. Continue until three separate completed windows contain three genuine two-or-more-executable-candidate decision points; otherwise close INCONCLUSIVE. Preserve root-first reasoning and make no H2 prompt patch.
+
+### H1 / ORG-001 — separate counter
+
+The three newly reviewed windows did not encounter a decision where an already-RUNNING external runtime caused the executor to choose between waiting and another executable branch. They add zero qualifying H1 exposures. The last recorded qualifying exposure remains 1/3; H1 remains PENDING. The cumulative completed post-H1 windows reviewed are now 10 (six recorded in the prior H2 entry, one additionally reconciled in Entry 0007, plus these three). No H1 success or counterexample is inferred from non-exposure.
+
+### H3 / ORG-003 — separate post-change counter and counterexample
+
+- The H3 instruction was persisted/read back at 2026-12-30T12:51:15.637Z. Job a3e3fa9b-93c5-453f-98bc-076b547a28c0 began at 12:56:31.436Z, after that revision, and completed at 13:00:16.502Z. Its result still treated INT-001 as unexecutable pending a Product Value Owner kernel choice and ended without investigating the Main-first default's compatible source/Notebook/Dataset pins. That is one completed post-change counterexample to the predicted H3 decision behavior; it is not yet a basis to revise the prompt.
+- Slack 1798636083.122759 is a subsequent task claim from active job f80f9a7c-174a-45fd-b429-63adad505c02 for RKB-INT-001 input qualification / owner-gate validation. The claim explicitly treats Main 154177798 as the default technical target, plans read-only qualification of its source/Notebook and current Dataset pins, and does not plan premature READY or runtime execution. This is a promising exposure, but the job remained active at the 13:13:44.021Z Launcher snapshot, with no terminal result; do not score it.
+- Therefore H3 has one completed post-change exposure/counterexample; one additional active exposure is INCOMPLETE. The formal threshold (three completed windows and three genuine exposures) is not met. Keep H3 PENDING / INCONCLUSIVE; preserve the saved prompt unchanged and await terminal evidence. The canonical plan G3 and INT-001 packet still carry the explicit owner-selection gate, so no review-side product-document edit is authorized.
+
+### Metrics and guardrails for this increment
+
+- Newly completed reviewable windows: 3 (2 EVIDENCE_ADVANCE, 1 HANDOFF_ONLY; PRODUCT_ADVANCE=0; WAIT_ONLY=0; STATUS_ONLY=0; UNVERIFIED=0).
+- Substantive window share: 2/3 = 66.7% (EVIDENCE_ADVANCE=2; PRODUCT_ADVANCE=0).
+- Value-bearing delivery rate: 0/3 = 0%.
+- Canonical task-goal outcome evidence: both substantive windows have exact task IDs, Slack claim/result timestamps, commit/blob pins and fetch-back evidence (2/2); the HANDOFF_ONLY window has exact decision/result and registry/plan/packet source pins but no changed artifact. Do not equate this with product acceptance.
+- Task-graph movement: zero verified product dependency gates removed; zero downstream tasks/agents newly actionable; zero accepted corpus records; no task status moved to DONE/NO_CHANGE by these task-goal windows.
+- Waste: HANDOFF_ONLY=1/3; WAIT_ONLY=0/3; STATUS_ONLY=0/3; one metadata-pagination restart because the earlier cursor was not preserved (overlap/time UNKNOWN). No repeated active-runtime polling or duplicate non-idempotent operation is evidenced.
+- Guardrails: no duplicate runtime/provider operations, no overlapping Notebook/kernel writes, no safety or access-boundary bypass, no parent-Goal interference and no false product acceptance. No VK/API/provider calls, Kaggle/runtime work, DB/SQL/Dataset writes or review-initiated product mutations occurred.
+- Review overhead and causal displacement of task-goal work: UNKNOWN; the permitted exact-related activity slice does not provide review-Goal execution cost or causal queue-displacement evidence.
+
+### Active / preloaded jobs not scored
+
+- Job f80f9a7c-174a-45fd-b429-63adad505c02: scheduled 13:04:26.403Z; created/claimed 12:56:53.969Z / 12:56:59.992Z; report marker 13:05:03.479Z; model start 13:05:06.518Z; model finish UNKNOWN at snapshot. model_work_ms=517,503 and browser_action_ms=483,487 were active-snapshot accumulations, not terminal durations. status=sent, model_status=started, execution=started. INCOMPLETE; do not poll repeatedly.
+- Job 6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2: scheduled 13:13:03.479Z; created 13:05:56.648Z; claimed 13:10:07.774Z; report marker/model start/model finish UNKNOWN; status=claimed, execution=not_started. INCOMPLETE; not counted as model work.
+- Parent Global Driver METRIC-001 sponsor acceptance at Slack 1798635354.412529 and PG Steward ROLE REVIEW results are separate parent-Goal/role activity and are not credited to rkb-comments-tasks.
+
+### Next observation
+
+Continue from Slack timestamp 1798636083.122759. Score f80f9a7c-174a-45fd-b429-63adad505c02 only after a terminal task-goal activity row and its canonical result/readback are independently available; then inspect 6489b28b-9d09-4a5a-a4e8-7fd7c02abcc2 only after it becomes a delivered model execution. Keep H1/H2/H3 counters independent. Do not change the executor prompt on this evidence.
