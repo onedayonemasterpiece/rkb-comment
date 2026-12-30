@@ -6917,3 +6917,11 @@ The six-file architecture commit is dec5193ab0389d18486d8240f275bf39a75c6a97 (pa
 - No child-specific TASK CLAIM / CHANGE START had yet been observed at this receipt. Do not mark `IN_PROGRESS` before the task-specific claim. Do not duplicate or enter the child workspace. Main /40 remains terminal; no new Kaggle operation.
 - Handoff updated first CURRENT OVERRIDE and independently fetched back: commit `0f40afd4e0896d7f023055a66215ef1bd59b7357`, blob `ecb666bd97aea4376af578dace8a75fd79add4db`.
 - No source/Notebook code edits, tests, provider request/spend, Kaggle push/run/cancel, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree cleanup. Product goal remains open; `goal_done=false`.
+
+
+## 2026-12-30T17:40Z — RKB-MAIN-006 task-specific child claim
+
+- Child claim arrived in active Slack thread at `1798652397.334069`: Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, desktop/Маяк, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, unique request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`, exclusive handoff `src_6990858ac94ddb5de9918270`, exact base `39424057c3bef4828f58d7c979e82d9289e7cef7`. Launcher model started `2026-12-30T17:39:01.040Z`; task claim now confirms delegated execution. Parent Global Driver job `d9dd9657-b327-470d-8833-127db16820f5` retains sponsor/integration/acceptance only.
+- RKB-MAIN-006 lifecycle advanced `DISPATCHED → IN_PROGRESS`; packet updated and fetch-back verified: commit `5be54b8c0e9b5ca4672456d8c90430933ac7549e`, blob `6a6686d80e39cc3e38e01419253dc2841a9a39f7`.
+- First CURRENT Handoff refreshed and fetched back: commit `bb7719eadcb28857b2a46fa281ca839880b53e3b`, blob `92b3b56b51d36886821e63b5c7219346a95f4082`.
+- Require child [CHANGE START] before edits. No such change-start, Notebook edit, focused test receipt or candidate result has been observed yet. Parent must not enter the child workspace. Main /40 is not rerun; no new Kaggle/provider/DB/Dataset/VK side effect.
