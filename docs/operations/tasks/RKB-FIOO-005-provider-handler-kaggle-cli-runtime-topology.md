@@ -1,13 +1,14 @@
-## CURRENT OWNER RUNTIME-TARGET CORRECTION — 2026-12-30 — topology belongs to the owner-selected single runtime
+## CURRENT OWNER RUNTIME-TARGET CORRECTION — 2026-12-30 — Main default; technical qualification, not owner approval
 
-The product has one final integrated Kaggle runtime. FIOO-005's topology question must be answered for the exact kernel selected by the Product Value Owner through RKB-INT-000, then pinned with compatible sources/inputs by RKB-INT-001. INT-000 is currently READY and no kernel has been selected; do not infer Main 154177798 or PG Lab 155273942.
+The one-runtime product path uses Main kernel `154177798` as its default engineering target under the owner's explicit direction and INT-000's Main-first comparison. Main owns monitor/crawler and resumable state. PG Lab `155273942` proves the Dataset→read-only PostgreSQL→shared CLI→OpenCode component only; it is not a second production runtime and does not require an owner vote.
 
-PG Lab 155273942 proves a component baseline (latest Dataset → read-only PostgreSQL → shared RKB CLI → OpenCode same-turn); it is not the final Gemini/Gemma host unless explicitly selected through INT-000 and monitor co-location is established by INT-001. Earlier PG-Lab-specific source/config/host probes and the denied output-read route are historical evidence only. Do not repeat them.
+FIOO-005 must establish the handler/CLI/controller topology in Main as its real inputs become available through INT-001. Do not wait for an owner kernel choice. Do not reuse PG-Lab-only probes as evidence for Main; do not retry the denied PG-Lab `kernels.get` route.
 
-After the final target is selected, establish from supported evidence in that exact runtime that (a) the native Gemini/Gemma GenerateContent handler and adjacent CLI execute in the same Dataset-bearing process/filesystem, (b) the existing GoogleAIClient/SecretsProvider and strict shared-controller accounting route are available there, and (c) the configured model/alias policy is eligible. Keep the six existing aliases opaque. No provider send before normal controller eligibility; no MCP/HTTP/socket bridge, remote CLI gateway, second controller/limiter, local Dataset copy, or alternate search engine.
+Use supported evidence to verify that (a) native Gemini/Gemma GenerateContent handlers and the adjacent shared RKB CLI can execute in the same Dataset-bearing Main runtime/process, (b) existing GoogleAIClient/SecretsProvider and shared-controller accounting are available there, and (c) configured model/alias policy is eligible. Keep aliases opaque. No provider send before normal controller eligibility. No MCP/HTTP/socket bridge, remote CLI gateway, second controller/limiter, local Dataset copy or alternate search engine.
 
-**Current disposition:** BLOCKED while INT-000's owner-recorded kernel selection is missing. Once selected, re-evaluate the exact runtime evidence and retain only observed target-specific blockers. This packet remains an investigation; it does not authorize provider, Kaggle, Dataset, database, credential or ACL side effects. Preserve PG Lab evidence as a component baseline, not a production-target decision.
+**Current disposition:** BLOCKED only on concrete Main source/input/topology evidence not yet qualified; the owner-choice gate is removed. This investigation does not authorize provider, Kaggle, Dataset, database, credential or ACL side effects. Preserve PG Lab as a component baseline, not a production-target decision.
 
+This override supersedes every lower paragraph that says the Product Value Owner must select the kernel.
 ---
 
 # RKB-FIOO-005 — Define the provider-handler to Kaggle CLI runtime topology
