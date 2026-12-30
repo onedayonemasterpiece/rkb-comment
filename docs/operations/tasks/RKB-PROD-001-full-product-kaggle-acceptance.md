@@ -5,8 +5,8 @@
 **Task type:** RUNTIME_DELIVERY / P0  
 **Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** PG-001; FIOO-008; PIPE-002; EXP-002; SCREEN-001; VK-002; DRAFT-002; all supporting code present in exact tested revisions.  
-**Targets:** Main kernel 154177798; PG Lab kernel 155273942.
+**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; DRAFT-001/002; all supporting code present in exact tested revisions. PG-001 is a temporary baseline. PIPE-002 is superseded.  
+**Target:** one integrated Main production runtime, kernel 154177798. PG Lab kernel 155273942 is a temporary regression/debug reference, not a final acceptance target.
 
 ## Outcome
 
@@ -14,11 +14,11 @@ During normal monitoring the owner receives a fresh shortlist and can review a c
 
 ## Entry conditions
 
-All dependencies are DONE with exact source/runtime pins; latest Dataset is mounted and queried read-only in PG Lab; OpenCode/Gemini/Gemma each has an independent live same-turn Dataset-backed receipt; only the existing supported Main-to-PG-Lab handoff is used; public comment read is authorized through the existing route; output schema and no-publication behavior are implemented.
+All dependencies are DONE with exact source/runtime pins; latest Dataset is attached and queried read-only inside Main kernel 154177798; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; no cross-kernel handoff is used; public comment read is authorized through the existing identity-preserving route; output schema and no-publication behavior are implemented.
 
 ## Acceptance run
 
-Pin Main/PG Lab Notebook SHAs and Dataset input versions; push only changed reviewed candidates through official Kaggle. Run PG Lab 155273942: several real RU/DE/EN CLI queries plus independent OpenCode, Gemini and Gemma same-turn calls, controller accounting, source/passage evidence. Run Main 154177798: fresh monitor/crawler and persisted IDs/checkpoints. Pass one eligible post through the existing supported Main-to-PG-Lab handoff and verify payload identity/digest. Apply calibrated screening. Read comments on a positive post through the authorized read-only route, verify thread pagination/identity and select a useful comment. Persist one actual post-comment draft and one actual reply draft with real Dataset evidence. In a separate official operation read back outputs/checkpoints and verify idempotency, review status, partial semantics and recovery. Complete at least two consecutive controlled/natural monitoring cycles proving freshness, no duplicates and crawler progress under item-level errors. Debug failures inside Kaggle, preserve logs/inner status/output, fix only demonstrated causes and rerun the distinguishing case.
+Pin the integrated Main Notebook SHA and Dataset input identity; push only a changed reviewed candidate through official Kaggle. In Main kernel 154177798, open Dataset PostgreSQL read-only; run several real RU/DE/EN shared-CLI queries; prove independent OpenCode, Gemini and Gemma same-turn calls with controller accounting and real passages/source IDs/pages; collect a fresh monitor/crawler cycle and persist original IDs/checkpoints; screen the same real posts under the calibrated rule; read comments on one positively screened post through the authorized read-only route and verify exact thread/comment identity and pagination; persist one actual post-comment draft and one reply draft targeting one exact comment; expose both to owner review without a VK write. In a separate official operation read back outputs/checkpoint and verify idempotency, review status, partial semantics and recovery. Complete at least two consecutive normal monitoring cycles proving freshness, no duplicates and crawler progress under item-level errors. Debug failures inside the same Main Kaggle runtime, preserve logs/inner status/output, fix only demonstrated causes and rerun the distinguishing case.
 
 ## Mandatory Kaggle execution
 
@@ -26,7 +26,7 @@ Required across both real kernels. Preserve exact Notebook SHA-256, Kaggle versi
 
 ## Safety
 
-DB/SQL writes 0; VK post/comment/reply writes 0; raw secrets exposed 0. No direct-key bypass, new controller, local Dataset copy, Main-local PG, MCP/HTTP bridge, second CLI, queue, daemon or service. UR-025 and provider budgets remain unchanged. Do not merge/deploy as substitute for Kaggle acceptance.
+DB/SQL writes 0; VK post/comment/reply writes 0; raw secrets exposed 0. No direct-key bypass, new controller, cross-kernel bridge, MCP/HTTP/socket transport, second CLI, queue, daemon or service. The single PostgreSQL/CLI runtime is Main 154177798. UR-025 and provider budgets remain unchanged. Do not merge/deploy as substitute for Kaggle acceptance.
 
 ## Closure
 
