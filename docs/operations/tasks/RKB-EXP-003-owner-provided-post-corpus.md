@@ -96,3 +96,9 @@ A further read-only discovery pass was performed after the two semantic searches
 - Decision: the metadata-only route found no qualifying artifact in the directly relevant project, RKB handoff, social-publication and general handoff folders, and no strong candidate in the first 50 broader ranked results. Do not treat this as proof that no owner artifact exists anywhere. The exact unblock condition remains one pre-existing, already-authorized owner export/receipt with 30–50 consecutive target-community originals, a continuity manifest, and every per-post schema field. No denied capability or external access route was repeated.
 
 No source bytes were copied or altered; no JSONL was created; no tests, code/runtime operations, Kaggle runs, provider generations, VK reads/writes, SQL/DB/Dataset writes, secret reads, PR merge or deployment occurred.
+
+
+### Top-level Library folder cross-check
+
+- A non-recursive root listing at `2026-12-30T12:22:55.942774Z` showed the first 31 direct Library folders, including `/Projects`, `/RKB`, `/Handoffs`, and `/Публикации в соцсети`. None of the returned folder names was a VK, Telegram, corpus, or target-community export folder. The response was paginated (`next_cursor` present; `total_count` not supplied), so this is not an exhaustive folder census.
+- This cross-check supports the decision to inspect the directly relevant project, RKB and handoff folders, but it does not eliminate the UNKNOWN in the unenumerated Library remainder.
