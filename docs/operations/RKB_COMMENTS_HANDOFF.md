@@ -1,4 +1,4 @@
-## CURRENT OVERRIDE — 2026-12-30T23:45Z — INT-001 attempt #9 child started; Global Driver sponsor active
+## CURRENT OVERRIDE — 2026-12-30T23:49Z — INT-001 attempt #9 IN_PROGRESS; Global Driver released at closeout
 
 Active coordination root: `C0C8RT9JB2P / 1798653918.246599`.
 
