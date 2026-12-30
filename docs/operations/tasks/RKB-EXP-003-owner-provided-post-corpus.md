@@ -102,3 +102,30 @@ No source bytes were copied or altered; no JSONL was created; no tests, code/run
 
 - A non-recursive root listing at `2026-12-30T12:22:55.942774Z` showed the first 31 direct Library folders, including `/Projects`, `/RKB`, `/Handoffs`, and `/Публикации в соцсети`. None of the returned folder names was a VK, Telegram, corpus, or target-community export folder. The response was paginated (`next_cursor` present; `total_count` not supplied), so this is not an exhaustive folder census.
 - This cross-check supports the decision to inspect the directly relevant project, RKB and handoff folders, but it does not eliminate the UNKNOWN in the unenumerated Library remainder.
+
+
+## Additional Library retrieval and candidate discrimination — 2026-12-30
+
+Task-only window claim: Slack `1798634493.554589` in thread `C0C8RT9JB2P` / `1798468236.395289`. Launcher window/job: `5807f960-a950-4f92-8619-514586b5b1e7`. This was a task-only investigation; no FQO role takeover.
+
+### New semantic retrieval
+
+- Searched only the existing Files Library with three queries covering: the exact target community plus 30–50 consecutive original posts/permalinks/native IDs/sequence manifest; a pre-existing authorized owner VK export/receipt for that community; and the `verified_post` corpus/schema vocabulary.
+- Requested `top_k=100`; the service returned 99 ranked results, `next_cursor=null`, no warnings. The Files response did not supply `response_timestamp`; exact retrieval time is UNKNOWN.
+- Reviewed the exact community/schema term matches and the highest-ranked results. They were unrelated event-bot code/history, generic VK repost/comment artifacts, media, and non-target regional material. No returned result established the exact community together with 30–50 original texts, trusted native IDs, and a contiguous sequence manifest.
+- This is a bounded indexed semantic search, not proof that no file exists anywhere in the Library.
+
+### Candidate discrimination from Library metadata/snippets
+
+- Recursive metadata-only listing of Library root `/` returned the first 1,000 entries (five pages of 200); `total_count` was not supplied and the listing still had a continuation cursor. No matching target-community export/corpus appeared in those 1,000 entries.
+- `vk_monitoring_added_sources_20261115.json` (10,153 bytes) was checked through search snippets only. Its metadata identifies a separate EventsBot production source registry (`RunCoveer:/data/db.sqlite:vk_source`) and examples for other groups/users; it is not the RKB Comments corpus and does not contain the requested target-community sequence.
+- `vk_discovery_kaliningrad_20261115_updated.md` (14,235 bytes) was checked through search snippets only. It is a regional organizer-discovery list with example wall links for other organizers, not 30–50 consecutive originals from `Это Кёниг, детка!`; it has no such corpus or sequence manifest.
+- Other VK-named items in the first 1,000 metadata entries were media assets, unrelated history materials, or unrelated archives. No candidate content was opened or materialized; the two candidate file identities above were ruled out from the returned snippets.
+
+### Decision, evidence limits and next action
+
+No source rows were received. Admitted `verified_post` count remains **0 known qualifying records**; no rows were validated or promoted and no normalized JSONL was created. Task remains `BLOCKED`, not DONE/NO_CHANGE.
+
+The remaining unknown is the unenumerated remainder of the Library: the root metadata listing is paginated, has no `total_count`, and its continuation was not exhausted in this window. Continue metadata-only root pagination in a later window, opening a file only after metadata/snippets identify a plausible pre-existing owner export for the exact target community. Never substitute the EventsBot registry, a discovery list, unrelated community samples, public URL discovery, or live VK/provider access.
+
+Exact reactivation condition remains: one pre-existing, already-authorized owner export/receipt for `Это Кёниг, детка!` with 30–50 consecutive original posts, a continuity manifest, and every required per-post schema field. No VK/provider/API call, token or secret read, DB/SQL/Dataset write, runtime/Kaggle operation, file materialization, code change, PR, merge or deployment occurred in this window.
