@@ -5,7 +5,7 @@
 **Parent:** `RKB-FIOO-001` (`inference.gemini-gemma-shared-controller-rkb-tool`)  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0 (unblocks model-originated function calls required by the shared RKB path)  
-**Status:** IN_PROGRESS  
+**Status:** DONE  
 **Role sponsor:** FIOO (rotating inference result owner)  
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -312,3 +312,15 @@ Sponsor result Slack: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798
 - Current-head focused client test remains UNKNOWN. The only 87-pass operation op_f6b0f47297c48c6d73bfe567 is from pre-refactor head f4b3... and cannot be carried forward. Run pytest -q tests/test_google_ai_client.py after exact final code fix and record the operation/test receipt.
 - Executor job 7738b286-e20d-4277-b48e-c8d8f2565605 still SENT/model_status progress at last read (model_last_report_at 23:52:23.532Z), chat 6b3446eb-2840-83eb-b3e6-aa3cc8007387. No final CHANGE RESULT. Read-only read_reply job 4c4f51b3-a0c7-43a6-9172-0abd4223d93e is CLAIMED; do not duplicate. No second writer.
 - **Lifecycle remains IN_PROGRESS.** Parent Gemini/Gemma live same-turn outcome remains unaccepted. No provider request, secret/controller change, Kaggle/DB/Dataset/VK mutation, PR merge or deployment.
+
+
+## Sponsor acceptance — 2026-12-30 — DONE as supporting code only
+
+- FIOO sponsor window/job: `fba3a4c2-4c15-45d3-8b87-c0ef949fb096`; sponsor takeover Slack `1798593323.375129`; acceptance CHANGE START Slack `1798593428.534669`. The executor's completed CHANGE RESULT was already present at Slack `1798590888.666929`; this sponsor did not edit the PR branch or reuse the executor's worktree.
+- Exact source result: `onedayonemasterpiece/events-bot-new`, PR #1168, branch `fix/rkb-fioo002-google-function-call-20261229-mayak`, head `031f01209aec17aece040649bc975f844946e3bb`, base/current main `cb37b77d72b7c6f6d935bf9b63dfa0e515362c04`. PR remains OPEN, non-draft and UNMERGED. Compare is 13 ahead / 0 behind, merge base equals current main; exactly four allowed paths: `google_ai/client.py`, `tests/test_google_ai_client.py`, `docs/features/llm-gateway/README.md`, `CHANGELOG.md`.
+- Current source readback confirms `GoogleAIClient.generate_content_async` has the exact original public parameter list through `prompt_version`; no private `_response_capture` parameter remains. The sibling `generate_content_structured_async` exposes ordered provider function-call items and original first-candidate Content while the legacy method retains its two-item `(text, UsageInfo)` result. The request continues through the existing Google request ledger; no function is executed here.
+- Exact-head focused regression: `pytest -q tests/test_google_ai_client.py` — **88 passed in 1.73s**, exit 0; DevCoveer operation `op_2aa0c22222e7ba611aefa414`; detached exact-SHA handoff `src_62318520bf4c031bc32ab09c`. The signature regression is in the exact-head test blob `0eb00f98244c8a35bb2af32051bf2124889f9871`; client blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`.
+- Per-child production budgets are satisfied: FIOO-002's own increment is +59 net / +60 cap; separate FIOO-004 is +21 net / +30 cap. Aggregate PR client diff is +80 net and is not a child-budget breach. Docs and [Unreleased] changelog are among the four permitted paths.
+- Exact-head CI is NOT green: run `52646196776`, python-ci job `162919991331` failed at `Enforce shared Google AI limiter contracts` before the focused pytest CI step. Audit summary: approved_gateway=10, approved_dependency_probe=3, allowlisted_debt=0, unreadable_files=0, unapproved=18. All 18 findings are in two unrelated notebook files. Exact Git-tree blob SHAs are byte-identical between PR base and head for the audit script `05bc9c0beeeda282eaaa18c1ec13f16b4037cf2a`, Guide notebook `4a6141c36a976a5d6882b9176526fc888db9ee27`, and Telegram notebook `bbb58d6db229fc3f524e5f809ef564d0a6b851c2`. None is a changed path and no finding is attributed to this four-path PR. The repository-wide audit remains RED; no global green claim is made. Separate static collections quality E2E run `52646196667` succeeded.
+- Disposition: task accepted as `DONE` for the scoped SUPPORTING_CODE increment because the exact public API regression is fixed, the exact-head focused suite passes, scope/budgets/docs are verified, and the audit has no findings introduced by this PR. The pre-existing global audit remains RED and the two notebooks/audit script are outside this task; they were not edited. PR remains open/unmerged and no deployment is implied.
+- Parent `RKB-FIOO-001` remains `IN_PROGRESS`; actual Gemini and hosted Gemma same-turn calls returning latest-Dataset-backed passages/source IDs/locators/provenance remain UNKNOWN. No live provider request, secret read, controller change, Kaggle/Notebook/Dataset/DB/SQL mutation, VK write, PR merge or deployment occurred. Overall `goal_done=false`.
