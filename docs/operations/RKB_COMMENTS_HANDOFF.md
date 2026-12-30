@@ -8,6 +8,19 @@ This override corrects the earlier inaccurate shorthand in the RKB-MAIN-006 bloc
 
 Apply this rule in all future windows and executor prompts. Older Slack messages and packet history remain append-only historical evidence; this top override, the registry/lifecycle rule, and the final MAIN-006 packet correction supersede their earlier ambiguous wording. Main-007's existing project=`rkb-comment` + explicit `-p` route is consistent; this override makes the selector boundary explicit. The separate Main-007 execution/ownership state is recorded in the immediately following CURRENT OVERRIDE and is unchanged.
 
+## FIOO-009 latest evidence — 2026-12-30T19:18Z
+
+FIOO role is held by recurring window/job bb22079f-87a5-4cf8-85e5-cafd6b6b40ad; takeover/task claim Slack 1798658070.826439, evidence Slack 1798658331.762069. Separate FIOO scope; current Global Driver/Main-007 sponsor and child remain unchanged.
+
+Read-only same-run /41 artifacts from handoff:src_4f630545e72be8671d0debc8:
+- Main log 29,355 B SHA-256 253e4681682692a3d32f3b5aa577a47c9224941e3f8589a83a26ae48458ff108.
+- PG direct-open receipt 5,120 B SHA-256 e8d6a699793b3592e8a43c0b7b9a5ef8edb016885478ae126836aff3cb391764.
+- OpenCode inventory 165,191 B SHA-256 24b3732ac73ead5c83998938549c3d3235dfefe1428d1ffbc7a0a38bbbbd36bc.
+- OpenCode v2.7.0 selected opencode/big-pickle; provider HTTP 403 provider.auth / RegionError at 2026-12-30T18:47:56.478Z, escaped post-triage callback (post 362951, Papermill In[6]). One model/request/run-context rejection, not a global block.
+- Same run opened Dataset zigomaro/rkb-pg-checkpoints; PostgreSQL 17.11; read-only SQL exit 0 / 83 rows; DB/Dataset writes 0. Both RKB_MAIN_DATASET_PG_READY and RKB_MAIN_SHARED_CLI_READY emitted.
+- Full Main log has no rkb_search/tool-call result, passage/source ID, page locator or same-turn CLI result. Native tool call and same-turn retrieval remain absent. Protected SQLite/checkpoint bytes/hash UNKNOWN; not read.
+- FIOO-009 remains IN_PROGRESS. Next discriminator is the next already-justified value-bearing Main cycle after Main-007 integration with exact model/provider outcome, native tool event, shared CLI invocation and same-turn Dataset-backed passage/source/page/provenance. No standalone probe or repeat-only run. No provider/Kaggle/DB/Dataset/VK side effect in this FIOO window; goal_done=false.
+
 ---
 
 CURRENT OVERRIDE — 2026-12-30T19:14Z — MAIN-007 child delivered/model-started; task claim still pending
