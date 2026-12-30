@@ -1,0 +1,62 @@
+# RKB-MAIN-006 — isolate a failed source-triage inference from the Main cycle
+
+**Task ID:** RKB-MAIN-006  
+**Problem Key:** `main.source-triage.provider-error-isolation`  
+**Task type:** NOTEBOOK_CODE  
+**Priority:** P0 — Main is the production monitor/crawler and must preserve a completed, resumable cycle when one model decision is unavailable.  
+**Status:** BLOCKED — implementation is justified by a new production failure, but the live Source Handoff action schema cannot express the mandatory per-attempt unique workspace key.  
+**Role sponsor:** Global Driver (Main Notebook integration, run ownership and acceptance).  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Owner-relevant result
+
+Main version `/40` reached Dataset-backed PostgreSQL and initialized the shared read-only RKB CLI, but a single source-triage model request returning HTTP 403 `provider.auth / RegionError` aborted the whole Papermill run before the inner monitor cycle, metrics, and checkpoint could complete. The prior `RKB-MAIN-005 NO_CHANGE` result covers a different class: post-level `provider_free_limit` items were already isolated and the crawler continued. It does not cover this source-level exception path.
+
+The required correction, subject to current candidate/source-contract verification, is per-source failure isolation: a failed model decision remains uncertain and is recorded as `review` (never `include` or `exclude`), its failure remains observable in the existing audit/metrics contract, and the cycle continues with the remaining work. Do not retry, rotate to another model, or change provider/quota policy.
+
+## Exact production evidence
+
+- Main kernel: `154177798`, kernel slug `zigomaro/rkb-vk-comments-monitor`.
+- Exact operation: version `/40`, official DevCoveer Kaggle CLI readback, profile `zigomaro`; terminal status `KernelWorkerStatus.ERROR`. Do not repeat, cancel, or re-push `/40`.
+- Same-run Dataset `zigomaro/rkb-pg-checkpoints` was attached (blob 9,315,246,080 B); PostgreSQL 17.11 started in socket-only mode with `default_transaction_read_only=true`; same-run read-only SQL inventory exited 0 with 83 rows; Dataset/DB mutations were 0.
+- Same run emitted `RKB_MAIN_SHARED_CLI_READY`; shared CLI source SHA-256 `f817f36a0be4e9727758c56cc7cf1ce3410c2d8bdaa64e4762158734e844fb23`.
+- Exact failure in the /40 log: Papermill `In[6]`, call chain `run_preview_cycle → triage_source → run_opencode_source_triage → _run_opencode_json`, source ID `2443721`. At UTC `1798648549.193`, OpenCode v2.7.0 / `opencode/big-pickle` received HTTP 403 `provider.auth / RegionError`, message `This model is not available in your country`.
+- Exact log SHA-256 `ab307de560ba7c4cd5938d006059af1c603378e8bd28cdd9103186073e185321` (29,169 B). No `rkb.local-search-result`, actual passage/source/page locator, same-turn provenance, completed inner monitor cycle, or accepted checkpoint/metrics appeared.
+- SQLite/checkpoint bytes and SHA remain UNKNOWN because the existing protected-file read/hash path returned `secret_path`; do not bypass it.
+- Prior `RKB-MAIN-005` evidence is explicitly distinct: its v37 output had 8/8 post-level `provider_free_limit` errors (9 physical quota rejects among 48 calls), while 19 source samples had zero source-triage errors. The accepted NO_CHANGE disposition remains valid for that earlier failure class.
+
+## Code-path evidence and hypotheses
+
+- The exact /40 traceback proves the source inference exception escaped the source callback and terminated the Notebook execution.
+- Read-only inspection of the prior pulled Main Notebook showed `run_opencode_source_triage` calling `_run_opencode_json` without local exception mapping. In the same source, `run_opencode_rkb_screening` catches an individual search/review failure and returns an explicit `status=unavailable`. Treat this prior-source inspection as a hypothesis about the current candidate, not permission to skip re-verifying the exact current candidate SHA.
+- **Hypothesis:** the minimal root defect is missing item-level containment around the source inference call; the monitor's source callback contract can preserve the sample as uncertain `review` and continue.
+- **Strongest counterargument:** the precise source-sample audit schema and metrics semantics must be checked on the current Main candidate and its producer contract; a broad catch could hide an application/schema bug or miscount normal reviews as provider errors.
+- **Cheapest discriminator:** inspect the exact selected candidate Notebook and source-sample audit contract in the isolated handoff, then add one focused mocked regression for the exact provider `RuntimeError`/403 class. No live provider request is needed for this test.
+
+## Required implementation and acceptance
+
+1. Reconcile the exact current Main candidate base and embedded source SHA in the dedicated task workspace. Do not use the protected shared checkout, the prior INT-001 handoff, another task's worktree, PG Lab, or `regional-knowledge-base` as the implementation target.
+2. Confirm the current source callback's return contract and existing source-sample audit/metric schema before editing. Keep the diff limited to the Main Notebook and the smallest existing focused test/helper surface, if one is already available.
+3. Isolate only the recognized inference/provider-unavailability failure from the source decision call. Return a conservative uncertain outcome (`review`), retain a fixed/bounded non-secret failure reason in the existing audit contract, and let the rest of the monitor cycle proceed. Do not persist the provider's raw error body or source post text beyond existing retention policy.
+4. Do not turn unavailable inference into `include` or `exclude`; do not alter UR-025, source eligibility, quota policy, search timeout, retry/fallback/model rotation, controller/accounting, credentials, or VK behavior. Do not mask unrelated local programming, validation, or schema errors with a broad catch.
+5. Add a deterministic offline regression: mock the exact `_run_opencode_json` boundary to raise a synthetic 403 `RegionError`; assert one attempt only, conservative `review`, explicit error observability without raw exception text, and continued processing/checkpoint through the existing callback/cycle contract. Keep success-path output unchanged.
+6. Run the focused regression, relevant existing suite, Notebook JSON/AST/cell checks, and compare the net diff. Report changed paths and net lines, and what was deliberately not added.
+7. Sponsor acceptance then uses the changed Notebook/source pins for one genuinely value-bearing Main run, only after the active exact same-kernel operation is terminal. Follow that exact official push/run to terminal and verify the source failure no longer aborts the cycle, same-run outputs/checkpoint and monitor/backlog deltas are present. Provider same-turn passages remain separately subject to INT-001/FIOO acceptance.
+
+## Devserver simplicity and change boundaries
+
+The user-provided `devserver-simplicity` skill was read for this diagnosis. Before edits, the child must re-read the current exact candidate and state: who observes this failure/how often; the exact observed behavior; the root component; the existing mechanism; and one distinguishing test. Prefer subtraction and the smallest diff. Add no state, flags, modes, retries, queues, caches, new recovery layer, or model fallback.
+
+No PostgreSQL/BGE or Dataset blob download to DevCoveer. Main kernel `154177798` is the sole integrated production target. SQL is read-only. No VK writes/comments/posts/replies, raw credentials, controller bypass, Dataset/DB mutation, PR merge, or deploy.
+
+## Execution and workspace blocker
+
+This is an implementation task, so it must run as one immediate desktop Launcher child after the existing READY row is atomically claimed and a unique keyed Source Handoff workspace is created using that same `chatgpt_start.request_id` as `workspace_key`. A separate workspace is required for this attempt; never reuse an existing handoff.
+
+Observed live Source Handoff schema digest: `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`. The available typed `stage_source_handoff` action exposes only `base_sha`, `patch`, and `patch_sha256`; it has no `workspace_key` or `request_id` input. Its contract also says identical inputs reuse the same handoff. Therefore this window did **not** dispatch a child, did not substitute a Launcher job/chat ID for `managed_worktree.task_ref`, and did not reuse the existing INT-001 handoff. This is a precise Source Handoff capability/schema mismatch, not a missing native `task_ref` blocker.
+
+**Unblock action:** make the required request-keyed Source Handoff call available under the exact live schema, then stage the empty SHA-pinned patch from the exact current default-main base using the unique Launcher request_id as workspace_key; immediately start the desktop child. Do not weaken workspace isolation or work in the shared root as a workaround.
+
+## Closure
+
+DONE only when the focused regression and relevant suite pass on the exact candidate, the changed Notebook is accepted by one value-bearing Main run with terminal same-run readback, and the exact behavior above is observed. A local test, task dispatch, Markdown update, Kaggle push receipt, provider COMPLETE, or the absence of another failure is not runtime acceptance. Overall product goal remains open; `goal_done=false`.
