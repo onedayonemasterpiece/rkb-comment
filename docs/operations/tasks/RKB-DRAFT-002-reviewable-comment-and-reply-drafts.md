@@ -3,9 +3,9 @@
 **Task ID:** RKB-DRAFT-002  
 **Problem Key:** comment.reviewable-evidence-backed-candidate  
 **Task type:** NOTEBOOK_CODE / P1  
-**Status:** DRAFT — not READY until record/review contract and both upstream post/comment evidence paths are accepted.  
+**Status:** DRAFT — not READY until record/review contract, RKB-INT-001 and both upstream post/comment evidence paths are accepted.  
 **Role sponsor:** Global Driver  
-**Dependencies:** DRAFT-001 contract; SCREEN-001 eligible post and evidence; VK-002 exact reply target; FIOO-008 live providers; PG-001 shared evidence; PIPE-002 if needed.
+**Dependencies:** DRAFT-001 contract; RKB-INT-001; SCREEN-001 eligible post and evidence; VK-002 exact reply target; FIOO-008 live providers. PG-001 is a temporary evidence baseline; PIPE-002 is superseded.
 
 ## Outcome
 
@@ -15,7 +15,7 @@ The owner can inspect a durable review item with exact post text/permalink/nativ
 
 Map the agreed field-level records onto existing corpus-schema and output artifacts; add only proven missing fields. Generate post drafts only for eligible screened posts with supporting passages; generate replies only for a specific comment selected by VK-002. Persist stable candidate ID, exact original text/IDs, permalink/timestamp/community, decision rationale, selected model, invocation IDs, document/source/passage IDs, printed pages/locators, excerpts/provenance, uncertainty and abstain reason. Make review state explicit/idempotent using existing persistence (no new queue). Provide the smallest owner-facing review view or deterministic export, with sources next to text and no path to VK write. Test missing/disputed evidence, partial retrieval, duplicate candidate and edited/deleted comments.
 
-**Mandatory Kaggle:** actual Main 154177798 and PG Lab 155273942 executions wherever each path runs. Use real post/comment and latest-Dataset passages, push/run changed Notebooks, debug generation/correlation/persistence/review rendering, capture outputs and independent readback. UI/mock tests are supplementary only.
+**Mandatory Kaggle:** actual changed Main 154177798 Notebook push/run. Both original post and nested comment, the latest Dataset/PostgreSQL, shared CLI, native provider turns, draft persistence and owner-review output must execute in the same Main runtime. Debug generation, correlation, provenance, persistence and review rendering inside Kaggle, then independently read back the same-run outputs/checkpoint. PG Lab 155273942 is a temporary comparison baseline only. UI/mock tests are supplementary only.
 
 ## Acceptance
 
