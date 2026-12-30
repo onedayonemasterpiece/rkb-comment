@@ -118,3 +118,13 @@ No Main Notebook code child or push/run is justified by this investigation. The 
 The actual unresolved integration decision is already covered by `RKB-PIPE-001`, requirement 15: identify the *existing supported* Main-kernel → PG-Lab artifact/handoff and its identity/freshness/completeness/failure semantics, without assuming shared runtime resources and without inventing a transport. That task's exact original Launcher job `45f253a2-22a3-490e-b218-bb7a54dfd1a7` remains `needs_review` / execution UNKNOWN / no chat ID; it must not be resent or blindly continued. The next Global Driver action is to continue the existing PIPE-001 investigation from that attempt's exact evidence and determine whether an already supported handoff exists. Until that is established, Main remains **BLOCKED / not RUN-READY** for same-turn RKB integration and must not be pushed unchanged.
 
 **Safety/result:** no Notebook, kernel, Dataset, DB, SQL, provider, credential, controller, VK or PR mutation; no provider request, test pass or runtime acceptance claimed. Main-005 is closed as an evidence-backed `NO_CHANGE` investigation only; `goal_done=false`.
+
+
+## Metric clarification — community sample acquisition vs source triage
+
+The receipt's counters distinguish source acquisition from model triage:
+- Profile samples: 13 attempted, 13 completed, 0 acquisition errors; 13 triage attempts, 0 triage errors.
+- Community samples: **7 attempted, 6 completed, 1 acquisition error**; the 6 completed samples had 6 triage attempts and 0 triage errors.
+- Total fetched crawler sample posts remained 90 (60 profiles + 30 communities); 19 source samples reached model triage, with 0 source-triage errors.
+
+Therefore “source triage errors 0/19” is correct, but it does not mean every source acquisition succeeded. The single community acquisition error is separate from the eight post-level `provider_free_limit` triage errors and does not change the NO_CHANGE decision for Main monitor code.
