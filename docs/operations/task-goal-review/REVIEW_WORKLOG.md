@@ -729,3 +729,24 @@ These three windows provide **zero new qualifying H1 exposures**. The INT-001 ch
 - Current INT-001 packet blob `919249ef52556ac69e0ffcd464b6382a258944fd`; current EXP-001 packet blob `78d35c60f5a0030603d8fe4990fdd46a8c581768`; current EXP-003 packet blob `78c42ade3054ec8549a24488b8752e37db775ae5`.
 - The EXP-003 packet/registry still contain stale owner-export wording even though EXP-001 carries the newer producer-first override. A separate FQO task-only producer-first EXP-003 claim appears at Slack `1798640297.940679`; do not review or modify its product task scope. This is a current graph/document mismatch to observe only as allowed in later windows.
 - Next review: continue from Slack watermark `1798640458.327229`; use the latest saved Goal prompt revision (23,588 chars, updated 14:22:46.671Z), do not restore the earlier 20,997-character snapshot; score job `6c5a07ef-ac50-488a-994c-02764a798102` only after terminal Launcher evidence and exact task-result/canonical readback. Do not poll it or observe its active runtime dependency. Keep the review Goal enabled and `goal_done=false`.
+
+
+### Supplement to Entry 0011 — later Launcher/Slack slice before window close
+
+**Follow-up observation:** Launcher activity read at `2026-12-30T14:28:19.504Z`; Slack thread scan after `1798640458.327229` returned three new messages, latest `1798640836.678629`, with no further pages.
+
+The newer per-job timeline clarifies the nonterminal rows and supersedes any interpretation of the earlier Goal status field as a per-job model-start timestamp:
+
+| Job | Per-job state at 14:28:19.504Z | Exact model timestamps | Classification |
+|---|---|---|---|
+| `4a8b696a-da19-4e3a-8f71-9bbcf67769de` | sent / started / started | start 14:14:14.102Z; finish UNKNOWN | INCOMPLETE |
+| `da930f77-6ca7-4678-b2b0-afc4f7db66e9` | sent / started / started | start 14:22:54.219Z; finish UNKNOWN | INCOMPLETE |
+| `6c5a07ef-ac50-488a-994c-02764a798102` | claimed / no model status / not_started | model start UNKNOWN; scheduled 14:30:46.671Z | INCOMPLETE |
+
+No repeated per-job polling was performed. The earlier Goal status `last_started_at=14:22:46.671Z` does not match the per-job model start for `6c5...` (which remains null in the activity timeline); do not treat that Goal-level field as proof that `6c5...` has begun model work. Per-job state and exact timestamps take precedence; the discrepancy remains UNKNOWN.
+
+New Slack evidence:
+- `1798640816.237389` and `1798640817.985269` are owner/role producer-path heartbeat/progress, not task-goal result records. They report source inspection of Main's existing pre-filter audit callback and v37/v38 artifacts: `record_post_audit` holds `original_text` in memory, but accepted audit exports have 28 post rows and zero `original_text` fields; full text is persisted only after the high-confidence candidate gate, while other outcomes remain ID-only scan marks. Exact target-community membership in the runtime source config remains UNKNOWN. This is material product investigation by the other owner/role scope, not an outcome of an `rkb-comments-tasks` Launcher window and not an H1/H2 decision exposure.
+- `1798640836.678629` is a new task-only EXP-001 packet-contract claim, separate from the EXP-003 producer-path investigation `1798640297.940679` and the INT-001 Main writer. It is a claim, not a result; no task-goal window completion or H2 comparison is inferred.
+
+The new registry-only commit `06195ab5f120c3dafffaf4658a6dae7d84d25ec7` followed review commit `cb2095ed704d274b8c7fcb9a0b105509abfd24be`; compare confirms it changed only `docs/operations/IMPLEMENTATION_TASKS.md` (+1/-1), not the three review files. No new completed task-goal window or H1/H2 issue-state transition occurred after Entry 0011's scored sample. Continue from Slack watermark `1798640836.678629`; all three jobs above remain unscored pending terminal evidence.
