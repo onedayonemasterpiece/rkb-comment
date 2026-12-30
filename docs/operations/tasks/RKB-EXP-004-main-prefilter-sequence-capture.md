@@ -6,7 +6,7 @@
 **Priority:** P1  
 **Status:** DRAFT — blocked from dispatch only by the active RKB-INT-001 Main Notebook writer. Do not edit or push the Main Notebook until INT-001 is terminal and its exclusive write scope is released.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
-**Dependencies:** RKB-INT-001 Main Notebook integration and writer release.  
+**Dependencies:** RKB-INT-001 Main Notebook integration and writer release; RKB-EXP-006 offline 35-row source-page fixture.  
 **Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
@@ -44,7 +44,7 @@ Two accepted v37/v38 audit artifacts had 28 post rows each and no `original_text
 
 ## One distinguishing test
 
-One focused test with a single fake source-native wall page containing 35 ordered posts and mixed deterministic-prefilter/screening dispositions must prove that all 35 originals are captured before filtering, exact text/native IDs/permalinks are preserved, sequence positions are contiguous and unique, processed rows receive their actual outcomes, and unprocessed rows remain present as `NOT_PROCESSED`. The test must not issue VK/provider calls or change quotas. Reuse the closest existing test convention; do not create a broad test suite.
+One focused test using `tests/fixtures/rkb_main_prefilter_sequence_page_35.json` with a single fake source-native wall page containing 35 ordered posts and mixed deterministic-prefilter/screening dispositions must prove that all 35 originals are captured before filtering, exact text/native IDs/permalinks are preserved, sequence positions are contiguous and unique, processed rows receive their actual outcomes, and unprocessed rows remain present as `NOT_PROCESSED`. The test must not issue VK/provider calls or change quotas. Reuse the closest existing test convention; do not create a broad test suite.
 
 ## Line budget and development-simplicity requirement
 
