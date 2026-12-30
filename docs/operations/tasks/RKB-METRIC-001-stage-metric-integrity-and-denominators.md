@@ -5,7 +5,7 @@
 **Normalized problem:** Existing Main run reports contain useful counts, but their counters/denominators are not fully reconciled to raw same-run artifacts, so throughput, errors and candidate yield can be misclassified.  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** IN_PROGRESS — accepted v37 JSON outputs and Notebook source have been directly re-read/hash-verified, and v38 terminal readback metrics are preserved as supplementary evidence. Remaining open work is the checkpoint-derived queue/candidate join under the explicit secret_path read boundary plus independent FQO denominator review.  
+**Status:** NO_CHANGE — sponsor accepted the reconciled stage-metric contract for component use; protected per-row queue/checkpoint identities remain explicitly UNKNOWN under `secret_path`, as permitted by Product Completion Plan G1. This closes the bounded investigation only; final integrated-runtime G1 validation and the overall product remain open.
 **Role sponsor:** Global Driver; FQO performs independent quality/denominator review.  
 **Inputs:** accepted Main v37 output/checkpoint artifacts and exact Notebook/source; supplementary version /38 artifacts only if its already-started operation becomes terminal and safely readable. The old /38 operation is not a dependency.  
 **Target:** Main monitor/crawler as a component measurement target; later revalidate definitions in the PIPE-001-selected integrated runtime.
@@ -327,3 +327,16 @@ These observations are consistent with the source contract: recoverable physical
 **Next action**
 - Global Driver sponsor records the evidence-backed disposition for the protected row-level join: either preserve it as UNKNOWN under the current product boundary and accept the remaining metric contract, or identify a new already-supported redacted receipt source. No owner decision is needed for any action already authorized; the current window has exhausted the identified non-SQLite output surfaces.
 - Continue other actionable P0/P1 product branches in subsequent windows; do not make this unresolved protected fact the only next action for the entire product graph. Overall product and task-goal lane remain open; `goal_done=false`.
+
+
+## 2026-12-30 — sponsor disposition: NO_CHANGE; protected queue-row identities remain UNKNOWN
+
+**Window / ownership:** Launcher job `70a11aaa-f662-488a-ab2b-b3c7571d7c0a`, lane `comments`, desktop/Маяк, TASK mode; Global Driver START `1798634963.023789`; task-only METRIC-001 takeover `1798634964.849209`; active Slack root `1798468236.395289`. Previous METRIC task result `1798634156.036699` was >5 minutes old. Separate EXP-003 claim `1798634493.554589` was fresh and untouched.
+
+**Evidence and decision:** v37 (`rkb-vk-monitor-20261227T163630Z`, PARTIAL) and terminal v38 (`rkb-vk-monitor-20261230T105912Z`, COMPLETE, unchanged-source legacy observation) stage counters and logical/physical grains are reconciled. The direct Notebook source trace shows shared `errors` aggregates selected terminal/non-retryable triage outcomes and selected non-rate-limit/non-privacy VK API events across stages; it is not a physical model-attempt counter or complete error count. No arithmetic or producer defect was demonstrated. FQO review is complete: 11 output rows / 9 distinct native identities, all RKB-unavailable; the verified_post gold denominator remains 0/30–50, so precision/recall/FNR and exclusion safety are NOT ESTIMABLE; UR-025 is unchanged.
+
+Queue source semantics: `candidate_queue_pending_after_claim` is the post lease-expiration-reconciliation pending snapshot (v37 55; v38 67), distinct from `candidate_queue_claimed_in_run`. The bounded scan covered all 10 identified non-SQLite v37/v38 receipt/log/outbox/audit surfaces (554,397 bytes, zero skipped) and found no per-row `claim_id`, `claimed_at`, `lease_until` or expired-claim receipt. Exact expired-claim identities and checkpoint-derived queue/candidate join remain **UNKNOWN**. The only observed SQLite inspection route is denied as `secret_path`; it was not retried or bypassed. Product Completion Plan G1 explicitly allows unresolved protected-checkpoint facts to remain UNKNOWN.
+
+**Sponsor acceptance:** close `RKB-METRIC-001` as `NO_CHANGE` for the bounded component metric contract. This does not claim that protected row identities are known and does not accept final integrated-runtime G1 or the full product. No `RKB-METRIC-002` defect or `RKB-TUNE-001` parameter hypothesis is warranted. Revalidate metric definitions in same-run evidence after PIPE-001's single runtime is selected and integrated.
+
+No code/tests/Notebook/Kaggle push or run, provider spend, VK read/write, SQL/DB/Dataset write, credential/secret/controller/ACL mutation, PR/branch/merge/deployment or workspace cleanup occurred. No child Launcher was created because this is an INVESTIGATION sponsor-acceptance task. Product goal remains enabled; `goal_done=false`.

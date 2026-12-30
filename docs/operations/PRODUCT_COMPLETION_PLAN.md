@@ -104,8 +104,8 @@ SCREENING QUALITY / CORPUS ROOTS           |
                   persistent positive registry, zero DB/VK writes
 
 PARALLEL METRIC / OPERATIONS EVIDENCE
-  METRIC-001 IN_PROGRESS: raw v37/v38 reconciliation; FQO denominator review
-       is COMPLETE; current source trace remains in progress
+  METRIC-001 NO_CHANGE: raw v37/v38 stage metrics/source reconciled; FQO review COMPLETE;
+       exact protected queue-row identities remain UNKNOWN under G1
        |
        +--> METRIC-002 DRAFT only if exact instrumentation defect is proven
        |
@@ -134,7 +134,7 @@ Dependency rules:
 - FIOO-001/005 remain blocked on exact runtime/controller eligibility. The six provider keys are owner-confirmed present; this is not a missing-credentials task. Once INT-000 selects the target, FIOO sponsor must re-evaluate the exact target; PG-Lab metadata is not proof for Main.
 - EXP-001/003 remain blocked because the admissible 30–50 consecutive target-group original-post denominator is currently 0/30–50; only a compliant pre-existing owner-supplied export/receipt may satisfy it.
 - VK-001 remains blocked on exact eligible positive post and authorized identity-preserving read receipt, but that branch is optional and does not block the core candidate registry unless enabled.
-- FQO denominator review for METRIC-001 is complete: accepted v37/v38 outboxes contain 11 rows but only nine distinct native identities, all RKB-unavailable; precision/recall/FNR and exclusion safety are not estimable at a 0/30–50 verified-post denominator. UR-025 remains unchanged. METRIC-001 itself remains IN_PROGRESS for its current source-level trace; no metric fix or TUNE hypothesis is inferred.
+- FQO denominator review for METRIC-001 is complete: accepted v37/v38 outboxes contain 11 rows but only nine distinct native identities, all RKB-unavailable; precision/recall/FNR and exclusion safety are not estimable at a 0/30–50 verified-post denominator. UR-025 remains unchanged. METRIC-001 is NO_CHANGE after sponsor acceptance: the bounded metric contract is reconciled, with protected row-level queue/checkpoint identities explicitly UNKNOWN. No metric fix or TUNE hypothesis is inferred.
 - DRAFT-001/DRAFT-002/LIVE-001 comment-authoring work is superseded and outside scope. No final integrated runtime, positive candidate registry, or two-cycle product acceptance is currently proven.
 
 
@@ -144,7 +144,7 @@ Dependency rules:
 |---|---|---|---|---|
 | INT-000 | DONE | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Capability comparison and Main-first recommendation completed; explicit Product Value Owner selection remains a gate before INT-001 READY | Read-only official CLI/source/output receipts; no push/run or mutation |
 | INT-001 | DRAFT | INT-000 accepted matrix + explicit owner-selected kernel + exact compatible source/Notebook/Dataset pins | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in one runtime | Changed exact-SHA Notebook, official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
-| METRIC-001 | IN_PROGRESS | Existing v37/v38 outputs and Notebook source; FQO denominator review now COMPLETE; current bounded source trace is active | Complete raw-to-emitted metric semantics and decide evidence-backed NO_CHANGE or a precise instrumentation defect | No unchanged run; protected checkpoint remains UNKNOWN unless an already-authorized receipt exists |
+| METRIC-001 | NO_CHANGE | Existing v37/v38 outputs and Notebook source; FQO denominator review COMPLETE; bounded non-SQLite scan complete | Sponsor accepted the bounded component metric contract; exact protected queue-row identities remain UNKNOWN under G1; no producer defect demonstrated | No code/Notebook/run change; revalidate same metric contract in the PIPE-001-selected integrated runtime |
 | METRIC-002 | DRAFT | METRIC-001 proves an exact field-level instrumentation defect and pins source | Implement the smallest counter/metric fix and verify actual raw-to-emitted reconciliation | Required only if warranted: changed exact-SHA Notebook, official Kaggle run, in-Kaggle debug and same-run readback |
 | TUNE-001 | DRAFT | METRIC-001 validates metrics and identifies a named existing parameter bottleneck/hypothesis | Controlled comparison of an existing monitor/crawler setting, or evidence-backed NO_CHANGE | Real treatment/control and readback only if a measured hypothesis warrants it |
 | FIOO-008 | DRAFT | INT-001; FIOO sponsor confirms controller, alias and model eligibility in the INT-000-selected kernel; FIOO-002/003 supporting contracts | Two independent live Gemini/Gemma native same-turn results through existing controller and CLI | Selected final kernel, two real provider turns, controller accounting, in-Kaggle debug and readback |
@@ -174,7 +174,7 @@ One final production runtime in the exact kernel selected by the PIPE-001 owner;
 ## Dispatch and completion
 
 - RKB-RUN-001 is SUPERSEDED. Preserve the already-started Main version `/38` as a legacy observation; observe it to terminal once if needed, but do not launch another unchanged Notebook run.
-- METRIC-001 is IN_PROGRESS: accepted v37 raw JSON and Notebook source have been directly re-read/hash-verified, and v38 terminal evidence has been recorded as a supplementary observation. The candidate→audit join and logical/physical denominators are reconciled; the queue-after-claim/checkpoint interpretation remains UNKNOWN under the protected SQLite read boundary. No unchanged Kaggle run is authorized.
-- TUNE-001 remains DRAFT until METRIC-001 validates a specific existing parameter bottleneck and states a falsifiable treatment/control hypothesis.
+- METRIC-001 is NO_CHANGE: accepted v37 raw JSON and Notebook source were directly re-read/hash-verified, v38 terminal evidence is supplementary, and the candidate→audit join plus logical/physical denominators are reconciled. Exact expired-claim row identities remain UNKNOWN under the protected `secret_path` boundary; G1 explicitly preserves such protected facts as UNKNOWN. No unchanged Kaggle run is authorized.
+- TUNE-001 remains DRAFT: METRIC-001 found no demonstrated parameter bottleneck. Reopen only if new measured evidence supports a falsifiable treatment/control hypothesis.
 - When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
 - Product completion requires PROD-001's actual two-cycle run and independent readback in the PIPE-001-selected final runtime, plus the separately accepted empirical operating chain. Task count, stale output, mocks, PRs or provider status are not completion.
