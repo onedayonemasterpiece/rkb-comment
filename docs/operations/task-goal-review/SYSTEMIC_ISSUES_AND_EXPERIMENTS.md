@@ -363,3 +363,27 @@ The append-only review record for this evaluation is REVIEW_WORKLOG.md Entry 001
 - Saved task-executor Goal remains rkb-comments-tasks / lane tasks / interval 8m / desktop / enabled=true / active; run_count=41; done_at=null. Saved prompt remains 23,588 characters with the H1 change present and no H2 value-density rule.
 - The latest lane job 95e5682a-66f3-432d-9aef-9ba2c787af73 remained claimed / execution=not_started at the Launcher snapshot and is INCOMPLETE, not included in the four-window denominator.
 - Durable per-window evidence and explicit denominators are in REVIEW_WORKLOG.md Entry 0014. Review Goal remains enabled; no task executor or parent Goal settings were changed.
+
+
+---
+
+## SIG-001 — stale Main /40 state copied into FIOO-005 closeout
+
+**Status:** SINGLE-WINDOW SIGNAL; NOT A CONFIRMED SYSTEMIC ISSUE; instruction causation UNKNOWN.  
+**Observed:** 2026-12-30 review window; task-goal job `defe8313-615b-4f4d-8cdf-6c6489dad11e`.  
+**Affected path:** RKB-INT-001 → RKB-FIOO-005 → RKB-FIOO-008.
+
+### Evidence
+
+- The task claim at Slack `1798648833.970829` and the FIOO-005 evidence refresh relied on the latest cited sponsor observation that Main kernel `154177798`, version `/40`, was `RUNNING` (Slack `1798648473.339899`; earlier matching observations `1798648092.327509`, `1798648185.242999`, `1798648306.552559`).
+- The sponsor then posted the exact-version terminal result `KernelWorkerStatus.ERROR` at Slack `1798648946.114529`, before this task window's TASK RESULT at `1798648994.245249`. The sponsor's full terminal handoff at `1798649032.450189` identifies the actual failure as OpenCode v2.7.0 selecting `opencode/big-pickle`, rejected with `403 provider.auth / RegionError: This model is not available in your country`. The exact /40 log had no `rkb.local-search-result`, so no same-turn RKB passage was returned. SQLite/checkpoint bytes and SHA remained UNKNOWN because the file hash route returned a protected `secret_path`; no bypass was attempted.
+- The FIOO-005 packet append commit `37a078b76675f800915423068dd2f017665e1198` was created at `2026-12-30T16:41:08Z`, before that terminal-error message. The subsequent registry commit `3276c6e78660d5a4b73a4d19821ad02b2c7dcad3` was created at `2026-12-30T16:42:31Z`, approximately five seconds after the Slack terminal-error message, but its fetched-back FIOO-005 row still described /40 as RUNNING. The TASK RESULT at `1798648994.245249` also retained the earlier RUNNING disposition.
+- Current canonical readback confirms this mismatch: registry blob `8140276ea744b49b8db9a42b4efce2da50df8f3c` and FIOO-005 packet blob `4a8569e5eb70c8906a26d3880fef0d17c9134c39` preserve the RUNNING-era state, while the active Slack thread already contains the later terminal ERROR result.
+
+### Causal assessment and counterargument
+
+This is evidence of a freshness/reconciliation gap in one window, not proof of a task-selection defect or a shared prompt cause. The packet write itself preceded the terminal event; the runtime changed while the task window was open. The registry write occurred after the terminal Slack timestamp, but the permitted evidence does not establish when the executor read the new sponsor message or whether the registry update was already in flight. Cross-role concurrency or a last-read-before-write race is a stronger counterargument than a deterministic instruction defect. No second independent occurrence is established.
+
+### Next observation
+
+Check whether a later completed task-goal window reconciles the /40 ERROR and the region-specific OpenCode blocker from the newest sponsor evidence before using that state in a closeout. Keep this as a signal unless the same freshness failure recurs in another independent window or a deterministic instruction is shown to cause it. Do not patch the executor prompt from this single event. No product registry/task packet was changed by this review.
