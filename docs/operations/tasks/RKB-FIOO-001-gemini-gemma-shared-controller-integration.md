@@ -324,3 +324,29 @@ No provider request/reservation/spend, secret read, controller/ACL mutation, Kag
 - Remaining core P0 blocker is still the exact PG-Lab runtime/config discriminator: `google_ai` importability, secure-input presence, alias names/presence flags, dedicated shared-controller readiness, configured Gemini/Gemma model route and policy eligibility inside kernel `155273942` remain UNKNOWN. Current code topology (native Gemini/Gemma handler → existing GoogleAIClient/controller → adjacent local shared RKB CLI) is source-supported, but source/CI does not prove deployment or a live same-turn result. Previous `kernels.get` denial and previous Launcher read/reconcile failures remain attempt-level evidence; do not retry them.
 - Next valid step: obtain the existing redacted PG-Lab runtime/controller receipt with only importability, presence flags, alias names and controller/model eligibility; alternatively obtain explicit owner authorization for the already-existing `kernels.get` read surface (authorization does not guarantee the connector will permit it). Then verify standard Gemini and hosted Gemma through the existing controller and capture independent latest-Dataset-backed same-turn receipts. No new adapter/controller/transport or implementation child is justified by this review alone.
 - No code/Notebook/Dataset/DB/SQL/provider/controller/credential/ACL/VK/PR/merge/deployment mutation; no provider request, reservation or spend; no tests run in this window. `goal_done=false`.
+
+
+---
+
+## Sponsor source/runtime contract update — 2026-12-30T02:20:53.692Z — exact existing GoogleAIClient factory pinned
+
+This is a FIOO sponsor evidence update, not a lifecycle transition or provider request. Parent remains IN_PROGRESS. No implementation child is justified by this finding.
+
+### Fresh default-main source pins (read-only upstream dependency inspection)
+
+Repository: `onedayonemasterpiece/events-bot-new`, default branch `main`.
+
+- `region_talk_llm_runtime.py`, blob `6f54af9a68391abb227543f375b80617b9126d49`, lines 300–338: `build_supabase_rest_client()` calls the existing `build_google_ai_limiter_supabase_client(..., require_configured=True)` with a REST client factory; `build_google_ai_client()` constructs `GoogleAIClient` with that client and `SecretsProvider()`, supplies the consumer and caller-provided `default_env_var_name`, uses only the configured account alias names `GOOGLE_API_LOCALNAME_REGION_TALK` / `GOOGLE_API_LOCALNAME`, configures the model from `REGION_TALK_LLM_MODEL` or the existing constant, and explicitly disables reserve/local-limiter fallback flags (lines 331–333).
+- `google_ai/client.py`, blob `93307d8ccc74fb278dc65f4bb7b862590fb2f156`, lines 2981–2985: current SDK branch invokes `gen_client.aio.models.generate_content(...)`. The source-level transport is the Gemini Developer API client path previously pinned; this is not evidence of the PG-Lab configured model or eligibility.
+- `google_ai/secrets.py`, blob `fbc47f15fc1eacabc80c8a648c5f3960d74b1376`, lines 4–6, 24 and 116–124: existing `SecretsProvider` resolution order is environment, Kaggle Secrets, then encrypted private Dataset bundle. No value or decrypted material was read.
+- `google_ai/limiter_supabase.py`, blob `7d54d8a01ff49861bab333bf1274ba492b2c82de`, lines 48–56 and 80–93: the existing helper has a `require_configured` mode and fails closed when dedicated limiter configuration is absent; the source does not prove live PG-Lab values or active database policy.
+
+### Decision, competing hypothesis and exact boundary
+
+- **Supported H1 refinement:** the existing provider client already has a code-supported construction pattern for a native handler co-located with the shared CLI: `GoogleAIClient` + `SecretsProvider` + dedicated Supabase limiter, with no local limiter fallback. The provider model call can remain outbound through the existing Developer API route while the handler invokes the adjacent CLI in the Dataset-bearing Kaggle process.
+- **Strongest counterargument:** this factory belongs to an existing sibling consumer. It does not prove that kernel `155273942` has the `google_ai` package/imports, required secure inputs, the six alias names/presence, the dedicated limiter pair/contract, the exact Gemini and hosted-Gemma model settings, or policy eligibility/available quota.
+- **Cheapest discriminator:** an already-existing, safe redacted PG-Lab runtime/config receipt showing only package importability, secure-input presence, alias names/presence flags, dedicated limiter readiness, configured models and active eligibility. Do not retry the earlier denied `kernels.get` read or the earlier failed local output download; do not use an alternate transport or inspect DevCoveer/production secret stores.
+- **Task disposition:** keep `RKB-FIOO-001` IN_PROGRESS and `RKB-FIOO-005` DISPATCHED/UNKNOWN. The exact child attempt remains request `rkb-fioo005-provider-runtime-topology-20261229-2139-01`, job `2e569ced-f201-41a6-9fa3-f2f5a12a605d`, chat `6b340d64-66d4-83eb-9e56-1ba9dca2972f`; no resend, continuation, read-reply, reconciliation or lifecycle edit occurred in this window. Parent remains sponsor-owned.
+- **Acceptance remains open:** no live Gemini or hosted-Gemma model-originated function call, no actual latest-Dataset-backed passage/source ID returned in those model turns. OpenCode and PG v25 remain the accepted baseline; Gemini Live is optional. No provider request/reservation/spend, raw credential access, source/Notebook/Dataset/DB/SQL/controller/ACL/VK/PR/merge/deployment mutation or test was performed.
+
+Window: Launcher job `c610794c-05b6-4e49-9524-3ea638a1e616`; role claim Slack `1798597106.340329`; CHANGE START Slack `1798597221.669569`. `goal_done=false`.
