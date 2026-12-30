@@ -1,8 +1,12 @@
-# RKB-EXP-001 — Four-mode post-screening calibration on a common gold corpus
+## CURRENT OWNER CORRECTION — 2026-12-30 — three required text paths; Gemini Live optional
+
+The mandatory calibration paths are OpenCode native tool, standard Gemini GenerateContent and hosted Gemma GenerateContent. Compare these three on the same verified consecutive 30–50-post gold corpus. Gemini Live is optional research only and is outside this P1 task's mandatory completion/selection decision; if included, report it as a separate exploratory arm. This correction supersedes older four-mode wording below. The ≤50 actual model-generation request ceiling and all stricter existing controller policy remain unchanged. This investigation itself makes no live provider calls.
+
+# RKB-EXP-001 — Three-required-path post-screening calibration on a common gold corpus
 
 **Task ID:** RKB-EXP-001  
 **Problem Key:** screening.four-mode-comparative-calibration  
-**Normalized problem:** The project has four required inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
+**Normalized problem:** The project has three required text inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
 **Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — research plan and acceptance definition await scheduled executor  
@@ -12,9 +16,9 @@
 
 ## Owner-relevant result
 
-Produce a reproducible comparative experiment plan that determines which post-screening inference mode(s) find genuinely useful historical/regional comment opportunities without losing valuable uncertain cases. During the initial calibration, compare all four modes on the same posts rather than giving each model a different sample.
+Produce a reproducible comparative experiment plan that determines which post-screening inference mode(s) find genuinely useful historical/regional comment opportunities without losing valuable uncertain cases. During the initial calibration, compare all three required text paths on the same posts rather than giving each model a different sample. Gemini Live is optional and separately reported if explored.
 
-The four inference modes are:
+The three required inference paths are:
 1. OpenCode native tool calling the shared RKB CLI.
 2. Standard Gemini GenerateContent function calling the same CLI.
 3. Hosted Gemma GenerateContent function calling the same CLI.
@@ -24,7 +28,7 @@ The owner's proposed initial ceiling is **up to 50 actual provider/model inferen
 
 ## One primary question
 
-On a common, sequential, verified corpus of 30–50 original VK posts, how accurately and consistently does each of the four modes determine (a) whether the post has a substantive commentable subject and (b) whether RKB evidence can support a useful contribution?
+On a common, sequential, verified corpus of 30–50 original VK posts, how accurately and consistently do the three required text paths determine (a) whether the post has a substantive commentable subject and (b) whether RKB evidence can support a useful contribution?
 
 ## Person-level outcome, concrete gap and root
 
@@ -36,10 +40,10 @@ On a common, sequential, verified corpus of 30–50 original VK posts, how accur
 
 1. Reuse the existing corpus contract in docs/research/corpus-schema.md. Only a verified original post with an exact permalink, native identity and captured original text counts. Search snippets, TeleMax entries and RKB-only records are not gold-corpus posts.
 2. Use 30–50 consecutive verified posts from the target source, preserving chronological selection. Record source receipt, original text, date, attachments/context where available, and exact post identity.
-3. Run the same eligible post through all four modes with the same semantic instructions, the same provider-neutral RKB CLI contract, the same evidence availability and the same output-decision schema. Keep provider-specific transport differences explicit; do not silently give one mode extra context.
+3. Run the same eligible post through OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent with the same semantic instructions, the same provider-neutral RKB CLI contract, the same evidence availability and the same output-decision schema. Treat Gemini Live as an optional separate arm only. Keep provider-specific transport differences explicit; do not silently give one mode extra context.
 4. Design an adjudicated gold label set before comparing model outcomes. Define labels for commentability, whether an RKB-backed useful comment is supportable, uncertainty, and abstention. Specify how to handle disagreements, ambiguous posts, media-only posts and incomplete source evidence. Consider independent double-review for a stratified subset and record how adjudication resolves disagreements.
 5. The initial evaluation ceiling is at most 50 actual model-generation requests per mode, including retries and additional generations after tool/function responses. Track logical post×mode screening invocations separately; prefer one logical invocation per post per mode, but lower the post count when a mode needs more than one generation. RKB CLI calls have their own count and do not consume the model-generation ceiling. Do not send live provider requests in this investigation.
-6. Keep the four modes separate in the report. An unavailable route is UNKNOWN/unavailable, not a zero-quality model. Mock/contract pass is not live same-turn acceptance.
+6. Keep the three required text paths separate in the report. An unavailable route is UNKNOWN/unavailable, not a zero-quality model. Report any optional Gemini Live result separately; it does not affect the required comparison. Mock/contract pass is not live same-turn acceptance.
 7. Preserve UR-025 exactly: decision=keep; history_relevance=strong; historical_anchor=strong; regional_relevance=explicit/implicit/comparison; commentability=high; media_unverified=false. This task must not change prefilters, thresholds, hard exclusions or the live filter behavior.
 
 ## Required measures
@@ -82,7 +86,7 @@ Do not select a winning mode based only on response speed, successful HTTP statu
 
 ## Closure criteria
 
-DONE only when the common corpus protocol, label/adjudication method, paired four-mode experiment design, request budget, metrics/denominators and decision rule are complete and independently reviewable; every material UNKNOWN is explicit and any justified development task has been registered. A test plan alone that omits the gold-label process or false-negative measurement is not closure.
+DONE only when the common corpus protocol, label/adjudication method, paired three-required-path experiment design, request budget, metrics/denominators and decision rule are complete and independently reviewable; every material UNKNOWN is explicit and any justified development task has been registered. A test plan alone that omits the gold-label process or false-negative measurement is not closure.
 
 ## Devserver simplicity
 
@@ -102,3 +106,8 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 - chat_id / chat_url: not yet assigned; do not infer delivery or model start
 - task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
 - Idempotency: never repeat this request with a new request_id; reconcile this exact job only
+
+
+## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
+
+Exact original job `321015db-1693-4242-a85f-5cf8d25d4e62` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer, zero user messages and zero assistant messages; this is not proof the prompt was never sent. Do not resend, continue or create a new job blindly. Reconcile this exact attempt from available task/chat/report evidence before restarting the investigation. The canonical registry preserves this state and the original request/job IDs.
