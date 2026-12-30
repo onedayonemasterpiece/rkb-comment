@@ -32,7 +32,7 @@ Neither status nor either output listing proves that one kernel already hosts bo
 
 **Decision-producing prerequisite closed:** RKB-PIPE-001 is DONE for architecture; RKB-INT-000 is DONE / INVESTIGATION / P0 for the source-backed capability comparison. Its Main-first recommendation is adopted as the default implementation target by the current owner instruction; no additional Product Value Owner vote is a task dependency. RKB-INT-001 stays DRAFT for concrete Main-specific Dataset/package/import and one-writer qualification, not for a missing target-choice decision.
 
-RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources code bundle, local Dataset copy, queue, daemon or service is required or permitted. PG Lab remains a temporary debug baseline; reconsider it only if fresh technical evidence proves Main infeasible and the owner explicitly changes the target direction.
+RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources code bundle, local Dataset copy, queue, daemon or service is required or permitted. PG Lab remains a temporary debug baseline; reconsider the production target only if fresh technical evidence proves Main infeasible, and choose the least-risk supported single-runtime alternative autonomously under the same product contract.
 
 
 ## Product acceptance gates
