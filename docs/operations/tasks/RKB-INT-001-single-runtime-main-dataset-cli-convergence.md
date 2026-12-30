@@ -30,7 +30,7 @@ RKB-PIPE-001 and RKB-INT-000 establish the one-runtime architecture and Main `15
 **Problem Key:** product.single-runtime.dataset-postgres-shared-cli.native-callers  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — attempt #7 CAS reservation is committed. Request/workspace key `rkb-int001-pg008-stage-timings-20261231T0015CET-b78e4a38-07`; Source Handoff `src_3d8bf2da4c1432a5c3235403`; exact base `e92aa67720b2d2e299dac386ee84326341f12ecc`; stage op `op_157c3b9cc4df1dbae49e3b5d`; Launcher job `b70b0c96-5f17-4d01-8ae6-cec30c37a0e2`, `status=queued`, desktop/Маяк, `execution=not_started`, chat not yet created. Attempt #6 remains preserved as incomplete/no Notebook change. Child task claim and `[CHANGE START]` are not yet confirmed, so do not mark `IN_PROGRESS` or launch Main.
+**Status:** DISPATCHED — attempt #7 job `b70b0c96-5f17-4d01-8ae6-cec30c37a0e2` is CLAIMED in Chrome's durable local queue but `execution=not_started`, `chat_id=null` (claimed_at `2026-12-30T22:16:57.638Z`). The desktop currently reports scheduled local job `9c884bc1-d91b-426f-a1c0-b9625b69efd6` (goal `new-year-history-stories` / lane `research`, scheduled for `2026-12-30T22:20:41.759Z`) in its queue. No actual child delivery, task claim or `[CHANGE START]` is confirmed yet. Do not duplicate or set IN_PROGRESS until delivered and claimed.
 **Role sponsor:** Global Driver / Product Value Owner  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
