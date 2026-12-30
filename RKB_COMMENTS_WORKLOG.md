@@ -7409,3 +7409,12 @@ Recurring comments window/job: `8f894e54-38ff-417f-88f5-0f1604c63461`. Active Sl
 - Scope of attempt #8: only transplant accepted PG-008 request-local stage timing pass-through into Main 154177798 embedded CLI and add one success + partial TimeoutError regression; timeout stays 2.0s, ≤+8 net production LOC, metadata byte-identical. No child push/run/provider/SQL/DB/Dataset/VK mutation/PR/merge/deployment. Sponsor owns candidate review and any later Main runtime acceptance.
 
 No product-code change, focused test run, Notebook push/run, provider, SQL/DB/Dataset/VK mutation or deployment occurred in this parent window. Main remains last known terminal /42 `cycle_complete`; the same-turn actual passage/source/page/provenance acceptance is still missing. Product outcome remains open: `goal_done=false`.
+
+
+
+## 2026-12-30T23:23Z — INT-001 attempt #8 delivery, child claim and lifecycle transition
+
+- Launcher job `bae1321f-e4e9-4792-8a31-a28a8ae8b54f` progressed from local claimed/not_started to SENT / execution=started / model_status=started at `2026-12-30T23:21:42.908Z`, chat `6b3591fa-7394-83eb-9c1b-5b88af35a524`; parent `chatgpt_report(started)` confirmed.
+- Executor-only child task claim Slack `1798672969.409899`, CHANGE START `1798672971.016659`; exclusive workspace `src_8e6e04ac573a78dc28a52735`, exact base `c2d52285c6fd0451ee90439fc83715fe0091a78c`. At first report, child was checking the exact handoff before Main /42 read-only pull; no edit or Kaggle run/push yet.
+- Registry default-main lifecycle moved READY → DISPATCHED after confirmed delivery (commit `e959fc939553e521f0e1b954a2c32fb3dedc9ef7`, blob `fc7ab8cae718cb492ff8b7207f986f5b9273ffd1`), then DISPATCHED → IN_PROGRESS only after the child's task-specific claim/start (commit `9158f35afd2b24787bde6da2826a1115358c9eae`, blob `610aa397aede7a67a4bfe367bb2b9ad1c255dba8`).
+- Current Handoff first override was refreshed in commit `72a1434f8497624f5797d9841cfe7e71f14741d9`, blob `1534c13b1e7f18c5c18937b7feb048f9d14cd720`. This packet addendum records stale #6 takeover, #7 UNKNOWN and #8 active child. No Main runtime/product acceptance yet, `goal_done=false`.
