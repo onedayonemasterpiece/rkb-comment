@@ -4,7 +4,7 @@
 
 ## CURRENT WINDOW CONTRACT — 2026-12-30 — task census, role value and runtime evidence
 
-Every recurring `rkb-comments` window runs on a 12-minute cadence and selects exactly ONE primary mode (XOR):
+Every recurring `rkb-comments` window runs on a 10-minute cadence and selects exactly ONE primary mode per window (XOR):
 - **TASK MODE (default):** enumerate every nonterminal row in this registry, read the highest-priority actionable packet (P0 → P1 → P2; dependencies and age break ties), then execute/continue/reconcile/accept that existing task. Do not substitute a role discussion or a status report for task progress.
 - **ROLE REVIEW MODE:** use only when no existing task is actionable (remaining tasks have a live owner or a concrete external blocker). Review one least-covered role and its whole product slice, test assumptions, identify missing decomposition, and register all justified child tasks. Do not combine a broad role audit with TASK MODE in one window.
 
@@ -163,7 +163,7 @@ Execution modes are shown per row: RKB-PG-001 and RKB-MAIN-001 are recurring-goa
 
 The four existing roles (Global Driver, PG Steward, FIOO, FQO) remain independent rotating result owners with their existing scopes, Slack liveness/takeover/handoff/focus-rotation/review rules. The registry does not replace their ownership record. Each packet names its role sponsor; a delegated executor owns only the specified task/write scope. The sponsor remains accountable for integration and acceptance.
 
-The 12-minute recurring goal is task-first: advance the highest-priority actionable pre-existing registry task; use ROLE REVIEW only when none is actionable. A role review examines one least-covered product slice, decomposes justified gaps and uses the existing one-shot Launcher flow for newly created implementation children. The window must still make a concrete productive advance. Do not create permanent lanes per ticket. Analysis-only investigations remain executable by recurring-goal windows unless separately delegated.
+The 10-minute recurring goal is task-first: advance the highest-priority actionable pre-existing registry task; use ROLE REVIEW only when none is actionable. A role review examines one least-covered product slice, decomposes justified gaps and uses the existing one-shot Launcher flow for newly created implementation children. The window must still make a concrete productive advance. Do not create permanent lanes per ticket. Analysis-only investigations remain executable by recurring-goal windows unless separately delegated.
 
 ## Active P0 tasks
 
@@ -228,7 +228,7 @@ The registry is a work index, not a holding pen. Each recurring window has an ex
 - If delivery is confirmed `sent` but the model has not started, retain the exact job and reconcile; do not duplicate. If proven `blocked/expired/failed` before delivery, preserve IDs, correct the exact cause, return to `READY` and start a new one-shot; do not self-execute as substitute.
 - A task-specific Slack claim/heartbeat older than 5 minutes is takeover-eligible. Reconcile the external operation and continue the existing worktree; never restart the work from a fresh checkout just because its previous window ended.
 - `VERIFY` requires sponsor acceptance work. `BLOCKED` requires a concrete blocker, the next observable condition and a safe disjoint task while waiting.
-- No actionable nonterminal task should survive a complete 12-minute goal cycle without substantive progress or exact disposition. This applies to READY, DISPATCHED/UNKNOWN, IN_PROGRESS, VERIFY and BLOCKED—not only to dispatch rows. Record the exact owner, evidence, blocker and next action; do not silently defer or mark complete from delivery alone.
+- No actionable nonterminal task should survive a complete 10-minute goal cycle without substantive progress or exact disposition. This applies to READY, DISPATCHED/UNKNOWN, IN_PROGRESS, VERIFY and BLOCKED—not only to dispatch rows. Record the exact owner, evidence, blocker and next action; do not silently defer or mark complete from delivery alone.
 - Every window reports one of: implementation/test result; investigation result with evidence; verified runtime delivery/readback; acceptance result; or precise blocker plus the next executable action. A status scan or plan alone is not progress.
 
 ## Completion rule
@@ -236,3 +236,6 @@ The registry is a work index, not a holding pen. Each recurring window has an ex
 A task is `DONE` only when its packet's full acceptance criteria are backed by exact implementation/evidence, tests where applicable, provider/operation receipts and real readback. An investigation may close as `NO_CHANGE` only with evidence. A plan, handoff, documentation-only change, local test pass, build, provider `COMPLETE` or pushed version alone is not enough.
 
 The registry keeps all open tasks and a permanent compact resolved-problem index; never remove a terminal row merely because it is old. Append detailed measurements/chronology to `RKB_COMMENTS_WORKLOG.md`; keep the active cross-task override in `RKB_COMMENTS_HANDOFF.md`. Do not duplicate the complete history in the index.
+
+
+Mode selection is per window, not a global lock. Different windows may hold different roles and advance disjoint tasks in parallel; preserve existing five-minute liveness/takeover and one-writer protection only for genuinely overlapping files, kernels or external side effects. Do not serialize unrelated roles.
