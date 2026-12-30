@@ -20,7 +20,7 @@ Reuse Main's existing candidate, SQLite/checkpoint and outbox schema before addi
 
 ## Acceptance
 
-Fresh Main run advances monitor/crawler and produces persisted screening decisions for positive, negative, uncertain and unavailable-provider cases; every decision links to exact source, real RKB passages or explicit abstain/error; deterministic ranking; UR-025 unchanged; item-level failure isolation; output readback proves freshness/correlation; DB/VK writes 0.
+Fresh run in the PIPE-001-selected final kernel advances monitor/crawler and produces persisted screening decisions for positive, negative, uncertain and unavailable-provider cases; every decision links to exact source, real RKB passages or explicit abstain/error; deterministic ranking; UR-025 unchanged; item-level failure isolation; output readback proves freshness/correlation; DB/VK writes 0.
 
 ## Closure
 
