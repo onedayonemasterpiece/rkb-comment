@@ -159,6 +159,31 @@ OWNER-GATE VALIDATION / AUTONOMOUS ENGINEERING DECISIONS: Never accept an `owner
 
 ---
 
+### Review update — 2026-12-30 — H2 and H3 post-change evidence
+
+#### H2 / ORG-002 — current window assessment
+
+**Disposition remains INCONCLUSIVE / PENDING; no executor-prompt change.** The three newly completed task-goal windows are `5807f960-a950-4f92-8619-514586b5b1e7`, `6467ba9d-bc38-409f-a652-ec5a6455268d` and `a3e3fa9b-93c5-453f-98bc-076b547a28c0`. Their exact task results are Slack `1798634919.492079`, `1798635305.976989` and `1798635606.872339` respectively.
+
+- Job 5807 selected RKB-EXP-003 because METRIC-001 evidence was fresh, INT-001 remained behind the then-recorded runtime/input decision gate, FIOO-005 lacked target-specific eligible runtime/controller evidence, EXP-001 shared the absent corpus prerequisite, and VK-001 lacked a verified positive locator and authorized reader. EXP-003 was the only concrete action shown to pass ownership and immediate executability. Outcome: EVIDENCE_ADVANCE, packet commit `c5e7a3822b8ac41a4ad1501171042f692b78e260` / blob `14c486c326db30975653eea181370b76ed584418`.
+- Job 6467 completed metadata-only Library root pagination for EXP-003 (20 pages / 3,890 entries, no continuation cursor, no qualifying export). METRIC-001 sponsor disposition was independently claimed by Global Driver at Slack `1798634964.849209`, essentially concurrent with the EXP-003 claim `1798634962.383619`; it is not shown to have been an unowned alternative. INT-001/FIOO-005 remained behind runtime/input evidence gates and EXP-001 shared the same corpus prerequisite. Outcome: EVIDENCE_ADVANCE, packet commit `a496c0941151de25f9a5f0debb98ba55e036fc3f` / fetch-back blob `7ed236aba572c0a1267ad4a7ed81f3ac028c33ec`.
+- Job a3e3 made no task claim and changed no artifact; it reported no candidate passed both gates. Its INT-001 owner-gate handling is separately relevant to H3, but it does not demonstrate a second executable H2 candidate. Outcome: HANDOFF_ONLY.
+- Across the newly reviewed decisions, no materially different higher-value root was proven safe, unowned and executable at the same decision point. No dependency gate was removed and no downstream task/agent became newly actionable.
+
+Cumulative review now covers 10 completed post-H1 task-goal windows, while **qualifying H2 two-or-more-executable-candidate decision points remain 0/3**. The latest candidate reconstructions do not support a selector defect: the corpus was the only demonstrated executable branch in the EXP-003 windows, and the final-runtime/source-input and target-specific provider evidence remained gates. Continue the formal exposure test; if three real decision points do not emerge, close H2 as INCONCLUSIVE. H3 evidence below is not counted as H2 exposure. Do not encode Pareto language in the executor prompt on this evidence.
+
+#### H3 / ORG-003 — first completed post-change counterexample
+
+**Status remains PENDING / INCONCLUSIVE; saved prompt unchanged.** The H3 instruction was persisted/read back at `2026-12-30T12:51:15.637Z`. Task-goal job `a3e3fa9b-93c5-453f-98bc-076b547a28c0` began at `2026-12-30T12:56:31.436Z` and finished at `2026-12-30T13:00:16.502Z`, so it is one completed post-change exposure. Its result (Slack `1798635606.872339`) still treated INT-001 as unexecutable pending the Product Value Owner's kernel choice, and did not investigate Main `154177798` as the default technical target or qualify compatible source/Notebook/Dataset pins. This is a counterexample to the predicted H3 decision behavior, not yet proof that the applied instruction systematically fails.
+
+The current main Product Completion Plan G3 and INT-001 packet still encode explicit owner kernel selection as a prerequisite; current INT-001 remains DRAFT. That canonical product-document mismatch is not something this review may edit. The executor's H3 rule instead requires it to validate the alleged owner boundary against the owner-defined contract, investigate the Main-first default and exact pins, and preserve genuine safety/access/credential/one-writer/acceptance gates.
+
+A subsequent claim at Slack `1798636083.122759` belongs to active job `f80f9a7c-174a-45fd-b429-63adad505c02` and selects INT-001 for read-only Main input qualification. It explicitly references Main as the default and does not propose premature READY or runtime execution. This is a provisional positive exposure only: the Launcher snapshot at `2026-12-30T13:13:44.021Z` still showed the job active, so it is INCOMPLETE and cannot offset or resolve the a3e3 counterexample.
+
+H3 therefore has **one completed post-change exposure/counterexample** and one additional active, unscored exposure; the protocol requires at least three completed windows and three genuine exposures. Keep the patch pending, make no further prompt edit, and decide retention/narrowing only after the remaining completed observations and graph effects are available. No unsafe operation, policy bypass or false product acceptance was evidenced in this increment.
+
+---
+
 ## Watchlist — not yet systemic issues
 
 | Signal | Why monitor | Do not change until |
