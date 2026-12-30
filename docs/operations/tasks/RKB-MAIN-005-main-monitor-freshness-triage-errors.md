@@ -74,3 +74,47 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 - Current Global Driver window/job: `b66e376b-3be9-4224-af48-6f508a34a06a`; START Slack `1798589729.312769`; its recorded readback/result is Slack `1798589949.786089`.
 - Additional official same-kernel read-only readback in the owner-requested gap review is recorded in Slack `1798590223.393039` and above; it reproduced the same five output timestamps and inner run identity.
 - This is investigation-only continuity. No implementation executor, Main/PG Notebook edit, Kaggle push/run/cancel, Dataset/DB/SQL mutation, provider request, secret/controller change, VK write, PR merge or deployment was performed by this review.
+
+
+## 2026-12-30 — terminal investigation result (NO_CHANGE for Main monitor code)
+
+**Disposition.** `RKB-MAIN-005=NO_CHANGE` for the Main monitor/crawler code scope. The Main output is stale because no later run/output is evidenced and there is no qualified, working RKB integration candidate to launch. The eight post-level errors are explained by the existing per-item OpenCode free-quota exhaustion handling; they are not eight crawler failures. The separate Main→PG-Lab integration boundary remains OPEN under the already registered `RKB-PIPE-001`. This disposition does not close Main product acceptance or the overall goal.
+
+### Exact classification of all eight post triage errors
+
+Source: existing output bundle `.devcoveer/runtime-tmp/main-outputs-readonly-20261230T0153EET/triage-audit.json`, SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd` (8, `triage_error` records); matching `run-receipt.json`, SHA-256 `ddd2e93ce5964ec302ec6cdd2694961e20577205378242cf87df1a68ad18f4f3`.
+
+| # | VK owner_id / post_id | Source type | Exact permalink | Triage reason |
+|---:|---|---|---|---|
+| 1 | -223375606 / 3479 | guide_project | https://vk.com/wall-223375606_3479 | `provider_free_limit` |
+| 2 | 2515139 / 6081 | guide_personal | https://vk.com/wall2515139_6081 | `provider_free_limit` |
+| 3 | -224363824 / 6198 | organization_with_tours | https://vk.com/wall-224363824_6198 | `provider_free_limit` |
+| 4 | 2731822 / 394 | guide_personal | https://vk.com/wall2731822_394 | `provider_free_limit` |
+| 5 | -224486371 / 68 | guide_project | https://vk.com/wall-224486371_68 | `provider_free_limit` |
+| 6 | 3028347 / 3933 | guide_personal | https://vk.com/wall3028347_3933 | `provider_free_limit` |
+| 7 | -224493080 / 696 | organization_with_tours | https://vk.com/wall-224493080_696 | `provider_free_limit` |
+| 8 | 3090615 / 6897 | guide_personal | https://vk.com/wall3090615_6897 | `provider_free_limit` |
+
+Every record has `decision=triage_error`, `reason=provider_free_limit`, and `retry_after_ms=null`. The physical model-attempt ledger totals 48 attempts: 39 `inference_ok`, 9 `provider_free_limit`; task types were 29 post and 19 source attempts. Therefore there are 8 logical post errors and 9 physical quota rejections; these counts must not be conflated. The separate source-triage counters show **0 profile errors / 13 profile sample attempts** and **0 community errors / 6 community sample attempts**. The run did not record VK rate limiting (`vk_rate_limited=false`). No timeout, invalid JSON, schema, RKB CLI or PostgreSQL error is identified as the cause of these eight rows.
+
+### Crawler progress, independent of post screening
+
+The same run completed 28 monitored wall pages and fetched 2,512 wall items (37 skipped). Crawler sampling fetched 90 posts (60 profile + 30 community) and assessed 19 source samples (7 exclude / 3 include / 9 review; zero source triage errors). Monitored source counts advanced communities 137→139 and profiles 103→104. Pending candidate queue moved 50→54. This disproves the hypothesis that the crawler as a whole stopped: wall collection and source sampling progressed; quota exhaustion affected post screening items.
+
+RKB evidence was a separate gap in the same run: 20 queries planned, **0 actual RKB CLI search requests**, 0 OpenCode RKB-evidence model attempts; screening status counts were `not_applicable=9`, `not_recorded=8`, `not_searchable=1`, `unavailable=10`. The `unavailable` group is recorded as `local_rkb_reader_not_bound`, not a failed PostgreSQL search. The 8 quota-rejected rows and the 10 unavailable RKB-screening rows are separate categories.
+
+### Current Main executable artifact and integration boundary
+
+- Current pulled Main Notebook: `rkb-vk-comments-monitor.ipynb`, SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`, 282,422 bytes; current metadata file SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`.
+- The Notebook has six cells. Its existing `run_opencode_rkb_screening()` checks `globals().get("RKB_LOCAL_SEARCH")` and returns `unavailable / local_rkb_reader_not_bound` when it is not callable; this is the exact current root for that status. The cell config sets a clean signed-out OpenCode HOME/workdir but does not register `rkb-search`, `tool.transform` or `RKB_PG_SEARCH_CLI`. Complete file searches found no such plugin/tool/CLI binding.
+- Main kernel metadata has `kernel_sources=[]` and no `zigomaro/rkb-pg-checkpoints` Dataset input. The latest Dataset-backed PostgreSQL/CLI and accepted OpenCode v2.7.0 same-turn proof belong to the separate PG Lab kernel `155273942`; they do not prove that the Main kernel shares its process, filesystem, socket or mounted database.
+- Main-004 remains supporting code only: PR #12 is OPEN/non-draft/unmerged at head `b30f61de30f94c252bd37225432c92ee47c5179f`, base SHA `aef2f6034a51048db47b4c85efad8574e5a92d71`, mergeable=false, exactly three plugin/test/fixture paths. Its native plugin spawns a local CLI child, but Main has no `scripts/production/rkb_pg_search_cli.py`. The only file under Main's current `scripts/production` is the old `rkb_opencode_mcp_server.py` MCP prototype, which is not an allowed integration route and is not the shared CLI.
+- Consequently, porting PR #12's plugin alone into Main would still leave its required CLI child/data plane absent. Adding a local PG instance/Dataset consumer, copying the DB/CLI bundle, using Main `kernel_sources`, or creating an MCP/HTTP/cross-kernel bridge would contradict current owner boundaries. No evidence of an already supported Main→PG-Lab handoff was found in the current Main Notebook/metadata or project source inspected here.
+
+### Conclusion and next action
+
+No Main Notebook code child or push/run is justified by this investigation. The crawler already progresses; all eight classified post errors are existing item-local free-quota outcomes; and the RKB screening gap cannot be fixed by a Main-only plugin port while the shared CLI/database remain in the separate PG Lab kernel. A no-op push/run would leave the exact blocker unchanged.
+
+The actual unresolved integration decision is already covered by `RKB-PIPE-001`, requirement 15: identify the *existing supported* Main-kernel → PG-Lab artifact/handoff and its identity/freshness/completeness/failure semantics, without assuming shared runtime resources and without inventing a transport. That task's exact original Launcher job `45f253a2-22a3-490e-b218-bb7a54dfd1a7` remains `needs_review` / execution UNKNOWN / no chat ID; it must not be resent or blindly continued. The next Global Driver action is to continue the existing PIPE-001 investigation from that attempt's exact evidence and determine whether an already supported handoff exists. Until that is established, Main remains **BLOCKED / not RUN-READY** for same-turn RKB integration and must not be pushed unchanged.
+
+**Safety/result:** no Notebook, kernel, Dataset, DB, SQL, provider, credential, controller, VK or PR mutation; no provider request, test pass or runtime acceptance claimed. Main-005 is closed as an evidence-backed `NO_CHANGE` investigation only; `goal_done=false`.
