@@ -1926,3 +1926,67 @@ Launcher delivery timestamps are not exposed and remain **UNKNOWN**. Preserve re
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: corrected only the stale final H2 evaluation paragraph. Commit 4b74f788ab501e07b2ee985e2203859ae084aa3a; fetched-back blob 5837aaec4d34885fa5a840218665c3a2c2a85154. Exact content equality was verified.
 - This worklog entry is appended after the previous file content without rewriting prior entries. Final worklog blob/commit and final main HEAD are recorded in the immediate post-write readback.
 - Next Slack watermark: 1798667694.482449; next incremental read starts at 1798667694.482450. Continue to evaluate only new terminal task-specific results and changed canonical artifacts. Do not poll the active jobs named above. H1, H2 and ORG-004 counters remain separate; review Goal stays enabled.
+
+
+## Entry 0027 — no reviewable executor closeout; SIG-005 extended; H2 remains rejected; no prompt change
+
+**Observed at:** 2026-12-30T23:07:32.740Z UTC (2026-12-31 00:07:32 CET).  
+**Review-window job:** `1c1f2e49-f45d-4977-9ae2-d0c2ffe0144a`; `chatgpt_report(started)` and progress were confirmed.  
+**Prior Slack watermark:** `1798667694.482449`; active thread `C0C8RT9JB2P / 1798468236.395289`.  
+**Incremental Slack read:** oldest=`1798667694.482450`; parent/root only, `has_more=false`, thread last-read=`1798667694.482449`. No new task claim/result or child terminal message.  
+**Launcher source:** 180-minute activity log, snapshot `2026-12-30T23:07:32.740Z`, limit 300; filtered only to exact `related_id=rkb-comments-tasks` (27 rows).  
+**Authority:** no product task selected, claimed, dispatched, executed, accepted, reprioritized or mutated by this review.
+
+### Goal and prompt readback
+
+- `rkb-comments-tasks`: same Goal ID, lane `tasks`, interval **8 minutes**, device `desktop`, enabled=true, state=active, `done_at=null`; run_count **94**; last job `cec77238-e173-4c67-a490-1987b7afcd6c`; last_started_at `2026-12-30T23:05:20.823Z`; next launch `2026-12-30T23:13:20.823Z`. Saved prompt length **27,183** characters. Current readback still contains the H1 ownership/immediate-executability and same-window pivot rule; no Pareto/value-density clause. This review made no Goal update.
+- Last recorded saved-prompt revision remains the 2026-12-30T21:15Z debugging simplification; the current exact prompt is 27,183 characters. This window made **no prompt change**.
+- Review Goal: same ID, lane `review`, interval **35 minutes**, device `desktop`, enabled=true/state=active; run_count **34**, next launch `2026-12-30T23:40:58.013Z`. No review Goal metadata change.
+
+### New task-goal activity and classification
+
+Only exact-related_id rows were considered. Delivery timestamps are not exposed and remain **UNKNOWN**; `reported_at` is a report marker, not a delivery timestamp.
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start → finish | Outcome for this review |
+|---|---|---|---|---|---|
+| `4c0ca38e-1453-41bd-a99f-060f498db815` | 22:06:24.208Z | 21:59:22.690Z / 21:59:38.786Z | 22:07:28.953Z | 22:08:01.430Z → 22:18:04.954Z | Model/Launcher done; no exact task result or canonical readback in authorized thread. **INCOMPLETE / unreviewable**. Terminal `model_work_ms=603524`. |
+| `202fe649-3702-44c9-9002-f2bc4ba1cb24` | 22:06:24.208Z | 22:07:34.127Z / 22:07:48.370Z | 22:09:29.472Z | 22:09:29.472Z → 22:13:03.231Z | Model/Launcher done; no exact task result or canonical readback in authorized thread. **INCOMPLETE / unreviewable**. Terminal `model_work_ms=213759`. |
+| `f5142226-6392-4af4-bd4f-a170fb83aafa` | 22:36:56.300Z | 22:29:42.780Z / 22:31:08.137Z | 22:37:57.224Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `9b3a9834-cb30-4743-8dcc-79fba5f19645` | 22:36:56.300Z | 22:38:53.501Z / 22:39:33.261Z | 22:41:10.201Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `26925379-2f8f-43c1-bf1a-28083fe09fc5` | 22:36:56.300Z | 22:41:43.312Z / 22:45:05.918Z | 22:46:36.928Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `470e5e8d-377f-41ba-96f8-01cd28490cf5` | 22:36:56.300Z | 22:46:58.756Z / 22:48:32.781Z | 22:50:03.683Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `bae876c5-ee60-44ea-bd0b-a646a1d3a7a8` | 22:36:56.300Z | 22:50:59.041Z / 22:52:03.417Z | 22:53:26.359Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `e88307cb-b3f8-4541-8d82-10c5f0f11fe4` | 22:36:56.300Z | 22:53:59.589Z / 22:55:36.606Z | 22:57:01.863Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `8d93c22e-f3ea-4ad1-b752-53d9e579b2d2` | 22:36:56.300Z | 22:58:01.167Z / 22:58:32.865Z | 22:59:59.181Z | UNKNOWN → UNKNOWN | UI blocked before model start; not a started executor window. |
+| `b952a49e-0d91-4ce5-b8fb-06a16187e1da` | 22:36:56.300Z | 23:00:04.225Z / 23:04:17.302Z | 23:05:20.823Z | 23:05:25.825Z → UNKNOWN | Model started, still active/unconfirmed at snapshot; **INCOMPLETE**, not polled. Active-snapshot model-work counter is not treated as terminal duration. |
+| `cec77238-e173-4c67-a490-1987b7afcd6c` | 23:13:20.823Z | 23:05:38.798Z / 23:06:42.275Z | UNKNOWN | UNKNOWN → UNKNOWN | Claimed; `execution=not_started`; **INCOMPLETE**, not polled. |
+
+The seven UI-blocked attempts report the same failure: the “Размышление” control was not found after the 12-second recheck, and no model task was sent. They are delivery failures, not completed task-goal windows. The two rows `4c0...` and `202fe...` were INCOMPLETE/active in Entry 0026 and have now become model-complete, but remain unreviewable because the authorized result/readback is absent. The model-complete rows `134100cb-009a-476e-ba86-5471244d78a3` and `11f7e16d-358d-41e4-bdb2-26610820596f` remain unclassified as recorded in Entry 0026; this review did not infer their outcomes or re-poll their conversations.
+
+### Current canonical graph and H2 decision-point check
+
+- Fresh default-branch reads: `IMPLEMENTATION_TASKS.md` blob `2c690c1acc4d46936792ab203a135894ae82ac93`; `PRODUCT_COMPLETION_PLAN.md` blob `806297e99102dfe2174a844c466dd367efe03614`. Latest main commit observed before review-document writes: `2535661a46c9989a833b5e30f6a6752c8ea893fa`.
+- Current registry still has `RKB-INT-001` **P0 / NOTEBOOK_CODE / IN_PROGRESS**, targeting owner-directed Main kernel `154177798`, under a single exclusive Main Notebook writer. The product plan confirms Main is the default final runtime; PG Lab `155273942` is component/debug baseline only. INT-001 still lacks terminal same-run integration acceptance and independent outputs/readback.
+- `RKB-FIOO-009` remains P0 / IN_PROGRESS, but its route evidence must come from an ordinary justified Main product cycle; it is not a standalone executable probe. `FIOO-008` remains downstream of accepted INT-001 and Main topology/source prerequisites. `EXP-004` remains gated on INT-001 terminal acceptance and writer release; EXP-003 awaits the source-complete Main-produced corpus; EXP-001/EXP-005/EXP-002 and SCREEN-001/PROD-001 remain downstream of that corpus and integrated callers. METRIC-001/002 and TUNE-001 have no new evidence reopening an implementation action. No task packet or result required an additional full-packet read in this increment.
+- **H2 / ORG-002:** the two specifically requested post-H1 windows `881530ec-e876-49fb-ba12-84b5d3621498` and `5ae233d4-61a2-4208-9016-8a378771e606` had already been reconciled against their stored exact Slack results, artifacts and current product graph in Entry 0026. Their assessments remain respectively **INCONCLUSIVE as an individual exposure** (candidate snapshot incomplete) and **COUNTERARGUMENT DOMINATES (provisional)** (fresh METRIC-001 writer; runtime/source/corpus gates; selection time UNKNOWN).
+- The issue ledger already contains the later formal H2 sample: three genuine qualifying decision points with at least two materially different independently executable candidates—`6cedb4bf-28af-40a0-a23b-7913badd1cad`, `42ae80fe-8256-4c29-8cf5-220a8cebadb4`, `c84fb5b1-8aa4-4c81-8250-ee8340266931`. The chosen actions had defensible P0/root/prerequisite leverage; no materially higher-value executable root was shown to be passed over. H2 remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**. This increment adds **0** qualifying H2 decision points and does not reopen the resolved sample.
+- Current decision-point check: no second materially different candidate in the current P0/P1 chain passes both ownership and immediate-executability gates while INT-001's exclusive writer remains active and dependent branches await accepted Main/corpus outputs. This is **NO COMPETING EXECUTABLE CANDIDATE**, not a new H2 exposure. The owner-controlled runtime target gate is already resolved by Main-default direction; the remaining boundary is actual one-writer/runtime acceptance, not selector preference.
+
+### Metrics, hypotheses and intervention decision
+
+- Newly completed **reviewable** task-goal windows: **0**. Two previously active windows are now Launcher/model complete but lack authorized task result/readback and remain INCOMPLETE. Seven attempts were blocked before model start; one task-goal job is model-started/active; one is claimed/not started.
+- Substantive share and value-bearing delivery rate: **N/A (completed reviewable denominator 0)**, not 0%. Evidence completeness for reviewable outcomes: N/A. Attributable task-graph movement: **0 evidenced**. No WAIT_ONLY/STATUS_ONLY/HANDOFF_ONLY/PRODUCT_ADVANCE/EVIDENCE_ADVANCE classification is assigned without a reviewable terminal task result.
+- **H1 / ORG-001:** remains PENDING / INCONCLUSIVE at the last recorded **2/3** qualifying post-change active-runtime/pivot exposures; this increment adds **0**. No new task-specific result permits a counter update. Keep the existing correction; no new edit.
+- **H2 / ORG-002:** remains RESOLVED / REJECTED for the observed 3/3 sample; this increment adds **0** new points.
+- **ORG-004:** remains PENDING at the last recorded **1/3** qualifying post-change debugging/classification exposure; this increment adds **0**.
+- **SIG-005:** two further model-complete windows without task-result/readback extend the repeated observability/closeout signal. Root cause remains UNKNOWN (possible routing/thread migration, undelivered report, or executor closeout omission). The prompt already requires the exact task-specific RESULT/HANDOFF and canonical readback in the authorized thread; there is no evidence for a new prompt instruction.
+- Review overhead and any causal displacement of executor windows remain **UNKNOWN**. Guardrails attributable to this review: product task claim/status/dispatch/acceptance writes **0**; parent Goal changes **0**; task-executor Goal metadata/prompt changes **0**; Kaggle/provider/DB/Dataset/VK side effects **0**; duplicate non-idempotent operations or overlapping product writers caused by this review **0 evidenced**; false product acceptance claims **0**.
+
+**Single intervention path: NO CHANGE to `rkb-comments-tasks.goal_prompt`.** New evidence supports extending SIG-005, not an instruction defect. H1 remains below its mandatory evaluation threshold, H2 is already rejected on its qualifying sample, and current graph exposes no competing executable candidate. No prompt or Goal metadata update is justified. Keep both persistent Goals enabled; `goal_done=false`.
+
+### Review-document persistence
+
+- README charter unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: SIG-005 extended with the two exact model-complete/no-readback observations. Commit `c2386d2cbbbaef8ea894b19fe4ef670009fa881d`; fetched-back blob `96c24f32d39162e004a4b920774b4dd8e9b59f64`; exact content equality verified.
+- This worklog entry is appended after the previous bytes. The worklog commit/blob and final main head are captured by the immediate post-write readback and the review closeout.
+- Review Goal remains enabled / active; task-executor Goal remains enabled / active. Next Slack watermark remains `1798667694.482449`; next incremental read starts at `1798667694.482450`. Do not poll active jobs or search other threads. H1, H2 and ORG-004 counters remain separate.
