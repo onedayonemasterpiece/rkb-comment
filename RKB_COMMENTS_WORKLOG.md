@@ -6476,3 +6476,50 @@ These are five independent read-only executor scopes on desktop/Mayak. They do n
 - `RKB-VK-001` independently concluded that no currently evidenced route reads a complete public-post comment thread with exact native identities and pagination. DRAFT-001 therefore remains BLOCKED until one real target `verified_post` plus an identity-preserving nested-comment read receipt is available; then run the read-only export test with real RKB evidence and assert zero VK writer calls. Do not fabricate posts, comments, drafts or citations.
 - No code, Notebook, runtime, Dataset, database, provider, VK, PR, merge or deployment mutation was performed. No Kaggle push/run or paid inference. Main remains BLOCKED / not RUN-READY for a fresh unified-product delivery; the last evidenced monitor run is v37 and not a product acceptance.
 - Product goal remains `goal_done=false`.
+
+---
+
+## Window result — 2026-12-30 — reverse-plan product chain and defer final kernel selection
+
+**Window:** direct recurring-goal continuation; no Launcher job_id supplied. Role: Global Driver / Product Value Owner only. START/CHANGE START Slack 1798625876.428089; substantive heartbeat 1798626584.873739. No PG Steward, FIOO or FQO role takeover. Product goal remains goal_done=false.
+
+### Backward-planned end result
+
+The production result is a review-only system that, during normal monitoring cycles, produces an auditable positive/negative/uncertain shortlist and two distinct review artifacts: a proposed comment for a qualified original post, and a proposed reply to one exact existing comment/thread. Each carries original/native IDs, permalink/timestamp, actual RKB excerpts/passages/source IDs/printed pages/provenance, model/route, uncertainty and abstention. VK publication and database writes remain zero.
+
+The product's required native callers remain exactly OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent, each using the same provider-neutral RKB CLI and returning actual evidence into its own model turn. Gemini/Gemma use the existing shared controller only.
+
+### Architecture and dependency finding
+
+- PIPE-001's read-only synthesis in the active Slack thread (synthesis 1798624779.196959, pinned stage contract 1798624814.964459) confirms one integrated final product/runtime, not a permanent two-kernel handoff. PG Lab 155273942 is temporary parallel debug/acceleration; Main 154177798 is the natural first candidate because it owns the monitor.
+- Critical unresolved decision: the exact final kernel ID remains UNKNOWN / unpinned. Neither Main 154177798 nor PG Lab 155273942 is silently accepted as the final target. The PIPE-001 sponsor must record the kernel and why it can run monitor/crawler + latest Dataset PostgreSQL read-only + shared CLI + three native callers in one process/runtime.
+- RKB-INT-001 is the new P0 NOTEBOOK_CODE convergence packet, DRAFT until that target decision and exact runtime/source pins exist. It requires a changed Notebook in the chosen kernel, official Kaggle push, terminal run, actual in-Kaggle debugging, and same-run output/checkpoint readback. The first candidate to assess is Main 154177798; no final-kernel decision is claimed.
+- RKB-PIPE-002 remains DRAFT / HELD / NOT READY, not SUPERSEDED yet. Do not dispatch/implement its old Main→PG-Lab transfer. After PIPE-001 sponsor reconciliation, if single-runtime convergence is formally accepted, close it as SUPERSEDED and point to INT-001. No speculative bridge, HTTP/MCP/socket, kernel_sources, second DB/CLI/controller, queue, daemon or service.
+- Downstream dependencies now converge on the selected final runtime: FIOO-008 (live Gemini/Gemma), EXP-002 (same-corpus paired calibration), SCREEN-001 (ranked recall-first shortlist), VK-002 (conditional comment/thread reads), DRAFT-002 (post and exact-comment reply drafts), then PROD-001 (repeatability). EXP-001/003, VK-001 and DRAFT-001 remain blocked on distinct owner-provided corpus/identity-preserving read inputs. Their blockers are not replaced by more planning.
+- PG-001 remains DONE for the temporary PG Lab baseline (Dataset-direct read-only PostgreSQL, shared CLI, 3 RU/DE/EN searches, 9 real passages; bounded recall limitation result_incomplete=true). It is not final integrated product acceptance.
+- FIOO-001/005 still have shared-controller/runtime-eligibility UNKNOWNs; six keys are owner-confirmed present. Do not re-read denied PG-Lab surfaces or make provider calls before FIOO sponsor has evidence for the selected runtime.
+- VK-001 remains blocked on a proven exact verified_post locator and authorized identity-preserving nested-comment read; EXP-001/003 remain blocked on admissible target-group original-post corpus (0/30–50); DRAFT-001 remains blocked on exact post/comment input fixture. No fabricated data or drafts.
+
+### Canonical default-main writes and readback pins
+
+All changes below are in onedayonemasterpiece/rkb-comment default branch main, not a feature branch:
+
+- New docs/operations/tasks/RKB-INT-001-single-runtime-main-dataset-cli-convergence.md: final blob 4d8fa0530111dcd79b6726fa045f669949752f11; final file update commit dfa0fe641e1a42ea1d139213df1b10ccb3f453e6. Packet is DRAFT; runtime kernel unpinned; Main is a candidate to assess, not an accepted decision.
+- docs/operations/PRODUCT_COMPLETION_PLAN.md: final blob 72118f8581d1d2cdc4eff393687c8371975cc4a9; commit a1342e40e4c2ca3c7c5cffa3698059d02d723efe. Reverse gates and dependency graph are tied to the PIPE-001-selected runtime; PIPE-002 explicitly HELD.
+- docs/operations/IMPLEMENTATION_TASKS.md: final blob 167c82462c0703d69872ecaf9d4282e13482c81c; commit 9303d737b36fba8987f461b11ac3a04184928745. RKB-INT-001 is registered DRAFT/P0; PIPE-002 DRAFT/HELD; FIOO-008 and EXP-002 target selection is sponsor-owned; downstream rows point to the selected runtime. MAIN-005 no longer makes a cross-kernel handoff a prerequisite.
+- docs/operations/tasks/RKB-PIPE-002-main-to-pg-lab-supported-handoff.md: final blob 3070ff029ef5213656e4442d7af758ad6858693a; commit 1c1a5877759c05eb223f70573eae2afd0cdc89bf. Top override and internal status both say DRAFT/HELD/NOT READY.
+- docs/operations/tasks/RKB-SCREEN-001-post-screening-shortlist-integration.md: final blob e8098288c28bcd5a88bea079e25b664782403759; commit 20feb05555c2e3a5ae18d049eab48c4bccd5754d.
+- docs/operations/tasks/RKB-VK-002-read-only-post-qualified-comment-scan.md: final blob 72453d81cc0f0de3338fe080be4d6342d0a9c1bd; commit e1497281c8431d9195b252b56e917fc011660f68.
+- docs/operations/tasks/RKB-DRAFT-002-reviewable-comment-and-reply-drafts.md: final blob 7cbdbbe38aaf7cd1926a4ccbd2c35463d022b56b; commit af9e5dd6f52f10b521d9a93bdbfde8092060ecad.
+- docs/operations/tasks/RKB-PROD-001-full-product-kaggle-acceptance.md: final blob d29a3f6b86d5929cfe741aa5f5ee5cae7dda47cf; commit 9ca1b2fbbf39fa454e6fc063ca3670312afea508.
+
+The current first Handoff override at the start of this window is retained as historical prior owner evidence; the next CURRENT OVERRIDE is to record this result and the exact still-open runtime-selection decision. PIPE-001 packet and chat were not modified; EXP/FIOO-owned packets were not edited.
+
+### Kaggle / tests / dispatch
+
+- No executable code or Notebook changed, so no local suite was run.
+- No Kaggle push/run, provider request/reservation/spend, secret read, controller/ACL change, SQL/DB/Dataset mutation, VK read/write, PR update/merge or deployment occurred.
+- All runtime tasks in this chain require real Kaggle execution in the one selected final kernel: changed Notebook SHA, official push receipt, same operation to terminal, debugging actual Kaggle failures, and independent same-run output/checkpoint readback. DevCoveer mock tests remain supporting evidence only.
+- No new Launcher child was started: INT-001 is not READY until PIPE-001 sponsor pins the target; PIPE-001 already has active read-only executor work; other root lines are blocked on specific external evidence/owner inputs. Existing chats/jobs were not duplicated.
+
+**Next action:** PIPE-001 sponsor records the one final kernel ID and evidence/rationale. Then INT-001 can have exact runtime/source pins completed, move to READY, and be dispatched immediately on desktop/Mayak with mandatory real Kaggle debug/run/readback. Until then, keep PIPE-002 held and overall goal open.
