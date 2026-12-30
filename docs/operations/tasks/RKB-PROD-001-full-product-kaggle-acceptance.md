@@ -5,7 +5,7 @@
 **Task type:** RUNTIME_DELIVERY / P0  
 **Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies and operational evidence are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; RUN-001; METRIC-001; TUNE-001 (DONE or evidence-backed NO_CHANGE); all exact source/runtime revisions. DRAFT-001 and DRAFT-002 are SUPERSEDED and are not dependencies.  
+**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; METRIC-001; and TUNE-001 only when a measured parameter hypothesis warrants it (otherwise evidence-backed NO_CHANGE); all exact source/runtime revisions. RKB-RUN-001's repeat-only run series is SUPERSEDED and is not a dependency. DRAFT-001 and DRAFT-002 are SUPERSEDED and are not dependencies.  
 **Target:** one integrated production runtime, with exact kernel ID pinned by PIPE-001 sponsor. Main 154177798 remains the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline only.
 
 ## Outcome
@@ -14,7 +14,7 @@ During normal monitoring the product produces a fresh, durable registry of origi
 
 ## Entry conditions
 
-All core dependencies are accepted with exact source/runtime pins; the latest Dataset is attached and queried read-only inside the PIPE-001-selected kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; the positive candidate registry is persisted and idempotent; VK-001's public read route is authorized; comment reads are gated exclusively by positive candidate entries; real RUN-001 observations, METRIC-001 counter validation and TUNE-001 parameter disposition are accepted.
+All core dependencies are accepted with exact source/runtime pins; the latest Dataset is attached and queried read-only inside the PIPE-001-selected kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; the positive candidate registry is persisted and idempotent; VK-001's public read route is authorized; comment reads are gated exclusively by positive candidate entries; METRIC-001's counter/denominator contract is accepted; and any TUNE-001 experiment is completed or evidence-backed NO_CHANGE where a measured parameter bottleneck exists. Every Kaggle execution during development must accompany a value-bearing functional integration, instrumentation/debug fix or predeclared experiment, carrying forward previously accepted compatible components.
 
 ## Acceptance run
 
@@ -27,7 +27,7 @@ Pin Notebook SHA and Dataset identity for the selected kernel; push only a chang
 - stage latency/failure isolation, output freshness, backlog deltas and validated metric consistency;
 - proof that negative/uncertain/unavailable posts trigger zero comment reads, and that no duplicate candidates/threads are created.
 
-For every operation, preserve official push/run IDs, inner run ID, exact Notebook SHA, logs, output names/bytes/SHA-256 and independent readback receipt. Debug actual failing stages inside the selected Kaggle runtime, fix only demonstrated causes and rerun the distinguishing case.
+For every value-bearing operation, preserve official push/run IDs, inner run ID, exact Notebook SHA, cumulative component set, logs, output names/bytes/SHA-256 and independent readback receipt. Debug actual failing stages inside the selected Kaggle runtime, fix only demonstrated causes and rerun the distinguishing case. A repeat with no source change is admissible only as a necessary named control/repeatability/variance check with a declared comparison and stop criterion; it is not a standalone work item.
 
 ## Explicitly out of scope
 
