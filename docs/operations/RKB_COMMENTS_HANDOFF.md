@@ -30,6 +30,15 @@
 No code, Notebook, Kaggle, Dataset, database, SQL, provider, credential, controller, ACL, VK, PR merge or deployment mutation was made by the metric disposition. The persistent product goal remains enabled; `goal_done=false`.
 ---
 
+
+**FIOO source/role update (2026-12-30; current window `6064cf27-b695-4111-9d50-4fb27ccf03ad`).**
+- FIOO role was taken by this window only; START Slack `1798641534.618059`. Current evidence heartbeat Slack `1798641898.313459`. This does not transfer or change the Global Driver, PG Steward or FQO roles.
+- The active Main /39 operation remains with Global Driver. Push receipt Slack `1798641490.132919`; latest Global Driver status report Slack `1798641784.892609` says RUNNING. Do not duplicate, cancel or poll from this FIOO window; INT-001 retains exclusive Main write and acceptance scope.
+- RKB PR #6 head `09da12ccf41f67fffe9550505c9f4fe32f023d33` → PR #8 head `cd0c9384d60f316c5a47a7f4188ad3d590198951`: ahead 6 / behind 0, exactly native handler + focused test. PR #8 vs Main `022eb3a8e30a3e6ab8b33ea240718e9fe9a3da41`: diverged 26 ahead / 619 behind. PR #6/#8 remain OPEN/DRAFT/UNMERGED; upstream events-bot PR #1168 remains OPEN/non-draft/UNMERGED. Current pins and contract correction are in FIOO-001 packet.
+- FIOO-005 producer-first correction says ordinary Gemini/Gemma turns themselves generate the redacted shared-controller reservation/call/usage evidence. No separate preflight reservation, secret inventory or readiness endpoint. FIOO-008 live calls remain gated on INT-001 terminal Main same-run readback and writer release.
+- FIOO-001 stays BLOCKED; the source contract is coherent but not runtime acceptance. No provider request, secret inspection, controller/ACL mutation or Main/Dataset/DB/SQL/VK side effect by FIOO.
+- At this window's close FIOO is relinquished without successor; next eligible window must independently audit and take only the unheld role if still relevant. Overall goal remains enabled and `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2026-12-30 — RKB-RUN-001 version 38 RUNNING; exact source readback verified
 
 - **Last updated (UTC):** 2026-12-30T11:15:53.460Z. Current window/job: fde03c5a-96ee-486c-8fbf-46c5f21567d5; Global Driver only; TASK mode; device desktop/Маяк. Slack START / RKB-RUN-001 claim: active thread C0C8RT9JB2P, root 1798468236.395289, message 1798628931.391899. This window has not taken PG Steward, FIOO or FQO.
