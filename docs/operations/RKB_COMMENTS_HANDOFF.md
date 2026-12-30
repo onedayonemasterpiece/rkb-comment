@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-30 16:09Z — INT-001 attempt #3 resumed; child has claimed exact candidate scope
+
+**Global Driver / role state.** Window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 holds only Global Driver; START/TAKEOVER Slack 1798646282.824949. Prior Global Driver d4198693-b18f-45e2-9ae5-9d583f08e877 relinquished without successor at 1798646390.785079. This window owns sponsor/integration/acceptance until its final RESULT, then relinquishes without successor. PG Steward, FIOO and FQO are not taken.
+
+**RKB-INT-001 state.** P0 / NOTEBOOK_CODE / IN_PROGRESS. Canonical transition DISPATCHED→IN_PROGRESS is justified by fresh task-specific child [CHANGE START — RKB-INT-001 / existing attempt #3 resumed], Slack 1798646781.642879. Delivery/model-start alone was not used as claim evidence. Child owns only the existing keyed candidate handoff; parent owns Main assembly, push/run, terminal same-run readback and acceptance.
+
+**Exact child/Source Handoff.** Original attempt request/workspace key f3cda9d1-1b64-47ac-9fe5-7b6e4a8f3c12, handoff src_839563529940d90270396895, base a119bc0f6a3a52536142628a16c42ffdf74f5075, stage op op_8a7e308a49e84d50ead90b54, original Launcher job 96f7eb76-e52b-46b1-9bbf-0ee027849892/chat 6b3526dc-02c0-83eb-8460-cf8e0aa160ef. Original claim 1798645541.030849 and pre-edit result 1798645690.720989 remain history. Source was pulled into this same handoff (Notebook SHA-256 edc6019f393c6f8eaed3d8485c8cc5054ed2ab76275f17e059370086a31a7d1f, 412,593 B; metadata SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed, 770 B); no new workspace. Latest fallback Launcher job c3500b5d-37f3-4d51-94a6-38c2d789775a/chat 6b352b6e-d2a4-83eb-b7b5-b812d60dda0c/request fallback-fdbd1c79-73b2-4fbd-a139-6712b92b7242. Fresh [CHANGE START] Slack 1798646781.642879 confirms exact selector and candidate-only ownership.
+
+**Next action and limits.** Child inspects exact fresh Notebook and fixes only a currently present, source-proven checkpoint receipt ordering defect; then runs distinguishing regression and relevant suite. Fresh source text search found checkpoint_integrity and no stage_timings; timeout phase remains UNKNOWN, keep 2.0s and do not invent instrumentation. Parent independently reviews the exact candidate before any Main assembly/push/run. No Kaggle run, provider request, DB/SQL/Dataset/VK mutation, secret exposure, controller bypass, merge or deployment in this window. Product acceptance remains open; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30 16:08Z — INT-001 source materialized; fallback continuation running
 
 **Global Driver / role state.** Recurring-goal window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 took only Global Driver; START/TAKEOVER Slack 1798646282.824949. Prior Global Driver d4198693-b18f-45e2-9ae5-0d583f08e877 relinquished without successor at 1798646390.785079. This window will relinquish at its RESULT without successor. PG Steward, FIOO and FQO remain independently unheld/relinquished; no role transfer or task-to-role inference. FIOO-005's separate task-only packet update at Slack 1798646327.698819 did not take FIOO sponsorship.
