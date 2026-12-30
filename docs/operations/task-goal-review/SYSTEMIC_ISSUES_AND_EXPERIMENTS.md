@@ -273,3 +273,34 @@ A fresh `chatgpt_goal_status(rkb-comments-tasks)` readback at `2026-12-30T14:22:
 - Current canonical RKB `main` readback at this increment: HEAD `3679d6036fce3818b4ad0a4632190820b42e0e6c`; registry blob `d4e729fcc25b7e812041683b4769a2231eab02e9`; plan blob `eb32527c9a6f966edc8922fde3784229ef3481ca`. EXP-003 still contains stale owner-export wording while EXP-001 has the producer-first override; a separate FQO task-only EXP-003 claim `1798640297.940679` is active. Review does not repair product packets or registry.
 
 **Guardrails / next observation:** no parent Goal, role, schedule, product scope, task status, runtime, provider, VK, DB/Dataset, secret, branch or PR state was changed by this review. Keep H1 and H2 counters separate. Continue from Slack watermark `1798640458.327229`; score the next task-goal job only after terminal Launcher evidence and exact task result plus canonical readback. Review Goal remains enabled.
+
+
+### Review update — 2026-12-30T14:56:45.088Z — three task windows reconciled; H1/H2 still pending
+
+This increment records three completed `rkb-comments-tasks` Launcher windows. It does not modify the parent Goal, any role/schedule, product scope or product task.
+
+#### ORG-001 / H1 — no qualifying exposure added
+
+- Reconciled windows: `da930f77-6ca7-4678-b2b0-afc4f7db66e9` (RKB-EXP-001), `4a8b696a-da19-4e3a-8f71-9bbcf67769de` (RKB-EXP-003), and `6c5a07ef-ac50-488a-994c-02764a798102` (RKB-FIOO-005). Exact Launcher times, Slack results and artifacts are in Worklog Entry 0012.
+- These windows show active INT-001 child/writer ownership, not a decision made after observing a current external runtime already RUNNING. The accepted Main /39 push was reported QUEUED at Slack `1798641490.132919`; the later RUNNING report `1798641784.892609` arrived after the final task-goal window completed at 14:41:23.427Z. The task executor did not poll, duplicate or cancel the operation.
+- **Counter remains 1/3 qualifying exposures; H1 remains PENDING.** The required three completed windows now exist in the cumulative evidence, but the decision-rule exposure threshold has not been met. No task-executor prompt patch/revert is approved.
+
+#### ORG-002 / H2 — additional candidate reconstruction; aggregate INCONCLUSIVE
+
+**Incremental assessment: INCONCLUSIVE. Overall H2 remains INCONCLUSIVE / PENDING; no selector change approved.**
+
+- Cumulative completed task-goal windows inspected: **19**. Genuine decision points with at least two materially different independently executable candidates: **1/3**. Demonstrably skipped higher-value executable roots: **0**.
+- `da930...` selected the independent EXP-001 consumer-contract action. EXP-003 had a contemporaneous task claim, while INT-001 retained the exclusive Main writer; P0 live caller actions depended on that integration. The exact contemporaneous role/owner state for every FIOO alternative is not fully proven, so this is not counted as a qualifying comparison.
+- `4a8...` selected the EXP-003 producer-path investigation. INT-001 remained the Main writer; downstream FIOO live caller work and corpus execution still depended on its acceptance/release. No second materially different candidate is shown to have passed both ownership and immediate-executability gates at the selection point.
+- `6c5...` selected the P0 FIOO-005 source/packet correction while INT-001 held the Main write scope and EXP-003 held its separate investigation. EXP-001's consumer contract was already persisted; FIOO-008 remained DRAFT behind Main integration. No higher-leverage root was demonstrably executable and passed over.
+- The new RKB-EXP-004 row is a justified root prerequisite created from a measured Main source defect: it is DRAFT and dependent on INT-001 release. Its existence does not prove that the selector previously ignored an executable root; it does not remove a gate or make a downstream task/agent actionable.
+- A possible FIOO-005 alternative at an earlier selection timestamp cannot be conclusively reconstructed from the permitted decision-time ownership snapshot. Preserve this uncertainty rather than counting a speculative candidate. The current increment therefore adds no qualifying multi-candidate decision point.
+- Continue until three separate completed windows contain three real decision points with at least two independently executable alternatives each; otherwise close H2 INCONCLUSIVE. Do not encode Pareto language or numeric value scoring without a verified skipped higher-value executable root.
+
+#### Process/evidence guardrails
+
+- Three completed windows classified EVIDENCE_ADVANCE; no PRODUCT_ADVANCE, WAIT_ONLY, STATUS_ONLY, HANDOFF_ONLY or UNVERIFIED result in this increment. Current per-window and aggregate measures are in Worklog Entry 0012.
+- Although the `4a8...` and `da930...` model intervals overlapped, GitHub commit ancestry shows their writes to the shared registry file were serialized in the main commit chain. The later FIOO-005 registry update is a descendant of that chain. No overlapping registry writer or lost-update evidence was found.
+- Six other exact-related_id Launcher attempts were incomplete or not model-started at the 14:56:45.088Z snapshot; they remain excluded from completed-window and hypothesis counters. No repeated polling was performed.
+- Saved executor prompt remains 23,588 characters, with no Pareto/value-density rule. Goal remains `rkb-comments-tasks`, lane `tasks`, eight-minute interval, desktop, enabled=true; review made no Goal update.
+- Current canonical RKB main HEAD `226b266632e9ce371f2948bf022053fb1c0b87f8`; current registry blob `24ceaf1e56ffdde1a27bbd21fb6c9debe67eac3f`. No README charter update or product-path edit was made by this review.
