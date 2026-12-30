@@ -194,3 +194,19 @@ This window independently re-read (rather than relying only on prior packet cita
 **Remaining distinction:** raw JSON and source are now independently re-read; the database checkpoint is not. Project-probe `file_stat` and `file_sha256` for `.rkb-main-readback-aadec318/vk-monitor.sqlite3` both returned the explicit `secret_path` denial. No alternate read path or permission bypass was attempted. Consequently the v37 intermediate queue counter `candidate_queue_pending_after_claim=55` versus final `candidate_queue_pending_after=54` remains UNKNOWN in meaning, even though candidate/outbox → audit identities are now reconciled.
 
 No implementation packet was created: there is no proven independent metric-code defect. Keep RKB-METRIC-002 DRAFT; keep RKB-METRIC-001 IN_PROGRESS pending a permitted producer/checkpoint explanation for the intermediate queue count and independent FQO denominator review. No code/notebook change, test, Kaggle operation, provider call, database/SQL write, VK operation, cleanup, merge or deployment occurred in this window.
+
+
+## 2026-12-30 — queue-counter producer semantics directly inspected
+
+A second read-only source inspection followed the exact producer across the embedded `VK_MONITOR_SOURCE`, the Notebook runtime cell and the output cell. Inspection operations: `op_5128b3a25ae181cd8f71d81e` (queue functions), `op_5cc35caf598104a4858fc4e8` (source metric producer), `op_6d8be3753b72ea8dc2f9aa01` (Notebook cell call order). The existing temporary scripts were read-only and not modified.
+
+Exact code path:
+1. `enqueue_candidates()` at embedded module lines 1372–1388 uses `INSERT OR IGNORE` with `status='pending'`; it returns only the actual newly inserted row count.
+2. `run_preview_cycle()` stores `candidate_rows_enqueued`, then reads `candidate_queue_pending_after` with `COUNT(*) WHERE status='pending'` at embedded lines 2627–2644. This is the pre-claim pending snapshot.
+3. Notebook cell 5 then calls `claim_pending_candidates(handoff_request_key, ...)`, then `reserve_claim_for_preview(handoff_request_key)`, and separately stores `candidate_queue_claimed_in_run=len(claimed_candidates)`.
+4. Only after these calls does cell 5 set `candidate_queue_pending_after_claim` from another `COUNT(*) WHERE status='pending'`.
+5. In `claim_pending_candidates()` (embedded lines 1473–1563), before selecting the new batch, expired rows with `status='claimed'` and `lease_until<=now` are returned to `pending` (lines 1516–1532); then eligible pending rows are selected and marked claimed (1534–1559). `reserve_claim_for_preview()` (1565–1632) validates ownership and inserts preview effects but does not itself change queue status.
+
+**Interpretation now source-proven:** `candidate_queue_pending_after_claim` is a *post lease-expiration reconciliation and current-claim pending snapshot*, not a claimed-row count and not expected to be monotonically lower than `candidate_queue_pending_after`. It can increase when returned expired claims outnumber the rows newly claimed in that request. The distinct `candidate_queue_claimed_in_run` is the actual number newly reserved for this preview. Therefore v37 `54→55` and v38 `57→67` do not by themselves prove counter arithmetic is wrong.
+
+**Still UNKNOWN:** the exact per-run expired-claim rows, claim identities and any noncompliant-row reconciliation effects cannot be counted without the protected SQLite checkpoint, which the project probe denies as `secret_path`. Do not infer the number of expired leases from the aggregate delta. Keep that row-level decomposition explicitly UNKNOWN. No code change is warranted on the current evidence; `RKB-METRIC-002` remains DRAFT.
