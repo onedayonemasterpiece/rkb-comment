@@ -1,3 +1,13 @@
+## CURRENT OWNER GRAPH CORRECTION — 2026-12-30 — INT-000 is the explicit runtime-selection predecessor
+
+RKB-PIPE-001 is DONE for architecture and stage contracts; it did not select the final kernel. The missing decision-producing task is now RKB-INT-000 (READY / INVESTIGATION / P0), which compares Main 154177798 and PG Lab 155273942 against the complete single-runtime capability matrix and returns an evidence-backed recommendation plus the exact Product Value Owner decision. RKB-INT-001 remains DRAFT until INT-000's comparison is accepted, the owner records the selected kernel, and exact compatible source/Notebook/Dataset pins are available.
+
+RKB-PIPE-002 is SUPERSEDED and must not be used as a prerequisite or corpus-transfer route. RKB-DRAFT-002 is outside the current product scope (comment/reply drafting and owner review are not part of this product). The optional positive-only comment-context extension is RKB-VK-001 → RKB-VK-002 and does not block the core positive post-candidate registry acceptance unless explicitly activated.
+
+FIOO-001/005 currently contain PG-Lab-specific runtime evidence and blockers. After INT-000 records the selected kernel, the FIOO sponsor must re-evaluate controller/handler eligibility in that exact target; PG-Lab evidence is not portable proof if another kernel is selected.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2026-12-30 — PIPE-001 done; runtime selection still open
 
 RKB-PIPE-001 is DONE for the architecture/investigation deliverable. It establishes one final integrated runtime and explicitly removes Main-to-PG-Lab transport. It does not select the final kernel: Main 154177798 is first candidate because it owns the monitor; PG Lab 155273942 is the proven retrieval/debug baseline. Neither is proven to contain the whole product. Keep this task DRAFT until the owner/runtime selection, compatible source revisions and exact Dataset/Notebook inputs are evidenced. This override supersedes lower packet text that says PIPE-001 is still in progress; it does not authorize implementation dispatch.
@@ -38,15 +48,15 @@ The last accepted Main inner run rkb-vk-monitor-20261227T163630Z planned 20 RKB 
 ## Dependencies and ownership
 
 - **Accepted baseline:** RKB-PG-001 DONE (PG Lab Dataset-direct read-only PostgreSQL, shared CLI, 3 RU/DE/EN queries, 9 real passages); RKB-MAIN-001 DONE and RKB-MAIN-005 NO_CHANGE (Main locator/monitor findings); RKB-MAIN-004 DONE as supporting OpenCode adapter only. These are inputs, not final Main acceptance.
-- **Architecture decision (hard prerequisite):** RKB-PIPE-001 is currently IN_PROGRESS under a separate read-only executor and has reported the unified-runtime requirement, but its final kernel ID is not yet pinned/accepted. The PIPE-001 sponsor must select and record the runtime, inspect Main 154177798 first as the natural candidate, and decide whether PG Lab 155273942 or another existing kernel can host the integrated product. Do not edit PIPE-001's packet or take its task scope. RKB-INT-001 cannot become READY until that decision is recorded.
+- **Target decision (hard prerequisite):** RKB-PIPE-001 is DONE for architecture only. RKB-INT-000 is the READY read-only comparison/decision packet; it must compare both candidates, make a source-backed recommendation and obtain/record the Product Value Owner's exact final-kernel selection. RKB-INT-001 cannot become READY until INT-000 is accepted, the selected kernel is explicitly recorded, and its exact source/Notebook/Dataset inputs are pinned.
 - **Source support:** pin only reviewed compatible revisions of the existing shared CLI, native OpenCode adapter and Google structured client. Their current PRs are supporting candidates and remain open/unmerged; do not equate PR or mock completion with integration.
 - **Providers:** FIOO-001 / FIOO-005 own shared-controller runtime eligibility and topology evidence; FIOO-008 owns separate live Gemini/Gemma same-turn receipts. Do not take FIOO ownership or send provider requests before the FIOO sponsor confirms the existing controller's active policy/route.
-- **Downstream:** FIOO-008 (Gemini/Gemma live same-turn), EXP-002 (paired three-path calibration), SCREEN-001 (production shortlist), VK-002 (conditional comment read), DRAFT-002 (owner-review drafts), and PROD-001 (final repeatability) depend on this single-runtime convergence in the exact kernel selected by PIPE-001.
-- **Conditional legacy packet:** RKB-PIPE-002 remains DRAFT/held, not READY or dispatchable while PIPE-001 decides the final runtime. If the sponsor accepts a single-runtime design, close PIPE-002 as SUPERSEDED; do not implement its old Main→PG-Lab transfer.
+- **Downstream core path:** FIOO-008 (Gemini/Gemma live same-turn), EXP-002 (paired three-path calibration), SCREEN-001 (positive candidate registry), and PROD-001 (two-cycle core acceptance) depend on this single-runtime convergence in the exact kernel selected by INT-000. VK-001 → VK-002 is a separately gated optional extension for positive-only comment context; DRAFT-002 is superseded/out of scope.
+- **Superseded route:** RKB-PIPE-002 is already SUPERSEDED by PIPE-001's accepted one-runtime design. Do not implement or depend on a Main→PG-Lab transfer, transport or corpus handoff.
 
 ## Ordered implementation
 
-1. Wait for the PIPE-001 sponsor to pin the final single-runtime kernel. Main 154177798 is the first candidate to assess; do not silently assume it is chosen. Then refresh exact default-main source pins and inspect the selected Notebook, attached inputs and existing monitor state. Preserve dirty/untracked project state; do not substitute another checkout.
+1. Consume the accepted RKB-INT-000 candidate matrix and recorded Product Value Owner selection. Verify the exact selected kernel, current Notebook/source pins and attached inputs from canonical main/official Kaggle readback; do not silently choose Main or PG Lab. Preserve dirty/untracked project state; do not substitute another checkout.
 2. Assemble the smallest changed Notebook in the selected runtime that attaches the latest Dataset and opens its PostgreSQL files read-only in that same process. Reuse the existing PostgreSQL/CLI/search code; do not add a second CLI or a local Dataset copy.
 3. Register the existing native OpenCode adapter beside the shared CLI in the same runtime. Keep the provider-neutral CLI request contract exactly query, source_ids, invocation_id.
 4. Preserve Main crawler/checkpoint/outbox behavior and UR-025. Add no new queue, scheduler, lease, retry layer, controller, transport, MCP server, HTTP/socket bridge or permanent second DB.
