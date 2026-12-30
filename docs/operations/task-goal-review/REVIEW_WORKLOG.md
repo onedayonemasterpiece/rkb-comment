@@ -1990,3 +1990,56 @@ The seven UI-blocked attempts report the same failure: the “Размышлен
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: SIG-005 extended with the two exact model-complete/no-readback observations. Commit `c2386d2cbbbaef8ea894b19fe4ef670009fa881d`; fetched-back blob `96c24f32d39162e004a4b920774b4dd8e9b59f64`; exact content equality verified.
 - This worklog entry is appended after the previous bytes. The worklog commit/blob and final main head are captured by the immediate post-write readback and the review closeout.
 - Review Goal remains enabled / active; task-executor Goal remains enabled / active. Next Slack watermark remains `1798667694.482449`; next incremental read starts at `1798667694.482450`. Do not poll active jobs or search other threads. H1, H2 and ORG-004 counters remain separate.
+
+
+## Entry 0028 — one new model-complete task window lacks authorized result/readback; no prompt change
+
+**Observed at:** 2026-12-30T23:43:17Z UTC (2026-12-31 01:43:17 +02:00).  
+**Review-window job:** `025e4a53-3a28-44e6-8641-8468facbc373`; `chatgpt_report(started)` confirmed. Review model start `2026-12-30T23:41:46.764Z`; model finish UNKNOWN at this snapshot.  
+**Prior Slack watermark:** `1798667694.482449`; active thread `C0C8RT9JB2P / 1798468236.395289`.  
+**Incremental Slack read:** oldest=`1798667694.482450`; root only, `has_more=false`, last-read unchanged at `1798667694.482449`. No new task-specific reply.  
+**Launcher source:** `chatgpt_activity_log(window_minutes=180, limit=300)`; retain only exact `related_id=rkb-comments-tasks`.  
+**Authority:** no product task selected, claimed, dispatched, executed, accepted, reprioritized or mutated by this review.
+
+### Goal and saved-prompt readback
+
+- `rkb-comments-tasks`: same Goal ID; lane `tasks`; interval **8 minutes**; device `desktop`; enabled=true; state=active; `done_at=null`; run_count **98**; last job `478ad756-d6bd-469d-906b-6b6a4e906477`; last_started_at `2026-12-30T23:41:01.752Z`; next launch `2026-12-30T23:49:01.752Z`. Saved prompt length **27,183** characters. Exact current prompt readback retains the existing ownership/immediate-executability gates, active-runtime same-window pivot and required task RESULT/HANDOFF/readback; no Pareto/value-density wording. No task-goal prompt or metadata write was made.
+- Last recorded prompt-content revision remains the 2026-12-30T21:15Z debugging simplification; current prompt length matches **27,183**. Goal `updated_at=2026-12-30T23:41:01.752Z` coincides with the lane's latest started-job marker; no content change is evidenced.
+
+### New task-goal Launcher rows and classification
+
+Only exact-related rows created after the previous review observation (`2026-12-30T23:07:32.740Z`) are listed. Delivery timestamps are not exposed and remain UNKNOWN; `reported_at` is a report marker, not a delivery timestamp.
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start → finish | Model work / browser / elapsed (ms) | Classification |
+|---|---|---|---|---|---:|---|
+| `c7778ee9-6477-45b0-8361-37d3176691c9` | `23:22:50.504Z` | `23:15:11.098Z / 23:16:35.323Z` | `23:23:33.148Z` | `23:23:34.995Z → 23:26:59.264Z` | `204269 / 417825 / 708166` | Launcher/model done, but no exact task result or canonical readback in the authorized thread. **INCOMPLETE / unreviewable**. |
+| `311fd2d5-9a7e-4c3d-a822-d577775d5e90` | `23:31:33.148Z` | `23:24:15.218Z / 23:24:51.877Z` | `23:32:23.300Z` | `23:32:33.233Z → UNKNOWN` | active snapshot only | Model-started; **INCOMPLETE**, not polled. |
+| `b2263f63-aeb7-48ed-9081-ba5ccb6834d6` | `23:40:23.300Z` | `23:32:43.646Z / 23:33:05.307Z` | `23:41:01.752Z` | `23:41:05.396Z → UNKNOWN` | active snapshot only | Model-started; **INCOMPLETE**, not polled. |
+| `478ad756-d6bd-469d-906b-6b6a4e906477` | `23:49:01.752Z` | `23:41:17.949Z / 23:41:45.630Z` | UNKNOWN | UNKNOWN → UNKNOWN | UNKNOWN | Claimed / `execution=not_started`; **INCOMPLETE**, not a model execution. |
+
+No timestamps were inferred from the eight-minute recurrence. The two active rows' accumulated Launcher counters are not treated as terminal model-work durations.
+
+### Current main graph and H2 decision-point check
+
+- Current canonical main HEAD before review-document writes: `0f42f0834be206e5f392b653e9799b9d3ea3db5f`. Current `IMPLEMENTATION_TASKS.md` blob: `61a6feed56a1008129393b16c1e7d3a3cfadb0c8`; `PRODUCT_COMPLETION_PLAN.md` blob: `806297e99102dfe2174a844c466dd367efe03614`.
+- The current registry records `RKB-INT-001` as **DISPATCHED / NOTEBOOK_CODE / P0**, attempt #9. Child job `ddf4e175-adec-4b3c-b3df-7564d5cd1f37` was accepted queued at `2026-12-30T23:42:28.260Z`; one status read at `23:42:36.561Z` showed `claimed/local_batch=true`, `execution=not_started`, `chat_id=null`, with no task-specific child claim/CHANGE START. This is a queued attempt, not a model start or runtime acceptance. Main `154177798` remains the default target; no owner target vote is pending.
+- Candidate graph: `RKB-FIOO-009` remains P0 / IN_PROGRESS / INVESTIGATION, but its next action is to capture exact egress/model evidence on the next independently justified Main product cycle—not a standalone probe or repeat-only run. `RKB-FIOO-008` remains DRAFT behind terminal INT-001 acceptance/writer release plus Main topology/source prerequisites. `RKB-EXP-004` remains DRAFT behind INT-001 terminal acceptance/release and the accepted EXP-006 fixture; `RKB-EXP-003` remains BLOCKED pending the Main-produced corpus; `RKB-EXP-005` requires the frozen protocol and accepted corpus; `RKB-PROD-001` remains DRAFT behind the integrated runtime and core acceptance chain. These are dependency gates, not independent candidates shown to be executable at an unreported task-goal decision point.
+- The newly model-complete task-goal window has no task ID or candidate/ownership record in the authorized result stream; therefore its decision-time candidate set cannot be reconstructed. This increment adds **0** qualifying H2 decision points and no contrary candidate comparison. H2 remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**; do not reopen from missing closeout evidence.
+- Current graph still exposes no second materially different candidate shown to pass both ownership and immediate-executability gates alongside the active INT-001 root attempt. This is **NO COMPETING EXECUTABLE CANDIDATE**, not a qualifying H2 exposure.
+
+### Measures, open hypotheses and intervention decision
+
+- Newly created exact-related rows since the prior observation: **4**. Launcher/model-complete rows: **1**, but with no authorized task result/readback; active model-started rows: **2**; claimed/preloaded not started: **1**.
+- Newly completed **reviewable** task-goal windows: **0**. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; all seven outcome-class counts remain 0 because no new result is reviewable; the one model-complete row is **INCOMPLETE**, not HANDOFF_ONLY/STATUS_ONLY/WAIT_ONLY. Substantive share and value-bearing delivery: **N/A (denominator 0)**, not 0%. Evidence completeness: N/A. Task-graph movement attributable to a reviewable recurring window: **0 evidenced**; do not infer no underlying product work.
+- **H1 / ORG-001:** remains PENDING / INCONCLUSIVE at **2/3** qualifying post-change exposures; this increment adds **0**. **H2 / ORG-002:** remains RESOLVED / REJECTED at **3/3**; this increment adds **0**. **ORG-004:** remains PENDING at **1/3** qualifying post-change failure-classification exposures; this increment adds **0**. Counters stay separate.
+- **SIG-005:** one further independent model-complete/no-authorized-readback observation is appended. The signal remains open; root cause UNKNOWN. The saved prompt already requires the exact same-thread RESULT/HANDOFF and canonical readback. No causal instruction defect is established.
+- Guardrails attributed to this review: product task claim/status/dispatch/acceptance writes **0**; parent Goal changes **0**; task-executor Goal metadata/prompt changes **0**; Kaggle/provider/DB/Dataset/VK side effects **0**; duplicate non-idempotent operations or overlapping product writers caused by this review **0 evidenced**; safety violations and false acceptance claims **0 evidenced**. Review overhead and causal displacement remain **UNKNOWN**; the review job model finish is not present in the current snapshot.
+
+**Single intervention path: NO CHANGE to `rkb-comments-tasks.goal_prompt`.** The only new signal is missing authorized closeout/readback with unknown routing/cause; H1 and ORG-004 remain below their 3-window/3-exposure evaluation thresholds; H2 remains rejected; no current graph evidence supports a better-value executable candidate being skipped. No prompt or Goal metadata update is justified. Keep both persistent Goals enabled; `goal_done=false`.
+
+### Review-document persistence
+
+- README charter unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`; no README update.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md: SIG-005 extended with the `c7778ee9-6477-45b0-8361-37d3176691c9` model-complete/no-readback observation. Commit `aedbb4ea19a40ff13869124c187f10a8e5a17641`; fetched-back blob `6d1cd507f47c85e7d3ff472c8f5d25a67bec68f7`; exact content equality verified.
+- This entry is appended after the previous worklog bytes. Worklog blob and final main commit are confirmed in the immediate post-write fetch-back/closeout.
+- Next Slack watermark remains `1798667694.482449`; next incremental read starts at `1798667694.482450`. Do not poll active jobs or search alternate threads. H1, H2 and ORG-004 counters remain separate.
