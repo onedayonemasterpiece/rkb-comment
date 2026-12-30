@@ -6985,3 +6985,15 @@ Recurring window/job: 21456fe4-2f2b-4d94-bb06-4da67bedc7ef (Global Driver sponso
 **Simplicity rule applied.** Observer: Main monitor operator/users on any source-triage cycle. Exact observed behavior: one HTTP 403 aborted Papermill /40 In[6] before cycle completion/metrics/checkpoint. Root component: source inference callback's exception boundary. Existing mechanisms: OPENCODE_MODEL_USAGE, record_source_audit, decision summary and sanitizer. Cheapest distinguishing test: mocked _run_opencode_json failure plus nonmatching-error and success controls. No retry/fallback/model rotation, controller/provider policy change, new state/flag/mode/counter/cache/queue/recovery mechanism, or live provider action justified.
 
 No code edit, test receipt, Kaggle push/run, provider request, DB/Dataset/VK mutation, PR, merge or deploy is claimed in this entry. /40 remains terminal; do not rerun. Main integrated product outcome remains open; goal_done=false.
+
+
+## 2026-12-30 18:07Z — active coordination root migration and child delivery
+
+The new compact active Slack coordination root is channel C0C8RT9JB2P, root 1798653918.246599. Its entry protocol supersedes the predecessor working thread 1798468236.395289 for new START/HEARTBEAT/TAKEOVER/RESULT/HANDOFF messages. The predecessor now has 1,240 replies and is historical; do not reread it wholesale. The new root's opening message was read in full; it points back to the predecessor only for exact linked historic evidence and preserves the same channel, repository and canonical documents. No new channel or coordination service was created. Parent sponsor heartbeat / task pointer was posted in the new active root at 1798653967.813749.
+
+RKB-MAIN-006 new child delivery transition:
+- Launcher job b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7 returned status sent; model_status started; execution started; exact ChatGPT chat 6b3547b0-4d30-83eb-a238-5bab5c238ac7.
+- Child posted task-specific claim/takeover at predecessor Slack 1798653906.127749 and [CHANGE START] at 1798653907.728349 immediately before the thread migration.
+- Exact request_id/workspace_key rkb-main006-source-error-isolation-20261230-2005z-02; base 24621c54f1a93e7f1a3f88069327a2bf990e7371; isolated handoff src_4f630545e72be8671d0debc8; stage op op_8976ccc81fcbcca04ab9a547. No code change/test receipt yet when recorded. Parent sponsor window/job 21456fe4-2f2b-4d94-bb06-4da67bedc7ef retains Global Driver integration/Main runtime ownership, other roles remain separate.
+
+Durable refs after thread handoff: registry commit 03c5d562527c0c9c47a160d2ce33957464c5baa0 / blob b9340d32a9df2dce8df7cd93f150b300911d3813; packet commit 4393776ee0e11986ed1f38c76f14324fdf773f19 / blob 942de5a7ab0b5fc8b7a86c8399364fc032127d16; first current Handoff override commit d82c0eb58c9e4acde91b61f36aa936f034973d80 / blob cc5a5af8a78f2db172d62a6df879feffc08d6979. Previous child attempt remains preserved; no overlapping workspace takeover beyond the new handoff, no Kaggle/provider/DB/Dataset/VK side effect. Product outcome remains open; goal_done=false.
