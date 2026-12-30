@@ -448,3 +448,58 @@ Two independent windows surfaced packet/registry lifecycle-label divergence. If 
 No task-goal prompt edit is justified. The review did not modify the product registry or any task packet.
 
 **Next observation:** when MAIN-007 next changes lifecycle stage, compare the registry and packet header plus their stated next actions. Determine whether VERIFY is intentionally registry-only or whether the packet header should transition with it. Reclassify only from that later exact diff/readback; do not infer task-executor fault from a cross-role write sequence.
+
+
+---
+
+## ORG-003 — stale candidate/ownership snapshots can survive into task claim or no-candidate closeout
+
+**Status:** SUSPECTED SYSTEMIC PROCESS-LEVEL FRESHNESS ISSUE; instruction causation not yet established; H3 pending; no prompt change.  
+**Observed:** 2026-12-30 review, latest canonical activity snapshot 2026-12-30T20:21:11.516Z.  
+**Affected Goal:** rkb-comments-tasks / lane tasks.  
+**Affected product path:** task selection/claim freshness for the Main writer and independent prerequisites (MAIN-006/007, INT-001, EXP-006, EXP-004).
+
+### Evidence and observed frequency
+
+Two independent windows show the same general stale-decision-snapshot pattern:
+
+1. **944f8eca-4122-4b6b-a877-b7ae92829779.** Its declared last Slack read was 1798653019.609609. Another window released the FIOO-005 registry writer at Slack 1798653116.609029, before 944's no-candidate closeout at 1798653297.744139. The release was not represented in 944's final candidate snapshot. This does not prove that a second candidate passed both ownership and immediate-executability gates after the release.
+2. **e083cad9-eb2b-4fbe-b87d-e75b0e9449ea.** Activity: scheduled 2026-12-30T20:02:14.702Z; created 19:54:22.056Z; claimed 19:54:30.997Z; model started 20:02:57.928Z; model finished 20:16:49.549Z. The window's initial selection snapshot used registry blob b5c783583b2404a91cbd3a28a237ac45c11b6dbb and Handoff blob 88ef0b757657cdfaf57f2c8dcdf720b376600d4. A newer Global Driver result had already been posted at Slack 1798661310.839619, recording MAIN-006/007 DONE, registry commit f9a7c20a2d006dfd16f66269993bad37f5867c3c/blob f795693f9b356a78cfd4331a4d5cd6fd526efef0 and current Handoff commit 5826eb4eda720adbbbc456c819e91380aaad018c/blob cdf71b1189f2e02ceb8536ea71608b4139c4b649. The executor nevertheless posted a MAIN-007 task claim at 1798661335.453239. Its later result at 1798661799.530249 recognized MAIN-007 was already DONE (packet blob 02300205856181c8f49649071d6f114c29ab9963), relinquished the invalid claim and reported no task-side packet/index/Handoff write. It redundantly downloaded the already-read /42 output bundle into a preserved handoff; no source/test/runtime artifact advanced.
+
+**Frequency/denominator:** two independently identified stale-snapshot cases (**2/2 of the specifically reviewed stale-snapshot signals**). This is not a rate over all task-goal windows; a complete denominator for every candidate/claim decision is not available in the evidence reviewed here.
+
+### Exact instruction/process rule and causal assessment
+
+The saved executor prompt currently says:
+
+> Before selecting a task, pass BOTH gates: (a) ownership — verify there is no fresh task-specific owner/conflicting writer; a stale claim may be taken over; (b) immediate executability — identify a concrete action that can be done now.
+
+It also says:
+
+> Post a task-specific [TASK CLAIM RKB-...] in the existing Slack thread only AFTER the candidate passes both ownership and immediate-executability gates.
+
+These rules require current ownership evidence but do not explicitly define a just-in-time refresh boundary between a potentially long selection analysis and the actual claim, nor a final freshness recheck before a no-candidate closeout. A window can therefore carry forward a snapshot that was valid when first read but became stale while another role/window completed or released the same task.
+
+**Root-cause hypothesis:** missing explicit freshness revalidation at the claim/no-candidate boundary permits stale state to survive from initial selection into a consequential disposition.
+
+**Strongest counterargument:** these may be two individual timing/execution errors rather than an instruction defect. In the first case, no newly released task was proven immediately executable. In the second, the executor self-corrected before any overlapping write or non-idempotent operation, and the parent update may have landed during the executor's selection work. The existing prompt already requires fresh ownership evidence; a refresh rule may add overhead without changing outcomes if windows are short.
+
+**User-visible impact and guardrails:** one no-candidate closeout could omit a newly released branch; one window made an invalid task claim and redundant output read. Across these cases, verified overlapping writers **0**, duplicate non-idempotent operations **0**, runtime retries/cancellations **0**, safety/access bypasses **0**, and product acceptance false positives **0**. No evidence yet shows a product dependency gate was actually missed.
+
+### Hypothesis H3 — revalidate candidate state at the action boundary
+
+**Observed failure:** stale Slack/Handoff/registry state was used for two independent dispositions, one no-candidate closeout and one invalid task claim; exact evidence is listed above and in REVIEW_WORKLOG.md Entry 0021.
+
+**Causal explanation:** when a model spends time reading/decomposing a candidate set, other independent windows can update role ownership, packet status or accepted outcomes. The current rule requires checking ownership before selecting, but does not state that the snapshot must be refreshed immediately before posting the claim or closing with no candidate.
+
+**Predicted behavior:** before a task claim or no-candidate closeout, the executor re-reads only the candidate's current registry row, its packet if its next action/status is in question, the first CURRENT Handoff override, and new task-specific Slack messages after its latest watermark. It reruns both ownership and immediate-executability gates against that snapshot. If relevant state changed, it discards the prior choice and reselects. Observable outcome: fewer stale claims/retractions and fewer stale no-candidate closeouts, with no increase in duplicate reads or time spent on status alone.
+
+**Strongest counterargument:** the existing instructions may already be sufficient; the two occurrences may be individual missed reads, and no skipped executable action is proven. A mandatory refresh could itself become repetitive status overhead.
+
+**Minimal one-variable instruction change proposed, not applied:**
+
+> Immediately before posting a TASK CLAIM or closing NO CANDIDATE, refresh the relevant current-main registry row, the first CURRENT Handoff override, and task-specific Slack messages since the latest watermark; re-check ownership and immediate executability. If the candidate state changed, discard the earlier disposition and reselect. Keep this bounded to the selected candidate/blockers; do not repeat broad inventories.
+
+**Baseline and evaluation rule:** baseline is two independently observed stale-snapshot cases (2/2 in the specifically identified signal set), with no confirmed missed executable task. Do not patch from this evidence alone. First finish ORG-001/H1's existing post-change evaluation (three completed windows and at least three qualifying exposures, or a decisive counterexample); its counter is now 2/3. If an H3 patch is later authorized, evaluate at least three completed windows and three real claim/no-candidate boundary exposures; count stale snapshots, invalid claims/retractions, newly actionable branches recovered, model/browser overhead, and guardrail regressions. Retain only if the stale-decision pattern disappears without status-only overhead or safety regressions.
+
+**Current decision:** register as suspected process-level issue and keep H3 PENDING. Do not edit rkb-comments-tasks.goal_prompt now. H1's recorded evaluation gate remains unmet; no decisive H1 counterexample occurred. H2/ORG-002 remains independently resolved/rejected for its observed three-point sample.
