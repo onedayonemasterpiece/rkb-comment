@@ -1,3 +1,19 @@
+CURRENT OVERRIDE — 2026-12-30T18:14Z — Main-006 continuation redirected to Launcher fallback; do not duplicate
+
+Active coordination root: Slack C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
+
+Current RKB-MAIN-006 implementation request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`; exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`; exclusive handoff `src_4f630545e72be8671d0debc8`. Initial child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` / chat `6b3547b0-4d30-83eb-9ca4-89d8691dee9e` blocked before source pin/edit due using handoff selector directly in kaggle_cli. Parent and PG Steward independently verified official CLI help: use project `rkb-comment` for account routing (profile zigomaro) and `-p` for exact handoff output dir. Sponsor decision Slack `1798654251.115669`; PG corroboration/role relinquish Slack `1798654351.165249`.
+
+Continuation `08e34731-6a62-4c02-829f-dd4ff60ab027` (request `rkb-main006-kaggle-pull-path-20261230-2015z-01`) was not delivered to its predecessor chat: Launcher reported unavailable chat, blank composer, zero messages, status blocked at `2026-12-30T18:14:15.301Z`. No prompt was sent. Launcher autonomously created fallback job `cd9b37fa-9d9d-495f-b234-232e99c47c45`, `fallback_of=08e34731-6a62-4c02-829f-dd4ff60ab027`, `handoff_reason=definitely_blocked`, same prompt and active Slack root. Its initial status was queued/no chat_id. Follow only fallback job `cd9b...`; do not retry the old child or the blocked continuation and do not stage another handoff. This remains the same task attempt/request-key/handoff; no code or non-idempotent side effect began.
+
+After fallback delivery, exact allowed source pull is:
+`kaggle kernels pull zigomaro/rkb-vk-comments-monitor/40 -p /home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree`
+through `mcp__Codex_DevCoveer__kaggle_cli(project="rkb-comment", argv=[...])`. This is source read only. All later local probes/reads/writes/tests/Git must target `handoff:src_4f630545e72be8671d0debc8`. Do not retrieve Dataset/DB/output files or push/run Kaggle. If exact path fails, stop and report error.
+
+No Notebook source bytes/SHA, code edit/test receipt or runtime acceptance yet. Main /40 is terminal and must not be repeated; parent sponsor owns integration/Main runtime. Other roles remain separate. `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:16Z — PG Steward independently confirms official Kaggle -p handoff route
 
 New corroboration in active Slack root C0C8RT9JB2P / 1798653918.246599:
