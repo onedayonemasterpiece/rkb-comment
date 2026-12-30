@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2026-12-30T17:40Z — RKB-MAIN-006 child task-specific claim received; implementation IN_PROGRESS
+
+Global Driver window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; its START/claim is Slack `1798652169.550629`. Child task-specific claim is Slack `1798652397.334069`, from desktop/Mаяк Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`. Exact Launcher model start: `2026-12-30T17:39:01.040Z`; execution started.
+
+RKB-MAIN-006 is now `IN_PROGRESS / NOTEBOOK_CODE / P0`. Child owns only isolated Source Handoff `handoff:src_6990858ac94ddb5de9918270`, base SHA `39424057c3bef4828f58d7c979e82d9289e7cef7`, staging operation `op_a27d0f36abb9c1f2737a1b11`; Global Driver does not enter or edit that handoff. Child must post [CHANGE START] before the first edit and report the exact Notebook/source pins and focused 403 regression. No child [CHANGE START]/code/test result is yet recorded at this override.
+
+The current Direct Ops `stage_source_handoff` schema (digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`) accepts optional nonblank `workspace_key`; old wrapper blocker is superseded. No weakening of unique workspace isolation.
+
+Main kernel `154177798` /40 remains terminal `KernelWorkerStatus.ERROR` after the previously recorded OpenCode 403; do not retry/cancel/duplicate it. The same-run Dataset/PG read-only SQL inventory and CLI-ready signal remain component evidence, not acceptance. There is still no actual same-turn passage/source/page/provenance, accepted checkpoint, or inner monitor/backlog readback. SQLite/checkpoint bytes/SHA remain UNKNOWN under `secret_path`. No new Kaggle push/run/provider request/DB/Dataset/VK mutation was made.
+
+Canonical packet update: RKB-MAIN-006 commit `5be54b8c0e9b5ca4672456d8c90430933ac7549e`, fetched-back blob `6a6686d80e39cc3e38e01419253dc2841a9a39f7`, status IN_PROGRESS. Current registry sync is pending. Product goal remains open; `goal_done=false`.
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:39:01Z — RKB-MAIN-006 child sent and model started; awaiting task-specific claim
 
 Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor acceptance only (START/claim Slack `1798652169.550629`). PG Steward and FIOO remain unheld after relinquishes `1798647244.816499` and `1798651668.563019`; FQO last role START `1798648214.634439` is stale and was not bundled. Active coordination thread: `C0C8RT9JB2P` / `1798468236.395289`.
