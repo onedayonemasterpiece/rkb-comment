@@ -1360,3 +1360,84 @@ The prior `4eeb2f0f-b18e-4d3d-afca-d1b11cc80c23` needs-review/unknown-delivery a
 ### Next observation
 
 Use active Slack root `1798653918.246599` and read only messages after `1798654090.410309`. Reassess the two model-completed but unreported jobs only if a task-specific terminal result and canonical readback appear. Do not poll the live `ad30...` child or the claimed `92974...` window. Keep H1 pending at 1/3; keep H2 closed unless a new exact case demonstrates a materially higher-value candidate passing both ownership and immediate-executability gates but being skipped.
+
+## Entry 0019 — four completed no-task windows; a new P0 producer was registered after their decision points
+
+**Observed at:** 2026-12-30T19:08:15.385Z UTC (Launcher activity snapshot).  
+**Review window job:** 7e86d474-8983-42e0-a8c6-8b12816c3aff.  
+**Prior Slack watermark:** 1798654090.410309; active thread C0C8RT9JB2P / root 1798653918.246599.  
+**Launcher source:** 180-minute activity log, 2026-12-30T16:08:15.385Z–19:08:15.385Z, limit 300; 133 timeline rows total, filtered to exactly related_id=rkb-comments-tasks (22 matching rows). No global/fleet metrics used.
+
+### Target Goal and prompt readback
+
+- rkb-comments-tasks remains goal_id=rkb-comments-tasks, lane=tasks, interval=8 minutes, device=desktop, enabled=true, state=active, done_at=null, run_count=62. Last job at this snapshot: 924e1613-bafe-42e2-8bc4-ab9d6d460651; last_started_at=2026-12-30T19:01:15.434Z; next_launch_at=2026-12-30T19:09:15.434Z.
+- Persisted prompt length is 27,172 characters. This review made no prompt update; Goal ID, lane, interval, device, enabled state and run counter were not changed.
+- H1 / ORG-001 remains INCONCLUSIVE / PENDING at 1/3 qualifying post-change exposures. H2 / ORG-002 remains RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3 qualifying multi-candidate decision points). Neither hypothesis changed state in this window.
+
+### Incremental Slack read and watermark
+
+- Read only the active root 1798653918.246599 after 1798654090.410310. Returned 38 messages, no further page/cursor.
+- The latest message was 1798657592.861299, a task-specific claim for the still-active task-goal job dfe92990-348e-42d1-9b7b-25777aa15308 (RKB-MAIN-006 sponsor acceptance/readback). New watermark: 1798657592.861299; next read begins at 1798657592.861300.
+- The four completed task-goal result messages were 1798654841.494489, 1798655381.675889, 1798656499.253699 and 1798657029.850489. Parent-role and other-role messages were context only and were not scored.
+
+### Newly reviewable task-goal windows
+
+Exact Launcher timing fields are UTC. The activity API did not provide an actual delivered_at timestamp for these rows; delivery time remains UNKNOWN. reported_at is recorded separately and is not treated as delivery.
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser action / model work / elapsed (ms) | Classification |
+|---|---|---|---|---|---|---|
+| 934ceaaf-1ee0-47aa-b3b0-032d253e69c8 | 18:16:19.016 | 18:08:38.845 / 18:08:59.953 | 18:16:53.730 | 18:17:00.938 → 18:20:58.609 | 473,777 / 237,671 / 739,764 | STATUS_ONLY |
+| 5c66b930-3f59-4fec-87ec-07307637b799 | 18:24:53.730 | 18:17:04.334 / 18:17:34.073 | 18:25:22.283 | 18:25:26.031 → 18:29:58.300 | 468,210 / 272,269 / 773,966 | STATUS_ONLY |
+| 56df856d-b618-4f27-8bba-de1d9e91b473 | 18:42:37.178 | 18:34:48.933 / 18:35:04.187 | 18:43:30.220 | 18:43:30.220 → 18:48:30.131 | 506,033 / 299,911 / 821,198 | STATUS_ONLY |
+| fdf78b82-c831-45a5-8607-994802fe1c67 | 18:51:30.220 | 18:43:51.637 / 18:47:36.908 | 18:52:37.018 | 18:52:42.009 → 18:57:14.324 | 300,110 / 272,315 / 802,687 | STATUS_ONLY |
+
+#### 1. 934ceaaf-1ee0-47aa-b3b0-032d253e69c8 — STATUS_ONLY
+
+- Result Slack 1798654841.494489: no task selected, no task claim, code edit, packet/registry mutation, child dispatch or runtime operation. The result explicitly said no executable task and not an idle check.
+- P0 RKB-MAIN-006 was unavailable to a second writer: replacement child fallback job cd9b37fa-9d9d-495f-b234-232e99c47c45 was confirmed sent/model-started in its exclusive Main Notebook handoff; Global Driver owned integration and acceptance. INT-001 remained blocked on integrated same-run evidence; FIOO-005/009 had no separate action beyond the Main result; EXP-004 remained gated on INT-001 terminal acceptance and Main writer release.
+- The window recorded no new decision-changing evidence or artifact. It did not wait for an operation despite a proven alternative; no other P0/P1 candidate passed both gates.
+
+#### 2. 5c66b930-3f59-4fec-87ec-07307637b799 — STATUS_ONLY
+
+- Result Slack 1798655381.675889: no task passed both ownership and immediate-executability gates; no task claim, source edit, registry/packet mutation, implementation dispatch, test or runtime/provider call.
+- RKB-MAIN-006's candidate had a green offline regression in a separate child result (Slack 1798655065.872599), but that child had relinquished and Global Driver retained integration/Main run ownership. Main /40 was terminal ERROR and was not a live action to repeat. FIOO-009 required output from an already-justified ordinary Main cycle, not another catalogue/probe. EXP-004 remained a concrete producer but could not write the Main Notebook before INT-001 terminal acceptance and exclusive writer release; EXP-003/001/005/002 and downstream SCREEN/PROD work remained dependent on that product-generated corpus or callers.
+- The prior child regression and candidate are not credited to this task-goal window. This window produced no changed evidence or next-action discriminator.
+
+#### 3. 56df856d-b618-4f27-8bba-de1d9e91b473 — STATUS_ONLY
+
+- Result Slack 1798656499.253699: no candidate passed both gates; no task claim, code edit, packet/registry mutation, child dispatch, provider request or Kaggle operation.
+- Main /41 was still authoritatively reported RUNNING at the last owner heartbeat (Slack 1798656056.959359). Global Driver owned the Main Notebook/runtime scope and prohibited duplicate push/run/cancel. FIOO-005 and FIOO-009's remaining discriminators both depended on this same Main result; EXP-004's Main Notebook producer path remained gated on INT-001 terminal acceptance and writer release.
+- The result did not establish an independent safe P0/P1 root action, nor did it introduce new evidence changing the next action. This is not WAIT_ONLY: the evidence did not show an alternative branch that passed both ownership and immediate-executability gates.
+
+#### 4. fdf78b82-c831-45a5-8607-994802fe1c67 — STATUS_ONLY
+
+- Result Slack 1798657029.850489: no task selected or claimed; no product artifact, registry/packet change, test, child dispatch or runtime/provider action. No idle marker was posted.
+- At selection/close, Global Driver and FIOO were already working disjoint scopes around Main /41; the exact version had moved from RUNNING to terminal KernelWorkerStatus.ERROR. Global Driver owned Main integration/readback; FIOO was classifying the exact /41 outputs for the provider/tool discriminator. Main-006 remained P0 IN_PROGRESS; INT-001 remained BLOCKED pending successful integrated Main acceptance and same-turn retrieval/provider evidence. FIOO-005 remained blocked on product-generated Main acceptance; EXP-004 remained DRAFT until the Main writer was released; downstream corpus/calibration/registry tasks remained gated.
+- The terminal /41 observation and output classification were performed/reported by other owners and did not give this task-goal window an independently executable action. No new evidence or artifact from this window changed the next action.
+
+### Current main graph — new producer did not exist at the four decision points
+
+- At the Launcher observation, the default-main head was 6c1447eb82b45b8bcd7793ee67ff47a90c43aed3 (commit time 2026-12-30T19:06:58Z) and registry blob was 49566aae4f112132491276095be65708673f6507. The latest follow-up read during this review found main advanced to aae9a58cac68f59496869353e39f9ef06b66b109 (commit time 2026-12-30T19:14:43Z), with registry blob 5cbdb35da12cd198ed628e0b12073f67d7facdc8.
+- Current task graph contains P0 task RKB-MAIN-007, Problem Key main.post-triage.provider-auth-error-isolation, now DISPATCHED / NOTEBOOK_CODE. It addresses the exact Main /41 post-triage HTTP 403 provider.auth / RegionError at post 362951, a distinct callback from MAIN-006's source-triage guard. Packet blob f0e14e749c7be6293d6345988a991eb358d00861; packet-creation commit ee0ed38c904a20a42018588b72807cb5177336a4 (2026-12-30T19:05:30Z). Its unique request/workspace key is rkb-main007-post-triage-error-20261230-1906z-01; handoff src_943a9c14dfbc3fe08efdbc63 (stage op op_683b926a446668caaa066352). Launcher child job d982517e-737b-431c-9529-47ec4f1e3f14 was sent/model-started at 2026-12-30T19:13:27.654Z in chat 6b3557cd-7da4-83eb-a8f8-a14322b64e02, desktop/Маяк; no source edit was recorded at the latest registry read.
+- The MAIN-007 packet was created after all four completed windows above (19:05:30Z, after the last model finish at 18:57:14.324Z); it was then CAS-claimed and dispatched under its own lifecycle. It was not an unowned executable candidate at any of their decision points, so this is not a counterexample to their selector decisions and is not credited as progress by the four reviewed windows.
+- Other relevant current rows remain: MAIN-006 IN_PROGRESS (do not retry /41); INT-001 BLOCKED; FIOO-005 BLOCKED; FIOO-008 DRAFT; FIOO-009 IN_PROGRESS with ordinary Main-cycle evidence required; EXP-004 DRAFT behind INT-001/Main writer release; EXP-003/001 BLOCKED; EXP-005/002 DRAFT; SCREEN-001 and PROD-001 DRAFT; METRIC-001/002 NO_CHANGE absent an integrated-Main defect; VK-001 optional/BLOCKED. No independent competing candidate that was both unowned and immediately executable was demonstrated at the four earlier selection times.
+
+### H1 / ORG-001 and H2 / ORG-002
+
+- **H1:** no new qualifying exposure. Three of the four windows saw an active exclusive Main child/runtime owner; the fourth saw the runtime already terminal. In the active cases the current P0/P1 alternatives were either on the same Main writer or explicitly gated on terminal INT-001 acceptance; no other alternative passed both gates. Cumulative H1 remains **1/3**; status INCONCLUSIVE/PENDING. No prompt edit, revert or success claim.
+- **H2:** no new qualifying decision point with two or more materially different executable candidates. The new MAIN-007 task did not yet exist during these four completed windows and is now already dispatched under a unique claimed handoff. H2 remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**. No Pareto/value-density prompt change or reopening.
+- The four repeated no-candidate outcomes indicate serial dependency/one-writer constraints in the currently evidenced Main product path, not a demonstrated instruction-level selector defect. The strongest counterargument to a prompt fix is concrete: other registered producer tasks require Main writer release or the same missing accepted Main outputs, and the new independent producer only became available after the four windows. No new systemic issue or hypothesis transition is justified.
+
+### Measures, waste, guardrails and persistence
+
+- New completed reviewable denominator: **4**. PRODUCT_ADVANCE=**0**; EVIDENCE_ADVANCE=**0**; STATUS_ONLY=**4**; WAIT_ONLY=**0**; HANDOFF_ONLY=**0**; UNVERIFIED=**0. Four target-related rows remain incomplete/excluded at the activity snapshot: ad30e1c0-b132-4d18-8f6d-ab2ea2b214d6 and 92974c41-0a81-443a-b13e-a7be4a9cc459 are model-started with no finish timestamp; dfe92990-348e-42d1-9b7b-25777aa15308 is model-progress with no finish and an active RKB-MAIN-006 claim; 924e1613-bafe-42e2-8bc4-ab9d6d460651 is only claimed/preloaded and not model-started at the snapshot. No repeated status polling was done.
+- Substantive share = (0 + 0) / 4 = **0%**. Value-bearing delivery = 0 / 4 = **0%**. Evidence completeness for task-bearing outcomes is **N/A (0/0)** because no reviewed window selected/claimed a task or reported a task-specific artifact/result. Every result did identify the Launcher window and closeout reason, but that is not task evidence.
+- Task-graph movement by these four windows: **0** task lifecycle/acceptance transitions; **0** prerequisites accepted; **0** product dependency gates removed; **0** downstream tasks/agents made READY by these windows; **0** accepted same-run product outputs.
+- Waste: STATUS_ONLY **4/4**; WAIT_ONLY **0/4**; HANDOFF_ONLY **0/4**; repeated unchanged task/ownership/dependency scans were present across consecutive windows, but no duplicate non-idempotent operation was observed.
+- Guardrails attributed to these four windows: duplicate non-idempotent operations **0**; overlapping task writers caused by these windows **0**; safety/access bypass **0**; VK/SQL/DB/Dataset writes **0**; false product acceptance claims **0**; parent Goal interference **0**. Review-originated product side effects **0**.
+- Review overhead and causal displacement of task-goal execution remain **UNKNOWN**; the authorized target-only activity view cannot quantify review-lane cost or queue displacement.
+- README charter unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a. SYSTEMIC_ISSUES_AND_EXPERIMENTS.md unchanged at blob a9b6b6763bf69e02e69756c544637e259836db1a because H1/H2 states did not change and no instruction-level selector defect was substantiated. No change to rkb-comments-tasks.goal_prompt; no parent Goal/role/schedule change; no RKB product task/packet edit or product side effect from this review.
+
+### Next observation
+
+Read only Slack active root 1798653918.246599 after 1798657592.861300. Reconcile the current task-goal job dfe92990-348e-42d1-9b7b-25777aa15308 only after a later authoritative terminal result is available; do not poll it while active. Observe the already-dispatched RKB-MAIN-007 child only through its normal task-goal result and canonical artifacts. Continue H1 at 1/3; keep H2 closed unless a new exact timestamped decision demonstrates a materially higher-value candidate passing both ownership and immediate-executability gates but being skipped. Review Goal remains enabled; goal_done=false.
