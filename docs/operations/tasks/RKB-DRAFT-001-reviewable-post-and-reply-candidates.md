@@ -1,3 +1,7 @@
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — historical draft/review investigation superseded
+
+**Current disposition: SUPERSEDED.** The product requirement is a positive, evidence-backed post-candidate registry, not generated post/reply drafts or an owner-review interface. Reuse the historical findings about existing post native IDs, permalink and full-text fields in RKB-SCREEN-001. The later ChatGPT process that may read the registry and attempt to write comments is outside scope. No further work, retry or implementation is required under this task; retain all evidence and historical attempt IDs below.
+
 # RKB-DRAFT-001 — Evidence-backed comment and reply drafts for owner review
 
 **Task ID:** RKB-DRAFT-001  
@@ -5,7 +9,7 @@
 **Normalized problem:** The product needs a reviewable shortlist that shows the exact original post (text and permalink) beside an evidence-backed proposed comment, and a distinct reply candidate attached to a specific existing comment.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** BLOCKED — the field-level contract and artifact mapping are documented below; the required read-only export/zero-VK-write acceptance test needs one real target `verified_post` plus an identity-preserving nested-comment read receipt from VK-001. Preserve all prior Launcher IDs below; no new child dispatch.
+**Historical status at last investigation:** BLOCKED. **Current disposition:** SUPERSEDED by the positive candidate-registry scope correction above.
 **Role sponsor:** Global Driver (product-value and end-to-end integration accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-VK-001, RKB-PG-001, RKB-EXP-001 (FQO/measurement), RKB-FIOO-001, RKB-LIVE-001  
