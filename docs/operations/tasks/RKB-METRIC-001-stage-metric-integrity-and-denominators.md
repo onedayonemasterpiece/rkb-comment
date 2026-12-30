@@ -1,53 +1,54 @@
-# RKB-METRIC-001 — Validate stage metrics, counters and denominators against real runs
+# RKB-METRIC-001 — Reconcile existing runtime metrics and identify concrete instrumentation/debug work
 
 **Task ID:** RKB-METRIC-001  
 **Problem Key:** metrics.stage-counter-integrity-and-denominators  
-**Normalized problem:** Runtime counters are repeated in reports but are not yet proven to reconcile to raw per-run artifacts, so measured volume, failures and throughput can be misclassified.  
+**Normalized problem:** Existing Main run reports contain useful counts, but their counters/denominators are not fully reconciled to raw same-run artifacts, so throughput, errors and candidate yield can be misclassified.  
 **Task type:** INVESTIGATION  
-**Priority:** P1  
-**Status:** DRAFT — start after RKB-RUN-001 has captured a usable multi-run sample.  
+**Priority:** P0  
+**Status:** READY — start from already available v37 raw outputs and source now; do not wait for an arbitrary number of new runs.  
 **Role sponsor:** Global Driver; FQO performs independent quality/denominator review.  
-**Dependencies:** RKB-RUN-001; exact raw output and checkpoint bundles from its distinct Kaggle runs.  
-**Target:** same existing Main monitor/crawler component series as RUN-001; later revalidate accepted definitions in the PIPE-001-selected integrated runtime.
+**Inputs:** accepted Main v37 output/checkpoint artifacts and exact Notebook/source; supplementary version /38 artifacts only if its already-started operation becomes terminal and safely readable. The old /38 operation is not a dependency.  
+**Target:** Main monitor/crawler as a component measurement target; later revalidate definitions in the PIPE-001-selected integrated runtime.
 
 ## Owner-visible outcome
 
-For every important stage, establish that a reported counter means what its name says, has a defensible denominator, reconciles to raw evidence, and distinguishes missing work from failed work. The product owner can compare operational runs without confusing plan counts, logical decisions, physical calls, sampled posts, fetched pages or persisted candidates.
+Produce an evidence-backed metric dictionary and raw-to-emitted reconciliation for the existing monitor/crawler. Identify exactly which counters are valid, which are missing or misleading, and what narrow code/runtime changes are needed. This is the measurement/debugging step that determines the next value-bearing Notebook increment.
 
-This is measurement validation and debugging, not a request to add a monitoring service.
+This investigation does not authorize another unchanged Kaggle run. Use accepted real artifacts first; any new execution must be attached to the specific metric defect/debug experiment being tested.
 
-## Required metric groups and denominator definitions
+## Immediate work
 
-1. **Source discovery and polling:** profiles/communities configured, due, attempted, completed, newly discovered and errored. Report acquisition outcomes separately for profile and community sources.
-2. **Wall pagination / crawl:** page requests, successful pages, returned wall items, unique original posts, duplicates, skipped/filtered records, cursor advancement, truncated or partial pages. A wall item is not a post candidate; a page is not an item.
-3. **Sampling:** sample attempts and successful samples by source kind; configured/actual caps; posts observed; unique originals. Distinguish source acquisition from subsequent source triage.
-4. **Triage/screening:** logical source/post decisions versus physical provider model generations, retries, follow-up turns and tool/function calls. Reconcile success, positive, negative, uncertain, abstain, quota, parse, timeout and other error outcomes; an unavailable model is not a negative decision.
-5. **RKB retrieval:** logical calls planned, CLI calls actually invoked, correlated responses, evidence-returning results, zero-result, incomplete and unavailable/unbound outcomes. Never count planned as actual or a successful model turn as proof the CLI ran.
-6. **Candidate registry:** positives eligible for insertion, new records, updates, duplicates/upserts, retained pending candidates and records removed/closed under existing rules. Reconcile native post identity and persisted checkpoint/outbox bytes.
-7. **Conditional comment reads:** before VK-002 passes, the metric is NOT ENABLED. Afterwards, denominator is positive eligible posts; record positive posts eligible, read attempts, successful posts, pages, total-vs-returned comments, nested replies, duplicate pages, known-empty, denied/deleted/disabled, truncated and partial results. A negative/uncertain post must never increment read attempts.
-8. **Freshness / latency / recovery:** run start/end, per-stage duration where instrumented, age of latest output, checkpoint before/after, backlog delta and partial/error status. Report missing timestamps as missing, not zero.
+1. Read the exact current Main source/version and the existing accepted v37 raw outputs already preserved in the project readback directories. Preserve their original bytes/hashes; do not clean or overwrite any worktree/readback directory.
+2. Reconstruct the existing historical observation from raw artifacts: wall pages/items/skipped; profile/community samples and acquisition outcomes; logical source/post decisions; physical model generations/retries/quota rejections; planned versus actual RKB CLI calls; candidate/outbox insert/update/dedup and checkpoint deltas.
+3. For each reported number, record exact source file/field or raw derivation, numerator, denominator, unit, logical/physical grain, freshness and partial/missing semantics. Compare raw-derived count against the emitted run receipt/log/audit/output fields.
+4. Distinguish:
+   - configured/due source versus poll attempt versus completed source acquisition;
+   - page request versus successful page versus wall item versus unique original post;
+   - sample/triage logical decision versus physical model call, retry, follow-up/tool turn;
+   - quota/parse/timeout/provider failure versus crawler/source acquisition failure;
+   - RKB request planned versus actual CLI invocation versus correlated result with passage/source IDs;
+   - eligible positive candidate versus persisted insert/update/dedup/carry-forward;
+   - positive candidate eligible for comment scan versus actual read call (currently NOT ENABLED until VK-002 acceptance).
+5. Trace representative item IDs end-to-end across raw output, audit and checkpoint. Report missing joins/fields as UNKNOWN; never convert absent or inaccessible data into zero.
+6. Inspect actual Notebook source to determine whether each metric is already emitted, derivable from existing raw logs, or not instrumented. Do not infer instrumentation from task prose or local fixtures.
+7. Create or update one narrow implementation packet for every demonstrated counter/instrumentation defect, with exact source field/function, required output schema, local/focused test, and a changed-Notebook Kaggle debug/readback acceptance. Do not create speculative tickets for counters already valid.
+8. FQO reviews quality denominators and false-negative/uncertain treatment; UR-025 remains unchanged.
 
-## Validation method
+## Required deliverables
 
-- For each distinct RUN-001 execution, derive counts independently from raw same-run receipts/JSONL/logs/SQLite/checkpoint and compare them with summary fields.
-- Write explicit formulas and denominators. Show identity reconciliation: configured/due → attempted → completed/error; received → unique/duplicate/skipped; logical decision → physical request(s); planned RKB → actual CLI → correlated result; positive candidate → conditional comment read.
-- Sample individual items and trace their IDs across stages. Prove totals and per-item statuses reconcile, and identify counters that double-count retries, collapse partial results, count plans as execution or hide acquisition failure.
-- Reproduce each discrepancy in the actual Kaggle runtime. If a counter cannot be derived from current outputs, identify the exact missing source field/log and mark it UNKNOWN. Do not infer instrumentation from documentation or fixtures alone.
-- If an instrumentation/code defect is proven, create a separate smallest NOTEBOOK_CODE packet with exact offending field/function, a distinguishing test and same-runtime Kaggle readback. Do not change production code from this investigation without the corresponding packet/dispatch.
-- Have FQO review false-negative and uncertain denominators, and keep UR-025 unchanged.
+- Metric dictionary: name, stage, unit, grain, numerator, denominator, source field/artifact, freshness and missing/partial semantics.
+- Reconciliation table: raw-derived count, emitted count, delta, explanation and receipt/hash per run.
+- Per-stage error taxonomy separating acquisition, triage, provider quota, parse/timeout, CLI and comment-read outcomes.
+- A prioritized set of concrete code/debug increments (or evidence-backed NO_CHANGE where no code change is warranted), each with an exact acceptance test.
+- A cumulative baseline that later value-bearing Kaggle runs can append to; no separate metrics service or database.
 
-## Deliverables
+## Rules for real execution and statistics
 
-- Metric dictionary: name, unit, numerator, denominator, stage, source artifact/field, freshness and partial/missing semantics.
-- Reconciliation table per run: raw-derived count, emitted count, delta, explanation and evidence link.
-- Explicit separation of acquisition errors, triage errors, model quota failures, CLI failures, thread-read failures and crawler failures.
-- Prioritized metric defects/missing instruments with executable follow-up tasks where warranted.
-- A clear decision for each metric: VALIDATED, DEFECT, NOT INSTRUMENTED or UNKNOWN.
+- Do not require 10 runs or three windows by default. Choose sample size from the question, variability and the amount of independent source/time coverage needed.
+- Every new Kaggle run must validate a named code increment, metric/debug fix or predeclared controlled hypothesis and must carry the stage metrics into the cumulative baseline.
+- An unchanged Notebook is permitted only as a matched control or repeatability/variance observation inside a named experiment, with stated comparison and stop criterion. It is not a standalone deliverable.
+- For runtime code/instrumentation changes, use a genuinely changed exact-SHA Notebook, official Kaggle push, observe that exact version to terminal, debug the actual stage inside Kaggle and independently read back same-run outputs/checkpoint. Keep provider/controller, VK and DB safety boundaries.
 
-## Safety and non-goals
+## Closure
 
-No new metric store, dashboard, queue, scheduler, telemetry service, database table or background daemon. Do not alter source selection, quotas, filter thresholds or UR-025. No VK writes, DB writes, secret reads or provider/controller bypass. Real Kaggle evidence is mandatory for metric behavior; local fixture checks are supplemental.
-
-## Closure criteria
-
-DONE only when important stage metrics have explicit denominators and raw-evidence reconciliation across the RUN-001 sample, all discrepancies are either resolved by accepted follow-up tasks or precisely dispositioned, and incomplete/uninstrumented metrics remain visibly UNKNOWN rather than silently reported as zero.
+DONE when the current accepted artifacts have been reconciled, missing/incorrect metric behavior is precisely identified, every warranted instrumentation fix is registered as a concrete implementation packet (or NO_CHANGE is justified), and the cumulative metric contract is usable by subsequent feature and runtime deliveries.
