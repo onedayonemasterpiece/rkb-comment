@@ -186,3 +186,30 @@ This is a task-scoped, read-only validation of the exact Main /39 triage-audit a
 - No new child task is warranted: EXP-004 already owns the missing producer prerequisite; after INT-001 reaches terminal acceptance and releases its exclusive writer, EXP-004 must implement and execute the bounded 35-row capture test and real changed Main run/readback. EXP-003 then validates and pins that source-complete artifact and its normalized corpus. EXP-001/002 stay downstream.
 
 **Actions and limits.** Read-only project file inventory, full artifact readback, JSON parse and complete-file searches only. No Kaggle CLI call, new provider request, VK/API action, SQL/DB/Dataset write, secret read, code/Notebook/metadata change, PR write, merge, deployment, cleanup or test execution. No new task type/status or coordination mechanism. Task remains BLOCKED / INVESTIGATION / P1; this result does not mark EXP-003 or the product DONE.
+
+
+## Main /42 same-run source-audit validation — 2026-12-30T20:23Z
+
+This is a new, read-only validation of the already-terminal Main /42 output, distinct from the earlier /39 artifact check. It tests whether the latest product-generated audit now supplies the original-text and source-continuity evidence required by this task. No Main source, Notebook, runtime, or task owned by another current writer was modified.
+
+**Artifact identity and complete readback**
+- Main kernel: `zigomaro/rkb-vk-comments-monitor` / `154177798`, exact version `/42`; inner run ID: `rkb-vk-monitor-20261230T193456Z`.
+- Preserved output handoff: `src_943a9c14dfbc3fe08efdbc63`; exact artifact: `.rkb-main007-output-42/triage-audit.json`.
+- Artifact: 104,659 bytes; 3,709 lines; SHA-256 `a2bb09a8f1d5144cbebc44cc3a9ca8e25cbf2ff6c301b4c787ed6edf00b3970b`. The authoritative file-hash read at `2026-12-30T20:23:45.697880Z` reported `changed_during_read=false`. The complete JSON was reconstructed and parsed from 19 bounded read slices (200 lines per slice, final partial slice through line 3709); all requested ranges were returned without a skipped file or protected-path denial. Same-run run-receipt SHA-256: `c674a20ff703324771e11569c4a70ca71aee48f71e206fcdca8856b6442eeec4` (26,403 bytes).
+- JSON `schema_version=3`; summary: 28 post rows, 20 source samples. This is the same /42 result already identified in the current Handoff; this task did not start or repeat a Kaggle operation.
+
+**Decisive corpus check**
+- The 28 `posts` rows all contain identity/permalink/publication time, source metadata, attachments/copy-history references, deterministic-prefilter fields and an OpenCode decision. All 28 decisions are `review`, all with reason `opencode_provider_unavailable`.
+- None of the 28 rows contains non-empty `text`, `text_original`, `original_text`, `post_text`, `full_text` or `body`. None contains a capture timestamp, cursor, source-native sequence, page offset or within-page position.
+- The 20 `source_samples` rows contain source identity/title/type/region, a model decision/reason and nested recent-post metadata. Their nested posts carry dates, native IDs, permalinks and attachment references, but no original post text. No source sample or nested post has a sequence/page position, capture timestamp or cursor field.
+- Source decision totals are 3 `include`, 3 `exclude`, 14 `review` (community: 2 include / 5 review; profile: 1 include / 3 exclude / 9 review). These are source/profile decisions, not a 30–50-post original-wall denominator.
+- The target community owner ID `-128773382` and title `Это Кёниг, детка!` do not occur in the complete /42 audit. This is only an observation about this run's emitted sample; it does not reverse the earlier source-state evidence that the community was registered/included.
+- Result: the latest /42 audit admits **0 of the required 30–50 target-community original posts**. It cannot prove text fidelity, pre-filter completeness, source-native continuity, or a full negative/uncertain/not-processed denominator. It is not a corpus and cannot substitute for EXP-004.
+
+**Producer-first disposition and next action**
+- The new /42 output independently confirms the earlier /39 discriminator: the current normal audit artifact still exposes post decisions and source samples but not the source-complete original text/sequence required by EXP-003. The missing artifact is a product-generated output, not an owner export.
+- No duplicate child task is warranted. Existing `RKB-EXP-004` already owns the smallest missing producer: bounded capture of one 30–50-row source-native wall page before filtering, preserving each original and sequence position and attaching an actual outcome or `NOT_PROCESSED`.
+- Keep EXP-003 `BLOCKED / INVESTIGATION / P1` and EXP-004 `DRAFT / NOTEBOOK_CODE / P1` until `RKB-INT-001` reaches terminal same-run acceptance and explicitly releases its exclusive Main Notebook writer. Then EXP-004 performs its distinguishing 35-row capture test and one genuinely changed Main run/readback; EXP-003 validates and pins the resulting source-complete artifact and normalized corpus.
+- No new VK/API request, provider request, Kaggle operation, Notebook/runtime write, SQL/DB/Dataset write, secret read, test, PR/branch write, merge, deployment, cleanup or unrelated handoff access occurred.
+
+**Window trace:** task-only claim posted in active Slack root `C0C8RT9JB2P / 1798653918.246599` at `1798662221.181439`; preserved-output inventory/readback at `2026-12-30T20:23:26Z`–`20:23:45Z`. The current FQO EXP-006 sponsor integration owns the shared registry/index write, so this window updated only this disjoint EXP-003 packet and did not compete for `IMPLEMENTATION_TASKS.md`. Task status remains unchanged; product progress is evidence-only, not corpus acceptance.
