@@ -1,9 +1,9 @@
-## CURRENT OVERRIDE — 2026-12-30T21:59Z — INT-001 attempt #6 IN_PROGRESS; exclusive child candidate active
+## CURRENT OVERRIDE — 2026-12-30T22:02Z — INT-001 attempt #6 IN_PROGRESS; Global Driver explicitly relinquished
 
 Active coordination thread: `C0C8RT9JB2P / 1798653918.246599`. Predecessor root `1798468236.395289` is archival after migration notice `1798653924.268399`; all current claims, CHANGE START/RESULT and handoffs belong in the active root.
 
 ### Live ownership
-- **Global Driver / sponsor:** recurring comments window/job `5989d1d0-3df2-49b6-909e-ef862efad28b`; START/takeover `1798667321.389949`; timestamp correction `1798667362.058619`; substantive heartbeat `1798667833.087559`; latest ownership correction `1798667905.626969`. Owns Main candidate review/integration and any authorized Main `154177798` push/run/terminal same-run acceptance. Does not write the child handoff.
+- **Global Driver / sponsor (relinquished):** prior holder window/job `5989d1d0-3df2-49b6-909e-ef862efad28b`; START/takeover `1798667321.389949`; substantive heartbeat `1798667833.087559`; final `[RKB-COMMENTS RESULT / HANDOFF]` and explicit relinquish `1798668096.755209`. No successor is assigned; next eligible window takes Global Driver. This window did not write the child handoff; its sponsor authority ended at the explicit relinquish.
 - A later Global Driver START by window/job `5815acea-5e23-432b-aefe-244f5fd00ff0` at `1798667866.827719` is **not a role transfer**: it followed the incumbent's substantive heartbeat `1798667833.087559` by only 33.740160 seconds and relied on an obsolete read cutoff `1798667526.563659`. Under the five-minute ownership rule, the later window is reviewer/contributor unless explicitly handed the role.
 - **PG Steward:** explicitly relinquished by this window at `1798667304.221369`; currently unheld. **FIOO:** explicit relinquish `1798663978.172299`; unheld. **FQO:** explicit relinquish `1798665931.990399`; unheld. No role is bundled.
 - Task executor is separate: task-goal window/job `367ff962-3a89-450a-ab3d-1649b9c93594`; its child owns only the attempt #6 Source Handoff below.
