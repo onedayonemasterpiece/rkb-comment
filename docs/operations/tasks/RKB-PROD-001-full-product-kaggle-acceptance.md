@@ -1,33 +1,42 @@
 # RKB-PROD-001 — Final end-to-end RKB Comments product acceptance
 
 **Task ID:** RKB-PROD-001  
-**Problem Key:** product.monitor-to-owner-reviewable-draft  
+**Problem Key:** product.monitor-to-positive-candidate-registry  
 **Task type:** RUNTIME_DELIVERY / P0  
-**Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies are accepted.  
+**Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies and operational evidence are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; DRAFT-001/002; all supporting code present in exact tested revisions. PG-001 is a temporary baseline. PIPE-002 is superseded.  
-**Target:** one integrated production runtime, with exact kernel ID pinned by PIPE-001 sponsor before PROD-001 becomes READY. Main kernel 154177798 is the natural first candidate; PG Lab 155273942 is the current retrieval/debug baseline. Do not assume either is the final target.
+**Dependencies:** RKB-INT-001; FIOO-008; EXP-002; SCREEN-001; VK-002; RUN-001; METRIC-001; TUNE-001 (DONE or evidence-backed NO_CHANGE); all exact source/runtime revisions. DRAFT-001 and DRAFT-002 are SUPERSEDED and are not dependencies.  
+**Target:** one integrated production runtime, with exact kernel ID pinned by PIPE-001 sponsor. Main 154177798 remains the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline only.
 
 ## Outcome
 
-During normal monitoring the owner receives a fresh shortlist and can review a complete evidence-backed comment for a suitable post or a reply to one exact existing comment. The chain is traceable to original VK IDs, real RKB passage/source IDs and run receipts. The system never publishes to VK automatically.
+During normal monitoring the product produces a fresh, durable registry of original VK posts that passed the positive screen and have auditable RKB support. For each such positive post, the product may attach a bounded read-only snapshot of its exact comments/nested replies. The owner or a separate downstream workflow can inspect/use the registry; ChatGPT comment authoring and draft/reply generation are not part of this product.
 
 ## Entry conditions
 
-All dependencies are DONE with exact source/runtime pins; latest Dataset is attached and queried read-only inside the PIPE-001-selected final kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same selected runtime; no cross-kernel handoff is used; public comment read is authorized through the existing identity-preserving route; output schema and no-publication behavior are implemented.
+All core dependencies are accepted with exact source/runtime pins; the latest Dataset is attached and queried read-only inside the PIPE-001-selected kernel; OpenCode, standard Gemini and hosted Gemma each have independent live same-turn receipts from that same runtime; the positive candidate registry is persisted and idempotent; VK-001's public read route is authorized; comment reads are gated exclusively by positive candidate entries; real RUN-001 observations, METRIC-001 counter validation and TUNE-001 parameter disposition are accepted.
 
 ## Acceptance run
 
-Pin the Notebook SHA and Dataset input identity for the PIPE-001-selected final kernel; push only a changed reviewed candidate through official Kaggle. In the PIPE-001-selected kernel, open Dataset PostgreSQL read-only; run several real RU/DE/EN shared-CLI queries; prove independent OpenCode, Gemini and Gemma same-turn calls with controller accounting and real passages/source IDs/pages; collect a fresh monitor/crawler cycle and persist original IDs/checkpoints; screen the same real posts under the calibrated rule; read comments on one positively screened post through the authorized read-only route and verify exact thread/comment identity and pagination; persist one actual post-comment draft and one reply draft targeting one exact comment; expose both to owner review without a VK write. In a separate official operation read back outputs/checkpoint and verify idempotency, review status, partial semantics and recovery. Complete at least two consecutive normal monitoring cycles proving freshness, no duplicates and crawler progress under item-level errors. Debug failures inside the same Main Kaggle runtime, preserve logs/inner status/output, fix only demonstrated causes and rerun the distinguishing case.
+Pin Notebook SHA and Dataset identity for the selected kernel; push only a changed, reviewed candidate through official Kaggle. Execute at least two consecutive normal integrated cycles and capture:
+- source polls, profile/community acquisition, wall pages/items, unique originals, duplicate/skipped counts, cursors and checkpoint changes;
+- three required native caller outcomes and shared-controller accounting, real RKB CLI invocation counts and actual passages/source IDs/pages/provenance;
+- positive/negative/uncertain screening decisions with correct denominators and a persistent positive post-candidate registry;
+- exact candidate identity, idempotent upsert and independent same-run output/checkpoint readback;
+- only-positive-post comment reads, exact comment/nested reply IDs and text, parent identity, page/cursor/total counts and completeness/partial semantics;
+- stage latency/failure isolation, output freshness, backlog deltas and validated metric consistency;
+- proof that negative/uncertain/unavailable posts trigger zero comment reads, and that no duplicate candidates/threads are created.
 
-## Mandatory Kaggle execution
+For every operation, preserve official push/run IDs, inner run ID, exact Notebook SHA, logs, output names/bytes/SHA-256 and independent readback receipt. Debug actual failing stages inside the selected Kaggle runtime, fix only demonstrated causes and rerun the distinguishing case.
 
-Required across both real kernels. Preserve exact Notebook SHA-256, Kaggle version/run ID, kernel ID, inner status, logs, output names/bytes/SHA-256, Dataset identity, request/response IDs, controller accounting and passages/source IDs. Actual debugging happens inside Kaggle; local tests are supplementary.
+## Explicitly out of scope
+
+No automatic or assisted ChatGPT reading of the candidate registry; no generated comment text, reply text, post/comment draft records, model selection of reply targets, owner-review UI/workflow or VK publication. The registry is a product output, not a queue for ChatGPT authoring.
 
 ## Safety
 
-DB/SQL writes 0; VK post/comment/reply writes 0; raw secrets exposed 0. No direct-key bypass, new controller, cross-kernel bridge, MCP/HTTP/socket transport, second CLI, queue, daemon or service. The single PostgreSQL/CLI runtime is the PIPE-001-selected final kernel; Main 154177798 is only the first candidate to assess. UR-025 and provider budgets remain unchanged. Do not merge/deploy as substitute for Kaggle acceptance.
+DB/SQL writes 0; VK post/comment/reply writes 0; raw secrets exposed 0. No direct-key bypass, new controller, cross-kernel bridge, MCP/HTTP/socket transport, second CLI, queue, daemon or service. One PostgreSQL/CLI runtime is the PIPE-001-selected final kernel. UR-025 and provider budgets remain unchanged. Do not merge/deploy as substitute for Kaggle acceptance.
 
 ## Closure
 
-DONE only when all gates pass with exact Git, Notebook and Kaggle receipts, logs, hashes and independent readback.
+DONE only when all gates pass with exact Git, Notebook and Kaggle receipts, logs, hashes and independent same-run readback; at least two sequential normal integrated cycles are repeatable and positive-only comment gating is verified.
