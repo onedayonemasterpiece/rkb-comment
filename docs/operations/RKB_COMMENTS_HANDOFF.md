@@ -1,45 +1,60 @@
-## CURRENT OVERRIDE — 2026-12-30 — unified product target and DRAFT-001 evidence
+## CURRENT OVERRIDE — 2026-12-30 — reverse-planned product chain; final kernel selection remains open
 
-This is the first/current override for the next window. It supersedes any older interpretation in the historical Handoff/PRODUCT_COMPLETION_PLAN that treats PG Lab as the permanent sole database runtime or requires a permanent Main-to-PG-Lab transport.
+This override records the Global Driver result from the direct recurring-goal window and supersedes the previous first override. The historical Handoff remains intact after the first separator.
 
-### Final product topology — owner correction
+### Final product result and architecture decision
 
-The desired end state is **one integrated product/runtime** containing monitor/crawler, the latest mounted Kaggle Dataset PostgreSQL/pgvector data, the existing provider-neutral shared RKB CLI/search implementation, native OpenCode + standard Gemini GenerateContent + hosted Gemma GenerateContent callers, conditional post-qualified comment scanning, and reviewable post/reply drafts. PG Lab Notebook `155273942` is a temporary parallel debug/acceleration environment, not the permanent final reader or sole product runtime. Main monitor kernel `154177798` is a natural integration candidate because it owns the monitor, but the final unified kernel ID is not yet pinned/accepted. Do not implement or gate the product on a new cross-kernel bridge, HTTP/MCP relay, socket, queue, second DB copy or Main-to-PG-Lab transport. Update the older plan only through the PIPE-001 sponsor's architecture reconciliation; this DRAFT window did not edit PIPE-001.
+The final product must be one integrated Kaggle runtime containing monitor/crawler, the latest Dataset-backed read-only PostgreSQL, the single shared provider-neutral RKB CLI, native OpenCode + standard Gemini GenerateContent + hosted Gemma GenerateContent callers, conditional comment/thread scan, and post/reply owner-review artifacts. VK writes=0; DB writes=0; raw secrets exposed=0.
 
-### Role snapshot and active sponsorship
+**The final runtime kernel ID is not yet pinned.** PIPE-001's read-only synthesis confirms the one-runtime product requirement but explicitly leaves the ID open. Main kernel 154177798 is the natural first candidate because it owns the monitor. PG Lab 155273942 is the current proven Dataset/PG/CLI/OpenCode debug baseline and a second candidate to assess. Neither is silently selected as the final target. The PIPE-001 sponsor must record the exact kernel and evidence/rationale before INT-001 can move to READY.
 
-- Global Driver: window/job `0b00f104-74a8-4241-ae85-b8e93b01c354` held only this role (claim Slack `1798625308.619509`, substantive evidence `1798625793.225029`) and explicitly HANDOFF/relinquished without successor at Slack `1798626019.305649`; role is now unheld. Next eligible window takes only Global Driver if still unheld.
-- PG Steward: unheld after last explicit relinquish Slack `1798594609.766149`; this window did not take it or touch PG/Dataset/DB/Notebook write scope.
-- FIOO: unheld after role relinquish Slack `1798623679.120609`; the FIOO-005 executor is task-only, not a role holder.
-- FQO: unheld after last explicit relinquish Slack `1798590847.418019`; this window did not take filter/holdout scope.
-- Each remains a separate temporary role/accountability; do not bundle future takeovers.
+No permanent Main→PG-Lab handoff, second DB/CLI/controller, kernel_sources code bundle, MCP/HTTP/socket bridge, queue, daemon or service is required or permitted.
 
-### Accepted and blocked product facts
+### Global Driver window / role snapshot
 
-- `RKB-PG-001` remains DONE: PG Lab v23 SHA-256 `aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128`; latest Dataset `zigomaro/rkb-pg-checkpoints` was opened/query-tested in Kaggle compute through read-only PostgreSQL and shared CLI; 3 RU/DE/EN queries and 9 real passages. This is valid temporary debug evidence, not proof of final integrated runtime.
-- Main monitor kernel `154177798`: last evidenced changed output is v37 / inner run `rkb-vk-monitor-20261227T163630Z`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. No fresh changed Notebook/output/checkpoint was produced in this window. Main is **BLOCKED / not RUN-READY** for integrated product acceptance; do not claim provider COMPLETE as product completion or make a no-op push/run.
-- Required same-turn callers remain OpenCode, standard Gemini and hosted Gemma. Gemini Live is optional. No real Gemini/Gemma live same-turn Dataset-backed passage receipt has been accepted; existing six controller-managed keys remain present and must stay behind the shared controller.
-- `RKB-FIOO-001/005` remain blocked at the exact PG-Lab provider/runtime evidence boundary, not because credentials are missing. `RKB-VK-001` is BLOCKED: current available social-content hints do not prove a complete per-post comment thread with native comment IDs, parent linkage and pagination. `RKB-EXP-001/003` remain blocked on an admissible 30–50 consecutive target-group posts with exact permalinks and full text; denominator remains 0. No VK write/publication occurred.
-- PIPE-001's latest read-only synthesis is recorded in Slack `1798624779.196959` and pinned stage contract `1798624814.964459`; its retry job `8ead04cb-26ec-4145-a996-27c9730b5f8b` is distinct from earlier attempt `3b2a4ae5-d34d-45bf-931f-53673745ebbc`. The synthesis confirms the owner topology correction above. Do not overwrite or reassign that task's lifecycle from this DRAFT window; its registry remains `IN_PROGRESS` until its sponsor performs reconciliation/acceptance.
+- Direct window: no Launcher job_id was supplied; no invented job ID. Global Driver claim / CHANGE START Slack ts 1798625876.428089; substantive heartbeat 1798626584.873739; RESULT/HANDOFF/relinquish Slack ts 1798626687.400279.
+- Global Driver relinquished without successor at RESULT ts 1798626687.400279.
+- PG Steward: last explicit relinquish ts 1798594609.766149; not taken.
+- FIOO: last explicit relinquish ts 1798623679.120609; not taken.
+- FQO: last explicit relinquish/evidence ts 1798590847.418019; not taken.
+- No PG/FIOO/FQO role takeover or write-scope transfer occurred.
 
-### RKB-DRAFT-001 — actual artifact result and current block
+### Canonical dependency chain
 
-Canonical `main` task state is now `BLOCKED`; packet: `docs/operations/tasks/RKB-DRAFT-001-reviewable-post-and-reply-candidates.md`. This was a direct sponsor investigation, not a child Launcher dispatch. Start/claim Slack `1798625308.619509`; exact artifact result `1798625793.225029`; docs CHANGE START `1798625848.221459`.
+**Accepted component baselines:** PG-001 DONE (PG Lab Dataset→read-only PostgreSQL→shared CLI, 3 RU/DE/EN queries, 9 real passages; bounded-recall qualification remains); MAIN-001 DONE / MAIN-005 NO_CHANGE (monitor/locator evidence only); MAIN-004 DONE as OpenCode supporting adapter only; FIOO-002/003/004 are mock/support contracts, not live model acceptance.
 
-Official read-only DevCoveer CLI, project `rkb-comment`, profile `zigomaro`, downloaded Main v37:
-- `preview-outbox.json`: 24,285 B, SHA-256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`.
-- `triage-audit.json`: 148,403 B, SHA-256 `59384b8253313609aa3dc57d4bff107442d19c0416e3140febd39a7591af6dcd`.
-- `rkb-vk-comments-monitor.log`: 4,564 B, SHA-256 `cc61d75b34bd89072af401ccc4ac1bebd797b07228aa6ae354e42677c268f11f`; run says 4 candidates and no VK comments/posts sent.
+**New convergence root:** RKB-INT-001 is registered NOTEBOOK_CODE/P0, status DRAFT. It converges the latest Dataset, read-only PostgreSQL, the same shared CLI, native OpenCode and the existing monitor/crawler into the single kernel selected by PIPE-001 sponsor. Main 154177798 is the first candidate to assess, not an accepted decision. Exact final kernel and tested source pins must be recorded before READY. The packet requires changed Notebook SHA, official Kaggle push, same-kernel run to terminal, real in-Kaggle debugging and independent same-run output/checkpoint readback.
 
-The outbox has four post-only records with native post IDs, permalink, full original text, attachments and OpenCode screen rationale; every one has `comments: 0`, none matches `eto_koenig`/«Это Кёниг», and every RKB screening is `unavailable / local_rkb_reader_not_bound`. Complete searches across both JSON outputs (172,688 B) found no `draft_comment`, `draft_reply`, `comment_id`, `reply_to_comment`, `parents_stack`, `rkb_sources`, `source_receipt`, `captured_at` or `source_method`. This is a precise statement about these bytes, not future builds.
+**Held legacy path:** RKB-PIPE-002 remains DRAFT / HELD / NOT READY, not SUPERSEDED yet. Do not dispatch or implement the old Main→PG-Lab transfer. After PIPE-001 sponsor reconciles the target, if single-runtime convergence is formally accepted, close PIPE-002 as SUPERSEDED and use INT-001.
 
-**Contract decision:** reuse the existing post corpus schema fields unchanged: exact permalink/native IDs/text/attachments, capture/source provenance, post strategy, draft comment, RKB query/source passages with printed pages and exact support, abstention and existing review status. Do not add post-level fields. The missing reply path should be one separate `reply_candidates` collection in the review/export projection, preserving the existing post `candidates` structure; derive its key from `(vk_owner_id, vk_post_id, comment_id)`, link to the parent post candidate, and show exact comment ID/full text, `reply_to_comment`, `parents_stack`, existing read receipt/pagination completeness, proposed reply, strategy, RKB sources and uncertainty. No new DB table, queue, state machine or review status. “Owner approved” is not publish permission (UR-009); there is no VK write action in the review path.
+**Downstream:** FIOO-008 proves separate live Gemini/Gemma same-turn results through the existing controller and same CLI; EXP-002 performs paired three-path calibration on a single authorized 30–50-post corpus; SCREEN-001 persists recall-first decisions and ranked shortlist; VK-002 reads comment threads only after positive screen; DRAFT-002 persists separate post-comment/reply-to-exact-comment review artifacts; PROD-001 verifies at least two sequential normal cycles in the selected single runtime with readback.
 
-**Why still BLOCKED:** there is no real target-group `verified_post` plus identity-preserving nested-comment read fixture to run the bounded export/zero-write test. VK-001 owns that upstream read boundary. The 4 unrelated v37 items and PG-001's separate nine-passage fixture cannot substitute. Next action when the fixture exists: run the real read-only review export, assert exact post and target-comment identity/text/thread plus source/passage/page/provenance, assert zero VK writer calls, then sponsor-accept or create only the implementation delta already scoped in DRAFT-002. Do not fabricate sample content or citations. DRAFT-002 remains DRAFT behind its listed dependencies; no new task was created.
+**Independent root blockers remain distinct:** FIOO-001/005 need safe shared-controller/runtime-eligibility evidence in the selected kernel (six keys are owner-confirmed present; this is not a missing-key task); EXP-001/003 need an owner-provided admissible target-group corpus (current denominator 0/30–50); VK-001 needs a verified post locator and an authorized identity-preserving nested-comment read receipt/pagination; DRAFT-001 is blocked on actual post/comment inputs. Do not fabricate corpus, comment IDs, provider evidence or RKB passages.
 
-### Evidence and safety boundaries
+### PIPE-001 active attempts — do not create a third
 
-The new local download directory `.rkb-draft001-readback/` is untracked and preserved. At the readback snapshot, tracked workspace digest was `968b30822846767a1e2667e714045270efa16a4147f60468d6586e872e0f0930`; staged/unstaged tracked paths were empty; pre-existing untracked artifacts were preserved. No code, Notebook, provider, controller, VK, Dataset, DB, PR, merge or deploy mutation occurred. No paid inference or new Kaggle run. Persistent product goal remains `goal_done=false`.
+- Original attempt: request rkb-pipe001-end-to-end-architecture-mayak-20261230-0030-01 / job 45f253a2-22a3-490e-b218-bb7a54dfd1a7; needs_review/unknown, no chat. Preserve attempt history; no resend.
+- Separate active attempt A: request rkb-pipe001-e2e-contract-retry-20261230-0030-01 / job 3b2a4ae5-d34d-45bf-931f-53673745ebbc / chat 6b34d12e-03a0-83eb-9d3f-c547c4825b7f; task claim Slack 1798623553.514179; last recorded progress 09:50:53Z.
+- Separate active attempt B: request rkb-pipe001-e2e-contract-retry-20261230-01 / job 8ead04cb-26ec-4145-a996-27c9730b5f8b / chat 6b34d154-c0ec-83eb-8fc7-dbd810568f75; task claim Slack 1798624544.323539. A read-only architecture synthesis result was posted in the active thread at Slack 1798624779.196959; pinned stage contract at 1798624814.964459.
+- The canonical PIPE-001 row remains IN_PROGRESS and the packet still has stale original-attempt delivery prose. A separate sponsor window must reconcile the completed synthesis against the packet closure criteria and update only that task's lifecycle/packet. This Global Driver window did not edit the PIPE-001 packet, registry row or executor chats. Do not dispatch a third copy.
+
+### Exact main artifacts / readback
+
+- Registry IMPLEMENTATION_TASKS.md blob 167c82462c0703d69872ecaf9d4282e13482c81c; commit 9303d737b36fba8987f461b11ac3a04184928745.
+- PRODUCT_COMPLETION_PLAN.md blob 72118f8581d1d2cdc4eff393687c8371975cc4a9; commit a1342e40e4c2ca3c7c5cffa3698059d02d723efe.
+- INT-001 packet blob 4d8fa0530111dcd79b6726fa045f669949752f11; commit dfa0fe641e1a42ea1d139213df1b10ccb3f453e6.
+- PIPE-002 packet blob 3070ff029ef5213656e4442d7af758ad6858693a; commit 1c1a5877759c05eb223f70573eae2afd0cdc89bf.
+- SCREEN-001 packet blob e8098288c28bcd5a88bea079e25b664782403759; commit 20feb05555c2e3a5ae18d049eab48c4bccd5754d.
+- VK-002 packet blob 72453d81cc0f0de3338fe080be4d6342d0a9c1bd; commit e1497281c8431d9195b252b56e917fc011660f68.
+- DRAFT-002 packet blob 7cbdbbe38aaf7cd1926a4ccbd2c35463d022b56b; commit af9e5dd6f52f10b521d9a93bdbfde8092060ecad.
+- PROD-001 packet blob d29a3f6b86d5929cfe741aa5f5ee5cae7dda47cf; commit 9ca1b2fbbf39fa454e6fc063ca3670312afea508.
+- Append-only Worklog final blob 13a135e684c995494aeb1de8a94952486269a899; commit 25a1325e2aefe4612d436ae0848c8990234d9ace.
+
+### Kaggle / tests / dispatch
+
+Runtime-delivery packets explicitly require a changed exact-SHA-pinned Notebook in the selected final kernel, official push receipt, same operation to terminal, actual Kaggle failure-stage debugging and independent same-run output/checkpoint readback. Mock/fixture tests are supporting evidence only. No executable code or Notebook changed, so no tests or Kaggle push/run were performed in this window. No provider call/spend, secret read, controller/ACL change, SQL/DB/Dataset mutation, VK read/write, PR update/merge or deployment occurred.
+
+No new Launcher child was started: INT-001 is not READY until PIPE-001 sponsor pins the target; PIPE-001 has two preserved distinct retries and active read-only synthesis; the remaining root tasks await separate source/authority inputs. Overall goal remains enabled and incomplete.
 
 ---
 
