@@ -1,0 +1,26 @@
+# RKB-DRAFT-002 — Deliver evidence-backed post/reply drafts and owner review
+
+**Task ID:** RKB-DRAFT-002  
+**Problem Key:** comment.reviewable-evidence-backed-candidate  
+**Task type:** NOTEBOOK_CODE / P1  
+**Status:** DRAFT — not READY until record/review contract and both upstream post/comment evidence paths are accepted.  
+**Role sponsor:** Global Driver  
+**Dependencies:** DRAFT-001 contract; SCREEN-001 eligible post and evidence; VK-002 exact reply target; FIOO-008 live providers; PG-001 shared evidence; PIPE-002 if needed.
+
+## Outcome
+
+The owner can inspect a durable review item with exact post text/permalink/native IDs, proposed comment, real RKB sources and uncertainties. A reply draft additionally shows the exact target comment text/ID, parent/thread link and proposed reply.
+
+## Implementation
+
+Map the agreed field-level records onto existing corpus-schema and output artifacts; add only proven missing fields. Generate post drafts only for eligible screened posts with supporting passages; generate replies only for a specific comment selected by VK-002. Persist stable candidate ID, exact original text/IDs, permalink/timestamp/community, decision rationale, selected model, invocation IDs, document/source/passage IDs, printed pages/locators, excerpts/provenance, uncertainty and abstain reason. Make review state explicit/idempotent using existing persistence (no new queue). Provide the smallest owner-facing review view or deterministic export, with sources next to text and no path to VK write. Test missing/disputed evidence, partial retrieval, duplicate candidate and edited/deleted comments.
+
+**Mandatory Kaggle:** actual Main 154177798 and PG Lab 155273942 executions wherever each path runs. Use real post/comment and latest-Dataset passages, push/run changed Notebooks, debug generation/correlation/persistence/review rendering, capture outputs and independent readback. UI/mock tests are supplementary only.
+
+## Acceptance
+
+Real post-level and reply-level drafts both persisted and read back, with exact targets and source passages/IDs/printed locators/provenance; review state survives later cycle without duplicates; weak evidence produces abstention; no VK publishing or DB writes.
+
+## Closure
+
+DONE only when both draft types are owner-reviewable and independently read back with full provenance and zero write/publication operations.

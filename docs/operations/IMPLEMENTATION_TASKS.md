@@ -17,7 +17,7 @@ The owner explicitly authorizes repeated task attempts: a task must never stop m
 
 Every recurring window must advance an existing task, start its immediate retry, perform sponsor acceptance, or make one exact blocker smaller. ROLE REVIEW is allowed only after all existing actionable tasks—including bounded retries—have been considered.
 
-**Updated:** 2026-12-30 — RKB-MAIN-005 closed as evidence-backed NO_CHANGE for Main monitor code; three required callers remain OpenCode/Gemini/Gemma; Main→PG-Lab handoff remains unresolved in existing RKB-PIPE-001.
+**Updated:** 2026-12-30 — reverse-planned seven conditional product-successor tasks; immediate retries are separately tracked by their exact current dispatch intents.
 
 
 ## CURRENT PRODUCT ACCEPTANCE OVERRIDE — 2026-12-30 — three required callers; Gemini Live optional
@@ -210,6 +210,22 @@ The 10-minute recurring goal remains the broad product/research driver. It exami
 | ID | Problem Key | Status | Type / priority | Role sponsor | Launcher job / execution | ChatGPT task | Latest task evidence | Target | Packet | Immediate action |
 |---|---|---|---|---|---|---|---|---|---|---|
 | RKB-LIVE-001 | inference.gemini-live.comment-draft-generation | `READY` | INVESTIGATION / P2 | Global Driver; FIOO consults | request_id rkb-live001-gemini-live-draft-eval-mayak-20261230-0000-01; job_id bbd7b7ac-16d4-4d6c-b55c-caf04384a898; desktop/Маяк; needs_review; execution=unknown; chat_id=null; scheduled 2026-12-30 00:00 EET; Launcher: “Browser delivery claim expired; no further submission permitted” | Separate research executor; no FIOO role claim; chat not yet assigned | One-shot delivery needs_review/unknown; optional, do not resend. Distinct from FIOO-006 post-screening; current Live audio/transcript modality and all-in cost need model-specific proof | Optional Gemini Live generation of reviewable comment/reply text | [RKB-LIVE-001](tasks/RKB-LIVE-001-gemini-live-comment-drafting-evaluation.md) | Optional P2 only: return to READY after expired attempt; do not displace P0/P1 core work. Dispatch only when core blockers are resolved. |
+
+
+## Product-completion task chain — conditional DRAFT packets
+
+Seven downstream tasks close the gap between existing investigations and a verifiable product. Every row is DRAFT: no executor, no Launcher job and no permission to implement before entry criteria pass. Full reverse plan and dependency graph: PRODUCT_COMPLETION_PLAN.md.
+
+| ID | Problem Key | Status | Type / priority | Role sponsor | Depends on | ChatGPT task / Launcher | Kaggle runtime obligation | Packet / entry condition |
+|---|---|---|---|---|---|---|---|---|
+| RKB-FIOO-008 | inference.gemini-gemma-shared-controller-rkb-tool | DRAFT | RUNTIME_DELIVERY / P0 | FIOO | FIOO-001, FIOO-005, PG-001, FIOO-002/003 | Not dispatched; require safe PG-Lab runtime/controller eligibility and exact topology | Required: PG Lab 155273942; separate real Gemini and Gemma same-turn calls, shared controller/CLI, debug and readback | [RKB-FIOO-008](tasks/RKB-FIOO-008-gemini-gemma-live-same-turn-kaggle-acceptance.md) |
+| RKB-PIPE-002 | main.pg-lab-evidence-handoff | DRAFT | NOTEBOOK_CODE / P0 | Global Driver | PIPE-001 proves an existing supported handoff; PG-001 | Not dispatched; no new transport authorized | Required: changed Main 154177798 and PG Lab 155273942 runs; actual identity/freshness debug/readback | [RKB-PIPE-002](tasks/RKB-PIPE-002-main-to-pg-lab-supported-handoff.md) |
+| RKB-EXP-002 | screening.three-path-live-calibration | DRAFT | RUNTIME_DELIVERY / P1 | FQO | EXP-001, FIOO-008, PG-001; PIPE-002 if needed | Not dispatched; require gold corpus and live providers | Required: real corpus from Main and live provider/CLI generations in Kaggle; debug each route and read back metrics | [RKB-EXP-002](tasks/RKB-EXP-002-three-path-screening-calibration-execution.md) |
+| RKB-SCREEN-001 | screening.monitor-to-ranked-shortlist | DRAFT | NOTEBOOK_CODE / P0 | Global Driver; FQO review | EXP-002, FIOO-008, PIPE-002, PG-001 and Main monitor | Not dispatched; require calibration and exact handoff | Required: changed Main 154177798 run and PG Lab run where model/CLI executes; real screening/checkpoint debugging | [RKB-SCREEN-001](tasks/RKB-SCREEN-001-post-screening-shortlist-integration.md) |
+| RKB-VK-002 | vk.comment-thread.post-qualified-scan | DRAFT | NOTEBOOK_CODE / P1 | Global Driver | VK-001, SCREEN-001; PG/FIOO for comment evidence | Not dispatched; require authorized read-only route and positive-post gate | Required: real bounded public-thread read/debug in Main 154177798; PG Lab 155273942 when comment evidence is retrieved | [RKB-VK-002](tasks/RKB-VK-002-read-only-post-qualified-comment-scan.md) |
+| RKB-DRAFT-002 | comment.reviewable-evidence-backed-candidate | DRAFT | NOTEBOOK_CODE / P1 | Global Driver | DRAFT-001, SCREEN-001, VK-002, FIOO-008, PG-001; PIPE-002 if needed | Not dispatched; require contract and post/comment inputs | Required: changed Main/PG Lab runs as applicable; real inputs, source evidence, persistence debug and readback | [RKB-DRAFT-002](tasks/RKB-DRAFT-002-reviewable-comment-and-reply-drafts.md) |
+| RKB-PROD-001 | product.monitor-to-owner-reviewable-draft | DRAFT | RUNTIME_DELIVERY / P0 | Global Driver | FIOO-008, PIPE-002, EXP-002, SCREEN-001, VK-002, DRAFT-002 and accepted source revisions | Not dispatched; final gate only | Required: official Kaggle runs/readback for both kernels; at least two sequential cycles and real debugging | [RKB-PROD-001](tasks/RKB-PROD-001-full-product-kaggle-acceptance.md) |
+
 
 
 ## Resolved problem index — permanent compact memory
