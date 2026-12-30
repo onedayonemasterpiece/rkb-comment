@@ -102,7 +102,7 @@ New immediate implementation attempt: request_id/workspace_key `rkb-main006-sour
 
 ## 2026-12-30 18:12Z — child delivery blocker and sponsor-resolved source-read path
 
-The first child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` returned `model_status=blocked` at `2026-12-30T18:08:12.105Z`, before it pinned the Main Notebook or edited/tests anything. Exact summary: Kaggle CLI rejected the `handoff:` project selector; the child's `kaggle_profiles` lookup returned Unknown tool; new handoff remained clean at base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, no candidate Notebook, no code/tests. This was an interface mismatch, not a product/runtime incompatibility and not a reason to request owner permission to change selector scope.
+The first child job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` returned `model_status=blocked` at `2026-12-30T18:08:12.105Z`, before it pinned the Main Notebook or edited/tests anything. Exact first report used inaccurate shorthand: the DevCoveer `kaggle_cli` wrapper rejected `handoff:<id>` in its `project` argument during pre-execution selector validation; the installed Kaggle CLI was not invoked. The child's `kaggle_profiles` lookup returned Unknown tool; new handoff remained clean at base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, no candidate Notebook, no code/tests. This was a tool-interface mismatch, not a Kaggle/provider/product/runtime incompatibility and not a reason to request owner permission to change selector scope.
 
 The Global Driver sponsor verified official DevCoveer CLI syntax in this window:
 - Safe help command through `mcp__Codex_DevCoveer__kaggle_cli`, `project=rkb-comment`, argv `kernels pull --help`: resolved profile `zigomaro`, executable `/home/dev/.local/bin/kaggle`, exit code 0.
@@ -127,7 +127,7 @@ Continuation job `08e34731-6a62-4c02-829f-dd4ff60ab027` (request `rkb-main006-ka
 
 Same implementation task/request/workspace remains: `rkb-main006-source-error-isolation-20261230-2005z-02`; exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`; handoff `src_4f630545e72be8671d0debc8`. Original first job `b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7` is blocked before source pin/edit, no code/tests. Continuation `08e...` sent nothing; fallback `cd9...` is the only next delivery to follow. Slack fallback evidence: active root `1798653918.246599`, message `1798654474.153539`.
 
-Official CLI path remains independently verified: use `kaggle_cli(project="rkb-comment", argv=["kernels","pull","zigomaro/rkb-vk-comments-monitor/40","-p","/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree"])` to route profile zigomaro and place only exact /40 source bytes in the isolated handoff. No pull has been confirmed yet. No source SHA, code edit or regression receipt exists; no Kaggle push/run, provider, DB/Dataset/VK mutation. Product goal stays open; `goal_done=false`.
+Historical 18:16 snapshot: this exact command was prescribed, while the pull receipt and file readback were still pending. Superseding confirmed outcome: the same route later succeeded (see `Corrected Kaggle CLI / Source Handoff routing` below). The command did not perform a Kaggle push/run or provider, DB/Dataset/VK mutation. Product goal stays open; `goal_done=false`.
 
 
 ## 2026-12-30 18:15Z — fallback delivery confirmed
@@ -165,3 +165,14 @@ Exact technical fix hypothesis and required three test scenarios remain in the p
 - The post-level failure is a distinct concrete call-site defect. It is now tracked separately in `RKB-MAIN-007` (`main.post-triage.provider-auth-error-isolation`) so MAIN-006 remains narrowly scoped to source triage. MAIN-007 must be fixed in a distinct isolated handoff; no overlapping Notebook writer is active in this MAIN-006 handoff.
 - Next MAIN-006 discriminator: after MAIN-007 post-triage containment is integrated into one changed Main candidate and the shared Main operation is terminal, a single sponsor-controlled changed run must complete the inner cycle and demonstrate the source callback guard on an ordinary source decision. Do not retry `/41` or treat PG startup/SQL success as Main cycle acceptance.
 
+
+
+## Corrected Kaggle CLI / Source Handoff routing — verified 2026-12-30
+
+The initial failure was misdescribed as a Kaggle CLI rejection. The DevCoveer `kaggle_cli` wrapper rejected `handoff:src_4f630545e72be8671d0debc8` supplied as its `project` argument before invoking the installed Kaggle executable. No Kaggle request was made by that failed call. The `kaggle_profiles` lookup was also an unavailable tool; it was not needed.
+
+Correct selector contract: use `project="rkb-comment"` for `kaggle_cli` account/cwd routing (profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`). The exact `handoff:<id>` selector is only for local `project_probe`/`project_action` operations. For source acquisition, pass the absolute path of that same handoff's `worktree` through Kaggle CLI `-p` / `--path`; after the pull, use the handoff selector for local reads, writes and tests.
+
+Successful read-only source receipt: `kaggle_cli(project="rkb-comment", argv=["kernels","pull","zigomaro/rkb-vk-comments-monitor/40","-p","/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree"])`; executable `/home/dev/.local/bin/kaggle`; exit code 0; `timed_out=false`; stdout identified the exact handoff destination; stderr empty. Notebook `rkb-vk-comments-monitor.ipynb`: 412,537 bytes, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Slack child result/readback: `1798655065.872599`. No Kaggle push/run, provider request, DB/Dataset/VK mutation occurred in this source-read operation.
+
+Future diagnosis rule: do not label a DevCoveer selector-validation error as a Kaggle/API/authentication/region outage. Record whether the wrapper invoked the CLI (provider/executable reached) before assigning the failure to Kaggle.
