@@ -1,3 +1,7 @@
+## CURRENT OWNER CORRECTION — 2026-12-30 — three required text callers; Gemini Live optional
+
+The core end-to-end product has three required inference callers: OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent. Gemini Live is an optional independent audio/transcription experiment, not part of mandatory text screening or a P0 prerequisite. This supersedes conflicting lower four-mode/Live-required wording in this packet. Post-qualified comment scan, RKB evidence, draft and owner-review requirements remain unchanged.
+
 # RKB-PIPE-001 — End-to-end architecture from monitoring to reviewable comment drafts
 
 **Task ID:** RKB-PIPE-001  
@@ -14,13 +18,13 @@
 
 Produce one coherent stage-by-stage architecture and dependency-aware development roadmap for the full product result:
 
-**monitor and crawl original posts → recall-first prefilter → four-mode model screening → quality/reach-ranked post shortlist → read comments only for passed posts → identify specific reply opportunities → retrieve RKB evidence → generate post-comment and comment-reply drafts → owner review.**
+**monitor and crawl original posts → recall-first prefilter → three-required-path text screening → quality/reach-ranked post shortlist → read comments only for passed posts → identify specific reply opportunities → retrieve RKB evidence → generate post-comment and comment-reply drafts → owner review.**
 
 This is a product delivery architecture, not a new coordination service. It must reuse existing components and receipts, clearly distinguish already accepted behavior from blocked/unknown behavior, and translate unresolved architectural decisions into bounded development tasks.
 
 ## One primary question
 
-What is the smallest end-to-end design that continuously collects real original posts, preserves recall, compares all four inference routes during calibration, ranks the best commentable posts, conditionally reads their comment threads, retrieves evidence for both posts and individual comments, and presents factual draft comments/replies to the owner without publishing?
+What is the smallest end-to-end design that continuously collects real original posts, preserves recall, compares the three required text inference routes during calibration (Gemini Live is optional and separately reported), ranks the best commentable posts, conditionally reads their comment threads, retrieves evidence for both posts and individual comments, and presents factual draft comments/replies to the owner without publishing?
 
 ## Person-level outcome, concrete gap and root
 
@@ -37,7 +41,7 @@ Use the current canonical documents and linked evidence, not stale historical as
 - the one shared RKB CLI and accepted Dataset PostgreSQL/OpenCode v25 evidence;
 - RKB-FIOO-005 standard Gemini/Gemma topology result when available;
 - RKB-FIOO-006 Live post-screening findings when available;
-- RKB-EXP-001 paired four-mode calibration plan;
+- RKB-EXP-001 paired three-required-path text calibration plan;
 - RKB-VK-001 post-qualified comment read/thread semantics;
 - RKB-DRAFT-001 owner-facing review record/presentation;
 - RKB-LIVE-001 optional Live drafting decision;
@@ -51,7 +55,7 @@ The active Main/PG/FIOO tasks remain their existing owners' responsibilities. Do
 2. **Stage contracts:** for each stage give input, output, stable IDs, provenance, failure semantics, deduplication basis, freshness, and the next-stage eligibility condition. Keep post ID and comment ID distinct.
 3. **Monitor/crawler:** preserve the existing one-Notebook/private checkpoint/SQLite design as the MVP unless actual evidence justifies a change. Reconcile Main P0 rather than redesigning it. Keep source discovery, original post acquisition, and post triage separate.
 4. **Prefilter:** preserve recall-first behavior and UR-025. State exactly what deterministic filters can exclude, what must pass through uncertain, and what is delegated to model judgment. Do not invent new thresholds without representative data.
-5. **Four-mode post screening:** define the calibration phase with all four modes on the same verified posts and the proposed ceiling of up to 50 actual model-generation requests per mode, including retries and tool-result follow-up generations. Track logical post×mode invocations separately; reduce post count if a mode needs multiple generations. The controller's stricter configured policy prevails. Define how a selected mode is chosen only after measured evidence; model unavailability must not silently erase the post.
+5. **Four-mode post screening:** define the calibration phase with all three required text paths on the same verified posts; Gemini Live is optional and separately reported and the proposed ceiling of up to 50 actual model-generation requests per mode, including retries and tool-result follow-up generations. Track logical post×mode invocations separately; reduce post count if a mode needs multiple generations. The controller's stricter configured policy prevails. Define how a selected mode is chosen only after measured evidence; model unavailability must not silently erase the post.
 6. **Post shortlist and ranking:** quality/evidence eligibility first, then expected utility/reach, and diversity across communities when quality is comparable. Use exact original permalink/text, native ID, date, community, screen decision, reason, inference provenance and engagement fields when actually available. Do not rank weak candidates above strong evidence merely for reach. Respect existing project daily publication limit only as a future post-approval operation, not a reason to create a quota of drafts.
 7. **Conditional comment scan:** do not fetch comment threads for raw/failed posts. Only after a post passes screening, retrieve its exact comments/threads through the verified read route. Preserve pagination, full text, parent/child IDs, access errors and retrieval completeness.
 8. **Comment-level opportunities:** determine whether a specific existing comment asks a factual question or contains a relevant claim for which RKB can add non-duplicative value. A post-level positive result alone is not enough to reply to every comment.
@@ -61,6 +65,7 @@ The active Main/PG/FIOO tasks remain their existing owners' responsibilities. Do
 12. **No-publication boundary:** the entire current product outcome ends at owner-readable candidates. Publishing remains an independent future operation requiring a separate explicit owner command and exact post/comment target. No VK write from Kaggle or the screening/draft tasks.
 13. **Metrics and operational budgets:** define post/candidate counts, per-stage drop/pass/unknown reasons, model attempts by mode, request and token/cost accounting, RKB evidence rate, false-negative audits, comment-read call volume, candidate utility, draft acceptance/rework and abstention. Separate calibration budget from permanent runtime limits.
 14. **Acceptance matrix and rollout:** list mock, live read-only, real Dataset retrieval and owner-review acceptance separately. Make clear which parts are already accepted, blocked or UNKNOWN. Define sequential rollout: corpus and labels → experiment → architecture decision → bounded implementation children → integrated end-to-end proof.
+15. **Main-to-PG-Lab execution boundary:** show exactly how original posts/candidate decisions from Main monitor/crawler kernel `154177798` reach the inference execution that invokes the shared CLI in PG Lab kernel `155273942`. Identify the actual existing cross-kernel artifact/handoff and its identity, freshness, completeness and failure semantics. Do not assume two Kaggle kernels share a process, filesystem, socket or local CLI child. Do not invent a bridge/transport. If no supported existing handoff is evidenced, record it as an explicit integration blocker and create only the justified follow-up after the architecture decision.
 
 ## Hypotheses, counterargument and cheapest discriminator
 
@@ -108,3 +113,8 @@ and state the person-level need, concrete failure/root, one distinguishing test,
 - chat_id / chat_url: not yet assigned; do not infer delivery or model start
 - task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
 - Idempotency: never repeat this request with a new request_id; reconcile this exact job only
+
+
+## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
+
+Exact original job `45f253a2-22a3-490e-b218-bb7a54dfd1a7` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer and no user/assistant messages; that does not prove non-delivery. Do not resend, continue or create a new job blindly. Reconcile this exact attempt from available task/chat/report evidence first. The canonical registry preserves the exact request/job and needs_review state.
