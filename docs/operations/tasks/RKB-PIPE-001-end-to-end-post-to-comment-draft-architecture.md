@@ -118,3 +118,23 @@ and state the person-level need, concrete failure/root, one distinguishing test,
 ## Launcher reconciliation — 2026-12-30 — attempt-level delivery needs review
 
 Exact original job `45f253a2-22a3-490e-b218-bb7a54dfd1a7` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” The browser diagnostic showed an empty composer and no user/assistant messages; that does not prove non-delivery. Do not resend, continue or create a new job blindly. Reconcile this exact attempt from available task/chat/report evidence first. The canonical registry preserves the exact request/job and needs_review state.
+
+
+## Main-005 evidence added — cross-kernel handoff is the unresolved integration boundary (2026-12-30)
+
+This is sponsor evidence for required architecture output 15; it does not change this task's existing `DISPATCHED` lifecycle or original Launcher attempt.
+
+**Exact Main-side evidence.**
+- Main kernel `154177798` is separate from PG Lab kernel `155273942`. Current pulled Main Notebook SHA-256: `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`; metadata SHA-256 `79a4104f2189ebebd902f9acf3a1e77b352c5017a29c550386a176da581818ea`.
+- Main metadata has `kernel_sources=[]` and does not attach `zigomaro/rkb-pg-checkpoints`. Its existing OpenCode process runs from its own clean Kaggle HOME/workdir. The existing `run_opencode_rkb_screening()` checks `RKB_LOCAL_SEARCH` and returns `local_rkb_reader_not_bound` when the callable is absent; the Notebook has no native `rkb-search` plugin registration and no `RKB_PG_SEARCH_CLI` setting.
+- The accepted PG Lab v25 result is on kernel `155273942`: latest Dataset mounted there, PostgreSQL 17.11 read-only, shared CLI produced 3 RU/DE/EN queries and 9 real passages; OpenCode v2.7.0 same-turn receipt `d760c931c246312264b11ab1129bdd7532e93d0a98839ad71b82f17daf99876b`. This is evidence for the PG Lab process only, not for Main.
+- Main's current RKB Comments project source tree contains no `scripts/production/rkb_pg_search_cli.py`; the sole `scripts/production` file is the old `rkb_opencode_mcp_server.py` MCP prototype, which is not an allowed substitute. Main PR #12 (M004) remains supporting code only: OPEN/non-draft/unmerged at `b30f61de30f94c252bd37225432c92ee47c5179f`, exactly three native plugin/test/fixture paths. That plugin starts a local CLI child, so porting the plugin alone cannot reach the distinct PG-Lab process or its mounted Dataset.
+- Main latest inner run still had 0 actual RKB CLI calls / 0 OpenCode RKB-evidence model attempts and 10 `local_rkb_reader_not_bound` rows. The latest output bundle remains 27-Dec; detailed per-error/crawler evidence is in RKB-MAIN-005.
+
+**Architecture conclusion.** There is no evidenced same-process, shared filesystem or shared socket between these two Kaggle kernels. No supported existing cross-kernel artifact/handoff contract was found in the Main Notebook/metadata/project-source evidence inspected for this result. This is UNKNOWN about any other platform-native route until one is evidenced; it is not permission to invent one.
+
+**Constraints preserved.** Do not assume process/filesystem/socket sharing; do not attach a second copy of the PostgreSQL Dataset or create a Main-local PostgreSQL consumer; do not copy/export a code bundle through `kernel_sources`; do not add MCP, HTTP, sidecar or another bridge; do not use DevCoveer as the DB runtime. The shared read-only CLI remains in the PG Lab data plane and returns real evidence to its own model turn.
+
+**Next executable action for this investigation.** Reconcile only the exact original attempt `45f253a2-22a3-490e-b218-bb7a54dfd1a7` (request `rkb-pipe001-end-to-end-architecture-mayak-20261230-0030-01`), whose status is `needs_review` / execution UNKNOWN / no chat ID. Do not resend or blindly continue. Determine from current platform-native evidence whether an already supported artifact/handoff can carry the Main post/candidate identity to a model execution co-located with the PG Lab CLI; specify exact artifact identity, freshness/completeness and failure semantics. If none exists, preserve that as the explicit integration blocker and request a product architecture decision rather than implementing a new transport.
+
+No source/Notebook/Kaggle/Dataset/DB/SQL/provider/controller/VK/PR mutation; no runtime acceptance or test pass claimed.
