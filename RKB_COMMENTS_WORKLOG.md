@@ -6925,3 +6925,12 @@ The six-file architecture commit is dec5193ab0389d18486d8240f275bf39a75c6a97 (pa
 - RKB-MAIN-006 lifecycle advanced `DISPATCHED → IN_PROGRESS`; packet updated and fetch-back verified: commit `5be54b8c0e9b5ca4672456d8c90430933ac7549e`, blob `6a6686d80e39cc3e38e01419253dc2841a9a39f7`.
 - First CURRENT Handoff refreshed and fetched back: commit `bb7719eadcb28857b2a46fa281ca839880b53e3b`, blob `92b3b56b51d36886821e63b5c7219346a95f4082`.
 - Require child [CHANGE START] before edits. No such change-start, Notebook edit, focused test receipt or candidate result has been observed yet. Parent must not enter the child workspace. Main /40 is not rerun; no new Kaggle/provider/DB/Dataset/VK side effect.
+
+
+## 2026-12-30T17:42Z — RKB-MAIN-006 [CHANGE START] and current source pin
+
+- Active child Slack [CHANGE START] `1798652529.821649`; task claim `1798652397.334069`; Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, model execution in progress. Parent Global Driver remains sponsor only.
+- Official Kaggle CLI readback used `project=rkb-comment`; cwd verified `/home/dev/projects/rkb-comment`. Exact current Main Notebook was pulled into the exclusive child handoff: `rkb-vk-comments-monitor.ipynb`, 412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`.
+- Isolated handoff `src_6990858ac94ddb5de9918270`, project selector `handoff:src_6990858ac94ddb5de9918270`, detached HEAD/base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked workspace digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`. Child states the sole intended production path is this Notebook and is verifying the exact callback, existing audit fields and screening peer before editing.
+- Canonical packet updated/fetched back with source pin and CHANGE START evidence: commit `d6f45627d733b7574995e779fa3758421efc131a`, blob `05fcd1881d8c001e8ec523a4571cf853bdda289e`. Handoff first CURRENT OVERRIDE updated/fetched back: commit `ee539d1953818fdc852b9b4ddd60869fa4939f9b`, blob `fdb84d40d13acb8da795c6629daffd2b7eedf5fa`.
+- No candidate code edit, focused test receipt, Kaggle push/run, provider request/spend, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree cleanup is claimed yet. Main /40 remains terminal; no repeat.
