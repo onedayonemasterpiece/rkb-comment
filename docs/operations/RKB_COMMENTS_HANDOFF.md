@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-30 — Kaggle CLI / Source Handoff selector correction (cross-cutting)
+
+This override corrects the earlier inaccurate shorthand in the RKB-MAIN-006 blocker report. The failed request supplied `handoff:<id>` as `kaggle_cli.project`; DevCoveer rejected it during argument/project-ID validation before the Kaggle executable ran. It was **not** a Kaggle CLI, Kaggle API, account-authentication, or regional/provider failure. No Kaggle request occurred on that failed attempt.
+
+**Mandatory routing rule:** RKB Comments `kaggle_cli` calls always use `project="rkb-comment"`, which routes to cwd `/home/dev/projects/rkb-comment` and Kaggle profile `zigomaro`. Never pass `handoff:<id>` as the Kaggle CLI's `project`. That selector is only for local `project_probe` / `project_action` operations. To fetch a kernel's source into a specific handoff, call the official CLI with `project="rkb-comment"` and pass that handoff's absolute `.../worktree` path as `-p` / `--path`. Afterward, use `handoff:<id>` for local inspection, edits, tests and Git.
+
+**Confirmed working example:** `kaggle_cli(project="rkb-comment", argv=["kernels","pull","zigomaro/rkb-vk-comments-monitor/40","-p","/home/dev/.local/share/openai-codex-mcp/handoffs/src_4f630545e72be8671d0debc8/worktree"])` completed with exit 0, `timed_out=false`, stderr empty. Pulled Notebook: 412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`. Exact source-read RESULT: Slack `1798655065.872599`.
+
+Apply this rule in all future windows and executor prompts. Older Slack messages and packet history remain append-only historical evidence; this top override, the registry/lifecycle rule, and the final MAIN-006 packet correction supersede their earlier ambiguous wording. Main-007's existing project=`rkb-comment` + explicit `-p` route is consistent; this override makes the selector boundary explicit. The separate Main-007 execution/ownership state is recorded in the immediately following CURRENT OVERRIDE and is unchanged.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T19:14Z — MAIN-007 child delivered/model-started; task claim still pending
 
 Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67; Global Driver only. Latest Global Driver heartbeat Slack 1798658104.366279; explicit MAIN-007 sponsor/task claim posted at Slack 1798658163.576709. PG Steward remains relinquished at 1798654351.165249; a separate FIOO-only successor window/job bb22079f-87a5-4cf8-85e5-cafd6b6b40ad claimed FIOO at Slack 1798658070.826439; FQO remains unheld/stale. This window remains Global Driver only.
