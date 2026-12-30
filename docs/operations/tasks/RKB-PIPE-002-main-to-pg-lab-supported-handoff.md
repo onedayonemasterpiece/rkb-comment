@@ -1,3 +1,13 @@
+## CURRENT OWNER ARCHITECTURE CORRECTION — 2026-12-30 — SUPERSEDED by single-runtime convergence
+
+**Lifecycle: SUPERSEDED.** The final product target is one integrated production runtime in Main kernel 154177798. PG Lab 155273942 is a temporary development/debug baseline, not a permanent PostgreSQL/CLI endpoint. A Main→PG-Lab transfer is therefore not a required product capability and this implementation must not be made READY, dispatched, or implemented.
+
+The successor convergence task is RKB-INT-001 (docs/operations/tasks/RKB-INT-001-single-runtime-main-dataset-cli-convergence.md). It attaches the latest Dataset, opens PostgreSQL read-only and runs the existing shared CLI in the same Main Kaggle runtime as the monitor and native callers. RKB-PIPE-001 remains an active read-only architecture synthesis; use any relevant findings as evidence, but do not add a cross-kernel bridge or keep PIPE-002 as a dependency.
+
+No HTTP, MCP, socket, second DB, kernel_sources, remote CLI gateway or new queue is permitted. Preserve the historical packet below as attempt/evidence history; this supersession does not claim that a supported cross-kernel artifact route was found or that the integrated Main runtime is accepted. Actual acceptance is owned by RKB-INT-001 and then RKB-PROD-001, with real Kaggle push/run/debug/readback in Main 154177798.
+
+---
+
 # RKB-PIPE-002 — Implement the evidenced Main-to-PG-Lab artifact handoff
 
 **Task ID:** RKB-PIPE-002  
