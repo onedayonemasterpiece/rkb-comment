@@ -232,3 +232,57 @@ This is a FIOO sponsor evidence update, not an executor TASK CLAIM and not a lif
 - Reconciliation of original FIOO-005 delivery: original Launcher job `2e569ced-f201-41a6-9fa3-f2f5a12a605d` remains `SENT / execution=unconfirmed`. Read-only reconcile job `8162a575-db2b-4f7d-9089-3e7f60f2029c` ended `needs_review` because the Chrome extension could not access the `chatgpt.com` page (manifest host permission error). Do not retry, continue or resend; preserve UNKNOWN.
 - FIOO-002 remains a separate single-writer task: job `7738b286-e20d-4277-b48e-c8d8f2565605` is still SENT/model progress with last model report `2026-12-29T23:52:23.532Z`; PR #1168 head remains `e9ac2923715f3df13cf2100eed732be16a1c2469`. No second branch writer or PR-body update was started.
 - Decision: retain H1 (Kaggle co-location) as the supported deployment pattern; do not introduce HTTP/MCP/remote CLI transport. FIOO-005 is not closed because the exact PG Lab runtime/alias and native same-turn Gemini/Gemma edges remain unproven. Parent FIOO-001 remains IN_PROGRESS; `goal_done=false`.
+
+
+## Sponsor evidence update — 2026-12-30 — exact PR source pins establish H1 call topology; PG-Lab readiness remains UNKNOWN
+
+This is a FIOO sponsor evidence update, not an executor TASK CLAIM and not a task lifecycle transition. RKB-FIOO-005 remains DISPATCHED: the original executor job is still SENT / execution=unconfirmed, and no executor-owned task claim or terminal investigation result has appeared in the active thread.
+
+### Exact current source readbacks
+
+**RKB Gemini/Gemma handler — rkb-comment PR #8**
+- PR #8 is OPEN / DRAFT / UNMERGED, head  cd0c9384d60f316c5a47a7f4188ad3d590198951, branch chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229.
+- Current branch file readbacks: handler scripts/production/rkb_googleai_rkb_cli_tool_turn.py, blob 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae; focused test tests/test_rkb_googleai_rkb_cli_tool_turn.py, blob 962495c2377c5a5f34e613bcca8f3dc07f06b8c7.
+- The handler calls the injected structured GoogleAIClient for the first native GenerateContent turn. When function calls are returned, it fails closed if the original provider candidate_content is absent, validates the requested rkb_search calls, then starts the adjacent rkb_pg_search_cli.py with sys.executable + subprocess.Popen. This is a local child process, not a remote endpoint.
+- Each CLI JSONL request contains the provider-neutral fields query, source_ids, invocation_id; the response must match the generated invocation UUID. The handler places all correlated function responses after the exact original candidate Content and asks the same injected client for one final generation with function calling disabled. SDK automatic continuation is disabled on both calls. No alternate retriever, MCP/HTTP/remote CLI or controller was added.
+- The current exact branch source is read back, but this window did not rerun its test. The historical focused mock receipt remains 5 passed at task commit 20274794d2bd88f649a4f672c9a96680cc46d3dd, operation op_3e486cb474e895d5a2be3ed4; do not present that historical receipt as a fresh test of current branch HEAD. No live provider call or Dataset-backed Gemini/Gemma result is evidenced.
+
+**Shared Google provider client — events-bot-new PR #1168**
+- PR #1168 is OPEN / non-draft / UNMERGED at head 031f01209aec17aece040649bc975f844946e3bb, branch fix/rkb-fioo002-google-function-call-20261229-mayak. Exact current google_ai/client.py readback blob: dba3f62b5441fefd5b61a6a83a2139daf1c61472.
+- The new structured method returns ordered function-call metadata plus the original first-candidate SDK Content object by identity. The legacy generate_content_async public parameter list and (text, UsageInfo) return contract are retained. Both methods delegate to the same internal GenerateContent result path; the function-call result is exposed, not executed, by this client.
+- This reuses the existing GoogleAIClient/controller reserve → mark-sent → provider → finalize flow. It does not create a second controller, limiter, transport or direct-key path.
+- Exact-head focused client test receipt: pytest -q tests/test_google_ai_client.py, 88 passed, exit 0, operation op_2aa0c22222e7ba611aefa414. The latest known CI failure 52640612365 was on older head e9ac292..., with provider-path audit findings in two unrelated notebook files; no current-head workflow run was read in this window. Do not claim repository CI green or a live provider request.
+
+### Deployment decision and component placement
+
+The source evidence selects H1 as the supported topology:
+
+1. The native Gemini/Gemma GenerateContent call and function-call handler execute inside the PG Lab Kaggle runtime.
+2. The handler invokes the existing shared GoogleAIClient in that same Python process. The client performs outbound provider generation through the existing shared controller/accounting path.
+3. The handler starts the existing RKB CLI as a sibling local subprocess. The CLI opens/searches the latest Dataset-backed PostgreSQL files mounted in that same PG Lab runtime.
+4. The handler returns the CLI's actual correlated function response together with the original provider candidate Content to the same model turn.
+
+This placement follows directly from Path(__file__).with_name("rkb_pg_search_cli.py") and the local subprocess.Popen boundary: an external handler cannot invoke that adjacent local executable in the Dataset-bearing process without introducing a separate remote transport, which is outside the owner contract. The existing TelegramMonitor and GuideExcursionsMonitor Kaggle consumers establish precedent for constructing GoogleAIClient with its existing SecretsProvider and strict shared Supabase limiter inside Kaggle; that precedent is not proof of PG Lab configuration.
+
+| Component / edge | Required placement or contract | Evidence status |
+|---|---|---|
+| Latest Dataset → PostgreSQL → shared RKB CLI | PG Lab kernel 155273942; files opened and queried inside Kaggle; SQL read-only | Proven for PG Lab/OpenCode: accepted PG-001 record has three RU/DE/EN searches and nine real passages. |
+| Gemini/Gemma handler → CLI | Handler and adjacent CLI in the same PG Lab filesystem/process context; local subprocess + correlated JSONL | Source contract proven, runtime deployment not proven: PR #8 current blobs above; no live Gemini/Gemma turn. |
+| GenerateContent → structured function calls | Existing GoogleAIClient structured method; preserve opaque original candidate Content | Mock/code proven: PR #1168 exact head and 88 focused tests; no live provider call. |
+| Shared controller/accounting | Existing GoogleAIClient only; existing reservation/finalization path; no bypass | Source path proven; PG-Lab-specific configuration UNKNOWN. |
+| Same-turn result | Original candidate Content + correlated CLI function response + final tool-disabled generation | Mock contract only; no live Dataset-backed Gemini or Gemma same-turn result. |
+| Active aliases, model route, secure inputs and quotas in PG Lab | Existing redacted runtime/controller evidence only; never raw values | UNKNOWN for kernel 155273942. |
+
+### Remaining discriminator / next action
+
+The unresolved question is no longer which topology to use. It is whether the exact PG Lab kernel 155273942 exposes the existing google_ai package, secure-input mechanism, owner-confirmed alias presence and dedicated shared-controller configuration at runtime, and whether its active controller policy permits the selected Gemini and hosted Gemma models.
+
+The cheapest valid discriminator remains an already-supported read-only PG-Lab runtime/configuration receipt exposing importability, secure-input presence, alias names/presence flags only, and dedicated-controller readiness, or controller-owned redacted metadata for alias/provider/model/quota scope/active state/caps/usage/accounting. Do not inspect raw .env values, read secrets, create quota reservations, send inference merely to test presence, or work around a denied read permission.
+
+### Exact Launcher reconciliation / lifecycle boundary
+
+- Original executor: request rkb-fioo005-provider-runtime-topology-20261229-2139-01, job 2e569ced-f201-41a6-9fa3-f2f5a12a605d, chat 6b340d64-66d4-83eb-9e56-1ba9dca2972f; latest status remains SENT / execution=unconfirmed, with no executor task claim.
+- The sole prior read-reply job f9f4ba5f-35b8-456b-9e03-941b8ab0d0d2 now returns Job not found. The exact reconcile job 8162a575-db2b-4f7d-9089-3e7f60f2029c ended needs_review because the Chrome extension lacks host permission to access chatgpt.com; it provides no answer text or execution confirmation.
+- Do not resend, continue, issue another read-reply/reconcile job, or transition the task to IN_PROGRESS/terminal from sponsor-only evidence. Keep RKB-FIOO-005=DISPATCHED; parent RKB-FIOO-001 remains IN_PROGRESS. No new implementation child is justified until the exact PG-Lab runtime discriminator is available.
+
+No source/branch/PR write, provider request/reservation/spend, secret read, controller/ACL mutation, Kaggle/Notebook/Dataset/DB/SQL mutation, VK write, PR merge or deployment occurred in this update. Overall goal_done=false.
