@@ -3,7 +3,7 @@
 Active coordination root: `C0C8RT9JB2P / 1798653918.246599`.
 
 ### Role ownership
-- Global Driver sponsor: current recurring comments window/job `48e7102c-0bc9-4af3-8456-a93170673fcd`; START/TAKEOVER Slack `1798674011.997379`. The previous holder's latest evidence `1798673311.796499` was >5 minutes old at takeover. This window owns integration/acceptance only; it is not the child code writer.
+- Global Driver sponsor: this recurring comments window/job `48e7102c-0bc9-4af3-8456-a93170673fcd` took over at START/TAKEOVER Slack `1798674011.997379`; previous holder's latest evidence `1798673311.796499` was >5 minutes old at takeover. This window explicitly relinquished Global Driver in RESULT/HANDOFF Slack `1798674482.614629`; no successor was yet named at closeout. The next eligible recurring window must take only Global Driver, audit PG Steward/FIOO/FQO independently, and continue sponsor accountability. The implementation child owns only its task handoff, not this role.
 - PG Steward explicitly relinquished at `1798669251.825859`; FIOO at `1798673467.665469`; FQO at `1798665931.990399`. They remain separately unheld. P0 INT-001 execution takes precedence over FIOO/FQO rotation; do not bundle roles.
 - Independent task-selector parent is Launcher job `311fd2d5-9a7e-4c3d-a822-d577775d5e90` (goal `rkb-comments-tasks`, lane `tasks`). It owns task selection/lifecycle update; its child has a separate exclusive handoff below.
 
