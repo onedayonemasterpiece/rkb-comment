@@ -44,7 +44,7 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
 | G3 — Runtime target + integrated data plane | Main 154177798 is the default target under the current owner instruction; attach the latest Dataset, open PostgreSQL read-only and run one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 DONE (comparison) → Main default target → INT-001 |
 | G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same local CLI and receive actual evidence in their own same model turn; Gemini/Gemma use the existing shared controller/accounting | INT-001 + target-specific FIOO-001/005 eligibility → FIOO-008 live Gemini/Gemma acceptance |
-| G5 — Positive post candidates | Recall-first calibrated decisions; positive, evidence-supported posts are persisted in an idempotent registry; negatives/uncertainties remain in audit | EXP-003/EXP-001 → EXP-002 → SCREEN-001 |
+| G5 — Positive post candidates | Recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit | INT-001 → EXP-004 → EXP-003 + EXP-001 → EXP-002 → SCREEN-001 |
 | G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
 | G7 — Core repeatable product | At least two sequential normal cycles in the selected single runtime; fresh same-run outputs/checkpoints; correct counters; persistent positive candidates with actual RKB provenance and no duplicate loss | PROD-001; if G6 is enabled, include its separate positive-only acceptance |
 
@@ -84,8 +84,13 @@ ARCHITECTURE → MAIN DEFAULT INPUT QUALIFICATION → INTEGRATION
        +-----------------------------------+
                                            |
 SCREENING QUALITY / CORPUS ROOTS           |
-  EXP-003 BLOCKED: owner-provided          |
-     consecutive original-post corpus     |
+  INT-001 IN_PROGRESS: release Main writer |
+       |                                   |
+       v                                   |
+  EXP-004 DRAFT: Main pre-filter sequence capture
+       |                                   |
+       v                                   |
+  EXP-003 BLOCKED: validate/pin Main-generated 30–50 originals
        |                                   |
        v                                   |
   EXP-001 BLOCKED: verified_post admission, labels,
@@ -123,9 +128,10 @@ PARALLEL METRIC / OPERATIONS EVIDENCE
 ```
 
 Dependency rules:
-- INT-001 cannot become READY from architecture/comparison alone. Main 154177798 is the default target under the current owner direction; before READY, pin the actual Main Notebook/Dataset/source inputs, qualify the Main import/runtime boundary, verify one-writer and safety prerequisites, and complete the task-specific execution packet. Do not wait for another owner selection.
+- INT-001 is IN_PROGRESS on the owner-directed default Main 154177798. Preserve its exclusive Main Notebook writer scope through terminal acceptance; do not overlap another Notebook/kernel writer or reintroduce an owner-choice gate. DONE still requires the changed Main run and same-run readback in its packet.
 - FIOO-008 requires INT-001 plus FIOO sponsor confirmation of controller/alias/model eligibility **in Main kernel 154177798**; the former PG-Lab-specific evidence is only a component baseline.
-- EXP-002 requires EXP-003 + EXP-001, INT-001 and all three required live same-turn callers. The validated corpus is an explicit input artifact; no PIPE-002 or cross-kernel transport is used.
+- EXP-004 is the producer prerequisite for EXP-003 and may not be dispatched until INT-001 is terminal and its Main Notebook writer is released. EXP-004 captures the source-complete pre-filter sequence through the ordinary Main monitor; it adds no owner-export prerequisite, alternate access route or second data plane.
+- EXP-003 validates/pins the EXP-004 output; EXP-001 completes admission, labels/adjudication and paired protocol on that corpus. EXP-002 requires both accepted tasks, INT-001 and all three required live same-turn callers. The validated corpus is an explicit input artifact; no PIPE-002 or cross-kernel transport is used.
 - SCREEN-001 requires the selected runtime, three live callers, accepted paired calibration and the monitor baseline.
 - VK-001 → VK-002 is a conditional optional extension. It is not a dependency of core PROD-001 unless the Product Value Owner enables comment-context acquisition.
 - PROD-001 requires INT-001, FIOO-008, EXP-002, SCREEN-001, METRIC-001 and the evidence-backed TUNE-001 disposition when applicable; at least two integrated cycles are required.
@@ -151,12 +157,13 @@ Dependency rules:
 | Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
 | INT-000 | DONE | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Capability comparison completed; Main-first direction adopted by current owner instruction, no additional owner vote | Read-only official CLI/source/output receipts; no push/run or mutation |
-| INT-001 | DRAFT | Main default target + exact current Main Notebook, latest Dataset and candidate CLI/OpenCode/wheel source pins; Main-specific import/package/one-writer qualification | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in Main kernel 154177798 | Changed exact-SHA Notebook, official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
+| INT-001 | IN_PROGRESS | Owner-directed Main default target 154177798; changed Notebook attempt #1 has a task-specific Launcher writer in exclusive Source Handoff `src_596b169c84b26776178cb898` | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in Main kernel 154177798 | Same changed-Notebook acceptance: official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
 | METRIC-001 | NO_CHANGE | Existing v37/v38 outputs and Notebook source; FQO denominator review COMPLETE; bounded non-SQLite scan complete | Sponsor accepted the bounded component metric contract; exact protected queue-row identities remain UNKNOWN under G1; no producer defect demonstrated | No code/Notebook/run change; revalidate the same metric contract in the Main-default integrated runtime |
 | METRIC-002 | DRAFT | METRIC-001 proves an exact field-level instrumentation defect and pins source | Implement the smallest counter/metric fix and verify actual raw-to-emitted reconciliation | Required only if warranted: changed exact-SHA Notebook, official Kaggle run, in-Kaggle debug and same-run readback |
 | TUNE-001 | DRAFT | METRIC-001 validates metrics and identifies a named existing parameter bottleneck/hypothesis | Controlled comparison of an existing monitor/crawler setting, or evidence-backed NO_CHANGE | Real treatment/control and readback only if a measured hypothesis warrants it |
 | FIOO-008 | DRAFT | INT-001; FIOO sponsor confirms controller, alias and model eligibility in default target Main 154177798; FIOO-002/003 supporting contracts | Two independent live Gemini/Gemma native same-turn results through existing controller and CLI | Main kernel 154177798, two real provider turns, controller accounting, in-Kaggle debug and readback |
-| EXP-003 | BLOCKED | Owner-provided authorized original-post export/receipt | Validate and pin the consecutive 30–50-post corpus and sequence manifest | Source receipt and corpus artifact validation; no VK/provider call |
+| EXP-004 | DRAFT | INT-001 terminal acceptance and release of the exclusive Main Notebook writer; existing target source is already present in Main state | Capture 30–50 consecutive original posts before filtering through the ordinary Main wall path; preserve page positions and row dispositions in the existing triage audit | Main 154177798; official Kaggle push/run/debug and exact same-run output readback; no new API, provider budget or database path |
+| EXP-003 | BLOCKED | RKB-EXP-004 source-complete pre-filter capture from Main | Validate and pin the Main-produced consecutive corpus and sequence manifest; no owner export required | Source/run receipt, source-native continuity and corpus artifact validation |
 | EXP-001 | BLOCKED | EXP-003 compliant corpus | Freeze verified_post admission, labels/adjudication, paired protocol, denominator and stop rule | Corpus source/continuity receipts; no live generation in this investigation |
 | EXP-002 | DRAFT | EXP-001 + EXP-003; INT-001; OpenCode/Gemini/Gemma live same-turn paths; shared-controller policy | Paired three-path calibration on the same authorized corpus | Selected single runtime; real generations, usage/error ledger, false-negative audit and readback |
 | SCREEN-001 | DRAFT | INT-001; FIOO-008; EXP-002; accepted monitor baseline | Persist the positive-only, evidence-backed original-post candidate registry | Selected kernel; actual candidates, idempotent checkpoint continuity, RKB provenance and in-Kaggle debug/readback |
