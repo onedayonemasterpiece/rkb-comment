@@ -1,4 +1,8 @@
-# RKB-VK-001 — Read-only comment-thread scan after post screening
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — read-only context for positive candidates only
+
+This task performs only bounded, read-only acquisition of comment/thread context for a parent post already admitted to the positive candidate registry by SCREEN-001. Preserve exact post/comment identities, full text, replies/ancestor relationships, timestamps, pagination and completeness/error provenance, and attach the resulting context to that parent candidate. This task does **not** select or rank reply opportunities, classify comments for reply usefulness, invoke RKB search for an individual comment, produce reply candidates, draft/generate comment text, create review artifacts, invoke ChatGPT or publish. This override supersedes older paragraphs below that describe comment selection, per-comment RKB retrieval or a reply-draft handoff; those are not current deliverables.
+
+# RKB-VK-001 — Read-only comment/thread context for positively screened posts
 
 **Task ID:** RKB-VK-001  
 **Problem Key:** vk.comment-thread.post-qualified-scan  
@@ -8,12 +12,12 @@
 **Status:** BLOCKED — source/contract investigation is complete to the current access boundary. A live discriminator is not safe: canonical approved artifacts contain no exact `verified_post` locator, and no currently exposed provider-neutral route proves identity-preserving public comment/thread retrieval with verified VK read authorization. The current immediate retry was started and claimed (details below); the older expired attempt remains preserved as history. This blocks only the live comment-read acceptance, not the owner requirement for public-wall reading. 
 **Role sponsor:** Global Driver (product pipeline accountability)  
 **Parent:** RKB-PIPE-001  
-**Related tasks:** RKB-MAIN-002, RKB-MAIN-004, RKB-DRAFT-001, RKB-PG-001  
+**Related tasks:** RKB-INT-001, RKB-SCREEN-001, RKB-VK-002; RKB-DRAFT-001 is historical post-field evidence only.  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
 
 ## Owner-relevant outcome
 
-Specify and test-plan the second-stage flow that first confirms a post is suitable, then reads that post's existing comments and reply threads to identify a specific comment where additional RKB-backed context would be useful. The output is a reply-candidate for owner review, not a published VK reply.
+Specify and prove the bounded second-stage read that acquires comments and nested replies only for a parent post already admitted to SCREEN-001's positive candidate registry. The output is an identity-preserving context snapshot attached to that parent candidate—not a selected comment, reply opportunity or draft.
 
 ## One primary question
 
@@ -21,9 +25,9 @@ Can the current authorized VK read path retrieve the exact comment list and rele
 
 ## Person-level outcome, concrete gap and root
 
-- **Who notices/how often:** the owner reviewing each post that passes the post-level filter and is considered for an evidence-backed contribution.
-- **Concrete gap:** the product can identify candidate posts, but it does not yet have an accepted downstream comment-thread read/analysis contract. Reading every raw post's comments would waste calls and mix irrelevant discussions into prefiltering.
-- **Root component:** missing post-qualified comment retrieval and parent-comment identity mapping; not a need for a new publishing transport.
+- **Who notices/how often:** the downstream consumer of each persisted positive post candidate that needs its original discussion context.
+- **Concrete gap:** after SCREEN-001 admits a positive candidate, the product has no accepted, identity-preserving comment/thread snapshot attached to that parent post. Scanning unqualified posts would violate the positive-only gate and waste reads.
+- **Root component:** missing authorized, post-qualified read acquisition and exact parent/comment/reply identity correlation; not comment relevance analysis or a publishing transport.
 
 ## Existing evidence and boundaries
 
@@ -34,48 +38,43 @@ https://github.com/VKCOM/vk-api-schema/blob/master/wall/methods.json
 
 ## Required investigation
 
-1. Establish the exact gate: comment retrieval is allowed only after the parent post has a positive/eligible post-screening result. Preserve the post's candidate ID, permalink, owner_id and post_id.
-2. Trace the existing project read path and its authorization semantics. Distinguish:
-   - public post read;
-   - public comment-list read;
-   - nested thread/reply read;
-   - target community administration;
-   - user-token write/comment permission.
-   Do not infer one permission from another.
-3. Verify from the current official API contract the exact wall.getComments request/response semantics, pagination, sort choices, full-text options, top-level comment identifiers and nested thread representation. Specifically examine how comment_id, thread_items_count, start_comment_id, offset, count and the returned total interact; do not assume one request retrieves every reply.
-4. Determine whether the owner-preferred service token can perform the read through an already-supported route. Do not read, print, copy or export raw token values. A later live capability check must use an existing authorized read surface and retain a redacted receipt.
-5. Design handling for disabled/deleted comments, comments unavailable due to access policy, pagination changes, duplicate comments, nested replies, repost/post identity and comments arriving during the scan. Separate a known-empty list from a read failure or incomplete thread read.
+1. Establish the exact gate: comment retrieval is allowed only after the parent post has a durable positive/eligible entry in SCREEN-001's candidate registry. Preserve the stable candidate ID, permalink, native `owner_id` and `post_id`.
+2. Trace the existing project read path and its authorization semantics. Distinguish public post read, public comment-list read, nested thread/reply read, target-community administration and user-token write/comment permission. Do not infer one permission from another.
+3. Verify from the current official API contract the exact `wall.getComments` request/response semantics, pagination, sorting, full-text options, top-level comment identifiers and nested thread representation. Specifically examine `comment_id`, `thread_items_count`, `start_comment_id`, `offset`, `count` and returned totals; do not assume one request retrieves every reply.
+4. Determine whether the owner-preferred service principal can perform the read through an already-supported route. Do not read, print, copy or export raw token values. Any live capability evidence must be an existing authorized read surface with a redacted receipt.
+5. Design handling for disabled/deleted comments, comments unavailable due to access policy, pagination changes, duplicate comments, nested replies, repost/post identity and comments arriving during the scan. Separate known-empty from read failure or incomplete thread read.
 6. Determine the smallest reasonable scan budget and depth policy from measured volume and provider limits; do not hard-code a threshold equal to today's observation.
-7. Define how a relevant comment is selected for reply-candidate generation: exact comment text and ID, its parent/post context, whether it asks a factual question or makes a relevant claim, and whether RKB can add non-duplicative useful information. Avoid generating replies to every comment.
-8. Define the handoff to RKB search: use the same shared read-only RKB CLI and its exact request contract. A proposed reply must be supported by actual source/passages/page locators and provenance.
-9. Design a fixture-backed test and one safe live read discriminator using an already-authorized public post, with VK writes=0.
+7. Define how the complete comment/thread snapshot is correlated to and attached to its parent positive candidate. Preserve exact comment IDs, `reply_to_comment`, `parents_stack`, timestamps and pagination; do not score, select or classify comments for a later reply.
+8. Do not invoke RKB search for individual comments. Confirm that the parent candidate already carries its own screening/RKB evidence from SCREEN-001, and preserve that parent linkage unchanged when attaching comment context.
+9. Design fixture-backed tests and one safe live read discriminator using an already-authorized positive candidate, with VK writes=0.
 
 ## Hypotheses, counterargument and cheapest test
 
-- **Hypothesis:** wall.getComments or an already-supported reader wrapper can supply the needed public comment data after a post passes the screen.
-- **Strongest counterargument:** the schema may advertise the method while the actual project service token, VibePublish wrapper or provider policy denies it; nested reply retrieval may also require separate requests or inaccessible parameters.
-- **Cheapest discriminator:** trace the existing public-read wrapper and verify its current route/scope metadata, then test one bounded read-only request against a known public post after explicit authorization. Do not use any create/edit/delete action.
+- **Hypothesis:** `wall.getComments` or an already-supported reader wrapper can supply identity-preserving public comment data after a parent post is admitted to the positive registry.
+- **Strongest counterargument:** the schema may advertise the method while the actual project service principal, installed wrapper or provider policy does not authorize the read; nested replies and pagination may also require separately bounded requests.
+- **Cheapest discriminator:** once both prerequisites exist (an exact positive-registry parent locator and an already-authorized redacted public-read receipt), trace the existing wrapper and issue one bounded read-only request. Until then, do not probe another API or treat tool discovery as authorization.
 
 ## Deliverables
 
-- A source-backed retrieval/process map and field-level request/response specification.
-- A read-only token/scope/host-route capability matrix, with UNKNOWN where not exposed.
-- A pagination/thread/reply completeness strategy and rate-limit accounting.
-- The post-pass → comment scan → relevant-comment detection → shared CLI evidence → reply-draft handoff sequence.
-- A fixture corpus plan and one safe live read-only acceptance test.
-- List exact implementation deltas and tests for RKB-PIPE-001. Do not register implementation tasks in this investigation; defer development-task creation to the architecture synthesis.
+- A source-backed read/process map and field-level request/response specification for an identity-preserving comment/thread snapshot.
+- A read-only principal/scope/host-route capability matrix, with UNKNOWN where runtime evidence is not exposed.
+- A pagination, nested-thread and completeness strategy with exact parent/comment/reply identity correlation and rate-limit accounting.
+- The positive-registry-entry → bounded comment/thread read → context snapshot attached to the same parent candidate sequence.
+- A fixture plan and one safe live read discriminator using an exact positive candidate and an already-authorized public-read route.
+- Exact implementation gaps/tests, if any, limited to this read-only context contract; no new transport or reply-generation feature.
 
 ## Explicit non-goals and safety
 
-- No wall.createComment, wall.post, reply, edit, delete, reaction or any VK mutation.
-- No broad feed scanning of comment threads before the parent post passes.
+- No `wall.createComment`, `wall.post`, reply, edit, delete, reaction or any VK mutation.
+- No comments/thread reads before the exact parent post is present in SCREEN-001's positive candidate registry.
+- No reply-opportunity selection, comment relevance scoring/classification, per-comment RKB search, reply-candidate records, generated text, drafts, ChatGPT list-processing, owner-review workflow or publication.
 - No raw tokens, credential changes, permission/ACL changes or direct-key/alternate-account bypass.
 - No new HTTP bridge, MCP, queue, listener, second reader or duplicate API client if an existing route already does the job.
 - Do not use a publisher/admin destination resolver as a substitute for public read access.
 
 ## Closure criteria
 
-DONE only when the exact authorized read path, scopes/permissions, comment and nested-thread retrieval semantics, completeness limits, parent identity correlation, cost/rate budget and distinguishing mock/live read test are evidenced. If live access is not exposed, record precisely which existing owner-controlled read capability is missing and create only the justified follow-up; do not claim a schema page proves runtime access.
+DONE only when the existing authorized read path and its principal are evidenced separately from publisher/admin permissions; exact parent post and comment/reply identities, full-text behavior, pagination and completeness semantics are independently tested; and a bounded real read is attached to the correct SCREEN-001 positive candidate with same-run readback. A schema page or mock fixture alone is not runtime acceptance. If access is not exposed, retain the exact owner-controlled boundary and do not invent a workaround.
 
 ## Devserver simplicity
 
@@ -104,7 +103,7 @@ Exact original job `816860e8-fdfc-40d2-bc9f-bdadb761d03f` now returns delivery `
 
 ## Reverse-planned implementation successor — 2026-12-30
 
-VK-002 is registered as conditional DRAFT, dependent on this investigation's proof of the existing authorized public read route and exact API/thread pagination semantics plus SCREEN-001's positive-post gate. It requires one actual bounded public comment-thread read/debug/readback in Main Kaggle kernel 154177798; PG Lab 155273942 is also required wherever comment-level RKB retrieval executes. No VK writes.
+VK-002 is registered as conditional DRAFT, dependent on this investigation's proof of the existing authorized identity-preserving public-read route and exact API/thread pagination semantics, plus SCREEN-001's positive-post gate and INT-001's selected single runtime. It reads comment context only for existing positive candidates and attaches that context to the parent record. Per-comment RKB retrieval is not part of VK-002. No VK writes.
 
 
 ## Read-only retrieval investigation — 2026-12-30 — immediate retry
@@ -180,14 +179,14 @@ Primary sources:
 5. **Thread fixture:** exercise no replies, exactly 10 replies and more than 10. Compare `thread.count` to embedded `thread.items`; when incomplete, test a separately bounded `comment_id` read and its pagination semantics. Until that is proven, retain `thread_incomplete` rather than inferring all replies were read.
 6. **Failure fixture:** separately assert known-empty, inaccessible replies (`api_error_wall_access_replies`), deleted comments, disabled comments, inaccessible post, stale post, transient provider error and pagination inconsistency. Never silently coerce an error to an empty list.
 7. **Authorization fixture/live discriminator:** use an already-authorized public read principal only; receipt must identify the route, principal alias/presence, public-read authorization outcome, target and bounded request without exposing a token. Do not require group-admin/publish rights. A single future live discriminator should use one exact `verified_post`, `count<=10`, `preview_length=0`, fixed sort, and `thread_items_count<=10`, then verify item IDs and completeness; no mutation endpoints.
-8. **Evidence handoff:** only for a selected factual comment, invoke the existing shared RKB CLI under its existing supported Kaggle data-plane/handoff. Preserve the comment/post IDs, CLI invocation ID, source IDs, passages, printed pages/locators and provenance. Do not assume Main kernel 154177798 can access PG Lab 155273942 without the separately proven PIPE handoff.
+8. **Parent evidence preservation:** do not invoke the RKB CLI for an individual comment. Assert that the parent positive candidate retains its SCREEN-001 RKB source/passage/page provenance and attach the comment snapshot to that same parent identity without changing or replacing its evidence.
 9. **Safety assertions:** VK write operations = 0; database writes = 0; raw secrets logged = 0; no publish/admin destination resolver used as a read substitute.
 
 ### Exact remaining blocker and next action
 
-The unavailable access surface is an **owner-authorized VK public comment/thread read route for an exact, post-qualified item, with an identity-preserving response and a verifiable current read principal**. The project currently exposes a thread-summary tool without native identifiers and a notification-hints tool without full post/thread semantics; no receipt connects either to the current service-token public-read permission. There is also no exact eligible post locator in canonical approved artifacts.
+The unavailable access surface is an **already-authorized VK public comment/thread read route for an exact parent post, with an identity-preserving response and a verifiable current read principal**. The project currently exposes a thread-summary tool without native identifiers and a notification-hints tool without full per-post thread semantics; no receipt connects either to the current public-read permission. Canonical approved artifacts also contain no exact positive-registry post locator. SCREEN-001's positive candidate entry is a mandatory gate before any live comment read.
 
-Next action: the owner must surface an existing approved, redacted public-read receipt/route for `wall.getComments` or the already-installed identity-preserving provider-neutral reader, together with one exact `verified_post` permalink and its captured `(owner_id, post_id)`. This is not a request to broaden scopes, re-run the denied capability probe, use a second provider API, or reveal credentials. Once those two inputs exist, perform the single bounded discriminator above and update this packet with the exact receipt and readback.
+Next action: obtain an existing approved, redacted public-read receipt/route for `wall.getComments` or the already-installed identity-preserving provider-neutral reader, and an exact SCREEN-001 positive candidate with permalink and captured `(owner_id, post_id)`. This is not a request to broaden scopes, rerun the denied capability probe, use another provider API, or reveal credentials. Only after both prerequisites exist should one bounded read-only discriminator be executed and its exact receipt/readback appended.
 
 ### Work performed / not performed
 
@@ -195,4 +194,5 @@ Next action: the owner must surface an existing approved, redacted public-read r
 - Tool-contract reads: current registered VK provider-neutral social readers and VKCOM schema 5.199 files listed above.
 - Exact test operations: none; no project test or live VK read ran because the authorized target/read route preconditions are absent.
 - External mutations: VK writes 0; DB writes 0; permission/ACL changes 0; secrets exposed 0; provider calls to VK 0; code changes 0; PR/merge/deploy 0.
+- Owner scope alignment: this packet now limits the task to positive-candidate comment/thread context acquisition; comment relevance selection, per-comment RKB search, reply candidates and all comment-authoring/review work are explicitly out of scope. The task remains BLOCKED on the same missing authorized read route and exact positive-candidate locator.
 - Shared artifacts intentionally untouched: task registry, shared Worklog and current Handoff. Only this task packet and the task Slack thread are in this result's write scope.
