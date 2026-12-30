@@ -1,30 +1,50 @@
-# RKB-VK-002 — Implement post-qualified read-only comment/thread acquisition
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — read-only context for positive candidates only
+
+This task performs only bounded, read-only acquisition of comment/thread context for posts already admitted to the positive candidate registry by SCREEN-001. It does not select reply opportunities, classify comments with a model, draft replies, generate comment text, call ChatGPT or publish anything. The full comment data is context attached to the parent post candidate; it is not a second reply-candidate registry.
+
+# RKB-VK-002 — Read comment threads only for positively screened posts
 
 **Task ID:** RKB-VK-002  
 **Problem Key:** vk.comment-thread.post-qualified-scan  
 **Task type:** NOTEBOOK_CODE / P1  
-**Status:** DRAFT — not READY until VK-001 proves the existing authorized read route and exact API/thread semantics, and RKB-INT-001 provides the integrated Main runtime.  
+**Status:** DRAFT — not READY until VK-001 proves the existing authorized identity-preserving read route and exact API/thread semantics, and RKB-INT-001 provides the integrated runtime.  
 **Role sponsor:** Global Driver  
-**Dependencies:** VK-001; SCREEN-001 positive post gate; RKB-INT-001; FIOO-008 for native model turns. PG-001 is a temporary retrieval baseline only; PIPE-002 is superseded.
+**Dependencies:** VK-001 authorized route and exact post locator; SCREEN-001 positive candidate registry; RKB-INT-001 single-runtime convergence. No ChatGPT or draft-generation dependency.  
+**Target:** the exact PIPE-001-selected final runtime. Main 154177798 remains the natural first candidate; no separate PG-Lab receiver or bridge.
 
 ## Outcome
 
-For each post that passes screening, retrieve public comments/nested replies, identify one specific comment where RKB adds non-duplicative value and preserve exact post/comment/thread IDs for a reply draft.
+For every positive post candidate selected by SCREEN-001, read its comments/nested replies through the already-authorized public read route and persist a complete, identity-preserving snapshot of the thread context with the parent candidate. Never read comments for negative, excluded, uncertain or unavailable posts.
 
 ## Entry conditions
 
-VK-001 must prove existing public-read route and scope separately from admin/write permissions; pin pagination, nested replies, comment_id, thread_items_count, offsets/totals, deleted/disabled and completeness behavior. SCREEN-001 must supply a positive gate and candidate identity. Do not infer access from schema docs or request broader write permissions.
+VK-001 must prove:
+- the existing public-read route and authorization separately from admin/publisher/write permissions;
+- exact post identity binding: owner_id, post_id and permalink;
+- full-text response behavior, pagination inputs and returned totals;
+- nested reply identity and parent/ancestor relationships;
+- known-empty, deleted/disabled, denied, truncated, transient and partial/error semantics.
+
+SCREEN-001 must produce a positive registry entry with exact owner_id/post_id and a stable candidate ID. A post-level positive gate is necessary but does not authorize reading unrelated posts or broad feeds. Do not infer access from schema documentation or a publisher resolver.
 
 ## Implementation
 
-Reuse existing VK reader/credential provider with tokens opaque. Read threads only after a positive post screen. Preserve full comment text, IDs, parent/reply relationship, timestamps and page/cursor metadata. Distinguish complete, known-empty, access-denied, deleted/disabled, truncated/budget-limited and partial/error. Deduplicate pages without dropping new comments. Identify only factual questions/relevant claims where RKB can add value. Use the shared CLI for comment-level evidence and preserve invocation/source/passages/page locators/provenance. Test duplicate/reordered pages, missing parent, empty list, access errors and changing totals; prove no write API called.
+- Read only parent posts currently present in the positive candidate registry. Enforce the positive eligibility predicate before the first comment API call.
+- Reuse the approved existing VK reader/credential provider with tokens opaque. No admin/publish resolver, alternate API workaround, scope expansion or write operation.
+- Preserve full comment text, exact comment_id, parent post identity, reply_to_comment, parents_stack/ancestor relationship, timestamps and any native permalink/reference fields the route provides.
+- Preserve requested page/cursor/offset, returned count, provider total count, page count, nested reply count and source receipt. Deduplicate pages without dropping new comments.
+- Distinguish complete, known-empty, access-denied, deleted/disabled, transient, pagination-incomplete, budget-limited and partial/error states. Do not call an absent comment list "complete empty" without a positive completeness receipt.
+- Attach the read-only snapshot and provenance to the parent candidate using existing persistence. Do not create a queue or a separate generated reply-candidate table.
+- Continue unrelated crawler progress when one thread read fails.
 
-**Mandatory Kaggle:** changed Notebook in the exact PIPE-001-selected final kernel, actual bounded authorized public-thread read, in-Kaggle debug and independent readback. The comment evidence query uses the same local CLI and Dataset/PostgreSQL integrated by INT-001 in that runtime. Main 154177798 is the natural first candidate; PG Lab 155273942 remains temporary unless the sponsor explicitly selects it as the one integrated runtime and moves the monitor there. Mock response and API schema are not runtime acceptance.
+## Mandatory Kaggle execution
+
+Use a changed exact-SHA-pinned Notebook in the PIPE-001-selected runtime, run the exact same official Kaggle operation to terminal, debug actual authorized comment reads/pagination inside Kaggle, and independently read back the same-run candidate/thread outputs and checkpoint. Mock response and API schema are not runtime acceptance.
 
 ## Acceptance
 
-Only positive posts trigger comment reads; a real thread and nested reply are read and correlated exactly; pagination completeness and error states are truthful; shared CLI returns source-backed evidence when applicable; VK/DB writes 0; unrelated crawler progress continues.
+Only positive registry posts trigger comment reads; a real thread and nested reply are returned with exact native IDs, full text and parent chain; pagination totals/completeness are reconciled; errors remain explicit; comment data is attached to the correct parent post candidate; unrelated crawler work continues; VK/DB writes remain zero.
 
 ## Closure
 
-DONE only when fixture tests and actual read-only Kaggle execution prove route, identity correlation, pagination completeness and evidence handoff.
+DONE only when actual authorized read-only Kaggle execution plus focused tests proves positive-only gating, exact identity correlation, pagination completeness and same-run persistence. No reply drafting, ChatGPT consumption or VK publishing.
