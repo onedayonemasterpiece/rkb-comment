@@ -1,3 +1,19 @@
+## CURRENT OVERRIDE — 2026-12-30T16:31:26.532Z — Main /40 RUNNING; RKB-INT-001 sponsor owns terminal readback
+
+Product outcome remains open: one integrated Main 154177798 runtime must prove latest Dataset-backed read-only PostgreSQL, shared RKB CLI, native OpenCode same-turn real passages/source IDs/page locators, and preserved monitor/crawler checkpoint. Gemini/Gemma live same-turn remain FIOO-owned follow-on work. No VK write/comment/post/reply or SQL/DB mutation.
+
+Global Driver holder is recurring comments window/job 6855e85e-9afd-45b1-af48-9c0b3cab81aa, START Slack 1798647534.775829, latest heartbeat Slack 1798648185.242999. This window holds Global Driver only. PG Steward/FIOO/FQO were not taken; latest explicit relinquishments: PG 1798647244.816499, FIOO 1798642082.917339, FQO 1798641884.296139; re-evaluate independently next window.
+
+RKB-INT-001 remains IN_PROGRESS / NOTEBOOK_CODE / P0. Child fallback job c3500b5d-37f3-4d51-94a6-38c2d789775a completed its candidate-only work in existing handoff src_839563529940d90270396895; child terminal CHANGE RESULT Slack 1798647642.588489. Candidate base a119bc0f6a3a52536142628a16c42ffdf74f5075; commit/HEAD be78b1ca8a932e4d8101db8fcbb22fb1c77bddde. Only changed path is rkb-vk-comments-monitor.ipynb, 412537 B, SHA-256 111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02. Metadata is unchanged, 770 B, SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed; targets Main 154177798, includes latest zigomaro/rkb-pg-checkpoints, no duplicate and kernel_sources=[].
+
+Child fixed the proven assignment-before-use bug by moving the existing checkpoint close/SHA/size/integrity calculation before receipt construction; logical production delta −1 line. Distinguishing regression failed before / passed after; Notebook JSON, cell 7 AST, all 7 Python code-cell ASTs and metadata JSON passed. No new state, flag, retry, cache, retriever or recovery mechanism. Devserver simplicity skill was read (Git blob SHA-1 dbc6271eecf2ba12a261bdcf6f009424cc432412). OpenCode rkb_search TimeoutError from /39 remains a separate unresolved defect; exact slow stage UNKNOWN, no stage_timings in fresh Main source, 2.0s unchanged.
+
+Main /40 was pushed exactly once through official Kaggle CLI (project rkb-comment, profile zigomaro), stdout "Kernel version 40 successfully pushed", exit 0. Immediate status was QUEUED; exact-version status readback for zigomaro/rkb-vk-comments-monitor/40 now returns KernelWorkerStatus.RUNNING, exit 0. There is no separate operation ID surfaced by this CLI; /40 is the exact push/version locator. Do not duplicate/cancel/re-push while RUNNING. The corresponding registry row was updated in commit 5d7ec4bda81fb066de0b17b2ec9577e9bd433720, fetch-back blob 35df175fe3b9ccde7455226ba0a7a8277bb0394e; status remains IN_PROGRESS and immediate action is exact /40 terminal readback.
+
+Next action: continue observing exact /40 to terminal. Once terminal, pull only that version's own output artifacts, verify inner monitor/triage result, read-only Dataset/PostgreSQL and shared CLI receipt, actual real passages/source/page locators/provenance in OpenCode same turn, SQLite/checkpoint bytes and SHA, output inventory and monitor/backlog deltas. No terminal output/checkpoint/passage readback exists yet; goal_done=false. No Gemini/Gemma call, secret/controller/ACL mutation, PR merge or deployment in this window.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T16:26Z — INT-001 attempt #3 candidate committed; Main /40 QUEUED
 
 **Current product outcome:** the durable positive evidence-backed original-post registry remains unaccepted. Required live path is the single Main 154177798 runtime with latest Dataset-backed read-only PostgreSQL, shared RKB CLI, native OpenCode same-turn retrieval and separately FIOO-owned Gemini/Gemma same-turn paths. No comment/reply authoring, review UI, VK publication or VK writes.
