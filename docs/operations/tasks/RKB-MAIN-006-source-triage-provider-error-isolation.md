@@ -4,7 +4,7 @@
 **Problem Key:** `main.source-triage.provider-error-isolation`  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P0 — Main is the production monitor/crawler and must preserve a completed, resumable cycle when one model decision is unavailable.  
-**Status:** BLOCKED — implementation is justified by a new production failure, but the live Source Handoff action schema cannot express the mandatory per-attempt unique workspace key.  
+**Status:** DISPATCHED — the former Source Handoff schema blocker has been resolved by the current cache-resistant Direct Ops schema; one immediate desktop child is claimed but has not yet started execution.  
 **Role sponsor:** Global Driver (Main Notebook integration, run ownership and acceptance).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -49,7 +49,18 @@ The user-provided `devserver-simplicity` skill was read for this diagnosis. Befo
 
 No PostgreSQL/BGE or Dataset blob download to DevCoveer. Main kernel `154177798` is the sole integrated production target. SQL is read-only. No VK writes/comments/posts/replies, raw credentials, controller bypass, Dataset/DB mutation, PR merge, or deploy.
 
-## Execution and workspace blocker
+## Current execution correction — 2026-12-30 — keyed workspace route verified
+
+The former blocker below is retained as historical diagnosis, but is no longer current. The older typed convenience wrapper exposes only `base_sha`, `patch` and `patch_sha256`; the active cache-resistant route `direct_ops_v2` `describe(stage_source_handoff)` under `project=rkb-comment` explicitly includes optional nonblank `workspace_key`. Do not use the narrower wrapper for this attempt; no schema or isolation policy was weakened.
+
+- Exact current default-main base: `39424057c3bef4828f58d7c979e82d9289e7cef7`; fetched through the supported project `git_fetch origin main` operation `op_13192028aacdecc13b91b803` without switching or modifying the checkout.
+- Unique `chatgpt_start.request_id=workspace_key`: `rkb-main006-source-error-isolation-20261230-1738z-01`.
+- Staged handoff: `src_6990858ac94ddb5de9918270`, project selector `handoff:src_6990858ac94ddb5de9918270`; exact empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; staging operation `op_a27d0f36abb9c1f2737a1b11`; `baseOnly=true`, `reused=false`.
+- One immediate desktop Launcher child: job `31b29bb7-3f53-46ba-9c40-29964880b01f`, created `2026-12-30T17:37:51.130Z`, claimed `17:38:03.472Z`. The latest exact status was `claimed`, `execution=not_started`, no chat ID and no task-specific claim. Keep the row `DISPATCHED`; do not duplicate or treat this as model execution. After a child task claim, sponsor may treat the implementation as `IN_PROGRESS`.
+- Canonical registry transition: commit `c62fdcd22ddf7c5f6b29447272b2dc9efd87cdda`, blob `1b46bb5c6b7c2754af6474169af27be4ba7b1152`; current Handoff and Worklog record the attempt.
+- No second handoff, old INT-001 handoff, shared checkout or different task workspace was used. No Notebook edit, tests or Kaggle operation has yet occurred.
+
+## Historical execution and workspace blocker (superseded by current execution correction)
 
 This is an implementation task, so it must run as one immediate desktop Launcher child after the existing READY row is atomically claimed and a unique keyed Source Handoff workspace is created using that same `chatgpt_start.request_id` as `workspace_key`. A separate workspace is required for this attempt; never reuse an existing handoff.
 
