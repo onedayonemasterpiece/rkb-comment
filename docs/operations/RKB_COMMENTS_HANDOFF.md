@@ -1,3 +1,40 @@
+## CURRENT OVERRIDE — 2026-12-30T23:23Z — INT-001 attempt #8 in progress; child #6 stale and preserved
+
+Active coordination thread: `C0C8RT9JB2P / 1798653918.246599`; predecessor root `1798468236.395289` is archival.
+
+### Role ownership and exact five-minute correction
+- **Global Driver / sponsor:** recurring comments window/job `8f894e54-38ff-417f-88f5-0f1604c63461`; original START/claim `1798672091.225429`; subsequent substantive P0/task takeover `1798672731.539479`; latest ownership correction `1798672950.074289`. This remains the first live Global Driver holder. Separate window/job `8219a102-4403-4c76-aaa0-663460428a17` posted START/TAKEOVER at `1798672849.925939`, only 118.386460 seconds after the incumbent's latest substantive sponsor evidence, so it was premature; that window is reviewer/contributor only, not Global Driver successor. No direct relinquish occurred.
+- **PG Steward:** latest explicit relinquish `1798669251.825859`; currently unheld, not taken.
+- **FIOO:** latest explicit relinquish `1798663978.172299`; currently unheld, not taken.
+- **FQO:** latest explicit relinquish `1798665931.990399`; currently unheld, not taken.
+- No role bundling or transfer. Executors do not take sponsor roles.
+
+### Main runtime and product status
+- Main kernel `154177798` remains the sole production runtime target. Latest authoritative status carried forward from the exact Main CLI read at Slack `1798670329.362669` was `KernelWorkerStatus.COMPLETE`; no active same-kernel run is evidenced. **Next Main run is BLOCKED** until an exact Notebook candidate is accepted by regression and sponsor review. No Main push/run occurred in this window.
+- Full product outcome remains open: no real latest-Dataset-backed PostgreSQL passages/source IDs/page locators/provenance have yet been returned to OpenCode, Gemini and Gemma in the same model turns; no overall acceptance. `goal_done=false`.
+
+### Canonical P0 task lifecycle
+- Task: `RKB-INT-001 / product.single-runtime.dataset-postgres-shared-cli.native-callers`, `NOTEBOOK_CODE / P0`. Registry source remains default branch `main` only. Earlier registry blob `2c690c1acc4d46936792ab203a135894ae82ac93` was changed in CAS commit `671c11d0f00676085d98b40c2d8dd67f95aaf705` (new blob `22c8867b555823e7dec7aa34250962c50b0dbf65`) to return stale attempt #6 to READY and reserve attempt #8. After confirmed Launcher delivery/model start, registry commit `e959fc939553e521f0e1b954a2c32fb3dedc9ef7` (blob `fc7ab8cae718cb492ff8b7207f986f5b9273ffd1`) set DISPATCHED. After the child's own exact task claim and CHANGE START, registry commit `9158f35afd2b24787bde6da2826a1115358c9eae` (blob `610aa397aede7a67a4bfe367bb2b9ad1c255dba8`) set IN_PROGRESS. No DONE/acceptance transition.
+
+### Attempt #6 — stale writer scope; preserve untouched
+- Old child job `ae0b0f4a-cd59-4b6f-9bf3-c10f121b1f1a`, chat `6b357d1e-76f8-83eb-aa39-9f340bc66215`, request/workspace key `rkb-int001-pg008-stage-timings-20261230T2128Z-06`, handoff `src_4b1295589d9901e5e7b4e37a`, base/HEAD `a45bdd7aee1da3cf56c29c1cd29688b6876db82c`. Task-specific claim/CHANGE START `1798667861.173449` / `1798667865.870209`; no subsequent substantive task evidence or terminal CHANGE RESULT/release for >75 minutes at takeover. Launcher last state SENT/model_status=started/execution=unconfirmed; two reply reads returned inaccessible page content, no assistant message and `reply_generating=true`, which is UI state, not task evidence.
+- Complete read-only compare at `2026-12-30T23:12:55Z`: 69 tracked paths unchanged; four untracked paths preserved. Notebook 413,740 B SHA-256 `5791c3a769cd63b087d05b408076dd22a50873b5e5f956f86a7e246bcc641ffb`; metadata 770 B SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e0e66fd5a095f42a0a8ed`; helper 14,424 B SHA-256 `4538ebbbfd9716bb3dc2c835f8b96062fb754b1971ad6a0d74ebaadd16cf46c3`; test 11,613 B SHA-256 `b82a101ebff93fc7dd5ad50066c4ca2c17853ab358d80f032ee1cbe8d276a800`, mtime `2026-12-30T22:38:27.270101Z`. Sponsor exact test inspection found DEBUG_SHAPE/DEBUG_CHUNK prints and an unconditional RAW_PYJSON AssertionError in both AST assignment branches; no successful post-edit pytest receipt. This candidate is not accepted. This whole handoff/job/chat/request/files are retained; sponsor made no edits/tests/cleanup.
+- Attempt #7 job `b70b0c96-5f17-4d01-8ae6-cec30c37a0e2` remains `needs_review / execution=unknown / chat_id=null`; its independent clean handoff `src_3d8bf2da4c1432a5c3235403` is preserved, not reused. No retry/resend/cancel.
+
+### Attempt #8 — live executor and exclusive workspace
+- New request_id = workspace_key `rkb-int001-pg008-stage-timings-20261230T2317Z-8f894e54-08`; fresh default-main base/head `c2d52285c6fd0451ee90439fc83715fe0091a78c`; non-checkout-changing fetch operation `op_3bf0bf5b4e95cb94f12f2079` completed and local tracking matched remote.
+- Keyed Source Handoff `src_8e6e04ac573a78dc28a52735`; stage op `op_7e560cc15223ccb0fed46c84`; local selector `handoff:src_8e6e04ac573a78dc28a52735`; absolute worktree `/home/dev/.local/share/openai-codex-mcp/handoffs/src_8e6e04ac573a78dc28a52735/worktree`; empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; `baseOnly=true`, `reused=false`, `changedFiles=[]`. Initial inventory confirmed workspace exists, clean, exact base, head referenced.
+- Previous uncertain stage operations `op_3f22afb8a7a1f7ac39517c3d` and `op_5afe90e3238ed1300c3be7f1` individually read as `outcome_unknown/SourceHandoffError`; exact historical Slack journal evidence identifies `source_handoff.py:610 — base commit is not available in the project repository`, before workspace creation. Complete handoff inventory found no workspace attributable to either operation. The new stage's built-in cleanup-safe GC removed only empty/clean unassigned `src_3793f0c58102c4bedda15b90` (`candidateCount=1`, zero changed files, cleanupSafe=true); no dirty candidate data was deleted. This automated cleanup side effect is disclosed.
+- Launcher job `bae1321f-e4e9-4792-8a31-a28a8ae8b54f`, chat `6b3591fa-7394-83eb-9c1b-5b88af35a524`, desktop/Маяк; created `2026-12-30T23:20:24.925Z`, delivery SENT and model started `2026-12-30T23:21:42.908Z`; parent reported `chatgpt_report(started)` on this exact job.
+- Child executor-only TASK CLAIM Slack `1798672969.409899` and CHANGE START Slack `1798672971.016659` in active root. Child explicitly owns only the new handoff and two planned paths; it is not Global Driver/PG Steward/FIOO/FQO. Current Launcher status at `23:22:57.425Z`: model_status=progress, execution=progress; child progress says it has started checking the exact isolated handoff before read-only Main /42 pull; no edit or Kaggle run/push yet. Parent registry lifecycle IN_PROGRESS follows the exact child claim/start.
+- Scope: pull `zigomaro/rkb-vk-comments-monitor/42` to exact absolute handoff via Kaggle CLI using project `rkb-comment`, profile `zigomaro`; then implement only existing PG-008 request-local stage timing pass-through in embedded CLI plus one focused success/partial-timeout test. Preserve `timeout_seconds=2.0`, ≤+8 net production LOC, byte-identical metadata, JSON + all-code-cell AST, real passage/source/page locator fidelity and request isolation. No scratch helpers/debug/forced assertions, provider/SQL/DB/Dataset/VK mutation, PR/merge/deployment or child runtime push/run. Sponsor exclusively owns candidate acceptance and Main kernel push/run/readback.
+
+### Durable source log
+- Worklog append for takeover / attempt #8 reservation: commit `0db00729c3562e7b22c657db0b41d6b2be1cca4a`, blob `638bad103ad096c72a0a7ea98c232df2c47ee747`. The current override and packet must preserve these exact attempt IDs and transition receipts.
+- Most recent task packet before this override: `cac2150ccb6055c74822a83d47478f86addcf549`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T22:43Z — Global Driver relinquished; INT-001 child #6 still generating
 
 Active Slack root: `C0C8RT9JB2P / 1798653918.246599`; predecessor root `1798468236.395289` is archival.
