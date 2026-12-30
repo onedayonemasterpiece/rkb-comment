@@ -106,3 +106,30 @@ A catalogue entry, a connected flag, a free label or a tool-call capability flag
 ## Execution and continuity
 
 This is an `INVESTIGATION`: perform read-only research directly in the recurring tasks window; do not dispatch a child Launcher job. Claim only this task's packet/evidence scope after confirming no fresh task-specific writer. Preserve the exact Launcher window/job and Slack claim/result references in the registry and packet. Window RESULT/HANDOFF posted to the canonical Slack thread at `1798650439.003979`; the task-only claim was relinquished at close. Status remains `IN_PROGRESS` because live Main provider/tool-call evidence is not yet available. Keep the task lane open until ordinary Main evidence proves the same-turn route or a concrete supported capability boundary is established.
+
+## 2026-12-30 — fresh catalogue reconciliation by recurring window ebd808e4-bcdd-409a-a5e1-718f3732d48e
+
+**Task claim:** Slack 1798651450.162809 in active thread C0C8RT9JB2P / root 1798468236.395289. The previous task-only window 57860eec-1139-49b8-9140-8bf3dfae5362 had relinquished the task at RESULT 1798650439.003979; no fresh task-specific writer was present. FIOO sponsor role was separately relinquished by window 943c1c24-90d0-4ed0-b0e5-5dd6f356ede5 at 1798650706.457499; this recurring window took only FIOO.
+
+### Fresh supported catalogue observation
+
+Read-only DevCoveer list_models(provider="opencode", verified_only=false) and verified_only=true both returned:
+- status=ok, providerFilter=opencode, count=96;
+- verifiedAt=null, probesPerformed=false;
+- warning: "Inference-verification receipt is unavailable; live catalogs remain visible."
+- The verified_only=true response still contained all 96 entries; it did not yield a verified candidate subset.
+
+The nine entries currently advertising free=true and capabilities.toolcall=true remain:
+opencode/big-pickle, opencode/deepseek-v4.1-flash-free, opencode/flint-v1.1-free, opencode/hy4-flash-free, opencode/iceman-free, opencode/mimo-v2.6-flash-free, opencode/muse-ember-1.1-free, opencode/nemotron-3.5-lightning-free, and opencode/nemotron-3.5-super-vl-free.
+Each remains catalogue-connected, but verifiedAt=null, runtimeHealth.currentRuntimeStatus=unknown, and attempts/successes remain zero in the reported 1h/3h/5h windows. These are candidates, not qualified routes.
+
+**New catalogue discrepancy:** the same response sets defaultOpenCodeModel=opencode/nemotron-3-ultra-free, but no exact matching ID (nor a nemotron-3.*ultra entry) occurs among the 96 returned model records. This is a catalogue/configuration observation only. The source does not explain whether the default field is a separately resolved alias, stale configuration, or an omitted catalogue item; do not infer a provider failure or select it as an available candidate.
+
+### Decision, dissent and next discriminator
+
+- **Decision:** no candidate can be ranked or called qualified from these fields. Preserve the /40 opencode/big-pickle 403 as one run/model-context rejection only. Do not promote the configured default label or any of the nine free/tool-call entries to “available”.
+- **Strongest counterargument:** defaultOpenCodeModel may be a configured alias resolved outside the returned catalogue. The current response provides no mapping or runtime receipt, so the exact meaning remains UNKNOWN.
+- **Cheapest discriminator:** on the next independently justified, value-bearing Main cycle, read the exact selected model from that run's own log, then capture provider acceptance/rejection, native tool callback, adjacent CLI invocation and same-turn real passage/source/page/provenance. Do not create a run for this measurement.
+- A read-only Main kernels status attempt through the exposed Kaggle CLI was rejected before execution with INVALID_ARGUMENT: unexpected fields; use the live operation schema. No kernel operation or provider request was created. Therefore this window does not claim a fresh Main status readback. The last accepted Main evidence remains /40 terminal KernelWorkerStatus.ERROR.
+
+No inference, provider reservation/request, Kaggle push/run/cancel, Notebook or source edit, SQL/DB/Dataset/VK mutation, credential read, controller change, PR/merge/deployment or shared-worktree change occurred. Task remains IN_PROGRESS / P0; live same-turn qualification is still open.
