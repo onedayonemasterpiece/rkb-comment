@@ -8,7 +8,7 @@ The desired end state is **one integrated product/runtime** containing monitor/c
 
 ### Role snapshot and active sponsorship
 
-- Global Driver: current holder is recurring window/job `0b00f104-74a8-4241-ae85-b8e93b01c354`; task/role claim Slack `1798625308.619509`; latest substantive evidence `1798625793.225029`. Scope is RKB-DRAFT-001 sponsor/Global Driver only.
+- Global Driver: window/job `0b00f104-74a8-4241-ae85-b8e93b01c354` held only this role (claim Slack `1798625308.619509`, substantive evidence `1798625793.225029`) and explicitly HANDOFF/relinquished without successor at Slack `1798626019.305649`; role is now unheld. Next eligible window takes only Global Driver if still unheld.
 - PG Steward: unheld after last explicit relinquish Slack `1798594609.766149`; this window did not take it or touch PG/Dataset/DB/Notebook write scope.
 - FIOO: unheld after role relinquish Slack `1798623679.120609`; the FIOO-005 executor is task-only, not a role holder.
 - FQO: unheld after last explicit relinquish Slack `1798590847.418019`; this window did not take filter/holdout scope.
