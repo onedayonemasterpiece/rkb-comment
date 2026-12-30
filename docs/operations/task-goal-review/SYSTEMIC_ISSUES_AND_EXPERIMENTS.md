@@ -239,3 +239,37 @@ The owner directed a system-wide fix so the same false runtime-choice escalation
 | Registry snapshots and Slack reports may disagree temporarily. | Current main is authoritative for task status; Slack claims/results are evidence of execution and ownership. | There is repeatable stale-read behavior or a clear source-of-truth conflict. |
 
 No additional issue or prompt change is approved by these watchlist signals alone.
+
+
+---
+
+### Review update — 2026-12-30 14:22Z — three-window reconciliation and producer-first executor revision
+
+This update supplements, and does not rewrite, the earlier ORG-001 / ORG-002 history.
+
+#### ORG-001 / H1 — no new qualifying exposure
+
+- The three completed windows reviewed in Worklog Entry 0011 (`7f71aef9-16f3-4478-b5fb-d11ae5b15086`, `3f71ba24-87bc-4ff4-b713-f5a5c7bc04ec`, `21f75d46-91b8-40f9-8346-437195a2978c`) did not exercise the H1 condition: an already-RUNNING external runtime plus another immediately executable branch.
+- INT-001's active task/child write ownership is not itself an external runtime already RUNNING. No wait-only runtime closeout or duplicate operation occurred in these three results.
+- **Counter remains 1/3 qualifying exposures; evaluation PENDING.** No task-executor prompt edit or revert is justified by this increment.
+
+#### ORG-002 / H2 — one prior confirmed comparison; possible signal not counted
+
+**Disposition: INCONCLUSIVE / PENDING. No selector-rule patch approved.**
+
+- The prior confirmed point (1/3) remains the independently executable FIOO-005 existing Main receipt read versus FIOO-001 source/controller-contract investigation, with ex-ante value dominance unresolved.
+- New window `7f71...` closed HANDOFF_ONLY with no candidate selected. The next window `3f71...` used a previously unconsumed date-filtered Library pagination cursor for EXP-003 and exhausted it (two pages, zero items, final cursor null). This is a **possible missed-candidate signal** for the earlier no-task closeout, but the exact cursor/availability timing and contemporaneous ownership/executability snapshot at `7f71...` are insufficient to establish that it was still a candidate then. No lower-value task was selected instead. Do not count this as a second qualifying comparison.
+- Window `3f71...` itself had one demonstrated executable action. Window `21f75...` had an executable EXP-001 protocol-design action, but no exact-time evidence demonstrates a second materially different candidate that also passed ownership and immediate-executability gates.
+- Across 16 completed task-goal windows inspected cumulatively, qualifying multi-candidate decision points remain **1/3**; demonstrably skipped higher-value executable roots remain **0**. The previously recorded single supported signal is not enough to establish a systemic selector defect. Continue the formal exposure test; if three real decision points do not occur, close H2 INCONCLUSIVE under its protocol.
+- Do not add Pareto language, numeric value scoring or a new selection rule to the executor prompt on this evidence.
+
+#### Owner-supplied producer-first correction — preserve current saved executor revision
+
+A fresh `chatgpt_goal_status(rkb-comments-tasks)` readback at `2026-12-30T14:22:46.671Z` showed that the saved executor prompt had changed from the last recorded 20,997 characters to **23,588 characters** (+2,591). It now opens with “PRODUCT-GENERATED OUTPUTS / PRODUCER-FIRST BLOCKER RESOLUTION — applies to every domain” and explicitly treats missing product artifacts, including pre-filter benchmark records, as producer/capture/persistence work unless a genuine owner-only authority boundary is proven.
+
+- Current Goal metadata readback: ID `rkb-comments-tasks`; lane `tasks`; interval 8 minutes; device `desktop`; enabled=true; state=active; run_count=27; latest job `6c5a07ef-ac50-488a-994c-02764a798102`. These values were read, not modified by the review.
+- The active-thread owner correction at Slack `1798639828.201149` defines the 30–50-post consecutive corpus as an ordinary Main monitor/crawler **pre-filter product output**, including negative/uncertain rows. The EXP-001 packet and registry evidence were updated and fetched back in commits `18c1cda351fb9d381e48cfe1142f28f3888dfaee` / blob `78d35c60f5a0030603d8fe4990fdd46a8c581768` and `3679d6036fce3818b4ad0a4632190820b42e0e6c` / blob `d4e729fcc25b7e812041683b4769a2231eab02e9`. The same window also persisted the calibration protocol in commit `61e7d39ed423a381b7eaa77bb67a3093149f7990` / blob `3e73bb17eb6f5d5fb0962054c7ccc0e6ffb41662`.
+- The source/author of the newer saved Goal prompt revision is UNKNOWN from permitted evidence. The review preserved it unchanged, did not restore the older prompt, and made no prompt update. It is not an H2 Pareto/value-density change; expected product value and unlock-leverage wording remains absent.
+- Current canonical RKB `main` readback at this increment: HEAD `3679d6036fce3818b4ad0a4632190820b42e0e6c`; registry blob `d4e729fcc25b7e812041683b4769a2231eab02e9`; plan blob `eb32527c9a6f966edc8922fde3784229ef3481ca`. EXP-003 still contains stale owner-export wording while EXP-001 has the producer-first override; a separate FQO task-only EXP-003 claim `1798640297.940679` is active. Review does not repair product packets or registry.
+
+**Guardrails / next observation:** no parent Goal, role, schedule, product scope, task status, runtime, provider, VK, DB/Dataset, secret, branch or PR state was changed by this review. Keep H1 and H2 counters separate. Continue from Slack watermark `1798640458.327229`; score the next task-goal job only after terminal Launcher evidence and exact task result plus canonical readback. Review Goal remains enabled.
