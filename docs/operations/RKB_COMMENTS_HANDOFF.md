@@ -1,3 +1,18 @@
+## CURRENT OVERRIDE — 2026-12-30T19:33Z — Main /42 exact operation RUNNING; no saved log/output
+
+Active Slack root C0C8RT9JB2P / 1798653918.246599. Current recurring comments window/job 83080677-6c0f-4c5f-b73e-d70e9df33832; Global Driver has now relinquished in its RESULT. Previous current override (19:30Z) records the MAIN-007 candidate, source/test receipts and the single authorized push. No new task/job/workspace was created.
+
+Main kernel 154177798, exact pushed version /42. Official DevCoveer Kaggle CLI project=rkb-comment, profile=zigomaro, cwd=/home/dev/projects/rkb-comment:
+- Push command returned exit_code=0, timed_out=false, stdout "Kernel version 42 successfully pushed".
+- Exact version status after push: QUEUED → RUNNING; latest exact /42 status read exit 0, timed_out=false, KernelWorkerStatus.RUNNING.
+- Exact /42 kernels logs read currently empty; CLI explicitly says queued/running sessions do not have saved logs. A 15-second kernels logs -f read timed out (exit -15; stdout/stderr empty); this did not cancel or change the run.
+- This one /42 is the only active operation on Main kernel 154177798. Do not duplicate, cancel or re-push.
+- Next: observe exact /42 to terminal; then read its same-version outputs and verify inner monitor completion, SQLite/checkpoint bytes+SHA and safe readback, crawler/page/source/backlog deltas, and any actual model-originated same-turn RKB passage/source/page/locator/provenance. Push/status alone is not acceptance.
+
+Task RKB-MAIN-007 remains IN_PROGRESS; code candidate and focused regression evidence are in the 19:30Z override and Worklog. RKB-MAIN-006 remains IN_PROGRESS pending a successful cycle exercising its source-level guard. The complete product outcome remains open; goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T19:30Z — RKB-MAIN-007 candidate verified; Main /42 queued
 
 Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring comments window/job 83080677-6c0f-4c5f-b73e-d70e9df33832; Global Driver only. START/TAKEOVER and task claim Slack 1798658717.730209. PG Steward relinquished 1798654351.165249; FIOO relinquished 1798658508.977169; FQO has no current claim. Do not bundle unrelated role takeovers; overdue Main P0 takes precedence.
