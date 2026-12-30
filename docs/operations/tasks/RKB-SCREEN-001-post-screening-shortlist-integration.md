@@ -13,7 +13,7 @@ The final runtime remains the one kernel selected by the PIPE-001 owner decision
 **Task type:** NOTEBOOK_CODE / P0  
 **Status:** DRAFT — wait for RKB-INT-001, live required callers, calibration and source/corpus entry contracts.  
 **Role sponsor:** Global Driver; FQO quality review  
-**Dependencies:** RKB-INT-001 single-runtime convergence; FIOO-008 live Gemini/Gemma; EXP-002 paired calibration; EXP-001/EXP-003 corpus/labels; accepted monitor baseline. RUN-001/METRIC-001 provide operational denominators and counter definitions but do not replace these screening-quality gates.  
+**Dependencies:** RKB-INT-000 owner-approved target selection; RKB-INT-001 single-runtime convergence; FIOO-008 live Gemini/Gemma; EXP-002 paired calibration; EXP-001/EXP-003 corpus/labels; accepted monitor baseline. METRIC-001 provides validated operational denominators and counter definitions but does not replace these screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
 **Target:** the single final runtime selected by the PIPE-001 sponsor. Main 154177798 remains the first candidate to assess; PG Lab 155273942 is the temporary retrieval/debug baseline. Neither is silently selected.
 
 ## Outcome
