@@ -1,6 +1,6 @@
 # RKB Comments — product completion plan
 
-**Updated:** 2026-12-30 — owner scope correction and empirical operations chain. Canonical repository: `onedayonemasterpiece/rkb-comment`, default branch `main`. This is a static product/dependency plan, not a scheduler, queue, lease, role registry or service.
+**Updated:** 2026-12-30 — owner scope correction and value-bearing Kaggle delivery rule. Canonical repository: `onedayonemasterpiece/rkb-comment`, default branch `main`. This is a static product/dependency plan, not a scheduler, queue, lease, role registry or service.
 
 ## Final product result
 
@@ -22,7 +22,7 @@ RKB-PIPE-001 is DONE for stage architecture and dependency design, but its origi
 
 | Gate | Required evidence | Work |
 |---|---|---|
-| G0 — Component operating baseline | A real multi-run Main monitor/crawler baseline with unique terminal Kaggle run IDs, raw outputs/checkpoints and per-run measures of source acquisition, crawl progress, freshness, backlog and stage errors | RUN-001 |
+| G0 — Value-bearing runtime delivery | Every real Kaggle run is attached to a functional integration/fix, a concrete instrumentation/metric change, or a predeclared controlled experiment. It carries forward all previously accepted compatible components, debugs the changed/affected runtime stages, reads back same-run outputs/checkpoints and appends comparable stage metrics | Existing NOTEBOOK_CODE / RUNTIME_DELIVERY tasks; METRIC-001 for metric reconciliation |
 | G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; discrepancies are fixed or explicitly UNKNOWN | METRIC-001 |
 | G2 — Effective operating settings | Existing operational parameters are compared in controlled real Kaggle runs; changes improve throughput/freshness without coverage, quality, API or quota regression, or evidence proves NO_CHANGE | TUNE-001 |
 | G3 — Integrated data plane | Selected runtime attaches latest Dataset, opens PostgreSQL read-only, executes one shared CLI and returns actual passages/source IDs/page locators | PG-001 baseline → INT-001 |
@@ -43,14 +43,18 @@ ACCEPTED BASELINES
   FIOO-002/003/004 DONE: structured client and Gemini/Gemma mock contracts only
 
 PARALLEL ROOT WORK
-  RUN-001 READY: execute >=10 distinct real Main diagnostic runs across
-      >=3 operational windows; collect same-run receipts and stage counters
+  RKB-RUN-001 SUPERSEDED: the old unchanged-Notebook 10-run series was
+      the wrong decomposition. Main v38 is preserved as a legacy in-flight
+      observation only; it is not a qualifying product increment.
+  METRIC-001 READY: reconcile the already available v37 raw outputs and
+      Notebook instrumentation now; identify concrete counter/denominator
+      defects or evidence-backed NO_CHANGE.
       |
-      +--> METRIC-001 DRAFT: reconcile all important counters/denominators
-      |        against raw artifacts; debug gaps in real Kaggle
+      +--> METRIC-002 (conditional): one narrow implementation packet only
+      |    if METRIC-001 proves missing/incorrect runtime instrumentation.
       |
-      +--> TUNE-001 DRAFT: controlled empirical tuning of existing
-               crawler/sampling/batch/cadence/concurrency settings
+      +--> TUNE-001 DRAFT: controlled tuning only after a validated metric
+           and a named existing parameter bottleneck/hypothesis.
 
 INPUT / INTEGRATION ROOTS
   PIPE-001 DONE: one integrated runtime accepted architecturally;
@@ -74,7 +78,7 @@ PRODUCTION PATH
       |            posts in that positive candidate registry
       |
       +--> PROD-001 DRAFT: final repeatable single-runtime acceptance;
-           also requires RUN-001 + METRIC-001 + TUNE-001 disposition
+           also requires METRIC-001 and TUNE-001 disposition when an evidenced parameter issue warrants tuning
 ~~~
 
 Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FIOO-002/003 support contracts. EXP-002 requires EXP-001/003, INT-001 and all three required live callers. SCREEN-001 requires INT-001, FIOO-008, EXP-002 and a monitor baseline. VK-002 requires VK-001 plus SCREEN-001's positive registry. PROD-001 requires all core product gates and a completed empirical operating chain (TUNE-001 may close NO_CHANGE only with measured evidence).
@@ -82,8 +86,8 @@ Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FI
 ## Existing evidence and current limitations
 
 - PG-001 is DONE for its scoped baseline: the latest Dataset was opened read-only as PostgreSQL in PG Lab kernel 155273942; three RU/DE/EN shared-CLI queries returned nine real passages. Its per-query bounded-candidate-recall limitation remains explicit.
-- Main's last accepted run remains a single stale/partial observation: 28 wall pages, 2,512 wall items, 90 sampled posts, 19 source-triage attempts, one community acquisition error, eight logical post quota errors among 48 physical model attempts, 20 RKB requests planned / 0 actual, and candidate queue 50→54. These are not a statistically useful baseline. RUN-001 is explicitly created to gather repeated fresh observations.
-- RUN-001 can measure the current Main monitor component while INT-001's final kernel selection remains open. Main 154177798 is a measurement target only, not a pre-approved final runtime.
+- Main's last accepted v37 run is one historical observation: 28 wall pages, 2,512 wall items, 90 sampled posts, 19 source-triage attempts, one community acquisition error, eight logical post quota errors among 48 physical model attempts, 20 RKB requests planned / 0 actual, and candidate queue 50→54. These counts must be reconciled to raw artifacts and explicit denominators before being used as validated metrics; the remedy is not to replay the same old Notebook.
+- RKB-RUN-001 has been SUPERSEDED as a standalone launch-series task. Main 154177798 remains a component development/measurement target while INT-001's final kernel selection remains open, but every future Kaggle run must carry a value-bearing increment or a named experimental control. Main is not thereby selected as the final runtime.
 - Main RKB screening remains unavailable in the last accepted run: `local_rkb_reader_not_bound`. The current component run must not claim Dataset/CLI integration or use planned request counts as actual CLI calls.
 - FIOO-001/005 remain blocked on safe existing shared-controller/runtime eligibility. The six provider keys are owner-confirmed present; this is not a missing-credentials task.
 - EXP-001/003 remain blocked because the admissible 30-50 consecutive target-group original-post denominator is currently 0/30-50; only a pre-existing owner-supplied export/receipt may satisfy it.
@@ -96,9 +100,9 @@ Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FI
 
 | Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
-| RUN-001 | READY | Existing Main monitor kernel and exact current source/version readback | At least 10 fresh distinct monitor/crawler diagnostic runs across three windows; produce a per-run empirical baseline | **Required:** official terminal Kaggle operations, exact Notebook/source pins, logs, raw same-run output/checkpoint hashes and independent readback. Unchanged source is allowed only for this diagnostic measurement, not code acceptance. |
-| METRIC-001 | DRAFT | RUN-001 multi-run sample | Validate stage counters, units, denominators, logical/physical counts, errors and freshness against raw same-run evidence; create narrow child tasks for proven instrumentation defects | **Required:** independently derive counts from real Kaggle outputs and reproduce any discrepancy in the runtime. |
-| TUNE-001 | DRAFT | RUN-001 + METRIC-001 | Controlled comparison of existing monitor/crawler settings; change only parameters supported by repeated measurements, or evidence-backed NO_CHANGE | **Required:** changed exact-SHA Notebook, official push/run, in-Kaggle debug and independent output/checkpoint readback for every adopted setting. |
+| RUN-001 | SUPERSEDED | Historical only; Main version /38 was pushed unchanged and remains a legacy in-flight observation | Repeat-only run series withdrawn; no arbitrary 10-run / three-window target | Preserve exact version/attempt history; it does not count as a value-bearing product increment. |
+| METRIC-001 | READY | Existing v37 raw outputs, accepted Notebook source and audit artifacts; /38 is supplementary only after terminal/readback | Reconcile stage counters, units, denominators, logical/physical grains and errors; create one narrow metric-instrumentation child only for a proven defect | Start from existing artifacts; any new run must test the concrete metric/instrumentation change or a named measurement hypothesis. |
+| TUNE-001 | DRAFT | METRIC-001 validated metrics and one named existing parameter bottleneck/hypothesis | Controlled comparison of an existing monitor/crawler setting, or evidence-backed NO_CHANGE | Actual treatment change and justified control must use real Kaggle runs, in-Kaggle debugging and independent readback; sample size follows the experiment's variance. |
 | INT-001 | DRAFT | PIPE-001 owner selects one supported final kernel and exact source/input pins; PG-001 plus monitor/CLI/OpenCode contracts | Converge Dataset/PostgreSQL/shared CLI/native OpenCode with monitor in one runtime | **Required:** changed Notebook in exact selected kernel; real Dataset/PG/CLI/OpenCode debug and readback. |
 | FIOO-008 | DRAFT | FIOO-001/005, INT-001, FIOO-002/003 | Two independent live Gemini/Gemma native same-turn results through existing controller and CLI | **Required:** selected final kernel, two real provider turns, controller accounting, in-Kaggle debug and output readback. |
 | EXP-002 | DRAFT | EXP-001, EXP-003, INT-001, FIOO-008 | Paired three-path calibration on same authorized 30-50 verified posts (or fewer if stricter controller limits require it) | **Required:** selected final kernel, real three-caller generations, cost/error ledger, false-negative audit and readback. |
@@ -106,11 +110,11 @@ Additional dependencies: FIOO-008 requires FIOO-001/005, INT-001 and accepted FI
 | VK-002 | DRAFT | VK-001, SCREEN-001 | Read comment/nested-reply context only for positive candidate posts; attach exact IDs/text/pagination to parent candidate | **Required:** selected final kernel, actual authorized read, exact IDs/pagination and debug/readback. |
 | PROD-001 | DRAFT | RUN-001, METRIC-001, TUNE-001, INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002 | Final repeatable single-runtime candidate-registry product acceptance | **Required:** at least two sequential integrated cycles, same-run outputs/checkpoints, positive-only comment reads, exact metric denominators and zero writes. |
 
-RKB-PIPE-002 is SUPERSEDED by the accepted one-runtime design. RKB-DRAFT-001, RKB-DRAFT-002 and RKB-LIVE-001 are SUPERSEDED by this owner scope correction. Do not dispatch, implement or treat them as dependencies. Their historical packets and attempt IDs remain preserved.
+RKB-PIPE-002 is SUPERSEDED by the accepted one-runtime design. RKB-DRAFT-001, RKB-DRAFT-002 and RKB-LIVE-001 are SUPERSEDED by the owner scope correction. RKB-RUN-001 is also SUPERSEDED: it incorrectly treated unchanged diagnostic launches as a separate deliverable. The `/38` operation is preserved only as an already-started historical observation. Do not dispatch, implement or treat them as dependencies. Their historical packets and attempt IDs remain preserved.
 
 ## Mandatory Kaggle execution and real-debug policy
 
-- **Component measurement now:** RUN-001 is intentionally independent of final kernel selection. It uses existing Main monitor kernel 154177798 to gather repeated real operational observations. A run with the existing unchanged Notebook may count as a diagnostic measurement only if it has a fresh official Kaggle run/operation ID, terminal state and independently read back same-run artifacts. It never counts as a code change, integration proof or final acceptance.
+- **No standalone replay series:** RUN-001 is superseded. The already-started Main version `/38` used the unchanged v37 Notebook SHA and had no functional delta or metric-debug hypothesis; it may be read to terminal for audit but does not count as a value-bearing iteration. No further unchanged-source launch is authorized merely to accumulate run IDs. A no-change run is admissible only as a necessary matched control/repeatability/variance observation inside a named experiment, with a specific comparison and stop criterion.
 - **Final product:** one kernel selected by the PIPE-001 owner decision. Main 154177798 is the first candidate to assess; PG Lab 155273942 is the retrieval/debug baseline. INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002 and PROD-001 must run in that selected runtime wherever runtime behavior is changed or accepted.
 - For each runtime-delivery change: use a genuinely changed exact-SHA-pinned Notebook, official DevCoveer/Kaggle push receipt, follow that operation to terminal, debug the actual failing stage inside Kaggle, and independently read back the same-run outputs/checkpoint. Capture Notebook SHA-256, Dataset identity, kernel/run/operation IDs, logs, output names/bytes/SHA-256, request/invocation IDs, actual passage/source IDs/pages and controller usage/accounting. Do not require a numeric Kaggle version metadata field.
 - DevCoveer mock/fixture tests are supporting evidence only; they never replace actual Kaggle runtime behavior and readback.
@@ -122,7 +126,8 @@ One final production runtime in the exact kernel selected by the PIPE-001 owner;
 
 ## Dispatch and completion
 
-- RUN-001 is an analysis-only `INVESTIGATION` and is READY now. The next eligible recurring window must execute/reconcile a fresh real Kaggle diagnostic run, not merely write a plan, check provider status or request another task.
-- METRIC-001 remains DRAFT until there is a real multi-run sample. TUNE-001 remains DRAFT until RUN-001 and METRIC-001 provide validated baseline metrics.
+- RKB-RUN-001 is SUPERSEDED. Preserve the already-started Main version `/38` as a legacy observation; observe it to terminal once if needed, but do not launch another unchanged Notebook run.
+- METRIC-001 is READY and should reconcile the existing v37 raw artifacts and Notebook/source first. It determines whether metric instrumentation is already valid or what precise code change is needed; no new run is required just to begin this analysis.
+- TUNE-001 remains DRAFT until METRIC-001 validates a specific existing parameter bottleneck and states a falsifiable treatment/control hypothesis.
 - When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
 - Product completion requires PROD-001's actual two-cycle run and independent readback in the PIPE-001-selected final runtime, plus the separately accepted empirical operating chain. Task count, stale output, mocks, PRs or provider status are not completion.
