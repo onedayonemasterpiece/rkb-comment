@@ -4,7 +4,7 @@
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-regression-fixture  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P1  
-**Status:** IN_PROGRESS — the isolated tests-only child was delivered and model-started; its exact task claim and Launcher/chat receipt are recorded below. Main Notebook/kernel/runtime write remains excluded.  
+**Status:** VERIFY — the isolated tests-only candidate and independent fixture-integrity check pass; awaiting FQO sponsor acceptance. Main Notebook/kernel/runtime write remains excluded.  
 **Role sponsor:** FQO (corpus and measurement accountability; no FQO role takeover is implied).  
 **Dependencies:** None.  
 **Related task:** RKB-EXP-004 (the fixture is a prerequisite input to its one distinguishing behavioral test).  
@@ -74,3 +74,18 @@ Report net production lines (must be 0), test lines vs 100-line budget, the exac
 - Request/workspace key: `rkb-exp006-35row-fixture-20261230-1937z-01`; Launcher job `4fedffeb-b02c-40fd-a0d2-51539e3fa8b3`; created `2026-12-30T19:40:46.712Z`; model started `2026-12-30T19:41:39.777Z`; delivery `sent`; execution `started`; chat `6b355e68-479c-83eb-95c4-c92fc33ae633`; device `desktop` / Маяк.
 - Isolated handoff `src_0ec0a642399467f5f21db224`, exact base `339f22dceba4e2d0d249bc34542c8e4c9835f737`; exclusive targets remain only `tests/fixtures/rkb_main_prefilter_sequence_page_35.json` and `tests/test_rkb_main_prefilter_sequence_fixture.py`.
 - This is a confirmed task start, not code/test acceptance. No handoff inspection, file edit or test was performed by the sponsor in this window; preserve the child as sole writer until its CHANGE RESULT/relinquish.
+
+
+## 2026-12-30T19:56Z — independent fixture-integrity verification (task lane)
+
+The child implementation attempt finished and relinquished its task-specific scope before this review. Launcher readback for job `4fedffeb-b02c-40fd-a0d2-51539e3fa8b3` reports `model_status=done`, `execution=done`, finished `2026-12-30T19:47:40.286Z`; its `[CHANGE RESULT]` is Slack `1798660055.859309`. The current task-window claim is Slack `1798660567.051869`. No FQO sponsor role was taken.
+
+**Independent handoff and file readback:** DevCoveer `source_handoff_list` observed `src_0ec0a642399467f5f21db224` at `2026-12-30T19:55:45.445283Z`: `active=false`, `processScanComplete=true`, `cleanupSafe=false` (`unique_changes`). The handoff remains preserved. Its detached HEAD/base is `339f22dceba4e2d0d249bc34542c8e4c9835f737`; tracked workspace digest is `daeea071f8aa2de58c1949d6373389dfc96c2d2bda2ed14bf437d6cfbab955e6`; staged and unstaged tracked changes are empty. Exactly the two authorized target files are untracked:
+- `tests/fixtures/rkb_main_prefilter_sequence_page_35.json`: 13,506 bytes; SHA-256 `97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0`.
+- `tests/test_rkb_main_prefilter_sequence_fixture.py`: 43 lines / 1,588 bytes; SHA-256 `42f91e2d1956ee2b5c6705611ed9ef3b7bfaede58545fcf2ec2bb5db31590b28`.
+
+Both files were independently read in full at those hashes. The fixture JSON parsed successfully: 35 source-page items, 35 unique numeric post IDs, one synthetic owner (`-190000006`), 35 sidecar entries, 35 unique sidecar IDs, positions contiguous from 0 through 34, and exact one-to-one sidecar/page ordering. All 35 original texts are synthetic. Dispositions: 2 `deterministic_prefilter_excluded`, 2 `processed_keep`, 2 `processed_review`, 2 `processed_exclude`, and 27 `NOT_PROCESSED`. The raw source-item field set is `owner_id`, `id`, `date`, `text`, `attachments`, and `copy_history`, as required by the packet.
+
+**Independent distinguishing check for this task:** reran the exact command `pytest -q tests/test_rkb_main_prefilter_sequence_fixture.py` in the same handoff, with guarded HEAD and tracked-workspace digest. Operation `op_0bd436a4517c14ce705e8771`, exit 0, output `1 passed in 0.02s`. This is independent of the child pytest `op_7d718eeb36c6e32daa78d20c` (`1 passed in 0.08s`). Test source is 43/100 lines; net production-code change is 0. No production source path is changed.
+
+**Disposition:** the fixture and fixture-integrity acceptance criteria are met; task moves to `VERIFY` for FQO sponsor acceptance. No commit was created in the handoff; its only two changes remain untracked and preserved. No Main Notebook, Main `/42`, Kaggle, VK, model/provider, SQL/DB/Dataset, secret/controller, PR, merge, deployment, or cleanup operation was performed. In particular this does **not** execute Main `collect_wall`/`record_post_audit`, establish pre-filter capture behavior, create the 30–50-original calibration corpus, or constitute product/runtime acceptance. The independent evidence makes the exact fixture available for downstream RKB-EXP-004 once INT-001 releases the Main writer; it does not remove that separate dependency.
