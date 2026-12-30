@@ -5,7 +5,7 @@
 **Normalized problem:** The product has no accepted, tested read-only contract for retrieving and analysing comments/replies on a post only after the post itself passes screening.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
+**Status:** BLOCKED — source/contract investigation is complete to the current access boundary. A live discriminator is not safe: canonical approved artifacts contain no exact `verified_post` locator, and no currently exposed provider-neutral route proves identity-preserving public comment/thread retrieval with verified VK read authorization. The current immediate retry was started and claimed (details below); the older expired attempt remains preserved as history. This blocks only the live comment-read acceptance, not the owner requirement for public-wall reading. 
 **Role sponsor:** Global Driver (product pipeline accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-MAIN-002, RKB-MAIN-004, RKB-DRAFT-001, RKB-PG-001  
@@ -105,3 +105,94 @@ Exact original job `816860e8-fdfc-40d2-bc9f-bdadb761d03f` now returns delivery `
 ## Reverse-planned implementation successor — 2026-12-30
 
 VK-002 is registered as conditional DRAFT, dependent on this investigation's proof of the existing authorized public read route and exact API/thread pagination semantics plus SCREEN-001's positive-post gate. It requires one actual bounded public comment-thread read/debug/readback in Main Kaggle kernel 154177798; PG Lab 155273942 is also required wherever comment-level RKB retrieval executes. No VK writes.
+
+
+## Read-only retrieval investigation — 2026-12-30 — immediate retry
+
+### Execution and attempt history
+
+- Current dispatch request_id: `rkb-vk001-comment-thread-read-retry-20261230-01`.
+- Current Launcher job_id: `5c988794-df3c-4713-861f-b2c6f1a41e3f`; device `desktop` (Маяк); no `scheduled_at` was supplied.
+- The exact job was reported `started` through `chatgpt_report`; the current registry snapshot recorded delivery `CLAIMED`. A task-specific Slack claim with the actual job ID was posted in the canonical thread at `1798623480.469189` (permalink: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798623480469189?thread_ts=1798468236.395289&cid=C0C8RT9JB2P).
+- Retained prior attempt unchanged: request `rkb-vk001-post-qualified-comment-scan-mayak-20261229-2300-01`, job `816860e8-fdfc-40d2-bc9f-bdadb761d03f`, scheduled 2026-12-29 23:00 Europe/Tallinn; terminal delivery `needs_review`, execution `unknown`, no chat ID, browser claim expired. It is attempt history, not a reservation for this read-only investigation.
+- The current lifecycle's first owner directive explicitly allows an immediate repeat of a read-only INVESTIGATION after claim expiry; it requires a new request ID, `device_id=desktop`, and no future `scheduled_at`. The denied `social_capabilities(platform=vk)` call from the owner recovery conversation was not repeated.
+
+### Existing approved candidate audit
+
+- The canonical tree on `main` contains no qualifying original-post/corpus record. The prior FQO repository audit recorded `0 verified_post / target 30–50` after checking the corpus schema, TeleMax index, VK access audit and initial RKB evidence (Slack `1798590847.418019`).
+- The ten TeleMax entries in `docs/research/2026-12-22-telemax-post-index.md` are explicitly `candidate_only`: no direct VK permalink, native owner/post IDs or complete original post text. They are not eligible read targets.
+- `docs/research/initial-rkb-evidence.md` contains RKB source passages for several themes, but explicitly says no exact VK post was matched. The latest Main monitor receipt summarized in the active thread has four aggregate candidates but does not supply an exact candidate permalink + owner_id/post_id + captured original text in the approved artifacts inspected here.
+- Therefore no exact eligible post was available for a bounded post-specific read. No synthetic owner_id, post_id, item_ref or permalink was constructed.
+
+### Registered provider-neutral read surface — exact contract observed
+
+The currently connected Events Bot provider-neutral tool inventory exposes these VK-relevant readers:
+
+| Registered operation | Observed contract | Suitability for this task |
+|---|---|---|
+| `social_content_feed` | Bounded feed read through an opaque target reference; results include opaque item refs and post/message content. | Can acquire feed items where the target and authorization are already bound; does not itself specify per-post comments or reply-parent linkage. |
+| `social_content_item` | Reads one already-bound opaque item reference; result includes an opaque item ref, kind, text, timestamp and target reference. | Reads a post/item, not its complete comment list or nested thread. |
+| `social_content_thread` | Description: “Read comments or reaction summaries without native identifiers.” The advertised signature accepts a generic object and returns a generic object; no typed args/response fields are exposed. | A comments summary reader exists, but the currently visible contract cannot prove exact comment identity, parent linkage, pagination or completeness. It is insufficient as the accepted reply-target contract. |
+| `social_comment_hints_list` | Bounded VK comment/mention notification page; typed result has `item_ref`, `root_item_ref`, `published_at`, `text`, and `kind=comment`. It accepts explicit authorization/read-access fields. | Notification hints only, not a complete per-post list; `root_item_ref` links a hint to a root item, but the schema does not expose a direct parent-comment/reply chain or total/page completeness for one post. |
+
+`social_capabilities` was explicitly denied in the owner recovery conversation. No second capabilities probe was made. Tool presence and enum values such as `read_access=public` are not proof that the current principal has a public VK read grant. No approved current receipt proves that `social_content_thread`, `social_comment_hints_list`, or a direct `wall.getComments` adapter invocation is authorized for the exact target. No reader operation was called as a workaround for the denial.
+
+The historical 22-Dec VibePublish audit is a separate boundary, not a comment-read receipt: its destination resolver required target-admin status and publish rights, and the exact community resolution failed `provider_access_denied` at `op_156efaeb55544aceadef4e3b4f631238`. That operation checked publish-destination eligibility, not permission to read a public wall's comments. The old browser profile was signed out. Neither result proves that a public read is denied; neither provides a usable read route.
+
+### Owner permission versus actual runtime authorization
+
+- Owner requirement UR-011 says public community reading and commenting should not depend on community administration; standalone post publishing remains restricted to owned destinations.
+- Owner preference UR-012 is to read through the existing service VK token and reserve the existing user token for comment writing/publication. No raw token or secret was read.
+- The current VKCOM schema lists `wall.getComments` token types `user` and `service`; this is an API-method contract, not evidence that the actual service token is configured, has `vk:read:public`, or is authorized for a particular community/post. The legacy `wall.getComment` method lists only `user` token type.
+- No current redacted permission receipt, service-principal alias/presence receipt, target authorization receipt or successful public comment-read receipt was found in the approved project artifacts inspected.
+
+### VK wall.getComments contract — source-backed, not runtime-proven
+
+Current VKCOM schema files inspected: `wall/methods.json`, `wall/responses.json`, `wall/objects.json`, and `comment/objects.json` (schema version 5.199 at the inspected `master` snapshot):
+
+- Parent wall-post identity is the pair `(owner_id, post_id)`. A community owner is represented by a negative `owner_id`; `post_id` is the wall post identifier. Do not substitute `from_id` (post author) for `owner_id` (wall owner).
+- A comment's own identifier is `wall_wall_comment.id`. It is not the wall post ID. Comment records also expose `post_id` and `owner_id` as post context.
+- Reply relation is distinct from identity: `reply_to_comment` identifies the comment being replied to; `parents_stack` carries an ancestor-ID stack; `reply_to_user` is the user being replied to, not the parent-comment ID. A reply is itself a comment with its own `id`.
+- A comment may carry a `thread` object with `count` and `items`; the thread schema also has `can_post`, `show_reply_button`, `groups_can_post` and `author_replied`. A thread count larger than the returned thread items means the embedded thread sample is incomplete.
+- Request parameters: `count` is capped at 100; `offset` selects a subset; `sort` accepts `asc`, `desc`, or `smart`; `preview_length` defaults to 90 and `0` requests untruncated comment text; `thread_items_count` defaults to 0 and is capped at 10; optional `comment_id` is a comment identifier; `start_comment_id` is present as a nonnegative integer.
+- Response fields include `count` (total), `items`, and `current_level_count` (count at the current level), plus `can_post`, `show_reply_button`, `groups_can_post`; the extended response also carries `profiles`, `groups`, and `post_author_id`. `can_post`/`groups_can_post` are informational response fields, not a grant to write.
+- The machine schema does not describe the precise interaction among `comment_id`, `thread_items_count`, `start_comment_id` and `offset`, nor does it declare a next-page cursor. It is therefore not safe to claim that setting `thread_items_count=10` retrieves an entire long thread or that `start_comment_id` behaves as a fully verified cursor. Test those semantics before claiming completeness. Use `count` plus stable sort/offset with deduplication as the known page contract; treat total changes during a scan as partial until reconciled.
+- `api_error_wall_access_replies` is the schema's named error for replies inaccessible under the method. Distinguish it from a known-empty thread, deleted item or transient failure.
+
+Primary sources:
+- VKCOM method schema: https://github.com/VKCOM/vk-api-schema/blob/master/wall/methods.json
+- VKCOM response schema: https://github.com/VKCOM/vk-api-schema/blob/master/wall/responses.json
+- VKCOM wall comment object schema: https://github.com/VKCOM/vk-api-schema/blob/master/wall/objects.json
+- VKCOM comment thread object schema: https://github.com/VKCOM/vk-api-schema/blob/master/comment/objects.json
+
+### Decision
+
+**No live discriminator was executed.** There was no approved exact post locator and no current permission receipt for a public, identity-preserving comment reader. Calling `social_comment_hints_list`, `social_content_thread`, `social_item_resolve` or another provider API without that target/authorization evidence would turn tool discovery into a permission workaround, which is expressly out of scope.
+
+**No code child is justified yet.** The installed thread summary is not a typed/identity-preserving contract, but its actual returned shape and implementation route are not available in a current approved receipt; it is premature to decide whether to extend that operation or use an existing adapter. Existing `RKB-VK-002` remains conditional DRAFT and must not be promoted until this task's read route and SCREEN-001's positive post gate are evidenced. No new bridge, VK client, permission change or admin/publish dependency is proposed.
+
+### Implementation-ready test and acceptance plan
+
+1. **Eligibility gate:** given a post marked positive by SCREEN-001, permit exactly that post's comment read. For negative, uncertain, unavailable-provider or missing-locator cases, assert zero comment-read calls.
+2. **Identity fixture:** use a known test fixture with a community post `(owner_id < 0, post_id > 0)`, top-level comment `id`, one reply with its own `id`, `reply_to_comment` pointing to the exact parent, `parents_stack` containing the ancestors, and `reply_to_user` set independently. Assert no post/comment ID namespace collision.
+3. **Text fixture:** verify punctuation, line breaks and full comment text with `preview_length=0`; separately verify the default 90-character preview is marked truncated and never treated as full evidence.
+4. **Pagination fixture:** exercise 0, 1, 100, 101 and multi-page comment sets; verify `count`, returned item count, offset progression, stable sort, deduplication and exact comment IDs. Simulate new comments appearing during the scan; reconcile totals or mark partial instead of claiming completeness. Test `start_comment_id` only as an explicit anchor experiment because the current schema does not define its full semantics.
+5. **Thread fixture:** exercise no replies, exactly 10 replies and more than 10. Compare `thread.count` to embedded `thread.items`; when incomplete, test a separately bounded `comment_id` read and its pagination semantics. Until that is proven, retain `thread_incomplete` rather than inferring all replies were read.
+6. **Failure fixture:** separately assert known-empty, inaccessible replies (`api_error_wall_access_replies`), deleted comments, disabled comments, inaccessible post, stale post, transient provider error and pagination inconsistency. Never silently coerce an error to an empty list.
+7. **Authorization fixture/live discriminator:** use an already-authorized public read principal only; receipt must identify the route, principal alias/presence, public-read authorization outcome, target and bounded request without exposing a token. Do not require group-admin/publish rights. A single future live discriminator should use one exact `verified_post`, `count<=10`, `preview_length=0`, fixed sort, and `thread_items_count<=10`, then verify item IDs and completeness; no mutation endpoints.
+8. **Evidence handoff:** only for a selected factual comment, invoke the existing shared RKB CLI under its existing supported Kaggle data-plane/handoff. Preserve the comment/post IDs, CLI invocation ID, source IDs, passages, printed pages/locators and provenance. Do not assume Main kernel 154177798 can access PG Lab 155273942 without the separately proven PIPE handoff.
+9. **Safety assertions:** VK write operations = 0; database writes = 0; raw secrets logged = 0; no publish/admin destination resolver used as a read substitute.
+
+### Exact remaining blocker and next action
+
+The unavailable access surface is an **owner-authorized VK public comment/thread read route for an exact, post-qualified item, with an identity-preserving response and a verifiable current read principal**. The project currently exposes a thread-summary tool without native identifiers and a notification-hints tool without full post/thread semantics; no receipt connects either to the current service-token public-read permission. There is also no exact eligible post locator in canonical approved artifacts.
+
+Next action: the owner must surface an existing approved, redacted public-read receipt/route for `wall.getComments` or the already-installed identity-preserving provider-neutral reader, together with one exact `verified_post` permalink and its captured `(owner_id, post_id)`. This is not a request to broaden scopes, re-run the denied capability probe, use a second provider API, or reveal credentials. Once those two inputs exist, perform the single bounded discriminator above and update this packet with the exact receipt and readback.
+
+### Work performed / not performed
+
+- Source/document reads: current main registry, this task packet, lifecycle first directive, first Handoff override, AGENTS.md, owner requirements UR-011/012/016/017, VK access audit, TeleMax candidate index, corpus schema, initial RKB evidence, and conditional VK-002/SCREEN-001/PIPE-001 packets.
+- Tool-contract reads: current registered VK provider-neutral social readers and VKCOM schema 5.199 files listed above.
+- Exact test operations: none; no project test or live VK read ran because the authorized target/read route preconditions are absent.
+- External mutations: VK writes 0; DB writes 0; permission/ACL changes 0; secrets exposed 0; provider calls to VK 0; code changes 0; PR/merge/deploy 0.
+- Shared artifacts intentionally untouched: task registry, shared Worklog and current Handoff. Only this task packet and the task Slack thread are in this result's write scope.
