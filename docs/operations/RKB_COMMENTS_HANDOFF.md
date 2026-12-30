@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2026-12-30T17:39:01Z — RKB-MAIN-006 child sent and model started; awaiting task-specific claim
+
+Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor acceptance only (START/claim Slack `1798652169.550629`). PG Steward and FIOO remain unheld after relinquishes `1798647244.816499` and `1798651668.563019`; FQO last role START `1798648214.634439` is stale and was not bundled. Active coordination thread: `C0C8RT9JB2P` / `1798468236.395289`.
+
+**Main /40 remains terminal ERROR, do not repeat.** The exact OpenCode 403 source-triage failure and successful same-run Dataset/PG read-only SQL/CLI initialization are recorded in the previous override below; no actual same-turn passage/source/page/provenance, accepted checkpoint or monitor/backlog readback is proven. SQLite/checkpoint bytes/SHA remain UNKNOWN under `secret_path`.
+
+**RKB-MAIN-006 child execution (fresh exact status):** job `31b29bb7-3f53-46ba-9c40-29964880b01f`, request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`, desktop / Маяк; job status `sent`; chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`; `model_status=started` at `2026-12-30T17:39:01.040Z`; execution=`started`. No child-specific Slack TASK CLAIM or CHANGE START has yet been observed. Keep task `DISPATCHED` until exact child claim; do not duplicate or access the child workspace.
+
+**Exact isolated workspace:** current canonical main base `39424057c3bef4828f58d7c979e82d9289e7cef7`; handoff `src_6990858ac94ddb5de9918270`, selector `handoff:src_6990858ac94ddb5de9918270`; empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; staging operation `op_a27d0f36abb9c1f2737a1b11`. The current `direct_ops_v2 describe(stage_source_handoff)` schema (digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`) accepts optional nonblank `workspace_key`; old wrapper limitation is superseded.
+
+**Canonical readbacks:** registry `IMPLEMENTATION_TASKS.md` commit `0d728b1a63d9aab9f51cf7ff9d377f88a6c0e2ef`, blob `bc557b9059b3ec1e586936c323e1319b5b8a2e88`, row `DISPATCHED`; MAIN-006 packet commit `50bf112bda5f6f40503bacf98b338ea088e17c36`, blob `b25cd3e61fcb6b184dd5a17a81f130dd14b0af5e`; Worklog previous entry records the transition. Current action: observe this exact child for TASK CLAIM/CHANGE RESULT; sponsor reviews and only then considers an actually changed-version Main operation. No push/run was started. Product goal remains open; `goal_done=false`.
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:38Z — RKB-MAIN-006 request-keyed workspace staged; desktop child claimed, execution not yet started
 
 Product acceptance remains open. The single integrated Main runtime must preserve monitor/crawler progress and resumable state while the latest Dataset-backed read-only PostgreSQL/shared-CLI results reach OpenCode, standard Gemini and hosted Gemma in the same model turns with actual passages, source IDs, page locators and provenance. No product completion is implied by task dispatch.
