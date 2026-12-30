@@ -5,7 +5,7 @@
 **Normalized problem:** The product needs a reviewable shortlist that shows the exact original post (text and permalink) beside an evidence-backed proposed comment, and a distinct reply candidate attached to a specific existing comment.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DISPATCHED — one-shot scheduled; delivery queued and model not started — artifact/contract design awaits scheduled executor  
+**Status:** DISPATCHED — original Launcher attempt is `needs_review`; delivery/execution UNKNOWN; chat_id is null; reconcile this exact attempt before any restart; no further submission is permitted. 
 **Role sponsor:** Global Driver (product-value and end-to-end integration accountability)  
 **Parent:** RKB-PIPE-001  
 **Related tasks:** RKB-VK-001, RKB-PG-001, RKB-EXP-001 (FQO/measurement), RKB-FIOO-001, RKB-LIVE-001  
