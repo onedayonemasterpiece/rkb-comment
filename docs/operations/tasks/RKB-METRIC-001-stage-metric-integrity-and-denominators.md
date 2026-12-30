@@ -240,3 +240,23 @@ Exact code path:
 - No implementation child is justified: keep `RKB-METRIC-002` DRAFT and `RKB-TUNE-001` DRAFT. No gold-label denominator or validated parameter hypothesis exists. The existing Main reader-binding gap belongs to INT-001, not a speculative instrumentation patch.
 
 **Review boundary:** this is a separate task-executor cross-check of the source-backed denominators, not an FQO sponsor-role claim or formal FQO acceptance. FQO sponsor review remains outstanding. The task stays `IN_PROGRESS`; queue row identities and the generic `errors` producer/scope remain explicit UNKNOWNs. No code/notebook edit or test, no Kaggle operation, provider request/spend, VK operation, SQL/DB/Dataset write, secret/config read, controller/ACL mutation, PR merge or deployment occurred. Next safe METRIC-001 action is a bounded read-only trace of the existing `errors` producer if its exact source can be read without opening protected SQLite; do not retry the denied database path.
+
+
+## 2026-12-30 — independent FQO denominator review and cross-run candidate identity
+
+**Reviewer / scope:** FQO-only role and read-only contribution to this P0 investigation; START/TAKEOVER Slack `1798631929.546469`; FQO result Slack `1798632129.484629`. Global Driver, PG Steward and FIOO roles were not taken. No source, Notebook, database, provider, VK, or controller mutation.
+
+**Exact input integrity:** The existing project readback files were re-read through project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`; all requested bounded text chunks reported complete and untruncated, and file hashes matched the accepted pins:
+- v37 `preview-outbox.json`: 24,285 bytes, SHA-256 `3a99fc7efaa581c816fced3a78341050ca2db75579f0a5a639dda33d16f9a7ce`.
+- v38 `preview-outbox.json`: 62,189 bytes, SHA-256 `d897466d0457dc0ee62628b155c3e296b94105d18b899b6797bdcebb1fa3d45f`.
+
+**Independent parse and reconciliation:**
+- v37 JSON parsed successfully: `candidate_count=4`; all four records have `decision=keep`.
+- v38 JSON parsed successfully: `candidate_count=7`; all seven records have `decision=keep`.
+- Exact cross-run identity comparison used native `(owner_id, post_id)`, not source title or candidate order. Two exact identities repeat: `(-220261025, 528)` and `(1185866, 2424)`. Thus 11 outbox rows represent 9 distinct native post identities. The count 9 is only the deduplicated output set across these two runs; it is not a gold-label denominator or an estimate of distinct population coverage.
+- All 11 rows contain original text and permalink. All are `commentability=high`, `history_relevance=strong`, `historical_anchor=strong`, explicit/implicit regional relevance and `media_unverified=false`. All 11 have `rkb_screening.status=unavailable`, `reason=local_rkb_reader_not_bound`. No row proves an actual RKB search, passage or source ID.
+- The 9 deduplicated identities are from other profiles/communities; none is from the exact owner-targeted corpus source `«Это Кёниг, детка!»`. This does not establish that the wider source contains no qualifying posts; it only describes these emitted outbox rows.
+
+**FQO determination:** The admitted owner-provided `verified_post` denominator remains `0/30–50`. No independently adjudicated labels or false-negative audit exist. Therefore precision, recall, false-negative rate, exclusion safety, shortlist precision and any reduction-in-unnecessary-model-calls claim remain NOT ESTIMABLE. The 4 / 7 per-run keep counts and 9 deduplicated cross-run output identities may be retained as descriptive operational counts only; model `keep` is not a gold label. UR-025 is unchanged. No filter, score, threshold, regex, hard-reject or pass-through change is supported. No METRIC-002 instrumentation defect is demonstrated; `RKB-INT-001` remains the separate owner of the unbound RKB reader integration.
+
+**Next action / residual UNKNOWN:** Continue to preserve the row-level expired-claim/checkpoint decomposition as UNKNOWN because the SQLite file read is explicitly denied by the existing `secret_path` guard; do not bypass or repeat the unchanged denied probe. The FQO review contribution is complete. The overall METRIC-001 task remains IN_PROGRESS until its outstanding checkpoint-derived reconciliation/closure conditions are resolved through a sanctioned evidence route or an evidence-backed disposition. The separate corpus-calibration chain remains blocked on the already-authorized owner-provided 30–50 consecutive-post export plus continuity manifest. Product goal remains open.
