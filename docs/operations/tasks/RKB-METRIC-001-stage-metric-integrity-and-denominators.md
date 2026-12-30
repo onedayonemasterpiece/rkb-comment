@@ -5,7 +5,7 @@
 **Normalized problem:** Existing Main run reports contain useful counts, but their counters/denominators are not fully reconciled to raw same-run artifacts, so throughput, errors and candidate yield can be misclassified.  
 **Task type:** INVESTIGATION  
 **Priority:** P0  
-**Status:** IN_PROGRESS — task claimed in the 2026-12-30 recurring window; preliminary reconciliation from already accepted v37 evidence is recorded below. Raw-byte/source re-verification remains open.  
+**Status:** IN_PROGRESS — accepted v37 JSON outputs and Notebook source have been directly re-read/hash-verified, and v38 terminal readback metrics are preserved as supplementary evidence. Remaining open work is the checkpoint-derived queue/candidate join under the explicit secret_path read boundary plus independent FQO denominator review.  
 **Role sponsor:** Global Driver; FQO performs independent quality/denominator review.  
 **Inputs:** accepted Main v37 output/checkpoint artifacts and exact Notebook/source; supplementary version /38 artifacts only if its already-started operation becomes terminal and safely readable. The old /38 operation is not a dependency.  
 **Target:** Main monitor/crawler as a component measurement target; later revalidate definitions in the PIPE-001-selected integrated runtime.
