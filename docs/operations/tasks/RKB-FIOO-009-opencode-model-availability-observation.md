@@ -240,3 +240,42 @@ Other same-run receipts remain unchanged: PG read-only receipt 5,120 B / SHA-256
 The `TimeoutError` cause remains a separate INT-001/PG-CLI bottleneck. Keep the existing 2.0-second search deadline; use only already-existing timing evidence if exposed by the current CLI path. This FIOO investigation does not own Main Notebook edits or CLI source changes.
 
 No registry lifecycle transition is warranted: RKB-FIOO-009 remains `IN_PROGRESS / INVESTIGATION / P0`. No provider request/probe, direct-key use, controller bypass, Notebook/source edit, Kaggle push/run/cancel, SQL/DB/Dataset/VK mutation, PR, merge or deployment occurred in this window. Overall `goal_done=false`.
+
+## 2026-12-30T20:51Z — independent reinspection of the /42 native tool receipt and embedded CLI
+
+**Recurring window/job:** `5ec13f8d-6ab7-41bb-923b-97cdabfa4ae4`; FIOO-only role takeover + RKB-FIOO-009 task claim at Slack `1798663876.944279` in active root `C0C8RT9JB2P / 1798653918.246599`.
+
+This was a read-only reinspection of the exact already-accepted Main `/42` output in preserved handoff `handoff:src_943a9c14dfbc3fe08efdbc63`; no new Kaggle/model/provider operation was issued.
+
+### Exact artifact readback
+
+- `.rkb-main007-output-42/rkb_opencode_native_tool_receipt.json`: 5,292 bytes; SHA-256 `b36c3b4e1826aeda3996a205fffea43e37be96d05557173868fd16934f64c2d1`; read completed, not redacted, `changed_during_read=false`.
+- `.rkb-main007-output-42/rkb_pg_search_cli.py`: 9,262 bytes; SHA-256 `f817f36a0be4e9727758c56cc7cf1ce3410c2d8bdaa64e4762158734e844fb23`; read completed in two bounded ranges, not redacted, `changed_during_read=false`.
+- The receipt's completed `rkb_search` tool-call frame names source/document `3b415103-a921-4008-b5d6-b0d418b06588`, query “Как Карл Фабер описывает торговлю шерстью и сахаром?”, and invocation `c6f81730-4ef6-4973-ae57-024892510898`.
+- The result frame carries the same invocation ID and codec `rkb.local-search-result.v1`, with `status=unavailable`, `error_type=TimeoutError`, Dataset slug `zigomaro/rkb-pg-checkpoints`, PostgreSQL `170011`, pgvector=true, and `evidence=[]`. Thus the receipt contains a completed tool invocation and a correlated CLI error response; it does not contain a successful passage/source/page result.
+- The enclosing receipt still says `providerCall.executed=false` and `providerResult.executed=false`, and does not bind this individual tool turn to a model ID/provider alias. These fields are retained as a distinct UNKNOWN: the artifact proves the tool/CLI result path, not which provider/model originated that exact turn. Do not infer the selected model from catalogue defaults or unrelated source-triage requests.
+- The recorded call interval is `1798660236340–1798660268375` ms, or 32.035 s end-to-end for the OpenCode execute action. It is not a measurement of fused-search execution alone.
+
+### Source-level timing interpretation
+
+The exact embedded CLI source shows:
+
+1. `serve()` imports and calls `bge_kaggle_worker.load_encoder()` before opening the PostgreSQL reader and before writing/flushing the `ready` frame (source lines 169–204).
+2. Only after `ready` does the process read the JSON request and call `search_request()`.
+3. `search_request()` calls the existing `fused_search` with `timeout_seconds=2.0` (source lines 125–154). This contract remains unchanged.
+4. The per-request `try/except` around `parse_request()` / `search_request()` converts an exception into the correlated `unavailable` response, preserving the invocation ID and snapshot and returning an empty evidence list (source lines 201–239).
+
+Therefore the 32.035 s wall duration includes child-process readiness/startup, including encoder loading, plus the request/response. It must not be reported as 32 s spent in fused search. The `TimeoutError` is caught on the request path and returned through the CLI protocol; the exact internal fused-search stage that exhausted the 2.0 s budget is not exposed by this /42 source. The accepted PG-008 `stage_timings_ms` behavior is the appropriate existing diagnostic to integrate for that stage question; do not raise the timeout, add retries or add a new timer/controller.
+
+### Updated stage classification and decision
+
+- Provider/model invocation for this exact native tool turn: **UNKNOWN** (receipt flags are false; no attribution).
+- Completed tool-call frame: **OBSERVED** (tool name, exact invocation ID and request are present).
+- Shared CLI request/response: **OBSERVED** (the same invocation ID is returned in a protocol-shaped error envelope).
+- Search outcome: **TIMEOUT / unavailable**, with zero evidence.
+- Same-turn real passages, source IDs, page locators and provenance: **NOT RETURNED**.
+- OpenCode provider route: still **not qualified** for product acceptance. The /41 RegionError remains request/run-scoped; /42's other inference successes do not qualify this tool turn.
+
+The strongest counterargument remains that the native receipt's transcript can represent a tool exchange without exposing the provider generation that originated it. This is why the provider-origin field remains UNKNOWN even though the CLI error response is now independently confirmed. The next valid discriminator remains an ordinary, already-justified changed Main product cycle that captures the selected model/provider for this exact tool turn, the existing PG-008 stage timings, and actual latest-Dataset-backed passages/source/page/provenance returned to the same turn. The current INT-001 attempt #4 owns its own isolated Notebook candidate and Main integration remains with the Global Driver; this FIOO update does not touch that handoff or runtime.
+
+No provider request/probe, credential/controller action, Kaggle operation, Notebook/source edit, SQL/DB/Dataset/VK mutation, PR, merge, deployment, or cleanup occurred. No tests were warranted for this read-only receipt/source inspection. RKB-FIOO-009 remains `IN_PROGRESS / INVESTIGATION / P0`; no registry lifecycle transition is required.
