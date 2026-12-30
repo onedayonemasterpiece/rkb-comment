@@ -22,7 +22,7 @@ Two candidates have non-overlapping accepted evidence:
 
 Neither status nor either output listing proves that one kernel already hosts both sets of components plus live Gemini/Gemma. Main is the natural first candidate because it owns the monitor; PG Lab is the strongest retrieval baseline. Neither is silently selected.
 
-**Missing decision gate found by the gap audit:** RKB-PIPE-001 is DONE for architecture only; it did not select the runtime. RKB-INT-001 had no executable predecessor to produce the evidence matrix/recommendation, so it remained DRAFT waiting on a sponsor decision with no registered decision task. **RKB-INT-000 is now READY / INVESTIGATION / P0** to compare both candidates, produce a source-backed recommendation and obtain/record the Product Value Owner's exact selection. RKB-INT-001 stays DRAFT until INT-000 is accepted, the owner decision is recorded, and compatible source/Notebook/Dataset pins are explicit.
+**Missing decision gate found by the gap audit:** RKB-PIPE-001 is DONE for architecture only; it did not select the runtime. RKB-INT-001 had no executable predecessor to produce the evidence matrix/recommendation, so it remained DRAFT waiting on a sponsor decision with no registered decision task. **RKB-INT-000 is now DONE / INVESTIGATION / P0** for the read-only capability comparison and sponsor recommendation: Main 154177798 is recommended first to preserve the existing monitor/crawler and resumable state; PG Lab 155273942 remains the proven retrieval baseline. The Product Value Owner's explicit final-kernel decision is still pending. RKB-INT-001 stays DRAFT until that decision and compatible source/Notebook/Dataset pins are recorded.
 
 RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources code bundle, local Dataset copy, queue, daemon or service is required or permitted. PG Lab remains a temporary debug baseline unless the owner explicitly selects it as the single integrated runtime and the monitor is integrated there.
 
@@ -34,7 +34,7 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G0 — Value-bearing runtime delivery | Every real Kaggle run carries a functional integration/fix, a concrete instrumentation change, or a predeclared controlled experiment; accepted components are carried forward; affected stages are debugged; same-run outputs/checkpoints are independently read back | Existing NOTEBOOK_CODE / RUNTIME_DELIVERY tasks |
 | G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; unresolved protected-checkpoint facts remain UNKNOWN | METRIC-001; conditional METRIC-002 only for a proven field-level defect |
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
-| G3 — Runtime target + integrated data plane | INT-000 produces a capability matrix/recommendation; owner selects one supported kernel; that kernel attaches the latest Dataset, opens PostgreSQL read-only and runs one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 READY → owner selection → INT-001 |
+| G3 — Runtime target + integrated data plane | INT-000 produces a capability matrix/recommendation; owner selects one supported kernel; that kernel attaches the latest Dataset, opens PostgreSQL read-only and runs one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 DONE (recommendation) → explicit owner selection → INT-001 |
 | G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same local CLI and receive actual evidence in their own same model turn; Gemini/Gemma use the existing shared controller/accounting | INT-001 + target-specific FIOO-001/005 eligibility → FIOO-008 live Gemini/Gemma acceptance |
 | G5 — Positive post candidates | Recall-first calibrated decisions; positive, evidence-supported posts are persisted in an idempotent registry; negatives/uncertainties remain in audit | EXP-003/EXP-001 → EXP-002 → SCREEN-001 |
 | G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
@@ -57,8 +57,8 @@ ARCHITECTURE → EXPLICIT TARGET DECISION → INTEGRATION
   PIPE-001 DONE: one-runtime architecture and stage contract
        |
        v
-  INT-000 READY / P0: compare Main 154177798 vs PG Lab 155273942;
-       |              produce evidence matrix + recommendation
+  INT-000 DONE / P0: evidence matrix complete; Main recommended first;
+       |              explicit Product Value Owner selection is still pending
        v
   OWNER SELECTION: exact one kernel and rationale recorded,
        |            with compatible source/Notebook/Dataset pins
@@ -130,7 +130,7 @@ Dependency rules:
 - The current published Dataset still lists the exact PostgreSQL blob consumed by PG Lab v23: `pg-3eb13d3d20de2115a8c14f0034abea4d6a3ff592baaf6e7c1abb241bee0f6ada.blob`, 9,315,246,080 B. Dataset freshness is not the current integration blocker.
 - Main's accepted v37 run had 20 RKB searches planned / 0 actual and ten `local_rkb_reader_not_bound` audit rows. Current monitor output and PG Lab output remain separate; no same-kernel integrated runtime is accepted.
 - Main PR #12 and provider/CLI support PRs remain candidates where not merged/deployed. Supporting task DONE means scoped code/tests are accepted, not that those sources are present in the final Notebook/runtime.
-- RKB-INT-000 is now the missing target-selection evidence task. Until the owner records a selected kernel, INT-001 stays DRAFT and downstream runtime tasks cannot truthfully be READY.
+- RKB-INT-000 is DONE for the candidate comparison/recommendation; it recommends Main 154177798 first, but the Product Value Owner's final kernel selection remains pending. INT-001 stays DRAFT until that exact decision is recorded.
 - FIOO-001/005 remain blocked on exact runtime/controller eligibility. The six provider keys are owner-confirmed present; this is not a missing-credentials task. Once INT-000 selects the target, FIOO sponsor must re-evaluate the exact target; PG-Lab metadata is not proof for Main.
 - EXP-001/003 remain blocked because the admissible 30–50 consecutive target-group original-post denominator is currently 0/30–50; only a compliant pre-existing owner-supplied export/receipt may satisfy it.
 - VK-001 remains blocked on exact eligible positive post and authorized identity-preserving read receipt, but that branch is optional and does not block the core candidate registry unless enabled.
@@ -142,7 +142,7 @@ Dependency rules:
 
 | Task | Status | Depends on | Purpose | Real Kaggle evidence |
 |---|---|---|---|---|
-| INT-000 | READY | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Compare Main 154177798 and PG Lab 155273942, publish an evidence-backed recommendation and record the explicit Product Value Owner kernel decision | Read-only official CLI/source/output receipts; no push/run or mutation |
+| INT-000 | DONE | PIPE-001 DONE architecture; PG-001 and Main accepted component evidence | Capability comparison and Main-first recommendation completed; explicit Product Value Owner selection remains a gate before INT-001 READY | Read-only official CLI/source/output receipts; no push/run or mutation |
 | INT-001 | DRAFT | INT-000 accepted matrix + explicit owner-selected kernel + exact compatible source/Notebook/Dataset pins | Converge monitor/crawler, Dataset PostgreSQL, one shared CLI and OpenCode in one runtime | Changed exact-SHA Notebook, official Kaggle run, real Dataset/PG/CLI/OpenCode debugging and same-run readback |
 | METRIC-001 | IN_PROGRESS | Existing v37/v38 outputs and Notebook source; FQO denominator review now COMPLETE; current bounded source trace is active | Complete raw-to-emitted metric semantics and decide evidence-backed NO_CHANGE or a precise instrumentation defect | No unchanged run; protected checkpoint remains UNKNOWN unless an already-authorized receipt exists |
 | METRIC-002 | DRAFT | METRIC-001 proves an exact field-level instrumentation defect and pins source | Implement the smallest counter/metric fix and verify actual raw-to-emitted reconciliation | Required only if warranted: changed exact-SHA Notebook, official Kaggle run, in-Kaggle debug and same-run readback |
