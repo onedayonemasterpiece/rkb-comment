@@ -1,3 +1,30 @@
+CURRENT OVERRIDE — 2026-12-30T18:05Z — RKB-MAIN-006 source trace refined; stale child taken over; new isolated implementation attempt queued
+
+**Current product outcome remains open.** Main kernel 154177798 is still the single integrated runtime target. Main /40 is terminal ERROR and must not be retried. No same-turn Dataset-backed passage/source/page/provenance result or accepted inner monitor/checkpoint result is claimed by this window.
+
+**Role audit / ownership (active Slack thread C0C8RT9JB2P, root 1798468236.395289; UTC epoch timestamps):**
+- Global Driver: taken by recurring window/job 21456fe4-2f2b-4d94-bb06-4da67bedc7ef; START/TAKEOVER Slack 1798653432.765159. Sponsor owns Main integration and eventual push/run/readback only.
+- PG Steward: explicit relinquish 1798647244.816499; not taken by this window.
+- FIOO: explicit relinquish 1798652953.454269; not taken by this window.
+- FQO: latest located holder START 1798648214.634439, stale in inspected active thread; not bundled into this window. No role/task claim transfers PG, FIOO or FQO.
+- Prior RKB-MAIN-006 child claim 1798652397.334069 and CHANGE START 1798652529.821649 are stale for overlapping write ownership: last substantive model evidence 2026-12-30T17:42:12.283Z. Child job 31b29bb7-3f53-46ba-9c40-29964880b01f / chat 6b3541a5-7a74-83eb-a238-5bab5c238ac7 still reported Launcher progress, but old handoff src_6990858ac94ddb5de9918270 was inactive and processScanComplete at 18:00Z, HEAD/base remained 39424057c3bef4828f58d7c979e82d9289e7cef7, with no tracked/staged/unstaged changes or active side effect. Its Notebook and nine diagnostic scripts remain preserved and untouched. Continuation was refused because Launcher still regarded the original chat as in progress; read-only page reconciliation could not retrieve message text and did not verify a task result. No second message was sent to that chat.
+
+**Exact source diagnosis from prior candidate (must be re-pinned by new child before edits):** Main Notebook rkb-vk-comments-monitor.ipynb, 412,537 B, SHA-256 111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02. Read-only source trace operations op_6296d2b36970f4ced8d4a691 (provider parser/loop) and op_b5f1a7e11137f34e69352602 (callback/audit) found:
+- _opencode_provider_limit (Cell 5 lines 400–437) recognizes provider free-limit and HTTP 429 only.
+- _run_opencode_json (Cell 5 lines 508–515) records existing OPENCODE_MODEL_USAGE status=inference_error, then raises RuntimeError("OpenCode inference failed for " + context + ": " + detail) for a nonzero OpenCode subprocess result.
+- run_opencode_source_triage (Cell 5 lines 1028–1032) calls the inference boundary without local mapping.
+- run_preview_cycle catches TriageUnavailable, but continues per-item only for provider_free_limit; every other reason stops the cycle. Therefore converting RegionError to generic TriageUnavailable alone is insufficient.
+- Existing Cell 6 record_source_audit persists the callback output in source_samples[].opencode; Cell 7 summary counts its decision; sanitizer removes raw post/attachment text. Existing inference_error usage evidence requires no new counter/schema.
+**Minimal path:** within run_opencode_source_triage only, catch RuntimeError around the exact inference call, match all specific observed provider.auth + RegionError + exact country-unavailable markers (and source context as appropriate), and return an ordinary decision=review with a fixed non-secret reason and existing model ID. Re-raise all nonmatching RuntimeErrors and preserve success behavior exactly. Do not edit the cycle loop, change TriageUnavailable semantics, add counters/schema/retries/fallback/controller policy or persist raw provider detail. Required distinguishing test: exact synthetic RegionError→review once/fixed reason/no raw body; nonmatching RuntimeError re-raised; success unchanged.
+
+**New isolated implementation attempt:** canonical repo on current default main; fetched origin/main SHA 24621c54f1a93e7f1a3f88069327a2bf990e7371 (operation op_790b1c2f34c8edad4b3bc83b), checkout_updated=false. New empty-patch handoff src_4f630545e72be8671d0debc8 at that exact base (stage operation op_8976ccc81fcbcca04ab9a547). Unique request_id=workspace_key rkb-main006-source-error-isolation-20261230-2005z-02. Launcher job b30c9d0f-1fbe-49d1-a5ee-13bd6160a0b7 returned queued at 2026-12-30T18:03:49.226Z; delivery/model start/chat ID/child task-specific claim are still pending at this override. New child must post its task-specific claim and fresh [CHANGE START] before edits. Parent sponsor window/job 21456fe4-2f2b-4d94-bb06-4da67bedc7ef owns review/integration/Main operations; child owns only this new handoff and Main Notebook edit/test scope.
+
+Canonical registry row was CAS-updated at commit ed6ea17c3d8f986d9635b47bacc6dc0378fbb98e (blob ee24abbf7d200c75aa4faf86e3d70246fb6894b8) with both attempts preserved. Packet append commit 4393776ee0e11986ed1f38c76f14324fdf773f19 (blob 942de5a7ab0b5fc8b7a86c8399364fc032127d16); Worklog append commit 743a8136985284aa3b9962b327595bd0634880ab (blob 493a3032fa873e2f77a6ca718049e47fd59cedab). New candidate pin, code diff, regression and terminal child result remain UNKNOWN pending the child.
+
+**No code change, test receipt, Kaggle push/run, provider request, DB/Dataset/VK mutation, PR, merge or deployment is claimed.** No new checkpoint bytes/SHA are available. goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T17:49Z — FIOO resolver-source investigation recorded; sponsor role relinquished; Main child remains active
 
 The full FIOO-009 INVESTIGATION RESULT / HANDOFF for recurring window/job `3ad715e9-ea11-4251-8a1d-b8793ebd20d0` was posted at Slack `1798652953.454269` in active thread `C0C8RT9JB2P` / root `1798468236.395289`; claim `1798652761.200699`. FIOO sponsor role is relinquished without successor. RKB-FIOO-009 remains `IN_PROGRESS / INVESTIGATION / P0`; no Registry lifecycle transition occurred.
