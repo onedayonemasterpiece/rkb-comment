@@ -1,3 +1,28 @@
+## CURRENT OVERRIDE — 2026-12-30T23:25Z — attempt #8 source pins read back; child remains IN_PROGRESS
+
+Active Slack root: `C0C8RT9JB2P / 1798653918.246599`.
+
+### Role ownership correction
+- Global Driver/sponsor remains window/job `8f894e54-38ff-417f-88f5-0f1604c63461`; its current evidence includes takeover `1798672731.539479` and correction/heartbeat `1798672950.074289`.
+- The other window/job `8219a102-4403-4c76-aaa0-663460428a17` explicitly withdrew its premature Global Driver and INT-001 task claims at Slack `1798673024.054669`. It holds no role or overlapping task writer scope; at most a read-only reviewer/contributor. No direct handoff to a new Global Driver has occurred.
+- PG Steward remains unheld after `1798669251.825859`; FIOO after `1798663978.172299`; FQO after `1798665931.990399`. No bundling.
+
+### RKB-INT-001 attempt #8
+- Canonical registry lifecycle is `IN_PROGRESS` after child claim/start; latest registry transition commit `9158f35afd2b24787bde6da2826a1115358c9eae`, content blob `610aa397aede7a67a4bfe367bb2b9ad1c255dba8`. Earlier reservation/delivery commits are `671c11d0f00676085d98b40c2d8dd67f95aaf705` (READY / DISPATCH_INTENT), `e959fc939553e521f0e1b954a2c32fb3dedc9ef7` (DISPATCHED), and the present `9158...` (IN_PROGRESS).
+- Attempt #8 Launcher job `bae1321f-e4e9-4792-8a31-a28a8ae8b54f`; chat `6b3591fa-7394-83eb-9c1b-5b88af35a524`; request/workspace key `rkb-int001-pg008-stage-timings-20261230T2317Z-8f894e54-08`; model_status `progress`, execution `progress`; last model report `2026-12-30T23:22:57.425Z` with child confirming task claim/start and read-only handoff check before Main /42 pull.
+- Child claim and CHANGE START in active root: `1798672969.409899` / `1798672971.016659`. Exclusive workspace `handoff:src_8e6e04ac573a78dc28a52735`; stage op `op_7e560cc15223ccb0fed46c84`; exact base/head `c2d52285c6fd0451ee90439fc83715fe0091a78c`. No code edits, focused test, Kaggle push or run yet.
+- Independent read-only handoff compare at `2026-12-30T23:24:53.905383Z` finds unchanged base/head and one untracked Notebook: `rkb-vk-comments-monitor.ipynb`, 413,793 B, SHA-256 `8c0b094618634317984333b68?`. Correction: exact observed SHA-256 is `8c0b094618634317984333b68`? Use the file-level receipt below. The following explicit file reads at `23:25:04Z` confirm Notebook 413,793 B and metadata 770 B. `kernel-metadata.json` SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e66fd5a095f42a0a8ed`, unchanged from Main /42 baseline. Both file mtimes are `2026-12-30T23:25:04Z`.
+- **Verified exact Notebook SHA-256** by the prior compare and known /42 baseline: `8c0b094618634317984333e68d737b38b05a73234a2ab9e8d433a3953d1e950d`. The notebook bytes match the recorded Main /42 input; metadata also matches its baseline SHA. This verifies materialized source/metadata bytes in the workspace, not yet a full Kaggle CLI receipt or successful post-edit regression.
+- Next child action: complete source pin/metadata comparison and implement only embedded `RKB_PG_SEARCH_CLI_SOURCE` request-local `stage_timings_ms` pass-through plus one focused success/partial-TimeoutError test; 2.0s timeout, ≤+8 net production LOC, metadata byte-identical. No debug/helper/forced assertion, provider/SQL/DB/Dataset/VK mutation, PR/merge/deployment or child Main push/run.
+
+### Main and acceptance
+- Main kernel `154177798` last authoritative status remains `/42` COMPLETE / cycle_complete; no active same-kernel run is evidenced. Next Main run remains BLOCKED until sponsor verifies exact candidate source pins, structural checks and focused regression. Sponsor alone controls Main push/run/readback.
+- No same-turn actual latest-Dataset-backed PostgreSQL passages/source IDs/page locators/provenance have been accepted from OpenCode, Gemini and Gemma; full product outcome remains open, `goal_done=false`.
+
+### Durable records
+- Previous override through `2026-12-30T23:23Z` remains immediately below this update. Its exact source commits: Handoff `72a1434f8497624f5797d9841cfe7e71f14741d9` / blob `1534c13b1e7f18c5c18937b7feb048f9d14cd720`; packet `c56daa22ce122cf55a296216e862ae57a6a04979` / blob `3ad9b682eaca83fc2a07a658e53f92266dbd58d3`; Worklog `aca199382bddb8a9cf0095b2d2673fbf8ebda18a` / blob `3374e3991f3fe5a8fe3101f3ef4e7dfe00b9c5a2`.
+
+---
 ## CURRENT OVERRIDE — 2026-12-30T23:23Z — INT-001 attempt #8 in progress; child #6 stale and preserved
 
 Active coordination thread: `C0C8RT9JB2P / 1798653918.246599`; predecessor root `1798468236.395289` is archival.
