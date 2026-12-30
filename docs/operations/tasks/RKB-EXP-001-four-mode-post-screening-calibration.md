@@ -216,3 +216,104 @@ Follow-up RKB-EXP-003 is registered as BLOCKED on that exact owner-supplied arti
 - Shared Worklog and Handoff were not modified. No PR was opened, merged or deployed.
 
 **Final disposition:** BLOCKED on the precise owner-supplied source artifact above. Resume only after RKB-EXP-003 receives that artifact; then freeze the 30–50 records before scheduling any paired model generations under the existing controller ceilings.
+
+## Protocol increment — 2026-12-30 — gold labels, paired accounting and decision rule
+
+This addendum completes the currently independent experiment-design portion of EXP-001. It is a protocol specification only: it does not admit corpus records, call a model/provider, change UR-025, select a winner, or assert runtime acceptance. The source schema remains `docs/research/corpus-schema.md` (current source blob at review: `fdaaa8d65649213350ac9618d95f2571b8c5398c`).
+
+### 1. Corpus freeze and annotation unit
+
+- Freeze one chronological, contiguous slice of **30–50** original posts from the verified target community. Every record must satisfy the existing `verified_post` contract: exact direct permalink, native `vk_owner_id` / `vk_post_id` from trusted read provenance, `published_at`, `captured_at`, verified community, exact unmodified `text_original`, `source_method` and redacted `source_receipt`. Preserve attachments/context where captured; do not reconstruct missing text or identity.
+- Before any model output is examined, freeze the selected record order and a corpus manifest: community identity; start/end post boundaries; ordered `corpus_id` + native post key list; post timestamps; source receipt references; corpus schema version; corpus artifact SHA-256. The manifest must attest continuity of the selected slice, not merely that 30–50 records were collected. Missing or unverifiable continuity means the sample is not admitted.
+- Annotation unit is the post, with each factual assertion decomposed into atomic claims using the corpus schema. For every claim preserve the schema's `claim_status` values (Supported / contradicted / disputed / not found / non-factual), exact source/page/passage reference and rationale. A related passage does not support a different or compound claim by association.
+
+### 2. Gold-label taxonomy and adjudication
+
+Record two independent gold axes before deriving the overall target:
+
+| Axis | Labels | Operational meaning |
+|---|---|---|
+| `commentability_gold` | `YES`, `NO`, `UNCERTAIN` | YES only when the original post contains a substantive subject for a useful, respectful, non-generic contribution; NO when it plainly does not; UNCERTAIN when text/context is incomplete or reasonable reviewers cannot determine it. |
+| `rkb_support_gold` | `SUPPORTED`, `NOT_SUPPORTED`, `UNCERTAIN`, `UNAVAILABLE` | SUPPORTED when at least one material contribution can be grounded in actual RKB claim-level evidence; NOT_SUPPORTED only after the defined read/search was completed and no defensible RKB support exists; UNCERTAIN for ambiguity/conflicting or incomplete evidence; UNAVAILABLE only for a technical/access/retrieval failure that prevents the evidence check. |
+
+Derived gold class:
+- `USEFUL_POSITIVE`: `commentability_gold=YES` AND `rkb_support_gold=SUPPORTED`.
+- `NOT_USEFUL`: `commentability_gold=NO` OR `rkb_support_gold=NOT_SUPPORTED`, provided neither axis is unresolved in a way that changes this result.
+- `INDETERMINATE`: all other combinations, including either axis UNCERTAIN or RKB evidence UNAVAILABLE. Keep these records in the corpus and report them; do not coerce them into positives or negatives.
+
+Review protocol:
+1. Two reviewers independently label every post, blind to model/provider outputs and to each other's labels. They see the same frozen original text, captured context and the same RKB evidence bundle. Each records axis labels, atomic claims, rationale, supporting/contradicting source references and any missing-context flag.
+2. A disagreement on either axis goes to a third independent adjudicator. Preserve both original labels and reasons, the adjudicator's label and rationale, and the final adjudicated result. No silent overwrite.
+3. If the third reviewer cannot resolve the disagreement, retain `INDETERMINATE`; document the precise ambiguity. Media-only or attachment-dependent posts are UNCERTAIN unless the relevant media/context is actually available and reviewed. Do not infer image content from a filename or absent preview.
+4. Freeze adjudicated labels before running the first model. A later correction requires a versioned annotation change with reason; never edit labels to align with model outputs.
+
+### 3. Shared model input, tool contract and output record
+
+All three required callers receive the same semantic task, exact post text, the same captured context/attachments that are actually available, and the same RKB source scope. Prompt versions, source scope, evidence availability and output schema are pinned before execution. Provider-specific function/tool transport may differ, but no mode receives extra historical context, hidden labels, extra searches or a different decision threshold. Gemini Live, if explored, is reported as a separately labelled optional arm and is excluded from all required three-way selection.
+
+The only RKB search tool contract remains the existing provider-neutral CLI request with exactly `query`, `source_ids`, and `invocation_id`. Keep the model's invocation ID correlated to the CLI result and final response. A model must not invent a passage, source, book, printed page, quotation or provenance field.
+
+The common decision record (experiment output, not a production schema or request to add state) contains:
+- `decision`: POSITIVE / NEGATIVE / ABSTAIN;
+- `commentability_assessment`: YES / NO / UNCERTAIN;
+- `rkb_supportability_assessment`: SUPPORTED / NOT_SUPPORTED / UNCERTAIN / UNAVAILABLE;
+- `reason` and `abstain_reason` where applicable;
+- exact `rkb_queries` and corresponding `invocation_id` values;
+- returned evidence references: document/book ID, passage ID, source ID, printed-page locator, excerpt and provenance;
+- `completion_state`: COMPLETE / INCOMPLETE / UNAVAILABLE;
+- caller/model and frozen prompt/schema version.
+
+Keep the raw native tool/function-call receipt and raw correlated CLI response beside this normalized record. An evidence reference is valid only when it can be resolved to the actual tool response; model-written citations alone are not evidence. `POSITIVE` is admissible only when the result contains at least one relevant, valid RKB evidence reference and does not rely on an unsupported material factual assertion. Missing or invalid evidence forces the effective result to ABSTAIN/INCOMPLETE for evaluation, regardless of a model's self-reported confidence.
+
+### 4. Logical and physical request accounting
+
+For `N` admitted posts (30–50), the planned matrix contains `N × 3` logical post×mode cells: one each for OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent. Each cell has one semantic outcome, while the actual number of physical model generations may exceed one because of tool/function-call cycles.
+
+- Count every model-generation submission/attempt for a mode, including initial generations, tool-result continuations and retries, against that mode's **50 actual-generation ceiling**. Count conservatively when the request is submitted to the provider/controller, even if it is rejected or fails before a usable response. A local validation that is rejected before submission is not a provider generation.
+- Never exceed 50 per mode. If the expected flow would exceed the ceiling, reduce the number of corpus posts before execution; do not truncate only one mode's sample. The configured shared-controller/provider cap always overrides this experiment ceiling.
+- Count logical post×mode cells, actual generations, function/tool calls, CLI invocations, retries, quota rejections and unavailable outcomes in separate columns. CLI calls do not consume the model-generation ceiling.
+- Do not retry around a quota/policy rejection or change controller limits. Preserve each attempt's receipt and status. An unattempted cell is NOT_STARTED, not a failure or a negative model decision.
+- No live requests are authorized until the corpus/labels are frozen and each required route has independently passed normal shared-controller eligibility. This task itself sends zero requests.
+
+### 5. Metric definitions and denominators
+
+For each mode report raw counts and denominators, not percentages alone:
+
+| Measure | Numerator | Denominator / treatment |
+|---|---|---|
+| Cell completion coverage | Cells with a completed, parseable model decision | All planned `N` post×mode cells. UNAVAILABLE / INCOMPLETE are uncovered, not negative semantics. |
+| Native tool/function success | Cells with a valid native tool/function call | Cells in which a tool/function call was actually required; also show count / all planned cells. |
+| CLI correlation success | Calls with matching `invocation_id` and a returned correlated result | Actual CLI invocations. |
+| Real-evidence return rate | Completed cells with at least one valid resolved passage/source/page reference | All completed cells; separately report / all planned cells. |
+| Schema validity | Completed outputs conforming to the frozen decision schema | Completed outputs; invalid outputs remain visible as invalid, not silently dropped. |
+| Semantic precision / recall / FNR | TP/(TP+FP); TP/(TP+FN); FN/(TP+FN) | Only adjudicated determinate gold records and completed semantic decisions; ABSTAIN is a non-positive prediction and is also reported separately. |
+| End-to-end useful-positive recall | Gold `USEFUL_POSITIVE` posts with a valid effective POSITIVE result | All adjudicated `USEFUL_POSITIVE` posts. ABSTAIN, INCOMPLETE and UNAVAILABLE count as not surfaced here, so service failures cannot disappear from the product-level outcome. |
+| Correct abstention | Gold `INDETERMINATE` posts on which the mode abstains or marks unavailable/incomplete without making an unsupported positive claim | All adjudicated `INDETERMINATE` posts. Also report unnecessary abstentions on determinate gold records. |
+| Unsupported-positive rate | Effective POSITIVE results with at least one material assertion lacking valid supporting evidence | All effective POSITIVE results. Also report absolute unsupported count. |
+| Weak/incomplete evidence rate | Positive-intent results whose retrieved evidence is incomplete, disputed, unlocatable or insufficient for the asserted claim | All cells with a search/evidence attempt; distinguish retrieval failure from model claim error. |
+| Yield | Valid useful-positive records | 50 posts, with actual `N` shown; do not extrapolate from a smaller corpus. |
+| Precision@K | Gold useful positives among the first K ranked candidates | Only when a caller actually emits a comparable ranked list/score; otherwise mark N/A, do not invent ranks. |
+| Latency / usage / cost | Observed timestamps and usage/accounting fields | Completed calls with source-backed timestamps/controller usage. Cost is UNKNOWN where the existing controller does not expose it; no estimate is substituted. |
+
+For the semantic confusion matrix, positive means the mode returned an effective POSITIVE supported by resolved evidence; NEGATIVE and ABSTAIN are non-positive predictions. Indeterminate gold rows and unavailable cells are shown separately rather than silently mixed into binary precision/recall. Always accompany semantic metrics with the end-to-end recall and coverage measures above.
+
+Report strata (language, topic, post/media type, historical period, source ambiguity and community) only with raw subgroup `n`; mark sparse or empty strata INSUFFICIENT rather than claiming a stable difference.
+
+### 6. Paired comparison, selection and stop rule
+
+- Primary objective is recall of adjudicated `USEFUL_POSITIVE` posts, consistent with the recall-first product requirement. Compare modes on the **same post IDs** and use paired post-level outcomes.
+- For each pair of modes, show the paired hit/miss contingency table among determinate gold-positive posts and the absolute difference in end-to-end useful-positive recall. Use two-sided exact McNemar on discordant pairs; adjust the three pairwise comparisons with Holm's procedure. Show a 95% paired bootstrap interval for the recall difference, resampling posts (not tool calls) and preserving the pairing.
+- Guardrails are precision, unsupported-positive rate, evidence validity/locator completeness, correct abstention, cell coverage, tool/CLI failures, latency and source-backed controller usage/cost. A faster response or larger candidate count cannot compensate for unsupported claims or a recall loss.
+- Declare a mode the measured winner only if its recall advantage is supported by the predeclared paired analysis (Holm-adjusted p < 0.05 and the 95% paired interval excludes zero in the same direction) and it does not breach a guardrail relative to the alternatives. Otherwise the outcome is **NO WINNER / INSUFFICIENT EVIDENCE**. With a small positive denominator or sparse strata, this is an expected valid result, not a reason to lower the standard after seeing outputs.
+- Stop when every frozen corpus cell has a terminal outcome or when any mode reaches 50 submitted model generations; do not exceed the ceiling. The paired comparison is inconclusive if a mode reaches the ceiling before completing the same post set; show the exact paired subset and uncovered cells. No unplanned sample expansion, prompt tuning or threshold change during the run.
+- Preserve UR-025 verbatim and unchanged. Calibration outcomes inform a later sponsor decision; they do not themselves alter production filters, hard exclusions, thresholds or runtime configuration.
+
+### 7. Implementation boundary and remaining gates
+
+The protocol identifies no justified production-code delta at this point. Before any implementation is proposed, use the existing native callers and shared CLI; a distinguishing test should verify that the same post and frozen prompt/schema go to each caller, invocation IDs correlate tool results to the same turn, unavailable/abstain states remain distinct, and a positive decision without a resolvable source/passage/page reference cannot be counted as evidence-backed. Do not add a new experiment harness, queue, retry layer, database, metric service, registry, controller, transport, production flag or filter gate merely to carry out this study.
+
+This protocol increment does not remove either live prerequisite:
+1. `RKB-EXP-003` must receive and validate the already-authorized 30–50-post export/receipt plus the contiguous sequence manifest. At current evidence, admitted denominator remains **0/30–50**.
+2. `RKB-INT-001` must complete the changed Main runtime integration; `RKB-FIOO-001/005/008` must then establish normal shared-controller eligibility and the independent live Gemini/Gemma same-turn paths in Main. Open PRs, mocks, PG-Lab component receipts and model catalogues are not live Main acceptance.
+
+**Disposition remains BLOCKED.** The protocol/annotation/metric decision portion is now explicit, but the paired experiment is not executable until both exact inputs above are evidenced. No claim is made that any provider was tested or any quality metric measured.
