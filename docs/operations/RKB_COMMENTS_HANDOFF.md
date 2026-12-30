@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-30T18:19Z — Global Driver sponsor relinquished; Main-006 child active with exact source pinned
+
+Active Slack thread: C0C8RT9JB2P / `1798653918.246599`. Parent sponsor window/job `21456fe4-2f2b-4d94-bbb6-4da67bedc7ef` relinquished Global Driver in result `1798654692.826629`. Next eligible window must audit role owners independently and take only unheld roles; do not bundle PG/FIOO/FQO. PG Steward window/job `8780934b-687f-43d4-b5f3-2477f2c2bb28` has already relinquished that role at Slack `1798654351.165249`.
+
+RKB-MAIN-006 remains `NOTEBOOK_CODE / P0 / IN_PROGRESS`. Only active child is Launcher fallback `cd9b37fa-9d9d-495f-b234-232e99c47c45`, chat `6b354a2a-b910-83eb-ba0e-ebb88e7bc9da`, `model_status=started` at `18:15:19.942Z`, child heartbeat `1798654531.923859`. Its implementation attempt request/workspace key `rkb-main006-source-error-isolation-20261230-2005z-02`, exact base `24621c54f1a93e7f1a3f88069327a2bf990e7371`, handoff `src_4f630545e72be8671d0debc8`. Do not retry old child jobs `31b29...`, `b30c...` or continuation `08e...`; follow only fallback. Old handoff `src_6990858ac94ddb5de9918270` remains untouched.
+
+Exact /40 Notebook source pinned in child handoff: `rkb-vk-comments-monitor.ipynb`, 412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`; parent read at `18:16:27.430677Z`, changed_during_read=false. Git HEAD `24621c54f1a93e7f1a3f88069327a2bf990e7371`, tracked digest `0cd1f58abe815dbc68b2696c08c741dd07f06b7e4044fb507158a63e573795f3`, only untracked Notebook, no tracked changes. Slack readback `1798654603.727959`.
+
+Next action: successor Global Driver window follows the already-active child, reads [CHANGE RESULT] and candidate from exact handoff, independently reviews callback mapping, tests, diff and hashes, then decides integration. No Kaggle push/run or provider/DB/Dataset/VK effects before sponsor acceptance. No code/test receipt yet; Main product outcome remains open; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-30T18:16Z — Main /40 source pinned; child owns Notebook write scope
 
 Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
