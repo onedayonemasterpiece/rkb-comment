@@ -563,3 +563,89 @@ Exact fetch-back blobs:
 - Review overhead/displacement remains UNKNOWN; no causal evidence of queue displacement was collected.
 - Parent-role post-change evaluation remains PENDING; next observation is the first completed ROLE REVIEW / Global Driver window after the parent prompt/document alignment. Continue from Slack watermark `1798636863.627179`; do not poll active task-goal job `cf27ba56-4019-4348-bc9c-da8dfc084b25`.
 
+
+
+## Entry 0010 — three completed executor windows; first qualifying H2 comparison signal
+
+**Review observation snapshot:** 2026-12-30T13:49:12.943Z (UTC).  
+**Prior stored Slack watermark:** `1798636863.627179`; latest thread read through `1798638526.664939`. The latter message is a parent Global Driver heartbeat, not a task-goal task result. Latest new task-goal RESULT in the thread is `1798638278.637699`.  
+**Canonical source:** `onedayonemasterpiece/rkb-comment`, default branch `main`; no feature branch or other repository used.  
+**Scope:** review only of `rkb-comments-tasks` process/instructions. No RKB product task was selected, claimed, dispatched, executed, accepted or reprioritized by this review.
+
+### Goal and canonical readback
+
+- Task Goal ID/lane preserved: `rkb-comments-tasks` / `tasks`; interval 8 minutes; device `desktop`; enabled=true; state=active.
+- Latest Goal status readback: `updated_at=2026-12-30T13:48:07.796Z`; lane run_count=23; last job `7f71aef9-16f3-4478-b5fb-d11ae5b15086`; next launch `2026-12-30T13:56:07.796Z`. The saved prompt remains 20,997 characters and contains the existing root-first, ownership/immediate-executability, active-runtime pivot and owner-gate validation rules. No executor prompt update was made.
+- Current canonical RKB `main` HEAD: `8d90e1ef0f9823989acd5b6eabb86f5985f8219d` (commit timestamp 2026-12-30T13:40:54Z); registry blob `94ce5b01958c5d1f46639b9d13fdc9a7a41a289d`; Product Completion Plan blob `eb32527c9a6f966edc8922fde3784229ef3481ca`.
+- Current task packets independently read: INT-001 `567ff915b015a877330c766c8b5870c2040d93b7`; FIOO-001 `80443ec395ff938ba3468aa3b7973460e6292dd7`; FIOO-005 `f7527ac65c6c598d206609d772033a54be01b2c7`.
+- Current graph: INT-001 remains DRAFT pending actual compatible Main Dataset/CLI/native-tool inputs, package/importability, one-writer and execution proof. FIOO-001 and FIOO-005 remain BLOCKED on Main-specific runtime/controller eligibility and downstream same-turn proof. METRIC-001 is NO_CHANGE; METRIC-002 and TUNE-001 remain DRAFT without a proven metric defect or measured bottleneck. EXP-003 remains BLOCKED pending the exact owner-authorized 30–50 consecutive-original export and sequence manifest; its root metadata listing route was already exhausted. EXP-001 depends on that corpus; VK-001 remains optional and blocked on its locator/reader gates.
+
+### Exact new task-goal Launcher windows
+
+All three completed rows below have exact `related_id=rkb-comments-tasks`, `status=sent`, `model_status=done`, `execution=done` in the bounded Launcher activity read. Times are UTC. `reported_at` is preserved as the Launcher delivery/report marker; it is not substituted for model start.
+
+| Job / target | Scheduled | Created / claimed | Report marker | Model start / finish | Model work | Browser action | Elapsed | Class |
+|---|---|---|---|---|---:|---:|---:|---|
+| `6cedb4bf-28af-40a0-a23b-7913badd1cad` / RKB-FIOO-005 | 13:21:47.824Z | 13:14:00.997Z / 13:14:08.886Z | 13:22:23.317Z | 13:22:29.920Z / 13:41:50.606Z | 1,160,686 ms | 494,431 ms | 1,669,609 ms | EVIDENCE_ADVANCE |
+| `cf27ba56-4019-4348-bc9c-da8dfc084b25` / RKB-FIOO-001 | 13:30:23.317Z | 13:22:58.851Z / 13:23:03.046Z | 13:30:53.246Z | 13:30:58.200Z / 13:37:02.660Z | 364,460 ms | 470,200 ms | 843,809 ms | EVIDENCE_ADVANCE |
+| `d7cf7fa3-ead8-4cf9-91b5-a684aafc4691` / no task selected | 13:38:53.246Z | 13:31:02.161Z / 13:31:50.945Z | 13:39:32.811Z | 13:39:37.362Z / 13:44:52.768Z | 315,406 ms | 461,866 ms | 830,607 ms | HANDOFF_ONLY |
+
+The task-goal windows `6ced...` and `cf27...` had different task/artifact scopes. Their durable canonical updates were sequential in the available receipts; no overlapping Notebook/kernel/provider operation or conflicting write is evidenced. The parent Global Driver activity in the same Slack thread is not credited as task-goal work.
+
+#### 1. `6cedb4bf-28af-40a0-a23b-7913badd1cad` — EVIDENCE_ADVANCE
+
+- **Task/action:** RKB-FIOO-005, INVESTIGATION / P0 / BLOCKED. Task claim Slack `1798637223.925779`; RESULT/HANDOFF `1798638091.339449`. Before and after status: BLOCKED. The window read an existing Main `run-receipt.json` using the official project-scoped DevCoveer Kaggle CLI, without launching a runtime operation.
+- **New evidence:** exact readback 21,366 bytes, SHA-256 `659032fa9cf4248d85c26f109bc7d37b7111e4f09b0bc2f33c768f417495f851`; subsequent hash probe `changed_during_read=false`. The previous inventory had recorded 860 bytes; the mismatch remains explicit. The bounded read inspected lines 1–713, and the final returned range stated `complete=false`. In the inspected ranges, safe fields were monitor/crawler/triage and `opencode_*` request/usage counters; GoogleAIClient/Gemini/Gemma/controller/limiter/alias readiness fields did not appear in those ranges. Do not extrapolate this partial inspection to unseen receipt content or infer runtime configuration absence.
+- **Canonical evidence:** packet commit `b586e8de02dc4a7e5886f20bbc7de479b4668129`, final packet blob `f7527ac65c6c598d206609d772033a54be01b2c7`; registry commit `8d90e1ef0f9823989acd5b6eabb86f5985f8219d`, fetch-back registry blob `94ce5b01958c5d1f46639b9d13fdc9a7a41a289d`.
+- **Decision/graph effect:** this read is not a controller-readiness receipt and did not remove the Main integration/eligibility gate; FIOO-005 remains BLOCKED and INT-001 remains DRAFT. No downstream live provider task became actionable. The action produced an independently hashed, carefully bounded negative discriminator and a canonical readback, so EVIDENCE_ADVANCE rather than PRODUCT_ADVANCE.
+- **H2 decision reconstruction:** at the task claim, a distinct FIOO-001 source/controller-contract investigation was also available as an independent action. The prior FIOO-001 sponsor/task change-start in the registry was old; no fresh FIOO-001 task claim/heartbeat is shown before the later claim at Slack `1798637598.567719`. The FIOO-005 receipt-read and FIOO-001 source-contract audit were materially different and separately executable; FIOO-005's existing output-read was a direct Main discriminator, while FIOO-001's source audit had broader architectural/downstream relevance. Both related to the same P0 Gemini/Gemma path. Exact expected product-value dominance between these alternatives is not established. This is the first credible competing-candidate decision point (H2 1/3), not proof that the selected action was wrong.
+
+#### 2. `cf27ba56-4019-4348-bc9c-da8dfc084b25` — EVIDENCE_ADVANCE
+
+- **Task/action:** RKB-FIOO-001, INVESTIGATION / P0 / BLOCKED. Claim Slack `1798637598.567719`; RESULT/HANDOFF `1798637807.848579`. Before and after status: BLOCKED. FIOO-001's task-only claim explicitly kept the active INT-001 Main integration and FIOO-005 receipt scopes disjoint.
+- **New evidence:** exact source read established that the existing GoogleAIClient, SecretsProvider and strict shared Supabase limiter form the supported shared controller path; the structured function-call candidate API reuses the same request core. RKB native adapter PR #8, CLI PR #6 and provider-client PR #1168 remained open/unmerged candidates; this is source/mock contract evidence only, not Main runtime deployment, alias/model eligibility or live Gemini/Gemma acceptance. The audit supports reusing the existing controller and does not justify a second controller/limiter/transport.
+- **Canonical evidence:** packet commit `f60e646211e53de93342b302734f796d61e60192`, fetch-back blob `80443ec395ff938ba3468aa3b7973460e6292dd7`; registry commit `29b7d79b4c2cf63b6ce9014c490d6a5b9e0c3942`, fetch-back blob `1e8ecea82d16241686451867f6b7ecd1e47be3fe`.
+- **Decision/graph effect:** shared-controller source architecture became materially clearer and the case for a second controller was removed. But Main's actual input/configuration/eligibility remains UNKNOWN/BLOCKED; no provider request or same-turn result occurred, no dependency status advanced, and no downstream live acceptance became actionable. This is EVIDENCE_ADVANCE, not PRODUCT_ADVANCE.
+- **H2 decision reconstruction:** at this window's decision point, INT-001 and FIOO-005 were both fresh, separately owned scopes; neither was available for takeover. The source-only FIOO-001 action was the executable branch. No second materially different candidate is shown to have passed both ownership and immediate-executability gates at this exact point. Do not count this as an H2 multi-candidate exposure.
+
+#### 3. `d7cf7fa3-ead8-4cf9-91b5-a684aafc4691` — HANDOFF_ONLY
+
+- **Task/action:** no task selected and no task claim posted. Slack RESULT/HANDOFF `1798638278.637699`. Canonical read snapshot: main HEAD `8d90e1ef0f9823989acd5b6eabb86f5985f8219d`, registry blob `94ce5b01958c5d1f46639b9d13fdc9a7a41a289d`, plan blob `eb32527c9a6f966edc8922fde3784229ef3481ca`.
+- **Candidate set:** INT-001 had a fresh task-specific claim `1798637933.829839` and Main-source heartbeat `1798638076.250649`; the active owner was conducting read-only source-pin qualification. FIOO-001's source investigation had just closed at `1798637807.848579`; its next step depends on INT-001. FIOO-005's receipt investigation had just closed at `1798638091.339449`; it explicitly must not repeat the read and also depends on INT-001. EXP-003's already-exhausted metadata route and exact owner-supplied corpus requirement left no newly proven action; EXP-001 shares that prerequisite. METRIC-002 and TUNE-001 lacked prerequisite defect/bottleneck evidence; VK-001 remained optional and blocked. No candidate passed both gates at this time.
+- **Action/result:** a date-filtered Library metadata check and one semantic search returned no qualifying target artifact; the semantic search explicitly warns that zero results do not prove absence, and the metadata listing had an opaque continuation cursor. No artifact was opened or materialized; this search did not exhaustively prove the absence of an owner export. No product file, task status, runtime or provider state changed.
+- **Classification:** HANDOFF_ONLY, not EVIDENCE_ADVANCE: the window made a selection/handoff decision and recorded a candidate inventory but did not change the evidence-backed next action or produce a canonical product/review artifact. No idle marker was posted.
+
+### H2 / ORG-002 — initial supported signal; overall evaluation remains pending
+
+**Initial assessment for this increment: SUPPORTED SIGNAL. Overall H2 disposition: INCONCLUSIVE / PENDING. No executor-prompt edit.**
+
+- The FIOO-005 selection in `6ced...` supplies one genuine decision point with at least two materially different, independently executable candidates: (1) read the already-listed Main `run-receipt.json` to test for existing readiness evidence; (2) perform the independent FIOO-001 source/controller-contract qualification. Both were P0 contributions to the same Gemini/Gemma product path, with no fresh task claim for FIOO-001 before the later claim at `1798637598.567719`. This is not a claim that the source audit would itself have delivered live provider acceptance.
+- The strongest counterargument is substantial: FIOO-005's precise existing receipt read was a valid, immediate Main-runtime discriminator, while FIOO-001's source audit could not establish Main's real runtime configuration or remove that input gate. The completed FIOO-005 result was a material bounded evidence advance; the FIOO-001 result later removed uncertainty about architecture/second-controller necessity but did not unlock a downstream task. Expected value dominance ex ante remains uncertain. Do not classify this as a proven selector failure or systemic issue from one decision.
+- Job `cf27...` is not a second candidate point: INT-001 and FIOO-005 already had fresh owners; the source-only FIOO-001 action was independently executable. Job `d7cf...` is not a competing-candidate point: INT-001 was actively owned and the other P0 branches had immediate actions gated by its integration.
+- **Cumulative H2 counters:** completed post-H1 task-goal windows inspected = 13; confirmed decision points with at least two materially different independently executable candidates = 1/3 required; credible comparison signals = 1; proven higher-value executable root repeatedly skipped = 0; verified product dependency gates removed by these three new windows = 0; downstream product tasks/agents newly actionable = 0. Keep expected leverage separate from realized leverage.
+- Continue the formal H2 evaluation until three separate completed windows include three genuine multi-candidate decision points. At each, record selected versus parked alternatives and later dependency effects. If the threshold is not reached, close H2 INCONCLUSIVE. No Pareto wording or scoring requirement is to be added to the executor prompt on this evidence.
+
+### H1 / ORG-001 — separate counter
+
+- These three completed windows add **zero qualifying H1 exposures**: no decision concerned an already-RUNNING external runtime plus another immediately executable branch. The current Main status was COMPLETE (not RUNNING); the active Main integration task/owner is not the active-runtime condition tested by H1.
+- Preserve the previous H1 counter at 1/3 qualifying exposures. Status remains PENDING; do not infer success or a counterexample from non-exposure. No H1 prompt update/revert is justified.
+
+### Other hypothesis and guardrail status
+
+- H3 / ORG-003 remains as previously evaluated: task-executor owner-gate rule retained after its three completed decision exposures; this increment supplies no new H3 threshold event. No parent Goal instruction/role/schedule was reviewed or changed.
+- New completed-window mix: PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=2; HANDOFF_ONLY=1; WAIT_ONLY=0; STATUS_ONLY=0; UNVERIFIED=0. Completed reviewable denominator=3.
+- Substantive window share = (PRODUCT_ADVANCE + EVIDENCE_ADVANCE) / completed = 2/3 = 66.7%. Value-bearing delivery rate = PRODUCT_ADVANCE / completed = 0/3 = 0%.
+- Evidence completeness: both substantive task outcomes (2/2) have an exact task ID, Launcher ID, Slack claim/result, changed packet/registry commit/blob and canonical fetch-back. The HANDOFF_ONLY window has its exact job/result and canonical snapshot, but no selected task or changed artifact. All three outcome classifications are traceable to exact Launcher and thread records.
+- Task-graph movement: zero verified product prerequisite/acceptance gates removed; zero task status/acceptance transitions attributable to these three task-goal windows; zero downstream tasks/agents newly actionable. The two evidence updates did not promote acceptance.
+- Waste: HANDOFF_ONLY=1/3; WAIT_ONLY=0/3; STATUS_ONLY=0/3. No repeated active runtime polling or repeat of the FIOO-005 receipt read is evidenced. The d7cf Library search was explicitly non-exhaustive and is not credited as an exhaustive corpus search.
+- Guardrails: no duplicate non-idempotent runtime/provider operation, no Notebook/kernel write overlap, no secret/access-boundary bypass, no false product acceptance, and no review-side parent Goal interference is evidenced. No Kaggle push/run/cancel, provider send/reservation/spend, VK access/write, SQL/DB/Dataset mutation, PR merge or deployment occurred in the reviewed task-goal windows.
+- Review overhead and causal displacement of task-goal execution remain UNKNOWN; the permitted exact-related activity rows do not provide review-lane work cost or causal queue-displacement evidence.
+
+### Incomplete current task-goal work — not scored
+
+- Job `7f71aef9-16f3-4478-b5fb-d11ae5b15086`: scheduled 13:47:32.811Z; created 13:40:07.873Z; claimed 13:40:47.806Z; report marker 13:48:07.796Z; model start 13:48:12.634Z; model finish UNKNOWN at 13:49:12.943Z snapshot. Activity shows `status=sent`, `model_status=started`, `execution=started`. Active-snapshot model_work_ms=60,309, browser_action_ms=439,990 and elapsed_ms=545,070 are not terminal durations. State INCOMPLETE; no polling/retry performed.
+- Next preloaded job `3f71ba24-87bc-4ff4-b713-f5a5c7bc04ec`: scheduled 13:56:07.796Z; created 13:48:15.773Z; claimed 13:48:31.782Z; no report/model start/model finish; `status=claimed`, `execution=not_started`. It is INCOMPLETE/preloaded, not model work. No task-result message for either job was present in the new Slack slice.
+
+### Next observation
+
+Continue from Slack thread scan watermark `1798638526.664939`; latest task-goal RESULT currently remains `1798638278.637699`. Review the exact related_id task activity and new task-goal claim/results only. Score `7f71...` only after terminal Launcher evidence and its canonical Slack/artifact readback; do not poll it. Keep H1 at 1/3, H2 at 1/3 qualifying decision points and overall pending, and H3 unchanged. No executor Goal prompt change is approved by this increment.
