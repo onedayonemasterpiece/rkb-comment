@@ -53,7 +53,7 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
 | G3 — Runtime target + integrated data plane | Main 154177798 is the default target under the current owner instruction; attach the latest Dataset, open PostgreSQL read-only and run one shared CLI returning real passages/source/page locators | PIPE-001 architecture DONE → INT-000 DONE (comparison) → Main default target → INT-001 |
 | G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same local CLI and receive actual evidence in their own same model turn; Gemini/Gemma use the existing shared controller/accounting | INT-001 terminal Main acceptance/release + FIOO-005 Main co-location + pinned FIOO-002/003 contracts → FIOO-008; FIOO-001 source/controller evidence is supporting, with live eligibility proven by ordinary FIOO-008 calls |
-| G5 — Positive post candidates | Recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit | INT-001 → EXP-004 → EXP-003 + EXP-001 → EXP-002 → SCREEN-001 |
+| G5 — Positive post candidates | Recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated, independently gold-labelled and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit | INT-001 → EXP-004 → EXP-003; EXP-001 protocol → EXP-005 gold labels → EXP-002 → SCREEN-001 |
 | G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
 | G7 — Core repeatable product | At least two sequential normal cycles in the selected single runtime; fresh same-run outputs/checkpoints; correct counters; persistent positive candidates with actual RKB provenance and no duplicate loss | PROD-001; if G6 is enabled, include its separate positive-only acceptance |
 
@@ -97,18 +97,24 @@ SCREENING QUALITY / CORPUS ROOTS           |
        |                                   |
        v                                   |
   EXP-004 DRAFT: Main pre-filter sequence capture
-       |                                   |
-       v                                   |
+       |
+       v
   EXP-003 BLOCKED: validate/pin Main-generated 30–50 originals
-       |                                   |
-       v                                   |
-  EXP-001 BLOCKED: verified_post admission, labels,
-       |            adjudication and paired protocol
-       v                                   |
+       |                         ^
+       |                         |
+       v                         |
+  EXP-005 DRAFT: apply two blind gold labels per original,
+       |          third-review adjudication and freeze artifact
+       ^                         |
+       |                         |
+  EXP-001 BLOCKED: freeze admission, label taxonomy,
+                   adjudication method and paired protocol
+       |
+       +-------------------------+
+                 |
+                 v
   EXP-002 DRAFT: three-caller paired live calibration
-       |                                   |
-       +-----------------------------------+
-                                           v
+       |
   SCREEN-001 DRAFT: positive evidence-backed post registry;
        |             native IDs/text/permalink + real RKB provenance;
        |             idempotent checkpoint persistence
@@ -140,8 +146,9 @@ Dependency rules:
 - INT-001 is IN_PROGRESS on the owner-directed default Main 154177798. Preserve its exclusive Main Notebook writer scope through terminal acceptance; do not overlap another Notebook/kernel writer or reintroduce an owner-choice gate. DONE still requires the changed Main run and same-run readback in its packet.
 - FIOO-008 is a separate branch after INT-001 establishes and releases the integrated Main runtime: FIOO sponsor delivers independent live Gemini and hosted Gemma same-turn calls in Main `154177798`. Each ordinary call itself exercises the strict shared-controller reservation before provider send and generates the redacted alias/model/quota/accounting evidence; no separate FIOO-001 preflight receipt is required. FIOO-005 qualifies handler/CLI co-location and exact inputs. This branch is not blocked by corpus/calibration; PG-Lab evidence is component baseline only.
 - EXP-004 is the producer prerequisite for EXP-003 and may not be dispatched until INT-001 is terminal and its Main Notebook writer is released. EXP-004 captures the source-complete pre-filter sequence through the ordinary Main monitor; it adds no owner-export prerequisite, alternate access route or second data plane.
-- EXP-003 independently validates and pins the EXP-004 source-complete 30–50 post sequence; its target community `Это Кёниг, детка!` (owner `-128773382`) is already in Main state as `included` / `source_origin=manual`, so no owner export or Library search is needed. The current snapshot has no wall cursor and only 21 screened posts, not a contiguous 30–50 denominator. EXP-001's protocol/denominator contract is frozen; after EXP-003 validates the artifact, blinded labels/adjudication are applied to that exact corpus. EXP-002 requires the validated+labelled corpus, accepted INT-001 Main integration and FIOO-008/OpenCode live same-turn calls. No PIPE-002 or cross-kernel transport is used.
-- SCREEN-001 requires accepted INT-001 Main runtime, FIOO-008's three live callers, EXP-002 paired calibration and the existing monitor baseline. EXP-004/003/001 are transitive through EXP-002; do not duplicate them as independent direct prerequisites.
+- EXP-003 independently validates and pins the EXP-004 source-complete 30–50 post sequence; its target community `Это Кёниг, детка!` (owner `-128773382`) is already in Main state as `included` / `source_origin=manual`, so no owner export or Library search is needed. The current snapshot has no wall cursor and only 21 screened posts, not a contiguous 30–50 denominator. EXP-001 owns the frozen protocol/admission/label-method contract. New task EXP-005 (DRAFT / INVESTIGATION / P1, Problem Key `screening.gold-corpus.blind-label-adjudication`) applies that method to the exact EXP-003-validated corpus: two independent blind annotations per post, third-review adjudication of disagreements, explicit indeterminate cases and a SHA-pinned gold-label artifact. EXP-002 must consume the exact validated corpus and gold-label artifact before any live call, and still requires accepted INT-001 Main integration plus FIOO-008/OpenCode live same-turn callers. EXP-005 can be completed independently of caller readiness once EXP-003 is DONE. No PIPE-002 or cross-kernel transport is used.
+- EXP-005 is a read-only FQO INVESTIGATION that applies the frozen EXP-001 annotation method to the exact EXP-003 corpus and freezes a source-linked gold-label artifact. It is not gated by live caller readiness; EXP-002 remains gated by its output. This avoids starting model calls before labels exist and avoids holding the labeling work behind provider qualification.
+- SCREEN-001 requires accepted INT-001 Main runtime, FIOO-008's three live callers, EXP-002 paired calibration and the existing monitor baseline. EXP-004/003/001/005 are transitive through EXP-002; do not duplicate them as independent direct prerequisites.
 - VK-001 → VK-002 is a conditional optional extension. It is not a dependency of core PROD-001 unless the Product Value Owner enables comment-context acquisition.
 - PROD-001 requires INT-001, FIOO-008, EXP-002, SCREEN-001, METRIC-001 and the evidence-backed TUNE-001 disposition when applicable; at least two integrated cycles are required.
 
@@ -202,3 +209,8 @@ One final production runtime, default target Main kernel 154177798 under current
 - TUNE-001 remains DRAFT: METRIC-001 found no demonstrated parameter bottleneck. Reopen only if new measured evidence supports a falsifiable treatment/control hypothesis.
 - When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
 - Product completion requires PROD-001's actual two-cycle run and independent readback in the Main-default integrated runtime (or a technically justified supported single-runtime alternative), plus the separately accepted empirical operating chain. Task count, stale output, mocks, PRs or provider status are not completion.
+
+
+## 2026-12-30 — explicit blind gold-label producer in G5
+
+The previous graph described protocol design and paired live calibration but did not assign a task to create the adjudicated gold-label artifact that EXP-002 explicitly requires before provider calls. `RKB-EXP-005` now owns that bounded pre-call deliverable. It depends only on the frozen EXP-001 method and the actual EXP-003 validated corpus, allowing annotation to proceed as soon as the corpus is ready even if one of the three live callers remains unqualified. No new runtime or data service is introduced.
