@@ -1059,3 +1059,67 @@ The strongest counterargument is that the owner directive and the generic prompt
 4. Do not change the current prompt in this window: the exact previous text is unavailable, and a single observation does not justify another edit. Reopen only on another independently evidenced context-switch defect or a clear adverse effect from the pin.
 
 **Current decision:** TEST. Prompt remains unchanged by the Review; no conclusion of improvement yet.
+
+
+### SIG-010 evaluation update — 2026-12-31T12:08Z UTC
+
+A second qualifying post-pin repository-context exposure is now recorded:
+
+- Job `05b23b07-f7de-45ca-974d-8558d5bce7c2`, claim Slack `1798716752.012909`, result `1798716937.705819`. The executor verified `onedayonemasterpiece/rkb-comment` / DevCoveer project `rkb-comment`, then read `events-bot-new` only as a read-only API/source precedent for FIOO-010. It did not treat the sibling as an RKB code dependency or write target. The Main Notebook was pulled read-only to a host `/tmp` path, but no authorized root was registered to read it; the result explicitly left the exact provider-client import path UNKNOWN.
+- Cumulative evaluation is **2/3 completed qualifying windows and 2/3 qualifying exposures**: the first remains `cad7559c-7ace-4e2b-a6d4-0ba56738bebc`; this is the second. Jobs `34f469a1-29e3-4f81-94ce-da3c85092c1e`, `e79525d3-3f88-40f5-8ebb-911f7faaabd7`, and `994504a5-39a7-4a1f-907a-74088c2f78a9` did not present a sibling-vs-canonical implementation-selection boundary and are not exposures.
+- **Decision:** retain TEST / PENDING. Do not infer success from prompt presence or this second conforming exposure. Re-evaluate only after a third qualifying post-pin decision, and watch for legitimate read-only dependency inspection being blocked.
+
+## SIG-011 — repeated rereading of unchanged outcome-unknown Source Handoff operations
+
+**Status:** CONFIRMED SYSTEMIC INSTRUCTION GAP; **one-variable corrective prompt patch applied**; post-change evaluation **PENDING (0/3 completed windows; 0/3 qualifying exposures)**. This is an executor-instruction issue, not a Source Handoff platform repair.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Observed pattern:** independent completed task-goal windows repeated read-only recovery/status calls for the same unresolved operation(s), receiving no new state, recovery receipt, work selector or executable next action:
+
+- `c092f489-51cd-4b56-8d3f-b34705096c7a`, result Slack `1798714770.328159`: `operation_get` and `operation_result` for `op_a8d9370feaf46bffcda4d34d` remained `SourceHandoffError/outcome_unknown`, `work_id=null`, `safe_to_start_new_side_effect=false`.
+- `34f469a1-29e3-4f81-94ce-da3c85092c1e`, result Slack `1798717657.521819`: again read recovery state for `op_6e152f9dcbc43361593b4077`, `op_8b2dbe220a5a60d96be179d6`, and `op_f265f53cf9b4a39e5b1d6357`; the same outcome-unknown / no-new-side-effect boundary remained. This window also produced the separate SIG-012 ownership-gate signal.
+- `e79525d3-3f88-40f5-8ebb-911f7faaabd7`, result Slack `1798717995.231109`: repeated `recovery_snapshot`, `operation_get`, and `operation_result` for `op_a8d9370feaf46bffcda4d34d`; the operation and `safe_to_start_new_side_effect=false` were unchanged. The read-only handoff inventory remained 26 with no keyed match.
+- `994504a5-39a7-4a1f-907a-74088c2f78a9`, result Slack `1798718827.912809`: repeated recovery and exact `operation_get` for the same three unresolved operations, again with no state transition or newly safe action. The window closed with Class D / no candidate, not an implementation, test or unblock.
+
+Three of these windows were newly reviewed in this increment; the first is carried forward from Worklog Entry 0044. The repeated checks did not change the selected next action. The two newly reviewed recovery-focused windows `e79525d3` and `994504a5` were **STATUS_ONLY**; their model-work measurements were 1,218,345 ms and 1,025,674 ms respectively, but exact per-tool time is UNKNOWN and none of that work is attributed solely to the repeated reads.
+
+### Causal instruction and counterargument
+
+The exact saved instruction before correction was:
+
+> `DevCoveer UNKNOWN write: reconcile recovery_snapshot→operation_get; don't duplicate while unresolved; retry after terminal failure/proven non-acceptance.`
+
+It correctly prohibited duplicate writes/retries while unresolved, but did not say that the same operation should not be re-read across recurring windows after one authoritative reconciliation returned `outcome_unknown` and recovery said `safe_to_start_new_side_effect=false`. The executor repeatedly treated the initial recovery instruction as a reason to run the same read sequence again, even without a new recovery event or owner/maintainer input.
+
+**Strongest counterargument:** operation state may resolve asynchronously, and a later read-only check could detect it. The correction therefore retains a first exact reconciliation and permits a new read when a new authoritative recovery event or owner/maintainer input exists; it does not permit retries or bypass the safety flag.
+
+**User-visible impact / affected path:** recurring windows spent on unchanged operation-status work while P0 source/test tasks remained non-actionable; no product dependency was removed by those repeated reads. This is limited to cross-window recovery reads and does not authorize any additional side effect, polling loop, timer, service or recovery mechanism.
+
+### Corrective instruction change — verified
+
+- Target: saved Goal `rkb-comments-tasks`, lane `tasks`; no parent Goal or product task was changed.
+- Goal read immediately before write confirmed the then-current 27,914-character prompt, updated at `2026-12-31T11:59:45.965Z`, and the exact old line occurred once. This preserved intervening owner text rather than restoring the Entry 0044 snapshot.
+- One-line replacement at `2026-12-31T12:07:06.290Z`:
+  - **Removed:** `DevCoveer UNKNOWN write: reconcile recovery_snapshot→operation_get; don't duplicate while unresolved; retry after terminal failure/proven non-acceptance.`
+  - **Added:** `DevCoveer UNKNOWN write: recovery_snapshot→operation_get once/op; no reread/duplicate while outcome_unknown + safe_to_start_new_side_effect=false, absent new recovery/owner input. Retry after terminal failure/non-acceptance.`
+- Prompt length: **27,914 → 27,985 (+71 characters)**, below the 28,000-character limit. Immediate Goal status readback confirmed the exact new line present and old line absent; Goal ID, lane `tasks`, interval **8 minutes**, device **desktop**, enabled=true, state=active, and run_count=**178** were preserved. The last job ID remained `4eaf301d-5102-4af5-945e-0b27b0f2f1c4`.
+- This readback proves the prompt update only; it is **not** evidence that the behavioral outcome improved.
+
+### Post-change evaluation rule
+
+1. Require at least **three completed task-goal windows and three qualifying exposures** to a previously reconciled operation remaining `outcome_unknown` with `safe_to_start_new_side_effect=false`. A job already model-started before the patch does not count merely because it finishes after the patch.
+2. At each exposure, verify the existing operation ID and last authoritative state are carried forward without repeating unchanged reads in the absence of a new recovery/owner event; no retry or new side effect occurs while the safety flag remains false; and the executor advances another safe branch or records why none is executable.
+3. Track completed windows, unchanged repeated-read count, any new recovery evidence, actionable branch selected, product gates removed, and guardrails. Retain only if repeated unchanged reads cease without suppressing a genuinely new recovery event or causing unsafe retry/false terminal claims. Otherwise narrow/revert after the three-window / three-exposure threshold. If exposure is not obtained, mark INCONCLUSIVE. No bundled prompt edits.
+
+**Current decision:** CHANGE completed and readback verified; evaluation starts at **0/3 windows, 0/3 exposures**. The four pre-change windows are baseline only.
+
+## SIG-012 — one-window miss of an explicit task-ownership gate
+
+**Status:** SINGLE-WINDOW SIGNAL; **not confirmed systemic**; no prompt correction approved.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.  
+**Window:** `34f469a1-29e3-4f81-94ce-da3c85092c1e`, result Slack `1798717657.521819`.
+
+The window's executor claimed `RKB-MAIN-011` at Slack `1798717075.768069` (2026-12-31T11:37:55.768Z), despite an existing task-owner claim `1798716925.076679` (11:35:25.076Z) and CHANGE START `1798717001.068219` (11:36:41.068Z) already in the same authorized thread. The existing owner had completed the normal PR #12 merge at 11:37:00Z (merge SHA `47be4e85fd6509bba42bf60a9dd989403e572732`; authoritative owner result Slack `1798717263.526499`). The overlapping window nevertheless queued child attempt `e29d2d2e-7428-4f70-afd7-48f0998871bf`; child readback Slack `1798717503.289989` confirms it performed no workspace, source, test or merge action and was stopped/superseded.
+
+The executor's saved prompt already contained the explicit ownership gate: verify no fresh task-specific owner/conflicting writer before claiming; park a candidate with a fresh owner. The observed failure therefore does not prove a missing instruction. The competing window acknowledged the error, and no duplicate source write, test, merge, or product side effect occurred. The strongest counterargument is an individual execution/attention or thread-reconciliation error rather than deterministic prompt ambiguity.
+
+**Decision:** keep as a single-window process signal; no prompt edit for SIG-012. Reopen if a second independent completed task-goal window claims or dispatches the same task after a fresh owner/CHANGE START in the authorized thread, or if evidence establishes a deterministic retrieval defect. Do not count this as an H1 or H2 exposure.
