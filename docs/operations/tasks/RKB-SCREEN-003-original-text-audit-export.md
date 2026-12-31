@@ -1,0 +1,76 @@
+# RKB-SCREEN-003 — Preserve original post text in the existing monitor audit
+
+**Task ID:** RKB-SCREEN-003  
+**Problem Key:** screening.monitor.original-text-export  
+**Task type:** NOTEBOOK_CODE / P0  
+**Priority:** P0  
+**Status:** DRAFT — the target Main Notebook is part of the protected, dirty RKB-EXP-004 writer workspace. Do not claim, stage, dispatch or edit this task until that exact writer is explicitly released and the current-main source is revalidated. This is workspace serialization, not a dependency on EXP-004 benchmark acceptance.  
+**Role sponsor:** Global Driver; FQO quality review  
+**Dependencies:** Existing accepted Main monitor/crawler source-acquisition baseline. This task is an upstream producer for RKB-SCREEN-002 and the four independent callers; it does not depend on the 30–50-post EXP-004 benchmark.  
+**Downstream consumers:** RKB-SCREEN-002, RKB-MAIN-010, RKB-FIOO-010, RKB-FIOO-011, RKB-FIOO-015 and RKB-SCREEN-001.  
+**Target:** `onedayonemasterpiece/rkb-comment@main`; Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb`; existing same-run `triage-audit.json` output; one focused test under `tests/`. Main kernel `154177798`.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Owner-visible result
+
+The ordinary Main monitor output retains the exact, unmodified source-native body of every processed wall post in its existing `triage-audit.json` record, including posts whose screening outcome is `review`, `exclude` or unavailable. The same real original can then be read back and independently supplied to OpenCode, standard Gemini, hosted Gemma and Gemini Live without depending on an earlier caller's positive verdict.
+
+This is only the raw-input producer. It does not implement any additional caller, make a screening decision, create a positive candidate, generate a comment or publish to VK.
+
+## Observed failure and source-backed root cause
+
+Canonical Main was `0b65ccb6e5a23d6f89b3616c5b7ef5568383bfa8`; Notebook blob `bce78a5fb68c39b1f71778196fe80459918e35c5`.
+
+- Main v48 inner run `rkb-vk-monitor-20261231T192404Z` acquired 28 new posts and assessed 28; the audit contains 28 post rows, all `review`. Exact audit: 104,007 bytes, SHA-256 `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`. The output has no full original-text field. The run receipt SHA-256 is `e6bb4d82004fb93dbabecb1154328715e1f0dd4d71ac0a99f87cfae2766f3063`.
+- Notebook cell 6's existing `record_post_audit()` already captures `original_text = str(post.get("text") or "")` with the native owner/post IDs, permalink and publication time.
+- Notebook cell 7's `sanitize_triage_audit_payload()` then removes `original_text` via its `raw_text_fields` set before writing the existing `triage-audit.json`. This is the first proven missing export link.
+- The existing SQLite `posts` writer is not a general raw-ingestion store: embedded `Portfolio.save_wall_page()` writes `posts.text` only from the `high_confidence_comment_candidate()` branch. Other processed decisions are marked in `scan_marks` with identity/date/disposition, not full text. The v48 28 `review` rows therefore do not have a source-backed full-text persistence path through that candidate-only writer. The v48 SQLite artifact itself was denied by the existing `secret_path` guard; do not retry or bypass it. This task fixes the normal producer rather than reading that protected file through another route.
+
+## Required implementation
+
+Reuse the existing audit object and existing `triage-audit.json` writer. Make the smallest change that preserves the already-captured `original_text` field through sanitization for the `posts` rows.
+
+Continue sanitizing `effective_text_with_reposts`, raw copy-history text, attachment descriptions/captions, OCR, transcripts and other media text. Do not copy secrets or credentials. Do not alter source selection, capture volume, triage, model calls, UR-025, candidate admission or the benchmark sequence path. Do not add a SQLite column/table, queue, sidecar, service, transport or second raw-post store.
+
+## Development preflight — mandatory
+
+Before planning or editing, read and obey [devserver-simplicity](https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md).
+
+Record these three answers in the implementation plan and PR:
+
+1. **Who notices / how often:** all four screening callers and the owner, on each normal monitor cycle, need the same actual post body even when the first caller returns `review` or unavailable.
+2. **Concrete failure:** the v48 same-run audit has 28 acquired post records but no original-text values; current source explicitly removes `original_text` at export.
+3. **Root:** `record_post_audit()` captures the body, while `sanitize_triage_audit_payload()` discards it immediately before the existing audit file is written.
+
+**Line budget:** at most **+1 net production line**. Test lines are separate. If the correct minimal fix does not fit, report the exact deficit before exceeding the budget.
+
+**One distinguishing test:** add one focused test that exercises the actual Notebook sanitizer and fails before the fix / passes after it. Assert that an exact `original_text` survives in a post audit row while `effective_text_with_reposts`, copy-history text and attachment text remain omitted. Do not add a broad new suite or use synthetic content as product acceptance.
+
+## Explicit non-goals and safety
+
+- No changes to the Main wall request, source selection, page/record budgets, callback timing, screening logic, model prompts, UR-025 or candidate queue.
+- No change to EXP-004's 30–50 consecutive-original benchmark or its protected selector.
+- No new table, column, queue, registry, persistent state, flag, mode, retry, polling, timer, watchdog, gate, transport, controller or recovery path.
+- No direct SQLite access, no manual database writes, no SQL/PostgreSQL/Dataset writes, no provider send/reservation, no new VK read and no VK post/comment/reply/reaction/delete.
+- No Main Notebook, kernel or runtime write while RKB-EXP-004 or another task owns the shared Notebook writer slot. Do not enter `handoff:src_14d45bf1d24bf8e332c8aadc`; preserve all dirty/untracked work.
+- No sibling-repository implementation, no PR merge bypass, and no deployment claim from a local test.
+
+## Verification and acceptance
+
+1. Revalidate current `rkb-comment@main`, source/test base and task-specific writer release. Dispatch only when the task is READY and the Main writer is free.
+2. Run the exact focused test; require the before/after distinguishing behavior.
+3. Use official DevCoveer Kaggle CLI with `project=rkb-comment`, profile `zigomaro`, kernel `154177798`; push only the genuinely changed Notebook after the one-writer check. Follow that exact operation to terminal.
+4. Independently read back the same-run `triage-audit.json` and verify that at least one natural source-native original with a non-positive/ `review` outcome retains exact `original_text`, native IDs and permalink. Also verify the media/copy-history text fields remain sanitized. Record exact version/run, output size/SHA and readback.
+5. Keep VK writes, provider requests/reservations and PostgreSQL/SQL/DB/Dataset writes at zero for this task.
+
+## Pre-PR self-check — mandatory
+
+| added element | concrete failure it handles (observed) | existing mechanism checked (file:cell) and why it is not enough | kept / deleted |
+|---|---|---|---|
+| Preserve `original_text` in the existing audit sanitizer | v48 acquired 28 posts, all `review`, but same-run audit exported no original body; the four callers cannot replay the same raw input from that artifact | `notebooks/main/rkb-vk-comments-monitor.ipynb`, cell 6 `record_post_audit()` captures the body; cell 7 `sanitize_triage_audit_payload()` removes it. Candidate-only `save_wall_page()` does not persist the reviewed rows | Keep this one field in the current artifact; continue removing repost/media text and add no second store |
+
+Before requesting review, report net production lines (+/−) against the +1 budget, what was deliberately not added, what was deleted, and how the owner can see the exact result live. A green local test or PR is not deployment.
+
+## Closure
+
+DONE only after the distinguishing test, the changed Notebook, official Main Kaggle run, terminal same-run audit readback, and all acceptance checks above pass. A local test, task dispatch, source inspection or prior v48 receipt is not acceptance.
