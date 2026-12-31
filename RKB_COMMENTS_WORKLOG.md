@@ -8047,3 +8047,11 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 
 - [CHANGE START] was posted in the supplied thread at Slack `1798711282.352089`; [FQO/GLOBAL DRIVER HEARTBEAT] and the exact operation blocker were posted at `1798711507.514709`.
 - The current prompt explicitly names Slack root `1798468236.395289`; the current Handoff and the RKB-OPS-002 packet instead call `1798653918.246599` the active root and label `1798468236.395289` its archived predecessor. This conflict was not silently resolved; this window followed the explicit root in the current prompt. No new channel was created.
+
+
+## 2026-12-31 — closeout pointer for EXP-004 preflight window
+
+- Final RESULT/HANDOFF/relinquish posted in the supplied Slack thread `C0C8RT9JB2P / 1798468236.395289` at message `1798712040.669999`: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798712040669999?thread_ts=1798468236.395289.
+- At that final default-main readback the branch head was `bfe4b829f801bb55ba97c71217a9622c210cb3a6`; current registry blob was `f96dd07db6efd5e02a2d0dbf3992c2525127862d`. EXP-004 remained exactly `BLOCKED / NOTEBOOK_CODE / P1` on the keyed-workspace capability boundary; packet blob remained `8c4904b5c2ba9e2059d9e5c18eaba013b96db8ee`. The exact row and packet status were fetched back before this append.
+- Global Driver and FQO relinquished without successors; PG Steward and FIOO were not taken/transferred. The result explicitly preserves the unresolved Slack active-root discrepancy and no retry of `op_abed94e43393ef49d5fd228d` / `op_a8d9370feaf46bffcda4d34d`.
+- No child Launcher, code/test/Notebook, Kaggle push/run, provider, SQL/DB/Dataset/VK, PR/merge/deployment or cleanup action occurred. Overall product remains OPEN; `goal_done=false`.
