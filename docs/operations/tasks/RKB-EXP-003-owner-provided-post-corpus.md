@@ -4,10 +4,14 @@
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-validation  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** BLOCKED — the owner-export dependency is superseded. The source investigation is complete; the narrowly scoped Main capture prerequisite RKB-EXP-004 is registered as DRAFT and depends on RKB-INT-001 releasing its active Main Notebook writer.  
+**Status:** DRAFT — validation awaits the product-generated corpus from RKB-EXP-004 after RKB-INT-001 reaches terminal Main acceptance and releases its exclusive Notebook writer. This is an internal product dependency, not an external authority/capability boundary; the current accepted corpus remains 0/30–50.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
 **Related tasks:** RKB-EXP-004 (producer capture), RKB-INT-001 (Main writer release), RKB-EXP-001 (three-path protocol), RKB-EXP-002 (paired execution).  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
+
+## Sponsor lifecycle correction — 2026-12-31T02:45:49Z — product-generated dependency, not external BLOCKED
+
+FQO sponsor review in recurring window `2ec20563-3a40-478e-a078-6dddb2a0ee6c` (START/TAKEOVER Slack `1798685071.265229`) determined that the prior `BLOCKED` classification was inconsistent with the repository lifecycle contract. The missing corpus is an output of the existing product producer RKB-EXP-004, which itself waits for RKB-INT-001 to finish and release the Main Notebook writer. No external permission, capability, owner export, credential or owner-only input is missing. Therefore this investigation remains `DRAFT`—not `READY`, because no source-complete corpus is currently available. Once EXP-004's real same-run artifact is read back, this task becomes executable for validation and pinning. Historical source and artifact findings below are retained unchanged.
 
 ## Current owner correction — producer-first, no owner-export prerequisite
 
