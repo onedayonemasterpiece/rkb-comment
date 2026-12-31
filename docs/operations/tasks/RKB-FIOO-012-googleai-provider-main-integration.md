@@ -101,3 +101,10 @@ Before completion, report in the RESULT/PR description: net production LOC (0), 
 - Initial `chatgpt_start` receipt: `status=queued`, `execution=not_started`, `chat_id=null`, created `2026-12-31T10:28:51.788Z`, device desktop / Маяк.
 - No child task-specific Slack claim or model-start receipt is established by this initial return. Keep lifecycle `DISPATCHED`; do not mark `IN_PROGRESS` until model delivery/start and the child posts `[TASK CLAIM RKB-FIOO-012]` in the active root.
 - Do not resend while this exact job is queued/claimed/sent/active. The task scope remains limited to existing events-bot-new PR #1168 and its four paths.
+
+
+### Single launcher status read — 2026-12-31
+
+- Exact child status read for `c8ac7480-64ed-49a6-9dde-cb87b7a3a017` after initial QUEUED return: `status=claimed`, `local_batch=true`, `execution=not_started`, `chat_id=null`, `claimed_at=2026-12-31T10:29:40.813Z`.
+- Launcher states the task is preloaded into Chrome's durable local queue and may wait behind the current browser action; this is not delivery/model-start confirmation. The local copy remains valid for up to 3 days from the later of claim and schedule.
+- Active Slack root read after this status lookup contains no child `[TASK CLAIM RKB-FIOO-012]`. Therefore keep task `DISPATCHED`, do not mark `IN_PROGRESS`, do not resend/duplicate, and do not poll this job again in this window.
