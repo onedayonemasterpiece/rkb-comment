@@ -1152,3 +1152,29 @@ The pre-existing requirement therefore demanded another operation without a chan
 - Broad regression is grouped at meaningful integration/release checkpoints; focused tests remain required on each exact candidate before integration. Re-run after merge only when relevant closure/environment changes or policy requires final-tree CI.
 
 **Evaluation boundary:** this single instance does not establish a general recurring failure or prove the prompt changes improved throughput. Future reviews should inspect exact task/test inputs and actual receipts; count a hash-equivalence acceptance as evidence only when closure and policy are independently verified. Monitor subsequent repo-goal windows for unnecessary duplicate test runs and for any missed required final-tree check. Do not invent a three-window behavioral success claim from this one case.
+
+
+## Review-window addendum — 2026-12-31T12:36:47.742Z UTC
+
+Source: append-only Worklog Entry 0046. The exact Launcher/Slack window records, task candidate reconstruction, timing table and per-window evidence are preserved there. This addendum updates only existing issue/hypothesis evaluations; it does not create a new product task or change the task-executor prompt.
+
+### SIG-010 — canonical repository/project pin
+
+**Evaluation: RETAINED; 4/3 qualifying completed decision exposures.** Entry 0045 had 2/3 (cad7559c and 05b23b07). Two additional completed decisions now verify the canonical GitHub repository/default branch and DevCoveer project before tool routing: job 557d3368-6d95-4c09-8918-0a433c644f21 (RESULT Slack 1798719729.592739) and job 10129b1a-edfc-4e5c-8bc7-535d383badba (RESULT Slack 1798720307.607269). Neither made a sibling repository an implementation target; no legitimate read-only dependency inspection was blocked. The minimum exposure threshold is met. Retain the current pin; this is not a claim that all future context drift is eliminated.
+
+### SIG-011 — repeated unchanged Source Handoff recovery reads
+
+**Evaluation: RETAIN the one-line correction; 3/3 completed windows and 3/3 qualifying exposures.** The first exposure is 4eaf301d-5102-4af5-945e-0b27b0f2f1c4 (model 12:08:57.164Z–12:13:10.881Z, RESULT Slack 1798719168.825889). The second and third are 557d3368-6d95-4c09-8918-0a433c644f21 (model 12:17:21.266Z–12:22:29.807Z, RESULT Slack 1798719729.592739) and 10129b1a-edfc-4e5c-8bc7-535d383badba (model 12:26:01.883Z–12:31:56.193Z, RESULT Slack 1798720307.607269). Each began after the saved prompt change at 2026-12-31T12:07:06.290Z. The already-reconciled outcome_unknown + safe_to_start_new_side_effect=false operations were carried forward without an unchanged recovery sequence, request-key replay, retry or duplicate side effect. The 557d window recorded why no task passed both gates; the 10129 window pursued a disjoint read-only runner discriminator and found no existing GitHub Actions runner or verified task-bound DevCoveer workspace. No unsafe retry or false terminal assertion is evidenced. Retain the change at the minimum evaluation threshold; do not make a second/bundled edit and do not infer a population-wide effect.
+
+### ORG-002 / H2 — owner-requested follow-on
+
+The original ORG-002 formal evaluation remains **RESOLVED / REJECTED FOR ITS OBSERVED 3/3 SAMPLE — COUNTERARGUMENT DOMINATES**; this update does not reopen or overwrite that completed sample.
+
+The separate owner-requested follow-on received its required initial review. Historical windows 881530ec-e876-49fb-ba12-84b5d3621498 (METRIC-001 raw/source evidence advance; source SHA-256 cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95) and 5ae233d4-61a2-4208-9016-8a378771e606 (VK-001 scope correction; commit eb68d364756300a731b567e9489cdaace4a6c9e1, blob 4d685df3faae931c384ef959153a4ec2f0903f8e) are signals, not proof that a higher-value root was both safe and immediately executable but skipped. The exact historical candidate sets are incomplete; the strongest counterarguments are Main/runtime target and compatible-input ownership at those times, and the then-current separate Main writer/corpus ownership. At the present graph, MAIN-009 and EXP-004 remain blocked by unresolved Source Handoff safety and Main writer ownership; FIOO-013 remains blocked by its unresolved staging operation and lack of an evidenced runner; MAIN-008 lacks an authorized OpenCode v2.7.0 runtime; FIOO-009 remains separately owned; downstream callers remain DRAFT. The accepted Main run still has zero planned RKB queries, zero CLI searches, zero native calls and zero candidates, but that product gap does not make an unsafe/owned writer executable.
+
+The two new decision windows, 557d3368… and 10129b1a…, add **0** qualifying multi-candidate decision points. The first found no candidate passing both ownership and immediate-executability; the second selected one safe Class C runner-path investigation while the apparent A/B alternatives remained blocked or separately owned. Therefore the owner-requested follow-on assessment is **NO COMPETING EXECUTABLE CANDIDATE; INCONCLUSIVE at 0/3 qualifying decision points**. No selector prompt patch is supported. Continue only until a future timestamped decision presents at least two materially different candidates both passing the existing gates, then compare selected versus parked alternatives and verify actual downstream unlocks. Do not add Pareto language, numeric scoring, quotas or ease-first ranking.
+
+### Persistence evidence
+
+Worklog Entry 0046 was appended and read back exactly: blob 9bd7e398007ccefb2e81681f77c765590cc32556, commit 88bb7c4c84b2586ca8ed6a9e46e9c77150a0a14d. README charter remains unchanged. This ledger update and its final readback are recorded in the review closeout.
+
