@@ -1,3 +1,11 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — explicit atomic product dependencies
+
+SCREEN-001 persists the positive-only candidate registry; it is not blocked by a broad INT-001 parent. Its technical inputs are independently accepted: MAIN-009 OpenCode same-turn Main evidence; FIOO-010 standard Gemini same-turn evidence; FIOO-011 hosted Gemma same-turn evidence; EXP-002 paired calibration on the validated gold corpus; and the accepted monitor/checkpoint baseline plus METRIC-001 revalidation. EXP-004/003/005 supply the source-complete benchmark corpus/labels for EXP-002. Each input must have its own task/receipt in the one canonical registry.
+
+Keep UR-025 unchanged; preserve all original post identity/text/provenance, passage/source/page evidence and uncertainty. Only a genuinely positive, evidence-backed post enters the durable registry; negatives, uncertain and unavailable decisions remain auditable outside it. No comment-generation, owner UI or VK write. This packet is the product acceptance for SCREEN-001 only, not a parent that other tasks wait for.
+
+---
+
 ## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — persisted post-candidate registry; no comment authoring
 
 The product output is a durable, machine-readable **registry of original VK posts eligible for later comment composition**. It is not a generated-comment queue. Store each positively screened, evidence-supported post using existing candidate/SQLite/checkpoint/outbox persistence where possible. Preserve stable candidate identity/upsert deduplication, exact native owner/post IDs, permalink, full original text, attachments/references, community and timestamps, capture provenance, screening decision/reason/model provenance, actual RKB document/book/passage/source IDs, printed-page locators, excerpts, uncertainty and incomplete/abstention semantics. Negative and uncertain outcomes remain in the audit trail and do not enter the positive candidate registry.
