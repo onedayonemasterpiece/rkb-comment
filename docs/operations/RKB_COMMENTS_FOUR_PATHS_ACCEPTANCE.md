@@ -1,73 +1,77 @@
-## CURRENT OWNER CORRECTION — 2026-12-30 — three required callers; Gemini Live optional
+# RKB Comments — four required inference callers and owner-reviewed comment-draft acceptance
 
-The core product requires OpenCode native tool, standard Gemini GenerateContent native function calling and hosted Gemma GenerateContent native function calling. Each caller must independently call the single shared RKB CLI and receive actual latest-Dataset-backed PostgreSQL evidence in its own same model turn. Gemini Live is an optional audio/transcription experiment; its separate mock/live cells do not gate the core P0 or mandatory text calibration. This correction supersedes the older four-required-mode wording below.
+## CURRENT OWNER DIRECTIVE — 2026-12-31 — Gemini Live required; draft pairs in scope; VK publication gated
 
-# RKB Comments — three required callers, four mandatory acceptance cells and optional Gemini Live
+This contract supersedes the older three-caller / optional-Gemini-Live / no-comment-authoring statements in the historical material below.
 
-**Product Value Owner:** Global Driver (stable accountable role for the end-to-end user value and integrated acceptance). The temporary role holder is identified in `docs/operations/RKB_COMMENTS_HANDOFF.md`; a vacant/rotating window does not erase the value ownership.
+RKB Comments has **four mandatory screening inference callers**:
+1. OpenCode native custom tool.
+2. Standard Gemini GenerateContent native function calling.
+3. Hosted Gemma GenerateContent native function calling.
+4. Gemini Live 1 through Live Interactions v1beta WebSocket.
 
-**Component delivery owners:**
-- **PG Steward:** latest Kaggle Dataset → read-only PostgreSQL/pgvector → the single provider-neutral shared RKB CLI; owns CLI contract and evidence fidelity.
-- **Global Driver:** OpenCode native custom-tool adapter and integration of the three-required-path product outcome.
-- **FIOO:** standard Gemini/Gemma native function-call adapters through the existing shared inference-controller route. Gemini Live is optional experimental work, not a P0 text-path dependency.
-- The Value Owner resolves cross-component priorities and is accountable for all four mandatory acceptance cells. A component being DONE does not mean the overall product goal is DONE.
+Each caller independently initiates its own native tool/function call to the one provider-neutral RKB CLI when retrieval is needed. The CLI queries the latest Kaggle-mounted Dataset PostgreSQL read-only and returns real passages, source/document IDs, page locators, provenance and excerpts to that same model turn. No caller may substitute a separate retriever, mock evidence, MCP/HTTP/sidecar bridge or local database.
 
-## Product outcome
+Gemini Live is required for **both** post screening and comment-draft generation. Selected route: exact model `gemini-live-1`, Live Interactions API `v1beta` over WebSocket, discrete text input, native `function_call` / `function_result`, final model transcript extraction, then `interaction.status_update=idle` → `session.complete()` → `interaction.completed`; detach the session through the supported SDK lifecycle. Do not synthesize microphone PCM. Discard output audio without recording or playback, but account for all billable audio/transcript usage. Live model/alias/project eligibility, controller admission, quota/cost limits, usage aggregation/finalization and co-location with the Main CLI/Dataset are mandatory gates. No direct-key or controller bypass.
 
-There are three required inference callers—OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent—with four mandatory proof classes: mock and live Dataset-backed same-turn proof for OpenCode, plus independent mock and live Dataset-backed same-turn proof for each of Gemini and Gemma. Gemini Live has a distinct session/tool-call lifecycle and remains an optional experiment with two additional proof cells; neither Live cell gates P0 product acceptance.
+## Product outputs and phases
 
-OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent must each initiate their own native tool/function call. Each caller invokes the same existing shared RKB CLI directly. The CLI queries the latest Kaggle-mounted PostgreSQL Dataset read-only and returns real passages, source/document IDs, page locators, source provenance, excerpts and bibliography to that same model turn. Gemini Live may exercise the same contract as a separate optional experiment, but it is not required for the core product.
+**Output 1 — positive post-candidate registry.** SCREEN-001 persists only positive, evidence-backed original posts with exact native identity, full text, permalink, community, timestamps, capture provenance, model decision, real RKB source/passage/page evidence and uncertainty. Negative, uncertain, unavailable and abstained rows stay auditable outside the positive registry.
 
-The exact CLI request object has exactly three fields:
+**Output 2 — owner-reviewable post→comment-draft list.** For each eligible positive candidate, Gemini Live generates one proposed *supplemental comment* using the original post and actual RKB evidence. DRAFT-002 persists a deterministic, durable list of **POST → COMMENT DRAFT** pairs. Each pair carries exact post identity/permalink/original text, proposed comment, exact source/passage/printed-page locators, source provenance, model/session/invocation IDs, usage/cost, rationale, uncertainty and abstention/review status. A draft must add grounded context, not merely repeat or paraphrase the post. No reply drafts.
+
+**Next phase — owner-supervised debugging on the real corpus.** DRAFT-003 presents/reconciles the post→draft pairs against the validated real 30–50-post corpus. The owner inspects the actual pairs, records accept/revise/reject feedback, and the team fixes demonstrated prompt, model, grounding, citation, correlation or persistence defects and repeats the distinguishing checks. Closure requires explicit owner acceptance on the real corpus; a fixture/mock pass is not enough.
+
+**VK publication is not enabled by these phases.** Current screening, drafting, pair-list and owner-debug work must retain `VK writes=0`. Only after DRAFT-003 owner acceptance may a later, separately scoped task be proposed and explicitly authorized to write comments under VK posts. No automatic posting, reply generation, publication or write permission is implied by a draft PASS.
+
+## Required mock and live acceptance matrix
+
+| Caller / phase | Test boundary | Required proof | Current disposition |
+|---|---|---|---|
+| OpenCode → RKB CLI (mock) | Real OpenCode V2 runtime; fake only CLI child. | Model-originated `rkb_search`, exact three-key request, UUID correlation, fixture passage/source/locator/provenance returned to the same turn. | Technical component pass recorded in PG Lab evidence; Main integration remains separate. |
+| OpenCode → RKB CLI → Dataset (live) | Main `154177798`, latest attached Dataset, real native tool and real shared CLI. | Same-turn actual passages/source IDs/locators/provenance with correlated message/tool/CLI/run receipts. | Main /45 has a live ordinary-turn observation; MAIN-010 still owns the integrated acceptance and exact attribution/callback gaps. |
+| Standard Gemini GenerateContent → CLI (mock) | RKB-native handler/client contract; fake CLI process only. | Preserve provider-native candidate Content, one bounded tool round, exact request and invocation UUID correlation, result returned in same model turn. | Component handler/client tests passed; Main import/delivery is separate. |
+| Standard Gemini GenerateContent → CLI → Dataset (live) | Main runtime, existing shared controller, real Gemini native function call. | Actual Dataset-backed passages, per-call reservation/call/finalize/usage receipts, exact Main same-turn result. | FIOO-010 READY; no natural eligible post / zero-cost admission yet proven in latest Main receipt. |
+| Hosted Gemma GenerateContent → CLI (mock) | Same shared native handler/client contract; fake CLI process only. | Same mock proof independently for Gemma, including provider-native candidate Content and exact invocation correlation. | Component tests passed; Main import/delivery is separate. |
+| Hosted Gemma GenerateContent → CLI → Dataset (live) | Main runtime and existing controller. | Independent actual hosted-Gemma same-turn Dataset passages and controller usage/accounting. | FIOO-011 DRAFT; Main dependency delivery/runtime acceptance remains open. |
+| Gemini Live screening → CLI (mock) | Injected Live Interactions session; fake only CLI child. | Post text → native Live `function_call` → exact three-key CLI JSONL request/UUID correlation → matching `function_result` with original Live `call_id` → strict evidence-backed screening decision → idle/complete/completed → SDK `detach()`. | FIOO-007 mock handler accepted: 2 focused tests passed on PR #11 head `6602f724800dd9b223e16c89f7430b9b7b348013`; PR remains OPEN/DRAFT/UNMERGED and is not in Main. |
+| Gemini Live screening → CLI → Dataset (live) | Main kernel, one Live Interactions session, existing controller, same-process shared CLI, latest mounted Dataset PostgreSQL. | Natural ordinary post; model-originated native `rkb_search`; real passages/source IDs/page locators/provenance returned to same Live turn; final decision; exact model/session/call/CLI UUID/run IDs and complete controller usage/cost receipts. | Required P0 outcome RKB-FIOO-015; not accepted yet. Controller Live eligibility and Main co-location remain UNKNOWN until source-backed proof. |
+| Gemini Live draft generation (mock) | Injected Live session and fake CLI child only. | Candidate post + exact fixture evidence → optional/needed native `rkb_search` through the same shared CLI → one structured supplemental-comment draft with citations limited to supplied/returned evidence; reject unsupported or duplicate/empty drafts. | Required P1 outcome RKB-LIVE-001; implementation not started. |
+| Gemini Live draft generation → durable pair list (live) | Positive SCREEN-001 candidate, real RKB passages, Main Live route/controller, existing persistence. | One draft per positive candidate; deterministic `post_id → comment_draft` pair; exact post and evidence provenance; no draft for negative/uncertain/unavailable/unsupported rows; idempotent readback. | RKB-LIVE-001 → RKB-DRAFT-002; not accepted. |
+| Owner-supervised real-corpus debugging | Validated EXP-003 corpus plus EXP-005 blind labels, owner inspects the actual persisted draft-pair list. | Real post→draft pairs, factual/citation/complementarity checks, logged owner dispositions and demonstrated defect fixes; explicit owner acceptance. | RKB-DRAFT-003; required next phase, not started. |
+
+## Shared CLI and evidence contract
+
+Every CLI request object has exactly three fields:
 `{ "query": string, "source_ids": string[] | null, "invocation_id": UUID }`.
 
-The adapter generates a fresh UUID for `invocation_id` (it is not the provider's tool-call ID), writes one JSONL request, correlates the matching response by that UUID, and preserves result codec `rkb.local-search-result.v1`. Existing retrieval implementation is reused; there is one CLI and no parallel search backend.
+The adapter creates a fresh UUID for `invocation_id` (never the provider's tool-call ID), writes one JSONL request, correlates the exact response by UUID and preserves result codec `rkb.local-search-result.v1`. Every displayed citation in a screening decision or draft must be an exact subset of the actual CLI evidence returned for that invocation/candidate. Report `result_incomplete=true` or abstain when retrieval is bounded, incomplete or unsupported; do not silently upgrade incomplete evidence to positive certainty.
 
-## Acceptance matrix — four mandatory proof classes plus two optional Gemini Live cells
+## Draft-pair record contract
 
-| Path | Test/data boundary | Required proof | Current disposition |
-|---|---|---|---|
-| **1. OpenCode → RKB CLI (mock)** | Real OpenCode V2 runtime and native custom tool; fake only the CLI child-process boundary. No PostgreSQL or Dataset is needed. | OpenCode discovers `rkb_search`; a model-originated call sends the exact three-field JSONL request; the fake child returns the correlated golden fixture; passage ID, source ID, locator, provenance and verbatim excerpt reach the same OpenCode tool/model turn. | **TECHNICAL PASS — Kaggle PG Lab v25.** Two real OpenCode model turns executed; the mock turn asserted exactly `query`, `source_ids`, `invocation_id` and returned the fixture in the same turn. Global Driver sponsor readback/integration acceptance pending. |
-| **2. OpenCode → RKB CLI → PostgreSQL** | Same native OpenCode tool and the actual PG Lab Kaggle runtime with the latest Dataset mounted. No fake search result. | A real model-originated OpenCode call starts the existing shared CLI, runs read-only retrieval against PostgreSQL, and returns real passage/source IDs, locators and provenance to that same turn. Preserve per-query incompleteness honestly. | **TECHNICAL PASS — Kaggle PG Lab v25.** Live same-turn OpenCode call returned 3 real passages from `zigomaro/rkb-pg-checkpoints` / PostgreSQL 17.11 / pgvector. Global Driver sponsor readback/integration acceptance pending; `result_incomplete=true` / bounded-recall limitation remains. |
-| **3. Gemini/Gemma → RKB CLI (mock)** | Native Gemini and hosted Gemma function-call handlers; fake only the CLI child-process boundary. No provider inference or PostgreSQL is needed for this mock test. | Both handler paths preserve the original provider function-call/candidate context, issue the exact three-field CLI request with UUID correlation, and return the fixture as the function response to the same turn. | **MOCK ADAPTER DONE, integration open.** RKB-FIOO-003 has a passing focused suite; PR #8 remains open/unmerged. |
-| **4. Gemini/Gemma → RKB CLI → PostgreSQL** | Actual Gemini and hosted Gemma function calling through the existing shared controller; real shared CLI and latest Kaggle PG Dataset. | Each provider independently makes a model-originated function call and receives actual PostgreSQL-backed passages/source IDs/locators/provenance in that same turn. Record controller reservation/accounting and exact query/response receipts. | **OPEN.** RKB-FIOO-001 owns the provider/controller path; no live same-turn Dataset-backed calls are accepted yet. |
-| **5. OPTIONAL — Gemini Live → RKB CLI (mock)** | Mock only the Live SDK/session boundary and fake only the CLI child; send the post as text, not synthetic mic audio. Drain generated audio chunks into a discard sink. | A Live model/session toolCall is captured; the handler sends the exact three-field CLI request with fresh UUID correlation, returns the fixture as the matching Live function response, and the final decision/evidence returns to the same Live turn. No real provider/network or PostgreSQL. | **OPEN — architecture/design investigation RKB-FIOO-006.** Official docs support text input and manual function calling; product adapter/test is not yet implemented. |
-| **6. OPTIONAL — Gemini Live → RKB CLI → PostgreSQL/Dataset (live)** | Actual gemini-live-1 Live session through the existing shared controller, same native handler/CLI context, and latest Dataset-mounted PostgreSQL inside Kaggle. No fake search result or local DB. | The Live model independently originates the RKB function call for a candidate post; the same CLI queries the mounted Dataset read-only; actual passage/source IDs, locators, excerpts and provenance return in the same Live turn. Capture model/session/tool/invocation IDs and controller usage/accounting. Audio output is drained/discarded, not recorded or played. | **OPEN.** Requires FIOO-006 design, mock adapter, live controller eligibility/accounting and actual Dataset-backed same-turn proof. No provider send until the existing controller authorizes this exact model route. |
+The minimum persisted record binds:
+- exact stable positive candidate ID and native `owner_id/post_id`, permalink, community, published/captured timestamps, full original text and its content hash;
+- one supplemental `comment_draft` string, or explicit abstention (never a fabricated placeholder);
+- exact RKB query/CLI invocation, document/book/source/passage IDs, printed page/locator, excerpt and provenance used by the draft;
+- provider/model, Live interaction/session/tool-call IDs, invocation UUID, controller usage/cost and output provenance;
+- concise grounded rationale, uncertainty/partial-retrieval flags and `needs_owner_review` disposition.
+
+One positive parent post maps to at most one current draft pair in the list. Re-observation must be idempotent. No reply text, reply-opportunity selection, VK publication or automatic posting is part of this acceptance.
+
+## Main-runtime, calibration and safety gates
+
+- One production runtime: Kaggle Main `154177798` by default; PG Lab `155273942` remains a component/debug baseline. Latest attached Dataset PostgreSQL is queried read-only by the existing shared CLI.
+- EXP-004 → EXP-003 → EXP-005 produce, validate and label the 30–50 original-post corpus. EXP-001 remains the frozen original three-text-caller protocol; EXP-007 extends it to required fourth caller Gemini Live; EXP-002 performs paired four-caller screening calibration on the same verified corpus.
+- SCREEN-001, LIVE-001, DRAFT-002 and DRAFT-003 each own distinct outputs/acceptance. Do not collapse caller proof, candidate persistence, draft generation, pair-list persistence or owner acceptance into one status.
+- Gemini, Gemma and Gemini Live use the existing shared inference controller and its configured quota/accounting policy. No direct keys, secret output, new limiter/controller, unapproved paid route or reservation probes.
+- Read-only DB/Dataset: DB/SQL writes = 0. VK post/comment/reply writes = 0 throughout current draft and owner-debug phase. Audio is not stored or played. No merge/deploy or mock PASS is a substitute for same-turn Main/Kaggle evidence.
+- Preserve UR-025 exactly: `decision=keep`; `history_relevance=strong`; `historical_anchor=strong`; `regional_relevance=explicit/implicit/comparison`; `commentability=high`; `media_unverified=false`.
 
 ## Completion rule
 
-The core product outcome is accepted only when the four mandatory proof classes above pass across the three required callers on the same accepted shared-CLI contract, with live calls using the actual latest mounted Dataset. Gemini and Gemma live receipts must be independent and provider-specific. Optional Gemini Live cells 5–6 may be completed separately and do not gate core acceptance. Mock success validates the adapter boundary only; it is not live retrieval acceptance. Backend PG/CLI success validates the data/search layer only; it is not model-originated tool-call acceptance. An outer process exit or response-line count cannot replace per-invocation status/evidence validation.
+Current core product acceptance requires: all four independent Main screening callers with their separate mock/live evidence; validated 30–50-post corpus and blind labels; four-caller paired calibration; positive candidate registry; durable owner-reviewable post→comment-draft pairs; DRAFT-003 owner-supervised debugging on that actual corpus and explicit owner acceptance; at least two consecutive normal integrated Main cycles with same-run outputs/checkpoints, correct denominators and idempotent outputs. VK writes remain zero. Any later real VK comment publication requires a new separately authorized phase after owner acceptance.
 
-For every live result, retain the exact model/provider, kernel/version/run identity, request and response bytes/hashes, invocation UUID, passage IDs, source/document IDs, locators, provenance, excerpts and per-query completeness. Report `result_incomplete=true` when the shared CLI reports bounded/incomplete retrieval.
-
-## Architecture and safety
-
-- Gemini Live is an optional additional experiment, initially targeting gemini-live-1. It is not a required text-path caller or P0 prerequisite. If run, its official API accepts text input and native function calling; send each post as text. Do not synthesize microphone PCM unless a reproducible SDK/API incompatibility defeats the documented text-input path. If AUDIO output is configured, drain it to a discard sink rather than recording or playing it.
-
-- OpenCode uses its native V2 custom-tool/plugin API; Gemini and Gemma use their native function-calling APIs.
-- All three invoke the same provider-neutral shared CLI directly.
-- No MCP, MCP server, MCP stdio, HTTP/sidecar bridge, copied CLI, forked search engine, production mock flag, parallel limiter/controller, retry/cache/queue infrastructure or local PostgreSQL/BGE replica.
-- Live PostgreSQL stays in Kaggle compute, opened directly from the attached Dataset. SQL remains read-only. Do not download the multi-gigabyte Dataset to DevCoveer.
-- Gemini/Gemma inference must continue through the existing shared controller and its current quota/accounting policy. Do not inspect or disclose raw credential values, add keys, bypass limits, or route outside the approved controller.
-- VK writes/posts/comments/replies remain zero. No PR merge, deployment or product-goal closure follows from a mock test.
-
-## Verified baseline at this specification update
-
-- **PG/CLI backend:** RKB-PG-001 is accepted for Dataset-direct read-only PostgreSQL/shared-CLI multi-query execution. PG Lab kernel `155273942`, v24 Notebook SHA-256 `ae67bab92984559443847bd0fa092ff5d3d81cc718c1bce8b80e8d919e227b6c`; 3 correlated RU/DE/EN queries returned 9 real passages, with request/response/aggregate receipts. Each per-query result still reports `result_incomplete=true` / `bounded_candidate_fusion_unverified`; this is not exhaustive-recall acceptance.
-- **OpenCode runtime:** Main monitor v37 source SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95` already installs OpenCode V2 inside Kaggle and runs it there. Historical v33 evidence records 39 real inference attempts: 37 `inference_ok`, one timeout, one invalid JSON. No native RKB custom tool result was recorded.
-- **OpenCode source gap:** Main v37 defines an RKB search binder, but `RKB_LOCAL_SEARCH` remains `None`; its OpenCode runtime installs v2 and uses `opencode run --standalone`, but no native RKB custom tool is registered.
-- **Gemini/Gemma mock:** RKB-FIOO-003 focused test `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings` passed 5 tests; PR #8 is open/unmerged. This is mock-first adapter evidence, not live provider acceptance.
-- **Correct Kaggle route:** Use the official DevCoveer `kaggle_cli` with project selector `rkb-comment` and profile/user `zigomaro`; do not use `regional-knowledge-base` as the selector for RKB Comments operations. Kaggle MCP `kernels.get` denial is unrelated and is not the execution route.
-
-## Immediate execution sequence
-
-1. **Done technically in PG Lab v25:** native OpenCode V2 tool implementation and fixture-backed fake-child same-turn test. Exact V2 API: `Plugin.define({ id, setup(ctx) })` plus `ctx.tool.transform(editor => editor.add(...))`; no V1 tool-map API.
-2. **Done technically in PG Lab v25:** same native tool against the actual shared CLI and latest Dataset-mounted PostgreSQL, with real same-turn passages and correlated invocation UUID.
-3. **Existing mock proof:** Gemini/Gemma focused adapter suite passed 5 tests; FIOO owns the live integration and common controller route.
-4. **Remaining:** execute standard Gemini and Gemma live native function-call paths through the existing shared controller against the same CLI/PG runtime, with separate per-provider invocation/accounting receipts.
-5. **Optional Gemini Live experiment:** only after the three required paths work, optionally implement/mock the native Live session/tool-call handler and run a separately eligible gemini-live-1 Dataset-backed same-turn call through the existing controller and same CLI. FIOO-006/007 and RKB-LIVE-001 are optional and do not gate the core product.
-6. The Global Driver Value Owner independently reviews all required inference evidence and accepts the core outcome only after the four mandatory proof classes pass. Main monitor/crawler freshness remains a separate Global Driver responsibility tracked by RKB-MAIN-005.
-
+## Historical component receipts (evidence only; older scope text below does not define current requirements)
 
 ## Additional execution evidence — 2026-12-29 — PG Lab kernel v25
 
