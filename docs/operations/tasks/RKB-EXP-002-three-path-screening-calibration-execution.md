@@ -1,11 +1,17 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — one task per live caller
+
+The paired calibration task is an experiment on the same validated corpus, not an integration parent. It begins only after the corpus/label artefacts are pinned and each independent caller task has already proved its own same-turn return. MAIN-009, FIOO-010 and FIOO-011 remain separate deliverables and their receipts must not be collapsed into a combined acceptance. This task does not dispatch, repair or hold those caller implementations.
+
+---
+
 # RKB-EXP-002 — Execute paired three-path screening calibration in the selected Kaggle runtime
 
 **Task ID:** RKB-EXP-002  
 **Problem Key:** screening.three-path-live-calibration  
 **Task type:** RUNTIME_DELIVERY / P1  
-**Status:** DRAFT — not dispatchable until a Main-produced corpus is captured and validated, EXP-001's protocol is frozen, EXP-005 has applied and independently read back the blind gold labels on that exact corpus, INT-001 is accepted, and all three required live same-turn callers are accepted.  
+**Status:** DRAFT — not dispatchable until the Main-produced corpus is captured and validated, EXP-001's protocol is frozen, EXP-005 has applied and independently read back blind gold labels on that exact corpus, and all three individual caller tasks (MAIN-009, FIOO-010, FIOO-011) have separate accepted same-turn results. No INT-001 parent acceptance is required.  
 **Role sponsor:** FQO  
-**Dependencies:** RKB-EXP-004 (Main pre-filter capture) → RKB-EXP-003 (source-continuity and corpus validation); RKB-EXP-001 (frozen admission, label taxonomy/adjudication method and paired protocol); RKB-EXP-005 (two-reviewer gold-label artifact and third-review adjudication on the exact EXP-003 corpus); RKB-INT-001 (Main integrated Dataset/PG/shared CLI/monitor); RKB-FIOO-008 (live Gemini and hosted Gemma through the existing shared controller); accepted OpenCode native same-turn Main path; current controller policy and budgets.
+**Dependencies:** RKB-EXP-004 → RKB-EXP-003 (source-complete Main capture and corpus/sequence validation); RKB-EXP-001 (frozen admission, label taxonomy/adjudication method and paired protocol); RKB-EXP-005 (two-reviewer gold-label artifact and third-review adjudication on the exact EXP-003 corpus); RKB-MAIN-009 (accepted OpenCode same-turn Main result); RKB-FIOO-010 (accepted standard Gemini same-turn Main result); RKB-FIOO-011 (accepted hosted Gemma same-turn Main result); current controller policy and zero-cost budgets. No umbrella INT-001 or combined FIOO-008 dependency.
 
 ## Outcome
 
