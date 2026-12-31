@@ -1,6 +1,6 @@
 # RKB Comments — complete task decomposition and execution map
 
-**Snapshot:** 2026-12-31, evidence cut 01:11:37Z  
+**Snapshot:** 2026-12-31, evidence cut 02:14:08Z  
 **Canonical repository/ref:** onedayonemasterpiece/rkb-comment / main  
 **Main snapshot commit:** 4d062fe6a1e941f1638cd0ad558eafa585e612a6  
 **Active coordination root:** Slack C0C8RT9JB2P / 1798653918.246599
@@ -119,7 +119,7 @@ Core critical path: INT-001/Main release → OpenCode real same-turn call + FIOO
 | RKB-FIOO-005 | BLOCKED (registry) | FIOO | Main handler/CLI/controller topology qualification. The currently stated blocker is INT-001 same-run acceptance/release, not an external permission denial; status semantics need FIOO sponsor review under AGENTS. No new transport/controller. |
 | RKB-FIOO-006 | DONE | FIOO | Gemini Live optional architecture investigation. Not required core text caller. |
 | RKB-OPS-001 | DONE | Global Driver | Launcher scoped source-handoff execution support is accepted; no repeated coordination infrastructure. |
-| RKB-EXP-001 | BLOCKED (registry) | FQO | Frozen three-path paired protocol and denominator design. Live execution awaits source-complete 30–50 corpus and all required callers. Blocker is product dependency, not owner-export gate; status semantics need FQO review. |
+| RKB-EXP-001 | DONE (protocol) | FQO | Frozen three-caller protocol, blind gold-label method, pre-filter denominator/continuity contract, generation accounting, paired statistics, metrics/guardrails and stop rule sponsor-accepted. Live corpus and paired execution remain downstream in EXP-004→EXP-003→EXP-005 and EXP-002; no live quality result is claimed. |
 | RKB-EXP-003 | BLOCKED (registry) | FQO | Validate/pin pre-filter 30–50 consecutive originals and source-native cursor/page continuity. Current denominator 0/30–50; owner-export requirement is superseded. Depends on EXP-004. |
 | RKB-EXP-004 | DRAFT | FQO | Main Notebook capture source-complete pre-filter sequence, using EXP-006 fixture. Only after INT-001 terminal acceptance releases Main writer. |
 | RKB-EXP-006 | DONE | FQO | 35 synthetic row fixture + test accepted. Supporting test fixture only, not a real corpus or producer capture. |
