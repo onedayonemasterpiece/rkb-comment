@@ -1,6 +1,6 @@
 ## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — FIOO-005 proceeds independently
 
-**Current status: READY / INVESTIGATION / P0.** No Main writer reservation or provider operation is needed for this read-only source-topology result.
+**Current status: DONE / INVESTIGATION / P0 (source-topology investigation only; live Main/provider acceptance remains in FIOO-010 and FIOO-011).** No Main writer reservation or provider operation is needed for this read-only source-topology result.
 
 FIOO-005 is a read-only `INVESTIGATION / P0` and is **not gated by RKB-INT-001**, which is superseded. Its achievable output is a source-pinned topology/compatibility matrix for the existing standard Gemini and hosted-Gemma handlers, GoogleAIClient/SecretsProvider, strict shared controller, shared RKB CLI and Dataset-bearing Main runtime. The matrix must name exact source paths/SHAs, import/call boundaries, same-process feasibility, existing test coverage, unresolved runtime facts and the smallest safe next acceptance action. A topology diagram or static analysis alone is not runtime acceptance.
 
