@@ -2,7 +2,7 @@ CURRENT OVERRIDE — 2026-12-31T19:20Z — FIOO-017 DONE; EXP-004 Main candidate
 
 ## Active coordination and role ownership
 - Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`.
-- Global Driver: prior holder `de02a8d8-2be5-4301-9fbf-95339add36f5` START `1798743910.573029`, last substantive role heartbeat `1798744189.218969`. At next arrival timestamp `1798744728.510759`, the last heartbeat was 539.29 seconds old; the later `1798744669.114459` message was EXP-004 task progress, not the role holder's heartbeat. Window `ffe31e5e-bbe9-4e9f-a4a3-17f2af44d365` took Global Driver only at Slack `1798744766.072659` and relinquished it without successor in RESULT `1798744810.000000`.
+- Global Driver: prior holder `de02a8d8-2be5-4301-9fbf-95339add36f5` START `1798743910.573029`, last substantive role heartbeat `1798744189.218969`. At next arrival timestamp `1798744728.510759`, the last heartbeat was 539.29 seconds old; the later `1798744669.114459` message was EXP-004 task progress, not the role holder's heartbeat. Window `ffe31e5e-bbe9-4e9f-a4a3-17f2af44d365` took Global Driver only at Slack `1798744766.072659` and relinquished it without successor in RESULT `1798744847.711569`.
 - FIOO sponsor: same window took FIOO only at `1798744568.613619` after prior explicit relinquish `1798743214.094739`; relinquished without successor at RESULT `1798744728.510759`.
 - PG Steward remains unheld since explicit relinquish `1798732281.329289`; FQO remains unheld since `1798726840.318779`. No role is currently claimed by this window. Next arriving window must re-audit each role independently; do not bundle takeovers.
 - The FIOO-017 source child was task-only: claim `1798744082.602039`, CHANGE RESULT `1798744401.214209`; it did not hold FIOO sponsor or Main.
