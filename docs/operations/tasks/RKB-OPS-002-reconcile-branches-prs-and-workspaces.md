@@ -4,7 +4,7 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — fresh Launcher job queued; model execution has not yet started.  
+**Status:** DISPATCHED — Launcher locally claimed/preloaded the fresh job; delivery and model execution have not yet started.  
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
@@ -134,5 +134,6 @@ A window that only inventories branches is progress, not DONE. Continue the same
 - device: `desktop` / Маяк
 - created_at: `2026-12-31T10:01:36.410Z`
 - immediate receipt: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`.
+- latest status lookup: `CLAIMED`, `local_batch=true`, `execution=not_started`, `chat_id=null`, `chat_url=null`; the job is preloaded into Chrome's durable local queue and may wait behind an existing browser action. This is not a delivery or task-claim confirmation. Do not retry or create a duplicate.
 - The new prompt reads the current active Slack root `1798653918.246599` and applies task-scoped ownership: MAIN-009 owns PG-006/008, MAIN-010 owns MAIN-004/008, FIOO-010/011 own the contributions in their packets, and EXP-004 owns its Notebook change. OPS-002 may only merge accepted slices with no other packet owner; task-owned refs are recorded KEEP ACTIVE and left untouched.
 - A queued Launcher receipt is not a child task claim or project execution. Do not duplicate while this exact job remains queued/claimed/uncertain. Update the registry/packet to IN_PROGRESS only after a task-specific claim is confirmed.
