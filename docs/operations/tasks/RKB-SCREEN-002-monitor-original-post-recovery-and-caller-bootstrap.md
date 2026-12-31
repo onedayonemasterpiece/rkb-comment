@@ -1,0 +1,76 @@
+# RKB-SCREEN-002 — Recover captured originals and bootstrap independent screening callers
+
+**Task ID:** RKB-SCREEN-002  
+**Problem Key:** screening.monitor-original-post-recovery-and-caller-bootstrap  
+**Task type:** INVESTIGATION / P0  
+**Status:** READY — Main v48 is terminal and its exact monitor outputs are available; the SQLite full-text/schema readback and replay manifest have not yet been accepted.  
+**Role sponsor:** Global Driver; FQO review  
+**Target:** Main Kaggle kernel 154177798, latest published output of `zigomaro/rkb-vk-comments-monitor/48`, and Dataset `zigomaro/rkb-pg-checkpoints` (read-only).  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Owner-visible result
+
+Recover one or more exact, real, source-native original VK posts already acquired by the Main monitor, with full original text and traceable provenance, and make the same raw input independently available to each of the four required screening callers. The input must not need a prior positive decision from OpenCode or any other caller. Each caller produces its own correlated decision and RKB-evidence result; only the applicable positive/UR-025/useful-evidence outcome may be promoted by SCREEN-001.
+
+This task is a read-only recovery and input-contract qualification. It does not send model/provider requests, change the Notebook, run Kaggle, read VK again, alter SQLite/PostgreSQL/Dataset, or publish anything.
+
+## Why this task exists — source-backed v48 facts
+
+Main v48 is terminal COMPLETE. Its inner run is `rkb-vk-monitor-20261231T192404Z`. The same-run output readback recorded:
+
+- `run-receipt.json`: 30,709 bytes; SHA-256 `e6bb4d82004fb93dbabecb1154328715e1f0dd4d71ac0a99f87cfae2766f3063`.
+- `triage-audit.json`: 104,007 bytes; SHA-256 `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`.
+- `checkpoint-integrity.json`: 396 bytes; SHA-256 `3f27a42038e979626190700cee409d97b3e61a0c2af3d571d78c0e0656f20998`.
+- `rkb-vk-comments-monitor.log`: 24,035 bytes; SHA-256 `ee025b41807f191e2dd310ecde77b03db9cfbcbe36656f4d48d48cb6ba846c7c`.
+- The audit contains **28 monitored post rows, all classified `review`**, plus 20 source samples (1 include, 15 review, 4 exclude). The monitor scanned 14 communities and 14 profiles. `candidate_count=0`.
+- The output inventory includes `vk-monitor.sqlite3`; its integrity manifest reports a working SQLite output of 3,194,880 bytes. Its independently verified byte count/SHA and row contents remain UNKNOWN here; the earlier read path was denied as `secret_path` and was not bypassed.
+- Same-run Main PostgreSQL 17.11 opened with `default_transaction_read_only=true`, TCP disabled and DB/Dataset mutations 0. The shared RKB CLI returned 9 passage evidence items from one Dataset source UUID across 3 queries; its result remained `partial` / `bounded_candidate_fusion_unverified`. This proves RKB historical evidence access, not that Dataset contains VK originals.
+- The 30–50-post EXP-004 benchmark target owner `-128773382` / title `Это Кёниг, детка!` and its sequence artifact were absent from the v48 audit. The existing pre-filter callback only runs on the first page when that exact owner is fetched. `Portfolio.sources(28)` selects 28 included sources, alternating 14 communities and 14 profiles; the v48 output did not persist the complete selected owner-ID list. Therefore whether the target source was outside the selected batch or was not in the included source set remains UNKNOWN.
+
+**Interpretation:** `candidate_count=0` is a zero-positive-screening result, not a zero-acquisition result. The v48 monitor demonstrably acquired 28 posts. The next question is whether their full original text and identity/provenance are recoverable from SQLite, existing audit/outbox records or another already-supported persisted output. Do not report “no natural posts” from a zero candidate count.
+
+## Required work — recover inputs before declaring them absent
+
+1. Reconcile only the exact terminal v48 output. Use the official Kaggle CLI for Main kernel `154177798`; if the prior read-only copy is not accessible to this task, download version `48` again into a new task-owned scratch directory using `kernels output -p <scratch> zigomaro/rkb-vk-comments-monitor/48`. Confirm terminal COMPLETE and record every output filename, byte count and SHA-256. Do not use the protected EXP-004 handoff `handoff:src_14d45bf1d24bf8e332c8aadc` for any purpose.
+2. Parse the exact v48 `run-receipt.json`, `triage-audit.json`, `preview-outbox.json` (if present), OpenCode receipts, log and `checkpoint-integrity.json`. Build a stage-by-stage denominator: sources configured/selected/polled, pages fetched, raw posts acquired, full-text records, post-level audit decisions, per-caller attempts/results, RKB evidence requests/results, positive candidates and abstentions. Preserve the 28 v48 source rows and their exact reason/status; do not rewrite `review` into positive.
+3. Open `vk-monitor.sqlite3` in strict read-only mode only (SQLite URI `mode=ro&immutable=1`, plus `PRAGMA query_only=ON`). First record file size, SHA-256, `PRAGMA integrity_check`, table/index names and `sqlite_master` DDL. Then query only the relevant existing source, wall/post, candidate, audit, outbox, lease/cursor and checkpoint tables. Identify which rows carry:
+   - native `owner_id` and `post_id` (stable idempotency key);
+   - complete unmodified original text (not a snippet/title only);
+   - permalink and original publication timestamp;
+   - source/community identity, capture timestamp and acquisition/run/page/cursor provenance;
+   - attachment/reference metadata and media-verification state;
+   - per-caller screening state/error, RKB evidence linkage and existing outbox status.
+   Never print session/token/secret/config values. Do not perform a write, schema repair, vacuum, checkpoint, WAL checkpoint, migration or mutation disguised as inspection.
+4. Inventory previous already-terminal Main runs only where required to recover existing full originals; record each exact version/run ID and artifact digest. Do not read an active run's outputs or launch a replacement Main run to acquire input. Deduplicate using the existing native key `(owner_id, post_id)`, preserving first-capture provenance and later observation history.
+5. Inspect the latest Dataset schema through the existing shared RKB CLI and read-only PostgreSQL session. Use `BEGIN READ ONLY` / the configured read-only transaction and `information_schema` queries for candidate post/source tables and columns. Determine with actual table/row evidence whether the Dataset contains VK originals or only historical books/passages. Do not assume Dataset is the monitor-post store; do not create a second DB connection, new CLI, new MCP/HTTP bridge, local Dataset copy or DB/Dataset write.
+6. If one or more complete source-native originals are recoverable, write a compact task-local `screening-input-manifest.json` with run/version, artifact hashes, native key, source/permalink, original-text hash, text availability, timestamps, attachment refs and capture provenance. Keep the actual original available through its existing persisted source record; do not add a permanent queue/table or copy a new long-lived corpus unless a demonstrated schema defect requires a follow-up task. The manifest is a replay/readback locator, not a new source of truth.
+7. Specify and verify the shared caller-input contract: the same genuine original post can be submitted independently to OpenCode, standard Gemini, hosted Gemma and Gemini Live. Each caller records its own `PASS / REVIEW / EXCLUDE / UNAVAILABLE`, model/path/invocation IDs, rationale and exact RKB CLI evidence. A caller's unavailable/error/review outcome must not erase the raw post or prevent the other independent callers from receiving it. No caller needs another caller's positive verdict as an admission prerequisite.
+8. Preserve UR-025 exactly for each caller's own positive decision: `decision=keep`; `history_relevance=strong`; `historical_anchor=strong`; `regional_relevance=explicit/implicit/comparison`; `commentability=high`; `media_unverified=false`. A post is not promoted because it is merely available or because one model says keep: the exact acceptance policy and genuinely useful RKB evidence remain mandatory.
+9. Keep benchmark source selection separate. Do not hardcode `-128773382`, change the 28-source selector, force a source into a batch, issue another VK request or bypass DB/portfolio guards in this task. Record a precise separate benchmark-source selection gap only if the existing persisted source registry proves it. EXP-004 owns its benchmark task and writer lifecycle; this packet must not enter or mutate that handoff.
+
+## If originals cannot be recovered
+
+“No posts” is an admissible conclusion only if every configured source poll and source page in the examined terminal run(s) is accounted for and there are zero raw post rows, zero full-text records, zero audit/outbox originals and zero recoverable originals across the examined SQLite/checkpoint/output artifacts. The v48 result already disproves that condition at the acquisition stage: 28 monitored post rows exist.
+
+If the 28 posts exist but complete original text/provenance is not persisted, trace the existing Main acquisition path and the actual SQLite schema to locate the first missing persistence edge. Return a proposed minimal follow-up implementation task that reuses the current SQLite/checkpoint/outbox contract. Do not implement that source change here and do not add a new table/queue unless the current schema is proven insufficient and a separate packet justifies it.
+
+If complete originals exist but all decisions are `review`, distinguish caller unavailable, no useful RKB evidence, insufficient confidence, and genuine negative screen. These are different outcomes and must not be summarized as “no input”. A missing Gemini zero-cost reservation is an independent send-authorization block, not a source-acquisition failure.
+
+## Acceptance
+
+- Exact v48 (and any prior examined terminal run) output artifact inventory with filenames, byte counts and SHA-256; official run/version/status.
+- Independently computed SQLite file size/SHA-256 and `integrity_check`; safe read-only table/DDL inventory and counts.
+- Row-level trace from each recovered original to native source ID, full text, permalink, timestamps, capture provenance and any caller/audit/outbox state.
+- A task-local input manifest containing at least one complete real original when any such record is recoverable; otherwise an exact, code/schema-backed missing-edge finding and proposed narrowly scoped implementation packet.
+- Dataset schema evidence distinguishing VK post records from historical RKB book/passages; read-only transaction proof.
+- Explicit classification of the zero-candidate state by stage. It must not be called zero posts when monitor acquisition rows exist.
+- Independent caller replay contract with no prior-positive prerequisite and no input loss on per-caller `UNAVAILABLE`.
+- Side effects: provider calls/reservations 0; VK reads/writes 0; Notebook/Kaggle push/run 0; PostgreSQL/SQL/DB/Dataset writes 0; source/Notebook changes 0; PR/merge/deployment 0.
+
+## Stop conditions
+
+Stop before touching the target if the exact v48 run is not terminal, the artifact digest does not match the recorded run, a protected path/handoff would have to be entered, or the only available route would bypass a read-only/secret-path policy. Preserve the exact UNKNOWN and continue only on a separately authorized, non-overlapping read path. No second Main writer, no duplicate run, no paid inference, no synthetic post, no direct API key, no provider reservation, no VK API call, no schema mutation.
+
+## Lifecycle / integration
+
+SCREEN-002 supplies source-native input availability and recovery evidence to MAIN-010, FIOO-010/011/015 and SCREEN-001. It does not own those callers' runtime, zero-cost/controller, same-turn or model-quality acceptance. MAIN-010 and each FIOO task must independently screen the same recovered real original; SCREEN-001 alone promotes positive evidence-backed candidates. EXP-004/003/005/002 remain the separate 30–50-post benchmark path and cannot block the operational first pairs.
