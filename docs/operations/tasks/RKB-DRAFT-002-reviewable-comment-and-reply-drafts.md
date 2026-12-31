@@ -17,7 +17,7 @@ This directive supersedes the older SUPERSEDED / ChatGPT-out-of-scope / reply-dr
 **Status:** DRAFT — depends on SCREEN-001's positive candidate records and LIVE-001's accepted Gemini Live draft output.  
 **Role sponsor:** Global Driver / Product Value Owner  
 **Dependencies:** RKB-SCREEN-001 (positive candidate with exact original post identity and RKB evidence); RKB-LIVE-001 (supplemental-comment draft plus exact provenance); MAIN-009 persistence/checkpoint baseline.  
-**Related later phase:** RKB-DRAFT-003 owner-supervised real-pair debugging; RKB-VK-003 owner-approved comment publication.  
+**Related later phase:** RKB-DRAFT-003 one-time pipeline commissioning; RKB-VK-003 autonomous comment publication after go-live.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Owner-visible result
