@@ -4,7 +4,7 @@
 
 - **Task ID:** RKB-MAIN-008
 - **Problem Key:** `inference.opencode.native-tool-turn-model-correlation`
-- **Status:** READY
+- **Status:** DISPATCHED — attempt #1. Request `rkb-main008-opencode-turn-attribution-20261231T0208CET-7f4a1b6c`; Launcher job `8b19d013-e3cd-400f-a98b-4715fe39f7cf`, chat `6b35a0d8-c2f8-83eb-9b30-2ec081278f97`, delivery SENT, model started `2026-12-31T00:25:11.530Z`, execution=started. Task-specific claim / CHANGE START not yet confirmed; do not enter the child handoff or overlap its two authorized paths.
 - **Type / priority:** SUPPORTING_CODE / P0
 - **Sponsor:** Global Driver (OpenCode/Main integration); FIOO is the downstream consumer through RKB-FIOO-009.
 - **Dependency:** RKB-MAIN-004 (DONE; native OpenCode `rkb_search` adapter).
