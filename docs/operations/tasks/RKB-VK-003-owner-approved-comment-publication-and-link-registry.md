@@ -1,69 +1,94 @@
-# RKB-VK-003 — Publish owner-approved supplemental comments and persist live links
+# RKB-VK-003 — Autonomous publication of grounded historical comments and link reporting
 
 **Task ID:** RKB-VK-003  
-**Problem Key:** vk.comment.publish.owner-approved-draft-and-link  
+**Problem Key:** vk.comment.autonomous-publish-and-link-registry  
 **Task type:** NOTEBOOK_CODE / P1  
 **Priority:** P1  
-**Status:** DRAFT — not dispatchable until DRAFT-003 records explicit owner acceptance on the real live POST→COMMENT-DRAFT corpus, EXP-002 screening calibration is accepted, and the owner enables publication.  
+**Status:** DRAFT — publication is disabled until the single DRAFT-003 pipeline-commissioning acceptance and owner go-live enablement are recorded.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** RKB-DRAFT-003 explicit owner acceptance; RKB-DRAFT-002 durable current pair list; RKB-LIVE-001 accepted draft generator; RKB-SCREEN-001 exact positive candidate/post identity; EXP-002 accepted four-caller screening benchmark; existing authorized VK write route and credentials/controller policy (without reading or exposing raw secrets).  
+**Dependencies:** DRAFT-003 explicit one-time pipeline acceptance; DRAFT-002 durable POST→COMMENT-DRAFT pair persistence; LIVE-001 Gemini Live draft generator; SCREEN-001 exact positive candidate/post identity; FIOO-015 Live path accepted; EXP-002 four-caller screening calibration; existing authorized VK write route and shared policy/controller.  
 **Target:** one integrated Main runtime `154177798`; use the already supported VK client/adapter path, no new bridge or service.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Outcome
 
-After the owner approves the real POST→COMMENT-DRAFT pairs across the iterative DRAFT-003 phase and explicitly enables this publication phase, RKB writes the approved supplemental comment under the exact original VK post. It updates the same pair registry so the owner can inspect both the original post and the actual posted comment, including a direct clickable link to the live VK comment.
+After one-time commissioning has demonstrated that the pipeline reliably selects commentable posts and writes good historical-context comments, the owner enables autonomous production mode once. From then on, the normal scheduled monitor/crawler cycles publish each eligible comment automatically under its exact original VK post. There is no per-pair approval queue and no requirement for the owner to approve each generated comment.
 
-The lifecycle is:
+The standard production cycle is:
 
-`fresh monitored post → filter/screen → useful RKB evidence → draft pair → owner review/iterations → owner acceptance → VK comment write → published comment ID + URL on same pair`.
+`scheduled source sweep → fresh posts from expanding source set → filter/screen → useful RKB evidence → Gemini Live historical comment → automated quality/grounding guards → VK comment write → durable POST→PUBLISHED-COMMENT report with direct URL`.
 
-No publication is performed during screening, draft generation, pair persistence or owner-debug iterations.
+The same durable pair record retains the original post and final comment. The reporting artifact lets the owner inspect the exact post/comment pair and click directly to the live VK comment.
 
-## Pre-write gates
+## One-time go-live gate
 
-Before any VK write:
-- DRAFT-003 has an explicit, recorded owner acceptance tied to the accepted pair-list/corpus revision and Main checkpoint/hash.
-- The owner explicitly enables VK-003 publication mode for the approved set/batch. DRAFT acceptance alone does not silently enable writes.
-- The source post remains positive and eligible; exact `owner_id/post_id`, permalink and candidate identity are re-read from the current pair record.
-- The exact draft revision approved by the owner is the text to be published; if the draft changes after approval, approval is invalidated and must be renewed.
-- The current authorized VK comment-write capability, scopes and supported existing adapter are proven; do not use alternate API routes, direct tokens or secret output. Respect rate limits and existing item-local failure handling.
-- The task has a bounded approved set/count and stable idempotency key before the first write. Do not post the entire registry by default.
+Before first autonomous publication:
+- DRAFT-003 records owner acceptance of the **pipeline as a whole**, based on successful commissioning with real pairs across multiple normal cycles.
+- Owner enables the production publication mode once, with the accepted model/controller policy, configured public-source set, schedule and rate limits recorded.
+- EXP-002 four-caller screening benchmark is accepted; the accepted caller set includes Gemini Live.
+- The current authorized VK comment-write capability, scopes and supported existing adapter are proven. No alternative API route, direct token, raw secret read or controller bypass.
+- Existing duplicate/idempotency and uncertain-write reconciliation behavior is tested before first live production write.
+
+This is a one-time transition gate. After production mode is enabled, no owner approval is required per post, pair, comment or schedule run.
+
+## Per-candidate automated guardrails
+
+For every natural monitored post:
+- Recheck exact current `owner_id/post_id`, canonical permalink and stable pair/candidate identity.
+- Require positive commentability and useful, actual RKB evidence whose passages support the material draft claims.
+- Require valid structured output, no unsupported factual statement, no mere repetition/paraphrase, appropriate language and quality-rule compliance.
+- Abstain/skip when evidence is weak, conflicting, incomplete for the intended claim, irrelevant or unavailable; preserve the reason in the report.
+- Publish only the validated current draft associated with that exact post. A failed gate does not wait for owner review and does not stop unrelated candidates.
+- Enforce existing VK/API limits and the configured maximum work per cycle.
+
+No manual approval action is inserted into the per-candidate production flow. The one-time commissioning gate is the owner's approval boundary.
 
 ## Write contract and idempotency
 
-- Write only the exact owner-approved supplemental comment text to its exact original post.
-- One pair can produce at most one published comment. Use a deterministic idempotency key tied to `owner_id/post_id/draft_revision` where supported by the existing integration.
-- If the write response is uncertain or times out, reconcile the exact provider/post state before retrying. Never blindly repeat a possibly accepted write; no duplicate comments.
-- Never publish for negative, uncertain, unavailable, abstained, deleted/edited target, unsupported or unapproved pairs.
+- Write one supplemental historical-context comment to the exact original post.
+- One pair can produce at most one published comment for the active approved draft revision. Re-observation must reuse the existing publication outcome rather than duplicate it.
+- Use an idempotency key tied to `owner_id/post_id/draft_revision` where supported by the existing integration.
+- If the write response is uncertain or times out, reconcile the exact provider/post state before retrying. Never blindly repeat a possibly accepted write.
+- Never publish for negative, uncertain, unavailable, abstained, deleted/edited target, unsupported or malformed pairs.
 - No replies, likes, reposts, edits to original posts, or unrelated VK writes.
 
-## Published-comment link registry
+## Published-comment report and link registry
 
 On confirmed successful write, update the existing pair record in place with:
-- publication state and exact approved draft revision;
-- actual VK comment ID and original post native ID;
+- publication state and exact published comment text/revision;
+- original native `owner_id/post_id` and actual VK comment ID;
 - canonical clickable comment permalink/URL verified from the supported VK response/client route;
 - publication timestamp and result status;
 - exact published text/content hash;
-- idempotency key plus redacted request/response/operation receipt.
+- idempotency key plus redacted request/response/operation receipt;
+- source, model/session/invocation/controller and actual RKB evidence provenance.
 
-The owner-facing pair list keeps the original post permalink and draft text and adds a direct link to the live published comment. The owner can open the pair and jump to the published comment under that post. If the provider does not return or the existing client cannot construct a verified canonical comment URL, retain the exact comment ID and report the URL as UNKNOWN; do not invent one.
+The production report is a durable list of **POST → PUBLISHED COMMENT** pairs. Each row exposes the original post link and direct link to the comment under it. Where a canonical comment URL cannot be verified from the supported response, preserve the actual comment ID and report URL as UNKNOWN; never invent a link.
+
+Abstained/skipped/failed rows remain visible with reason and do not receive a published-comment URL. The report accumulates across scheduled cycles and supports an operational summary: sources swept, posts acquired, duplicates, posts screened, RKB evidence hits, drafts generated, comments published, abstentions, failures, latency and controller usage/cost.
+
+## Scheduled production operation
+
+Use the existing project/Kaggle monitor scheduling mechanism. Configure and verify **multiple normal source-sweep cycles per day** against the accepted expanding source set. Do not add a new queue, daemon, worker fleet, timer service or second runtime. Each run is idempotent and checkpoints acquisition so a restart or missed schedule does not create duplicate posts/comments or silently lose backlog. A missed/failed run is surfaced in the operational report; later runs resume from the accepted checkpoint.
+
+The schedule, last successful cycle, next scheduled cycle, exact kernel/Notebook SHA and current output/checkpoint identities must be inspectable. Do not invent or hardcode exact run times in this packet; use the existing supported scheduler configuration and record the selected actual cadence when enabled.
 
 ## Runtime and safety
 
-Use the same Main kernel/runtime and current persisted pair list. No second runtime, DB, CLI, queue, daemon, HTTP/MCP bridge or provider/controller. DB/Dataset writes remain zero. VK writes are enabled only inside this task after all pre-write gates; every write must have a per-pair authorization decision and immutable receipt. No raw secrets in logs or outputs.
+Use the same Main kernel/runtime and current persisted pair list. No second runtime, DB, CLI, queue, daemon, HTTP/MCP bridge or provider/controller. DB/Dataset writes remain zero. VK writes are enabled only after one-time DRAFT-003 owner acceptance and go-live enablement; after that, each write is authorized by the recorded production-mode policy and automated per-candidate guardrails, not by a manual per-pair click. No raw secrets in logs or outputs.
 
 ## Acceptance
 
-- Owner acceptance and publication enablement are recorded before the first write.
-- Only exact owner-approved draft revisions are posted to their exact positive source posts.
-- Successful responses are verified and persisted in the same pair registry with actual comment IDs and a canonical clickable URL when verifiable.
+- One-time owner go-live acceptance is recorded before the first VK comment write.
+- Scheduled source sweeps run multiple times per day from the existing supported scheduler and cover the configured expanding source set.
+- Eligible candidates are processed automatically without per-pair or per-cycle owner approval.
+- Comments are grounded, useful, non-duplicative and linked to exact original posts.
+- Confirmed writes persist actual VK comment IDs, canonical clickable URLs, timestamps, text hashes and idempotent receipts on the same pair records.
 - Unknown write outcomes are reconciled before any retry; no duplicate published comments.
 - Failed, denied, unavailable or unsupported rows remain unposted with explicit status and reason.
-- Owner can inspect the resulting POST→COMMENT pair and open the exact live VK comment via its stored link.
-- Exact Notebook SHA, operation/run IDs, post/comment IDs, response receipt/hash and independent same-run pair-registry readback are preserved.
+- Owner can inspect the accumulating POST→PUBLISHED-COMMENT report and open both the source post and live comment.
+- Exact Notebook SHA, schedule configuration, operation/run IDs, post/comment IDs, response receipt/hash and independent same-run pair-registry readback are preserved.
 
 ## Closure
 
-DONE only after the owner-approved batch is published, every successful comment has an independently verified ID/link on its original pair record, every failed/unknown outcome has a truthful disposition, and idempotency is demonstrated. This task does not authorize replies or any other VK writes.
+DONE only after the autonomous scheduled production mode is enabled through the one-time owner gate, multiple daily runs are proven, all successful comments have independently verified IDs/links on their original pair records, failures/abstentions are truthfully reported, and idempotency/restart recovery are demonstrated. This task does not authorize replies or any other VK writes.
