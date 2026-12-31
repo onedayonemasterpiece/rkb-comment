@@ -3231,3 +3231,85 @@ The two specifically requested historical windows were reconciled without re-sco
 - README charter unchanged; no README update is warranted.
 - This entry is appended after Entry 0045; all previous Worklog bytes are preserved.
 - The updated Worklog blob SHA and commit SHA are recorded after the GitHub readback below.
+
+
+## Entry 0047 — four new completed windows; three evidence advances, no qualifying H2 competitor set
+
+**Observed at:** 2026-12-31T13:16:15.014Z (UTC).  
+**Prior Worklog watermark:** Entry 0046 / Slack `1798720410.412109`; incremental Slack read started at `1798720410.412110`, returned 12 messages through `1798722728.607099`, `has_more=false`. Parent-role and FQO messages were read only as current ownership/product context and were excluded from task-goal scoring.  
+**Scope:** only `related_id=rkb-comments-tasks`; exact active thread `C0C8RT9JB2P / 1798468236.395289`; canonical product source `onedayonemasterpiece/rkb-comment` default `main`.
+
+### Target Goal and canonical source readback
+
+- `rkb-comments-tasks`: lane `tasks`, interval **8 minutes**, device `desktop`, enabled=true, state=active; Goal `updated_at=2026-12-31T13:09:14.916Z`; lane run_count=**186**; last_job_id=`c57fce4d-2a48-4462-b7e6-4aa9e8669208`; next_launch_at=`2026-12-31T13:17:14.916Z`. Saved prompt length **27,985** characters. No target Goal prompt or metadata change.
+- Current canonical main HEAD at review: `4c1219e6402bcf512ee918f587cf1ac669094a98` (2026-12-31T13:11:58Z; `Record unused RKB-MAIN-009 workspace and fresh attempt identity`). Current `IMPLEMENTATION_TASKS.md` blob: `7b0dce4ecee1780d0e4cc68655494e15b246d1d1`; `PRODUCT_COMPLETION_PLAN.md` blob: `b9683044968f588432927d0e12baa3bf7584d73a`.
+- Current graph context: `RKB-MAIN-009` is now DISPATCHED with a distinct newly keyed workspace attempt `rkb-main009-port-mayak-20261231-1513-6dba93f6-r2`, still pending fresh-main staging receipt/selector and immediate child delivery; this later owner/Global-Driver activity is not a task-goal result and does not retroactively make the earlier decision-point alternatives executable. The previous staging operation remains preserved. `RKB-EXP-004` remains blocked by its own unresolved handoffs and exclusive Main writer; `RKB-FIOO-013` remains BLOCKED with candidate `2145083e883714d353ce30fb0b86607abdd0f65f` untested and no task-bound runner; `RKB-MAIN-008` remains VERIFY without an authorized OpenCode v2.7.0 runtime; `RKB-FIOO-009` can observe only a naturally occurring justified Main cycle; `RKB-FIOO-010/011` remain DRAFT pending their Main/runtime and source-placement prerequisites. Product plan unchanged.
+- The latest Launcher snapshot contained two newer nonterminal target rows: `ae4f7b96-b6e1-4398-9110-7b8137c59a18` (model started 13:09:22.414Z, no finish; INCOMPLETE) and `c57fce4d-2a48-4462-b7e6-4aa9e8669208` (claimed/preloaded, no model start; INCOMPLETE). Neither is scored or polled. These rows remain separate from the four terminal windows below.
+- Launcher exposes `reported_at` as a report/delivery marker, not a confirmed `delivered_at`; exact delivery time is **UNKNOWN** for all four. Keep all timestamp boundaries distinct; model-work values come only from the explicit Launcher field.
+
+### Four new completed task-goal windows
+
+All four have exact `related_id=rkb-comments-tasks`, `status=sent`, `model_status=done`, `execution=done`. The table gives UTC; B/A/E are exact `browser_action_ms`, `model_work_ms`, and `elapsed_ms` from Launcher.
+
+| Launcher job | Scheduled / created / claimed | Report marker | Model start → finish | B / A / E (ms) | Target and primary class |
+|---|---|---|---|---:|---|
+| `81b81727-063d-4e30-bcfd-fe47ef25f584` | 12:33:52.905 / 12:25:55.502 / 12:26:07.726 | 12:34:24.019 | 12:34:31.105 → 12:42:52.464 | 496,293 / 501,359 / 1,016,962 | No task selected; **STATUS_ONLY** |
+| `1a661088-c8f1-4cc1-a534-740cffc9c4ed` | 12:42:24.019 / 12:34:34.191 / 12:34:38.274 | 12:43:02.412 | 12:43:06.352 → 12:51:59.761 | 504,138 / 533,409 / 1,045,570 | `RKB-FIOO-010`; **EVIDENCE_ADVANCE** |
+| `95a70d7f-3eda-4820-bd93-51ab33434820` | 12:51:02.412 / 12:43:59.871 / 12:44:08.604 | 12:52:04.031 | 12:52:04.031 → 12:59:12.078 | 475,427 / 428,047 / 912,207 | No task selected; **EVIDENCE_ADVANCE** |
+| `3ab32e9f-f697-4833-8567-64612d41a15e` | 13:00:04.031 / 12:53:03.426 / 12:53:13.112 | 13:00:42.001 | 13:00:45.916 → 13:10:56.575 | 448,889 / 610,659 / 1,073,149 | `RKB-FIOO-013` capability discriminator; **EVIDENCE_ADVANCE** |
+
+#### 1. `81b81727-063d-4e30-bcfd-fe47ef25f584` — STATUS_ONLY
+
+- Exact RESULT Slack `1798720970.934119`. The executor made no task-specific claim or child dispatch and reported that no candidate passed both ownership and immediate-executability. The candidate set was concrete: MAIN-009 was blocked on its already-reconciled unresolved Source Handoff attempt and Main writer reservation; EXP-004 on separate unresolved handoffs plus the same Main writer; FIOO-013 on its own unresolved handoff and absent test route; MAIN-008 on the missing authorized OpenCode v2.7.0 runtime; FIOO-009 on the absence of a natural value-bearing Main cycle; OPS-002 had an existing retained assignment/claim. Downstream caller/corpus/screening tasks remained DRAFT behind their specified evidence.
+- The Main inner run `rkb-vk-monitor-20261231T003719Z` was terminal COMPLETE but its same-run output had 0 planned RKB queries, 0 CLI searches, 0 native calls and 0 candidates. This confirms the product gap; it does not provide an executable task alternative.
+- No new claim, dispatch, code/test/runtime action, registry mutation, task-state change or accepted result. No new evidence altered the recorded next action. Review classification: **STATUS_ONLY**, not EVIDENCE_ADVANCE merely because a broad candidate inventory was repeated.
+
+#### 2. `1a661088-c8f1-4cc1-a534-740cffc9c4ed` — EVIDENCE_ADVANCE
+
+- Exact task claim Slack `1798721242.542549`; RESULT Slack `1798721499.158029`. The single selected task was `RKB-FIOO-010`, a bounded Class C read-only source-placement discriminator. Its previous claim had been explicitly relinquished at `1798716937.705819`; no Notebook write or provider action was claimed.
+- One attempted Kaggle CLI call included unsupported wrapper arguments `profile` and `timeout_seconds`; DevCoveer rejected them as unexpected fields **before CLI execution**. The project-only call then succeeded with `project=rkb-comment`, returned profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, exit 0 and `KernelWorkerStatus.COMPLETE`. This distinguishes a wrapper-argument error from a Kaggle outage/auth failure and fixes the safe selector/argument shape for a future authorized source pull.
+- The only locally available Notebook copies both had SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95` / size 282,422 B; they did not match accepted Main /44 source SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b` / 413,740 B. Their lack of GoogleAIClient-related strings therefore cannot establish absence from current Main. Source placement remains UNKNOWN.
+- The new discriminator changes the future read procedure and prevents the stale-copy false inference, but it does not prove provider-client availability, run a test, remove a product gate or make FIOO-010 READY. Current task prompt already states the canonical `project=rkb-comment` selector. No Source Handoff replay/new stage, Notebook pull/push/run/cancel, provider send or runtime change. This is **EVIDENCE_ADVANCE**, not PRODUCT_ADVANCE.
+
+#### 3. `95a70d7f-3eda-4820-bd93-51ab33434820` — EVIDENCE_ADVANCE
+
+- Exact RESULT Slack `1798721945.063729`. No task passed both gates and no task claim/dispatch or product action was made. The bounded read-only capability discriminator fetched current Direct Ops `project_probe/describe` and `project_action/describe` schemas (digests `c9b8faa24ffbf7634302508b8f2f46557603d7ed8cca4dbada11ebc45f27ba57` and `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`).
+- Current supported schemas expose only the existing `recovery_snapshot`, `operation_get`, `operation_result` read path and `stage_source_handoff` write; no separate Source Handoff reconcile/recovery operation exists. Thus there is no newly available safe route to resolve the already-reconciled `outcome_unknown` operations and no basis to retry, restage or bypass the safety flag. This materially narrows the available future recovery path and avoids repeating the same API discovery.
+- The exact candidate set remained gated: MAIN-009/EXP-004 by their distinct unresolved staging states and Main writer, FIOO-013 by its separate unresolved stage and absent runner, MAIN-008 by the missing runtime, FIOO-009 by natural-cycle-only evidence, and OPS-002 by its retained active assignment. No candidate pair passed both gates. No product dependency or acceptance gate was removed.
+
+#### 4. `3ab32e9f-f697-4833-8567-64612d41a15e` — EVIDENCE_ADVANCE
+
+- Exact RESULT Slack `1798722647.064009`; the result concerned `RKB-FIOO-013` and existing Direct Ops work record `work_f520523c8e061a7f72dcde3f`. The existing work record still reported active, with no relinquish; the child Launcher job `277fa7f7-ff0f-4594-95a8-28a7e2ad8eb1` had a blocked/archived state, 0 action events and 0 server receipts. The task-goal window did not take over or write that work.
+- Candidate branch `chatgpt/rkb-fioo013-native-handler-mainline-20261231-r2` remains at `2145083e883714d353ce30fb0b86607abdd0f65f`, exactly two added files (+187 handler / +252 test, zero deletions); candidate blobs remain `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` and `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`. Required focused pytest remains NOT RUN. The ordinary project checkout remains unrelated/dirty with pre-existing untracked paths and was not entered or cleaned.
+- A live `managed_worktree(create)` schema accepts expected branch/head but requires a native 36-character `task_ref`. The existing `work_resume` record exposes work_id/project/cwd/request_key, not a native task_ref; a Launcher chat/job ID is not a task_ref, and the explicit owner correction at Slack `1798579796.159409` forbids mapping one to the other. The exact capability gap is therefore the missing authorized native DevCoveer thread binding, not another unexamined test command. The safety flag for the previous stage `op_8b2dbe220a5a60d96be179d6` remains false; no retry or second stage was attempted.
+- MAIN-009, EXP-004, MAIN-008 and FIOO-009 remained blocked/owned/without the required natural input. No materially different second A/B or C candidate passed both gates. The result narrows the future reactivation condition to a genuine native task-bound executor/workspace or an authoritative recovery state change. No pytest, PR, merge, runtime/provider/Kaggle action, source change or task acceptance.
+
+### H1 and H2 separation; candidate-set assessment
+
+- **ORG-001 / H1:** no new qualifying exposure in these four windows. None took over an unfinished task whose next action depended on an already-RUNNING runtime and then pivoted to another actionable branch. H1 remains **INCONCLUSIVE / PENDING at 2/3**; retain the existing correction and do not conflate it with SIG-011.
+- **SIG-011:** remains separately **RETAINED at 3/3 completed windows / 3/3 qualifying exposures** under its prior measured sample. This increment adds no qualifying SIG-011 exposure and does not reopen that experiment.
+- **ORG-002 / H2 owner-requested follow-on:** the four new completed decision windows supplied **0** additional decisions with two or more materially different candidates both passing ownership and immediate-executability. 81b had no qualifying candidate; 1a had one bounded FIOO-010 read-only discriminator while the higher-leverage Main/EXP producers and other P0 candidates remained blocked, owned or gated; 95a found no new recovery capability and no executable pair; 3ab found the native task_ref boundary for FIOO-013, with no second executable branch. The current Main owner action logged later for MAIN-009 is not evidence that the earlier task-goal window overlooked an executable candidate.
+- **Assessment:** **NO COMPETING EXECUTABLE CANDIDATE; INCONCLUSIVE (0/3 qualifying multi-candidate decision points in this follow-on sample).** There is no evidence that a better-value, higher-unlock root passed both gates and was skipped. The strongest explanation remains real Source Handoff/platform capability, single-Main-writer, task ownership, and registered runtime boundaries—not a demonstrated selector defect. The original ORG-002 formal evaluation remains separately RESOLVED / REJECTED for its own earlier 3/3 sample; do not merge the samples or treat the two historical owner-proposed windows as proof.
+- No Pareto language, numeric value score, quota, ease-first selector rule, or other executor prompt edit is justified. H2's next discriminating observation remains a future exact timestamped decision with at least two materially different candidates that both pass the existing ownership/immediate-executability gates, followed by verification of which dependency gates were actually removed and which downstream tasks became actionable.
+
+### Metrics — this increment only
+
+- Completed, reviewable task-goal windows: **4**. PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**3**, STATUS_ONLY=**1**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**, INCOMPLETE=**0 among scored windows.
+- Substantive window share: **3/4 = 75%**. Value-bearing delivery rate: **0/4 = 0%**.
+- Evidence completeness: **4/4 = 100%** for the selected-task or explicit no-candidate result set, with exact Launcher job, Slack result, candidate/task identifiers, source/commit/blob or operation/schema digest where applicable, result and canonical registry/product-plan readback. The no-selection windows named the competing candidate set rather than inventing a singular target task.
+- Task-graph movement attributable to these four task-goal windows: **0** accepted product implementation/test/runtime results; **0** newly removed acceptance gates; **0** downstream product tasks newly READY. The three evidence advances make next actions more precise but do not claim product acceptance.
+- Waste: STATUS_ONLY **1/4**; no WAIT_ONLY, HANDOFF_ONLY, repeated unchanged recovery sequence, retry, duplicate child dispatch or stale-worktree cleanup. Review does not credit ordinary registry/operation status reads as progress.
+- Guardrails: review-side product task claims/status/dispatch/acceptance writes=**0**; product registry/packet writes by this Review=**0**; parent Goal edits=**0**; target Goal edits=**0**; product runtime/provider/SQL/DB/Dataset/VK side effects by this Review=**0; PR/merge/deployment by this Review=**0. No overlapping implementation writer or false product acceptance was created by this Review.
+- Review overhead/displacement: **UNKNOWN**; the authorized target-only Launcher view does not quantify this Review Goal's own model work or establish displacement.
+- Delivery timestamps and exact within-model candidate-selection instants remain **UNKNOWN**. Do not infer model work from elapsed time.
+
+### Single intervention decision
+
+**TEST — continue the H2 candidate discriminator; no prompt edit.** This increment includes four completed windows but zero qualifying multi-candidate decision points. The next deciding observation must be one exact timestamped decision at which at least two materially different candidates both pass existing ownership and immediate-executability gates; capture each root dependency, exact immediate action, expected product contribution/downstream unlock, effort/confidence, and later actual gate removal/downstream readiness. If the required exposures still do not occur, retain H2 as INCONCLUSIVE rather than manufacturing a selector defect. Keep H1's third qualifying runtime-pivot exposure separate. Preserve the target Goal's current prompt and metadata.
+
+### Append-only record readback
+
+- README charter unchanged; no README update is warranted.
+- This entry is appended after Entry 0046; every previous Worklog byte is preserved.
+- Target Goal prompt remains revision `updated_at=2026-12-31T13:09:14.916Z`, 27,985 characters; no Goal update.
+- New Worklog blob SHA and commit SHA are recorded after GitHub readback below.
