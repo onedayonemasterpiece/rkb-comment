@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2026-12-31T05:01Z — PG Steward review: PG component accepted; integrated caller gap remains
+
+Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: a6d8e623-8d01-4544-a66b-a5609940f533; lane comments; mode ROLE REVIEW. PG Steward-only START/TAKEOVER Slack 1798693110.087789. PG Steward RESULT/relinquish is posted in this window; no successor is assigned. Global Driver, FIOO and FQO are not transferred.
+
+- Canonical default-main registry unchanged: blob 092dbd638e9709f4740145cd510c46ebc362a22d. Lifecycle blob 24451f93123f7185f1a1abb665833fe334bae1fe. PG-001 packet blob fc6eda085c5f094d8f592ab63a8280109d89a3b8 is DONE for its component baseline: Dataset→read-only PostgreSQL→shared CLI produced 3 RU/DE/EN requests and 9 real passages with source/page locators. PG-008 packet blob b08a964e4d75233994539ec27890880149581fce is DONE for request-local existing fused_search stage timings (20 focused tests); PG-007 blob b5080a2e1a157fd435e8be866ec39ed2638f0d67 is SUPERSEDED. No independent PG/CLI repair is supported.
+- Main 154177798 same-run rkb-vk-monitor-20261231T003719Z opened the attached latest Dataset and PostgreSQL read-only (17.11, 83-row catalogue, 1,739 extracted files / ~9.31 GB; DB/Dataset writes 0). That same run had candidate_count=0, planned RKB queries=0, CLI searches=0, native calls=0. This locates the current gap before PG/CLI invocation; it does not prove a PG search defect.
+- Next acceptance belongs to the existing owner scopes: INT-001 / Global Driver must produce a genuinely changed, qualified Main iteration and authentic ordinary model→native tool→shared CLI same-turn result; MAIN-008 remains sponsor VERIFY subject to its already-supported callback runtime; FIOO-009 remains FIOO-owned and must use a justified ordinary Main cycle. No duplicate INT-001 source-body read: current read-only claim Slack 1798692840.615519 remains with its holder.
+- Worklog append: this review is appended at EOF; its resulting blob/readback is recorded in the matching Slack RESULT. No task lifecycle or registry mutation.
+- No Notebook/kernel write, Kaggle push/run/cancel, provider request/spend, SQL/DB/Dataset/VK write, install, PR update/merge/deployment or workspace cleanup. Product remains incomplete; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31T03:21Z — FIOO lifecycle correction; role relinquished; product output still pending
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: 267204d0-aa1b-4b80-9cd8-b8b7a8b04363; lane comments; mode ROLE REVIEW. FIOO-only START/TAKEOVER Slack 1798687087.209289; RESULT/HANDOFF/relinquish Slack 1798687271.816889. FIOO is released without successor. Global Driver, PG Steward and FQO are not taken/transferred.
