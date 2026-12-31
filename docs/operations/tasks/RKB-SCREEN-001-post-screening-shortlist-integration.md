@@ -1,16 +1,16 @@
 ## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — explicit atomic product dependencies
 
-SCREEN-001 persists the positive-only candidate registry; it is not blocked by a broad INT-001 parent. Its technical inputs are independently accepted: MAIN-009 Main Dataset/PG/shared-CLI data-plane port; MAIN-010 OpenCode same-turn Main evidence; FIOO-010 standard Gemini same-turn evidence; FIOO-011 hosted Gemma same-turn evidence; EXP-002 paired calibration on the validated gold corpus; and the accepted monitor/checkpoint baseline plus METRIC-001 revalidation. EXP-004/003/005 supply the source-complete benchmark corpus/labels for EXP-002. Each input must have its own task/receipt in the one canonical registry.
+SCREEN-001 persists the positive-only candidate registry from the live Main monitor/crawler stream. The crawler continues acquiring fresh originals from its expanding configured set of real public VK profiles/communities; do not hardcode a single community or cap the operational stream at 30–50 posts. Required caller inputs are MAIN-009, MAIN-010, FIOO-010, FIOO-011 and FIOO-015, each with its own acceptance receipt. EXP-004/003/005/002 form a separate bounded 30–50-real-post screening benchmark; that benchmark is not the operational post→draft corpus and does not block the first real positive candidates or pairs.
 
-Keep UR-025 unchanged; preserve all original post identity/text/provenance, passage/source/page evidence and uncertainty. Only a genuinely positive, evidence-backed post enters the durable registry; negatives, uncertain and unavailable decisions remain auditable outside it. No comment-generation, owner UI or VK write. This packet is the product acceptance for SCREEN-001 only, not a parent that other tasks wait for.
+Keep UR-025 unchanged; preserve all original post identity/text/provenance, passage/source/page evidence and uncertainty. Only a genuinely positive post for which actual RKB evidence is useful to supplement the subject enters the durable registry; negative, uncertain, unavailable, incomplete, duplicate and unsupported decisions remain auditable outside it. SCREEN-001 owns screening/candidate persistence only. LIVE-001 consumes positive candidates for supplemental-comment drafting; DRAFT-002 owns the post→draft pair list; DRAFT-003 owns owner-supervised real-pair debugging; VK-003 owns the later gated publication and link registry. No draft or write is implemented in this packet.
 
 ---
 
-## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — persisted post-candidate registry; no comment authoring
+## CURRENT OWNER SCOPE OVERRIDE — 2026-12-31 — live positive candidate feed; draft pairs are downstream
 
-The product output is a durable, machine-readable **registry of original VK posts eligible for later comment composition**. It is not a generated-comment queue. Store each positively screened, evidence-supported post using existing candidate/SQLite/checkpoint/outbox persistence where possible. Preserve stable candidate identity/upsert deduplication, exact native owner/post IDs, permalink, full original text, attachments/references, community and timestamps, capture provenance, screening decision/reason/model provenance, actual RKB document/book/passage/source IDs, printed-page locators, excerpts, uncertainty and incomplete/abstention semantics. Negative and uncertain outcomes remain in the audit trail and do not enter the positive candidate registry.
+The product screening output is a durable, machine-readable registry of original VK posts captured by the normal expanding monitor/crawler and positively screened with useful real RKB evidence. Preserve exact identity, permalink, full original text, attachments/references, community, timestamps, capture provenance, model decision/path/invocation, actual RKB sources/passages/printed pages, excerpts, uncertainty and incomplete/abstention semantics. Negative, uncertain, unavailable and unsupported decisions remain in the audit and never become positive candidate rows.
 
-The registry is available for a separate downstream workflow, but this product does not read it with ChatGPT, ask ChatGPT to write comment text, store post-comment/reply drafts, build an owner-review UI or publish. Those activities are outside scope. Only posts admitted to this positive registry may trigger the separate bounded read-only comment/thread acquisition in RKB-VK-002.
+This task does not generate comment text or publish. It exposes the positive candidate records to the separate RKB-owned LIVE-001/DRAFT-002 flow, which creates the owner-review POST→COMMENT-DRAFT corpus from fresh real posts. VK-003 later publishes only owner-approved drafts after DRAFT-003 acceptance. The 30–50 records from EXP-004/003 are a separate screening benchmark sample, not the live owner-review corpus.
 
 Main kernel `154177798` is the default integrated runtime under INT-000 and the owner's explicit engineering direction; PG Lab `155273942` is a retrieval component baseline only. No owner kernel vote remains. Preserve UR-025 exactly. No new queue, DB table, dashboard, metric service or second data plane without a demonstrated defect and a separate accepted packet.
 
@@ -19,9 +19,9 @@ Main kernel `154177798` is the default integrated runtime under INT-000 and the 
 **Task ID:** RKB-SCREEN-001  
 **Problem Key:** screening.monitor-to-ranked-shortlist  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** DRAFT — wait for accepted MAIN-009 data-plane port, MAIN-010/FIOO-010/FIOO-011 live callers, EXP-002 paired calibration (including EXP-004→EXP-003 corpus and EXP-001 labels/protocol), and the monitor baseline.  
+**Status:** DRAFT — wait for accepted MAIN-009 data-plane port, MAIN-010/FIOO-010/FIOO-011/FIOO-015 live callers, and the monitor/crawler baseline. EXP-002 calibration remains a quality gate before the later VK-003 publication phase, not a prerequisite for starting the live owner-review pair stream.  
 **Role sponsor:** Global Driver; FQO quality review  
-**Dependencies:** RKB-MAIN-009 Main integrated data plane; RKB-MAIN-010 OpenCode caller; RKB-FIOO-010 standard Gemini; RKB-FIOO-011 hosted Gemma; EXP-002 paired calibration (which consumes EXP-004→EXP-003 and EXP-001); accepted monitor baseline. METRIC-001 provides component counter definitions and must be revalidated against same-run integrated evidence; it does not replace screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
+**Dependencies:** RKB-MAIN-009 Main integrated data plane; RKB-MAIN-010 OpenCode caller; RKB-FIOO-010 standard Gemini; RKB-FIOO-011 hosted Gemma; RKB-FIOO-015 Gemini Live; accepted monitor/crawler source-acquisition baseline; METRIC-001 same-run revalidation. EXP-002 is a parallel screening-quality benchmark and becomes a prerequisite to VK-003 publication, not to initial production of owner-review pairs. RKB-RUN-001 is SUPERSEDED.  
 **Target:** integrated Main kernel `154177798` by default; PG Lab `155273942` remains a retrieval/debug component baseline only. Reconsider Main only on fresh technical infeasibility evidence or an explicit owner direction change.
 
 ## Outcome
@@ -36,7 +36,7 @@ Every normal monitoring cycle produces a fresh, queryable, durable positive cand
 - Negative, excluded, uncertain, abstained and unavailable cases remain in existing audit/output so denominators and false negatives can be measured; they are not positive registry entries and must not trigger comment reads.
 - Upsert idempotently; later cycle re-observation updates existing records under the existing contract instead of duplicating a post. Preserve checkpoint continuity and distinguish new, updated, duplicate and carried-forward candidates.
 - Preserve immutable UR-025 exactly: decision=keep; history_relevance=strong; historical_anchor=strong; regional_relevance=explicit/implicit/comparison; commentability=high; media_unverified=false.
-- Do not add post-comment generation, reply generation, ChatGPT list-processing, draft persistence, review status machine, owner-review interface or VK publication.
+- Do not implement comment text generation or VK writes in SCREEN-001; hand positive eligible records to LIVE-001/DRAFT-002. No reply generation.
 
 ## Mandatory Kaggle execution
 
@@ -55,4 +55,4 @@ A fresh integrated run:
 
 ## Closure
 
-DONE only after focused tests and a changed real Kaggle run in the PIPE-001-selected final kernel prove the positive registry is durable, correctly qualified, idempotent and independently readable with actual RKB source/page provenance. Comment text generation and ChatGPT consumption remain out of scope.
+DONE only after focused tests and a changed real Main Kaggle run prove the positive registry is populated from fresh posts across the live configured source set, correctly qualified by the four required callers and useful RKB evidence, durable, idempotent and independently readable with exact source/page provenance. The operational owner-review corpus is produced downstream by LIVE-001/DRAFT-002; the fixed 30–50 EXP sample is for separate calibration.
