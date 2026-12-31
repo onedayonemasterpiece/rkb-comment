@@ -8113,3 +8113,9 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 ## RKB-OPS-002 — Worklog append readback
 - The reconciliation result section above was committed as `8160a3a3fc08fb38954973a090b3a4145b8811ab`, resulting Worklog blob `54211dc443bc71efd9063d1e56fd21d6a74e424a`.
 - Exact commit and blob were fetched back from the default branch and verified to contain the complete appended section; this addendum records that readback without rewriting prior entries.
+
+
+## RKB-OPS-002 — exact Launcher delivery readback (supersedes prior pre-send snapshot)
+- Exact job `f670ab03-3367-42f1-ab7f-15e58720c4b2` was re-read with `chatgpt_task_status` after the active child sent STARTED/PROGRESS reports.
+- Launcher readback: `status=sent`, `execution=progress`, `model_status=progress`, `model_started_at=2026-12-31T09:57:39.719Z`, `model_last_report_at=2026-12-31T10:05:09.361Z`; current `model_progress` matches the active-root claim and Source Handoff recovery result. Launcher message: “Delivery confirmed by ChatGPT itself via chatgpt_report”.
+- `chat_id` and `result_chat_url` remain null; page marker is the current prompt in the composer, with no user/assistant turn nodes. The explicit `sent` status plus reports confirms delivery/active execution; no duplicate/retry is warranted. This newer readback supersedes the older packet snapshot that said pre-send BLOCKED/nothing sent. The task remains BLOCKED at the independent Source Handoff outcome-unknown gate, not at Launcher delivery.
