@@ -4,7 +4,7 @@
 **Problem Key:** `inference.googleai.generate-content.structured-result.provider-client.mainline-integration`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `BLOCKED` — the existing PR branch now contains the guarded mainline integration candidate, but the required exact-candidate focused test has not run and no candidate CI run was returned; the PR is deliberately not merged.
+**Status:** `DONE` — accepted FIOO-002/004 source and original candidate-Content preservation are merged into canonical `events-bot-new/main`; the exact merged tree passed the focused provider-client test suite.
 **Role sponsor:** FIOO  
 **Canonical task registry:** `onedayonemasterpiece/rkb-comment`, default `main`, `docs/operations/IMPLEMENTATION_TASKS.md`.  
 **Execution target:** `onedayonemasterpiece/events-bot-new`, default `main`, existing PR #1168 only.
@@ -142,3 +142,35 @@ Before completion, report in the RESULT/PR description: net production LOC (0), 
 - Mandatory skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 
 This execution result supersedes the earlier queued/claimed-but-not-started dispatch notes above. Those entries remain historical receipts; the confirmed child claim and candidate evidence above are the current attempt outcome.
+
+
+### Final merge acceptance — 2026-12-31 — DONE
+
+**Merge and canonical-main readback**
+- Exact PR workflow candidate: `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f`, tree `157c40742b0f94f463a1d2aa2f51cd233ff214e6`; parents [accepted PR head `031f01209aec17aece040649bc975f844946e3bb`, refreshed main `ca3694153d90f9f21c2f44532c11d0b0d0c9302e`].
+- Existing PR #1168 merged with expected head `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f`; merge method `merge`; merge SHA `74db556851f7c8f88492f7671e9674fcb7de1305`; merged at `2026-12-31T10:46:34Z`.
+- Final default `main` ref readback exactly equals `74db556851f7c8f88492f7671e9674fcb7de1305`. PR state readback CLOSED / merged=true; merge tree equals tested candidate tree `157c40742b0f94f463a1d2aa2f51cd233ff214e6`.
+- Compare from previous main `ca3694153d90f9f21c2f44532c11d0b0d0c9302e` to final main is 15 ahead / 0 behind, exactly four paths:
+  - `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472` (accepted source).
+  - `tests/test_google_ai_client.py` blob `0eb00f98244c8a35bb2af32051bf2124889f9871` (accepted tests).
+  - `docs/features/llm-gateway/README.md` blob `6a0e71fdaf749ac57806b2b500e67fb82401a391`.
+  - `CHANGELOG.md` blob `1158fd2283c8a7388c4d2a3c0ec6dc3648626678`, retaining both the current-main VK reconciliation entry and provider-client candidate-Content entry.
+- All five non-overlapping current-main delta paths remain present and intact in the final tree: `deploy/runcoveer/README.md`, `deploy/runcoveer/compose.yaml`, `docs/features/vk-publishing/README.md`, `social_metrics_batch.py`, `tests/test_social_metrics_batch.py`.
+- Audit script and two notebook baseline blobs remain unchanged on final main: script `05bc9c0beeeda282eaaa18c1ec13f16b4037cf2a`; GuideExcursions `4a6141c36a976a5d6882b9176526fc888db9ee27`; TelegramMonitor `bbb58d6db229fc3f524e5f809ef564d0a6b851c2`.
+
+**Focused candidate test evidence**
+- A separate existing workflow ran automatically for the exact PR candidate because its paths include `google_ai/client.py` and `tests/test_google_ai_client.py`.
+- Run `52948836695`, event `pull_request`, head `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f`, conclusion SUCCESS.
+- Job `facts-v3 offline contract`, ID `163933096904`, step `Validate Gate-B schema and run exact facts-v3 suite`: SUCCESS.
+- Exact pytest invocation included `tests/test_google_ai_client.py` together with the four related facts-v3 regressions; result **171 passed in 9.53s**. This independently ran outside the audit-gated `python-ci` step, so the structured provider client regression is verified on the exact candidate tree that is now the final main tree.
+- The separate main CI run `52948836702` had jobs `smart-update-identity-state-machine`, `guide-visual-delivery`, and `static-browser-release-gate` successful; `python-ci` failed at step 11, `Enforce shared Google AI limiter contracts`, because the offline audit printed `unapproved=18`. All 18 findings are in the same two unchanged notebooks. Its compound step stopped before running pytest. This is inherited audit debt, not a new candidate finding. CI/audit is **RED**, not green; no unexplained focused-test failure remains.
+- GitHub branch protection for main is disabled, required status contexts are empty, and repository rulesets are empty at the final pre-merge refresh. Merge respected exact expected-head guard; no required check was bypassed.
+
+**Devserver-simplicity accounting**
+- Net additional production LOC: **0**; this task was integration only.
+- Deliberately not added: states, flags, modes, retries, polling loops, timers, watchdogs, gates, queues, transports, controllers, caches or recovery paths. No edits to accepted client/test code.
+- Deleted: **nothing**.
+- User-visible outcome: the shared structured GenerateContent API and original candidate Content preservation now live in canonical `events-bot-new/main`; FIOO-010 (Gemini) and FIOO-011 (Gemma) can consume the one maintained source. Live same-turn Gemini/Gemma caller acceptance remains outside this integration task.
+- Required skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+This final acceptance supersedes the prior candidate-only BLOCKED disposition. Historical candidate/runner blocker evidence is retained above as an attempt note; the separate workflow run resolved it and exact main readback proves the merge.
