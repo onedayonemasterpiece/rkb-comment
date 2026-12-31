@@ -8119,3 +8119,9 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 - Exact job `f670ab03-3367-42f1-ab7f-15e58720c4b2` was re-read with `chatgpt_task_status` after the active child sent STARTED/PROGRESS reports.
 - Launcher readback: `status=sent`, `execution=progress`, `model_status=progress`, `model_started_at=2026-12-31T09:57:39.719Z`, `model_last_report_at=2026-12-31T10:05:09.361Z`; current `model_progress` matches the active-root claim and Source Handoff recovery result. Launcher message: “Delivery confirmed by ChatGPT itself via chatgpt_report”.
 - `chat_id` and `result_chat_url` remain null; page marker is the current prompt in the composer, with no user/assistant turn nodes. The explicit `sent` status plus reports confirms delivery/active execution; no duplicate/retry is warranted. This newer readback supersedes the older packet snapshot that said pre-send BLOCKED/nothing sent. The task remains BLOCKED at the independent Source Handoff outcome-unknown gate, not at Launcher delivery.
+
+
+## RKB-OPS-002 — final packet/registry commit cross-reference
+- OPS-002 packet latest append (Launcher delivery readback): commit `d26023c6de91c93b4d31304bf491479766e80768`, blob `61934dacdef63bdf06b4be96f407b0005e1795af`.
+- Canonical registry RKB-OPS-002 row latest Launcher delivery reconciliation: commit `69fb6982a656c37f48dbc3bdb2be883e4a44437a`, blob `2717cc297820606db46afdc812f3107a84edc35b`.
+- Both exact blobs were fetched back from default main before this Worklog append; both show the current BLOCKED state and the newer exact Launcher `sent/progress` readback.
