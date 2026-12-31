@@ -3,9 +3,9 @@
 **Task ID:** `RKB-MAIN-011`  
 **Problem Key:** `main.opencode.native-tool-turn.accepted-source-mainline-integration`  
 **Task type:** `SUPPORTING_CODE / P0`  
-**Status:** `READY`  
+**Status:** `BLOCKED` — source is merged; post-merge regression/readback verification remains.  
 **Role sponsor:** Global Driver  
-**Target:** `onedayonemasterpiece/rkb-comment`, default branch `main`; existing PR #12 only.  
+**Target:** `onedayonemasterpiece/rkb-comment`, default branch `main`; PR #12 is already merged. No new PR or second merge is in scope.  
 **Consumer:** RKB-MAIN-010 (separate Main runtime/callback/same-turn acceptance).
 
 ## User-visible outcome
@@ -18,37 +18,41 @@ This is source integration only. It does not claim that Main has an OpenCode cal
 
 - RKB-MAIN-004 is DONE for the supporting adapter. Its exact source commit is `b30f61de30f94c252bd37225432c92ee47c5179f`; the accepted plugin/test/fixture blobs are preserved in its packet.
 - RKB-MAIN-008 remains VERIFY for the separate runtime/callback acceptance. Its exact source candidate is commit `4599a96a5b490adf0c3464288b2220b2ca00b912`; the offline distinguishing regression already passed `1 passed, 2 deselected` (DevCoveer operation `op_3451d11a3be4b321940ba98f`). Do not mark MAIN-008 DONE from this merge.
-- Current canonical `main` at selection: `f243f0a1cc517981d4d63e0af0899c4e6402cfdc`.
-- Existing PR #12 is OPEN, non-draft, head `4599a96a5b490adf0c3464288b2220b2ca00b912`, base `main`, GitHub `mergeable=true` / `mergeable_state=clean`. Exact current-main compare was `diverged`, 2 commits ahead / 1059 behind, merge base `e75bf8796b817f437ee1410c4a46dfd6c89adfbc`, with exactly these three added paths and no other path:
-  - `.opencode/plugins/rkb-search/index.ts` — blob `d13dd723d590716581aaddb0da46203a88920e74`
-  - `tests/fixtures/rkb_search_konigsberg.json` — blob `5ac914f61375b57f5e99d53fb587db961ed3ed9e`
-  - `tests/opencode/test_rkb_search_plugin_v2.py` — blob `86b2a3ea5032896b31f7d8894556d78f697429b2`
-- The PR contains the two accepted commits (MAIN-004 adapter and MAIN-008 attribution extension). The plugin and test are the same paths across those commits; do not treat this as five independent files.
-- Historical same-blob PG Lab v25 native suite: 2 passed / 0 skipped. The exact attribution-only offline regression passed on the MAIN-008 candidate. These are source/test evidence, not Main runtime acceptance.
+- PR #12 head was `4599a96a5b490adf0c3464288b2220b2ca00b912`; the normal GitHub merge completed at `2026-12-31T11:37:00Z` with merge commit `47be4e85fd6509bba42bf60a9dd989403e572732`, method `merge`, Direct Ops operation `op_e9019e13721c14407a4ba1fd`, result `status=ok`.
+- Fresh canonical `origin/main` read after the merge: `c9cb53314312544be786db13b3195570fd9d4a13`; merge commit `47be4e85fd6509bba42bf60a9dd989403e572732` is in its history.
+- Independently fetched current-main blobs match exactly:
+  - `.opencode/plugins/rkb-search/index.ts` — `d13dd723d590716581aaddb0da46203a88920e74`
+  - `tests/fixtures/rkb_search_konigsberg.json` — `5ac914f61375b57f5e99d53fb587db961ed3ed9e`
+  - `tests/opencode/test_rkb_search_plugin_v2.py` — `86b2a3ea5032896b31f7d8894556d78f697429b2`
+- The pre-merge attribution-only offline regression passed `1 passed, 2 deselected` (operation `op_3451d11a3be4b321940ba98f`). This is not the required post-merge test receipt.
+- **Post-merge regression is NOT RUN / NOT VERIFIED.** No post-merge command, interpreter, exit code, count, duration or operation/job receipt has been found. The source merge is complete; task acceptance is not. No Main runtime acceptance is implied.
 
 ## Root cause and task split
 
-The accepted adapter/attribution source remained in PR #12 while MAIN-010 was DRAFT on a distinct live Main callback/runtime condition. Bundling source-only integration with the runtime delivery unnecessarily left an independently mergeable, already-tested code slice outside canonical `main`.
+The source integration was completed by the existing owner through PR #12. The remaining task is only the exact no-provider-call regression and final readback against merged canonical `main`. A stale child dispatch was queued after the merge and is superseded; no new implementation child, PR or merge is permitted for this task.
 
-MAIN-011 owns only PR #12's exact source integration, merged-tree test and readback. MAIN-010 remains the consumer and owns the live Main callback/runtime/same-turn result. MAIN-008 remains VERIFY until its own required callback/runtime validation is satisfied. RKB-OPS-002 does not own this merge and must not merge, retarget or close PR #12.
+MAIN-011 owns only post-merge regression/readback. MAIN-010 remains the consumer and owns the distinct live Main callback/runtime/same-turn result. MAIN-008 remains VERIFY until its own required callback/runtime validation is satisfied. RKB-OPS-002 does not own this verification.
 
 ## Required work
 
-1. Refresh default `main`, PR #12 head/base/state, exact compare, PR reviews/statuses, and any configured branch-protection/required-check rules immediately before action. The prior SHAs above are evidence, not permission to merge a moved head.
-2. Confirm the PR diff is still exactly the three listed paths and all three blobs exactly match the listed accepted values. Do not merge the 1059-behind source history wholesale as an independent branch update; use only the existing normal PR #12 merge path.
-3. Run the existing no-provider-call distinguishing regression against the exact PR candidate before merge:
+1. Do not retry the merge, create a new PR, retarget PR #12, or dispatch another implementation child. The exact PR #12 source merge already succeeded and its merge commit is in current main.
+2. Current recovery for concurrent Source Handoff failures reports `safe_to_start_new_side_effect=false`. Do not stage a new handoff or enter the dirty project-root checkout while that remains true. Reconcile only the exact unresolved operations and inspect complete handoff/worktree inventory; never replay an existing request key.
+3. Once recovery explicitly permits a new isolated workspace (or a verified clean task-owned workspace is available), use the post-merge candidate directly:
+   - fetch current `origin/main` through canonical project `rkb-comment` (fetch only; do not switch checkout);
+   - verify exact current SHA and the three blobs above;
+   - stage a clean Source Handoff at that exact main SHA with an empty patch and its exact empty-byte SHA-256, then run local tests using only the returned `handoff:<id>` selector.
+   - never call `git_switch_ff` or `sync_ff` against a handoff selector; those operations are canonical-checkout-only.
+4. Run exactly:
    `pytest tests/opencode/test_rkb_search_plugin_v2.py -k exact_tool_turn_model_attribution_without_provider_request -v`
-   Expected: `1 passed`. Parse the fixture and run any lightweight syntax check required by the existing project instructions. Do not issue a provider/model request.
-4. Merge PR #12 through GitHub's normal merge path only if current GitHub state and configured checks permit it. Supply the exact expected PR head SHA `4599a96a5b490adf0c3464288b2220b2ca00b912` (or its freshly confirmed replacement). If head, paths, mergeability or required checks differ, stop and report the exact new discriminator; never force-push, retarget, bypass checks or create another PR.
-5. Fetch the resulting canonical `main` and independently read back the three exact paths/blobs and merge commit SHA. Run the same offline attribution regression against the merged `main` tree. Record the command and result, and distinguish the source merge from any runtime acceptance.
-6. Mark this task DONE only when the normal merge succeeded, exact blob readback matches, and the post-merge regression passed. MAIN-010 then consumes the integrated source; MAIN-008 remains VERIFY.
+   Capture interpreter, exit code, test count, duration and the exact operation/job receipt. No provider/model request.
+5. Read back canonical `main` SHA and all three blobs after the test. Mark DONE only when the post-merge test passes and exact merged-main readback remains correct. If recovery remains unsafe, keep BLOCKED with the precise unresolved operation IDs and continue independent safe work.
 
 ## Acceptance criteria
 
-- Existing PR #12 is merged normally with its exact reviewed head; the merge commit SHA is recorded.
-- Canonical `main` contains exactly the three accepted paths with the three exact blob SHAs above.
-- The no-provider-call attribution regression passes against the merged `main` tree.
-- The existing accepted PG Lab v25 source/test evidence is reused; no redundant provider or Kaggle run is made.
+- Merge receipt `op_e9019e13721c14407a4ba1fd` and merge commit `47be4e85fd6509bba42bf60a9dd989403e572732` remain recorded.
+- Current canonical `main` contains the three exact accepted blobs above.
+- The no-provider-call attribution regression passes against the merged `main` tree, with a new command/interpreter/exit/count/duration/operation receipt.
+- No redundant provider or Kaggle run is made.
 - MAIN-010's source-integration prerequisite is removed. No claim is made for live Main callback/runtime or same-turn retrieval.
 
 ## Line budget and simplicity
