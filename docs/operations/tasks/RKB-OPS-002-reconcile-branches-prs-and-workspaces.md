@@ -29,6 +29,20 @@ Make current canonical `main` the one continuously integrated product baseline. 
 
 The task is not complete merely because an inventory or cleanup plan exists. It must integrate all currently merge-ready accepted slices and retire every safely retireable stale ref/PR. Any unavoidable retained item must be explicitly classified and tied to a real active task or exact blocker.
 
+## Integration ownership boundary — do not compete with product tasks
+
+RKB-OPS-002 owns the **one-time global inventory and disposition** of historical refs/workspaces, but it does not take integration ownership away from an existing decomposed task. Before any merge, map the exact changed commits/files to the current registry and packet. If a live packet explicitly names and owns integration of that source slice, use **KEEP ACTIVE — task-owned integration**: record the task ID, packet, exact PR/branch/head SHA, what remains, and the task's next action; do not cherry-pick, merge, retarget, close or delete that contribution. The named task executor owns its own integration through merged-main tests/readback.
+
+Known current ownership to verify against the live packets (not a substitute for re-reading them):
+- `RKB-MAIN-009` owns integration of the accepted PG-006 and PG-008 shared-CLI/persistent-process slices.
+- `RKB-MAIN-010` owns integration of the accepted MAIN-004 OpenCode adapter and MAIN-008 attribution slices.
+- `RKB-FIOO-010` and `RKB-FIOO-011` own the respective provider caller/supporting-source contributions explicitly assigned in their packets. Their external repository changes are outside RKB-OPS-002's repository scope.
+- `RKB-EXP-004` owns its Main Notebook corpus-capture change; it is not a PR/branch cleanup or integration side quest.
+
+This deferral applies even when the owner task is still DRAFT/not yet dispatched: the packet assignment is the integration boundary, not permission for OPS-002 to race ahead. If the task packet is superseded, terminally closed, or no longer owns the slice, re-read the registry and establish the new owner before acting. Once the named task has merged and verified the exact slice, OPS-002 may record the readback and safely retire only duplicate refs that its cleanup contract permits. If no current packet owns an otherwise accepted, tested, integration-ready slice, OPS-002 may integrate it as an orphaned historical slice under the procedure below.
+
+Ordinary product-task executors are not expected to perform this global inventory. This one-time task remains responsible for historical/unowned refs and workspace reconciliation; it must not make itself a second executor for code explicitly assigned to MAIN-009/010, FIOO-010/011 or another active packet.
+
 ## Who notices, observed failure, and root
 
 **Who notices / how often:** every subsequent RKB Comments executor starting a new task window; the current branch/PR/worktree layout makes it difficult to identify the latest implementation and encourages repeated work against stale bases.
@@ -48,7 +62,7 @@ The task is not complete merely because an inventory or cleanup plan exists. It 
 
 ### 1. Refresh the actual repository state
 
-- Read current `AGENTS.md`, `docs/operations/IMPLEMENTATION_TASKS.md`, this packet, the current first Handoff override and the active Slack thread `C0C8RT9JB2P` / root `1798468236.395289` through current replies. Re-check current task/role claims and all exact writer/operation boundaries.
+- Read current `AGENTS.md`, `docs/operations/IMPLEMENTATION_TASKS.md`, this packet, the current first Handoff override and the active Slack thread `C0C8RT9JB2P` at the root timestamp named by the first CURRENT OVERRIDE in `RKB_COMMENTS_HANDOFF.md` (the current `AGENTS.md` records `1798653918.246599`; `1798468236.395289` is an archived predecessor) through all replies/cursors. Re-check current task/role claims and all exact writer/operation boundaries.
 - Fetch GitHub default `main` without a ref. Record its exact SHA and current registry/packet blob SHAs. Refresh remote branches, every open PR (head/base/head SHA/draft/mergeable/changed filenames/reviews/checks/comments), local branches, all Git worktrees and the complete Source Handoff inventory.
 - Never trust a stale local `origin/main` tracking ref or a cached branch/PR/worktree count. Record observed_at timestamps and distinguish an incomplete worktree scan from a complete inventory.
 - Map each branch/PR to the current registry row and exact packet. Read only the task packets, Worklog/Handoff evidence and diffs needed to determine its accepted scope. The registry status is routing context; inspect actual code and test evidence.
@@ -58,7 +72,7 @@ The task is not complete merely because an inventory or cleanup plan exists. It 
 Give each item exactly one disposition:
 - **MERGE:** accepted, independently useful, task-scoped code is tested and integration-ready. The task executor performs the merge using the repository's existing permitted workflow. If a PR is the existing route, use that PR; if direct main commit is permitted and simpler, do not create a PR just for ceremony. Follow actual required repository checks/reviews; do not invent an extra reviewer.
 - **CLOSE / RETIRE:** the task is SUPERSEDED, invalid, rejected, duplicate, or its entire unique change is already integrated. State the exact evidence and reason. Delete its remote feature branch only after the no-unique-change proof.
-- **KEEP ACTIVE:** a real nonterminal task still needs this exact branch/PR/worktree. Record the task ID, exact head SHA, remaining acceptance criterion, current owner/claim if any, and next executable action. Do not keep it merely because a PR is open or once existed.
+- **KEEP ACTIVE:** a real nonterminal task still needs this exact branch/PR/worktree. Record the task ID, exact head SHA, remaining acceptance criterion, current owner/claim if any, and next executable action. Do not keep it merely because a PR is open or once existed. Also use this disposition for a source slice whose integration is explicitly owned by another current packet: record the packet and defer all merge/retarget/close/delete actions to that task's executor. Such a ref is task-reserved, not unowned debt.
 - **PRESERVE / RECONCILE:** a workspace contains unique changes whose task disposition is unclear. Compare and read the actual patch against current main and packets; preserve the data and either integrate it, link it to an existing task, or create one narrowly scoped linked task only when concrete independently actionable work has no existing Problem Key.
 
 Do not infer acceptance from the PR state, a past “sponsor accepted” comment, green branch-local test, branch age or commit message. Conversely, do not require a separate sponsor sign-off when the task packet's acceptance criteria are met. The implementing executor owns the task through merge.
@@ -68,7 +82,7 @@ Do not infer acceptance from the PR state, a past “sponsor accepted” comment
 - Reconcile stacked PRs in dependency order. A PR that contains both an accepted completed slice and a later unaccepted/VERIFY slice must not be merged wholesale. Split only at an exact existing commit/task boundary, preserving the unaccepted work and its history; do not broaden the merge.
 - Before a merge, prove the exact candidate commit/files belong to the relevant packet, are tested, and do not contain unrelated or dirty changes. Use existing task-specific tests; do not invent a new test harness.
 - Merge only the independently accepted slice. Record exact merge SHA, changed paths and commands/results. Then read actual latest `main` and run the relevant focused tests against that merged tree (not only the stale branch).
-- If a task previously marked DONE has an accepted source slice still outside main, integrate that slice under this task and correct its packet/registry evidence with the merge SHA. If its criteria were not actually met, correct its disposition rather than claiming success.
+- If a task previously marked DONE has an accepted source slice still outside `main`, first check whether another current packet explicitly owns its integration. If so, preserve it as KEEP ACTIVE/task-reserved and let that executor integrate it. Only when no current packet owns the slice may OPS-002 integrate it as an orphaned historical contribution; correct the source task's disposition if its criteria were not actually met.
 - If merge is prevented by a real required check, ruleset, conflict or permission boundary, preserve the exact response and leave the item explicitly KEEP ACTIVE/BLOCKED. Do not bypass branch protection, force-push, rewrite protected history or ask the owner to perform routine integration.
 - Do not deploy, launch Kaggle, edit Notebook/kernel, call providers, change credentials/controllers, mutate SQL/DB/Dataset or perform VK actions.
 
@@ -84,12 +98,12 @@ Do not infer acceptance from the PR state, a past “sponsor accepted” comment
 
 - Update this packet with a compact branch/PR/worktree disposition ledger: object/ref, head SHA, mapped task/Problem Key, unique content, action, result SHA/receipt, test/readback, and reason for every retained object.
 - Update the existing `IMPLEMENTATION_TASKS.md` rows and append the exact result to the existing `RKB_COMMENTS_WORKLOG.md` on `main`. Do not create another registry, branch inventory file, incident, role registry, or cleanup service.
-- Leave the repository with no merge-ready accepted code stranded outside main and no obsolete/unowned open PR or remote branch. A branch/PR left open must be explicitly KEEP ACTIVE and linked to a real unfinished task with a concrete next action.
+- Leave the repository with no **unowned** merge-ready accepted code stranded outside `main` and no obsolete/unowned open PR or remote branch. A branch/PR left open must be explicitly KEEP ACTIVE and linked to a real unfinished task with a concrete next action. Slices reserved by an existing packet are an intentional exception only while that packet names the exact integration action and next step; OPS-002 must not execute that merge itself.
 - Report exact before/after counts (remote branches, open PRs, managed worktrees, Source Handoffs, cleanup-safe handoffs), exact main SHA, every merged/closed/deleted/retained object, tests and remaining UNKNOWNs.
 
 ## Scope and non-goals
 
-**In scope:** this RKB Comments GitHub repository's remote/local refs, PRs, existing managed worktrees and existing Source Handoffs; integration of already accepted task-scoped code; correction of inconsistent task completion evidence caused by unmerged source.
+**In scope:** this RKB Comments GitHub repository's remote/local refs, PRs, existing managed worktrees and existing Source Handoffs; integration of already accepted, tested historical slices that have no other packet owner; read-only classification/linkage of task-owned slices; correction of inconsistent task completion evidence caused by unmerged source. Integration of task-owned dependencies stays with their named packet executors.
 
 **Out of scope:** product feature work unrelated to integrating existing accepted slices; refactoring; any runtime/Kaggle/provider/database/Dataset/VK action; cleanup of root checkout untracked output; cleanup of unrelated repositories or DevCoveer host state; any new automation/infrastructure/registry/branch-cleanup script.
 
@@ -102,7 +116,7 @@ Use one task-specific Launcher request ID and the existing Source Handoff route 
 ## Acceptance
 
 - [ ] Every current remote feature branch and every open PR has a current-main-based disposition with exact head SHA and task linkage.
-- [ ] Every accepted, tested, independently useful code slice that is ready has been merged to canonical main by this task executor; exact merge SHA and relevant tests on merged main are recorded.
+- [ ] Every accepted, tested, independently useful code slice with **no other packet owner** that is ready has been merged to canonical `main` by this task executor; exact merge SHA and relevant tests on merged `main` are recorded. Each task-owned deferred slice is mapped to its exact owner packet, PR/branch/head SHA and next action, with no overlapping merge attempt by OPS-002.
 - [ ] No unaccepted/partial/superseded code was accidentally merged; each kept PR/branch is tied to a real unfinished task and exact next action.
 - [ ] Obsolete/duplicate/superseded PRs are closed and remote branches retired only after proving their unique changes are preserved or unnecessary.
 - [ ] Every managed worktree and all Source Handoffs are classified. Any removed workspace was safe under the existing cleanup contract; no cleanupSafe=false/unique/dirty/active/unknown workspace was removed.
