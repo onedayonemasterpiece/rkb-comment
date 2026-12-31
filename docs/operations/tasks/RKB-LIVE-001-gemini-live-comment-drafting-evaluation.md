@@ -1,103 +1,69 @@
-## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — optional comment drafting is out of scope
+## CURRENT OWNER DIRECTIVE — 2026-12-31 — required Gemini Live supplemental-comment drafts from the live monitored corpus
 
-**Current disposition: SUPERSEDED.** Gemini Live comment-draft generation is a comment-authoring workflow and is outside the product scope. Gemini Live may remain optional research only for post screening where separately authorized; this packet must not be used to add comment-writing to the candidate-registry product. Preserve this packet and Launcher attempt history; do not dispatch or retry.
+This directive supersedes the older SUPERSEDED / optional-research / out-of-scope text below. RKB-LIVE-001 is restored as a required product implementation task.
 
-# RKB-LIVE-001 — Evaluate Gemini Live as an optional comment-drafting path
+# RKB-LIVE-001 — Generate grounded Gemini Live supplemental-comment drafts
 
 **Task ID:** RKB-LIVE-001  
 **Problem Key:** inference.gemini-live.comment-draft-generation  
-**Normalized problem:** It is unknown whether a Gemini Live session produces better or more useful reviewable comment drafts than standard text generation once the RKB passages are already available.  
-**Task type:** INVESTIGATION  
-**Priority:** P2  
-**Status:** SUPERSEDED — Gemini Live comment drafting is outside product scope; preserve the historical delivery attempt and do not retry.
-**Role sponsor:** Global Driver (product choice); FIOO is a read-only technical collaborator for existing Live/controller behavior  
-**Parent:** RKB-DRAFT-001 / RKB-PIPE-001  
-**Related task:** RKB-FIOO-006 (post-screening Live route; separate active packet and executor—do not duplicate or edit it)  
-**Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
+**Task type:** NOTEBOOK_CODE / P1  
+**Priority:** P1  
+**Status:** DRAFT — requires SCREEN-001's live positive candidate records and FIOO-015's accepted Gemini Live Main/controller/same-turn path.  
+**Role sponsor:** Global Driver / Product Value Owner; FIOO owns the Live inference implementation contract  
+**Dependencies:** RKB-SCREEN-001 (positive candidate with exact original post and RKB evidence); RKB-FIOO-015 (Gemini Live 1 / Live Interactions v1beta Main-local CLI caller accepted); MAIN-009 shared Dataset/PostgreSQL/CLI.  
+**Output consumer:** RKB-DRAFT-002.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
-## Separate owner request
+## Owner-visible result
 
-Investigate Gemini Live as an **optional second use**: generate the text of a proposed public comment or reply after the system already has the original post/comment and relevant RKB passages. This is separate from RKB-FIOO-006, which evaluates Gemini Live for deciding whether a post has a commentable subject and making native RKB CLI calls during screening.
+For each positively screened original post where actual RKB evidence contains useful information that can supplement the post, Gemini Live produces one concise, factual supplemental comment draft. The output is not a generic summary and must add grounded context the original post does not already state.
 
-The outcome remains a text draft for owner review. No audio is played or stored, and no VK comment is published.
+The draft is linked to the exact original native VK post identity and full original text, and to the exact RKB passages/source/page locators used. The result is handed to DRAFT-002 as one POST→COMMENT-DRAFT pair. The accumulating list of pairs created from fresh posts in the normal monitor/crawler feed is the real operational corpus for the owner's inspection. It is not a fixed 30–50-post batch and is not limited to one hardcoded public community.
 
-## One primary question
+For a positive candidate where the retrieved RKB material does not add a relevant fact, the material is incomplete/disputed, or source attribution cannot be proven, return explicit abstention; do not generate filler or invent a draft. Negative, uncertain, unavailable, duplicate and unsupported posts never receive a publishable draft.
 
-Does a supported, controller-authorized Gemini Live route produce a materially better or faster Russian text draft than standard Gemini GenerateContent when given the same exact post/comment context and the same retrieved RKB passages, at an acceptable total cost and with reliable structured text extraction?
+## Model/session and retrieval contract
 
-## Person-level outcome, concrete gap and root
+- Use the selected Gemini Live 1 model and Live Interactions API v1beta over WebSocket, with the discrete text-input path and the already qualified FIOO-015 shared-controller/session integration.
+- Provide the original post's unmodified text and metadata together with the actual RKB evidence produced by screening. When further retrieval is materially needed, use the native Live `rkb_search` function call against the one shared provider-neutral RKB CLI in the same Main process/context.
+- Every CLI request retains the exact three-field JSONL contract `query`, `source_ids`, `invocation_id`; the generated invocation UUID is distinct from the Live `call_id`. Correlate the returned result and accept citations only when the exact source_id/passage_id/locator tuple appears in that invocation's result.
+- Preserve Live session/tool call IDs, model ID, controller reservation/call/finalize/usage receipts, invocation UUIDs and the exact candidate identity.
+- Do not use microphone PCM, store/play audio, create a second provider client/controller/CLI, bypass the existing controller, issue standalone provider probes or invent a provider fallback. Discard output audio if the API emits it, but account for actual billable usage.
 
-- **Who notices/how often:** the owner reviewing each proposed comment/reply for shortlisted posts.
-- **Concrete gap:** the product owner asked to consider Live for drafting, but its output modality, transcript billing, quality advantage and controller eligibility are unverified for this non-voice text task.
-- **Root component:** mismatch risk between a real-time audio-oriented Live session and a text-only drafting workflow, not a missing microphone or a missing text-generation model.
+## Draft quality and abstention
 
-## Current API evidence to validate, not assume
+A generated comment must:
+- be a relevant addition to the exact original post, not a paraphrase or duplicate of its text;
+- make only claims supported by the actual passages supplied/returned for that post;
+- preserve exact meaning and source uncertainty; avoid claiming exhaustive retrieval where the CLI reports incomplete/bounded results;
+- be concise and suitable as a public VK comment, in the post's language unless the owner-directed product prompt says otherwise;
+- include no fabricated quotation, date, source or page reference;
+- abstain when evidence is weak, contradictory, incomplete for the intended claim, or not materially useful.
 
-Google's current Live API documentation describes text input and native function calling, but Live response modalities and model IDs vary by API surface/version. Current docs describe audio output and optional text transcription; a December 2026 Google team response in the developer forum says that for Live models where TEXT response modality is rejected, the transcript is a side channel and billing may include both generated audio and transcription text. Google suggests a standard streaming text model when the intended workload is strictly text-in/text-out.
+No reply generation or reply-opportunity selection is part of this task.
 
-Sources to re-check in the investigation:
-- https://docs.cloud.google.com/gemini/platform/models/live-api
-- https://docs.cloud.google.com/gemini/platform/models/live-api/configure-gemini-capabilities
-- https://discuss.ai.google.dev/t/title-gemini-3-8-live-gemini-4-live-docs-say-output-text-and-audio-but-the-live-api-rejects-text-is-a-text-only-response-possible/212432
+## Implementation and runtime boundary
 
-Do not infer that a particular Live model or cloud route is enabled for the project's existing Google controller. Distinguish Google AI Studio Developer API from Google Cloud MaaS/Vertex paths and verify the current controller alias/model/cost policy without reading secret values.
+Reuse the FIOO-007 Live session handler contract and the shared RKB CLI. Add only the narrow drafting prompt/output validation and the required Main-runtime wiring. Reuse existing candidate, triage-audit, SQLite/checkpoint/outbox and model-result persistence before introducing a new structure. DRAFT-002 owns the durable list/pair record; this task owns only the generation result and its exact evidence/provenance.
 
-## Required investigation
+The production target is one integrated Main kernel `154177798` with the latest mounted Dataset PostgreSQL queried read-only. Any changed Notebook or supporting source must be pinned, tested, pushed through the official Kaggle route when runtime behavior changes, followed to terminal and independently read back from the same run.
 
-1. Reconcile RKB-FIOO-006's exact current API/model/SDK and session findings by reading its packet/result; do not edit or duplicate its session/post-screening implementation.
-2. Establish the current supported model IDs and API surfaces for Live, the required response modality, text-transcription behavior, native function call/response events, session limits and close semantics.
-3. Determine whether the Live output can be extracted as a reliable plain-text draft without storing/playing audio; distinguish text transcription from a true TEXT response modality.
-4. Calculate the complete marginal cost of a Live draft if audio and text-transcription output are both billed. Compare that with standard Gemini GenerateContent / streaming text using identical inputs.
-5. Trace the existing shared Google controller/model registry and confirm whether the candidate Live route is eligible/accounted for there. If this is not provable, keep it UNKNOWN and specify the controller owner's smallest safe read-only evidence request; no reservation call as a read probe.
-6. Design a paired comparison on identical post/comment + RKB passage inputs. Measure factual correctness, citation fidelity, unsupported assertions, originality/non-duplication, Russian style, schema validity, latency, full billed usage and owner preference.
-7. Evaluate whether Live adds any actual product value over standard text generation for this one-shot draft task. A negative decision is valid and may be preferable if Live only adds audio cost/complexity without better drafts.
-8. If an implementation experiment is justified, define a later mock-first test with the SDK/session boundary mocked and the common RKB evidence fixture held fixed. Pass the proposed implementation delta and acceptance test to RKB-PIPE-001; do not register development tasks here. Any real provider smoke is a separately authorized stage after controller eligibility is proven.
+**VK writes are zero in RKB-LIVE-001.** This task only produces drafts. No direct comment write, no publication attempt and no reply write. VK-003 is the separate post-owner-approval publishing task.
 
-## Hypotheses, counterargument and cheapest test
+## Acceptance
 
-- **Hypothesis:** Live may produce a more conversational or context-sensitive draft, but audio output plus transcription may make it unnecessarily expensive for a text-only result.
-- **Strongest counterargument:** Live session context/tool follow-up may improve drafts enough to justify the extra cost or support a useful voice review path later.
-- **Cheapest discriminator:** compare official modality/pricing behavior first, then run a paired same-input mock design; request an actual live smoke only if the existing controller has a redacted, approved model/cost route and the sponsor authorizes it.
+- A natural, fresh post from the expanding normal monitor/crawler source set passes SCREEN-001 and has actual useful RKB evidence.
+- Gemini Live returns a structured supplemental comment draft in the same eligible Live flow, with model/session/tool/invocation/controller receipts.
+- If an additional RKB search is needed, the model-originated native tool call invokes the one shared CLI; the returned evidence is same-turn correlated and every claim/citation in the draft is traceable to that evidence.
+- One pair can be emitted for the exact stable native post identity; duplicate/reobserved posts do not produce duplicate drafts.
+- Unsupported/no-value/incomplete cases abstain and retain their auditable reason without producing a draft.
+- The result is independently read back in the same Main run and can be consumed by DRAFT-002.
+- VK writes = 0; DB/Dataset writes = 0; raw secrets exposed = 0.
 
-## Deliverables
+## Closure
 
-- A model/API/SDK/options comparison that is current and sourced.
-- A plain-text-vs-audio-transcription capability and billing assessment.
-- A controller eligibility/accounting assessment with explicit UNKNOWNs.
-- A paired quality/cost/latency test plan against standard GenerateContent.
-- A GO / NO-GO / OPTIONAL decision for Live comment drafting, with evidence and the smallest justified follow-up tasks.
+DONE only when real Main/Kaggle evidence proves the Live draft output and same-run readback for natural monitored posts, with exact source provenance, controller accounting, abstention and idempotency. A mock pass, a fixture, an unmerged PR or a Live screening result alone is not acceptance.
 
-## Explicit non-goals and safety
+## Historical evidence — previous optional evaluation and delivery attempt
 
-- Do not change or take over RKB-FIOO-006 or the shared FIOO-002/004 source/PR scopes.
-- No live provider call, spend, secret read, direct-key use, quota reservation probe or controller mutation.
-- No new controller, limiter, audio gateway, MCP/HTTP wrapper, CLI fork, fake microphone stream or persistent session service.
-- No audio recording/playback, VK write, comment publication, Notebook/Dataset/DB mutation or deployment.
-
-## Closure criteria
-
-DONE only when the Live-vs-standard text comparison is evidence-backed, total cost and output modality are explicit, controller eligibility is either proven or precisely UNKNOWN, and a defensible decision is made about whether to retain Live as a drafting option. A model catalogue entry or an API capability page alone is not acceptance.
-
-## Devserver simplicity
-
-The owner-relevant failure would be adding a more expensive audio session without a drafting-quality benefit. Keep this study read-only. Any later code task must state the concrete measured value, use one distinguishing test and obey:
-https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
-
-
-## Launcher dispatch record — 2026-12-29
-
-- request_id: rkb-live001-gemini-live-draft-eval-mayak-20261230-0000-01
-- job_id: bbd7b7ac-16d4-4d6c-b55c-caf04384a898
-- device: desktop / Маяк
-- scheduled_at (Europe/Tallinn): 2026-12-30T00:00:00+02:00
-- scheduled_at (UTC): 2026-12-29T22:00:00Z
-- delivery at dispatch: QUEUED
-- model_status: not_started
-- chat_id / chat_url: not yet assigned; do not infer delivery or model start
-- task-specific Slack claim: pending; remain DISPATCHED until model start and exact claim are observed
-- Idempotency: never repeat this request with a new request_id; reconcile this exact job only
-
-
-## Launcher reconciliation — 2026-12-30 — optional P2 attempt needs review
-
-Exact original job `bbd7b7ac-16d4-4d6c-b55c-caf04384a898` now returns delivery `needs_review`, execution `unknown`, chat_id `null`, with message “Browser delivery claim expired; no further submission permitted.” This optional experiment is not a core product dependency. Do not resend, continue or create a new job blindly; reconcile this exact attempt only if/when the owner chooses to pursue optional Live drafting.
+The original task was an optional Live-vs-standard text-draft evaluation. Its old Launcher request/job remains attempt history only: request `rkb-live001-gemini-live-draft-eval-mayak-20261230-0000-01`, job `bbd7b7ac-16d4-4d6c-b55c-caf04384a898`, delivery `needs_review/unknown`. Do not replay or continue this expired/unknown attempt. The current task is the owner-restored product requirement above, not a retry of that evaluation.
