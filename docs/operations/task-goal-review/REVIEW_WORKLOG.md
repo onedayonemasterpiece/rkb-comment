@@ -2870,3 +2870,57 @@ The owner has already corrected the process; this review did not re-author or du
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md appended SIG-009: commit `6c78ddedb1e298faf8e28bff5e76751fe455535a`, blob `77404b2fda12f4dadc0af7fadaec09146dfce8e8`.
 - This Entry 0041 appends after Entry 0040; prior entries remain unchanged.
 - No RKB product task/registry/packet, parent Goal, executor prompt, PR or product source/runtime/provider/database/Dataset/VK state was mutated by this review.
+
+
+## Entry 0042 — two completed task-goal windows; two evidence advances, no product graph movement; H2 remains inconclusive
+
+**Observed:** 2026-12-31T10:16Z UTC (canonical graph snapshot at main commit `adf1b7f0fa311c6e79558eafcf2754fc5b82edd6`).  
+**Prior worklog watermark:** Entry 0040 / Slack `1798709759.703229`. Incremental read of `C0C8RT9JB2P`, root `1798468236.395289`, returned 13 new messages through `1798711507.514709`; the two exact task-goal result messages below were scored. Parent-role FIOO/FQO/OPS messages were excluded. Next Slack read starts at **`1798711507.514710`**.  
+**Canonical source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+### Target Goal state and saved prompt
+
+- Goal `rkb-comments-tasks`; lane `tasks`; interval **8 minutes**; device `desktop`; enabled=true; state=active; done_at=null.
+- Latest Goal readback: updated_at=`2026-12-31T10:16:31.532Z`; run_count=**166**; last_job_id=`9fc4650e-5477-4637-b115-10a87feb8107`; last_started_at=`2026-12-31T10:16:31.532Z`; next_launch_at=`2026-12-31T10:24:31.532Z`. These Goal metadata fields alone do not prove that the latest job was delivered or model-started.
+- Saved prompt length **27,500 characters**. It still includes the historical specific sentence to advance `RKB-INT-001`, even though the latest owner directive and current registry mark INT-001 `SUPERSEDED`. This review made **no prompt change**: the first completed decision after the owner’s atomic graph directive selected EXP-004 and explicitly recognized INT-001 as superseded; no causal stale-selection failure is evidenced.
+- Current canonical registry blob `853560e405a2c9353b1f219517f00c884410b295`; Product Completion Plan blob `06b6ed00d0446316bfb8c1bf508dcc7fd37853cb`. INT-001/FIOO-008 are superseded; MAIN-009 is already DISPATCHED to existing child `26e4209a-77e9-423a-824d-8d1473c32a80` (queued/claimed, execution=not_started, chat_id=null); EXP-004 is BLOCKED by the keyed Source Handoff capability/recovery boundary; FIOO-005 is DONE; FIOO-010/011 are DRAFT; MAIN-010 is DRAFT; MAIN-008 is VERIFY; FIOO-009 is sponsor-owned IN_PROGRESS.
+
+### Exact newly reviewable completed task-goal windows
+
+Launcher returned no authoritative `delivered_at`; delivery remains **UNKNOWN** for both windows.
+
+| Launcher job | Scheduled | Created / claimed | Model start → finish | Browser / model work / elapsed (ms) | Target task | RESULT Slack | Outcome |
+|---|---|---|---|---:|---|---|---|
+| `4c6b5e00-0cac-4226-9a20-0a69bd93dc25` | 09:40:04.156Z | 09:32:39.427Z / 09:33:04.376Z | 09:40:47.627Z → 09:57:11.499Z | 461,436 / 983,872 / 1,472,072 | None claimed; bounded P0/P1 candidate set | `1798711016.268999` | **EVIDENCE_ADVANCE** |
+| `2d162f78-5f90-4fdf-ba1f-01813ff51bd1` | 09:48:45.812Z | 09:41:29.382Z / 09:47:34.243Z | 09:49:28.766Z → 10:00:10.808Z | 114,523 / 642,042 / 1,121,426 | `RKB-EXP-004`, selected but not claimed/dispatched | `1798711197.984689` | **EVIDENCE_ADVANCE** |
+
+- `4c6b5e00…` — exact RESULT at Slack `1798711016.268999`. The P0 Main path required exact PG-006/PG-008 integration and current source/metadata pins; MAIN-008 remained VERIFY without its registered callback runtime; MAIN-010 and FIOO-010/011 were downstream DRAFT work; FIOO-009 remained sponsor-owned; the separate EXP-004 producer could not get a current Main source via the supported wrapper. The DevCoveer wrapper rejected the Kaggle pull before CLI execution with `INVALID_ARGUMENT: unexpected fields`; omitting the optional timeout field reproduced the wrapper error, and project action inspection exposed no alternate Kaggle CLI route. This narrows the failure to the wrapper/API surface rather than Kaggle/auth/region and changes the next diagnostic; no product task passed both gates. No task claim/dispatch, source edit, test, Kaggle operation, registry transition or product acceptance occurred.
+- `2d162f78…` — exact RESULT at Slack `1798711197.984689`. It selected the independent corpus producer EXP-004, but its immediate-execution gate failed. The exact Source Handoff attempt `op_abed94e43393ef49d5fd228d` returned `SourceHandoffError / outcome_unknown` at `2026-12-31T09:53:32.402Z`; no handoff ID was returned, operation readback remained outcome_unknown, recovery said `safe_to_start_new_side_effect=false`, and the handoff listing contained no entry for that request. The successful unkeyed handoff `src_9658f7194e6db9f2af4b14ab` was stale-base and not a safe substitute. FQO had an active EXP-004 claim at Slack `1798710862.200709`; the task-goal executor did not overlap it or retry the unknown operation. This changed the safe next action to preserve the attempt and avoid duplicate side effects. It did not implement the producer or remove its source-handoff blocker.
+- The owner’s atomic graph directive at Slack `1798710273.401919` preceded the `2d162f78…` decision. That result recognized INT-001/FIOO-008 as superseded and selected EXP-004; it neither selected INT-001 nor used it as an umbrella dependency/writer-release gate.
+- No exact task-result artifact/commit/test or downstream acceptance was produced by either window. No gates were removed; no downstream task/agent became newly actionable. No task-specific claim or child dispatch was issued by either window.
+
+### Outcome metrics, graph movement and guardrails
+
+- Completed, reviewable task-goal windows: **2**. PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**2**, STATUS_ONLY=**0**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**.
+- Substantive window share: **2/2 (100%)**, consisting only of evidence advances. Value-bearing delivery rate: **0/2 (0%)**. Evidence completeness: **2/2** (exact job/task disposition, Slack result, operation/error identity and canonical source readback or exact evidence-backed next-action boundary).
+- Task-graph movement: **0** prerequisite/acceptance gates removed; **0** downstream tasks/agents newly actionable; **0** product acceptance items completed.
+- Waste: no WAIT_ONLY, STATUS_ONLY or HANDOFF_ONLY windows. One wrapper-argument variant was tried once as a distinguishing call-shape check; no unchanged status polling or repeated unknown-operation retry occurred. The Source Handoff operation was not retried.
+- One failed pre-model-start delivery record `f90a2f0f-e6d4-4999-bb4c-d7d3ff0ea825` shared scheduled_at `2026-12-31T09:57:28.766Z` with active task-goal job `ae467c90-c123-4dd1-bcc8-2328bec714f0`; it is a delivery attempt, not a completed task-goal window. The activity snapshot also contained active/incomplete `ae467c90…` (model started 09:59:07.747Z, no finish), `73462638-66df-422b-b423-9774b88a54e5` (model started 10:07:51.724Z, no finish), and `6d4b5222-5f1f-4e9f-9530-d81f677ace0b` (claimed/not_started, no model start). They are **INCOMPLETE**, excluded from denominators and were not polled. Do not infer completion from the later Goal run_count/last_job_id.
+- Guardrails: review task claims/status/dispatch/acceptance writes=**0**; product registry/task-packet writes=**0**; parent Goal edits=**0**; task-executor prompt/metadata writes=**0**; product Kaggle pull/push/run/cancel reached=**0**; provider/SQL/DB/Dataset/VK effects=**0**; PR/merge/deployment=**0. No duplicate/overlapping product writer, retry of an outcome_unknown non-idempotent operation, safety violation or false acceptance claim by this review.
+- Review overhead/displacement: **UNKNOWN**; the exact target-only activity view does not expose this review job's model-start/finish/work boundaries or establish displacement.
+
+### Hypothesis and systemic-issue evaluation
+
+- **H1 / ORG-001:** no same-task active-runtime/takeover/pivot decision exposure in these two windows. Counter unchanged; preserve its separately recorded pending/ledger discrepancy. Do not bundle H1 with H2.
+- **H2 / ORG-002:** the original formal sample remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**. The separate owner-requested follow-on remains **INCONCLUSIVE**, with **0/3 new qualifying decision-point exposures** in this increment. For the two required historical windows, the stored exact evidence remains: `881530ec…` produced an evidence advance but lacks a complete decision-time competing-candidate snapshot; `5ae233d4…` made a bounded packet-scope correction while a fresh METRIC-001 writer and unresolved runtime/input gate supplied the stronger counterargument. Neither proves a better executable root was passed over. The two current decisions likewise present no second candidate passing both gates. Keep current assessment **NO COMPETING EXECUTABLE CANDIDATE**; no Pareto or value-density prompt patch.
+- **SIG-008:** the first completed decision after the owner graph directive recognized INT-001 retirement and did not follow the stale specific prompt sentence. This weakens, but does not erase, the mismatch signal. Reopen only on a later completed stale selection/gate decision.
+- **SIG-009:** the separate branch/main integration post-change evaluation in Entry 0041 remains at **0/3 completed integration decisions**. These two windows did not encounter a completed merge-ready task-owned source-slice decision; the queued MAIN-009 attempt and EXP-004 Source Handoff blocker are not eligible integration exposures. No change to its evaluation counter.
+
+**Single intervention path: TEST.** No prompt edit. The next H2 deciding observation is a completed window with an exact decision timestamp and at least two materially different candidates each passing ownership and immediate-executability; compare selected versus parked alternatives and later verify actual dependency-gate removal and downstream actionability. Continue the separate SIG-008 stale-selector watch. Keep review Goal goal_done=false while the task-executor Goal is enabled.
+
+### Review-document persistence
+
+- README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md updated and fetched back: commit `17d7182027022464fe4bdae0e8c44d5387f23f52`, blob `bbc229a3beeca6339ca8634628bd31adc790566d`.
+- This Entry 0042 appends after Entry 0041; no prior Worklog entries were changed.
+- No RKB product task/registry/packet, parent Goal, executor prompt, PR or product source/runtime/provider/database/Dataset/VK state was mutated by this review.
