@@ -1,4 +1,31 @@
-CURRENT OVERRIDE — 2026-12-31 — RKB-OPS-002 resumed in separate task-keyed workspace; child queued
+CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-016 accepted; FIOO runtime and OPS-002 inventory remain open
+
+## Current role ownership — active thread C0C8RT9JB2P / 1798468236.395289
+- Global Driver: window/job `82c6dcb9-2854-449e-ae79-7b77a057d72d`, START `1798738166.359639`; its separate EXP-004 task takeover is Slack `1798738684.938259`. It owns Main 154177798 / the EXP-004 Notebook scope.
+- PG Steward: unheld since explicit relinquish `1798732281.329289`; this window did not take it.
+- FIOO sponsor: held by window/job `7afff019-f55e-4964-be18-6c0142d04132`, takeover `1798738639.952319`; latest substantive FIOO heartbeat `1798738917.735329`.
+- FQO: unheld since explicit relinquish `1798726840.318779`; this window did not take it.
+- OPS-002 is a task claim, not a role. This window took its stale shared-document task boundary at `1798739003.427259` solely to serialize registry/Worklog/Handoff lifecycle updates. No PG/Global Driver/FQO role was transferred.
+
+## RKB-FIOO-016 — supporting-code acceptance DONE
+- The exact integration commit `f5863359cc2d838e24bd8d79c2b9a9c1fb062881` is an ancestor of default `main` `bfb2f89bf70fecb0901fd17e743cc6297faa452c`. The 8 later main commits only changed documentation.
+- Main handler/test blobs: `0c1f6ddcca2c2dce68c35db0629368717f353bd0` / `413010dc9d239fb8a99b7056b15a8fdc6fae5c06`. Current-main helper/CLI/fixture blobs, identical on the integration commit: `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` / `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f` / `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`.
+- Focused test `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider` passed, exit 0, 2 passed in 0.14s; operation `op_96e280397e37d2106fcf3f38`, job `job_2e0303e9a5155eee8a041794`. It ran in the preserved saved selector `handoff:src_1e204bf4915d65f5aed4ed96` at HEAD `f5863359...`; before/after source state remained clean and unchanged, digest `e9c32e84f83e1896b599d536d987a1ae692ee4bb3f67426f729ef471c0e98416`.
+- Original child Launcher job `16e93f6d-232f-48cd-872c-55d39620b388` / request `f0161657-a106-4b79-a016-7e93ba27a46f` remains preserved. Reconciliation job `22e92c33-f790-4342-a41b-711d65eb07eb` could not read the conversation and did not prove completion; independent source ancestry/blob/test evidence now establishes the packet acceptance. PR #11 remains OPEN / DRAFT / UNMERGED; it was not merged or retargeted.
+- FIOO-016 closes only the handler+mock-test mainline slice. RKB-FIOO-015 still must prove the live Gemini Live Interactions v1beta route, shared-controller admission and full usage/cost accounting, same-process Main co-location, and actual Dataset-backed passages/source IDs in that Live turn. No provider send/spend occurred here.
+
+## Main and other core work
+- Main kernel 154177798 remains RUN-READY based on v46 inner run `rkb-vk-monitor-20261231T150647Z`, terminal COMPLETE receipt SHA-256 `27e4bdd459f2eb446a2bf1afb710ddd9473b0d7166446a7e2e8d4ea52fd5cfd1`; same-run `candidate_count=0`, `new_posts_seen=0`. No no-op push/run was made. Global Driver owns Main/EXP-004; its dirty selector `handoff:src_14d45bf1d24bf8e332c8aadc` remains preserved and untouched by this window.
+- PG Steward remains unheld. FQO remains unheld. No role bundling or transfer.
+- RKB-OPS-002 remains IN_PROGRESS, not DONE: child `614a56c4-bfaf-4dd9-a7d8-0a7d81b85ee9` reported Launcher `model_status=done / execution=done` at `2026-12-31T17:07:12.326Z`, but the conversation was unreadable. Its saved selector `handoff:src_968e5dd3e24c5010dd0abbf5` is detached at `9a8f3a6fb6916b3bb70d6f6c144a3af25c30595b`, clean, scan complete, digest `a38a8f5debfe680478935eb98a7aff1ce1bc329d7841a6da723445ca1c11d052`; no changes were cleaned or overwritten. The Source Handoff inventory is complete 32/32, but the current worktree inventory remains incomplete/under-attributed (30 paths, no per-record owner/dirty/process mapping and no pagination in the exposed operation schema). This exact acceptance gap remains open; no scanner or new coordination infrastructure is being added.
+- PR #11 and all unrelated branches/workspaces remain preserved. No other task workspace was entered.
+
+## Product outcome
+The end-to-end four-caller pipeline, live Main/Dataset same-turn evidence, several POST→COMMENT-DRAFT iterations, one-time owner acceptance, go-live, and autonomous publication of eligible comments have **not** been completed. VK writes remain 0. No DB/Dataset write, provider send, raw credential exposure, deploy or go-live action occurred in this window. Persistent goal remains OPEN / `goal_done=false`.
+
+---
+
+PRIOR OVERRIDE — 2026-12-31 — RKB-OPS-002 resumed in separate task-keyed workspace; child queued
 
 ## RKB-OPS-002 — current cross-task status
 
