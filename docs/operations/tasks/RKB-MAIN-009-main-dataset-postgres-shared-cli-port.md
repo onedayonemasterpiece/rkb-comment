@@ -1,9 +1,26 @@
 # RKB-MAIN-009 — Port the accepted PG Lab data plane into the Main Notebook
 
+
+## FINAL RUNTIME ACCEPTANCE — 2026-12-31 — Kaggle version 46
+
+**Disposition: DONE.** This task accepts the merged Notebook port and same-run Dataset→PostgreSQL→shared CLI contract. It does not claim complete candidate fusion.
+
+- **Exact source candidate:** Notebook SHA-256 `c0a5d5ae22ef0f5484ce6522291251f98246bd71924253fe49bbd7080b3e25a7`, Git blob `bce78a5fb68c39b1f71778196fe80459918e35c5`; metadata SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed`. PR #15 merged at `a9f8bb463f81f6ff87eeca494d6d34f31c3828ff`. Focused regression PASS 1/1, job `job_d8b55b4f7f88fe066d666704`, op `op_10c5b451bab1820ddc97965b` (not rerun after merge; exact tested source closure unchanged).
+- **Push/runtime:** official Kaggle CLI project `rkb-comment`, user/profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`; fresh pre-push Main status COMPLETE; one `kernels push -p .../worktree/notebooks/main` returned exit 0 and `Kernel version 46 successfully pushed`. Provider state `QUEUED → RUNNING → COMPLETE`. Explicit `kernels output .../46 -o` readback exit 0.
+- **Run identity:** inner run `rkb-vk-monitor-20261231T150647Z`, receipt created `2026-12-31T15:15:03.167320Z`, provider terminal COMPLETE; run status `partial`.
+- **Three same-run requests:** RU invocation `fdfd5c7a-269f-408f-8e34-898bba624d8d`; DE `23547520-3de9-4447-a74d-442971eac125`; EN `b92570f2-0f66-4916-a4fe-98e596fab848`. 3/3 responses invocation-correlated; 9 real passages total from source `3b415103-a921-4008-b5d6-b0d418b06588`, book `Die Haupt- und Residenz-Stadt Königsberg in Preußen`, Karl Faber (1840); every passage includes passage ID, printed-page locator, text excerpt and catalog provenance. Per-language timings are preserved in run/search receipts.
+- **Result contract:** `result_incomplete=true`, limitation `bounded_candidate_fusion_unverified`, status `partial`; no forced complete status.
+- **Dataset/PG:** attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL 17.11, pgvector available; read-only SQL inventory exit 0, 83 relation rows; transaction read-only, TCP disabled, database mutations 0, Dataset mutations 0.
+- **Checkpoint:** output 3,006,464 B / SHA-256 `279cd8dd1d483028e8d3a0e281a65d5d77ccad89165ab15f797aee97b2dfbc69`; restored input 2,936,832 B / SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. The SQLite artifact download succeeded; separate local Direct Ops hash/stat was explicitly denied by the database-file `secret_path` policy and was not bypassed.
+- **Output hashes:** run receipt `27e4bdd459f2eb446a2bf1afb710ddd9473b0d7166446a7e2e8d4ea52fd5cfd1`; checkpoint manifest `ea18982baa1e90d4313b6fa77d48df0380845e72a782eee3628dda8f9f985200`; direct PG receipt `44f2dbfeb2538b2412074018a357d159ee5d7ab870326dcada76d2e8cbc1449e`; CLI search receipt `2dd5a5bb0156cd33e6b6ffef1988beaaa45737bf3bc5323abdb6e078db61408f`; requests `6895fd8ea00d5f0dca673139077321986e8d31ebd0b3a1e06214479697f9f731`; responses `bd7724bb71227ea88407f82cb2d230f0ce8d8c3749511a58e5df53a651b62f34`; CLI stderr `668221072563f89a6a27b6207d398488bb012bc28735ed96a6fefe37885cc7e1`; kernel log `cadc2a6629b27a39180af1ee4330de0d99253ae2c32c44766eb57601ee4aaecc`.
+- **Source pins recorded by runtime:** CLI blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f` / SHA `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`; plugin blob `b14b43d37b3e885f5b20e80c70c7809213786348`; fixture blob `5ac914f61375b57f5e99d53fb587db961ed3ed9e`; plugin test blob `5998bfa8f220d2a847abb308cde03be670aad2c9`; fixture SHA `34e2b2e353dea313abbfa42488867af937535e8e8cb0caa720fbc8c46843e355`; upstream commit `016bbfba7afe01b2767ca1416e902951b0a287c5`. The version-specific push receipt ties these pre-push file hashes to version 46; the receipt itself does not include a separate Notebook-SHA field.
+- **Scope:** no source/Notebook changes, VK writes, database/Dataset mutations, secrets/credentials, controller bypass, deploy or provider-inference task.
+
+
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `IN_PROGRESS` — latest accepted source slice is already merged by PR #15; prior runtime child is terminal blocked/archived with no model-action/server receipts. The new exact-main Source Handoff is claimed by the current desktop child; preserve all previous attempts and never replay any old request key. The new child's task-specific claim and CHANGE START are confirmed in the active Slack thread. No numeric Kaggle version gate.  
+**Status:** `DONE` — exact Main runtime acceptance verified from official Kaggle version 46 and its terminal same-run output readback; see final acceptance section below. The RKB CLI result remains truthfully partial with `bounded_candidate_fusion_unverified`.
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
