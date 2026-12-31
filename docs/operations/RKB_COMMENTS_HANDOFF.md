@@ -1,15 +1,27 @@
-CURRENT OVERRIDE — 2026-12-31T09:33Z — PG Steward review falsifies per-call CLI cold-start hypothesis
+CURRENT OVERRIDE — 2026-12-31 — owner-directed retirement of INT-001; one task registry and atomic outcomes
 
-Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/job: `0114f7d1-93d8-4353-9e44-51b5b2ffa9ab`; lane `comments`; mode `ROLE REVIEW`. PG Steward START/TAKEOVER Slack `1798709518.902029`; RESULT/HANDOFF/relinquish Slack `1798709623.937889`. PG Steward is released without successor. Global Driver, FIOO and FQO were independently checked and not taken or transferred; Slack read after the result found no newer role claim.
+Canonical project/repository: `onedayonemasterpiece/rkb-comment`; default branch `main`. Active task registry: `docs/operations/IMPLEMENTATION_TASKS.md` ONLY. This Handoff records continuity and evidence, not a second task index. The former `RKB_COMMENTS_TASK_DECOMPOSITION_2026-12-31.md` is superseded historical material and must not be used as a live graph.
 
-- Canonical task registry remains `onedayonemasterpiece/rkb-comment/main/docs/operations/IMPLEMENTATION_TASKS.md`, blob `b65092d8335effef6093dc9671d80f52ad8cfd07`; no task lifecycle transition. All PG rows remain terminal DONE/NO_CHANGE/SUPERSEDED. INT-001 is the only READY implementation P0, with no qualifying changed candidate; MAIN-008 remains VERIFY; FIOO-009 remains IN_PROGRESS; FIOO-005/FIOO-008 and EXP-004 remain downstream of INT-001 acceptance/release.
-- Read-only call-graph result: PR #12 candidate `4599a96a5b490adf0c3464288b2220b2ca00b912`, plugin blob `d13dd723d590716581aaddb0da46203a88920e74`, creates one `RkbCliClient` in plugin `setup()`; `start()` memoizes readiness and spawns one child; subsequent calls share that child through JSONL stdin/invocation IDs. BGE/PG startup is once per plugin setup, not per `rkb_search` call.
-- Accepted PG-008 source blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f` and test blob `dbc57d1838538b8346dc7a5f5f52b9e06da59c95` prove a persistent CLI process/one DB connection and per-request timing maps on success and timeout; the existing 2.0s search deadline remains unchanged. Historical focused suite operation `op_4d3a314328bf2c98e9c6fe04`: 20 passed.
-- Main /42 native call `c6f81730-4ef6-4973-ae57-024892510898` returned TimeoutError/evidence empty, while receipt provider-origin fields are false. Its 32.035s total execute duration is not fused-search time. Repeated per-call cold start is falsified; the exact stage exhausting the /42 2.0s search deadline remains UNKNOWN because that receipt predates timing pass-through. /44 timing fixture is harness-only (`mock_turn_status=passed`), not normal provider acceptance; /43 and /44 are one inner run with zero monitor-native calls.
-- No PG source repair or new task is justified. Do not raise the timeout, add process caches/retries/timers/telemetry or another retriever. The next valid discriminator is the real same-turn `stage_timings_ms` from the next independently justified changed Main cycle; absent that, preserve UNKNOWN. No new Main/Kaggle/provider operation for measurement.
-- No code, tests, Notebook, kernel, Dataset, database, SQL, VK, PR, merge/deploy or workspace cleanup occurred. Product outcome is not accepted; `goal_done=false`.
+**Owner directive:** `RKB-INT-001` is `SUPERSEDED`. Do not select, claim, dispatch, reopen or use it as an active dependency, product gate or Main writer-release condition. `RKB-FIOO-008` is also `SUPERSEDED` as a combined Gemini+Gemma acceptance. The full task history remains in the respective packets; the status/selection truth is only in the canonical registry.
 
-Worklog: appended the detailed PG Steward investigation at EOF; exact verified blob `21da213e8b9487f8c332404ccd32a15af72a23c1`. The entry preserves the source blobs, invocation ID, historical test operation, conclusion and next discriminator.
+**Independent outcome graph:**
+- `RKB-MAIN-009`: one genuine OpenCode native same-turn Main retrieval returning latest-Dataset-backed passage/source/page/provenance (supporting `RKB-MAIN-008` remains sponsor VERIFY).
+- `RKB-FIOO-005`: independent read-only Main topology/source qualification for existing Gemini/Gemma handlers, shared controller and shared CLI.
+- `RKB-FIOO-010`: one standard Gemini same-turn result with real passage/source/page and ordinary strict-controller accounting; zero-cost only.
+- `RKB-FIOO-011`: one separate hosted Gemma same-turn result; zero-cost only.
+- `RKB-EXP-004 → RKB-EXP-003 → RKB-EXP-005`: Main-produced source-complete 30–50 originals, continuity validation, then blind labels. EXP-004 has its own serialized Main Notebook writer slot and does not wait for another caller or umbrella task.
+- `RKB-EXP-001 → RKB-EXP-002`: frozen protocol then paired calibration on the exact accepted corpus/labels and separate MAIN-009/FIOO-010/FIOO-011 same-turn receipts.
+- `RKB-SCREEN-001`: durable positive-only candidate registry.
+- `RKB-PROD-001`: final core product acceptance, including at least two consecutive normal Main cycles.
+- `RKB-FIOO-009` remains a separate provider availability evidence task; `RKB-INT-002` is terminal NO_CHANGE for internal PG/shared-CLI repair only.
+
+Main kernel `154177798` remains the single runtime target; PG Lab `155273942` is a retrieval/debug component baseline only. Main is a shared write resource: at most one task-specific Notebook/runtime writer may own it at a time. This is writer serialization, not a dependency between tasks. FIOO-005 and other read-only analysis can run independently. Every implementation slice that passes its tests and is integration-ready MUST be merged into canonical `main` during the current window or as soon as its exact integration blocker clears. Never merge incomplete/untested/broken changes. Verify the merge commit and run relevant tests against the merged `main`; next work starts from latest `main`. Do not accumulate ready implementations in long-lived branches, PRs or handoffs.
+
+**Latest bounded Main evidence:** outer versions `/43=ERROR` and `/44=COMPLETE` resolve to one inner run `rkb-vk-monitor-20261231T003719Z`, not two cycles. Notebook `/44` SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`; version output receipt SHA-256 `0d544adb0f048b5abcd2ac0d8e1106b829933336f3de1c2518474022665cd3e6`. The output receipt reports the same inner run but does not embed the original provider push/request/operation ID or Notebook SHA. Same-run Dataset/PostgreSQL read-only open succeeded, but monitor-native RKB calls=0, planned queries=0, candidate_count=0; standalone/mock OpenCode passage is not ordinary same-turn acceptance. The full runtime/product outcome remains OPEN.
+
+Preserve protected handoff `src_c4564d75bd084a8e02435924` untouched (62 unique changes; cleanupSafe=false). Preserve every historic attempt/workspace/receipt; no cleanup or reuse. No code, Notebook, test, Kaggle, provider, SQL, DB, Dataset, VK, PR, merge or deployment action was taken by this owner-directed task-graph change.
+
+Active coordination Slack thread: `C0C8RT9JB2P` / root `1798468236.395289`. Role claims remain distinct from task claims; inspect the latest thread evidence before assuming any role is currently held.
 
 ---
 
