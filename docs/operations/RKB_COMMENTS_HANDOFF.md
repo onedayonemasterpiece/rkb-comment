@@ -2,6 +2,16 @@ CURRENT OVERRIDE — 2026-12-31 — RKB-MAIN-009 takeover; Source Handoff attemp
 
 This is the newest cross-task override. It supersedes the immediately following MAIN-011-only top override for the current Global Driver / RKB-MAIN-009 state. All older task attempts and historical evidence below remain preserved.
 
+
+**RKB-MAIN-011 — DONE disposition (2026-12-31).** PR #12 source integration is complete; no post-merge duplicate test is required:
+- PR #12 merge receipt: `op_e9019e13721c14407a4ba1fd`, expected head `4599a96a5b490adf0c3464288b2220b2ca00b912`, merge commit `47be4e85fd6509bba42bf60a9dd989403e572732`.
+- Focused pre-merge attribution regression passed `1 passed / 2 deselected`, operation `op_3451d11a3be4b321940ba98f`, on that exact candidate.
+- Latest main is `4af133cb0bc52331763cdd402d4c9d6929767d22`; compare confirms merge SHA is its ancestor (23 ahead / 0 behind).
+- Plugin blob `d13dd723d590716581aaddb0da46203a88920e74`, fixture blob `5ac914f61375b57f5e99d53fb587db961ed3ed9e` and test blob `86b2a3ea5032896b31f7d8894556d78f697429b2` are identical on candidate, merge commit and latest main. Post-merge test execution remains NOT RUN; it is waived because the exact production/test input slice is unchanged, not described as an executed PASS.
+- Mark `RKB-MAIN-011` DONE. Historic failed staging operations remain attempt-level UNKNOWN and do not block this already-merged source slice. Attempt #4 job `e29d2d2e-7428-4f70-afd7-48f0998871bf` is superseded; do not start/continue it or create another MAIN-011 workspace.
+- `RKB-MAIN-008` remains VERIFY. `RKB-MAIN-010` still owns the separate Main runtime/callback/same-turn acceptance; no runtime, provider, Notebook, Kaggle, DB, Dataset or VK acceptance is implied.
+
+
 **Coordination root / authority:** This recurring-window prompt explicitly named Slack C0C8RT9JB2P / 1798468236.395289; START/TAKEOVER/CHANGE START was posted at 1798718574.727399 and RESULT/HANDOFF/RELINQUISH at 1798719199.496469. A prior Handoff override names 1798653918.246599 as active root. The conflict is intentionally visible; this window followed its explicit prompt and did not silently rewrite that pointer.
 
 **Role closure:** This window held only Global Driver for the overdue Main P0 and relinquished it at Slack 1798719199.496469. No successor was named. PG Steward relinquished at 1798717730.455949; latest available role audit showed FIOO relinquished at 1798708282.021919 and FQO at 1798707698.603449. Roles were not bundled or transferred. The next eligible window must independently audit all four roles and take only the oldest still-unheld role; the overdue Main P0 remains the core execution priority.
