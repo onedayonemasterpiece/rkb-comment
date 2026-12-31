@@ -42,7 +42,7 @@ Two accepted v37/v38 audit artifacts had 28 post rows each and no `original_text
 
 ## Implementation contract
 
-1. After INT-001 releases the Main Notebook write scope, use Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` as the target. Re-read the current Notebook and metadata from the official Kaggle source before editing; do not assume the source SHA above is still current.
+1. After this task claims its own exclusive Main Notebook writer slot, use Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` as the target. Re-read the current Notebook and metadata from the official Kaggle source before editing; do not assume the historical source SHA above is still current. `RKB-INT-001` is SUPERSEDED and has no writer-release role in this task.
 2. Reuse the ordinary monitor's existing source selection and wall response for the existing included target source. Capture 30–50 consecutive rows from one source-native wall page/sequence **before** deterministic pre-filtering or OpenCode screening. Do not fetch a separate alternate export or invoke a new provider/API route.
 3. Extend the existing per-run triage-audit artifact/path rather than adding a second corpus service. Preserve, without rewriting: verified community identity; native owner_id/post_id; exact wall permalink; published_at; capture time; unmodified original text; attachments/repost context where present; source receipt/run identity; source-native page offset, page size and within-page sequence position (or an explicit, evidence-backed statement that a cursor/field is not exposed). Keep provider/native order and do not cherry-pick by predicted quality.
 4. Attach each row's actual deterministic pre-filter and screening result when the normal monitor reaches it. For captured rows not processed by the ordinary per-source budget, record the explicit outcome `NOT_PROCESSED`; do not increase the shared model/inference budget or imply a model decision. Preserve negative, uncertain, unavailable, media-unverified and error outcomes without dropping their original posts.
@@ -71,7 +71,7 @@ This task's person-level outcome, observed failure and root cause are stated abo
 - No changes to deterministic prefilters, screening prompts, UR-025, ranking, candidate acceptance or comment/reply behavior.
 - No direct/manual SQLite or database edits; no SQL/PostgreSQL writes; preserve only the existing normal monitor checkpoint behavior.
 - No VK posts/comments/replies/reactions/deletes, no raw credential/secret values, no shared-controller bypass, no owner approval gate, no second runtime, no destructive cleanup, no overwriting dirty/untracked work, no PR merge or deployment.
-- No Main Notebook, kernel or runtime write while INT-001's exclusive writer remains active.
+- No Main Notebook, kernel or runtime write while a different task-specific Main writer is active; serialize this task's own slot against every other Main writer. `RKB-INT-001` is SUPERSEDED and reserves no Main writer.
 
 ## Pre-PR self-check (mandatory)
 
@@ -85,18 +85,18 @@ Before PR, report net production lines (+/−) against the 60-line budget, what 
 
 ## Closure
 
-DONE only after the distinguishing test passes, one genuinely changed Main Notebook is pushed/run/debugged via the official Kaggle CLI, and exact same-run output readback proves 30–50 consecutive original pre-filter rows plus complete disposition accounting and source-native sequence continuity. EXP-003 then independently validates/pins the corpus. Until the INT-001 writer releases Main and this runtime evidence exists, keep this task DRAFT and undispatched.
+DONE only after the distinguishing test passes, one genuinely changed Main Notebook is pushed/run/debugged via the official Kaggle CLI, and exact same-run output readback proves 30–50 consecutive original pre-filter rows plus complete disposition accounting and source-native sequence continuity. EXP-003 then independently validates/pins the corpus. Keep this task DRAFT only until its own fresh-main source/test preflight and exclusive Main writer availability are established; no INT-001 acceptance or release is required.
 
 
 
 ## Main `/39` same-run negative corpus baseline — 2026-12-30
 
-This is an additional **artifact-level validation** from the independent RKB-EXP-003 readback; it does not replace the source-level root-cause analysis above and does not change this task's DRAFT state or its INT-001 writer-release dependency.
+This is an additional **artifact-level validation** from the independent RKB-EXP-003 readback; it does not replace the source-level root-cause analysis above or change task lifecycle. It is historical negative-output evidence, not an INT-001 dependency.
 
 - **Source and provenance:** RKB-EXP-003 RESULT/HANDOFF in the canonical Slack thread at `1798644481.316539` records a read-only, complete parse of the same-run Main `154177798` `/39` output `.devcoveer/runtime-tmp/rkb-int001-v39-output-global-f84066d2/triage-audit.json`. Readback: 110,761 bytes, SHA-256 `8755fefa35c25f916bb2c017c256d250daed22dbad58b63b892a8ecc46ed29c0`, 3,684 lines; read was stable (`changed_during_read=false`). The output directory was inventoried at `2026-12-30T15:22:23.379668Z`; full-file field/value scans ended at `2026-12-30T15:26:49.736252Z`.
 - **Observed output:** 28 post rows and 20 source samples; summary counts 1 `keep` and 27 `triage_error`. Each post row contains owner_id, post_id, permalink, published_at, source_title, deterministic_prefilter and opencode. None contains original text (`original_text`, `text_original` or `text`), capture time, source_id, sequence, wall/page offset or within-page index. Target owner_id `-128773382` and title `Это Кёниг, детка!` are absent from the complete artifact.
 - **Conclusion:** this specific `/39` output contributes **0 of the required 30–50 target originals** and cannot prove a source-native consecutive sequence, continuity, corpus denominator or recall. The 28 decision rows must not be reclassified as a corpus or used as a positive-only substitute. This is a negative observation about one run's artifact, not proof that the product lacks an authorized producer.
 - **Producer implication:** retain the existing producer-first implementation contract above. The measured source defect remains the per-source processing budget of one and ID-only `new_pending` rows beyond that budget, combined with missing page-position fields in the audit. Capture must reuse the ordinary selected-source wall response and existing audit, preserve every original in native order, and attach actual screening dispositions or `NOT_PROCESSED`.
-- **Disposition:** no new owner input, Library inventory, VK/provider request or alternate acquisition route is required. Keep RKB-EXP-004 `DRAFT / NOTEBOOK_CODE / P1` until RKB-INT-001 reaches terminal acceptance and explicitly releases the Main Notebook writer. Then requalify current source pins, run the focused 35-row test, and perform one genuinely changed Main Kaggle run with exact same-run artifact/checkpoint readback.
+- **Disposition:** no new owner input, Library inventory, VK/provider request or alternate acquisition route is required. Keep RKB-EXP-004 `DRAFT / NOTEBOOK_CODE / P1` only until its own latest-main source pin, focused regression scope and exclusive Main writer availability are confirmed. Then claim and dispatch this task independently; do not wait for INT-001 or another caller.
 
 No implementation, Notebook, Kaggle, VK/provider, SQL/DB/Dataset or registry lifecycle change was made by the EXP-003 readback or this packet append. The source of this section is the canonical Slack RESULT/HANDOFF and its exact same-run output readback, not an owner statement or a new test.
