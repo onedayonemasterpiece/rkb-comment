@@ -216,6 +216,17 @@ class RkbCliClient {
   }
 }
 
+const findToolAttribution = (
+  messages: ReadonlyArray<{ id: string; type: string; model?: { providerID?: string; id?: string }; content?: ReadonlyArray<{ type: string; id?: string; name?: string }> }>,
+  messageID: string,
+  id: string,
+) => {
+  const message = messages.find((item) => item.id === messageID)
+  if (message?.type !== "assistant" || !message.model?.providerID || !message.model.id ||
+      !message.content?.some((part) => part.type === "tool" && part.id === id && part.name === "rkb_search")) return
+  return { assistant_message_id: message.id, tool_call_id: id, provider_id: message.model.providerID, model_id: message.model.id }
+}
+
 export default Plugin.define({
   id: "rkb-search",
   async setup(ctx) {
@@ -249,7 +260,11 @@ export default Plugin.define({
         },
         async execute(input, context) {
           const result = await cli.search(input as SearchInput, context?.signal)
-          return { content: JSON.stringify(result) }
+          let attribution
+          try {
+            attribution = findToolAttribution(await ctx.session.context({ sessionID: context.sessionID }), context.messageID, context.id)
+          } catch {}
+          return { content: JSON.stringify(attribution ? { ...result, tool_attribution: attribution } : result) }
         },
       })
     })

@@ -311,5 +311,33 @@ class NativeOpenCodeRkbToolTests(unittest.TestCase):
         })
 
 
+class NativeOpenCodeAttributionUnitTests(unittest.TestCase):
+    def test_exact_tool_turn_model_attribution_without_provider_request(self) -> None:
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node.js is required for the offline attribution regression")
+        source = PLUGIN_SOURCE.read_text(encoding="utf-8")
+        start = source.index("const findToolAttribution = ")
+        end = source.index("\n\nexport default Plugin.define", start)
+        script = source[start:end] + """
+const assert = require("node:assert/strict")
+const messages = [
+  { id: "msg-other", type: "assistant", model: { providerID: "configured-default", id: "default-model" }, content: [{ type: "tool", id: "call-other", name: "rkb_search" }] },
+  { id: "msg-exact", type: "assistant", model: { providerID: "origin-provider", id: "origin-model" }, content: [{ type: "tool", id: "call-exact", name: "rkb_search" }] },
+]
+const cli = { codec: "rkb.local-search-result.v1", invocation_id: "cli-invocation", status: "evidence_returned" }
+const found = findToolAttribution(messages, "msg-exact", "call-exact")
+assert.deepStrictEqual(found, { assistant_message_id: "msg-exact", tool_call_id: "call-exact", provider_id: "origin-provider", model_id: "origin-model" })
+for (const [messageID, id] of [["missing-message", "call-exact"], ["msg-exact", "wrong-call"]]) {
+  const attribution = findToolAttribution(messages, messageID, id)
+  assert.deepStrictEqual(attribution ? { ...cli, tool_attribution: attribution } : cli, cli)
+}
+"""
+        completed = subprocess.run(
+            [node, "--experimental-strip-types", "-e", script],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 0, msg=completed.stdout + completed.stderr)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
