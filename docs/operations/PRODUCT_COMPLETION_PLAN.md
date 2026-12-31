@@ -2,7 +2,7 @@
 
 ## OWNER DIRECTIVE — 2026-12-31 — atomic product outcomes, one task registry, continuous integration
 
-RKB-INT-001 has been retired as an active task. Its broad outcome is **not** to be treated as an umbrella status or release gate. The remaining product work is represented as separately acceptable caller and corpus outcomes: RKB-MAIN-009 (OpenCode native same-turn Main retrieval); RKB-FIOO-010 (standard Gemini same-turn Main retrieval); RKB-FIOO-011 (hosted Gemma same-turn Main retrieval); RKB-EXP-004 → EXP-003 → EXP-005 (Main-produced source-complete corpus, validation and blinded labels); EXP-002 (paired calibration); SCREEN-001 (durable positive candidate registry); PROD-001 (final repeatable product). RKB-FIOO-005 is a read-only topology investigation independent of Main integration. Existing RKB-MAIN-008 and FIOO-009 remain separate bounded tasks.
+RKB-INT-001 has been retired as an active task. Its broad outcome is **not** an umbrella status or release gate. Reuse-first outcomes now separate the remaining work: MAIN-009 ports the already accepted PG-001/006/008 Dataset→read-only PostgreSQL→persistent shared CLI component into the Main Notebook; MAIN-010 uses the already accepted MAIN-004 OpenCode adapter and MAIN-008 attribution support for the remaining ordinary same-turn Main caller proof; FIOO-010 and FIOO-011 independently verify standard Gemini and hosted Gemma in Main using the already-tested FIOO-002/003/004 client/handler code; EXP-004 → EXP-003 → EXP-005 produce, validate and label the real pre-filter corpus; EXP-002 calibrates the independent callers; SCREEN-001 and PROD-001 deliver the candidate registry and repeatable product. FIOO-005 is a read-only topology investigation independent of Main Notebook writing. Existing MAIN-008 and FIOO-009 remain separate bounded tasks.
 
 This plan is the product outcome/architecture/acceptance contract only. **All active task IDs, Problem Keys, statuses, owners, dependencies, task selection and next actions are held in one place only:** `docs/operations/IMPLEMENTATION_TASKS.md` on default `main`. Do not use the historical decomposition snapshot or this plan as a parallel task register. Task packets define their own deliverables and evidence; the registry links them.
 
@@ -24,7 +24,7 @@ Main kernel zigomaro/rkb-vk-comments-monitor / 154177798 remains the owner-direc
 
 The exact Main /43 ERROR and /44 COMPLETE outer versions resolve to one inner run `rkb-vk-monitor-20261231T003719Z`, not two cycles. Same-run Dataset/PostgreSQL read-only open passed (Dataset `zigomaro/rkb-pg-checkpoints`, PostgreSQL 17.11, read-only default true, TCP disabled, 83-row inventory, 1,739 extracted files / approximately 9.31 GB, zero DB/Dataset mutations). The standalone OpenCode test returned a passage in its harness but lacks authenticated model/tool-turn correlation; it is not ordinary monitor-turn acceptance. The monitor itself made zero RKB searches/native calls and produced zero candidates. Notebook SHA-to-original-provider-push correlation remains UNKNOWN.
 
-The broad RKB-INT-001 parent has since been retired as SUPERSEDED. RKB-INT-002 is NO_CHANGE only for internal PG/shared-CLI repair. Separate caller outcomes are MAIN-009 (OpenCode), FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma); FIOO-005 is their independent read-only topology investigation. The separate corpus path is EXP-004 → EXP-003 → EXP-005; EXP-002 then performs paired calibration. FIOO-009 remains ordinary-run provider availability evidence. This plan no longer defines a task register or second decomposition inventory; only `IMPLEMENTATION_TASKS.md` on default `main` carries active task state and selection.
+The broad RKB-INT-001 parent has since been retired as SUPERSEDED. RKB-INT-002 is NO_CHANGE only for internal PG/shared-CLI repair. MAIN-009 is the bounded port of already-tested PG Lab data-plane components into Main; MAIN-010 is the separate OpenCode same-turn caller; FIOO-010 and FIOO-011 are separate standard Gemini and hosted Gemma callers. FIOO-005 is their independent read-only topology investigation. The separate corpus path is EXP-004 → EXP-003 → EXP-005; EXP-002 then performs paired calibration. FIOO-009 remains ordinary-run provider availability evidence. This plan no longer defines a task register or second decomposition inventory; only `IMPLEMENTATION_TASKS.md` on default `main` carries active task state and selection.
 
 ## HISTORICAL PRODUCER-FIRST PROVIDER-EVIDENCE NOTE — 2026-12-30 — provider tasks since split
 
@@ -68,8 +68,8 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G0 — Value-bearing runtime delivery | Every real Kaggle run carries a functional integration/fix, a concrete instrumentation change, or a predeclared controlled experiment; accepted components are carried forward; affected stages are debugged; same-run outputs/checkpoints are independently read back | Existing NOTEBOOK_CODE / RUNTIME_DELIVERY tasks |
 | G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; unresolved protected-checkpoint facts remain UNKNOWN | METRIC-001; METRIC-002 is NO_CHANGE on the accepted component evidence and reactivates only for a newly proven integrated-Main field-level defect |
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
-| G3 — Runtime data plane | Main 154177798 is the default target; attach the latest Dataset, open PostgreSQL read-only and return real passages/source/page locators through the existing shared CLI. PG-001 remains the component baseline; Main proof is obtained within each caller's own task. | RKB-MAIN-009 / RKB-FIOO-010 / RKB-FIOO-011 each provide an independent same-run Main result; no INT-001 umbrella task |
-| G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same local CLI and receive actual evidence in their own same model turn; Gemini/Gemma use the existing strict shared controller and zero-cost eligibility. | MAIN-008 attribution support → MAIN-009 OpenCode result; FIOO-005 topology → FIOO-010 Gemini and FIOO-011 Gemma, alongside FIOO-002/003 contract evidence |
+| G3 — Main data-plane port | Reuse PG-001 v23 and exact PG-006/008 source/test evidence; place the same Dataset/read-only PostgreSQL/shared-CLI path in Main 154177798. Run the three already-proven RU/DE/EN queries in Main and read back actual passages/source/pages. Preserve the truthful partial-recall flag. | PG-001 + PG-006 + PG-008 → MAIN-009; no reimplementation of the accepted components |
+| G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same Main-local CLI and receive actual evidence in their own same model turn. Reuse MAIN-004/008 adapter/attribution and FIOO-002/003/004 client/handler code; Gemini/Gemma use the existing strict controller and zero-cost eligibility. | MAIN-009 → MAIN-010 (OpenCode); MAIN-009 + FIOO-005 topology + FIOO-002/003/004 → FIOO-010 Gemini and FIOO-011 Gemma |
 | G5 — Positive post candidates | Recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated, independently gold-labelled and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit. | EXP-004 → EXP-003 → EXP-005, with EXP-001 protocol → EXP-002 calibration. EXP-004 has its own serialized Main writer slot and does not wait for INT-001. |
 | G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
 | G7 — Core repeatable product | At least two sequential normal cycles in the selected single runtime; fresh same-run outputs/checkpoints; correct counters; persistent positive candidates with actual RKB provenance and no duplicate loss | PROD-001; if G6 is enabled, include its separate positive-only acceptance |
@@ -79,27 +79,40 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 ## Product execution dependencies (conceptual; task state is registry-only)
 
 ```text
-ACCEPTED COMPONENT BASELINES
-  PG-001: Dataset -> read-only PostgreSQL -> shared CLI; 3 RU/DE/EN queries;
-          9 real passages in the PG Lab component baseline
-  PG-008: request-local shared-CLI stage timing diagnostics
-  FIOO-002/003: structured Google client and native handler contract tests
-  MAIN-008: OpenCode model/tool-turn attribution support (sponsor VERIFY)
+ALREADY ACCEPTED COMPONENTS — REUSE, DO NOT REBUILD
+  PG-001: PG Lab v23: latest Dataset -> read-only PostgreSQL -> shared CLI;
+          3 source-scoped RU/DE/EN queries -> 9 actual passages
+  PG-006: shared CLI source + focused regression; 19 passed on accepted head
+  PG-008: persistent CLI process + request-local stage timings; 20 passed
+  MAIN-004: native OpenCode rkb_search adapter; same three source blobs
+          passed PG Lab v25 native suite (2 passed / 0 skipped)
+  MAIN-008: tool-turn attribution candidate; offline matcher regression passed
+  FIOO-002 / 004: structured GenerateContent result + candidate Content identity;
+          exact-head client suites 88 passed and 87 passed
+  FIOO-003: bounded native Gemini/Gemma CLI handler contract; 5 mock tests passed
+  These are component/source contracts, not same-process Main acceptance.
+  The corresponding PRs were reported open/unmerged; recheck current heads and
+  integrate tested sources into their owning main branches before port/use.
 
-INDEPENDENT CALLER OUTCOMES IN THE SAME MAIN RUNTIME
-  OpenCode: MAIN-008 support -> MAIN-009
-       one normal Main turn -> native rkb_search -> shared CLI -> real passage
-       + source/document/book + printed page + same-turn provenance receipt
+MAIN RUNTIME INTEGRATION
+  PG-001 + PG-006 + PG-008
+       -> MAIN-009: port exact accepted data plane into ONE Main Notebook;
+          inspect and reuse existing /44 Dataset + read-only PG startup;
+          add only absent CLI wiring; run the same 3 RU/DE/EN queries in Main
+          -> 9 real passage responses (reference), source/page/provenance,
+             invocation receipts, request-local stage timings
+             Preserve result_incomplete=true / bounded_candidate_fusion_unverified.
 
-  Gemini: FIOO-005 read-only Main topology qualification
-       + FIOO-002/003 + PG-001 -> FIOO-010
-       one normal zero-cost guarded Gemini turn -> shared CLI -> real passage
-       + source/document/book + printed page + controller/accounting receipt
+  MAIN-009 + MAIN-004 + MAIN-008
+       -> MAIN-010: one normal OpenCode native same-turn Main result;
+          reuse existing adapter/attribution, prove only live callback/runtime
+          and ordinary monitor-caller integration.
 
-  Hosted Gemma: FIOO-005 read-only Main topology qualification
-       + FIOO-002/003 + PG-001 -> FIOO-011
-       one normal zero-cost guarded Gemma turn -> shared CLI -> real passage
-       + source/document/book + printed page + controller/accounting receipt
+  MAIN-009 + FIOO-005 + FIOO-002/003/004
+       -> FIOO-010: one ordinary standard Gemini same-turn Main result
+       -> FIOO-011: one separate ordinary hosted Gemma same-turn Main result
+          each uses existing client/handler/controller and shared CLI;
+          zero-cost guarded send only; no provider probes or paid inference.
 
 INDEPENDENT CORPUS / MEASUREMENT OUTCOME
   EXP-004: Main pre-filter capture of 30-50 consecutive originals
@@ -108,7 +121,7 @@ INDEPENDENT CORPUS / MEASUREMENT OUTCOME
   EXP-001: frozen calibration/admission/label protocol
 
 CALIBRATION AND FINAL PRODUCT
-  MAIN-009 + FIOO-010 + FIOO-011 + EXP-003 + EXP-005 + EXP-001
+  MAIN-010 + FIOO-010 + FIOO-011 + EXP-003 + EXP-005 + EXP-001
        -> EXP-002: paired three-caller calibration on the same validated corpus
        -> SCREEN-001: durable, positive-only evidence-backed post registry
        -> PROD-001: >=2 consecutive normal Main cycles, checkpoints, denominators,
