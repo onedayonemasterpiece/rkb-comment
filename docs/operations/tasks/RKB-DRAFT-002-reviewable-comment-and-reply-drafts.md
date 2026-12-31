@@ -1,5 +1,11 @@
 ## CURRENT OWNER DIRECTIVE — 2026-12-31 — durable live POST→COMMENT-DRAFT corpus and published-comment links
 
+## CURRENT OWNER OPERATING CLARIFICATION — finite commissioning, then unattended production
+
+DRAFT-002 is the durable pair/report output for an autonomous product, not an endless owner approval queue. The owner inspects POST→COMMENT-DRAFT pairs only during the finite DRAFT-003 commissioning phase. After one pipeline-level acceptance and one-time VK-003 go-live enablement, the same records are updated automatically to POST→PUBLISHED COMMENT with actual VK comment ID and verified direct URL. No per-pair, per-comment or per-run approval is required after go-live. The current scheduler continues multiple sweeps per day; DRAFT-002 reports results and exceptions.
+
+
+
 This directive supersedes the older SUPERSEDED / ChatGPT-out-of-scope / reply-draft contract below. RKB-DRAFT-002 is restored as a required RKB product output. It does not publish comments itself.
 
 # RKB-DRAFT-002 — Persist the owner-review POST→COMMENT-DRAFT list
@@ -33,8 +39,8 @@ Each pair must preserve at minimum:
 - exact proposed supplemental comment text, or explicit abstention/reason (no placeholder text);
 - exact RKB query/CLI invocation UUID, document/book/source/passage IDs, printed page/locator, excerpt and provenance that support the draft;
 - Gemini Live model ID, session/interaction/tool-call IDs, invocation/correlation IDs, controller accounting/usage receipt and generation timestamp;
-- uncertainty/incomplete retrieval flags, draft revision/version and owner-review state;
-- after the separate VK-003 publish gate only: publication status, actual VK comment ID, canonical clickable comment URL/permalink, published timestamp, exact comment content hash and idempotent write receipt.
+- uncertainty/incomplete retrieval flags, draft revision/version and commissioning/production state;
+- after the one-time VK-003 go-live gate: publication status, actual VK comment ID, canonical clickable comment URL/permalink, published timestamp, exact comment content hash and idempotent write receipt. This status is machine-updated; it does not wait for pair-level approval.
 
 A draft must add relevant grounded context, not repeat or merely paraphrase the source post. An abstention is a valid result and must remain visible as an abstention rather than being dropped from review/denominator accounting.
 
@@ -42,10 +48,10 @@ A draft must add relevant grounded context, not repeat or merely paraphrase the 
 
 - Reuse the existing candidate, SQLite/checkpoint/outbox and triage-audit records where possible. Add only fields demonstrably missing from the existing row contract. No separate queue, service, DB table, dashboard or review platform unless an exact persistence/visibility defect requires it and has its own approved packet.
 - One active pair per original native post identity. Re-observation updates the same pair under a deterministic/idempotent upsert; it must not create duplicates.
-- The owner-facing list must preserve negative/uncertain/unavailable decisions in audit, but only positive candidates with useful real RKB evidence can have a comment draft.
-- The pair list must grow as the existing crawler/monitor acquires fresh posts across its configured and expanding public-source set. Do not restrict the live list to one hardcoded community or the EXP-004 30–50 benchmark sample.
-- The output is reviewable as a list/export with the original post, draft and evidence together. A separate full UI is not required unless an observed usability defect warrants it.
-- VK writes remain zero in this task. DRAFT-003 conducts the owner-supervised review/iteration. VK-003 later adds actual published comment IDs/URLs to the same pair record after owner approval.
+- The owner-facing list preserves negative/uncertain/unavailable decisions in audit; only positive candidates with useful real RKB evidence receive a comment draft.
+- The pair list grows as the crawler acquires fresh posts across its configured and expanding public-source set. Do not restrict it to one hardcoded community or the EXP-004 benchmark sample.
+- During commissioning, the output is a reviewable POST→COMMENT-DRAFT list/export with original post, draft and evidence together. After go-live, DRAFT-002 reports POST→PUBLISHED COMMENT with actual ID/URL.
+- VK writes remain zero during DRAFT-002 and DRAFT-003 commissioning. VK-003 later performs unattended writes after one-time pipeline acceptance; do not require pair-level owner approval.
 
 ## Acceptance
 
@@ -53,13 +59,13 @@ A draft must add relevant grounded context, not repeat or merely paraphrase the 
 - Every pair has exact post identity/full text/permalink and traceable RKB provenance/source/page references plus model/invocation/controller metadata.
 - No pair is generated for negative, uncertain, unavailable, duplicate or evidence-unsupported posts; abstention/reason is recorded.
 - Repeated monitoring cycles are idempotent: one original post maps to one active pair; a revised draft updates the same pair with revision/provenance, not a duplicate row.
-- The owner can inspect the complete actual pair list and distinguish draft, abstention, review and (only after VK-003) published states.
+- The owner can inspect the complete actual pair list and distinguish commissioning draft, abstention, failed/skipped and (after VK-003) published states; these statuses are persisted automatically after go-live without manual item approvals.
 - Same-run Main outputs/checkpoint and exact hashes are independently read back.
 - VK writes = 0; DB/Dataset writes = 0; no reply drafts; raw secrets exposed = 0.
 
 ## Closure
 
-DONE only when the Main runtime repeatedly emits the durable, owner-inspectable live pair list from natural fresh monitored posts with exact RKB evidence/provenance, idempotent readback and truthful abstentions. Owner approval/debug is a separate DRAFT-003 gate; publishing/link persistence is the later VK-003 gate.
+DONE only when the Main runtime repeatedly emits the durable, owner-inspectable live pair list from natural fresh monitored posts with exact RKB evidence/provenance, idempotent readback and truthful abstentions. DRAFT-003 is a one-time pipeline-level commissioning/go-live gate; publishing/link persistence is the automated VK-003 production phase. No per-pair approvals after go-live.
 
 ## Historical packet preserved
 
