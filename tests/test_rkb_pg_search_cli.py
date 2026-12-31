@@ -444,3 +444,155 @@ def test_cli_process_handles_real_source_fixture_in_one_persistent_child(tmp_pat
     assert [item["result_incomplete"] for item in successful] == [expected_metadata["result_incomplete"]] * 2
     assert [item["limitation"] for item in successful] == [expected_metadata["limitation"]] * 2
     assert marker.read_text(encoding="utf-8") == "1"
+
+
+@pytest.mark.asyncio
+async def test_cli_serializes_per_request_stage_timings_on_success_and_timeout(monkeypatch):
+    fixture_path = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    case = next(
+        item for item in fixture["cases"]
+        if item["case_id"] == "karl-faber-wool-sugar-ru-positive"
+    )
+    record = case["mock_evidence_record"]
+    expected_query = case["rkb_query"]
+    source_id = case["source"]["source_id"]
+    timeout_query = expected_query + " timeout"
+    raw_requests = [
+        request(query=expected_query, source_ids=[source_id]) + b"\n",
+        request(query=timeout_query, source_ids=[source_id]) + b"\n",
+    ]
+
+    class InputBuffer:
+        def __iter__(self):
+            return iter(raw_requests)
+
+    class FakeStdin:
+        buffer = InputBuffer()
+
+    class OutputBuffer:
+        def __init__(self):
+            self.values = []
+
+        def write(self, value):
+            self.values.append(value)
+            return len(value)
+
+        def flush(self):
+            pass
+
+    class FakeStdout:
+        def __init__(self):
+            self.text = []
+            self.buffer = OutputBuffer()
+
+        def write(self, value):
+            self.text.append(value)
+            return len(value)
+
+        def flush(self):
+            pass
+
+    class FakeConnection:
+        closed = False
+
+        async def close(self):
+            self.closed = True
+
+    connection = FakeConnection()
+
+    async def fake_open_reader(*, socket_dir, port):
+        assert socket_dir == "/tmp/rkb-pg/socket"
+        assert port == 5432
+        return connection, snapshot()
+
+    monkeypatch.setenv("RKB_PG_SOCKET_DIR", "/tmp/rkb-pg/socket")
+    monkeypatch.setattr(cli, "open_reader", fake_open_reader)
+    worker = ModuleType("bge_kaggle_worker")
+    worker.load_encoder = lambda: (lambda text: [0.1])
+    monkeypatch.setitem(sys.modules, "bge_kaggle_worker", worker)
+
+    received_maps = []
+    observed_timeouts = []
+
+    async def fake_search(connection_arg, query, **kwargs):
+        observed_timeouts.append(kwargs["timeout_seconds"])
+        assert kwargs["top_k"] == 3
+        assert kwargs["candidate_budget"] == 100
+        assert kwargs["filters"].kinds == ("source",)
+        assert kwargs["filters"].source_ids == (source_id,)
+        timings = kwargs["stage_timings"]
+        assert isinstance(timings, dict)
+        assert timings == {}
+        received_maps.append(timings)
+
+        if query == expected_query:
+            timings.update({
+                "encode_ms": 3.25,
+                "lexical_ms": 1.5,
+                "dense_ms": 6.0,
+                "hydrate_ms": 0.75,
+            })
+            item = SimpleNamespace(
+                passage_id=record["passage_id"],
+                source_id=record["source_id"],
+                revision=record["revision"],
+                locator=record["locator"],
+                body=record["body"],
+                bibliography=record["bibliography"],
+                source_provenance=record["source_provenance"],
+            )
+            metadata = case["dataset_direct_cli_mock"]["expected_response_metadata"]
+            return SimpleNamespace(
+                evidence=(item,),
+                incomplete=metadata["result_incomplete"],
+                limitation=metadata["limitation"],
+            )
+
+        assert query == timeout_query
+        timings.update({"encode_ms": 7.25, "lexical_ms": 1989.0})
+        raise TimeoutError("deadline")
+
+    monkeypatch.setattr(cli, "fused_search", fake_search)
+    serialized_maps = []
+    serialize = cli.serialize_result
+
+    def capture_serialize(result, request_data, snapshot_data, elapsed_ms, stage_timings):
+        serialized_maps.append(stage_timings)
+        return serialize(result, request_data, snapshot_data, elapsed_ms, stage_timings)
+
+    monkeypatch.setattr(cli, "serialize_result", capture_serialize)
+    output = FakeStdout()
+    monkeypatch.setattr(sys, "stdin", FakeStdin())
+    monkeypatch.setattr(sys, "stdout", output)
+
+    assert await cli.serve() == 0
+    assert connection.closed is True
+    assert len(output.text) == 1
+    assert json.loads(output.text[0])["type"] == "ready"
+
+    responses = [json.loads(value.decode("utf-8")) for value in output.buffer.values]
+    assert len(responses) == 2
+    successful, timed_out = responses
+
+    expected_success_timings = {
+        "encode_ms": 3.25,
+        "lexical_ms": 1.5,
+        "dense_ms": 6.0,
+        "hydrate_ms": 0.75,
+    }
+    expected_timeout_timings = {"encode_ms": 7.25, "lexical_ms": 1989.0}
+    assert observed_timeouts == [2.0, 2.0]
+    assert successful["status"] == "evidence_returned"
+    assert successful["evidence"][0]["passage_id"] == record["passage_id"]
+    assert successful["evidence"][0]["source_id"] == record["source_id"]
+    assert successful["stage_timings_ms"] == expected_success_timings
+    assert timed_out["status"] == "unavailable"
+    assert timed_out["error_type"] == "TimeoutError"
+    assert timed_out["evidence"] == []
+    assert timed_out["stage_timings_ms"] == expected_timeout_timings
+    assert len(received_maps) == 2
+    assert received_maps[0] is not received_maps[1]
+    assert received_maps[0] is serialized_maps[0]
+    assert successful["stage_timings_ms"] == received_maps[0]
+    assert timed_out["stage_timings_ms"] == received_maps[1]
