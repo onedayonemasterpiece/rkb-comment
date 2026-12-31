@@ -105,7 +105,7 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G6 — Comment generation and commissioning demonstration | Gemini Live generates grounded, useful, genuinely complementary historical comments for eligible posts. During commissioning, persist/display exact POST→COMMENT-DRAFT pairs and quality/evidence receipts for the owner to inspect. | SCREEN-001 + FIOO-015 → LIVE-001 → DRAFT-002. |
 | G7 — Finite pipeline commissioning | Across several real monitoring iterations, the owner evaluates clarity, writing quality, specificity, factual grounding, usefulness and complementarity. Fix demonstrated prompt/model/grounding/correlation/persistence defects. One explicit pipeline-level owner acceptance enables production mode; no per-pair approvals continue after go-live. | LIVE-001 + DRAFT-002 → DRAFT-003; this is a finite commissioning gate, not a permanent manual workflow. |
 | G8 — Autonomous scheduled publication | After the one-time DRAFT-003 go-live gate, each eligible comment is automatically written under its exact post during normal scheduled runs. Store confirmed comment ID, verified clickable URL, timestamp, text hash and idempotent write receipt on the same pair record. | DRAFT-003 + EXP-002 quality gate + one-time owner enablement → VK-003. |
-| G9 — Scheduled unattended operation and reporting | Reuse the existing scheduler to run multiple source sweeps per day. Each cycle resumes from the existing checkpoint, publishes eligible comments autonomously, and emits a durable operational report containing POST→PUBLISHED COMMENT links plus counts, abstentions, failures, latency and usage/cost. No owner approval per item/run. | VK-003 + existing Main scheduler/checkpoint → PROD-001. |
+| G9 — Scheduled unattended operation and reporting | **Schedule configuration is currently UNKNOWN.** Qualify the selected platform's supported scheduling capability and current Main configuration; reuse an existing schedule or apply the smallest native schedule configuration for multiple source sweeps per day. Each cycle resumes from checkpoint, publishes eligible comments autonomously, and emits POST→PUBLISHED COMMENT links plus counts, abstentions, failures, latency and usage/cost. No custom queue/daemon/service and no owner approval per item/run. | VK-003 scheduler qualification/configuration + Main checkpoint → PROD-001. |
 | G10 — Optional read-only comment-context extension | Only when separately enabled, positive registry rows may trigger authorized reads of existing comments/nested replies. This is not required for writing the pipeline's own supplemental comments. | VK-001 → VK-002; optional. |
 | G11 — Repeatable autonomous product | At least two sequential normal Main cycles on the expanding source set; four accepted screening callers; useful-evidence screening; quality-accepted comment generation; one-time commissioning/go-live receipt; multiple scheduled runs per day; durable POST→PUBLISHED COMMENT reports with real clickable URLs; accurate metrics and no duplicate comments. | PROD-001 consumes SCREEN-001, LIVE-001, DRAFT-002/003, VK-003 and existing scheduler evidence. |
 
@@ -153,9 +153,10 @@ MAIN RUNTIME INTEGRATION
           zero-cost guarded send only; no provider probes or paid inference.
 
 LIVE AUTONOMOUS PRODUCT PATH — FRESH REAL SOURCES
-  Existing Main monitor/crawler + expanding source registry:
-       scheduled several times per day using the existing scheduler
-       -> acquire fresh originals, preserve source/page/wall/post identity
+  Supported Main/platform scheduler (configuration currently UNKNOWN; qualify/reuse
+  or apply the smallest native schedule) triggers multiple source sweeps per day.
+  Existing Main monitor/crawler + expanding source registry then acquires fresh
+  originals, preserving source/page/wall/post identity.
        -> SCREEN-001: filter + four independent screening callers
        -> only posts with real, useful RKB historical evidence qualify
        -> LIVE-001: Gemini Live writes a clear, specific, grounded, useful
