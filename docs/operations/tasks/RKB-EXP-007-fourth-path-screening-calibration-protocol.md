@@ -76,7 +76,7 @@ For a Live logical post×caller cell, retain the following fields when exposed b
 | Native tool call | exact Live `call_id` / function-call identifier, function name and matching function-result correlation | This is distinct from the RKB CLI `invocation_id`; never join them by position or proximity alone. |
 | RKB CLI turn | UUID `invocation_id`, exact three-field request (`query`, `source_ids`, `invocation_id`), correlated response status/hash, and returned evidence IDs/locators | Reuse the shared CLI contract; one Live tool call may invoke the CLI only through its exact correlated invocation. |
 | Main execution | kernel identity, official version/operation/run identifiers, Notebook SHA-256, Dataset identity, and output/checkpoint file hashes | All values must refer to the same accepted Main execution; a source pin or provider COMPLETE alone is insufficient. |
-| Controller lifecycle | redacted route/eligibility outcome, reservation receipt/reference, external-call receipt/reference, finalization receipt/reference, usage receipt/reference, and content hashes | Capture only what the existing shared controller actually emits. Do not bypass it or fabricate a receipt ID. |
+| Controller lifecycle | redacted provider/project and model/alias mapping; route/eligibility outcome; reservation receipt/reference; exact `mark_sent` or authoritative provider-submission receipt/reference, timestamp and request/operation identity; provider/session call and completion lifecycle; finalization receipt/reference; usage receipt/reference and content hashes | Capture only what the existing shared controller actually emits. Preserve native field names and payload hashes; reservation alone is not proof of submission. Do not bypass it or fabricate a receipt ID. |
 | Usage and cost | raw provider usage payload/reference; controller-accounted usage and cost receipt; currency/unit and pricing basis only when actually returned | Preserve modality-specific text/audio/transcription/speech usage when exposed. If a modality counter or cost is absent, mark it UNKNOWN / NOT_EXPOSED, never zero or an estimate. |
 
 The Live envelope must also record whether the tested input/output was discrete text, whether any audio modality was present, and which usage modalities the authoritative provider/controller receipt actually reported. Discarding audio bytes or not playing audio does not prove that the interaction incurred no audio/transcription charge.
@@ -93,7 +93,7 @@ For each caller report both the common logical denominator and its physical exec
 - input/output text units and any separately reported audio/transcription units;
 - controller-accounted cost observations.
 
-One logical post×caller cell may contain multiple physical model generations, Live interactions/tool calls or CLI invocations. Count each submitted model generation against that caller's experiment ceiling; count CLI calls and Live tool calls separately. A quota/policy rejection after provider submission remains a submitted generation. A local rejection before submission is not a generation. Never infer physical calls from the number of logical rows, and never deduplicate distinct call/session IDs.
+One logical post×caller cell may contain multiple physical model generations, Live interactions/tool calls or CLI invocations. Count each submitted model generation against that caller's experiment ceiling; count CLI calls and Live tool calls separately. A quota/policy rejection after provider submission remains a submitted generation. A local rejection before submission is not a generation. For the submission boundary, use the actual controller `mark_sent` event/receipt or an authoritative provider-submission receipt; a reservation alone is not submission. If neither source can disambiguate a local pre-submit rejection from a provider send, record `SUBMISSION_UNKNOWN` and leave physical accounting incomplete rather than infer from a client timeout or missing usage. Never infer physical calls from the number of logical rows, and never deduplicate distinct call/session IDs.
 
 ### 4. Explicit UNKNOWN and authorization semantics
 
@@ -116,7 +116,18 @@ Before the first paired model generation, independently verify:
 4. every reported model/session/interaction/call/CLI/run/kernel/Notebook/Dataset/receipt ID resolves to an authoritative same-run artifact;
 5. logical post×caller counts reconcile to per-caller physical generation, tool-call, CLI, continuation and retry counts;
 6. usage and cost denominators are populated only from actual provider/controller receipts, with missing modality/cost values explicitly UNKNOWN;
-7. route authorization is proven through the ordinary shared controller before submission; no Paid-tier route, model substitution or provider operation is authorized by this protocol;
+7. route authorization and the redacted provider/project/model-alias mapping are proven through the ordinary shared controller before submission; its `mark_sent`/provider-submission evidence resolves the physical-generation boundary (or remains `SUBMISSION_UNKNOWN`); no Paid-tier route, model substitution or provider operation is authorized by this protocol;
 8. the original EXP-001 labels, double-blind adjudication, determinate/indeterminate treatment, paired analysis, statistical decision/stop rules and UR-025 remain byte-for-byte unchanged in meaning.
 
 **Boundary / status.** This addendum is a protocol artifact only. It adds no runtime state, database, table, queue, service, controller, transport, retry, timer, production flag or new data plane. It does not satisfy FIOO-015 runtime acceptance, authorize a provider request, or make EXP-002 executable. EXP-004→EXP-003→EXP-005 corpus production/validation/adjudication and all four independent caller acceptances remain separate prerequisites. Sponsor review of this exact fetched-back document is still required; no product or benchmark execution acceptance is claimed.
+
+
+## FQO receipt-schema review — 2026-12-31
+
+The FQO review compared this addendum against the frozen EXP-001 packet (blob `a7d4ab8d9970a1c1829ca68a82836543cdb80946`), the selected Gemini Live architecture packet FIOO-006 (blob `950ec4ee79ba90e897387fc9a5d5ede4d64aabac`), and the production Live acceptance contract FIOO-015 (blob `b3004b03af367930e509b2978309b495348dd9cc`).
+
+- The addendum correctly treats Gemini Live as a distinct fourth caller under the later owner scope; it does not rewrite EXP-001's three text-caller method.
+- It preserves EXP-001's two gold axes and derived classes, blind dual review and third adjudication, determinate/indeterminate treatment, planned-cell denominators, precision/recall/FNR, end-to-end useful-positive recall, paired post-level analysis, McNemar/Holm and bootstrap decision rule, generation ceiling and stop rule. UR-025 is unchanged.
+- The review found one receipt-level ambiguity: FIOO-015 requires controller model mapping and the `mark_sent` boundary, while EXP-007 previously named reservation/external-call/finalization/usage receipts without an explicit submission event or fallback UNKNOWN state. The preceding clarification adds only those evidence fields and the `SUBMISSION_UNKNOWN` classification. It adds no runtime state or controller behavior.
+- The task remains a protocol/measurement artifact only. This review does not satisfy FIOO-015 live Main acceptance, EXP-002 execution, corpus admission, a Paid-tier authorization, or any provider request. No Notebook, provider, controller, SQL/DB/Dataset, VK, PR, merge or deployment operation was made.
+
