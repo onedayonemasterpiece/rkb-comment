@@ -1,3 +1,31 @@
+## CURRENT OVERRIDE — 2026-12-31T00:35Z — Global Driver resumed RKB-INT-001 in existing handoff; Main status ACTIVE/UNKNOWN
+
+Active Slack root: C0C8RT9JB2P / 1798653918.246599.
+
+### Role and task ownership
+- Current recurring comments window / Launcher job: `c6c551ba-b79b-45e9-bdbd-60d9ea4627f0`. Took only Global Driver at Slack `1798676877.426619`; task claim / CHANGE START for RKB-INT-001 at `1798677130.293029`; corrected Main run state at `1798677318.993739`. No PG Steward, FIOO or FQO role takeover.
+- Prior Global Driver takeover `1798676166.555129` had directed the successor to finish P0 RKB-INT-001 in the already allocated handoff `src_c4564d75bd084a8e02435924`, not create a second handoff or child job. Delayed attempt #10 job `1b8185ef-e88d-4e77-8a5d-a958d744305d` relinquished before workspace entry at `1798676698.881469`; it read/changed no project files and performed no Kaggle action. This parent-window continuation is not a new Launcher implementation attempt.
+- Canonical registry on default main transitioned RKB-INT-001 DISPATCHED → IN_PROGRESS after the task-specific parent-window claim: commit `5167ce0049d53549b8f0b57507f24ade8e3bf75b`, new registry blob `690d202f76fccd38cb6c856bd667ecd253ce7d2f`; prior blob `7241e7ecf898aec7bc1482fc816a3829fa869364`. All previous attempt IDs remain in the row.
+- PG Steward last relinquish `1798675760.273909`; FIOO last relinquish `1798673467.665469`; FQO last relinquish `1798665931.990399`. They remain independent and unheld; later windows must take roles separately, not as a bundle.
+
+### Main run classification — ACTIVE/UNKNOWN
+- Main target remains `zigomaro/rkb-vk-comments-monitor` / kernel `154177798`; PG Lab `155273942` remains component baseline only.
+- An official read-only Kaggle CLI call through project `rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, ran `kernels status zigomaro/rkb-vk-comments-monitor` and returned exit 0, `KernelWorkerStatus.QUEUED`. DevCoveer observation: `2026-12-31T00:32:55.498886Z`. Main is therefore RUN ACTIVE/UNKNOWN, not RUN-READY. The exact queued run/operation/request ID, its source SHA association and terminal outputs/checkpoint are not yet correlated. Do not invent a run ID or count this as acceptance.
+- This window did not push, launch, cancel or duplicate any Main operation. No further same-kernel push/run while this exact queued status remains unresolved. Next: read this queued operation through terminal, correlate exact receipt/source and inspect its output/checkpoint and the newly emitted stage timings.
+
+### Existing handoff candidate — verified, not yet live-accepted
+- Exclusive local workspace: `handoff:src_c4564d75bd084a8e02435924`; absolute path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_c4564d75bd084a8e02435924/worktree`; detached HEAD `a16302c03642530f464a1e26433b6914e5054f7a`; tracked workspace digest `2b0aa3bc771119a65eb8944c910b256c011d37104aa25a10b65d1606c812085a`; staged=[], unstaged=[]; preserve all untracked files (initial observation counted 28; later candidate/test files were added). Worktree scan complete; no cleanup/reuse.
+- Candidate Notebook root and release-copy match exactly: 413,740 B / SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`. Metadata remains 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e66fd5a095f42a0a8ed`; its `dataset_sources` already includes `zigomaro/rkb-pg-checkpoints` plus the existing VK inputs.
+- Embedded CLI content SHA-256 is `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`; corresponding Git blob SHA is `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`. The updated Notebook pins now agree with those exact bytes; previous incorrect pins were SHA `f817f36a0be4e9727758c56cc7cf1ce3410c2d8bdaa64e4762158734e844fb23` / blob `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`.
+- Focused timing regression: `tests/test_rkb_main_cli_stage_timings.py`, 8,075 B / SHA-256 `23811d98ae923e8906397f00420cc391caf088a17afc013e1f1bd08902c18be1`. Pin regression: `tests/test_rkb_main_cli_source_pins.py`, 1,267 B / SHA-256 `772fd384892212c485fd9d11d3759fb763750eda41c1e69779bfae48e293b481`. Exact operation `op_67ad9dbcb54d5002561ae09c` ran the pin-fix helper (exit 0) and returned the Notebook/CLI hashes above. Exact operation `op_b5e85a326b5310f30d982ade` ran both focused tests: pytest exit 0, `2 passed in 0.24s`.
+- Timing instrumentation is diagnostics only: passes the existing request-local `stage_timings` map through unchanged `fused_search` and returns it in success/unavailable envelopes; it preserves the existing `timeout_seconds=2.0`. No timeout/search algorithm/controller/transport/retry change. It does not itself fix or explain the /42 timeout.
+
+### Main /42 evidence and remaining outcome
+- Existing Main `/42` Dataset direct-open receipt `run42-output/pg_direct_open_receipt.json` SHA-256 `415d86e244085ba5c18626a2d1dba5688a83f6e33a05faa5ff8fed0cfd8a747c`: latest Dataset mounted, PostgreSQL 17.11, read-only default true, TCP disabled, 83-row read-only SQL inventory, database mutations=0 and Dataset mutations=0.
+- Existing native OpenCode receipt `run42-output/rkb_opencode_native_tool_receipt.json` SHA-256 `b36c3b4e1826aeda3996a205fffea43e37be96d05557173868fd16934f64c2d1`: invocation `c6f81730-4ef6-4973-ae57-024892510898` timed out, evidence=[], no provider/model attribution. `/42` does not prove a real passage in the same model turn.
+- The current exact candidate plus tests are a verified source increment, not a product acceptance. Latest Main queued run remains uncorrelated; stage timings/actual passage IDs/source IDs/page locators/provenance and checkpoint readback are still UNKNOWN. Gemini/Gemma live same-turn calls remain a separate FIOO-008 obligation. No DB/Dataset/SQL/VK/provider/secret/ACL mutation, PR merge or deployment. `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2026-12-31T00:06Z — RKB-INT-001 attempt #10 DISPATCHED / local-claimed, not delivered; Global Driver released at closeout
 
 Active coordination root: C0C8RT9JB2P / 1798653918.246599.
