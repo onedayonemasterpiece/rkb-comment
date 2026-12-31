@@ -27,7 +27,7 @@ This correction aligns this runtime-delivery packet with the producer-first FIOO
 # RKB-FIOO-008 — Standard Gemini and hosted Gemma same-turn Dataset acceptance
 
 **Task ID:** `RKB-FIOO-008`  
-**Problem Key:** `inference.gemini-gemma-shared-controller-rkb-tool`  
+**Problem Key:** `inference.gemini-gemma.combined-same-turn-acceptance`  
 **Task type:** `RUNTIME_DELIVERY / P0`  
 **Status:** DRAFT — not dispatchable until RKB-INT-001 pins and integrates the Main default runtime and completes terminal same-run acceptance/release, and FIOO-005 qualifies the existing handler/CLI same-process topology there. FIOO-001 is supporting source/controller contract evidence, not a separate readiness receipt or dispatch gate. No Product Value Owner kernel choice is required.  
 **Role sponsor:** FIOO  
