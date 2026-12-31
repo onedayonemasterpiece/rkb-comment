@@ -4780,9 +4780,14 @@ This DONE is scoped to the source-topology investigation only. It is not Main de
 
 ## Final registry pointer after the parallel MAIN-010 addition — 2026-12-31
 
-Latest default-main registry readback: blob `574377b33756027371548c235c657347dc5f3b00`, head `dbf331be17783a6e6ae0c4f4fa1eff175d3ef853`. The FIOO-005 row remains `DONE / INVESTIGATION / P0` and points to packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain separate DRAFT runtime-delivery tasks. The concurrent MAIN-010 registration is a separate OpenCode caller outcome and does not change FIOO ownership or the completed FIOO-005 scope. Root Worklog latest blob: `390fe2dc6d1f361580f54eabc590bdcf8db7d113`.
+Latest default-main registry readback: blob `bbcb2dc0f666e90a326af0fcfe9ca75d11a749b5`, head `dbf331be17783a6e6ae0c4f4fa1eff175d3ef853`. The FIOO-005 row remains `DONE / INVESTIGATION / P0` and points to packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain separate DRAFT runtime-delivery tasks. The concurrent MAIN-010 registration is a separate OpenCode caller outcome and does not change FIOO ownership or the completed FIOO-005 scope. Root Worklog latest blob: `4a59d7df9031b688f3cf5a2ad72ea220cb5c42e7`.
 
 
 ## Final source packet pin correction — 2026-12-31
 
 The final FIOO-005 packet blob is `c966e621f5aa578c1e57023ae3753e8721676a6`; this supersedes the earlier blob after a minor evidence-wording correction only. The H1 decision, source/test evidence, DONE status and all runtime UNKNOWNs are unchanged. Parent FIOO-001 latest cross-link blob: `7a1e59b2572edbe2778a73733d96ffac99f471ed`; root Worklog latest blob: `6bccdf8e63380f1f18525f3c953d382187e98ba6`.
+
+
+## Verified terminal pointer set — 2026-12-31
+
+Final canonical registry blob: `bbcb2dc0f666e90a326af0fcfe9ca75d11a749b5`; the sole FIOO-005 row is `DONE / INVESTIGATION / P0` and points to final packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`. Parent FIOO-001 current packet blob is `7a1e59b2572edbe2778a73733d96ffac99f471ed`; root Worklog current blob is `4a59d7df9031b688f3cf5a2ad72ea220cb5c42e7`. FIOO-010 and FIOO-011 remain separate DRAFT runtime-delivery outcomes. Product acceptance remains open.
