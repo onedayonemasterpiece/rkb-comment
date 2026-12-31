@@ -1,0 +1,155 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+from uuid import UUID
+
+import pytest
+
+from scripts.production import rkb_googleai_rkb_cli_tool_turn as cli
+from scripts.production import rkb_gemini_live_rkb_cli_screening as screening
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
+
+
+class _FakeCLI:
+    def __init__(self, evidence):
+        self.evidence = evidence
+        self.requests = []
+        self.ready = True
+        self.stdin_closed = False
+        self.wait_calls = 0
+        self.stdin = SimpleNamespace(
+            write=self._write, flush=lambda: None,
+            close=lambda: setattr(self, "stdin_closed", True),
+        )
+        self.stdout = SimpleNamespace(readline=self._readline)
+
+    def _write(self, line):
+        self.requests.append(json.loads(line))
+
+    def _readline(self):
+        if self.ready:
+            self.ready = False
+            return '{"type":"ready"}\n'
+        request = self.requests[-1]
+        return json.dumps({
+            "codec": "rkb.local-search-result.v1",
+            "status": "evidence_returned",
+            "invocation_id": request["invocation_id"],
+            "evidence": [self.evidence],
+        }) + "\n"
+
+    def wait(self):
+        self.wait_calls += 1
+        return 0
+
+
+class _FakeLiveSession:
+    def __init__(self, events):
+        self.events = events
+        self.sent = []
+        self.receive_calls = 0
+        self.complete_calls = 0
+        self.detach_calls = 0
+
+    async def send(self, message):
+        self.sent.append(message)
+
+    async def receive(self):
+        self.receive_calls += 1
+        for event in self.events:
+            yield event
+
+    async def complete(self):
+        self.complete_calls += 1
+
+    async def detach(self):
+        self.detach_calls += 1
+
+
+@pytest.mark.asyncio
+async def test_live_post_function_call_cli_correlation_and_evidence_roundtrip(monkeypatch):
+    case = next(item for item in json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
+                if item["case_id"] == "karl-faber-wool-sugar-ru-positive")
+    record = case["mock_evidence_record"]
+    evidence = {**record, **case["expected_cli_serialization"]}
+    source_id = case["source"]["source_id"]
+    live_call_id = "live-call-17"
+    post_text = "Кёнигсбергский торговый пост для проверки"
+
+    decision = {
+        "substantive_subject": True,
+        "rkb_evidence_supports_useful_comment": True,
+        "reason": "The returned passage directly supports the historical trade topic.",
+        "evidence_refs": [{
+            "source_id": record["source_id"],
+            "passage_id": record["passage_id"],
+            "locator": record["locator"],
+        }],
+    }
+    events = [
+        {"event_type": "function_call", "call_id": live_call_id, "name": "rkb_search",
+         "arguments": {"query": case["rkb_query"], "source_ids": [source_id]}},
+        {"event_type": "output.audio.append", "data": b"audio-must-not-be-buffered"},
+        {"event_type": "output.transcript.delta", "source": "model",
+         "transcription_type": "interim", "text": '{"invalid":'},
+        {"event_type": "output.transcript.delta", "source": "user",
+         "transcription_type": "final", "text": '{"invalid":true}'},
+        {"event_type": "output.transcript.delta", "source": "model",
+         "transcription_type": "final", "text": json.dumps(decision, separators=(",", ":"))},
+        {"event_type": "interaction.status_update", "status": "idle"},
+        {"event_type": "interaction.completed"},
+    ]
+    session = _FakeLiveSession(events)
+    child = _FakeCLI(evidence)
+    popen_calls = []
+
+    def fake_popen(args, **kwargs):
+        popen_calls.append((args, kwargs))
+        return child
+
+    monkeypatch.setattr(cli.subprocess, "Popen", fake_popen)
+    result = await screening.rkb_gemini_live_rkb_cli_screening(session, post_text)
+
+    assert result == decision
+    assert session.sent[0] == post_text
+    assert len(session.sent) == 2
+    function_result = session.sent[1]
+    assert set(function_result) == {"event_type", "call_id", "name", "is_error", "result"}
+    assert function_result["event_type"] == "function_result"
+    assert function_result["call_id"] == live_call_id
+    assert function_result["name"] == "rkb_search" and function_result["is_error"] is False
+    assert function_result["result"]["evidence"] == [evidence]
+
+    assert len(popen_calls) == 1
+    assert popen_calls[0][0][-1].endswith("rkb_pg_search_cli.py")
+    assert len(child.requests) == 1
+    request = child.requests[0]
+    assert set(request) == {"query", "source_ids", "invocation_id"}
+    assert request["query"] == case["rkb_query"] and request["source_ids"] == [source_id]
+    assert UUID(request["invocation_id"]).version == 4
+    assert request["invocation_id"] != live_call_id
+    assert function_result["result"]["invocation_id"] == request["invocation_id"]
+
+    assert result["evidence_refs"] == [{
+        "source_id": evidence["source_id"], "passage_id": evidence["passage_id"],
+        "locator": evidence["locator"],
+    }]
+    assert session.receive_calls == 1 and session.complete_calls == 1 and session.detach_calls == 1
+    assert child.stdin_closed and child.wait_calls == 1
+    assert b"audio-must-not-be-buffered" not in repr(result).encode()
+    source = Path(screening.__file__).read_text(encoding="utf-8")
+    assert all(value not in source for value in ("google.genai", "genai.Client", "interactions.create"))
+
+
+@pytest.mark.asyncio
+async def test_live_session_detaches_once_when_interaction_fails_after_ingress():
+    session = _FakeLiveSession([{"event_type": "error"}])
+    assert not hasattr(session, "close")
+
+    with pytest.raises(RuntimeError, match="live_interaction_error"):
+        await screening.rkb_gemini_live_rkb_cli_screening(session, "candidate post")
+
+    assert session.sent == ["candidate post"]
+    assert session.detach_calls == 1
