@@ -10,6 +10,7 @@ This is a packet/current-state synchronization only: task status remains DRAFT; 
 
 ---
 
+## HISTORICAL OWNER RUNTIME-TARGET CORRECTION — 2026-12-30 — superseded by 2026-12-31 dependency correction
 
 The one-runtime product path uses Main kernel `154177798` as its default engineering target under the owner's explicit direction and INT-000's Main-first comparison. Main owns monitor/crawler and resumable state. PG Lab `155273942` proves the Dataset→read-only PostgreSQL→shared CLI→OpenCode component only; it is not a second production runtime and does not require an owner vote.
 
