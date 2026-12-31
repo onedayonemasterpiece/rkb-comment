@@ -1,3 +1,34 @@
+## CURRENT OVERRIDE — 2026-12-31T00:03Z — RKB-INT-001 attempt #10 DISPATCHED / Launcher queued; Global Driver held
+
+Active coordination root: C0C8RT9JB2P / 1798653918.246599.
+
+### Role ownership
+- Global Driver: recurring comments job 462bf95c-288b-4d66-8bdf-a25b4b62c409 took only Global Driver at Slack START/TAKEOVER 1798674779.452829; latest substantive action is sponsor acceptance of #9 plus #10 dispatch. Still current holder. Do not transfer or bundle PG Steward/FIOO/FQO.
+- PG Steward remains unheld after explicit relinquish 1798669251.825859; FIOO remains unheld after 1798673467.665469; FQO remains unheld after 1798665931.990399. Audit independently; no role transfer from task execution.
+
+### Main runtime and product state
+- Official Kaggle CLI, project rkb-comment, profile auto-routed zigomaro: Main zigomaro/rkb-vk-comments-monitor / 154177798 status exit 0 KernelWorkerStatus.COMPLETE. Last accepted inner run /42 is rkb-vk-monitor-20261230T193456Z, cycle_complete; no active same-kernel run was observed.
+- No Main push/run occurred in this sponsor window. Do not repeat unchanged /42 or create a no-op run.
+- Product acceptance remains open until latest Dataset zigomaro/rkb-pg-checkpoints is attached to Main, read-only PostgreSQL is queried in that same Kaggle process, shared CLI returns actual passage/source/page/provenance, and native OpenCode receives those results in the same model turn while monitor/checkpoint progress is preserved. Gemini/Gemma live same-turn calls remain a separate FIOO-008 obligation. goal_done=false.
+
+### RKB-INT-001 — sponsor acceptance of attempt #9
+- Child Launcher job ddf4e175-adec-4b3c-b3df-7564d5cd1f37, chat 6b359707-e8e4-83eb-b0c6-5d6619039c7d, terminal model_status=done at 2026-12-30T23:52:21.758Z; child CHANGE RESULT Slack 1798674736.175589.
+- Sponsor accepted as diagnostics source increment only, Slack 1798675332.298329. Handoff src_92f9cd098f45138a7904e66c, base/HEAD a56a042c1e4e116e2048b128424aae4f6b1b356b; tracked workspace digest 693675896fc61fc776d76433022ee68c0e9f12d0fc3040d41535a9f769362377; exactly two intended untracked files, no staged/unstaged changes.
+- Notebook rkb-vk-comments-monitor.ipynb 413740 B, SHA-256 63b5a7aba9d65eb7fd5973e5e225a48420523c751bc15846c2d2563fa8a1f9ca; test tests/test_rkb_main_cli_stage_timings.py 8075 B, SHA-256 23811d98ae923e8906397f00420cc391caf088a17afc013e1f1bd08902c18be1. Only embedded cell-4 stage_timings_ms pass-through, +6 production LOC, timeout 2.0s; metadata fingerprint 990dff361f1b6b08ab2b820c2b8e6c36543bf783042c23cdf0780f48233e1096 unchanged.
+- Child test exit 0, 2 passed/0.35s. Independent sponsor pytest operation op_cc1504d9cd85f182fdacbe1a, exit 0, 1 passed/0.25s; checks request-local timing maps, timeout 2.0s, source/passage/printed-page locator fidelity (printed pp. 309, 317). This is not integrated-runtime acceptance. No Main push/run, SQL/DB/Dataset/provider/VK mutation, PR, merge or deployment.
+
+### Attempt #10 — current dispatch
+- Canonical registry transition #9 IN_PROGRESS -> READY commit fd38d64b751d4e0e8534ef896e275257366c585d, blob db6217ba6ffdfdd5fffd3d1a81837bdfdb9f7761; then READY -> DISPATCHED / DISPATCH_INTENT for attempt #10 commit 2ecf1d68dd77c938c146bc00b5cda999e9397213, blob f8b2a4e00c77dda680365862c9870e1e804dc24f.
+- Exact fresh remote main base a16302c03642530f464a1e26433b6914e5054f7a; non-checkout-changing fetch operation op_a44810d73906398381971f89. New clean unique Source Handoff src_c4564d75bd084a8e02435924, selector handoff:src_c4564d75bd084a8e02435924, absolute workspace /home/dev/.local/share/openai-codex-mcp/handoffs/src_c4564d75bd084a8e02435924/worktree, stage operation op_495f4ffe71f79efd4408fd96, baseOnly=true/reused=false/changedFiles=[]. Initial git_state: clean detached HEAD a16302c..., tracked workspace digest 2b0aa3bc771119a65eb8944c910b256c011d37104aa25a10b65d1606c812085a.
+- Unique request/workspace key rkb-int001-main-dataset-cli-opencode-20261231T0201CET-10; Launcher job 1b8185ef-e88d-4e77-8a5d-a958d744305d; immediate desktop/Маяк chatgpt_start receipt at 2026-12-31T00:03:03.236Z is queued, chat_id=null, execution=not_started. This is not confirmed delivery/model start or a child TASK CLAIM; task remains DISPATCHED. Do not resend or create another handoff while this exact request is queued. After delivery, require exact task-specific TASK CLAIM RKB-INT-001 attempt #10 and CHANGE START before IN_PROGRESS.
+- Child's allowed files/scope are limited to the exact handoff: a smallest source candidate for latest Dataset attachment + in-Kaggle read-only PostgreSQL + existing shared CLI + direct native OpenCode same-turn route, carrying forward #9's +6-line stage timings; fixture-backed fake-child focused tests; no Main push/run. No DB/Dataset mutation, local Dataset download, PostgreSQL/BGE local install, provider calls, VK writes, raw secrets, MCP Main tool path, new queues/services/retries/controller, PR, merge or deployment. Child owns only this handoff; Global Driver retains integrated Main push/run/acceptance.
+
+### Strongest uncertainty / next discriminator
+- The queued Launcher request may still be local-only and not yet delivered. The next discriminator is one exact chatgpt_task_status for job 1b8185ef-e88d-4e77-8a5d-a958d744305d, followed by the child's own claim/start in the active Slack root. Do not infer START from queue delivery.
+- The #9 source pass-through plus independent test is valid supporting progress, but does not demonstrate latest Dataset PostgreSQL or native OpenCode results in Main. Do not report goal completion until exact Main changed-run outputs and checkpoint readback prove the full product contract.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-30T23:49Z — INT-001 attempt #9 IN_PROGRESS; Global Driver released at closeout
 
 Active coordination root: `C0C8RT9JB2P / 1798653918.246599`.
