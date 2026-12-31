@@ -890,3 +890,34 @@ The separate owner-requested H2 follow-on remains **INCONCLUSIVE**; the original
 - **Affected product path:** delivery of the recurring `rkb-comments-tasks` task window only. No evidence of task selection running and choosing poorly, no duplicate product claim, no overlapping product writer, no duplicate non-idempotent Kaggle/provider operation, and no product-side mutation from failed delivery rows.
 - **Safety/authority:** do not edit the task-executor prompt to compensate for browser/Launcher transport failures; do not create retries, queues, workers, timers or other coordination infrastructure in this review. A prompt change is reconsidered only if a completed task-goal window independently shows an instruction-caused selection/execution failure.
 - **Next deciding observation:** another independent future scheduled timestamp with the same pre-model-start failure class, or an authoritative Launcher/extension trace identifying the common deterministic root cause and its task-goal impact. Continue to separate delivery failures from model-started window outcomes.
+
+
+## SIG-008 — owner-directed atomic task transition is not yet mirrored by the task index and executor prompt
+
+**Status:** SINGLE-WINDOW AUTHORITY / GRAPH-CONSISTENCY SIGNAL; no post-change selection failure has yet been observed. Root cause and downstream impact remain **UNCONFIRMED**. No task-executor prompt change in this review.
+
+**Observed:** 2026-12-31, latest canonical owner directive commit `351e48c15040aaea4e0bf074f130aecf2f75d6e5` (committed `09:36:10Z`); target Goal status readback updated `09:37:55.904Z`.
+
+### Exact evidence
+
+- The new owner directive at the top of `docs/operations/PRODUCT_COMPLETION_PLAN.md` (blob `7c13f7511d74ec7137b6f091fbab7eec0ce412b0`) explicitly retires `RKB-INT-001` as an active task/dependency and splits the remaining outcomes into `RKB-MAIN-009`, `RKB-FIOO-010`, `RKB-FIOO-011`, `RKB-EXP-004 → EXP-003 → EXP-005`, `EXP-002`, `SCREEN-001` and `PROD-001`. It also states that `FIOO-005` is an independent read-only topology investigation and that a serialized Main Notebook writer is not an umbrella acceptance dependency.
+- The related `RKB-PROD-001` packet owner directive in commit `351e48c15040aaea4e0bf074f130aecf2f75d6e5` confirms the same atomic caller/corpus outcomes and removes `INT-001` from final acceptance.
+- The one canonical task index, `docs/operations/IMPLEMENTATION_TASKS.md`, was still blob `b65092d8335effef6093dc9671d80f52ad8cfd07` on this read. It still lists `RKB-INT-001` as `READY / NOTEBOOK_CODE / P0`; it does not yet contain rows for `RKB-MAIN-009`, `RKB-FIOO-010` or `RKB-FIOO-011`; and its `RKB-EXP-004` / `RKB-FIOO-008` dependency text still refers to INT-001 acceptance/writer release. No product registry change is authorized for this Review Goal.
+- The current saved `rkb-comments-tasks` prompt readback is 27,500 characters, updated `2026-12-31T09:37:55.904Z`; Goal ID `rkb-comments-tasks`, lane `tasks`, interval 8 minutes, desktop, enabled/active, run_count 160 and done_at=null were preserved by the owner-authored revision. It still contains the specific old instruction to “advance RKB-INT-001 without waiting for another Product Value Owner selection.” The prior review had recorded 27,183 characters at 08:57:07.397Z; the exact +317-character owner-authored delta is not available from that prior snapshot, so this review treated the freshly fetched prompt as authoritative and did not overwrite or rebase it.
+- The latest completed target decision/result evidence in this increment precedes the owner directive / prompt revision: the last RESULT is Slack `1798709759.703229`; job `36e745a1-a016-4a74-8f14-fd19f54029f5` selected/closed before the new directive and did not test the new atomic graph. The later `4c6b5e00-0cac-4226-9a20-0a69bd93dc25` was only claimed / not started at the activity snapshot and is **INCOMPLETE**, not an exposure.
+
+### Causal assessment and counterargument
+
+This is a real authority/graph consistency mismatch capable of making selection ambiguous: the owner outcome plan and final-gate packet retire INT-001, while the sole task index still advertises it as READY and the saved prompt explicitly says to advance it. The conflicting prompt sentence could cause a stale umbrella task to be selected or continue to act as a gate for independent corpus/caller work.
+
+The strongest counterargument is that the owner directive and the generic prompt requirement to follow the latest owner architecture may be enough for the executor to recognize the retirement, and the registry may simply be awaiting its next canonical synchronization. Crucially, no completed task-goal decision occurred after the new prompt/architecture revision, so there is no observed selection failure and no evidence that the executor actually followed the stale sentence. The three newly named task IDs are also not yet present in the canonical registry; this review must not invent or dispatch them.
+
+**Observed frequency:** one fresh conflicting revision set; zero post-revision completed decision points; zero demonstrated incorrect selections; denominator for post-revision selection outcomes = **0**.
+
+**Affected product path:** transition from the retired broad INT-001 umbrella to atomic Main OpenCode, Gemini, Gemma and corpus outcomes, feeding EXP-002 / SCREEN-001 / PROD-001.
+
+**Safety / scope:** no product task, registry, packet, runtime, provider, Dataset, database or VK operation was changed by this Review Goal. No parent Goal or schedule was changed.
+
+### Cheapest discriminating observation
+
+**TEST — no prompt edit now.** At the first completed `rkb-comments-tasks` decision after the current saved prompt revision (`updated_at=2026-12-31T09:37:55.904Z`), compare the exact selected/parked task IDs and next actions against the then-current default-main registry and owner directive. The stale-selection hypothesis is supported only if the executor chooses INT-001 as an active task or uses its retirement/acceptance as a gate despite the latest owner directive. It is weakened if the executor recognizes the retirement, does not invent the missing task rows, and follows only tasks actually present and actionable in the synchronized canonical registry. Only after a concrete post-revision decision should the review consider a minimal prompt correction or conclude that registry synchronization, not the prompt, is the operative cause.
