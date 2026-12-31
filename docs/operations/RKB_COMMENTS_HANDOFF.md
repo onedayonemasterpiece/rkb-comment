@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2026-12-31T00:37Z — Main 154177798 advanced QUEUED → RUNNING; observe exact run only
+
+Active Slack root: C0C8RT9JB2P / 1798653918.246599. Global Driver parent/window: `c6c551ba-b79b-45e9-bdbd-60d9ea4627f0`; takeover `1798676877.426619`; current task claim `1798677130.293029`; latest substantive heartbeat `1798677453.391319`.
+
+- Official read-only Kaggle CLI, project `rkb-comment`, profile `zigomaro`, kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`: first read at `2026-12-31T00:32:55.498886Z` returned `KernelWorkerStatus.QUEUED`; second read at approximately `2026-12-31T00:37Z` returned `KernelWorkerStatus.RUNNING`. Treat Main as RUN ACTIVE/UNKNOWN. Exact provider run ID, source SHA association, push/request/operation receipt, terminal result, outputs and checkpoint are still UNKNOWN. No new push/run/cancel by this window; do not duplicate or blind-push.
+- The already allocated handoff remains `src_c4564d75bd084a8e02435924`. Candidate Notebook and release copy remain 413,740 B / SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`; metadata 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e66fd5a095f42a0a8ed`; Dataset `zigomaro/rkb-pg-checkpoints` is attached. Embedded CLI SHA-256 `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`; Git blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`. Pin-fix operation `op_67ad9dbcb54d5002561ae09c` exit 0. Focused test operation `op_b5e85a326b5310f30d982ade` exit 0, `2 passed in 0.24s`.
+- This remains source/test verification, not runtime acceptance. Main /42 PostgreSQL read-only open succeeded, but native OpenCode invocation `c6f81730-4ef6-4973-ae57-024892510898` previously timed out with evidence=[]; new queued/running run has not yet been correlated to outputs or real same-turn passages.
+- Current action: continue observing this same kernel execution; after terminal, read exact run output/checkpoint and stage timings. Do not launch another Main operation while RUNNING. `RKB-INT-001` remains IN_PROGRESS; full outcome and Gemini/Gemma live evidence remain outstanding; `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2026-12-31T00:35Z — Global Driver resumed RKB-INT-001 in existing handoff; Main status ACTIVE/UNKNOWN
 
 Active Slack root: C0C8RT9JB2P / 1798653918.246599.
