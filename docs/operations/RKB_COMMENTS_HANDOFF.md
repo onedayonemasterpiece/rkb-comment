@@ -4754,7 +4754,7 @@ Take only PG Steward. Reconcile exact PG /18 to terminal and exact Launcher job 
 
 ## 2026-12-31 — FIOO-005 read-only topology investigation result
 
-FIOO-only task claim/START is Slack `1798710245.829679`, recurring-goal window/job `136dd4da-6415-4c91-a27c-464e646aec50`. The current FIOO-005 packet carries the full source-pinned compatibility matrix and decision; packet result blob `fed7fcfa84edaa05a8af52969d496161de03b1b1`. Root Worklog result blob `c1458036bd879fda665a34388c6136fbaea3fb28`. Parent FIOO-001 packet cross-link blob `81cf575b56cbafdaf8d4e717428cab0c68c481ce`.
+FIOO-only task claim/START is Slack `1798710245.829679`, recurring-goal window/job `136dd4da-6415-4c91-a27c-464e646aec50`. The current FIOO-005 packet carries the full source-pinned compatibility matrix and decision; packet result blob `88159877d5a8e8af11e2714c0f92a70364580eed`. Root Worklog result blob `c1458036bd879fda665a34388c6136fbaea3fb28`. Parent FIOO-001 packet cross-link blob `81cf575b56cbafdaf8d4e717428cab0c68c481ce`.
 
 **Decision:** retain H1 — native Gemini/Gemma handler, injected existing GoogleAIClient/SecretsProvider and adjacent shared RKB CLI in the same Dataset-bearing Main Kaggle Python runtime. Local subprocess → existing CLI → mounted Dataset PostgreSQL read-only via rkb_reader/fused_search; outbound Google GenAI inference and existing reserve/mark-sent/finalize controller calls may be remote. No MCP/HTTP/socket bridge, second controller/limiter, retriever or Dataset copy.
 
@@ -4769,3 +4769,10 @@ FIOO-only task claim/START is Slack `1798710245.829679`, recurring-goal window/j
 - No provider request/reservation/spend, secret read, Kaggle push/run, Notebook/PG/DB/Dataset/SQL/VK mutation, PR write/merge/deployment or worktree cleanup occurred. Product goal stays open.
 
 The FIOO-005 investigation output is complete: exact topology and component contracts are identified, and live Main/provider facts are expressly UNKNOWN. This does not constitute end-to-end Gemini/Gemma product acceptance. Continue with the registered FIOO-010 and FIOO-011 runtime tasks only when their existing integration and Main writer preconditions are met; each requires its own normal zero-cost same-turn output and redacted controller-accounting evidence.
+
+
+## FIOO-005 final lifecycle readback — 2026-12-31
+
+Canonical registry now records `RKB-FIOO-005 = DONE / INVESTIGATION / P0`; commit `7bb86f9114cece68046ef233c7dc2283defcf913`, registry blob `02aacdf72f43d4a8a1f7c3f9c65017e465b8fa0e`. Final task packet blob `88159877d5a8e8af11e2714c0f92a70364580eed`; parent FIOO-001 cross-link blob `738bbe3facd080c1f6cedad62a9306cc7456a289`; root Worklog blob `3aa4164cbdcea72159cff645170fdcca6b6cc987`.
+
+This DONE is scoped to the source-topology investigation only. It is not Main deployment, live inference, model quota eligibility or same-turn retrieval acceptance. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain independent DRAFT runtime-delivery tasks. Product goal stays enabled and `goal_done=false`.
