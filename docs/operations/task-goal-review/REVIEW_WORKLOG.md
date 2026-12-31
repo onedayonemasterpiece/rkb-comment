@@ -2807,6 +2807,6 @@ Launcher has no authoritative delivery timestamp; delivery is **UNKNOWN** for al
 ### Review-document persistence
 
 - README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
-- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md append SIG-008 and ORG-004 evaluation readback: commit `e42ad7a8b25ed3da55253b17b053a44fdea22ee0`, blob `fd995d82fef63498120644eef557c33beaa40705`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md append SIG-008 and ORG-004 evaluation readback: commit `279c25538b25ec06ff4a109b6655e8a8c66f8a8e`, blob `10a63ac8e05d8f49cef8a8818d3047910ffa7f29` (includes the ORG-004 evaluation result).
 - This Entry 0040 is appended after Entry 0039; all preceding worklog entries remain byte-for-byte unchanged.
 - Target Goal remains enabled/active; review Goal remains enabled/active; review Goal `goal_done=false`.
