@@ -1,4 +1,5 @@
 import json
+from enum import Enum
 from pathlib import Path
 from types import SimpleNamespace
 from uuid import UUID
@@ -10,6 +11,11 @@ from scripts.production import rkb_gemini_live_rkb_cli_screening as screening
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "rkb_search_model_cases.json"
+
+
+class _Modality(Enum):
+    TEXT = "TEXT"
+    AUDIO = "AUDIO"
 
 
 class _FakeCLI:
@@ -99,7 +105,14 @@ async def test_live_post_function_call_cli_correlation_and_evidence_roundtrip(mo
         {"event_type": "output.transcript.delta", "source": "model",
          "transcription_type": "final", "text": json.dumps(decision, separators=(",", ":"))},
         {"event_type": "interaction.status_update", "status": "idle"},
-        {"event_type": "interaction.completed"},
+        {"event_type": "usage_update", "usage": SimpleNamespace(total_input_tokens=900)},
+        SimpleNamespace(event_type="interaction.completed", usage=SimpleNamespace(
+            total_input_tokens=18, total_output_tokens=6, total_tokens=24,
+            input_tokens_by_modality=[
+                SimpleNamespace(modality=_Modality.TEXT, tokens=13),
+                SimpleNamespace(modality=_Modality.AUDIO, tokens=5),
+            ],
+            total_audio_seconds=4, unknown_sentinel="must-not-leak")),
     ]
     session = _FakeLiveSession(events)
     child = _FakeCLI(evidence)
@@ -112,7 +125,17 @@ async def test_live_post_function_call_cli_correlation_and_evidence_roundtrip(mo
     monkeypatch.setattr(cli.subprocess, "Popen", fake_popen)
     result = await screening.rkb_gemini_live_rkb_cli_screening(session, post_text)
 
-    assert result == decision
+    assert {key: value for key, value in result.items() if key != "usage"} == decision
+    assert result["usage"] == {
+        "total_input_tokens": 18, "total_output_tokens": 6, "total_tokens": 24,
+        "input_tokens_by_modality": [
+            {"modality": "TEXT", "tokens": 13}, {"modality": "AUDIO", "tokens": 5},
+        ],
+        "total_audio_seconds": 4,
+    }
+    assert "total_cached_tokens" not in result["usage"]
+    assert "total_standby_seconds" not in result["usage"]
+    assert "unknown_sentinel" not in result["usage"]
     assert session.sent[0] == post_text
     assert len(session.sent) == 2
     function_result = session.sent[1]
@@ -139,6 +162,19 @@ async def test_live_post_function_call_cli_correlation_and_evidence_roundtrip(mo
     assert session.receive_calls == 1 and session.complete_calls == 1 and session.detach_calls == 1
     assert child.stdin_closed and child.wait_calls == 1
     assert b"audio-must-not-be-buffered" not in repr(result).encode()
+
+    missing_decision = {**decision, "substantive_subject": False,
+                        "rkb_evidence_supports_useful_comment": False, "evidence_refs": []}
+    missing_session = _FakeLiveSession([
+        {"event_type": "output.transcript.delta", "source": "model",
+         "transcription_type": "final", "text": json.dumps(missing_decision)},
+        {"event_type": "interaction.status_update", "status": "idle"},
+        {"event_type": "interaction.completed"},
+    ])
+    with pytest.raises(ValueError, match="live_usage_receipt_missing"):
+        await screening.rkb_gemini_live_rkb_cli_screening(missing_session, post_text)
+    assert missing_session.complete_calls == 1 and missing_session.detach_calls == 1
+
     source = Path(screening.__file__).read_text(encoding="utf-8")
     assert all(value not in source for value in ("google.genai", "genai.Client", "interactions.create"))
 
