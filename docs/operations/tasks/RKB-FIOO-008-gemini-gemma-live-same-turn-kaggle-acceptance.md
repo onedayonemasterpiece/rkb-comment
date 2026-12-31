@@ -1,3 +1,13 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — combined task retired and split
+
+**RKB-FIOO-008 is SUPERSEDED. Do not select, dispatch, reopen or use it as an active dependency.** Its two independently valuable provider outcomes have been separated into `RKB-FIOO-010` (one standard Gemini same-turn result) and `RKB-FIOO-011` (one hosted Gemma same-turn result), each with its own Problem Key, packet, exact acceptance, same-run evidence and serialized Main writer slot. The combined historical packet remains intact below for prior reasoning/evidence only.
+
+Neither successor depends on RKB-INT-001. Each depends only on the FIOO-005 read-only Main topology qualification, the existing FIOO-002/003 handler contracts and PG-001 component baseline; each is zero-cost-only and must fail closed before any provider send when the existing controller cannot prove eligible free quota. No cross-provider combined acceptance is allowed: one provider's success cannot satisfy the other's task.
+
+Current IDs, statuses, dependencies and next actions exist only in `docs/operations/IMPLEMENTATION_TASKS.md` on `main`. Do not re-create a combined Gemini/Gemma row or a second task inventory.
+
+---
+
 ## CURRENT PRODUCER-FIRST ENTRY CORRECTION — 2026-12-30 — no separate controller-readiness gate
 
 This correction aligns this runtime-delivery packet with the producer-first FIOO-001 packet (blob `2f990035be2324892dbb05a0ab6245b9e31565ca`) and RKB-FIOO-005 (blob `7d1105fd977d732697deb687ea5bf26aae0e52a9`). It supersedes the original entry condition requiring FIOO-001 to produce a separate Main controller/alias/model eligibility receipt before this task may call a provider.
