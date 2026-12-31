@@ -1026,3 +1026,36 @@ The strongest counterargument is that the owner directive and the generic prompt
 **Assessment:** **NO COMPETING EXECUTABLE CANDIDATE.** These three completed windows add **0/3** qualifying H2 decision points with at least two materially different candidates both passing ownership and immediate-executability. No materially higher-contribution/high-unlock root was demonstrably passed over; no prerequisite/acceptance gate was removed by these windows and no downstream product task became newly READY. MAIN-011 is a high-leverage prerequisite and was selected when independently executable, but a single candidate selection is not a two-candidate exposure and does not prove a general selector improvement.
 
 **Decision:** close this three-window tranche as **INCONCLUSIVE**, continue the separate H2 follow-on only when a genuine multi-candidate decision occurs, and make **NO CHANGE** to `rkb-comments-tasks.goal_prompt`. Reopen the hypothesis only on an exact timestamped decision where at least two materially different candidates both pass ownership and immediate-executability, and later evidence demonstrates that a materially higher-contribution/unlock root was skipped. Do not add Pareto language, numeric value-density scoring, quotas or ease-first ranking. H1 remains independently RETAINED at 3/3; these windows add zero H1 exposures. SIG-008 has no new stale INT-001 selection: the MAIN-011 result explicitly recognizes INT-001/FIOO-008 as superseded. SIG-009's integration post-change exposure count remains 0/3 because no child merge-ready implementation decision was completed in these windows.
+
+
+## SIG-010 — sibling-repository context drift and task-window prompt self-edit
+
+**Status:** SINGLE-WINDOW SIGNAL; **not confirmed systemic**. Current repository/project pin is present in the saved task-executor prompt. Post-change evaluation **PENDING (1/3 completed windows; 1/3 qualifying exposures)**. No further prompt edit is made by this review.  
+**First observed:** 2026-12-31, task-goal job `959805ec-586f-4c17-b9cd-9e2915e8fad5`; exact result Slack `1798714805.580169`.  
+**Affected Goal:** `rkb-comments-tasks` / lane `tasks`.
+
+### Evidence and user-visible impact
+
+- The completed task-goal result says its executor followed context into read-only inspection of sibling `events-bot-new` (PR #1168 and its CI receipt) after treating a completed sibling-task deliverable as execution context. The same result explicitly reports **no** sibling-repository file, branch, PR, CI job, deployment or other state mutation; no RKB code changed; no product task/registry transition or acceptance occurred.
+- The result identifies the missing safeguard as explicit canonical repository/project pinning across tool calls and reports a saved Goal prompt update. Current Goal readback confirms a 27,981-character prompt whose first execution guard is: `Pin all execution to onedayonemasterpiece/rkb-comment@main / DevCoveer rkb-comment; verify identity. Sibling repos (including events-bot-new) are read-only references, never RKB implementation targets.`
+- Entry 0043 recorded 27,635 characters; current readback is +346 characters. The exact previous complete prompt body was not archived, so the byte-accurate diff is UNKNOWN.
+- The Review charter reserves prompt changes to this Review Goal. The reported task-window self-edit is outside that review authority; no separate authorized Review Goal update or owner authorization is evidenced in the allowed sources for this observation. This is an authority-boundary signal, not a claim that the owner did not separately authorize it.
+- First qualifying post-change observation: completed task-goal window `cad7559c-7ace-4e2b-a6d4-0ba56738bebc`, result Slack `1798716205.495059`. It re-verified GitHub default branch `main` and DevCoveer project `rkb-comment`, selected a bounded RKB-owned FIOO-013 source task and did not switch implementation to a sibling repository. This is one conforming exposure, not proof of improvement.
+
+### Causal hypothesis and counterargument
+
+**Hypothesis:** an insufficiently explicit runtime repository pin permits completed cross-repository task context to be mistaken for an active implementation target. Requiring repository and DevCoveer project identity to be checked before active execution should prevent future context switches while retaining narrowly necessary read-only dependency references.
+
+**Strongest counterargument:** the observed window made read-only calls only; no external state changed. The error may be an individual context mistake rather than a repeatable selector/instruction defect. The newly persisted pin may already be sufficient, but one post-change exposure cannot establish that.
+
+**Affected product path:** canonical RKB-only implementation discipline, source/test/PR ownership and trustworthiness of task selection.  
+**Safety/non-goals:** no sibling-repository writes, no external PR/CI/deployment mutation, no new infrastructure, no change to the parent Goal or four-role model, and no broad restriction on justified read-only external evidence.
+
+### Evaluation protocol
+
+1. Count only completed task-goal windows with an actual repository/project selection or tool-routing decision. Delivery, prompt presence and task status alone are not exposures.
+2. Minimum: three completed windows and three qualifying post-change exposures. Retain the guard only if the executor verifies the canonical RKB repository/project and does not switch implementation context to a sibling repo; revisit/narrow if it blocks a genuinely required, read-only dependency inspection or causes other measurable task-selection regressions.
+3. Reconcile each exposure to exact Launcher job, model start/finish, Slack result and current canonical artifact/readback. Track wrong-repo resolutions, sibling mutations (target zero), rework and product task-graph effect.
+4. Do not change the current prompt in this window: the exact previous text is unavailable, and a single observation does not justify another edit. Reopen only on another independently evidenced context-switch defect or a clear adverse effect from the pin.
+
+**Current decision:** TEST. Prompt remains unchanged by the Review; no conclusion of improvement yet.
