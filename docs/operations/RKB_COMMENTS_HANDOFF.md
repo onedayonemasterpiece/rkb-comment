@@ -3,9 +3,9 @@ CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-016 accepted; FIOO runtime and OPS-
 ## Current role ownership — active thread C0C8RT9JB2P / 1798468236.395289
 - Global Driver: window/job `82c6dcb9-2854-449e-ae79-7b77a057d72d`, START `1798738166.359639`; its separate EXP-004 task takeover is Slack `1798738684.938259`. It owns Main 154177798 / the EXP-004 Notebook scope.
 - PG Steward: unheld since explicit relinquish `1798732281.329289`; this window did not take it.
-- FIOO sponsor: held by window/job `7afff019-f55e-4964-be18-6c0142d04132`, takeover `1798738639.952319`; latest substantive FIOO heartbeat `1798738917.735329`.
+- FIOO sponsor: relinquished by window/job `7afff019-f55e-4964-be18-6c0142d04132` at Slack `1798739249.617149`, without successor. Its prior START/takeover was `1798738639.952319`; FIOO is now unheld.
 - FQO: unheld since explicit relinquish `1798726840.318779`; this window did not take it.
-- OPS-002 is a task claim, not a role. This window took its stale shared-document task boundary at `1798739003.427259` solely to serialize registry/Worklog/Handoff lifecycle updates. No PG/Global Driver/FQO role was transferred.
+- OPS-002 is a task claim, not a role. This window took its stale shared-document task boundary at `1798739003.427259` solely to serialize registry/Worklog/Handoff lifecycle updates, then relinquished it at Slack `1798739249.617149` without successor. The OPS-002 task remains IN_PROGRESS/UNKNOWN; no PG/Global Driver/FQO role was transferred.
 
 ## RKB-FIOO-016 — supporting-code acceptance DONE
 - The exact integration commit `f5863359cc2d838e24bd8d79c2b9a9c1fb062881` is an ancestor of default `main` `bfb2f89bf70fecb0901fd17e743cc6297faa452c`. The 8 later main commits only changed documentation.

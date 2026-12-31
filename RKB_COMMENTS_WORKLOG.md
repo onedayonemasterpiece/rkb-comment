@@ -8667,3 +8667,8 @@ Canonical documentation transition: task registry and packet return to `READY`; 
 - Thus source handoff lifecycle is now fully counted, but OPS-002's distinct worktree-owner/dirty/process acceptance remains UNKNOWN. The task remains `IN_PROGRESS`, not VERIFY/DONE; preserve all refs and workspaces, and continue only if an already-supported read-only surface supplies the missing fields.
 
 **Window guardrails:** this window took FIOO sponsor accountability and separately took the stale OPS-002 shared-document write boundary only to serialize the FIOO-016 packet/registry/Handoff/Worklog transition. It did not take Global Driver, PG Steward or FQO, and did not enter Global Driver's EXP-004 selector/Main kernel. Persistent product goal remains OPEN / `goal_done=false`.
+
+
+## Ownership release — window/job 7afff019-f55e-4964-be18-6c0142d04132 — 2026-12-31 17:47 UTC
+
+The window posted its durable RESULT/HANDOFF at Slack `1798739249.617149` and relinquished both FIOO sponsor accountability and the temporary RKB-OPS-002 shared-document task boundary, without successor. FIOO is unheld after that timestamp. OPS-002 remains IN_PROGRESS/UNKNOWN: Source Handoff inventory is complete 32/32, but the available worktree inventory is incomplete (30 results, `complete=false`) and its schema exposes no pagination or owner/dirty/process fields. The next eligible window must treat OPS-002 task lifecycle and FIOO role separately, re-audit exact numeric Slack timestamps, and not treat either relinquishment as a role transfer. Global Driver remains independently held by window `82c6dcb9-2854-449e-ae79-7b77a057d72d`.
