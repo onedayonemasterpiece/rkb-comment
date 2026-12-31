@@ -4,7 +4,7 @@
 **Problem Key:** `inference.googleai.generate-content.structured-result.provider-client.mainline-integration`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `READY` — the accepted source and tests already exist; the exact remaining action is a bounded integration of the existing provider-client PR into its canonical default branch.  
+**Status:** `BLOCKED` — the existing PR branch now contains the guarded mainline integration candidate, but the required exact-candidate focused test has not run and no candidate CI run was returned; the PR is deliberately not merged.
 **Role sponsor:** FIOO  
 **Canonical task registry:** `onedayonemasterpiece/rkb-comment`, default `main`, `docs/operations/IMPLEMENTATION_TASKS.md`.  
 **Execution target:** `onedayonemasterpiece/events-bot-new`, default `main`, existing PR #1168 only.
@@ -108,3 +108,37 @@ Before completion, report in the RESULT/PR description: net production LOC (0), 
 - Exact child status read for `c8ac7480-64ed-49a6-9dde-cb87b7a3a017` after initial QUEUED return: `status=claimed`, `local_batch=true`, `execution=not_started`, `chat_id=null`, `claimed_at=2026-12-31T10:29:40.813Z`.
 - Launcher states the task is preloaded into Chrome's durable local queue and may wait behind the current browser action; this is not delivery/model-start confirmation. The local copy remains valid for up to 3 days from the later of claim and schedule.
 - Active Slack root read after this status lookup contains no child `[TASK CLAIM RKB-FIOO-012]`. Therefore keep task `DISPATCHED`, do not mark `IN_PROGRESS`, do not resend/duplicate, and do not poll this job again in this window.
+
+
+### Candidate integration window — 2026-12-31 — blocked before acceptance
+
+**Executor lifecycle**
+- Child Launcher job: `c8ac7480-64ed-49a6-9dde-cb87b7a3a017`; model STARTED was reported; desktop / Mayak.
+- Unique request_id: `rkb-fioo012-provider-client-integration-mayak-20261231-window7346-01`.
+- Parent selector job: `73462638-66df-422b-b423-9774b88a54e5`.
+- Parent task claim: active-root Slack `1798712722.328059`; child task claim posted in active root `C0C8RT9JB2P / 1798653918.246599` at `1798713072.706089`.
+- No later task-specific FIOO-012 writer appeared in the active-root read immediately before branch CAS.
+
+**Exact Git integration and readback**
+- Refreshed events-bot `main`: `ca3694153d90f9f21c2f44532c11d0b0d0c9302e`.
+- Refreshed existing PR #1168 head immediately before CAS: `031f01209aec17aece040649bc975f844946e3bb`; branch `fix/rkb-fioo002-google-function-call-20261229-mayak`.
+- Constructed merge candidate `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f`, tree `157c40742b0f94f463a1d2aa2f51cd233ff214e6`, with ordered parents [PR head `031f01209aec17aece040649bc975f844946e3bb`, current `main` `ca3694153d90f9f21c2f44532c11d0b0d0c9302e`].
+- Existing PR branch update succeeded with `force=false` and `expected_sha=031f01209aec17aece040649bc975f844946e3bb`; no new branch or PR. Readback: PR #1168 OPEN, non-draft, unmerged, mergeable=true, base SHA `ca3694153d90f9f21c2f44532c11d0b0d0c9302e`, head SHA `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f`.
+- Candidate compare against current `main`: 14 ahead / 0 behind, exactly four paths: `CHANGELOG.md`, `docs/features/llm-gateway/README.md`, `google_ai/client.py`, `tests/test_google_ai_client.py`. The current-main-only paths `deploy/runcoveer/README.md`, `deploy/runcoveer/compose.yaml`, `docs/features/vk-publishing/README.md`, `social_metrics_batch.py`, and `tests/test_social_metrics_batch.py` remain in the candidate tree. The sixth main-side path is `CHANGELOG.md`, also retained.
+- Exact accepted provider blobs preserved: client `dba3f62b5441fefd5b61a6a83a2139daf1c61472`; focused tests `0eb00f98244c8a35bb2af32051bf2124889f9871`; gateway README `6a0e71fdaf749ac57806b2b500e67fb82401a391`. Combined CHANGELOG blob `1158fd2283c8a7388c4d2a3c0ec6dc3648626678` retains both distinct [Unreleased] bullets.
+- The accepted FIOO-002 endpoint test remains 88 passed on old head `031f01209aec17aece040649bc975f844946e3bb`, operation `op_2aa0c22222e7ba611aefa414`. This is not a test receipt for candidate `337e60bf…`.
+
+**Verification disposition / exact blocker**
+- One `pull_request` workflow-run lookup for candidate `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f` returned an empty run list. No workflow/job/step evidence or CI conclusion is available; CI is not green and is not claimed green.
+- Required `pytest -q tests/test_google_ai_client.py` on the exact candidate tree has not been run. The available DevCoveer run-tool/job surface resolves and executes inside the project's physical checkout/workspace; this task explicitly forbids entering the dirty local checkout or any worktree/Source Handoff. No permitted candidate-tree test runner or workflow run ID was available in this window. This is a runner/capability blocker, not a reported test failure.
+- Audit remains RED by known baseline: provider audit script blob `05bc9c0beeeda282eaaa18c1ec13f16b4037cf2a`, GuideExcursions notebook blob `4a6141c36a976a5d6882b9176526fc888db9ee27`, and Telegram notebook blob `bbb58d6db229fc3f524e5f809ef564d0a6b851c2` are unchanged across merge-base, current main and PR source. The inherited 18 findings remain unrelated; this window did not re-run the audit or claim green.
+- Merge deliberately withheld. Do not merge until the focused suite passes on `337e60bf3f385dfbfa8eb4bcaf251d50d069ec4f` and applicable check state is verified. Next action: run that exact suite in an authorized isolated runner; if it passes and no applicable required check is newly configured, refresh refs and merge existing PR #1168 with exact expected head.
+
+**Devserver-simplicity accounting**
+- Net additional production LOC: **0**.
+- Deliberately not added: new states/flags/modes/retries/polling/timers/watchdogs/gates/queues/transports/controllers/caches/recovery paths; no client or test edits.
+- Deleted: **nothing**.
+- User-visible availability: not live yet because canonical `events-bot-new/main` has not changed. After the verified PR merge, FIOO-010 and FIOO-011 can both consume the canonical shared client; actual live Gemini/Gemma same-turn results remain separate runtime acceptance.
+- Mandatory skill: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+This execution result supersedes the earlier queued/claimed-but-not-started dispatch notes above. Those entries remain historical receipts; the confirmed child claim and candidate evidence above are the current attempt outcome.
