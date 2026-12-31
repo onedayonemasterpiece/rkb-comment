@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-010 child claimed; FIOO sponsor active
+
+## Current ownership and Main writer
+
+- **FIOO sponsor:** parent comments window/job d0ed87c1-7fff-4578-bc86-b7958af75e3d; FIOO START Slack 1798731440.356729; latest substantive heartbeat 1798731851.537129. This window holds FIOO only.
+- **Global Driver:** not taken here; last verified explicit relinquish without successor 1798730796.726689. **PG Steward:** not taken; latest verified release 1798723071.988519. **FQO:** not taken; latest verified release 1798726840.318779. No role is transferred by the child task claim.
+- **RKB-FIOO-010 task executor / exclusive Main Notebook writer:** Launcher job 6676654e-9225-4d58-93dc-03df59c3a12e, request 85e44c34-e730-4583-8fc3-1f9dfc9fa0d5, chat 6b36755e-6470-83eb-86dd-6a4a3855d517; task claim Slack 1798731595.220339. Exact selector handoff:src_d1a1dbfc808de43ce87d514c; stage op op_ae0b45387e13cb3a63a7d4c5; empty patch/base-only SHA 02be0c4738a6b99164f56c80e26b9586446bc022. Child says model execution started and claims this task + Main writer only. Parent does not enter or mutate that workspace, Notebook or kernel.
+- **Launcher discrepancy:** current exact task status remains sent / execution=unconfirmed, zero model-action events and zero server-observed receipts. Preserve that as UNKNOWN; the explicit task-specific Slack claim is the evidence for task ownership, not a server/provider success receipt.
+
+## RKB-FIOO-010 current task state
+
+Registry and packet now read IN_PROGRESS; prior attempts remain recorded. Registry lifecycle commit bb238875623c4cd921e598e90a8eac1830a77a82 / blob 9fd00801990c8d4fdcf61be00fd32a32fa23aec1; packet commit 1a5a1154ce8b7e09be931cd8b893d6b805169b9a / blob bb799536ae65322e48e420eaf76ce036cde48119. Root Worklog now contains the detailed append-only entry for this claim and all staging reconciliation.
+
+Main 154177798 v46 is the accepted Main data-plane baseline (see the immediately following prior override). No new provider send, Kaggle push/run, DB/Dataset/VK mutation, or RKB server receipt is reported for FIOO-010 yet. Before any Gemini call, the child must prove actual RKB-owned provider package import/dependencies in Main and the existing shared controller's normal reservation proving zero-cost eligibility; fail closed before any provider send without it.
+
+The task handoff base 02be0c4738a6b99164f56c80e26b9586446bc022 is behind current canonical main by documentation-only commits 5ab0a31fd76d2a6b20f7417afc3156ad8052ac3b (review Worklog only) and 6bf1947e37fea97a52a59c820aee0d0994b5569c (this task's lifecycle row only). No runtime source/Notebook bytes changed. Before source edits, the child should reconcile this exact doc-only delta while preserving the existing selector; do not restage or create another workspace.
+
+Staging reconciliation:
+- Successful active task stage: op_ae0b45387e13cb3a63a7d4c5, selector src_d1a1dbfc808de43ce87d514c.
+- My separate stage preflight failure: op_1a98e8a0ad29415a1ef6dc62; exact readback confirms side effects never started and rollback verified.
+- Distinct prior stage operation op_8919245dc1e2160969e578cb remains outcome_unknown / invalid-input mismatch (task and workspace_key did not match); exact op read, no replay. Do not cleanup or reuse an unproven workspace.
+- Earlier first stage attempt / request 85e44c34-e730-4583-8fc3-1f9dfc9fa0d5 and job/chat IDs are preserved; no second Launcher start was sent.
+
+## Sponsor next action
+
+Observe the sole task executor, inspect only its published source/test/provider/run receipts, and independently verify same-turn model result with real latest-Dataset passages/source/page locators/provenance. Maintain FIOO sponsor cadence; do not take Global Driver, PG Steward or FQO. Keep overall product goal OPEN and goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31 — RKB-MAIN-009 runtime accepted on Kaggle Main version 46
 
 ## LATEST TASK RESULT — RKB-MAIN-009 DONE
