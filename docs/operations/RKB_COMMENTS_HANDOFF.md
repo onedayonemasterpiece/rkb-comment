@@ -1,9 +1,9 @@
-## CURRENT OVERRIDE — 2026-12-31T00:03Z — RKB-INT-001 attempt #10 DISPATCHED / Launcher queued; Global Driver held
+## CURRENT OVERRIDE — 2026-12-31T00:06Z — RKB-INT-001 attempt #10 DISPATCHED / local-claimed, not delivered; Global Driver released at closeout
 
 Active coordination root: C0C8RT9JB2P / 1798653918.246599.
 
 ### Role ownership
-- Global Driver: recurring comments job 462bf95c-288b-4d66-8bdf-a25b4b62c409 took only Global Driver at Slack START/TAKEOVER 1798674779.452829; latest substantive action is sponsor acceptance of #9 plus #10 dispatch. Still current holder. Do not transfer or bundle PG Steward/FIOO/FQO.
+- Global Driver: recurring comments job 462bf95c-288b-4d66-8bdf-a25b4b62c409 took only Global Driver at Slack START/TAKEOVER 1798674779.452829 and explicitly relinquished it at RESULT/HANDOFF Slack 1798675636.869019. No successor had posted a Global Driver claim through that result. The next eligible recurring comments window must take only Global Driver and audit the other roles independently. Do not bundle PG Steward/FIOO/FQO.
 - PG Steward remains unheld after explicit relinquish 1798669251.825859; FIOO remains unheld after 1798673467.665469; FQO remains unheld after 1798665931.990399. Audit independently; no role transfer from task execution.
 
 ### Main runtime and product state
