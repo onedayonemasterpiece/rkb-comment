@@ -1,3 +1,14 @@
+## OWNER CORRECTION — test evidence, merge equivalence and regression cadence (2026-12-31)
+
+Do not require a duplicate test run solely because a merge happened. Test evidence belongs to a specific test-input/dependency closure, not to the ceremony or commit label.
+
+- **Before integration:** run the focused distinguishing tests against the exact candidate SHA and all checks required by repository policy. Preserve the command, environment/runtime identity where material, exit result, test count, duration and operation/job receipt. An open PR or green test on a stale/different head is not acceptance.
+- **After integration:** verify that the tested candidate is an ancestor of current canonical main, then compare the relevant test-input closure: production source exercised, test code, fixtures, imported project modules, generated inputs, configuration and dependency/runtime pins that can affect the result. Compare exact blob/content hashes, not just filenames or line counts.
+- **Carry evidence forward without rerun only when** the relevant closure is byte-identical, no merge conflict/manual resolution changed it, the execution environment/dependency contract is unchanged for the test, and repository policy does not require a final-tree check. Record the original PASS receipt and the equivalence evidence; explicitly say the test was **not rerun after merge**. Never relabel inherited evidence as a new post-merge execution.
+- **Rerun the affected tests** when any relevant source/test/fixture/config/generated input/dependency changes, a conflict is resolved manually, the environment or target contract changed, the candidate is not the merged ancestor, or branch protection/CI explicitly requires checks on the final merge tree. Prefer CI/merge-queue validation of the merge result before it lands when the repository supports it.
+- **Regression cadence:** every code change still gets its focused, distinguishing test before integration. Run cross-component/full regression suites at meaningful integration checkpoints, after accumulated changes to shared contracts/dependencies, and before release/product acceptance. Do not defer all tests until the end; equally, do not rerun an unchanged narrow test after every small merge merely to create another receipt. Choose scope by changed dependency closure and risk.
+- This is not a waiver for runtime/production acceptance: provider, Kaggle, Notebook, database, deployment, same-turn or real-user behavior still requires its own target-specific evidence when the task outcome depends on it. A unit-test blob match cannot prove those properties.
+
 ## CURRENT OWNER DIRECTIVE — 2026-12-30 — finite Launcher attempts; no task-level UNKNOWN
 
 The owner explicitly authorizes repeated task attempts: a task must never stop moving because one Launcher delivery is uncertain. Attempt-level history may retain uncertainty, but the live task must always have a concrete actionable disposition.
