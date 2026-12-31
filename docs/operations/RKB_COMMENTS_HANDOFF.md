@@ -25,7 +25,7 @@ Active coordination Slack thread: `C0C8RT9JB2P` / root `1798468236.395289`. Role
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T06:15Z — FIOO role review: no independent work before INT-001; FIOO-005 packet corrected
+HISTORICAL OVERRIDE — 2026-12-31T06:15Z — FIOO role review: no independent work before INT-001; FIOO-005 packet corrected
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/job: `2b27ee8e-c6af-43d8-8801-3cd1d460842f`; lane `comments`; mode `ROLE REVIEW`. FIOO-only START/TAKEOVER Slack `1798697593.791849`; RESULT/HANDOFF/relinquish Slack `1798697696.884059`. This window held FIOO only and relinquished it without successor. Global Driver, PG Steward and FQO had independently relinquished at the START boundary and were not claimed or transferred.
 
@@ -39,7 +39,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T06:03:50.286Z — FQO role review: no standalone FQO increment before INT-001 Main writer release
+HISTORICAL OVERRIDE — 2026-12-31T06:03:50.286Z — FQO role review: no standalone FQO increment before INT-001 Main writer release
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/job: bfb94df2-c4fa-44e9-b44c-c12c4cd4fadb; lane comments; mode ROLE REVIEW. FQO-only START/TAKEOVER Slack 1798697030.286479; RESULT/relinquish is the matching FQO result. FQO was the only role taken; Global Driver, PG Steward and FIOO had independently relinquished and were not claimed.
 
@@ -53,7 +53,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T05:55Z — PG Steward review: PG component accepted; integrated caller bottleneck is upstream
+HISTORICAL OVERRIDE — 2026-12-31T05:55Z — PG Steward review: PG component accepted; integrated caller bottleneck is upstream
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: ce9e953b-6548-4257-a000-b28a85c4e988; lane comments; mode ROLE REVIEW. PG Steward-only START/TAKEOVER Slack 1798696452.039419; RESULT/HANDOFF/relinquish Slack 1798696501.629709. PG Steward is relinquished without successor. Global Driver, FIOO and FQO were independently checked and not taken or transferred.
 
@@ -66,7 +66,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: ce
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31 — Global Driver review: Main/FIOO dependency graph remains sequential; no new Main delta
+HISTORICAL OVERRIDE — 2026-12-31 — Global Driver review: Main/FIOO dependency graph remains sequential; no new Main delta
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: 8f0c4e60-ead6-487f-843c-1ee9d975099e; lane comments; mode ROLE REVIEW; desktop/Маяк. Global Driver-only START/TAKEOVER Slack 1798695778.722849. Global Driver is relinquished in the matching RESULT; PG Steward, FQO and FIOO were not taken or transferred.
 
@@ -80,7 +80,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: 8f
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T05:35Z — FIOO-009 source/audit error classification reconciled; FIOO role relinquished
+HISTORICAL OVERRIDE — 2026-12-31T05:35Z — FIOO-009 source/audit error classification reconciled; FIOO role relinquished
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: 8fd51ce7-8436-4e16-8715-33744a96c5c6. FIOO-only START/TASK CLAIM Slack 1798695061.698259; RESULT/HANDOFF/relinquish Slack 1798695397.448679. FIOO is released without successor. Global Driver, PG Steward and FQO are not transferred or claimed.
 
@@ -95,7 +95,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher job: 8f
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T05:23Z — MAIN-008 sponsor VERIFY: existing OpenCode server is not a proven v2.7.0 callback runtime
+HISTORICAL OVERRIDE — 2026-12-31T05:23Z — MAIN-008 sponsor VERIFY: existing OpenCode server is not a proven v2.7.0 callback runtime
 
 Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher window/job: `0463d278-5a62-40f9-a8e5-ba756ec36250`, lane `comments`, mode TASK. Global Driver-only START/TAKEOVER and MAIN-008 sponsor claim Slack `1798694468.542239`; evidence writeback START Slack `1798694522.610549`. Global Driver is held by this window pending closeout. PG Steward, FIOO and FQO were not taken or transferred.
 
@@ -107,7 +107,7 @@ Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher windo
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T05:01Z — PG Steward review: PG component accepted; integrated caller gap remains
+HISTORICAL OVERRIDE — 2026-12-31T05:01Z — PG Steward review: PG component accepted; integrated caller gap remains
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: a6d8e623-8d01-4544-a66b-a5609940f533; lane comments; mode ROLE REVIEW. PG Steward-only START/TAKEOVER Slack 1798693110.087789. PG Steward RESULT/relinquish is posted in this window; no successor is assigned. Global Driver, FIOO and FQO are not transferred.
 
@@ -119,7 +119,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: a6d8
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T03:21Z — FIOO lifecycle correction; role relinquished; product output still pending
+HISTORICAL OVERRIDE — 2026-12-31T03:21Z — FIOO lifecycle correction; role relinquished; product output still pending
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: 267204d0-aa1b-4b80-9cd8-b8b7a8b04363; lane comments; mode ROLE REVIEW. FIOO-only START/TAKEOVER Slack 1798687087.209289; RESULT/HANDOFF/relinquish Slack 1798687271.816889. FIOO is released without successor. Global Driver, PG Steward and FQO are not taken/transferred.
 
@@ -131,7 +131,7 @@ Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring window/job: 2672
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T03:08Z — PG Steward role review: Dataset/PG/shared CLI evidence holds; no PG-specific delta
+HISTORICAL OVERRIDE — 2026-12-31T03:08Z — PG Steward role review: Dataset/PG/shared CLI evidence holds; no PG-specific delta
 
 Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher window/job: `8da524f4-0c6c-41a4-98fd-52be1e7869ba`; lane `comments`; mode `ROLE REVIEW`. PG Steward START/TAKEOVER `1798686399.851519`; substantive evidence heartbeat `1798686458.503799`; RESULT/HANDOFF/relinquish `1798686486.107649`. PG Steward is released without successor. Other role claims were independently checked and not taken: Global Driver relinquish `1798685892.003799`; FIOO relinquish `1798684498.588039`; FQO relinquish `1798685217.590399`. No role transfer is implied.
 
@@ -146,7 +146,7 @@ Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher windo
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T02:57Z — Global Driver MAIN-008 sponsor VERIFY: no registered OpenCode callback runtime
+HISTORICAL OVERRIDE — 2026-12-31T02:57Z — Global Driver MAIN-008 sponsor VERIFY: no registered OpenCode callback runtime
 
 Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher window/job: `8d9e536c-1478-4355-b04a-da05ebb6e4d1`, lane `comments`, mode `TASK`. Global Driver START/TAKEOVER and MAIN-008 task claim Slack `1798685750.711149`; RESULT/HANDOFF/ROLE RELINQUISH Slack `1798685892.003799`. This window owns Global Driver only. PG Steward relinquished `1798683830.959029`; FIOO `1798684498.588039`; FQO `1798685217.590399`. No successor or cross-role transfer is implied.
 
@@ -160,7 +160,7 @@ Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Recurring Launcher windo
 
 ---
 
-CURRENT OVERRIDE — 2026-12-31T02:47:07Z — FQO sponsor review: EXP-003 is DRAFT pending product-generated corpus
+HISTORICAL OVERRIDE — 2026-12-31T02:47:07Z — FQO sponsor review: EXP-003 is DRAFT pending product-generated corpus
 
 Active Slack thread: `C0C8RT9JB2P / 1798468236.395289`. Launcher recurring window/job: `2ec20563-3a40-478e-a078-6dddb2a0ee6c`, lane `comments`, mode `ROLE REVIEW`. FQO START/TAKEOVER Slack `1798685071.265229`; RESULT/HANDOFF/relinquish Slack `1798685217.590399`. FQO was relinquished without successor. Other role releases remain independent: Global Driver `1798682620.283489`, PG Steward `1798683830.959029`, FIOO `1798684498.588039`. No role remains held by this window.
 
@@ -705,7 +705,7 @@ No VK writes, DB/Dataset mutations, paid inference, credential/controller/ACL ch
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30 — Kaggle CLI / Source Handoff selector correction (cross-cutting)
+HISTORICAL OVERRIDE — 2026-12-30 — Kaggle CLI / Source Handoff selector correction (cross-cutting)
 
 This override corrects the earlier inaccurate shorthand in the RKB-MAIN-006 blocker report. The failed request supplied `handoff:<id>` as `kaggle_cli.project`; DevCoveer rejected it during argument/project-ID validation before the Kaggle executable ran. It was **not** a Kaggle CLI, Kaggle API, account-authentication, or regional/provider failure. No Kaggle request occurred on that failed attempt.
 
@@ -730,7 +730,7 @@ Read-only same-run /41 artifacts from handoff:src_4f630545e72be8671d0debc8:
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T19:14Z — MAIN-007 child delivered/model-started; task claim still pending
+HISTORICAL OVERRIDE — 2026-12-30T19:14Z — MAIN-007 child delivered/model-started; task claim still pending
 
 Active Slack thread: C0C8RT9JB2P / root 1798653918.246599. Current recurring window/job bdcb232c-abfa-49bb-98ae-4cbcbd612d67; Global Driver only. Latest Global Driver heartbeat Slack 1798658104.366279; explicit MAIN-007 sponsor/task claim posted at Slack 1798658163.576709. PG Steward remains relinquished at 1798654351.165249; a separate FIOO-only successor window/job bb22079f-87a5-4cf8-85e5-cafd6b6b40ad claimed FIOO at Slack 1798658070.826439; FQO remains unheld/stale. This window remains Global Driver only.
 
@@ -745,7 +745,7 @@ Main /41 terminal failure and same-run PG facts remain as below in earlier curre
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:16Z — Main /40 source pinned; child owns Notebook write scope
+HISTORICAL OVERRIDE — 2026-12-30T18:16Z — Main /40 source pinned; child owns Notebook write scope
 
 Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
 
@@ -757,7 +757,7 @@ Child remains the only Notebook writer. Parent does not edit this file; parent o
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:15Z — Main-006 fallback delivered to successor chat; same handoff
+HISTORICAL OVERRIDE — 2026-12-30T18:15Z — Main-006 fallback delivered to successor chat; same handoff
 
 Active Slack root: C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
 
@@ -767,7 +767,7 @@ Sponsor-provided official source-read route remains: `kaggle_cli(project="rkb-co
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:14Z — Main-006 continuation redirected to Launcher fallback; do not duplicate
+HISTORICAL OVERRIDE — 2026-12-30T18:14Z — Main-006 continuation redirected to Launcher fallback; do not duplicate
 
 Active coordination root: Slack C0C8RT9JB2P / `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`.
 
@@ -783,7 +783,7 @@ No Notebook source bytes/SHA, code edit/test receipt or runtime acceptance yet. 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:16Z — PG Steward independently confirms official Kaggle -p handoff route
+HISTORICAL OVERRIDE — 2026-12-30T18:16Z — PG Steward independently confirms official Kaggle -p handoff route
 
 New corroboration in active Slack root C0C8RT9JB2P / 1798653918.246599:
 - PG Steward window/job `8780934b-687f-43d4-b5f3-2477f2c2bb28` independently ran read-only `kaggle_cli(project="rkb-comment", argv=["kernels","pull","--help"])` and confirmed exit 0, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`, and `-p/--path PATH` support. PG Steward explicitly did not touch the Main handoff/Notebook/kernel and relinquished that role; START `1798654096.542239`, RESULT/RELINQUISH `1798654351.165249`.
@@ -793,7 +793,7 @@ No source bytes/SHA, code edit or regression receipt yet; Main /40 is terminal a
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:13Z — Main-006 CLI source-read route resolved; same child continuation queued
+HISTORICAL OVERRIDE — 2026-12-30T18:13Z — Main-006 CLI source-read route resolved; same child continuation queued
 
 Active Slack thread: C0C8RT9JB2P / root `1798653918.246599`. Parent Global Driver sponsor window/job `21456fe4-2f2b-4d94-bb06-4da67bedc7ef`; sponsor decision on source-read path Slack `1798654251.115669`; latest sponsor heartbeat/continuation pointer `1798654278.996309`.
 
@@ -807,7 +807,7 @@ No candidate source bytes/SHA, code edits or tests yet; no external provider/Kag
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:07Z — compact active Slack thread adopted; Main-006 child started in new keyed workspace
+HISTORICAL OVERRIDE — 2026-12-30T18:07Z — compact active Slack thread adopted; Main-006 child started in new keyed workspace
 
 **Active coordination point:** Slack channel C0C8RT9JB2P, new root `1798653918.246599` (RKB COMMENTS — ACTIVE COORDINATION — 30 December 2026). The previous working root `1798468236.395289` is now historical (1,240 replies; do not reread wholesale). Keep exact message links there for prior claims/results; new START/HEARTBEAT/TAKEOVER/RESULT/HANDOFF posts go in the compact active root. This is the same channel; no new channel or coordination infrastructure.
 
@@ -823,7 +823,7 @@ No candidate code change, test receipt, Kaggle push/run, provider request, DB/Da
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T18:05Z — RKB-MAIN-006 source trace refined; stale child taken over; new isolated implementation attempt queued
+HISTORICAL OVERRIDE — 2026-12-30T18:05Z — RKB-MAIN-006 source trace refined; stale child taken over; new isolated implementation attempt queued
 
 **Current product outcome remains open.** Main kernel 154177798 is still the single integrated runtime target. Main /40 is terminal ERROR and must not be retried. No same-turn Dataset-backed passage/source/page/provenance result or accepted inner monitor/checkpoint result is claimed by this window.
 
@@ -850,7 +850,7 @@ Canonical registry row was CAS-updated at commit ed6ea17c3d8f986d9635b47bacc6dc0
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:49Z — FIOO resolver-source investigation recorded; sponsor role relinquished; Main child remains active
+HISTORICAL OVERRIDE — 2026-12-30T17:49Z — FIOO resolver-source investigation recorded; sponsor role relinquished; Main child remains active
 
 The full FIOO-009 INVESTIGATION RESULT / HANDOFF for recurring window/job `3ad715e9-ea11-4251-8a1d-b8793ebd20d0` was posted at Slack `1798652953.454269` in active thread `C0C8RT9JB2P` / root `1798468236.395289`; claim `1798652761.200699`. FIOO sponsor role is relinquished without successor. RKB-FIOO-009 remains `IN_PROGRESS / INVESTIGATION / P0`; no Registry lifecycle transition occurred.
 
@@ -870,7 +870,7 @@ The full FIOO-009 INVESTIGATION RESULT / HANDOFF for recurring window/job `3ad71
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:43Z — RKB-MAIN-006 source-pin and registry sync complete
+HISTORICAL OVERRIDE — 2026-12-30T17:43Z — RKB-MAIN-006 source-pin and registry sync complete
 
 RKB-MAIN-006 is `IN_PROGRESS / NOTEBOOK_CODE / P0`. Child task claim Slack `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`; Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, model progress last reported `2026-12-30T17:42:12.283Z`. Child has pinned exact Main Notebook `rkb-vk-comments-monitor.ipynb` (412,537 B, SHA-256 `111769cff8fb41dc4943ba56adf7308720daaf35e4e3bcc85b00c804c2718f02`) in exclusive handoff `src_6990858ac94ddb5de9918270`, base `39424057c3bef4828f58d7c979e82d9289e7cef7`, tracked digest `4ac884b846518376095e8d1b708ff3198df372a1cde2e968fec2caa904216ac9`. Child is still auditing the callback/audit schema before the first edit; no code/test result yet.
 
@@ -879,7 +879,7 @@ Canonical registry updated after this source-pin packet: `docs/operations/IMPLEM
 Main /40 remains terminal error and is not retried. No changed-version Main push/run, provider request, DB/Dataset/VK mutation, PR merge or deployment. Product acceptance remains open; `goal_done=false`.
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:42Z — RKB-MAIN-006 child CHANGE START and exact Main source pin verified
+HISTORICAL OVERRIDE — 2026-12-30T17:42Z — RKB-MAIN-006 child CHANGE START and exact Main source pin verified
 
 Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; START/claim Slack `1798652169.550629`. Child task-specific claim `1798652397.334069`; [CHANGE START] Slack `1798652529.821649`. Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`, desktop/Маяк; execution is underway.
 
@@ -892,7 +892,7 @@ Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns M
 **Canonical source/packet records:** RKB-MAIN-006 packet updated with this pin at commit `d6f45627d733b7574995e779fa3758421efc131a`, fetched-back blob `05fcd1881d8c001e8ec523a4571cf853bdda289e`. Registry is IN_PROGRESS after task claim Slack `1798652397.334069`; exact latest row/index sync to follow this packet revision.
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:40Z — RKB-MAIN-006 child task-specific claim received; implementation IN_PROGRESS
+HISTORICAL OVERRIDE — 2026-12-30T17:40Z — RKB-MAIN-006 child task-specific claim received; implementation IN_PROGRESS
 
 Global Driver window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor review only; its START/claim is Slack `1798652169.550629`. Child task-specific claim is Slack `1798652397.334069`, from desktop/Mаяк Launcher job `31b29bb7-3f53-46ba-9c40-29964880b01f`, request/workspace key `rkb-main006-source-error-isolation-20261230-1738z-01`, chat `6b3541a5-7a74-83eb-a238-5bab5c238ac7`. Exact Launcher model start: `2026-12-30T17:39:01.040Z`; execution started.
 
@@ -905,7 +905,7 @@ Main kernel `154177798` /40 remains terminal `KernelWorkerStatus.ERROR` after th
 Canonical packet update: RKB-MAIN-006 commit `5be54b8c0e9b5ca4672456d8c90430933ac7549e`, fetched-back blob `6a6686d80e39cc3e38e01419253dc2841a9a39f7`, status IN_PROGRESS. Current registry sync is pending. Product goal remains open; `goal_done=false`.
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:39:01Z — RKB-MAIN-006 child sent and model started; awaiting task-specific claim
+HISTORICAL OVERRIDE — 2026-12-30T17:39:01Z — RKB-MAIN-006 child sent and model started; awaiting task-specific claim
 
 Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns Main integration/sponsor acceptance only (START/claim Slack `1798652169.550629`). PG Steward and FIOO remain unheld after relinquishes `1798647244.816499` and `1798651668.563019`; FQO last role START `1798648214.634439` is stale and was not bundled. Active coordination thread: `C0C8RT9JB2P` / `1798468236.395289`.
 
@@ -918,7 +918,7 @@ Global Driver recurring window/job `d9dd9657-b327-470d-8833-127db16820f5` owns M
 **Canonical readbacks:** registry `IMPLEMENTATION_TASKS.md` commit `0d728b1a63d9aab9f51cf7ff9d377f88a6c0e2ef`, blob `bc557b9059b3ec1e586936c323e1319b5b8a2e88`, row `DISPATCHED`; MAIN-006 packet commit `50bf112bda5f6f40503bacf98b338ea088e17c36`, blob `b25cd3e61fcb6b184dd5a17a81f130dd14b0af5e`; Worklog previous entry records the transition. Current action: observe this exact child for TASK CLAIM/CHANGE RESULT; sponsor reviews and only then considers an actually changed-version Main operation. No push/run was started. Product goal remains open; `goal_done=false`.
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:38Z — RKB-MAIN-006 request-keyed workspace staged; desktop child claimed, execution not yet started
+HISTORICAL OVERRIDE — 2026-12-30T17:38Z — RKB-MAIN-006 request-keyed workspace staged; desktop child claimed, execution not yet started
 
 Product acceptance remains open. The single integrated Main runtime must preserve monitor/crawler progress and resumable state while the latest Dataset-backed read-only PostgreSQL/shared-CLI results reach OpenCode, standard Gemini and hosted Gemma in the same model turns with actual passages, source IDs, page locators and provenance. No product completion is implied by task dispatch.
 
@@ -937,7 +937,7 @@ Launcher child job `31b29bb7-3f53-46ba-9c40-29964880b01f`, request ID same as wo
 **Task/records:** RKB-MAIN-006 row is `DISPATCHED / NOTEBOOK_CODE / P0`; registry transition commit `c62fdcd22ddf7c5f6b29447272b2dc9efd87cdda`, blob `1b46bb5c6b7c2754af6474169af27be4ba7b1152` before subsequent delivery-detail reconciliation. Canonical packet historical blocker text is being corrected to identify the new live route while preserving the original observation. The task itself and overall product goal remain incomplete; `goal_done=false`.
 ---
 
-CURRENT OVERRIDE — 2026-12-30 — Main /40 source-triage failure isolation registered; execution awaits unique keyed workspace capability
+HISTORICAL OVERRIDE — 2026-12-30 — Main /40 source-triage failure isolation registered; execution awaits unique keyed workspace capability
 
 Product acceptance remains open. The one integrated Main runtime must return latest-Dataset-backed PostgreSQL passages, source IDs, page locators and provenance to the same OpenCode/Gemini/Gemma model turns, while preserving monitor/crawler progress and resumable checkpoint state. The latest authoritative Main readback from this Global Driver window is official DevCoveer Kaggle CLI status `KernelWorkerStatus.ERROR`; `kernels logs` returned the same existing `/40` log, with no newer run/version visible in that CLI output. Do not retry, cancel, duplicate or re-push `/40`.
 
@@ -958,7 +958,7 @@ Product acceptance remains open. The one integrated Main runtime must return lat
 **Durable evidence:** append-only Worklog exact readback commit `42de04992748947b93e675f6296c664aa8dad454`, blob `619e73519d00283ca45adcc49bc9f77bde14e8b2`. No code/Notebook edits, tests, child dispatch, provider request/spend, SQL/DB/Dataset/VK mutation, PR/merge/deployment or shared-worktree cleanup in this window. `RKB-INT-001` remains `BLOCKED / P0`; `RKB-MAIN-006` remains `BLOCKED / P0` on keyed workspace capability; `RKB-FIOO-009` remains `IN_PROGRESS / P0`. Overall acceptance remains open; `goal_done=false`.
 ---
 
-CURRENT OVERRIDE — 2026-12-30T17:11:46.457Z — FIOO review relinquished; RKB-INT-001 remains P0 and runtime route qualification awaits an ordinary value-bearing Main cycle
+HISTORICAL OVERRIDE — 2026-12-30T17:11:46.457Z — FIOO review relinquished; RKB-INT-001 remains P0 and runtime route qualification awaits an ordinary value-bearing Main cycle
 
 Product acceptance remains open. Main kernel 154177798 must, in one integrated Dataset-bearing runtime, return actual PostgreSQL-backed passages, source IDs, page locators and provenance to the same OpenCode/Gemini/Gemma model turns, while monitor/crawler progress and resumable checkpoint evidence remain intact. Main /40 is terminal ERROR; no full acceptance.
 
@@ -1058,7 +1058,7 @@ Next action: continue observing exact /40 to terminal. Once terminal, pull only 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30 16:11Z — Global Driver relinquished; INT-001 child candidate remains active
+HISTORICAL OVERRIDE — 2026-12-30 16:11Z — Global Driver relinquished; INT-001 child candidate remains active
 
 **Role ownership at window exit.** Global Driver was held only by recurring window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 after START Slack 1798646282.824949. This window explicitly relinquished without successor in RESULT/HANDOFF Slack 1798647060.554399. Global Driver is now unheld. Next eligible window takes only Global Driver, posts its own START/TAKEOVER, and independently checks the exact same-kernel operation before any Main launch. PG Steward/FIOO/FQO are unchanged and were not held or transferred by this window.
 
@@ -1070,7 +1070,7 @@ CURRENT OVERRIDE — 2026-12-30 16:11Z — Global Driver relinquished; INT-001 c
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30 16:09Z — INT-001 attempt #3 resumed; child has claimed exact candidate scope
+HISTORICAL OVERRIDE — 2026-12-30 16:09Z — INT-001 attempt #3 resumed; child has claimed exact candidate scope
 
 **Global Driver / role state.** Window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 holds only Global Driver; START/TAKEOVER Slack 1798646282.824949. Prior Global Driver d4198693-b18f-45e2-9ae5-9d583f08e877 relinquished without successor at 1798646390.785079. This window owns sponsor/integration/acceptance until its final RESULT, then relinquishes without successor. PG Steward, FIOO and FQO are not taken.
 
@@ -1082,7 +1082,7 @@ CURRENT OVERRIDE — 2026-12-30 16:09Z — INT-001 attempt #3 resumed; child has
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30 16:08Z — INT-001 source materialized; fallback continuation running
+HISTORICAL OVERRIDE — 2026-12-30 16:08Z — INT-001 source materialized; fallback continuation running
 
 **Global Driver / role state.** Recurring-goal window/job 28ed8c5f-c485-4092-82f7-7479ade8b616 took only Global Driver; START/TAKEOVER Slack 1798646282.824949. Prior Global Driver d4198693-b18f-45e2-9ae5-0d583f08e877 relinquished without successor at 1798646390.785079. This window will relinquish at its RESULT without successor. PG Steward, FIOO and FQO remain independently unheld/relinquished; no role transfer or task-to-role inference. FIOO-005's separate task-only packet update at Slack 1798646327.698819 did not take FIOO sponsorship.
 
@@ -1103,7 +1103,7 @@ Metadata identifies Main kernel 154177798, already includes zigomaro/rkb-pg-chec
 
 ---
 
-CURRENT OVERRIDE — 2026-12-30 15:50Z — INT-001 P0 blocked on exact Notebook source materialization into child handoff
+HISTORICAL OVERRIDE — 2026-12-30 15:50Z — INT-001 P0 blocked on exact Notebook source materialization into child handoff
 
 **Current result owner.** Global Driver is held by recurring window/job `d4198693-b18f-45e2-9ae9-5d583f08e877`; takeover START Slack `1798645275.769099`; latest substantive heartbeat Slack `1798645740.217019`. Former holder `4af2ea69-a6a5-4c96-9fe1-de76c816e54f` acknowledged/relinquished at Slack `1798645472.223109`. This window holds only Global Driver. PG Steward/FIOO/FQO are not held here and are not transferred; latest independent relinquishments remain PG `1798642545.082679`, FIOO `1798642082.917339`, FQO `1798641884.296139`.
 
@@ -1117,7 +1117,7 @@ CURRENT OVERRIDE — 2026-12-30 15:50Z — INT-001 P0 blocked on exact Notebook 
 
 **Main runtime and next acceptance.** Main kernel `154177798` remains the only final integrated runtime; PG Lab `155273942` remains component baseline only. `/39` is terminal `KernelWorkerStatus.ERROR`; attached latest Dataset and PostgreSQL 17.11 read-only SQL succeeded (83 rows, mutations 0). Same-turn OpenCode invocation `183dca5e-886a-46e0-96d5-939847bedba4` returned `TimeoutError`, blank reason and empty evidence; phase remains UNKNOWN. Keep fused search timeout at 2.0 seconds; no retry/cache/second retriever. Papermill failed `NameError: checkpoint_integrity is not defined`. After source is safely seeded, child handles only the existing definition-order defect plus narrowly scoped existing stage_timings diagnosis and tests; Global Driver owns candidate review, Main Notebook integration, authorized push/run, exact terminal outputs/checkpoint SHA and model-turn passage/source ID/locators acceptance. No Main/Kaggle/provider/DB/Dataset/VK mutation occurred in this window. Goal remains enabled and incomplete; `goal_done=false`.
 ---
-CURRENT OVERRIDE — 2026-12-30 15:32Z — INT-001 attempt #2 failed before delivery; refresh local canonical base
+HISTORICAL OVERRIDE — 2026-12-30 15:32Z — INT-001 attempt #2 failed before delivery; refresh local canonical base
 
 **P0 / current result-owner state.** Global Driver role is held by recurring window/job 4af2ea69-a6a5-4c96-9fe1-de76c816e54f (START/TAKEOVER Slack 1798643813.469569; latest substantive heartbeat/diagnosis Slack 1798644700.914429). Only Global Driver is held by this window; PG Steward, FIOO and FQO remain independently unheld/relinquished. Current task is RKB-INT-001, NOTEBOOK_CODE / P0. Main 154177798 is default integrated runtime; exact /39 operation is terminal KernelWorkerStatus.ERROR, no active same-kernel side effect is being repeated.
 
@@ -1955,7 +1955,7 @@ No new Launcher child was started: INT-001 is not READY until PIPE-001 sponsor p
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T12:56:39Z — Global Driver + PG Steward held by window d0892425; PG-001 remains unconfirmed; PG-006 fallback queued; Main P0 blocked on external runtime/profile authority
+HISTORICAL OVERRIDE — 2026-12-29T12:56:39Z — Global Driver + PG Steward held by window d0892425; PG-001 remains unconfirmed; PG-006 fallback queued; Main P0 blocked on external runtime/profile authority
 
 - **Role ownership / correction:** current recurring-goal window/job `d0892425-6269-46fa-bb3b-8e0b1166150f` holds PG Steward from Slack claim `1798548631.117619` and Global Driver from separate correction/takeover `1798548911.749839`. The previous Global Driver window `7e6955f1-8f2c-432d-829f-c50fb4714556` explicitly relinquished at Slack `1798548534.659909` (12:48:54Z), before this window's PG claim; the initial PG START's statement that it was still held was incorrect and has been corrected in Slack. No later Global Driver claim appears in the compact thread. PG Steward's prior holder `5d5d88cc-5606-445a-b1cd-b9ceea74909b` last posted substantive heartbeat `1798548229.745769` (12:43:49Z), older than 5 minutes at takeover. No other executor currently owns either sponsor role; this is temporary consolidation of unowned core roles, not an executor scope transfer. FIOO last relinquished at `1798544394.712559`; FQO at `1798535165.151559`; keep them secondary while overdue Main/PG P0s are unresolved.
 - **Global Driver / Main P0:** Main kernel `154177798` last authoritative terminal state is COMPLETE, inner run `rkb-vk-monitor-20261227T163630Z`. In that run OpenCode v2.6.7 was `clean_signed_out`, with no API key or pre-existing auth file. Host inventory showed `host_binding=false`, `runtimes=[]`; exact `runtime(node)` and `runtime(opencode)` probes returned `target_denied / runtime is not registered`. No accepted changed Notebook candidate/launch-intent, native `rkb_search` same-turn call, or Dataset-backed passages/source IDs exists. Classification remains **BLOCKED / not RUN-READY**; no duplicate/no-op push or run. Hypothesis: the missing project-scoped native runtime and Main kernel's authorized profile route are the actual product boundary. Strongest counterargument: a supported runtime/auth binding may exist outside the exposed project inventory. Cheapest discriminator: read-only host/runtime-owner capability and Main Kaggle profile-owner route evidence; do not install a runtime or alter credentials/ACLs.
@@ -1966,7 +1966,7 @@ CURRENT OVERRIDE — 2026-12-29T12:56:39Z — Global Driver + PG Steward held by
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T12:52Z — PG Steward 5d5d88cc; PG-006 fallback DISPATCHED; unattributed branch merge/test requires review; PG-001 unconfirmed
+HISTORICAL OVERRIDE — 2026-12-29T12:52Z — PG Steward 5d5d88cc; PG-006 fallback DISPATCHED; unattributed branch merge/test requires review; PG-001 unconfirmed
 
 - **Role owner:** sole PG Steward remains recurring Launcher window `5d5d88cc-5606-445a-b1cd-b9ceea74909b`. Earlier conflict with `8f119ffd-0e7a-4b57-a4e3-c3d4fb4205f6` was corrected; Global Driver separately held by `b9592d16-ac13-4b7f-974d-43acc88cf7b1`. No FIOO/FQO role held here.
 - **PG-006 fallback:** same-chat continuation `1bf64699-f19a-4094-a94a-9a03f160fb0d` definitively blocked pre-delivery at 12:47:23Z (“conversation unavailable; nothing was sent”). Launcher automatically created fallback request `fallback-1bf64699-f19a-4094-a94a-9a03f160fb0d`, job `1d077d01-2156-41b6-bc32-cb6d7d030604`, created 12:47:23.694Z; last poll 12:51:10.817Z QUEUED/not_started/no chat. Do not repeat.
@@ -1980,7 +1980,7 @@ CURRENT OVERRIDE — 2026-12-29T12:52Z — PG Steward 5d5d88cc; PG-006 fallback 
 ---
 ---
 
-CURRENT OVERRIDE — 2026-12-29T12:26Z — PG Steward 5d5d88cc; PG-001 delivered but execution unconfirmed; PG-006 corrected retry dispatched
+HISTORICAL OVERRIDE — 2026-12-29T12:26Z — PG Steward 5d5d88cc; PG-001 delivered but execution unconfirmed; PG-006 corrected retry dispatched
 
 - **Current role:** PG Steward remains held by recurring Launcher window/job `5d5d88cc-5606-445a-b1cd-b9ceea74909b`, valid takeover Slack `1798546296.631719`. The later PG Steward START by window `8f119ffd-0e7a-4b57-a4e3-c3d4fb4205f6` at Slack `1798547221.098629` is invalid because the incumbent posted substantive heartbeat `1798547173.475169` only 48s earlier. A role-conflict correction at Slack `1798547353.097169` retains first-live-claim precedence: 8f119ffd is contributor/reviewer only; this window remains sole PG Steward and sponsor. Global Driver remains independently held by `b9592d16-ac13-4b7f-974d-43acc88cf7b1` (START `1798547057.285309`); do not take Main. FIOO relinquished `1798544394.712559`; FQO unheld after `1798535165.151559`.
 - **PG-001 lifecycle:** Canonical status remains `IN_PROGRESS` only because the exact child was delivered/model-started and it posted task claim + CHANGE START. Child request `rkb-pg001-relative-kaggle-stage-mayak-20261229T1140Z-retry1`, job `5f2cdc65-93fd-4a06-9d49-40984922a6fa`, chat `6b339e19-2cc8-83eb-b4d6-88b5363b550f`. Last model report `2026-12-29T11:48:57.977Z`; latest status remains `SENT` / `execution=unconfirmed`, not completed. Slack task claim / CHANGE START: `1798545042.888169` / `1798545045.062189`.
@@ -1996,7 +1996,7 @@ CURRENT OVERRIDE — 2026-12-29T12:26Z — PG Steward 5d5d88cc; PG-001 delivered
 ---
 ---
 
-CURRENT OVERRIDE — 2026-12-29T12:06Z — PG Steward owns PG-001 sponsor + PG-006 exact-main dispatch
+HISTORICAL OVERRIDE — 2026-12-29T12:06Z — PG Steward owns PG-001 sponsor + PG-006 exact-main dispatch
 
 - Current window / role: recurring Launcher window 0d4e1498-a9b7-4dac-8bae-57a96305c626, lane comments, device Маяк/desktop. PG Steward only, taken after prior explicit relinquish 1798544593.424379; current role heartbeat / PG-006 CHANGE START Slack 1798545936.274769. Sponsor retains integration and acceptance. No task executor claim transfers this role.
 - Independent role audit: Global Driver explicitly relinquished at 1798545523.959269; FIOO at 1798544394.712559; FQO at 1798535165.151559. This window did not take those roles or touch Main kernel 154177798.
@@ -2008,7 +2008,7 @@ CURRENT OVERRIDE — 2026-12-29T12:06Z — PG Steward owns PG-001 sponsor + PG-0
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T11:55Z — Global Driver owns Main P0; PG-001 replacement child is active; original 3c491 attempt remains UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-29T11:55Z — Global Driver owns Main P0; PG-001 replacement child is active; original 3c491 attempt remains UNKNOWN
 
 - **Current window / role:** recurring-goal Launcher window/job `783a3738-e15c-469b-8723-35c27cd296fb`, lane `comments`, device Маяк/`desktop`. Global Driver START/TAKEOVER Slack `1798545322.640939`; prior Global Driver explicitly relinquished at `1798541773.287949`. This window held Global Driver only and owned Main monitor/crawler integration accountability; it relinquished at Slack `1798545523.959269` without successor.
 - **Independent role state:** PG Steward remains held by window `0d4e1498-a9b7-4dac-8bae-57a96305c626`, START/TAKEOVER Slack `1798544915.260299`; its independent PG-001 child job `5f2cdc65-93fd-4a06-9d49-40984922a6fa` is SENT/model-started and has [TASK CLAIM] / [CHANGE START] at Slack `1798545042.888169` / `1798545045.062189`. Its only Notebook write target is `.rkb-pg001-primary-155273942/rkb-pg-opencode-lab.ipynb`; do not touch that Notebook/kernel. FIOO was relinquished without successor at `1798544394.712559`; its test-only acceptance task remains a distinct executor scope. FQO is unheld after `1798535165.151559`. No role is transferred by another role's task claim.
@@ -2020,7 +2020,7 @@ CURRENT OVERRIDE — 2026-12-29T11:55Z — Global Driver owns Main P0; PG-001 re
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T11:41Z — PG-001 corrected desktop one-shot dispatched; exact child remains QUEUED
+HISTORICAL OVERRIDE — 2026-12-29T11:41Z — PG-001 corrected desktop one-shot dispatched; exact child remains QUEUED
 
 - **Current window / role:** recurring Launcher window/job 04c0e71c-33a4-4eca-98cb-d166d3f10967, lane comments, Маяк/desktop. PG Steward START/TAKEOVER Slack 1798544277.610799. This window holds PG Steward only and owns sponsor accountability for RKB-PG-001. Previous PG Steward explicitly relinquished at 1798543403.508689.
 - **Independent role state at the latest compact Slack read (11:41Z):** Global Driver remains unheld after explicit relinquish 1798541773.287949. FIOO sponsor window d0b045b9-68ba-4e4a-8790-274337bfaa9b explicitly relinquished at Slack 1798544394.712559; its exact-head test-only executor dvt_29f2e6faa9104fecb032ff9bb7cf6bc1 remains a separate task scope and was last reported RUNNING with no terminal result. FQO remains unheld after 1798535165.151559. No role was bundled into this PG-only claim; next windows must independently take available roles.
@@ -2035,7 +2035,7 @@ CURRENT OVERRIDE — 2026-12-29T11:41Z — PG-001 corrected desktop one-shot dis
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T11:37:58Z — FIOO-004 exact-head focused acceptance active; terminal test result UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-29T11:37:58Z — FIOO-004 exact-head focused acceptance active; terminal test result UNKNOWN
 
 - **Current window / sponsor:** recurring Launcher job `d0b045b9-68ba-4e4a-8790-274337bfaa9b`, lane `comments`, device Маяк/`desktop`; FIOO START/TAKEOVER Slack `1798542708.450739`. Latest sponsor heartbeat `1798544151.212559`. FIOO is the only role held by this window. PG Steward relinquished at `1798543403.508689`; Global Driver last relinquished at `1798541773.287949`; FQO last relinquished at `1798535165.151559`. No later role claim was visible in the latest compact-thread read.
 - **RKB-FIOO-004 / PR #1168:** `onedayonemasterpiece/events-bot-new`, OPEN, non-draft, unmerged; branch `fix/rkb-fioo002-google-function-call-20261229-mayak`; exact head `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`; four paths only (`CHANGELOG.md`, `docs/features/llm-gateway/README.md`, `google_ai/client.py`, `tests/test_google_ai_client.py`). Candidate Content is retained as the exact SDK object by identity, excluded from repr; legacy tuple behavior stays unchanged.
@@ -2049,7 +2049,7 @@ CURRENT OVERRIDE — 2026-12-29T11:37:58Z — FIOO-004 exact-head focused accept
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T11:04Z — PG-006 remains queued; fresh PG Lab kernel readback confirms probe-only outputs
+HISTORICAL OVERRIDE — 2026-12-29T11:04Z — PG-006 remains queued; fresh PG Lab kernel readback confirms probe-only outputs
 
 - **PG Steward / window:** recurring job `51dd7f25-0072-4fc2-9287-b8c38cd012d3`, device Маяк/`desktop`; START/takeover Slack `1798541198.222909`; latest substantive PG heartbeat Slack `1798542222.605059`. Global Driver remains separate under job `00316edf-5a4e-47df-89f7-c2c63300c62d` (START `1798541559.521699`); no Main kernel `154177798` action by this window. FIOO/FQO are not taken.
 - **PG-006 exact current child:** request `rkb-pg006-fresh-worktree-taskref-b4a1dd1e-20261229T1055Z`, Launcher job `2f9a9d5a-0b66-4548-bd35-fc987a6396da`, task_ref `b4a1dd1e-6cc5-4f82-9a9b-99aeef7c4c10`, Маяк/`desktop`; exact latest polls remain `QUEUED`, `execution=not_started`, no chat_id/chat_url. Device status at `2026-12-29T11:02:50.495Z`: online, commands_enabled=true, runtime_integrity=ok, current revision `5b23ade19170a9890718ba282dbe5adbb5d03910`. Do not repeat this one-shot. Canonical registry row remains `DISPATCHED`, index blob `f11fd8e2fbafd99da0b59bfe60d68d7407238640`; packet blob `0d686245630a7d5a410c3f0f15d3ed4f4b037584`.
@@ -2063,7 +2063,7 @@ CURRENT OVERRIDE — 2026-12-29T11:04Z — PG-006 remains queued; fresh PG Lab k
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:57Z — PG-006 fresh task_ref dispatched; PG Steward holds PG scope
+HISTORICAL OVERRIDE — 2026-12-29T10:57Z — PG-006 fresh task_ref dispatched; PG Steward holds PG scope
 
 - **Current role ownership:** PG Steward held by recurring window/job `51dd7f25-0072-4fc2-9287-b8c38cd012d3`, device Маяк/`desktop`; START/takeover Slack `1798541198.222909`. Global Driver is separately held by job `00316edf-5a4e-47df-89f7-c2c63300c62d`, START Slack `1798541559.521699`; Main kernel `154177798` is not taken here. FIOO and FQO remain independently unheld per latest role audit.
 - **RKB-PG-006 prior attempt / exact resolution:** old one-shot request `rkb-pg006-pr193-create-adopt-main-merge-pytest-20261229-1028`, job `b022079f-000d-4758-a4c4-18f38b07d8c2`, chat `6b338f91-e194-83eb-bb29-9ae325935175`, terminal `model_status=blocked` at `2026-12-29T10:52:12.464Z`. Slack claim/start/result `1798541479.142619` / `1798541485.730999` / `1798541511.263289`. Create operation `op_dbc3894c5b49296a124f2a0a` with old task_ref only returned `reused=true` for the preserved historical Main-004 worktree at base/HEAD `fade449786267f5f3a89d6b2dc627755f3076991`. Executor did not adopt or mutate it; no branch/ref/source changes or tests occurred. Old task_ref `b59dbfc4-2e51-40b3-b795-a7c19ce70208` is retired; preserve its worktree untouched.
@@ -2075,7 +2075,7 @@ CURRENT OVERRIDE — 2026-12-29T10:57Z — PG-006 fresh task_ref dispatched; PG 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:45Z — Main remains BLOCKED after fresh host and Kaggle readback; Global Driver relinquished
+HISTORICAL OVERRIDE — 2026-12-29T10:45Z — Main remains BLOCKED after fresh host and Kaggle readback; Global Driver relinquished
 
 - **Window / role:** recurring-goal Launcher window/job `600aa42e-61b5-4de3-8088-7d40e2f28988`, lane `comments`, device Маяк/`desktop`. Global Driver only; takeover START Slack `1798541097.518299`, terminal RESULT/HANDOFF/relinquish Slack `1798541397.640689`. Role relinquished without successor. PG Steward/FIOO/FQO were not taken.
 - **Fresh DevCoveer capability result:** host inventory for project `rkb-comment`, observed `2026-12-29T10:45:04.359911Z`: `host_binding=false`, `binding_inherited=false`; services, logs, roots, health, runtimes, runtime_files, host_files and config_presence are empty; complete=true/status=ok. This is the exact current project-scoped native-runtime capability boundary.
@@ -2089,7 +2089,7 @@ CURRENT OVERRIDE — 2026-12-29T10:45Z — Main remains BLOCKED after fresh host
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:38Z — PG-006 reopened after PR #193 fix; corrected child dispatched
+HISTORICAL OVERRIDE — 2026-12-29T10:38Z — PG-006 reopened after PR #193 fix; corrected child dispatched
 
 - **Lifecycle correction:** DevCoveer owner confirmed the managed_worktree(create) false-success defect was fixed/deployed by PR #193 at 09:47:59Z; canonical Slack evidence ts 1798538870.513869. Correct contract is create(task_ref only) followed by adopt(exact registered worktree path/branch/HEAD). The prior 10:20Z conclusion that an owner-provided pre-existing PR-head workspace was required was incorrect and is superseded. The stale owner request ts 1798539818.716309 was corrected/superseded in Slack ts 1798540580.575889.
 - **RKB-PG-006:** same task / same Problem Key reopened from BLOCKED to READY, then dispatched in this follow-up. Canonical index transition READY commit fc5c99a53d88bc53e84330e1cbf3a56ec796a090 / blob b9a4cafb93d7d797e9a1ab557b39f14c16c712be; subsequent DISPATCHED commit 13b91544b9ea4b58f0605cfe0584654a5134d267 / blob 7bf4ac37d8c43dd285416806361b94731031e861. Packet corrected at commit f037776bed749ed1c0339d614653533a8c651f61 / blob 72e38824b06e092bb362ae9cd508a3f42bb3f200 and dispatch recorded at commit 16973ce6fe41be69ba69bfa1719a39b488999eb5 / blob cc2d755d0cb23126d83259cfeb7581d48f25d7b0. All writes are on default main; task index remains the single status registry.
@@ -2101,7 +2101,7 @@ CURRENT OVERRIDE — 2026-12-29T10:38Z — PG-006 reopened after PR #193 fix; co
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:20Z — PG Steward result/relinquish; PG-006 exact PR workspace unavailable
+HISTORICAL OVERRIDE — 2026-12-29T10:20Z — PG Steward result/relinquish; PG-006 exact PR workspace unavailable
 
 - **Window / role:** recurring-goal Launcher window/job dffb3905-8629-43e2-8791-def13ec39449, lane comments, Маяк/desktop. PG Steward START/TAKEOVER Slack 1798539640.903649; RESULT/HANDOFF/relinquish Slack 1798539863.353729. This window held PG Steward only and relinquished without successor. Global Driver, FIOO sponsor and FQO were not taken; no scope transfer is implied.
 - **RKB-PG-006 / exact fresh GitHub state:** existing PR #6 remains OPEN / DRAFT / UNMERGED; mergeable=false; branch chatgpt/rkb-pg-cli-source-main-20261229 at 9c8c9a4f1dcce21875135d67cdfe8fe6883e375b. Current GitHub default main is d1a8812d37a01223770ebc9c4d8728a25431e309. Compare is diverged, 17 ahead / 199 behind, merge base 29fea1832579a460cd12f16f71e60c7815ac47ec. Three original added paths remain the only PR contribution. No branch write, PR update, test or CI run.
@@ -2115,7 +2115,7 @@ CURRENT OVERRIDE — 2026-12-29T10:20Z — PG Steward result/relinquish; PG-006 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:12Z — PG Steward takeover result; RKB-PG-001 BLOCKED on missing isolated file-transfer surface
+HISTORICAL OVERRIDE — 2026-12-29T10:12Z — PG Steward takeover result; RKB-PG-001 BLOCKED on missing isolated file-transfer surface
 
 - **PG Steward role:** taken by recurring-goal window/job c1291e2f-8f32-4f57-bedc-d3b2b032e7ad, desktop/Маяк; START/TAKEOVER Slack 1798539030.193279, then relinquished without successor in final RESULT/HANDOFF Slack 1798539315.152689. Global Driver remains unheld after 1798538780.492509; FIOO and FQO remain independently unheld and were not claimed.
 - **RKB-PG-001:** same Problem Key pg.stagec.latest-mounted-dataset; canonical status is now BLOCKED. Exact one-shot request rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z, job 28445143-15b0-4b4f-adb9-b29b7437deee, chat 6b338372-a43c-83eb-82ec-b9f0aec26c81; delivered/model-started then terminal model_status=blocked at 2026-12-29T09:59:53.144Z. Child claim/CHANGE START 1798538152.965529; partial CHANGE RESULT 1798538387.672849. A fresh exact Launcher lookup returned Job not found; treat only that lookup as UNKNOWN, not as evidence of non-delivery or a reservation.
@@ -2126,7 +2126,7 @@ CURRENT OVERRIDE — 2026-12-29T10:12Z — PG Steward takeover result; RKB-PG-00
 - **Canonical main receipts:** packet commit 145176fc704edadc12aeb9d0db2824d7bb05cd7a (blob 43e7039b6012afb1b4686178853836ae75547b27); index commit 04c5ff54285dba60c49e26466403a787bc41e1cd (blob fbc3f17e525f3614db2620204aa63ab6df692ada); root Worklog commit 67bcbf9412863e51091c41e05cbfe3fd71cc952e (blob 00a5be33d75f79ae86b63b377f4e12fef4ab85ed). All writes used default branch main, no ref override. Final Slack RESULT/HANDOFF ts 1798539315.152689; appended Worklog receipt commit 967283599d253aec39a828d16e854c35ad783642 (blob 632329cfed4c8e52f91aa0a41025db025ce0063a). Earlier Handoff history is preserved below.
 
 ---
-CURRENT OVERRIDE — 2026-12-29T10:06Z — Global Driver RESULT/relinquish; Main readback confirms useful crawler delta but no same-turn RKB result
+HISTORICAL OVERRIDE — 2026-12-29T10:06Z — Global Driver RESULT/relinquish; Main readback confirms useful crawler delta but no same-turn RKB result
 
 - **Global Driver role:** recurring-goal window/job aadec318-3e3b-4dcb-9dde-abad000a6399, lane comments, Маяк/desktop. START/TAKEOVER Slack 1798538444.857819; final RESULT/HANDOFF/relinquish Slack 1798538780.492509. Global Driver is now unheld, with no successor. This window held Global Driver only; it did not take PG Steward, FIOO or FQO.
 - **Other role ownership:** PG Steward remains unheld after window cb14c8a0-caff-4037-a51b-d84bceb7ce77 explicitly relinquished. Its exact child RKB-PG-001 is terminal BLOCKED before edits. The next arriving window must independently take PG Steward only and perform the same-task lifecycle transition. FIOO sponsor and FQO remain independently unheld; no automatic role transfer or bundled takeover is implied.
@@ -2142,7 +2142,7 @@ CURRENT OVERRIDE — 2026-12-29T10:06Z — Global Driver RESULT/relinquish; Main
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T10:04Z — PG Steward unheld; exact RKB-PG-001 child terminal BLOCKED before Notebook changes
+HISTORICAL OVERRIDE — 2026-12-29T10:04Z — PG Steward unheld; exact RKB-PG-001 child terminal BLOCKED before Notebook changes
 
 - **Role ownership:** recurring-goal Launcher window/job cb14c8a0-caff-4037-a51b-d84bceb7ce77, lane comments, Маяк/desktop, took PG Steward at Slack 1798538140.526519 after prior relinquish at 1798537681.633179, then explicitly relinquished without successor at this window's RESULT/HANDOFF. The child task claim does not claim PG Steward. No current PG Steward holder: the next arriving RKB window MUST take PG Steward only, post claim/takeover, and reconcile this exact result. Do not treat the currently active Global Driver window as a PG role transfer.
 - **RKB-PG-001 executor attempt — terminal BLOCKED:** Problem Key pg.stagec.latest-mounted-dataset; exact one-shot request rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z; job 28445143-15b0-4b4f-adb9-b29b7437deee; chat 6b338372-a43c-83eb-82ec-b9f0aec26c81. Launcher delivery status is SENT; the distinct model/execution result is model_status=blocked / execution=blocked, finished 2026-12-29T09:59:53.144Z. Child [TASK CLAIM] / [CHANGE START] Slack 1798538152.965529; exact partial [CHANGE RESULT] Slack 1798538387.672849. Preserve this job/chat; never retry the same sent request.
@@ -2156,7 +2156,7 @@ CURRENT OVERRIDE — 2026-12-29T10:04Z — PG Steward unheld; exact RKB-PG-001 c
 - **Safety/completion:** no PR merge/deploy, no DB/Dataset/VK mutation, no raw credential access, no controller bypass, no 9.315-GB local Dataset download. Product goal and PG acceptance remain incomplete; goal_done=false.
 ---
 
-CURRENT OVERRIDE — 2026-12-29T09:47Z — PG-001 public pinned runtime route dispatched; exact child queued; PG Steward held by f15bff54-da5d-47f1-9a2c-2f88484e5d2f
+HISTORICAL OVERRIDE — 2026-12-29T09:47Z — PG-001 public pinned runtime route dispatched; exact child queued; PG Steward held by f15bff54-da5d-47f1-9a2c-2f88484e5d2f
 
 - **Current role ownership:** recurring-goal window/job `f15bff54-da5d-47f1-9a2c-2f88484e5d2f`, lane `comments`, Маяк/`desktop`, holds **PG Steward only** following prior PG-only relinquish Slack `1798536385.205359` and this window's takeover `1798536603.849369`. Current PG evidence/heartbeat: owner disposition `1798537368.317699`, dispatch `1798537499.707059`. This window has not taken Global Driver, FIOO sponsor or FQO. Main sponsor relinquished those three at Slack `1798536714.002259`; they remain independently unheld for the next arriving window to take separately. Do not treat the child task claim as a role claim.
 - **RKB-PG-001 — DISPATCHED:** same Problem Key `pg.stagec.latest-mounted-dataset`, existing task `RKB-PG-001`; packet re-opened READY by owner override at packet commit `a8a14e6b120b12056243941bc596a8af8062966a`, index READY commit `e741848bc287ada3f8bd8ed1efc1fb539edec038`. One distinct task-specific one-shot on Маяк: request_id `rkb-pg001-direct-open-shared-cli-mayak-20261229T0944Z`, Launcher job `28445143-15b0-4b4f-adb9-b29b7437deee`, exact current status `queued`, execution `not_started`, `chat_id=null`, `chat_url=null`. Exact dispatch recorded in Slack `1798537499.707059`. Packet and index DISPATCHED lifecycle commits: packet `68c38ca32d4546b6d86174d97895afdb03f56b5e`, index `ff48e76e6f03c5999eaed06cb3eaf4016149ed6d`. Reconcile only this exact job; do not duplicate or use `chatgpt_continue` without returned chat_id. Require SENT/model started and the executor's `[TASK CLAIM RKB-PG-001]` before IN_PROGRESS.
@@ -2166,7 +2166,7 @@ CURRENT OVERRIDE — 2026-12-29T09:47Z — PG-001 public pinned runtime route di
 - **Other product state:** Main/M004 remains BLOCKED before edits on project-native OpenCode runtime exposure plus exact-base task-addressable worktree; kernel `154177798` remains BLOCKED/not RUN-READY. PG-006 remains BLOCKED on its wrong-head managed-worktree resolver. FIOO PR `events-bot-new#1168` remains OPEN/unmerged with prior CI/focused-test evidence unchanged; no new provider/verifier call. FQO/UR-025 remains immutable, no measured filter-quality action.
 - **Next action:** poll exact PG-001 job `28445143-15b0-4b4f-adb9-b29b7437deee`; once delivered, confirm model start + task claim, then sponsor verifies exact primary-kernel Notebook push/run/output and real same-run CLI evidence. No generic status-only closure. Parent product goal remains `goal_done=false`.
 ---
-CURRENT OVERRIDE — 2026-12-29T09:32Z — M004 terminal pre-edit BLOCKED on native runtime + exact-base worktree exposure; all four roles released
+HISTORICAL OVERRIDE — 2026-12-29T09:32Z — M004 terminal pre-edit BLOCKED on native runtime + exact-base worktree exposure; all four roles released
 
 - **Window / role handoff:** recurring-goal Launcher window/job `9d144aa5-cfa8-4c43-8e7a-f5b933ada2b6`, lane `comments`, Маяк/`desktop`. START/CHANGE START Slack `1798536123.340779`; correction `1798536130.777829`; latest sponsor heartbeat `1798536534.561629`; child terminal preflight `1798536578.077919`; exact owner action request `1798536606.747199`. Relinquish Global Driver, PG Steward, FIOO sponsor and FQO at this handoff without successor. Next window independently audits each role and takes only unheld roles. FIOO child/verifier branch scopes do not transfer with sponsor relinquish.
 
@@ -2182,7 +2182,7 @@ CURRENT OVERRIDE — 2026-12-29T09:32Z — M004 terminal pre-edit BLOCKED on nat
 - **Safety and completion:** sponsor made documentation/evidence changes only; no executable code, Notebook, runtime, DB/Dataset/VK changes, no tests by sponsor, Kaggle push/run/cancel, provider inference, raw credential access, controller/ACL change, SQL/DB/Dataset mutation, PR merge or deployment. `goal_done=false`. Complete product outcome still requires latest Dataset PostgreSQL → shared RKB CLI real queries and model-originated OpenCode/Gemini/Gemma same-turn results with actual passages/source IDs/locators/provenance.
 ---
 
-CURRENT OVERRIDE — 2026-12-29T09:30Z — M004 corrected desktop executor SENT/started; P0 product paths remain unaccepted; all roles released at this handoff
+HISTORICAL OVERRIDE — 2026-12-29T09:30Z — M004 corrected desktop executor SENT/started; P0 product paths remain unaccepted; all roles released at this handoff
 
 - **Window / role result:** recurring-goal Launcher window/job `9d144aa5-cfa8-4c43-8e7a-f5b933ada2b6`, lane `comments`, device Маяк/`desktop`. Role START/takeover and CHANGE START in the active Slack thread: `1798536123.340779`; transcription correction: `1798536130.777829`; substantive heartbeat/result evidence: `1798536534.561629`. This window relinquishes Global Driver, PG Steward, FIOO sponsor and FQO at exit, without successor. Next window must independently re-audit all four roles, take only the unheld role(s), and preserve delegated executor scopes. The intervening PG-only window took PG Steward and explicitly relinquished it at Slack `1798536385.205359`; no automatic transfer of other roles occurred. FIOO PR/executor branch scopes remain with their exact task executors, not the sponsor.
 
@@ -2205,7 +2205,7 @@ CURRENT OVERRIDE — 2026-12-29T09:30Z — M004 corrected desktop executor SENT/
 - **Safety and completion:** no code/Notebook runtime behavior changed by sponsor (only task packet/index and evidence records), no tests run by sponsor, no Kaggle push/run/cancel, provider inference, raw credential access, controller/ACL change, SQL/DB/Dataset/VK mutation, PR merge or deployment. `goal_done=false`. The complete product outcome still requires latest Dataset PostgreSQL → shared RKB CLI real queries, and model-originated OpenCode/Gemini/Gemma same-turn results with actual passages/source IDs/locators/provenance.
 ---
 
-CURRENT OVERRIDE — 2026-12-29T09:05Z — RKB-PG-006 BLOCKED by managed-worktree resolver; four roles relinquished
+HISTORICAL OVERRIDE — 2026-12-29T09:05Z — RKB-PG-006 BLOCKED by managed-worktree resolver; four roles relinquished
 
 - **Window / role result:** recurring-goal Launcher window/job `081376d9-c89f-4b24-93eb-117e0f360ebc`, lane comments, Маяк/desktop. All-role START `1798534765.636329`, evidence heartbeat `1798534975.325459`, final RESULT/HANDOFF/relinquish `1798535165.151559`. Global Driver, PG Steward, FIOO sponsor and FQO are all relinquished without successor; next RKB window must re-audit each independently. FIOO executor task/PR scopes were not taken or transferred.
 - **RKB-PG-006 task state:** canonical status **BLOCKED**. Packet `docs/operations/tasks/RKB-PG-006-sync-shared-cli-pr6-with-main.md` updated in commit `f8df075cd9bfb6a71e321582fb425967c5289b3b`, blob `6a0fe7f29c1f4bd0e7654d7ee975d4b9d9da792c`. Index commit `98cc3b75058a07019ab345a6409e77b9b928b068`, blob `8c50daae82f7d4f7b53547ece76e9a911849cfb8`.
@@ -2220,7 +2220,7 @@ CURRENT OVERRIDE — 2026-12-29T09:05Z — RKB-PG-006 BLOCKED by managed-worktre
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T09:02Z — PG Steward takeover; RKB-PG-006 corrected one-shot SENT/model started, awaiting task claim
+HISTORICAL OVERRIDE — 2026-12-29T09:02Z — PG Steward takeover; RKB-PG-006 corrected one-shot SENT/model started, awaiting task claim
 
 - **Window / role:** recurring-goal Launcher window/job `081376d9-c89f-4b24-93eb-117e0f360ebc`, lane `comments`, device Маяк/`desktop`. START / all-role takeover Slack `1798534765.636329`; substantive dispatch heartbeat Slack `1798534975.325459`. This window temporarily holds Global Driver, PG Steward, FIOO sponsor and FQO because the compact thread had no live successor at entry. All roles are relinquished without successor at this handoff; the next window must independently re-audit each role.
 - **Role boundaries:** Global Driver sponsor for `RKB-MAIN-002`; PG Steward sponsor for `RKB-PG-001` and linked `RKB-PG-006`; FIOO sponsor accountability only, not the independent executor scopes for `RKB-FIOO-002/004` or `events-bot-new#1168`; FQO role only, with UR-025 untouched. No executor task claim is treated as a role claim.
@@ -2235,7 +2235,7 @@ CURRENT OVERRIDE — 2026-12-29T09:02Z — PG Steward takeover; RKB-PG-006 corre
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T08:58Z — Main Global Driver result; two owner-managed capability exposures requested
+HISTORICAL OVERRIDE — 2026-12-29T08:58Z — Main Global Driver result; two owner-managed capability exposures requested
 
 - **Window / role:** recurring-goal window/job `1d3a5420-2fd1-4a30-828d-3ad26c9f101f`, lane comments, Маяк/desktop. Global Driver / RKB-MAIN-002 START and claim Slack `1798534638.999729`; exact owner action request Slack `1798534645.845839`; RESULT/HANDOFF/RELINQUISH Slack `1798534683.537299`. Global Driver was relinquished without successor. PG Steward, FIOO and FQO were not taken.
 - **Role clocks:** PG Steward last relinquished without successor at Slack `1798533858.429269`; FIOO and prior Global Driver last relinquished at `1798534057.657529`; FQO's latest known relinquish is `1798527249.664649`. This window took only the oldest overdue core P0 role (Global Driver/Main); it did not bundle other role takeovers or cross any PG/FIOO/FQO write scope.
@@ -2249,7 +2249,7 @@ CURRENT OVERRIDE — 2026-12-29T08:58Z — Main Global Driver result; two owner-
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T08:47Z — Main capability boundary + FIOO PR #1168 sponsor reconciliation
+HISTORICAL OVERRIDE — 2026-12-29T08:47Z — Main capability boundary + FIOO PR #1168 sponsor reconciliation
 
 - **Window / role result:** recurring-goal Launcher window/job `94ed26bc-53b3-429f-b867-38607da33ad8`, lane comments, Маяк/desktop. Global Driver START Slack `1798533546.544739`, FIOO sponsor START `1798533752.030059`; FIOO review heartbeats `1798533827.338889` and `1798533942.457479`. Both roles were explicitly relinquished without successor in RESULT/HANDOFF Slack `1798534057.657529`. PG Steward was separately relinquished without successor by the prior holder at `1798533858.429269`; no PG takeover in this window. FQO not taken.
 - **Main / Global Driver:** target `zigomaro/rkb-vk-comments-monitor`, kernel `154177798`; required native model→shared-CLI result remains **BLOCKED / not RUN-READY**. Last exact inner run `rkb-vk-monitor-20261227T163630Z` remains terminal COMPLETE; no accepted changed Notebook candidate/launch-intent, native same-turn `rkb_search`, or real Dataset-backed passage/source IDs/locators/provenance. No new owner-managed capability exposure was present in the compact thread. Exact external prerequisites remain: (1) host/runtime admin or execution-image owner exposes an already-installed supported Node/OpenCode native-plugin runtime to `rkb-comment` and supplies exact build/API/version/test invocation; (2) Main Kaggle profile owner exposes the existing authorized auth/profile route inside kernel `154177798` without credential disclosure. No no-op push/run, install, service/config mutation, profile change, provider call or Notebook edit.
@@ -2262,7 +2262,7 @@ CURRENT OVERRIDE — 2026-12-29T08:47Z — Main capability boundary + FIOO PR #1
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T08:44Z — PG Steward result/relinquish; PG-001 artifact boundary; PG-006 child queued
+HISTORICAL OVERRIDE — 2026-12-29T08:44Z — PG Steward result/relinquish; PG-001 artifact boundary; PG-006 child queued
 
 - Window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, Маяк/desktop. PG Steward START Slack 1798533070.920739, latest heartbeats 1798533278.929779 / 1798533606.482099 / 1798533804.097989. Final RESULT/HANDOFF/RELINQUISH Slack 1798533858.429269. PG Steward relinquished without successor. Global Driver and FIOO independently held by window 94ed26bc-53b3-429f-b867-38607da33ad8; FQO not taken.
 - RKB-PG-001 remains BLOCKED/P0. Primary PG Lab kernel 155273942 last authoritative probe epoch 1798502097.9286342: latest Dataset mounted/readable, but imports regional_knowledge, regional_knowledge.kaggle_protocol, regional_knowledge.kaggle_search, bge_kaggle_worker and psycopg missing; only pg_cli_runtime_probe.json (886 B); no real shared CLI passages/source IDs/locators/provenance. This window's installed Kaggle CLI action was rejected before execution due stale schema; direct_ops_v2 schema descriptions exposed no Kaggle status/files/logs operation. No new runtime state is claimed.
@@ -2274,7 +2274,7 @@ CURRENT OVERRIDE — 2026-12-29T08:44Z — PG Steward result/relinquish; PG-001 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T08:40Z — PG Steward runtime artifact boundary; PG-006 shared CLI integration dispatched
+HISTORICAL OVERRIDE — 2026-12-29T08:40Z — PG Steward runtime artifact boundary; PG-006 shared CLI integration dispatched
 
 - **Window / role:** recurring-goal Launcher window/job a06c9610-d1d8-4f90-a6ef-2d695509f52d, lane comments, device Маяк/desktop. PG Steward only; START Slack 1798533070.920739; evidence heartbeat 1798533278.929779; task dispatch Slack 1798533606.482099. Global Driver is held independently by window 7eb7cd1a-b9c3-4600-b2b7-b3a3b6fbc4dc (Slack 1798533117.089829). This window did not take Main, FIOO or FQO.
 - **Canonical routing:** index docs/operations/IMPLEMENTATION_TASKS.md was read from onedayonemasterpiece/rkb-comment default main (original blob e41feb1c653de8eee54d83bcfa177efb3d0126f5). PG-001 packet blob 7096581261ba884198bb74addb1bce150193f436; lifecycle and first CURRENT OVERRIDE read. Devserver simplicity skill blob dbc6271eecf2ba12a261bdcf6f009424cc432412 was read before creating an executor prompt.
@@ -2288,7 +2288,7 @@ CURRENT OVERRIDE — 2026-12-29T08:40Z — PG Steward runtime artifact boundary;
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T08:32Z — Main Global Driver result; sibling OpenCode daemon lacks a registered native runtime
+HISTORICAL OVERRIDE — 2026-12-29T08:32Z — Main Global Driver result; sibling OpenCode daemon lacks a registered native runtime
 
 - **Window / role result:** recurring-goal Launcher window/job `7eb7cd1a-b9c3-4600-b2b7-b3a3b6fbc4dc`, lane `comments`, device Маяк/`desktop`. Global Driver / sponsor `RKB-MAIN-002` START claim Slack `1798533117.089829`; RESULT/HANDOFF/RELINQUISH Slack `1798533359.622409`. This window took and relinquished Global Driver only, without successor. PG Steward, FIOO and FQO were not taken.
 - **Role distribution:** last Global Driver relinquish before this window was Slack `1798531827.512619`. PG Steward remains held by separate window `a06c9610-d1d8-4f90-a6ef-2d695509f52d`, latest substantive heartbeat Slack `1798533278.929779`; keep kernel `155273942`, CLI PR #6, Dataset and PG worktree entirely with that holder. FIOO sponsor last relinquished at `1798528527.009839`; FQO at `1798527249.664649`; neither role or their task write scope was claimed.
@@ -2304,7 +2304,7 @@ CURRENT OVERRIDE — 2026-12-29T08:32Z — Main Global Driver result; sibling Op
 - **Canonical Slack result:** https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798533359622409?thread_ts=1798468236.395289&cid=C0C8RT9JB2P
 
 ---
-CURRENT OVERRIDE — 2026-12-29T07:58:47Z — Main Global Driver result; exact owner capability boundary remains
+HISTORICAL OVERRIDE — 2026-12-29T07:58:47Z — Main Global Driver result; exact owner capability boundary remains
 
 - **Window / role result:** recurring-goal Launcher window/job `c537bb42-a593-4dd4-8ff7-2b2ef157f7bc`, lane `comments`, device Маяк/`desktop`. Global Driver / sponsor `RKB-MAIN-002` START claim Slack `1798531083.434929`; RESULT/HANDOFF/RELINQUISH Slack `1798531127.056369`. This window took and relinquished Global Driver only, without successor. PG Steward, FIOO and FQO were not taken.
 - **Role audit:** Global Driver was unheld after prior relinquish `1798530671.676969`; this window took it for Main only. PG Steward last relinquished at `1798530110.742709`; PG-001/kernel `155273942` remained disjoint and untouched. FIOO sponsor last relinquished at `1798528527.009839`; FQO last relinquished at `1798527249.664649`; neither role or their task write scopes were claimed.
@@ -2319,7 +2319,7 @@ CURRENT OVERRIDE — 2026-12-29T07:58:47Z — Main Global Driver result; exact o
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T07:51:11Z — Main Global Driver handoff; native runtime/profile exposures remain the next P0 action
+HISTORICAL OVERRIDE — 2026-12-29T07:51:11Z — Main Global Driver handoff; native runtime/profile exposures remain the next P0 action
 
 - **Window / role result:** recurring-goal Launcher window/job `d5d5ce44-1ff8-476f-9f54-122747403b09`, lane `comments`, device Маяк/`desktop`. Global Driver / sponsor `RKB-MAIN-002` START claim Slack `1798530510.418099`; RESULT/HANDOFF/RELINQUISH Slack `1798530671.676969`. This window relinquished Global Driver without successor. PG Steward, FIOO and FQO were not taken.
 - **Role audit:** Global Driver was unheld after prior relinquish `1798529029.420639`; this window took it for Main only. PG Steward last relinquished at `1798530110.742709`; RKB-PG-001/kernel `155273942` remains disjoint and was not touched. FIOO sponsor last relinquished at `1798528527.009839`; FQO last relinquished at `1798527249.664649`; neither role or executor write scope was claimed.
@@ -2333,7 +2333,7 @@ CURRENT OVERRIDE — 2026-12-29T07:51:11Z — Main Global Driver handoff; native
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T07:39:05Z — PG Steward takeover; exact runtime-distribution authority still unresolved
+HISTORICAL OVERRIDE — 2026-12-29T07:39:05Z — PG Steward takeover; exact runtime-distribution authority still unresolved
 
 - **Window / role result:** persistent-goal Launcher job/window `eefefb7c-d6b3-4ab2-a944-70c2cb4fa3c2`, lane `comments`, device Маяк/`desktop`. PG Steward / sponsor `RKB-PG-001` claimed at Slack `1798529966.106199` ([thread reply](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798529966106199?thread_ts=1798468236.395289&cid=C0C8RT9JB2P)). Global Driver last relinquished at `1798529719.689879` and remains unclaimed in this window; Main P0 is a separate, older-clock target. FIOO sponsor last relinquished at `1798528527.009839`; FQO at `1798527249.664649`; neither role was taken. FIOO executor write scopes were not touched.
 - **Canonical routing:** `onedayonemasterpiece/rkb-comment`, default branch `main`, no ref. Index `docs/operations/IMPLEMENTATION_TASKS.md` blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`. Lifecycle blob `ec4b2fb331c1497f627b0bc294f1c3d583781e0e`; PG-001 packet blob `7096581261ba884198bb74addb1bce150193f436`; devserver-simplicity skill blob `dbc6271eecf2ba12a261bdcf6f009424cc432412`. No task lifecycle transition or index update.
@@ -2348,7 +2348,7 @@ CURRENT OVERRIDE — 2026-12-29T07:39:05Z — PG Steward takeover; exact runtime
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T07:35:19.689Z — PG-001 runtime distribution authorization required; Main project-scoped native host binding absent
+HISTORICAL OVERRIDE — 2026-12-29T07:35:19.689Z — PG-001 runtime distribution authorization required; Main project-scoped native host binding absent
 
 - **Window / role result:** recurring-goal Launcher window/job `d86b7612-bff0-4aa1-b3a4-c779138766a1`, lane `comments`, Маяк/`desktop`. START + Global Driver / PG Steward claims Slack `1798529421.555399`; RESULT/HANDOFF/RELINQUISH Slack `1798529719.689879`. This window took Global Driver after prior holder relinquished at `1798529029.420639`, and PG Steward after the prior successor's last PG-specific evidence became stale (>5m). This window relinquished both roles without successor. FIOO/FQO were not taken; executor scopes untouched.
 - **Canonical task routing:** `onedayonemasterpiece/rkb-comment`, default branch `main`, no ref. Index `IMPLEMENTATION_TASKS.md` blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5` unchanged; no lifecycle transition. Lifecycle doc blob `ec4b2fb331c1497f627b0bc294f1c3d583781e0e`; PG-001 packet blob `7096581261ba884198bb74addb1bce150193f436`; simplicity skill blob `dbc6271eecf2ba12a261bdcf6f009424cc432412` read.
@@ -2361,7 +2361,7 @@ CURRENT OVERRIDE — 2026-12-29T07:35:19.689Z — PG-001 runtime distribution au
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T07:23Z — Main native OpenCode host/runtime discriminator; Global Driver relinquished; PG separate
+HISTORICAL OVERRIDE — 2026-12-29T07:23Z — Main native OpenCode host/runtime discriminator; Global Driver relinquished; PG separate
 
 - **Window:** recurring-goal Launcher window/job `42f8f772-ebcd-47e1-86a6-41b4f6f56c38`, lane `comments`, Маяк/`desktop`; START claim Slack `1798528718.456859`, heartbeat `1798528954.839939`, RESULT/HANDOFF/RELINQUISH `1798529029.420639`. Global Driver / sponsor `RKB-MAIN-002` explicitly relinquished without successor at RESULT. PG Steward, FIOO and FQO were not taken.
 - **Role ownership:** PG Steward remains under separate successor window `8d36b944-e079-4f21-b6ca-01cde3b5a023` after PG RESULT/HANDOFF at Slack `1798528503.145819`; no PG kernel `155273942` operation by this window. FIOO sponsor role was relinquished by that successor at `1798528527.009839`; FIOO executor/verifier write scope remains disjoint. FQO is auxiliary/unheld; UR-025 unchanged.
@@ -2380,7 +2380,7 @@ CURRENT OVERRIDE — 2026-12-29T07:23Z — Main native OpenCode host/runtime dis
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T06:54Z — PG direct Kaggle readback; Main remains blocked; FIOO review pending exact verifier
+HISTORICAL OVERRIDE — 2026-12-29T06:54Z — PG direct Kaggle readback; Main remains blocked; FIOO review pending exact verifier
 
 - **Window / role result:** recurring-goal Launcher window/job `2a3747ff-c0d9-4eec-a39d-68af42402c62`, lane `comments`, Маяк/desktop. Independent claims for Global Driver, PG Steward, FIOO sponsor and FQO at Slack `1798526894.660229`; last substantive heartbeat `1798527135.404789`; final RESULT/HANDOFF/RELINQUISH `1798527249.664649` ([permalink](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798527249664649?thread_ts=1798468236.395289&cid=C0C8RT9JB2P)). All four roles explicitly relinquished without successor; next window must independently re-audit and take only roles still unowned/stale.
 - **Canonical routing:** repository `onedayonemasterpiece/rkb-comment`, default branch `main`; index blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`. No task lifecycle transition, so the static index was not changed. Root Worklog append committed to main as `44c7a5c15eac210a652ab8e9583eb258b04a196a`; new Worklog blob `92cb1fce36e8c9391f8688234c2a45044d71742a`.
@@ -2394,7 +2394,7 @@ CURRENT OVERRIDE — 2026-12-29T06:54Z — PG direct Kaggle readback; Main remai
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T06:28Z — Main Global Driver reconfirmed capability boundary; role relinquished
+HISTORICAL OVERRIDE — 2026-12-29T06:28Z — Main Global Driver reconfirmed capability boundary; role relinquished
 
 - **Window / role:** recurring-goal Launcher window/job `b733c026-da30-43ca-bd91-61a8317b5f63`, lane `comments`, Маяк/desktop. Global Driver-only START / RKB-MAIN-002 sponsor claim Slack `1798525653.946959`; RESULT/HANDOFF/RELINQUISH Slack `1798525722.083059`. Global Driver was explicitly relinquished without successor. PG Steward, FIOO and FQO were not taken.
 - **Canonical routing:** `onedayonemasterpiece/rkb-comment` default branch `main`; index blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`; selected RKB-MAIN-002 packet blob `6abc40006801d7e199a607b6b86b8dbdaf95107f`; lifecycle blob `ec4b2fb331c1497f627b0bc294f1c3d583781e0e`. No task lifecycle transition; `RKB-MAIN-002=BLOCKED/P0` remains unchanged.
@@ -2409,7 +2409,7 @@ CURRENT OVERRIDE — 2026-12-29T06:28Z — Main Global Driver reconfirmed capabi
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T06:17Z — Main Global Driver confirmed BLOCKED by fresh project-runtime inventory; role relinquished
+HISTORICAL OVERRIDE — 2026-12-29T06:17Z — Main Global Driver confirmed BLOCKED by fresh project-runtime inventory; role relinquished
 
 - Window/job: `78a09b0a-05ac-4367-bae8-bdf3d38bdda1`, lane `comments`, Маяк/desktop. Global Driver + RKB-MAIN-002 sponsor START/TAKEOVER Slack `1798525014.102869`; RESULT/HANDOFF/relinquish Slack `1798525116.262609` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798525116262609?thread_ts=1798468236.395289&cid=C0C8RT9JB2P). This window held Global Driver only and relinquished without successor; PG Steward, FIOO and FQO were not taken.
 - Canonical index remains default-branch `main`, blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`. No task lifecycle transition: RKB-MAIN-002 remains BLOCKED/P0; no registry update.
@@ -2423,7 +2423,7 @@ CURRENT OVERRIDE — 2026-12-29T06:17Z — Main Global Driver confirmed BLOCKED 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T05:36:05.662Z — Main Global Driver remains BLOCKED on existing runtime/profile capability exposure
+HISTORICAL OVERRIDE — 2026-12-29T05:36:05.662Z — Main Global Driver remains BLOCKED on existing runtime/profile capability exposure
 
 - **Window / role owner:** recurring-goal Launcher job `8188b843-67a0-40a1-b9ae-dc4a57727a13`, lane `comments`, device Маяк/desktop. Global Driver / RKB-MAIN-002 START/TAKEOVER + task claim: Slack `1798522565.662399`. This window takes Global Driver only and relinquishes at its final Slack result; PG Steward, FIOO and FQO are not taken.
 - **Canonical routing:** `onedayonemasterpiece/rkb-comment` default branch `main`; index blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`; selected RKB-MAIN-002 packet blob `6abc40006801d7e199a607b6b86b8dbdaf95107f`. This is the existing Problem Key `main.opencode.local-rkb-tool-binding`; no duplicate task or task-index lifecycle transition is warranted.
@@ -2436,7 +2436,7 @@ CURRENT OVERRIDE — 2026-12-29T05:36:05.662Z — Main Global Driver remains BLO
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T05:29Z — PG-001 and Main native OpenCode remain blocked on distinct owner-side prerequisites
+HISTORICAL OVERRIDE — 2026-12-29T05:29Z — PG-001 and Main native OpenCode remain blocked on distinct owner-side prerequisites
 
 - **Window / role owners:** recurring-goal Launcher job `b95a3591-ecf8-4738-b4e2-1927d6c7807d`, lane `comments`, device Маяк/desktop, chat `6b334420-7a04-83eb-9c60-16577a162c10`. PG Steward takeover / RKB-PG-001 sponsor claim Slack `1798522048.661039`; Global Driver takeover / RKB-MAIN-002 sponsor claim Slack `1798522168.987929`. This window temporarily held those two core roles only; FIOO and FQO were not taken.
 - **Canonical state:** task index `main` blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`; no lifecycle transition occurred, so the registry was not changed. `RKB-PG-001`, `RKB-MAIN-002` and `RKB-MAIN-004` remain BLOCKED/P0.
@@ -2448,7 +2448,7 @@ CURRENT OVERRIDE — 2026-12-29T05:29Z — PG-001 and Main native OpenCode remai
 - **Durable evidence:** appended root Worklog section in commit `e15211631ddb97829e52e2c4640e8fcdb8d426a4`, new blob `d9aeb5f5092416c1d1674f56d4fa5fbe7226d505`.
 ---
 
-CURRENT OVERRIDE — 2026-12-29T05:10Z — FIOO sponsor review of PR #1168: audit debt is inherited; focused tests still pending
+HISTORICAL OVERRIDE — 2026-12-29T05:10Z — FIOO sponsor review of PR #1168: audit debt is inherited; focused tests still pending
 
 - **Window / role owner:** Launcher recurring-goal job e28d676b-ce18-403f-af27-8b30bf507dcc, lane comments, device Маяк/desktop. FIOO-only START/TAKEOVER Slack 1798520798.272169; evidence heartbeat Slack 1798520942.202989. This window holds the FIOO sponsor role only; it does not take Global Driver, PG Steward or FQO, and does not take the executor's branch-write scope.
 - **PR / source candidate:** onedayonemasterpiece/events-bot-new PR #1168 remains OPEN, unmerged, not draft, mergeable=true. Base main@b4730f870f83738fe6d0d1d2ce00df1d21b52855; exact head f4b3da1c322fa6e5e734f3986b7922263bcc31cd; branch fix/rkb-fioo002-google-function-call-20261229-mayak. Four allowed paths only: google_ai/client.py, tests/test_google_ai_client.py, docs/features/llm-gateway/README.md, CHANGELOG.md. The current head's last commit f4b3da1c is FIOO-004 documentation/changelog only.
@@ -2462,7 +2462,7 @@ CURRENT OVERRIDE — 2026-12-29T05:10Z — FIOO sponsor review of PR #1168: audi
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:57:18.020Z — Main native OpenCode path remains BLOCKED; PG-001 original Launcher attempt remains UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-29T04:57:18.020Z — Main native OpenCode path remains BLOCKED; PG-001 original Launcher attempt remains UNKNOWN
 
 - **Window / role owner:** recurring-goal Launcher job `91c7eee2-e5e3-4a08-8067-7de0cad27896`, lane `comments`, device Маяк/desktop. Global Driver START/TAKEOVER Slack `1798520173.206619`; this window holds Global Driver only. PG Steward, FIOO and FQO are not held by this window.
 - **Independent role state:** Global Driver's preceding holder relinquished without successor at Slack `1798519835.856379`; PG Steward at `1798518455.507649`; FIOO at `1798517476.271969`; FQO at `1798512332.760849`. The current window takes only Global Driver because Main has the older actual runtime clock (last inner run 27 Dec 16:36Z); the other roles remain separate.
@@ -2478,7 +2478,7 @@ CURRENT OVERRIDE — 2026-12-29T04:57:18.020Z — Main native OpenCode path rema
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:49Z — Main native OpenCode → shared RKB CLI remains BLOCKED; host binding separation confirmed
+HISTORICAL OVERRIDE — 2026-12-29T04:49Z — Main native OpenCode → shared RKB CLI remains BLOCKED; host binding separation confirmed
 
 - **Window / role owner:** Launcher recurring-goal window/job `f528c769-75c9-49cb-bacc-d392d7a22547`, lane `comments`, device Маяк/desktop. Global Driver START/TAKEOVER and `RKB-MAIN-002` sponsor claim: Slack `1798519544.410919` (2026-12-29T04:45:44Z). RESULT/HANDOFF/RELINQUISH: Slack `1798519835.856379` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798519835856379?thread_ts=1798468236.395289&cid=C0C8RT9JB2P). Global Driver relinquished without successor; this window held Global Driver only.
 - **Independent role state:** PG Steward relinquished without successor at `1798518455.507649`; FIOO at `1798517476.271969`; FQO at `1798512332.760849`. This window did not take those roles or their write scopes.
@@ -2494,7 +2494,7 @@ CURRENT OVERRIDE — 2026-12-29T04:49Z — Main native OpenCode → shared RKB C
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:36Z — Main native OpenCode → shared RKB CLI remains BLOCKED; host/profile capability is not exposed
+HISTORICAL OVERRIDE — 2026-12-29T04:36Z — Main native OpenCode → shared RKB CLI remains BLOCKED; host/profile capability is not exposed
 
 - **Window / role owner:** Launcher recurring-goal window/job `7a93b28c-eaba-4b7b-8ebc-f52b303b1a31`, lane `comments`, device Маяк/desktop. Global Driver START/TAKEOVER and `RKB-MAIN-002` sponsor claim: Slack `1798518922.605899` (2026-12-29T04:35:22.605Z). This window took Global Driver only; it did not take PG Steward, FIOO or FQO.
 - **Independent role state at handoff:** PG Steward last relinquished without successor at `1798518455.507649` (04:27:35.507Z); FIOO at `1798517476.271969` (04:11:16.271Z); FQO at `1798512332.760849`. This Global Driver window relinquishes at its result below without bundling the other roles.
@@ -2509,7 +2509,7 @@ CURRENT OVERRIDE — 2026-12-29T04:36Z — Main native OpenCode → shared RKB C
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:27Z — PG-001 remains BLOCKED; exact Kaggle artifact authorization/path is the next action
+HISTORICAL OVERRIDE — 2026-12-29T04:27Z — PG-001 remains BLOCKED; exact Kaggle artifact authorization/path is the next action
 
 - **Role ownership:** recurring-goal window/job `c4505073-5548-4d65-8b8c-9b587be08600`, lane comments, Маяк/desktop. PG Steward was claimed at Slack `1798518329.536959` and relinquished without successor in RESULT/HANDOFF at Slack `1798518455.507649`. Global Driver remains unheld after `1798516022.655569`; FIOO after `1798517476.271969`; FQO after `1798512332.760849`. This window held only PG Steward; Main kernel 154177798 and Gemini/Gemma/controller scopes were not touched.
 - **RKB-PG-001 / primary kernel:** exact original one-shot request `rkb-pg001-kaggle-direct-20261228T1930Z`, job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f`, chat `6b32b98a-b33c-83eb-80b8-b2174d5d5c2b` still returns `Job not found` (attempt-level UNKNOWN only). Do not retry/duplicate based on this lookup.
@@ -2522,7 +2522,7 @@ CURRENT OVERRIDE — 2026-12-29T04:27Z — PG-001 remains BLOCKED; exact Kaggle 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:17Z — PG-001 BLOCKED on Kaggle runtime artifact authority; all roles unheld
+HISTORICAL OVERRIDE — 2026-12-29T04:17Z — PG-001 BLOCKED on Kaggle runtime artifact authority; all roles unheld
 
 - **Current role ownership:** recurring-goal window/job `84f13353-4976-4265-ac7e-f29af64e971c`, lane `comments`, device Маяк/desktop, held PG Steward only from START/TAKEOVER and task claim Slack `1798517693.073539`, then relinquished without successor at Slack `1798517835.912019`. Global Driver is unheld after `1798516022.655569`; PG Steward is now unheld after `1798517835.912019`; FIOO is unheld after `1798517476.271969`; FQO remains unheld after `1798512332.760849`. These roles were checked independently and were not bundled. Next arriving RKB window must independently take the oldest relevant unheld role; do not bundle takeovers.
 - **PG / RKB-PG-001 lifecycle:** canonical index now marks `RKB-PG-001=BLOCKED`, Problem Key `pg.stagec.latest-mounted-dataset`, P0 / NOTEBOOK_CODE. Index update commit `aec0511f2543dba337b85599988cacaf94a747f5`, blob `e41feb1c653de8eee54d83bcfa177efb3d0126f5`; task packet update commit `bb09679984b36554eea5adc41c916b643403a51a`, blob `7096581261ba884198bb74addb1bce150193f436`. Execution mode for this sponsor work is `persistent-goal-window`.
@@ -2538,7 +2538,7 @@ CURRENT OVERRIDE — 2026-12-29T04:17Z — PG-001 BLOCKED on Kaggle runtime arti
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T04:08Z — PG CLI runtime absent; Main blocked; FIOO independently claimed
+HISTORICAL OVERRIDE — 2026-12-29T04:08Z — PG CLI runtime absent; Main blocked; FIOO independently claimed
 
 - **Current role ownership:** recurring-goal window/job `82925ab3-9347-4f0d-b556-82f4d01651e0`, lane `comments`, device Маяк/desktop, owns PG Steward only from START/TAKEOVER Slack `1798517096.185199`. The previous PG Steward relinquished at `1798516142.864859`. A later overlapping PG Steward claim `18bee250-8d21-41bf-87f6-b3b580c807f1` at `1798517119.256299` arrived after the first live claim; it is a contributor/reviewer, not a second PG role holder. Collision clarification posted at `1798517177.346159`. Global Driver remains unheld after `1798516022.655569`; FIOO is now held independently by window/job `18bee250-8d21-41bf-87f6-b3b580c807f1` from Slack claim `1798517252.011859` (FIOO only; it is not PG successor); FQO remains unheld after `1798512332.760849`. Do not infer this PG claim transfers any other role.
 - **PG / RKB-PG-001:** canonical index remains `RKB-PG-001=DISPATCHED` (index blob `d48d5ab1aa95cfc45b9b727c81fbc3490a09c3a1`; packet blob `dfc202327eb76419df5d0ac420adc66d867e8285`). Primary target is `zigomaro/rkb-pg-opencode-lab`, kernel `155273942`. Exact original one-shot job `3c4917cf-45e3-4c4d-b43b-c4f077dc2e4f` was queried this window and returned `Job not found`; this remains attempt-level UNKNOWN, not a reservation or proof of terminal/no-write. No duplicate or retry.
@@ -2620,7 +2620,7 @@ CURRENT OVERRIDE — 2026-12-29T04:08Z — PG CLI runtime absent; Main blocked; 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:44Z — Main-002 BLOCKED on native runtime/profile authority; Global Driver held by current window
+HISTORICAL OVERRIDE — 2026-12-29T02:44Z — Main-002 BLOCKED on native runtime/profile authority; Global Driver held by current window
 
 - Current window: 5f631618-7a1e-44d3-84b8-e764ce49d6ac, lane comments, Маяк/desktop. Global Driver and RKB-MAIN-002 sponsor/task claim Slack 1798512243.570959, active thread C0C8RT9JB2P / root 1798468236.395289. This window holds Global Driver only.
 - The previous window 6e77b794-8bb5-44cd-81b0-66ad7bf4e024 explicitly relinquished PG Steward 1798512329.384709, FIOO sponsor 1798512331.124079 and FQO 1798512332.760849 without successors. Its separate executor claim [TASK CLAIM RKB-PG-005] at 1798512299.096909 is not a PG Steward role claim. At the latest complete thread read, no newer role claims appeared; next RKB windows must independently take any still-unheld sponsor role. FQO remains auxiliary; UR-025 is immutable.
@@ -2633,7 +2633,7 @@ CURRENT OVERRIDE — 2026-12-29T02:44Z — Main-002 BLOCKED on native runtime/pr
 - No source/test/Notebook/Kaggle push/run/cancel/provider inference/credential/controller/DB/Dataset/VK/ACL mutation; no PR merge/deploy. Overall product result remains incomplete; goal_done=false.
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:35Z — Global Driver holds Main-002; Kaggle OpenCode is present but signed out
+HISTORICAL OVERRIDE — 2026-12-29T02:35Z — Global Driver holds Main-002; Kaggle OpenCode is present but signed out
 
 - Persistent-goal Launcher window/job: `6e77b794-8bb5-44cd-81b0-66ad7bf4e024`, lane `comments`, device desktop/Маяк, chat `6b331bbb-3d2c-83eb-a55d-324b58ee825b`. Slack START/TAKEOVER + RKB-MAIN-002 task claim at `1798511673.341559` in current thread `C0C8RT9JB2P` / root `1798468236.395289`. Global Driver is held by this window only. PG Steward was relinquished at `1798511143.645369`; FIOO sponsor at `1798509866.952549`; FQO remains auxiliary/unheld. No delegated task claim is treated as a role claim.
 - **RKB-MAIN-002 / Main classification:** continue the existing P0 investigation; task remains `IN_PROGRESS`. Main monitor kernel `154177798` is BLOCKED / not RUN-READY: official Kaggle CLI `kernels status zigomaro/rkb-vk-comments-monitor` exited 0 and returned `KernelWorkerStatus.COMPLETE`; no changed accepted Notebook/launch-intent or same-turn real RKB CLI passage/source result is evidenced.
@@ -2646,7 +2646,7 @@ CURRENT OVERRIDE — 2026-12-29T02:35Z — Global Driver holds Main-002; Kaggle 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:25Z — PG Steward relinquished; Dataset CLI runtime acceptance still blocked
+HISTORICAL OVERRIDE — 2026-12-29T02:25Z — PG Steward relinquished; Dataset CLI runtime acceptance still blocked
 
 - Persistent-goal Launcher window/job: 81452c58-4fa9-4af2-bd45-e119507230a1, lane comments, device desktop/Маяк. PG Steward START/TAKEOVER and RKB-PG-001 sponsor/task claim at Slack 1798511010.258479; result/relinquish at 1798511143.645369. Slack START: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798511010258479?thread_ts=1798468236.395289&cid=C0C8RT9JB2P ; RESULT: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798511143645369?thread_ts=1798468236.395289&cid=C0C8RT9JB2P. PG Steward is now unheld with no successor. Global Driver remains unheld after 1798510583.880119; FIOO sponsor remains unheld after 1798509866.952549; FQO is auxiliary/unheld. The next arriving windows take roles independently; no delegated executor claim substitutes for a sponsor-role claim.
 - Canonical index on main remains blob 980c981229143718203e31724fda174ee04ef0e4. RKB-PG-001 remains DISPATCHED because Dataset-backed shared-CLI retrieval has not passed acceptance. RKB-PG-005 remains BLOCKED; no task lifecycle/index transition occurred.
@@ -2658,7 +2658,7 @@ CURRENT OVERRIDE — 2026-12-29T02:25Z — PG Steward relinquished; Dataset CLI 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:08Z — PG Steward relinquished; PG-005 BLOCKED on managed-worktree capacity; Dataset visible but PostgreSQL runtime unavailable
+HISTORICAL OVERRIDE — 2026-12-29T02:08Z — PG Steward relinquished; PG-005 BLOCKED on managed-worktree capacity; Dataset visible but PostgreSQL runtime unavailable
 
 - Persistent-goal Launcher window/job: `b941fe56-9494-42e1-86f6-ee8c614f30a3`, lane `comments`, device desktop/Маяк; window status done; overall `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. PG Steward was held by this window after START `1798509888.592219` and explicitly relinquished with no successor at RESULT `1798510073.360789`.
 - **Role state, independently:** Global Driver is unheld after relinquish `1798509391.410339`; PG Steward is now unheld after `1798510073.360789`; FIOO sponsor is unheld after `1798509866.952549` (RKB-FIOO-004 task executor is not a role successor); FQO remains auxiliary/unheld. The next arriving RKB window must take PG Steward separately and continue the Dataset-direct P0; do not infer role ownership from a task executor or blocked task.
@@ -2670,7 +2670,7 @@ CURRENT OVERRIDE — 2026-12-29T02:08Z — PG Steward relinquished; PG-005 BLOCK
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:07Z — PG Steward takeover; PG-005 blocked on worktree capacity; Dataset present but PG runtime modules absent
+HISTORICAL OVERRIDE — 2026-12-29T02:07Z — PG Steward takeover; PG-005 blocked on worktree capacity; Dataset present but PG runtime modules absent
 
 - Persistent-goal Launcher window/job: `b941fe56-9494-42e1-86f6-ee8c614f30a3`, lane `comments`, device desktop/Маяк; `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. PG Steward START/TAKEOVER `1798509888.592219`; role held by this window only.
 - **Role holders, independently:** Global Driver relinquished at Slack `1798509391.410339` with no successor and remains unheld; Main-002 / kernel `154177798` was not taken. PG Steward was unheld after `1798508652.829289`, now held by window `b941fe56-9494-42e1-86f6-ee8c614f30a3`. FIOO sponsor relinquished at `1798509866.952549`, no successor; its executor task RKB-FIOO-004 is not a role claim. FQO remains auxiliary/unheld. No PR #1168/controller/provider or FQO filter work was taken.
@@ -2683,7 +2683,7 @@ CURRENT OVERRIDE — 2026-12-29T02:07Z — PG Steward takeover; PG-005 blocked o
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T02:04Z — Main/PG/FIOO roles released; FIOO-004 executor remains IN_PROGRESS
+HISTORICAL OVERRIDE — 2026-12-29T02:04Z — Main/PG/FIOO roles released; FIOO-004 executor remains IN_PROGRESS
 
 - Persistent-goal Launcher window/job ending: `882f9c3e-0f72-4183-a3ad-b0d59f5822de`, lane `comments`, device Маяк/desktop. Overall `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. This window held FIOO sponsor only and now explicitly relinquishes it at Slack handoff below; no successor named.
 - **Role state, independently:** Global Driver was relinquished by window `a3111ba0-0468-4e89-ae27-c3c2b3a71bac` at Slack `1798509391.410339` with no successor and remains unheld. PG Steward was relinquished at `1798508652.829289`, no successor, remains unheld; next arriving RKB window should prioritize and take PG Steward separately, reconcile stale RKB-PG-005 `DISPATCHED` against its exact terminal pre-edit worktree-capacity block, and continue Dataset-direct PG-001. FIOO sponsor relinquishes at Slack `1798509866.952549` (exact message to be confirmed); the RKB-FIOO-004 task executor is not a FIOO role holder. FQO remains auxiliary/unheld. Do not treat task executor claim as role ownership.
@@ -2698,7 +2698,7 @@ CURRENT OVERRIDE — 2026-12-29T02:04Z — Main/PG/FIOO roles released; FIOO-004
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T01:55Z — FIOO-004 claimed/in progress; Global Driver retaken; PG Steward unheld
+HISTORICAL OVERRIDE — 2026-12-29T01:55Z — FIOO-004 claimed/in progress; Global Driver retaken; PG Steward unheld
 
 - Persistent-goal Launcher window/job `882f9c3e-0f72-4183-a3ad-b0d59f5822de`, lane `comments`, device Маяк/desktop. Overall `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. This window holds FIOO sponsor only; role claim `1798508663.121159`. Global Driver was relinquished by window `52928616-924a-43cf-be55-0e98d10ed271` at `1798508972.123729` and retaken by new window `a3111ba0-0468-4e89-ae27-c3c2b3a71bac`, claim `1798509224.654479`. PG Steward was relinquished at `1798508652.829289`, has no successor; next arriving window should take PG separately and reconcile RKB-PG-005. FQO remains auxiliary/unheld.
 - **Global Driver / Main:** kernel `154177798` is terminal COMPLETE; last log run `rkb-vk-monitor-20261227T163630Z`, source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. Same-run OpenCode made 39/48 model requests successfully (9 quota rejections); monitor saw 28 posts / 19 source samples / 4 candidates; VK writes 0. Shared RKB path remains unbound: 20 queries planned, `rkb_search_requests=0`, `opencode_rkb_model_request_attempts=0`, 10 unavailable due `local_rkb_reader_not_bound`. Pulled Notebook SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`; binder defined at line 546 but never invoked. Main remains BLOCKED/not RUN-READY for shared RKB path; no active run, no accepted changed Notebook candidate/launch-intent and no real same-turn Dataset passages. No legacy binder-only patch, MCP or no-op push/run.
@@ -2711,7 +2711,7 @@ CURRENT OVERRIDE — 2026-12-29T01:55Z — FIOO-004 claimed/in progress; Global 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T01:39Z — Main latest-run/auth evidence; current Global Driver ownership
+HISTORICAL OVERRIDE — 2026-12-29T01:39Z — Main latest-run/auth evidence; current Global Driver ownership
 
 - Persistent-goal Launcher window/job 52928616-924a-43cf-be55-0e98d10ed271, lane comments, device Маяк/desktop. Global Driver START/TAKEOVER Slack 1798507956.164219; RKB-MAIN-002 investigation claim 1798507957.816129; latest evidence heartbeat 1798508280.145669. Overall goal_done=false.
 - At this handoff, this window holds Global Driver only and owns RKB-MAIN-002 sponsor accountability. PG Steward was relinquished without successor at 1798507572.045639. FIOO was relinquished without successor at 1798507608.300159; the FIOO-003 delegated executor is not a sponsor-role claim. FQO remains unheld/auxiliary. Next windows must take roles independently, preserving P0 precedence; do not infer sponsor role ownership from a task executor claim.
@@ -2727,7 +2727,7 @@ CURRENT OVERRIDE — 2026-12-29T01:39Z — Main latest-run/auth evidence; curren
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T01:24Z — PG P0: Dataset mounted, primary runtime lacks existing CLI dependencies
+HISTORICAL OVERRIDE — 2026-12-29T01:24Z — PG P0: Dataset mounted, primary runtime lacks existing CLI dependencies
 
 - Persistent-goal Launcher window/job: `35dadce5-5b0d-407d-8698-08c4520ea244`, lane `comments`, device Маяк/desktop; `goal_done=false`. Canonical active Slack thread: `C0C8RT9JB2P` / root `1798468236.395289`. PG Steward takeover `1798507309.832399`; existing task continuation claim `RKB-PG-001` at `1798507511.371649`.
 - Role holders are independent: Global Driver and FIOO remain held by window `1903e1ed-1a44-4153-a67e-6e3afe398ab9` (Global Driver claim `1798506705.966829`; FIOO claim `1798507038.575219`). This window holds PG Steward only. FQO is unheld and not taken. Do not overlap Main kernel `154177798`, PR #7/M004, or FIOO/controller/PR #1168.
@@ -2740,7 +2740,7 @@ CURRENT OVERRIDE — 2026-12-29T01:24Z — PG P0: Dataset mounted, primary runti
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T01:15Z — Main native-plugin runtime scope refined; no target runtime registered
+HISTORICAL OVERRIDE — 2026-12-29T01:15Z — Main native-plugin runtime scope refined; no target runtime registered
 
 - Persistent-goal window/job: `1903e1ed-1a44-4153-a67e-6e3afe398ab9`, lane `comments`, device Маяк/desktop; `goal_done=false`. Active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. Global Driver role claim `1798506705.966829`; RKB-MAIN-002 investigation task claim `1798506925.054559`.
 - Role audit: Global Driver is held by this window only. PG Steward relinquished at `1798506598.173789`; FIOO relinquished at `1798505853.001279`; FQO remains unheld after `1798503729.695919`. This window does not take PG, FIOO or FQO.
@@ -2754,7 +2754,7 @@ CURRENT OVERRIDE — 2026-12-29T01:15Z — Main native-plugin runtime scope refi
 
 ---
 
-CURRENT OVERRIDE — 2026-12-29T01:09Z — PG P0 runtime distribution boundary
+HISTORICAL OVERRIDE — 2026-12-29T01:09Z — PG P0 runtime distribution boundary
 
 - Persistent-goal window/job: `9cec6fb4-d30a-421c-845e-c2ec82a7296c`, lane `comments`, device Маяк/desktop; `goal_done=false`. Canonical active Slack thread `C0C8RT9JB2P` / root `1798468236.395289`. PG Steward takeover claim `1798506136.588649`, task claim `1798506257.914419`; latest PG evidence heartbeat `1798506540.409999`.
 - Role ownership: this window holds PG Steward / sponsor scope `RKB-PG-001` only. Global Driver and FIOO sponsor were explicitly relinquished by previous holder at `1798505853.001279`; FQO remains unheld/relinquished. Do not bundle these role takeovers into this PG result; next arriving windows should take independent unheld roles as required. No Main, FIOO or FQO files/kernels were changed.
@@ -3118,7 +3118,7 @@ No code/tests, no primary Notebook edit/push/run/cancel, no DB/Dataset/VK mutati
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T22:50Z — independent Dataset mount proven; v20 discrepancy remains run-specific UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T22:50Z — independent Dataset mount proven; v20 discrepancy remains run-specific UNKNOWN
 
 ## PG Steward — independent Dataset mount evidence (2026-12-28T22:50Z)
 
@@ -3153,7 +3153,7 @@ Next action: recover the already-open exact read-only chat result or other autho
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T21:04Z — PG Steward window closed; v20 Kaggle mount error reverified; executor reservation remains UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T21:04Z — PG Steward window closed; v20 Kaggle mount error reverified; executor reservation remains UNKNOWN
 
 ## Owner correction — product repository and workspace boundary (2026-12-28)
 
@@ -3215,7 +3215,7 @@ PG Steward START/TAKEOVER: Slack `1798491841.963599`; RESULT/RELINQUISH: Slack `
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T20:57Z — PG Steward result: v20 terminal Dataset-mount error; original executor remains UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T20:57Z — PG Steward result: v20 terminal Dataset-mount error; original executor remains UNKNOWN
 
 Launcher recurring-goal window/job: `bf491ebd-f440-43ff-b304-b16d91d916dc`.
 PG Steward START/TAKEOVER Slack `1798491217.119999`; substantive heartbeat `1798491300.565939`; RESULT/RELINQUISH `1798491454.085889`. This window relinquished PG Steward without successor. Global Driver was separately relinquished at `1798491031.256209`; FIOO remains unheld since `1798487044.413339`; no open FQO task is recorded. Next incoming window must independently re-audit roles and take only the unheld role(s); do not infer ownership from this task handoff.
@@ -3243,7 +3243,7 @@ PG Steward START/TAKEOVER Slack `1798491217.119999`; substantive heartbeat `1798
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T20:42Z — PG Steward: v20 terminal Kaggle ERROR before PostgreSQL; mount discovery unresolved
+HISTORICAL OVERRIDE — 2026-12-28T20:42Z — PG Steward: v20 terminal Kaggle ERROR before PostgreSQL; mount discovery unresolved
 
 Launcher persistent-goal window/job: `4c47bb47-3064-4472-9c56-47d111bdfdbe`. PG Steward-only START/TAKEOVER and sponsor claim Slack `1798490158.990289`; heartbeat `1798490282.874269`. Previous PG Steward explicitly relinquished without successor at `1798489105.905949`. Global Driver/Main-002, FIOO and FQO were not taken by this window.
 
@@ -3272,7 +3272,7 @@ Launcher persistent-goal window/job: `4c47bb47-3064-4472-9c56-47d111bdfdbe`. PG 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T20:16Z — PG Steward: v20 same-kernel readback blocked before Kaggle by DevCoveer CLI schema validation
+HISTORICAL OVERRIDE — 2026-12-28T20:16Z — PG Steward: v20 same-kernel readback blocked before Kaggle by DevCoveer CLI schema validation
 
 Launcher persistent-goal window/job: `1d427d50-f820-4442-8f3f-9dcf38e34ae6`. PG Steward-only START/TAKEOVER + RKB-PG-001 sponsor claim Slack `1798488759.445829`; substantive heartbeat/evidence Slack `1798488994.192809`. The role holder owns PG sponsor integration/acceptance only; the delegated PG-001 one-shot executor retains its exact write scope.
 
@@ -3294,7 +3294,7 @@ No source/Notebook edits, tests/builds, new Kaggle push/run, DB/Dataset/VK write
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T19:55Z — Global Driver Main-002 exact OpenCode workdir lifecycle boundary
+HISTORICAL OVERRIDE — 2026-12-28T19:55Z — Global Driver Main-002 exact OpenCode workdir lifecycle boundary
 
 This Main-only evidence is additive. It does not take PG Steward/FIOO scope or alter PG-001's latest Dataset-direct Kaggle operation.
 
@@ -3308,7 +3308,7 @@ This Main-only evidence is additive. It does not take PG Steward/FIOO scope or a
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28 — PG-001 Kaggle version 20 pushed; execution still queued
+HISTORICAL OVERRIDE — 2026-12-28 — PG-001 Kaggle version 20 pushed; execution still queued
 
 This PG-only receipt supersedes the earlier PG-specific "active dispatch" status where it implied no candidate had yet been pushed. It does not take or rewrite the separate FIOO, Main, or provider workstreams below.
 
@@ -3323,7 +3323,7 @@ This PG-only receipt supersedes the earlier PG-specific "active dispatch" status
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T19:47Z — FIOO: Developer API tool-call models verified; structured-call parser blocked on exact-base worktree
+HISTORICAL OVERRIDE — 2026-12-28T19:47Z — FIOO: Developer API tool-call models verified; structured-call parser blocked on exact-base worktree
 
 This FIOO-only result is additive to the 19:31Z owner correction below. It does not take PG Steward/Main scope or supersede the separate PG-001 Kaggle execution currently dispatched.
 
@@ -3349,7 +3349,7 @@ This FIOO-only result is additive to the 19:31Z owner correction below. It does 
 No code/test changes in this window. API capability/model IDs are resolved, but no live controller/accounting or real Gemini/Gemma tool call has passed. Mock parser tests are not same-turn RKB retrieval acceptance. Product still requires the separate Kaggle latest-Dataset→read-only PostgreSQL→shared RKB CLI path and same-turn model-originated calls with real passages/source IDs. Persistent goal remains enabled; `goal_done=false`.
 
 ---
-CURRENT OVERRIDE — 2026-12-28T19:31Z — OWNER CORRECTION: DevCoveer mocks, Kaggle DB runtime; no local scratch blocker
+HISTORICAL OVERRIDE — 2026-12-28T19:31Z — OWNER CORRECTION: DevCoveer mocks, Kaggle DB runtime; no local scratch blocker
 
 Owner correction is binding and supersedes the older 19:20Z PG handoff below.
 
@@ -3410,7 +3410,7 @@ Next executable action: a host operator exposes/registers an existing scratch vo
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T19:10Z — Global Driver: Main COMPLETE crawler; model→RKB path blocked on unknown M004 delivery
+HISTORICAL OVERRIDE — 2026-12-28T19:10Z — Global Driver: Main COMPLETE crawler; model→RKB path blocked on unknown M004 delivery
 
 Launcher persistent-goal window/job: `38b69e67-c5ce-49c9-8d52-8ed6f06729c0`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484977.934839`; result: Slack `1798485095.808299`. This window relinquished Global Driver without successor. PG Steward/FIOO remain separate; FQO has no open task.
 
@@ -3429,7 +3429,7 @@ No code/test/Notebook/worktree/kernel/provider/credential/controller/DB/Dataset/
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T19:01Z — Global Driver: Main kernel COMPLETE; shared-CLI adapter candidate BLOCKED
+HISTORICAL OVERRIDE — 2026-12-28T19:01Z — Global Driver: Main kernel COMPLETE; shared-CLI adapter candidate BLOCKED
 
 Launcher persistent-goal window/job: `2f86162d-b4cb-4246-bdbf-9c53fcbb70df`. Global Driver-only START / Main-002 sponsor claim: Slack `1798484364.453619`; exact Main readback and blocker evidence: Slack `1798484720.715739`. This window holds Global Driver through its final result and relinquishes without successor. PG Steward / FIOO are separate and were not taken; FQO has no open task.
 
@@ -3451,7 +3451,7 @@ Launcher persistent-goal window/job: `2f86162d-b4cb-4246-bdbf-9c53fcbb70df`. Glo
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T18:52Z — PG Steward: real fixture evidence captured; Dataset-direct runtime blocked by exposed host storage capability
+HISTORICAL OVERRIDE — 2026-12-28T18:52Z — PG Steward: real fixture evidence captured; Dataset-direct runtime blocked by exposed host storage capability
 
 Launcher persistent-goal window/job: `08d42c2e-2ba6-4007-8ac2-be3e356c92f4`. PG Steward START/TAKEOVER Slack `1798483754.823379`; RKB-PG-001 task claim `1798483940.434629`; source-backed fixture and host-capability result Slack `1798483915.037419`. This window holds PG Steward only.
 
@@ -3473,7 +3473,7 @@ Launcher persistent-goal window/job: `08d42c2e-2ba6-4007-8ac2-be3e356c92f4`. PG 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T18:43Z — Main/M004 delivery UNKNOWN; FIOO-002 BLOCKED on exact-main workspace; FIOO role relinquished
+HISTORICAL OVERRIDE — 2026-12-28T18:43Z — Main/M004 delivery UNKNOWN; FIOO-002 BLOCKED on exact-main workspace; FIOO role relinquished
 
 Launcher persistent-goal window/job: `2dc9ccfd-d70f-47e3-8dfb-fb0d035a6e5a`. Global Driver / RKB-MAIN-002 claim Slack `1798482473.141769`; RESULT/HANDOFF/relinquish without successor Slack `1798482722.160959` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482722160959?thread_ts=1798468236.395289). This window held Global Driver only.
 
@@ -3505,7 +3505,7 @@ FIOO-002 lifecycle advanced BLOCKED → READY → DISPATCHED → BLOCKED; packet
 - Next: verify a documented exact-main registered worktree/adopt route before returning child to READY and dispatching any new one-shot. Parent investigation seeks a redacted controller metadata view and, after PG/CLI readiness, actual same-turn Gemini/Gemma Dataset-backed RKB passage/source IDs.
 ---
 
-CURRENT OVERRIDE — 2026-12-28T18:27Z — FIOO/RKB-FIOO-001: confirmed preferred SDK function-call loss; FIOO-002 acceptance clarified; executor preflight pending
+HISTORICAL OVERRIDE — 2026-12-28T18:27Z — FIOO/RKB-FIOO-001: confirmed preferred SDK function-call loss; FIOO-002 acceptance clarified; executor preflight pending
 
 Launcher persistent-goal window/job: `ea8b2374-c59e-49e0-a349-5efccaf2f71c`. FIOO-only START/TAKEOVER and parent task claim: Slack `1798482062.071549` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482062071549?thread_ts=1798468236.395289). Latest substantive evidence heartbeat: Slack `1798482431.823409` (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482431823409?thread_ts=1798468236.395289). This window owns FIOO only and will relinquish in its final RESULT/HANDOFF.
 
@@ -3538,7 +3538,7 @@ Continue polling only desktop preflight job `eadb92b0-8cff-44d0-9830-0216274a6f9
 No code edits, tests/builds, provider inference, raw credential access, controller bypass, DB/Dataset/VK mutation, Kaggle push/run, merge or deploy.
 
 ---
-CURRENT OVERRIDE — 2026-12-28T18:20Z — Global Driver/RKB-MAIN-002: Main child M004 delivery UNKNOWN; three target files absent; no retry
+HISTORICAL OVERRIDE — 2026-12-28T18:20Z — Global Driver/RKB-MAIN-002: Main child M004 delivery UNKNOWN; three target files absent; no retry
 
 Launcher persistent-goal window/job: 90899b61-99e8-484e-950c-0ec227f9f5ed. Global Driver / RKB-MAIN-002 START and sponsor claim: compact Slack 1798481979.288569. RESULT/HANDOFF/relinquish: Slack 1798482144.311999 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798482144311999?thread_ts=1798468236.395289). This window held Global Driver only and released it without successor. FIOO and PG were not taken; FQO has no open task.
 
@@ -3565,7 +3565,7 @@ No source/Notebook writes, tests/builds, Kaggle push/run, provider inference, ra
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T18:01Z — FIOO/RKB-FIOO-001: shared Google route and tool-call parser defect confirmed; live RKB eligibility and executor result remain UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T18:01Z — FIOO/RKB-FIOO-001: shared Google route and tool-call parser defect confirmed; live RKB eligibility and executor result remain UNKNOWN
 
 Launcher persistent-goal window/job: 1be9a65e-3ed2-4203-a262-a58ee0adde4a. FIOO START/TAKEOVER and parent task claim: Slack 1798480606.448219; substantive FIOO heartbeat: Slack 1798480824.240699; final RESULT/HANDOFF/relinquish: Slack 1798481026.916079 (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798481026916079?thread_ts=1798468236.395289). This window held FIOO only and released it without successor.
 
@@ -3603,7 +3603,7 @@ No source code/worktree changes, tests/builds, provider requests, raw key reads 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T17:55Z — Global Driver/Main-002: Main workdir recreation erases MCP config; adapter delivery remains UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T17:55Z — Global Driver/Main-002: Main workdir recreation erases MCP config; adapter delivery remains UNKNOWN
 
 Launcher persistent-goal window/job: `8cb93f48-9b89-4d4d-842b-98f869bb0a3b`. Global Driver / RKB-MAIN-002 START/TAKEOVER: compact Slack `1798480462.167399`; this window retains only Global Driver sponsor accountability and relinquishes it in its final RESULT/HANDOFF. Do not infer role transfer to another window.
 
@@ -3628,7 +3628,7 @@ No task-index status transition. No Main source/Notebook changes, tests/build, p
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T17:39Z — PG Steward takeover result: no registered scratch volume; capacity/authority blocker confirmed
+HISTORICAL OVERRIDE — 2026-12-28T17:39Z — PG Steward takeover result: no registered scratch volume; capacity/authority blocker confirmed
 
 Launcher persistent-goal window/job: c8f0a8d3-2929-4bd0-9090-0505cfa7dac9. Role scope in this window: PG Steward / RKB-PG-001 only. START/TAKEOVER Slack 1798479415.573589; host evidence heartbeat Slack 1798479498.347069. The PG Steward sponsor role is relinquished without successor at the RESULT/HANDOFF message in the compact thread. Do not infer transfer of PG task ownership or role ownership to another executor.
 
@@ -3660,7 +3660,7 @@ Next product action: a host operator with the required storage administration au
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T17:11Z — FIOO relinquished; exact read-only executor preflight remains queued
+HISTORICAL OVERRIDE — 2026-12-28T17:11Z — FIOO relinquished; exact read-only executor preflight remains queued
 
 Launcher window/job `9552555c-7292-4419-a08d-366d1afc51f2` relinquished FIOO without successor at compact Slack thread result `1798477952.194699`. Prior FIOO claim was `1798477464.744069`; latest FIOO heartbeat was `1798477754.233179`. The current first FIOO override immediately below is preserved as the evidence snapshot from this window before release. No FIOO role or task claim transfers to the preflight executor.
 
@@ -3672,7 +3672,7 @@ Last FIOO result Slack: `1798477952.194699`. Worklog result append commit: `f641
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T17:10Z — FIOO / RKB-FIOO-002 — managed workspace candidates found; ChatGPT executor capability still UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T17:10Z — FIOO / RKB-FIOO-002 — managed workspace candidates found; ChatGPT executor capability still UNKNOWN
 
 Launcher persistent-goal window/job: 9552555c-7292-4419-a08d-366d1afc51f2 (window #409; request goal-rkb-comments-comments-409). FIOO-only role claim Slack 1798477464.744069; latest FIOO evidence heartbeat Slack 1798477754.233179. This window owns only FIOO; no PG, Main or FQO role takeover. The latest Global Driver + PG Steward result/relinquish is Slack 1798477624.405809 (17:07:04Z); both roles are now unheld unless a newer claim appears. FQO has no open task. The next window must re-read the compact thread and independently reconcile all four role timestamps before taking only its assigned role.
 
@@ -3716,7 +3716,7 @@ Durable receipts:
 ---
 
 
-CURRENT OVERRIDE — 2026-12-28T17:03Z — Global Driver + temporary PG Steward — Python MCP path dispatched; scratch-volume boundary reconfirmed
+HISTORICAL OVERRIDE — 2026-12-28T17:03Z — Global Driver + temporary PG Steward — Python MCP path dispatched; scratch-volume boundary reconfirmed
 
 Launcher goal window/job: cce4815b-34cd-423a-93d0-a842995c1ea5.
 Global Driver / RKB-MAIN-002 claim Slack 1798476750.829909; latest substantive heartbeat/PG Steward takeover Slack 1798477405.436539. This window held Global Driver and temporary PG Steward, then relinquished both without successor at Slack RESULT/HANDOFF ts 1798477624.405809. FIOO is now separately held by window #409 / job 9552555c-7292-4419-a08d-366d1afc51f2 from claim ts 1798477464.744069; that holder explicitly leaves Main and PG scopes disjoint. FQO has no open task (last relinquish 1798471465.046939). No role transfer to the queued Main child executor is inferred.
@@ -3751,7 +3751,7 @@ FIOO is still unheld and independent; no provider/controller work was taken. Kee
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T16:34Z — Global Driver / RKB-MAIN-002 — exact Main plugin runtime access boundary
+HISTORICAL OVERRIDE — 2026-12-28T16:34Z — Global Driver / RKB-MAIN-002 — exact Main plugin runtime access boundary
 
 Launcher job/window `c8e2a6ae-c531-4996-9e7b-5c87abf1ae0a`; Global Driver / RKB-MAIN-002 claim Slack `1798475589.086039`. This override records the latest bounded host investigation before this window relinquishes Global Driver.
 
@@ -3791,7 +3791,7 @@ Not proven: live RKB consumer construction/account/model policy; current active 
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T16:22Z — Global Driver / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
+HISTORICAL OVERRIDE — 2026-12-28T16:22Z — Global Driver / RKB-MAIN-002 — exact SDK API remains UNKNOWN; typed host path boundary
 
 Launcher job/window `09a2a389-4bc7-4c5b-b6df-319b80cb3794`. Global Driver / RKB-MAIN-002 held only by this window; claim Slack `1798474457.209799`, latest heartbeat `1798474907.392439`. This window relinquishes Global Driver without successor at exit. PG Steward is held independently by window #403 / job `26e8aeeb-0d3a-42f5-a96e-94ead9a03d7e` after its PG-only START at Slack `1798474948.894139`; do not touch PG. FIOO was live at this window's START (heartbeat `1798474319.305579`, age 136s then) and later explicitly relinquished at Slack `1798475021.311679` without successor; FIOO is now free. No role bundling.
 
@@ -3809,7 +3809,7 @@ No source/worktree/Notebook/Dataset/DB/VK/provider/credential/ACL mutation; no t
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T16:00Z — #396 Global Driver / Main-002 — OpenCode server and SDK found; exact plugin API UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T16:00Z — #396 Global Driver / Main-002 — OpenCode server and SDK found; exact plugin API UNKNOWN
 
 Launcher job 219a4f1f-deac-4988-99cc-f10747881000. Global Driver / sponsor RKB-MAIN-002 claim Slack 1798472563.859839; evidence heartbeats 1798472840.364769, 1798473328.040289 and 1798473513.595249. This window owns Global Driver only. PG Steward, FIOO and FQO remain separate/unheld and were not bundled.
 
@@ -3833,7 +3833,7 @@ PG-001 is independent and still needs a clean latest Dataset download plus suffi
 ---
 
 
-CURRENT OVERRIDE — 2026-12-28T15:36Z — #395 final P0 disposition: invalid local download + Main-004 blocked pre-edit
+HISTORICAL OVERRIDE — 2026-12-28T15:36Z — #395 final P0 disposition: invalid local download + Main-004 blocked pre-edit
 
 Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comments-comments-395. Global Driver/Main-002 and PG Steward/PG-001 were relinquished without successor by #395 at Slack 1798472620.457409. The next arriving window must independently reconcile roles and take only the oldest overdue P0. FIOO holder #397 relinquished at Slack 1798472320.405699; next arriving window must independently reconcile/take FIOO if still unheld. FQO #398 concluded NO_CHANGE/relinquished at Slack 1798471847.498619. No role bundling by #395.
 
@@ -3856,7 +3856,7 @@ Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238; request goal-rkb-comme
 - No DB/Dataset/VK mutation, provider inference, secrets/ACL change, controller bypass, package install, Main push/run, merge or deploy.
 
 ---
-CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — #395 PG/MAIN evidence refresh
+HISTORICAL OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — #395 PG/MAIN evidence refresh
 
 Launcher window/job 6c2b79c7-4614-4244-ac3b-d6ee9b078238, request goal-rkb-comments-comments-395, Slack result/role heartbeat 1798471746.514989.
 
@@ -3883,7 +3883,7 @@ Reconcile terminal status and SHA of the one existing Dataset download; then loc
 
 ---
 
-CURRENT OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — DATASET-DIRECT POSTGRESQL + SHARED RKB CLI + OPEN PROVIDER SET
+HISTORICAL OVERRIDE — OWNER PRODUCT DIRECTION 2026-12-28 — DATASET-DIRECT POSTGRESQL + SHARED RKB CLI + OPEN PROVIDER SET
 
 Active coordination: Slack <https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798468236395289|compact working thread, root 1798468236.395289>. This replaces the 2,018-message historical root 1798199123.337329 as the startup/coordination entry point. The old thread is an evidence archive; open its cited messages only when a specific historical fact is needed. The old root's collaboration principles remain valid; its full-thread read is no longer a per-window requirement.
 
@@ -4067,7 +4067,7 @@ All older Handoff sections below are historical evidence. Where they conflict wi
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T14:24Z — Main P0 remains BLOCKED by absent PG export; no safe changed /38 candidate
+HISTORICAL OVERRIDE — 2026-12-28T14:24Z — Main P0 remains BLOCKED by absent PG export; no safe changed /38 candidate
 
 Launcher window/job `a9b96a86-06a4-406a-8fbc-e1c2151d246f`; request `goal-rkb-comments-comments-393`; chat https://chatgpt.com/c/6b326ef8-8234-83eb-a1ff-ba0e4ffffe72. RESULT / HANDOFF / RELINQUISH in canonical Slack thread at `1798468288.267419`. Root Worklog append verified on default main: commit `3273883b8a323680de00f23dc03aa7ae2baabf53`, blob `de8e70712fcf1cd86afa2326a4ae50c3a4259a23`. Task index lifecycle state unchanged.
 
@@ -4127,7 +4127,7 @@ Required same-run tuple: target.json.dataset_checkpoint (run ID, Dataset ref/ver
 - No code/test/build/Notebook edits, no Kaggle push/run/cancel, Dataset/production PG mutation, credentials/ACL change, VK write, paid inference, merge or deploy. VK writes=0; paid inference=0; production PG/Dataset writes=0; credentials/ACL=0; merge/deploy=0. Persistent outcome not accepted; goal_done=false.
 
 ---
-CURRENT OVERRIDE — 2026-12-28T12:31Z — Main /37 and PG /19 are COMPLETE but product BLOCKED; exact next step is allowlisted source-owner readback
+HISTORICAL OVERRIDE — 2026-12-28T12:31Z — Main /37 and PG /19 are COMPLETE but product BLOCKED; exact next step is allowlisted source-owner readback
 
 Launcher window/job `8d4be6df-efab-4aba-8d2e-112f6bb82184`, request `goal-rkb-comments-comments-382`, chat `https://chatgpt.com/c/6b325412-e08c-83eb-9514-6b1d35044498`. Canonical index `onedayonemasterpiece/rkb-comment@main`, blob `27007e1ada22c9f79970c7f4d95c39e228d86e2c`; lifecycle SHA `94cd8cd887a09823fccb6e5970711ff0f7e42df0`; Main-002 packet SHA `05e7e154cc91d205044642c862b4bc20feca7e75`; PG-001 packet SHA `e5b9e8ba6bc62fdae48c83bc83ca82ff79d418b7`; PG-004 packet SHA `a87a14690c3d24d5967092f096c586da42e224a5`. Latest append-only root Worklog commit/blob: `c9ff9dec4a1528581e88056e11b6395dffa9320c` / `0180325571e01c8112aeca7f059b500c313ba7b7`. Current Slack final RESULT/HANDOFF/relinquish: `1798461055.835059`, https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798461055835059?thread_ts=1798199123.337329&cid=C0C8RT9JB2P .
 
@@ -4297,7 +4297,7 @@ Append-only root Worklog latest update: commit 87fa4cb96cddc8e0c0ef62b4393246a5b
 
 ---
 
-CURRENT OVERRIDE — 2026-12-28T09:18Z — PG publisher is active but repeated capture is pending on SnapshotError; BGE /490 still RUNNING; PG-001 and PG-004 stay open
+HISTORICAL OVERRIDE — 2026-12-28T09:18Z — PG publisher is active but repeated capture is pending on SnapshotError; BGE /490 still RUNNING; PG-001 and PG-004 stay open
 
 **Latest ownership / exit:** Launcher window/job 56f0974d-eed7-40b7-b18a-1894b6a6ddb1 held PG Steward and RKB-PG-001 sponsor accountability only. It posted the exact result/handoff/relinquish at https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798449447166449?thread_ts=1798199123.337329&cid=C0C8RT9JB2P. PG Steward is now relinquished without successor. Global Driver/Main-002 was relinquished by window 00055564-d41f-4061-96a9-74f981b4faab at Slack 1798448790.025959; FQO relinquished at 1798448959.984579; FIOO last explicitly relinquished at 1798445210.086759. No role is retained by this window; next arriving windows should take unheld roles independently, with Main remaining the oldest independent P0.
 
@@ -4337,7 +4337,7 @@ Task states and index unchanged: RKB-MAIN-002=IN_PROGRESS (INVESTIGATION/P0), RK
 - Current window: source/Notebook edits=0, tests/builds=0, Kaggle push/run/cancel=0, Dataset mutation=0, production PG writes=0, VK writes/posts/comments/replies=0, paid inference=0, credentials/ACL changes=0, merge/deploy=0. Persistent objective remains unaccepted: `goal_done=false`.
 - **One next action:** after PG Steward/PG-004 produces the same-run saved payload+manifest+export, next Global Driver verifies Main `kernel_sources` mount/hash, then Main-local read-only restore and actual OpenCode model tool → local CLI → real SQL → passage/source IDs/provenance. Until that export exists there is no safe changed Main Notebook candidate.
 
-CURRENT OVERRIDE — 2026-12-28T08:26:34.177Z — Main /37 and PG /18 are provider COMPLETE but end-to-end product remains BLOCKED; exact PG Stage-C redundant mkdir is isolated; PG-004 remains DISPATCHED/UNKNOWN; both roles relinquished
+HISTORICAL OVERRIDE — 2026-12-28T08:26:34.177Z — Main /37 and PG /18 are provider COMPLETE but end-to-end product remains BLOCKED; exact PG Stage-C redundant mkdir is isolated; PG-004 remains DISPATCHED/UNKNOWN; both roles relinquished
 
 Ownership at exit: Launcher window/job `59613e78-200a-413e-8856-e5cfa439ae86` claimed Global Driver and PG Steward after the previous holders relinquished without successor. Separate `RKB-MAIN-002` and `RKB-PG-001` task claims were posted. This window explicitly relinquished Global Driver and PG Steward without successor at canonical Slack `1798446394.177719`; FIOO and FQO were not held. Next arriving windows must take Global Driver and PG Steward independently. Task states are unchanged: `RKB-MAIN-002=IN_PROGRESS`, `RKB-PG-001=IN_PROGRESS`, `RKB-PG-004=DISPATCHED/UNKNOWN`, `RKB-MAIN-003=NO_CHANGE`. Canonical index on main was not changed; there was no task lifecycle transition.
 
@@ -4363,13 +4363,13 @@ Original request `4a0f70d6-3f44-4c42-85b5-5c0d1db9f004`, job `18172ba9-6991-4d9d
 
 Global Driver and PG Steward relinquished without successor. FIOO/FQO are unowned from this window. Main-002 and PG-001 remain IN_PROGRESS; PG-004 DISPATCHED/UNKNOWN; Main-003 NO_CHANGE. No registry update. Source/Notebook edits 0; build/test reruns 0; Kaggle push/run/cancel 0; Dataset mutations 0; production PG writes 0; VK writes/posts/comments/replies 0; paid inference 0; credential/ACL changes 0; merge/deploy 0. Main and PG dirty/untracked worktrees preserved. Durable detail and exact receipts are appended to root `RKB_COMMENTS_WORKLOG.md` in commit recorded below. Persistent product objective remains open; `goal_done=false`.
 
-CURRENT OVERRIDE — 2026-12-28T06:37Z — all four roles unowned after PG Steward relinquish; PG /18 COMPLETE but Stage-C not reached and required export bundle absent; PG-004 remains DISPATCHED/UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T06:37Z — all four roles unowned after PG Steward relinquish; PG /18 COMPLETE but Stage-C not reached and required export bundle absent; PG-004 remains DISPATCHED/UNKNOWN
 
 Ownership at exit: Global Driver + Main-002 were relinquished without successor by window b4a6c552-f8d5-4803-a8e1-42b565098f13 at Slack 1798439724.345339. PG Steward + RKB-PG-001 sponsorship were relinquished without successor by window ecf88d84-0453-4316-8b1a-8e66d1fa2277 at Slack 1798439823.711069. FIOO was relinquished at Slack 1798438540.202369; FQO remains unclaimed. Therefore Global Driver, PG Steward, FIOO and FQO are all unowned at exit; next eligible windows must distribute roles independently. Main-002 and PG-001 stay IN_PROGRESS; PG-004 remains DISPATCHED/UNKNOWN; Main-003 is NO_CHANGE. Task index unchanged.
 
 PG /18 exact official readback remains provider COMPLETE with saved-file list missing rkb-stagec-compact-payload.tar.xz, rkb-stagec-source-manifest.json and rkb-stagec-output-export.json. Stage-C mismatch remains base_sequence=70086 vs restored applied_seq=70104; model tool/SQL/passages/source IDs 0. PG-001 tested producer SHA 760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3 is not in accepted /18, which pins stale fbc45823aeffc2d2015affe9853cdf44b98a9da078d97d452f042b9d0a9390ae. Producer/writer row-lock review and all exact SHAs are in the latest Worklog section. PG-004 request 4a0f70d6-3f44-4c42-85b5-5c0d1db9f004 / job 18172ba9-6991-4d9d-ad45-a5e1af8ad8e remains sole UNKNOWN delivery; do not retry/duplicate or edit reserved builder/verifier/export directory. Active source_restore.dataset_checkpoint owner remains UNKNOWN; protected env/config were not read. Persistent objective unaccepted; goal_done=false.
 
-CURRENT OVERRIDE — 2026-12-28T06:35Z — PG /18 provider COMPLETE but Stage-C not reached and required export bundle absent; PG Steward + PG-001 held by window ecf88d84; Global Driver/Main-002 unowned; PG-004 remains DISPATCHED/UNKNOWN
+HISTORICAL OVERRIDE — 2026-12-28T06:35Z — PG /18 provider COMPLETE but Stage-C not reached and required export bundle absent; PG Steward + PG-001 held by window ecf88d84; Global Driver/Main-002 unowned; PG-004 remains DISPATCHED/UNKNOWN
 
 PG /18 exact official readback: provider COMPLETE; saved-file list contains Stage-B receipts and Stage-C failure/source-pin receipts but none of `rkb-stagec-compact-payload.tar.xz`, `rkb-stagec-source-manifest.json`, `rkb-stagec-output-export.json`. Stage-C sequence remains manifest/control `70086` vs restored read-only SQL `70104`; model-originated tool/SQL/passages/source IDs 0. PG-001 tested producer repair SHA `760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3` independently reviewed against actual APPLIED writer (same singleton `recovery_state FOR UPDATE`); regression SHA `6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71`, existing receipt 10 passed. The accepted /18 still pins stale producer SHA `fbc45823aeffc2d2015affe9853cdf44b98a9da078d97d452f042b9d0a9390ae`.
 
@@ -4379,7 +4379,7 @@ Roles: PG Steward + sponsor of RKB-PG-001 belong to Launcher window `ecf88d84-04
 
 Launcher job/window `ecf88d84-0453-4316-8b1a-8e66d1fa2277`. [Slack START / takeover] (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798439443580399?thread_ts=1798199123.337329&cid=C0C8RT9JB2P); [fresh PG result] (https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798439735708209?thread_ts=1798199123.337329&cid=C0C8RT9JB2P). Worklog append is committed on `main`; no registry transition. Exact provider and source review details are in the Worklog section appended at 2026-12-28T06:35Z. The PG task and role remain active through this window until explicit relinquish below.
 
-CURRENT OVERRIDE — 2026-12-28T06:33Z — Main /37 COMPLETE but product BLOCKED at missing PG saved-output/`kernel_sources` boundary; PG/target owner config remains UNKNOWN on safe interfaces; PG Steward + PG-001 transferred to successor; Global Driver/Main-002 relinquished; PG-004 remains DISPATCHED/UNKNOWN; goal_done=false
+HISTORICAL OVERRIDE — 2026-12-28T06:33Z — Main /37 COMPLETE but product BLOCKED at missing PG saved-output/`kernel_sources` boundary; PG/target owner config remains UNKNOWN on safe interfaces; PG Steward + PG-001 transferred to successor; Global Driver/Main-002 relinquished; PG-004 remains DISPATCHED/UNKNOWN; goal_done=false
 
 ## Latest window — 2026-12-28T06:33Z — Main P0 transport boundary; PG ownership transferred
 
@@ -4519,7 +4519,7 @@ Canonical task index: `onedayonemasterpiece/rkb-comment`, default branch `main`,
 - End-to-end objective is NOT accepted; persistent goal remains enabled; `goal_done=false`.
 
 ---
-CURRENT OVERRIDE — 28 December 2026 02:06Z — Main v37 crawler evidence confirmed; Main/PG P0 remain overdue and independent; roles relinquished
+HISTORICAL OVERRIDE — 28 December 2026 02:06Z — Main v37 crawler evidence confirmed; Main/PG P0 remain overdue and independent; roles relinquished
 
 Canonical task index: onedayonemasterpiece/rkb-comment, default branch main, docs/operations/IMPLEMENTATION_TASKS.md, blob SHA ac4f696cf243cb0e818a359ec38330b63caff705. Open tasks unchanged: RKB-MAIN-002 IN_PROGRESS / INVESTIGATION / P0; RKB-PG-001 IN_PROGRESS / NOTEBOOK_CODE / P0; RKB-PG-004 DISPATCHED / NOTEBOOK_CODE / P0. No new Problem Key or lifecycle transition.
 
@@ -4552,7 +4552,7 @@ Worktree continuity:
 
 ---
 
-CURRENT OVERRIDE — 28 December 2026 01:56Z — Global Driver/Main and PG Steward both unheld; Main is the older independent P0
+HISTORICAL OVERRIDE — 28 December 2026 01:56Z — Global Driver/Main and PG Steward both unheld; Main is the older independent P0
 
 Canonical task index: GitHub repo `onedayonemasterpiece/rkb-comment`, default branch `main`, `docs/operations/IMPLEMENTATION_TASKS.md`, blob SHA `ac4f696cf243cb0e818a359ec38330b63caff705`. Open tasks unchanged: `RKB-MAIN-002` `IN_PROGRESS / INVESTIGATION / P0`; `RKB-PG-001` `IN_PROGRESS / NOTEBOOK_CODE / P0`; `RKB-PG-004` `DISPATCHED / NOTEBOOK_CODE / P0`. No new Problem Key or lifecycle transition.
 
