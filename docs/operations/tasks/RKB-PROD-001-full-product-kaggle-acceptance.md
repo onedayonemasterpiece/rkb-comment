@@ -1,3 +1,11 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — final acceptance consumes atomic task outcomes
+
+RKB-PROD-001 remains the final P0 product acceptance, but **RKB-INT-001 is not an active task or dependency**. The final gate consumes distinct accepted outcomes: MAIN-009 (OpenCode native same-turn Main result), FIOO-010 (standard Gemini same-turn result), FIOO-011 (hosted Gemma same-turn result), EXP-002 paired calibration, SCREEN-001 positive evidence-backed registry and METRIC-001 same-run revalidation. EXP-004 → EXP-003 → EXP-005 provide the actual benchmark corpus and blinded labels that feed EXP-002. METRIC-002/TUNE-001 remain conditional only on a newly demonstrated field-level defect/bottleneck. VK-001 → VK-002 remain optional, never a core dependency unless the owner explicitly enables comment context.
+
+Acceptance remains two consecutive normal cycles in the single Main runtime, each with same-run outputs/checkpoints, correct denominators, durable positive candidates, real latest-Dataset provenance and zero writes. Every atomic input must be accepted from its own task packet and exact evidence; no task can stand in for another. There is no umbrella task status or writer-release condition.
+
+---
+
 # RKB-PROD-001 — Final end-to-end RKB Comments product acceptance
 
 **Task ID:** RKB-PROD-001  
@@ -5,7 +13,7 @@
 **Task type:** RUNTIME_DELIVERY / P0  
 **Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies and operational evidence are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Core dependencies:** RKB-INT-001 (Main integrated Dataset/PG/shared CLI/monitor); FIOO-008 (live Gemini and hosted Gemma same-turn calls through the shared controller, alongside OpenCode); EXP-002 (which requires Main-produced EXP-004 capture → EXP-003 source/continuity validation plus EXP-001 blinded labels/protocol); SCREEN-001 positive evidence-backed registry; METRIC-001 component metric contract revalidated in same-run Main evidence; and METRIC-002/TUNE-001 only if new measured defects or bottlenecks warrant them (otherwise evidence-backed NO_CHANGE). **Optional extension:** VK-001 → VK-002 only when positive-post comment/thread context is enabled; it is not a blocker for core product acceptance. RKB-INT-000 target choice is closed (Main `154177798` is default); no owner kernel vote remains. RKB-RUN-001, DRAFT-001 and DRAFT-002 are not dependencies.  
+**Core dependencies:** RKB-MAIN-009 (OpenCode native same-turn Main result); RKB-FIOO-010 (standard Gemini same-turn Main result); RKB-FIOO-011 (hosted Gemma same-turn Main result); EXP-002 (EXP-004 capture → EXP-003 source/continuity validation; EXP-001 protocol; EXP-005 blinded labels); SCREEN-001 positive evidence-backed registry; METRIC-001 component metric contract revalidated in same-run Main evidence; and METRIC-002/TUNE-001 only if new measured defects or bottlenecks warrant them (otherwise evidence-backed NO_CHANGE). **Optional extension:** VK-001 → VK-002 only when positive-post comment/thread context is enabled; it is not a blocker for core product acceptance. RKB-INT-000 target choice is closed (Main `154177798` is default); no owner kernel vote remains. RKB-RUN-001, DRAFT-001 and DRAFT-002 are not dependencies.  
 **Target:** one integrated production runtime in Main kernel `154177798` by default; PG Lab `155273942` is a retrieval/debug component baseline only. Reconsider Main only on fresh technical infeasibility evidence or an explicit owner direction change.
 
 ## Outcome
