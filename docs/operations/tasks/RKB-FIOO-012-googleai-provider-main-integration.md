@@ -9,6 +9,9 @@
 **Canonical task registry:** `onedayonemasterpiece/rkb-comment`, default `main`, `docs/operations/IMPLEMENTATION_TASKS.md`.  
 **Execution target:** `onedayonemasterpiece/events-bot-new`, default `main`, existing PR #1168 only.
 
+## CURRENT OWNER CORRECTION — historical sibling-application work, not RKB product delivery
+
+This task's recorded execution target and completed merge are in the separate application `onedayonemasterpiece/events-bot-new`. Preserve the exact merge and tests below as historical external evidence only. They prove that the generic provider client was integrated into that sibling application's main branch; they do **not** prove the client is packaged, imported or deployed in the RKB-owned Main Kaggle runtime, and they do not complete an RKB Comments product outcome. This packet is not an RKB implementation dispatch target. Do not repeat, extend or modify the sibling repository from the RKB task lane. FIOO-010/011 must independently prove the actual provider-client import/package path in RKB Main; if absent, add the smallest RKB-owned supporting-code task in `rkb-comment`.
 ## User-visible outcome
 
 The existing structured Gemini/Gemma GenerateContent result API and opaque candidate-Content preservation accepted by FIOO-002/FIOO-004 become part of `events-bot-new/main`. The two independent Main runtime callers, FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma), can consume the same canonical client implementation without duplicating or separately rebasing the provider PR.
