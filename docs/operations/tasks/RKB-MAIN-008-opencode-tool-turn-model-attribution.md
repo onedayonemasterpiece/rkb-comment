@@ -123,3 +123,18 @@ After a fresh exact-head/ownership check, create the isolated handoff, implement
 - **Decision:** retain `VERIFY`; do not mark DONE or downgrade to BLOCKED. The exact fake-CLI callback/context regression has still not run in an already-supported OpenCode v2.7.0 runtime. Prior offline matcher regression remains `1 passed / 2 deselected` (operation `op_f125909cee4304309366ff85`); it does not prove runtime callback behavior. No tests were run in this window.
 - **Safety / changes:** no source/test/PR changes; no install, service creation/restart, provider/model request, credential/config read, Kaggle operation, Notebook/kernel write, SQL/DB/Dataset/VK mutation, merge, deployment, or handoff/worktree access. No registry lifecycle transition.
 - **Next discriminator:** only when an already-authorized existing route exposes a verified OpenCode v2.7.0 plugin runtime, execute the exact candidate's fake-CLI callback/context regression with zero provider requests. Until then preserve this runtime capability as UNKNOWN and do not repeat catalogue/service-list checks or create a new runtime.
+
+
+## 2026-12-31T14:18Z — current scoped OpenCode runtime registration recheck
+
+**Window task claim:** RKB-MAIN-008 bounded read-only verification, Slack claim `1798726728.468799` in thread `C0C8RT9JB2P` / root `1798468236.395289`. This claim covers only the exact remaining packet discriminator: whether the already-supported OpenCode v2.7.0 plugin callback runtime is currently registered for canonical DevCoveer project `rkb-comment`.
+
+**Fresh host-probe evidence (all read-only; UTC timestamps from the provider):**
+- At `2026-12-31T14:18:00.638611Z`, `runtime(opencode)` returned `target_denied: runtime is not registered`.
+- At `2026-12-31T14:18:00.639092Z`, `runtime_file(opencode)` returned `target_denied: runtime file is not registered`.
+- The generic systemd `service_list` did show `opencode-devcoveer.service` as active/running. That is not registration or permission to inspect/use it: exact `service(opencode-devcoveer.service)`, `process_tree(opencode-devcoveer.service)`, and `listeners(opencode-devcoveer.service)` were each denied at `2026-12-31T14:18:26Z` with `target_denied: service is not registered`.
+- The authoritative scoped `inventory` at `2026-12-31T14:18:54.881275Z` completed and returned empty arrays for `services`, `logs`, `roots`, `health`, `runtimes`, `runtime_files`, `host_files`, and `config_presence`.
+
+**Interpretation / strongest counterargument:** a systemd unit is visible as active, but the canonical project's registration inventory exposes no authorized service/runtime target, and all exact detail routes are denied. A process listing or connected model catalogue cannot substitute for a registered OpenCode v2.7.0 plugin runtime. The callback regression therefore remains non-executable through supported project/host routes. No attempt was made to bypass registration, inspect another project, install/start/register a runtime, call a model/provider, access credentials, or issue a Kaggle/Main operation.
+
+**Disposition:** keep `RKB-MAIN-008` in `VERIFY`. No source path, branch, PR, Notebook or runtime changed; no test ran and no product acceptance was produced. Reactivate only when an already-authorized route for the exact supported OpenCode v2.7.0 plugin runtime is registered and inspectable under the canonical RKB project. This is an exact capability boundary for this VERIFY task, not a blocker for independent active P0 producers such as MAIN-009 and FIOO-014.
