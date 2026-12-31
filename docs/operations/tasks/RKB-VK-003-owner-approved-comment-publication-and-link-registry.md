@@ -69,9 +69,9 @@ Abstained/skipped/failed rows remain visible with reason and do not receive a pu
 
 ## Scheduled production operation
 
-Use the existing project/Kaggle monitor scheduling mechanism. Configure and verify **multiple normal source-sweep cycles per day** against the accepted expanding source set. Do not add a new queue, daemon, worker fleet, timer service or second runtime. Each run is idempotent and checkpoints acquisition so a restart or missed schedule does not create duplicate posts/comments or silently lose backlog. A missed/failed run is surfaced in the operational report; later runs resume from the accepted checkpoint.
+**Schedule status at packet creation: UNKNOWN** — repository search has not established the exact current schedule configuration or its authoritative owner/platform surface. First inspect the selected platform's supported scheduling capability and the current monitor configuration. Reuse an existing supported scheduler when present; if no schedule is configured, apply the smallest native schedule configuration available for the selected Main runtime so it performs **multiple normal source-sweep cycles per day**. Do not add a custom queue, daemon, worker fleet, timer service or second runtime. Each run is idempotent and checkpoints acquisition so restart/missed schedule does not create duplicate posts/comments or silently lose backlog. A missed/failed run is surfaced in the operational report; later runs resume from the accepted checkpoint.
 
-The schedule, last successful cycle, next scheduled cycle, exact kernel/Notebook SHA and current output/checkpoint identities must be inspectable. Do not invent or hardcode exact run times in this packet; use the existing supported scheduler configuration and record the selected actual cadence when enabled.
+The configured cadence, scheduler identity/configuration, last successful cycle, next scheduled cycle, exact kernel/Notebook SHA and output/checkpoint identities must be inspectable. Do not invent or hardcode exact wall-clock times in this packet; record the actual selected supported cadence at enablement. If the platform cannot schedule the Main runtime multiple times per day, record the exact limitation and propose the least-complex supported alternative within the same product runtime; do not quietly substitute an external unowned service.
 
 ## Runtime and safety
 
