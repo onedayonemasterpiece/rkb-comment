@@ -8246,3 +8246,32 @@ Main kernel `154177798` was read-only checked through the official Kaggle CLI: e
 **Other P0 reconciliation:** current registry records `RKB-MAIN-011=DONE` on the existing PR #12 merge and exact candidate blob equivalence; the post-merge repeat test is explicitly waived, not represented as a second PASS. Its runtime callback acceptance remains separate (`MAIN-008=VERIFY`, `MAIN-010` downstream). `OPS-002` and `FIOO-013` still have their own distinct outcome-unknown Source Handoff operations; do not conflate or reread them here. FIOO-009 still forbids standalone catalogue probes and awaits the next naturally justified value-bearing Main cycle.
 
 Hypothesis: current core bottleneck is the unresolved Source Handoff capability state preventing isolated Notebook work; the integrated PG/CLI component itself is already present and Main PG startup succeeds. Strongest counterargument: the stage failure may have been caused by a missing local base object; the subsequent read-only `git_fetch origin/main` removes that known precondition but, without a new authoritative operation result, does not prove the old stage outcome or permit retry. Cheapest discriminator: a new recovery receipt/state transition that determines the exact operation and explicitly changes the side-effect safety state. Until then, preserve all workspaces and continue only disjoint safe tasks. Full product outcome and goal remain open.
+
+---
+
+## 2026-12-31 — RKB-MAIN-011 accepted by tested-slice equivalence; post-merge duplicate test waived
+
+**Owner decision:** do not require a second execution merely because a merge happened. Require evidence that the tested input/dependency closure is unchanged; run again only when integration changes that closure, its environment/contract, or repository policy requires final-tree CI.
+
+### MAIN-011 evidence and disposition
+
+- PR #12 (onedayonemasterpiece/rkb-comment) merged normally. Existing merge receipt: Direct Ops operation op_e9019e13721c14407a4ba1fd; expected PR head 4599a96a5b490adf0c3464288b2220b2ca00b912; merge commit 47be4e85fd6509bba42bf60a9dd989403e572732; merged 2026-12-31T11:37:00Z; GitHub confirms merged=true.
+- Focused pre-merge attribution-only offline regression passed on exact candidate 4599a96a5b490adf0c3464288b2220b2ca00b912: **1 passed / 2 deselected**, DevCoveer operation op_3451d11a3be4b321940ba98f. Do not misstate this as a post-merge execution.
+- Canonical-main readback anchor d7f1f131844d246df35fd4097f59eba22b7ae221 is 31 commits ahead / 0 behind the merge SHA; GitHub compare confirms merge SHA is an ancestor.
+- Exact blobs read independently from the candidate, merge commit and canonical-main readback anchor:
+  - .opencode/plugins/rkb-search/index.ts — d13dd723d590716581aaddb0da46203a88920e74
+  - tests/fixtures/rkb_search_konigsberg.json — 5ac914f61375b57f5e99d53fb587db961ed3ed9e
+  - tests/opencode/test_rkb_search_plugin_v2.py — 86b2a3ea5032896b31f7d8894556d78f697429b2
+- The production plugin, test and fixture blobs are byte-identical across those refs. The selected no-provider attribution unit test directly extracts and executes the attribution function from that plugin and uses only its test-local messages/CLI stub; no provider/runtime/Main/Kaggle action is involved. No relevant test input changed at merge.
+- **Post-merge test was NOT RUN.** It is explicitly waived on the verified input-closure equivalence, not labelled PASS. Re-run if any relevant plugin/test/fixture/import/config/dependency/runtime input changes, conflict resolution modifies the slice, or policy requires final-merge-tree CI.
+- RKB-MAIN-011 is **DONE**. Task packet, canonical registry and first Handoff override were updated. Attempt #4 job e29d2d2e-7428-4f70-afd7-48f0998871bf remains superseded and must not start/continue. Old staging operations with SourceHandoffError/outcome_unknown remain historical attempt-level UNKNOWN; they no longer block this already-merged source task.
+- RKB-MAIN-008 remains VERIFY for its separate runtime/callback acceptance. RKB-MAIN-010 remains a separate Main same-turn/runtime outcome. This closeout does not claim either one completed and makes no Main runtime, provider, Kaggle, Notebook, database, Dataset or VK change.
+
+### Cross-repository test/merge policy correction
+
+- Every code change still runs its focused distinguishing tests on the exact candidate before integration, plus mandatory repository checks.
+- After merge, verify candidate ancestry and hashes for the relevant test-input/dependency closure. Inherit the existing PASS without rerunning only when the closure is byte-identical and policy permits; record it as inherited evidence and explicitly state that no post-merge execution occurred.
+- Re-run when relevant source/tests/fixtures/config/generated inputs/dependencies/environment change, integration resolves a conflict manually, the candidate is not the merged ancestor, or branch policy/CI requires checks on the final tree.
+- Group broad cross-component regressions at meaningful integration checkpoints, after shared contract/dependency changes and before release/product acceptance. Do not defer targeted tests; do not rerun an unchanged narrow test after every small merge solely to create another receipt.
+- This policy was added to docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md and the relevant repo-goal prompts. RKB rkb-comments no longer contains the contradictory blanket “verify merged main/blobs and rerun test” instruction; rkb-comments-tasks reads the updated lifecycle document as a mandatory input. Goal Memory MCP, VK Afisha recovery, RKB import/PG and the paused Hippel repo goal received the same scoped rule. Goal intervals, lane IDs and enabled/paused states were preserved. Research-only goals were not changed.
+- No new regression suite, timer, queue, gate or coordination mechanism was created.
