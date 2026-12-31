@@ -6,7 +6,7 @@
 **Priority:** P0  
 **Status:** DRAFT — wait for FIOO-016's two-file handler integration and a source-backed safe Live controller/Main runtime path.  
 **Role sponsor:** FIOO  
-**Dependencies:** RKB-MAIN-009 (Main Dataset/PostgreSQL/shared CLI); RKB-FIOO-006 (selected Live architecture); RKB-FIOO-007 (accepted mock handler); RKB-FIOO-016 (handler/test integrated on main); RKB-FIOO-005 (standard-provider topology; Live WebSocket path must be separately qualified).  
+**Dependencies:** RKB-MAIN-009 (Main Dataset/PostgreSQL/shared CLI); RKB-FIOO-006 (selected Live architecture); RKB-FIOO-007 (accepted mock handler); RKB-FIOO-016 (handler/test integrated on main); RKB-FIOO-017 (validated final modality/time usage receipt producer); RKB-FIOO-005 (standard-provider topology; Live WebSocket path must be separately qualified).  
 **Target:** Main Kaggle kernel `154177798`, latest attached Dataset; no separate Live runtime or bridge.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -21,6 +21,8 @@ For one natural fresh post from the ordinary monitor/crawler feed, Gemini Live a
 Use the selected `gemini-live-1` model through Live Interactions API `v1beta` over WebSocket. Use discrete text input, native `function_call` / matching `function_result`, final model transcript extraction, `interaction.status_update=idle` → `session.complete()` → `interaction.completed`, then the SDK-supported `detach()` lifecycle. No microphone PCM. Discard audio output without recording/playing it, while accounting for actual billed audio/transcription usage.
 
 Every RKB CLI call uses the exact three-field JSONL object `query`, `source_ids`, `invocation_id`; the generated invocation UUID is distinct from the Live `call_id`. Preserve exact matching responses and evidence tuples. A screening decision cannot cite a source/passage/locator absent from the returned CLI result.
+
+The FIOO-017 helper exposes the final cumulative `interaction.completed.usage` fields for this task's exact interaction. Consume that receipt without adding `usage_update` deltas. FIOO-015 still owns proof that the existing shared controller can account the complete reported modality/time billing basis; the supporting helper does not establish eligibility, cost or controller acceptance. Missing usage or unaccounted billable dimensions remain UNKNOWN and must not be coerced to zero.
 
 ## Hard admission and runtime gates
 
