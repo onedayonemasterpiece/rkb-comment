@@ -1132,3 +1132,23 @@ The executor's saved prompt already contained the explicit ownership gate: verif
 This window encountered the still-unresolved earlier operation IDs and a new Main staging operation `op_04fdb8d81f7938059a55e837` with `SourceHandoffError/outcome_unknown`; no selector/workspace was returned. It explicitly preserved the current owner boundary and reported **no repeated status polling or request-key replay**. The first read of the new operation is permitted by the changed rule; the old already-reconciled IDs were carried forward without another unchanged recovery sequence. No retry, duplicate side effect, child dispatch, code/test/merge, or product gate removal occurred. This is one conforming decision exposure, not proof of improvement or a reason to close the experiment.
 
 Continue until at least three completed post-change windows and three qualifying exposures are observed. Retain the change only if the no-reread behavior persists without suppressing genuinely new recovery/owner evidence or creating unsafe retries / false terminal claims. If qualifying exposures do not occur, mark INCONCLUSIVE. No second prompt change is authorized by this one observation.
+
+## SIG-013 — unconditional post-merge rerun treated as mandatory task acceptance
+
+**Status:** SINGLE-CASE PROCESS SIGNAL; **not confirmed systemic**. Owner-directed evidence-based correction APPLIED; prevalence and behavioral improvement remain UNKNOWN.
+**Observed:** 2026-12-31.
+**Affected task:** RKB-MAIN-011; related execution guidance in RKB repo-goals.
+
+The task packet required a second execution of the no-provider attribution unit test after merge, despite a passing pre-merge candidate receipt (1 passed / 2 deselected, operation op_3451d11a3be4b321940ba98f) and exact equality of the exercised production plugin, test and fixture blobs across candidate 4599a96a5b490adf0c3464288b2220b2ca00b912, merge commit 47be4e85fd6509bba42bf60a9dd989403e572732 and canonical-main readback anchor d7f1f131844d246df35fd4097f59eba22b7ae221. The merge is an ancestor of that main anchor. No post-merge test was run.
+
+The pre-existing requirement therefore demanded another operation without a changed test-input closure. This kept MAIN-011 marked BLOCKED after its source had already merged and its focused regression had passed. The strongest counterargument is valid in a different case: merge conflict resolution, changed dependencies/configuration/environment or required final-tree CI can invalidate candidate evidence. The problem was not post-merge verification itself, but treating it as unconditional.
+
+**Owner-directed decision:** accept MAIN-011 as DONE using the original PASS plus merge ancestry and exact relevant-blob equality. Record the post-merge run as NOT RUN / WAIVED, never as PASS. Preserve the separation from MAIN-008 runtime verification and MAIN-010 live Main same-turn acceptance.
+
+**Correction applied:**
+- Added the test-input/dependency-closure rule to docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md.
+- Removed the contradictory blanket “verify merged main/blobs and rerun test” wording from the rkb-comments goal.
+- Applied the scoped rule to the other repo-execution goals; rkb-comments-tasks consumes the updated lifecycle document as a mandatory input. Goal/lane IDs, intervals and enabled/paused states were preserved.
+- Broad regression is grouped at meaningful integration/release checkpoints; focused tests remain required on each exact candidate before integration. Re-run after merge only when relevant closure/environment changes or policy requires final-tree CI.
+
+**Evaluation boundary:** this single instance does not establish a general recurring failure or prove the prompt changes improved throughput. Future reviews should inspect exact task/test inputs and actual receipts; count a hash-equivalence acceptance as evidence only when closure and policy are independently verified. Monitor subsequent repo-goal windows for unnecessary duplicate test runs and for any missed required final-tree check. Do not invent a three-window behavioral success claim from this one case.
