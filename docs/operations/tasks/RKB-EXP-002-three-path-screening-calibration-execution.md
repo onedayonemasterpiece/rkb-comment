@@ -1,4 +1,4 @@
-## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of the retired INT-001 and single-registry atomic split — one task per live caller
+## OWNER DIRECTIVE — 2026-12-31 — INT-001 retirement, single registry and one task per live caller
 
 The paired calibration task is an experiment on the same validated corpus, not an integration parent. It begins only after the corpus/label artefacts are pinned, the accepted PG Lab data plane has been ported into Main by MAIN-009, and each independent caller task has already proved its own same-turn return. MAIN-010, FIOO-010 and FIOO-011 remain separate caller deliverables and their receipts must not be collapsed into a combined acceptance. This task does not dispatch, repair or hold those caller implementations.
 
