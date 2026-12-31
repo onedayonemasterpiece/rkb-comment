@@ -168,7 +168,7 @@ A window that only inventories branches is progress, not DONE. Continue the same
   - #4 / `chatgpt/rkb-search-real-fixtures-20261229` @ `482dc5711c75fb656b4358cbe21eb888ca07e746`: unique fixture/test history not proven identical to accepted fixture; preserve.
   - #5 / `chatgpt/rkb-pg-cli-transfer-20261229` @ `dbf112ca61b804930bc3572576d4eeac0d664914`: old transfer PR closed; exact CLI/test blobs overlap the no-PR transfer ref below; preserve.
   - #7 / `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` @ `fade449786267f5f3a89d6b2dc627755f3076991`: closed as rejected Python MCP prototype; only old fixture/contract material is reusable, not MCP server/stdio integration; preserve.
-- Four feature refs with no open PR and exact disposition:
+- Two feature refs with no open PR and exact disposition:
   - `chatgpt/rkb-opencode-native-v2-kaggle-20261229` @ `651c6f46b4d8a9a1ae581b0047c80224d24f863c`: exact M004 plugin/test/fixture blobs match the accepted PR #12 base; KEEP for MAIN-010 read-only source/integration chain.
   - `chatgpt/rkb-pg-cli-source-transfer-20261229` @ `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf`: source/test blobs overlap closed PR #5 transfer candidate; older transfer is superseded by PG-006 and integration remains MAIN-009-owned; retain provenance.
   - Other refs are the feature branches listed above, each linked to its PR disposition.
