@@ -8302,3 +8302,8 @@ Hypothesis: current core bottleneck is the unresolved Source Handoff capability 
 
 **Next action**
 - Observe exact Launcher job 7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78; no repeated start. When chat/model start is confirmed, require the child's explicit RKB-MAIN-009 task claim in the canonical Slack thread before transitioning to IN_PROGRESS. The child must inspect/pull the current Main Notebook in the exact handoff, minimally wire the already accepted shared CLI, run the focused distinguishing regression, then execute only a genuinely changed official Main Kaggle push/run and prove three same-run RU/DE/EN real-passage responses with source/page locators and provenance. Product goal_done=false.
+
+
+### RKB-MAIN-009 dispatch transition — model started, task claim pending (2026-12-31)
+
+Launcher exact readback at 2026-12-31T13:16:21.871Z: job 7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78 is sent; model_status=started; execution=started; chat 6b365597-10bc-83eb-b03a-a3937c2db276. The active Slack thread was read from the last Global Driver heartbeat through current replies; no child RKB-MAIN-009 task claim is present yet. A separate PG Steward window claimed only that role at Slack ts 1798722965.776709 and explicitly left the Global Driver/Main write slot with this window. Registry remains DISPATCHED; no IN_PROGRESS transition until the child's own task claim. No new job or Main side effect is authorized by this status alone.
