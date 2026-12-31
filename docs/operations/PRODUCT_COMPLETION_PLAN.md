@@ -1,5 +1,17 @@
 # RKB Comments — product completion plan
 
+## CURRENT OWNER CLARIFICATION — 2026-12-31 — one-time commissioning, then autonomous scheduled production
+
+This directive supersedes any wording below that turns owner review into an indefinite per-pair approval workflow or treats every generated comment as requiring a human click.
+
+**The product is an autonomous historical-post reading and comment-writing pipeline.** During commissioning only, the live POST→COMMENT-DRAFT pairs are shown to the owner to validate quality and debug the machine. The owner checks that comments are clear, well-written, specific, factually grounded, useful, and genuinely add historical context to each post. The team fixes demonstrated defects over several real monitoring iterations. This is a finite system-level acceptance phase, not permanent moderation.
+
+After one explicit owner acceptance that the pipeline works successfully and one-time enablement of production mode, the product runs unattended on the existing schedule several times per day. Each run acquires fresh posts from the configured and expanding set of real public VK sources, screens them, queries the shared RKB evidence path, writes a useful grounded comment under each eligible post, and persists the resulting **POST→PUBLISHED COMMENT** pair. The report includes the actual VK comment ID and a verified direct clickable URL. The owner receives operational reports; the owner does not approve each post/comment or each run.
+
+The 30–50-post EXP-004/003 sample and EXP-002 four-caller calibration are a separate screening benchmark and do not define or cap the operational pair corpus. The operational corpus is the continuously accumulating stream from the real crawler. Before the one-time go-live gate, VK writes remain zero. After enablement, unattended writes are permitted only under the accepted automated quality/grounding/idempotency/rate-limit policy. No reply generation is required.
+
+
+
 ## CURRENT OWNER DIRECTIVE — 2026-12-31 — four inference callers and owner-reviewed draft-pair phase
 
 This directive supersedes every older statement below that describes only three required screening callers, makes Gemini Live optional, or excludes comment-draft generation from RKB Comments.
@@ -89,12 +101,13 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
 | G3 — Main data-plane port | Reuse PG-001 v23 and exact PG-006/008 source/test evidence; place the same Dataset/read-only PostgreSQL/shared-CLI path in Main 154177798. Run the three already-proven RU/DE/EN queries in Main and read back actual passages/source/pages. Preserve the truthful partial-recall flag. | PG-001 + PG-006 + PG-008 → MAIN-009; no reimplementation of the accepted components |
 | G4 — Four native screening inference turns | OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live each independently use the same Main-local CLI and receive actual Dataset-backed evidence in their own same model turn. Reuse MAIN-004/008 for OpenCode; FIOO-003/013/014 for standard Gemini/Gemma; FIOO-006/007 for the Live Interactions contract/adapter. FIOO-010/011/015 separately prove their own Main import, controller authorization/accounting and live same-turn result. | MAIN-009 → MAIN-010; MAIN-009 + FIOO-005/013/014 → FIOO-010 and FIOO-011; MAIN-009 + FIOO-006/007 → FIOO-015. All four callers have separate receipts. |
-| G5 — Live real-source acquisition and positive screening | Every normal monitoring cycle continues polling the expanding configured set of real public VK profiles/communities. Fresh originals are captured with exact source/page/post identity; filtering and four-caller screening are applied; only positive candidates with directly useful, real RKB evidence enter the positive registry. Negative/uncertain/unavailable cases remain in audit. This stream is not capped at 30–50 posts or one hardcoded community. | Existing Main monitor/crawler/source-expansion path + MAIN-009 + MAIN-010/FIOO-010/FIOO-011/FIOO-015 → SCREEN-001. |
-| G6 — Owner-reviewable live comment pairs | For every eligible positive post where RKB evidence adds meaningful context, Gemini Live generates one supplemental comment draft. Persist the exact source-derived POST→COMMENT-DRAFT pair with full evidence and model provenance; no replies and no publication. | SCREEN-001 + FIOO-015 → LIVE-001 generation → DRAFT-002 pair-list persistence. |
-| G7 — Iterative owner-supervised debugging | Owner reviews the actual live pair stream from real monitoring cycles, records per-pair approve/revise/reject/abstain feedback, and the team fixes demonstrated defects across successive iterations. This pair stream itself is the real owner-review corpus; no fixed 30–50 precondition. Owner sign-off is explicit. | LIVE-001 + DRAFT-002 → DRAFT-003; owner acceptance on real pairs gates publication. |
-| G8 — Owner-approved VK comment publication | After DRAFT-003 owner acceptance and owner enabling the publication phase, write each approved comment under its exact VK post; persist comment ID, permalink/URL, timestamp, text hash and write receipt; show the same pair with a clickable link to the live comment. Idempotent retries must not duplicate comments. | DRAFT-003 + EXP-002 four-caller calibration + explicit owner publish enablement → VK-003. No publication before the gate. |
-| G9 — Optional comment-context extension | Only when enabled: positive registry rows may trigger authorized read-only comment/nested-reply reads. This is distinct from writing the product's own approved supplemental comment. | VK-001 → VK-002; optional. |
-| G10 — Repeatable production product | At least two sequential normal Main cycles over the expanding real source set; fresh same-run outputs/checkpoints; four caller outcomes; positive registry; owner-review pair list; explicit owner approval; successful gated comment writes with stable VK comment IDs/URLs and no duplicates; correct denominators and metrics. | PROD-001 consumes SCREEN-001, LIVE-001, DRAFT-002/003 and VK-003 after its gate. |
+| G5 — Live source acquisition and screening | Every normal run polls the configured, expanding set of real public VK profiles/communities. Fresh originals are captured with native source/page/post identity; filtering and four-caller screening apply; only positive posts with useful real RKB evidence become eligible. The stream is continuous across runs and is not capped at one community or 30–50 posts. | Existing Main monitor/crawler/source-expansion + MAIN-009 + MAIN-010/FIOO-010/FIOO-011/FIOO-015 → SCREEN-001. |
+| G6 — Comment generation and commissioning demonstration | Gemini Live generates grounded, useful, genuinely complementary historical comments for eligible posts. During commissioning, persist/display exact POST→COMMENT-DRAFT pairs and quality/evidence receipts for the owner to inspect. | SCREEN-001 + FIOO-015 → LIVE-001 → DRAFT-002. |
+| G7 — Finite pipeline commissioning | Across several real monitoring iterations, the owner evaluates clarity, writing quality, specificity, factual grounding, usefulness and complementarity. Fix demonstrated prompt/model/grounding/correlation/persistence defects. One explicit pipeline-level owner acceptance enables production mode; no per-pair approvals continue after go-live. | LIVE-001 + DRAFT-002 → DRAFT-003; this is a finite commissioning gate, not a permanent manual workflow. |
+| G8 — Autonomous scheduled publication | After the one-time DRAFT-003 go-live gate, each eligible comment is automatically written under its exact post during normal scheduled runs. Store confirmed comment ID, verified clickable URL, timestamp, text hash and idempotent write receipt on the same pair record. | DRAFT-003 + EXP-002 quality gate + one-time owner enablement → VK-003. |
+| G9 — Scheduled unattended operation and reporting | Reuse the existing scheduler to run multiple source sweeps per day. Each cycle resumes from the existing checkpoint, publishes eligible comments autonomously, and emits a durable operational report containing POST→PUBLISHED COMMENT links plus counts, abstentions, failures, latency and usage/cost. No owner approval per item/run. | VK-003 + existing Main scheduler/checkpoint → PROD-001. |
+| G10 — Optional read-only comment-context extension | Only when separately enabled, positive registry rows may trigger authorized reads of existing comments/nested replies. This is not required for writing the pipeline's own supplemental comments. | VK-001 → VK-002; optional. |
+| G11 — Repeatable autonomous product | At least two sequential normal Main cycles on the expanding source set; four accepted screening callers; useful-evidence screening; quality-accepted comment generation; one-time commissioning/go-live receipt; multiple scheduled runs per day; durable POST→PUBLISHED COMMENT reports with real clickable URLs; accurate metrics and no duplicate comments. | PROD-001 consumes SCREEN-001, LIVE-001, DRAFT-002/003, VK-003 and existing scheduler evidence. |
 
 
 
@@ -139,38 +152,38 @@ MAIN RUNTIME INTEGRATION
           each uses existing client/handler/controller and shared CLI;
           zero-cost guarded send only; no provider probes or paid inference.
 
-LIVE PRODUCT PATH — REAL SOURCE STREAM (not a fixed sample)
-  Existing Main monitor/crawler polls its expanding configured set of public profiles
-  and communities, preserving native source, page, wall and post identity.
-       -> SCREEN-001: filter + four independent screening callers + real RKB evidence;
-          only posts with useful RKB support become positive candidates
-       -> LIVE-001: Gemini Live creates one grounded supplemental comment draft
-          for each eligible post where the source can add real context
-       -> DRAFT-002: durable, idempotent POST -> COMMENT-DRAFT pair list
-          (this accumulating live pair list is the owner-review corpus)
-       -> DRAFT-003: owner reviews real pairs over several iterations; team fixes
-          demonstrated defects; explicit owner acceptance is required
-       -> VK-003: gated publishing of owner-approved comments under exact VK posts;
-          save actual comment IDs/URLs into the same pair registry
-       -> PROD-001: repeatable Main cycles, pairs, publication links and no duplicates
+LIVE AUTONOMOUS PRODUCT PATH — FRESH REAL SOURCES
+  Existing Main monitor/crawler + expanding source registry:
+       scheduled several times per day using the existing scheduler
+       -> acquire fresh originals, preserve source/page/wall/post identity
+       -> SCREEN-001: filter + four independent screening callers
+       -> only posts with real, useful RKB historical evidence qualify
+       -> LIVE-001: Gemini Live writes a clear, specific, grounded, useful
+          supplementary historical comment for each eligible post
+       -> DRAFT-002: persist commissioning POST -> COMMENT-DRAFT pairs
+       -> DRAFT-003: finite multi-iteration owner validation of the pipeline
+          (system-level quality acceptance, not per-pair approval)
+       -> one-time owner acceptance + production-mode enablement
+       -> VK-003: unattended scheduled comment publication under accepted
+          quality/grounding/idempotency/rate-limit policy
+       -> DRAFT-002/PROD-001 report POST -> PUBLISHED COMMENT pairs with
+          actual comment IDs and verified clickable URLs
+       -> continue scheduled source sweeps several times per day without
+          waiting for owner approval of individual items or runs
 
-PARALLEL SCREENING BENCHMARK (not the operational pair corpus)
-  EXP-004: bounded 30-50 consecutive real originals from the ordinary monitor
-       -> EXP-003: validate native identity, text, sequence and all dispositions
-       -> EXP-005: two independent blind labels + adjudication, pinned to sample SHA
+PARALLEL SCREENING BENCHMARK — SEPARATE FROM THE OPERATIONAL PAIR STREAM
+  EXP-004: bounded 30–50 real originals from ordinary monitor acquisition
+       -> EXP-003: validate native identity, text, sequence and dispositions
+       -> EXP-005: independent blind labels and adjudication
   EXP-001 + EXP-007: four-caller paired evaluation protocol
-       -> EXP-002: paired comparison of four screening callers, recall, false negatives,
-          abstention, evidence fidelity, latency and controller-accounted cost
-  EXP-002 is an evaluation/pre-publication quality gate; it does not cap the live
-  monitoring stream or block creation of the first real owner-review pairs.
+       -> EXP-002: compare all four screening callers on that benchmark sample
+  This benchmark provides screening-quality evidence. It does not cap or
+  block the live operational POST→COMMENT-DRAFT stream or scheduled operation.
 
 OPTIONAL ONLY
-  VK-001 -> VK-002: authorized read-only comment context for positive registry rows;
-                    separate from the product's own approved comment write
-  METRIC-002 / TUNE-001: only on newly demonstrated field-level defect / bottleneck
-  METRIC-002 / TUNE-001: only if a new exact field-level defect / measured bottleneck
-                         is independently demonstrated; otherwise retain NO_CHANGE
-```
+  VK-001 -> VK-002: authorized read-only comment/thread context for positive posts;
+                    separate from the product's own comment writes
+  METRIC-002 / TUNE-001: only on newly demonstrated field-level defect / bottleneck```
 
 The arrows above express only technical prerequisites between deliverables. They are not a second task index. The active status, owner, priority, task packet, exact dependency row and selection order for every task are held only in `IMPLEMENTATION_TASKS.md`. Independent caller and corpus tasks do not wait for an umbrella integration status. The Main Notebook is a shared write resource and must be serialized: one task-specific writer at a time, without converting serialization into a product dependency on another task's acceptance.
 
@@ -203,7 +216,7 @@ There is no task register in this plan. The single canonical task registry is [`
 
 ## Invariants
 
-One final production runtime, default target Main kernel 154177798; one Dataset-backed read-only PostgreSQL data plane; one provider-neutral RKB CLI; four required screening callers. The crawler keeps acquiring fresh originals from an expanding configured set of real public VK sources. Positive posts with useful real RKB evidence generate one Gemini Live supplemental-comment draft; the accumulating POST→COMMENT-DRAFT list is the operational owner-review corpus. DRAFT-003 requires repeated owner-supervised real-pair debugging and explicit acceptance. After that gate, VK-003 publishes only approved comments and persists the actual VK comment ID and clickable URL in the same pair registry. No reply drafts. Before owner acceptance VK writes=0; after the gated phase, only approved comment writes are allowed. DB writes=0, raw secrets exposed=0. No permanent second data plane, bridge, MCP/HTTP/socket transport, second DB/CLI/controller, queue, daemon or service.
+One final production runtime, default target Main kernel 154177798; one Dataset-backed read-only PostgreSQL data plane; one provider-neutral RKB CLI; four mandatory screening callers: OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live. The crawler acquires fresh posts from the configured and expanding set of real public VK sources on the existing schedule several times per day. Positive posts qualify for a comment only when actual RKB evidence contains useful historical information that can supplement the exact post. Gemini Live produces a clear, well-written, specific, factual, justified, useful and complementary comment. Commissioning initially demonstrates live POST→COMMENT-DRAFT pairs; several real iterations and one explicit pipeline-level owner acceptance transition the system to autonomous production. After go-live, the system writes eligible comments without per-pair/per-cycle approval and reports POST→PUBLISHED COMMENT pairs with actual VK comment IDs and verified clickable URLs. The 30–50 EXP sample is a separate screening benchmark. No reply generation. DB/Dataset writes=0, raw secrets exposed=0. Existing rate limits, idempotency, exact post association and uncertain-write reconciliation are mandatory. No permanent second data plane, bridge, MCP/HTTP/socket transport, second DB/CLI/controller, queue, daemon or service.
 
 ## Dispatch and completion
 
@@ -211,7 +224,7 @@ One final production runtime, default target Main kernel 154177798; one Dataset-
 - METRIC-001 is NO_CHANGE: accepted v37 raw JSON and Notebook source were directly re-read/hash-verified, v38 terminal evidence is supplementary, and the candidate→audit join plus logical/physical denominators are reconciled. Exact expired-claim row identities remain UNKNOWN under the protected `secret_path` boundary; G1 explicitly preserves such protected facts as UNKNOWN. No unchanged Kaggle run is authorized.
 - TUNE-001 remains DRAFT: METRIC-001 found no demonstrated parameter bottleneck. Reopen only if new measured evidence supports a falsifiable treatment/control hypothesis.
 - When TUNE-001 or another implementation packet becomes READY, use the mandatory immediate task-specific Launcher start on desktop/Маяк in that same window. No future-dated preclaims or self-execution substitution.
-- Product completion requires PROD-001's actual two-cycle run and independent readback in Main, four screening callers, real monitor-derived pair-list outputs, explicit owner approval of iterative real-pair debugging, and VK-003's idempotent publication registry with exact comment IDs/URLs for approved pairs. Task count, stale output, mocks, PRs or provider status are not completion.
+- Product completion requires PROD-001's actual two-cycle Main acceptance, all four screening callers, real monitor-derived POST→COMMENT pairs, one-time owner acceptance of the pipeline after several commissioning iterations, autonomous scheduled runs multiple times per day, and VK-003's idempotent POST→PUBLISHED COMMENT report with exact comment IDs/verified clickable URLs. There is no per-pair or per-run owner approval in the production operating model. Task count, stale output, mocks, PRs or provider status are not completion.
 
 
 ## 2026-12-30 — explicit blind gold-label producer in G5
