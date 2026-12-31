@@ -1,5 +1,17 @@
 CURRENT OVERRIDE — 2026-12-31 — SIG-011 narrowed: preserve the unknown attempt, do not freeze independent work
 
+**Latest window state — 2026-12-31 — recurring window/job 6dba93f6-cd58-4e7f-8f66-9f60a5b7865d**
+
+- TASK mode; Global Driver only, claimed in Slack at 1798722394.609589. PG Steward, FIOO and FQO were independently observed relinquished and not taken. The previous Main-009 child 26e4209a-77e9-423a-824d-8d1473c32a80 is terminal blocked; its old handoff src_68bd3f364c933be62ff20e15 remains preserved.
+- Main 154177798 last known inner run rkb-vk-monitor-20261231T003719Z is terminal COMPLETE; Dataset PostgreSQL 17.11 read-only worked (83 inventory rows, zero DB/Dataset mutations), but 0 planned RKB queries, 0 CLI searches, 0 native calls and 0 candidates. Main value-bearing acceptance remains open.
+- Canonical main contains the accepted shared CLI/test/fixture blobs: CLI 236dd52263ee7f2faa41af77bc7b4e9696f7ca3f; test dbc57d1838538b8346dc7a5f5f52b9e06da59c95; fixture 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73. No CLI reintegration or PG bootstrap rebuild is needed.
+- First fresh but unused handoff src_bd8c8e863b7547398b23379c from base 5f30664b878933fafc9bcb7e3fc04d78813418c0 was preserved untouched after its staging result; registry writes had advanced main between fetch and stage.
+- The active attempt uses request_id/workspace_key rkb-main009-port-mayak-20261231-1513-6dba93f6-r2, handoff selector handoff:src_7282ae4aca3067193a6dd12e, stage op op_21eb94bf531148ae7525a5cf, exact base 4c1219e6402bcf512ee918f587cf1ac669094a98. Immediate git readback: detached HEAD matches base, clean, no changes, workspace digest 5d1c8995959947316937f2e39b8f8161c61276cd2403ee99ef301a55bceafa17.
+- One child was started on desktop/Маяк: Launcher job 7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78, created 2026-12-31T13:15:20.486Z. Latest task status is claimed / execution=not_started, chat_id absent, zero action events and zero server receipts. It is preloaded locally, not confirmed sent or started. Registry row is DISPATCHED; do not mark IN_PROGRESS without model start and the child's task-specific Slack claim; do not duplicate this job.
+- This window performed no Notebook edits, no Kaggle pull/push/run, no DB/Dataset/VK mutation, no provider request, no PR/merge/deploy. Next action is observe only this exact Launcher job, then the child inspects/pulls the current Main Notebook in the keyed handoff, makes the smallest shared-CLI wiring change, tests it, and performs a changed official Main run with three source-scoped RU/DE/EN real-passage responses. goal_done=false.
+
+---
+
 **RKB-MAIN-009 / Source Handoff recovery**
 - Preserve operation `op_04fdb8d81f7938059a55e837` / request key `auto:17507bffe60940b03a9ff9b94b54bdc3` as `SourceHandoffError/outcome_unknown`. It already received the supported recovery snapshot, exact operation read and complete result readback in window `73299695-208f-41c1-8993-51edd2bd76f8`. Do not replay that key or repeat those same reads solely to restate unchanged evidence.
 - The complete Source Handoff inventory returned 26 entries and no matching handoff; the independent worktree inventory was incomplete, so an unregistered orphan cannot be ruled out. Preserve old handoff `src_68bd3f364c933be62ff20e15` and all of its unique files. Never reset, switch, clean or reuse it.
