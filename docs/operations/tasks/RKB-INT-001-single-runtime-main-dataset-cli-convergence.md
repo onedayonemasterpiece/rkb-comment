@@ -1,3 +1,18 @@
+## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T00:35Z — RKB-INT-001 IN_PROGRESS / Global Driver continuation; Main ACTIVE/UNKNOWN
+
+This addendum supersedes the earlier attempt #10 DISPATCHED/queued header for the current lifecycle only. Preserve every historical attempt and its exact IDs below.
+
+- Parent recurring comments window / Launcher job: `c6c551ba-b79b-45e9-bdbd-60d9ea4627f0`; Global Driver takeover Slack `1798676877.426619`; task claim / CHANGE START `1798677130.293029`; Main status correction `1798677318.993739`.
+- Owner-directed continuation at Slack `1798676166.555129` specified the existing handoff `src_c4564d75bd084a8e02435924` and no second handoff/child job. Attempt #10 job `1b8185ef-e88d-4e77-8a5d-a958d744305d` relinquished before workspace entry at `1798676698.881469`; it made no project changes. This sponsor continuation reuses the already allocated handoff.
+- Canonical registry is now `IN_PROGRESS`, commit `5167ce0049d53549b8f0b57507f24ade8e3bf75b`, blob `690d202f76fccd38cb6c856bd667ecd253ce7d2f`. Previous attempt IDs are preserved.
+- Main `154177798` status read through official Kaggle CLI (project `rkb-comment`, profile `zigomaro`) returned `KernelWorkerStatus.QUEUED` at `2026-12-31T00:32:55.498886Z`. Classify RUN ACTIVE/UNKNOWN. Exact queued operation/run receipt and terminal outputs/checkpoint are uncorrelated; no new push/run/cancel by this window, and no duplicate while queued. Next action is exact queued-run terminal/output/checkpoint reconciliation.
+- Handoff candidate Notebook and release copy: 413,740 B / SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`; metadata 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e66fd5a095f42a0a8ed`, with Dataset `zigomaro/rkb-pg-checkpoints` attached. Embedded CLI SHA-256 `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`, Git blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`; notebook source pins match those exact bytes.
+- Focused tests: timing test SHA-256 `23811d98ae923e8906397f00420cc391caf088a17afc013e1f1bd08902c18be1`; source-pin test SHA-256 `772fd384892212c485fd9d11d3759fb763750eda41c1e69779bfae48e293b481`; operation `op_b5e85a326b5310f30d982ade` exit 0, `2 passed in 0.24s`. Source-pin correction operation `op_67ad9dbcb54d5002561ae09c` exit 0.
+- Existing /42 read-only PG receipt proves Dataset mounted and PostgreSQL 17.11 read-only SQL inventory; its native OpenCode call `c6f81730-4ef6-4973-ae57-024892510898` returned TimeoutError and no passages. Timings are diagnostic only and preserve the 2.0s timeout; no new same-turn real passage has yet been demonstrated.
+- Overall acceptance remains open pending same-run Dataset→read-only PostgreSQL→shared CLI→native OpenCode real passages/source IDs/page locators/provenance and preserved monitor/checkpoint; Gemini/Gemma same-turn proof remains separate FIOO-008. `goal_done=false`.
+
+---
+
 ## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T00:03Z — attempt #10 DISPATCHED/queued; attempt #9 sponsor-accepted diagnostics increment
 
 This addendum supersedes the earlier attempt #9 active-child and attempt #9 queued lifecycle descriptions below. Preserve them as history.
