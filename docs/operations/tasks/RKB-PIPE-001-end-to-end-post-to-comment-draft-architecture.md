@@ -1,3 +1,15 @@
+## CURRENT OWNER PRODUCT OVERRIDE — 2026-12-31 — four callers, historical comment writing, finite commissioning, autonomous production
+
+This packet records an earlier accepted architecture decision; its older scope statements below are historical and are superseded for current product execution by `docs/operations/PRODUCT_COMPLETION_PLAN.md`, `docs/operations/RKB_COMMENTS_FOUR_PATHS_ACCEPTANCE.md`, and the task graph in `IMPLEMENTATION_TASKS.md`.
+
+Current product requirements:
+- Four required screening callers: OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live 1 (Live Interactions v1beta). Gemini Live is not optional.
+- The expanding Main monitor/crawler acquires fresh originals from real public sources. Posts with useful, traceable RKB historical evidence proceed to Gemini Live comment generation.
+- The product generates clear, well-written, specific, factually grounded, justified, useful comments that genuinely supplement the exact post. The live POST→COMMENT-DRAFT stream is the operational owner-review corpus; the fixed 30–50 EXP sample is a separate screening benchmark only.
+- Owner review is finite commissioning across several real monitoring iterations. Fix demonstrated quality defects, obtain one explicit pipeline-level acceptance and enable production mode once. This is not an indefinite per-pair approval workflow.
+- After go-live, the existing scheduler runs multiple source sweeps per day. The pipeline publishes eligible comments autonomously under its accepted automated policy and reports POST→PUBLISHED COMMENT pairs with actual VK comment IDs and verified clickable URLs. No per-pair or per-run approval.
+- During commissioning VK writes=0. After the one-time owner acceptance/enablement, authorized unattended VK comment writes are expected. DB/Dataset writes remain zero. No reply generation.
+
 ## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — candidate registry is the product result; drafting is out of scope
 
 The owner clarified that the in-scope durable output is a registry of original VK **posts** that positively passed screening and have actual RKB evidence for later comment composition. Persist exact native post identity, permalink/full text, source/capture provenance, screening/model outcome, RKB passage/source/document/page locators, excerpts, uncertainty and idempotent persistence. Negative/uncertain/unavailable cases remain in the audit and are not positive registry entries.
