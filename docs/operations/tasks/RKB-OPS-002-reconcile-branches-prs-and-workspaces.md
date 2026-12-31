@@ -4,11 +4,19 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY  
+**Status:** DISPATCHED — Launcher job queued; model execution not yet started.  
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
 **Owner objective:** one-time reconciliation of the accumulated branch/PR/worktree state so the next implementation window can find and continue from the canonical product baseline.
+
+## Launcher dispatch receipt — 2026-12-31
+
+- request_id: `rkb-ops002-branch-reconcile-mayak-20261231-1545-01`
+- job_id: `f670ab03-3367-42f1-ab7f-15e58720c4b2`
+- device: `desktop` / Маяк
+- created_at: `2026-12-31T09:53:15.761Z`
+- latest observed Launcher state: `QUEUED`, `execution=not_started`, no chat_id/chat_url yet. This is dispatch evidence, not proof the child has started or made changes. Do not duplicate the start while this exact job remains queued/claimed/uncertain.
 
 ## Observable outcome
 
