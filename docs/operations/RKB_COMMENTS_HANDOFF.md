@@ -5,12 +5,13 @@ Canonical project/repository: `onedayonemasterpiece/rkb-comment`; default branch
 **Owner directive:** `RKB-INT-001` is `SUPERSEDED`. Do not select, claim, dispatch, reopen or use it as an active dependency, product gate or Main writer-release condition. `RKB-FIOO-008` is also `SUPERSEDED` as a combined Gemini+Gemma acceptance. The full task history remains in the respective packets; the status/selection truth is only in the canonical registry.
 
 **Independent outcome graph:**
-- `RKB-MAIN-009`: one genuine OpenCode native same-turn Main retrieval returning latest-Dataset-backed passage/source/page/provenance (supporting `RKB-MAIN-008` remains sponsor VERIFY).
-- `RKB-FIOO-005`: independent read-only Main topology/source qualification for existing Gemini/Gemma handlers, shared controller and shared CLI.
+- `RKB-MAIN-009`: reuse/port the accepted PG-001/006/008 Dataset→read-only PostgreSQL→persistent shared CLI component into the one Main Notebook; acceptance is three source-scoped RU/DE/EN queries with real passages/source/pages/provenance and same-run readback, not component reimplementation.
+- `RKB-MAIN-010`: use the already accepted MAIN-004 OpenCode adapter and MAIN-008 attribution source for one ordinary native same-turn Main retrieval. Only Main runtime/callback integration remains.
+- `RKB-FIOO-005`: DONE — read-only source-topology investigation; H1 selected (Kaggle-local handler+CLI with remote outbound inference/accounting), with Main package/configuration and live provider outcomes explicitly UNKNOWN.
 - `RKB-FIOO-010`: one standard Gemini same-turn result with real passage/source/page and ordinary strict-controller accounting; zero-cost only.
 - `RKB-FIOO-011`: one separate hosted Gemma same-turn result; zero-cost only.
 - `RKB-EXP-004 → RKB-EXP-003 → RKB-EXP-005`: Main-produced source-complete 30–50 originals, continuity validation, then blind labels. EXP-004 has its own serialized Main Notebook writer slot and does not wait for another caller or umbrella task.
-- `RKB-EXP-001 → RKB-EXP-002`: frozen protocol then paired calibration on the exact accepted corpus/labels and separate MAIN-009/FIOO-010/FIOO-011 same-turn receipts.
+- `RKB-EXP-001 → RKB-EXP-002`: frozen protocol then paired calibration on the exact accepted corpus/labels and separate MAIN-010/FIOO-010/FIOO-011 same-turn receipts.
 - `RKB-SCREEN-001`: durable positive-only candidate registry.
 - `RKB-PROD-001`: final core product acceptance, including at least two consecutive normal Main cycles.
 - `RKB-FIOO-009` remains a separate provider availability evidence task; `RKB-INT-002` is terminal NO_CHANGE for internal PG/shared-CLI repair only.
