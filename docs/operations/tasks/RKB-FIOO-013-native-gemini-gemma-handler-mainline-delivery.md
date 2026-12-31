@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma.native-rkb-cli-tool-turn.mainline-delivery`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `IN_PROGRESS` (2026-12-31 — exact candidate runner verified; current-main transplant, retest and integration remain).  
+**Status:** `DONE` (2026-12-31 — exact handler/test blobs merged to canonical main; focused regression passed on identical candidate tree).
 **Role sponsor:** FIOO  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **DevCoveer project:** `rkb-comment` (must be passed explicitly; verify the returned project/repository identity).  
