@@ -1,5 +1,11 @@
 ## CURRENT OWNER DIRECTIVE — 2026-12-31 — required Gemini Live supplemental-comment drafts from the live monitored corpus
 
+## CURRENT OWNER OPERATING CLARIFICATION — draft during commissioning, then autonomous publish
+
+LIVE-001 is the generation stage of the autonomous historical-comment conveyor. It emits a grounded draft to DRAFT-002 during commissioning so the owner can evaluate the machine over several real iterations. Once DRAFT-003 records one pipeline-level acceptance and VK-003 is enabled, this same generated result is passed automatically to VK-003 for guarded publication. No one approves each comment after go-live. LIVE-001 itself never writes to VK; publication remains VK-003's responsibility.
+
+
+
 This directive supersedes the older SUPERSEDED / optional-research / out-of-scope text below. RKB-LIVE-001 is restored as a required product implementation task.
 
 # RKB-LIVE-001 — Generate grounded Gemini Live supplemental-comment drafts
@@ -48,7 +54,7 @@ Reuse the FIOO-007 Live session handler contract and the shared RKB CLI. Add onl
 
 The production target is one integrated Main kernel `154177798` with the latest mounted Dataset PostgreSQL queried read-only. Any changed Notebook or supporting source must be pinned, tested, pushed through the official Kaggle route when runtime behavior changes, followed to terminal and independently read back from the same run.
 
-**VK writes are zero in RKB-LIVE-001.** This task only produces drafts. No direct comment write, no publication attempt and no reply write. VK-003 is the separate post-owner-approval publishing task.
+**VK writes are zero in RKB-LIVE-001.** This task only generates a draft; no direct comment write, no publication attempt and no reply write. During commissioning the draft is shown to the owner through DRAFT-002. After one pipeline-level go-live acceptance, VK-003 consumes eligible LIVE-001 results automatically under its production guardrails; there is no per-pair approval.
 
 ## Acceptance
 
