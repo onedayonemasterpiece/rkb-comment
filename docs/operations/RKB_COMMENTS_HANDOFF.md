@@ -1,3 +1,26 @@
+## CURRENT OVERRIDE — 2027-01-01T23:12Z — FIOO-010 child sent/model-started; task claim still pending
+
+Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
+Recurring window/job `1745982b-d717-4746-b315-784bdfcf2945`, goal `rkb-comments`, lane `comments`, interval 10m, Mayak/desktop. FIOO START/TAKEOVER Slack `1798758262.035559`; parent task sponsor claim Slack `1798758562.146039`; heartbeat `1798758729.963099`. Parent owns FIOO sponsorship only and relinquishes FIOO at window close without successor; child is a task executor, not a role holder.
+
+### Canonical state and Launcher lifecycle
+- Repository `onedayonemasterpiece/rkb-comment@main`; main HEAD before this handoff write: `813e8c06a3efbc730bd1c7bdc67f92514dcfee09`. Registry update commit `0dc70a9e2a4dcc6917b3d2bc73a0fd21d75ce770` moved FIOO-010 from READY to DISPATCHED; latest Launcher-delivery registry commit `4a702dbb4777789dc57b176426e800e1748da3de`, registry blob `4dc571ab64fa47070c32b93858de576cee09a21c`. Task remains `DISPATCHED / RUNTIME_DELIVERY / P0`.
+- Unique request `rkb-fioo010-standard-gemini-main-20270101T2308Z-1745982b-r1`; Launcher job `b669be26-9b41-4d0c-a4e8-5b8c32290a0b`; confirmed `sent`, `execution=started`, `model_status=started` at `2026-12-31T23:11:18.600Z`; chat `6b36e109-4640-83eb-ac2f-10ba502f1c10` (`https://chatgpt.com/c/6b36e109-4640-83eb-ac2f-10ba502f1c10`). This confirms delivery/model start, not the child task claim.
+- Slack search in the active thread after parent claim `1798758562.146039` returned only the parent sponsor claim. No child `[TASK CLAIM RKB-FIOO-010]` existed at last check; hence do not move row to `IN_PROGRESS` until that child claim is visible. Preserve all prior Launcher IDs.
+
+### Saved task workspace / source boundary
+- Exact required selector remains `handoff:src_d1a1dbfc808de43ce87d514c`; branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD/base `02be0c4738a6b99164f56c80e26b9586446bc022`, tracked-workspace digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`. It is inactive/process-scan complete, cleanupSafe=false, with two unstaged documentation paths and 28 unique untracked prior artifacts. Preserve every byte; do not clean/reset/stash/delete/silently switch, do not create an alternate workspace or key.
+- Current main at dispatch was `cac14eadf820c88dd755606823c911ed308e5656`; this selector's old base predates it. Prior fresh-fetch operation `op_1ae41893c68330112461cf32` fetched `9362d9a696de9cd5259b9d2b7da1bd330d76e3d8` without checkout update. Stage failures `op_7550d791cbe394f747c4f358` and `op_8b52ba97f5340491a0eecc40` are terminal, side-effects-not-started, rollback-verified. No stage attempt was repeated after the second collision. A distinct MAIN-006 unknown operation `op_04fec5e782161762fd34a6f5` was read only and remains with its own owner.
+- Task packet blob `c2222c3384f39b8947f4a14490bf6b82bda2967c`; devserver-simplicity skill was read before the executor prompt.
+
+### Child scope and acceptance boundaries
+- Child runs only in the saved FIOO-010 selector; no Main Notebook/kernel edit, push/run, provider send, direct key/secret access, paid inference, controller bypass, SQL/PostgreSQL/DB/Dataset/VK mutation, or deploy. Global Driver owns integrated Main Notebook assembly and all Main-kernel writes. The child must use FIOO-013 handler/FIOO-014 provider client already accepted on canonical main rather than duplicate them; only deliver a concrete missing RKB-owned component if the packet and source prove one is needed.
+- Before any provider send, SCREEN-002 must supply a real source-native original and the ordinary shared controller must prove strict zero-cost `google_ai.reserve_ok`. No synthetic positive or standalone probe.
+- No source code or Notebook edits and no tests in this parent window; provider reservations/sends 0; Kaggle pushes/runs 0; PostgreSQL/SQL/DB/Dataset/VK writes 0. No live same-turn Gemini result or product acceptance is claimed. Product goal stays open; `goal_done=false`.
+- Next: observe only job `b669be26-9b41-4d0c-a4e8-5b8c32290a0b`; wait for its own `[TASK CLAIM RKB-FIOO-010]` before IN_PROGRESS. Do not duplicate or continue from a status-only window. If it expires/no claim after 15m, preserve both IDs and guarded-return DISPATCHED to READY; any fresh start uses a new request ID but the same saved selector. Parent relinquishes FIOO without successor; other three roles are not transferred.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T23:11Z — FIOO-010 dispatch queued on preserved task selector; no child execution yet
 
 Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
