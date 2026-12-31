@@ -7612,3 +7612,11 @@ The first CURRENT OVERRIDE was corrected for exact parent attribution and curren
 - Lifecycle correction: EXP-001 is DONE for its defined protocol-design investigation. The previous BLOCKED label referred to live paired-execution readiness, not a missing protocol deliverable. The live experiment remains open in EXP-002; the producer and corpus validator remain EXP-004→EXP-003; the gold-label sidecar remains EXP-005. Their lifecycle states and scopes were not advanced by this window.
 - Important non-claims: accepted corpus denominator is still 0/30–50; no model/provider generation or paired calibration was run; no quality metric or winner exists; no live same-turn caller acceptance is inferred. No code/filter/UR-025/Notebook/Kaggle/VK/DB/SQL/Dataset/controller/credential/PR/merge/deployment change.
 - Packet acceptance commit `1582af3936c38782d07e72a0cf050a7bdf2fb949`, new packet blob `a7d4ab8d9970a1c1829ca68a82836543cdb80946`; registry commit `34d2910ba61d309eccd6580906f6bc792f9fea87`, new registry blob `f1930e3fdc48fc98557e21fbeeafd16ce674cec4`; task-map commit `d46110953acb064ea95f6915f04a31052195fd7b`, new task-map blob `87aa547a4dc1bec9adee58a27e4865747d53e491`. Full criterion-by-criterion sponsor evidence is in the packet's leading CURRENT FQO SPONSOR ACCEPTANCE section.
+
+
+## 2026-12-31T02:15Z — EXP-001 result and FQO relinquish receipt
+
+- Slack RESULT/HANDOFF/relinquish: `1798683359.949799` in active thread `C0C8RT9JB2P / 1798468236.395289`.
+- FQO role held only for the sponsor acceptance window and explicitly relinquished without successor; Global Driver, PG Steward and FIOO were not taken.
+- Current Handoff override prepended and independently fetched back: commit `86f96e4eb5f2489296a32d96ed52c9d94f126f0c`, blob `cd5d57e9b0b3b5c76041dad7f851fe6bee1e26d2`. It records the EXP-001 protocol-only DONE boundary, unchanged downstream dependencies and all material UNKNOWNs.
+- Goal remains enabled/incomplete (`goal_done=false`); no live calibration, provider request or runtime mutation occurred.
