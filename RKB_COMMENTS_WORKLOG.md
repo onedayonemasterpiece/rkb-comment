@@ -8011,3 +8011,5 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 
 - Posted the reuse-first evidence and task-graph correction to the canonical RKB coordination thread `C0C8RT9JB2P` / `1798468236.395289`; message `1798711197.612329`: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798711197612329?thread_ts=1798468236.395289.
 - The message explicitly separates accepted PG/MAIN/FIOO component evidence from missing Main integration, names MAIN-009 as PG data-plane port and MAIN-010 as OpenCode same-turn, records FIOO-005 DONE/H1, and states no component reimplementation or repeated PG Lab experiment is required. It also notes the exact prior PR merge condition and the still-missing Main live receipts.
+
+- Calibration packet heading cleanup: `RKB-EXP-002` final packet commit `bc1838ab774283f04e70f89665d64e152ae2aeea`, blob `239f6144e51832a2e1aa8dd50b1c5609ee6ae41b`; removed a duplicate “retired” phrase from the owner directive title. No task scope/status changed.
