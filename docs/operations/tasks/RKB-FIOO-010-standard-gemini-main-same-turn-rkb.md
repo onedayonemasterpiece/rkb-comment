@@ -1,3 +1,18 @@
+## OWNER DIRECTIVE — 2026-12-31 — REUSE TESTED SUPPORTING CODE; ONLY MAIN INTEGRATION REMAINS
+
+This is **not** a fresh Gemini-client or function-calling implementation task. The supporting code contracts have already been independently accepted and tested:
+
+- FIOO-002 structured GenerateContent/function-call result: events-bot-new PR #1168; exact accepted FIOO-002 endpoint `031f01209aec17aece040649bc975f844946e3bb`; focused exact-head client suite **88 passed**. It preserves the legacy GenerateContent signature while exposing ordered structured function-call results and candidate Content.
+- FIOO-004 candidate Content identity preservation: same PR #1168; exact FIOO-004 endpoint `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`; focused exact-head suite **87 passed**. The original provider-native Content object is carried by identity; it is not reconstructed or leaked in repr/logging.
+- FIOO-003 native Gemini/Gemma CLI handler contract: RKB PR #8; exact later verified branch head `cd0c9384d60f316c5a47a7f4188ad3d590198951`; focused mock-only regression **5 passed** at operation `op_6865658b851c4b906ef0eb9c`. It batches independent calls through one persistent CLI child, forwards original candidate Content unchanged and fails closed on an unexpected additional tool call.
+- PG-001/006/008 provide the already-tested Dataset/PG/shared-CLI component and persistent CLI/timing contract. MAIN-009 ports this into the single Main Notebook; do not make a Gemini-specific CLI or DB path.
+
+At the last recorded evidence, PR #1168 (in `events-bot-new`) and RKB PR #8 were still OPEN/UNMERGED. Recheck the latest exact heads. Use/merge/port these accepted source blobs; do not re-implement the client, candidate-content handling, handler loop, generation budget, controller, CLI or mocks. The repository-wide provider-path audit's 18 findings were shown to be in two byte-identical unrelated notebooks; do not modify those unrelated notebooks or misattribute inherited audit findings to this source. Record the exact audit delta and test status before merging.
+
+The only product gap owned here is to place the existing supported Gemini handler/client/controller/CLI path in the Dataset-bearing Main runtime and obtain one ordinary, strictly guarded standard Gemini same-turn result. No test provider call or model catalogue probe substitutes for this.
+
+---
+
 # RKB-FIOO-010 — Deliver one standard Gemini same-turn RKB result in Main
 
 **Task ID:** `RKB-FIOO-010`  
@@ -6,7 +21,7 @@
 **Status:** `DRAFT` — waits only for the exact existing Main topology/source pins and an available exclusive Main runtime writer.  
 **Role sponsor:** FIOO  
 **Target:** Main Kaggle kernel `154177798`; latest Dataset `zigomaro/rkb-pg-checkpoints`; existing shared RKB CLI and existing GoogleAIClient/SecretsProvider/shared-controller path.  
-**Dependencies:** RKB-FIOO-005 (Main same-process handler/CLI/controller topology, read-only qualification); RKB-FIOO-002 (structured GoogleAIClient contract); RKB-FIOO-003 (native handler mock contract); RKB-PG-001 (Dataset-direct CLI component baseline). RKB-INT-001 and combined RKB-FIOO-008 are superseded and are NOT dependencies.  
+**Dependencies:** RKB-MAIN-009 (accepted PG Lab data-plane port into Main); RKB-FIOO-005 (read-only Main handler/client/controller topology); accepted FIOO-002/003/004 supporting source contracts; PG-001/006/008 component evidence. RKB-INT-001 and combined RKB-FIOO-008 are superseded and are NOT dependencies.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Owner-visible result
@@ -15,10 +30,10 @@ One ordinary standard Gemini GenerateContent function-call turn in Main invokes 
 
 ## Required work
 
-1. Re-read latest `main` and the exact FIOO-002/003/005 source/test pins. Confirm the direct native handler, existing shared CLI, GoogleAIClient, SecretsProvider and shared controller execute in the intended Main process. No new transport, controller, limiter, MCP/HTTP/socket bridge, Dataset copy or second runtime.
+1. Re-read latest `main` and the exact accepted FIOO-002/003/004 source/test pins. Confirm which exact reviewed PR blobs are already merged; where not merged, integrate those existing source changes into their owning canonical `main` repositories using the mandatory CI/integration path. Do not copy stale branch tips or duplicate code. Confirm the direct native handler, existing shared CLI, GoogleAIClient, SecretsProvider and shared controller execute in the intended Main process. No new transport, controller, limiter, MCP/HTTP/socket bridge, Dataset copy or second runtime.
 2. Use only the existing strict shared controller. A normal `google_ai.reserve_ok` must occur before secret retrieval, mark-sent and provider send. Capture redacted reserve, call, finalize and usage/accounting events correlated to the Gemini turn and CLI invocation.
 3. Only a source/model/alias that the existing policy proves to be zero-cost and eligible may be sent. Paid inference is forbidden. If reservation fails, cost is not zero, or quota eligibility is not established by the ordinary guarded call, fail closed before provider send. Do not probe a provider outside the ordinary value-bearing cycle, use direct keys, rotate aliases, retry or fallback.
-4. Use an ordinary eligible Main monitoring input; do not synthesize a positive post or bypass UR-025. One Main Notebook writer at a time; create a fresh task-specific handoff from latest `main`, never reuse the protected `src_c4564d75bd084a8e02435924` handoff.
+4. Use an ordinary eligible Main monitoring input; do not synthesize a positive post or bypass UR-025. The native handler/client/controller is reused from FIOO-002/003/004; change it only for a demonstrated Main placement defect, with a specific regression. One Main Notebook writer at a time; create a fresh task-specific handoff from latest `main`, never reuse the protected `src_c4564d75bd084a8e02435924` handoff.
 5. If a change is required, pin exact source/Notebook SHA and metadata, add a distinguishing regression, test the exact candidate, then perform at most one justified value-bearing official Kaggle operation and read back the same-run output.
 
 ## Acceptance criteria
@@ -31,8 +46,8 @@ One ordinary standard Gemini GenerateContent function-call turn in Main invokes 
 
 ## Non-acceptance / stop conditions
 
-A mock handler test, PG Lab result, model catalogue entry, standalone provider probe, controller readiness receipt, provider `COMPLETE` without same-turn passage, or a call from a different kernel is not acceptance. If no zero-cost ordinary route is eligible, do not send; retain DRAFT with the exact safe failure evidence.
+A mock handler test (already accepted as component evidence), PG Lab result, model catalogue entry, standalone provider probe, controller readiness receipt, provider `COMPLETE` without same-turn passage, or a call from a different kernel is not Main acceptance. Do not repeat the already-passed support suites unless the exact code changes. If no zero-cost ordinary route is eligible, do not send; retain DRAFT with the exact safe failure evidence.
 
 ## Lifecycle / integration
 
-FIOO-010 is independent from the OpenCode and Gemma task outcomes. When its own prerequisites pass, it receives its own task-specific executor and serialized Main writer slot; it does not wait for a broad integration parent. Merge every independently tested and verified source slice into canonical `main` as soon as integration-ready. After merge, verify the merge commit and relevant tests against the actual merged `main`; never merge incomplete or untested code.
+FIOO-010 depends on the independently accepted Main data-plane port and its own read-only topology qualification, but not on OpenCode or Gemma acceptance. When its own prerequisites pass, it receives its own task-specific executor and serialized Main writer slot; it does not wait for a broad integration parent. Merge every independently tested and verified source slice into canonical `main` as soon as integration-ready. After merge, verify the merge commit and relevant tests against the actual merged `main`; never merge incomplete or untested code.
