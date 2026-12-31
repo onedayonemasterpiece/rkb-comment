@@ -1,9 +1,8 @@
-# RKB Comments — complete task decomposition and execution map
+# Historical RKB Comments task-decomposition snapshot — SUPERSEDED
 
-**Snapshot:** 2026-12-31, evidence cut 02:14:08Z  
-**Canonical repository/ref:** onedayonemasterpiece/rkb-comment / main  
-**Main snapshot commit:** 4d062fe6a1e941f1638cd0ad558eafa585e612a6  
-**Active coordination root:** Slack C0C8RT9JB2P / 1798468236.395289
+**Disposition:** This file is retained only as historical evidence of an earlier decomposition (snapshot cut 2026-12-31T02:14:08Z). It is NOT a task registry, live dependency graph, task selector, status source, ownership map or next-action source. Do not use, update or extend it as operational task state.
+
+The owner has directed that there be exactly one task registry: `docs/operations/IMPLEMENTATION_TASKS.md` on the default `main` branch. The broad parent `RKB-INT-001` has been retired and its useful outcomes redistributed into independently valuable atomic tasks in that single registry. Product requirements and architecture remain in `PRODUCT_COMPLETION_PLAN.md`; individual packet paths are linked from the one registry. Preserve this file unchanged below as a historical snapshot only.
 
 ## Current lifecycle correction — 2026-12-31T02:45Z — FQO sponsor review
 
