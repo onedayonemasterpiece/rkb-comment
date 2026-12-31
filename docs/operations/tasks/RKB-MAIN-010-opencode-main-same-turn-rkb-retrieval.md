@@ -6,7 +6,7 @@
 **Status:** `DRAFT` — only the real Main callback/runtime capability and ordinary eligible monitor input remain unproven.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `154177798`, after RKB-MAIN-009 has ported the accepted Dataset/PG/shared-CLI data plane.  
-**Supporting accepted tasks:** MAIN-004 (native OpenCode `rkb_search` adapter, supporting-code DONE); MAIN-008 (exact tool-turn model attribution, sponsor VERIFY); PG-001/006/008 (Dataset/PG/CLI baseline and timing source).  
+**Supporting accepted tasks:** MAIN-004 (native OpenCode `rkb_search` adapter, supporting-code DONE); MAIN-008 (exact tool-turn model-attribution source candidate; callback/runtime acceptance remains VERIFY); RKB-MAIN-011 (source-only integration of the exact accepted MAIN-004/008 blobs into canonical `main`); PG-001/006/008 (Dataset/PG/CLI baseline and timing source).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Owner-visible result
@@ -30,14 +30,14 @@ The registered DevCoveer capability check previously returned `target_denied: ru
 ## Required work — reuse, do not recreate
 
 1. Require RKB-MAIN-009's exact Main data-plane acceptance and latest `main` readback first. Inspect the existing Main Notebook and current supported OpenCode launch/callback path.
-2. Integrate the exact MAIN-004 three-file source set and the MAIN-008 attribution extension into canonical `main` after exact current-head review. Reuse the PG Lab v25 test receipt; rerun the existing focused tests against the merged `main` as required by the continuous-integration rule. Do not create another plugin, CLI, transport, MCP server, HTTP/socket bridge or runtime.
+2. Verify that RKB-MAIN-011 has merged the exact MAIN-004/008 accepted source blobs into canonical `main`, and reuse its merged-main readback/test evidence. Do not independently merge/rebase PR #12 or recreate these components. If MAIN-011 is not yet accepted, keep this runtime task DRAFT and continue only the independent runtime/callback qualification steps that can be performed without a Main Notebook writer. Do not create another plugin, CLI, transport, MCP server, HTTP/socket bridge or runtime.
 3. Prove that the actual, already-supported OpenCode v2.7.0 route is available in the Main execution context and can expose the same-turn callback/context fields needed by MAIN-008. If unavailable, keep DRAFT and record the precise capability boundary. Do not install, register, start or invent a runtime; do not call a standalone/paid provider or model.
 4. Use a naturally eligible original post from the ordinary monitor input. Do not manufacture a positive candidate, bypass UR-025, or generate a provider/model call just to force a callback.
 5. Where a source change is genuinely needed, make the smallest tested delta on latest `main`, then perform one value-bearing ordinary Main run and read back the exact same-run tool invocation, returned passage and monitor outputs. One Main Notebook writer at a time; protected handoff `src_c4564d75bd084a8e02435924` remains untouched.
 
 ## Acceptance criteria
 
-- The exact already-accepted adapter and attribution source/test changes are present on canonical `main`; relevant tests pass against the actual merged `main`.
+- The exact already-accepted adapter and attribution source/test changes are present on canonical `main` through RKB-MAIN-011; its merged-main blob/test evidence is consumed without repeating the source integration.
 - One normal Main monitor turn contains a real OpenCode assistant turn, native `rkb_search` tool-call ID, CLI invocation ID and the same-turn returned tool result. Exact provider/model and assistant-message identities are recorded, not inferred.
 - The result contains at least one actual latest-Dataset passage with source/document/book ID, printed-page locator, excerpt and provenance, and is returned to the same model turn.
 - The same ordinary Main run completes existing checkpoint/outbox invariants; exact Notebook SHA/version, run ID, log/audit/output/receipt hashes and independent same-version readback are recorded.
@@ -49,4 +49,4 @@ PG Lab v25 receipt alone, offline matcher unit test alone, mock turn, signed-out
 
 ## Lifecycle / integration
 
-MAIN-010 is a separate caller outcome after MAIN-009. It does not own Gemini/Gemma live calls, corpus capture, calibration or candidate persistence. Merge independently tested source slices into canonical `main` as soon as integration-ready; after each merge verify commit and run the relevant tests against the merged tree. Do not hold proven adapter code in a long-lived PR while waiting for unrelated tasks.
+MAIN-010 is a separate caller outcome after MAIN-009. It does not own Gemini/Gemma live calls, corpus capture, calibration or candidate persistence. RKB-MAIN-011 owns the source-only integration and its merge/readback of PR #12. MAIN-010 owns only the live Main callback/runtime/caller outcome after that source prerequisite and MAIN-009 are accepted. Do not hold proven adapter code in a long-lived PR while waiting for unrelated runtime evidence, and do not duplicate MAIN-011's merge.
