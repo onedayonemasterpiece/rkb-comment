@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.main.same-turn-rkb  
 **Task type:** RUNTIME_DELIVERY / P0  
 **Priority:** P0  
-**Status:** DRAFT — wait for FIOO-016's two-file handler integration and a source-backed safe Live controller/Main runtime path.  
+**Status:** DRAFT — FIOO-016's handler/test integration and FIOO-017's final usage receipt producer are merged on `main`; the remaining controller's full modality/time accounting contract and safe Main runtime path are not yet proven.  
 **Role sponsor:** FIOO  
 **Dependencies:** RKB-MAIN-009 (Main Dataset/PostgreSQL/shared CLI); RKB-FIOO-006 (selected Live architecture); RKB-FIOO-007 (accepted mock handler); RKB-FIOO-016 (handler/test integrated on main); RKB-FIOO-017 (validated final modality/time usage receipt producer); RKB-FIOO-005 (standard-provider topology; Live WebSocket path must be separately qualified).  
 **Target:** Main Kaggle kernel `154177798`, latest attached Dataset; no separate Live runtime or bridge.  
@@ -55,3 +55,16 @@ This task accepts Gemini Live as a screening inference caller only. Draft genera
 ## Closure
 
 DONE only with a real, ordinary, Main/Kaggle Dataset-backed Gemini Live same-turn result and complete controller accounting. FIOO-007 mock PASS or an API capability page is not live acceptance.
+
+## Read-only Live controller accounting discriminator — 2026-12-31
+
+**Task-specific source investigation; no provider/runtime side effect.** The owner-required Live result now has a full final usage producer, but the currently integrated RKB controller client has no corresponding modality/time accounting input.
+
+- Canonical RKB source pin: `rkb-comment/main` HEAD `404396bfa256585a83c19b9905ccd016df339832`; `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`. `UsageInfo` (lines 109–123) contains aggregate input/output/total tokens plus thought/reservation telemetry; it has no modality arrays or audio/time fields. `finalize_external_call` (lines 1470–1549) sends only `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens`, and `p_duration_ms` to `google_ai_finalize_interaction` (or the aggregate-only compatibility RPC). It cannot persist FIOO-017's modality/time values as currently written.
+- The merged RKB Live result producer is present at handler blob `f551e0dbd278ebd560f937aebd0b316352faf51f`; it emits the validated final `interaction.completed.usage` object, including allowlisted aggregate, modality-array and time fields. That producer does not invoke or extend the shared controller.
+- The RKB default-branch tree contains no migration or deployed RPC-definition source. Read-only sibling precedent at `events-bot-new/main` commit `74db556851f7c8f88492f7671e9674fcb7de1305` shows `migrations/007_google_ai_interaction_accounting.sql` and `supabase/migrations/20260731170000_google_ai_canonical_limiter_bootstrap.sql` defining the RPC with only the same three aggregate usage parameters plus duration; `20260731170723_google_ai_limiter_function_search_path.sql` alters only `search_path`. This is a source precedent, **not** proof of the currently deployed RPC signature and not an RKB code dependency.
+- Supported host config lookup was checked without retrieving values: `host_probe.config_presence(source=project, keys=[DATABASE_URL, SUPABASE_DB_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY])` returned `target_denied: config presence source is not registered` at `2026-12-31T19:35:26.069Z`. The available project/host probe operation sets expose no SQL or deployed-RPC schema-read operation. No secret values were read.
+
+**Decision / gate.** Do not add speculative RPC parameters or flatten the Live modality receipt into aggregate totals and call that full billing acceptance. The actual deployed `google_ai_finalize_interaction` signature and any existing modality-aware extension must be proven through an authorized read-only controller contract route. If it supports the required basis, the smallest RKB-owned adapter and one distinguishing unit test can be specified in this task. If the deployed boundary is aggregate-only, the missing capability belongs to the shared controller backend; no SQL write or sibling-repository change is permitted in this RKB task lane. Keep this task DRAFT, with provider sends and Main runtime work unstarted until that discriminator is resolved.
+
+**Side-effect accounting:** RKB source changes 0; tests run 0; Kaggle/Main pushes/runs 0; controller reservations/provider sends 0; PostgreSQL/SQL/DB/Dataset writes 0; VK reads/writes 0.
