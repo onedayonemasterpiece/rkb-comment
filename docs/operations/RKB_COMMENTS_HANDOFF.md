@@ -1,3 +1,21 @@
+CURRENT OVERRIDE — 2026-12-31 — RKB product task graph gap analysis / registry reconciliation
+
+## Latest task-graph result
+
+The core RKB product is already decomposed into independent, accepted-output tasks; no new implementation Problem Key is justified by the present evidence. One DONE supporting task was missing from the single registry and has now been registered. Two stale packet statements were corrected. The wider product remains OPEN / `goal_done=false`.
+
+- **Canonical task graph:** `MAIN-009` DONE and `MAIN-011` DONE; `MAIN-008` VERIFY → `MAIN-010` DRAFT (OpenCode Main same-turn); `FIOO-010` READY (standard Gemini); `FIOO-011` DRAFT (hosted Gemma); source prerequisites `FIOO-013` DONE and `FIOO-014` DONE. The corpus chain is `EXP-004 → EXP-003 → EXP-005 → EXP-002 → SCREEN-001 → PROD-001`, with `EXP-001` protocol and `EXP-006` fixture DONE. This is already a sufficient decomposition; no umbrella task or duplicate eligible-input producer is needed.
+- **Registry correction:** `RKB-FIOO-013` was marked DONE in its packet and merged in PR #13 but was missing from `IMPLEMENTATION_TASKS.md`. A DONE / SUPPORTING_CODE / P0 row is now present with exact merge/blob/test evidence. FIOO-010/011 reference this packet already; no code task was added.
+- **FIOO-010:** remains READY, not DONE/DISPATCHED. Its latest executor finished read-only Main-v46 inspection and released the sole Notebook writer at Slack `1798732735.678539`. Main v46 had candidate_count=0 and no ordinary eligible post; controller `reserve_ok` was not attempted and zero-cost eligibility is NOT PROVEN. Do not send a Gemini provider call or push/run from a synthetic input. Resume on a real ordinary post passing the existing filter and an ordinary zero-cost controller reservation.
+- **EXP-004:** remains BLOCKED on operation-specific staging uncertainty: `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` both remain `outcome_unknown` with no selector. Aggregate recovery is not reconciliation. Preserve possible residual work and stale handoff `src_9658f7194e6db9f2af4b14ab`; no replay. MAIN-009 is DONE and FIOO-010 released its Main writer, so there is no longer an active MAIN-009/FIOO-010 writer dependency.
+- **Downstream dependencies:** EXP-003 awaits EXP-004 corpus; EXP-005 awaits EXP-001+EXP-003; EXP-002 awaits EXP-004/003, EXP-001/005 and all three separate caller results; SCREEN-001 awaits callers+EXP-002; PROD-001 awaits SCREEN-001 and two consecutive normal cycles. EXP-003 packet no longer says INT-001 is a dependency.
+- **Remaining separate/conditional items:** MAIN-008 VERIFY (exact native tool attribution); MAIN-010 DRAFT; FIOO-011 DRAFT; METRIC-001 integrated-run revalidation only; METRIC-002/TUNE-001 only on newly measured defects; VK-001/002 optional only if comment context is enabled. Story-search rows in the attached Dataset remain unverified; no story-path task until an in-scope populated-table read proves the gap.
+- **Dispatch decision:** no new executor started. No candidate passed both immediate executability and the required natural-input/authorization guards. No roles were taken. No runtime, provider, DB/Dataset or VK side effect occurred.
+
+Detailed evidence and exact IDs are appended to `RKB_COMMENTS_WORKLOG.md`; prior attempts and handoffs remain preserved.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-010 executor result; task returned READY
 
 ## RKB-FIOO-010 latest executor result / handoff

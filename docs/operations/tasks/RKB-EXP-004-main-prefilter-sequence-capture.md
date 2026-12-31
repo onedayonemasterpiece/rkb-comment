@@ -6,13 +6,24 @@ It still requires one exclusive Main Notebook writer slot. Serialize it against 
 
 ---
 
+## CURRENT EXECUTABILITY CORRECTION — 2026-12-31 — MAIN-009 done; staging uncertainty remains
+
+The historical sections below preserve the original staging incidents and their evidence; do not read their older Main-writer statements as current ownership.
+
+- RKB-MAIN-009 is DONE from official Main version 46 same-run acceptance. Its executor posted RESULT/HANDOFF at Slack `1798730708.175829`, and the FIOO-010 read-only executor later explicitly released the Main Notebook writer at Slack `1798732735.678539`.
+- EXP-004 is independently valuable and depends only on the accepted EXP-006 fixture for its local regression. It does not depend on INT-001 or on OpenCode/Gemini/Gemma same-turn acceptance.
+- The remaining block is target-specific reconciliation of exact staging operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d`; neither returned a selector. The second operation is not attributed to EXP-004. An aggregate recovery snapshot is not a substitute. Keep both operation IDs and stale unkeyed handoff `src_9658f7194e6db9f2af4b14ab` preserved. Do not replay either request key, create a fresh handoff over a potentially residual target, or touch a workspace without an exact selector.
+- After those exact operation outcomes are authoritatively reconciled, use the then-current default `main`, obtain one fresh uniquely keyed handoff with clean selector/base readback, and dispatch one immediate desktop executor. The latest coordination-thread read found no active task-specific Main writer, but that does not remove the staging uncertainty.
+
+---
+
 # RKB-EXP-004 — Capture a Main-produced pre-filter original-post sequence
 
 **Task ID:** RKB-EXP-004  
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-capture  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P1  
-**Status:** BLOCKED — the exact prior staging operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` still read `outcome_unknown` with no returned selector; the second operation's task ownership is UNKNOWN and is not attributed to EXP-004. The latest aggregate recovery snapshot now reports `uncertain_operations=[]` and `safe_to_start_new_side_effect=true`, but this is not reconciliation of those exact operations and does not prove whether a possible prior handoff exists. Do not replay either request key or touch any possible residual workspace. Independently, the P0 MAIN-009 child still owns the sole Main Notebook writer slot, so EXP-004 cannot start its Notebook implementation now. No EXP-004 child Launcher was sent.  
+**Status:** BLOCKED — exact prior staging operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` remain `outcome_unknown` with no returned selector; the second operation's task ownership remains UNKNOWN and is not attributed to EXP-004. Aggregate recovery `uncertain_operations=[] / safe_to_start_new_side_effect=true` does not reconcile those exact operations. Preserve both attempts and any possible residual workspace; do not replay either request key or touch an unselected handoff. RKB-MAIN-009 is DONE and its writer is released; the later FIOO-010 read-only executor also explicitly released the Main writer. EXP-004 remains blocked by target-specific operation reconciliation, not by an active MAIN-009 writer. No EXP-004 child Launcher was sent.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
 **Dependencies:** RKB-EXP-006 offline 35-row source-page fixture only. It must reserve its own exclusive Main Notebook writer slot.  
 **Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  

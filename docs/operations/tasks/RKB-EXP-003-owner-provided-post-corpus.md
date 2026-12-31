@@ -12,9 +12,9 @@ This task must not request an owner export, invent missing source rows, treat ID
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-validation  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** DRAFT — validation awaits the product-generated corpus from RKB-EXP-004 after RKB-INT-001 reaches terminal Main acceptance and releases its exclusive Notebook writer. This is an internal product dependency, not an external authority/capability boundary; the current accepted corpus remains 0/30–50.  
+**Status:** DRAFT — validation awaits the product-generated corpus from RKB-EXP-004. It does not depend on RKB-INT-001, MAIN-009 terminal acceptance or any caller writer-release milestone; current accepted corpus remains 0/30–50.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
-**Related tasks:** RKB-EXP-004 (producer capture), RKB-INT-001 (Main writer release), RKB-EXP-001 (three-path protocol), RKB-EXP-002 (paired execution).  
+**Related tasks:** RKB-EXP-004 (producer capture), RKB-EXP-001 (three-path protocol), RKB-EXP-005 (blind labels), RKB-EXP-002 (paired execution). RKB-INT-001 is SUPERSEDED and is not a dependency.  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
 ## Latest Main same-run audit readback — 2026-12-31T02:48Z — no source-complete corpus yet
