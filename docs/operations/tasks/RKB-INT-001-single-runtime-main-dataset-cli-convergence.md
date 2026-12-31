@@ -1,3 +1,15 @@
+## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T00:37Z — RKB-INT-001 IN_PROGRESS; Main run ACTIVE/UNKNOWN (RUNNING)
+
+This addendum supersedes the earlier 00:35Z queued-only current state; preserve it below as the preceding observation.
+
+- Main kernel `zigomaro/rkb-vk-comments-monitor` / `154177798` status was read through the official Kaggle CLI using project `rkb-comment`, profile `zigomaro`. At `2026-12-31T00:32:55.498886Z` it returned `KernelWorkerStatus.QUEUED`; a subsequent read at approximately `2026-12-31T00:37Z` returned `KernelWorkerStatus.RUNNING`. Main is RUN ACTIVE/UNKNOWN. The run ID, request/push/operation receipt, candidate SHA association, terminal outputs and checkpoint remain uncorrelated/UNKNOWN. No new push/run/cancel was issued; do not duplicate while this operation is running.
+- Parent Global Driver window / Launcher job `c6c551ba-b79b-45e9-bdbd-60d9ea4627f0` remains sponsor and owns Main assembly/readback. Latest task/role Slack heartbeat: `1798677453.391319`. RKB-INT-001 registry is IN_PROGRESS (commit `5167ce0049d53549b8f0b57507f24ade8e3bf75b`).
+- Existing handoff `src_c4564d75bd084a8e02435924` candidate: Notebook/release copy 413,740 B / SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`; metadata 770 B / SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8f8a6e66fd5a095f42a0a8ed`; Dataset `zigomaro/rkb-pg-checkpoints` attached. Embedded CLI SHA-256 `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`, Git blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`.
+- Exact local focused tests pass: `op_b5e85a326b5310f30d982ade`, pytest exit 0, 2 passed in 0.24s. Pin correction op `op_67ad9dbcb54d5002561ae09c`, exit 0. This verifies candidate structure/pins only; it does not prove a live Main query or same-turn native passage.
+- Next: let the RUNNING Main kernel reach terminal, retrieve the exact run outputs/logs/checkpoint, compare stage timings and native OpenCode result; only then make a changed corrective version if the evidence supports it. Overall task remains open; FIOO-008 Gemini/Gemma evidence remains separate; `goal_done=false`.
+
+---
+
 ## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T00:35Z — RKB-INT-001 IN_PROGRESS / Global Driver continuation; Main ACTIVE/UNKNOWN
 
 This addendum supersedes the earlier attempt #10 DISPATCHED/queued header for the current lifecycle only. Preserve every historical attempt and its exact IDs below.
