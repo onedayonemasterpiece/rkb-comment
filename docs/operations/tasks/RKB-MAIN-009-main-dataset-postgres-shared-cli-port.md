@@ -3,7 +3,7 @@
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `BLOCKED` — one new keyed Source Handoff attempt returned `SourceHandoffError/outcome_unknown`; no selector was returned. Reconcile this exact operation before any new workspace/child attempt.  
+**Status:** `READY` — the prior keyed Source Handoff attempt remains attempt-level `outcome_unknown`; preserve it and never replay its request key. It does not freeze the task or unrelated work. A separate isolated workspace attempt with a new request/workspace identity may proceed from a freshly fetched current `main`; the aggregate `safe_to_start_new_side_effect=false` value is not a task-wide admission gate. The earlier attempt had no child dispatch, so the new workspace will have its own explicit selector and one writer.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
@@ -89,3 +89,17 @@ This update records the current attempt-level staging failure and does not chang
 - Main product evidence remains unchanged: inner run `rkb-vk-monitor-20261231T003719Z` is terminal COMPLETE; it opened Dataset PostgreSQL 17.11 read-only, inventoried 83 lines and made zero DB/Dataset mutations, but had zero planned RKB queries, zero CLI searches, zero native calls and zero candidates. Therefore the three same-run RU/DE/EN real-passage acceptance is still outstanding.
 
 **Next action:** reconcile `op_04fdb8d81f7938059a55e837` through the supported DirectOps recovery path and determine the exact workspace/Git side effect. Do not replay its request key, reuse the old task handoff, enter the dirty root, or retry while outcome remains unknown. Only after authoritative reconciliation permits a new side effect should a fresh unique request ID receive a new keyed workspace from the then-current default `main`, followed immediately by one desktop Launcher implementation attempt. The full product goal remains OPEN.
+
+
+## CURRENT UNBLOCKING DECISION — 2026-12-31
+
+This decision supersedes the earlier task-wide BLOCKED interpretation; it does not rewrite the recorded attempt history or change product acceptance.
+
+- Preserve stage operation `op_04fdb8d81f7938059a55e837` / request key `auto:17507bffe60940b03a9ff9b94b54bdc3` as `SourceHandoffError/outcome_unknown`. Never replay this key or claim the operation definitely created no workspace.
+- The unknown effect is scoped to that stage request and any workspace it may have created. The source-handoff inventory found no matching entry, while the independent worktree inventory was incomplete; preserve the possibility of an orphan and all historical handoffs. This does not establish a conflict with a separately identified workspace.
+- `safe_to_start_new_side_effect=false` is a conservative aggregate recovery summary, not a project/task-wide lock or a candidate-specific authorization decision. It must not be used to hold MAIN-009 in BLOCKED when a distinct isolated route exists.
+- No child was started from the unresolved stage operation. A new attempt is therefore a distinct workspace action, not a retry: refresh GitHub's default `main`, fetch `origin/main` read-only so the exact base exists locally, then stage with a new unique request key and workspace key. Use only the newly returned selector; do not reference or reuse the old key or old handoff.
+- Require the new staging receipt, selector, exact base SHA and workspace readback before dispatching one desktop implementation child. Preserve the old and any newly discovered orphaned workspace without cleanup. Once that child is active, keep one writer for its exact workspace and Main Notebook target.
+- If the new stage itself becomes outcome-unknown, preserve and reconcile that new operation by its own identity. Do not repeat unchanged recovery reads; continue disjoint product work while the affected staging target is reconciled.
+- Product acceptance is unchanged: focused source/Notebook regression, one genuinely changed Main Notebook push/run, same-run three RU/DE/EN real CLI queries, and exact same-version output/checkpoint readback remain required.
+
