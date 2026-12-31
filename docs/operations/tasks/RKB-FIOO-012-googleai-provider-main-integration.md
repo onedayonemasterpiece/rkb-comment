@@ -91,3 +91,13 @@ Before completion, report in the RESULT/PR description: net production LOC (0), 
 - Unique child request_id reserved by the canonical registry: `rkb-fioo012-provider-client-integration-mayak-20261231-window7346-01`.
 - Child job_id, delivery/model-start, child task claim, branch update, workflow IDs, merge SHA and final tests are appended here only after exact readback.
 - No provider/runtime operation has been started by this task-selector window.
+
+
+### One-shot dispatch — 2026-12-31
+
+- Parent task-selector Launcher job: `73462638-66df-422b-b423-9774b88a54e5`.
+- Unique request_id: `rkb-fioo012-provider-client-integration-mayak-20261231-window7346-01`.
+- Child Launcher job_id: `c8ac7480-64ed-49a6-9dde-cb87b7a3a017`.
+- Initial `chatgpt_start` receipt: `status=queued`, `execution=not_started`, `chat_id=null`, created `2026-12-31T10:28:51.788Z`, device desktop / Маяк.
+- No child task-specific Slack claim or model-start receipt is established by this initial return. Keep lifecycle `DISPATCHED`; do not mark `IN_PROGRESS` until model delivery/start and the child posts `[TASK CLAIM RKB-FIOO-012]` in the active root.
+- Do not resend while this exact job is queued/claimed/sent/active. The task scope remains limited to existing events-bot-new PR #1168 and its four paths.
