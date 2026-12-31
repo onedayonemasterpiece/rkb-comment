@@ -1,71 +1,80 @@
-# RKB-DRAFT-003 — Iteratively debug real POST→COMMENT-DRAFT pairs with the owner
+# RKB-DRAFT-003 — Commission and owner-validate the autonomous post-to-comment pipeline
 
 **Task ID:** RKB-DRAFT-003  
-**Problem Key:** comment.post-to-draft-pair.owner-supervised-real-corpus-debug  
+**Problem Key:** comment.pipeline.owner-supervised-commissioning  
 **Task type:** RUNTIME_DELIVERY / P1  
 **Priority:** P1  
-**Status:** DRAFT — requires a populated live pair list from DRAFT-002 and a validated real monitoring feed.  
+**Status:** DRAFT — requires natural live POST→COMMENT-DRAFT pairs produced by the integrated monitor and Gemini Live flow.  
 **Role sponsor:** Global Driver / Product Value Owner; FQO provides independent quality review  
-**Dependencies:** RKB-SCREEN-001 (live positive candidates); RKB-LIVE-001 (Gemini Live draft outputs); RKB-DRAFT-002 (durable pair list); FIOO-015 (Live model/controller path accepted); real Main monitor/crawler source-acquisition path.  
-**Output consumer:** RKB-VK-003 publication gate.  
-**Target:** integrated Main kernel `154177798`; canonical pair list persisted by DRAFT-002.  
+**Dependencies:** RKB-SCREEN-001; RKB-LIVE-001; RKB-DRAFT-002; FIOO-015; Main crawler/source-acquisition path; four-caller screening calibration result EXP-002 as the quality gate before full unattended publication.  
+**Output consumer:** RKB-VK-003 production-mode activation.  
+**Target:** integrated Main kernel `154177798`; canonical live pair list persisted by DRAFT-002.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
-## Owner-visible result
+## Purpose — one-time commissioning, not permanent manual approval
 
-The owner inspects actual pairs generated from fresh originals gathered by the ordinary Main monitor/crawler across its expanding configured public-source set:
+The goal is to verify that the whole machine reliably reads fresh real posts and writes useful historical-context comments. Owner review is a finite commissioning/debugging phase. It is not a permanent per-post approval queue and must not become an operating dependency after go-live.
 
-**original post → proposed supplemental comment**
+The owner sees actual pairs generated from fresh originals gathered by the ordinary Main monitor/crawler across its expanding configured public-source set:
 
-This live accumulating POST→COMMENT-DRAFT list is the real operational corpus. It is not a fixed 30–50-post export or synthetic benchmark. The 30–50-post EXP-004/003 sample is a separate four-caller screening-calibration benchmark and does not define or cap the owner-review corpus.
+**original VK post → proposed supplemental historical comment**
 
-The owner reviews pairs over successive normal monitoring cycles and supplies per-pair approve / revise / reject / abstain feedback. The team fixes demonstrated defects and returns revised pairs into the same list, preserving revisions and provenance. The process repeats until the owner explicitly accepts the real-pair quality and operational behavior.
+The live accumulating pair list is the real operational corpus for this validation. It is not a fixed 30–50-post export or synthetic benchmark. The 30–50-post EXP-004/003 sample is a separate four-caller screening-calibration benchmark only.
 
-## Review and debug dimensions
+## Commissioning procedure
 
-For each reviewed pair, check:
-- exact original post identity, full text, permalink, community and source provenance;
-- whether the post is genuinely commentable under the unchanged UR-025 rules;
-- whether the retrieved RKB material is directly useful to this post and adds context not already present;
-- factual accuracy, no unsupported statements, no fabricated dates/names/quotes;
-- source/passage/page locator fidelity and whether every material draft claim can be traced to supplied RKB evidence;
-- language, tone, readability, usefulness and non-redundancy;
-- abstention on incomplete, contradictory, weak or non-useful evidence;
-- correlation between exact post, candidate, Live interaction, CLI invocation and draft;
-- duplicate suppression, revision tracking, stable pair identity and persistence across cycles;
-- Live controller usage/cost, latency and item-local error behavior.
+1. Run the normal monitor/crawler against its actual configured and expanding set of public communities/profiles. Preserve source, wall/page, post identity, timestamps and original text.
+2. Apply filtering and the four required inference paths. A post is eligible for a comment only when it is genuinely commentable and the live RKB retrieval returns historical information that is useful to supplement that exact post.
+3. Gemini Live produces a proposed comment. DRAFT-002 persists the exact post→draft pair with all evidence and invocation provenance.
+4. Present real pairs in source order. The owner evaluates representative pairs and the overall quality of the pipeline, not as an endless per-pair approval operator.
+5. For demonstrated defects, record the exact post/pair/revision and classify the issue: wrong eligibility, irrelevant RKB evidence, factual error, weak/unclear prose, repetition, citation/provenance mismatch, poor language/tone, abstention error, duplicate/correlation/persistence failure or latency/cost problem.
+6. Fix the smallest demonstrated prompt, model, code, provenance, correlation or persistence defect. Re-run the distinguishing case on fresh natural posts and preserve before/after evidence.
+7. Repeat commissioning iterations until the quality rubric and operational acceptance are met. The number of iterations is evidence-driven; the owner is not asked to approve every future post or comment.
+8. Record one explicit owner acceptance of the **pipeline as a whole** and an enablement decision for autonomous production mode. That is the only owner gate for the transition. Once enabled, VK-003 publishes each eligible validated comment under the normal automated policy without waiting for per-pair owner approval.
 
-## Iterative workflow
+## Comment quality rubric
 
-1. Read the actual current pair list and its exact Main run/checkpoint/hash receipts.
-2. Present pairs in source order with the full original post, draft and evidence together; do not choose only high-quality or convenient examples.
-3. Capture owner dispositions on the exact pair identity and revision.
-4. For rejected/revised pairs, classify the demonstrated defect and patch only the responsible prompt, code, provenance, correlation or persistence behavior. Register a separate task only when the fix has a genuinely distinct implementation boundary.
-5. Re-run the distinguishing case on fresh natural monitored posts and preserve the before/after pair, exact inputs, evidence and result receipts.
-6. Continue across several real monitoring iterations until the owner explicitly accepts the quality and operational stability.
+A good comment must be:
+- **clear and well written:** readable, coherent, natural in the post's language, with a precise point and no filler;
+- **specific and substantive:** adds a concrete historical fact, context, explanation or connection, not a vague generic statement;
+- **accurate and justified:** each factual claim is supported by actual RKB passages, with exact source/passage/page provenance;
+- **useful:** helps the audience understand something not already stated in the original post;
+- **complementary:** does not copy, paraphrase or merely summarize the post;
+- **appropriately scoped:** dates, identities, chronology and causal language are conservative; uncertainty or conflicting evidence leads to qualification or abstention;
+- **publishable:** concise, respectful and context-aware, without invented quotations, sources or claims.
 
-No artificial post, fixture-only pass, or fixed sample count can substitute for owner review of actual pairs. Calibration metrics from EXP-002 support the screening-quality decision but do not replace draft-specific review.
+The evaluator must explicitly test examples where RKB has no material additional information, the retrieval is incomplete, evidence conflicts, the post is off-topic, the source text is ambiguous, or the model could easily produce a plausible but unsupported detail. These must abstain or qualify rather than fabricate.
 
-## Owner acceptance gate
+## Finite exit criteria
 
-Closure requires a recorded owner decision that:
-- the inspected pairs are useful, accurate, grounded and complementary;
-- abstention behavior is appropriate when RKB evidence is not useful or is incomplete;
-- remaining defects have either been fixed and rechecked or explicitly accepted as known limitations;
-- the pair list remains correct/idempotent across successive monitor cycles;
-- the owner approves transition from demonstration mode to the separate VK-003 publication phase.
+Commissioning is accepted only when:
+- real pairs come from multiple normal cycles and the currently configured/expanding source set, not hand-picked/synthetic posts;
+- screening selects only genuinely commentable posts with directly relevant, useful RKB evidence;
+- observed pairs satisfy the quality rubric across varied historical subjects and source languages represented in the feed;
+- factual claims, source IDs, passages and printed pages reconcile exactly to the actual same-turn CLI evidence;
+- weak/no-value/contradictory/incomplete cases abstain correctly;
+- no repeated/duplicated comments, wrong post associations, malformed output or dropped pair records are observed in the tested cycles;
+- all four screening callers and Live drafting have exact runtime/controller accounting, and operational metrics show acceptable latency/cost under the existing policy;
+- demonstrated defects are fixed and the distinguishing tests/cycles pass after the fixes;
+- the owner explicitly accepts the pipeline once and authorizes transition to autonomous production mode.
 
-Until this gate is recorded, VK comment writes remain zero. DRAFT-003 itself never posts comments.
+A synthetic fixture, aggregate quality score or single hand-picked example cannot substitute for live real pairs. The fixed EXP-004/003 sample and EXP-002 calibration remain separate screening-quality evidence.
 
-## Acceptance
+## Post-acceptance operating model
 
-- Real source-derived pairs are inspected, not synthetic replacements.
-- Owner dispositions are tied to exact pair IDs/revisions.
-- Demonstrated defects have before/after evidence and focused verification.
-- Several successive real monitoring iterations show stable grounded drafts, honest abstentions and no duplicate pair records.
-- The owner explicitly approves the transition to VK-003, or records that more iterations are required.
-- No VK comment writes, DB/Dataset writes or raw secret exposure occurred in this task.
+After the one-time commissioning acceptance, do not request owner approval for each pair, each comment, each monitoring cycle or each publication. VK-003 owns autonomous publication under the accepted eligibility, grounding, safety and rate-limit policy. DRAFT-002 continues to expose the live report list:
+- original post URL and full source identity;
+- final comment text;
+- actual published comment URL/ID and timestamp;
+- RKB evidence/provenance;
+- model/session/invocation/controller receipt and operational status.
+
+Exceptions are reported as skipped/abstained/failed with a reason; the system does not publish unsupported content or pause the whole crawler. Repeated scheduled monitoring runs continue independently.
+
+## Safety and execution boundary
+
+During commissioning, VK comment writes remain zero. After the one-time owner go-live decision, VK writes are permitted only through VK-003's existing authorized write path, with stable idempotency, exact post association, rate-limit enforcement and reconciliation of uncertain outcomes. DB/Dataset writes remain zero. No raw secrets, alternate API routes, direct-key calls, new controller, second runtime, queue, daemon or service.
 
 ## Closure
 
-DONE only after the owner has explicitly accepted the real monitored POST→COMMENT-DRAFT corpus for publication. Until then VK-003 remains gated and no publish operation is authorized.
+DONE only when the owner has explicitly accepted the pipeline as a whole for autonomous production mode after successful real-pair iterations. This closes the commissioning gate; it is not a recurring per-pair approval duty. VK-003 then operates on its scheduled cycles without manual approval of individual pairs.
