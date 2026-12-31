@@ -325,3 +325,36 @@ The run-level model successes likewise do not supply exact provider/model attrib
 - No catalogue re-query, standalone provider probe, paid request, repeat-only Kaggle run, timeout increase, retry/fallback/rotation change, or extra instrumentation is authorized by this INVESTIGATION task. Main runtime work remains with Global Driver; the FIOO-008 Gemini/Gemma live work remains downstream of INT-001 acceptance and writer release.
 
 **Disposition:** `RKB-FIOO-009` remains `IN_PROGRESS / INVESTIGATION / P0`; no registry lifecycle transition. This window changed only this task packet and the task evidence in Slack. No provider request, secret/controller access, Kaggle push/run/cancel, source/Notebook code edit, SQL/DB/Dataset/VK mutation, PR, merge, deployment or cleanup occurred. Overall product `goal_done=false`.
+
+
+## 2026-12-31T05:35Z — exact Main /44 producer-to-audit error-class reconciliation
+
+**Recurring window/job:** `8fd51ce7-8436-4e16-8715-33744a96c5c6`; FIOO-only ROLE REVIEW / direct read-only INVESTIGATION. Task claim and START: canonical Slack `1798695061.698259`. This addendum supersedes only the earlier statement that the 40 `inference_error` attempts had no safe application-level classification. Raw provider response detail and egress remain UNKNOWN.
+
+### Exact source and artifacts
+
+- The exact Main kernel source was pulled read-only with official Kaggle CLI:
+  `kernels pull zigomaro/rkb-vk-comments-monitor/44 -p /home/dev/.local/share/openai-codex-mcp/handoffs/src_9e603696a3ad1a3164db7907/worktree`
+  using project `rkb-comment`, profile `zigomaro`; exit 0, not timed out. The Notebook was 413,740 bytes, SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`.
+- The same version's audit was retrieved read-only with `kernels output zigomaro/rkb-vk-comments-monitor/44 --file-pattern triage-audit\.json$`; it is 105,058 bytes, SHA-256 `f05b7ffde13337c78d167ad45d33c8e1c9a371acf968f7a50a8dadce54f0b684`, matching the previously recorded same-run audit pin. The exact inner run remains `rkb-vk-monitor-20261231T003719Z`; `/43 ERROR` and `/44 COMPLETE` are one inner run, not two observations.
+- Isolated analysis was performed from the audit without printing raw post/source content. It found 20 source-sample rows and 28 post rows.
+
+### Producer and classifier trace (Notebook cell 5)
+
+- `_opencode_provider_limit`, source lines 416–437, classifies `provider_free_limit` and HTTP 429 as quota/rate-limit outcomes.
+- `_run_opencode_json`, lines 475–545, records subprocess timeouts as `timeout`; records recognized free/rate limits with their own status; records non-zero, non-quota subprocess outcomes as `inference_error` and raises a `RuntimeError` containing a bounded detail suffix; records parse failures as `invalid_json`; and records successes as `inference_ok`.
+- `run_opencode_post_triage`, lines 655–664, and `run_opencode_source_triage`, lines 1038–1052, catch a `RuntimeError` only when all four markers occur together: `403`, `provider.auth`, `RegionError`, and `this model is not available in your country`. They then return conservative `decision=review`, fixed non-secret reason `opencode_provider_unavailable`, and the attempted model ID from the existing usage ledger. Unmatched runtime errors are re-raised; there is no broad catch.
+- The existing run summary stores `OPENCODE_MODEL_USAGE` and the audit consumer stores each callback's returned `opencode` result. Thus the usage ledger's generic `inference_error` status and the audit's fixed safe classifier are complementary existing evidence; no new field or logging layer is needed.
+
+### Exact same-run audit reconciliation
+
+- `source_samples`: 20 total; **12** rows are `review / opencode_provider_unavailable / opencode/crux-alpha-free`; the other **8** are ordinary model decisions from the successful requests.
+- `posts`: 28 total; **28** are `review / opencode_provider_unavailable / opencode/crux-alpha-free`.
+- Therefore all **40** `inference_error` rows for `opencode/crux-alpha-free` in the same-run 49-attempt ledger reconcile to 12 source + 28 post rows with the same safe application-level provider-unavailable reason. The other ledger outcomes remain the existing 8 `inference_ok` and 1 `provider_free_limit`. This matches the earlier 49-attempt totals without adding a provider request or repeating Main.
+
+### Updated conclusion and remaining UNKNOWN
+
+- The hypothesis that the 40 errors lost all safe error classification is **not supported**. The generic `inference_error` ledger rows join to 40 exact audit rows whose reason is `opencode_provider_unavailable`; the producer predicate is narrowly tied to the observed 403/provider.auth/RegionError/country-unavailable signature.
+- This is an application-level classification, not a retained provider response. Exact raw HTTP body, per-attempt transport response/status metadata, egress identity, and whether the same provider context will recur remain UNKNOWN. Do not infer permanent regional or model-wide unavailability.
+- Separate quota, rate-limit, timeout and parse outcomes already have their own producer statuses. The audit/usage join is sufficient for the observed run; adding `error_type` state, raw stderr/body logging, IP capture, retry/fallback/rotation or any new instrumentation is not justified by this evidence.
+- No code, Notebook, controller, provider, credential, SQL/DB/Dataset, VK, PR, merge or deployment change was made. No tests were warranted for this source/audit read. The task remains `IN_PROGRESS / INVESTIGATION / P0`; no registry lifecycle transition. Its remaining product discriminator is the next already-justified value-bearing Main cycle that correlates the exact model-originated native RKB tool turn with the real shared-CLI Dataset-backed passage/source/page/provenance result. Do not create a repeat-only Main run or standalone provider probe.
