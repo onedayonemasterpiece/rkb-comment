@@ -1,12 +1,20 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — independent corpus producer
+
+RKB-EXP-004 is an independently valuable `NOTEBOOK_CODE / P1` task. It does **not** depend on RKB-INT-001 or on acceptance of OpenCode, Gemini or Gemma callers. Its output is one Main-produced, source-complete sequence of 30–50 consecutive original wall posts captured before filtering, including exact source-native identity, full original text, permalink, source/page sequence positions, provenance and an explicit screening disposition or `NOT_PROCESSED` for every row. This is the data product needed by EXP-003, not another coordination structure.
+
+It still requires one exclusive Main Notebook writer slot. Serialize it against MAIN-009/FIOO-010/FIOO-011 or any other Main Notebook change; do not overlap writers and do not wait for a broad parent acceptance. Keep the existing EXP-006 35-row fixture as the focused local regression, then require a genuinely changed exact-SHA candidate, test, one value-bearing official Main run and same-run triage-audit/corpus/checkpoint readback. Do not manufacture posts, alter UR-025, call providers solely for this capture, write DB/Dataset/VK, or reuse protected handoff `src_c4564d75bd084a8e02435924`.
+
+---
+
 # RKB-EXP-004 — Capture a Main-produced pre-filter original-post sequence
 
 **Task ID:** RKB-EXP-004  
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-capture  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P1  
-**Status:** DRAFT — blocked from dispatch only by the active RKB-INT-001 Main Notebook writer. Do not edit or push the Main Notebook until INT-001 is terminal and its exclusive write scope is released.  
+**Status:** DRAFT — independent task; dispatch only when its own fresh-main source pin, executor preflight and exclusive Main Notebook writer slot are available. No INT-001 parent gate.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
-**Dependencies:** RKB-INT-001 Main Notebook integration and writer release; RKB-EXP-006 offline 35-row source-page fixture.  
+**Dependencies:** RKB-EXP-006 offline 35-row source-page fixture only. It must reserve its own exclusive Main Notebook writer slot.  
 **Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
