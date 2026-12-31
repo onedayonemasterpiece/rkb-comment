@@ -1,6 +1,6 @@
 ## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — explicit atomic product dependencies
 
-SCREEN-001 persists the positive-only candidate registry; it is not blocked by a broad INT-001 parent. Its technical inputs are independently accepted: MAIN-009 OpenCode same-turn Main evidence; FIOO-010 standard Gemini same-turn evidence; FIOO-011 hosted Gemma same-turn evidence; EXP-002 paired calibration on the validated gold corpus; and the accepted monitor/checkpoint baseline plus METRIC-001 revalidation. EXP-004/003/005 supply the source-complete benchmark corpus/labels for EXP-002. Each input must have its own task/receipt in the one canonical registry.
+SCREEN-001 persists the positive-only candidate registry; it is not blocked by a broad INT-001 parent. Its technical inputs are independently accepted: MAIN-009 Main Dataset/PG/shared-CLI data-plane port; MAIN-010 OpenCode same-turn Main evidence; FIOO-010 standard Gemini same-turn evidence; FIOO-011 hosted Gemma same-turn evidence; EXP-002 paired calibration on the validated gold corpus; and the accepted monitor/checkpoint baseline plus METRIC-001 revalidation. EXP-004/003/005 supply the source-complete benchmark corpus/labels for EXP-002. Each input must have its own task/receipt in the one canonical registry.
 
 Keep UR-025 unchanged; preserve all original post identity/text/provenance, passage/source/page evidence and uncertainty. Only a genuinely positive, evidence-backed post enters the durable registry; negatives, uncertain and unavailable decisions remain auditable outside it. No comment-generation, owner UI or VK write. This packet is the product acceptance for SCREEN-001 only, not a parent that other tasks wait for.
 
@@ -19,9 +19,9 @@ Main kernel `154177798` is the default integrated runtime under INT-000 and the 
 **Task ID:** RKB-SCREEN-001  
 **Problem Key:** screening.monitor-to-ranked-shortlist  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** DRAFT — wait for accepted INT-001 Main integration, FIOO-008 live callers, EXP-002 paired calibration (including EXP-004→EXP-003 corpus and EXP-001 labels/protocol), and the monitor baseline.  
+**Status:** DRAFT — wait for accepted MAIN-009 data-plane port, MAIN-010/FIOO-010/FIOO-011 live callers, EXP-002 paired calibration (including EXP-004→EXP-003 corpus and EXP-001 labels/protocol), and the monitor baseline.  
 **Role sponsor:** Global Driver; FQO quality review  
-**Dependencies:** RKB-INT-001 Main integrated runtime; FIOO-008 live three native callers in Main; EXP-002 paired calibration (which consumes EXP-004→EXP-003 and EXP-001); accepted monitor baseline. METRIC-001 provides component counter definitions and must be revalidated against same-run integrated evidence; it does not replace screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
+**Dependencies:** RKB-MAIN-009 Main integrated data plane; RKB-MAIN-010 OpenCode caller; RKB-FIOO-010 standard Gemini; RKB-FIOO-011 hosted Gemma; EXP-002 paired calibration (which consumes EXP-004→EXP-003 and EXP-001); accepted monitor baseline. METRIC-001 provides component counter definitions and must be revalidated against same-run integrated evidence; it does not replace screening-quality gates. RKB-RUN-001 is SUPERSEDED and is not a dependency.  
 **Target:** integrated Main kernel `154177798` by default; PG Lab `155273942` remains a retrieval/debug component baseline only. Reconsider Main only on fresh technical infeasibility evidence or an explicit owner direction change.
 
 ## Outcome
