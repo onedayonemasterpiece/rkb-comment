@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2026-12-31T18:50:36Z — same-chat continuation queued; no active child execution confirmed
+
+- **Lifecycle:** `DISPATCHED / NOTEBOOK_CODE / P1`. The previous child `d6e37cd3-fc8b-43cd-9006-7870927501b9` / chat `6b369701-1e0c-83eb-9863-46869c6b121d` is terminal `model_status=blocked / execution=blocked`, finished `2026-12-31T18:17:40.470Z`. Preserve its full attempt history.
+- **New attempt:** same-chat continuation job `19e69efe-1b07-4be1-bb0f-c37d2a23cfff`, request `rkb-exp004-continue-20261231-window-518b50fc`, created `2026-12-31T18:50:36.739Z`, device desktop/Маяк. One exact status read returned `queued / execution=not_started`; no confirmed model start, action events or child task-specific claim. Do not resend, poll repeatedly, or change lifecycle to IN_PROGRESS until model start and the executor's own `[TASK CLAIM RKB-EXP-004]` are evidenced.
+- **Ownership:** recurring window/job `518b50fc-4ce3-47e9-a0d3-22617943558e` posted a task takeover claim at Slack `1798743011.754329`, then relinquished its parent-window claim in the RESULT because the continuation had not started. The queued continuation remains the only outstanding executor attempt; this window did not edit the Notebook or enter the selector.
+- **Workspace:** retain only `handoff:src_14d45bf1d24bf8e332c8aadc` / base `51eaa3adfeaca6903dd9810caa4a67f372c8481e`. Latest complete Source Handoff inventory at `2026-12-31T18:47:31.550258Z` showed it inactive, process scan complete, 30 unique changes and `cleanupSafe=false`; do not clean, reset, restage or enter from another window.
+- **Task evidence:** existing same-page capture path and the three previously identified defects remain the actionable code target; required regression is the single 35-row capture-behavior test, production budget +60 lines. Mandatory `devserver-simplicity` skill was read this window (blob `dbc6271eecf2ba12a261bdcf6f009424cc432412`); the continuation prompt includes its exact URL and required pre-PR self-check table.
+- **No acceptance:** no source paths changed, no commit/diff, no tests, no Kaggle push/run, no same-run readback and no product acceptance occurred in this window. Main's last known accepted run remains v46; this continuation will re-check Main ownership before any runtime side effect.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-31 — EXP-004 takeover IN_PROGRESS; exact Main capture path confirmed
 
 The task crossed the dispatch gate: the replacement child has an explicit task claim and a confirmed model start. Its existing task-owned selector remains the only Main Notebook writer. This section supersedes the older packet status that described only the predecessor Launcher attempt as queued/started.
