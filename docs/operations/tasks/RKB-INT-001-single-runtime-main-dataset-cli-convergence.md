@@ -1,3 +1,19 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split
+
+**RKB-INT-001 is SUPERSEDED and retired as an active task. Do not select, claim, dispatch, reopen, revive, or use this ID as a dependency, writer-release condition, or product blocker.** This does not claim that its broad technical outcome was delivered. The owner has rejected the broad parent-task structure; its still-useful outcomes are now represented by independently valuable tasks in the one canonical `IMPLEMENTATION_TASKS.md` registry:
+
+- `RKB-MAIN-009`: one genuine OpenCode native same-turn RKB retrieval from the ordinary Main monitoring path, with actual latest-Dataset-backed passage/source/page/provenance.
+- `RKB-FIOO-005`: read-only qualification of the existing Gemini/Gemma handler, shared controller and CLI same-process topology; independent of INT-001.
+- `RKB-FIOO-010` and `RKB-FIOO-011`: separately accepted standard Gemini and hosted Gemma same-turn RKB results; no combined two-provider task.
+- Existing `RKB-EXP-004 → RKB-EXP-003 → RKB-EXP-005 → RKB-EXP-002`: Main-produced 30–50-post source sequence, corpus validation, blind labels and paired calibration. EXP-004 owns its own serialized Main writer slot; it does not wait for INT-001.
+- Existing `RKB-MAIN-008` and `RKB-FIOO-009` remain their own bounded supporting-code verification and ordinary-run provider-evidence tasks.
+
+The only current task list/status/dependency/selection source is `docs/operations/IMPLEMENTATION_TASKS.md` on default `main`. The separate decomposition map is superseded historical material, not another register. All attempts, receipts, prior task packets and handoffs below remain preserved for traceability. In particular, protected handoff `src_c4564d75bd084a8e02435924` remains untouched (62 unique changes; cleanupSafe=false); do not reuse, clean or edit it. The /44 source-to-output receipt correlation is bounded evidence only; /43 and /44 remain one inner run with zero monitor-native RKB calls and zero candidates.
+
+No new source, Notebook, test, Kaggle, provider, SQL, DB, Dataset, VK, PR or deployment action is authorized by this retirement record. Each replacement task has its own acceptance contract and may proceed when its own prerequisites and exclusive writer slot are satisfied; there is no umbrella INT-001 gate.
+
+---
+
 ## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T01:51Z — Main /44 source fingerprint verified; attempt #10 returned READY
 
 This override supersedes the stale attempt #10 local-queue-only DISPATCHED state below. Preserve every prior request/job/chat ID and every previous handoff. This was a task-selector class-C read-only source-fingerprint check; it did not enter the protected Main writer workspace or start a new Main operation.
