@@ -12,7 +12,7 @@ It still requires one exclusive Main Notebook writer slot. Serialize it against 
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-capture  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P1  
-**Status:** DRAFT — independent task; dispatch only when its own fresh-main source pin, executor preflight and exclusive Main Notebook writer slot are available. No INT-001 parent gate.  
+**Status:** BLOCKED — the required request-keyed Source Handoff cannot be invoked through the currently exposed live DevCoveer schema; no child Launcher was sent. This is an execution-capability blocker only, not a product dependency or owner-approval gate.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
 **Dependencies:** RKB-EXP-006 offline 35-row source-page fixture only. It must reserve its own exclusive Main Notebook writer slot.  
 **Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  
@@ -39,6 +39,17 @@ A read-only SQLite inspection of the v38 output checkpoint found the exact targe
 Two accepted v37/v38 audit artifacts had 28 post rows each and no `original_text` field. They predate or do not prove execution of the currently read source that contains `original_text`; they are not acceptance evidence for this task. Three bounded source searches found no existing dedicated test for this capture/sequence path (155 files scanned, 9 skipped; all three searches completed with zero matches).
 
 **Root cause:** the ordinary monitor only invokes its full-text audit callback for the small subset of wall rows processed within the per-source screening budget. The remaining page rows are retained as ID-only pending work. The existing audit callback is already pre-filter for processed rows; the missing behavior is a bounded, complete pre-filter page capture with source-native sequence metadata and per-row screening disposition.
+
+
+
+## 2026-12-31 — exact Source Handoff dispatch blocker
+
+- The active execution contract requires a unique Launcher `request_id` and a Source Handoff created with `workspace_key=request_id`, then all child-local actions through the returned `handoff:<id>`.
+- The live DirectOps schema digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546` lists `stage_source_handoff`, but its strict action payload exposes only `base_sha`, `patch` and `patch_sha256`; the top-level `mcp__Codex_DevCoveer__stage_source_handoff` contract likewise exposes only `project`, `base_sha`, `patch` and `patch_sha256`. Neither exposes the required `workspace_key`. The `direct_ops_v2` envelope has only `project/plane/operation/payload`; it does not add a request-key field.
+- The EXP-004 preflight Source Handoff operation `op_abed94e43393ef49d5fd228d` ended `SourceHandoffError / outcome_unknown`. A separate project-level Source Handoff operation `op_a8d9370feaf46bffcda4d34d` has the same outcome; its task ownership is UNKNOWN and is not attributed to EXP-004. Both were inspected with `operation_get` and `operation_result`; the recovery snapshot still reports `safe_to_start_new_side_effect=false`. No additional stage attempt was made.
+- This window's successful handoff `src_9658f7194e6db9f2af4b14ab` was created without `workspace_key`, at base `08cff6eee869ac3ec7a2c6714f0a691e789a033e`. It is not a valid keyed child workspace and is not to be reused. It remains preserved (`cleanupSafe=false`, 3 unique/untracked preflight files). Current default-main head at block time is `e0d0fd0e756ca80518e3825da95a2cf1815f44b4`, 24 commits ahead of that base; do not dispatch from the stale base.
+- Main kernel `154177798` was read as terminal `KernelWorkerStatus.COMPLETE`; no active same-kernel run was duplicated. The current Kaggle Notebook SHA remains `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`; the code defect and 35-row EXP-006 fixture are already inspected above. No Notebook write, push, run, provider request, DB/Dataset or VK mutation occurred.
+- **Unblock:** restore/expose the deployed keyed Source Handoff operation accepting `workspace_key=request_id` (or provide an explicitly supported equivalent with the same per-request isolation and replay semantics). Then fetch the current `main` base, create one unique keyed handoff for a fresh request ID, and immediately start the implementation child on desktop. Do not retry either UNKNOWN operation, reuse this unkeyed handoff, or bypass the route.
 
 ## Implementation contract
 
