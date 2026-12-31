@@ -9,6 +9,43 @@ from typing import Any, Protocol
 from scripts.production import rkb_googleai_rkb_cli_tool_turn as cli
 
 
+_USAGE_INTEGER_FIELDS = (
+    "initial_input_tokens", "total_input_tokens", "total_output_tokens", "total_tokens",
+    "total_cached_tokens", "total_thought_tokens", "total_tool_use_tokens",
+    "total_audio_seconds", "total_audio_video_seconds", "total_standby_seconds",
+)
+_USAGE_ARRAY_FIELDS = ("input_tokens_by_modality", "output_tokens_by_modality",
+                       "cached_tokens_by_modality", "tool_use_tokens_by_modality")
+
+
+def _final_usage_receipt(usage: Any) -> dict[str, Any]:
+    if usage is None: raise ValueError("live_usage_receipt_missing")
+    receipt = {}
+    for name in _USAGE_INTEGER_FIELDS:
+        value = cli._field(usage, name)
+        if value is None: continue
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError("invalid_live_usage_receipt_" + name)
+        receipt[name] = int(value)
+    for name in _USAGE_ARRAY_FIELDS:
+        values = cli._field(usage, name)
+        if values is None: continue
+        if not isinstance(values, (list, tuple)):
+            raise ValueError("invalid_live_usage_receipt_" + name)
+        receipt[name] = []
+        for item in values:
+            raw_modality = cli._field(item, "modality")
+            modality = getattr(raw_modality, "value", raw_modality)
+            tokens = cli._field(item, "tokens")
+            if (not isinstance(modality, str) or not modality.strip()
+                    or isinstance(tokens, bool) or not isinstance(tokens, int) or tokens < 0):
+                raise ValueError("invalid_live_usage_receipt_" + name)
+            receipt[name].append({"modality": str(modality), "tokens": int(tokens)})
+    if not receipt: raise ValueError("live_usage_receipt_empty")
+    return receipt
+
+
+
 class LiveSession(Protocol):
     async def send(self, message: str | Mapping[str, Any]) -> None: ...
     def receive(self) -> AsyncIterator[Any]: ...
@@ -90,13 +127,16 @@ async def rkb_gemini_live_rkb_cli_screening(session: LiveSession, post_text: str
             elif kind == "interaction.completed":
                 if not complete_sent:
                     raise RuntimeError("interaction_completed_before_idle")
+                usage = _final_usage_receipt(cli._field(event, "usage"))
                 completed = True
                 break
             elif kind == "error":
                 raise RuntimeError("live_interaction_error")
         if not completed:
             raise RuntimeError("live_interaction_stream_ended_before_completion")
-        return _validated_decision("".join(final_text), cli_result)
+        result = _validated_decision("".join(final_text), cli_result)
+        result["usage"] = usage
+        return result
     finally:
         try:
             if child is not None:
