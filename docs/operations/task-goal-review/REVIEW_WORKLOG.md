@@ -2810,3 +2810,8 @@ Launcher has no authoritative delivery timestamp; delivery is **UNKNOWN** for al
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md append SIG-008 and ORG-004 evaluation readback: commit `279c25538b25ec06ff4a109b6655e8a8c66f8a8e`, blob `10a63ac8e05d8f49cef8a8818d3047910ffa7f29` (includes the ORG-004 evaluation result).
 - This Entry 0040 is appended after Entry 0039; all preceding worklog entries remain byte-for-byte unchanged.
 - Target Goal remains enabled/active; review Goal remains enabled/active; review Goal `goal_done=false`.
+
+
+### Entry 0040 — final target-Goal readback amendment
+
+The final target Goal status readback at `2026-12-31T09:40:45.812Z` reports `run_count=161` and `last_job_id=2d162f78-5f90-4fdf-ba1f-01813ff51bd1`, with Goal `rkb-comments-tasks` still active/enabled, lane `tasks`, interval 8 minutes, desktop, prompt length 27,500 and done_at=null. A single bounded `chatgpt_activity_log` read did not return an exact row for `2d162f78-5f90-4fdf-ba1f-01813ff51bd1`; its scheduled/delivery/claim/model-start/model-finish/model-work fields therefore remain **UNKNOWN**. Do not infer that this job was delivered or started from run_count/last_job_id alone. It is not scored as a completed window, and no further poll was made.
