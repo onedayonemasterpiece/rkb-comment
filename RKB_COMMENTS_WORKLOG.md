@@ -7718,3 +7718,30 @@ The FIOO-005 current PR #8 handler/test pins remain `cd0c9384d60f316c5a47a7f4188
 ### Operations and boundaries
 
 No implementation or executable test was run this window. No provider request/spend, secret read, controller/ACL mutation, Kaggle push/run/cancel, Notebook or Main write, SQL/DB/Dataset/VK mutation, PR update/merge/deployment or workspace cleanup occurred. No raw credentials were accessed. No overall product acceptance or product-code progress is claimed. Overall goal remains enabled and `goal_done=false`.
+
+
+## 2026-12-31 — Global Driver ROLE REVIEW: no new independently actionable product gap
+
+**Recurring window/job:** `rkb-comments` / `comments`; Launcher job `f076a166-9ee2-478e-9f40-559508f0d69c`. Global Driver-only START/TAKEOVER was posted in active Slack thread `C0C8RT9JB2P` / root `1798468236.395289` at `1798692427.334119`. The role was selected as least-covered after independent review of the four explicit relinquishments: Global Driver `1798691877.279729`; PG Steward `1798686486.107649`; FIOO `1798687271.816889`; FQO `1798690646.488499`. No other role was taken.
+
+### Task selection and evidence
+
+Canonical default-main registry blob: `092dbd638e9709f4740145cd510c46ebc362a22d`. Lifecycle blob: `24451f93123f7185f1a1abb665833fe334bae1fe`. First Handoff CURRENT OVERRIDE blob: `1465238c29ccfec39989ab22e9a8478638d051a2`. Active thread read through prior task result `1798691886.161549`.
+
+No P0 task met both current ownership and immediate executability:
+- `RKB-INT-001` remains READY / NOTEBOOK_CODE / P0. Main `154177798` is terminal for inner run `rkb-vk-monitor-20261231T003719Z`; outer `/43 ERROR` and `/44 COMPLETE` are one output bundle. The /44 Notebook bytes match the existing candidate SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`. This is source identity, not push/request/operation-to-run correlation. There is no newly reviewed code delta or distinguishing regression to justify another push/run. Protected handoff `src_c4564d75bd084a8e02435924` remains untouched (62 unique changes; cleanupSafe=false).
+- `RKB-MAIN-008` remains VERIFY. Exact candidate `4599a96a5b490adf0c3464288b2220b2ca00b912` and offline matcher test remain valid partial evidence, but the callback-level `Plugin.define → setup → execute → ctx.session.context` test is unrun. The packet requires an already-available supported OpenCode v2.7.0 zero-provider-call route; the latest verified route evidence remains `target_denied: runtime is not registered`. The connected free-model catalogue is not a callback runtime. No installation or provider call is permitted.
+- `RKB-FIOO-009` remains IN_PROGRESS under FIOO. Its 49-attempt ordinary-run ledger (8 success / 1 free-limit / 40 errors) has no response-body/egress identity; cause remains UNKNOWN. Its packet permits evidence capture only on a later independently justified value-bearing Main cycle, not catalogue repeats, standalone probes, retries, rotation or fallback.
+- `RKB-FIOO-005/008` and `RKB-EXP-004/003/005` remain downstream of INT-001's integrated Main acceptance and explicit writer release. EXP-004 owns the real pre-filter corpus producer; EXP-006's synthetic fixture is not a production corpus. No independent producer or new owner-only input is missing.
+
+### Product trace / disposition
+
+Main operation-layer classification: RUN-READY (the last observed operation is terminal and no same-kernel duplicate is active); a new integrated product increment is not launchable because there is no newly reviewed candidate/value-bearing acceptance condition. The last run reports 28 post triages, all review/provider-unavailable; 20 source samples (1 include / 4 exclude / 15 review); candidate_count=0; `rkb_queries_planned=0`; `rkb_search_requests=0`; monitor-native calls/evidence=0; native receipts JSONL empty (SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). Thus zero persistence records do not demonstrate a persistence failure: no positive candidate reached that stage. A separate harness returned passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, source/document `3b415103-a921-4008-b5d6-b0d418b06588`, pages 309/317, but is marked mock companion and lacks normal provider/tool-turn correlation; it is not acceptance.
+
+**Hypothesis:** the demonstrated missing transition remains ordinary monitor candidate/query production and authentic model-originated same-turn caller correlation, already covered by INT-001 / MAIN-008 / FIOO-009 and the downstream producer tasks. **Strongest counterargument:** zero native calls could conceal a persistence/caller defect; however the same-run evidence shows zero candidates and zero planned queries before persistence/caller execution, so it does not isolate those downstream components. **Cheapest discriminator:** only the next independently justified changed Main cycle, with exact model/tool event → CLI invocation → real Dataset passage/source/page/provenance → same-run checkpoint/output readback.
+
+### Checks and boundaries
+
+Tests: NOT RUN (no new candidate and no test target changed). New Kaggle push/run/cancel: NOT RUN. Provider/model requests: 0. SQL/DB/Dataset/VK writes: 0. PR mutation/merge/deployment: 0. No worktree or handoff was entered, reused, cleaned or modified. No registry/task lifecycle transition or new task was warranted. No implementation delta, product acceptance or product progress is claimed.
+
+**Handoff / UNKNOWNs:** preserve candidate-SHA → provider push/request/operation → inner-run correlation as UNKNOWN; authentic normal Main OpenCode same-turn CLI result UNKNOWN; cause/egress identity for the 40 Crux errors UNKNOWN; Gemini/Gemma live shared-controller same-turn receipts UNKNOWN; positive corpus remains 0/30–50. Global Driver role is relinquished in the matching Slack RESULT. Next executable conditions: INT-001 only on a genuinely changed reviewed Main candidate with a distinguishing check; MAIN-008 only when an already-supported OpenCode v2.7.0 callback route is available; FIOO-009 only on the next independently justified ordinary Main cycle. Persistent product goal remains enabled; `goal_done=false`.
