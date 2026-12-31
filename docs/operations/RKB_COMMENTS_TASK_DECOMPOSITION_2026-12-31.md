@@ -150,7 +150,7 @@ The registry contains 36 task rows because RUN-001, METRIC-001 and TUNE-001 also
 | Global Driver | Main monitor/crawler, Main Notebook integration, source-pinned Kaggle runs and same-run output/checkpoint acceptance; sponsor acceptance for MAIN-008 and SCREEN-001/PROD-001 | INT-001 parent; MAIN-008 VERIFY. Never takes FIOO/PG/FQO by default. |
 | PG Steward | Dataset/PostgreSQL restore/readiness and real shared CLI/search component proof | Current explicit relinquish 1798675760.273909; unheld at snapshot. PG-001/PG-008 are component baselines; no duplicate Main run. |
 | FIOO | Model/provider availability, native caller topology, Google client/controller/accounting, Gemini/Gemma live same-turn evidence | FIOO-009 IN_PROGRESS latest packet append at 01:10Z; FIOO-005 BLOCKED; FIOO-008 DRAFT. Latest FIOO window relinquished at Slack 1798679424.296649. |
-| FQO | Recall-first prefilter, corpus, gold labels, quality metrics and paired calibration | EXP-001/003/004/005/002 and quality review of SCREEN-001. Last explicit relinquish 1798665931.990399; unheld at snapshot. |
+| FQO | Recall-first prefilter, corpus, gold labels, quality metrics and paired calibration | EXP-001/003/004/005/002 and quality review of SCREEN-001. Window/job `2ec20563-3a40-478e-a078-6dddb2a0ee6c` took FQO at Slack `1798685071.265229` and relinquished at `1798685217.590399`; unheld after result. |
 
 A role may be taken only after the prior holder's explicit release or sufficiently reconciled stale ownership; task executors do not inherit role ownership. Do not bundle roles.
 
