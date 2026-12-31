@@ -4754,7 +4754,7 @@ Take only PG Steward. Reconcile exact PG /18 to terminal and exact Launcher job 
 
 ## 2026-12-31 — FIOO-005 read-only topology investigation result
 
-FIOO-only task claim/START is Slack `1798710245.829679`, recurring-goal window/job `136dd4da-6415-4c91-a27c-464e646aec50`. The current FIOO-005 packet carries the full source-pinned compatibility matrix and decision; packet result blob `88159877d5a8e8af11e2714c0f92a70364580eed`. Root Worklog result blob `c1458036bd879fda665a34388c6136fbaea3fb28`. Parent FIOO-001 packet cross-link blob `81cf575b56cbafdaf8d4e717428cab0c68c481ce`.
+FIOO-only task claim/START is Slack `1798710245.829679`, recurring-goal window/job `136dd4da-6415-4c91-a27c-464e646aec50`. The current FIOO-005 packet carries the full source-pinned compatibility matrix and decision; packet result blob `c966e621f5aa578c1e57023ae3753e8721676a6`. Root Worklog result blob `c1458036bd879fda665a34388c6136fbaea3fb28`. Parent FIOO-001 packet cross-link blob `81cf575b56cbafdaf8d4e717428cab0c68c481ce`.
 
 **Decision:** retain H1 — native Gemini/Gemma handler, injected existing GoogleAIClient/SecretsProvider and adjacent shared RKB CLI in the same Dataset-bearing Main Kaggle Python runtime. Local subprocess → existing CLI → mounted Dataset PostgreSQL read-only via rkb_reader/fused_search; outbound Google GenAI inference and existing reserve/mark-sent/finalize controller calls may be remote. No MCP/HTTP/socket bridge, second controller/limiter, retriever or Dataset copy.
 
@@ -4773,11 +4773,16 @@ The FIOO-005 investigation output is complete: exact topology and component cont
 
 ## FIOO-005 final lifecycle readback — 2026-12-31
 
-Canonical registry now records `RKB-FIOO-005 = DONE / INVESTIGATION / P0`; commit `7bb86f9114cece68046ef233c7dc2283defcf913`, registry blob `02aacdf72f43d4a8a1f7c3f9c65017e465b8fa0e`. Final task packet blob `88159877d5a8e8af11e2714c0f92a70364580eed`; parent FIOO-001 cross-link blob `738bbe3facd080c1f6cedad62a9306cc7456a289`; root Worklog blob `3aa4164cbdcea72159cff645170fdcca6b6cc987`.
+Canonical registry now records `RKB-FIOO-005 = DONE / INVESTIGATION / P0`; commit `7bb86f9114cece68046ef233c7dc2283defcf913`, registry blob `02aacdf72f43d4a8a1f7c3f9c65017e465b8fa0e`. Final task packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`; parent FIOO-001 cross-link blob `738bbe3facd080c1f6cedad62a9306cc7456a289`; root Worklog blob `3aa4164cbdcea72159cff645170fdcca6b6cc987`.
 
 This DONE is scoped to the source-topology investigation only. It is not Main deployment, live inference, model quota eligibility or same-turn retrieval acceptance. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain independent DRAFT runtime-delivery tasks. Product goal stays enabled and `goal_done=false`.
 
 
 ## Final registry pointer after the parallel MAIN-010 addition — 2026-12-31
 
-Latest default-main registry readback: blob `574377b33756027371548c235c657347dc5f3b00`, head `dbf331be17783a6e6ae0c4f4fa1eff175d3ef853`. The FIOO-005 row remains `DONE / INVESTIGATION / P0` and points to packet blob `88159877d5a8e8af11e2714c0f92a70364580eed`. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain separate DRAFT runtime-delivery tasks. The concurrent MAIN-010 registration is a separate OpenCode caller outcome and does not change FIOO ownership or the completed FIOO-005 scope. Root Worklog latest blob: `390fe2dc6d1f361580f54eabc590bdcf8db7d113`.
+Latest default-main registry readback: blob `574377b33756027371548c235c657347dc5f3b00`, head `dbf331be17783a6e6ae0c4f4fa1eff175d3ef853`. The FIOO-005 row remains `DONE / INVESTIGATION / P0` and points to packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`. FIOO-010 (standard Gemini) and FIOO-011 (hosted Gemma) remain separate DRAFT runtime-delivery tasks. The concurrent MAIN-010 registration is a separate OpenCode caller outcome and does not change FIOO ownership or the completed FIOO-005 scope. Root Worklog latest blob: `390fe2dc6d1f361580f54eabc590bdcf8db7d113`.
+
+
+## Final source packet pin correction — 2026-12-31
+
+The final FIOO-005 packet blob is `c966e621f5aa578c1e57023ae3753e8721676a6`; this supersedes the earlier blob after a minor evidence-wording correction only. The H1 decision, source/test evidence, DONE status and all runtime UNKNOWNs are unchanged. Parent FIOO-001 latest cross-link blob: `7a1e59b2572edbe2778a73733d96ffac99f471ed`; root Worklog latest blob: `6bccdf8e63380f1f18525f3c953d382187e98ba6`.
