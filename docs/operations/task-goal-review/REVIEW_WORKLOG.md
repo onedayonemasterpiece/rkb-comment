@@ -3393,3 +3393,38 @@ All three have exact related_id=rkb-comments-tasks, status=sent, model_status=do
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md now records the H1 correction (2/3 qualifying exposures, PENDING) and H2 follow-on assessment (0/3 qualifying multi-candidate decision points, INCONCLUSIVE). Exact readback blob: bfdccbb758fd1e580c86147d74e1734740581a52; commit: ba96b324077c95f6ee62cdd32a11ccb158e8562f.
 - This Worklog entry's first append was blob 59e25e8269d01b7c67deaf5506bc998017b85079, commit 5917aec7271fad3816c4f0a454b1aa0f8a781d03. The issue ledger links that exact version; its follow-up persistence record is added after this amendment's final readback.
 - README.md remains unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a. No rkb-comments-tasks prompt edit or metadata change was made.
+
+
+### Entry 0048 late-arriving completion — fourth window and corrected denominator
+
+A single later bounded Launcher read showed that job 999e36ba-8b9a-4da6-aec6-94212a46ab63, which was INCOMPLETE in the initial snapshot above, has since reached a terminal model/execution result. This supplement supersedes its earlier INCOMPLETE listing and extends Entry 0048 to **four** completed reviewable windows.
+
+#### 4. 999e36ba-8b9a-4da6-aec6-94212a46ab63 — EVIDENCE_ADVANCE
+
+- Exact RESULT/HANDOFF Slack 1798725056.306279; the preceding FIOO-013 progress note was Slack 1798725018.497099. Launcher: scheduled 2026-12-31T13:43:48.241Z; created 13:36:18.993Z; claimed 13:37:38.312Z; report marker 13:44:19.016Z; model started 13:44:27.750Z and finished 13:51:10.368Z; queue wait 79,319 ms; browser_action 400,704 ms; model_work 402,618 ms; elapsed 891,375 ms. Delivery timestamp remains UNKNOWN.
+- The stale progress note suggested a further FIOO-013 current-base branch/test. The completed window performed a bounded canonical comparison instead: current GitHub main at that readback was 6fcc984504ca40166faef7714413ea7cf84667a4. Tested candidate e997a680b22519009800ff79bd8103228e1bf9a9 is its merge base; compare returned 4 commits ahead / 0 behind. The intervening paths were only RKB_COMMENTS_WORKLOG.md, docs/operations/IMPLEMENTATION_TASKS.md and the FIOO-013 task packet. Exact handler, focused-test, shared-CLI and fixture blobs remained 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae, 962495c2377c5a5f34e613bcca8f3dc07f06b8c7, 236dd52263ee7f2faa41af77bc7b4e9696f7ca3f and 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73. PR #13 was confirmed merged, and the exact candidate-head regression remains 5 passed / 0.20s with job job_885e08cfc4d0fbcba3ee65fa and operation op_a29bc37a031bd6a5b91b9817. The fresh later main head seen by this Review (fc4edd284dc16b75da417ca3a61a595ce01af904) was then read and its registry/packet readbacks were consistent with FIOO-013 DONE. No additional code/test/branch/PR is needed; no duplicate source delivery or status mutation was performed in this window.
+- This is **EVIDENCE_ADVANCE**, not PRODUCT_ADVANCE: the new source ancestry/blob-equivalence evidence changes the next action from the stale-base re-test suggestion to stop and retain the accepted mainline candidate. No new task-graph acceptance occurred here; FIOO-013 had already reached DONE in the previous parent/child delivery chain.
+- Duplicate child boundary remains UNKNOWN: child job 49dff21c-fca9-4e70-bd14-a8e66431bb6e had last been seen as sent/progress with zero model-action events and zero server receipts. An owner-requested continuation/stop attempt was rejected because the chat remained working/unconfirmed. This window does not claim that child has stopped. No further status polling, dispatch, or source write was performed; preserve its ID and do not infer a duplicate source edit. Whether that child is still executing a source action is UNKNOWN and remains a guardrail risk, not a confirmed overlapping-write violation.
+- Candidate reconstruction did not expose a skipped executable root. MAIN-009 retained its separate Main Notebook writer; EXP-004 remained on its unresolved Source Handoff/Main writer gates; MAIN-008 lacked its registered runtime; FIOO-009 awaited a naturally justified Main cycle; the FIOO-013 task was already DONE. No two materially different candidates passed both gates. H2 receives no qualifying exposure.
+
+#### Current incomplete rows after this read
+
+The latest bounded activity read shows the following exact task-goal rows still nonterminal; no further status reads are authorized in this window:
+
+- c57fce4d-2a48-4462-b7e6-4aa9e8669208 — sent, model_status=started, execution=unconfirmed; model_started_at 2026-12-31T13:18:17.038Z; model_finished_at UNKNOWN. Task claim Slack 1798723720.410069 identifies its bounded FIOO-010 Main source-placement discriminator.
+- 9210745d-102c-4fd6-8d8a-dc7ca1ec1b9d — sent, model_status=started, execution=started; scheduled 13:52:19.016Z, created 13:44:22.432Z, claimed 13:44:55.468Z, model_started_at 13:52:50.402Z, finish UNKNOWN.
+- 38e4ba7c-23db-45a4-9d6e-bc3345b51adc — claimed, model_status=null, execution=not_started; scheduled 14:00:50.402Z, created 13:53:23.235Z, claimed 13:53:35.513Z, model start UNKNOWN.
+- Job 999e36ba… is terminal done and is no longer counted INCOMPLETE. The 1798725145.748049 Slack post was parent Global Driver activity, not a target task-goal message; it was excluded. Latest relevant target task-goal Slack watermark is **1798725056.306279**.
+
+#### Updated target Goal readback
+
+Latest Goal status after the bounded activity read: enabled=true, interval=8 minutes, lane=tasks, device=desktop, goal_done=false; run_count=191; last_job_id=38e4ba7c-23db-45a4-9d6e-bc3345b51adc; last_started_at=2026-12-31T13:52:50.402Z; next_launch_at=2026-12-31T14:00:50.402Z; saved prompt length 27,985 characters. No Goal update or prompt edit was made by this Review.
+
+#### Revised increment metrics — supersede the earlier three-window tally above
+
+- Completed, reviewable task-goal windows: **4**. PRODUCT_ADVANCE=**1**, EVIDENCE_ADVANCE=**2**, STATUS_ONLY=**1**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**, INCOMPLETE=**0 among scored windows.
+- Substantive window share: **3/4 = 75%**. Value-bearing delivery rate: **1/4 = 25%**.
+- Evidence completeness: **4/4 = 100%**; exact job, task/result Slack timestamp, canonical evidence and classification are recorded for each.
+- Product graph movement remains one task reaching DONE (FIOO-013). No dependent caller became READY; FIOO-010/011 are still DRAFT.
+- Review-side task claims/status/dispatch/acceptance writes=0; product runtime/provider/SQL/DB/Dataset/VK effects by Review=0; parent Goal edits=0; task-executor Goal edits=0. The still-unconfirmed duplicate child job is recorded as UNKNOWN, not silently counted as stopped.
+- H2 remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE at 0/3 additional qualifying decision points; H1 remains PENDING / INCONCLUSIVE at 2/3. No prompt edit.
