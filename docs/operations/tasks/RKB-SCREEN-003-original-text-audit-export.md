@@ -4,7 +4,7 @@
 **Problem Key:** screening.monitor.original-text-export  
 **Task type:** NOTEBOOK_CODE / P0  
 **Priority:** P0  
-**Status:** READY — the former EXP-004 fallback child is terminal (`model_status=done / execution=done`, last report `2026-12-31T19:21:29.338Z`), had no executor-owned task claim or action/server receipts, and its last substantive task evidence is older than five minutes. Its parent readback scope closed at Slack `1798747076.303429`. Main 154177798 is terminal COMPLETE on v48 (`rkb-vk-monitor-20261231T192404Z`). Read-only handoff inventory confirms the old EXP-004 handoff is inactive with process scan complete but retains 57 unique changes and `cleanupSafe=false`; it remains untouched. Under the five-minute ownership rule, no current Main Notebook writer or same-kernel operation remains. This releases the resource slot only; do not enter or reuse the old handoff and do not infer EXP-004 benchmark acceptance.  
+**Status:** IN_PROGRESS — exact one-shot child `c637ab84-67df-463e-852a-e2e69ac580dc` is delivered and model-started (`2026-12-31T20:28:42.207Z`). The executor posted its own `[TASK CLAIM RKB-SCREEN-003]` at Slack `1798748941.631409` and `[CHANGE START]` at `1798748943.393749`, claiming only the fresh task workspace `handoff:src_9d7b5fb3b8e25724181a0d34` (base `3c45374890dfebb52fb805e22bc5ae1244dbdbc3`). The old EXP-004 handoff remains preserved, untouched and outside scope. Child has not yet supplied a tested candidate; no Main/Kaggle/provider/DB/Dataset/VK side effect has been authorized.  
 **Role sponsor:** Global Driver; FQO quality review  
 **Dependencies:** Existing accepted Main monitor/crawler source-acquisition baseline. This task is an upstream producer for RKB-SCREEN-002 and the four independent callers; it does not depend on the 30–50-post EXP-004 benchmark.  
 **Downstream consumers:** RKB-SCREEN-002, RKB-MAIN-010, RKB-FIOO-010, RKB-FIOO-011, RKB-FIOO-015 and RKB-SCREEN-001.  
@@ -83,3 +83,10 @@ DONE only after the distinguishing test, the changed Notebook, official Main Kag
 - Exact old Main operation disposition: Launcher child `4282cf82-a125-4191-b9d4-087007fbb501` terminal at `2026-12-31T19:21:29.338Z`, 0 model-action events / 0 server-observed receipts, no task-specific `[TASK CLAIM RKB-EXP-004]`; Main official status read using `kaggle_cli(project=rkb-comment)`, profile `zigomaro`, exit 0 = `KernelWorkerStatus.COMPLETE`.
 - Old EXP-004 saved workspace metadata only: `src_14d45bf1d24bf8e332c8aadc`, inactive, process scan complete, 57 unique changes, `cleanupSafe=false`. It was not opened, compared, cleaned, reset, restaged or shared. The separate current SCREEN-002 claim is read-only and does not overlap this Notebook write.
 - Transition: DRAFT → READY based on stale-claim expiration plus exact terminal side-effect reconciliation. No source or Notebook edits yet. Next: stage one new clean exact-main handoff under stable Task ID RKB-SCREEN-003, claim its Launcher cell with a unique request ID, and immediately dispatch one desktop implementation child.
+
+
+## 2026-12-31 window result — implementation child started
+
+- Exact child Launcher job `c637ab84-67df-463e-852a-e2e69ac580dc`, request `rkb-screen003-impl-20261231-d612f3c0-01`, chat `6b36baed-34e8-83eb-b483-f1a2e3f29a62`; status `sent`, model `started` at `2026-12-31T20:28:42.207Z`, execution `started`.
+- Executor-owned task claim Slack `1798748941.631409`; executor-owned `[CHANGE START]` Slack `1798748943.393749`. It claims only `handoff:src_9d7b5fb3b8e25724181a0d34`; candidate branch `chatgpt/rkb-screen003-original-text-audit-export-20261231-windowd612f3c0`.
+- Dispatcher `[CHANGE START]` Slack `1798748843.030559`; parent Global Driver role START `1798748571.829219`. No second child/workspace was created. Task is now IN_PROGRESS; wait for its exact source/test result and inspect candidate before any Main push.
