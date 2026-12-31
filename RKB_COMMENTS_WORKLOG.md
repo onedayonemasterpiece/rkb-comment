@@ -8181,3 +8181,13 @@ The full `source_handoff_list` payload at `2026-12-31T10:24:55.626213Z` was insp
 | `src_6172f9bfcdaf408485b0677a` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`; changed-file hints are PG CLI + fixture + test; likely PG006/MAIN009 path but exact task owner not exposed. |
 
 No handoff was deleted. The one clean handoff was retained because it is not linked to this task and its terminal owner/task state is unknown; the other 24 are prohibited by `cleanupSafe=false`. This manifest does not replace the missing fresh DevCoveer managed-worktree inventory (the prior 30-path result was `complete=false`).
+
+
+## RKB-OPS-002 — correction to pre-existing closed PR #4 / #5 branch dispositions
+
+A final reread of the authoritative closed PR descriptions/changed-file lists resolves two earlier UNKNOWN statements in this Worklog:
+
+- PR #4 (`chatgpt/rkb-search-real-fixtures-20261229` @ `482dc5711c75fb656b4358cbe21eb888ca07e746`) is explicitly described by its author as superseded by PR #6; its only changed path is `tests/fixtures/rkb_search_model_cases.json`, and its PR body states that exact source-backed fixture was incorporated into PR #6 with the shared CLI, nested provenance serialization correction and persistent-process regression test. The current main tree has the fixture blob `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`. Thus its unique fixture source is integrated; the branch remains retained for history because no delete-ref mechanism is available.
+- PR #5 (`chatgpt/rkb-pg-cli-transfer-20261229` @ `dbf112ca61b804930bc3572576d4eeac0d664914`) is explicitly described by its author as superseded by PR #6, which re-added the exact product-owned two-file CLI transfer on top of current main without the earlier stale-base/merge-parent history. Its branch/commit history is retained by the PR author for audit; the product source is integrated through #6/#10. No branch deletion was attempted or available.
+
+This supersedes the earlier uncertainty wording that #4's fixture was not proven identical and #5's source overlap was only inferred. The refs remain preserved, but neither contains an unintegrated accepted code slice.
