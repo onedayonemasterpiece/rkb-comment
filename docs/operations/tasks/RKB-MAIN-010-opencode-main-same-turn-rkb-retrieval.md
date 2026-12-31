@@ -3,11 +3,15 @@
 **Task ID:** `RKB-MAIN-010`  
 **Problem Key:** `main.opencode.native-tool-turn.same-turn-rkb-retrieval`  
 **Task type:** `RUNTIME_DELIVERY / P0`  
-**Status:** `DRAFT` — only the real Main callback/runtime capability and ordinary eligible monitor input remain unproven.  
+**Status:** `DRAFT` — the real Main callback/runtime and same-turn tool attribution remain unproven. Source-native monitor inputs demonstrably exist (v48 recorded 28 real post rows, all `review`); full-text SQLite recovery is owned by SCREEN-002. Do not classify the input stage as empty or require a positive decision from another caller.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `154177798`, after RKB-MAIN-009 has ported the accepted Dataset/PG/shared-CLI data plane.  
 **Supporting accepted tasks:** MAIN-004 (native OpenCode `rkb_search` adapter, supporting-code DONE); MAIN-008 (exact tool-turn model-attribution source candidate; callback/runtime acceptance remains VERIFY); RKB-MAIN-011 (source-only integration of the exact accepted MAIN-004/008 blobs into canonical `main`); PG-001/006/008 (Dataset/PG/CLI baseline and timing source).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Current input bootstrap correction — 2026-12-31
+
+Main v48 (`rkb-vk-monitor-20261231T192404Z`) recorded 28 acquired post rows and 20 source samples; all 28 post rows were `review`, so `candidate_count=0`. This is evidence of acquisition followed by a non-positive/uncertain screening outcome, not absence of original posts. `vk-monitor.sqlite3` is present in the same-run output (manifest-reported 3,194,880 bytes); exact row/full-text readback is not yet verified and is assigned to RKB-SCREEN-002. Consume its source-native input manifest when available. The same real original must be evaluated independently by this OpenCode path; it does not need a prior positive decision from Gemini/Gemma/Live or another OpenCode run. Preserve UR-025 and only return a positive result when this caller's own screen and actual RKB evidence justify it.
 
 ## Owner-visible result
 
@@ -23,7 +27,7 @@ One ordinary Main monitoring turn invokes the existing OpenCode native `rkb_sear
 
 ## Exact remaining gap
 
-PG Lab v25 proves the adapter plus CLI against the PG Lab runtime. It does not prove that the configured OpenCode v2.7.0 callback/context runtime is available to the ordinary Main monitoring path, or that Main delivers the native result back to the same live model turn. The current Main /44 monitor itself made zero RKB searches/native calls and had `candidate_count=0`. A separate signed-out/mock harness result is not normal model-turn acceptance.
+PG Lab v25 proves the adapter plus CLI against the PG Lab runtime. It does not prove that the configured OpenCode v2.7.0 callback/context runtime is available to the ordinary Main monitoring path, or that Main delivers the native result back to the same live model turn. Main v48 subsequently recorded 28 real monitor post rows, but no monitor-native OpenCode call was accepted; its exact full-text input recovery is owned by SCREEN-002. A separate signed-out/mock harness result is not normal model-turn acceptance. The missing input must not be described as “no natural posts” while same-run SQLite/audit records exist.
 
 The registered DevCoveer capability check previously returned `target_denied: runtime is not registered` for `opencode` in the canonical project. This establishes that this particular registered host route was unavailable at that check; it does not prove that the runtime is unavailable inside Kaggle Main. Verify only through already-supported Main/Kaggle evidence; do not install or invent another service.
 
@@ -32,12 +36,12 @@ The registered DevCoveer capability check previously returned `target_denied: ru
 1. Require RKB-MAIN-009's exact Main data-plane acceptance and latest `main` readback first. Inspect the existing Main Notebook and current supported OpenCode launch/callback path.
 2. Verify that RKB-MAIN-011 has merged the exact MAIN-004/008 accepted source blobs into canonical `main`, and reuse its merged-main readback/test evidence. Do not independently merge/rebase PR #12 or recreate these components. If MAIN-011 is not yet accepted, keep this runtime task DRAFT and continue only the independent runtime/callback qualification steps that can be performed without a Main Notebook writer. Do not create another plugin, CLI, transport, MCP server, HTTP/socket bridge or runtime.
 3. Prove that the actual, already-supported OpenCode v2.7.0 route is available in the Main execution context and can expose the same-turn callback/context fields needed by MAIN-008. If unavailable, keep DRAFT and record the precise capability boundary. Do not install, register, start or invent a runtime; do not call a standalone/paid provider or model.
-4. Use a naturally eligible original post from the ordinary monitor input. Do not manufacture a positive candidate, bypass UR-025, or generate a provider/model call just to force a callback.
+4. Consume one genuine source-native original from the SCREEN-002 read-only input manifest or the same existing monitor record. The original may carry a prior `review`/caller-unavailable result; this OpenCode caller must make its own independent decision and must not wait for another caller's positive verdict. Do not synthesize a post, promote a `review` row by default or bypass UR-025. A value-bearing call is allowed only through the ordinary already-supported Main model/runtime path.
 5. Where a source change is genuinely needed, make the smallest tested delta on latest `main`, then perform one value-bearing ordinary Main run and read back the exact same-run tool invocation, returned passage and monitor outputs. One Main Notebook writer at a time; protected handoff `src_c4564d75bd084a8e02435924` remains untouched.
 
 ## Acceptance criteria
 
-- The exact already-accepted adapter and attribution source/test changes are present on canonical `main` through RKB-MAIN-011; its merged-main blob/test evidence is consumed without repeating the source integration.
+- The exact already-accepted adapter and attribution source/test changes are present on canonical `main` through RKB-MAIN-011; its merged-main blob/test evidence is consumed without repeating the source integration. SCREEN-002 provides a real original input without requiring a positive result from another caller.
 - One normal Main monitor turn contains a real OpenCode assistant turn, native `rkb_search` tool-call ID, CLI invocation ID and the same-turn returned tool result. Exact provider/model and assistant-message identities are recorded, not inferred.
 - The result contains at least one actual latest-Dataset passage with source/document/book ID, printed-page locator, excerpt and provenance, and is returned to the same model turn.
 - The same ordinary Main run completes existing checkpoint/outbox invariants; exact Notebook SHA/version, run ID, log/audit/output/receipt hashes and independent same-version readback are recorded.
