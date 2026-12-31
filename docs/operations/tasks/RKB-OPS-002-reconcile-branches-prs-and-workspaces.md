@@ -4,11 +4,120 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — the earlier child attempt is terminal `model_status=blocked`; its old keyed stage remains `outcome_unknown`, but a distinct task-keyed Source Handoff has now been created and verified clean at the then-current `origin/main`. This separate selector unblocks disjoint project-local inventory; the old operation and all prior workspaces remain preserved. Repository-wide inventory refresh, current worktree scan, exact classification and final disposition are still required.  
+**Status:** IN_PROGRESS — task-specific claim and CHANGE START are recorded. Current GitHub branch/PR reconciliation and complete Source Handoff inventory have been refreshed, but `worktree_list` remains incomplete (`complete=false`) and multiple historical refs/workspaces retain `OWNER UNKNOWN`; do not mark DONE or VERIFY. Preserve all retained refs and workspaces; no merge, ref mutation, cleanup, source edit, test or deployment occurred.
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
 **Owner objective:** one-time reconciliation of the accumulated branch/PR/worktree state so the next implementation window can find and continue from the canonical product baseline.
+
+## Current executor inventory — 2026-12-31T17:00Z — IN_PROGRESS
+
+**Task owner and execution boundary.** Child job `614a56c4-bfaf-4dd9-a7d8-0a7d81b85ee9`, request `a61d1b25-5be6-4b2d-8db4-3c65a5b74c90`; Launcher readback `sent / model_status=started / execution=started`. Task-specific [TASK CLAIM] Slack `1798735714.794689`; [CHANGE START] Slack `1798735783.901309`. This executor owns only RKB-OPS-002 branch/PR/worktree/Source Handoff disposition. No Global Driver, PG Steward, FIOO or FQO role was taken. EXP-004 Main writer remains exclusively job `3af32060-7c19-4530-bc10-e27dce930f53`, selector `handoff:src_14d45bf1d24bf8e332c8aadc`, claim `1798734776.807809`. No project/task writer workspace was opened.
+
+**Read timestamps / exact canonical target.** The current root `C0C8RT9JB2P / 1798653918.246599` was read through `has_more=false`: 269 messages at `2026-12-31T17:00:55.749Z`. GitHub default `main` was `208c97242f26a2497bb4b9c26b1389fa7c6cd8be` at that read. Branch page 1 returned 22 refs (21 feature + main); page 2 returned `[]`. Open-PR page 1 returned #8 and #11; page 2 returned `[]`. All 21 feature refs below were compared to this exact main SHA, with one explicit compare-endpoint 404 recorded as UNKNOWN. Main subsequently advanced from the earlier compare base `98eaaafc4402ac98acdd372eafde7c81a46536ef` by five commits with only documentation/task-plan files; no product-source/test path was in that delta.
+
+### Feature branch ledger — compare against `208c97242f26a2497bb4b9c26b1389fa7c6cd8be`
+
+All listed heads were read from `GET /branches?per_page=100&page=1`; page 2 was empty. Compare counts are `ahead / behind`. “Preserve” means no ref mutation/deletion; it is not acceptance of an unmerged change.
+
+| # | Feature branch | Exact head | Current-main compare | Task linkage / disposition |
+|---:|---|---|---|---|
+| 1 | `chatgpt/restore-kaggle-control-plane-20261222` | `02bd8e0782ea8d8edac145447851434a75d67b37` | diverged 1256 / 2603; large legacy tree (workflow, README/restore docs, old operations/research, prototype, Notebook and tests) | No current packet owner established. **PRESERVE — OWNER UNKNOWN**; unique historical content is extensive; no merge/delete. Next: packet-owner attribution and file-level disposition by authorized owner. |
+| 2 | `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229` | `cd0c9384d60f316c5a47a7f4188ad3d590198951` | diverged 6 / 1552; handler + focused test | PR #8; RKB-FIOO-003 mock-only task DONE, but packet explicitly keeps PR #8 OPEN/DRAFT/UNMERGED. Its two exact handler/test blobs equal current-main blobs `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` / `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`. **KEEP — TASK-RESERVED**; do not retarget/close/merge. FIOO-010/011 consume accepted FIOO-013 mainline source, not a merge of this stacked PR. |
+| 3 | `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229` | `6602f724800dd9b223e16c89f7430b9b7b348013` | diverged 8 / 1552; two Live files plus two helper files | PR #11; FIOO-007 DONE for mock scope; exact Live blobs `0c1f6ddcca2c2dce68c35db0629368717f353bd0` / `413010dc9d239fb8a99b7056b15a8fdc6fae5c06` are absent from main. FIOO-016 READY owns transplant of only the two Live-specific files; FIOO-015 owns later live Main acceptance. **KEEP — TASK-RESERVED**; no PR #11 mutation. |
+| 4 | `chatgpt/rkb-fioo013-handler-mainline-20261231-r3` | `681ab13f719fd68035b8d5a6c9d512e636f9f7c9` | diverged 1 / 163; same two handler/test paths | RKB-FIOO-013 DONE; both file blobs exactly match current main. **PRESERVE — ALREADY-INTEGRATED CONTENT / historical attempt**; no ref deletion. |
+| 5 | `chatgpt/rkb-fioo013-handler-mainline-20261231-r4` | `e997a680b22519009800ff79bd8103228e1bf9a9` | behind 150; ahead 0, no unique paths | RKB-FIOO-013 DONE; ancestor-only historical ref. **PRESERVE — NO UNIQUE AHEAD COMMIT**; no deletion route used. |
+| 6 | `chatgpt/rkb-fioo013-native-handler-mainline-20261231-49dff21c` | `5f094da7e148791bab464b0dcaa6e9b6d2220672` | diverged 1 / 151; same two handler/test paths | RKB-FIOO-013 DONE; both file blobs exactly match current main. **PRESERVE — ALREADY-INTEGRATED CONTENT / historical attempt**. |
+| 7 | `chatgpt/rkb-fioo013-native-handler-mainline-20261231-r2` | `2145083e883714d353ce30fb0b86607abdd0f65f` | diverged 1 / 229; same two handler/test paths | RKB-FIOO-013 DONE; both file blobs exactly match current main. **PRESERVE — ALREADY-INTEGRATED CONTENT / historical attempt**. |
+| 8 | `chatgpt/rkb-fioo013-native-handler-mainline-20261231` | `41c101486094f4839d23a13ac2a53a17f1643a28` | diverged 1 / 230; same two handler/test paths | RKB-FIOO-013 DONE; both file blobs exactly match current main. **PRESERVE — ALREADY-INTEGRATED CONTENT / historical attempt**. |
+| 9 | `chatgpt/rkb-fioo014-googleai-client-package-20261231-r1` | `264ead4242d2fbb1ac29cf0164b37027d78fe0cd` | behind 122; ahead 0, no unique paths | RKB-FIOO-014 DONE via its own accepted PR/merged-main receipts. **PRESERVE — ANCESTOR-ONLY HISTORY**. |
+| 10 | `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` | `fade449786267f5f3a89d6b2dc627755f3076991` | diverged 3 / 1944; Python MCP prototype, fixture and test | PR #7 is CLOSED/UNMERGED and explicitly titled SUPERSEDED / NOT ACCEPTED. **PRESERVE — REJECTED PROVENANCE**; do not merge. This is also the canonical dirty root checkout branch; OPS-002 did not enter it. |
+| 11 | `chatgpt/rkb-main004-opencode-native-v2-20261229` | `4599a96a5b490adf0c3464288b2220b2ca00b912` | behind 1331; ahead 0, no unique paths | MAIN-011 owns the accepted PR #12 source integration, merged at `47be4e85fd6509bba42bf60a9dd989403e572732`; MAIN-010 is a separate runtime outcome. **PRESERVE — ANCESTOR-ONLY HISTORY**. |
+| 12 | `chatgpt/rkb-main009-port-dataset-cli-ru-de-en-20261231-r2` | `dd17cff96b00ff1917b6b8f9c6faeb5496b8bbe9` | behind 104; ahead 0, no unique paths | MAIN-009 owns PG-006/008 source integration; PR #15 merged at `a9f8bb463f81f6ff87eeca494d6d34f31c3828ff`. **PRESERVE — ANCESTOR-ONLY HISTORY**. |
+| 13 | `chatgpt/rkb-opencode-native-v2-kaggle-20261229` | `651c6f46b4d8a9a1ae581b0047c80224d24f863c` | diverged 9 / 1482; plugin, fixture and test | MAIN-011 owns the accepted PR #12 mainline slice; this older candidate's three blobs differ from accepted main blobs (main: `d13dd723d590716581aaddb0da46203a88920e74`, `5ac914f61375b57f5e99d53fb587db961ed3ed9e`, `86b2a3ea5032896b31f7d8894556d78f697429b2`). **PRESERVE — SUPERSEDED HISTORICAL CANDIDATE**; no merge. |
+| 14 | `chatgpt/rkb-pg-cli-source-main-20261229` | `09da12ccf41f67fffe9550505c9f4fe32f023d33` | behind 1552; ahead 0, no unique paths | PG-006/PG-008 source ownership/integration now MAIN-009; **PRESERVE — ANCESTOR-ONLY HISTORY**. |
+| 15 | `chatgpt/rkb-pg-cli-source-transfer-20261229` | `47a50b37140c9bbb6cc0b8cabf1c21041b5eaf` | compare endpoint returned 404 despite branch-list ref being present; ahead/behind UNKNOWN | Historical PG CLI transfer candidate. Its CLI/test blobs (`57e70c2f578ae895c1e78e54d2c077e53b4a4aae` / `f16e5ea070196cb24f217a62d08d0b55292a7581`) differ from current main (`236dd52263ee7f2faa41af77bc7b4e9696f7ca3f` / `dbc57d1838538b8346dc7a5f5f52b9e06da59c95`). **PRESERVE — HISTORICAL CANDIDATE; compare/ownership resolution UNKNOWN**; no merge/delete. |
+| 16 | `chatgpt/rkb-pg-cli-transfer-20261229` | `dbf112ca61b804930bc3572576d4eeac0d664914` | diverged 4 / 1992; same two CLI/test paths as old transfer branch | PR #5 CLOSED/UNMERGED; PG-006/MAIN-009 own accepted replacement integration. Old CLI/test blobs differ from current main. **PRESERVE — SUPERSEDED HISTORICAL CANDIDATE**; no merge. |
+| 17 | `chatgpt/rkb-pg-stage-timings-diagnostic-20261229` | `596d58f2b24615d92410dfb686065bf58f48ce32` | behind 1551; ahead 0, no unique paths | RKB-PG-008 DONE; MAIN-009 owns accepted PG-008 integration. **PRESERVE — ANCESTOR-ONLY HISTORY**. |
+| 18 | `chatgpt/rkb-pg-unfiltered-search-deadline-20261229` | `5e52f2963f0138975367563ea15007d14e5c2cca` | diverged 2 / 1552; CLI/test paths | RKB-PG-007 SUPERSEDED: widening deadline to 10 seconds is invalid against the pinned upstream two-second contract; PR #9 CLOSED/UNMERGED. **PRESERVE — REJECTED CANDIDATE**; do not copy, edit or merge. |
+| 19 | `chatgpt/rkb-same-run-search-20261227` | `5b8bbbf3c3aa77c63b2fb89092da75bb6c52cc99` | diverged 1182 / 2603; large historic project, docs, Notebook, prototype and test tree | No current task packet owner established. **PRESERVE — OWNER UNKNOWN**; no merge/delete. |
+| 20 | `chatgpt/rkb-search-real-fixtures-20261229` | `482dc5711c75fb656b4358cbe21eb888ca07e746` | diverged 5 / 2019; fixture path | PR #4 CLOSED/UNMERGED; branch fixture blob `e912abc3c008ebb681db20c452c1320e30014525` differs from current-main fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`. **PRESERVE — OWNER/ACCEPTANCE UNKNOWN**; no merge/delete. |
+| 21 | `chatgpt/task-first-implementation-flow-20261227` | `30a88bcb3d9d203ac582cd67b2ee053b6ab743fc` | diverged 1272 / 2603; large historic project/operations/task tree | No current packet owner established. **PRESERVE — OWNER UNKNOWN**; no merge/delete. |
+
+No feature ref was updated, force-pushed, deleted, retargeted or merged. No supported no-unique-change delete proof/route was exercised. The old refs with unique/unknown content remain intentionally present.
+
+### Open PR ledger
+
+- **PR #8**, `[RKB-FIOO-003] Add native Gemini/Gemma RKB CLI tool turn`: OPEN, DRAFT, UNMERGED, `mergeable=true`; base branch `chatgpt/rkb-pg-cli-source-main-20261229` (reported base SHA `9c8c9a4f1dcce21875135d67cdfe8fe6883e375b`); head `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229` @ `cd0c9384d60f316c5a47a7f4188ad3d590198951`. PR metadata: 12 changed files, +3368/-16; PR patch endpoint lists 10 old registry/task/Worklog/Handoff diffs plus the two handler/test files. Exact current-main compare for the handler/test source slice shows those two paths only, and both blobs are identical to current main. Issue comments 0; formal reviews 0; inline review threads 0; check-runs 0; commit statuses 0 (`pending` with no contexts); pull_request workflow runs 0. FIOO-003 packet keeps this stacked PR OPEN/DRAFT/UNMERGED; FIOO-010/011 depend on the accepted FIOO-013 mainline blobs, not merging this PR. **KEEP — TASK-RESERVED; no PR action.**
+- **PR #11**, `[RKB-FIOO-007] Add mockable Gemini Live screening handler`: OPEN, DRAFT, UNMERGED, `mergeable=true`; base `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229` @ `cd0c9384d60f316c5a47a7f4188ad3d590198951`; head `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229` @ `6602f724800dd9b223e16c89f7430b9b7b348013`. Exact diff: only `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and `tests/test_rkb_gemini_live_rkb_cli_screening.py`, +260/-0. Issue comments 2 (initial SDK lifecycle finding #8200700504; corrected exact-head mock-scope acceptance #8202305167); formal reviews 0; inline review threads 0; check-runs 0; commit statuses 0 (`pending`, no contexts); pull_request workflow runs 0. The accepted mock task does not complete live runtime acceptance. FIOO-016 owns transplanting only the two Live files to fresh main; FIOO-015 owns subsequent live Main/controller evidence. **KEEP — TASK-RESERVED; no PR action.**
+- Current open PR endpoint page 2 returned `[]`. Branches page 2 returned `[]`. Closed PR #4 (head `482dc571...`), #5 (head `dbf112ca...`), #7 (head `fade449...`) and #9 (head `5e52f296...`) are all `closed / merged=false`; their historical branches are preserved above. Owner merge receipts for accepted, different slices remain PR #12 `47be4e85fd6509bba42bf60a9dd989403e572732` (MAIN-011), PR #13 `38ec0bbd197aadef23064028075f8a27e6a91350` (FIOO-013), PR #14 `e6a935cac4fa3b8fea612ff7eb750b698c67ea3e` (FIOO-014), and PR #15 `a9f8bb463f81f6ff87eeca494d6d34f31c3828ff` (MAIN-009). Those are owner merges, not OPS-002 merges.
+- Repository policy evidence is not green: `GET /branches/main/protection` returned 403 `Resource not accessible by integration`; rulesets endpoint returned empty list; branch protection/required checks cannot be inferred as absent. The two open PR heads each have no check-runs, no status contexts and no workflow runs. No merge is authorized by this evidence.
+
+### Source Handoff inventory
+
+Fresh `source_handoff_list` at `2026-12-31T16:57:59.093206Z`: `count=32`, `complete=true`, `truncated=false`, `hasMore=false`, `processScanComplete=true`, `cleanupSafeCount=2`. Every listed record reports `workspaceExists=true`, `active=false`, `headReferenced=true`, and per-record process scan complete. Two clean, zero-change handoffs are cleanup-safe: this task's `src_968e5dd3e24c5010dd0abbf5` and the separately appeared `src_1e204bf4915d65f5aed4ed96`. The latter has no attributable task claim in the complete root/Worklog evidence and is **OWNER UNKNOWN**. The other 30 are not cleanup-safe (unique changes or changes-subsumed review). The inventory API usually returns an empty `changedFiles` array even where `currentChangeCount>0`; it does not expose a path-level diff for most records. No handoff was opened, removed, cleaned, reused or reassigned.
+
+| Source Handoff | currentChangeCount | Known owner / disposition |
+|---|---:|---|
+| `src_968e5dd3e24c5010dd0abbf5` | 0 | OPS-002 own selector; detached clean; cleanupSafe true; preserve. |
+| `src_1e204bf4915d65f5aed4ed96` | 0 | Owner UNKNOWN; appeared in fresh inventory; cleanupSafe true; preserve. |
+| `src_14d45bf1d24bf8e332c8aadc` | 5 | EXP-004 exclusive Main writer; preserve; never enter. |
+| `src_7282ae4aca3067193a6dd12e` | 46 | MAIN-009 historical Main/Notebook writer; untracked Notebook preserved; do not enter. |
+| `src_d1a1dbfc808de43ce87d514c` | 28 | FIOO-010 task handoff; docs/untracked evidence preserved; no reassignment. |
+| `src_9201e1ac7a6e0cf89254377b` | 18 | MAIN-009 Main run/readback writer history; preserve artifacts. |
+| `src_c86315232d10f9bf416ea43f` | 6 | Owner UNKNOWN; `changesSubsumed=true` requires review; preserve. |
+| `src_68bd3f364c933be62ff20e15` | 4 | MAIN-009 historical attempt; preserve. |
+| `src_9658f7194e6db9f2af4b14ab` | 3 | Unkeyed stale handoff; owner/operation attribution UNKNOWN; never reuse/enter. |
+| `src_9e603696a3ad1a3164db7907` | 3 | FIOO-009 investigation evidence; preserve; owner writer not transferred. |
+| `src_f8266481fff792726d123583` | 1 | Owner UNKNOWN; preserve. |
+| `src_dd0662349fd5845e34a35127` | 1 | Owner UNKNOWN; preserve. |
+| `src_4924855627cbcb9a552e6f54` | 2 | Owner UNKNOWN; preserve. |
+| `src_c4564d75bd084a8e02435924` | 62 | Protected RKB-INT-001 unique handoff; never enter/clean/delete. |
+| `src_92f9cd098f45138a7904e66c` | 2 | RKB-INT-001 attempt #9; preserve. |
+| `src_8e6e04ac573a78dc28a52735` | 2 | RKB-INT-001 attempt #8; preserve. |
+| `src_4b1295589d9901e5e7b4e37a` | 4 | RKB-INT-001 attempt #6; prior writer claim remains historical/unknown terminal state; preserve. |
+| `src_eb95022ed632e48d0fde1df0` | 3 | RKB-INT-001 attempt #5; late candidate preserved; no promotion. |
+| `src_943a9c14dfbc3fe08efdbc63` | 26 | RKB-MAIN-007 source/helper candidate; preserve. |
+| `src_5a5dbec28c9724eba9061a1b` | 2 | RKB-INT-001 sponsor read-only reference, explicitly NOT assigned as writer; preserve. |
+| `src_ada59e13ebcfa0601104476a` | 5 | RKB-INT-001 attempt/requalification; preserve. |
+| `src_767f06a0d387aae2500a27ba` | 3 | RKB-INT-001 /42 requalification history; preserve. |
+| `src_839563529940d90270396895` | 1 | RKB-INT-001 attempt #3; preserve. |
+| `src_0ec0a642399467f5f21db224` | 2 | `changesSubsumed=true`; path-level owner attribution not established in this read; preserve pending owner review. |
+| `src_4f630545e72be8671d0debc8` | 6 | RKB-MAIN-006 source-error isolation task; preserve. |
+| `src_6990858ac94ddb5de9918270` | 14 | RKB-MAIN-006 prior attempt/evidence; preserve. |
+| `src_596b169c84b26776178cb898` | 18 | RKB-INT-001 attempt #1 stale/not accepted; preserve all unique untracked paths. |
+| `src_3c302b50c993710785e25816` | 2 | RKB-FIOO-007 first/corrective mock handler attempt history; preserve. |
+| `src_5763ef7fb966fda4470c7811` | 2 | RKB-FIOO-003 helper/test candidate, changes-subsumed review; preserve. |
+| `src_23b6d85cdb8ee335ede94d4d` | 2 | RKB-FIOO-003 helper/test earlier candidate; preserve. |
+| `src_b380f9966cd1007cc7e9e248` | 3 | PG-006 / MAIN-009 CLI + fixture + test candidate; preserve. |
+| `src_6172f9bfcdaf408485b0677a` | 3 | PG-006 / MAIN-009 exact-base candidate/test history; preserve. |
+
+The initial post-stage inventory was 31 entries / complete / processScanComplete / cleanupSafeCount 1; fresh read is 32 / complete / processScanComplete / cleanupSafeCount 2. The count increased by one clean but owner-unknown handoff; cleanupSafeCount increased by one. This task did not create either extra handoff and did not delete anything.
+
+### Managed worktree inventory and explicit UNKNOWN
+
+Fresh `worktree_list` at `2026-12-31T16:58:10.622174Z`: 30 paths returned, `complete=false`, `truncated=false`. Visible paths comprise 1 canonical project root, 8 DevCoveer-managed worktrees and only 21 handoff worktree paths although the complete Source Handoff inventory has 32. The list omits owner/task_ref, dirty/unstaged/untracked state and active-writer status; no supported pagination or per-path inspection route was returned. Thus 11 of the 32 Source Handoff worktree paths are not represented in this Git worktree view; this is not evidence that those workspaces do not exist.
+
+Visible managed records (all `current=false`; owner/dirty status UNKNOWN; preserve without entry):
+- root `/home/dev/projects/rkb-comment`, branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229`, HEAD `fade449786267f5f3a89d6b2dc627755f3076991`. No operation in this task targeted it; no byte-level before/after checksum is claimed.
+- `rkb-comment-23e7b2bbba9e4447b833bb2b377c98f8` @ `b11693d981752a5062e3288786d6fc0be833e74b`.
+- `rkb-comment-28f95a09215242339aedfd97d98e3eaf` @ `d5cfeae838e64903d7d7a5ef52a7a05cb33bf171`.
+- `rkb-comment-9bcd7f2a18ec4c33ae2b6e8e0dbf5e51` @ `d5cfeae838e64903d7d7a5ef52a7a05cb33bf171`.
+- `rkb-comment-ac450ec97d754aadbd6ec5424581012f` @ `b11693d981752a5062e3288786d6fc0be833e74b`.
+- `rkb-comment-b4a1dd1e6cc54f829a9b99aeef7c4c10` @ `fade449786267f5f3a89d6b2dc627755f3076991`.
+- `rkb-comment-b59dbfc42e5140b3b795a7c19ce70208` @ `fade449786267f5f3a89d6b2dc627755f3076991`.
+- `rkb-comment-c6ea5d9c27614c489b915f5e9f1a0042` @ `b11693d981752a5062e3288786d6fc0be833e74b`.
+- `rkb-comment-e52863d233c943f191df39aa19c8d984` @ `96b3f48d5ea2747f29c63409ea4b52cc8c938851`.
+
+Visible handoff paths are exactly the 21 IDs listed in the Source Handoff table with corresponding path/HEAD observations from the worktree read; their Source Handoff metadata still says inactive and process scan complete, but `worktree_list` itself does not attest file dirtiness or task ownership. No path was entered. The remaining 11 handoff directories and ownership/dirtiness of the 8 managed worktrees are **UNKNOWN because the supported list is incomplete and has no pagination/owner/state fields**. Next executable action: obtain an existing supported read-only DevCoveer route that returns a complete, paginated worktree inventory plus per-record task/owner and dirty/process state; until then preserve everything. Do not invent a new scanner/service.
+
+### Local/root preservation, operation receipts and closeout
+
+- Saved task selector only: `handoff:src_968e5dd3e24c5010dd0abbf5`; stage op `op_1895a790205b59f478f3eb73`; base `9a8f3a6fb6916b3bb70d6f6c144a3af25c30595b`; detached clean `HEAD`, no staged/unstaged/untracked files, digest `a38a8f5debfe680478935eb98a7aff1ce1bc329d7841a6da723445ca1c11d052`. Final readback `2026-12-31T16:56:12.253944Z` reports `complete=true`, `truncated=false`, `clean=true`, `changed_during_read=false`; exact same HEAD/digest. No new stage, checkout update or local mutation.
+- Prior operations remain preserved: old stage `op_a8d9370feaf46bffcda4d34d` = `outcome_unknown` and has no selector; never replay. Stale unkeyed handoff `src_9658f7194e6db9f2af4b14ab` not entered/reused. Preflight failures `op_f297ab536e4381659002eba3` and `op_0258e5fec672a7a9b45b9cf8` remain reconciled/not replayed.
+- Canonical root checkout was not entered or targeted. No direct Git operations were run against root; the read-only worktree metadata above is not a byte-for-byte checksum of root. No claim of independent root checksum is made.
+- Results: 21/21 feature refs compared to the exact recorded head except the one compare 404 (with branch/head/blob evidence retained); 2/2 current open PRs inspected; current branch and PR page 2 empty; 32/32 Source Handoffs inventoried completely; managed worktree inventory incomplete (30 visible, complete=false). Merges 0; branch ref updates/deletes 0; PR actions 0; Handoff/worktree cleanup/deletes 0; production LOC 0; tests run 0; deploy/provider/Notebook/Kaggle/PG/SQL/Dataset/VK/database actions 0.
+- Acceptance remains incomplete: unowned legacy refs #1/#19/#21 and branch #15 compare/owner remain UNKNOWN; branch #20 closed-unmerged fixture owner/acceptance unknown; 7 handoff path/owner-attribution gaps include the new clean `src_1e204...` and `src_c863...`/`src_9658...` etc.; worktree_list is explicitly incomplete and lacks required owner/dirty fields. The next actionable task is supported read-only worktree inventory/owner attribution; keep this task IN_PROGRESS. No VERIFY/DONE transition and no product goal completion.
 
 ## Launcher dispatch receipt — 2026-12-31
 
