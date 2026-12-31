@@ -1,0 +1,24 @@
+{
+  "id": "zigomaro/rkb-vk-comments-monitor",
+  "id_no": 154177798,
+  "title": "rkb-vk-comments-monitor",
+  "code_file": "rkb-vk-comments-monitor.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "zigomaro/rkb-pg-checkpoints",
+    "zigomaro/rkb-vk-comments-key-26122416448f1c3e",
+    "zigomaro/rkb-vk-comments-secret-26122416448f1c3e",
+    "zigomaro/rkb-vk-comments-state-26122416448f1c3e"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}
