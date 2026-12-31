@@ -2487,3 +2487,69 @@ No task was selected or claimed in any of the four windows. The task-goal execut
 - This Entry 0035 is appended after Entry 0034; prior Worklog entries are not rewritten.
 - Target Goal remains enabled/active; review Goal remains enabled/active; goal_done=false.
 
+
+
+## Entry 0036 — three model-finished jobs lack task-level closeout; H2 re-reconciled, no selector defect evidenced
+
+**Observed:** Launcher activity snapshot `2026-12-31T05:28:05.475Z`.  \
+**Review-window job:** `363e1f86-2d04-4c13-8a42-47dfc8e80873`; `chatgpt_report(status="started")` accepted. Review-window scheduled/delivered/model-start/model-finish timestamps and review model-work duration: **UNKNOWN**.  \
+**Prior Slack watermark:** `1798692507.056129`; active thread `C0C8RT9JB2P / 1798468236.395289`.  \
+**Incremental Slack read:** started at `1798692507.056130`; returned **0** new messages. No newer task-goal claim, result, correction or terminal task readback was available.  \
+**Canonical source:** `onedayonemasterpiece/rkb-comment`, default branch `main`; no feature branch or regional-knowledge-base source used.
+
+### Target Goal and prompt readback
+
+- `rkb-comments-tasks` remains Goal ID `rkb-comments-tasks`, lane `tasks`, interval **8 minutes**, device `desktop`, enabled=true, state=active, done_at=null.
+- Status read showed lane `run_count=134`, `last_job_id=270a9f46-ef09-4eaa-b237-5dcc96dde3c9`, last_started_at `2026-12-31T05:25:27.974Z`, next_launch_at `2026-12-31T05:33:27.974Z`.
+- Persisted prompt length is **27,183 characters**, unchanged from Entry 0035. The selector still uses root-first dependency reasoning, product-priority ordering, distinct ownership and immediate-executability gates, and a same-window pivot when an active runtime cannot be advanced. No Pareto/value-density rule is present.
+- No task-executor Goal update was made. Goal ID, lane, interval, device, enabled state, run counter and completion state were not changed by this review.
+
+### Exact related Launcher activity and scoring boundary
+
+Launcher activity was filtered to exact `related_id=rkb-comments-tasks`. Launcher `reported_at` is shown separately and is not treated as an authoritative delivery timestamp. All times are UTC.
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser action / model work / elapsed (ms) | Review classification |
+|---|---|---|---|---|---:|---|
+| `5e9e8519-7f8b-4dc1-bd8a-62335b4e7214` | 04:58:09.501 | 04:50:57.329 / 04:51:03.053 | 04:58:56.587 | 04:58:56.587 → 05:02:31.273 | 473,534 / 214,686 / 693,944 | **INCOMPLETE** — model finished, but no task-level RESULT/readback |
+| `08946072-3435-4843-b76f-41baf237c271` | 05:06:56.587 | 04:59:05.219 / 04:59:29.753 | 05:08:18.923 | 05:08:22.761 → 05:12:19.996 | 529,170 / 237,235 / 794,777 | **INCOMPLETE** — model finished, but no task-level RESULT/readback |
+| `75622aa3-6bd8-4aa3-8a12-57587989682a` | 05:16:18.923 | 05:08:28.339 / 05:15:21.756 | 05:16:51.688 | 05:16:58.211 → 05:20:57.341 | 89,932 / 239,130 / 749,002 | **INCOMPLETE** — model finished, but no task-level RESULT/readback |
+
+For these three model-finished rows, exact selected task IDs, task-level results, canonical artifact/receipt readback and decision timestamps are **UNKNOWN**. A single status-lookup attempt did not return a job result (`Job not found`); no retry or repeated poll was made. The empty incremental Slack read supplies no result evidence. These rows are therefore not scored as STATUS_ONLY or HANDOFF_ONLY merely because Launcher model_status/execution say done.
+
+Two further related rows were incomplete at the activity snapshot and were not polled:
+
+- `301f695b-b490-4f74-9a09-b49222e9f502`: scheduled 05:24:51.688Z; created 05:17:14.315Z; claimed 05:17:29.549Z; model started 05:25:30.896Z; finish UNKNOWN; status sent / model_status started / execution started. The 175,869 ms model-work and 672,450 ms elapsed values are an active snapshot, not terminal durations.
+- `270a9f46-ef09-4eaa-b237-5dcc96dde3c9`: scheduled 05:33:27.974Z; created 05:26:01.379Z; claimed 05:26:25.928Z; not model-started; status claimed / execution not_started. No completion or result can be inferred.
+
+No authoritative delivered_at was exposed for these rows; delivery remains **UNKNOWN**. The three model-finished rows plus the active and claimed rows are **five INCOMPLETE observations**, not five completed reviewable windows.
+
+### Current-main candidate graph and H2 re-reconciliation
+
+**Canonical reads:** main HEAD `b4dfb506f0b4cf0561079c458736ee5c4700002f` (2026-12-31T05:22:51Z); `IMPLEMENTATION_TASKS.md` blob `092dbd638e9709f4740145cd510c46ebc362a22d`; `PRODUCT_COMPLETION_PLAN.md` blob `b3c6ea2b2947096834283716fbe01886daa4c45d`.
+
+The owner-requested initial H2 recheck was performed now against the exact two historical windows and current main graph. It remains separate from the original formal ORG-002 sample.
+
+- **`881530ec-e876-49fb-ba12-84b5d3621498` — INCONCLUSIVE as an individual H2 exposure.** Selected P0 `RKB-METRIC-001`; task claim Slack `1798630542.708749`, substantive progress `1798630771.238129`. The window re-read/hash-verified accepted v37 raw outputs and terminal legacy Main /38 outputs, reconciled stage denominators and traced the Notebook path to `RKB_LOCAL_SEARCH=None` plus early return before any RKB search. Preserved Notebook SHA: `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`. This is a genuine evidence advance with a bounded diagnosis, but did not change Notebook/runtime code or remove integrated acceptance gates. The exact-time owner/conflict snapshot across INT-001, FIOO-005 and other candidate branches is incomplete; no higher-leverage root is proven to have passed both gates and been skipped.
+
+- **`5ae233d4-61a2-4208-9016-8a378771e606` — COUNTERARGUMENT DOMINATES (provisional).** Selected a canonical `RKB-VK-001` packet-scope correction: commit `eb68d364756300a731b567e9489cdaace4a6c9e1`, fetched-back packet blob `4d685df3faae931c384ef959153a4ec2f0903f8e`. It changed task scope, not runtime behavior, and removed no positive-post/reader gate. `RKB-METRIC-001` substantive progress at `1798630771.238129` preceded this job's model start by approximately 2m26s, a material fresh-writer counterargument. At that historical point INT-001 still had the target/source-input decision gate, FIOO-005 lacked the required runtime receipt, and EXP-003 had no accepted corpus. Exact VK-001 selection timestamp and complete decision-time candidate snapshot remain UNKNOWN. The packet change was executable, but there is no evidence that a materially higher-contribution root also passed both gates.
+
+- **Current graph — NO COMPETING EXECUTABLE CANDIDATE.** INT-001 is READY/P0 and has the greatest potential integration/unlock leverage, but its current row has no fresh reviewed product-code delta or distinguishing acceptance condition for another Main push/run; Main /43 and /44 resolve to one inner run, and the latest attempt was locally claimed/not_started without a child task claim/start after its bounded claim window. MAIN-008 is VERIFY/P0 but needs an already-authorized registered OpenCode v2.7.0 callback runtime; the current override/host evidence says the runtime and runtime file are not registered, and the executor may not create/register one. FIOO-009 is sponsor-owned IN_PROGRESS; FIOO-005/FIOO-008 are dependent on INT-001 terminal integration and Main topology/provider stages. EXP-004 is the actual Main-side corpus producer but awaits INT-001 acceptance and Main writer release; EXP-006's fixture does not exercise the real `collect_wall` path. EXP-003/005, EXP-002, SCREEN-001 and PROD-001 remain downstream. At this snapshot no second materially different candidate passes both ownership and immediate-executability gates. INT-001's potential value does not make an unchanged/no-op operation executable; the owner/runtime and one-writer boundaries are not selector failures.
+
+**H2 assessment and counters:** the separate owner-requested H2 follow-on is **INCONCLUSIVE**; the two historical signals are respectively INCONCLUSIVE and COUNTERARGUMENT DOMINATES (provisional), with current graph disposition NO COMPETING EXECUTABLE CANDIDATE. This recheck adds **0/3** qualifying multi-candidate decision-point exposures. The original formal ORG-002 result remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**. No selector defect is supported; do not change the prompt or add Pareto/value-density language. Continue the follow-on only until three completed windows provide three real decision points with at least two materially different executable candidates each; otherwise close it explicitly INCONCLUSIVE. The next deciding observation must record exact decision time, selected and parked candidates, both gates for each, and later independently verify realized prerequisite removal/downstream actionability.
+
+### H1, measures, guardrails and single intervention path
+
+- **H1 / ORG-001:** no new qualifying active-runtime/takeover/pivot exposure occurred in this increment. The active review instruction says H1 post-change evaluation is PENDING; the existing issue ledger still records RETAINED after 3/3. This discrepancy is preserved rather than silently resolved. No H1 prompt edit/revert or counter increment is made.
+- Newly completed **reviewable** executor windows: **0**. The three Launcher/model-finished jobs lack authorized task RESULT/readback and remain INCOMPLETE; the later active and claimed rows are also INCOMPLETE. Therefore substantive window share and value-bearing delivery rate are **N/A (denominator 0)**, not 0%. Evidence completeness for reviewable completed windows is likewise N/A; three terminal-model rows have no task evidence/readback. No task-graph movement can be attributed to an unverified task-goal result.
+- H2 qualifying decision-point exposures added: **0/3**. H1 qualifying exposures added: **0**. The formal H2 3/3 sample is unchanged.
+- Review overhead and any causal displacement of executor work remain **UNKNOWN**; the review job's schedule, delivery, model boundaries and model-work duration were not available from the report/status evidence.
+- Guardrails attributed to this review: product task claims/status/dispatch/acceptance writes=**0**; product registry/task-packet writes=**0**; parent Goal changes=**0**; task-executor Goal prompt/metadata writes=**0**; Kaggle/provider/SQL/DB/Dataset/VK effects=**0**; PR/merge/deployment=**0. No overlapping product writer or duplicate non-idempotent operation caused by this review was evidenced.
+
+**Single intervention path: TEST.** This window performed the required immediate historical H2 reconciliation and reconstructed the current candidate set; it found no supported selector defect and no competing executable alternative. No task-executor prompt edit is justified. The test is not a new H2 qualifying exposure and does not close the owner-requested follow-on.
+
+### Review-document persistence
+
+- README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md appended the H2 re-reconciliation above; commit `4ce6222a47780d5ec8ce21095d09db71b9029729`, fetched-back blob `5ccbec917930d98bc833bf2063a7202a57edcfd3`. Exact heading and appended content were read back; prior file content was preserved.
+- This Entry 0036 is appended after Entry 0035; prior Worklog entries remain byte-for-byte unchanged.
+- Target Goal remains enabled/active; review Goal remains enabled/active; `goal_done=false`.
