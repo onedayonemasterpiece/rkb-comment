@@ -1,3 +1,21 @@
+CURRENT OVERRIDE — 2026-12-31 — EXP-004 unblocked onto a distinct keyed workspace; Launcher delivery pending
+
+## RKB-EXP-004 — current disposition
+
+The earlier `BLOCKED` decision conflated an unresolved old Source Handoff operation with a project-wide lock. The old operations must remain UNKNOWN and must never be replayed, but the live DirectOps/Source Handoff implementation keys workspace identity by the digest of `workspace_key`; a unique new key is a distinct workspace. The supported action was therefore to proceed on a separately verified target instead of leaving EXP-004 parked.
+
+- **Task graph:** existing EXP-004 remains the correct corpus producer; no duplicate Problem Key or new task was created. Its status is now `DISPATCHED`, not `BLOCKED` and not `IN_PROGRESS`.
+- **Canonical base:** `origin/main` freshly fetched by `op_a9c1f6401c671d0fb2dd6109`; exact remote HEAD `51eaa3adfeaca6903dd9810caa4a67f372c8481e`; checkout was not updated.
+- **Fresh handoff:** unique `workspace_key=request_id=rkb-exp004-workspace-20261231T1626Z-51eaa3ad`; Source Handoff stage op `op_086d17bb609289589549b6b4`; selector `handoff:src_14d45bf1d24bf8e332c8aadc`; `reused=false`, `baseOnly=true`, empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Exact selector readback: detached HEAD equals current main, clean=true, staged/unstaged/untracked all empty; workspace digest `e072b44f54561f46900b5c489fee0538199dc9f48eeeec6510d86f3e7064c442`.
+- **Old unknown attempts preserved:** `op_abed94e43393ef49d5fd228d` is the prior EXP-004 staging attempt; `op_a8d9370feaf46bffcda4d34d` is a separate project-level attempt with ownership UNKNOWN / also referenced by OPS-002; `op_8919245dc1e2160969e578cb` is the unrelated FIOO-010 invalid-input mismatch. None was retried. Stale unkeyed handoff `src_9658f7194e6db9f2af4b14ab` and any other unique-change/unknown workspace remain untouched.
+- **Automatic cleanup reported by stage:** built-in `source_handoff_gc` removed exactly `src_9099d6bfca70a4d975cf7698`; the preceding complete inventory classified it inactive, clean and `cleanupSafe=true`. No dirty or unique-change handoff was removed; the named unknown workspaces were preserved.
+- **Launcher:** immediate desktop/Маяк start, request `rkb-exp004-workspace-20261231T1626Z-51eaa3ad`, job `3af32060-7c19-4530-bc10-e27dce930f53`, created `2026-12-31T16:27:36.829Z`. Latest exact status remains `queued` / `execution=not_started`; no chat_id, no model events, no server receipt. Keep exactly this attempt; do not duplicate while queued. It is not yet a task claim.
+- **Writer boundary:** latest MAIN-009 job `a91d66f7-7640-49fb-8cb6-6223a225f702` and FIOO-010 job `6676654e-9225-4d58-93dc-03df59c3a12e` have exact Launcher `model_status=done`; older MAIN-009 attempt `26e4209a-77e9-423a-824d-8d1473c32a80` is terminal `blocked`. Handoff records Main v46 acceptance and explicit writer release by FIOO-010. The EXP-004 child must still recheck the active root and exact Main run before claiming the exclusive Notebook writer.
+- **Next:** reconcile this exact queued job until delivery; after delivery, require model start and the child's own EXP-004 claim before `IN_PROGRESS` or Notebook writes. If proven blocked/expired before delivery, preserve the attempt and follow the bounded retry rule with a new isolated workspace/request; never replay an old operation. No code change, Main push/run, provider, DB/Dataset or VK side effect has occurred. Product `goal_done=false`.
+
+---
+
+
 CURRENT OVERRIDE — 2026-12-31 — RKB product task graph gap analysis / registry reconciliation
 
 ## Latest task-graph result
