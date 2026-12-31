@@ -3,7 +3,7 @@
 **Task ID:** RKB-SCREEN-002  
 **Problem Key:** screening.monitor-original-post-recovery-and-caller-bootstrap  
 **Task type:** INVESTIGATION / P0  
-**Status:** READY — Main v48 is terminal and its exact monitor outputs are available; the SQLite full-text/schema readback and replay manifest have not yet been accepted.  
+**Status:** DRAFT — source inspection proves that the v48 exporter removes original text and the candidate-only SQLite writer does not preserve reviewed rows. Consume the new upstream producer task RKB-SCREEN-003 after its accepted Main run; do not bypass the v48 SQLite secret_path guard.  
 **Role sponsor:** Global Driver; FQO review  
 **Target:** Main Kaggle kernel 154177798, latest published output of `zigomaro/rkb-vk-comments-monitor/48`, and Dataset `zigomaro/rkb-pg-checkpoints` (read-only).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
@@ -97,3 +97,23 @@ Same-run artifact pins were independently read using supported `file_stat` / `fi
 Same-run PG evidence distinguishes the historic corpus: PostgreSQL 17.11, read-only transaction, TCP disabled, zero DB/Dataset mutations; shared CLI 3 queries / 3 responses / 9 real passage records, but receipt status is `partial` because `bounded_candidate_fusion_unverified`. Retrieved passages are Karl Faber, _Die Haupt- und Residenz-Stadt Königsberg in Preußen_ (1840), source ID `3b415103-a921-4008-b5d6-b0d418b06588`; this is historical RKB book evidence, not VK original-post text. OpenCode native receipt records `monitor_native_evidence_count=0` / `monitor_native_tool_calls=0`; no Gemini, Gemma or Gemini Live provider calls were made. Four-caller replay remains unproven.
 
 **Exact remaining blocker:** no policy-approved read-only artifact inspection route currently exists for this SQLite file. Continue only when such a supported route is available without bypassing the `secret_path` guard. Then verify bytes/hash/integrity and inspect the actual schema/rows. Until then, do not claim originals absent, do not create a post table/queue/extra receipt field, do not launch another Main run, and do not create an implementation follow-up before the persistence edge is demonstrated. No provider calls, VK actions, DB/Dataset writes, Main push/run/cancel, code/Notebook edits, tests, PR, merge or deployment occurred in this task.
+
+
+## 2026-12-31 source-producer trace — raw-text export gap and linked prerequisite
+
+**Canonical source evidence:** main `0b65ccb6e5a23d6f89b3616c5b7ef5568383bfa8`; Notebook blob `bce78a5fb68c39b1f71778196fe80459918e35c5`; task claim Slack `1798748329.756949`.
+
+The exact RKB-owned capture/export path is now source-proven:
+
+1. Notebook cell 6's existing `record_post_audit()` creates the per-post audit row with native `owner_id`, `post_id`, permalink, publication time and exact `original_text = str(post.get("text") or "")`.
+2. Notebook cell 7's `sanitize_triage_audit_payload()` removes `original_text` from its `raw_text_fields` set immediately before writing the existing `triage-audit.json`. This is the first missing output link: text exists in the same-run in-memory record but is not exported.
+3. Embedded `Portfolio.save_wall_page()` writes the existing SQLite `posts.text` column only through the `high_confidence_comment_candidate()` branch. The other processed outcomes are marked by the ID/date/disposition-only `scan_marks` path. v48 acquired/assessed 28 wall posts and its audit classifies all 28 as `review`; therefore this candidate-only persistence route does not supply their source-native body.
+4. The v48 audit is 104,007 bytes / SHA-256 `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`, with 28 rows and no original-text field. The independent SQLite inspection remains denied as `secret_path`; this finding comes from current-main source plus the same-run audit, not a bypass or a claim about unseen SQLite rows.
+
+**Producer-first disposition:** a concrete product-generated output is missing; this is not an owner input. The narrow upstream task `RKB-SCREEN-003` (`NOTEBOOK_CODE / P0 / DRAFT`) is registered in `docs/operations/tasks/RKB-SCREEN-003-original-text-audit-export.md`. It preserves only the already-captured `original_text` in the existing audit output and keeps media/repost text sanitization intact. Its Problem Key is `screening.monitor.original-text-export`. It is not the EXP-004 30–50 benchmark task and does not add a queue, table or second store.
+
+**Lifecycle:** SCREEN-002 moves from BLOCKED to DRAFT because a safe, in-scope producer route now exists. It depends on SCREEN-003's accepted same-run export; after that run, continue this task by recovering the exported original(s), creating the task-local input manifest, and proving the independent four-caller input contract. Do not retry the v48 SQLite file through shell, Python, SQLite or another reader. The prior v48 output remains immutable attempt history.
+
+**One-writer boundary:** SCREEN-003 shares `notebooks/main/rkb-vk-comments-monitor.ipynb` with the protected IN_PROGRESS RKB-EXP-004 workspace `handoff:src_14d45bf1d24bf8e332c8aadc`. That is serialized resource ownership, not a product dependency. SCREEN-003 remains DRAFT and must not be claimed/dispatched or enter that handoff until the exact task-specific writer is relinquished and the fresh-main source/test base is revalidated.
+
+No source/Notebook code, test, Kaggle operation, provider call/reservation, VK action, SQL/DB/Dataset write, PR, merge or deployment occurred in this source-trace window.
