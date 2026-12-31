@@ -1,3 +1,30 @@
+CURRENT OVERRIDE — 2026-12-31T20:18:49.756Z — source-native original exporter identified; SCREEN-002 now follows producer
+
+## Active coordination and ownership
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`; coordination thread `C0C8RT9JB2P` / root `1798468236.395289`.
+- This task window `0e0ea8ab-b330-4130-a6d1-f31c16fbd722` claimed only the bounded read-only SCREEN-002 producer trace at Slack `1798748329.756949`. It did not take Global Driver, PG Steward, FIOO or FQO, did not take the EXP-004 task and did not enter its workspace.
+- Last explicit role releases remain: Global Driver `1798747668.125359`; PG Steward `1798732281.329289`; FIOO `1798744728.510759`; FQO `1798747991.551109`. Recheck independently next window.
+- RKB-EXP-004 remains IN_PROGRESS with protected Main Notebook writer selector `handoff:src_14d45bf1d24bf8e332c8aadc` / detached base `51eaa3adfeaca6903dd9810caa4a67f372c8481e`. Its working tree contains protected dirty changes and is not cleanup-safe. Do not enter, stage, clean, reset, change, push or rerun that workspace. The current SCREEN-003 task serializes against this single Notebook writer; it does not depend on EXP-004 benchmark acceptance.
+
+## Source-proven raw-original producer path
+- Start-of-window canonical Main HEAD: `0b65ccb6e5a23d6f89b3616c5b7ef5568383bfa8`; Notebook blob: `bce78a5fb68c39b1f71778196fe80459918e35c5`.
+- Notebook cell 6's `record_post_audit()` captures the native identity, permalink, publication time and exact `original_text` into the in-memory audit row.
+- Notebook cell 7's existing `sanitize_triage_audit_payload()` removes `original_text` before writing the existing `triage-audit.json`. Embedded `Portfolio.save_wall_page()` writes `posts.text` only from the `high_confidence_comment_candidate()` branch; other processed decisions are ID/date/disposition-only `scan_marks`.
+- Main v48 run `rkb-vk-monitor-20261231T192404Z` acquired 28 new posts; all 28 audit rows were `review`. Same-run audit 104,007 B / SHA-256 `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c` contains no original-text field. The independent SQLite inspection remains denied as `secret_path`; no alternate reader or bypass was used.
+- Decision: the raw-original producer is missing at the existing audit sanitizer, not at acquisition and not as an owner-controlled input. The smallest downstream producer reuses the already-captured field in the same audit output; no new DB table, queue, sidecar or data plane is warranted.
+
+## Canonical task updates
+- New upstream task `RKB-SCREEN-003` / Problem Key `screening.monitor.original-text-export` is registered as `NOTEBOOK_CODE / P0 / DRAFT`. Packet `docs/operations/tasks/RKB-SCREEN-003-original-text-audit-export.md`, blob `dff294cfa58f522259ada83272f54f9aabeffbcf`, creation commit `db71ecb7845b2b310060ff6211d3d8a65d19ae79`. Scope is only to keep the already-captured `original_text` through the existing audit sanitizer while continuing to strip media/repost text; one distinguishing test, +1 production-line budget, no additional mechanism.
+- SCREEN-003 is DRAFT because EXP-004 currently owns the only overlapping Main Notebook writer. No task-specific claim, selector, Launcher job or code change exists for SCREEN-003. After the exact writer is relinquished, refresh current main/source/test pins and prove the slot free before READY/claim/dispatch.
+- `RKB-SCREEN-002` changed `BLOCKED → DRAFT`; it now consumes SCREEN-003's accepted next Main audit export, then builds its task-local input manifest and proves the same original can independently reach all four callers. The old v48 SQLite bytes remain unreadable under the current guard and are not to be retried through shell/Python/SQLite.
+- SCREEN-002 packet blob `1ab274eda366d69c46e4fb9df18335367b948dbe`; its source-trace append commit `a788f453f6c4043c25a42989262cbd6787fd8bcb`. Registry commit/current content blob `4867e0ca2d9318f8b4bc0ec4841dbca2841e8fc7` / `89de26c53c274fc4c2f12b5f72f98d52c131b73b`; fetched-back rows show SCREEN-002 DRAFT and SCREEN-003 DRAFT. New current `main` HEAD: `4867e0ca2d9318f8b4bc0ec4841dbca2841e8fc7`.
+- FIOO-010 remains READY but must not send/probe until real original input, the exact RKB provider import path, zero-cost shared-controller reservation and Main writer are proven. Other caller tasks remain dependent on the shared original-input path and their own controller/runtime acceptance.
+
+## This window's boundary and next action
+- No Notebook/source/test code changed; no test ran; no child Launcher dispatch or new task attempt; no Kaggle push/run/status operation; no provider call/reservation; no VK read/write; no SQL/PostgreSQL/DB/Dataset write; no merge/deployment.
+- Next executable work after writer release: dispatch SCREEN-003 only after its packet is refreshed against current main and the exclusive Notebook slot is free; require its focused test and official Main terminal same-run audit readback. Then resume SCREEN-002 on that exported output and pass the exact same original independently to the caller tasks.
+- Product goal remains OPEN; `goal_done=false`.
+---
 CURRENT OVERRIDE — 2026-12-31T20:13:23.537Z — RKB-EXP-007 protocol accepted DONE; FQO relinquished
 
 ## Active coordination and role ownership
