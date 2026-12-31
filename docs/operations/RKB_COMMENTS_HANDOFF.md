@@ -1,3 +1,24 @@
+## CURRENT OVERRIDE — 2026-12-31T23:16Z — FIOO-010 child claim confirmed; task IN_PROGRESS
+
+Active coordination: Slack C0C8RT9JB2P / root 1798468236.395289.
+Recurring task-lane window/job: 46a34be7-bf19-4433-ba5b-8b9fdca75ca1, goal rkb-comments-tasks, lane tasks, interval 8m. This window does not take FIOO, Global Driver, PG Steward or FQO operating roles and does not claim the active child’s task scope.
+
+### Canonical lifecycle readback
+- Verified repository onedayonemasterpiece/rkb-comment, default branch main; canonical HEAD after this window’s lifecycle records: f0a947d8359a3e4e7dce7b54ba18316846b73ccc.
+- Registry docs/operations/IMPLEMENTATION_TASKS.md: commit f1260e4fe1cf3cbcfe2138091914212a72ba6077, blob feab379aa61a2425a6de543698a56a1987232ec6; RKB-FIOO-010 moved from DISPATCHED to IN_PROGRESS.
+- Packet docs/operations/tasks/RKB-FIOO-010-standard-gemini-main-same-turn-rkb.md: final lifecycle/wording commit f0a947d8359a3e4e7dce7b54ba18316846b73ccc, blob 6ac0d0bb6d1030928847c3cea2c683994b91bd64; current status and exact Main writer boundary were updated. Prior attempt history remains preserved.
+
+### Exact active child and ownership
+- Launcher request rkb-fioo010-standard-gemini-main-20270101T2308Z-1745982b-r1; job b669be26-9b41-4d0c-a4e8-5b8c32290a0b; delivery sent, model started at 2026-12-31T23:11:18.600Z; chat 6b36e109-4640-83eb-ac2f-10ba502f1c10.
+- Child-owned [TASK CLAIM RKB-FIOO-010] confirmed at Slack 1798758805.603169 (2027-01-01 01:13:25 EET); its CHANGE START describes pre-edit inspection only. Exact saved selector handoff:src_d1a1dbfc808de43ce87d514c, branch chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1, base 02be0c4738a6b99164f56c80e26b9586446bc022, tracked-workspace digest 3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82. Do not duplicate the child, restage, enter another task workspace or mutate its saved selector.
+- The FIOO-010 sponsor window is reserving the shared Main Notebook/kernel writer boundary. The current child is expressly excluded from Notebook/kernel edits; Global Driver owns integrated Main Notebook assembly and all Main-kernel writes after the reservation is released. No overlapping Main writer is authorized.
+
+### Product gates and other branches considered
+- Provider send is still prohibited until (1) a real source-native original is produced/recovered via SCREEN-003/SCREEN-002, (2) exact RKB-owned provider package/handler and dependencies are proven delivered/importable in Main, and (3) the normal shared controller returns google_ai.reserve_ok establishing strict zero-cost eligibility. No synthetic source, standalone probe, paid call, secret read or controller bypass.
+- P0 alternatives were checked: MAIN-006’s previous child is terminal, but PR #18 changes the same Main Notebook and must wait for the active writer reservation; SCREEN-003’s latest version 49 exact output readback at Slack result 1798758878.721219 repeated the recorded posts-empty/provider-rate-limit result with no new discriminator; OPS-002 is under a fresh Global Driver window 935e654f-9040-4cda-b8f2-f8865039b392; MAIN-008’s accepted offline matcher does not prove runtime callback context and no registered OpenCode runtime exists; FIOO-015 still lacks an authorized read-only deployed controller RPC signature. EXP-004 is P1 and its packet requires a natural subsequent Main sweep, not a no-op/forced source request.
+- This task-lane window made no source/test/Notebook changes, ran no tests, started no implementation child, and performed no Kaggle push/run, provider reservation/send, SQL/DB/Dataset write, VK action, PR/ref mutation, workspace cleanup or deployment. Product acceptance remains FALSE; goal_done=false.
+
+---
 ## CURRENT OVERRIDE — 2027-01-01T23:12Z — FIOO-010 child sent/model-started; task claim still pending
 
 Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
