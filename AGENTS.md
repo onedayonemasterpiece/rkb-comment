@@ -11,6 +11,8 @@ The single authoritative task index is:
 - Path: `docs/operations/IMPLEMENTATION_TASKS.md`
 - Browser URL: https://github.com/onedayonemasterpiece/rkb-comment/blob/main/docs/operations/IMPLEMENTATION_TASKS.md
 
+This is the **only task registry** for RKB Comments. All active task IDs, Problem Keys, lifecycle statuses, priorities, dependencies, sponsors, execution reservations, acceptance state and next actions MUST exist here. Do not create or maintain a second task register, decomposition inventory, execution map or mirror table in another file. Task packets define one task's contract and evidence; the Product Completion Plan defines product requirements/architecture; Handoff and Worklog record continuity/evidence. None of those documents is a task selector or parallel status register. The former `RKB_COMMENTS_TASK_DECOMPOSITION_2026-12-31.md` is a superseded historical snapshot and MUST NOT be used or updated as a live task map.
+
 All active task packets and required startup documents are also kept at their canonical paths on `main`. Task/status/dispatch/acceptance changes MUST be committed to `main`, not only to a feature branch or a draft PR. The static task registry on `main` is the current index; feature-branch copies and PR snapshots are non-authoritative and may be stale.
 
 If the task index read returns 404:
@@ -37,6 +39,16 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 - **RKB Comments implementation source:** `onedayonemasterpiece/rkb-comment` is the authoritative code repository. The canonical local checkout is `/home/dev/projects/rkb-comment`; every RKB Comments implementation worktree must be a Git worktree of this repository, based on its exact `main` or named feature branch. Keep a clean `main` checkout for integration and use separate worktrees only for genuinely parallel branch work.
 - **Upstream RKB dependency:** `onedayonemasterpiece/regional-knowledge-base` is a separate upstream product. Reuse its existing data, read-only Dataset/PostgreSQL interfaces, search algorithms and shared CLI contracts. Do not add RKB Comments crawler/monitor, Notebook, triage, provider adapters, tests, operational packets or other product-specific code to that repository. Any genuinely reusable upstream RKB change requires its own independently scoped RKB task and explicit owner authorization; it must not be used as a host for RKB Comments implementation.
 - **Feature branches / PRs:** source code, tests and proposals only. Never make a feature branch the sole home of the live task index.
+
+## Mandatory continuous integration into main
+
+`main` is the canonical, continuously integrated product baseline, not merely the task registry. Feature branches and isolated handoffs are temporary development/test environments, not alternative product baselines.
+
+- Every independently useful implementation slice that passes its packet's focused tests and is otherwise integration-ready MUST be merged into canonical `main` in the same work window, or as soon as its specifically documented integration blocker is resolved. Do not hold a proven slice in a long-lived branch/PR/handoff while waiting for unrelated tasks or whole-product completion.
+- Do not merge code that is untested, incomplete, unreviewed, knowingly broken, outside its authorised scope, or dependent on an unresolved contract. A failed or unsupported integration is a specific blocker, not permission to accumulate unrelated completed branches.
+- After each merge, record the merge commit SHA, exact changed paths, tests and results run against the actual merged `main`, and the verified resulting repository state. A branch-local test is not a substitute for testing the merged tree.
+- Each new work window MUST begin from the latest canonical `main`, inspect the implementation already integrated there, and continue from that baseline. Re-implementing behavior already present in `main` is not acceptable without evidence of a distinct gap.
+- The task registry, packets, Handoff, Worklog and agent entrypoint updates are themselves committed on `main`. Do not use feature branches or an additional registry as a substitute for continuous product integration.
 
 ## HARD PROJECT BOUNDARY — RKB Comments is its own project
 
