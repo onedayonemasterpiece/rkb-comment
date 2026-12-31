@@ -1,39 +1,39 @@
 ## OWNER DIRECTIVE — 2026-12-31 — INT-001 retirement, single registry and one task per live caller
 
-The paired calibration task is an experiment on the same validated corpus, not an integration parent. It begins only after the corpus/label artefacts are pinned, the accepted PG Lab data plane has been ported into Main by MAIN-009, and each independent caller task has already proved its own same-turn return. MAIN-010, FIOO-010 and FIOO-011 remain separate caller deliverables and their receipts must not be collapsed into a combined acceptance. This task does not dispatch, repair or hold those caller implementations.
+The paired calibration task is a separate four-caller screening benchmark, not an integration parent and not the operational owner-review pair corpus. It uses a bounded 30–50-post sample of actual fresh originals captured by the Main monitor/crawler and independently validated/labeled. The live POST→COMMENT-DRAFT list is a separate continuously growing product output; its first rows do not wait for this experiment. MAIN-010, FIOO-010, FIOO-011 and FIOO-015 remain independent caller deliverables and their receipts must not be collapsed. The calibration result is a quality gate before owner-enabled VK publication.
 
 ---
 
-# RKB-EXP-002 — Execute paired three-path screening calibration in the selected Kaggle runtime
+# RKB-EXP-002 — Execute paired four-caller screening calibration in Main
 
 **Task ID:** RKB-EXP-002  
-**Problem Key:** screening.three-path-live-calibration  
+**Problem Key:** screening.four-path-live-calibration  
 **Task type:** RUNTIME_DELIVERY / P1  
-**Status:** DRAFT — not dispatchable until the Main-produced corpus is captured and validated, EXP-001's protocol is frozen, EXP-005 has applied and independently read back blind gold labels on that exact corpus, and the Main data plane (MAIN-009) is accepted and all three individual caller tasks (MAIN-010, FIOO-010, FIOO-011) have separate accepted same-turn results. No INT-001 parent acceptance is required.  
+**Status:** DRAFT — not dispatchable until the bounded real-source benchmark sample is captured/validated, EXP-001/EXP-007 protocol and EXP-005 blind labels are pinned, the Main data plane is accepted and all four caller tasks MAIN-010/FIOO-010/FIOO-011/FIOO-015 have separate accepted same-turn results. This benchmark does not block the first live owner-review pairs. No INT-001 parent acceptance is required.  
 **Role sponsor:** FQO  
-**Dependencies:** RKB-EXP-004 → RKB-EXP-003 (source-complete Main capture and corpus/sequence validation); RKB-EXP-001 (frozen admission, label taxonomy/adjudication method and paired protocol); RKB-EXP-005 (two-reviewer gold-label artifact and third-review adjudication on the exact EXP-003 corpus); RKB-MAIN-009 (accepted Main Dataset/PG/shared-CLI port); RKB-MAIN-010 (accepted OpenCode same-turn Main result); RKB-FIOO-010 (accepted standard Gemini same-turn Main result); RKB-FIOO-011 (accepted hosted Gemma same-turn Main result); current controller policy and zero-cost budgets. No umbrella INT-001 or combined FIOO-008 dependency.
+**Dependencies:** RKB-EXP-004→RKB-EXP-003 bounded sample; RKB-EXP-001 and RKB-EXP-007 four-caller paired protocol; RKB-EXP-005 blind-label artifact; RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; current shared-controller/zero-cost policies. No umbrella INT-001 or combined FIOO-008 dependency. The output is a screening benchmark only; DRAFT-003 owner-review pairs are not the calibration sample.
 
 ## Outcome
 
-Choose the production post-screening route using paired evidence about candidate yield, recall, false negatives, abstention, evidence support, latency and controller-accounted cost on the same verified posts. Preserve UR-025 and uncertainty semantics; calibration does not authorize hard-rejects or threshold changes without denominator-backed false-negative review.
+Measure the four independent screening callers on the same real-source sample: candidate yield, recall, false negatives, abstention, RKB evidence support/fidelity, validity, latency and controller-accounted cost. Preserve UR-025 and uncertainty semantics; calibration does not authorize hard-rejects or threshold changes without denominator-backed false-negative review. This does not evaluate draft-comment quality; that is owner-supervised under DRAFT-003.
 
 ## Entry conditions
 
 - EXP-004 has produced the pre-filter sequence through the ordinary Main source acquisition path, and EXP-003 has independently validated/pinned its 30–50 consecutive original records, source-native continuity and complete later-decision join. A smaller corpus is allowed only when justified by the exact source's available consecutive sequence; an owner-supplied export is not a prerequisite.
 - EXP-001's common protocol, admission rules, blind-review/adjudication method, paired request accounting, denominators and stop rules are frozen. EXP-005 has applied that method to the exact EXP-003-validated corpus SHA and sequence manifest; the two original blind labels per post, adjudication records, derived gold classes and complete denominator reconciliation are frozen and independently read back before any live calls.
 - MAIN-009 has ported the already-accepted latest Dataset-backed read-only PostgreSQL/shared-CLI data plane into Main kernel `154177798` (the default target; no owner kernel vote is pending).
-- MAIN-010 OpenCode native tool, FIOO-010 standard Gemini GenerateContent and FIOO-011 hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma use the existing shared controller; its stricter configured policy always overrides the proposed ceiling. FIOO-010 and FIOO-011 own the separate Gemini/Gemma live proof; once MAIN-009 has ported the Main data plane, they can advance in parallel with corpus capture. No umbrella parent or shared writer-release gate is required.
+- MAIN-010 OpenCode, FIOO-010 standard Gemini, FIOO-011 hosted Gemma and FIOO-015 Gemini Live each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma/Live use the existing shared controller; its stricter configured policy always overrides proposed ceilings. Each caller remains independently accepted. No umbrella parent or shared writer-release gate is required.
 - The validated corpus artifact and its source/continuity receipt have an explicit supported input path into the selected runtime. Use that single-runtime input path; no Main→PG-Lab handoff, PIPE-002 or cross-kernel transport is a dependency.
 
 ## Execution and Kaggle debugging
 
-Run each same post through all three callers with equivalent instructions, identical RKB evidence availability and a common output schema. Count logical post×mode separately from physical model generations, tool follow-ups, retries, CLI calls and costs. Preserve positive/negative/uncertain/abstain decisions and immutable UR-025. Audit false negatives with stratified independent adjudication. Report precision/recall, false-negative rate, evidence fidelity, validity, abstention, latency, request count and controller usage/cost by mode.
+Run each same post through all four callers with equivalent instructions, identical RKB evidence availability and a common output schema. Count logical post×mode separately from physical model generations, tool follow-ups, retries, CLI calls and costs. Preserve positive/negative/uncertain/abstain decisions and immutable UR-025. Audit false negatives with stratified independent adjudication. Report precision/recall, false-negative rate, evidence fidelity, validity, abstention, latency, request count and controller usage/cost by mode.
 
-All three runs/paths execute in Main kernel `154177798` against the same SHA-pinned EXP-003 corpus and latest Dataset. Inspect real Kaggle logs and outputs; distinguish model quota, malformed output, controller, CLI and PostgreSQL errors. Produce a defensible production-mode recommendation. Debug only observed failures and read back the exact same-run receipts/outputs/checkpoints. Mock/offline replay is supporting evidence, not acceptance.
+All four runs/paths execute in Main kernel `154177798` against the same SHA-pinned EXP-003 benchmark sample and latest Dataset. Inspect real Kaggle logs and outputs; distinguish model quota, malformed output, controller, CLI and PostgreSQL errors. Produce a defensible screening-mode comparison. Debug only observed failures and read back the exact same-run receipts/outputs/checkpoints. Mock/offline replay is supporting evidence, not acceptance. Do not equate this sample with the live operational pair list.
 
 ## Acceptance
 
-All three required modes are compared on the same 30–50 verified posts (or fewer if stricter source/controller limits require it, with reason and adjusted denominators); the exact EXP-003 corpus SHA and EXP-005 gold-label artifact SHA are independently read back before calls; all generations/retries/tool turns/CLI calls/usage/errors are accounted; false negatives and uncertain candidates are reviewed; UR-025 remains unchanged; exact selected-kernel Notebook SHA, corpus SHA, Dataset identity, operation/run IDs and output hashes are independently read back. An unavailable route is UNKNOWN, not a zero-quality score.
+All four required screening modes are compared on the same 30–50 verified real originals (or fewer if source/controller limits justify it, with adjusted denominators); exact EXP-003 benchmark SHA and EXP-005 blind-label SHA are independently read back; all generations/retries/tool turns/CLI calls/usage/errors are accounted; false negatives and uncertain candidates are reviewed; UR-025 remains unchanged; exact Main Notebook SHA, sample SHA, Dataset identity, operation/run IDs and output hashes are independently read back. An unavailable caller is UNKNOWN, not a zero-quality score. This result gates VK-003 publication but does not gate initial generation/review of the live POST→COMMENT-DRAFT corpus.
 
 ## Closure
 
@@ -42,4 +42,4 @@ DONE only with paired live results, complete denominators, false-negative review
 
 ## 2026-12-30 — gold-label producer ownership
 
-The frozen annotation method is owned by EXP-001; its application to the exact SHA-pinned corpus is owned by EXP-005. EXP-005 is a distinct DRAFT INVESTIGATION prerequisite so gold labels can be completed/read back as soon as EXP-003 validates the corpus, without waiting for OpenCode/Gemini/Gemma live-call readiness. EXP-002 remains the owner of the subsequent paired live experiment and must not issue its first provider call until the exact EXP-005 artifact is frozen and read back.
+The frozen annotation method is owned by EXP-001; EXP-007 extends it to Gemini Live as caller four. EXP-005 applies the method to the exact SHA-pinned benchmark sample. EXP-002 owns the four-caller paired experiment and must not issue provider calls until the exact EXP-005 artifact is frozen/read back. This benchmark remains separate from the live owner-review pair corpus.
