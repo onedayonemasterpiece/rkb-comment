@@ -38,11 +38,11 @@ All previous attempt IDs, handoffs, source pins, UNKNOWNs and receipts remain hi
 **Correct execution model:**
 1. RKB-METRIC-001 is closed NO_CHANGE against accepted v37/v38 raw outputs and source; retain the exact protected row-level queue/checkpoint identity as UNKNOWN. Revalidate the metric contract in the final integrated runtime.
 2. RKB-METRIC-002 is NO_CHANGE on the accepted v37/v38 component evidence: METRIC-001 found no field-level defect or missing required counter. Reopen this same Problem Key only if integrated-Main same-run revalidation proves a new exact field-level defect; then implement and verify the smallest change.
-3. Integrate every mature product component through its existing task packet (INT-001, FIOO-008, EXP-002, SCREEN-001, VK-002). Each runtime-delivery increment must include its changed Notebook and real Kaggle acceptance, with the same per-stage metrics added to the cumulative evidence.
+3. Integrate each independently valuable component through its own active task packet: MAIN-009, FIOO-005/010/011, EXP-004/003/005, EXP-002, SCREEN-001 and VK-002 only when the optional extension is enabled. Each runtime-delivery increment must include its changed Notebook and real Kaggle acceptance, with same-run metrics/outputs independently read back.
 4. Use TUNE-001 only for a named, denominator-backed operational hypothesis and parameter comparison. A matched unchanged control is allowed only as part of that experiment, with a specific comparison and stop criterion. No universal arbitrary run count.
 
 All new/changed runtime code must be tested in Kaggle: exact Notebook/source SHA, official operation/version, terminal state, real in-Kaggle debugging, raw outputs/checkpoint and independent same-run readback. A push accepted, task status, local fixture or provider COMPLETE alone is not acceptance. Keep the one-runtime PIPE-001 architecture and its UNKNOWN final kernel unchanged.
-## CURRENT OWNER PRODUCT ARCHITECTURE OVERRIDE — 2026-12-30 — PIPE-001 DONE; Main default, integration in progress
+## HISTORICAL OWNER PRODUCT ARCHITECTURE NOTE — 2026-12-30 — PIPE-001 DONE; old INT-001 graph superseded
 
 RKB-PIPE-001 is DONE for architecture/investigation only. One final integrated runtime is required. Main kernel 154177798 is the default implementation target because it owns the monitor/crawler and resumable state; PG Lab 155273942 is the accepted Dataset/PostgreSQL/CLI/OpenCode component baseline only. Neither current receipt proves the full product is integrated. RKB-INT-001 is IN_PROGRESS under one exclusive Main Notebook child; target, Dataset input identity, source candidates and public dependency/install route are pinned. Main runtime imports, read-only PostgreSQL, native OpenCode tool and same-turn passage proof remain live acceptance results, not a further owner/manual gate; no owner kernel vote is required.
 
@@ -70,17 +70,17 @@ Every recurring window must advance an existing task, start its immediate retry,
 **Updated:** 2026-12-30 — RKB-PIPE-001 architecture accepted DONE; RKB-INT-001 READY for one isolated Main NOTEBOOK_CODE attempt after exact Main/Dataset/source/install inputs were qualified. Same-run integration remains unaccepted.
 
 
-## CURRENT OWNER PRODUCT ARCHITECTURE CORRECTION — 2026-12-30 — one final runtime; Main default, integration inputs pending
+## HISTORICAL OWNER PRODUCT ARCHITECTURE NOTE — 2026-12-30 — one final runtime; former parent graph superseded
 
 The final product must converge the monitor/crawler, the latest Dataset-backed read-only PostgreSQL data, the shared RKB CLI and native model callers into **one production runtime**. Main kernel `154177798` is the owner-directed default target because it already owns the monitor and resumable state. PG Lab `155273942` is a component/debug baseline only, not a second production runtime. No kernel choice or Product Value Owner vote remains.
 
-RKB-PIPE-001 is DONE for the one-runtime architecture and stage contract. Main 154177798 is the default target under the owner's explicit engineering delegation and INT-000 Main-first comparison. RKB-INT-001 is READY: Main Notebook/metadata pins, latest Dataset slug/file listing, disjoint CLI/plugin source candidates and a public Python>=3.12 worker-wheel path are exact. The changed Notebook must prove live imports, Dataset PostgreSQL and same-turn CLI tool result; those are task acceptance, not a pre-dispatch owner gate. Main v37's 20 planned RKB searches / 0 actual / 10 `local_rkb_reader_not_bound` rows remain the observed reason for this change.
+RKB-PIPE-001 is DONE for the one-runtime architecture and stage contract. Main 154177798 is the default target under the owner's explicit engineering delegation and INT-000 Main-first comparison. The old INT-001 task/acceptance proposal has since been SUPERSEDED; the current work is split into independent caller and corpus tasks in the active registry. Main v37's 20 planned RKB searches / 0 actual / 10 `local_rkb_reader_not_bound` rows remain historical evidence for the need to prove a real caller path.
 
 Do not implement Main→PG-Lab transfer, a cross-kernel bridge, second DB/CLI/controller, MCP/HTTP/socket service, kernel_sources code bundle or a permanent second data plane. RKB-PIPE-001's one-runtime architecture is accepted; PIPE-002 is SUPERSEDED. Main 154177798 is the default integration target. RKB-INT-001 remains DRAFT until Main's exact Notebook/source/Dataset pins, importability, shared CLI topology and one-writer/safety prerequisites are proven; if fresh technical evidence proves Main infeasible, engineering selects the least-risk supported single-runtime alternative without an owner vote.
 
 PG-001 and PG Lab v25 remain accepted component baselines, not final production acceptance. The final acceptance gate must run at least two real cycles in the selected kernel and read back same-run passages, drafts and checkpoints.
 
-## CURRENT PRODUCT ACCEPTANCE OVERRIDE — 2026-12-30 — three required callers; Gemini Live optional
+## HISTORICAL PRODUCT ACCEPTANCE NOTE — 2026-12-30 — caller acceptance since split into atomic tasks
 
 The core product has exactly three required inference callers: OpenCode native custom tool, standard Gemini GenerateContent native function calling, and hosted Gemma GenerateContent native function calling. Each caller must independently invoke the one shared provider-neutral RKB CLI and receive actual latest-Dataset-backed PostgreSQL passages/source IDs/locators/provenance in its own same model turn, with the existing controller/accounting path retained for Gemini and Gemma.
 
@@ -148,7 +148,7 @@ Mock/contract tests prove only the boundary they exercise. Final acceptance stil
 
 This section supersedes every lower task row/packet or historical section implying MCP is required.
 
-## CURRENT OWNER PRODUCT CORRECTION — 2026-12-29 — Gemini Live is the fourth native inference mode
+## HISTORICAL OWNER PRODUCT CORRECTION — 2026-12-29 — superseded by separate Gemini/Gemma tasks
 
 The owner explicitly adds Gemini Live as a fourth distinct inference mode for checking whether a candidate post has a substantive topic for a useful evidence-backed comment. The four modes are OpenCode native tool, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live native session/function calling. This correction supersedes lower task text that calls Gemini Live optional/outside required acceptance.
 
