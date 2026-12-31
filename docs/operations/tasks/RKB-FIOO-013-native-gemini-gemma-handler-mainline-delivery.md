@@ -1,0 +1,94 @@
+# RKB-FIOO-013 — Integrate the accepted Gemini/Gemma RKB CLI handler into canonical main
+
+**Task ID:** `RKB-FIOO-013`  
+**Problem Key:** `inference.gemini-gemma.native-rkb-cli-tool-turn.mainline-delivery`  
+**Task type:** `SUPPORTING_CODE`  
+**Priority:** P0  
+**Status:** `READY`  
+**Role sponsor:** FIOO  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
+**DevCoveer project:** `rkb-comment` (must be passed explicitly; verify the returned project/repository identity).  
+**Consumers:** `RKB-FIOO-010` (standard Gemini) and `RKB-FIOO-011` (hosted Gemma).  
+**Dependency:** `RKB-FIOO-003` (DONE; mock-first handler contract and exact-head test accepted). The shared provider-neutral RKB CLI and fixture are already on canonical main via the completed PG-006/PG-008 integrations.
+
+## User-visible outcome
+
+The already accepted RKB-owned native Gemini/Gemma function-call handler becomes an importable, tested source component on canonical `rkb-comment/main`, rather than existing only in a stacked draft branch. FIOO-010/011 can then reuse the same handler contract when their separate RKB Main provider-client and runtime prerequisites are satisfied.
+
+This task is a source-mainline delivery only. It does **not** make either live provider caller READY or accepted.
+
+## Observed failure / exact evidence
+
+At the selection snapshot:
+
+- Canonical `rkb-comment/main` HEAD: `94910f4536805324574dc060b48dbb76f3e6aa76`.
+- Its complete recursive tree contains the shared CLI `scripts/production/rkb_pg_search_cli.py` and fixture `tests/fixtures/rkb_search_model_cases.json`, but neither `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` nor `tests/test_rkb_googleai_rkb_cli_tool_turn.py`.
+- RKB PR #8 is OPEN / DRAFT / UNMERGED, base branch `chatgpt/rkb-pg-cli-source-main-20261229`, head `cd0c9384d60f316c5a47a7f4188ad3d590198951`.
+- Comparing current `main` to that exact PR head reports `diverged`, 6 commits ahead / 1317 behind, with exactly two added files: the handler (+187 lines) and its focused test (+252 lines). The six-commit branch history must not be merged as a shortcut.
+- The two exact source blobs at that head are:
+  - `scripts/production/rkb_googleai_rkb_cli_tool_turn.py`: `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae`
+  - `tests/test_rkb_googleai_rkb_cli_tool_turn.py`: `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`
+- The exact-current-head mock regression was independently run and passed: operation `op_6865658b851c4b906ef0eb9c`, 5 passed / 0.42 s, as recorded in the current task thread. This is mock/component evidence, not live inference evidence.
+- FIOO-003 is DONE for its mock-first code contract, not for canonical-main integration. No separate current task or fresh writer claim for this mainline-delivery Problem Key exists. PR #8 has no PR comments. MAIN-009's exclusive Notebook writer and MAIN-011's PR #12 source writer are disjoint from these two files.
+
+## Root cause and decision
+
+FIOO-003 completed the two-file handler and exact-head mock regression in a stacked draft PR, but its source was never delivered to canonical main after the shared CLI parent was integrated. The old PR branch is too far behind to merge wholesale. The lowest-risk route is to copy only the two exact, already tested file blobs into a new isolated branch based on a freshly fetched canonical `main`, then rerun the distinguishing test on that candidate.
+
+The external `events-bot-new` GoogleAIClient source remains read-only reference only. This task does not copy it, instantiate a provider client, or create a second controller. The handler continues to receive its provider client by injection. FIOO-010/011 separately own the missing RKB Main client/package and live runtime proof.
+
+## Exclusive scope and ownership
+
+- The implementation child owns a new task-specific branch/PR in `onedayonemasterpiece/rkb-comment` only.
+- Fetch the latest default `main` immediately before branch creation and record the exact starting SHA. Do not assume the selection snapshot SHA remains current.
+- Copy only the two blobs listed above, byte-for-byte, from exact source commit `cd0c9384d60f316c5a47a7f4188ad3d590198951`.
+- Do not merge, update, retarget, close, or otherwise mutate existing PR #8 or its branch.
+- Do not enter the ordinary dirty checkout, switch/reset/clean an existing worktree, reuse another task's handoff, or overlap a writer. Use a new isolated workspace bound to the exact fresh main SHA. Preserve all unrelated dirty/untracked content.
+- No Main Notebook, Kaggle kernel, Dataset, PostgreSQL, database/SQL, provider, secrets, controller, VK, deployment, or shared-runtime operation is in scope.
+
+## Implementation requirements
+
+1. Re-fetch the GitHub repository identity and default `main`; explicitly pass DevCoveer project `rkb-comment` for project operations and verify returned identity.
+2. Create a unique isolated task workspace from the exact freshly fetched `main` SHA. Do not use the project-root checkout, which may be on another branch and contains unrelated untracked files.
+3. Add exactly the two RKB-owned files above, preserving their source bytes and blob contents. Do not bring in PR #8 ancestry or any other file.
+4. Run the distinguishing focused regression on the candidate tree:
+   `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings`
+   Capture exact command, interpreter, exit code, test count, duration and DevCoveer operation/job ID.
+5. Confirm the diff contains exactly those two new paths, no existing-file modifications, no dependency changes and no notebook/runtime artifacts. Open a PR targeting canonical `main`; inspect its exact head and test evidence. Merge this task's own accepted PR into canonical `main` with an expected-head guard; do not merge PR #8. Fetch back the merged main tree and both file blobs, rerun or prove the focused test was run on the identical merged tree, and record the merge SHA and readback.
+6. Keep FIOO-010/011 DRAFT. Do not claim provider-client availability, runtime delivery, live same-turn behavior, or end-to-end product acceptance from this source integration.
+
+## Line budget and single distinguishing regression
+
+- Production: add exactly the existing 187-line handler; no production edits to any existing path; maximum +187 production lines.
+- Tests: add exactly the existing 252-line focused test; no edits to existing tests; maximum +252 test lines.
+- Total permitted diff: exactly two added paths, +439 lines, 0 deletions. Any need to exceed this budget requires stopping and documenting the concrete discrepancy rather than expanding scope.
+- One distinguishing test: `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings`. It must prove the injected client receives the native function-call contract, the persistent shared CLI child returns correlated fixture-backed evidence, the original opaque candidate Content is forwarded by identity, and a final response cannot request a third generation.
+
+## Explicit non-goals
+
+- No merge or mutation of PR #8; no merging its stale branch history.
+- No changes to `events-bot-new`; it is read-only reference material, not a runtime or implementation target.
+- No Google SDK/client construction, provider HTTP call, secret lookup, key/config inventory, quota reservation, controller/limiter change, retry, fallback, polling, timeout, cache, queue, timer, watchdog, new state/flag/mode, transport or recovery mechanism.
+- No Main Notebook/Kaggle push/run/debug, Dataset/DB/SQL write, VK action, deployment or unrelated task/branch changes.
+- No broad refactor, packaging redesign or changes to the shared CLI/fixture.
+
+## Development prompt and pre-PR self-check
+
+Before planning or editing, read and obey the exact skill:
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+| Pre-PR self-check | Required evidence | Expected result |
+|---|---|---|
+| User-visible outcome | Both handler and test are on a branch based on current canonical RKB main | Mainline source availability, no live acceptance claim |
+| Failure/root cause | Main lacks both files; PR #8's six-commit candidate is 1317 commits behind | Only two exact source blobs are transplanted |
+| Scope / line budget | Git diff and path list | Exactly 2 added files, +187 production / +252 tests, 0 deletions |
+| Existing mechanism reused | Handler-injected client and existing shared CLI; existing fixture | No provider client, controller, transport, dependency or state added |
+| Distinguishing regression | Exact focused pytest command on candidate | Exit 0; record actual test count and operation |
+| Safety / non-goals | Diff scan and test boundary | No provider, secret, DB, Dataset, Notebook, Kaggle, VK or sibling-repo activity |
+| Final source proof | PR head, merge SHA, main tree and both fetched blobs | Exact bytes present on canonical main; test is for identical tree |
+
+## Required execution report
+
+Post the task-specific `[TASK CLAIM RKB-FIOO-013]` and chronological `[CHANGE START]` / `[CHANGE RESULT]` plus final `[RESULT / HANDOFF]` in the canonical task thread `C0C8RT9JB2P / 1798468236.395289`. Preserve the exact request ID, child Launcher job ID, workspace/operation IDs, timestamps, starting main SHA, source blobs, candidate/PR/merge SHAs, tests and final readback. Distinguish source reads, attempted writes, successful writes, candidate test, merged output and independent verification. If blocked by a genuinely missing capability, preserve the branch/diff and continue any disjoint safe diagnosis; do not claim acceptance from dispatch or documentation.
+
+**Next action:** execute the READY SUPPORTING_CODE task by one immediate desktop/Mayak Launcher child, with an atomic guarded dispatch claim and unique request ID.
