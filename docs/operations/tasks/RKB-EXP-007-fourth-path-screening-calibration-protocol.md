@@ -43,3 +43,80 @@ No provider send, controller reservation, Notebook write/run, VK read/write, DB/
 ## Closure
 
 DONE only when the sponsor accepts the source-backed four-caller protocol addendum. No model run is part of this investigation.
+
+
+## CURRENT PROTOCOL ADDENDUM — four-caller receipt schema and physical accounting (2026-12-31)
+
+**Purpose.** Freeze the evidence shape EXP-002 must consume for Gemini Live without pretending that its production route, paid-tier authorization, Live usage accounting or Main acceptance already exists. This extends the accepted EXP-001 common decision record; it does not change model selection, product scope, UR-025, the sample, thresholds or execution authority.
+
+**Source basis.**
+- EXP-001 frozen common decision/benchmark method: `docs/operations/tasks/RKB-EXP-001-four-mode-post-screening-calibration.md`, blob `a7d4ab8d9970a1c1829ca68a82836543cdb80946`.
+- Gemini Live caller contract: `docs/operations/tasks/RKB-FIOO-006-gemini-live-post-screening.md`, blob `950ec4ee79ba90e897387fc9a5d5ede4d64aabac`.
+- Exact Main runtime acceptance and receipt requirements: `docs/operations/tasks/RKB-FIOO-015-gemini-live-main-same-turn.md`, blob `b3004b03af367930e509b2978309b495348dd9cc`.
+- Latest FIOO-015 task result (Slack `C0C8RT9JB2P / 1798737300.152319`) reports the product-pinned `gemini-live-1` / Live Interactions `v1beta` route as Paid-tier only; `gemini-4-live` Free-tier support is a different API surface and is not a substitute. Its complete session-create/connect/finalize and billable-modality usage semantics remain UNKNOWN. No paid route was authorized and no provider request was made.
+
+### 1. Common logical decision record
+
+Reuse EXP-001's common decision record unchanged for every caller:
+- `decision`, `commentability_assessment`, `rkb_supportability_assessment`, `reason`, `abstain_reason`;
+- `rkb_queries` and corresponding UUID `invocation_id` values;
+- returned document/book ID, passage ID, source ID, printed-page locator, excerpt and provenance;
+- `completion_state`, caller/model identity, frozen prompt/schema version.
+
+Add a caller-specific receipt reference, not a second decision schema. The caller-specific envelope must link to the raw native model/tool receipt, the redacted shared-controller receipts, the correlated CLI request/response, and the same-run Notebook/output/checkpoint receipt by stable IDs and content hashes. A model-authored citation never substitutes for the correlated tool response.
+
+### 2. Required Live-specific identity and provenance fields
+
+For a Live logical post×caller cell, retain the following fields when exposed by the corresponding authoritative receipt. Preserve original provider/controller field names and payload hashes; normalized labels below are the benchmark join keys, not instructions to invent provider fields.
+
+| Evidence dimension | Required normalized evidence | Source / join rule |
+|---|---|---|
+| Caller identity | `caller=gemini_live`, `model_id=gemini-live-1`, `api_surface=Live Interactions`, `api_version=v1beta` | Exact product-pinned route. A different model/API is a different arm and cannot silently fill this cell. |
+| Live lifecycle | provider-reported model/session/interaction identifiers, including `session_id` and `interaction_id` where surfaced; start/completion state and timestamps | Keep session and interaction distinct; do not derive one identifier from another. |
+| Native tool call | exact Live `call_id` / function-call identifier, function name and matching function-result correlation | This is distinct from the RKB CLI `invocation_id`; never join them by position or proximity alone. |
+| RKB CLI turn | UUID `invocation_id`, exact three-field request (`query`, `source_ids`, `invocation_id`), correlated response status/hash, and returned evidence IDs/locators | Reuse the shared CLI contract; one Live tool call may invoke the CLI only through its exact correlated invocation. |
+| Main execution | kernel identity, official version/operation/run identifiers, Notebook SHA-256, Dataset identity, and output/checkpoint file hashes | All values must refer to the same accepted Main execution; a source pin or provider COMPLETE alone is insufficient. |
+| Controller lifecycle | redacted route/eligibility outcome, reservation receipt/reference, external-call receipt/reference, finalization receipt/reference, usage receipt/reference, and content hashes | Capture only what the existing shared controller actually emits. Do not bypass it or fabricate a receipt ID. |
+| Usage and cost | raw provider usage payload/reference; controller-accounted usage and cost receipt; currency/unit and pricing basis only when actually returned | Preserve modality-specific text/audio/transcription/speech usage when exposed. If a modality counter or cost is absent, mark it UNKNOWN / NOT_EXPOSED, never zero or an estimate. |
+
+The Live envelope must also record whether the tested input/output was discrete text, whether any audio modality was present, and which usage modalities the authoritative provider/controller receipt actually reported. Discarding audio bytes or not playing audio does not prove that the interaction incurred no audio/transcription charge.
+
+### 3. Logical versus physical accounting
+
+For each caller report both the common logical denominator and its physical execution decomposition:
+- logical post×caller cells planned, submitted and terminal;
+- provider model-generation submissions/attempts;
+- Live sessions and interactions;
+- native Live function/tool calls and correlated function results;
+- shared RKB CLI invocations;
+- continuations, retries, quota/policy rejections and unavailable outcomes;
+- input/output text units and any separately reported audio/transcription units;
+- controller-accounted cost observations.
+
+One logical post×caller cell may contain multiple physical model generations, Live interactions/tool calls or CLI invocations. Count each submitted model generation against that caller's experiment ceiling; count CLI calls and Live tool calls separately. A quota/policy rejection after provider submission remains a submitted generation. A local rejection before submission is not a generation. Never infer physical calls from the number of logical rows, and never deduplicate distinct call/session IDs.
+
+### 4. Explicit UNKNOWN and authorization semantics
+
+Carry separate states for route authorization, caller execution, controller lifecycle, usage completeness and cost observation. The common semantic decision remains separate from transport/capability outcomes.
+
+- No supported route, no authorized Paid-tier route, missing runtime, missing receipt, or missing usage/cost field is UNKNOWN / UNAVAILABLE for the relevant evidence dimension; it is not a semantic NEGATIVE, a zero-cost result, or a zero false-negative.
+- A route that is not authorized is not submitted. Preserve it as NOT_AUTHORIZED / NOT_SUBMITTED; do not reserve, send, retry, rotate to another model, use a direct key, or substitute `gemini-4-live`.
+- Provider submission without a complete controller finalization/usage receipt is an incomplete execution/accounting outcome, not a successful zero-cost call.
+- Cost is reportable only from the existing controller's actual redacted usage/cost receipt. Do not calculate/guess a Live bill from public prices, token approximations, discarded audio, catalogue labels, or elapsed time.
+- The one-time benchmark ceiling remains subordinate to existing controller policy. It is not budget authorization.
+
+These distinctions preserve the experiment denominator: unavailable/unauthorized/incomplete cells remain visible and uncovered, not silently dropped and not coerced into negative model judgments.
+
+### 5. Conformance checklist for EXP-002
+
+Before the first paired model generation, independently verify:
+1. the same SHA-pinned pre-filter original-post corpus, semantic instructions, captured context and RKB evidence availability are supplied to each caller;
+2. every caller writes the same common decision record and a separate caller-specific native receipt envelope;
+3. Live `call_id` and RKB CLI `invocation_id` are distinct and exactly correlated to their respective tool request/result;
+4. every reported model/session/interaction/call/CLI/run/kernel/Notebook/Dataset/receipt ID resolves to an authoritative same-run artifact;
+5. logical post×caller counts reconcile to per-caller physical generation, tool-call, CLI, continuation and retry counts;
+6. usage and cost denominators are populated only from actual provider/controller receipts, with missing modality/cost values explicitly UNKNOWN;
+7. route authorization is proven through the ordinary shared controller before submission; no Paid-tier route, model substitution or provider operation is authorized by this protocol;
+8. the original EXP-001 labels, double-blind adjudication, determinate/indeterminate treatment, paired analysis, statistical decision/stop rules and UR-025 remain byte-for-byte unchanged in meaning.
+
+**Boundary / status.** This addendum is a protocol artifact only. It adds no runtime state, database, table, queue, service, controller, transport, retry, timer, production flag or new data plane. It does not satisfy FIOO-015 runtime acceptance, authorize a provider request, or make EXP-002 executable. EXP-004→EXP-003→EXP-005 corpus production/validation/adjudication and all four independent caller acceptances remain separate prerequisites. Sponsor review of this exact fetched-back document is still required; no product or benchmark execution acceptance is claimed.
