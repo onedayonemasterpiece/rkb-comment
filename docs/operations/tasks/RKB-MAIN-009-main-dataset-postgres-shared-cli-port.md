@@ -3,11 +3,24 @@
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `DRAFT` — an integration task, not a component reimplementation.  
+**Status:** `READY` — current-main source pins, exact PR chain, Main `/44` source pin, and exclusive writer availability verified on 2026-12-31; one serialized implementation executor may start.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+
+## CURRENT READY PRECHECK — 2026-12-31
+
+The prior DRAFT gates are satisfied; this is READY for one implementation executor. This is a task-local readiness update, not product acceptance.
+
+- Canonical GitHub `main` was observed at `97ac87052371cf57b4481052e8f78a6cae3b2de0` during exact PR compares. All three PG-006 paths are absent from this `main` snapshot (GitHub Contents API returned 404): `scripts/production/rkb_pg_search_cli.py`, `tests/fixtures/rkb_search_model_cases.json`, and `tests/test_rkb_pg_search_cli.py`.
+- PR #6 is OPEN / DRAFT / UNMERGED, GitHub `mergeable=true`; current head is `09da12ccf41f67fffe9550505c9f4fe32f023d33`. The current-`main` compare is 20 commits ahead / 1222 behind, with exactly the three PG-006 paths above added. The branch includes historical main ancestry; do not treat the old PR `base.sha` or raw PR files-list as the current diff. Re-read `main`, PR head and exact compare immediately before any mutation.
+- PR #10 is OPEN / DRAFT / UNMERGED, GitHub `mergeable=true`; head `596d58f2b24615d92410dfb686065bf58f48ce32`, base branch `chatgpt/rkb-pg-cli-source-main-20261229` at `09da12ccf41f67fffe9550505c9f4fe32f023d33`. The exact PR #6-head → PR #10-head compare is 1 commit ahead / 0 behind and contains only the two allowed PG-008 paths (`scripts/production/rkb_pg_search_cli.py`, `tests/test_rkb_pg_search_cli.py`). Integrate PG-006 first, then refresh/rebase the stacked PG-008 base as specified below. Both branch test receipts remain supporting evidence only; rerun the focused suite on merged `main`.
+- Latest Main read-only pull evidence in the current task thread: kernel `154177798`, Notebook SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b` (413,740 bytes), metadata SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed` (770 bytes), status `KernelWorkerStatus.COMPLETE`; Dataset source includes `zigomaro/rkb-pg-checkpoints`. This is a source/status preflight, not a value-bearing Main CLI run.
+- Ownership check in Slack thread `C0C8RT9JB2P / 1798468236.395289`: no current `RKB-MAIN-009` task claim or active Main Notebook writer claim was present at the read. The live `RKB-OPS-002` child expressly excludes Kaggle/Notebook/runtime work; the current FQO update concerns its own packet and read-only source inspection, not a Notebook write. The implementation executor must re-read the thread and preserve one-writer serialization immediately before any Main Notebook write/run.
+- Exact sources, dependency acceptance receipts, target, acceptance criteria, and distinguishing integration delta are specified below. No owner-controlled input, payment, additional credential, or product decision remains outstanding. The child must not merge or deploy through this selector lane; it owns its implementation through task acceptance and merge to canonical `main`.
+
 
 ## Owner-visible result
 
