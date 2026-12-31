@@ -1251,3 +1251,35 @@ The latest bounded target Goal readback was enabled=true, lane tasks, interval 8
 **H1 / ORG-001:** no exposure to an already-RUNNING external runtime plus an independently executable alternative was present in this window. H1 remains **PENDING / INCONCLUSIVE at 2/3**; do not make a second prompt edit while that evaluation is pending.
 
 **Intervention decision: TEST.** Continue the separate H2 follow-on evaluation. The next qualifying H2 exposure must be an exact timestamped decision with at least two materially different candidates both passing ownership and immediate-executability; later readback must show which prerequisite gates were actually removed and which downstream tasks became actionable. The H1 discriminator remains an already-running external operation plus a genuinely executable sibling branch and a verified same-window pivot. Do not mix the samples.
+
+
+
+## Review-window addendum — 2026-12-31 — four completed post-watermark task-goal windows
+
+**Observed:** 2026-12-31. Incremental task-thread read covered through Slack timestamp `1798729002.916849`; the last target task-goal RESULT in that slice was `1798728623.780009`. Launcher activity was bounded to 180 minutes and filtered to exact `related_id=rkb-comments-tasks`. No parent-Goal windows, child-job windows, or unrelated fleet rows were scored.
+
+### ORG-001 / H1
+
+H1 remains **PENDING / INCONCLUSIVE at 2/3**. None of the four completed windows exposed the full changed decision rule: an already-RUNNING external operation, a materially different sibling candidate that independently passed ownership and immediate-executability, and a verified same-window pivot. Window `38f2dff1-e353-486a-8784-c719e9ef00e0` observed that the Main runtime was still RUNNING with no operation identity, but its result explicitly found no alternative that passed both gates. This is not a qualifying H1 exposure. Do not make a second prompt edit while the post-change evaluation is pending.
+
+### ORG-002 / H2 owner-requested follow-on
+
+Four newly completed decision windows were reconciled against their exact Slack results and the current task graph:
+
+- `dea7301e-5d06-4aae-9b7b-fe71299b896c` — RESULT `1798727224.007929`. The executor found no independently executable task to claim. It incorporated the separate FIOO-014 child result (`6e705bbf-f214-41da-88cc-4d6da28f5841`; Slack `1798727100.646659`): PR #14 merged at `e6a935cac4fa3b8fea612ff7eb750b698c67ea3e`; six RKB provider/test blobs were read back; `pytest -q tests/test_google_ai_client_rkb.py` passed 5/5 on the clean merged-main handoff (operation `op_7eeb374814bfd2015d25c744`). This removed the RKB-owned provider-package source prerequisite for FIOO-010/011. It is **EVIDENCE_ADVANCE**, not a product implementation by this task-goal window: the child performed the source delivery, and no downstream runtime caller became READY because MAIN-009's Main data plane/writer gate remained.
+- `9926a37f-1233-41f8-b8d0-42a422d2f1ed` — RESULT `1798727631.797859`. Class D factual closeout; no claim, source/test/runtime change or new decision-changing evidence. **STATUS_ONLY**.
+- `38f2dff1-e353-486a-8784-c719e9ef00e0` — RESULT `1798728080.135929`. Confirmed MAIN-009's exact Main writer/runtime boundary remained non-executable for a second writer; no other P0/P1 candidate passed both gates. No task claim, code/test/runtime action or new artifact. **STATUS_ONLY**.
+- `a1bb2062-0126-44dc-81df-dd29f7df5435` — RESULT `1798728623.780009`. The bounded OPS-002 recovery read still returned `op_a8d9370feaf46bffcda4d34d=outcome_unknown` with no keyed `handoff:<id>` selector. The aggregate recovery snapshot did not supersede the exact operation result. No safe retry or project-local action followed; no new blocker reduction. **STATUS_ONLY**.
+
+**Current canonical graph readback:** repository `onedayonemasterpiece/rkb-comment`, default branch `main`, HEAD `60b66bf684d321bfe297f5b154d8b34ca46e5671`; registry blob `05b0298b1adcda6706697e38f1ad3935aded39d7`; product plan blob `103e9283099962b3b2fc67a04210efc2fd657c7e`. Relevant packets: MAIN-009 blob `eb2540b1031489a79062a7bf945df410585ba91c`; OPS-002 blob `fb6188ae942b3923980ac138bb4f4ceaf53369ce`; EXP-004 blob `6546bb9a7375c775b6128bebca31df60ae5e522d`; MAIN-008 current fetched packet blob `62cac04002dc932bc5c0cf7bc5944114a8912f58` (the registry's embedded packet blob pin differs; this read did not resolve that metadata discrepancy).
+
+- MAIN-009 remains `IN_PROGRESS`, with child `a91d66f7-7640-49fb-8cb6-6223a225f702` owning the sole Main writer and exact selector `handoff:src_9201e1ac7a6e0cf89254377b`. Its same-run candidate-pinned output is not yet accepted.
+- OPS-002 and EXP-004 remain `BLOCKED`; their exact Source Handoff operation/selector boundaries are unresolved, and EXP-004 also requires release of the Main writer.
+- MAIN-008 remains `VERIFY` because no authorized registered/inspectable OpenCode v2.7.0 runtime was evidenced. FIOO-009's next discriminator requires a naturally justified Main cycle. FIOO-010/011 remain `DRAFT` pending MAIN-009 acceptance and their own serialized Main runtime work. FIOO-005 is `DONE`; downstream corpus/calibration/registry/product rows remain `DRAFT`.
+- At each reviewed decision, apparently higher-leverage candidates were blocked by an exact owner/runtime/operation gate or lacked an immediately executable action. No safe, unowned, immediately executable higher-contribution root was shown to be passed over for a lower-value local action.
+
+**H2 assessment:** **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. These four decisions add **0/3 qualifying multi-candidate exposures**. The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**; it is neither reopened nor padded by this follow-on sample. The H2 follow-on requires three completed windows with three real decision points, each containing at least two materially different candidates that both pass ownership and immediate-executability, followed by verification of which dependency gates were removed and what became actionable. That threshold has not been reached.
+
+**Intervention decision: TEST.** Continue the separate H1 and H2 observation rules. The next H2 deciding observation must reconstruct at least two safe, unowned, immediately executable alternatives at the same timestamped decision point, compare their expected product contribution, downstream unlock leverage and effort to verified result, then read back the actual gate/task-graph consequences. No Pareto wording or other executor prompt change is supported. Preserve the existing H1 prompt correction unchanged.
+
+**Target Goal invariants:** `rkb-comments-tasks` remains enabled, active, lane `tasks`, interval 8 minutes, device `desktop`, run_count 198, goal_done=false; prompt length 27,985 characters. No target Goal prompt/metadata write and no parent Goal mutation.
