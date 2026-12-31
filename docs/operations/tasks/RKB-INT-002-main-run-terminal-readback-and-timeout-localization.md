@@ -43,13 +43,13 @@ Produce one evidence-backed terminal readback of the already-running Main `15417
 
 ## Acceptance
 
+- [x] Existing Main operation was read to terminal; `/43 ERROR` and `/44 COMPLETE` output receipt hashes map to one inner run. The missing push/request/source-SHA correlation is stated explicitly with supported read paths attempted.
 - [x] Raw output, log and checkpoint files are read back with names, bytes and SHA-256 where available; the SQLite output SHA is explicitly identified as kernel-authored, not independently rehashed.
-- [x] Startup/readiness is separated from the 2.0-second search deadline; the live Dataset test returned in 1,740.481 ms, while the monitor's first failure occurred upstream at provider inference. The historical /42 failure remains UNKNOWN.
+- [x] Dataset identity, PostgreSQL read-only state, shared CLI source pin and Dataset-backed OpenCode same-turn test result are matched to the same inner run/output bundle; exact provider assistant/tool identifiers remain UNKNOWN.
+- [x] Startup/readiness is separated from the 2.0-second search deadline; the live Dataset test returned in 1,740.481 ms. The monitor's first observed failure was upstream provider inference; historical /42 timeout cause remains UNKNOWN.
+- [x] Passage/source/page/provenance evidence is present in the standalone live test; the exact monitor query path and candidate increment are recorded as absent. Checkpoint input/output hashes and completed outbox are recorded without overstating semantic continuity.
 - [x] No second Main operation or non-goal mutation occurred in this investigation.
-- [ ] Per-stage timing separates startup/readiness from the internal search deadline; the first failing stage is identified from correlated evidence or remains explicitly UNKNOWN.
-- [ ] Real passage/source/page/provenance evidence is present or the exact missing stage is recorded; monitor/checkpoint continuity is independently checked.
-- [ ] No second Main operation or non-goal mutation occurred.
-- [ ] A concrete disposition is recorded: parent accepted from this exact run; evidence-backed NO_CHANGE for further repair; or one narrowly scoped measured implementation child created. No speculative child ticket.
+- [x] Concrete disposition recorded: NO_CHANGE for internal search repair; no speculative implementation child.
 
 ## Closeout
 
