@@ -8146,3 +8146,38 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 - Re-read of OPS operation `op_a8d9370feaf46bffcda4d34d` via read-only `operation_result` returned exactly `SourceHandoffError / outcome_unknown`. Latest recovery snapshot keeps `safe_to_start_new_side_effect=false`, lists the same operation as unknown, and separately lists MAIN-009's distinct `op_8201d64b81d69dd99061cbbb` as unknown. Do not retry or take over that distinct operation. The independent EXP-004 schema/source check proves `workspace_key` is supported in DirectOps v2; it did not clear either unknown outcome.
 - Fresh Source Handoff inventory still has 25 records, complete process scan, cleanupSafeCount 1; retain all. Managed worktree list remains unknown beyond old 30-path incomplete result. No root checkout verification, local Git/test, workspace cleanup or remote branch delete was performed by OPS-002.
 - Disposition remains **BLOCKED / not DONE** solely on this task's exact unknown staging operation and lack of an own handoff selector needed to refresh/validate worktrees. It is not blocked by Launcher delivery (f670 is `sent/progress`), missing `workspace_key` schema, or sponsor approval.
+
+
+## RKB-OPS-002 — per-handoff lifecycle manifest and owner-field limitation (2026-12-31 10:25Z)
+
+The full `source_handoff_list` payload at `2026-12-31T10:24:55.626213Z` was inspected field-by-field. All 25 records had `workspaceExists=true`, `active=false`, `processScanComplete=true`, `headReferenced=true`, and `defaultRef=refs/remotes/origin/main`. The returned record schema contains only handoff/worktree timestamps, changed-file hints, workspace/process/clean/head flags, currentChangeCount, cleanupSafe and cleanupReason. It has **no** `workspace_key`, task ID/ref, owner, branch, goal, request ID or project-local selector-owner field. Thus the exact workspace lifecycle state is classifiable, but the exact originating task owner is UNKNOWN wherever the changed-file hint does not prove a correspondence; no guessed owner mapping is made.
+
+| Handoff | Unique changes | Lifecycle disposition |
+|---|---:|---|
+| `src_68bd3f364c933be62ff20e15` | 0 | KEEP for now; clean, head-referenced, `cleanupSafe=true`, but not keyed to this task and task is not terminal. |
+| `src_9658f7194e6db9f2af4b14ab` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_9e603696a3ad1a3164db7907` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_f8266481fff792726d123583` | 1 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_dd0662349fd5845e34a35127` | 1 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_4924855627cbcb9a552e6f54` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_c4564d75bd084a8e02435924` | 62 | PROTECTED KEEP; `cleanupSafe=false`, `unique_changes`; never enter/clean/delete. |
+| `src_92f9cd098f45138a7904e66c` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_8e6e04ac573a78dc28a52735` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_4b1295589d9901e5e7b4e37a` | 4 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_eb95022ed632e48d0fde1df0` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_943a9c14dfbc3fe08efdbc63` | 26 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_5a5dbec28c9724eba9061a1b` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_ada59e13ebcfa0601104476a` | 5 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_767f06a0d387aae2500a27ba` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_839563529940d90270396895` | 1 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_0ec0a642399467f5f21db224` | 2 | KEEP; `cleanupSafe=false`, `changes_subsumed_review`, owner/task UNKNOWN. |
+| `src_4f630545e72be8671d0debc8` | 6 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_6990858ac94ddb5de9918270` | 14 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_596b169c84b26776178cb898` | 18 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_3c302b50c993710785e25816` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`, owner/task UNKNOWN. |
+| `src_5763ef7fb966fda4470c7811` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`; changed-file hints are GoogleAI handler + test; likely FIOO path but exact task owner not exposed. |
+| `src_23b6d85cdb8ee335ede94d4d` | 2 | KEEP; `cleanupSafe=false`, `unique_changes`; changed-file hints are GoogleAI handler + test; likely FIOO path but exact task owner not exposed. |
+| `src_b380f9966cd1007cc7e9e248` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`; changed-file hints are PG CLI + fixture + test; likely PG006/MAIN009 path but exact task owner not exposed. |
+| `src_6172f9bfcdaf408485b0677a` | 3 | KEEP; `cleanupSafe=false`, `unique_changes`; changed-file hints are PG CLI + fixture + test; likely PG006/MAIN009 path but exact task owner not exposed. |
+
+No handoff was deleted. The one clean handoff was retained because it is not linked to this task and its terminal owner/task state is unknown; the other 24 are prohibited by `cleanupSafe=false`. This manifest does not replace the missing fresh DevCoveer managed-worktree inventory (the prior 30-path result was `complete=false`).
