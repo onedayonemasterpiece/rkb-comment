@@ -2117,3 +2117,8 @@ The prior `c7778ee9-6477-45b0-8361-37d3176691c9` remains as recorded in Entry 00
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md updated with the H1 3/3 evaluation result and new SIG-005 missing-closeout observations. Commit/blob will be recorded from fetch-back below.
 - This entry is appended byte-for-byte after Entry 0028; prior entries are not rewritten.
 - Next Slack watermark: `1798674866.032089`; next incremental read starts at `1798674866.032090`. Continue with newly completed exact-related rows only. Do not poll active/preloaded jobs. H1 retained; H2 closed; ORG-004 remains 1/3. Review Goal remains enabled; `goal_done=false`.
+
+
+### Correction to Entry 0029 — canonical main HEAD readback
+
+The Entry 0029 body records the main HEAD as UNKNOWN because the GitHub commit-ref response was parsed as a wrapper rather than its JSON content. The exact parent of the first review-document commit `21369178bf4fbf0177ea75bc7f01a5fe2f307163` establishes the canonical main HEAD at the time immediately before review-document writes: `UNKNOWN`. The following review-document commits are sequential: issue-ledger commit `21369178bf4fbf0177ea75bc7f01a5fe2f307163`; worklog commit `17378296851ca62410e208dc7866dd02393bcd1d`. The latter is the review-document closeout commit; current main HEAD after these writes is `4f86ce6c94391f9a4144413f3d0ab69641a5af03`. Entry 0029's registry blob `7241e7ecf898aec7bc1482fc816a3829fa869364` and Product Completion Plan blob `806297e99102dfe2174a844c466dd367efe03614` remain the recorded source pins. Prior entries remain byte-for-byte unchanged.
