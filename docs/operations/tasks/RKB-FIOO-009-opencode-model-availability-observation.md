@@ -6,7 +6,7 @@
 **Priority:** `P0`  
 **Status:** `DONE`  
 **Role sponsor:** FIOO  
-**Parent:** `RKB-INT-001` (`product.single-runtime.dataset-postgres-shared-cli.native-callers`)  
+**Parent:** None — former umbrella `RKB-INT-001` was SUPERSEDED by the 2026-12-31 owner directive.  
 **Related task:** `RKB-MAIN-004` (native OpenCode tool contract; supporting-code acceptance only)  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
