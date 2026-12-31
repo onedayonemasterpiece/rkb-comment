@@ -46,7 +46,7 @@ No manual approval action is inserted into the per-candidate production flow. Th
 ## Write contract and idempotency
 
 - Write one supplemental historical-context comment to the exact original post.
-- One pair can produce at most one published comment for the active approved draft revision. Re-observation must reuse the existing publication outcome rather than duplicate it.
+- One pair can produce at most one published comment for the active generated draft revision that passes the accepted automated quality/grounding guards. Re-observation must reuse the existing publication outcome rather than duplicate it. No human approval is requested for this individual pair after one-time go-live.
 - Use an idempotency key tied to `owner_id/post_id/draft_revision` where supported by the existing integration.
 - If the write response is uncertain or times out, reconcile the exact provider/post state before retrying. Never blindly repeat a possibly accepted write.
 - Never publish for negative, uncertain, unavailable, abstained, deleted/edited target, unsupported or malformed pairs.
