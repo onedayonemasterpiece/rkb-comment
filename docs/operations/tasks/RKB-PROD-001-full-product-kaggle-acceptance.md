@@ -2,7 +2,7 @@
 
 RKB-PROD-001 remains the final P0 product acceptance; RKB-INT-001 is not active. The final gate consumes distinct accepted outcomes: MAIN-009; four independent same-turn callers MAIN-010/FIOO-010/FIOO-011/FIOO-015; EXP-002 four-caller screening calibration on its separate validated 30–50-post real-source benchmark; SCREEN-001 positive candidate registry; LIVE-001 Gemini Live draft generator; DRAFT-002 durable live POST→COMMENT-DRAFT pair list; DRAFT-003 iterative owner-supervised debugging and explicit acceptance on those real pairs; VK-003 autonomous scheduled writing under the accepted production policy and publication-link registry; plus METRIC-001 same-run revalidation. EXP-004→003→005 supply the benchmark sample/labels for EXP-002. VK-001→VK-002 remain optional read-only comment/thread context, distinct from the product's own approved comment write.
 
-Acceptance is two consecutive normal cycles in the single Main runtime over the expanding real source set. The accumulating post→draft pair list is the operational real corpus; it is not the fixed EXP-004 sample. After owner acceptance, VK-003 writes only approved comments and stores actual comment IDs/URLs on the same pair records. Each atomic input must have its own task packet and evidence; no task can stand in for another.
+Acceptance is two consecutive normal cycles in the single Main runtime over the expanding real source set. The accumulating post→draft pair list is the operational real corpus; it is not the fixed EXP-004 sample. After one-time pipeline acceptance and go-live enablement, VK-003 automatically writes each eligible comment under its exact post and stores actual comment IDs/verified URLs on the same pair records; no per-pair approval. Each atomic input must have its own task packet and evidence; no task can stand in for another.
 
 ---
 
@@ -35,6 +35,7 @@ Pin Notebook SHA and Dataset identity for the selected kernel; push only a chang
 - the commissioning POST→COMMENT-DRAFT list sourced from fresh originals in the expanding public feed, with exact RKB provenance and no duplicate pair identities;
 - several real commissioning iterations, exact defect/fix evidence and one explicit DRAFT-003 pipeline-level acceptance;
 - after one-time VK-003 go-live only: actual published comment IDs, verified canonical clickable comment URLs, published timestamps/content hashes and idempotent write receipts for each eligible published pair;
+- evidence that the existing scheduler is configured for multiple source sweeps per day, with last/next cycle and actual unattended successful cycles read back; no new scheduler/daemon/queue is created;
 - exact candidate identity, idempotent upsert and independent same-run output/checkpoint readback;
 - if the optional comment-context extension is enabled: only-positive-post comment reads, exact comment/nested reply IDs and text, parent identity, page/cursor/total counts and completeness/partial semantics; otherwise verify comment reads remain zero;
 - stage latency/failure isolation, output freshness, backlog deltas and validated metric consistency;
