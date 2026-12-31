@@ -12,7 +12,7 @@ It still requires one exclusive Main Notebook writer slot. Serialize it against 
 **Problem Key:** screening.gold-corpus.main-prefilter-sequence-capture  
 **Task type:** NOTEBOOK_CODE  
 **Priority:** P1  
-**Status:** BLOCKED — the required request-keyed Source Handoff cannot be invoked through the currently exposed live DevCoveer schema; no child Launcher was sent. This is an execution-capability blocker only, not a product dependency or owner-approval gate.  
+**Status:** BLOCKED — the dedicated top-level `stage_source_handoff` wrapper lacks `workspace_key`, but the live `direct_ops_v2` `project_action/stage_source_handoff` route exposes and forwards it (schema/source-verified). The prior two stage operations remain `outcome_unknown`, and the last recovery snapshot said `safe_to_start_new_side_effect=false`; do not create another handoff until authoritative recovery permits it. The P0 MAIN-009 child is actively executing its integration preflight, so preserve the exclusive Main Notebook writer slot. No EXP-004 child Launcher was sent.  
 **Role sponsor:** FQO (corpus/measurement accountability; no FQO role takeover is implied)  
 **Dependencies:** RKB-EXP-006 offline 35-row source-page fixture only. It must reserve its own exclusive Main Notebook writer slot.  
 **Related tasks:** RKB-EXP-003 (post-capture validation), RKB-EXP-001 (three-path calibration), RKB-EXP-002 (paired live execution).  
@@ -100,6 +100,17 @@ DONE only after the distinguishing test passes, one genuinely changed Main Noteb
 
 
 
+## CURRENT OVERRIDE — 2026-12-31 — keyed handoff exists through DirectOps v2
+
+This corrects the earlier statement in “exact Source Handoff dispatch blocker” that neither the live DirectOps schema nor its envelope can carry `workspace_key`. The dedicated top-level `mcp__Codex_DevCoveer__stage_source_handoff` wrapper still does not expose this argument, but that is not the only supported route.
+
+- **Live schema evidence:** `direct_ops_v2(project="rkb-comment", plane="project_action", operation="describe", payload={operation:"stage_source_handoff"})` returned schema digest `46bca1e5b9259fc33ae87529ae43673dd5a73393a53b441920f845f9db996546`. Its exact `payload_schema` includes optional `workspace_key` (string, 1–128 characters, non-whitespace), requires `base_sha`, `patch`, and `patch_sha256`, and sets `additionalProperties=false`. The key belongs inside `payload`, not in the stable DirectOps envelope.
+- **Source implementation evidence:** `onedayonemasterpiece/codex-devcoveer-mcp`, `runtime/direct_actions.py`, blob `6ce81d2b0fa130779c6ccb1542cbfa5a2722e79a`: the `stage_source_handoff` action schema declares `workspace_key` at lines 145–150; its handler forwards `workspace_key=action.get("workspace_key")` at lines 1226–1234. `runtime/source_handoff.py`, blob `e7796625e6a731c0c9d4d11a1c6891f34dea72f2`, accepts the keyword at lines 576–594 and incorporates its digest into the handoff identity at lines 613–623. This is an existing implementation; no wrapper/code change is justified.
+- **Important distinction:** `runtime/direct_ops2.py::capture_handoff` is a different legacy capture operation and does not forward the key. Do not use it as a substitute for the explicit `stage_source_handoff` project action. Use `direct_ops_v2` with `plane="project_action"`, `operation="stage_source_handoff"`, and `payload.workspace_key=request_id`; after it returns, use `handoff:<id>` only as the local project selector for probes/actions. For any Kaggle CLI call, keep `project="rkb-comment"`, profile `zigomaro`, and pass the exact handoff path via `--path`.
+- **Unresolved safety state:** the previous operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` remain `outcome_unknown`; the last recorded recovery snapshot says `safe_to_start_new_side_effect=false`. The unkeyed handoff `src_9658f7194e6db9f2af4b14ab` remains stale and must not be reused. No new stage call, operation retry, handoff creation, child dispatch, or cleanup occurred in this window.
+- **One-writer boundary:** `RKB-MAIN-009` has an already-sent child job `26e4209a-77e9-423a-824d-8d1473c32a80`, with model start at `2026-12-31T10:14:01.947Z`; no EXP-004 Main Notebook edit is permitted while that integration attempt owns the shared Notebook writer slot. These tasks are not product dependencies; this is only serialized access to one runtime.
+
+**Next executable action:** after an authoritative recovery result permits a new side effect and the MAIN-009 child releases the Main Notebook writer slot, fetch the then-current default-main SHA, create exactly one new keyed handoff through DirectOps v2 using that child’s unique `chatgpt_start.request_id`, and immediately start the implementation child on desktop. Do not replay either unknown operation or use the stale unkeyed handoff.
 ## Main `/39` same-run negative corpus baseline — 2026-12-30
 
 This is an additional **artifact-level validation** from the independent RKB-EXP-003 readback; it does not replace the source-level root-cause analysis above or change task lifecycle. It is historical negative-output evidence, not an INT-001 dependency.
