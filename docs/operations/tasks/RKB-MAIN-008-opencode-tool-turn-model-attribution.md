@@ -153,3 +153,19 @@ After a fresh exact-head/ownership check, create the isolated handoff, implement
 **Downstream producer / next action:** consume the exact `tool_attribution` tuple (`assistant_message_id`, `tool_call_id`, `provider_id`, `model_id`) from an already-planned, naturally eligible MAIN-010 same-turn product result if the normal monitor invokes the tool. Do not trigger a standalone provider request or repeat the /45 run. If the no-provider callback regression remains required after that product readback, retain VERIFY until an already-authorized callback-test route exists. FIOO-010 now has its own confirmed task claim and Main-writer scope (Slack `1798731595.220339`); this M008 window did not enter its workspace or touch the kernel.
 
 **Window delta:** no code/source paths changed; no commit/diff, test run, provider request, runtime attempt, Kaggle push/run, Notebook edit, SQL/DB/Dataset/VK mutation, PR merge or deployment was made by this window. The accepted source integration is inherited from MAIN-011, not this window. This is a new bounded evidence discriminator, not product/runtime acceptance.
+
+
+## 2026-12-31T16:33Z — exact Main /45 receipts read; merged attribution code not exercised
+
+**Tasks-lane window/job:** `1e7b4d6f-3396-4949-a35d-dc59e4096690`; exact read-only task claim Slack `1798734798.785189` in `C0C8RT9JB2P / 1798468236.395289`. No Global Driver role or Main writer was taken.
+
+**Exact archived-artifact readback:** from the already-existing, inactive FIOO-009 evidence handoff `handoff:src_7282ae4aca3067193a6dd12e`; its dirty workspace was inspected read-only and left unchanged.
+- `.main009-version45-output/rkb-opencode-native-v2/receipts/opencode_rkb_pg_live_turn.json`: 4,304 bytes, SHA-256 `a06a885ac0042ca4fc1af8f20ca23a5b81a513f3014756ed6592f9dd785e4471`; read at `2026-12-31T16:33:27.607579Z`.
+- `.main009-version45-output/rkb_opencode_native_tool_receipt.json`: 2,655 bytes, SHA-256 `4660754b3bbfbf670f9874ac1de9348994667a3b95b8227579959bcfaf2292cf`; read at `2026-12-31T16:33:30.673084Z`.
+- Both file hashes match the prior FIOO-009 packet pins and both reads were complete with `changed_during_read=false`.
+
+**Decisive result:** the live-turn receipt records OpenCode v2.7.0, model `opencode/big-pickle`, invocation `79a4252a-e91e-4bdc-afcd-67bc795711b3`, passed same-turn CLI result, Dataset `zigomaro/rkb-pg-checkpoints`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, source `3b415103-a921-4008-b5d6-b0d418b06588`, pages 309/317 and provenance. It contains **no** `tool_attribution`, `assistant_message_id`, `tool_call_id` or `provider_id` field. The enclosing native-tool receipt likewise contains none of those exact correlation fields. It instead pins plugin source blob `b14b43d37b3e885f5b20e80c70c7809213786348` and test blob `5998bfa8f220d2a847abb308cde03be670aad2c9`, which differ from the accepted M008 plugin/test blobs on canonical main (`d13dd723d590716581aaddb0da46203a88920e74` / `86b2a3ea5032896b31f7d8894556d78f697429b2`). Therefore /45 proves the earlier live model→native-tool→CLI→Dataset path, but it does not prove execution or acceptance of the merged M008 attribution implementation.
+
+**Decision / scope:** retain `VERIFY`. This is a new exact raw-artifact discriminator, not a runtime callback test or product acceptance. No test, code edit, Main/Kaggle operation, provider request, runtime installation, credential/controller access, SQL/DB/Dataset/VK mutation, PR action, merge or deployment occurred. No artifact was changed in the archived handoff.
+
+**Next discriminator:** use the exact `tool_attribution` tuple from a naturally occurring, already-justified MAIN-010 same-turn result if the normal monitor invokes the tool; otherwise run the packet's no-provider callback regression only through an already-authorized, existing OpenCode v2.7.0 runtime route. Do not repeat /45, invent a provider request, install a runtime or repeat the scoped runtime inventory.
