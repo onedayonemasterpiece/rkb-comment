@@ -736,6 +736,14 @@ At the next review, compare newly model-complete exact-related Launcher rows wit
 
 ---
 
+
+### Additional observation — 2026-12-31T17:22:10.994Z UTC
+
+- The bounded 180-minute Launcher activity snapshot contained a new exact-related row for `rkb-comments-tasks`: job `bd724e0e-a73b-4464-bd19-1a13a7be11f1`. Launcher fields: scheduled `2026-12-31T17:04:25.884Z`; created `16:57:00.228Z`; claimed `16:57:06.791Z`; report marker `17:04:58.765Z`; model start `17:05:19.006Z`; model finish `17:15:19.694Z`; `model_status=done`, `execution=done`, `model_work_ms=600688`, `browser_action_ms=471974`, `elapsed_ms=1099466`. A distinct delivered-at timestamp is UNKNOWN.
+- Incremental read of the specifically authorized thread `C0C8RT9JB2P / 1798468236.395289` after watermark `1798735660.168619` returned through `1798737668.097809`, `has_more=false`. No matching task claim/result or terminal task-specific readback for `bd724e0e-a73b-4464-bd19-1a13a7be11f1` was present.
+- Keep the row **INCOMPLETE / missing authorized terminal task result**, excluded from completed-reviewable outcome denominators. Do not infer the task ID, product outcome, absence of work, or an execution failure from the missing thread result. Do not inspect alternate threads/chats or poll the completed job.
+- This is one additional SIG-005 observability/closeout exposure. Root cause remains UNKNOWN (routing/thread migration versus missing delivery versus omitted closeout). The saved executor prompt already requires a task-specific RESULT/HANDOFF in this thread, so this observation does not justify another instruction edit.
+
 ## SIG-006 — duplicate scheduled timestamp with overlapping task-goal model windows
 
 **Status:** SINGLE-WINDOW SIGNAL ONLY; duplicate dispatch cause and product-write impact UNKNOWN; no prompt change.  
