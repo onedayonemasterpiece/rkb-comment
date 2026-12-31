@@ -1,0 +1,105 @@
+# RKB-OPS-002 — One-time reconciliation of Git branches, PRs and workspaces
+
+**Task ID:** RKB-OPS-002  
+**Problem Key:** `repo.branch-pr-worktree-reconciliation`  
+**Task type:** SUPPORTING_CODE  
+**Priority:** P0  
+**Status:** READY  
+**Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
+**Project selector:** `rkb-comment`  
+**Owner objective:** one-time reconciliation of the accumulated branch/PR/worktree state so the next implementation window can find and continue from the canonical product baseline.
+
+## Observable outcome
+
+Make current canonical `main` the one continuously integrated product baseline. Every remote feature branch, open PR, managed worktree and Source Handoff must have a verified disposition:
+
+1. Independently useful, accepted, tested code that is ready for integration is merged into `main` by this task executor, with the original task packet's tests run against the resulting `main`.
+2. Superseded, invalid, duplicate or already-integrated proposals are closed/retired, and their remote branches are deleted only after proving that no unique unpreserved change remains.
+3. A branch/PR/worktree that must remain has an exact active task or concrete blocker, the exact head/unique changes, and its next action recorded in the existing packet/registry.
+4. Dirty, untracked, unique, active, process-unknown or not-cleanup-safe workspaces are preserved. No source or evidence is lost for the sake of reducing a count.
+
+The task is not complete merely because an inventory or cleanup plan exists. It must integrate all currently merge-ready accepted slices and retire every safely retireable stale ref/PR. Any unavoidable retained item must be explicitly classified and tied to a real active task or exact blocker.
+
+## Who notices, observed failure, and root
+
+**Who notices / how often:** every subsequent RKB Comments executor starting a new task window; the current branch/PR/worktree layout makes it difficult to identify the latest implementation and encourages repeated work against stale bases.
+
+**Observed starting snapshot (2026-12-31 09:34–09:36 UTC; refresh before acting):**
+- GitHub default branch API returned 15 remote branches including `main` (14 feature branches) and 9 open PRs: #1, #2, #3, #6, #8, #9, #10, #11 and #12.
+- PRs form stacked chains: #2 and #3 target the old #1 branch; #8, #9 and #10 target the #6 branch; #11 targets #8; #12 targets `main`. Do not merge these as independent flat PRs without checking their exact current task/commit dependencies.
+- Five remote branches had no open PR at the snapshot: `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229`, `chatgpt/rkb-opencode-native-v2-kaggle-20261229`, `chatgpt/rkb-pg-cli-source-transfer-20261229`, `chatgpt/rkb-pg-cli-transfer-20261229`, and `chatgpt/rkb-search-real-fixtures-20261229`.
+- DevCoveer reported 23 Source Handoffs, `processScanComplete=true`, but `cleanupSafeCount=0`. Every handoff was inactive at that read, yet had unique changes or required a subsumption review; one retained handoff had 62 unique changes. Inactive is not equivalent to disposable.
+- DevCoveer worktree inventory returned 30 paths but `complete=false`; it included eight managed project worktrees plus Source Handoff worktrees. Do not treat 30 as a complete count.
+- Canonical root checkout was on `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` at `fade449786267f5f3a89d6b2dc627755f3076991`, with no staged/unstaged tracked changes but many untracked `.devcoveer/runtime-tmp` and `.rkb-*` evidence/output files. It is not a clean main checkout and must not be reset, cleaned, stashed, switched or used as a cleanup target.
+- Local `refs/remotes/origin/main` was stale compared with the fresh GitHub default-branch head. A branch-protection API read returned 403; the GitHub branch list showed `protected=false`, which does **not** prove that no ruleset or required checks exist.
+
+**Root problem:** independently executed tasks accumulated in branches, PRs and isolated workspaces without a single pass that reconciled accepted task outcomes into the current `main` graph. Some registry rows say DONE while their code PR remains unmerged; some open PRs are superseded or have never satisfied their task's live acceptance. This is repository integration debt, not a reason to add another registry, coordinator, scheduler, branch policy or review role.
+
+## Mandatory procedure
+
+### 1. Refresh the actual repository state
+
+- Read current `AGENTS.md`, `docs/operations/IMPLEMENTATION_TASKS.md`, this packet, the current first Handoff override and the active Slack thread `C0C8RT9JB2P` / root `1798468236.395289` through current replies. Re-check current task/role claims and all exact writer/operation boundaries.
+- Fetch GitHub default `main` without a ref. Record its exact SHA and current registry/packet blob SHAs. Refresh remote branches, every open PR (head/base/head SHA/draft/mergeable/changed filenames/reviews/checks/comments), local branches, all Git worktrees and the complete Source Handoff inventory.
+- Never trust a stale local `origin/main` tracking ref or a cached branch/PR/worktree count. Record observed_at timestamps and distinguish an incomplete worktree scan from a complete inventory.
+- Map each branch/PR to the current registry row and exact packet. Read only the task packets, Worklog/Handoff evidence and diffs needed to determine its accepted scope. The registry status is routing context; inspect actual code and test evidence.
+
+### 2. Classify every branch and PR
+
+Give each item exactly one disposition:
+- **MERGE:** accepted, independently useful, task-scoped code is tested and integration-ready. The task executor performs the merge using the repository's existing permitted workflow. If a PR is the existing route, use that PR; if direct main commit is permitted and simpler, do not create a PR just for ceremony. Follow actual required repository checks/reviews; do not invent an extra reviewer.
+- **CLOSE / RETIRE:** the task is SUPERSEDED, invalid, rejected, duplicate, or its entire unique change is already integrated. State the exact evidence and reason. Delete its remote feature branch only after the no-unique-change proof.
+- **KEEP ACTIVE:** a real nonterminal task still needs this exact branch/PR/worktree. Record the task ID, exact head SHA, remaining acceptance criterion, current owner/claim if any, and next executable action. Do not keep it merely because a PR is open or once existed.
+- **PRESERVE / RECONCILE:** a workspace contains unique changes whose task disposition is unclear. Compare and read the actual patch against current main and packets; preserve the data and either integrate it, link it to an existing task, or create one narrowly scoped linked task only when concrete independently actionable work has no existing Problem Key.
+
+Do not infer acceptance from the PR state, a past “sponsor accepted” comment, green branch-local test, branch age or commit message. Conversely, do not require a separate sponsor sign-off when the task packet's acceptance criteria are met. The implementing executor owns the task through merge.
+
+### 3. Integrate accepted slices without losing unrelated work
+
+- Reconcile stacked PRs in dependency order. A PR that contains both an accepted completed slice and a later unaccepted/VERIFY slice must not be merged wholesale. Split only at an exact existing commit/task boundary, preserving the unaccepted work and its history; do not broaden the merge.
+- Before a merge, prove the exact candidate commit/files belong to the relevant packet, are tested, and do not contain unrelated or dirty changes. Use existing task-specific tests; do not invent a new test harness.
+- Merge only the independently accepted slice. Record exact merge SHA, changed paths and commands/results. Then read actual latest `main` and run the relevant focused tests against that merged tree (not only the stale branch).
+- If a task previously marked DONE has an accepted source slice still outside main, integrate that slice under this task and correct its packet/registry evidence with the merge SHA. If its criteria were not actually met, correct its disposition rather than claiming success.
+- If merge is prevented by a real required check, ruleset, conflict or permission boundary, preserve the exact response and leave the item explicitly KEEP ACTIVE/BLOCKED. Do not bypass branch protection, force-push, rewrite protected history or ask the owner to perform routine integration.
+- Do not deploy, launch Kaggle, edit Notebook/kernel, call providers, change credentials/controllers, mutate SQL/DB/Dataset or perform VK actions.
+
+### 4. Reconcile local worktrees and Source Handoffs
+
+- Refresh `worktree_list` and `source_handoff_list`; compare each non-root workspace with the exact current main/branch head and inspect its unique/untracked changes and process/active state.
+- Preserve the canonical root checkout and every untracked file byte-for-byte. Do not use `git reset`, `git clean`, broad stash, forced checkout, recursive delete, `git worktree prune`, or manual `rm -rf`.
+- A Source Handoff may be removed only through the existing safe Source Handoff cleanup mechanism after it is actually `cleanupSafe=true`, inactive, process scan complete and its unique changes are merged or explicitly superseded. Do not override `cleanupSafe=false` or infer safety from age/inactive.
+- A managed worktree may be finished/removed only through its existing supported lifecycle after its task is terminal and all unique work is preserved. If the task-bound cleanup route is unavailable, preserve it and record the precise reason.
+- Existing retained handoffs are not a failure if they hold unique/dirty changes that cannot safely be discarded. The task is complete when every retained workspace has an exact disposition and owner/task mapping, not when every directory is forcibly deleted.
+
+### 5. Durable closeout
+
+- Update this packet with a compact branch/PR/worktree disposition ledger: object/ref, head SHA, mapped task/Problem Key, unique content, action, result SHA/receipt, test/readback, and reason for every retained object.
+- Update the existing `IMPLEMENTATION_TASKS.md` rows and append the exact result to the existing `RKB_COMMENTS_WORKLOG.md` on `main`. Do not create another registry, branch inventory file, incident, role registry, or cleanup service.
+- Leave the repository with no merge-ready accepted code stranded outside main and no obsolete/unowned open PR or remote branch. A branch/PR left open must be explicitly KEEP ACTIVE and linked to a real unfinished task with a concrete next action.
+- Report exact before/after counts (remote branches, open PRs, managed worktrees, Source Handoffs, cleanup-safe handoffs), exact main SHA, every merged/closed/deleted/retained object, tests and remaining UNKNOWNs.
+
+## Scope and non-goals
+
+**In scope:** this RKB Comments GitHub repository's remote/local refs, PRs, existing managed worktrees and existing Source Handoffs; integration of already accepted task-scoped code; correction of inconsistent task completion evidence caused by unmerged source.
+
+**Out of scope:** product feature work unrelated to integrating existing accepted slices; refactoring; any runtime/Kaggle/provider/database/Dataset/VK action; cleanup of root checkout untracked output; cleanup of unrelated repositories or DevCoveer host state; any new automation/infrastructure/registry/branch-cleanup script.
+
+## Devserver simplicity and change control
+
+Read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md before changes and in this executor prompt. This is a one-time evidence-backed reconciliation, not permission to add a cleanup subsystem. Prefer subtraction and existing GitHub/Git/DevCoveer guarantees. No new state, status, queue, branch naming framework, retry, gate, cleanup daemon, timer, service or reviewer role.
+
+Use one task-specific Launcher request ID and the existing Source Handoff route (`workspace_key=request_id`; use the returned `handoff:<id>` selector for all project-local probes/actions). Do not require a native `task_ref` for a Launcher job. Do not edit the dirty root checkout.
+
+## Acceptance
+
+- [ ] Every current remote feature branch and every open PR has a current-main-based disposition with exact head SHA and task linkage.
+- [ ] Every accepted, tested, independently useful code slice that is ready has been merged to canonical main by this task executor; exact merge SHA and relevant tests on merged main are recorded.
+- [ ] No unaccepted/partial/superseded code was accidentally merged; each kept PR/branch is tied to a real unfinished task and exact next action.
+- [ ] Obsolete/duplicate/superseded PRs are closed and remote branches retired only after proving their unique changes are preserved or unnecessary.
+- [ ] Every managed worktree and all Source Handoffs are classified. Any removed workspace was safe under the existing cleanup contract; no cleanupSafe=false/unique/dirty/active/unknown workspace was removed.
+- [ ] Canonical root checkout and all its tracked/untracked content are unchanged.
+- [ ] Existing registry, this packet and Worklog contain the final exact receipts, merge/test SHAs, before/after counts and remaining UNKNOWNs.
+- [ ] No deployment, Kaggle/provider/DB/Dataset/VK write, credential/controller change or other out-of-scope side effect occurred.
+
+A window that only inventories branches is progress, not DONE. Continue the same task from this packet until every merge-ready slice is integrated and each remaining branch/workspace has a justified disposition.
