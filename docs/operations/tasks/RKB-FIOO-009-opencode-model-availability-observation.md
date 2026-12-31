@@ -4,7 +4,7 @@
 **Problem Key:** `inference.opencode.kaggle-egress-model-availability`  
 **Task type:** `INVESTIGATION`  
 **Priority:** `P0`  
-**Status:** `IN_PROGRESS`  
+**Status:** `DONE`  
 **Role sponsor:** FIOO  
 **Parent:** `RKB-INT-001` (`product.single-runtime.dataset-postgres-shared-cli.native-callers`)  
 **Related task:** `RKB-MAIN-004` (native OpenCode tool contract; supporting-code acceptance only)  
@@ -361,7 +361,7 @@ The run-level model successes likewise do not supply exact provider/model attrib
 
 ## 2026-12-31T14:35Z — Main /45 live model-originated native RKB turn
 
-**Tasks-lane window/job:** `60987911-5ab4-4fe1-88ee-728f8db15c78`; task-only claim Slack `1798729870.928839`. The current FIOO sponsor role was not taken. Read-only evidence was taken only from the terminal/archived MAIN-009 handoff `handoff:src_7282ae4aca3067193a6dd12e`; the newer MAIN-009 child `a91d66f7-7640-49fb-8cb6-6223a225f702` and its separate `src_9201...` workspace were not entered or changed.
+**Tasks-lane window/job:** `60987911-5ab4-4fe1-88ee-728f8db15c78`; task-only claim Slack `1798729870.928839`. **RESULT / task-only relinquish:** Slack `1798730197.379959`. The current FIOO sponsor role was not taken. Read-only evidence was taken only from the terminal/archived MAIN-009 handoff `handoff:src_7282ae4aca3067193a6dd12e`; the newer MAIN-009 child `a91d66f7-7640-49fb-8cb6-6223a225f702` and its separate `src_9201...` workspace were not entered or changed.
 
 ### Same-run provider/model observation
 
