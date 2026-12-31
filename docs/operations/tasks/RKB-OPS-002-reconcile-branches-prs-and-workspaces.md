@@ -223,3 +223,9 @@ The inventory above was correct at its read time but has since been superseded b
 
 ## Final append-only Worklog receipt — after owner-side PR #6/#10 merges
 - Final reconciliation Worklog append: commit `885c9471df912e3c677dc53cb601f1a593e8f336`, resulting blob `59257fb926e925dccfc752b61e6d653cedfb4718`. Exact blob was fetched back from default `main` and contains the later MAIN-009 owner merges, current `3 OPEN / 9 CLOSED / 2 MERGED` counts, and read-only `operation_result` confirmation that OPS operation `op_a8d9370feaf46bffcda4d34d` remains `outcome_unknown` with recovery `safe_to_start_new_side_effect=false`.
+
+
+## Final per-handoff manifest receipt — 2026-12-31
+- The append-only Worklog contains the complete 25-entry handoff lifecycle manifest, including every handoff ID, exact current-change count, cleanup reason, and changed-file hints. Receipt: commit `1297c59ee300751ec500658b72dc4a7234d0a0c4`, resulting blob `d76f7305c28c4b123c12ddde3cf81983ad830782`.
+- The full source-handoff record schema was read back. It has no `workspace_key`, task ID/ref, owner, branch, goal or request ID fields. All 25 entries have `workspaceExists=true`, `active=false`, `processScanComplete=true`, `headReferenced=true` and `defaultRef=refs/remotes/origin/main`; only `src_68bd3f364c933be62ff20e15` is cleanup-safe, and it remains retained because no terminal owner/task mapping exists. All other 24 are retained under `cleanupSafe=false`. Therefore task-owner mapping for these handoffs remains UNKNOWN even though every lifecycle state has a KEEP disposition.
+- The historical managed-worktree inventory remains 30 paths / `complete=false`; no fresh worktree list can be run without this task's missing `handoff:<id>` selector.
