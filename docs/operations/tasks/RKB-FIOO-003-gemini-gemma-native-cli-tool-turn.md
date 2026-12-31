@@ -9,6 +9,16 @@
 **Role sponsor:** FIOO; the parent investigation sponsor retains acceptance  
 **Product repository:** onedayonemasterpiece/rkb-comment
 
+## CURRENT OWNER CORRECTION — RKB handler vs sibling provider-client reference
+
+This is the RKB-specific Gemini/Gemma handler and JSONL bridge to the RKB-owned shared CLI. It belongs in `onedayonemasterpiece/rkb-comment`; the RKB code in PR #8 is separate from the generic provider client.
+
+The historical statements below that `events-bot-new` PR #1168 was OPEN/UNMERGED describe the state at that time and are superseded: its external merge is recorded in RKB-FIOO-012 at `events-bot-new/main` commit `74db556851f7c8f88492f7671e9674fcb7de1305`. That merge provides a read-only structured-client/Content-preservation reference only. It does not prove that the module is packaged, importable or deployed in RKB Main. PR #8 itself remains OPEN/DRAFT/UNMERGED on the latest RKB read and this task's accepted result is mock/component acceptance only, not Main live acceptance.
+
+Do not modify or continue work in `events-bot-new`. FIOO-010/011 must prove the exact provider-client import/package delivery path in the RKB-owned Main runtime before provider send. If absent, create the smallest linked supporting-code task in `rkb-comment`. Preserve the existing strict shared-controller and zero-cost-only policies.
+
+---
+
 ## Person-level outcome, observed failure, root cause
 
 A reader asks a factual question in a Gemini or Gemma turn that needs historical RKB evidence and should receive the resulting passage, source/document ID and locator in that same turn. The shared RKB CLI mock/process contract is now complete (19/19 tests), but there is no native Google function-call handler in the product repository that invokes that CLI and returns the evidence to the requesting model turn.
