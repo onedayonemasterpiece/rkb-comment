@@ -1,3 +1,18 @@
+CURRENT OVERRIDE — 2026-12-31T09:33Z — PG Steward review falsifies per-call CLI cold-start hypothesis
+
+Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/job: `0114f7d1-93d8-4353-9e44-51b5b2ffa9ab`; lane `comments`; mode `ROLE REVIEW`. PG Steward START/TAKEOVER Slack `1798709518.902029`; RESULT/HANDOFF/relinquish Slack `1798709623.937889`. PG Steward is released without successor. Global Driver, FIOO and FQO were independently checked and not taken or transferred; Slack read after the result found no newer role claim.
+
+- Canonical task registry remains `onedayonemasterpiece/rkb-comment/main/docs/operations/IMPLEMENTATION_TASKS.md`, blob `b65092d8335effef6093dc9671d80f52ad8cfd07`; no task lifecycle transition. All PG rows remain terminal DONE/NO_CHANGE/SUPERSEDED. INT-001 is the only READY implementation P0, with no qualifying changed candidate; MAIN-008 remains VERIFY; FIOO-009 remains IN_PROGRESS; FIOO-005/FIOO-008 and EXP-004 remain downstream of INT-001 acceptance/release.
+- Read-only call-graph result: PR #12 candidate `4599a96a5b490adf0c3464288b2220b2ca00b912`, plugin blob `d13dd723d590716581aaddb0da46203a88920e74`, creates one `RkbCliClient` in plugin `setup()`; `start()` memoizes readiness and spawns one child; subsequent calls share that child through JSONL stdin/invocation IDs. BGE/PG startup is once per plugin setup, not per `rkb_search` call.
+- Accepted PG-008 source blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f` and test blob `dbc57d1838538b8346dc7a5f5f52b9e06da59c95` prove a persistent CLI process/one DB connection and per-request timing maps on success and timeout; the existing 2.0s search deadline remains unchanged. Historical focused suite operation `op_4d3a314328bf2c98e9c6fe04`: 20 passed.
+- Main /42 native call `c6f81730-4ef6-4973-ae57-024892510898` returned TimeoutError/evidence empty, while receipt provider-origin fields are false. Its 32.035s total execute duration is not fused-search time. Repeated per-call cold start is falsified; the exact stage exhausting the /42 2.0s search deadline remains UNKNOWN because that receipt predates timing pass-through. /44 timing fixture is harness-only (`mock_turn_status=passed`), not normal provider acceptance; /43 and /44 are one inner run with zero monitor-native calls.
+- No PG source repair or new task is justified. Do not raise the timeout, add process caches/retries/timers/telemetry or another retriever. The next valid discriminator is the real same-turn `stage_timings_ms` from the next independently justified changed Main cycle; absent that, preserve UNKNOWN. No new Main/Kaggle/provider operation for measurement.
+- No code, tests, Notebook, kernel, Dataset, database, SQL, VK, PR, merge/deploy or workspace cleanup occurred. Product outcome is not accepted; `goal_done=false`.
+
+Worklog: appended the detailed PG Steward investigation at EOF; exact verified blob `21da213e8b9487f8c332404ccd32a15af72a23c1`. The entry preserves the source blobs, invocation ID, historical test operation, conclusion and next discriminator.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31T06:15Z — FIOO role review: no independent work before INT-001; FIOO-005 packet corrected
 
 Active Slack thread: C0C8RT9JB2P / 1798468236.395289. Recurring Launcher window/job: `2b27ee8e-c6af-43d8-8801-3cd1d460842f`; lane `comments`; mode `ROLE REVIEW`. FIOO-only START/TAKEOVER Slack `1798697593.791849`; RESULT/HANDOFF/relinquish Slack `1798697696.884059`. This window held FIOO only and relinquished it without successor. Global Driver, PG Steward and FQO had independently relinquished at the START boundary and were not claimed or transferred.
