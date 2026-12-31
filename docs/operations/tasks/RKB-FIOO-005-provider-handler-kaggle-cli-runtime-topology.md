@@ -39,7 +39,7 @@ This override supersedes every lower paragraph that says the Product Value Owner
 **Priority:** P0  
 **Role sponsor:** FIOO  
 **Parent:** RKB-FIOO-001  
-**Problem Key:** inference.gemini-gemma-shared-controller-rkb-tool  
+**Problem Key:** inference.gemini-gemma.main-handler-cli-controller-co-location  
 **Normalized problem statement:** The product requires Gemini and Gemma native function-call handlers to invoke the same provider-neutral RKB CLI that reads the latest PostgreSQL Dataset inside Kaggle, while provider inference and key accounting remain on the existing shared controller. Current owner architecture overrides specify the direct CLI boundary and the three-field request contract, but the currently accepted evidence does not establish one deployable process/runtime topology joining these components. Local subprocess/SDK mocks prove adapter contracts; PG v25 proves OpenCode→CLI→Dataset inside Kaggle. Neither proves where Gemini/Gemma handlers execute or how they reach the Kaggle-local CLI without a second transport or a local Dataset copy.
 
 ## One primary question
