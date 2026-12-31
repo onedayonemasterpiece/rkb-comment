@@ -1,3 +1,18 @@
+## OWNER DIRECTIVE — 2026-12-31 — REUSE TESTED SUPPORTING CODE; ONLY MAIN INTEGRATION REMAINS
+
+This is **not** a fresh hosted-Gemma GenerateContent client or function-calling implementation task. The supporting source contracts have already been independently accepted and tested:
+
+- FIOO-002 structured GenerateContent/function-call result: events-bot-new PR #1168; exact accepted FIOO-002 endpoint `031f01209aec17aece040649bc975f844946e3bb`; focused exact-head client suite **88 passed**. Ordered structured function-call results and original candidate Content are preserved while the legacy GenerateContent signature remains compatible.
+- FIOO-004 candidate Content identity preservation: same PR #1168; exact FIOO-004 endpoint `f4b3da1c322fa6e5e734f3986b7922263bcc31cd`; focused exact-head suite **87 passed**. The original provider-native Content object is passed through by identity, not reconstructed or exposed in repr/logging.
+- FIOO-003 native Gemini/Gemma CLI handler contract: RKB PR #8; exact later verified branch head `cd0c9384d60f316c5a47a7f4188ad3d590198951`; focused mock-only regression **5 passed** at operation `op_6865658b851c4b906ef0eb9c`. It already owns the bounded same-turn handler loop and one persistent CLI child.
+- PG-001/006/008 are the accepted Dataset/PG/shared-CLI component and persistent process/timing contracts. MAIN-009 ports this same data plane into the single Main Notebook.
+
+At the last recorded evidence, PR #1168 (in `events-bot-new`) and RKB PR #8 were still OPEN/UNMERGED. Recheck exact latest heads and integrate/port these reviewed source changes; do not re-implement the client, candidate-content handling, handler loop, generation budget, controller, CLI or mocks. Preserve the existing strict shared controller and zero-cost-only policy.
+
+The only product gap owned here is to use the existing hosted-Gemma handler/client/controller/CLI path in the Dataset-bearing Main runtime and obtain one ordinary, strictly guarded hosted-Gemma same-turn result. No test provider call or model catalogue probe substitutes for this.
+
+---
+
 # RKB-FIOO-011 — Deliver one hosted Gemma same-turn RKB result in Main
 
 **Task ID:** `RKB-FIOO-011`  
@@ -18,7 +33,7 @@ One ordinary hosted Gemma GenerateContent function-call turn in Main invokes the
 1. Re-read latest `main` and the exact FIOO-002/003/005 source/test pins. Confirm the direct native handler, existing shared CLI, GoogleAIClient, SecretsProvider and shared controller execute in the intended Main process. No new transport, controller, limiter, MCP/HTTP/socket bridge, Dataset copy or second runtime.
 2. Use only the existing strict shared controller. A normal `google_ai.reserve_ok` must occur before secret retrieval, mark-sent and provider send. Capture redacted reserve, call, finalize and usage/accounting events correlated to the Gemma turn and CLI invocation.
 3. Only a source/model/alias that the existing policy proves to be zero-cost and eligible may be sent. Paid inference is forbidden. If reservation fails, cost is not zero, or quota eligibility is not established by the ordinary guarded call, fail closed before provider send. Do not probe a provider outside the ordinary value-bearing cycle, use direct keys, rotate aliases, retry or fallback.
-4. Use an ordinary eligible Main monitoring input; do not synthesize a positive post or bypass UR-025. One Main Notebook writer at a time; create a fresh task-specific handoff from latest `main`, never reuse the protected `src_c4564d75bd084a8e02435924` handoff.
+4. Reuse the already-tested native handler and candidate-content path from FIOO-002/003/004; change it only for a demonstrated Main placement defect with a specific regression. Use an ordinary eligible Main monitoring input; do not synthesize a positive post or bypass UR-025. One Main Notebook writer at a time; create a fresh task-specific handoff from latest `main`, never reuse the protected `src_c4564d75bd084a8e02435924` handoff.
 5. If a change is required, pin exact source/Notebook SHA and metadata, add a distinguishing regression, test the exact candidate, then perform at most one justified value-bearing official Kaggle operation and read back the same-run output.
 
 ## Acceptance criteria
@@ -31,8 +46,8 @@ One ordinary hosted Gemma GenerateContent function-call turn in Main invokes the
 
 ## Non-acceptance / stop conditions
 
-A mock handler test, PG Lab result, model catalogue entry, standalone provider probe, controller readiness receipt, provider `COMPLETE` without same-turn passage, or a call from a different kernel is not acceptance. If no zero-cost ordinary route is eligible, do not send; retain DRAFT with the exact safe failure evidence.
+A mock handler test (already accepted as component evidence), PG Lab result, model catalogue entry, standalone provider probe, controller readiness receipt, provider `COMPLETE` without same-turn passage, or a call from a different kernel is not Main acceptance. Do not repeat the already-passed support suites unless the exact code changes. If no zero-cost ordinary route is eligible, do not send; retain DRAFT with the exact safe failure evidence.
 
 ## Lifecycle / integration
 
-FIOO-011 is independent from the OpenCode and Gemini task outcomes. When its own prerequisites pass, it receives its own task-specific executor and serialized Main writer slot; it does not wait for a broad integration parent. Merge every independently tested and verified source slice into canonical `main` as soon as integration-ready. After merge, verify the merge commit and relevant tests against the actual merged `main`; never merge incomplete or untested code.
+FIOO-011 depends on the independently accepted Main data-plane port and its own read-only topology qualification, but not on OpenCode or standard Gemini acceptance. When its own prerequisites pass, it receives its own task-specific executor and serialized Main writer slot; it does not wait for a broad integration parent. Merge every independently tested and verified source slice into canonical `main` as soon as integration-ready. After merge, verify the merge commit and relevant tests against the actual merged `main`; never merge incomplete or untested code.
