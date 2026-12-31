@@ -1,7 +1,7 @@
 CURRENT OVERRIDE — 2026-12-31 — EXP-004 executor in progress; Main RUN-READY
 
 ## Role ownership — active thread C0C8RT9JB2P / 1798468236.395289
-- Global Driver: recurring window/job `d7ca0a81-8d0e-4ab3-99ab-9b2e66b2cd20`, START `1798739804.132329`; latest substantive heartbeats `1798739929.030149` and `1798739998.410369`. Holds Global Driver only; it is not the Main Notebook writer.
+- Global Driver: window/job `d7ca0a81-8d0e-4ab3-99ab-9b2e66b2cd20` START `1798739804.132329`; relinquished without successor at RESULT/HANDOFF Slack `1798740666.507229`. This window held Global Driver only and never became the Notebook writer. The next arriving window should claim only Global Driver, then independently re-audit PG Steward/FIOO/FQO.
 - PG Steward: unheld since explicit relinquish `1798732281.329289`.
 - FIOO: unheld since explicit relinquish `1798739249.617149`.
 - FQO: unheld since explicit relinquish `1798726840.318779`.
