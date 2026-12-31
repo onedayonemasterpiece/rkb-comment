@@ -4,7 +4,7 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — Launcher job queued; model execution not yet started.  
+**Status:** READY — the prior Launcher attempt was blocked before any message was sent; the next action is a fresh task-specific dispatch with the corrected task-ownership boundary.  
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
@@ -16,7 +16,7 @@
 - job_id: `f670ab03-3367-42f1-ab7f-15e58720c4b2`
 - device: `desktop` / Маяк
 - created_at: `2026-12-31T09:53:15.761Z`
-- latest observed Launcher state: `QUEUED`, `execution=not_started`, no chat_id/chat_url yet. This is dispatch evidence, not proof the child has started or made changes. Do not duplicate the start while this exact job remains queued/claimed/uncertain.
+- terminal Launcher state: `BLOCKED`, `execution=not_started`, no chat_id/chat_url; reported at `2026-12-31T09:56:23.425Z`. Nothing was sent: the required `Размышление` control was not found after the 12-second recheck. This is a proven pre-send failure, not a task claim or project change. The same stored prompt could be retried, but the next dispatch uses an updated task prompt with the current Handoff root and the newly committed ownership boundary.
 
 ## Observable outcome
 
