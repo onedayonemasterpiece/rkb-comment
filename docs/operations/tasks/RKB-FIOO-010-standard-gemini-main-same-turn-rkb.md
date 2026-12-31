@@ -16,7 +16,7 @@ Before any provider send, prove the exact provider-client implementation/import 
 **Task ID:** `RKB-FIOO-010`  
 **Problem Key:** `inference.gemini.standard.generate-content.same-turn-rkb`  
 **Task type:** `RUNTIME_DELIVERY / P0`  
-**Status:** `DRAFT` — waits for accepted RKB-FIOO-014 provider-client source/package delivery, the accepted RKB-MAIN-009 Main data-plane port, and its own available exclusive Main runtime writer.  
+**Status:** `READY` — RKB-FIOO-014 source/package is accepted on canonical `main`; RKB-MAIN-009 Main data-plane port is DONE; Main kernel `154177798` writer was released at Slack `1798730796.726689`. Proceed with this task's own exclusive Main writer and exact runtime import/controller/same-turn acceptance.  
 **Role sponsor:** FIOO  
 **Target:** Main Kaggle kernel `154177798`; latest Dataset `zigomaro/rkb-pg-checkpoints`; existing shared RKB CLI and existing GoogleAIClient/SecretsProvider/shared-controller path.  
 **Dependencies:** RKB-MAIN-009 (accepted Main data-plane port); RKB-FIOO-005 (read-only Main same-process topology); RKB-FIOO-003 (RKB native handler contract); RKB-FIOO-013 (accepted handler/test source-mainline delivery through PR #13); RKB-FIOO-014 (accepted RKB-owned structured Google provider-client source package); PG-001/006/008 component evidence. FIOO-002/004/012 in `events-bot-new` remain read-only source references only, not RKB code-delivery dependencies. RKB-INT-001 and RKB-FIOO-008 are superseded and are NOT dependencies.
