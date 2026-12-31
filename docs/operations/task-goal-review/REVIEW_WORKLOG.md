@@ -3860,3 +3860,8 @@ Launcher timestamps are UTC. The activity API exposes `reported_at`, but no dist
 - This Entry 0055 is appended after Entry 0054; all previous Worklog bytes are preserved. Pre-append Worklog blob: `c1fe2a9c57bdf0cfb90415abcb24ec0f883c2408`.
 - Current canonical main HEAD before this Worklog append: `bc4e5c4ba46dd3b8dc50030162068ca429360697`; registry blob `1892f4fb2f08778876e5cf5c480d8f790e6b3788`; plan blob `e6ade8186bfe5908a303b807c8e682053311ae6a`.
 - The issue-ledger H2 signal note was appended and fetched back exactly at blob `ce18561d3edea3394b2d60ee3cb4af099f1d1b18`, commit `bc4e5c4ba46dd3b8dc50030162068ca429360697`. README charter remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`. No RKB path outside `docs/operations/task-goal-review/` was written by Review.
+
+
+### Persistence cross-reference — Worklog Entry 0055
+
+The append that introduced Entry 0055 was committed as `29fba8616d1369f8ac56beabb72e8c52d302e40c` (initial appended blob `fa7ab62d75f7ce99a0f5d87ab3b0b50d5d2b66b8`). A follow-up formatting-only commit normalized Markdown code spans without changing prior Worklog entries: `c3eaf121985229da841f83fbd0c85aec49687bc4`. The cleaned Entry 0055 and full Worklog were independently fetched back from canonical `main` at blob `dc587cf10eacd2f6e1b8ea0b108efcda37e65763`; README remains unchanged. The issue-ledger Entry 0055 signal note is at blob `ce18561d3edea3394b2d60ee3cb4af099f1d1b18` / commit `bc4e5c4ba46dd3b8dc50030162068ca429360697`.
