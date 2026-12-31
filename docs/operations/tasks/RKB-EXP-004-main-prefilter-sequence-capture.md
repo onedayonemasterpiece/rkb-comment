@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2026-12-31T19:19Z — candidate regression PASS; Kaggle v48 queued, acceptance pending
+
+- Existing selector remains `handoff:src_14d45bf1d24bf8e332c8aadc` / detached base `51eaa3adfeaca6903dd9810caa4a67f372c8481e`; no branch/second workspace, no reset/cleanup/stash/stage, no merge/deploy.
+- Candidate: `notebooks/main/rkb-vk-comments-monitor.ipynb`, SHA-256 `a99ac2d0c85ccc2133bc0eda08fed7b631a52e0ae655d4ff13a34673d8b348c2`, 425,189 bytes. Production delta calculated by guarded helper: cell 1 +0, cell 6 +48, cell 7 +11; total **+59 net lines / +60 max**. Official pull `rkb-vk-comments-monitor.ipynb` remains unchanged, SHA-256 `bf07d414ce4d78f38b11d1a5e27b405098fdb339f983642e0a0375a4a9ce0384`.
+- Behavior regression: existing file `tests/test_rkb_main_prefilter_sequence_capture.py`, SHA-256 `217661f5e3125b2d3daa36286a606ea058b5fc6830cb1ee50b5bcf805271aa9b`; fixture `tests/fixtures/rkb_main_prefilter_sequence_page_35.json`, SHA-256 `97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0`. Exact command `pytest -q tests/test_rkb_main_prefilter_sequence_capture.py -p no:cacheprovider`; operation `op_e3f18b77db4138b342d1a262`; result exit 0 / `1 passed in 0.53s`. Fixture owner `-190000006` remains explicitly distinct from production target `-128773382`.
+- Single authorized official push: project `rkb-comment`, profile `zigomaro`, kernel `154177798`, argv `kernels push --path /home/dev/.local/share/openai-codex-mcp/handoffs/src_14d45bf1d24bf8e332c8aadc/worktree/notebooks/main`; CLI exit 0, stdout `Kernel version 48 successfully pushed`. The push wrapper did not expose a separate operation ID; do not infer one.
+- Exact post-push status read: `KernelWorkerStatus.QUEUED`; same-run logs read exit 0 but empty, with provider text that queued/running sessions have no saved logs yet. No terminal run ID, same-run receipt, triage-audit artifact or checkpoint readback is available yet. **This is not product acceptance.**
+- Do not push another version, invoke a second run, use `kernels logs -f`, or treat the queued state as completion. Continue only read-only status/readback of this exact v48 operation when it becomes terminal; preserve all evidence. VK writes=0, provider calls=0 from the regression, DB/Dataset writes=0. Registry task remains open.
+
+---
+
 ## Pre-edit design answer — 2026-12-31T19:11Z
 
 - **Who notices / how often:** the owner and FQO need the complete benchmark denominator and original sequence once for initial screening calibration, then again only when reproducing that benchmark.
