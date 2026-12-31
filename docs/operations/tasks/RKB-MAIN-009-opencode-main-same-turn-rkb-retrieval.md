@@ -1,53 +1,52 @@
-# RKB-MAIN-009 — Deliver one real OpenCode-to-RKB result in the Main monitoring turn
+# RKB-MAIN-009 — Port the accepted PG Lab data plane into the Main Notebook
 
 **Task ID:** `RKB-MAIN-009`  
-**Problem Key:** `main.opencode.main-runtime.same-turn-rkb-retrieval`  
-**Task type:** `RUNTIME_DELIVERY / P0`  
-**Status:** `DRAFT` — do not dispatch until the exact existing OpenCode callback/runtime route and a genuinely eligible source input are available.  
+**Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
+**Task type:** `NOTEBOOK_CODE / P0`  
+**Status:** `DRAFT` — an integration task, not a component reimplementation.  
 **Role sponsor:** Global Driver  
-**Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; latest Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
-**Supporting tasks/evidence:** RKB-MAIN-008 (native tool-turn attribution candidate, sponsor VERIFY); RKB-PG-001 (Dataset/PG/shared-CLI component acceptance); RKB-PG-008 (request-local search-stage diagnostics). RKB-INT-001 is retired and is NOT a dependency.  
+**Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
+**Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Owner-visible result
 
-During one ordinary Main monitoring cycle, an eligible original post causes the configured OpenCode model turn to invoke the existing native `rkb_search` tool. The same turn receives one or more real latest-Dataset-backed passages with exact source/document/book identity, printed-page locator and provenance. The monitor records a durable, correlated native-call receipt and the existing checkpoint/outbox completes without loss or duplicate processing.
+The one production Main Notebook contains and uses the already-tested Dataset→read-only PostgreSQL→persistent shared CLI path. From that same Main runtime and attached latest Dataset, three source-scoped RU/DE/EN requests return the same class of real passages, source/document/book IDs, printed-page locators and provenance that were already accepted in PG Lab.
 
-This is one independently valuable caller outcome. It does not wait for Gemini, Gemma, corpus calibration or the final multi-cycle product gate.
+This is the missing *port/co-location* outcome. It is not a request to redesign PostgreSQL startup, rebuild the search CLI, create a second retriever, or repeat the PG Lab component experiment.
 
-## Current evidence and exact gap
+## Reusable evidence — already accepted; do not redo
 
-- Main `154177798` is the owner-directed target and the latest accepted exact output is the single inner run `rkb-vk-monitor-20261231T003719Z`; outer versions `/43` and `/44` are not two cycles.
-- The /44 Notebook bytes are pinned at SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`. The version-specific output receipt SHA-256 is `0d544adb0f048b5abcd2ac0d8e1106b829933336f3de1c2518474022665cd3e6`; it identifies the same inner run but does not embed the Notebook SHA or original push/request ID.
-- That run opened the latest Dataset/PostgreSQL read-only (PostgreSQL 17.11, 83-row inventory, 1,739 extracted files / approximately 9.31 GB), but produced `candidate_count=0`, `rkb_queries_planned=0`, zero monitor-native calls and zero native receipts. This is not caller acceptance.
-- A separate PG Lab component path returned actual Dataset-backed passages, but it does not prove a normal OpenCode call from Main. A standalone Main fixture returned a passage with `mock_turn_status=passed` and a signed-out model context; it is not acceptance either.
-- RKB-MAIN-008's offline callback-attribution regression passed, but the canonical `rkb-comment` DevCoveer project did not expose a registered OpenCode v2.7.0 callback runtime. Do not infer the callback runtime from a connected model catalogue or unrelated OpenCode service.
+1. **PG-001 live component result:** PG Lab kernel `155273942`, Notebook v23 SHA-256 `aee1ce994ecf04452e6ef58784ad8f116ed335fb8a0ab6b26c9a11c4a8e85128` (72,567 B), metadata SHA-256 `96ba55989bbff5b5431dacf2ebb7947b345a9578062649493e8f61814a6e6f37`. One read-only PostgreSQL session against latest Dataset `zigomaro/rkb-pg-checkpoints`, PostgreSQL 17.11, TCP disabled, `rkb_reader`, read-only default true; read-only SQL inventory 83 rows; DB/Dataset mutations zero.
+2. **PG-001 actual retrieval result:** three real source-scoped queries (Russian, German, English), all three request invocation IDs correlated to responses; 3 real evidence items per query, **9 real passages total**, correct document/book/source IDs, page locators, excerpts and provenance; zero parse errors; CLI exit 0. The output's `status=partial` and every `result_incomplete=true` are intentional and truthful: `bounded_candidate_fusion_unverified`. Preserve this limitation; do not force `complete` or change the search algorithm.
+3. **PG-006 accepted shared CLI source:** exact PR #6 branch head `f69e8e7fe39e637e801ef6026f216ec6687a6cd3`; original source blobs CLI `6b3d8db338f70c4cfd0751d0ca2b935998d036ed`, fixture `8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73`, tests `2d491101098b1cc2ca8659d66ec6b375b1edf298`; exact focused suite `pytest tests/test_rkb_pg_search_cli.py -q -p no:cacheprovider` = **19 passed**. PR #6 was reported OPEN/DRAFT/UNMERGED at its acceptance. These exact blobs are an accepted contribution, not a suggestion to rewrite the CLI.
+4. **PG-008 accepted timing/persistent-process increment:** PR #10 exact source head `596d58f2b24615d92410dfb686065bf58f48ce32`; CLI blob `236dd52263ee7f2faa41af77bc7b4e9696f7ca3f`, test blob `dbc57d1838538b8346dc7a5f5f52b9e06da59c95`; exact suite **20 passed**. It passes a request-local `stage_timings_ms` through the existing persistent CLI process; preserves the existing 2.0-second search deadline and existing algorithm/protocol. PR #10 was reported OPEN/DRAFT/UNMERGED and stacked on the PR #6 branch.
+5. **Existing Main progress:** the already-observed Main /44 Notebook is SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b`. Its same inner run successfully attached the Dataset and opened read-only PostgreSQL 17.11 (83-row inventory, 1,739 extracted files / approximately 9.31 GB, zero DB/Dataset mutations), but produced 0 planned RKB queries, 0 native calls and 0 candidates. Therefore do not repeat or rebuild the already-proven PG startup; inspect the exact current Main cells and add only the absent shared-CLI path/call sites.
 
-## Required work
+The exact PG-006 paths `scripts/production/rkb_pg_search_cli.py` and `tests/test_rkb_pg_search_cli.py`, and the OpenCode plugin paths from MAIN-004, were absent from the last checked default `main` (Contents API 404). Thus accepted source exists on contribution branches/PG Lab evidence but had not accumulated on the canonical `main` baseline at that readback. Recheck latest default `main` before acting.
 
-1. Re-read the current `main` source and this packet's supporting task packets. Do not assume historical candidate code is present in `main`.
-2. Verify an already-supported OpenCode native callback/runtime route in the receiving execution context. Do not install, start, register or invent a runtime; do not make a standalone provider/model probe or rotate the configured model.
-3. Identify an actually eligible original post from the ordinary monitor input. Do not manufacture a positive candidate, bypass UR-025, or weaken filtering to force a call. If no eligible post or supported model turn naturally exists, leave the task DRAFT and report the exact missing product input/capability.
-4. Where a source change is genuinely required, make the smallest reviewed change in an isolated task-specific handoff based on latest `main`; pin the exact Notebook/source and metadata. One Main Notebook writer at a time. Never enter, reuse or clean the protected handoff `src_c4564d75bd084a8e02435924` (62 unique changes; cleanupSafe=false).
-5. Run distinguishing focused regressions against the exact candidate before any Kaggle operation. A local fixture/mock is supporting evidence only.
-6. Only with a changed, tested and reviewed candidate plus an eligible value-bearing input, perform one official `kaggle_cli(project="rkb-comment")` push/run; follow the exact operation to terminal and read back the same-version output bundle. No unchanged/no-op reruns.
+## Required work — reuse first, integrate second
+
+1. Fetch latest default `main`; inspect its actual Main Notebook, exact /44 source pin, metadata and existing Dataset/PostgreSQL setup. Do not start from a stale branch or assume /44 is current.
+2. Reconcile exact PG-006/PG-008 PR heads, changed paths and dependency order. Integrate the exact already-accepted PG-006 source into canonical `main` first; then integrate PG-008 after refreshing/rebasing its stacked base. Keep the existing tests. Do not duplicate or rewrite these components. Any contribution PR that remains integration-ready must be merged to `main` under the mandatory CI policy, not kept as a permanent side baseline.
+3. Before editing the Main Notebook, compare it with PG-001 v23 and the latest accepted CLI blobs. Reuse the known-good PG startup/environment cells and CLI implementation. Since Main /44 already opened the Dataset read-only, avoid duplicate PostgreSQL bootstrap, duplicate DB consumer, copied Dataset, second CLI/controller, new service, MCP/HTTP/socket bridge or another runtime.
+4. Make the smallest Main Notebook change that exposes the existing persistent shared CLI in the existing Main process and connects its request/response artifact path. Preserve the Main monitor, SQLite/checkpoint/outbox, retry, quota, candidate and UR-025 semantics. One task-specific Main Notebook writer at a time. Never enter, reuse or clean protected handoff `src_c4564d75bd084a8e02435924` (62 unique changes; cleanupSafe=false).
+5. Reuse the PG-006/008 distinguishing unit tests. Run them against the exact post-merge `main` tree; do not reconstruct an equivalent second suite. Add only a small Notebook/source regression for the specific Main wiring delta.
+6. Only after a genuinely changed and locally tested Notebook candidate exists, do one value-bearing official Kaggle push/run. In the same Main runtime, issue the **same three PG-001 source-scoped RU/DE/EN query fixtures** against the same source ID and read back the same-version output bundle. Preserve the nine-passage/evidence/source/page/provenance shape and truthful partial status. Capture exact Notebook SHA, kernel version, run ID, invocation IDs, receipt/output hashes, `stage_timings_ms`, and read-only SQL evidence.
 
 ## Acceptance criteria
 
-All of the following must be evidenced in the same ordinary Main run:
-
-- Exact Notebook SHA-256, kernel/version selector, push/request/operation identifiers where the provider exposes them, and terminal inner `run_id`; distinguish source-byte equality from provider request correlation.
-- Exact OpenCode model/turn identity, assistant message ID, native tool-call ID, CLI invocation ID and `rkb_search` result all correlate to the same turn. Missing identifiers remain UNKNOWN; do not infer them.
-- At least one real passage from the latest attached Dataset, with source/document/book ID, printed-page locator, excerpt and provenance; the tool result is delivered back to that same model turn.
-- The ordinary monitor cycle completes with existing checkpoint/outbox invariants and idempotent post identity preserved; same-run log, triage audit, receipt and output hashes are independently read back.
-- PostgreSQL remains read-only; DB/Dataset/VK writes = 0; paid inference = 0; no secrets are exposed; no retry/fallback/model rotation, alternate search algorithm, second CLI/controller, transport bridge or second runtime is introduced.
+- The accepted PG-006 and PG-008 source/test blobs are present on canonical `main`; relevant tests pass against the actual merged `main`. Record merge SHAs and test results. No duplicate/rewritten CLI implementation exists.
+- One changed Main Notebook SHA/version contains the already-accepted read-only Dataset/PostgreSQL path plus the same persistent shared CLI in the same process. Main uses the existing mounted Dataset and read-only `rkb_reader`; DB/Dataset writes = 0.
+- Three same-run RU/DE/EN invocations and responses are correlated by invocation ID. Actual latest-Dataset-backed evidence is returned for all three: source/document/book identity, printed-page locator, excerpt and provenance; nine passages total is the reference component result. Keep `result_incomplete=true` / `bounded_candidate_fusion_unverified` if returned by the accepted search contract.
+- Request-local stage timings are exposed by the already-accepted PG-008 source; 2.0-second deadline and original search algorithm remain unchanged.
+- Exact Notebook SHA, metadata SHA, official version/operation, terminal run ID/status, output/log/receipt hashes and independent same-version readback are recorded.
+- No OpenCode/Gemini/Gemma provider call is required to close this port task. Those are independent caller outcomes in MAIN-010, FIOO-010 and FIOO-011.
 
 ## Explicit non-acceptance
 
-A PG Lab result, standalone fixture, synthetic tool callback, mock-turn status, provider catalogue row, OpenCode service process, zero-query Main run, or source SHA equality alone does not close this task. A terminal Kaggle status without correlated same-run passages and output readback does not close it.
+PG Lab v23 by itself is not Main acceptance. Re-running PG Lab, repeating its unit tests without a source change, opening PostgreSQL again without exercising the CLI, copying a mock response, or getting Kaggle `COMPLETE` without three same-run real passage responses is not acceptance. Conversely, do not reopen PG-001/006/008 or re-implement their already accepted components merely because Main co-location has not yet been proved.
 
 ## Lifecycle / integration
 
-This task remains DRAFT until the existing callback runtime and natural eligible input pass preflight. When READY, it requires its own one-shot executor and one exclusive Main writer reservation. Task lifecycle is not a permanent parent gate: Gemini/Gemma and FQO corpus work proceed under their own tasks when their independent prerequisites are met.
-
-Any independently passing source/test slice that is ready to integrate must be merged into canonical `main` in the same work window or as soon as its exact integration blocker clears. Never keep a verified independent slice in a long-lived branch/handoff. After merge, verify the merge commit and run the relevant tests against the merged `main`. Do not merge untested or incomplete code.
+This task is the first bounded Main data-plane port. It does not own OpenCode, Gemini, Gemma, the 30–50-post corpus, calibration or the positive registry. The exact accepted implementation slice must be merged into canonical `main` as soon as its focused tests and review establish integration readiness; after merge record the merge SHA and run relevant tests against the merged `main`. A Main Notebook writer reservation is serialized execution control only, not a dependency on INT-001 or another umbrella task.
