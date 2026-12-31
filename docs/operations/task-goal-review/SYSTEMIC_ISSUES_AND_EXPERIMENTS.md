@@ -4,7 +4,7 @@ This ledger records only materially evidenced process problems. A single anomalo
 
 ## ORG-001 — executor spends a window waiting on an active runtime instead of advancing another branch
 
-**Status:** CONFIRMED SYSTEMIC FAILURE MODE; corrective prompt change APPLIED and RETAINED after the minimum 3/3 post-change decision-rule exposures; no counterexample or guardrail regression observed. This is a minimum-sample evaluation, not a population-wide effect estimate.  
+**Status:** CONFIRMED SYSTEMIC FAILURE MODE; corrective prompt change APPLIED; post-change evaluation **PENDING / INCONCLUSIVE at 2/3 qualifying exposures**. The previously recorded 3/3 disposition is superseded by the explicit decision-rule reconciliation below.  
 **First observed:** 2026-12-30.  
 **Affected Goal:** rkb-comments-tasks / lane tasks.  
 **Impact:** owner-reported three consecutive eight-minute windows without product advancement; 24 minutes of scheduled windows consumed without new value.
@@ -41,6 +41,13 @@ This ledger records only materially evidenced process problems. A single anomalo
 4. Retain H1 only if the expected branch-pivot behavior appears and no material guardrail regresses. Revert or narrow the change if it causes missed dependencies, unsafe overlap or unrelated low-priority diversion.
 
 **Current evaluation — reconciled 2026-12-31T00:24:58.539Z UTC:** RETAINED after **3/3 qualifying post-change decision-rule exposures across at least three completed windows**. The previously recorded counter was 2/3 (Worklog Entries 0021–0028). The new third exposure is task-goal job `478ad756-d6bd-469d-906b-6b6a4e906477`, model `2026-12-30T23:49:53.294Z → 23:54:37.184Z`, exact RESULT/HANDOFF Slack `1798674866.032089`. It encountered the active exclusive child writer for INT-001 attempt #9, made one bounded ownership/workspace discriminator, checked FIOO/EXP alternatives and found no alternative that passed both ownership and immediate-executability gates. It did not take over, duplicate or alter the writer. This is an ownership/immediate-executability exposure, not evidence that a Main Kaggle kernel was itself RUNNING. The expected safe branch-pivot behavior was already directly observed in the earlier `c7c40` exposure, which parked the owned Main /42 action and executed the independently actionable EXP-006 fixture test. The latest `478ad756…` exposure correctly produced an evidence-backed NO_CHANGE because no competing branch was executable; it did not close with an unsupported “wait for runtime” instruction. No counterexample or guardrail regression is evidenced in the minimum sample. Retain the correction; do not claim a population-wide reduction from this small decision-point sample. No further prompt edits are justified by H1.
+
+
+### H1 evaluation correction — 2026-12-31 — qualifying counter restored to 2/3
+
+The earlier **RETAINED at 3/3** paragraph dated 2026-12-31T00:24:58.539Z is superseded. The third cited observation, job `478ad756-d6bd-469d-906b-6b6a4e906477`, was an ownership/immediate-executability check against an active exclusive child writer. It did **not** establish the required H1 exposure: an already-RUNNING external runtime, a materially different independent branch that also passed ownership and immediate-executability, and a verified same-window pivot. The earlier decision-point record itself says no alternative passed both gates. It therefore cannot be counted as the third qualifying exposure.
+
+The reconciled post-change counter remains **2/3 qualifying exposures across completed windows**. H1 is **PENDING / INCONCLUSIVE**, not retained or rejected. Keep the existing corrective prompt patch in place while the minimum evaluation remains open; do not make a second H1 edit or revert it on this incomplete sample. The deciding next observation must capture the exact running external operation/version, an independently executable sibling action with its ownership evidence, and the same-window pivot/result. If the third qualifying exposure does not occur, close H1 as INCONCLUSIVE rather than manufacture an exposure.
 
 ---
 
