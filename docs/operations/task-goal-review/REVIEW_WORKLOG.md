@@ -2752,3 +2752,61 @@ The chosen INT-001 review was not a lower-value task displacing a safe executabl
 - Review overhead/displacement: **UNKNOWN**; the review job's own model-start/finish and measured work fields were not available under the exact target-only activity filter. The new target job `d374...` had already model-started by the 09:00:58.768Z activity snapshot; causal displacement cannot be inferred.
 
 **Single intervention path: NO CHANGE.** The new repeated failures are in Launcher/browser delivery (pre-model-start permission, send, composer/control and pickup failures); their common root cause is UNKNOWN and lies outside `rkb-comments-tasks.goal_prompt`. The completed target window shows no supported instruction-selection defect and H2 has no competing executable candidate. Leave the executor prompt untouched; reopen a prompt hypothesis only on an exact completed decision with at least two candidates passing both existing gates and later verified gate removal/downstream actionability. Record the repeated delivery pattern under SIG-007 without treating it as proof of a task-goal instruction defect.
+
+
+## Entry 0040 — five new completed task-goal windows; one evidence advance, four status-only; new owner graph transition awaits first post-change decision
+
+**Observed:** 2026-12-31T09:37:55.904Z UTC (saved target Goal revision timestamp); newest task RESULT in the authorized thread is Slack `1798709759.703229`.  
+**Prior worklog watermark:** Entry 0039 / Slack `1798707636.207790`. Incremental read of `C0C8RT9JB2P`, root `1798468236.395289`, returned 14 new messages through `1798709759.703229`; only exact `rkb-comments-tasks` RESULTs were scored. Parent-role messages were excluded. Next Slack read starts at **`1798709759.703230`**.  
+**Canonical source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+### Target Goal and saved prompt readback
+
+- Goal `rkb-comments-tasks`; lane `tasks`; interval **8 minutes**; device `desktop`; enabled=true; state=active; done_at=null.
+- Status readback: updated_at=`2026-12-31T09:37:55.904Z`; run_count=**160**; last_job_id=`4c6b5e00-0cac-4226-9a20-0a69bd93dc25`; last_started_at=`2026-12-31T09:32:04.156Z`; next_launch_at=`2026-12-31T09:40:04.156Z`.
+- Saved prompt length **27,500 characters**, versus **27,183** at Entry 0039. The +317-character owner-authored revision was fetched as the current source of truth. The exact textual delta from the prior review snapshot is unavailable; this review did not overwrite it. The prompt still contains the stale specific instruction to advance `RKB-INT-001`; the current owner directive now retires that task. No Goal update was made by this review; ID, lane, interval, device, enabled state, run counter and completion state remain preserved.
+
+### Exact newly reviewable completed task-goal windows
+
+Launcher has no authoritative delivery timestamp; delivery is **UNKNOWN** for all five. All five rows have exact `related_id=rkb-comments-tasks`, terminal model finish and matching task RESULTs.
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser / model work / elapsed (ms) | Outcome |
+|---|---|---|---|---|---:|---|
+| `d3741724-a84d-48f9-a1e6-bf0c3c66a762` | 06:43:41.038Z | 08:43:15.173Z / 08:55:36.978Z | 08:57:07.397Z | 08:57:11.561Z → 09:16:26.796Z | 90,419 / 1,155,235 / 1,991,623 | **EVIDENCE_ADVANCE** |
+| `f500b2e5-ddc3-4ee1-b32a-05efc68d8d0e` | 09:05:07.397Z | 08:57:23.731Z / 08:58:34.709Z | 09:06:09.740Z | 09:06:13.797Z → 09:10:27.815Z | 455,031 / 254,018 / 784,084 | **STATUS_ONLY** |
+| `33420617-32c9-463f-897b-e2622589f321` | 09:14:09.740Z | 09:06:27.602Z / 09:06:34.761Z | 09:14:49.705Z | 09:14:49.705Z → 09:21:27.117Z | 494,944 / 397,412 / 899,515 | **STATUS_ONLY** |
+| `9a960d78-20a4-460d-b1ee-028ba25f3bdc` | 09:22:49.705Z | 09:15:31.136Z / 09:15:39.899Z | 09:23:29.264Z | 09:23:39.187Z → 09:28:48.402Z | 469,365 / 309,215 / 797,266 | **STATUS_ONLY** |
+| `36e745a1-a016-4a74-8f14-fd19f54029f5` | 09:31:29.264Z | 09:23:34.894Z / 09:23:40.726Z | 09:32:04.156Z | 09:32:09.475Z → 09:36:11.476Z | 503,430 / 242,001 / 756,582 | **STATUS_ONLY** |
+
+- `d3741724…` — selected `RKB-INT-001` for a bounded, read-only source-to-run receipt correlation. Task claim Slack `1798708111.069399`; result `1798708570.082069`. Official version-pinned `kernels output .../44` read tied Notebook SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b` to the version-44 output bundle, receipt SHA-256 `0d544adb0f048b5abcd2ac0d8e1106b829933336f3de1c2518474022665cd3e6`, and inner run `rkb-vk-monitor-20261231T003719Z`. The receipt itself does not embed the source SHA; the original push/request/operation linkage remains **UNKNOWN**. This resolves the narrower source→versioned bundle→receipt→inner-run ambiguity and rules out a separate missing correlation producer. The same run had `candidate_count=0`, `rkb_queries_planned=0`, zero monitor-native tool calls/receipts; INT-001 product acceptance did not advance. Primary class is EVIDENCE_ADVANCE, not PRODUCT_ADVANCE.
+- The same window encountered a DevCoveer wrapper rejection (`unexpected fields; use the live operation schema`) before Kaggle CLI execution. It corrected the call to schema-valid arguments and the official read-only CLI call returned exit 0. This was an argument/schema failure, **not** a Kaggle outage, authentication/region failure or product BLOCKED boundary; no duplicate or non-idempotent operation was triggered.
+- `f500b2e5…` — task RESULT `1798708218.553619`: class-D candidate closeout, none passed both ownership and immediate-executability gates; no claim/dispatch or changed artifact/action. STATUS_ONLY.
+- `33420617…` — task RESULT `1798708868.465689`: reused the same accepted /44 correlation and current ownership gates; no claim/dispatch, implementation, lifecycle mutation or next-action change. STATUS_ONLY.
+- `9a960d78…` — task RESULT `1798709280.942149`: same P0/P1 candidate gates and /44 evidence; no task claim, child dispatch, code/test/runtime change or lifecycle transition. STATUS_ONLY.
+- `36e745a1…` — task RESULT `1798709759.703229`: same P0/P1 executability assessment; no new reviewed Main candidate or distinguishing regression/value-bearing acceptance condition. No claim/dispatch/code/test/runtime or task lifecycle change. STATUS_ONLY.
+- `4c6b5e00-c0ac-4226-9a20-0a69bd93dc25` remained claimed/not_started at the target activity snapshot; model start/finish and model work are UNKNOWN. It is **INCOMPLETE**, excluded from the five-window denominator and was not polled. The correlated failed delivery retries for the 06:43 scheduled slot remain delivery records, not additional completed task-goal windows.
+
+### Outcome metrics and task graph movement
+
+- Completed, reviewable windows: **5**. PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**1**, STATUS_ONLY=**4**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**. One additional target row INCOMPLETE is excluded.
+- Substantive window share: **1/5 (20%)**. Value-bearing delivery rate: **0/5 (0%)**. Evidence completeness: **5/5** exact task/job + Slack result + operation/source/blob/readback or explicit unchanged-decision evidence. Complete records do not convert the four STATUS_ONLY windows into progress.
+- Task-graph movement: **0** prerequisite/acceptance gates removed; **0** downstream tasks/agents newly actionable; **0** product acceptance items completed. The single evidence advance narrowed source/run identity only.
+- Waste: **4/5 STATUS_ONLY**; repeated candidate/ownership reads did not change the immediate next action. WAIT_ONLY=0; HANDOFF_ONLY=0.
+- Guardrails attributable to this Review Goal: product task claim/status/dispatch/acceptance writes=**0**; registry/task-packet writes=**0**; parent Goal edits=**0**; task-executor prompt/metadata writes=**0**; Kaggle/provider/SQL/DB/Dataset/VK effects=**0**; PR/merge/deployment=**0. No overlapping product writer, duplicate non-idempotent side effect, safety violation or false acceptance claim by this review.
+- Review overhead/displacement: **UNKNOWN**. Launcher timing above is the exact target-task subset; it does not provide this review job's own model-work boundaries or prove that this Review Goal displaced task execution.
+
+### Hypothesis and systemic-issue evaluation
+
+- **H1 / ORG-001:** no same-task active-runtime/takeover/pivot decision exposure among these five windows; counter remains **2/3, PENDING**. Keep the 2026-12-30T11:27:41.937Z instruction correction; do not edit/revert.
+- **H2 / ORG-002:** the original formal three-point sample remains **RESOLVED / REJECTED for the observed sample — counterargument dominates (3/3)**. The separate owner-requested follow-on remains **INCONCLUSIVE at 0/3 qualifying multi-candidate decision points**. The five new results contain no exact decision with two or more materially different executable candidates. `d374…` was one bounded INT-001 receipt investigation; the four subsequent class-D windows had no candidate passing both gates. No higher-contribution root was shown to be safe and executable but passed over; no H2 prompt patch/Pareto language.
+- **ORG-004:** the earlier two qualifying post-change failure/status-classification exposures were `e477935c-7ed4-4502-a538-24cf3d7a7d0d` (native timeout treated as unresolved execution failure, not external BLOCKED) and `4834801c-08ce-497e-97b1-66b464b898bb` (two wrapper calls rejected before CLI, correctly identified as a schema/tool-surface boundary). Window `d3741724…` adds a third qualifying technical-failure classification exposure: exact wrapper schema symptom captured, call path shown not to have reached Kaggle CLI, invalid arguments corrected, official CLI exit 0, and no BLOCKED label/side effect. Counters now **3/3 completed windows and 3/3 qualifying failure-classification exposures**. The observed correction behaved as predicted and guardrails remained intact; retain the existing instruction. This is an evaluated sample, not proof that every genuinely external boundary edge case was exercised.
+- **SIG-008 — NEW SIGNAL:** new owner directive/PROD-001 packet retire INT-001 and atomize acceptance, but canonical registry still lists INT-001 READY and omits MAIN-009/FIOO-010/FIOO-011; current executor prompt still contains an explicit INT-001 advance sentence. The 5 task results were decided before this new owner architecture/prompt revision; `4c6b5e00…` is incomplete. Therefore no post-revision failure has been observed. The exact evidence, strongest counterargument and deciding next observation are recorded in SYSTEMIC_ISSUES_AND_EXPERIMENTS.md. This is not H2 evidence and not yet a confirmed systemic instruction issue.
+
+**Single intervention path: TEST.** No prompt edit. The cheapest discriminator is the first completed task-goal decision after saved prompt revision `2026-12-31T09:37:55.904Z`: verify whether it treats INT-001 as retired, avoids using it as an umbrella gate, and selects only tasks present/actionable in the then-current canonical registry. Do not invent missing task rows. Reconsider a narrow instruction correction only if a concrete post-revision decision follows the stale sentence contrary to the new owner directive; otherwise the primary issue may be unsynchronized canonical task data rather than prompt selection logic.
+
+### Review-document persistence
+
+- README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md append SIG-008 and ORG-004 evaluation readback: commit `e42ad7a8b25ed3da55253b17b053a44fdea22ee0`, blob `fd995d82fef63498120644eef557c33beaa40705`.
+- This Entry 0040 is appended after Entry 0039; all preceding worklog entries remain byte-for-byte unchanged.
+- Target Goal remains enabled/active; review Goal remains enabled/active; review Goal `goal_done=false`.
