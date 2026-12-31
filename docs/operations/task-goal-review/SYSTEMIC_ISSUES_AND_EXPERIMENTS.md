@@ -1283,3 +1283,8 @@ Four newly completed decision windows were reconciled against their exact Slack 
 **Intervention decision: TEST.** Continue the separate H1 and H2 observation rules. The next H2 deciding observation must reconstruct at least two safe, unowned, immediately executable alternatives at the same timestamped decision point, compare their expected product contribution, downstream unlock leverage and effort to verified result, then read back the actual gate/task-graph consequences. No Pareto wording or other executor prompt change is supported. Preserve the existing H1 prompt correction unchanged.
 
 **Target Goal invariants:** `rkb-comments-tasks` remains enabled, active, lane `tasks`, interval 8 minutes, device `desktop`, run_count 198, goal_done=false; prompt length 27,985 characters. No target Goal prompt/metadata write and no parent Goal mutation.
+
+
+### Persistence cross-reference — Worklog Entry 0050
+
+The append-only Worklog Entry 0050 was appended and independently read back exactly. Its resulting blob is `24ae426747907474e476ea100a2a23879462cb1d`; the commit that wrote it to canonical `main` is `12fba072d21441f9f8188ed243ed092fdc0df8ee`. The current review charter README remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`. No paths outside `docs/operations/task-goal-review/` were written by this review.
