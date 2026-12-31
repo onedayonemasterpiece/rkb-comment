@@ -3,7 +3,7 @@
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `READY` — current-main source pins, exact PR chain, Main `/44` source pin, and exclusive writer availability verified on 2026-12-31; one serialized implementation executor may start.  
+**Status:** `BLOCKED` — one new keyed Source Handoff attempt returned `SourceHandoffError/outcome_unknown`; no selector was returned. Reconcile this exact operation before any new workspace/child attempt.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
@@ -75,3 +75,17 @@ The task remains READY after the following fresh source/workspace discriminator:
 - RKB-OPS-002 packet explicitly reserves PG-006/PG-008 integration to this MAIN-009 packet and must mark those refs KEEP ACTIVE rather than merge/retarget/close/delete them. Its current child scope does not own this source slice. FQO's active EXP-004 work is a separate read-only source inspection at its own handoff; there was no Main Notebook writer claim in the current thread snapshot. Re-read the canonical task thread immediately before any Main Notebook edit/push/run and preserve one-writer serialization.
 - Runtime source pins remain Main Notebook SHA-256 `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b` (413,740 bytes), metadata SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed` (770 bytes), kernel `154177798`, readback status `KernelWorkerStatus.COMPLETE`. No value-bearing Main CLI run is yet accepted.
 
+
+
+## CURRENT BLOCKER UPDATE — 2026-12-31T12:06:31Z
+
+This update records the current attempt-level staging failure and does not change the product acceptance contract above.
+
+- Recurring window/job: `73299695-208f-41c1-8993-51edd2bd76f8`; role Global Driver; task takeover and CHANGE START in Slack `C0C8RT9JB2P / 1798468236.395289`, message `1798718574.727399`.
+- Stale previous child attempt preserved: job `26e4209a-77e9-423a-824d-8d1473c32a80`, request `rkb-main009-port-mayak-20261231-1014-01`, chat `6b362ade-cbac-83eb-9e91-1bf273d5031c`; Launcher still reports `sent/started/unconfirmed`, last model report `2026-12-31T10:14:52.656Z`. The chat read returned no readable assistant/user messages, `reply_generating=false`, zero model action events and zero server receipts. Its old handoff `src_68bd3f364c933be62ff20e15` remains inactive but contains unique untracked Notebook/helper files; preserve it without switching, cleanup or reuse.
+- Fresh attempt request/workspace key: `rkb-main009-main-three-query-mayak-20261231-window-73299695-01`; exact base used: `48d82f267d1e852b5c3b10612e7e300aca1fd9ad`. DirectOps v2 staging operation `op_04fdb8d81f7938059a55e837`, request key `auto:17507bffe60940b03a9ff9b94b54bdc3`, operation `stage_source_handoff`, returned `SourceHandoffError/outcome_unknown`; exact `operation_get` and complete `operation_result` retained that outcome. No `handoff:<id>` selector or local workspace path was returned. The operation has not been retried.
+- Post-error recovery snapshot: `safe_to_start_new_side_effect=false`; uncertain SourceHandoff operations include `op_04fdb8d81f7938059a55e837`, `op_6e152f9dcbc43361593b4077` and `op_8b2dbe220a5a60d96be179d6`. Complete Source Handoff inventory: 26 entries, `hasMore=false`, `complete=true`, `processScanComplete=true`, no new matching handoff. The separate worktree inventory returned 30 entries with `complete=false`; it cannot prove the absence of an orphan. Registered service inventory exposes only `codex-devserver-tunnel.service` and no application log; its available journal did not expose a matching operation detail.
+- Canonical project root remains on historical branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` at `fade449786267f5f3a89d6b2dc627755f3076991`, with 181 untracked files. Do not write there. No new Launcher child was started; no Kaggle pull/push/run, Dataset/DB mutation, provider request or VK write occurred.
+- Main product evidence remains unchanged: inner run `rkb-vk-monitor-20261231T003719Z` is terminal COMPLETE; it opened Dataset PostgreSQL 17.11 read-only, inventoried 83 lines and made zero DB/Dataset mutations, but had zero planned RKB queries, zero CLI searches, zero native calls and zero candidates. Therefore the three same-run RU/DE/EN real-passage acceptance is still outstanding.
+
+**Next action:** reconcile `op_04fdb8d81f7938059a55e837` through the supported DirectOps recovery path and determine the exact workspace/Git side effect. Do not replay its request key, reuse the old task handoff, enter the dirty root, or retry while outcome remains unknown. Only after authoritative reconciliation permits a new side effect should a fresh unique request ID receive a new keyed workspace from the then-current default `main`, followed immediately by one desktop Launcher implementation attempt. The full product goal remains OPEN.
