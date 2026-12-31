@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma.native-rkb-cli-tool-turn.mainline-delivery`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `READY` (2026-12-31 — exact candidate runner verified; current-main transplant, retest and integration remain).  
+**Status:** `IN_PROGRESS` (2026-12-31 — exact candidate runner verified; current-main transplant, retest and integration remain).  
 **Role sponsor:** FIOO  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **DevCoveer project:** `rkb-comment` (must be passed explicitly; verify the returned project/repository identity).  
@@ -138,3 +138,7 @@ DevCoveer operation `op_7f894ae408164f0c19d5fdb3`; durable test job `job_a00b2b2
 **Disposition.** The precise missing runner/workspace prerequisite is removed; the task is READY for its remaining source-mainline delivery. This is a candidate test PASS, not current-main test, PR, merge, live-provider, Main Notebook or product acceptance. No source code was changed in this window; changed product paths are NONE, commit/diff NONE. No provider, secret, controller, Notebook, Kaggle, DB/Dataset/SQL, VK or sibling-repository action occurred.
 
 **Next action.** One immediate desktop child must create a task-owned branch from a freshly fetched exact current `main`, transplant only the two accepted blobs listed above, rerun the same focused test on that new base, open a PR to `main`, and merge only after the normal exact-head/test checks. Then read back the merge SHA and both exact blobs from current `main`. Do not modify PR #8, use its stale ancestry, reuse this test handoff as a concurrent workspace, or infer FIOO-010/011 runtime acceptance.
+
+## Child dispatch lifecycle reconciliation — 2026-12-31
+
+The child Launcher job `49dff21c-fca9-4e70-bd14-a8e66431bb6e` is confirmed `sent / model_status=started / execution=started` under request_id `rkb-fioo013-mainline-child-ae4f7b96-20261231-r1`. Its task-specific child claim and CHANGE START are present in the canonical task thread at Slack `1798724226.996669`. This is the lifecycle transition from `DISPATCHED` to `IN_PROGRESS`; it does not establish a source change, test pass on current main, PR, merge or product acceptance. Preserve the active child's exclusive two-file source/test scope; do not duplicate or enter its workspace. The earlier queued state recorded in the registry has been superseded by this matching start + claim evidence.
