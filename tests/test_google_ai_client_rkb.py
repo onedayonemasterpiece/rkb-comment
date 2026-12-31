@@ -92,7 +92,7 @@ class FakeGoogleSDK:
         self.configured = True
 
     def GenerativeModel(self, model_name):
-        assert model_name == "gemini-3.5-flash-lite"
+        assert model_name == "models/gemini-3.5-flash-lite"
 
         sdk = self
 
@@ -184,9 +184,9 @@ def test_structured_client_preserves_content_and_orders_shared_accounting(caplog
 @pytest.mark.parametrize(
     ("reservation", "error"),
     [
-        (_reservation(contract=None), ReservationError),
-        (_reservation(contract="legacy_google_ai_v0"), ReservationError),
-        (_reservation(strategy="legacy_fixed_minute_v1"), ReservationError),
+        (_reservation(contract=None), RateLimitError),
+        (_reservation(contract="legacy_google_ai_v0"), RateLimitError),
+        (_reservation(strategy="legacy_fixed_minute_v1"), RateLimitError),
         (_reservation(ok=False), RateLimitError),
     ],
     ids=("missing-contract", "legacy-contract", "legacy-bucket", "denied-reservation"),
