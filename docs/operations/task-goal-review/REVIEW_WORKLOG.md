@@ -2815,3 +2815,58 @@ Launcher has no authoritative delivery timestamp; delivery is **UNKNOWN** for al
 ### Entry 0040 — final target-Goal readback amendment
 
 The final target Goal status readback at `2026-12-31T09:40:45.812Z` reports `run_count=161` and `last_job_id=2d162f78-5f90-4fdf-ba1f-01813ff51bd1`, with Goal `rkb-comments-tasks` still active/enabled, lane `tasks`, interval 8 minutes, desktop, prompt length 27,500 and done_at=null. A single bounded `chatgpt_activity_log` read did not return an exact row for `2d162f78-5f90-4fdf-ba1f-01813ff51bd1`; its scheduled/delivery/claim/model-start/model-finish/model-work fields therefore remain **UNKNOWN**. Do not infer that this job was delivered or started from run_count/last_job_id alone. It is not scored as a completed window, and no further poll was made.
+
+
+## Entry 0041 — branch/PR integration debt confirmed; continuous-main correction is now under evaluation
+
+**Observed:** 2026-12-31T10:14:35.434Z UTC (latest bounded target Launcher snapshot).  
+**Prior worklog watermark:** Entry 0040 / `2026-12-31T09:37:55.904Z`; the active task thread read available to this review after `1798709759.703230` returned no new task-thread page in that read. New task-specific result evidence was taken from the already surfaced task/result records below; the review did not infer missing Slack rows.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+### Causal analysis — branch sprawl versus ordinary parallel development
+
+The owner-proposed hypothesis is **confirmed for the pre-correction sample, with a precise scope**: the damaging condition was not parallel branches by themselves. It was independently accepted and tested implementation staying on branches/stacked PRs while the canonical `main` baseline remained unaware of those source slices. That created hidden integration prerequisites for the next tasks and encouraged re-reading or rebuilding work whose component proof already existed.
+
+The evidence chain is recorded in new issue SIG-009. The critical facts are:
+
+- RKB-OPS-002's 09:34–09:36Z inventory found **14 feature branches, 9 open PRs, 23 Source Handoffs and 30 worktree paths (incomplete scan)**; cleanup-safe Source Handoffs=**0**. Stacked PRs included #8/#9/#10 on #6 and #11 on #8; #12 targeted main.
+- The accepted PG-006 source/test contribution had a **19-passed** focused suite, but its three required paths were absent from canonical main at the MAIN-009 precheck; PR #6 was still OPEN/DRAFT/UNMERGED. PG-008 had a **20-passed** suite but PR #10 remained OPEN/DRAFT/UNMERGED on the PG-006 branch. MAIN-004 had a PG-Lab same-turn adapter result (2 passed / 0 skipped) but its source remained on open PR #12.
+- Consequently MAIN-009 could not simply use those accepted components from main. Its packet explicitly placed PG-006 merge/test on main first, then PG-008 merge/test, before the Main Notebook port. This is an observed downstream integration dependency, not speculation from branch count.
+- The RKB-OPS-002 packet's own root statement says some rows were DONE while code PRs remained unmerged and the repository had no single process ensuring accepted task outcomes landed on the current main.
+
+### Corrective instruction changes and ownership model
+
+The owner has already corrected the process; this review did not re-author or duplicate the change:
+
+- Project AGENTS current blob: `1e47a9d124fa4834481c27bf11467a31df06f650`. It mandates that every independently useful, focused-tested slice be merged to canonical main in the same work window or as soon as its exact integration blocker clears; record merge SHA and run relevant tests against the merged main. A long-lived branch/PR/handoff must not substitute for the product baseline.
+- Task-scoped integration ownership is now explicit: MAIN-009 owns PG-006/008; MAIN-010 owns MAIN-004/008; FIOO-010/011 own their assigned provider-source integration. OPS-002 inventories all refs but defers task-owned merges; it may integrate only unowned historical accepted slices. This prevents a second executor from racing the task owner.
+- Reuse-first task updates say the accepted PG/FIOO/MAIN components are inputs to integrate, not tasks to reimplement. The registry/packet update commits were `2872dc5bfb71`, `ed605ff4ad85`, `c8138ca144be` and `1747935b846c`.
+- The saved task-goal prompt already assigns each implementation child responsibility through acceptance and merge to main. No additional dispatcher prompt wording was needed or changed.
+
+### First post-correction exposures and counterarguments
+
+- Task-goal result `2d162f78-5f90-4fdf-ba1f-01813ff51bd1` completed at `2026-12-31T10:00:10.808Z` (Launcher row: model start `09:49:28.766Z`; model work `642,042 ms`). It selected the independent EXP-004 producer rather than resurrecting retired INT-001, respected the fresh FQO owner, and established a real keyed Source Handoff capability blocker: operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` were outcome_unknown, recovery snapshot `safe_to_start_new_side_effect=false`; successful but unkeyed handoff `src_9658f7194e6db9f2af4b14ab` was stale-base and unusable for the requested child. No Main source mutation or duplicate attempt occurred. This is a distinct workspace-capability boundary, not a branch merge failure; it is not credited as integration improvement.
+- In the same post-change interval, RKB-OPS-002's first job `f670ab03-3367-42f1-ab7f-15e58720c4b2` failed before send because Launcher could not find the `Размышление` control. A replacement `75f661c0-4a39-46cc-abbc-3f1c8ee4ce56` was only locally claimed/preloaded at the current registry read, with execution=not_started and no delivered chat.
+- MAIN-009's branch-integration owner job `26e4209a-77e9-423a-824d-8d1473c32a80` was recorded as QUEUED / execution=not_started / chat_id=null at the latest registry read. It had not yet produced a task-specific implementation claim, merge SHA or merged-main test.
+- PR readback after the new instructions still showed #6, #8, #10, #11 and #12 OPEN. In particular #6/#10 (PG-006/008) still had not been observed merged to main. Other branches are not all eligible to merge: they may be optional, partial, superseded or explicitly owned by downstream tasks. Do not inflate this into “all open PRs are waste.”
+
+**Strongest counterargument:** task-scoped ownership is a deliberate correction to avoid duplicate writers and unsafe cherry-picks. The current unmerged PRs may be correctly reserved while MAIN-009 or MAIN-010 reaches its own prerequisite; the first owner jobs have not yet started, so absence of a merge at this snapshot is not a regression. The Source Handoff schema issue also blocks EXP-004 independently of branch integration.
+
+### Metrics baseline and post-change rule
+
+- Baseline inventory: branches=14, open PRs=9, handoffs=23, cleanupSafe=0, worktree paths=30 with scan incomplete.
+- Baseline accepted code slices known to be absent from main: PG-006, PG-008 and MAIN-004 (3 exact independently accepted component slices). Required test evidence: 19 passed, 20 passed, and 2 passed/0 skipped respectively.
+- Post-change current state: relevant PRs #6/#8/#10/#12 remain open; MAIN-009 owner job queued/not started; OPS-002 replacement job preloaded/not started; merged slice count observed in this increment=**0**. This is a current state observation, not the outcome of three completed integration exposures.
+- Future denominator: each source slice that is independently accepted, integration-ready, unowned by a conflicting writer and assigned an active task. Measure accept→merge latency, merge SHA, tests on merged main, downstream windows blocked solely on integration, stale-base rework, duplicate implementation/test runs and overlapping ownership. Do not use raw branch/PR count alone.
+- **Post-change exposure counter: 0/3 completed integration decisions.** The current new target windows are either an EXP-004 Source Handoff blocker, the queued/not-started MAIN-009/OPS-002 owner attempts, or active windows without a terminal result at the 10:14 snapshot. They do not yet test a completed merge-ready integration decision.
+
+### Review intervention decision
+
+**Single path: TEST.** No task-executor prompt edit: the existing dispatcher prompt and updated AGENTS/task packets already require implementation children to integrate accepted assigned slices into main. The key next observation is not another branch inventory: it is the first completed MAIN-009 decision that consumes PR #6/#10, merges the exact accepted PG-006/008 slices, reads their merge SHAs back from main, and passes the existing focused tests on merged main. Then inspect whether MAIN-010/FIOO-010/011 integrate their assigned source without a second implementation or global merge race. If the task owners remain queued or DRAFT while accepted slices are merge-ready, measure owner-start/merge latency and consider whether the deferral rule itself recreates a queue.
+
+### Review-document persistence
+
+- README unchanged.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md appended SIG-009: commit `6c78ddedb1e298faf8e28bff5e76751fe455535a`, blob `77404b2fda12f4dadc0af7fadaec09146dfce8e8`.
+- This Entry 0041 appends after Entry 0040; prior entries remain unchanged.
+- No RKB product task/registry/packet, parent Goal, executor prompt, PR or product source/runtime/provider/database/Dataset/VK state was mutated by this review.
