@@ -1,17 +1,19 @@
-CURRENT OVERRIDE — 2026-12-31 — SIG-011: do not repeat reconciled outcome-unknown operations
+CURRENT OVERRIDE — 2026-12-31 — SIG-011 narrowed: preserve the unknown attempt, do not freeze independent work
 
 **RKB-MAIN-009 / Source Handoff recovery**
-- Canonical main observed for this handoff update: `dc7959e928385d6c2806ac93a3021d25ee245449`; current registry blob `cb48de61eec0ed373135245ee6c214900dda3ee2`. Re-fetch default `main` without ref before a future mutation.
-- Stage operation `op_04fdb8d81f7938059a55e837` / request key `auto:17507bffe60940b03a9ff9b94b54bdc3` has ALREADY received the supported exact `recovery_snapshot`, `operation_get` and complete `operation_result` readback in window `73299695-208f-41c1-8993-51edd2bd76f8`. Recorded outcome: `SourceHandoffError/outcome_unknown`; no selector/workspace receipt; `safe_to_start_new_side_effect=false`.
-- **SIG-011 no-repeat rule:** do not call the same `recovery_snapshot`, `operation_get` or `operation_result` again solely to reread this unchanged outcome. Repeat only after a new authoritative event/state change or newly available recovery capability can discriminate the outcome. Do not replay the request key, stage another workspace, or start a child while the safety flag remains false.
-- The previous owner fetched `origin/main` read-only as operation `op_2374a804a6200dad9d38dbef` (`checkout_updated=false`). This addresses the documented missing-local-base precondition for a *future authorized attempt*; it does not reconcile the unknown stage operation and does not authorize another stage.
-- Main kernel `154177798` last known Kaggle CLI status is `KernelWorkerStatus.COMPLETE`; run `rkb-vk-monitor-20261231T003719Z` opened Dataset PostgreSQL 17.11 read-only (83 inventory rows; DB/Dataset mutations=0), but emitted 0 planned RKB queries / 0 CLI searches / 0 native calls / 0 candidates. No new Notebook/run was launched. Product acceptance remains open pending real three-query same-run CLI passages/source/page/provenance.
-- Classify this as a product execution dependency / unresolved platform operation, **not an owner-approval or missing-owner-input gate**. Continue only on a genuinely disjoint safe task; do not make unchanged recovery reads the work of a window.
+- Preserve operation `op_04fdb8d81f7938059a55e837` / request key `auto:17507bffe60940b03a9ff9b94b54bdc3` as `SourceHandoffError/outcome_unknown`. It already received the supported recovery snapshot, exact operation read and complete result readback in window `73299695-208f-41c1-8993-51edd2bd76f8`. Do not replay that key or repeat those same reads solely to restate unchanged evidence.
+- The complete Source Handoff inventory returned 26 entries and no matching handoff; the independent worktree inventory was incomplete, so an unregistered orphan cannot be ruled out. Preserve old handoff `src_68bd3f364c933be62ff20e15` and all of its unique files. Never reset, switch, clean or reuse it.
+- **Scope of the no-repeat rule:** the unresolved outcome prohibits replaying/continuing the same stage operation, mutating or reclaiming its possible workspace, and claiming the old workspace was not created. It is not a blanket prohibition on all new product work or on an independently identified resource. The recovery field `safe_to_start_new_side_effect=false` must not be used as a task-wide lock or as a substitute for distinguishing the old operation from a genuinely separate action.
+- A genuinely new, isolated implementation attempt may use a **new request ID/workspace key**, a fresh base from the then-current canonical `main`, and a separate handoff selector. It must not reference the old key or old workspace. Before staging, fetch current `origin/main` read-only and verify its SHA. After staging, require an explicit successful receipt and returned selector; immediately verify the new workspace/base. If the platform rejects this distinct request on an explicit safety boundary, or its result is itself unknown, stop that attempt, preserve its receipt and do not retry its key. Do not interpret an error as proof of non-creation.
+- The prior post-error fetch `op_2374a804a6200dad9d38dbef` fetched `6531a6870aa51d9b7e4a302435c4d39e74fdf4cc` with `checkout_updated=false`; it was read-only and did not reconcile the old stage. Always refresh again before a new attempt.
+- Main `154177798` last known run `rkb-vk-monitor-20261231T003719Z` is terminal COMPLETE but emitted 0 planned RKB queries, 0 CLI searches, 0 native calls and 0 candidates. Product acceptance remains open until the three same-run RU/DE/EN real-passage requests and independent output readback pass.
+- This is a technical recovery issue, not an owner-approval or missing-owner-input gate. Continue disjoint safe product work; do not make unchanged recovery reads the work of a window.
 
 **Coordination**
-- This goal prompt explicitly names Slack `C0C8RT9JB2P / 1798468236.395289`. Older Handoff references to `1798653918.246599` remain visible historical context and are not silently rewritten.
-- Previous MAIN-009 owner released Global Driver at `1798719199.496469`; later windows must audit role/task claims independently from this operational override.
+- Canonical task thread: Slack `C0C8RT9JB2P / 1798468236.395289`. Older pointers remain historical unless superseded by a newer explicit goal prompt.
+- Role ownership and Main Notebook single-writer serialization are checked independently immediately before Notebook mutation or Kaggle push/run. A stale claim does not reserve a task forever; do not overlap a live writer.
 
+---
 ---
 
 CURRENT OVERRIDE — 2026-12-31 — RKB-MAIN-009 takeover; Source Handoff attempt remains outcome_unknown
