@@ -190,3 +190,13 @@ A window that only inventories branches is progress, not DONE. Continue the same
 - No runtime, Kaggle, Notebook/kernel, provider/model, credential/controller, SQL/DB/Dataset/VK mutation, deployment or local root checkout operation occurred.
 
 **Final disposition:** BLOCKED, not DONE. Remote GitHub branch/PR classifications and four PR closures are complete as above. Completion remains blocked on reconciliation of `op_a8d9370feaf46bffcda4d34d` at the native Source Handoff service, restoring a determinate result for the exact workspace key and a returned `handoff:<id>` selector; then refresh the exact managed-worktree inventory and resume only the remaining permitted task/workspace actions. Do not retry the unknown stage or use another task's handoff.
+
+
+## Exact Launcher status reconciliation — 2026-12-31
+
+The prior dispatch-history entry that recorded `BLOCKED / execution=not_started / nothing sent` is an earlier observed snapshot and is superseded by the exact readback below for the same supplied job ID:
+
+- Job `f670ab03-3367-42f1-ab7f-15e58720c4b2`; request `rkb-ops002-branch-reconcile-mayak-20261231-1545-01`.
+- `chatgpt_task_status` latest read: `status=sent`, `execution=progress`, `model_status=progress`; `model_started_at=2026-12-31T09:57:39.719Z`; `model_last_report_at=2026-12-31T10:05:09.361Z`. Current `model_progress` matches this task's active-root claim and the Source Handoff recovery result. Launcher message: `Delivery confirmed by ChatGPT itself via chatgpt_report`.
+- `chat_id=null` and `result_chat_url=null`; the page marker is the current prompt in the composer, with no user/assistant turn nodes. The explicit `sent` state and matching reports confirm delivery/active model execution; no duplicate, retry or continuation is warranted.
+- This resolves the Launcher-delivery uncertainty only. The task remains `BLOCKED` because Source Handoff operation `op_a8d9370feaf46bffcda4d34d` remains `outcome_unknown`, no keyed selector exists, and recovery still says `safe_to_start_new_side_effect=false`. No user/sponsor decision is required; the next action is native DevCoveer reconciliation of that exact operation.
