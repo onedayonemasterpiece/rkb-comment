@@ -1,3 +1,9 @@
+## CURRENT OWNER CLARIFICATION — 2026-12-31 — benchmark sample, not the live comment-pair corpus
+
+This EXP-003 artifact is only the bounded source-complete real-post sample for four-caller screening calibration (EXP-002). It is acquired by the ordinary Main monitor/crawler from actual public VK sources and validates original identity, source/page sequence, text fidelity and screening dispositions. It is not the operational corpus shown to the owner.
+
+The operational corpus for the product is the continuously accumulating POST→COMMENT-DRAFT pair list generated from fresh originals across the expanding monitored public-source set: capture → filter → positive screening → useful RKB evidence → Gemini Live supplemental-comment draft → DRAFT-002 pair. DRAFT-003 reviews and debugs that actual pair stream over successive cycles. The first owner-review pairs do not wait for EXP-004/003/005/002's fixed 30–50-post benchmark sample. EXP-002 remains a separate screening quality/pre-publication gate.
+
 ## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — validation depends only on the corpus producer
 
 RKB-EXP-003 is `DRAFT / INVESTIGATION / P1` and awaits one concrete product artifact: the source-complete 30–50-post sequence produced by RKB-EXP-004. It does not depend on INT-001, any caller's same-turn acceptance, or a writer-release milestone from an umbrella task. Once EXP-004's exact same-run capture and sequence manifest are available, validate continuity, uniqueness, complete originals and dispositions, bind the corpus SHA-256 to its manifest and record the independently readable acceptance result. Current accepted denominator remains 0/30–50 until that real output exists.
