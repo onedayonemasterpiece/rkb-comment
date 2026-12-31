@@ -7888,3 +7888,36 @@ The working hypothesis was that the 32.035-second Main /42 native-tool interval 
 The per-call cold-start hypothesis is falsified for the exact inspected plugin candidate. No PG-owned source defect or implementation task is supported; PG-008 remains DONE and must not be reopened. Do not widen the 2.0-second limit, add retry/state/cache/timer/telemetry, add a second retriever, or launch a diagnostic-only Main/provider operation. The one-time setup can still contribute to first-call wall time, but the existing search deadline is separate. The cheapest valid next discriminator is the exact `stage_timings_ms` in the same-turn native receipt of the next independently justified changed Main product cycle. If that receipt is absent, leave the stage-level cause UNKNOWN.
 
 Canonical task registry remains default-main blob `b65092d8335effef6093dc9671d80f52ad8cfd07`, unchanged. INT-001 remains READY/P0 but requires a genuinely changed reviewed candidate and value-bearing acceptance condition; MAIN-008 remains VERIFY; FIOO-009 remains IN_PROGRESS for ordinary Main-cycle evidence only; FIOO-005/008 and EXP-004 remain downstream of INT-001 acceptance/release. No code/path/commit/PR/runtime/test/provider/Kaggle/Notebook/SQL/DB/Dataset/VK mutation, merge, deployment or workspace cleanup occurred. Product acceptance remains incomplete; `goal_done=false`.
+
+## 2026-12-31 — Owner-directed retirement of RKB-INT-001 and single-registry atomic split
+
+**Owner requirement:** Replace the long-lived INT-001 parent with multiple independently valuable and independently acceptable tasks. Maintain exactly one task registry, `docs/operations/IMPLEMENTATION_TASKS.md` on canonical `main`; do not create or operate a second task/decomposition inventory. Require tested, independently useful slices that are integration-ready to merge into `main` in the same window or as soon as the exact integration blocker clears, then verify the merge commit and tests against merged `main`.
+
+### Durable changes committed to canonical `main`
+
+- Registry: commit `ebfeccce5849d82845c1f5ac1e6db9a7be4a512a`, blob `6be049079b793df43156bb87bd62ea8abeaff484` — `RKB-INT-001` moved to `SUPERSEDED`; `RKB-FIOO-008` moved to `SUPERSEDED`; new unique task rows created exactly once for `RKB-MAIN-009`, `RKB-FIOO-010`, `RKB-FIOO-011`; active dependencies corrected across FIOO-005, EXP-004/003/001/006/002, SCREEN-001, VK-002 and PROD-001; permanent resolved-problem entries recorded. No second register was created.
+- Operational entrypoint / continuous-integration rule: `AGENTS.md` commit `89930139fd196ba5f5ef2db7dabac0636446d42f`, blob `455cb660ad095d94bc1f5346b6a80ed6156ebbba` — one registry policy and mandatory continuous integration into main.
+- Product acceptance architecture: `docs/operations/PRODUCT_COMPLETION_PLAN.md` commits `2a3003217fd57344a2f10191c147e464230d5539` and `1e3704a8d28c465354e4f20fcc7870e20d959f10`; final blob `b610b295a3a834bfefcb40caf200ecd7fdbb2125` — replaced the umbrella dependency graph with independent caller/corpus outcomes; removed the duplicate task-register table; re-labelled conflicting older lifecycle text as historical.
+- Current Handoff: commit `08b86b2cd826d67c7d4ddf67b43f4592a1ba3f63`, blob `07fc9c4c9aead077c4bb3c95bfa1b833edda1fce` — updated current continuity override to the atomic graph, one registry, Main writer serialization and main-integration policy.
+- Historical decomposition file: commit `aaf973e003f2ce266543f022cd7fd7d2c43952c9`, blob `b84d42475ffe08106bc39c1b1ec1c8305436f837` — explicitly superseded and retained as an historical snapshot only, not a live task map.
+- Retired parent packet: commit `6316e80d8d583b1fb5c2853e677020cfcc4b1bf2`, blob `b25043800aa1f38a0090a609bc4efeb79e193707` — explicit owner directive that INT-001 is retired; history and protected handoffs preserved.
+- Split provider packet: `RKB-FIOO-008` commit `8f7e43d892d73b51313226688335f1c50dfc5319`, blob `69ed9e24d4e39aafd0b53502fce0d7d4f6795a43` — combined acceptance superseded.
+- New standalone outcome packets:
+  - `RKB-MAIN-009` commit `6afaad4cd6d8c1f7734693fe5ea40f8c8eb56b2a`.
+  - `RKB-FIOO-010` commit `6c180af8db95eb648166522d56859a33e0140b48`.
+  - `RKB-FIOO-011` commit `645ba3056df3d4b6a5c8cd995fc3269a29b6f4bf`.
+- Existing packets aligned to these atomic contracts:
+  - FIOO-005 topology investigation: `968630b86641ce9ff0174e868fe3853025f390e7`.
+  - EXP-004 independent Main corpus producer: `9d3f5c93ca4ed5060ca6807f3906a904d02ceaf6`.
+  - EXP-003 corpus validation: `83e9a6a01e763aafbc6e7f85981a48b8ba0b9ea9`.
+  - EXP-002 paired calibration: `de391ac9f8b0086e5383824e75ece4946f0cd75f`.
+  - SCREEN-001 positive registry: `6bb2f68b00975f692647670b48408f688f55c1e2`.
+  - PROD-001 final acceptance: `351e48c15040aaea4e0bf074f130aecf2f75d6e5`.
+
+### Execution boundaries retained
+
+- Main `154177798` remains the single runtime. Its Notebook writer is serialized one task at a time; this is a shared-resource reservation, not an acceptance dependency on INT-001 or another caller.
+- The protected handoff `src_c4564d75bd084a8e02435924` remains preserved (62 unique changes; cleanupSafe=false); it was not entered, reused, cleaned or modified.
+- Main `/43` ERROR and `/44` COMPLETE remain one inner run `rkb-vk-monitor-20261231T003719Z`; monitor-native RKB calls=0, planned queries=0, candidates=0. Source-to-bundle/run correlation is bounded; original provider push/request/operation linkage remains UNKNOWN.
+- All new runtime tasks remain DRAFT. No code or Notebook source, test, Kaggle push/run/cancel, provider send, SQL, DB/Dataset/VK mutation, PR merge or deployment occurred in this task-graph change. No runtime/product acceptance is claimed.
+- The only intended policy change for completed implementation slices is continuous integration: merge only after focused tests and review establish integration readiness; after merge record exact SHA and rerun relevant tests against the merged `main`. Unfinished or untested changes must not be merged merely to satisfy the rule.
