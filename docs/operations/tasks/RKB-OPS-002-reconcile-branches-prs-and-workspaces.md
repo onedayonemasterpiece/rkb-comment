@@ -425,3 +425,25 @@ Merged PRs: **#6, #10, #12, #13, #14, #15, #16**. Closed without merge: **#1, #2
 - Changed source paths: **none**. Packet appendix only records this evidence. Code diff/commit, tests, runtime/Kaggle/provider runs and product acceptance: **none**. No PR/branch/workspace/handoff action, cleanup, DB/SQL/Dataset/VK mutation or deployment occurred.
 - OPS-002 remains **IN_PROGRESS**, not VERIFY/DONE. The remaining acceptance gap is an exact owner/process map for the direct managed worktrees not resolved by the 5-entry `work_list`, plus any task mapping needed for retained legacy workspace-only content. The supported read-only APIs currently expose no complete paginated worktree list or general per-path owner/process lookup; `managed_worktree status` needs a task UUID not present for each path. Preserve every unknown/dirty path, branch and handoff.
 - Next action: continue only when a supported native read-only worktree owner/process lookup or exact task_ref mapping is available; then reconcile the remaining direct paths and finish each task-linked disposition. This does not block independent RKB product branches in later windows. No owner decision is requested and no cleanup is authorized by this result.
+
+
+## Bounded native task-history discriminator — 2027-01-01 recurring task-lane window
+
+**Purpose.** Test the only newly identified non-mutating task-history route as a possible source of exact `task_ref` values for the still-incomplete managed-worktree owner/process map. This is not a repeat of the Git branch, PR, Source Handoff or physical worktree inventory.
+
+**Ownership / claim.** The current task-lane window claimed only this read-only OPS-002 discriminator at Slack `1798761217.509509`. The previous bounded OPS-002 claim at `1798758832.634949` was expressly released at `1798759221.593889`; the previous child `614a56c4-bfaf-4dd9-a7d8-0a7d81b85ee9` is terminal. No operating role, workspace, branch, PR, source file, Notebook, kernel or runtime writer was taken. The saved selector `handoff:src_968e5dd3e24c5010dd0abbf5` was not entered or changed.
+
+**New evidence — native task-history route.** `list_tasks(project="rkb-comment", limit=100)` returned `status=ok`, exactly 3 task records:
+- `dvt_3649ec17c9774b0cbdcf069325d1d084`: read-only disk/storage audit; `status=idle`.
+- `dvt_a7e3737056314991985b5e75b5cc292a`: read-only verification task; `status=idle`.
+- `dvt_4039cf9406b441fc93e348b37fd2f010`: historical GitHub repository visibility task; `status=completed`, `acceptanceStatus=pending_review`.
+
+Read-only `read_task` was run for those three exact returned IDs. Both idle records had no assistant result; the completed record exposed its historical result. Every record's `deliveryContext` reported `bound=false` and `coverage=unbound_task`. No record supplied a physical worktree path, handoff selector, branch, `work_id`, OPS-002 link or an exact standard UUID `task_ref`. These three native task records therefore do not map the existing four active `work_list` records or resolve any of the unassigned managed-worktree paths. The `dvt_` identifiers are not substituted for the required task UUID.
+
+**Capability boundary.** A fresh Direct Ops `project_probe/describe` lists `worktree_list` and `work_list`, but no `managed_worktree` read operation in that plane. `project_action/describe` lists `managed_worktree` and `worktree_reconcile`; its response exposed operation names but not a per-operation read-only schema or a path-to-task lookup. `worktree_reconcile` is mutating and was not called. No guessed task_ref, fallback shell scan, workspace entry or extra inventory was attempted.
+
+**Result / disposition.** The newly tried native task-history path is ruled out as a source of exact physical-worktree ownership mapping. The existing UNKNOWN remains: `worktree_list` is incomplete/non-paginated, and `work_list`/Source Handoff metadata still do not provide the missing per-path task binding. OPS-002 remains IN_PROGRESS; this evidence does not justify DONE, VERIFY, cleanup, ref mutation or a status change. Preserve all retained paths and handoffs.
+
+**Execution accounting.** This was a bounded read-only decision check (Class C). Changed product/source/test paths: none. Tests: 0. Kaggle push/run: 0. Provider reservations/sends: 0. SQL/DB/Dataset/VK writes: 0. Branch/PR/ref mutation and cleanup: 0. No Main/Notebook writer entered. Exact current canonical Main at the readback was `807eb56dd1dc1718330ecad4ce5041ff401575d4`; OPS-002 packet prior blob was `fe2390564d875962c6a0569461f4ea91a82ab7fc`.
+
+**Next action.** Resume OPS-002 only when a supported read-only per-path worktree owner/process lookup or an independently evidenced exact task UUID mapping becomes available. Do not call `worktree_reconcile` as a substitute. Independent product implementation branches remain governed by their own current owners and the single Main writer boundary.
