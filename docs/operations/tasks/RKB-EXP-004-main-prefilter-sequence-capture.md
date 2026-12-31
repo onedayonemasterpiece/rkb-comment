@@ -1,3 +1,11 @@
+## Pre-edit design answer — 2026-12-31T19:11Z
+
+- **Who notices / how often:** the owner and FQO need the complete benchmark denominator and original sequence once for initial screening calibration, then again only when reproducing that benchmark.
+- **Concrete failure:** the ordinary Main runner clamps `posts_per_source_per_run` to 1 (Main Notebook cell 4, line 210), although embedded `collect_wall` already receives a `PAGE_SIZE=100` source page before `remaining_budget=max_new_posts` limits processing (embedded source line 2049). Rows beyond that budget were retained as ID-only `new_pending`, without their original text or page position. On the task-owned candidate, the same-response `record_wall_page_audit` now exists in `notebooks/main/rkb-vk-comments-monitor.ipynb`, cell index 6, lines 215–233, but line 233 filters non-`Mapping` response items and therefore can still drop an original page position. The processed-row `record_post_audit` callback is in the same cell, lines 165–198; it only attaches decisions to rows already processed.
+- **Root cause:** historically, full-text audit capture ran through the per-row processed callback rather than preserving the selected wall response before deterministic screening. The current candidate has introduced the correct same-response hook before `deterministic_post_prefilter`; the remaining minimal correction is to retain every response position in that existing audit artifact, including a non-`Mapping` item as its raw JSON value, rather than filtering the page. No second reader, provider call, or parallel pipeline is warranted.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-31T18:50:36Z — same-chat continuation queued; no active child execution confirmed
 
 - **Lifecycle:** `DISPATCHED / NOTEBOOK_CODE / P1`. The previous child `d6e37cd3-fc8b-43cd-9006-7870927501b9` / chat `6b369701-1e0c-83eb-9863-46869c6b121d` is terminal `model_status=blocked / execution=blocked`, finished `2026-12-31T18:17:40.470Z`. Preserve its full attempt history.
