@@ -1,3 +1,34 @@
+## CURRENT OVERRIDE — 2026-12-31T22:11Z — FIOO review: Gemini Live controller accounting and session contract
+
+Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
+Recurring window/job `a00583b0-265d-44ae-873a-c5a220936225`, goal `rkb-comments`, lane `comments`, interval 10m. FIOO-only START/TAKEOVER Slack `1798754960.554409`; substantive heartbeat `1798755005.937369`. This window did not take Global Driver, PG Steward or FQO. Current closeout relinquishes FIOO without successor.
+
+### Canonical state and existing task
+- Repository `onedayonemasterpiece/rkb-comment@main`; canonical HEAD `c6bed8e128b8e37b9485493c55b0d783d8a90303`; registry blob `6fa4347bd1abdc556fa44f3c284e687cbef9f00e`; Product Completion Plan blob `7563271b798d75730210b2b9f647325df2e960db`; lifecycle guide blob `7ed169bac17586009ba9d404c05210e9f73060a4`.
+- FIOO-015 remains `DRAFT / RUNTIME_DELIVERY / P0`; exact packet blob `22857c3e9bf408d39d72725f6c74e0a0d2183b91`. FIOO-016 handler integration and FIOO-017 final usage receipt producer remain accepted DONE components. This review found no distinct Problem Key that justifies a duplicate task; FIOO-015 already owns the Live session/controller gap.
+- FIOO-010 remains independently READY but cannot send before the SCREEN-002 product-generated source-native original, exact Main runtime package/handler availability and normal shared-controller `google_ai.reserve_ok` zero-cost proof. FIOO-011 remains DRAFT with the same original/input and provider proof prerequisites. No synthetic source or provider probe.
+
+### Current source evidence
+- `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` has aggregate token totals only. `finalize_external_call` sends `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens`, `p_duration_ms` and terminal/error metadata to `google_ai_finalize_interaction`; the compatibility RPC also carries aggregate counts/duration only.
+- Live handler `scripts/production/rkb_gemini_live_rkb_cli_screening.py` blob `f551e0dbd278ebd560f937aebd0b316352faf51f` returns the validated final `interaction.completed.usage` object, including TEXT/AUDIO modality token arrays and time fields, to its caller. Test blob `7a2d23885204cd8131314788d7d19b44e90497bd` proves that final receipt preserves TEXT/AUDIO counts and `total_audio_seconds`, excludes unlisted fields, and rejects missing usage. The handler accepts an injected `LiveSession` Protocol; it does not construct an authorized SDK session or finalize controller billing.
+- Canonical RKB source search found no deployed `google_ai_finalize_interaction` definition/migration. This does **not** prove the deployed RPC is aggregate-only.
+- Official Google Python GenAI SDK documentation describes the Live Interactions WebSocket as experimental; `AsyncGeminiNextGenInteractions.connect(id, api_version="v1beta")` connects to an already-created interaction, whose creation is a separate `interactions.create(..., api_version="v1beta")` request. The official Gemini Live skill shows `model="gemini-live-1"`, `store=False`, followed by `client.aio.interactions.connect(interaction.id, api_version="v1beta")`. This confirms the API-level lifecycle to adapt, not controller eligibility or deployed runtime availability:
+  - https://googleapis.github.io/python-genai/genai.html
+  - https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md
+- Plugin discovery shows Supabase is available but `installed=false`; no Supabase action is connected in this session's tool surface. The prior supported DevCoveer host configuration lookup returned `target_denied: config presence source is not registered` at `2026-12-31T19:35:26.069Z`; available project/host probes expose no SQL or deployed-RPC catalog read. No secret values were read.
+
+### Hypothesis, counterargument, discriminator
+- Hypothesis: the Live result producer is already correct; the checked-in shared controller client cannot forward and account its full modality/time basis, and the actual backend RPC contract has not been observed.
+- Strongest counterargument: deployed `google_ai_finalize_interaction` may already accept newer modality/time arguments absent from the checked-in client and RKB source tree. Historical sibling migrations are not authoritative for this deployed project.
+- Cheapest discriminator: obtain authorized, strictly read-only access to the actual Supabase/PostgreSQL routine catalog and read the deployed RPC signature/argument types. If it supports the required basis, implement only the minimal RKB client adapter and distinguishing test. If it is aggregate-only, the backend capability belongs to its owner; do not simulate it in RKB or write SQL/DDL.
+
+### Disposition and safety
+- No code, packet, registry, branch, PR or Notebook change. No separate task created because the gap is already owned by FIOO-015.
+- Provider reservations/sends 0; Main/Kaggle push/run 0; PostgreSQL/SQL/DB/Dataset writes 0; VK reads/writes 0. No direct-key path, controller bypass, paid probe, secret retrieval or new transport.
+- FIOO-015 remains DRAFT / UNKNOWN until the deployed controller contract, route authorization, Live session handshake and Main same-process runtime are independently proven. The next actionable input is an owner-authorized Supabase read-only catalog connection; do not infer acceptance from the SDK documentation alone.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-31T21:43Z — Main-006 child claimed; isolated implementation active
 
 Active coordination: Slack C0C8RT9JB2P / root 1798468236.395289. Current Global Driver window/job `2bb64c41-9cb1-4b13-9687-f0e957585384`, START/TAKEOVER Slack `1798753045.018999`; prior Global Driver `f0dba084-4935-4048-8348-14e00e55f8e4` explicitly relinquished at `1798752688.476319`. This window takes Global Driver only. PG Steward, FIOO and FQO are independently unheld; last explicit relinquishes remain `1798751344.355339`, `1798749914.246929`, and `1798747991.551109`.
