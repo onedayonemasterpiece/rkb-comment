@@ -3120,3 +3120,8 @@ The highest-impact confirmed process failure was repeated rereading of unchanged
 - This Worklog entry is appended after Entry 0044; the final blob SHA and commit SHA for this file are returned by the final GitHub write/readback and are reported in the review closeout.
 - Do not change README: the charter, permissions and metric definitions did not change.
 - Next review: start Slack at `1798718827.912810`; score only genuinely new terminal task-goal windows; do not monitor active jobs. Count SIG-011 exposures only when the changed instruction was available at model start and the operation condition was genuinely exercised.
+
+
+### Entry 0045 factual correction — FIOO-010 pulled Notebook path
+
+The exact FIOO-010 RESULT at Slack `1798716937.705819` gives the DevCoveer host path as `/tmp/rkb-fioo-main-import-check/rkb-vk-comments-monitor.ipynb`. This corrects the temporary path string in the earlier FIOO-010 bullet in this entry (`/tmp/rkb-fioo-main-source-readback/...`). The corrected path was not readable through an authorized registered host root; no Notebook content readback or provider-client absence claim is made.
