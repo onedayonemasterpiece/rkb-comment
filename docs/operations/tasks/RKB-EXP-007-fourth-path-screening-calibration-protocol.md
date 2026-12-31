@@ -81,6 +81,21 @@ For a Live logical post×caller cell, retain the following fields when exposed b
 
 The Live envelope must also record whether the tested input/output was discrete text, whether any audio modality was present, and which usage modalities the authoritative provider/controller receipt actually reported. Discarding audio bytes or not playing audio does not prove that the interaction incurred no audio/transcription charge.
 
+
+### 2.1 RKB-owned final usage producer conformance — 2026-12-31
+
+The provider-reported Live usage producer referenced by this schema is now accepted on canonical `main` through FIOO-017: PR #17 merge `dce7452cca2d150bd01a9c88443b8666c829e5b9`. The current handler blob is `f551e0dbd278ebd560f937aebd0b316352faf51f`; the focused test blob is `7a2d23885204cd8131314788d7d19b44e90497bd`. The handler returns the final `interaction.completed.usage` snapshot separately as `result.usage`; it does not accumulate intermediate `usage_update` deltas.
+
+The accepted RKB producer's native allowlist is:
+
+- Aggregate integer counters: `initial_input_tokens`, `total_input_tokens`, `total_output_tokens`, `total_tokens`, `total_cached_tokens`, `total_thought_tokens`, `total_tool_use_tokens`.
+- Modality arrays: `input_tokens_by_modality`, `output_tokens_by_modality`, `cached_tokens_by_modality`, `tool_use_tokens_by_modality`; each retained item contains only `modality` and `tokens`.
+- Time counters: `total_audio_seconds`, `total_audio_video_seconds`, `total_standby_seconds`.
+
+Absent optional fields are omitted, not zero-filled. Missing, empty or malformed final usage fails closed. The exact focused command, `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider`, passed 2 tests on the exact candidate before merge; the regression verifies final-snapshot-only behavior, TEXT/AUDIO modality preservation, an audio-time field, omission of absent fields, non-leakage of unknown fields and failure when the final usage receipt is missing. This is source/test producer acceptance, not a Live provider run.
+
+**Accounting boundary remains separate.** Preserve `result.usage` as provider-reported source evidence with its raw field names and content hash. Do not relabel it as controller-accounted usage or cost. Current-main `google_ai/client.py` remains blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` exposes aggregate token fields/telemetry, while `finalize_external_call` sends `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens` and `p_duration_ms`; it has no Live modality arrays or audio/time parameters. The exact deployed `google_ai_finalize_interaction` signature and any modality-aware extension remain UNKNOWN; the latest FIOO-015 source review found no RKB migration/RPC definition and the authorized project config-presence lookup was denied. Therefore controller-accounted modality usage, full Live billing and cost remain `UNKNOWN / NOT_EXPOSED` until established through an authorized read-only controller contract route. Never infer zero, estimate cost, flatten provider modality counters into aggregate controller fields, or issue a provider call to test this contract.
+
 ### 3. Logical versus physical accounting
 
 For each caller report both the common logical denominator and its physical execution decomposition:
