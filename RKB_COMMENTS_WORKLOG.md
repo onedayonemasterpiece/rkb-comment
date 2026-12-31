@@ -7688,3 +7688,33 @@ The evidence supports that latest-Dataset attachment/read-only PostgreSQL and th
 Tests in this role-review window: NOT RUN (read-only sponsor review; exact prior receipts reused, not repeated). New Kaggle push/run/cancel, provider request/spend, credential/controller action, SQL/DB/Dataset/VK mutation, PR mutation, merge/deployment and workspace cleanup: 0. No new PG task/packet, registry update or code change. Main status remains as last authoritative read in current Handoff: `154177798 COMPLETE`; do not no-op repush/re-run /44. Protected Main handoff `src_c4564d75bd084a8e02435924` remains untouched with 62 unique changes.
 
 **Передача результата:** PG Steward released without successor. INT-001 remains READY for a genuinely changed reviewed candidate only; MAIN-008 remains VERIFY; FIOO-009 may use only naturally occurring value-bearing Main cycles; FIOO-005/008 remain on the existing product-generated dependency chain. UNKNOWNs: candidate-SHA→provider operation→inner-run correlation; authentic normal OpenCode same-turn CLI result; live Gemini/Gemma controller-backed same-turn receipts; production monitor candidate/query path. Persistent goal remains enabled; `goal_done=false`.
+
+
+
+## 2026-12-31 — FIOO sponsor ROLE REVIEW: correct internal product dependencies to DRAFT
+
+**Recurring window/job:** rkb-comments / comments / ROLE REVIEW; Launcher job `267204d0-aa1b-4b80-9cd8-b8b7a8b04363`. FIOO-only START/TAKEOVER in active thread `C0C8RT9JB2P` root `1798468236.395289`, Slack `1798687087.209289`. Other role holders/scopes were not taken.
+
+### Finding and disposition
+
+The active P0 FIOO graph had two tasks marked BLOCKED even though their only current prerequisites are outputs that the existing product must generate:
+
+- RKB-FIOO-001 awaits INT-001's successful changed Main 154177798 same-run integration/readback and explicit release of the exclusive Main writer; it then depends on FIOO-005's Main topology requalification and FIOO-008's two ordinary provider turns.
+- RKB-FIOO-005 awaits the same INT-001 product output and writer release before its sponsor can requalify exact handler/client/CLI pins and local-process placement in Main.
+
+These are internal product dependencies, not external permission/capability/authority boundaries, missing credentials or owner-only inputs. Canonical AGENTS.md explicitly reserves BLOCKED for a concrete external authority/capability/permission boundary. The correct disposition is DRAFT (not READY because the predecessor output is not available; not DONE because live same-turn outcomes remain unaccepted).
+
+**Canonical packet updates, default main:**
+- FIOO-001 packet `docs/operations/tasks/RKB-FIOO-001-gemini-gemma-shared-controller-integration.md`: append commit `f8dbb9130acd0e9cd17ed0b1865cf193c062aa42`, blob `c88acac268d8c3bd2be87d9b3ed47af8d60ddc66`.
+- FIOO-005 packet `docs/operations/tasks/RKB-FIOO-005-provider-handler-kaggle-cli-runtime-topology.md`: append commit `199626135ddbcc8686a0928f76e5457a3e931ec8`, blob `253fc3f2be357601673410dcec82993f3f36843a`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md`: lifecycle rows FIOO-001 and FIOO-005 now DRAFT; FIOO-002 remains DONE. Initial broad row match was caught during readback; FIOO-002's original row was restored from prewrite blob `931bf21d9a351963de02e1e7f904bcac34d01378`, then exact first-column ID targeting applied. Restoration/lifecycle commit `7b9b2fd1167bd26c8e68a47df7294ef1cf084357`, blob `c986b309cd5ef3457d564825a8f49a75a0fdb9d7`; parent-status note alignment commit `64870882c314605883b55e625d5aff224207fad0`, final registry blob `092dbd638e9709f4740145cd510c46ebc362a22d`. Final exact readback confirmed FIOO-001=DRAFT, FIOO-002=DONE, FIOO-005=DRAFT.
+
+### Evidence boundary / dissent
+
+The FIOO-005 current PR #8 handler/test pins remain `cd0c9384d60f316c5a47a7f4188ad3d590198951`, blobs `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` / `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`; exact-head isolated mock test op `op_6865658b851c4b906ef0eb9c` was 5 passed in 0.42s, with no provider call. This establishes only the mock handler contract. It does not prove Main co-location, live Dataset-backed retrieval, Gemini/Gemma same-turn results, controller accounting, or deployment. Open PRs remain unmerged. FIOO-009 continues to wait for naturally occurring value-bearing Main cycles; no catalog repeat/probe was performed.
+
+**Hypothesis:** the blocker is the upstream Main product output, not external FIOO access. **Strongest counterargument:** absent same-runtime output means FIOO qualification cannot execute today; accepted. That means DRAFT rather than READY/BLOCKED. **Cheapest discriminator:** after INT-001 terminal same-run acceptance and explicit writer release, FIOO-005 requalifies exact Main pins; FIOO-008 then generates separate Gemini and hosted-Gemma ordinary same-turn/controller/accounting receipts.
+
+### Operations and boundaries
+
+No implementation or executable test was run this window. No provider request/spend, secret read, controller/ACL mutation, Kaggle push/run/cancel, Notebook or Main write, SQL/DB/Dataset/VK mutation, PR update/merge/deployment or workspace cleanup occurred. No raw credentials were accessed. No overall product acceptance or product-code progress is claimed. Overall goal remains enabled and `goal_done=false`.
