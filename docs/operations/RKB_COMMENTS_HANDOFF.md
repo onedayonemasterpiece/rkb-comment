@@ -1,3 +1,25 @@
+## CURRENT OVERRIDE — 2027-01-01T22:44Z — Main M006 integration policy UNKNOWN; FIOO caller gaps independently reviewed
+
+Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
+Recurring window/job `1bcd5af8-db6f-4b66-b3c9-be00b6800d06`, goal `rkb-comments`, lane `comments`, interval 10m. Global Driver START `1798756835.261659`; FIOO role-review START `1798756968.391079`; [CHANGE START] `1798757027.336269`. This window holds Global Driver and FIOO only and relinquishes both in its exit RESULT; PG Steward and FQO are not transferred.
+
+### Global Driver / Main
+- Main kernel `154177798`: official Kaggle CLI read in this window, project `rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, exact status result `KernelWorkerStatus.COMPLETE`, exit 0, not timed out. No active operation observed. New Main run is **BLOCKED** pending integration of the tested changed M006 Notebook candidate; no no-op push/run.
+- M006 remains `IN_PROGRESS / NOTEBOOK_CODE / P0`; PR #18 OPEN/non-draft/unmerged, mergeable=true, head `98c2f37c908391c3153db7495761a5b2582d5f7b`; inherited exact candidate regression job `job_ef9fbdfe4f77427df94cfb29` / op `op_a5d88703f63912bcf13740b4`, 6 passed. Do not enter child-owned `handoff:src_db1ba46e5a3d4e0fd653abd2`.
+- Fresh checks: reviews=[], PR-event runs=[], push-event runs=[], combined statuses=[]; Main branch protection endpoint 403 `Resource not accessible by integration`; repo rulesets=[]. Required-check policy remains UNKNOWN; no merge/direct-main push/bypass. Reconcile only through an authorized supported view.
+
+### FIOO review / independent caller scope
+- Current Main Notebook blob `d37f2e4ed1a1951b63455dfd3c6ec2370460fe5e` (419,415 bytes) contains no source references to `GoogleAIClient`, `SecretsProvider`, structured GenerateContent, native Gemini/Gemma handler, `reserve_ok` or `google_ai`. Standard-provider Main wiring is therefore not present in the checked-in Notebook source.
+- FIOO-010 (READY) and FIOO-011 (DRAFT) remain separate standard Gemini / hosted Gemma outcomes; both need a real SCREEN-002 original, exact RKB-owned provider package/handler import inside Main, and an ordinary shared-controller zero-cost `reserve_ok` before any provider send. No synthetic input/probe/paid call/direct key/fallback/rotation.
+- FIOO-015 (DRAFT) remains the separate Gemini Live outcome. Client source `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472` forwards only aggregate token counts + duration; FIOO-017 final receipt includes modality/time usage. Actual deployed `google_ai_finalize_interaction` signature is UNKNOWN; no RKB migration/RPC definition or supported catalog read was available. Do not invent RPC parameters or call aggregate-only accounting complete.
+- No new FIOO task is justified: FIOO-010/011/015 already own each same-turn deliverable. Source-native originals/checkpoint are product-generated SCREEN-003/SCREEN-002/Main output; controller authorization/accounting remains a distinct existing boundary.
+- Next: resolve M006 required-check policy through authorized view; after integration, use one genuinely changed Main source-sync/run/readback; recover real originals; then separate ordinary controller-governed caller turns. For Live, establish deployed RPC signature with strictly read-only authorized lookup first.
+
+### Exact evidence / change boundary
+Worklog appended/fetched back in canonical root at commit `260b1a34ec1ff692d99a186021eb899da88b3bb2`, blob `24f1991a77b129ec707591fb27833c6676c7ea73`.
+This window made no source/test/Notebook/registry/PR/ref mutation; no provider reservation/send; no Kaggle push/run; no SQL/DB/Dataset/VK mutation; no credential read; no worktree/handoff entry or cleanup. Source LOC delta 0; tests run 0. Product goal stays OPEN, `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2027-01-01T22:32Z — Global Driver: Main P0 integration unresolved; M008 callback VERIFY runtime unavailable
 
 Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
