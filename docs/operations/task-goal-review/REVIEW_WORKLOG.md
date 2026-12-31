@@ -2690,3 +2690,65 @@ Current canonical reads: main HEAD `6cc680c6155e8b754e480bcfedeb55f50a81ac2f`; r
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md received only the concise ORG-002 follow-on recheck above; readback/blob and commit are recorded in the associated review persistence receipts.
 - This Entry 0038 is appended after Entry 0037; prior Worklog entries remain byte-for-byte unchanged.
 - Target Goal remains enabled/active; review Goal remains enabled/active; `goal_done=false`.
+
+
+## Entry 0039 — one new completed status-only window; repeated Launcher delivery failures; H2 has no competing executable candidate
+
+**Observed:** 2026-12-31T09:00:58.768Z UTC (target-only Launcher activity snapshot). **Review job:** `1034a033-e7a4-4657-bfa5-164a90c80beb`; started report accepted. Review-job scheduled, delivery, model-start and model-finish timestamps are **UNKNOWN**; the permitted activity filter was restricted to exact related_id=`rkb-comments-tasks`. **Prior Slack watermark:** `1798699011.840480`. The incremental thread read returned two newer messages, no further page (`next_cursor=""`): task-goal RESULT `1798699206.043609` and parent-role review `1798707636.207789`. The parent-role message was excluded from task-goal metrics. Next Slack read starts at **`1798707636.207790`**. No whole-thread replay.
+
+**Canonical sources:** `onedayonemasterpiece/rkb-comment`, default branch `main`; main HEAD `45befbe7fde42470c484c8e94c911a85f610044e` (commit message: `docs(review): append task-goal effectiveness review entry 0038`); registry blob `cb0cd52038ff488123a1678849603fec20b2c695`; Product Completion Plan blob `b3c6ea2b2947096834283716fbe01886daa4c45d`. The current main commit is the review Entry 0038 documentation commit; the registry and product-plan blobs are unchanged from the previous candidate reconstruction.
+
+### Target Goal and saved prompt
+
+- Goal ID `rkb-comments-tasks`; lane `tasks`; interval **8 minutes**; device `desktop`; enabled=true; state=active; done_at=null.
+- Status readback: updated_at=`2026-12-31T08:57:07.397Z`; lane run_count=**156**; last_job_id=`f500b2e5-ddc3-4ee1-b32a-05efc68d8d0e`; last_started_at=`2026-12-31T08:57:07.397Z`; next_launch_at=`2026-12-31T09:05:07.397Z`.
+- Persisted prompt length **27,183 characters**, unchanged from Entry 0038. No task-executor prompt or Goal metadata update. Current Goal ID, lane, interval, device, enabled state, run counter and completion state were preserved.
+
+### Newly reviewable target task-goal window
+
+| Launcher job | Scheduled | Created / claimed | Reported | Model start → finish | Browser / model work / elapsed (ms) | Outcome |
+|---|---|---|---|---|---:|---|
+| `6c7b6273-880c-459d-98f2-89ae42577477` | 06:34:55.184Z | 06:27:45.626Z / 06:27:52.902Z | 06:35:41.038Z | 06:35:45.412Z → 06:40:12.689Z | 468,136 / 267,277 / 747,063 | **STATUS_ONLY** |
+
+Launcher has no authoritative delivery timestamp; delivery is **UNKNOWN**. RESULT Slack `1798699206.043609`. The executor selected class D factual closeout after reviewing A/B/C, chose `RKB-INT-001` as the highest-priority candidate for evaluation, but found no immediately executable action. No task-specific claim, one-shot dispatch, code/test/runtime change, task lifecycle transition, accepted output or prerequisite removal occurred. It did not merely say “wait for runtime”; it documented why no available candidate passed both gates. The reads did not change the next product action, so this is STATUS_ONLY rather than EVIDENCE_ADVANCE.
+
+### Exact incomplete and failed-delivery records
+
+At the same activity snapshot, two additional target Goal jobs were not completed task windows:
+
+- `d3741724-a84d-48f9-a1e6-bf0c3c66a762`: scheduled 06:43:41.038Z; created 08:43:15.173Z; claimed 08:55:36.978Z; reported 08:57:07.397Z; model started 08:57:11.561Z; model finish **UNKNOWN**; status=sent, model_status=started, execution=started. browser_action_ms=90,419; model_work_ms=272,278 and elapsed_ms=1,108,666 are **active-snapshot** values, not terminal durations. No matching task-goal RESULT was present in the incremental Slack read. Classify **INCOMPLETE**; do not poll or infer its result.
+- `f500b2e5-ddc3-4ee1-b32a-05efc68d8d0e`: scheduled 09:05:07.397Z; created 08:57:23.731Z; claimed 08:58:34.709Z; no report/model-start/model-finish; status=claimed, execution=not_started. queue_wait_ms=70,978; browser_action_ms=189,130; model_work_ms=UNKNOWN; elapsed_ms=260,108. It was preloaded/not started at the 09:00:58.768Z snapshot. Classify **INCOMPLETE**.
+
+The scheduled slot `2026-12-31T06:43:41.038Z` had **14** Launcher delivery rows, all with the same exact related_id and scheduled_at. Thirteen did not reach model start: two `needs_review` (`1266a510-3304-475a-b58d-d7620a55bd21`, `9c6b1b6d-1b26-456c-a961-248eefbe4d8d`), six `blocked` (`1be6dd1c-36ba-4c5a-854d-3187e0765a43`, `fff33f7c-a2c1-4967-aa59-54f82aaa6f91`, `4e5ee9e7-f86c-49fb-b878-e7dbd3875fc5`, `603c301e-333c-48ca-b995-0785a094701e`, `75e5bb80-0fc2-476d-8307-6a4588a0635a`, `db23d0af-8f3f-4b4f-95f4-2833b46397d0`) and five `expired` (`b3e28163-2b6f-438c-a1b5-ebfb92cbd06c`, `e08d1b4c-74ad-4015-9153-1dfaa7961bec`, `31ce9178-42d6-449d-bfe5-407b4a02f46d`, `73da92f2-4d11-4fd1-9ba8-32eacef3add1`, `2722c47c-688f-454b-ba43-4d364c3b4b02`). Failure notes distinguish browser-send timeout with unconfirmed delivery, missing page-host permission, repeated missing “Размышление” control, unavailable composer, and Chrome pickup expiry. All 13 have model_started_at/model_finished_at/model_work_ms **UNKNOWN**; delivery timestamps are **UNKNOWN**. The sole row eventually reaching model start was `d3741724-a84d-48f9-a1e6-bf0c3c66a762`, at 08:57:11.561Z — **2h13m30.523s after** its scheduled timestamp. No product-side retry, duplicate task claim or overlapping task-goal writer is evidenced by these delivery records.
+
+This is an independent second scheduled-time cluster. The earlier cluster recorded under SIG-007 had five rows at 03:15:51.075Z: four never reached model start and one started at 04:15:06.382Z, **59m15.307s** after schedule. Across the two clusters there are **2/2 independent scheduled timestamps** with repeated delivery failures; the 19 underlying rows are correlated retries, not 19 independent task-goal windows. Seventeen rows never reached model start and two reached model start (the second remains active). This strengthens a suspected Launcher/browser delivery-pattern issue, but it does not identify a common root cause or a task-executor instruction defect.
+
+### H2 — immediate current-graph assessment
+
+**Assessment: NO COMPETING EXECUTABLE CANDIDATE.** The original formal ORG-002 evaluation remains **RESOLVED / REJECTED FOR THE OBSERVED SAMPLE — COUNTERARGUMENT DOMINATES (3/3)**. The separate owner-requested follow-on remains **INCONCLUSIVE at 0/3 qualifying multi-candidate decision points**. The two specified post-H1 windows remain historical signals, not proof of a missed higher-value executable root:
+
+- `881530ec-e876-49fb-ba12-84b5d3621498` made a real `RKB-METRIC-001` evidence advance (task claim `1798630542.708749`, evidence `1798630771.238129`; preserved Main source SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`). The decision-time owner/executability snapshot of all alternatives remains incomplete, so it does not prove a skipped higher-leverage root.
+- `5ae233d4-61a2-4208-9016-8a378771e606` selected a packet-scope correction (commit `eb68d364756300a731b567e9489cdaace4a6c9e1`, readback blob `4d685df3faae931c384ef959153a4ec2f0903f8e`). The fresh METRIC-001 writer/evidence and the INT-001 runtime/input boundary are the stronger counterargument; its exact full candidate snapshot is not proof of a missed executable root.
+
+Current graph/candidate reconstruction:
+
+- `RKB-INT-001` is READY/P0 and has the highest potential product contribution/unlock leverage, but its preserved Main handoff `src_c4564d75bd084a8e02435924` contains 62 unique changes and `cleanupSafe=false`; the already-read /43 and /44 resolve to the same inner run `rkb-vk-monitor-20261231T003719Z`, candidate count=0 and native calls=0. The /44 source SHA `f221cbbe8a1e2f5e521bac337b07748e96fdd173a716b01f17d3cbb3e551856b` matches the preserved candidate; no fresh reviewed source delta or distinguishing regression/acceptance condition exists for another Main operation. The task row's owner is Global Driver / Product Value Owner. A repeat-only push/run is not immediately executable or authorized.
+- `RKB-MAIN-008` is VERIFY/P0; its offline matcher test does not meet the callback/context criterion, and the canonical `rkb-comment` host has no registered OpenCode v2.7.0 runtime/file. No supported callback route is currently available to this task-goal executor.
+- `RKB-FIOO-009` is IN_PROGRESS/P0 under FIOO ownership; its next useful evidence belongs to a naturally justified ordinary Main cycle, not a standalone catalogue/probe/retry.
+- `RKB-FIOO-005` is DRAFT/P0 in its exact task row (the registry's compact summary line still says BLOCKED; the row-level status is DRAFT); the sponsor retains its task/role scope. `RKB-FIOO-008` is DRAFT/P0, dependent on INT-001 terminal Main acceptance/writer release and FIOO-005 topology work.
+- `RKB-EXP-004` is DRAFT/P1, FQO-owned NOTEBOOK_CODE, and depends on INT-001 plus EXP-006. It is the real `collect_wall` source-complete producer but may not write the Main Notebook until the exclusive INT-001 writer is released; the real 35-row behavior test and ≤60 net production-line budget remain pending. `RKB-EXP-003` is DRAFT/P1 with no validated 30–50-original corpus (0/30–50); it cannot validate an absent producer output. EXP-006 is DONE only for its synthetic fixture, not the real `collect_wall` path.
+
+The chosen INT-001 review was not a lower-value task displacing a safe executable root. Across the available candidates, there is no second materially different action that simultaneously passes the owner/conflict and immediate-executability gates. No higher-contribution root was demonstrably passed over; dependency gates removed=**0**; downstream tasks/agents made newly actionable=**0**. Do not add Pareto/value-density language, numeric scores, quotas or ease-first ranking. The H2 follow-on counter does not advance because this decision did not expose two or more executable candidates.
+
+### H1, ORG-004, metrics and guardrails
+
+- **H1 / ORG-001:** no active-runtime/same-task pivot exposure in this window; add **0**. The user-specified H1 evaluation remains PENDING; the issue ledger's top-level “retained after 3/3” text conflicts with later 2/3 counter reconciliation and Worklog Entry 0038. Preserve the discrepancy; no H1 edit/revert.
+- **ORG-004:** no qualifying technical-failure classification exposure; counter unchanged.
+- Newly completed, reviewable task-goal windows: **1**. Outcome counts: PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**0**, STATUS_ONLY=**1**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**. The active/preloaded jobs and 13 non-started delivery attempts are not scored as completed task-goal windows.
+- Substantive window share: **0/1 (0%)**. Value-bearing delivery rate: **0/1 (0%)**. Evidence completeness: **1/1** (exact job/task, Slack result, operation/source/packet pins and canonical main readback). The complete evidence record does not convert a status-only window into progress.
+- Task-graph movement: **0** prerequisite/acceptance gates removed; **0** downstream tasks/agents newly actionable; **0** acceptance items completed.
+- Waste: **1/1 STATUS_ONLY**; repeated boundary/candidate reads did not change the next action. WAIT_ONLY=0; HANDOFF_ONLY=0.
+- Guardrails: review task claims/status/dispatch/acceptance writes=**0**; product registry/task-packet writes=**0**; parent Goal changes=**0**; target Goal prompt/metadata changes=**0**; Kaggle/provider/SQL/DB/Dataset/VK effects=**0**; PR/merge/deployment=**0. No overlapping product writer, duplicate non-idempotent product operation, safety violation or false acceptance claim by this review was evidenced.
+- Review overhead/displacement: **UNKNOWN**; the review job's own model-start/finish and measured work fields were not available under the exact target-only activity filter. The new target job `d374...` had already model-started by the 09:00:58.768Z activity snapshot; causal displacement cannot be inferred.
+
+**Single intervention path: NO CHANGE.** The new repeated failures are in Launcher/browser delivery (pre-model-start permission, send, composer/control and pickup failures); their common root cause is UNKNOWN and lies outside `rkb-comments-tasks.goal_prompt`. The completed target window shows no supported instruction-selection defect and H2 has no competing executable candidate. Leave the executor prompt untouched; reopen a prompt hypothesis only on an exact completed decision with at least two candidates passing both existing gates and later verified gate removal/downstream actionability. Record the repeated delivery pattern under SIG-007 without treating it as proof of a task-goal instruction defect.
