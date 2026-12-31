@@ -5,7 +5,7 @@
 **Task type / priority:** SUPPORTING_CODE / P0  
 **Status:** READY  
 **Role sponsor:** FIOO  
-**Canonical repository / target:** oneday onemasterpiece/rkb-comment, default main. All source, tests and PRs for this task stay in this repository.  
+**Canonical repository / target:** onedayonemasterpiece/rkb-comment, default main. All source, tests and PRs for this task stay in this repository.  
 **Consumers:** RKB-FIOO-010 (standard Gemini same-turn Main) and RKB-FIOO-011 (hosted Gemma same-turn Main).  
 **Dependencies:** RKB-FIOO-003 (DONE: RKB-native rkb_search handler contract); RKB-FIOO-005 (DONE: Main same-process topology). FIOO-012 and FIOO-002/004 in events-bot-new are read-only source references only, not implementation dependencies. RKB-MAIN-009 is not a dependency for this source-only package task; its Notebook writer remains exclusive to its current executor.
 
@@ -44,7 +44,7 @@ Add google_ai/__init__.py with at most 20 lines, exporting only the structured c
 
 ## Required work
 
-1. Start from the exact latest oneday onemasterpiece/rkb-comment default main and use a new task-specific isolated workspace. Do not use the dirty canonical checkout, another task's handoff or workspace, or the Main Notebook workspace. Preserve all old request/job/operation IDs. If a distinct new Source Handoff attempt returns outcome_unknown, do not replay its key or reuse its possible workspace; keep the task READY and report the exact boundary.
+1. Start from the exact latest onedayonemasterpiece/rkb-comment default main and use a new task-specific isolated workspace. Do not use the dirty canonical checkout, another task's handoff or workspace, or the Main Notebook workspace. Preserve all old request/job/operation IDs. If a distinct new Source Handoff attempt returns outcome_unknown, do not replay its key or reuse its possible workspace; keep the task READY and report the exact boundary.
 2. Create the RKB-owned google_ai package at the exact paths above, using the immutable source blobs. Keep the package import path google_ai so the existing client imports remain unchanged. The package initializer must not pull in unrelated interactions or sibling application modules.
 3. Add a focused RKB-side regression that exercises the actual imported package with fakes only. The distinguishing success case must:
    - instantiate the real GoogleAIClient from RKB's package with a fake strict shared-controller RPC client, fake secret provider and fake Google SDK;
