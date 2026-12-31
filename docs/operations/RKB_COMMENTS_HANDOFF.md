@@ -1,3 +1,28 @@
+CURRENT OVERRIDE — 2026-12-31T20:42:38Z — FIOO Live accounting discriminator; deployed RPC contract access required
+
+## Active coordination and role ownership
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`; Slack thread `C0C8RT9JB2P` / `1798468236.395289`.
+- This recurring window/job `46ad78ea-1498-4ec2-9cb9-1402b1db827a` took FIOO only. START/TAKEOVER Slack `1798749758.067569`; role audit was based on thread through latest message `1798749541.507009`.
+- Global Driver remains window `d612f3c0-e889-4390-92d9-585a45db4c64`, START `1798748571.829219`, latest heartbeat `1798749541.507009`; owns Main v49 RUNNING and all Main Notebook/kernel writes. No overlap or Main status/push/run action by this FIOO window.
+- PG Steward last relinquish `1798749263.431489`; FQO last relinquish `1798747991.551109`. Both remain independently unheld; this window did not take them.
+- FIOO is relinquished at this result without successor. No other role transferred.
+
+## RKB-FIOO-015 — Live modality/time accounting boundary
+- Task remains `DRAFT / RUNTIME_DELIVERY / P0`; packet `docs/operations/tasks/RKB-FIOO-015-gemini-live-main-same-turn.md`, blob `22857c3e9bf408d39d72725f6c74e0a0d2183b91`.
+- The integrated Live producer `scripts/production/rkb_gemini_live_rkb_cli_screening.py`, blob `f551e0dbd278ebd560f937aebd0b316352faf51f`, emits the final `interaction.completed.usage` allowlist: aggregate token totals, token counts by modality, and audio/audio-video/standby time. FIOO-017 test blob `7a2d23885204cd8131314788d7d19b44e90497bd` proves that its normalized result carries TEXT/AUDIO modality entries and `total_audio_seconds`, while omitting unlisted usage fields.
+- Current RKB `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` (lines 109–123) has aggregate token fields and provider telemetry, no modality arrays or audio/time values. `finalize_external_call` (lines 1470–1549) sends only `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens`, `p_duration_ms` and terminal/error metadata to `google_ai_finalize_interaction`; its compatibility RPC is aggregate-only too. This is a concrete gap between required Live billing evidence and what the integrated controller client can persist.
+- The deployed RPC signature is UNKNOWN. FIOO-015's read-only investigation found no migration/RPC definition in the RKB main tree. The sibling app's historical migration is not authoritative evidence of the deployed RKB backend and is not an implementation target.
+- Direct Ops v2 `describe` for both project_probe and host_probe exposes no SQL or deployed-RPC schema-read operation. The prior supported `host_probe.config_presence(source=project,...)` attempt returned `target_denied: config presence source is not registered`; no credential value was read.
+- Plugin discovery found a Supabase connector available but not connected. A connection suggestion was presented; it is not installed/connected or evidence of authorization. If the owner connects the authorized Supabase project, the next discriminator is a strictly read-only catalog query for the deployed `google_ai_finalize_interaction` signature and argument list. No migration, DDL, data change, secret export or non-read-only query is authorized by this handoff.
+- Hypothesis: the Live usage producer is correct; the remaining defect is a mismatch/unknown between its modality/time receipt and the current controller client/RPC accounting contract. Strongest counterargument: the deployed RPC could already expose a newer modality-aware signature not reflected in the checked-in client or migration history. Cheapest discriminator: read the actual deployed RPC signature from an authorized read-only backend catalog, then compare it with the current client payload and required FIOO-015 usage fields.
+
+## Disposition and next action
+- Classify the missing deployed-RPC contract as an owner-controlled access/input prerequisite, not as evidence that the remote RPC is aggregate-only. No speculative RPC parameters, aggregate coercion, provider probe, Main push/run, or source edit.
+- After an authorized read-only contract is available: if the deployed RPC accepts the full modality/time basis, implement only the minimal RKB adapter/test needed to forward it; if it is aggregate-only, the backend capability change belongs to its owner and must not be simulated in RKB. Then continue FIOO-015 through its existing natural eligible Live turn and complete same-turn Main/Dataset/controller acceptance.
+- This window performed no provider reservation/send, no secret retrieval, no Kaggle/Main operation, no SQL/DB/Dataset/VK read or write, no code/test/Notebook/PR/merge/deployment change and no task lifecycle transition. Product goal remains open; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31T20:42:00Z — SCREEN-003 code integrated; Main v49 RUNNING; same-run audit pending
 
 ## Active coordination and ownership
