@@ -1,3 +1,9 @@
+CURRENT OVERRIDE — 2026-12-31 — MAIN-011 attempt #3 delivery update
+
+The child `f0f06fd0-f1dd-45ed-9613-1207c4faf1bc` / request `fa63cfd4-1cb7-4ab1-930b-2e5e0e0fc7b3` is confirmed `SENT` to chat `6b3637ec-5654-83eb-8889-05a475bb78fc`, but launcher says `execution=awaiting_confirmation`, `model_action_events=0`, no server-observed receipt and no task-specific claim. Registry MAIN-011 therefore remains `DISPATCHED`; do not transition to IN_PROGRESS or duplicate the job until model start and the executor's Slack claim are confirmed. Delivery update Slack `1798715502.970739`. Tests, PR merge and post-merge source readback remain NOT RUN. All earlier attempt IDs and handoff `src_aef1ec614aec925880023614` remain preserved. This delivery state supersedes only the prior local-claimed/preloaded status in the immediately following CURRENT OVERRIDE block; FQO has been relinquished with no successor.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31 — window 35e9a828-6891-4c1c-856f-dcbe6bea70a9 — MAIN-011 keyed retry and FQO release
 
 **Active coordination root:** Slack `C0C8RT9JB2P / 1798653918.246599`. Do not resume the predecessor archive root `1798468236.395289` as the active coordination root.
