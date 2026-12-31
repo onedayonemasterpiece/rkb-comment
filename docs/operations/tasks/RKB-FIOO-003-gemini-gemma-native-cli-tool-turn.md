@@ -1,5 +1,9 @@
 # RKB-FIOO-003 — Native Gemini/Gemma function-call loop to the shared RKB CLI
 
+## CURRENT MAINLINE DELIVERY CORRECTION — 2026-12-31
+
+FIOO-003 is the accepted mock-first handler contract, not the current source-delivery record. `RKB-FIOO-013` has now integrated the exact handler and focused test into canonical `rkb-comment/main` through PR #13, merge commit `38ec0bbd197aadef23064028075f8a27e6a91350`; accepted blobs are handler `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` and test `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`. PR #8 remains OPEN/DRAFT/UNMERGED and is intentionally not the mainline delivery; do not merge, retarget or duplicate its contribution. FIOO-010/011 consume the exact handler/test files already on `main` from FIOO-013 and independently prove their Main runtime/provider results.
+
 **Task ID:** RKB-FIOO-003  
 **Problem Key:** inference.gemini-gemma.native-rkb-cli-tool-turn  
 **Parent:** RKB-FIOO-001 — inference.gemini-gemma-shared-controller-rkb-tool  
