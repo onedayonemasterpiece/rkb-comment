@@ -3313,3 +3313,76 @@ All four have exact `related_id=rkb-comments-tasks`, `status=sent`, `model_statu
 - This entry is appended after Entry 0046; every previous Worklog byte is preserved.
 - Target Goal prompt remains revision `updated_at=2026-12-31T13:09:14.916Z`, 27,985 characters; no Goal update.
 - New Worklog blob SHA and commit SHA are recorded after GitHub readback below.
+
+
+## Entry 0048 — FIOO-013 reached mainline acceptance; no H2 competing executable pair
+
+**Observed:** 2026-12-31; source readback at current main HEAD fc4edd284dc16b75da417ca3a61a595ce01af904.  
+**Prior watermark:** Entry 0047 / Slack 1798722728.607099; incremental read started at 1798722728.607100, returned messages through 1798724820.984389, has_more=false. Parent-role and unrelated FQO messages were excluded from task-goal scoring.  
+**Scope:** only Launcher rows with exact related_id=rkb-comments-tasks; active thread C0C8RT9JB2P / 1798468236.395289; canonical product source onedayonemasterpiece/rkb-comment default main.
+
+### Target Goal and canonical readback
+
+- rkb-comments-tasks remains enabled, lane tasks, interval **8 minutes**, device desktop, goal_done=false. Latest saved Goal state: updated_at=2026-12-31T13:44:19.016Z, lane run_count=190, last_job_id=9210745d-102c-4fd6-8d8a-dc7ca1ec1b9d, next_launch_at=2026-12-31T13:52:19.016Z. Persisted prompt length **27,985** characters. Last recorded prompt revision in Entry 0047 was 2026-12-31T13:09:14.916Z, also 27,985 characters. This review made no Goal update. Because Entry 0047 retained the prior prompt length/revision but not a byte checksum of the full text, byte-for-byte identity against that earlier snapshot is **UNKNOWN**; no prompt change is claimed.
+- Canonical repository is onedayonemasterpiece/rkb-comment, default branch main. Latest main HEAD: fc4edd284dc16b75da417ca3a61a595ce01af904 (docs(rkb): correct canonical repository spelling, 2026-12-31T13:51:38Z). Registry IMPLEMENTATION_TASKS.md blob 984416f6ae4d334598724796870bd000802238f9; PRODUCT_COMPLETION_PLAN.md blob b9683044968f588432927d0e12baa3bf7584d73a; FIOO-013 packet blob 401ce3804d1dbded04e40109b0d24710168b2544.
+- Current task graph readback: RKB-FIOO-013=DONE; RKB-MAIN-009=IN_PROGRESS under its exclusive Main Notebook writer; RKB-FIOO-010/011=DRAFT; RKB-EXP-004=BLOCKED by unresolved Source Handoff safety states plus Main writer; RKB-MAIN-008=VERIFY without an authorized OpenCode v2.7.0 runtime; RKB-FIOO-009=IN_PROGRESS with its next evidence limited to a naturally occurring justified Main cycle. Product Completion Plan unchanged. No integrated runtime, standard Gemini/Gemma same-turn acceptance, positive candidate registry or two-cycle product acceptance is established by the FIOO-013 merge.
+
+### Three new completed task-goal windows
+
+All three have exact related_id=rkb-comments-tasks, status=sent, model_status=done, execution=done. reported_at below is the Launcher report/delivery marker, **not** a confirmed delivered_at; exact delivery time remains UNKNOWN. Times are UTC. B/A/E are exact Launcher browser_action_ms, model_work_ms, and elapsed_ms; model-work is not inferred from elapsed time.
+
+| Launcher job | Scheduled / created / claimed | Report marker | Model start → finish | Queue / B / A / E (ms) | Target and primary class |
+|---|---|---|---|---:|---|
+| ae4f7b96-b6e1-4398-9110-7b8137c59a18 | 13:08:42.001 / 13:01:03.311 / 13:01:11.401 | 13:09:14.916 | 13:09:22.414 → 13:34:52.434 | 8,090 / 483,515 / 1,530,020 / 2,029,123 | RKB-FIOO-013; **PRODUCT_ADVANCE** |
+| 2457f61f-232a-46d2-a805-c8bea84e8a03 | 13:26:10.638 / 13:18:12.966 / 13:21:39.768 | 13:26:51.725 | 13:26:55.781 → 13:44:13.090 | 206,802 / 311,957 / 1,037,309 / 1,560,124 | RKB-FIOO-013; **EVIDENCE_ADVANCE** |
+| b1fa1820-11be-4295-a1b1-65bd22592053 | 13:34:51.725 / 13:27:13.536 / 13:27:35.391 | 13:35:48.241 | 13:35:56.516 → 13:41:05.559 | 21,855 / 492,850 / 309,043 / 832,023 | No task selected; **STATUS_ONLY** |
+
+#### 1. ae4f7b96-b6e1-4398-9110-7b8137c59a18 — PRODUCT_ADVANCE
+
+- Exact parent task claim Slack 1798723231.785059; parent RESULT/HANDOFF 1798724083.501899. Selected Class A / IMPLEMENT NOW, P0 task RKB-FIOO-013. The previous child 277fa7f7-ff0f-4594-95a8-28a7e2ad8eb1 was terminal blocked/archived, with zero action events and zero server receipts. The prior candidate's runner/workspace gap was removed without reusing its unknown stage or touching unrelated dirty checkout state.
+- Created a clean isolated test handoff src_e7cf89537c98ce5a8d5bfd4b, stage operation op_9aba5a077624438bb0892465, at exact candidate 2145083e883714d353ce30fb0b86607abdd0f65f. The distinguishing command pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings ran under /usr/bin/python3, exit 0, **5 passed in 0.40s**; operation op_7f894ae408164f0c19d5fdb3, test job job_a00b2b2216eb1491755738f1. That parent-window test is candidate evidence, not by itself merged-main acceptance.
+- Parent window dispatched child 49dff21c-fca9-4e70-bd14-a8e66431bb6e with request rkb-fioo013-mainline-child-ae4f7b96-20261231-r1. The child's task claim/CHANGE START is Slack 1798724226.996669. Its subsequent completion record at Slack 1798724820.984389 reports PR #13 merged normally; tested head e997a680b22519009800ff79bd8103228e1bf9a9; merge commit 38ec0bbd197aadef23064028075f8a27e6a91350. The latest main has since advanced to fc4edd284dc16b75da417ca3a61a595ce01af904. Main fetch-back confirms handler blob 7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae, focused-test blob 962495c2377c5a5f34e613bcca8f3dc07f06b8c7, shared CLI blob 236dd52263ee7f2faa41af77bc7b4e9696f7ca3f, and fixture blob 8bf3b2c4290ee2d5ea81b5e9fda306a1e858bf73. Exact candidate-head pytest passed **5/5 in 0.20s**, operation op_a29bc37a031bd6a5b91b9817, job job_885e08cfc4d0fbcba3ee65fa. Candidate ancestry and exact tested dependency-closure blob equality permit this PASS to be accepted on merged main under the recorded lifecycle policy; no post-merge rerun is claimed or required.
+- Before → after: RKB-FIOO-013 had a missing isolated runner/workspace and current-main integration; current canonical registry now marks it **DONE** with exact mainline/test evidence. Its shared RKB-owned handler is a prerequisite supporting the separate Gemini and Gemma caller paths, but RKB-FIOO-010/011 remain DRAFT and no provider send or same-turn runtime acceptance occurred. The child merge is the downstream completion of the parent window's dispatched task, not a claim that the parent model itself performed the merge.
+- No Kaggle/Notebook, provider/secret/controller, DB/Dataset/SQL, VK or deployment action was performed in this FIOO-013 delivery.
+
+#### 2. 2457f61f-232a-46d2-a805-c8bea84e8a03 — EVIDENCE_ADVANCE
+
+- Exact RESULT/HANDOFF Slack 1798724645.567319; it was a Class D lifecycle reconciliation, not source implementation. New child-start evidence for FIOO-013 was visible in the same canonical thread at 1798724226.996669: job 49dff21c-fca9-4e70-bd14-a8e66431bb6e was sent/model-started/execution-started and had posted its task-specific claim. This changed the safe ownership and next-action decision: preserve the child as sole two-file writer, do not duplicate dispatch, and reconcile the task row from DISPATCHED to IN_PROGRESS.
+- Registry lifecycle commit fb4499c82a4e6a4fd01f7c6fecd622db046df01c, blob bbf571935e3b08c587c0465bebba0ed55769b0e1; packet lifecycle commit 7817ff2107a71b18a1e17684a26686e7b701fc41, blob d2b8971f2aa12588e5ecec8509d499778a5f64e6. These are task ownership/lifecycle records, not product-source changes or acceptance. Current graph later records FIOO-013 DONE following the child merge. No runtime, provider, Notebook, DB/Dataset or VK side effect occurred in this lifecycle window.
+
+#### 3. b1fa1820-11be-4295-a1b1-65bd22592053 — STATUS_ONLY
+
+- Exact RESULT/HANDOFF Slack 1798724453.612689. No task claim, child dispatch, code/test/runtime change, registry or task-packet update occurred. Its candidate review found no independent A/B or C action passing both ownership and immediate-executability gates.
+- RKB-MAIN-009 remained the exclusive Main Notebook writer (child 7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78; task claim/CHANGE START Slack 1798723610.957499). RKB-FIOO-013 had its own live source writer (child 49dff21c-fca9-4e70-bd14-a8e66431bb6e). RKB-FIOO-010 had a separate read-only Main source-placement claim at Slack 1798723720.410069; its Launcher job c57fce4d-2a48-4462-b7e6-4aa9e8669208 was still active. RKB-EXP-004 remained blocked by the two unresolved Source Handoff operations op_abed94e43393ef49d5fd228d and op_a8d9370feaf46bffcda4d34d, with safe_to_start_new_side_effect=false, as well as the Main writer. RKB-MAIN-008 lacked an authorized registered OpenCode v2.7.0 runtime; RKB-FIOO-009 had no permitted standalone provider probe and awaited a justified natural Main cycle; RKB-OPS-002 remained at the unresolved stage boundary. No competing candidate passed both gates.
+- The active task-goal rows c57fce4d-2a48-4462-b7e6-4aa9e8669208 (sent/started; model start 13:18:17.038Z, finish UNKNOWN), 999e36ba-8b9a-4da6-aec6-94212a46ab63 (sent/started; model start 13:44:27.750Z, finish UNKNOWN), and 9210745d-102c-4fd6-8d8a-dc7ca1ec1b9d (claimed/not_started; model start UNKNOWN) remain **INCOMPLETE**. Do not poll these rows or infer their outcome. The first is the FIOO-010 read-only source discriminator; target task for the latter two is UNKNOWN from the reviewed evidence.
+
+### Decision-point reconstruction and hypotheses
+
+- **H2 / ORG-002 owner-requested follow-on:** the ae4f… selection chose the executable P0 FIOO-013 root action: create a clean isolated test workspace, run the focused regression, then deliver only the exact two accepted handler/test blobs to current main. It had high downstream relevance to both Gemini and Gemma caller tasks. The apparent higher-runtime-leverage alternative RKB-MAIN-009 failed the ownership gate because its separate Main Notebook writer was active. RKB-EXP-004 failed immediate executability due two unresolved Source Handoff safety states and Main writer serialization. RKB-MAIN-008 lacked the required registered runtime; RKB-FIOO-009 had no permitted standalone probe; FIOO-010/011 were still separate downstream DRAFT caller outcomes without an eligible provider action. Thus this is one selected executable candidate, not an observed skip of a better executable root.
+- The 2457… and b1fa… decision points likewise had no two materially different candidates both passing both gates. Their readbacks do not supply a qualifying H2 exposure. **Increment H2 counter: 0 additional qualifying multi-candidate decision points**; follow-on remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE at 0/3**. The original ORG-002 formal evaluation remains separately RESOLVED / REJECTED for its earlier sample; do not merge the two samples. No Pareto language, numeric scoring, quota, easiest-first ordering or selector prompt patch is supported.
+- **H1 / ORG-001:** no new qualifying exposure in these three windows. Per the current review directive, H1 remains **PENDING / INCONCLUSIVE at 2/3**; this increment adds 0. A prior ledger statement that marked H1 retained at 3/3 is reconciled in the issue-ledger addendum: its third counted event 478ad756-d6bd-469d-906b-6b6a4e906477 was explicitly an ownership/immediate-executability check with no competing actionable branch, not an exposure to an already-RUNNING external runtime followed by a same-window pivot. It cannot satisfy H1's stated qualifying decision rule. Keep the existing prompt correction; do not make a second edit while the required evaluation is pending.
+- **SIG-011:** remains separately retained at 3/3 under its own prior sample; no new qualifying exposure here.
+- No new systemic issue is confirmed by the present three windows. In particular, two windows with no executable alternative do not establish an instruction defect.
+
+### Metrics — this increment only
+
+- Completed, reviewable task-goal windows: **3**. PRODUCT_ADVANCE=**1**, EVIDENCE_ADVANCE=**1**, STATUS_ONLY=**1**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**, INCOMPLETE=**0 among scored windows.
+- Substantive window share: **2/3 = 66.7%**. Value-bearing delivery rate: **1/3 = 33.3%**.
+- Evidence completeness: **3/3 = 100%** for all scored outcomes; exact Launcher IDs/timestamps, Slack claim/results, task IDs, test/operation/PR/merge/blob IDs and current main readback are recorded above.
+- Task-graph movement: RKB-FIOO-013 reached DONE through the accepted two-file mainline merge. No downstream caller became READY; FIOO-010/011 remain DRAFT. No Main runtime gate, positive-corpus gate or final product acceptance was removed by these windows.
+- Waste: STATUS_ONLY **1/3**; WAIT_ONLY **0**; HANDOFF_ONLY **0**; no repeated unchanged recovery sequence, retry of unknown Source Handoff, duplicate child dispatch or dirty-checkout cleanup.
+- The three model intervals overlapped: ae4f… and 2457… overlapped for approximately 7m57s; 2457… and b1fa… overlapped for approximately 5m09s. This is concurrent window execution, not itself proof of a conflicting writer. The records show separate Main Notebook ownership, FIOO-013 source ownership and a read-only closeout; no conflicting same-file/Notebook writer is demonstrated. Exact action-level overlap between registry/packet writes and reads is **UNKNOWN** because their individual action boundaries are not present in the authorized telemetry.
+- Review-side product task claims/status/dispatch/acceptance writes=**0**; review-side product runtime/provider/SQL/DB/Dataset/VK effects=**0**; parent Goal changes=**0**; executor Goal prompt/metadata changes=**0**. No duplicate non-idempotent operation or false product acceptance was introduced by this Review.
+- Review overhead/displacement remains **UNKNOWN**; the authorized target-only Launcher view does not quantify this Review Goal's own model work or establish displacement.
+- Delivery timestamps remain **UNKNOWN**; Launcher report markers are not used as delivery proof. No model-work value is inferred from elapsed time.
+
+### Single intervention decision
+
+**TEST — continue the two independent discriminators; no executor prompt edit.** H1 remains pending at 2/3 and cannot be closed by a non-runtime ownership check. H2 follow-on remains inconclusive at 0/3 qualifying multi-candidate decision points. The next H2 deciding observation must be an exact timestamped selection where at least two materially different candidates both pass ownership and immediate-executability; record root dependencies, immediate actions, expected value/unlock, effort/confidence, then verify actual gates removed and downstream readiness. The next H1 deciding observation must actually exercise an already-RUNNING external runtime with another executable branch available, then verify same-window pivot rather than wait-only closeout. Do not conflate the samples.
+
+### Append-only record readback
+
+- README charter unchanged; no README update.
+- This Entry 0048 is appended after Entry 0047; prior Worklog bytes are preserved.
+- Issue-ledger H1/H2 reconciliation and Worklog readback hashes/commit are recorded after the writes below.
+- Current target Goal prompt remains 27,985 characters; this review made no prompt update.
