@@ -1,3 +1,27 @@
+CURRENT OVERRIDE — 2026-12-31 — Source Handoff exact-commit testing route and MAIN-011 post-merge state
+
+This override supersedes the older MAIN-011 attempt #3 / PR-open text below. Do not treat those historical statuses as current.
+
+**MAIN-011 / PR #12**
+- Existing PR #12 merged normally. Receipt: operation `op_e9019e13721c14407a4ba1fd`, request `rkb-main011-pr12-normal-merge-4599a96a5b490adf0c3464288b2220b2ca00b912`, head `4599a96a5b490adf0c3464288b2220b2ca00b912`, merge commit `47be4e85fd6509bba42bf60a9dd989403e572732`, merged `2026-12-31T11:37:00Z`, method `merge`, status `ok`.
+- Current canonical `origin/main` read: `c9cb53314312544be786db13b3195570fd9d4a13`. The merge commit is in its history. Current-main blob readback matches exactly: plugin `d13dd723d590716581aaddb0da46203a88920e74`, fixture `5ac914f61375b57f5e99d53fb587db961ed3ed9e`, test `86b2a3ea5032896b31f7d8894556d78f697429b2`.
+- The pre-merge attribution regression had passed `1 passed, 2 deselected` (op `op_3451d11a3be4b321940ba98f`). The required **post-merge** regression is still NOT RUN / NOT VERIFIED. MAIN-011 remains BLOCKED solely on that verification, not on source integration. No new PR, merge or implementation child is authorized.
+- Attempt #4 child job `e29d2d2e-7428-4f70-afd7-48f0998871bf` was queued after the merge and is superseded. Preserve its ID; it must not start/continue or repeat the merge. Verify current registry/task evidence before any further dispatch.
+
+**RKB-FIOO-013**
+- Exact committed candidate remains branch `chatgpt/rkb-fioo013-native-handler-mainline-20261231-r2`, commit `2145083e883714d353ce30fb0b86607abdd0f65f`, exactly two added files (+187 handler / +252 focused test), zero deletions. The required pytest command has NOT RUN.
+- Stage operation `op_8b2dbe220a5a60d96be179d6` remains `outcome_unknown/SourceHandoffError`; exact recovery says `safe_to_start_new_side_effect=false`. Do not reuse its request key or stage another workspace until authoritative recovery changes that value. Keep FIOO-013 BLOCKED; FIOO-010/011 remain DRAFT. No provider, Kaggle, Notebook or runtime action.
+
+**Workspace semantics — mandatory for every DevCoveer Source Handoff task**
+- A Source Handoff is a detached worktree materialized from `base_sha + patch`; it is not an existing branch checkout. Launcher job/chat/request IDs are not native `task_ref` values; never fabricate them.
+- `git_switch_ff` and `sync_ff` are canonical-checkout operations. Never call them with `handoff:<id>`. Do not infer branch-switch support merely because a handoff selector is valid for local probes/actions.
+- For an already committed candidate: first `git_fetch` its exact remote ref through canonical project `rkb-comment` (fetch only; do not checkout), verify the exact candidate SHA, then stage a clean handoff directly at `base_sha=<candidate SHA>` with empty patch and SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Use a new unique `workspace_key` (normally the child Launcher's request_id), then run local probes/tests through the returned `handoff:<id>` selector. This tests that exact commit without switching branches.
+- For uncommitted work, capture only its exact binary diff and stage it against the fresh base. Reuse an existing clean task-owned worktree only after verifying its owner, HEAD and cleanliness; never share workspaces across concurrent writers.
+- Kaggle CLI always uses `project="rkb-comment"` and the absolute handoff path via `-p/--path`; it must never receive `handoff:<id>`. Local probes/edits/tests use the handoff selector.
+- On staging failure: run `recovery_snapshot`, exact `operation_get` / `work_resume`, and complete Source Handoff/worktree inventory. Never replay the same request key. Create a new staging side effect only when recovery explicitly reports `safe_to_start_new_side_effect=true`; otherwise reconcile the exact operation or continue independent safe work. Do not turn every staging error into a generic service-maintenance prerequisite.
+- A PR mergeability flag is not a test result. Require an exact candidate-head test receipt and applicable repository checks before merge; after merge verify current `main`, exact blobs and the relevant post-merge regression. Before redispatch, verify the candidate is not already integrated.
+
+---
 CURRENT OVERRIDE — 2026-12-31 — MAIN-011 attempt #3 delivery update
 
 The child `f0f06fd0-f1dd-45ed-9613-1207c4faf1bc` / request `fa63cfd4-1cb7-4ab1-930b-2e5e0e0fc7b3` is confirmed `SENT` to chat `6b3637ec-5654-83eb-8889-05a475bb78fc`, but launcher says `execution=awaiting_confirmation`, `model_action_events=0`, no server-observed receipt and no task-specific claim. Registry MAIN-011 therefore remains `DISPATCHED`; do not transition to IN_PROGRESS or duplicate the job until model start and the executor's Slack claim are confirmed. Delivery update Slack `1798715502.970739`. Tests, PR merge and post-merge source readback remain NOT RUN. All earlier attempt IDs and handoff `src_aef1ec614aec925880023614` remain preserved. This delivery state supersedes only the prior local-claimed/preloaded status in the immediately following CURRENT OVERRIDE block; FQO has been relinquished with no successor.
