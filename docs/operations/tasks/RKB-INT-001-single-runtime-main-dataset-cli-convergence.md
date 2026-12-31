@@ -2,9 +2,10 @@
 
 **RKB-INT-001 is SUPERSEDED and retired as an active task. Do not select, claim, dispatch, reopen, revive, or use this ID as a dependency, writer-release condition, or product blocker.** This does not claim that its broad technical outcome was delivered. The owner has rejected the broad parent-task structure; its still-useful outcomes are now represented by independently valuable tasks in the one canonical `IMPLEMENTATION_TASKS.md` registry:
 
-- `RKB-MAIN-009`: one genuine OpenCode native same-turn RKB retrieval from the ordinary Main monitoring path, with actual latest-Dataset-backed passage/source/page/provenance.
-- `RKB-FIOO-005`: read-only qualification of the existing Gemini/Gemma handler, shared controller and CLI same-process topology; independent of INT-001.
-- `RKB-FIOO-010` and `RKB-FIOO-011`: separately accepted standard Gemini and hosted Gemma same-turn RKB results; no combined two-provider task.
+- `RKB-MAIN-009`: port the already accepted PG-001/006/008 Dataset→read-only PostgreSQL→persistent shared CLI component into the one Main Notebook; acceptance is Main co-location and the same three RU/DE/EN real-passage requests, not rebuilding those components.
+- `RKB-MAIN-010`: use the already accepted MAIN-004 OpenCode adapter and MAIN-008 attribution support for one genuine OpenCode native same-turn RKB retrieval from ordinary Main monitoring.
+- `RKB-FIOO-005`: DONE — read-only, source-pinned topology investigation selected H1 (Kaggle-local handler + CLI, with outbound inference/accounting through the existing remote shared controller); this is not live provider acceptance.
+- `RKB-FIOO-010` and `RKB-FIOO-011`: separately accepted standard Gemini and hosted Gemma same-turn Main results, reusing already-tested FIOO-002/003/004 client/handler/candidate-content code; no combined two-provider task.
 - Existing `RKB-EXP-004 → RKB-EXP-003 → RKB-EXP-005 → RKB-EXP-002`: Main-produced 30–50-post source sequence, corpus validation, blind labels and paired calibration. EXP-004 owns its own serialized Main writer slot; it does not wait for INT-001.
 - Existing `RKB-MAIN-008` and `RKB-FIOO-009` remain their own bounded supporting-code verification and ordinary-run provider-evidence tasks.
 
@@ -14,7 +15,7 @@ No new source, Notebook, test, Kaggle, provider, SQL, DB, Dataset, VK, PR or dep
 
 ---
 
-## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T01:51Z — Main /44 source fingerprint verified; attempt #10 returned READY
+## HISTORICAL LIFECYCLE OVERRIDE — 2026-12-31T01:51Z — Main /44 source fingerprint verified; attempt #10 returned READY
 
 This override supersedes the stale attempt #10 local-queue-only DISPATCHED state below. Preserve every prior request/job/chat ID and every previous handoff. This was a task-selector class-C read-only source-fingerprint check; it did not enter the protected Main writer workspace or start a new Main operation.
 
@@ -27,7 +28,7 @@ This override supersedes the stale attempt #10 local-queue-only DISPATCHED state
 
 ---
 
-## CURRENT DECOMPOSITION OVERRIDE — 2026-12-31T01:12Z — RKB-INT-001 remains open; Main run43/44 terminal; INT-002 NO_CHANGE
+## HISTORICAL DECOMPOSITION OVERRIDE — 2026-12-31T01:12Z — superseded by owner retirement of INT-001
 
 This current override supersedes the stale 00:37Z RUNNING/INT-002 OPEN description below. All child attempts, exact workspaces, source pins, previous lifecycle states and receipts remain preserved as historical evidence. Full cross-product task graph: [RKB Comments complete task decomposition](../RKB_COMMENTS_TASK_DECOMPOSITION_2026-12-31.md).
 
@@ -44,7 +45,7 @@ This current override supersedes the stale 00:37Z RUNNING/INT-002 OPEN descripti
 
 ---
 
-## CURRENT LIFECYCLE OVERRIDE — 2026-12-31T00:37Z — RKB-INT-001 IN_PROGRESS; Main run ACTIVE/UNKNOWN (RUNNING)
+## HISTORICAL LIFECYCLE OVERRIDE — 2026-12-31T00:37Z — RKB-INT-001 IN_PROGRESS; Main run ACTIVE/UNKNOWN (RUNNING)
 
 This addendum supersedes the earlier 00:35Z queued-only current state; preserve it below as the preceding observation.
 
