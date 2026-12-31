@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma.native-rkb-cli-tool-turn.mainline-delivery`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `BLOCKED` (2026-12-31 — no verified isolated pytest workspace)  
+**Status:** `READY` (2026-12-31 — exact candidate runner verified; current-main transplant, retest and integration remain).  
 **Role sponsor:** FIOO  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **DevCoveer project:** `rkb-comment` (must be passed explicitly; verify the returned project/repository identity).  
@@ -119,3 +119,22 @@ Recurring window/job: `10129b1a-edfc-4e5c-8bc7-535d383badba`. This was a bounded
 - No pytest command, test runner operation, PR, merge, or new Source Handoff operation was started. This does not indicate a test failure; the exact candidate regression remains NOT RUN. The original staging operation `op_8b2dbe220a5a60d96be179d6` remains outcome-unknown and this window did not repeat its recovery reads or retry its request key.
 
 **Disposition:** the GitHub Actions alternative is ruled out; it does not remove the workspace/safety gate. Keep `RKB-FIOO-013` BLOCKED. Resume only after a new authoritative recovery event/capability makes a fresh isolated Source Handoff safe; then stage an empty-patch handoff at the exact candidate SHA with a new unique workspace key and run only the packet's focused pytest.
+
+
+## Current execution — candidate runner verified (2026-12-31)
+
+Recurring task-goal window/job: `ae4f7b96-b6e1-4398-9110-7b8137c59a18`. Task-specific takeover claim posted to the canonical thread at Slack `1798723231.785059`.
+
+**Ownership and candidate selection.** The previous child `277fa7f7-ff0f-4594-95a8-28a7e2ad8eb1` is terminal `blocked` and archived; Launcher readback reports model completion `2026-12-31T11:35:37.422Z`, zero model action events and zero server receipts. Its last progress record is Slack `1798721498.152539`; no later FIOO-013 claim/result appeared through the latest thread read at `1798723042.495349`. Preserve its work record `work_f520523c8e061a7f72dcde3f`, the prior unknown staging operation and every historical handoff; none was reused or edited.
+
+**Current-main discriminator.** GitHub default `main` was `928405088f6fc767198aeadbc2a480f3d9c7d363`. The existing candidate commit `2145083e883714d353ce30fb0b86607abdd0f65f` compares as one commit ahead / 68 behind, with exactly the two authorized added paths: handler +187 and focused test +252; zero deletions. The shared merge base is `7080119415cafc57527b265c8b7f9d9b17a66cb8`. Thus the candidate passes its focused test, but must be transplanted onto the then-current `main` and retested before PR integration; do not merge its stale ancestry or PR #8.
+
+**Isolated test workspace.** Direct Ops v2 staging returned operation `op_9aba5a077624438bb0892465`, selector `handoff:src_e7cf89537c98ce5a8d5bfd4b`, base SHA `2145083e883714d353ce30fb0b86607abdd0f65f`, empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, `baseOnly=true`, `changedFiles=[]`, platform field `reused=true`. The authoritative handoff-list read at `2026-12-31T13:26:36.064418Z` showed this exact handoff present, created at Unix `1798723347`, process scan complete, inactive, clean and with zero changes. Its `git_state` at `2026-12-31T13:25:41.194644Z` confirmed detached HEAD exactly `2145083e883714d353ce30fb0b86607abdd0f65f`, no staged/unstaged/untracked paths, `clean=true`, tracked workspace digest `45198c7669976708e44dda0da8892614ae23870200cc534a1a285990a8b388a4`. No dirty canonical checkout or another task's changed handoff was touched.
+
+**Distinguishing test — PASS on the exact candidate commit.** Command:
+`pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py --disable-warnings`
+DevCoveer operation `op_7f894ae408164f0c19d5fdb3`; durable test job `job_a00b2b2216eb1491755738f1`; interpreter `/usr/bin/python3`; exit code `0`; result `5 passed in 0.40s`. Job started at `2026-12-31T13:28:24.026Z` and finished at `2026-12-31T13:28:27.828Z`. The job's same-run source readback confirms source remained clean at the same candidate HEAD, with empty tracked diff and `source_changed=false`.
+
+**Disposition.** The precise missing runner/workspace prerequisite is removed; the task is READY for its remaining source-mainline delivery. This is a candidate test PASS, not current-main test, PR, merge, live-provider, Main Notebook or product acceptance. No source code was changed in this window; changed product paths are NONE, commit/diff NONE. No provider, secret, controller, Notebook, Kaggle, DB/Dataset/SQL, VK or sibling-repository action occurred.
+
+**Next action.** One immediate desktop child must create a task-owned branch from a freshly fetched exact current `main`, transplant only the two accepted blobs listed above, rerun the same focused test on that new base, open a PR to `main`, and merge only after the normal exact-head/test checks. Then read back the merge SHA and both exact blobs from current `main`. Do not modify PR #8, use its stale ancestry, reuse this test handoff as a concurrent workspace, or infer FIOO-010/011 runtime acceptance.
