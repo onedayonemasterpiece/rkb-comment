@@ -7,7 +7,7 @@ This is **not** a fresh hosted-Gemma GenerateContent client or function-calling 
 - FIOO-003 native Gemini/Gemma CLI handler contract: RKB PR #8; exact later verified branch head `cd0c9384d60f316c5a47a7f4188ad3d590198951`; focused mock-only regression **5 passed** at operation `op_6865658b851c4b906ef0eb9c`. It already owns the bounded same-turn handler loop and one persistent CLI child.
 - PG-001/006/008 are the accepted Dataset/PG/shared-CLI component and persistent process/timing contracts. MAIN-009 ports this same data plane into the single Main Notebook.
 
-At the last recorded evidence, PR #1168 (in `events-bot-new`) and RKB PR #8 were still OPEN/UNMERGED. Recheck exact latest heads and integrate/port these reviewed source changes; do not re-implement the client, candidate-content handling, handler loop, generation budget, controller, CLI or mocks. Preserve the existing strict shared controller and zero-cost-only policy.
+The shared FIOO-002/004 provider-client source integration in events-bot-new PR #1168 is owned exclusively by RKB-FIOO-012. Verify its exact merge SHA and accepted client/test blobs in events-bot-new/main; do not independently rebase, merge, cherry-pick or copy PR #1168. The RKB PR #8 native-handler integration remains separate from this shared provider-client task; refresh its exact task-owned status before caller execution and do not duplicate its implementation. Preserve the existing strict shared controller and zero-cost-only policy.
 
 The only product gap owned here is to use the existing hosted-Gemma handler/client/controller/CLI path in the Dataset-bearing Main runtime and obtain one ordinary, strictly guarded hosted-Gemma same-turn result. No test provider call or model catalogue probe substitutes for this.
 
@@ -21,7 +21,7 @@ The only product gap owned here is to use the existing hosted-Gemma handler/clie
 **Status:** `DRAFT` — waits only for the exact existing Main topology/source pins and an available exclusive Main runtime writer.  
 **Role sponsor:** FIOO  
 **Target:** Main Kaggle kernel `154177798`; latest Dataset `zigomaro/rkb-pg-checkpoints`; existing shared RKB CLI and existing GoogleAIClient/SecretsProvider/shared-controller path.  
-**Dependencies:** RKB-FIOO-005 (Main same-process handler/CLI/controller topology, read-only qualification); RKB-FIOO-002 (structured GoogleAIClient contract); RKB-FIOO-003 (native handler mock contract); RKB-PG-001 (Dataset-direct CLI component baseline). RKB-INT-001 and combined RKB-FIOO-008 are superseded and are NOT dependencies.  
+**Dependencies:** RKB-FIOO-005 (Main same-process handler/CLI/controller topology, read-only qualification); RKB-FIOO-012 (merged FIOO-002/004 provider-client source); RKB-FIOO-002 (structured GoogleAIClient contract); RKB-FIOO-003 (native handler mock contract); RKB-PG-001 (Dataset-direct CLI component baseline). RKB-INT-001 and combined RKB-FIOO-008 are superseded and are NOT dependencies.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Owner-visible result
@@ -30,7 +30,7 @@ One ordinary hosted Gemma GenerateContent function-call turn in Main invokes the
 
 ## Required work
 
-1. Re-read latest `main` and the exact FIOO-002/003/005 source/test pins. Confirm the direct native handler, existing shared CLI, GoogleAIClient, SecretsProvider and shared controller execute in the intended Main process. No new transport, controller, limiter, MCP/HTTP/socket bridge, Dataset copy or second runtime.
+1. Re-read latest RKB `main` and exact FIOO-002/003/005 source/test pins. Verify RKB-FIOO-012's exact merge SHA and the accepted FIOO-002/004 provider-client blobs on `events-bot-new/main`; do not integrate PR #1168 again here. Confirm the existing FIOO-003 native handler and its exact task-owned integration state without modifying/reimplementing it. Confirm the direct native handler, existing shared CLI, GoogleAIClient, SecretsProvider and shared controller execute in the intended Main process. No new transport, controller, limiter, MCP/HTTP/socket bridge, Dataset copy or second runtime.
 2. Use only the existing strict shared controller. A normal `google_ai.reserve_ok` must occur before secret retrieval, mark-sent and provider send. Capture redacted reserve, call, finalize and usage/accounting events correlated to the Gemma turn and CLI invocation.
 3. Only a source/model/alias that the existing policy proves to be zero-cost and eligible may be sent. Paid inference is forbidden. If reservation fails, cost is not zero, or quota eligibility is not established by the ordinary guarded call, fail closed before provider send. Do not probe a provider outside the ordinary value-bearing cycle, use direct keys, rotate aliases, retry or fallback.
 4. Reuse the already-tested native handler and candidate-content path from FIOO-002/003/004; change it only for a demonstrated Main placement defect with a specific regression. Use an ordinary eligible Main monitoring input; do not synthesize a positive post or bypass UR-025. One Main Notebook writer at a time; create a fresh task-specific handoff from latest `main`, never reuse the protected `src_c4564d75bd084a8e02435924` handoff.
