@@ -13,6 +13,16 @@ The earlier `BLOCKED` decision conflated an unresolved old Source Handoff operat
 - **Writer boundary:** latest MAIN-009 job `a91d66f7-7640-49fb-8cb6-6223a225f702` and FIOO-010 job `6676654e-9225-4d58-93dc-03df59c3a12e` have exact Launcher `model_status=done`; older MAIN-009 attempt `26e4209a-77e9-423a-824d-8d1473c32a80` is terminal `blocked`. Handoff records Main v46 acceptance and explicit writer release by FIOO-010. The EXP-004 child must still recheck the active root and exact Main run before claiming the exclusive Notebook writer.
 - **Next:** reconcile this exact queued job until delivery; after delivery, require model start and the child's own EXP-004 claim before `IN_PROGRESS` or Notebook writes. If proven blocked/expired before delivery, preserve the attempt and follow the bounded retry rule with a new isolated workspace/request; never replay an old operation. No code change, Main push/run, provider, DB/Dataset or VK side effect has occurred. Product `goal_done=false`.
 
+
+### Parallel FIOO sponsor result — window 0c11c075-1ef4-40d1-9249-d8af619ff6fc
+
+- FIOO role was claimed at Slack `1798734402.325109` and relinquished without successor at `1798734654.158939`; no other role is transferred. The later Global Driver result `1798734414.713689` left Global Driver unheld; its >60-minute Main P0 clock was explicitly surfaced at `1798734497.949279` for the next arriving Global Driver window.
+- FIOO-013 and FIOO-014 supporting source/test deliveries remain DONE: PR #13 merge `38ec0bbd197aadef23064028075f8a27e6a91350`, handler/test blobs `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` / `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`, mock regression PASS 5/5; PR #14 merge `e6a935cac4fa3b8fea612ff7eb750b698c67ea3e`, package test PASS 5/5 on candidate and merged-main. Do not repeat unchanged suites.
+- Current canonical Main Notebook is `notebooks/main/rkb-vk-comments-monitor.ipynb`, blob `bce78a5fb68c39b1f71778196fe80459918e35c5`, eight cells. Only cell 4 references the shared `rkb_pg_search_cli.py`; no GoogleAIClient/provider package or FIOO-013 handler references are present. The Main integration gap is real and source-backed.
+- FIOO-010 remains READY and FIOO-011 remains DRAFT. Latest Main 154177798 v46 is terminal COMPLETE/RUN-READY; same-run receipt `27e4bdd459f2eb446a2bf1afb710ddd9473b0d7166446a7e2e8d4ea52fd5cfd1` has `candidate_count=0` and `new_posts_seen=0`. No natural eligible input; no normal zero-cost reservation was attempted; eligibility remains UNKNOWN. No provider send.
+- Preserved FIOO-010 selector `handoff:src_d1a1dbfc808de43ce87d514c` remains branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1` @ `02be0c4738a6b99164f56c80e26b9586446bc022`, with two unstaged doc paths and untracked Main-v46 output/readback artifacts. It was inspected read-only and not modified or cleaned.
+- No new task/decomposition is needed. The next valid runtime step is still natural input → ordinary zero-cost reservation → exact Main package/handler import → same-turn real passage and provenance evidence. No code/tests/Notebook/provider/Kaggle/DB/Dataset/VK change and no registry lifecycle transition occurred in this window; product remains OPEN / `goal_done=false`.
+
 ---
 
 
