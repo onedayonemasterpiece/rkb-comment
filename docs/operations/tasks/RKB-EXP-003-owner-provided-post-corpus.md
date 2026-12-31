@@ -9,6 +9,28 @@
 **Related tasks:** RKB-EXP-004 (producer capture), RKB-INT-001 (Main writer release), RKB-EXP-001 (three-path protocol), RKB-EXP-002 (paired execution).  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
+## Latest Main same-run audit readback — 2026-12-31T02:48Z — no source-complete corpus yet
+
+Task-selector window/job: `5f97c16d-39cc-43dd-ab20-8432ba8f41a7`; task-only claim in canonical thread `C0C8RT9JB2P/1798468236.395289`: Slack `1798685091.959669`. The FQO sponsor role-review window `2ec20563-3a40-478e-a078-6dddb2a0ee6c` relinquished at `1798685217.590399`; this task-lane action was read-only and did not take the FQO role.
+
+### Exact existing output and identity
+
+- Retrieved the already-published Main kernel output using the official DevCoveer Kaggle CLI with `project=rkb-comment`, resolved profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, argv `kernels output zigomaro/rkb-vk-comments-monitor -p /home/dev/projects/rkb-comment/.devcoveer/runtime-tmp/rkb-exp003-output-20261231`; exit 0, not timed out. This is an output download/read, not a new push, kernel run, provider request or runtime operation.
+- `run-receipt.json`: 24,988 bytes, SHA-256 `0d544adb0f048b5abcd2ac0d8e1106b829933336f3de1c2518474022665cd3e6`; exact inner `run_id=rkb-vk-monitor-20261231T003719Z`; status `complete`; `candidate_count=0`; triage summary `post_count=28`, all 28 post decisions `review`, `source_sample_count=20`. Its source SHA matches the terminal /43–/44 inner run already recorded in INT-002.
+- `triage-audit.json`: 105,058 bytes, 3,709 lines, SHA-256 `f05b7ffde13337c78d167ad45d33c8e1c9a371acf968f7a50a8dadce54f0b684`; the file hash read reported `changed_during_read=false`. The complete search scanned exactly one file / 105,058 bytes, skipped 0, completed without truncation.
+- Exact target-community owner ID `-128773382` and title `Это Кёниг` are absent from the complete audit. No full-text keys were found: `original_text`, `text_original`, `full_text`, JSON keys `"text":`, `"body":`, `"content":`. No source-native sequence/page/continuity keys were found: `sequence`, `wall_offset`, `page_offset`, `page_index`, `wall_position`, `post_index`, `captured_at`, `cursor`. The nested source samples preserve post/attachment metadata, but they do not supply a source-complete target-community sequence or original body.
+- The 28 post records are all `review`; there is no 30–50 original-post denominator for the target community and no valid continuity manifest. Therefore the latest Main product output still contributes **0/30–50 qualifying originals**. This readback does not establish a false-negative rate or a filter/model recall estimate.
+
+### Disposition and next producer
+
+Keep `RKB-EXP-003` `DRAFT / INVESTIGATION / P1`, consistent with the FQO lifecycle correction above: the absent corpus is an internal product-generated dependency, not an external owner export or access gate. This new same-run artifact check confirms that the current output cannot be validated/pinned as the required corpus; it does not make EXP-003 READY and does not change the DRAFT state of EXP-004.
+
+The next concrete producer remains `RKB-EXP-004`: after `RKB-INT-001` reaches terminal same-run Main acceptance and explicitly releases its exclusive Notebook writer, implement the existing bounded pre-filter capture in the normal Main wall path, run its 35-row distinguishing regression and one genuinely changed Main cycle, and read back the source-complete 30–50 consecutive originals plus per-original outcomes/continuity. EXP-003 then validates and pins that exact artifact/manifest; EXP-005 consumes the accepted corpus SHA.
+
+### Boundary
+
+No code or Notebook source path changed; no test was run; no new Kaggle push/run/cancel, provider call, VK/API action, SQL/DB/Dataset write, secret/controller action, PR mutation, merge, deployment or cleanup occurred. The downloaded output copy is retained at `.devcoveer/runtime-tmp/rkb-exp003-output-20261231/` in the local RKB worktree; it remains untracked and was not staged or removed. No runtime/product acceptance is claimed.
+
 ## Sponsor lifecycle correction — 2026-12-31T02:45:49Z — product-generated dependency, not external BLOCKED
 
 FQO sponsor review in recurring window `2ec20563-3a40-478e-a078-6dddb2a0ee6c` (START/TAKEOVER Slack `1798685071.265229`) determined that the prior `BLOCKED` classification was inconsistent with the repository lifecycle contract. The missing corpus is an output of the existing product producer RKB-EXP-004, which itself waits for RKB-INT-001 to finish and release the Main Notebook writer. No external permission, capability, owner export, credential or owner-only input is missing. Therefore this investigation remains `DRAFT`—not `READY`, because no source-complete corpus is currently available. Once EXP-004's real same-run artifact is read back, this task becomes executable for validation and pinning. Historical source and artifact findings below are retained unchanged.
