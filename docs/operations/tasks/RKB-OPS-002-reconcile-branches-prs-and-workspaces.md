@@ -4,7 +4,7 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — the prior Launcher attempt was blocked before any message was sent; the next action is a fresh task-specific dispatch with the corrected task-ownership boundary.  
+**Status:** DISPATCHED — fresh Launcher job queued; model execution has not yet started.  
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
@@ -125,3 +125,14 @@ Use one task-specific Launcher request ID and the existing Source Handoff route 
 - [ ] No deployment, Kaggle/provider/DB/Dataset/VK write, credential/controller change or other out-of-scope side effect occurred.
 
 A window that only inventories branches is progress, not DONE. Continue the same task from this packet until every merge-ready slice is integrated and each remaining branch/workspace has a justified disposition.
+
+
+## Fresh Launcher dispatch — 2026-12-31
+
+- request_id: `rkb-ops002-branch-reconcile-mayak-20261231-ownership-hybrid-02`
+- job_id: `75f661c0-4a39-46cc-abbc-3f1c8ee4ce56`
+- device: `desktop` / Маяк
+- created_at: `2026-12-31T10:01:36.410Z`
+- immediate receipt: `QUEUED`, `execution=not_started`, `chat_id=null`, `chat_url=null`.
+- The new prompt reads the current active Slack root `1798653918.246599` and applies task-scoped ownership: MAIN-009 owns PG-006/008, MAIN-010 owns MAIN-004/008, FIOO-010/011 own the contributions in their packets, and EXP-004 owns its Notebook change. OPS-002 may only merge accepted slices with no other packet owner; task-owned refs are recorded KEEP ACTIVE and left untouched.
+- A queued Launcher receipt is not a child task claim or project execution. Do not duplicate while this exact job remains queued/claimed/uncertain. Update the registry/packet to IN_PROGRESS only after a task-specific claim is confirmed.
