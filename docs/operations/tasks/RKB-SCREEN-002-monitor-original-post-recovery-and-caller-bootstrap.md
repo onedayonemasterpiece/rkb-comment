@@ -74,3 +74,26 @@ Stop before touching the target if the exact v48 run is not terminal, the artifa
 ## Lifecycle / integration
 
 SCREEN-002 supplies source-native input availability and recovery evidence to MAIN-010, FIOO-010/011/015 and SCREEN-001. It does not own those callers' runtime, zero-cost/controller, same-turn or model-quality acceptance. MAIN-010 and each FIOO task must independently screen the same recovered real original; SCREEN-001 alone promotes positive evidence-backed candidates. EXP-004/003/005/002 remain the separate 30–50-post benchmark path and cannot block the operational first pairs.
+
+
+## 2026-12-31 window result — terminal v48 artifact recovery
+
+**Status: BLOCKED (not DONE / not NO_CHANGE).** The official DevCoveer Kaggle CLI, project `rkb-comment`, profile `zigomaro`, successfully downloaded exact kernel output `zigomaro/rkb-vk-comments-monitor/48` (exit 0; not timed out) into task-local scratch `.devcoveer/runtime-tmp/rkb-screen-002-v48-20261231-1ec277a9`. Scratch mkdir operation: `op_8fd8a47de639fb9d0c68c23e`. No protected EXP-004 selector was opened.
+
+Same-run artifact pins were independently read using supported `file_stat` / `file_sha256`:
+- `run-receipt.json`: 30,709 B, SHA-256 `e6bb4d82004fb93dbabecb1154328715e1f0dd4d71ac0a99f87cfae2766f3063`.
+- `triage-audit.json`: 104,007 B, SHA-256 `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`.
+- `checkpoint-integrity.json`: 396 B, SHA-256 `3f27a42038e979626190700cee409d97b3e61a0c2af3d571d78c0e0656f20998`.
+- `rkb-vk-comments-monitor.log`: 24,035 B, SHA-256 `ee025b41807f191e2dd310ecde77b03db9cfbcbe36656f4d48d48cb6ba846c7c`.
+- `preview-outbox.json`: 294 B, SHA-256 `80511004104c9cf348c0b3eab81efdf40bd2899b01f5e11d3c33ef24610d1e2b`.
+- `rkb_pg_cli_search_receipt.json`: 5,122 B, SHA-256 `5300ef9887c60d5238c3fd5b769e6dc794f5fdfba975d5344e9bc327feaec46f`; `rkb_pg_cli_requests.jsonl`: 618 B, `28c3a17c5d6aad05d0fa1064ffa076341d9526aa701926ea926ad27bf20c6a23`; `rkb_pg_cli_responses.jsonl`: 14,086 B, `5236eeab3d2da471fe507e3f9f3baea8d28ca4eefd77951edfa8d9c5a58c13f4`.
+- `pg_direct_open_receipt.json`: 5,120 B, SHA-256 `105a5ace313818c3d87a913e300fbbf985d73139abd3b857b08ea26fe54480d5`.
+- Other returned source pins: `rkb_pg_cli_stderr.log` 351 B / `38c1e2d1f54d8f961e5b5719c49f4c3d1c15941d567badce5622721b6e5c4bac`; `rkb_opencode_native_tool_receipt.json` 2,655 B / `50f2d42e70d16c8548b017d68936f8d86c807ec075d88ee460a7e60fdab284b2`; `rkb_opencode_native_tool_receipts.jsonl` 0 B / `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; `rkb_pg_search_cli.py` 9,629 B / `9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7`; `opencode-model-inventory.json` 162,542 B / `be1a88ac86f3d520a24364f2e5bfcee2f3acfe48ee3889cc35916e0756f244cb`; OpenCode plugin/test/fixture exact SHA pins are recorded in the root Worklog entry dated 2026-12-31.
+
+**What is proven:** v48 receipt says `new_posts_seen=28`, `opencode_assessed=28`, `candidate_count=0`; audit has 28 post rows, all `review`; preview outbox is completed with zero candidates. Complete audit search found no `original_text`, `post_text`, or `text` field; it records post identity, permalink, attachments, prefilter and decision metadata only. Thus `candidate_count=0` is not zero acquisition, but the audit/outbox cannot supply the actual post bodies.
+
+**SQLite is not inspected:** checkpoint manifest claims output 3,194,880 B / SHA-256 `ff53586de3b6fa46b5427d5abf0668370b17259a000514c2f398b6a44ec4967b`, but neither size nor hash was independently verified. Supported `file_stat` and `file_sha256` against the task-local downloaded `vk-monitor.sqlite3` both returned `denied / secret_path` (“secret/config/database file is denied”). This is an explicit access-policy boundary. Do not retry through shell/Python/SQLite or another executor to circumvent it. Actual SQLite bytes, integrity, schema, row count and full-text availability remain UNKNOWN.
+
+Same-run PG evidence distinguishes the historic corpus: PostgreSQL 17.11, read-only transaction, TCP disabled, zero DB/Dataset mutations; shared CLI 3 queries / 3 responses / 9 real passage records, but receipt status is `partial` because `bounded_candidate_fusion_unverified`. Retrieved passages are Karl Faber, _Die Haupt- und Residenz-Stadt Königsberg in Preußen_ (1840), source ID `3b415103-a921-4008-b5d6-b0d418b06588`; this is historical RKB book evidence, not VK original-post text. OpenCode native receipt records `monitor_native_evidence_count=0` / `monitor_native_tool_calls=0`; no Gemini, Gemma or Gemini Live provider calls were made. Four-caller replay remains unproven.
+
+**Exact remaining blocker:** no policy-approved read-only artifact inspection route currently exists for this SQLite file. Continue only when such a supported route is available without bypassing the `secret_path` guard. Then verify bytes/hash/integrity and inspect the actual schema/rows. Until then, do not claim originals absent, do not create a post table/queue/extra receipt field, do not launch another Main run, and do not create an implementation follow-up before the persistence edge is demonstrated. No provider calls, VK actions, DB/Dataset writes, Main push/run/cancel, code/Notebook edits, tests, PR, merge or deployment occurred in this task.
