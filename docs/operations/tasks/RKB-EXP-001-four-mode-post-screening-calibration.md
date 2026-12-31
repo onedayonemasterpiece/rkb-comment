@@ -1,3 +1,23 @@
+## CURRENT FQO SPONSOR ACCEPTANCE — 2026-12-31T02:14:08Z — protocol task DONE; live calibration remains downstream
+
+**Lifecycle decision:** RKB-EXP-001 is **DONE for its defined INVESTIGATION deliverable**: the frozen three-caller protocol, gold-label/adjudication method, source-complete denominator acceptance contract, request accounting, measures, paired decision rule and stop criteria. This is not a claim that the live calibration ran or that any model quality was measured.
+
+**Sponsor/claim:** FQO sponsor window/job `11453551-fb39-4ca5-a36a-18f8a92ef4de`; START + task claim Slack `1798683248.525499`. Canonical default-main packet before review: blob `611e280859a2466df1e8e1bd2bb9f7fb62f0ddac`; registry before review: `3e498994b9e085edd9ba17044cab8939460f8583`.
+
+**Independent closure check against the packet's DONE criteria:**
+1. Common corpus protocol: sections 241–245 define the 30–50-post chronological slice, verified-post schema, corpus manifest, provenance and continuity requirements. Sections 343–367 make the pre-filter producer boundary, page/continuation receipts, explicit `not_exposed` treatment and complete source-window accounting testable.
+2. Gold labels/adjudication: sections 247–265 define two independent axes, derived classes, blind dual review, third adjudication and explicit `INDETERMINATE`; labels are frozen before model outputs. Separate `RKB-EXP-005` owns applying this method to the accepted corpus.
+3. Three-caller paired protocol: sections 267–283 pin equivalent inputs/instructions and output semantics for native OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent, preserve the existing three-field shared CLI contract, and require resolvable actual evidence before a POSITIVE counts.
+4. Request budget/accounting: sections 285–293 count logical post×mode cells separately from all submitted model generations, function/tool calls, CLI invocations, retries, quota rejections and unavailable outcomes; the 50-generation-per-mode ceiling includes tool continuations and is subordinate to stricter controller limits.
+5. Metrics/denominators: sections 295–317 define raw numerators/denominators for coverage, native tool success, CLI correlation, evidence return, schema validity, precision/recall/FNR, end-to-end useful-positive recall, abstention, unsupported positives, incomplete evidence, yield, conditional Precision@K, latency/usage/cost and sparse strata.
+6. Paired decision and stop rule: sections 319–326 prescribe paired post-level comparisons, exact McNemar with Holm correction, paired bootstrap interval, guardrails, no-winner outcome, stop on terminal cells or 50 submitted generations per mode, and unchanged UR-025.
+7. Implementation boundary and unknowns: section 330 records that no production-code delta is justified; sections 332–336 name both remaining product prerequisites and keep the live experiment explicitly unexecuted. Sections 339–370 supply the complete producer/decision join and acceptance equation. The follow-on producer, validation, blind-label and live-execution tasks are present in the canonical registry and their own packets (`EXP-004`, `EXP-003`, `EXP-005`, `EXP-002`).
+
+**Strongest counterargument resolved:** the older `BLOCKED` wording describes the inability to execute live paired generations while corpus/callers are missing. That is not a missing deliverable in EXP-001's own closure criteria: the actual corpus-producing work is EXP-004→EXP-003, applying the frozen protocol is EXP-005, and paired live execution is EXP-002. Closing the protocol investigation does not advance or imply acceptance of any of those downstream tasks.
+
+**Unchanged product facts:** admitted source-complete corpus remains `0/30–50`; no calibration provider/model requests were made; no precision/recall/FNR or winner is measured; live same-turn paths remain unaccepted. No code, filter, UR-025, Notebook, Kaggle, VK, DB/SQL, Dataset, controller, credential, PR, merge or deployment action was performed. No new implementation task was justified by this protocol review. Goal remains incomplete.
+
+---
 ## CURRENT OWNER CORRECTION — 2026-12-30 — corpus is a product-generated pre-filter output
 
 The latest owner directive in the active RKB Comments thread (Slack `1798639828.201149`, 2026-12-30T14:10:28Z) supersedes every lower instruction in this packet that asks the owner to supply a pre-existing gold-corpus export.
@@ -11,7 +31,7 @@ Consequences for this task and its graph:
 - Current admissible denominator remains **0/30–50** until an actual contiguous pre-filter sequence is produced and read back with native IDs, full text, permalink, timestamps, source receipt, page/cursor continuity and provenance. Do not treat the existing 4-item positive outbox, TeleMax snippets, RKB-only records or post-filter candidates as the gold sample.
 - The paired live comparison also remains dependent on INT-001 and the separately accepted OpenCode, standard Gemini and hosted Gemma same-turn paths through the existing controller. No model request is authorized by this protocol addendum.
 
-**Status interpretation:** EXP-001 remains `BLOCKED` for live paired execution only. The missing corpus is not an owner-controlled gate; it is an unfinished producer deliverable in EXP-003. The earlier packet text requiring an owner-provided export/receipt is superseded by this correction. No VK read/write, provider call/spend, SQL/DB/Dataset write, secret read, threshold change or UR-025 change is authorized or performed here.
+**Historical status interpretation (superseded by the sponsor acceptance at the top of this packet):** the prior `BLOCKED` label referred to live paired-execution readiness, now separately owned by EXP-002; it did not identify an unfinished protocol-design deliverable. The missing corpus is not an owner-controlled gate; it is an unfinished producer deliverable in EXP-003. The earlier packet text requiring an owner-provided export/receipt is superseded by this correction. No VK read/write, provider call/spend, SQL/DB/Dataset write, secret read, threshold change or UR-025 change is authorized or performed here.
 
 ---
 
@@ -26,7 +46,7 @@ The mandatory calibration paths are OpenCode native tool, standard Gemini Genera
 **Normalized problem:** The project has three required text inference paths but no shared, denominator-backed experiment that compares their ability to identify useful commentable posts on the same verified corpus.  
 **Task type:** INVESTIGATION  
 **Priority:** P1  
-**Status:** BLOCKED for live paired execution only — the three-path protocol and denominator contract are specified, but the admitted source-complete pre-filter corpus remains 0/30–50 and the required live caller paths remain unaccepted. The corpus is a product-generated output: after INT-001 releases the Main Notebook writer, EXP-004 captures the consecutive pre-filter originals and EXP-003 validates/pins the resulting artifact. No owner-supplied export is a gate. No FQO role claim or provider read is implied. 
+**Status:** DONE — the FQO sponsor accepted the complete protocol/denominator investigation deliverable against its written closure criteria. Live calibration itself remains unexecuted and is owned by downstream RKB-EXP-002 after EXP-004→EXP-003, EXP-005, INT-001 and all three live caller prerequisites. 
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role claim is implied)  
 **Related tasks:** RKB-EXP-003; RKB-FIOO-001 through RKB-FIOO-006; RKB-PIPE-001  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main
