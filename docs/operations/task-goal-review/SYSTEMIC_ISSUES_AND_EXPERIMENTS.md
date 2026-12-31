@@ -1123,3 +1123,12 @@ The window's executor claimed `RKB-MAIN-011` at Slack `1798717075.768069` (2026-
 The executor's saved prompt already contained the explicit ownership gate: verify no fresh task-specific owner/conflicting writer before claiming; park a candidate with a fresh owner. The observed failure therefore does not prove a missing instruction. The competing window acknowledged the error, and no duplicate source write, test, merge, or product side effect occurred. The strongest counterargument is an individual execution/attention or thread-reconciliation error rather than deterministic prompt ambiguity.
 
 **Decision:** keep as a single-window process signal; no prompt edit for SIG-012. Reopen if a second independent completed task-goal window claims or dispatches the same task after a fresh owner/CHANGE START in the authorized thread, or if evidence establishes a deterministic retrieval defect. Do not count this as an H1 or H2 exposure.
+
+
+### SIG-011 post-change evaluation observation — 2026-12-31T12:14Z UTC
+
+**Evaluation counter update (supersedes the 0/3 count above): 1/3 completed windows and 1/3 qualifying exposures.** The first qualifying post-change window is `4eaf301d-5102-4af5-945e-0b27b0f2f1c4`; its model started at `2026-12-31T12:08:57.164Z`, after the corrected prompt was persisted at `12:07:06.290Z`, and finished at `12:13:10.881Z`. Its exact task-goal RESULT is Slack `1798719168.825889`.
+
+This window encountered the still-unresolved earlier operation IDs and a new Main staging operation `op_04fdb8d81f7938059a55e837` with `SourceHandoffError/outcome_unknown`; no selector/workspace was returned. It explicitly preserved the current owner boundary and reported **no repeated status polling or request-key replay**. The first read of the new operation is permitted by the changed rule; the old already-reconciled IDs were carried forward without another unchanged recovery sequence. No retry, duplicate side effect, child dispatch, code/test/merge, or product gate removal occurred. This is one conforming decision exposure, not proof of improvement or a reason to close the experiment.
+
+Continue until at least three completed post-change windows and three qualifying exposures are observed. Retain the change only if the no-reread behavior persists without suppressing genuinely new recovery/owner evidence or creating unsafe retries / false terminal claims. If qualifying exposures do not occur, mark INCONCLUSIVE. No second prompt change is authorized by this one observation.
