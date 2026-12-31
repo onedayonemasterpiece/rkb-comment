@@ -1,4 +1,4 @@
-## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — one task per live caller
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of the retired INT-001 and single-registry atomic split — one task per live caller
 
 The paired calibration task is an experiment on the same validated corpus, not an integration parent. It begins only after the corpus/label artefacts are pinned, the accepted PG Lab data plane has been ported into Main by MAIN-009, and each independent caller task has already proved its own same-turn return. MAIN-010, FIOO-010 and FIOO-011 remain separate caller deliverables and their receipts must not be collapsed into a combined acceptance. This task does not dispatch, repair or hold those caller implementations.
 
@@ -22,7 +22,7 @@ Choose the production post-screening route using paired evidence about candidate
 - EXP-004 has produced the pre-filter sequence through the ordinary Main source acquisition path, and EXP-003 has independently validated/pinned its 30–50 consecutive original records, source-native continuity and complete later-decision join. A smaller corpus is allowed only when justified by the exact source's available consecutive sequence; an owner-supplied export is not a prerequisite.
 - EXP-001's common protocol, admission rules, blind-review/adjudication method, paired request accounting, denominators and stop rules are frozen. EXP-005 has applied that method to the exact EXP-003-validated corpus SHA and sequence manifest; the two original blind labels per post, adjudication records, derived gold classes and complete denominator reconciliation are frozen and independently read back before any live calls.
 - MAIN-009 has ported the already-accepted latest Dataset-backed read-only PostgreSQL/shared-CLI data plane into Main kernel `154177798` (the default target; no owner kernel vote is pending).
-- MAIN-010 OpenCode native tool, FIOO-010 standard Gemini GenerateContent and FIOO-011 hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma use the existing shared controller; its stricter configured policy always overrides the proposed ceiling. FIOO-010 and FIOO-011 own the separate Gemini/Gemma live proof; it can advance in parallel with corpus capture once INT-001's Main runtime is accepted.
+- MAIN-010 OpenCode native tool, FIOO-010 standard Gemini GenerateContent and FIOO-011 hosted Gemma GenerateContent each have accepted real same-turn Dataset-backed calls through the same shared CLI in Main `154177798`. Gemini/Gemma use the existing shared controller; its stricter configured policy always overrides the proposed ceiling. FIOO-010 and FIOO-011 own the separate Gemini/Gemma live proof; once MAIN-009 has ported the Main data plane, they can advance in parallel with corpus capture. No umbrella parent or shared writer-release gate is required.
 - The validated corpus artifact and its source/continuity receipt have an explicit supported input path into the selected runtime. Use that single-runtime input path; no Main→PG-Lab handoff, PIPE-002 or cross-kernel transport is a dependency.
 
 ## Execution and Kaggle debugging
@@ -37,7 +37,7 @@ All three required modes are compared on the same 30–50 verified posts (or few
 
 ## Closure
 
-DONE only with paired live results, complete denominators, false-negative review and a defensible selection rule. This task does not select or mutate the final kernel; INT-000 established Main `154177798` as the default and INT-001 owns its integration. No cross-kernel bridge, second runtime or transport may be introduced.
+DONE only with paired live results, complete denominators, false-negative review and a defensible selection rule. This task does not select or mutate the final kernel; INT-000 established Main `154177798` as the default, MAIN-009 owns its data-plane port and each caller task owns its own turn acceptance. No cross-kernel bridge, second runtime or transport may be introduced.
 
 
 ## 2026-12-30 — gold-label producer ownership
