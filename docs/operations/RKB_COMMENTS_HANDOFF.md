@@ -15,7 +15,15 @@ CURRENT OVERRIDE — 2026-12-31 — Global Driver MAIN-009 active; preserve the 
 - **Next:** preserve the child's sole writer ownership; require substantive progress/heartbeat within the 4-minute target and no more than 5 minutes. Independently validate the exact candidate/test/run/output receipts when delivered. Product goal stays enabled and `goal_done=false`.
 
 
-**PREVIOUS WINDOW STATE — 2026-12-31 — recurring window/job 6dba93f6-cd58-4e7f-8f66-9f60a5b7865d**
+**## LATEST READBACK UPDATE — 2026-12-31T13:35:30Z
+
+- Fresh child-job status still reports `sent / model_status=started / execution=started` with no model-action events or server-observed receipts at that exact Launcher read. However, the task-specific claim remains live because the exact task-owned handoff shows newer, successful read-only Direct Ops activity.
+- Read-only `project_probe` against `handoff:src_7282ae4aca3067193a6dd12e` observed at `2026-12-31T13:35:28.545276Z`: detached HEAD exactly `4c1219e6402bcf512ee918f587cf1ac669094a98`; no staged or unstaged paths; one untracked artifact `rkb-vk-comments-monitor.ipynb`; tracked workspace digest remains `5d1c8995959947316937f2e39b8f8161c61276cd2403ee99ef301a55bceafa17`; scan complete. Preserve the untracked Notebook; sponsor did not read/write/cleanup it.
+- Exact recent workspace receipts include successful `file_list` `6d08eb79de9db81bd333023b` at `13:33:42.471248Z` and `file_sha256` `db0d67066104952658cf88ef` at `13:34:45.903455Z`, plus fresh `instructions` reads. The latest operation is under one minute old at inspection; the writer therefore retains ownership. No takeover or duplicate child.
+- Fresh official Kaggle status read used `project=rkb-comment`; the returned `profile/user=zigomaro`, `cwd=/home/dev/projects/rkb-comment`, exit 0, and `KernelWorkerStatus.COMPLETE`. Main 154177798 is not ACTIVE/UNKNOWN. It is not RUN-READY yet because no changed and tested Notebook candidate/launch-intent exists; no-op push/run remains prohibited. Classification: `BLOCKED / not RUN-READY` pending the child’s inspected source, smallest wiring regression and tested changed artifact.
+- New Global Driver heartbeat posted at Slack `1798724149.361879`. The next action remains observe the exact child handoff, review its candidate/test receipts, then coordinate a genuinely changed official Main push/run and same-run RU/DE/EN readback only after checks pass.
+
+PREVIOUS WINDOW STATE — 2026-12-31 — recurring window/job 6dba93f6-cd58-4e7f-8f66-9f60a5b7865d**
 
 - TASK mode; Global Driver only, claimed in Slack at 1798722394.609589. PG Steward, FIOO and FQO were independently observed relinquished and not taken. The previous Main-009 child 26e4209a-77e9-423a-824d-8d1473c32a80 is terminal blocked; its old handoff src_68bd3f364c933be62ff20e15 remains preserved.
 - Main 154177798 last known inner run rkb-vk-monitor-20261231T003719Z is terminal COMPLETE; Dataset PostgreSQL 17.11 read-only worked (83 inventory rows, zero DB/Dataset mutations), but 0 planned RKB queries, 0 CLI searches, 0 native calls and 0 candidates. Main value-bearing acceptance remains open.
