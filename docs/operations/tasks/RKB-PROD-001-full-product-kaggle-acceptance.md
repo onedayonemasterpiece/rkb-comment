@@ -9,7 +9,7 @@ Acceptance is two consecutive normal cycles in the single Main runtime over the 
 # RKB-PROD-001 — Final end-to-end RKB Comments product acceptance
 
 **Task ID:** RKB-PROD-001  
-**Problem Key:** product.monitor-to-positive-candidate-registry  
+**Problem Key:** product.autonomous-historical-comment-pipeline  
 **Task type:** RUNTIME_DELIVERY / P0  
 **Status:** DRAFT — final acceptance gate; not dispatchable until upstream dependencies and operational evidence are accepted.  
 **Role sponsor:** Global Driver / Product Value Owner  
