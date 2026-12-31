@@ -7645,3 +7645,11 @@ The first CURRENT OVERRIDE was corrected for exact parent attribution and curren
   - Decomposition `RKB_COMMENTS_TASK_DECOMPOSITION_2026-12-31.md`: commit `f1e4e1aa10ff405ee4a8ca2bb0f3217de4d4053a`, blob `068cdf392d5db71f59694cec084151ba3342f4df`; inventory row and lifecycle warning corrected.
   - Product Completion Plan: commit `f7fe6226cb22a867eb02b417bbbf19ca62000236`, blob `b3c6ea2b2947096834283716fbe01886daa4c45d`; EXP-003 is DRAFT and EXP-001 is DONE for protocol only, with live corpus/labels/calibration still downstream.
 - This is a task-lifecycle/documentation reconciliation, not runtime/product acceptance: no code or test changed; tests NOT RUN. No Launcher child was created (INVESTIGATION/ROLE REVIEW, not implementation). No Main/PG Notebook/kernel, Kaggle push/run, provider, secrets/controller, SQL/DB/Dataset, VK, PR/merge/deployment or cleanup action occurred. UNKNOWNs remain: exact Main Notebook candidate→provider operation/inner-run correlation; authentic normal monitor-turn OpenCode same-turn retrieval; FIOO-009 provider/egress root cause; corpus 0/30–50; OpenCode callback runtime; Gemini/Gemma live same-turn calls. `goal_done=false`.
+
+
+## 2026-12-31T02:47:38Z — FQO role-release readback correction
+
+- Following the RESULT/relinquish Slack `1798685217.590399`, the current role audit was refreshed in canonical `main` to avoid leaving stale FQO relinquish evidence at the top of the registry/decomposition. All four roles are unheld after their independent releases; this is a readback synchronization only and does not change task ownership or status.
+- Registry role-audit refresh: commit `fcf8a3e27db5dc3e2a887411d391e18238b8bac6`, blob `837f131b9f93c7d33b74a53eaa786016a16b0c6f`; exact current role claim/relinquish line fetched back.
+- Decomposition FQO role row refresh: commit `2a45ae2bcc56e1b0d124d81fbc0205cf55b1e784`, blob `cf3257e458e3d43708759a2c71950aaf7bd7df5e`; exact current START/result/relinquish and unheld state fetched back.
+- No new product, source, test, Kaggle, provider, database, Dataset or VK action. `goal_done=false`.
