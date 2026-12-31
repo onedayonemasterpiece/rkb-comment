@@ -3,14 +3,18 @@
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `READY` — the prior keyed Source Handoff attempt remains attempt-level `outcome_unknown`; preserve it and never replay its request key. It does not freeze the task or unrelated work. A separate isolated workspace attempt with a new request/workspace identity may proceed from a freshly fetched current `main`; the aggregate `safe_to_start_new_side_effect=false` value is not a task-wide admission gate. The earlier attempt had no child dispatch, so the new workspace will have its own explicit selector and one writer.  
+**Status:** `IN_PROGRESS` — the prior keyed Source Handoff attempt remains attempt-level `outcome_unknown`; preserve it and never replay its request key. It does not freeze the task or unrelated work. A separate isolated workspace attempt with a new request/workspace identity may proceed from a freshly fetched current `main`; the aggregate `safe_to_start_new_side_effect=false` value is not a task-wide admission gate. The earlier attempt had no child dispatch, so the new workspace will have its own explicit selector and one writer.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 
-## CURRENT READY PRECHECK — 2026-12-31
+## CURRENT EXECUTION — 2026-12-31
+
+The task-specific executor claim is confirmed in the canonical Slack thread at `1798723610.957499` for Launcher job `7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78`, chat `6b365597-10bc-83eb-b03a-a3937c2db276`, request/workspace key `rkb-main009-port-mayak-20261231-1513-6dba93f6-r2`, exact selector `handoff:src_7282ae4aca3067193a6dd12e`, base `4c1219e6402bcf512ee918f587cf1ac669094a98`. This executor owns the single Main Notebook writer. Global Driver sponsor window `0aaf65ff-1ee1-43a3-b3f7-46912968bb6e` handles disjoint driver/lifecycle oversight and does not enter the writer workspace. Launcher readback remains `sent / model_status=started / execution=started`; no implementation or product acceptance is inferred from model start alone. All acceptance criteria below remain unchanged.
+
+## HISTORICAL READY PRECHECK — 2026-12-31
 
 The prior DRAFT gates are satisfied; this is READY for one implementation executor. This is a task-local readiness update, not product acceptance.
 
