@@ -2227,3 +2227,18 @@ Additional unscored rows: `73e7ddc8-ed94-4b51-a50f-cbe2dc4fb05b` was model-start
 - README charter unchanged. Issue ledger records H2 revalidation, ORG-004 exposure 2/3, SIG-005 addition and SIG-006 signal.
 - Source pins before review-document writes: canonical main HEAD `a9333b11dd6a335f74d984a1315275d17659a9c3`; registry blob `2182dd970b67a309b7f67f55510f39ad6e0b02c1`; Product Completion Plan blob `87c467ac05450cf813bab136b5ed3120d2c62e2f`; README blob `290a7b8b62570604fae679c46802d9a60d72f52a`. Issue-ledger update commit/blob `56bbd08598fdd2857eed4eff7eeac4c186f006c5` / `63c6f16fe193f409b79bdaefb7925d45434081e7`. Worklog source blob before append: `ffe5efd0c45fa1e324e2436799d42e851942f4a2`; this entry is appended only, preserving Entries 0001–0030 byte-for-byte.
 - Next Slack watermark: `1798681025.488459`; next incremental read starts at `1798681025.488460`. Review Goal remains enabled; `goal_done=false`.
+
+
+### Timestamp and timing supplement to Entry 0031 — Launcher field completeness
+
+The activity schema exposed `scheduled_at`, `created_at`, `claimed_at`, `reported_at`, `model_started_at`, and `model_finished_at`; it exposed **no separate `delivered_at` field**. Therefore delivery time is **UNKNOWN** for each reviewed job. The exact `reported_at` marker is recorded separately below; it is not silently relabelled as delivery.
+
+| Job | `reported_at` | `browser_action_ms` | `model_work_ms` | `elapsed_ms` | Note |
+|---|---|---:|---:|---:|---|
+| `4834801c-08ce-497e-97b1-66b464b898bb` | `01:04:13.782Z` | 483111 | 450800 | 961173 | Terminal task-window values. |
+| `1dad4bd3-2cd9-4f60-897a-3867d585c358` | `01:12:52.698Z` | 465547 | 490392 | 987690 | Terminal task-window values. |
+| `4647480f-a3d9-4343-96bb-3e622537e182` | `01:13:41.391Z` | 37987 | 470572 | 516427 | Launcher/model complete, but task result/readback absent; remains unreviewable. |
+| `429c689b-c2bb-4a8a-b18b-fd9cc5850adb` | `01:22:48.208Z` | 522866 | 673563 | 1216236 | Terminal task-window values. |
+| `cd017c3d-5788-402b-a82a-d0d7ad9b62f3` | `01:31:24.020Z` | 491046 | 308286 | 815715 | These are the `01:36:38.354Z` activity-snapshot counters, taken before the exact terminal readback at `01:37:12.366Z`; final timing totals are UNKNOWN. |
+
+The five jobs' `status/model_status/execution` at the bounded activity snapshot were respectively `sent/done/done`, `sent/done/done`, `sent/done/done`, `sent/done/done`, and `sent/started/started`; the final `cd017c3d…` terminal readback established `done/done`. Exact model-start and model-finish times remain those in the Entry 0031 table. No model-work duration is inferred from elapsed time.
