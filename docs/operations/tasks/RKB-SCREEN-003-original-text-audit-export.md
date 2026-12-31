@@ -4,7 +4,7 @@
 **Problem Key:** screening.monitor.original-text-export  
 **Task type:** NOTEBOOK_CODE / P0  
 **Priority:** P0  
-**Status:** DRAFT — the target Main Notebook is part of the protected, dirty RKB-EXP-004 writer workspace. Do not claim, stage, dispatch or edit this task until that exact writer is explicitly released and the current-main source is revalidated. This is workspace serialization, not a dependency on EXP-004 benchmark acceptance.  
+**Status:** READY — the former EXP-004 fallback child is terminal (`model_status=done / execution=done`, last report `2026-12-31T19:21:29.338Z`), had no executor-owned task claim or action/server receipts, and its last substantive task evidence is older than five minutes. Its parent readback scope closed at Slack `1798747076.303429`. Main 154177798 is terminal COMPLETE on v48 (`rkb-vk-monitor-20261231T192404Z`). Read-only handoff inventory confirms the old EXP-004 handoff is inactive with process scan complete but retains 57 unique changes and `cleanupSafe=false`; it remains untouched. Under the five-minute ownership rule, no current Main Notebook writer or same-kernel operation remains. This releases the resource slot only; do not enter or reuse the old handoff and do not infer EXP-004 benchmark acceptance.  
 **Role sponsor:** Global Driver; FQO quality review  
 **Dependencies:** Existing accepted Main monitor/crawler source-acquisition baseline. This task is an upstream producer for RKB-SCREEN-002 and the four independent callers; it does not depend on the 30–50-post EXP-004 benchmark.  
 **Downstream consumers:** RKB-SCREEN-002, RKB-MAIN-010, RKB-FIOO-010, RKB-FIOO-011, RKB-FIOO-015 and RKB-SCREEN-001.  
@@ -74,3 +74,12 @@ Before requesting review, report net production lines (+/−) against the +1 bud
 ## Closure
 
 DONE only after the distinguishing test, the changed Notebook, official Main Kaggle run, terminal same-run audit readback, and all acceptance checks above pass. A local test, task dispatch, source inspection or prior v48 receipt is not acceptance.
+
+
+## 2026-12-31 window result — exclusive Main writer slot reconciled
+
+- Current recurring window/job: `d612f3c0-e889-4390-92d9-585a45db4c64`; Global Driver role START Slack `1798748571.829219`; SCREEN-003 task claim Slack `1798748643.861909`.
+- Fresh DevCoveer remote-main read: `77f170e1195a8c4b95e2bde662b92880c444ece7`; canonical Notebook blob `bce78a5fb68c39b1f71778196fe80459918e35c5`; task index blob before this lifecycle update `0b83b086fce03ba8ac5fe004d5e9b89ffdbb3af2`.
+- Exact old Main operation disposition: Launcher child `4282cf82-a125-4191-b9d4-087007fbb501` terminal at `2026-12-31T19:21:29.338Z`, 0 model-action events / 0 server-observed receipts, no task-specific `[TASK CLAIM RKB-EXP-004]`; Main official status read using `kaggle_cli(project=rkb-comment)`, profile `zigomaro`, exit 0 = `KernelWorkerStatus.COMPLETE`.
+- Old EXP-004 saved workspace metadata only: `src_14d45bf1d24bf8e332c8aadc`, inactive, process scan complete, 57 unique changes, `cleanupSafe=false`. It was not opened, compared, cleaned, reset, restaged or shared. The separate current SCREEN-002 claim is read-only and does not overlap this Notebook write.
+- Transition: DRAFT → READY based on stale-claim expiration plus exact terminal side-effect reconciliation. No source or Notebook edits yet. Next: stage one new clean exact-main handoff under stable Task ID RKB-SCREEN-003, claim its Launcher cell with a unique request ID, and immediately dispatch one desktop implementation child.
