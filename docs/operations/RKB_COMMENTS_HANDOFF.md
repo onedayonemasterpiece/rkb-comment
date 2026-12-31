@@ -14,6 +14,18 @@ The core RKB product is already decomposed into independent, accepted-output tas
 
 Detailed evidence and exact IDs are appended to `RKB_COMMENTS_WORKLOG.md`; prior attempts and handoffs remain preserved.
 
+
+## Latest Global Driver result — exact Main and Source Handoff reconciliation
+
+Slack START: `1798733559.439499`; recurring window/job `0c11c075-1ef4-40d1-9249-d8af619ff6fc`. This is a read-only runtime/workspace reconciliation, not product acceptance.
+
+- Official Kaggle CLI read of Main kernel `154177798` returned exit 0 / `KernelWorkerStatus.COMPLETE`. Main is RUN-READY, but v46's same-run receipt `27e4bdd459f2eb446a2bf1afb710ddd9473b0d7166446a7e2e8d4ea52fd5cfd1` has `candidate_count=0`, `new_posts_seen=0`, `opencode_assessed=0`, `high_confidence_gate_passed=0`. No tested changed Notebook candidate or ordinary value-bearing input was present; no no-op push/run.
+- Exact recovery for EXP-004 / OPS-002: `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` remain `outcome_unknown / SourceHandoffError`; full operation results contain no selector or verified rollback. The latter remains task attribution UNKNOWN. Snapshot also records separate FIOO-010 invalid-input op `op_8919245dc1e2160969e578cb`; it is not replayed.
+- Native `source_handoff_list`: complete 30/30, one cleanup-safe; `worktree_list`: incomplete. Existing unkeyed `src_9658f7194e6db9f2af4b14ab` has 3 unique changes and cannot be assigned to either unknown operation. No workspace was entered, staged, cleaned, or reassigned.
+- `RKB-EXP-004` remains BLOCKED; `RKB-FIOO-010` remains READY pending natural eligible input and normal zero-cost controller reservation; no registry lifecycle change. No provider, code, Notebook, SQL/DB/Dataset/VK, PR/merge or deployment side effect. Product remains OPEN / `goal_done=false`.
+
+**Next discriminator:** authoritative native reconciliation must associate each uncertain stage operation with a terminal outcome and exact handoff selector, or prove no residual workspace/rollback. Do not retry or infer ownership. Independently, Main may run only for a genuinely changed/tested Notebook and value-bearing input.
+
 ---
 
 CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-010 executor result; task returned READY
