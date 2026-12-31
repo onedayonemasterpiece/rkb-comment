@@ -41,7 +41,7 @@ MAIN-011 owns only post-merge regression/readback. MAIN-010 remains the consumer
    - fetch current `origin/main` through canonical project `rkb-comment` (fetch only; do not switch checkout);
    - verify exact current SHA and the three blobs above;
    - stage a clean Source Handoff at that exact main SHA with an empty patch and its exact empty-byte SHA-256, then run local tests using only the returned `handoff:<id>` selector.
-   - never call `git_switch_ff` or `sync_ff` against a handoff selector; those operations are canonical-checkout-only.
+   - never call `git_switch_ff` against a handoff selector; those operations are canonical-checkout-only.
 4. Run exactly:
    `pytest tests/opencode/test_rkb_search_plugin_v2.py -k exact_tool_turn_model_attribution_without_provider_request -v`
    Capture interpreter, exit code, test count, duration and the exact operation/job receipt. No provider/model request.
