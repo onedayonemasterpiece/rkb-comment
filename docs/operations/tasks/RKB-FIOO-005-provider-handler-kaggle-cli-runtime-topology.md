@@ -8,6 +8,9 @@ The investigation may inspect current `main` source and already accepted PG-001/
 
 FIOO-005 supports two distinct runtime-delivery tasks: `RKB-FIOO-010` (standard Gemini) and `RKB-FIOO-011` (hosted Gemma). Their acceptance receipts are separate and do not depend on OpenCode completion or an INT-001 parent. The canonical registry alone carries current status/dependencies/selection.
 
+## CURRENT OWNER CORRECTION — sibling implementation is reference, not deployment proof
+
+The `events-bot-new` GoogleAIClient / SecretsProvider / limiter sources cited below establish a working sibling-application pattern only. They are useful read-only API/design references; they do not prove that the same package/module is installed, importable or configured in the RKB Comments Main kernel. The exact RKB Main import/package delivery remains UNKNOWN until read from the RKB-owned runtime/source. FIOO-010/011 must establish that path before any provider send. The required product handler and CLI remain RKB-owned components in `rkb-comment`.
 ## Reuse map — accepted components; not greenfield work
 
 FIOO-005's completed source-topology decision uses these accepted component results as inputs. Do not assign new component-development work for them:
