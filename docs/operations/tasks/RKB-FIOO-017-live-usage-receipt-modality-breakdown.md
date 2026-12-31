@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.final-usage-receipt  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** READY — exact source/test change is independently executable; no Main Notebook or provider operation is required.  
+**Status:** DONE — source/test acceptance merged to canonical main at dce7452cca2d150bd01a9c88443b8666c829e5b9; exact-head focused regression passed (2 tests). Live controller/runtime/cost acceptance remains the separate FIOO-015 task.  
 **Role sponsor:** FIOO  
 **Dependencies:** RKB-FIOO-016 (accepted Mainline Live handler/test); RKB-EXP-007 (accepted Live caller receipt schema).  
 **Consumer:** RKB-FIOO-015 (real Main/controller/Live acceptance).  
@@ -100,3 +100,15 @@ The PR description must also report net production LOC against budget, what was 
 - The existing decision and exact CLI evidence validation remain unchanged.
 - The child integrates the accepted change into canonical RKB `main` and records merge SHA and fetched-back blobs.
 - This task's DONE scope is only the usage receipt producer. FIOO-015 still must independently prove that the existing shared controller authorizes the selected Live route and accounts for complete modality/time cost, then obtain one natural Main/Dataset-backed same-turn result. No Live production acceptance is inferred from this task.
+
+
+## Completion record — 2026-12-31
+
+- Executor claim and CHANGE START: active Slack thread C0C8RT9JB2P / 1798468236.395289, message 1798744082.602039; task-only scope, no FIOO role or Main/provider/Kaggle/DB/Dataset/SQL/VK scope.
+- Launcher attempt: request rkb-fioo017-live-usage-20261231T1850Z-142f01fa, job c2a5ba08-0a26-4cbe-9203-71320f649636; model finished 2026-12-31T19:13:22.572Z. Prior attempt rkb-fioo017-live-usage-20261231T1819Z-4ef0f8b1 / job 4f51408e-9fef-4d0a-aacf-5aa1cdf766b6 remains preserved as expired/unconfirmed.
+- Exact selector: handoff:src_f9501099524cf2e78800f8e8, base 58fb501b25f9350b14e4fc620204fa18bd02e39c; executor reports final selector clean.
+- PR #17 head e3afefa971d3d3bec7a26440bf689e8c455fbc4d; merged commit dce7452cca2d150bd01a9c88443b8666c829e5b9. Default-main fetched-back blobs: handler f551e0dbd278ebd560f937aebd0b316352faf51f; test 7a2d23885204cd8131314788d7d19b44e90497bd.
+- Diff: only the two packet paths; handler 41 additions / 1 deletion (net +40), test 38 additions / 2 deletions (net +36); no new file or dependency.
+- Exact-head command: pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider; PR exact-head receipt reports 2 passed in 0.09s.
+- Verification boundary: PR #17 is merged and exact source/test bytes are on current default main. PR review submissions = 0; workflow runs/check-runs = 0; commit status has no status contexts and is pending; repository rulesets list is empty; branch-protection read returned 403 Resource not accessible by integration. Therefore required-check policy is UNKNOWN, not PASS. This task's source/test acceptance is DONE; do not infer Live controller eligibility, complete billing, provider success, same-turn Main retrieval or product acceptance.
+- Runtime side effects: provider calls 0; Main/Kaggle pushes/runs 0; SQL/DB/Dataset writes 0; VK reads/writes 0.
