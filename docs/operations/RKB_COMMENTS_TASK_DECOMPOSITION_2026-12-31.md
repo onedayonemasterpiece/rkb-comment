@@ -3,7 +3,11 @@
 **Snapshot:** 2026-12-31, evidence cut 02:14:08Z  
 **Canonical repository/ref:** onedayonemasterpiece/rkb-comment / main  
 **Main snapshot commit:** 4d062fe6a1e941f1638cd0ad558eafa585e612a6  
-**Active coordination root:** Slack C0C8RT9JB2P / 1798653918.246599
+**Active coordination root:** Slack C0C8RT9JB2P / 1798468236.395289
+
+## Current lifecycle correction — 2026-12-31T02:45Z — FQO sponsor review
+
+RKB-EXP-003 is **DRAFT**, not BLOCKED: its missing 30–50-post corpus is a product-generated output owned by EXP-004 after INT-001's Main Notebook writer is released. No external authority/capability or owner export is missing; the corpus remains 0/30–50, so EXP-003 is not READY yet. EXP-001 is DONE for its frozen protocol deliverable; this does not imply live corpus, labels, paired calibration or product acceptance. FQO START/TAKEOVER was posted in active Slack root at `1798685071.265229` (window `2ec20563-3a40-478e-a078-6dddb2a0ee6c`). Historical evidence and attempt records remain intact.
 
 This document is the consolidated navigation map for the entire product graph. It does not replace the canonical task registry, task packets, Handoff, append-only Worklog or Slack ownership receipts. It adds no scheduler, registry, queue, lease, service or other coordination infrastructure.
 
@@ -120,7 +124,7 @@ Core critical path: INT-001/Main release → OpenCode real same-turn call + FIOO
 | RKB-FIOO-006 | DONE | FIOO | Gemini Live optional architecture investigation. Not required core text caller. |
 | RKB-OPS-001 | DONE | Global Driver | Launcher scoped source-handoff execution support is accepted; no repeated coordination infrastructure. |
 | RKB-EXP-001 | DONE (protocol) | FQO | Frozen three-caller protocol, blind gold-label method, pre-filter denominator/continuity contract, generation accounting, paired statistics, metrics/guardrails and stop rule sponsor-accepted. Live corpus and paired execution remain downstream in EXP-004→EXP-003→EXP-005 and EXP-002; no live quality result is claimed. |
-| RKB-EXP-003 | BLOCKED (registry) | FQO | Validate/pin pre-filter 30–50 consecutive originals and source-native cursor/page continuity. Current denominator 0/30–50; owner-export requirement is superseded. Depends on EXP-004. |
+| RKB-EXP-003 | DRAFT | FQO | Validate/pin 30–50 consecutive originals and source-native cursor/page continuity from EXP-004's Main-produced artifact after INT-001 releases its writer. Current denominator 0/30–50; no owner export or external authorization is required. |
 | RKB-EXP-004 | DRAFT | FQO | Main Notebook capture source-complete pre-filter sequence, using EXP-006 fixture. Only after INT-001 terminal acceptance releases Main writer. |
 | RKB-EXP-006 | DONE | FQO | 35 synthetic row fixture + test accepted. Supporting test fixture only, not a real corpus or producer capture. |
 | RKB-EXP-005 | DRAFT | FQO | Two blind labels per original on the validated EXP-003 corpus; third adjudicator for disagreements; SHA-pin artifact to corpus/manifest; independent readback. No provider calls. |
@@ -182,7 +186,7 @@ A role may be taken only after the prior holder's explicit release or sufficient
 ## 9. Status/lifecycle reconciliation warnings
 
 - Registry's first CURRENT OWNER DECOMPOSITION override and INT-001 packet's first CURRENT DECOMPOSITION override still show stale Main RUNNING / INT-002 OPEN. Newer Handoff + Worklog + task row show Main COMPLETE and INT-002 NO_CHANGE. Next canonical edit must replace only the first/current override and keep stale text further down as historical chronology.
-- Registry rows set FIOO-005, EXP-001 and EXP-003 to BLOCKED, but their packets describe product-generated dependencies (INT-001 release, corpus capture, live callers) rather than an external permission boundary. AGENTS.md reserves task-level BLOCKED for an actual external authority/capability boundary after supported routes are checked. Do not silently change a status: FIOO/FQO sponsors should explicitly reconcile whether these become READY/DRAFT/IN_PROGRESS at the next owner review. VK-001 remains a genuine external capability/authorization boundary.
+- Lifecycle reconciliation: FQO sponsor review moved EXP-003 from BLOCKED to DRAFT because its corpus is produced by EXP-004 after INT-001 writer release; no external permission/capability or owner export is missing. EXP-001 is DONE for its frozen protocol deliverable; live corpus/labels/paired execution remain downstream. FIOO-005 remains in FIOO sponsor scope and was not changed in this FQO-only review. VK-001 remains a genuine external capability/authorization boundary.
 - The latest FIOO-009 run43/44 ledger is appended in its packet commit 4d062fe...; canonical Worklog/Handoff should link to it so the same exact sample is not copied/queried again.
 - The local default checkout is not current main: branch chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229, HEAD fade449786267f5f3a89d6b2dc627755f3076991, with many pre-existing untracked readback artifacts. Do not reset, clean or use it as task registry authority. Canonical task records are GitHub main.
 - Current INT-001 workspaces, older child attempts and all inactive handoffs contain unique files; preserve. src_7c3d801... is the selected clean MAIN-008 verification handoff; src_c4564d75... is an inactive but unique-change Main integration handoff, not safe to delete. The complete handoff inventory at evidence cut counted 21 workspaces, of which only 2 were reported cleanup-safe. This decomposition does not authorize cleanup.
