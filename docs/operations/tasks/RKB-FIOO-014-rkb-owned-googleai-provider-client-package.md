@@ -3,11 +3,13 @@
 **Task ID:** RKB-FIOO-014  
 **Problem Key:** inference.googleai.structured-client.rkb-owned-package-source-delivery  
 **Task type / priority:** SUPPORTING_CODE / P0  
-**Status:** READY  
+**Status:** DISPATCHED — child Launcher job is queued; no model start, child task claim, code edit or test is confirmed yet.  
 **Role sponsor:** FIOO  
 **Canonical repository / target:** onedayonemasterpiece/rkb-comment, default main. All source, tests and PRs for this task stay in this repository.  
 **Consumers:** RKB-FIOO-010 (standard Gemini same-turn Main) and RKB-FIOO-011 (hosted Gemma same-turn Main).  
 **Dependencies:** RKB-FIOO-003 (DONE: RKB-native rkb_search handler contract); RKB-FIOO-005 (DONE: Main same-process topology). FIOO-012 and FIOO-002/004 in events-bot-new are read-only source references only, not implementation dependencies. RKB-MAIN-009 is not a dependency for this source-only package task; its Notebook writer remains exclusive to its current executor.
+
+**Dispatch evidence:** Atomic guarded claim was reserved against the exact prior registry blob SHA `984416f6ae4d334598724796870bd000802238f9` using unique request_id `rkb-fioo014-main-client-package-c57fce4d-20261231-r1`; registry update commit `05f734c0f36a1f75fc0a63355fe143a04850e2d0`, resulting registry blob `37d1dfda363335c8b7f4b35cc543ac514eab62b7`. Parent task claim Slack `1798725491.991879`. Child Launcher job `6e705bbf-f214-41da-88cc-4d6da28f5841` was created `2026-12-31T13:58:15.244Z` on desktop/Маяк; exact subsequent status read returned `queued`, `execution=not_started`, no chat_id, 0 model-action events and 0 server-observed receipts. Do not duplicate or reclaim while queued/claimed/sent. Keep `DISPATCHED` until child model start and matching child-specific Slack claim; this dispatch is not implementation or acceptance evidence.
 
 ## User-visible outcome
 
