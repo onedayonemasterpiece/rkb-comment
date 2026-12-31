@@ -1,3 +1,6 @@
+## CURRENT OWNER CORRECTION — RKB runtime/reference boundary
+
+This DONE task records generic provider-native candidate-Content preservation in the separate sibling application `onedayonemasterpiece/events-bot-new`. It is a read-only behavioral/API reference for preserving opaque provider Content identity and thought-signature continuity. Its source, PR and tests are **not** RKB Comments code delivery, and this packet does not establish that the module is importable or installed in RKB Main. Do not select, dispatch, modify or merge the sibling repository from an RKB task. RKB downstream consumers must prove the exact package/import path in the RKB-owned Main runtime; absent that proof, create and test the smallest RKB-owned prerequisite in `onedayonemasterpiece/rkb-comment`.
 ## Historical sponsor reconciliation — 2026-12-29T02:42Z — code present in PR, CI/test acceptance missing
 
 - Current temporary FIOO sponsor holder: persistent-goal window `6e77b794-8bb5-44cd-81b0-66ad7bf4e024`, role claim Slack `1798511894.006349` in current thread `C0C8RT9JB2P` / root `1798468236.395289`. Previous explicit FIOO relinquish was Slack `1798509866.952549`. The current holder is sponsor only; this does not transfer or overwrite the executor's branch-write scope.
