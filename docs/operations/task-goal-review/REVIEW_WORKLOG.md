@@ -3428,3 +3428,74 @@ Latest Goal status after the bounded activity read: enabled=true, interval=8 min
 - Product graph movement remains one task reaching DONE (FIOO-013). No dependent caller became READY; FIOO-010/011 are still DRAFT.
 - Review-side task claims/status/dispatch/acceptance writes=0; product runtime/provider/SQL/DB/Dataset/VK effects by Review=0; parent Goal edits=0; task-executor Goal edits=0. The still-unconfirmed duplicate child job is recorded as UNKNOWN, not silently counted as stopped.
 - H2 remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE at 0/3 additional qualifying decision points; H1 remains PENDING / INCONCLUSIVE at 2/3. No prompt edit.
+
+
+## Entry 0049 — one new completed EVIDENCE_ADVANCE; H2 still has no competing executable pair
+
+**Observed:** 2026-12-31, after the target window's terminal result at `2026-12-31T14:20:33.348Z`. The current canonical `main` readback for this entry is `840971aaa78e53d3f780e2beb1922e57d882a1ef` (committer timestamp `2026-12-31T14:26:45Z)); this is the review-record persistence commit, not a product-code commit.
+
+### Target Goal and evidence watermarks
+
+- Current `rkb-comments-tasks` status read: enabled=true; lane `tasks`; interval 8 minutes; device `desktop`; run_count=194; last_job_id `9926a37f-1233-41f8-b8d0-42a422d2f1ed`; last_started_at `2026-12-31T14:19:06.136Z`; next_launch_at `2026-12-31T14:27:06.136Z`; goal_done=false; persisted prompt length **27,985** characters.
+- Prior task-goal Slack watermark: `1798725056.306279`. Incremental read of `C0C8RT9JB2P` / `1798468236.395289` covered new messages through `1798726840.318779`; a subsequent read after that timestamp returned no new messages. New non-target parent/role messages were excluded from task-goal metrics. Saved watermark for the next review: **`1798726840.318779`**.
+- Current canonical RKB repository: `onedayonemasterpiece/rkb-comment`, default branch `main`; registry blob `5c46bf524803631bb588816f62a09228c3733875`; product plan blob `103e9283099962b3b2fc67a04210efc2fd657c7e`; latest main HEAD at review readback `d36d986c7e02bc8cda94baed2390c1167b430231`. Relevant packets: MAIN-008 blob `62cac04002dc932bc5c0cf7bc5944114a8912f58`; MAIN-009 blob `896c830830088c70f0f7d78b165933e46dd09b96`; FIOO-014 blob `7c2f174549817ac9953f2a43e73813f8ce8f4a44`.
+- Saved task-executor prompt is unchanged from the prior review: length 27,985; no new revision observed; no prompt edit made.
+
+### Newly completed task-goal window
+
+#### `64b53711-1c4b-48dc-9730-5e26e82efdf4` — EVIDENCE_ADVANCE
+
+- Exact task claim / result Slack: `1798726728.468799` / `1798726814.910959`. Selected task: `RKB-MAIN-008`; class C / bounded capability investigation; P0 / VERIFY.
+- Launcher timestamps: scheduled `2026-12-31T14:09:42.799Z`; created `14:02:26.781Z`; claimed `14:02:37.590Z`; report marker `14:10:26.770Z`; model started `14:10:26.770Z`; model finished `14:20:33.348Z`. Delivery timestamp: **UNKNOWN**. Queue wait 10,809 ms; browser_action 469,180 ms; model_work 606,578 ms; elapsed 1,086,567 ms. Model-work time is taken only from the explicit Launcher field.
+- Concrete discriminator: within canonical project `rkb-comment`, `runtime(opencode)` was denied at `14:18:00.638611Z` with `target_denied: runtime is not registered`; `runtime_file(opencode)` was denied at `14:18:00.639092Z`. Exact service, process-tree and listener probes were denied at approximately `14:18:26Z` because the service was not registered. Authoritative scoped host inventory completed at `14:18:54.881275Z` with empty arrays for services, logs, roots, health, runtimes, runtime_files, host_files and config_presence. A generic systemd service listing showed `opencode-devcoveer.service` active, but the exact project/runtime registration checks establish that it is not an available registered DevCoveer target. Operation/receipt IDs for these probes were not included in the task result and remain **UNKNOWN**.
+- Before → after for `RKB-MAIN-008`: VERIFY remained VERIFY; the evidence changed the next safe action from attempting the remaining callback acceptance to requiring an already-authorized, registered and inspectable OpenCode v2.7.0 runtime. The packet's current canonical blob is `62cac04002dc932bc5c0cf7bc5944114a8912f58`. The offline matcher test remains supporting evidence only; no plugin callback test, model/provider request, runtime installation/registration, Main/Kaggle action, code merge or runtime acceptance was produced.
+- **Primary outcome: EVIDENCE_ADVANCE**, not PRODUCT_ADVANCE. Exact capability evidence materially narrows the blocker and rules out the generic active systemd unit / connected model catalogue as a supported project callback route. The next safe decision changes; the product runtime and task acceptance do not advance.
+
+### Candidate set and H2 decision-point reconstruction
+
+At the RKB-MAIN-008 selection point, no materially different alternative was shown to pass both ownership and immediate-executability:
+
+| Candidate | Decision-time state and immediate action | Disposition |
+|---|---|---|
+| RKB-MAIN-008 | VERIFY / P0; execute bounded read-only capability probes that decide whether the existing callback regression has an authorized route | Selected; EVIDENCE_ADVANCE |
+| RKB-MAIN-009 | IN_PROGRESS / NOTEBOOK_CODE / P0; one Main Notebook writer was owned by child `7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78`, with task claim/CHANGE START Slack `1798723610.957499`, selector `handoff:src_7282ae4aca3067193a6dd12e`; fresh writes/tests were still active | Higher integration leverage, but failed this window's ownership gate; no duplicate writer |
+| RKB-FIOO-014 | IN_PROGRESS / SUPPORTING_CODE / P0 at selection; separate package/test writer child `6e705bbf-f214-41da-88cc-4d6da28f5841`, claim/CHANGE START Slack `1798725882.139909` / `1798725883.878469` | Failed ownership gate at this decision; independently completed after the selection point |
+| RKB-OPS-002 | BLOCKED on unresolved operation `op_a8d9370feaf46bffcda4d34d`, `outcome_unknown`, no deterministic selector/reconciliation | Not immediately executable; no retry |
+| RKB-EXP-004 | BLOCKED on `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d`, with the same exclusive Main writer boundary | Not immediately executable; no replay |
+| RKB-FIOO-009 | IN_PROGRESS, FIOO-owned; next useful evidence belongs to a naturally justified Main cycle, not a standalone provider/catalogue probe | Separate owner / not an executable competing action |
+| RKB-FIOO-010 / RKB-FIOO-011 | DRAFT / RUNTIME_DELIVERY / P0; required Main data-plane and their own serialized Main runtime delivery and same-turn proof remain outstanding | Downstream and not immediately executable at this decision |
+
+Subsequent graph readback adds one material fact but does not change the decision-time candidate set: **RKB-FIOO-014 is now DONE** for source-package + focused-test delivery. PR #14 merged to canonical main at `e6a935cac4fa3b8fea612ff7eb750b698c67ea3e`; the exact focused test on a clean merged-main handoff passed 5/5 in 0.43s, operation `op_7eeb374814bfd2015d25c744`. This was a separate executor's product advance, not an outcome of job 64b. Its runtime boundary remains explicit: Main import/dependency delivery and live same-turn behavior are not accepted. MAIN-009 remains the sole active Main Notebook writer; FIOO-010/011 remain DRAFT. No dependent caller became READY.
+
+**H2 / ORG-002 owner-requested follow-on:** the new window adds one assessed decision point with **NO COMPETING EXECUTABLE CANDIDATE**, and **zero** qualifying multi-candidate exposures. Follow-on H2 remains **INCONCLUSIVE at 0/3**. No higher-contribution/high-unlock root was both safe and immediately executable but passed over. The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**.
+
+The two owner-specified historical windows are preserved as already reconciled, not reclassified or counted again: `881530ec-e876-49fb-ba12-84b5d3621498` was the METRIC-001 evidence advance (claim/result Slack `1798630542.708749` / `1798630771.238129`, source SHA-256 `cc9b8d00e174528c46b0a880bee7ed18dcad01dff04ecd42dae30f12ec2d4e95`), but its alternative-owner snapshot remains incomplete; `5ae233d4-61a2-4208-9016-8a378771e606` changed the VK-001 packet (commit `eb68d364756300a731b567e9489cdaace4a6c9e1`, blob `4d685df3faae931c384ef959153a4ec2f0903f8e`) while a fresh METRIC-001 writer and runtime/corpus gates form the stronger counterargument; its exact selection timestamp and full candidate snapshot remain UNKNOWN. Neither shows a higher-leverage executable root was skipped.
+
+**H1 / ORG-001:** no exposure to an already-RUNNING external runtime plus an independently executable alternative occurred in job 64b. H1 remains **PENDING / INCONCLUSIVE at 2/3**. Do not edit the prompt while this required evaluation remains pending.
+
+### Current incomplete task-goal windows
+
+The same bounded Launcher snapshot contained two nonterminal target rows. They are **INCOMPLETE**, not scored; no repeated polling or result inference:
+
+- `dea7301e-5d06-4aae-9b7b-fe71299b896c`: scheduled `14:18:26.770Z`, created `14:10:36.832Z`, claimed `14:10:42.229Z`, model started `14:19:11.078Z`, model finish UNKNOWN; sent / started / execution started.
+- `9926a37f-1233-41f8-b8d0-42a422d2f1ed`: scheduled `14:27:06.136Z`, created `14:19:31.252Z`, claimed `14:20:15.888Z`; model start and finish UNKNOWN; claimed / not_started.
+
+### Metrics — this increment only
+
+- Completed, reviewable task-goal windows: **1**. PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**1**, STATUS_ONLY=**0**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0. The two rows above are INCOMPLETE and excluded.
+- Substantive window share: **1/1 = 100%**. Value-bearing delivery rate: **0/1 = 0%**.
+- Evidence completeness: **1/1 = 100%** for the scored window: exact Launcher job, task ID, Slack claim/result, model timestamps, concrete denial symptom and canonical packet/registry readback. Exact probe operation IDs were unavailable and are recorded UNKNOWN.
+- Task-graph movement caused by job 64b: **0** accepted product prerequisites or downstream caller tasks newly READY; RKB-MAIN-008 remains VERIFY. The independent FIOO-014 source package merge is recorded as current graph context but not credited to this window.
+- Waste: **0/1** WAIT_ONLY, STATUS_ONLY or HANDOFF_ONLY; no repeated operation polling, duplicate runtime attempt, provider spend, or conflicting writer is evidenced in this window.
+- Review-side task claims/dispatch/status/acceptance writes=**0**; review-side product runtime/provider/SQL/DB/Dataset/VK effects=**0**; parent Goal changes=**0**; task-executor Goal edits=**0**. Review overhead/displacement remains **UNKNOWN** because authorized telemetry does not quantify this Review Goal's own model work or task-goal displacement.
+- Goal invariants preserved: target Goal enabled=true, lane `tasks`, interval 8m, device desktop, run_count=194, goal_done=false; saved prompt length 27,985. No prompt edit. Review Goal remains enabled while target Goal remains enabled.
+
+### Single intervention decision
+
+**TEST — continue the two independent evaluation tracks; no executor prompt edit.** H2 adds one non-qualifying decision reconstruction and remains at 0/3 genuine multi-candidate exposures. The next deciding H2 observation must show at least two materially different candidates both passing ownership and immediate-executability, then independently verify actual gate removal and downstream actionability. H1 remains pending at 2/3 and needs its exact active-runtime + available-alternative + same-window-pivot exposure. No prompt change is supported by this window.
+
+### Persistence evidence
+
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md Entry 0049 addendum was appended and read back; blob `1efad5ad71fb28885ff086cc65746e7414056cdc`, commit `840971aaa78e53d3f780e2beb1922e57d882a1ef`.
+- README charter unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- This Entry 0049 was appended after Entry 0048; all previous Worklog content is preserved byte-for-byte before this append.
