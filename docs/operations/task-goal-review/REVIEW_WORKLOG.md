@@ -3386,3 +3386,10 @@ All three have exact related_id=rkb-comments-tasks, status=sent, model_status=do
 - This Entry 0048 is appended after Entry 0047; prior Worklog bytes are preserved.
 - Issue-ledger H1/H2 reconciliation and Worklog readback hashes/commit are recorded after the writes below.
 - Current target Goal prompt remains 27,985 characters; this review made no prompt update.
+
+
+### Entry 0048 persistence amendment — issue-ledger readback
+
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md now records the H1 correction (2/3 qualifying exposures, PENDING) and H2 follow-on assessment (0/3 qualifying multi-candidate decision points, INCONCLUSIVE). Exact readback blob: bfdccbb758fd1e580c86147d74e1734740581a52; commit: ba96b324077c95f6ee62cdd32a11ccb158e8562f.
+- This Worklog entry's first append was blob 59e25e8269d01b7c67deaf5506bc998017b85079, commit 5917aec7271fad3816c4f0a454b1aa0f8a781d03. The issue ledger links that exact version; its follow-up persistence record is added after this amendment's final readback.
+- README.md remains unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a. No rkb-comments-tasks prompt edit or metadata change was made.
