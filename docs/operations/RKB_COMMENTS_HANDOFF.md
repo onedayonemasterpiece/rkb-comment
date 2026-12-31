@@ -1,3 +1,33 @@
+CURRENT OVERRIDE — 2026-12-31 — EXP-004 executor in progress; Main RUN-READY
+
+## Role ownership — active thread C0C8RT9JB2P / 1798468236.395289
+- Global Driver: recurring window/job `d7ca0a81-8d0e-4ab3-99ab-9b2e66b2cd20`, START `1798739804.132329`; latest substantive heartbeats `1798739929.030149` and `1798739998.410369`. Holds Global Driver only; it is not the Main Notebook writer.
+- PG Steward: unheld since explicit relinquish `1798732281.329289`.
+- FIOO: unheld since explicit relinquish `1798739249.617149`.
+- FQO: unheld since explicit relinquish `1798726840.318779`.
+- OPS-002 task-only claim was relinquished by window `21269e44-c9ee-4a25-9571-70619c579173` at `1798739756.513269`; no current shared-document writer was identified in the active thread. RKB-VK-003 task-only investigation was closed/relinquished in result `1798740008.178389`; it took no Global Driver role.
+
+## Main 154177798 — exact status
+- Official DevCoveer Kaggle CLI read (`project=rkb-comment`, profile `zigomaro`, `kernels status zigomaro/rkb-vk-comments-monitor`) completed exit 0 and returned `KernelWorkerStatus.COMPLETE`; classify Main as `RUN-READY`, not `RUN ACTIVE`.
+- Last accepted run: v46 / inner `rkb-vk-monitor-20261231T150647Z`, same-run receipt SHA-256 `27e4bdd459f2eb446a2bf1afb710ddd9473b0d7166446a7e2e8d4ea52fd5cfd1`; `candidate_count=0`, `new_posts_seen=0`. No no-op push/run was made.
+- Only current Main Notebook writer is the task executor below. No second Main push/run or Notebook edit may overlap it.
+
+## RKB-EXP-004 — IN_PROGRESS / exclusive Main writer
+- Current child: Launcher job `d6e37cd3-fc8b-43cd-9006-7870927501b9`, request `rkb-exp004-takeover-20261231T1753Z-42b9e58a`, chat `6b369701-1e0c-83eb-9863-46869c6b121d`; explicit task claim Slack `1798739747.570439`; confirmed model start `2026-12-31T17:55:33.163Z`.
+- Saved selector `handoff:src_14d45bf1d24bf8e332c8aadc`, base `51eaa3adfeaca6903dd9810caa4a67f372c8481e`; use that exact selector only. The predecessor Launcher attempt `3af32060-7c19-4530-bc10-e27dce930f53` remains in attempt history; it is not the current task holder. Old unknown stage operations `op_abed94e43393ef49d5fd228d`, `op_a8d9370feaf46bffcda4d34d`, and stale unkeyed handoff `src_9658f7194e6db9f2af4b14ab` remain untouched and must not be replayed or reassigned.
+- Exact source inspection on task-base Notebook blob `bce78a5fb68c39b1f71778196fe80459918e35c5`: `PAGE_SIZE=100`, ordinary `reader.wall(..., count=page_size)` fetch is already page-local before the `remaining_budget=max_new_posts` screening loop. The per-source cap remains 1; capture can reuse the same response before filtering without another VK request or provider budget change.
+- Fixture `2b9eb1ee9f3ce3ff4e332aa215843431e9f7f876`: 35 rows, positions 0–34; distribution 2 deterministic-prefilter excluded / 2 keep / 2 review / 2 exclude / 27 `NOT_PROCESSED`. Synthetic source owner `-190000006` differs from production target `-128773382`. Existing fixture test blob `52e3fba80941f92c7cd1b58fa164e77108479707` tests only fixture integrity, not capture behavior.
+- Latest child status read remained `sent / model_status=started`, with no server-observed operation receipts. The root showed the task claim; no child `[CHANGE START]`/code result was visible at the latest thread read. Before edits it must post `[CHANGE START]`, then prove one behavior-level 35-row regression, exact tested Notebook/test hashes, ≤60 net production lines, and only then one changed official Main push/run plus same-run output/checkpoint readback.
+- No code, Main, VK, provider, SQL/DB/Dataset, schedule, PR, merge or deployment write occurred in this window.
+
+## Other P0 and product boundary
+- RKB-MAIN-008 remains VERIFY; exact plugin callback/context runtime is still UNKNOWN and no registered zero-cost OpenCode v2.7.0 execution route has been demonstrated. Do not install a runtime or make a paid/standalone provider request.
+- RKB-FIOO-010 remains READY but Main v46 had no ordinary eligible post and no normal controller zero-cost reservation proof. No synthetic Gemini input or provider send. RKB-FIOO-011 remains DRAFT pending ordinary Main runtime evidence.
+- RKB-FIOO-015 remains unresolved for required Gemini Live Interactions v1beta; the pinned route was previously qualified as paid-tier only and full session usage/cost accounting is UNKNOWN. No paid send or API/model substitution.
+- RKB-VK-003 recent bounded read-only investigation found official recurrence docs list daily/weekly/monthly choices but cannot prove multiple daily time events for this kernel; actual Main Settings/Active Events remain UNKNOWN. No schedule modification or external scheduler.
+- Entire product remains OPEN: no four-caller same-turn Dataset proof, no live draft pairs, no one-time pipeline owner acceptance/go-live and no autonomous published comment pairs. VK writes remain 0; DB/Dataset writes remain 0. `goal_done=false`.
+
+---
 CURRENT OVERRIDE — 2026-12-31 — RKB-FIOO-016 accepted; FIOO runtime and OPS-002 inventory remain open
 
 ## Current role ownership — active thread C0C8RT9JB2P / 1798468236.395289
