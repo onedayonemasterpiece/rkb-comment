@@ -10,6 +10,9 @@
 **Canonical task source:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 
+## CURRENT OWNER CORRECTION — RKB runtime/reference boundary
+
+This DONE task records a generic structured Google GenerateContent client implementation in the separate sibling application `onedayonemasterpiece/events-bot-new`. It is retained as a read-only API/design reference for RKB. Its PR, source files and test results are **not** RKB Comments code delivery, and this packet does not establish that the module is importable or installed in RKB Main. Do not select, dispatch, modify or merge the sibling repository from an RKB task. RKB downstream consumers must prove the exact package/import path in the RKB-owned Main runtime; absent that proof, create and test the smallest RKB-owned prerequisite in `onedayonemasterpiece/rkb-comment`.
 ## OWNER CORRECTION — 2026-12-29 — exact-SHA GitHub branch is the execution path; local worktree is not a blocker
 
 The prior `BLOCKED` disposition was too broad. It accurately records that DevCoveer's `managed_worktree(create)` inherits the dirty canonical checkout's branch/HEAD and that the Source Handoff path was rejected by `managed_worktree(adopt)`; those facts describe limitations of those two local helper routes only. They do **not** prevent this change.
