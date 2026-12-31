@@ -3,14 +3,26 @@
 **Task ID:** `RKB-MAIN-009`  
 **Problem Key:** `main.dataset-postgres-shared-cli.main-notebook-port`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `IN_PROGRESS` — the prior keyed Source Handoff attempt remains attempt-level `outcome_unknown`; preserve it and never replay its request key. It does not freeze the task or unrelated work. A separate isolated workspace attempt with a new request/workspace identity may proceed from a freshly fetched current `main`; the aggregate `safe_to_start_new_side_effect=false` value is not a task-wide admission gate. The earlier attempt had no child dispatch, so the new workspace will have its own explicit selector and one writer.  
+**Status:** `DISPATCHED` — latest accepted source slice is already merged by PR #15; the prior runtime child is terminal blocked/archived with no model-action/server receipts. A distinct exact-main clean Source Handoff is staged and a new desktop child is delivered; preserve all previous attempts and never replay any old request key. The current child must post its task-specific claim before the registry advances to IN_PROGRESS. No numeric Kaggle version gate.  
 **Role sponsor:** Global Driver  
 **Target:** Main Kaggle kernel `zigomaro/rkb-vk-comments-monitor` / `154177798`; attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL read-only; existing shared RKB CLI.  
 **Supporting accepted tasks:** PG-001 (live Dataset→PostgreSQL→CLI baseline), PG-006 (shared CLI source/test set), PG-008 (persistent process + stage timing source/test set).  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 
-## CURRENT EXECUTION — 2026-12-31
+## CURRENT EXECUTION — 2026-12-31T14:50Z
+
+- Parent recurring window/job: 767a4fb6-9f7d-4fdd-b2ff-01011da36d32; Global Driver role claim Slack 1798728425.614659. PG Steward/FQO are unheld and FIOO remains separately stale; no other role is held by this window.
+- Previous child job 7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78 is terminal model_status=blocked / execution=blocked / archived=true, zero model-action events and zero server receipts. Its source slice is merged; preserve its chat/request/selector and do not replay or enter its handoff.
+- Latest official Main 154177798 status: KernelWorkerStatus.COMPLETE (terminal). No new same-kernel push/run has been issued by the parent.
+- New child request_id/workspace_key: rkb-main009-runreadback-mayak-20261231-1644-767a4fb6. Source Handoff operation op_45d26450909dbe572336bf5b returned selector handoff:src_9201e1ac7a6e0cf89254377b, exact base 397784f0e3d0f2872989947e44a792372e8f7beb. Readback: detached HEAD exact base, clean index/worktree, no untracked files; workspace digest 19cb62c8c681500d5486b7bbade2ed039f4d34086621b04b8f11da2467a304dc.
+- New child Launcher job a91d66f7-7640-49fb-8cb6-6223a225f702; chat 6b366bc0-6ef0-83eb-9e4c-a3536f5e49a7; delivery status SENT. Model confirmation/task-specific Slack claim pending at this packet write; registry remains DISPATCHED, not IN_PROGRESS.
+- Exact merged Notebook file SHA-256 c0a5d5ae22ef0f5484ce6522291251f98246bd71924253fe49bbd7080b3e25a7; metadata SHA-256 de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed; exact source files are the merged PR #15 slice. Focused regression remains accepted PASS 1/1 from job_d8b55b4f7f88fe066d666704 / op_10c5b451bab1820ddc97965b.
+- Child's only immediate scope is inspect the exact terminal output artifacts for candidate identity and same-run RU/DE/EN results. If they do not prove this candidate, one authorized official changed push/run of these exact merged bytes is permitted because Main is terminal and all local guards are green. No numeric version gate, no duplicate CLI, no provider calls required for MAIN-009, no DB/Dataset/VK writes.
+- Exact next action: await model confirmation/task claim, then inspect same-kernel artifacts via official Kaggle CLI. Mark DONE only on packet acceptance; otherwise record exact error or missing output and next safe action. Overall product remains OPEN.
+
+
+## PRIOR EXECUTION — 2026-12-31
 
 The task-specific executor claim is confirmed in the canonical Slack thread at `1798723610.957499` for Launcher job `7e90b2ab-6b31-4bf1-a6f0-475e5d3bad78`, chat `6b365597-10bc-83eb-b03a-a3937c2db276`, request/workspace key `rkb-main009-port-mayak-20261231-1513-6dba93f6-r2`, exact selector `handoff:src_7282ae4aca3067193a6dd12e`, base `4c1219e6402bcf512ee918f587cf1ac669094a98`. This executor owns the single Main Notebook writer. Global Driver sponsor window `0aaf65ff-1ee1-43a3-b3f7-46912968bb6e` handles disjoint driver/lifecycle oversight and does not enter the writer workspace. Launcher readback remains `sent / model_status=started / execution=started`; no implementation or product acceptance is inferred from model start alone. All acceptance criteria below remain unchanged.
 
