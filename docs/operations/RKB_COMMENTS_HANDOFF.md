@@ -1,3 +1,36 @@
+CURRENT OVERRIDE — 2026-12-31T20:07Z — RKB-SCREEN-002 BLOCKED on supported SQLite read boundary; Global Driver relinquished
+
+## Active coordination and role ownership
+- Active thread: `C0C8RT9JB2P` / root `1798468236.395289`.
+- Global Driver: recurring window/job `1ec277a9-82e0-4c59-a7e7-041b0afd08e4` took only Global Driver at START `1798747183.820709`; RESULT / relinquish posted at `1798747668.125359`. No successor is assigned by this handoff. The final message after this override update records the resulting Handoff commit.
+- PG Steward: last known unheld since `1798732281.329289`; FIOO: last known unheld since `1798744728.510759`; FQO: last known unheld since `1798726840.318779`. Re-audit independently in next window; do not bundle roles.
+- RKB-SCREEN-002 investigation task claim `1798747193.819999` and evidence heartbeat `1798747529.822849`; documentation record start `1798747596.389799`. Mode TASK / INVESTIGATION / P0. No child Launcher was created because this is a read-only investigation.
+
+## RKB-SCREEN-002 — exact v48 recovery disposition
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; canonical index now says `BLOCKED`, not DONE. Inner Main run `rkb-vk-monitor-20261231T192404Z`, kernel `154177798`, terminal COMPLETE as previously verified. No new Main push/run/cancel.
+- Official DevCoveer Kaggle CLI, project `rkb-comment`, profile `zigomaro`, downloaded exact `zigomaro/rkb-vk-comments-monitor/48` with exit 0 into task-local scratch `.devcoveer/runtime-tmp/rkb-screen-002-v48-20261231-1ec277a9`; mkdir operation `op_8fd8a47de639fb9d0c68c23e`.
+- Same-run file pins independently checked:
+  - run receipt 30,709 B / `e6bb4d82004fb93dbabecb1154328715e1f0dd4d71ac0a99f87cfae2766f3063`;
+  - audit 104,007 B / `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`;
+  - checkpoint manifest 396 B / `3f27a42038e979626190700cee409d97b3e61a0c2af3d571d78c0e0656f20998`;
+  - monitor log 24,035 B / `ee025b41807f191e2dd310ecde77b03db9cfbcbe36656f4d48d48cb6ba846c7c`;
+  - preview outbox 294 B / `80511004104c9cf348c0b3eab81efdf40bd2899b01f5e11d3c33ef24610d1e2b`.
+  Complete auxiliary artifact pins are in the SCREEN-002 packet and Worklog entry dated 2026-12-31.
+- Receipt proves `new_posts_seen=28`, `opencode_assessed=28`, `candidate_count=0`; all 28 audit rows `review`; source sample count 20 (1 include / 15 review / 4 exclude), 14 communities + 14 profiles selected, zero enqueued candidates, no VK writes. Full 104,007-byte audit has no `original_text`, `post_text` or `text`; it records identifiers/permalinks/attachments/filter decisions. Outbox is empty. This is not zero acquisition.
+- **SQLite is UNKNOWN / guarded:** manifest claims output 3,194,880 B / SHA-256 `ff53586de3b6fa46b5427d5abf0668370b17259a000514c2f398b6a44ec4967b`, but actual bytes/hash/integrity were not independently verified. Supported `file_stat` and `file_sha256` for the downloaded DB both returned `denied / secret_path` (“secret/config/database file is denied”). No alternate reader or bypass was used. Do not retry through shell/Python/SQLite or another executor.
+- Same-run PG side: PostgreSQL 17.11, read-only transaction, TCP disabled, DB and Dataset mutations 0; shared CLI 3 queries / 3 responses / 9 historic RKB passages, result `partial` (`bounded_candidate_fusion_unverified`). Returned source is Karl Faber, _Die Haupt- und Residenz-Stadt Königsberg in Preußen_ (1840), not VK post-body content.
+- Caller evidence: OpenCode monitor-native same-run receipt records 0 monitor-native calls / 0 evidence; isolated OpenCode turn is not the screening caller receipt. No Gemini, Gemma or Gemini Live calls were made. Four-caller same-original replay remains unproven.
+- No provider requests/reservations, VK reads/writes, SQL/DB/Dataset writes, Notebook/source changes, Main run/push/cancel, tests, PR/merge/deployment. Protected EXP-004 selector `handoff:src_14d45bf1d24bf8e332c8aadc` was not entered or modified.
+
+## Canonical records and exact next action
+- Worklog append commit `ee88d2c998a587346cf438994c8d52cdfb61bda9`, blob `f0c94eea24abf00e14131f012e240ff4d276e340`.
+- SCREEN-002 packet commit `d12276009ed7fac879f0ac96d6deb50f073367ad`, blob `ecc0923f98587e4ca2fb57838381bc2a948d0bb6`.
+- Task index commit `f9daaa1582e7d627e7d78004044824c6187763ba`, blob `77c77414b4fdc295bec49e16bb2f54c11cbaec1f`; row is BLOCKED.
+- Continue only when tooling provides an explicitly policy-approved, supported read-only way to inspect/hash/stat this exact SQLite artifact without circumventing `secret_path`. Then verify bytes/SHA/integrity and schema/rows for original text and provenance. Until then preserve UNKNOWN; do not infer missing persistence, create schema/queue/receipt additions, or open a speculative code task before the first persistence edge is proven.
+- Prior CURRENT OVERRIDE begins below and remains historical context. Protected EXP-004 owner state is unchanged.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31T19:53Z — Main v48 complete; EXP-004 acceptance open; Global Driver relinquishing
 
 ## Active coordination and role ownership
