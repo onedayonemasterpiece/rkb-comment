@@ -3125,3 +3125,36 @@ The highest-impact confirmed process failure was repeated rereading of unchanged
 ### Entry 0045 factual correction — FIOO-010 pulled Notebook path
 
 The exact FIOO-010 RESULT at Slack `1798716937.705819` gives the DevCoveer host path as `/tmp/rkb-fioo-main-import-check/rkb-vk-comments-monitor.ipynb`. This corrects the temporary path string in the earlier FIOO-010 bullet in this entry (`/tmp/rkb-fioo-main-source-readback/...`). The corrected path was not readable through an authorized registered host root; no Notebook content readback or provider-client absence claim is made.
+
+
+### Entry 0045 incremental closeout — one post-change completed window
+
+**Latest activity snapshot:** `2026-12-31T12:14:12.853Z`; exact `related_id=rkb-comments-tasks` rows=24.  
+**Incremental Slack read:** three replies after prior watermark `1798718827.912810`, no further page; task-goal RESULT `1798719168.825889`; latest thread message timestamp `1798719199.496469`. Next read starts at **`1798719199.496470`**.
+
+| Launcher job | Scheduled / created / claimed / reported (UTC) | Model start → finish (UTC) | Browser / model work (ms); elapsed | Task and class |
+|---|---|---|---|---|
+| `4eaf301d-5102-4af5-945e-0b27b0f2f1c4` | 12:07:45.965 / 12:00:45.456 / 12:01:08.297 / 12:08:45.100 | 12:08:57.164 → 12:13:10.881 | 456,803 / 253,717; **UNKNOWN** | Main owner / new Source Handoff blocker `op_04fdb8d81f7938059a55e837`, **EVIDENCE_ADVANCE** |
+
+Delivery timestamp remains **UNKNOWN**. Slack RESULT timestamp 12:12:48.825Z precedes the Launcher model-finish timestamp 12:13:10.881Z; both source timestamps are preserved.
+
+- The task-goal window started after the prompt patch and is the first qualifying SIG-011 exposure. Its RESULT records the fresh Main owner/takeover boundary, a newly observed Main staging operation `op_04fdb8d81f7938059a55e837` with `SourceHandoffError/outcome_unknown`, no returned workspace/selector, and recovery `safe_to_start_new_side_effect=false`. It carried forward the prior unresolved operation IDs and explicitly states **no repeated status polling or request-key replay**. The first reconciliation of the new operation is permitted; no retry or duplicate side effect was made.
+- Classification is **EVIDENCE_ADVANCE**, not PRODUCT_ADVANCE: the exact new operation/blocker receipt changes the current decision to preserve the existing Main owner and not create another writer/child. It produced no code, test, merge, acceptance or task status transition; no product gate was removed.
+- The task result's canonical readback: GitHub default main commit `6531a6870aa51d9b7e4a302435c4d39e74fdf4cc`, registry blob `617cc1038e6d5efd3ab3764317b459a06e6d0a56`, Product Completion Plan blob `b9683044968f588432927d0e12baa3bf7584d73a`; latest Main owner takeover is Slack `1798718574.727399`. Exact operation ID and status are present. No task-specific claim, child dispatch, code write, test, merge, provider/Kaggle action or data mutation by this window.
+- As of this activity snapshot, `e996fcbb-52ce-4d23-9a35-fa25d6ecf71a` remained active (model start 11:59:49.861Z; no finish) and `557d3368-6d95-4c09-8918-0a433c644f21` remained claimed/preloaded without model start. Do not score or poll either. The `e996` window started before the patch; it cannot count as a SIG-011 exposure. The `557d` window is not yet a completed exposure.
+
+### Entry 0045 updated totals — five completed windows
+
+This supersedes only the four-window interim metrics above; it does not rewrite the per-window observations.
+
+- Completed reviewable windows: **5**. PRODUCT_ADVANCE=**0**, EVIDENCE_ADVANCE=**3**, STATUS_ONLY=**2**, WAIT_ONLY=**0**, HANDOFF_ONLY=**0**, UNVERIFIED=**0**, INCOMPLETE=**0** among the five scored windows.
+- Substantive window share: **3/5 = 60%**. Value-bearing delivery rate: **0/5 = 0%**.
+- Evidence completeness remains **4/5 = 80%**. The FIOO-010 source pull remains the one incomplete record: no exact source hash/operation ID and no readable Notebook-content readback.
+- Task-graph movement attributable to these five task-goal windows remains **0** accepted product implementation/test/runtime results, **0** newly removed acceptance gates and **0** downstream product tasks newly READY. The new `op_04fdb8d81f7938059a55e837` is an exact blocker receipt, not a successful workspace or product advance.
+- Waste remains STATUS_ONLY **2/5**. The four pre-change observations c092, 34f, e795 and 994 had repeated unchanged recovery reads; the post-change 4eaf window did not repeat those reads. One earlier owner-gate miss / queued superseded child remains the only recorded overlapping-claim signal; no duplicate implementation side effect occurred.
+- H1 remains retained 3/3 with zero new qualifying exposures. H2 follow-on remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE at 0/3**. SIG-010 remains 2/3; 4eaf did not involve a sibling-repository selection boundary. SIG-012 remains a single-window ownership signal.
+- SIG-011 post-change evaluation advances to **1/3 completed windows and 1/3 qualifying exposures**. The one conforming exposure is 4eaf; do not retain/declare success before at least three completed windows and three qualifying exposures with guardrails intact.
+
+### Entry 0045 issue-ledger readback update
+
+SIG-011 post-change 1/3 observation was appended and verified in `docs/operations/task-goal-review/SYSTEMIC_ISSUES_AND_EXPERIMENTS.md`: blob `4d9c716cb8603ab469570b56b61018f2b44bdd2a`, commit `396d3e9cf29a73e5c78934779ef69aa26d61abbb`. The updated section records the exact 4eaf job/result and leaves the experiment pending.
