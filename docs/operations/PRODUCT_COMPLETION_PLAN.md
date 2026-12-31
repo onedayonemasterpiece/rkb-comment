@@ -1,5 +1,18 @@
 # RKB Comments — product completion plan
 
+## CURRENT OWNER DIRECTIVE — 2026-12-31 — four inference callers and owner-reviewed draft-pair phase
+
+This directive supersedes every older statement below that describes only three required screening callers, makes Gemini Live optional, or excludes comment-draft generation from RKB Comments.
+
+**Four required screening callers:** OpenCode native tool, standard Gemini GenerateContent, hosted Gemma GenerateContent, and Gemini Live 1. Each independently receives a natural candidate post, may originate its own native `rkb_search` call to the one shared RKB CLI, and must receive real Dataset-backed passages/source IDs/locators/provenance in the same model turn. Gemini Live uses the already selected `gemini-live-1` / Live Interactions v1beta WebSocket / discrete-text-input / native `function_call` + `function_result` contract. Its controller authorization, usage accounting, cost limits and Main co-location are mandatory production gates; discarding audio does not make audio output free. Never synthesize microphone input or bypass the existing shared controller.
+
+**Drafting is in scope, publishing is not yet enabled.** After a post enters SCREEN-001's positive evidence-backed registry, Gemini Live also generates one proposed supplemental comment for that original post using the original text and the actual RKB evidence. The RKB output is a deterministic, durable list of **post → comment-draft pairs** for the owner to inspect. Each draft preserves exact post identity/permalink, original text, model/session/invocation provenance, exact RKB source/passage/page references, rationale, uncertainty and abstention. No reply drafts. No draft for a negative, uncertain, unavailable or unsupported post. A comment must add grounded context rather than merely repeat the post.
+
+**Mandatory next phase: owner-supervised real-corpus debugging.** The owner reviews the post→draft pairs on the validated real corpus (30–50 original posts), records corrections/acceptance/rejection, and the team fixes demonstrated prompt/code/provenance defects and repeats the distinguishing checks. This phase must finish with explicit owner acceptance before any publication work is proposed. Current delivery remains draft-only: **VK writes = 0**. Actual VK posting can be considered only as a later, separately scoped and authorized owner-approved phase after this debugging gate; it is not automatic and is not part of current acceptance.
+
+The positive candidate registry and the draft-pair list are distinct product outputs. SCREEN-001 owns screening and candidate persistence; LIVE-001 owns Gemini Live draft generation; DRAFT-002 owns durable post→draft pair persistence/list output; DRAFT-003 owns owner-supervised debugging on the actual corpus. EXP-002 calibrates four screening callers, not the draft-authoring quality gate. All source, tests, packets and PRs remain in `onedayonemasterpiece/rkb-comment`; the one Main runtime, shared CLI, read-only Dataset/PostgreSQL and current security/cost invariants remain unchanged.
+
+
 ## CURRENT OWNER CORRECTION — 2026-12-31 — RKB provider implementation boundary
 
 RKB Comments is implemented in `onedayonemasterpiece/rkb-comment`; sibling applications are not implementation targets. `events-bot-new` contains a generic GoogleAIClient provider client and is a read-only technical reference only. FIOO-002/004/012 record work performed in that sibling application; their completion is not RKB code delivery, not proof that the client package is available in Kaggle Main, and not a dependency that may trigger further work in that repository. FIOO-003 defines the RKB-native Gemini/Gemma handler contract. RKB-FIOO-013 has delivered the exact handler and focused test blobs to canonical `rkb-comment/main` through PR #13 (merge commit `38ec0bbd197aadef23064028075f8a27e6a91350`); PR #8 remains OPEN/DRAFT/UNMERGED and is not the accepted mainline delivery. RKB-FIOO-014 owns the missing RKB-native structured GoogleAIClient package source. FIOO-010/011 consume both accepted source deliveries, then independently prove exact package import/dependency delivery and live same-turn behavior in the RKB-owned Main runtime before any provider send. All RKB source, tests and PRs stay in `rkb-comment`. Preserve the existing shared-controller reservation/cost policy.
@@ -46,9 +59,9 @@ For every normal monitoring cycle, the product produces a fresh, durable, machin
 
 The product may also acquire and attach exact comments/nested replies to a candidate post, but **only after that parent post passed the positive screen and entered the candidate registry**. It preserves exact comment IDs, full text, parent/reply identity, timestamps, pagination and completeness/error metadata.
 
-The registry is a product output. A later workflow may read the list and attempt to compose comments, but that workflow is explicitly outside this product: no ChatGPT list processing, generated comment/reply text, draft persistence, reply-opportunity selection, owner-review UI/workflow or VK publication.
+The positive registry is the screening output. A downstream RKB-owned phase consumes only positive rows and produces a second durable output: a list of exact **original post → proposed supplemental comment** pairs for owner inspection. This is not ChatGPT list-processing, not reply drafting, and not VK publication. The owner reviews and debugs these pairs on the validated real corpus before any separately authorized publishing phase.
 
-The required inference callers for post screening are exactly three: OpenCode native tool, standard Gemini GenerateContent function calling, and hosted Gemma GenerateContent function calling. Each independently initiates the same provider-neutral RKB CLI and receives real results in that same model turn. Gemini and Gemma use the existing shared controller/accounting path. Gemini Live is optional research, not a required text caller.
+The required inference callers for post screening are exactly four: OpenCode native tool, standard Gemini GenerateContent function calling, hosted Gemma GenerateContent function calling, and Gemini Live 1 through Live Interactions v1beta. Each independently initiates the same provider-neutral RKB CLI when evidence retrieval is needed and receives real results in that same model turn. Gemini, Gemma and Gemini Live use the existing shared controller/accounting path; Live-specific model/alias/quota/usage accounting and same-process Main topology must be proven before provider send.
 
 ## Architecture decision: one runtime; Main is the default integration target
 
@@ -73,10 +86,12 @@ RKB-PIPE-002 is SUPERSEDED. No Main-to-PG-Lab transfer, cross-kernel bridge, sec
 | G1 — Metric integrity | Stage counters reconcile to raw same-run evidence; logical/physical denominators and partial/missing semantics are validated; unresolved protected-checkpoint facts remain UNKNOWN | METRIC-001; METRIC-002 is NO_CHANGE on the accepted component evidence and reactivates only for a newly proven integrated-Main field-level defect |
 | G2 — Effective operating settings | Existing operational parameters are compared under a named measured hypothesis, or evidence proves NO_CHANGE | TUNE-001 only when a real measured bottleneck warrants it |
 | G3 — Main data-plane port | Reuse PG-001 v23 and exact PG-006/008 source/test evidence; place the same Dataset/read-only PostgreSQL/shared-CLI path in Main 154177798. Run the three already-proven RU/DE/EN queries in Main and read back actual passages/source/pages. Preserve the truthful partial-recall flag. | PG-001 + PG-006 + PG-008 → MAIN-009; no reimplementation of the accepted components |
-| G4 — Native model turns | OpenCode, standard Gemini and hosted Gemma each independently call the same Main-local CLI and receive actual evidence in their own same model turn. Reuse MAIN-004/008 for OpenCode; for Gemini/Gemma reuse the RKB-owned FIOO-003 handler contract, FIOO-013's accepted handler source-mainline delivery and FIOO-014's structured provider-client package. FIOO-002/004 generic client changes in `events-bot-new` remain read-only reference. FIOO-010/011 separately prove exact package/dependency import in Main and use the existing strict controller with zero-cost eligibility. | MAIN-009 → MAIN-010 (OpenCode); MAIN-009 + FIOO-005 + FIOO-003 + FIOO-013 + FIOO-014 + PG-001/006/008 → FIOO-010 (Gemini) and FIOO-011 (hosted Gemma); each runtime caller owns its own Main evidence |
-| G5 — Positive post candidates | Recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated, independently gold-labelled and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit. | EXP-004 → EXP-003 → EXP-005, with EXP-001 protocol → EXP-002 calibration. EXP-004 has its own serialized Main writer slot and does not wait for INT-001. |
-| G6 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback | VK-001 → VK-002; optional and not a core registry-acceptance dependency |
-| G7 — Core repeatable product | At least two sequential normal cycles in the selected single runtime; fresh same-run outputs/checkpoints; correct counters; persistent positive candidates with actual RKB provenance and no duplicate loss | PROD-001; if G6 is enabled, include its separate positive-only acceptance |
+| G4 — Four native screening inference turns | OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live each independently use the same Main-local CLI and receive actual Dataset-backed evidence in their own same model turn. Reuse MAIN-004/008 for OpenCode; FIOO-003/013/014 for standard Gemini/Gemma; FIOO-006/007 for the Live Interactions contract/adapter. FIOO-010/011/015 separately prove their own Main import, controller authorization/accounting and live same-turn result. | MAIN-009 → MAIN-010; MAIN-009 + FIOO-005/013/014 → FIOO-010 and FIOO-011; MAIN-009 + FIOO-006/007 → FIOO-015. All four callers have separate receipts. |
+| G5 — Positive post candidates | Four-way recall-first calibrated decisions; a Main-produced 30–50-post pre-filter sequence is validated, independently gold-labelled and calibrated before positive, evidence-supported posts are persisted; negatives/uncertainties remain in audit. | EXP-004 → EXP-003 → EXP-005; EXP-001 + EXP-007 protocol → EXP-002 four-caller calibration. |
+| G6 — Owner-reviewable comment drafts | For each eligible positive candidate, Gemini Live produces one grounded supplemental comment draft. Persist a durable one-to-one post→draft pair list with exact post identity, source/passage/page references, model/invocation provenance, uncertainty and abstention. No replies and no VK writes. | SCREEN-001 + FIOO-015 → LIVE-001 generation → DRAFT-002 pair-list persistence. |
+| G7 — Owner-supervised real-corpus debugging | Owner inspects and debugs the actual post→draft pairs on the validated 30–50-post corpus; demonstrated factual, citation, duplication, output or persistence defects are fixed and rechecked. Owner acceptance is an explicit gate. | EXP-003/005 real corpus + LIVE-001 + DRAFT-002 → DRAFT-003. VK writes remain zero. |
+| G8 — Optional comment-context extension | Only when enabled: posts already present in the positive registry may trigger authorized read-only comment/nested-reply reads with exact identity, full text, pagination and completeness readback. | VK-001 → VK-002; optional and not a core draft-pair dependency. |
+| G9 — Core repeatable product | At least two sequential normal cycles in the selected single runtime; fresh same-run outputs/checkpoints; four caller outcomes; correct counters; persistent positive candidates and owner-reviewable post→draft pairs; real-corpus owner debugging accepted. | PROD-001; VK comment publication is a later separately authorized phase, not this gate. |
 
 
 
@@ -125,14 +140,20 @@ INDEPENDENT CORPUS / MEASUREMENT OUTCOME
   EXP-004: Main pre-filter capture of 30-50 consecutive originals
        -> EXP-003: validate native identity, text, source/page sequence and dispositions
        -> EXP-005: two independent blind labels + adjudication, frozen to corpus SHA
-  EXP-001: frozen calibration/admission/label protocol
+  EXP-001: frozen baseline protocol for the original three text callers
+  EXP-007: required extension of calibration protocol for Gemini Live as caller four
 
 CALIBRATION AND FINAL PRODUCT
   MAIN-010 + FIOO-010 + FIOO-011 + EXP-003 + EXP-005 + EXP-001
-       -> EXP-002: paired three-caller calibration on the same validated corpus
+       + EXP-007: Live fourth-path calibration protocol extension
+       -> EXP-002: paired four-caller calibration on the same validated corpus
        -> SCREEN-001: durable, positive-only evidence-backed post registry
+       -> LIVE-001: Gemini Live supplemental-comment draft generation
+       -> DRAFT-002: durable post -> comment-draft pair list for owner inspection
+       -> DRAFT-003: owner-supervised real-corpus debugging and explicit acceptance
        -> PROD-001: >=2 consecutive normal Main cycles, checkpoints, denominators,
-                   positive registry with RKB provenance, zero DB/Dataset/VK writes
+                   positive registry + post/draft pairs, accepted owner debug,
+                   zero DB/Dataset/VK writes
 
 OPTIONAL ONLY
   VK-001 -> VK-002: authorized read-only comment context for positive registry rows;
@@ -155,7 +176,7 @@ The arrows above express only technical prerequisites between deliverables. They
 - EXP-004 is the independent product producer for the 30–50-post corpus. It uses one serialized Main Notebook writer slot but does not wait for INT-001 or any caller acceptance. EXP-003 validates its exact output; EXP-005 produces blinded labels; EXP-002 uses the accepted corpus/labels and all three independent caller outcomes. Verified denominator remains 0/30–50 until the actual capture exists.
 - VK-001 remains blocked on exact eligible positive post and authorized identity-preserving read receipt, but that branch is optional and does not block the core candidate registry unless enabled.
 - FQO denominator review for METRIC-001 is complete: accepted v37/v38 outboxes contain 11 rows but only nine distinct native identities, all RKB-unavailable; precision/recall/FNR and exclusion safety are not estimable at a 0/30–50 verified-post denominator. UR-025 remains unchanged. METRIC-001 is NO_CHANGE after sponsor acceptance: the bounded metric contract is reconciled, with protected row-level queue/checkpoint identities explicitly UNKNOWN. No metric fix or TUNE hypothesis is inferred.
-- DRAFT-001/DRAFT-002/LIVE-001 comment-authoring work is superseded and outside scope. No final integrated runtime, positive candidate registry, or two-cycle product acceptance is currently proven.
+- DRAFT-001 remains historical investigation only. RKB-LIVE-001 (Gemini Live draft generation), RKB-DRAFT-002 (post→draft pair persistence/list) and RKB-DRAFT-003 (owner-supervised real-corpus debugging) are restored as required downstream product tasks. No final integrated runtime, positive candidate registry, draft-pair list, owner debug acceptance or two-cycle product acceptance is currently proven.
 
 
 ## Task state and selection authority
@@ -172,7 +193,7 @@ There is no task register in this plan. The single canonical task registry is [`
 
 ## Invariants
 
-One final production runtime, default target Main kernel 154177798 under current owner direction (reconsider only if technically infeasible or owner changes direction); one Dataset-backed read-only PostgreSQL data plane; one provider-neutral RKB CLI; required callers are OpenCode, standard Gemini GenerateContent and hosted Gemma GenerateContent; Gemini Live optional. UR-025 is immutable. Negative/uncertain posts stay in audit and never enter the positive candidate registry or trigger comment reads. Comment context is an optional extension; if enabled, comments are fetched only after a positive registry entry exists. The positive candidate registry is the product output. ChatGPT processing of that registry, comment/reply generation, draft records, review UI and VK publication are outside scope. VK writes=0, DB writes=0, raw secrets exposed=0. No permanent second data plane, bridge, MCP/HTTP/socket transport, second DB/CLI/controller, queue, daemon or service.
+One final production runtime, default target Main kernel 154177798 under current owner direction; one Dataset-backed read-only PostgreSQL data plane; one provider-neutral RKB CLI; four required screening callers: OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live. UR-025 is immutable. Negative/uncertain/unavailable posts stay in audit and never enter the positive registry. For positive candidates Gemini Live generates one supplemental comment draft; DRAFT-002 persists the list of post→comment pairs; DRAFT-003 requires owner-supervised debugging on the validated real corpus. No reply drafts. The current phase is draft-only: VK writes=0, DB writes=0, raw secrets exposed=0. Any future VK comment publication requires successful owner-supervised real-corpus debugging and a separate explicit owner authorization/task; it is not automatic or part of current PROD-001 acceptance. No permanent second data plane, bridge, MCP/HTTP/socket transport, second DB/CLI/controller, queue, daemon or service.
 
 ## Dispatch and completion
 
