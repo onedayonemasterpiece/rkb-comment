@@ -50,6 +50,19 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 - Each new work window MUST begin from the latest canonical `main`, inspect the implementation already integrated there, and continue from that baseline. Re-implementing behavior already present in `main` is not acceptable without evidence of a distinct gap.
 - The task registry, packets, Handoff, Worklog and agent entrypoint updates are themselves committed on `main`. Do not use feature branches or an additional registry as a substitute for continuous product integration.
 
+
+## Task-scoped integration ownership
+
+Continuous integration is mandatory, but integration ownership is **not global** and must not be duplicated across concurrent tasks.
+
+- Each implementation packet owns integration of the source slices and dependencies it explicitly names. Its executor verifies the exact source/test pins, integrates those slices into their canonical repository, then records the merge SHA and runs the relevant tests against the merged `main`.
+- If another existing packet explicitly owns a dependency's integration, every other task—including the one-time `RKB-OPS-002` repository reconciliation—may inventory and classify that branch/PR read-only, but MUST NOT independently cherry-pick, merge, retarget, close or delete the task-owned contribution. Record the exact owner task, packet, PR/branch/head SHA and next action in the existing packet/registry. The owning task performs the integration when its own prerequisites and acceptance permit it.
+- Current examples: `RKB-MAIN-009` owns the PG-006/PG-008 shared-CLI contributions; `RKB-MAIN-010` owns the MAIN-004/MAIN-008 OpenCode adapter/attribution contributions; `RKB-FIOO-010` and `RKB-FIOO-011` own their respective Main caller placement and the supporting client/handler contributions explicitly assigned in their packets. Re-read the live packets before acting; this list is illustrative, not an immutable dependency map.
+- A task must not perform a repository-wide branch/PR/worktree audit or unrelated cleanup as a side quest. It owns its own code, tests, and explicitly assigned dependency slices only. The one-time `RKB-OPS-002` task handles historical/unowned refs and workspace reconciliation; it defers task-owned slices to their named executors.
+- A ref is not "stranded" merely because it remains outside `main` while a concrete packet owns its integration and records a specific next action. It becomes unowned integration debt only when no live packet owns the slice or the named task has terminally disposed of it without integrating it. Never solve ownership ambiguity by allowing two executors to act on the same PR/branch.
+
+Routine task packets should carry only this compact rule and their own exact integration boundary; they do not inherit RKB-OPS-002's global inventory/cleanup scope.
+
 ## HARD PROJECT BOUNDARY — RKB Comments is its own project
 
 RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
