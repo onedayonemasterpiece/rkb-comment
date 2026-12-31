@@ -8,7 +8,7 @@ Current IDs, statuses, dependencies and next actions exist only in `docs/operati
 
 ---
 
-## CURRENT PRODUCER-FIRST ENTRY CORRECTION — 2026-12-30 — no separate controller-readiness gate
+## HISTORICAL PRODUCER-FIRST NOTE — 2026-12-30 — combined task now superseded
 
 This correction aligns this runtime-delivery packet with the producer-first FIOO-001 packet (blob `2f990035be2324892dbb05a0ab6245b9e31565ca`) and RKB-FIOO-005 (blob `7d1105fd977d732697deb687ea5bf26aae0e52a9`). It supersedes the original entry condition requiring FIOO-001 to produce a separate Main controller/alias/model eligibility receipt before this task may call a provider.
 
