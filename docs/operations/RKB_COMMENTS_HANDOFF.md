@@ -1,34 +1,28 @@
-CURRENT OVERRIDE — 2026-12-31T20:07Z — RKB-SCREEN-002 BLOCKED on supported SQLite read boundary; Global Driver relinquished
+CURRENT OVERRIDE — 2026-12-31T20:13:23.537Z — RKB-EXP-007 protocol accepted DONE; FQO relinquished
 
 ## Active coordination and role ownership
 - Active thread: `C0C8RT9JB2P` / root `1798468236.395289`.
-- Global Driver: recurring window/job `1ec277a9-82e0-4c59-a7e7-041b0afd08e4` took only Global Driver at START `1798747183.820709`; RESULT / relinquish posted at `1798747668.125359`. No successor is assigned by this handoff. The final message after this override update records the resulting Handoff commit.
-- PG Steward: last known unheld since `1798732281.329289`; FIOO: last known unheld since `1798744728.510759`; FQO: last known unheld since `1798726840.318779`. Re-audit independently in next window; do not bundle roles.
-- RKB-SCREEN-002 investigation task claim `1798747193.819999` and evidence heartbeat `1798747529.822849`; documentation record start `1798747596.389799`. Mode TASK / INVESTIGATION / P0. No child Launcher was created because this is a read-only investigation.
+- Global Driver: last holder `1ec277a9-82e0-4c59-a7e7-041b0afd08e4` relinquished in RESULT `1798747668.125359`; unheld, no successor assigned.
+- PG Steward: last known unheld since `1798732281.329289`; not taken by this window.
+- FIOO: last known unheld since `1798744728.510759`; not taken by this window.
+- FQO: this window/job `d4d69910-fa73-4ff1-a409-03694ee342c4` took only FQO at START `1798747809.318299`; task claim `1798747835.435639`; sponsor RESULT and relinquish at `1798747991.551109`. FQO is now unheld. No roles are currently held by this window.
 
-## RKB-SCREEN-002 — exact v48 recovery disposition
-- Canonical repo `onedayonemasterpiece/rkb-comment@main`; canonical index now says `BLOCKED`, not DONE. Inner Main run `rkb-vk-monitor-20261231T192404Z`, kernel `154177798`, terminal COMPLETE as previously verified. No new Main push/run/cancel.
-- Official DevCoveer Kaggle CLI, project `rkb-comment`, profile `zigomaro`, downloaded exact `zigomaro/rkb-vk-comments-monitor/48` with exit 0 into task-local scratch `.devcoveer/runtime-tmp/rkb-screen-002-v48-20261231-1ec277a9`; mkdir operation `op_8fd8a47de639fb9d0c68c23e`.
-- Same-run file pins independently checked:
-  - run receipt 30,709 B / `e6bb4d82004fb93dbabecb1154328715e1f0dd4d71ac0a99f87cfae2766f3063`;
-  - audit 104,007 B / `757a13d8fa4e8d83d936bca41605fcef7c5e7092adf72b51e1e83e116ec11e3c`;
-  - checkpoint manifest 396 B / `3f27a42038e979626190700cee409d97b3e61a0c2af3d571d78c0e0656f20998`;
-  - monitor log 24,035 B / `ee025b41807f191e2dd310ecde77b03db9cfbcbe36656f4d48d48cb6ba846c7c`;
-  - preview outbox 294 B / `80511004104c9cf348c0b3eab81efdf40bd2899b01f5e11d3c33ef24610d1e2b`.
-  Complete auxiliary artifact pins are in the SCREEN-002 packet and Worklog entry dated 2026-12-31.
-- Receipt proves `new_posts_seen=28`, `opencode_assessed=28`, `candidate_count=0`; all 28 audit rows `review`; source sample count 20 (1 include / 15 review / 4 exclude), 14 communities + 14 profiles selected, zero enqueued candidates, no VK writes. Full 104,007-byte audit has no `original_text`, `post_text` or `text`; it records identifiers/permalinks/attachments/filter decisions. Outbox is empty. This is not zero acquisition.
-- **SQLite is UNKNOWN / guarded:** manifest claims output 3,194,880 B / SHA-256 `ff53586de3b6fa46b5427d5abf0668370b17259a000514c2f398b6a44ec4967b`, but actual bytes/hash/integrity were not independently verified. Supported `file_stat` and `file_sha256` for the downloaded DB both returned `denied / secret_path` (“secret/config/database file is denied”). No alternate reader or bypass was used. Do not retry through shell/Python/SQLite or another executor.
-- Same-run PG side: PostgreSQL 17.11, read-only transaction, TCP disabled, DB and Dataset mutations 0; shared CLI 3 queries / 3 responses / 9 historic RKB passages, result `partial` (`bounded_candidate_fusion_unverified`). Returned source is Karl Faber, _Die Haupt- und Residenz-Stadt Königsberg in Preußen_ (1840), not VK post-body content.
-- Caller evidence: OpenCode monitor-native same-run receipt records 0 monitor-native calls / 0 evidence; isolated OpenCode turn is not the screening caller receipt. No Gemini, Gemma or Gemini Live calls were made. Four-caller same-original replay remains unproven.
-- No provider requests/reservations, VK reads/writes, SQL/DB/Dataset writes, Notebook/source changes, Main run/push/cancel, tests, PR/merge/deployment. Protected EXP-004 selector `handoff:src_14d45bf1d24bf8e332c8aadc` was not entered or modified.
+## RKB-EXP-007 — sponsor acceptance and canonical readback
+- Task `RKB-EXP-007` (`INVESTIGATION / P1`) was accepted DONE for its exact protocol-only deliverable. This does not accept a live caller, benchmark, corpus, product pipeline or production mode.
+- Canonical repo `onedayonemasterpiece/rkb-comment`, default branch `main`; main HEAD after registry lifecycle write: `80461f00ce37578865ebc18dbed47dee6d1b1bc2`.
+- Packet `docs/operations/tasks/RKB-EXP-007-fourth-path-screening-calibration-protocol.md`: commit `84465f5a5c253abba79a5f47db76b0f0448caf3e`, fetched-back blob `b73c68ed31c298aae3ea865ea593a4cf10fe798c`.
+- Worklog append `RKB_COMMENTS_WORKLOG.md`: commit `d082a83b6f12fad3cecccde7c8622f30aecde57e`, blob `11a9fd500ef93ca4134a1919ab17896759a2d1b9`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md`: commit `80461f00ce37578865ebc18dbed47dee6d1b1bc2`, blob `21d6afac2611b537c749fa685c817927c30a95e3`; fetched-back row reads `DONE`.
+- Sponsor verification pins: EXP-001 frozen method `a7d4ab8d9970a1c1829ca68a82836543cdb80946`; FIOO-006 `950ec4ee79ba90e897387fc9a5d5ede4d64aabac`; current FIOO-015 `22857c3e9bf408d39d72725f6c74e0a0d2183b91`; FIOO-017 handler/test `f551e0dbd278ebd560f937aebd0b316352faf51f` / `7a2d23885204cd8131314788d7d19b44e90497bd`; EXP-002 four-caller consumer `3625cdbdfb654536e1c871d89ad9409af8cd6451`.
+- Acceptance preserves frozen EXP-001 labels, denominators, adjudication, metrics, paired comparison, generation ceiling/stop and UR-025. Current 2026-12-31 owner scope supersedes older lower-priority EXP-001 prose calling Gemini Live optional; EXP-007 extends rather than rewrites the frozen method. EXP-002 explicitly requires four independent callers and consumes EXP-007.
+- FIOO-017 provider `result.usage` producer is source/test verified, but it does not prove controller-accounted usage/cost. FIOO-015 route authorization and controller modality/audio-time accounting remain UNKNOWN / NOT_EXPOSED. No Paid-tier route, provider request, model substitution, cost inference or controller bypass is authorized.
 
-## Canonical records and exact next action
-- Worklog append commit `ee88d2c998a587346cf438994c8d52cdfb61bda9`, blob `f0c94eea24abf00e14131f012e240ff4d276e340`.
-- SCREEN-002 packet commit `d12276009ed7fac879f0ac96d6deb50f073367ad`, blob `ecc0923f98587e4ca2fb57838381bc2a948d0bb6`.
-- Task index commit `f9daaa1582e7d627e7d78004044824c6187763ba`, blob `77c77414b4fdc295bec49e16bb2f54c11cbaec1f`; row is BLOCKED.
-- Continue only when tooling provides an explicitly policy-approved, supported read-only way to inspect/hash/stat this exact SQLite artifact without circumventing `secret_path`. Then verify bytes/SHA/integrity and schema/rows for original text and provenance. Until then preserve UNKNOWN; do not infer missing persistence, create schema/queue/receipt additions, or open a speculative code task before the first persistence edge is proven.
-- Prior CURRENT OVERRIDE begins below and remains historical context. Protected EXP-004 owner state is unchanged.
-
+## Remaining product state and next actions
+- `RKB-SCREEN-002` remains BLOCKED by the exact supported read-only SQLite `secret_path` denial. Actual SQLite bytes/hash/integrity/schema/rows/full text remain UNKNOWN. Do not retry via another reader or bypass; resume only through an explicitly policy-approved supported read-only path.
+- `RKB-EXP-004` remains IN_PROGRESS with protected Main writer selector `handoff:src_14d45bf1d24bf8e332c8aadc`; it was not entered or modified. Do not push/run an unchanged Notebook or duplicate its writer.
+- `RKB-FIOO-010` remains READY but has no verified raw original input, standard-Gemini zero-cost controller reservation, or freed Main writer slot; do not send or probe.
+- Other live callers, source-complete benchmark corpus/labels, EXP-002, operational comment drafts, finite commissioning, one-time go-live acceptance and autonomous VK publication remain independently open. Pre-go-live VK writes=0; DB/Dataset writes=0.
+- This window performed no child Launcher dispatch, source/code/Notebook/test change, provider request/reservation, Kaggle/Main operation, PostgreSQL/SQL/DB/Dataset write, VK read/write, PR/merge/deployment or protected workspace operation. `goal_done=false`; recurring goal remains enabled.
 ---
 
 CURRENT OVERRIDE — 2026-12-31T19:53Z — Main v48 complete; EXP-004 acceptance open; Global Driver relinquishing
