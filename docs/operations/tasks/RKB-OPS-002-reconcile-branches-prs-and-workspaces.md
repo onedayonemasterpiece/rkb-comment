@@ -4,7 +4,7 @@
 **Problem Key:** `repo.branch-pr-worktree-reconciliation`  
 **Task type:** SUPPORTING_CODE  
 **Priority:** P0  
-**Status:** DISPATCHED — Launcher locally claimed/preloaded the fresh job; delivery and model execution have not yet started.  
+**Status:** BLOCKED — current child claim is active in the canonical Slack thread, but the required keyed Source Handoff stage ended `outcome_unknown`; recovery forbids another side effect and returned no `handoff:<id>` selector. Repository-wide GitHub classification and four safe PR closures are recorded below; project-local worktree verification, tests, merges and lifecycle cleanup remain blocked.  
 **Role scope:** Global Driver / cross-cutting repository integration. This is task scope, not a transfer of the four-role model. The assigned task executor owns this task from inventory through accepted merges and cleanup; there is no separate sponsor/reviewer approval step.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Project selector:** `rkb-comment`  
@@ -137,3 +137,56 @@ A window that only inventories branches is progress, not DONE. Continue the same
 - latest status lookup: `CLAIMED`, `local_batch=true`, `execution=not_started`, `chat_id=null`, `chat_url=null`; the job is preloaded into Chrome's durable local queue and may wait behind an existing browser action. This is not a delivery or task-claim confirmation. Do not retry or create a duplicate.
 - The new prompt reads the current active Slack root `1798653918.246599` and applies task-scoped ownership: MAIN-009 owns PG-006/008, MAIN-010 owns MAIN-004/008, FIOO-010/011 own the contributions in their packets, and EXP-004 owns its Notebook change. OPS-002 may only merge accepted slices with no other packet owner; task-owned refs are recorded KEEP ACTIVE and left untouched.
 - A queued Launcher receipt is not a child task claim or project execution. Do not duplicate while this exact job remains queued/claimed/uncertain. Update the registry/packet to IN_PROGRESS only after a task-specific claim is confirmed.
+
+
+## RKB-OPS-002 execution result — 2026-12-31 — BLOCKED on keyed Source Handoff recovery
+
+**Execution identity and claim**
+- Exact supplied Launcher job: `f670ab03-3367-42f1-ab7f-15e58720c4b2`; supplied request/workspace key: `rkb-ops002-branch-reconcile-mayak-20261231-1545-01`; device desktop/Маяк. Launcher reports were sent STARTED then PROGRESS.
+- The active coordination root is `C0C8RT9JB2P / 1798653918.246599` per the first current Handoff override. The operative RKB-OPS-002 claim was posted there at Slack `1798711506.440689`. An earlier claim at `1798711132.713859` was posted to the predecessor/archive root `1798468236.395289`; both are preserved. No Global Driver, PG Steward, FIOO or FQO role was claimed/transferred.
+- The packet's later, distinct Launcher record `75f661c0-4a39-46cc-abbc-3f1c8ee4ce56` / request `rkb-ops002-branch-reconcile-mayak-20261231-ownership-hybrid-02` is only locally queued/claimed with `execution=not_started`, `chat_id=null`; it was not adopted or used as this task's identity/workspace.
+
+**Blocking operation / recovery**
+- Latest observed base before staging: `main` `ed605ff4ad854a60a4750eb3f86237667637ed05`. The exact existing `stage_source_handoff` route was called once with the supplied workspace key and empty patch hash `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Operation `op_a8d9370feaf46bffcda4d34d` returned `SourceHandoffError` / `outcome_unknown`; no `handoff:<id>` selector was returned. Recovery snapshot confirms `safe_to_start_new_side_effect=false`; the next action is service/native-state reconciliation, and this idempotency operation will not replay.
+- No retry, alternate workspace, substitute handoff, or project-local Git/test/probe was started. The read-only handoff inventory exposes no `workspace_key` field, so none of its existing selectors can be attributed to this task. This is an environment/recovery blocker, not a sponsor/reviewer decision.
+
+**Refreshed GitHub inventory and dispositions**
+- At the final inventory read, default `main` was `adf1b7f0fa311c6e79558eafcf2754fc5b82edd6`. Remote branch refs: **15 total = 14 feature + main**. PR inventory: **12 total = 5 OPEN, 7 CLOSED, 0 MERGED**. No branch ref was deleted; there is no approved delete-ref action exposed by the available GitHub connector, and retained unique history is not disposable.
+- Closed without merge by this executor, each with a reason comment and retained branch/head:
+  - PR #1, `chatgpt/restore-kaggle-control-plane-20261222` @ `02bd8e0782ea8d8edac145447851434a75d67b37`; superseded 22-Dec Kaggle-local prototype route, not current Main/native caller architecture. Comment `8251020789`.
+  - PR #2, `chatgpt/rkb-same-run-search-20261227` @ `5b8bbbf3c3aa77c63b2fb89092da75bb6c52cc99`; old prototype same-run notebook/wiring route superseded by PG-001 and decomposed native caller paths. Comment `8251022239`.
+  - PR #3, `chatgpt/task-first-implementation-flow-20261227` @ `30a88bcb3d9d203ac582cd67b2ee053b6ab743fc`; stale task-first document snapshot, while current main contains newer AGENTS/registry/Handoff/lifecycle and packet revisions. Comment `8251023908`.
+  - PR #9, `chatgpt/rkb-pg-unfiltered-search-deadline-20261229` @ `5e52f2963f0138975367563ea15007d14e5c2cca`; RKB-PG-007 SUPERSEDED. Its 10-second timeout violates the pinned upstream `timeout_seconds <= 2` validation; the fake test did not cover that upstream contract. RKB-PG-008 is the accepted timing-diagnostic replacement while retaining 2 seconds. Comment `8250972109`.
+- Five OPEN task-owned/packet-reserved PRs remain:
+  - #6 `chatgpt/rkb-pg-cli-source-main-20261229` @ `09da12ccf41f67fffe9550505c9f4fe32f023d33` — KEEP ACTIVE, RKB-MAIN-009 owns PG-006 source integration and merged-main tests. PG-006 tested source commit `f69e8e7fe39e637e801ef6026f216ec6687a6cd3` is an ancestor; the two later commits on current PR head change only Worklog/registry/Handoff/PG-006 packet documentation, not the three accepted code blobs.
+  - #10 `chatgpt/rkb-pg-stage-timings-diagnostic-20261229` @ `596d58f2b24615d92410dfb686065bf58f48ce32` — KEEP ACTIVE, RKB-MAIN-009 owns PG-008 integration and merged-main test.
+  - #8 `chatgpt/rkb-fioo003-googleai-cli-tool-turn-20261229` @ `cd0c9384d60f316c5a47a7f4188ad3d590198951` — KEEP ACTIVE, provider caller/support contribution belongs to current FIOO-010/011 path; its inherited shared CLI dependency is owned by MAIN-009. No merge/retarget/close by OPS-002.
+  - #11 `chatgpt/rkb-fioo007-gemini-live-cli-screening-20261229` @ `6602f724800dd9b223e16c89f7430b9b7b348013` — KEEP ACTIVE / packet-reserved. RKB-FIOO-007 is DONE for its corrected two-file mock-only handler (SDK `detach()` lifecycle); its packet explicitly leaves PR OPEN/DRAFT/UNMERGED and does not request merge/deployment. Live provider/controller/Kaggle acceptance is outside that child.
+  - #12 `chatgpt/rkb-main004-opencode-native-v2-20261229` @ `4599a96a5b490adf0c3464288b2220b2ca00b912` — KEEP ACTIVE, RKB-MAIN-010 owns integration. PR contains accepted M004 base plus a separate M008 attribution/VERIFY slice; do not merge wholesale or split outside MAIN-010.
+- Already closed before this task, no new state change:
+  - #4 / `chatgpt/rkb-search-real-fixtures-20261229` @ `482dc5711c75fb656b4358cbe21eb888ca07e746`: unique fixture/test history not proven identical to accepted fixture; preserve.
+  - #5 / `chatgpt/rkb-pg-cli-transfer-20261229` @ `dbf112ca61b804930bc3572576d4eeac0d664914`: old transfer PR closed; exact CLI/test blobs overlap the no-PR transfer ref below; preserve.
+  - #7 / `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229` @ `fade449786267f5f3a89d6b2dc627755f3076991`: closed as rejected Python MCP prototype; only old fixture/contract material is reusable, not MCP server/stdio integration; preserve.
+- Four feature refs with no open PR and exact disposition:
+  - `chatgpt/rkb-opencode-native-v2-kaggle-20261229` @ `651c6f46b4d8a9a1ae581b0047c80224d24f863c`: exact M004 plugin/test/fixture blobs match the accepted PR #12 base; KEEP for MAIN-010 read-only source/integration chain.
+  - `chatgpt/rkb-pg-cli-source-transfer-20261229` @ `47a50b37140c9bbb6cc0b8cabf1f1c21041b5eaf`: source/test blobs overlap closed PR #5 transfer candidate; older transfer is superseded by PG-006 and integration remains MAIN-009-owned; retain provenance.
+  - Other refs are the feature branches listed above, each linked to its PR disposition.
+- No task-owned PR or branch was merged, rebased, retargeted, closed or deleted by OPS-002. In particular, current MAIN-009 activity began in the active Slack root at `1798711847.174899`; its owner explicitly keeps its integration work separate from this global inventory. No independently owned orphaned accepted slice was safely mergeable by this task.
+
+**Source Handoff / worktree inventory**
+- Read-only `source_handoff_list` returned `complete=true`, `truncated=false`, `processScanComplete=true`: **25 handoffs, cleanupSafeCount=1**, all observed inactive.
+- One clean, head-referenced handoff `src_68bd3f364c933be62ff20e15` has 0 changes and `cleanupSafe=true`. It is not identified as this task's keyed handoff or an eligible task-retirement target; retained.
+- The other 24 handoffs are `cleanupSafe=false` and retained. Reasons: 23 show `unique_changes`, and `src_0ec0a642399467f5f21db224` shows `changes_subsumed_review` but is still not cleanup-safe. This includes protected `src_c4564d75bd084a8e02435924` with 62 unique changes; it was not entered or modified. Handoffs with explicit changed-file pins include `src_5763ef7fb966fda4470c7811` and `src_23b6d85cdb8ee335ede94d4d` (GoogleAI handler/test), `src_b380f9966cd1007cc7e9e248` and `src_6172f9bfcdaf408485b0677a` (shared CLI/fixture/test); all retained for their task/branch owners.
+- The historical managed-worktree inventory was **30 paths, complete=false**. A fresh worktree list was not run because no task-specific `handoff:<id>` selector was returned. Therefore exact current worktree count, per-worktree dirty state, and process ownership remain UNKNOWN; do not infer completion from the old partial inventory.
+- Canonical root checkout was not intentionally edited, cleaned, switched or used for local Git/tests. Its exact byte-for-byte state was not independently reverified because the required Source Handoff selector was unavailable. No claim of byte-level verification is made.
+
+**Tests, merges, cleanup and guardrails**
+- **Merges: 0.** No source/test merge was authorized by current packet ownership; no unowned ready code slice was proven in an isolated task handoff.
+- **Merged-main tests: none run by OPS-002.** Existing evidence remains PG-006 19 passed at its exact accepted source HEAD, PG-008 20 passed at its exact accepted source HEAD, MAIN-004 native OpenCode suite 2 passed/0 skipped on exact accepted blobs in PG Lab v25, and FIOO-007 focused test 2 passed on its corrected HEAD. These historical/owner receipts are not tests on merged current main.
+- **Branch deletion: 0.** No delete-ref action was available via the installed GitHub connector; preserve all 14 feature refs.
+- **Workspace cleanup: 0.** No handoff was removed; never override `cleanupSafe=false`.
+- GitHub branch-protection GET returned 403; rulesets endpoint returned an empty list. Required checks / legacy branch protection remain UNKNOWN, not proven absent. No combined statuses or push workflow runs were returned for the inspected main SHA.
+- No runtime, Kaggle, Notebook/kernel, provider/model, credential/controller, SQL/DB/Dataset/VK mutation, deployment or local root checkout operation occurred.
+
+**Final disposition:** BLOCKED, not DONE. Remote GitHub branch/PR classifications and four PR closures are complete as above. Completion remains blocked on reconciliation of `op_a8d9370feaf46bffcda4d34d` at the native Source Handoff service, restoring a determinate result for the exact workspace key and a returned `handoff:<id>` selector; then refresh the exact managed-worktree inventory and resume only the remaining permitted task/workspace actions. Do not retry the unknown stage or use another task's handoff.
