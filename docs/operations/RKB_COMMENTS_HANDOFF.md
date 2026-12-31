@@ -1,3 +1,19 @@
+CURRENT OVERRIDE — 2026-12-31 — SIG-011: do not repeat reconciled outcome-unknown operations
+
+**RKB-MAIN-009 / Source Handoff recovery**
+- Canonical main observed for this handoff update: `dc7959e928385d6c2806ac93a3021d25ee245449`; current registry blob `cb48de61eec0ed373135245ee6c214900dda3ee2`. Re-fetch default `main` without ref before a future mutation.
+- Stage operation `op_04fdb8d81f7938059a55e837` / request key `auto:17507bffe60940b03a9ff9b94b54bdc3` has ALREADY received the supported exact `recovery_snapshot`, `operation_get` and complete `operation_result` readback in window `73299695-208f-41c1-8993-51edd2bd76f8`. Recorded outcome: `SourceHandoffError/outcome_unknown`; no selector/workspace receipt; `safe_to_start_new_side_effect=false`.
+- **SIG-011 no-repeat rule:** do not call the same `recovery_snapshot`, `operation_get` or `operation_result` again solely to reread this unchanged outcome. Repeat only after a new authoritative event/state change or newly available recovery capability can discriminate the outcome. Do not replay the request key, stage another workspace, or start a child while the safety flag remains false.
+- The previous owner fetched `origin/main` read-only as operation `op_2374a804a6200dad9d38dbef` (`checkout_updated=false`). This addresses the documented missing-local-base precondition for a *future authorized attempt*; it does not reconcile the unknown stage operation and does not authorize another stage.
+- Main kernel `154177798` last known Kaggle CLI status is `KernelWorkerStatus.COMPLETE`; run `rkb-vk-monitor-20261231T003719Z` opened Dataset PostgreSQL 17.11 read-only (83 inventory rows; DB/Dataset mutations=0), but emitted 0 planned RKB queries / 0 CLI searches / 0 native calls / 0 candidates. No new Notebook/run was launched. Product acceptance remains open pending real three-query same-run CLI passages/source/page/provenance.
+- Classify this as a product execution dependency / unresolved platform operation, **not an owner-approval or missing-owner-input gate**. Continue only on a genuinely disjoint safe task; do not make unchanged recovery reads the work of a window.
+
+**Coordination**
+- This goal prompt explicitly names Slack `C0C8RT9JB2P / 1798468236.395289`. Older Handoff references to `1798653918.246599` remain visible historical context and are not silently rewritten.
+- Previous MAIN-009 owner released Global Driver at `1798719199.496469`; later windows must audit role/task claims independently from this operational override.
+
+---
+
 CURRENT OVERRIDE — 2026-12-31 — RKB-MAIN-009 takeover; Source Handoff attempt remains outcome_unknown
 
 This is the newest cross-task override. It supersedes the immediately following MAIN-011-only top override for the current Global Driver / RKB-MAIN-009 state. All older task attempts and historical evidence below remain preserved.
