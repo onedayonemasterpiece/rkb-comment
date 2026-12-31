@@ -8,6 +8,23 @@ The investigation may inspect current `main` source and already accepted PG-001/
 
 FIOO-005 supports two distinct runtime-delivery tasks: `RKB-FIOO-010` (standard Gemini) and `RKB-FIOO-011` (hosted Gemma). Their acceptance receipts are separate and do not depend on OpenCode completion or an INT-001 parent. The canonical registry alone carries current status/dependencies/selection.
 
+## Reuse map — accepted components; not greenfield work
+
+FIOO-005's completed source-topology decision uses these accepted component results as inputs. Do not assign new component-development work for them:
+
+| Component | Already accepted result | Remaining distinction |
+|---|---|---|
+| Dataset → read-only PostgreSQL → shared CLI | PG-001, PG Lab v23: three RU/DE/EN queries, nine real passages; PG-006: shared CLI source + 19 focused tests; PG-008: persistent-process/stage timings + 20 focused tests | These are proven component contracts. MAIN-009 ports them into the single Main Notebook and proves same-process Main behavior. |
+| OpenCode → CLI → Dataset | MAIN-004 exact adapter/test blobs passed PG Lab v25 native suite (2 passed / 0 skipped); real same-turn Dataset-backed passage receipt exists in PG Lab | MAIN-010 proves the already-accepted adapter/callback path in Main; MAIN-008 attribution candidate still has its own runtime context edge. |
+| Gemini/Gemma structured client | FIOO-002 and FIOO-004 accepted supporting-code slices; exact client tests 88 passed and 87 passed on recorded PR #1168 heads | Main deployment/import placement and actual guarded same-turn caller results remain in FIOO-010/011. |
+| Gemini/Gemma native handler | FIOO-003 accepted bounded handler contract; exact verified mock suite 5 passed | Main process placement and actual live, zero-cost same-turn response remain in FIOO-010/011. |
+
+These exact contribution PRs were reported open/unmerged at their recorded acceptance points, and the corresponding source paths were absent from the default RKB `main` when last checked. Recheck exact heads before use; merge/port the tested blobs into their owning `main` branches under the CI policy. A branch PASS is not delivery. Do not copy a newer untested tip or rewrite accepted components.
+
+The topology result is H1: native Gemini/Gemma handler plus injected structured GoogleAIClient/SecretsProvider execute in Main's Dataset-bearing Python process; the handler starts the adjacent shared CLI locally; the CLI connects to the attached Dataset PostgreSQL socket read-only; only outbound inference/accounting uses the existing shared controller/RPC boundary. The source and component proofs do not establish that the exact packages/configuration are already deployed in Main or that a live provider request is eligible/free; preserve those as UNKNOWN until ordinary Main calls produce their same-run receipts.
+
+---
+
 ---
 
 ## HISTORICAL DEPENDENCY NOTE — 2026-12-31T06:15Z — superseded by owner directive above
