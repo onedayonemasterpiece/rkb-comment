@@ -4,7 +4,7 @@
 **Problem Key:** `inference.gemini-gemma.native-rkb-cli-tool-turn.mainline-delivery`  
 **Task type:** `SUPPORTING_CODE`  
 **Priority:** P0  
-**Status:** `READY`  
+**Status:** `BLOCKED` (2026-12-31 — no verified isolated pytest workspace)  
 **Role sponsor:** FIOO  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **DevCoveer project:** `rkb-comment` (must be passed explicitly; verify the returned project/repository identity).  
@@ -92,3 +92,17 @@ https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/dev
 Post the task-specific `[TASK CLAIM RKB-FIOO-013]` and chronological `[CHANGE START]` / `[CHANGE RESULT]` plus final `[RESULT / HANDOFF]` in the canonical task thread `C0C8RT9JB2P / 1798468236.395289`. Preserve the exact request ID, child Launcher job ID, workspace/operation IDs, timestamps, starting main SHA, source blobs, candidate/PR/merge SHAs, tests and final readback. Distinguish source reads, attempted writes, successful writes, candidate test, merged output and independent verification. If blocked by a genuinely missing capability, preserve the branch/diff and continue any disjoint safe diagnosis; do not claim acceptance from dispatch or documentation.
 
 **Next action:** execute the READY SUPPORTING_CODE task by one immediate desktop/Mayak Launcher child, with an atomic guarded dispatch claim and unique request ID.
+
+## Execution attempt — 2026-12-31 — source candidate preserved, focused test blocked
+
+This child was confirmed started under Launcher job `277fa7f7-ff0f-4594-95a8-28a7e2ad8eb1`, request `rkb-fioo013-handler-mainline-mayak-20261231-window-cad7559c-01`. Its task-specific child claim and CHANGE START were posted in the required Slack thread at `1798716643.000719`. Direct Ops work record: `work_f520523c8e061a7f72dcde3f`.
+
+The ordinary project-root checkout was observed on unrelated branch `chatgpt/rkb-main004-opencode-fixture-backed-adapter-20261229`, HEAD `fade449786267f5f3a89d6b2dc627755f3076991`, with many unrelated untracked runtime files. It was not entered, switched, cleaned, reset, adopted or modified.
+
+The first fresh base was `a6ad012ba0beb77b9131b8c4554dab50ed077705`. A source-handoff staging attempt failed with `SourceHandoffError`; recovery snapshot identified operation `op_8b2dbe220a5a60d96be179d6`, request key `rkb-fioo013-native-handler-empty-workspace-20261231`, state `outcome_unknown`. Exact `operation_get` and `operation_result` readbacks returned only the same error. Follow-up `worktree_list` and `source_handoff_list` found no task-owned handoff or worktree. Do not retry this request key or duplicate the staging side effect.
+
+The accepted source blobs were then placed by GitHub Git Data APIs on task-owned branch `chatgpt/rkb-fioo013-native-handler-mainline-20261231`, commit `41c101486094f4839d23a13ac2a53a17f1643a28`; its diff against its parent contained exactly the two permitted additions (+187/+252, 0 deletions). Before a test/PR, canonical `main` advanced to `7080119415cafc57527b265c8b7f9d9b17a66cb8`. The stale-base branch was not merged. The same two exact source blobs were rebuilt from that new main on branch `chatgpt/rkb-fioo013-native-handler-mainline-20261231-r2`, commit `2145083e883714d353ce30fb0b86607abdd0f65f`, tree `05f5e8e528554cec1d1932c63874cebbfe8801a2`. GitHub compare against the exact new base reports one commit ahead / zero behind, exactly the two permitted new paths: handler +187, focused test +252, no deletions.
+
+The required pytest command has **NOT RUN** on this candidate. No interpreter, exit code, test count, duration or Direct Ops test operation/job receipt exists for this child. A push-event workflow lookup returned no runs and the candidate combined status returned no statuses. The typed `managed_worktree(create)` contract does not expose a branch/base selector; its semantics could inherit the dirty project-root checkout, so it was not invoked. No PR was opened and no merge was attempted. This is a technical isolation-capability blocker, not evidence that the regression failed.
+
+**Next executable action:** provide or restore a confirmed task-bound isolated source-handoff/worktree mechanism whose checkout is demonstrably pinned to `chatgpt/rkb-fioo013-native-handler-mainline-20261231-r2` / `2145083e883714d353ce30fb0b86607abdd0f65f`, without touching the dirty project root. Then run only the exact focused pytest command, record its full receipt, and proceed to a new PR/expected-head merge only after it passes. Keep FIOO-010/011 DRAFT. Do not mark this task DONE from the source commit alone.
