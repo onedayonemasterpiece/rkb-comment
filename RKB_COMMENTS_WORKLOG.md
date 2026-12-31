@@ -8854,3 +8854,34 @@ Review timestamp UTC: 2026-12-31T20:12:41.561Z.
 - The first Main output read after terminal must use official `kaggle kernels output zigomaro/rkb-vk-comments-monitor -p <new absolute runtime-tmp output dir>`; then read the normal same-run receipt and `triage-audit.json` only. Do not inspect SQLite/checkpoint blobs through any alternative path. Verify that naturally acquired post rows contain exact `original_text` and IDs/permalinks while repost/copy-history/attachment/media fields remain absent. A zero-post result is not proof of no posts; inspect audit/outbox original IDs/text/provenance before classifying it.
 
 **Current lifecycle / next action:** `RKB-SCREEN-003` remains `IN_PROGRESS`; do not transition to VERIFY/DONE until the same-run v49 output proves the actual product behavior. Observe this one active kernel run, read terminal output and checkpoint receipt, and preserve the last byte/SHA-verified checkpoint. This is not completion of commissioning or of the RKB Comments product goal; `goal_done=false`.
+
+
+## 2026-12-31 — FIOO Live controller usage accounting boundary (window 46ad78ea-1498-4ec2-9cb9-1402b1db827a)
+
+**Рабочий результат окна:** независимо проверена наименее покрытая FIOO-проблема — Gemini Live modality/time accounting. Подтверждён конкретный разрыв между итоговым usage от Live handler и полями, которые current RKB provider client передаёт в shared-controller finalize. Точный deployed RPC contract не наблюдаем через существующий DevCoveer read-only интерфейс; обнаружен доступный, но не подключённый Supabase connector как единственный найденный потенциальный read-only маршрут к фактической сигнатуре. FIOO-only role review завершён; product gap не закрыт.
+
+**Ownership and non-overlap**
+- Launcher window/job: `46ad78ea-1498-4ec2-9cb9-1402b1db827a`; FIOO takeover posted in active Slack thread at `1798749758.067569`.
+- Thread was read through latest prior reply `1798749541.507009`. Global Driver remains `d612f3c0-e889-4390-92d9-585a45db4c64`, active Main v49 writer; PG Steward and FQO remain independently unheld. This window took/relinquished FIOO only.
+- Main v49 was not inspected/pushed/launched/cancelled by this window. No overlap with SCREEN-003/Global Driver, SCREEN-002, FIOO-010/011 or EXP-004 workspaces.
+
+**Source evidence**
+- Canonical FIOO-015 packet: `docs/operations/tasks/RKB-FIOO-015-gemini-live-main-same-turn.md`, blob `22857c3e9bf408d39d72725f6c74e0a0d2183b91`.
+- Live handler `scripts/production/rkb_gemini_live_rkb_cli_screening.py`, blob `f551e0dbd278ebd560f937aebd0b316352faf51f`, returns final `interaction.completed.usage` through an explicit allowlist, including `input_tokens_by_modality`, `output_tokens_by_modality`, `cached_tokens_by_modality`, `tool_use_tokens_by_modality`, `total_audio_seconds`, `total_audio_video_seconds`, `total_standby_seconds`, plus aggregate token fields.
+- FIOO-017 usage test blob `7a2d23885204cd8131314788d7d19b44e90497bd` verifies that the returned usage includes TEXT/AUDIO modality entries and audio seconds, while excluding unknown/unapproved fields.
+- Canonical `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` lines 109–123 has aggregate input/output/total tokens plus thought/reserved/provider telemetry, but no modality arrays or audio/time fields. `finalize_external_call` lines 1470–1549 sends only `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens`, `p_duration_ms` and terminal/error metadata to `google_ai_finalize_interaction`; the aggregate compatibility RPC also carries only aggregate usage. This is a demonstrated client-side accounting omission relative to the required Live receipt.
+- FIOO-015's existing investigation reports no migration/deployed RPC definition in RKB main tree. The historical sibling-app migration is not proof of deployed RKB function signature and is not an allowed implementation dependency.
+- Direct Ops v2 `describe` for `project_probe` and `host_probe` showed no SQL/deployed-RPC schema-read operation. The earlier `config_presence(source=project)` attempt had returned `target_denied: config presence source is not registered`. No secret values were accessed.
+- GitHub code search for Live WebSocket/RPC keywords returned no indexed matches; this is not treated as authoritative evidence of deployed backend absence.
+- Plugin search found Supabase connector available/not connected; a connection suggestion was presented to the owner. It remains unconnected and does not constitute a permission grant or contract read.
+
+**Hypothesis / counterargument / cheapest test**
+- Hypothesis: the integrated Live producer correctly exposes modality/time usage, but the current RKB shared client cannot persist it via the payload it sends to finalize.
+- Strongest counterargument: the deployed RPC could already have a newer modality-aware signature not reflected in the checked-in client or historical migrations.
+- Cheapest discriminator: with an owner-connected authorized Supabase project, issue a strictly read-only catalog query for the deployed `google_ai_finalize_interaction` argument signature and compare it with the current client payload and Live usage allowlist.
+
+**Disposition**
+- RKB-FIOO-015 remains `DRAFT / RUNTIME_DELIVERY / P0`; actual provider/model route, controller admission and complete modality/time accounting acceptance remain unproven.
+- The deployed RPC contract is an owner-controlled access/input prerequisite. Do not invent parameters, collapse usage to aggregate totals, perform DDL or backend writes, retrieve credentials, or send a Live provider request before the actual contract and existing shared-controller route are proven.
+- Next: connect the Supabase connector to the authorized project; read only the deployed function metadata/signature. If it accepts the required basis, make the smallest RKB client adapter and one distinguishing unit test; if it is aggregate-only, the backend capability belongs to its owner. Continue FIOO-015 only after this is resolved.
+- No task lifecycle transition, code/test/Notebook change, provider reservation/send, secret read, Kaggle/Main operation, PostgreSQL/SQL/DB/Dataset/VK action, PR/merge/deployment or workspace mutation occurred. Goal remains `goal_done=false`.
