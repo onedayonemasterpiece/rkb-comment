@@ -1,30 +1,66 @@
-## CURRENT OWNER SCOPE OVERRIDE — 2026-12-30 — ChatGPT comment/reply generation is outside product scope
+## CURRENT OWNER DIRECTIVE — 2026-12-31 — durable live POST→COMMENT-DRAFT corpus and published-comment links
 
-**Current disposition: SUPERSEDED.** This product stops at the durable, positive post-candidate registry and (where enabled) read-only comment/thread context for its positive parent posts. It does not generate post-comment or comment-reply text, persist drafts, ask ChatGPT to process the registry or implement an owner-review UI. A separate later ChatGPT workflow may consume the registry, but it is not an RKB Comments product dependency. Preserve this packet as historical scope only; do not dispatch or implement it.
+This directive supersedes the older SUPERSEDED / ChatGPT-out-of-scope / reply-draft contract below. RKB-DRAFT-002 is restored as a required RKB product output. It does not publish comments itself.
 
-# RKB-DRAFT-002 — Deliver evidence-backed post/reply drafts and owner review
+# RKB-DRAFT-002 — Persist the owner-review POST→COMMENT-DRAFT list
 
 **Task ID:** RKB-DRAFT-002  
-**Problem Key:** comment.reviewable-evidence-backed-candidate  
+**Problem Key:** comment.post-to-draft-pair.owner-review  
 **Task type:** NOTEBOOK_CODE / P1  
-**Status:** SUPERSEDED — comment/reply text generation and owner-review output are outside product scope.  
-**Role sponsor:** Global Driver  
-**Dependencies:** DRAFT-001 contract; RKB-INT-001; SCREEN-001 eligible post and evidence; VK-002 exact reply target; FIOO-008 live providers. PG-001 is a temporary evidence baseline; PIPE-002 is superseded.
+**Priority:** P1  
+**Status:** DRAFT — depends on SCREEN-001's positive candidate records and LIVE-001's accepted Gemini Live draft output.  
+**Role sponsor:** Global Driver / Product Value Owner  
+**Dependencies:** RKB-SCREEN-001 (positive candidate with exact original post identity and RKB evidence); RKB-LIVE-001 (supplemental-comment draft plus exact provenance); MAIN-009 persistence/checkpoint baseline.  
+**Related later phase:** RKB-DRAFT-003 owner-supervised real-pair debugging; RKB-VK-003 owner-approved comment publication.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
-## Outcome
+## Owner-visible result
 
-The owner can inspect a durable review item with exact post text/permalink/native IDs, proposed comment, real RKB sources and uncertainties. A reply draft additionally shows the exact target comment text/ID, parent/thread link and proposed reply.
+The owner sees one durable, continuously growing list of exact pairs:
 
-## Implementation
+**original VK POST → proposed supplemental COMMENT**
 
-Map the agreed field-level records onto existing corpus-schema and output artifacts; add only proven missing fields. Generate post drafts only for eligible screened posts with supporting passages; generate replies only for a specific comment selected by VK-002. Persist stable candidate ID, exact original text/IDs, permalink/timestamp/community, decision rationale, selected model, invocation IDs, document/source/passage IDs, printed pages/locators, excerpts/provenance, uncertainty and abstain reason. Make review state explicit/idempotent using existing persistence (no new queue). Provide the smallest owner-facing review view or deterministic export, with sources next to text and no path to VK write. Test missing/disputed evidence, partial retrieval, duplicate candidate and edited/deleted comments.
+The pairs come from fresh real posts acquired by the normal expanding monitor/crawler source set, not from synthetic fixtures or a fixed 30–50-post sample. The operational live pair list itself is the real corpus for owner demonstration/debugging. Each row makes it possible to inspect the exact post and its proposed context addition together, with the supporting RKB evidence.
 
-**Mandatory Kaggle:** actual changed Notebook push/run in the exact PIPE-001-selected final kernel. Both original post and nested comment, the latest Dataset/PostgreSQL, shared CLI, native provider turns, draft persistence and owner-review output must execute in that same runtime. Debug generation, correlation, provenance, persistence and review rendering inside Kaggle, then independently read back same-run outputs/checkpoint. Main 154177798 is the natural first candidate; PG Lab 155273942 remains temporary unless selected as the one integrated runtime with monitor migration. UI/mock tests are supplementary only.
+This task does not generate text (LIVE-001 does), decide screening eligibility (SCREEN-001 does), or publish (VK-003 does). It does not create reply drafts.
+
+## Pair record contract
+
+Each pair must preserve at minimum:
+- stable candidate/pair ID and exact native VK `owner_id/post_id`;
+- canonical source post URL/permalink, community/profile identity, publication/capture time, full original text and content hash;
+- positive screening decision/reason and evidence that RKB has useful material capable of supplementing this specific post;
+- exact proposed supplemental comment text, or explicit abstention/reason (no placeholder text);
+- exact RKB query/CLI invocation UUID, document/book/source/passage IDs, printed page/locator, excerpt and provenance that support the draft;
+- Gemini Live model ID, session/interaction/tool-call IDs, invocation/correlation IDs, controller accounting/usage receipt and generation timestamp;
+- uncertainty/incomplete retrieval flags, draft revision/version and owner-review state;
+- after the separate VK-003 publish gate only: publication status, actual VK comment ID, canonical clickable comment URL/permalink, published timestamp, exact comment content hash and idempotent write receipt.
+
+A draft must add relevant grounded context, not repeat or merely paraphrase the source post. An abstention is a valid result and must remain visible as an abstention rather than being dropped from review/denominator accounting.
+
+## Implementation boundary
+
+- Reuse the existing candidate, SQLite/checkpoint/outbox and triage-audit records where possible. Add only fields demonstrably missing from the existing row contract. No separate queue, service, DB table, dashboard or review platform unless an exact persistence/visibility defect requires it and has its own approved packet.
+- One active pair per original native post identity. Re-observation updates the same pair under a deterministic/idempotent upsert; it must not create duplicates.
+- The owner-facing list must preserve negative/uncertain/unavailable decisions in audit, but only positive candidates with useful real RKB evidence can have a comment draft.
+- The pair list must grow as the existing crawler/monitor acquires fresh posts across its configured and expanding public-source set. Do not restrict the live list to one hardcoded community or the EXP-004 30–50 benchmark sample.
+- The output is reviewable as a list/export with the original post, draft and evidence together. A separate full UI is not required unless an observed usability defect warrants it.
+- VK writes remain zero in this task. DRAFT-003 conducts the owner-supervised review/iteration. VK-003 later adds actual published comment IDs/URLs to the same pair record after owner approval.
 
 ## Acceptance
 
-Real post-level and reply-level drafts both persisted and read back, with exact targets and source passages/IDs/printed locators/provenance; review state survives later cycle without duplicates; weak evidence produces abstention; no VK publishing or DB writes.
+- Real source-derived positive candidates and LIVE-001 draft results produce a durable POST→COMMENT-DRAFT list.
+- Every pair has exact post identity/full text/permalink and traceable RKB provenance/source/page references plus model/invocation/controller metadata.
+- No pair is generated for negative, uncertain, unavailable, duplicate or evidence-unsupported posts; abstention/reason is recorded.
+- Repeated monitoring cycles are idempotent: one original post maps to one active pair; a revised draft updates the same pair with revision/provenance, not a duplicate row.
+- The owner can inspect the complete actual pair list and distinguish draft, abstention, review and (only after VK-003) published states.
+- Same-run Main outputs/checkpoint and exact hashes are independently read back.
+- VK writes = 0; DB/Dataset writes = 0; no reply drafts; raw secrets exposed = 0.
 
 ## Closure
 
-DONE only when both draft types are owner-reviewable and independently read back with full provenance and zero write/publication operations.
+DONE only when the Main runtime repeatedly emits the durable, owner-inspectable live pair list from natural fresh monitored posts with exact RKB evidence/provenance, idempotent readback and truthful abstentions. Owner approval/debug is a separate DRAFT-003 gate; publishing/link persistence is the later VK-003 gate.
+
+## Historical packet preserved
+
+The older packet described post/reply drafts, ChatGPT list-processing and owner-review UI as out of scope. That scope was superseded by the explicit owner direction on 2026-12-31. Reply generation remains out of scope; the restored requirement is only one supplemental comment draft per eligible original post.
