@@ -8108,3 +8108,8 @@ Some contributing PRs (#6, #10, #12, #8 and events-bot-new #1168) were reported 
 - OPS-002 packet status/ledger update: commit `656d4d7b0e842295a2eda5370477f254e0e27a20`, initial new blob `3983a70cdd1becabec09c3c96570a78f4d71ccf2`; count-heading correction commit `0284a1f7f165834fa5eafe145d2606e7e22ec6ec`, final blob `17f3b376691f202a5e608bcb3339a421a3f406a9`.
 - Canonical registry RKB-OPS-002 row changed to BLOCKED: commit `00c9f1e93ca048773a89ab1ac239c382f8e14cc0`, blob `5effc744c7fce0e8ae996fa0919738a6bcaa8f28`.
 - This section is append-only. Final Worklog commit/blob are returned by the following write receipt and are to be read back from default main.
+
+
+## RKB-OPS-002 — Worklog append readback
+- The reconciliation result section above was committed as `8160a3a3fc08fb38954973a090b3a4145b8811ab`, resulting Worklog blob `54211dc443bc71efd9063d1e56fd21d6a74e424a`.
+- Exact commit and blob were fetched back from the default branch and verified to contain the complete appended section; this addendum records that readback without rewriting prior entries.
