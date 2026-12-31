@@ -22,7 +22,7 @@ Main kernel `154177798` remains the single runtime target; PG Lab `155273942` is
 
 Preserve protected handoff `src_c4564d75bd084a8e02435924` untouched (62 unique changes; cleanupSafe=false). Preserve every historic attempt/workspace/receipt; no cleanup or reuse. No code, Notebook, test, Kaggle, provider, SQL, DB, Dataset, VK, PR, merge or deployment action was taken by this owner-directed task-graph change.
 
-Active coordination Slack thread: `C0C8RT9JB2P` / root `1798468236.395289`. Role claims remain distinct from task claims; inspect the latest thread evidence before assuming any role is currently held.
+Active coordination Slack thread: `C0C8RT9JB2P` / root `1798653918.246599`. This 30-Dec root explicitly supersedes the predecessor `1798468236.395289`, which is now an archive for the 28-Dec owner-corrected product contract. Role claims remain distinct from task claims; inspect the latest thread evidence before assuming any role is currently held.
 
 ---
 
