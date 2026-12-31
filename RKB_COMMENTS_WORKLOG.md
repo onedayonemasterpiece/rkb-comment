@@ -7961,3 +7961,6 @@ Canonical task registry remains default-main blob `b65092d8335effef6093dc9671d80
 
 
 - **Final lifecycle confirmation:** FIOO-005 transitioned `IN_PROGRESS → DONE / INVESTIGATION / P0` in canonical registry commit `7bb86f9114cece68046ef233c7dc2283defcf913`, registry blob `02aacdf72f43d4a8a1f7c3f9c65017e465b8fa0e`. Final task packet blob after its header was synchronized to DONE: `88159877d5a8e8af11e2714c0f92a70364580eed`. Parent FIOO-001 packet cross-link refreshed in commit `34b314d5651a3098daad34cd58bcc1748651deaf`, parent blob `738bbe3facd080c1f6cedad62a9306cc7456a289`. This lifecycle closes the source-topology investigation only; FIOO-010/011 and the overall product goal remain open.
+
+
+- **Final canonical registry readback after the parallel MAIN-010 addition:** current registry blob `574377b33756027371548c235c657347dc5f3b00`, default-main head `dbf331be17783a6e6ae0c4f4fa1eff175d3ef853`. It retains exactly one `RKB-FIOO-005 = DONE` row pointing to final FIOO-005 packet blob `88159877d5a8e8af11e2714c0f92a70364580eed`; `RKB-FIOO-010` and `RKB-FIOO-011` remain DRAFT. The same HEAD adds the separate `RKB-MAIN-010` OpenCode caller task; this is disjoint from FIOO-005 and no role or write scope was transferred.
