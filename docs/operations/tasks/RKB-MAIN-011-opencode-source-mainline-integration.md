@@ -19,7 +19,7 @@ This is source integration only. It does not claim that Main has an OpenCode cal
 - RKB-MAIN-004 is DONE for the supporting adapter. Its exact source commit is `b30f61de30f94c252bd37225432c92ee47c5179f`; the accepted plugin/test/fixture blobs are preserved in its packet.
 - RKB-MAIN-008 remains VERIFY for the separate runtime/callback acceptance. Its exact source candidate is commit `4599a96a5b490adf0c3464288b2220b2ca00b912`; the offline distinguishing regression already passed `1 passed, 2 deselected` (DevCoveer operation `op_3451d11a3be4b321940ba98f`). Do not mark MAIN-008 DONE from this merge.
 - PR #12 head was `4599a96a5b490adf0c3464288b2220b2ca00b912`; the normal GitHub merge completed at `2026-12-31T11:37:00Z` with merge commit `47be4e85fd6509bba42bf60a9dd989403e572732`, method `merge`, Direct Ops operation `op_e9019e13721c14407a4ba1fd`, result `status=ok`.
-- Fresh canonical default-branch read for this closeout: `4af133cb0bc52331763cdd402d4c9d6929767d22`; GitHub compare confirms merge commit `47be4e85fd6509bba42bf60a9dd989403e572732` is an ancestor (current main is 23 commits ahead, 0 behind).
+- Canonical-main readback anchor immediately before closeout documentation updates: `d7f1f131844d246df35fd4097f59eba22b7ae221`; GitHub compare confirms merge commit `47be4e85fd6509bba42bf60a9dd989403e572732` is an ancestor (31 commits ahead, 0 behind). The subsequent closeout commits in this sequence modify only task/operations documentation, not the tested source, fixture or test files.
 - Independently fetched current-main blobs match exactly:
   - `.opencode/plugins/rkb-search/index.ts` — `d13dd723d590716581aaddb0da46203a88920e74`
   - `tests/fixtures/rkb_search_konigsberg.json` — `5ac914f61375b57f5e99d53fb587db961ed3ed9e`
@@ -36,7 +36,7 @@ MAIN-011 owns only this source-integration acceptance. MAIN-010 remains the cons
 ## Completed verification and disposition
 
 1. PR #12 is merged normally. Receipt: operation `op_e9019e13721c14407a4ba1fd`, expected head `4599a96a5b490adf0c3464288b2220b2ca00b912`, merge commit `47be4e85fd6509bba42bf60a9dd989403e572732`, merged `2026-12-31T11:37:00Z`, status `ok`.
-2. Current canonical `main` is `4af133cb0bc52331763cdd402d4c9d6929767d22`. Compare `47be4e85fd6509bba42bf60a9dd989403e572732...4af133cb0bc52331763cdd402d4c9d6929767d22` reports `ahead_by=23`, `behind_by=0`; the merge commit is an ancestor.
+2. Canonical-main readback anchor is `d7f1f131844d246df35fd4097f59eba22b7ae221`. Compare `47be4e85fd6509bba42bf60a9dd989403e572732...d7f1f131844d246df35fd4097f59eba22b7ae221` reports `ahead_by=31`, `behind_by=0`; the merge commit is an ancestor. Later closeout commits alter only docs and do not touch the tested blob closure.
 3. The pre-merge no-provider attribution regression passed `1 passed / 2 deselected` on candidate `4599a96a5b490adf0c3464288b2220b2ca00b912`, Direct Ops operation `op_3451d11a3be4b321940ba98f`.
 4. Independent GitHub blob readback shows byte-identical files at candidate, merge commit and latest main:
    - `.opencode/plugins/rkb-search/index.ts`: `d13dd723d590716581aaddb0da46203a88920e74`
