@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-01T22:32Z — Global Driver: Main P0 integration unresolved; M008 callback VERIFY runtime unavailable
+
+Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
+Recurring window/job `1b7510fa-f991-45c2-b685-e2d222a1200c`, goal `rkb-comments`, lane `comments`, interval 10m. Global Driver START/TAKEOVER Slack `1798756215.642509`. This window takes Global Driver only and relinquishes it in its exit RESULT; PG Steward, FIOO and FQO are not transferred. Prior Global Driver window `35c09235-1545-43db-a547-d13ccc2da410` last substantive report `2026-12-31T22:20:21.640Z`, Launcher status `sent/progress`, with no action events or server receipts in its exact status read.
+
+### Main runtime and candidate
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; main HEAD at this window's evidence-record start: `7a05bb5bc406d15cae0e1202c99565053c557d28`.
+- Main kernel `154177798`: official Kaggle CLI command `kernels status zigomaro/rkb-vk-comments-monitor`, `project=rkb-comment`, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`; exit 0, not timed out, `KernelWorkerStatus.COMPLETE`. No active operation. Classify Main as **BLOCKED** for a new run: the changed M006 Notebook candidate is not yet integrated/authorized on canonical main.
+- M006 candidate remains open PR #18, head `98c2f37c908391c3153db7495761a5b2582d5f7b`, branch `chatgpt/rkb-main006-source-rate-limit-isolation-20261231-r2`, base main, mergeable=true, unmerged. Exact prior child test receipt `job_ef9fbdfe4f77427df94cfb29` / `op_a5d88703f63912bcf13740b4`: 6 passed. Fresh GitHub check for this exact head: PR-event runs=[], push-event runs=[], combined statuses=[]. Prior branch-protection read returned 403; required-check policy remains UNKNOWN. No bypass or merge.
+- No new source sync, Notebook change, push/run, output or checkpoint readback occurred.
+
+### RKB-MAIN-008 exact attribution VERIFY
+- Task packet blob `71d3f1f8e993553086ec797d4e065ab3a2c6a337`; status remains VERIFY. Exact accepted files are still on main: plugin blob `d13dd723d590716581aaddb0da46203a88920e74`, test blob `86b2a3ea5032896b31f7d8894556d78f697429b2`.
+- Canonical `rkb-comment` host inventory at `2026-12-31T22:30:33.327607Z` was complete and empty for services/runtimes/runtime_files and all other registered host targets. Exact `runtime(opencode)` denied `target_denied: runtime is not registered`; exact `runtime_file(opencode)` denied `target_denied: runtime file is not registered`.
+- Exact prior read-only selector `handoff:src_7c3d801642f569b2a3bc3ea7` is invalid/expired (`not_found`); complete Source Handoff inventory was 32/32 with complete process scan and no entry for that selector. It was not opened, recreated or cleaned.
+- No new callback test or provider request. Prior pure matcher test remains 1 passed / 2 deselected (offline only); prior Main /45 raw receipts lack `tool_attribution`, `assistant_message_id`, `tool_call_id` and `provider_id`, and do not prove the accepted M008 code was exercised.
+- Next: use only an already-authorized existing OpenCode v2.7.0 callback route for the fake-CLI zero-provider-call test, or a natural Main-010 same-turn result with the exact `tool_attribution` tuple. Do not install a runtime, call a provider, repeat Main /45 or create a new transport.
+
+### Durable record, boundary and next actions
+- Worklog append committed on main: `RKB_COMMENTS_WORKLOG.md` commit `aee7e26155bc8bb715291f589df32e7908e0f608`, new blob `0cd8106ea4cc800b4aadf6a9e655a462a40c00da`.
+- No task registry lifecycle transition. No source/test/Notebook/PR mutation, branch/ref change, test execution, provider reservation/send, Kaggle push/run, SQL/DB/Dataset/VK mutation, deploy, credential read or cleanup.
+- M008 stays VERIFY. M006 stays IN_PROGRESS with PR #18 open; next executable step is an authoritative supported read of main's required-check policy. Only after that policy is clear and exact candidate/test evidence still match may PR #18 be integrated, followed by source-sync and one value-bearing Main push/run/readback.
+- This window relinquishes Global Driver in its exit RESULT; the next window independently checks all role holders and takes only an unheld role. Product goal stays OPEN, `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-31T22:11Z — FIOO review: Gemini Live controller accounting and session contract
 
 Active coordination: Slack `C0C8RT9JB2P` / root `1798468236.395289`.
