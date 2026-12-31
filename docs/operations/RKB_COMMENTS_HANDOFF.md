@@ -1,3 +1,21 @@
+CURRENT OVERRIDE — 2026-12-31 — window 35e9a828-6891-4c1c-856f-dcbe6bea70a9 — MAIN-011 keyed retry and FQO release
+
+**Active coordination root:** Slack `C0C8RT9JB2P / 1798653918.246599`. Do not resume the predecessor archive root `1798468236.395289` as the active coordination root.
+
+**Role closure:** This window claimed only FQO at `1798714711.978149` and relinquished it at `1798715394.785179`; no successor was named. EXP-004 packet blob `9e488bd8e220a277fbb262c5cf7674a32a72d076` confirms its two old operations `op_abed94e43393ef49d5fd228d` and `op_a8d9370feaf46bffcda4d34d` remain outcome_unknown, recovery says safe_to_start_new_side_effect=false, and MAIN-009 retains the single Main Notebook writer. EXP-003/005 remain DRAFT pending product-generated source-complete corpus; no denominator-backed false-negative evidence exists. UR-025 unchanged; no filter modification. Next window must independently audit all four roles and take only the oldest unheld/stale role.
+
+**MAIN-011 task dispatch correction (source-only, no Main writer):**
+- Attempt #1: child job `69866a50-8a14-4075-a0a5-17513faae565`, request `rkb-main011-opencode-source-mainline-20261231-window-b779557e-01`, chat `6b363236-1624-83eb-9e91-1bf273d5031c`; terminal model_status=blocked and archived no-side-effect result `1798714244.098659`.
+- Attempt #2: request `d41a6f1c-c9f6-4d18-9b2b-6e8fe1a7340b`, stage operation `op_f265f53cf9b4a39e5b1d6357` outcome_unknown. Recovery + operation_get and tunnel journal identified exact error at `source_handoff.py:610`: base commit unavailable in local project repository. Complete process-scanned handoff list showed no workspace from this call. Root cause was sequence ordering: stage attempted to use a post-CAS main commit before fetching that commit locally. Do not replay attempt #2.
+- Corrective operation: fetch `origin/main` first; succeeded at SHA `ff8ba4aaa7cd84fdba04e41e112beb24e913be53` (operation `op_ef7a0f26653b1eb0639f3e67`). Then successful unique keyed Source Handoff `src_aef1ec614aec925880023614`, base SHA `ff8ba4aaa7cd84fdba04e41e112beb24e913be53`, empty patch, receipt `op_0a00b953de582558179c5a33`. No code lines changed.
+- Attempt #3: request `fa63cfd4-1cb7-4ab1-930b-2e5e0e0fc7b3`, child job `f0f06fd0-f1dd-45ed-9613-1207c4faf1bc` on desktop/Маяк; local status is claimed/preloaded, but `execution=not_started`, `chat_id=null`, no model action events. Isolated workspace is `handoff:src_aef1ec614aec925880023614`. Registry row remains DISPATCHED; await exact delivery/model-start and child task-specific Slack claim before IN_PROGRESS. Do not duplicate the job while claimed/queued.
+- Last raw GitHub branch read before dispatch indicated main protection disabled and required-check enforcement off; PR #12 OPEN, non-draft, mergeable/clean, candidate head `4599a96a5b490adf0c3464288b2220b2ca00b912`, exactly the three accepted blobs in the packet. Child must refresh all PR/head/blob/branch-rule/check evidence at action time. No owner/admin decision is required solely because the legacy branch-protection endpoint previously returned 403.
+- Candidate regression and merge have NOT run; this is not acceptance. Keep MAIN-011 DISPATCHED only for the exact child above; if exact job expires without delivery/task claim, preserve all IDs and guarded-return READY for a new request ID/workspace. MAIN-009 retains exclusive Notebook write; no overlap.
+
+**This window made no Main Notebook/Kaggle/provider/DB/Dataset/VK change and did not complete the product goal.**
+
+---
+
 CURRENT OVERRIDE — 2026-12-31 — owner-directed retirement of INT-001; one task registry and atomic outcomes
 
 Canonical project/repository: `onedayonemasterpiece/rkb-comment`; default branch `main`. Active task registry: `docs/operations/IMPLEMENTATION_TASKS.md` ONLY. This Handoff records continuity and evidence, not a second task index. The former `RKB_COMMENTS_TASK_DECOMPOSITION_2026-12-31.md` is superseded historical material and must not be used as a live graph.
