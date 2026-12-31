@@ -279,3 +279,49 @@ Therefore the 32.035 s wall duration includes child-process readiness/startup, i
 The strongest counterargument remains that the native receipt's transcript can represent a tool exchange without exposing the provider generation that originated it. This is why the provider-origin field remains UNKNOWN even though the CLI error response is now independently confirmed. The next valid discriminator remains an ordinary, already-justified changed Main product cycle that captures the selected model/provider for this exact tool turn, the existing PG-008 stage timings, and actual latest-Dataset-backed passages/source/page/provenance returned to the same turn. The current INT-001 attempt #4 owns its own isolated Notebook candidate and Main integration remains with the Global Driver; this FIOO update does not touch that handoff or runtime.
 
 No provider request/probe, credential/controller action, Kaggle operation, Notebook/source edit, SQL/DB/Dataset/VK mutation, PR, merge, deployment, or cleanup occurred. No tests were warranted for this read-only receipt/source inspection. RKB-FIOO-009 remains `IN_PROGRESS / INVESTIGATION / P0`; no registry lifecycle transition is required.
+
+
+## 2026-12-31 — ordinary Main run43/44 provider-outcome ledger
+
+**Recurring window/job:** `98e8fc41-fd7d-462c-9be9-1fd9f2e8ba85`; FIOO-only role takeover Slack `1798679323.928139`; task claim `1798679361.756679`. This was a direct read-only INVESTIGATION continuation. No child Launcher, provider probe, catalogue repeat, Main operation, Notebook edit or routing change was made.
+
+### Exact ordinary-run sample
+
+The active Main coordination thread supplied the same-run provider ledger in Slack `1798678810.898809`, tied to inner run `rkb-vk-monitor-20261231T003719Z` (model inventory capture `2026-12-31T00:37:19Z`). This is one ordinary Main product run, not a separate FIOO experiment:
+
+- 49 model attempts reconcile to 8 `inference_ok`, 1 `provider_free_limit`, and 40 `inference_error`.
+- Seven exact model IDs each had one successful request: `opencode/big-pickle`, `opencode/mimo-v2.6-flash-free`, `opencode/deepseek-v4.1-flash-free`, `opencode/iceman-free`, `opencode/nemotron-3.5-super-vl-free`, `opencode/nemotron-3.5-lightning-free`, and `opencode/muse-ember-1.1-free`.
+- `opencode/flint-v1.1-free` had one quota rejection (`provider_free_limit`).
+- `opencode/crux-alpha-free` had 40 errors: 12 source-triage and 28 post-triage. The same-run post audit records all 28 post outcomes as `review / opencode_provider_unavailable`; no post was admitted to an RKB search query from those outcomes.
+- The safe receipts retain no provider response body or egress identity for these 40 errors. Their underlying cause is therefore **UNKNOWN**; do not infer a permanent region/model block, and do not add fallback, retry or model-rotation behavior.
+
+### Main-cycle and RKB qualification boundary
+
+The Main kernel's outer version/status readback was reported as `/43 = KernelWorkerStatus.ERROR` and `/44 = KernelWorkerStatus.COMPLETE`; both output bundles resolve to the *same* inner run ID `rkb-vk-monitor-20261231T003719Z` and identical key receipt hashes. Treat them as one inner run, not two independent observations. The same-run receipt set is:
+
+- run receipt: 24,988 B, SHA-256 `0d544adb0f048b5abcd2ac0d8e1106b829933336f3de1c2518474022665cd3e6`;
+- PostgreSQL direct-open receipt: 5,120 B, SHA-256 `337423b8914aa7dcc915eb6d735b9ec745f7341d89e1d274fc26646477e5c85b`;
+- checkpoint-integrity receipt: 396 B, SHA-256 `4fbbb925225b8734992e371a4118d0bf69ee646e04c541fd166c9cbf1e1cc4a7`;
+- native receipt: 2,655 B, SHA-256 `1ef77ba54637fc18aeec6d484481a5af086be79bd9639447d7ac8cacd1dda761`;
+- monitor log: 23,813 B, SHA-256 `3506171c6a05a26530ed4dd43397116deff909d89a3f186d162ac0be0ad44fe1`;
+- triage audit SHA-256 `f05b7ffde13337c78d167ad45d33c8e1c9a371acf968f7a50a8dadce54f0b684`;
+- model inventory SHA-256 `e60f0cb911c78db0139e0587488ec85c081e7ddf25c5fee15a28eba850b43ad0`;
+- monitor-native receipt JSONL is 0 bytes, SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+
+The PG receipt confirms Dataset `zigomaro/rkb-pg-checkpoints`, PostgreSQL 17.11, read-only default, TCP disabled, 83-row SQL inventory, 1,739 extracted files / approximately 9.31 GB, and zero database/Dataset mutations. This proves the read-only PG startup/inventory stage, not a model search.
+
+The ordinary monitor cycle had 28 post decisions (all `review`), 20 source samples (1 include / 4 exclude / 15 review), `candidate_count=0`, `rkb_queries_planned=0`, `rkb_search_requests=0`, `monitor_native_tool_calls=0`, and `monitor_native_evidence_count=0`. Thus this run produced no routine monitor-originated RKB tool call and no same-turn passage/source/page/provenance acceptance.
+
+A separate native integration test in the same run's output did return a Dataset-backed fixture passage: invocation `81db189b-ae86-4406-8d7b-35dfab8de913`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, source/document `3b415103-a921-4008-b5d6-b0d418b06588`, printed pages 309/317, Karl Faber 1840. Its per-stage timings were encode 949.471 ms, lexical 437.812 ms, dense 664.933 ms, hydrate 37.239 ms; these stages overlap and must not be summed. This is **test-harness evidence only**, not a normal provider-originated turn: the receipt marks `mock_turn_status=passed`, and the run log records `opencode_auth_mode=clean_signed_out`, no API key and no pre-existing auth file. Do not count this as an OpenCode live-provider same-turn acceptance or as monitor evidence.
+
+The run-level model successes likewise do not supply exact provider/model attribution for the native test invocation. In particular, do not infer its caller from the configured default or unrelated source-triage attempts. The earlier /40 `big-pickle` 403 remains request/run scoped; this new sample does not establish a permanent provider-wide restriction.
+
+### Hypothesis update and next discriminator
+
+- The observed failures are not uniform provider unavailability: seven models generated successful inference results in this same ordinary run, while `crux-alpha-free` accounts for the 40 error rows. This weakens a blanket “all OpenCode egress is blocked” explanation.
+- It does **not** establish why those 40 errors occurred: safe receipts omit the provider error bodies and egress identity. Their specific cause remains UNKNOWN.
+- The runtime is not yet qualified for the required OpenCode caller. The ordinary monitor never planned an RKB query, and the standalone native test-harness result is not provider-authentic. No same-turn model-attribution result is available from the exact native invocation.
+- Do not select or rotate to one of the seven successful models solely from this aggregate ledger; successes belong to ordinary requests, not necessarily the RKB tool turn. The exact discriminator is the next already-justified, value-bearing Main product cycle recording, for the same native tool call, the exact selected model/provider outcome, CLI invocation, and real Dataset-backed passage/source/page/provenance returned to that model turn.
+- No catalogue re-query, standalone provider probe, paid request, repeat-only Kaggle run, timeout increase, retry/fallback/rotation change, or extra instrumentation is authorized by this INVESTIGATION task. Main runtime work remains with Global Driver; the FIOO-008 Gemini/Gemma live work remains downstream of INT-001 acceptance and writer release.
+
+**Disposition:** `RKB-FIOO-009` remains `IN_PROGRESS / INVESTIGATION / P0`; no registry lifecycle transition. This window changed only this task packet and the task evidence in Slack. No provider request, secret/controller access, Kaggle push/run/cancel, source/Notebook code edit, SQL/DB/Dataset/VK mutation, PR, merge, deployment or cleanup occurred. Overall product `goal_done=false`.
