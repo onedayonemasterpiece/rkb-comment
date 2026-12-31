@@ -1,3 +1,11 @@
+## OWNER DIRECTIVE — 2026-12-31 — owner-directed retirement of INT-001 and single-registry atomic split — validation depends only on the corpus producer
+
+RKB-EXP-003 is `DRAFT / INVESTIGATION / P1` and awaits one concrete product artifact: the source-complete 30–50-post sequence produced by RKB-EXP-004. It does not depend on INT-001, any caller's same-turn acceptance, or a writer-release milestone from an umbrella task. Once EXP-004's exact same-run capture and sequence manifest are available, validate continuity, uniqueness, complete originals and dispositions, bind the corpus SHA-256 to its manifest and record the independently readable acceptance result. Current accepted denominator remains 0/30–50 until that real output exists.
+
+This task must not request an owner export, invent missing source rows, treat ID-only samples as full originals or infer sequence positions. It is an analysis/validation task; it does not modify Main Notebook, send provider requests or mutate DB/Dataset/VK. The only task registry is `docs/operations/IMPLEMENTATION_TASKS.md`.
+
+---
+
 # RKB-EXP-003 — Validate and pin the Main-produced pre-filter post corpus
 
 **Task ID:** RKB-EXP-003  
