@@ -4,7 +4,7 @@
 **Problem Key:** inference.gemini-live.multi-tool-same-interaction  
 **Task type:** SUPPORTING_CODE / P0  
 **Priority:** P0  
-**Status:** DRAFT — wait for the active read-only framework/SDK compatibility discriminator in RKB-FIOO-015 to identify the supported RKB Live runtime path. Do not duplicate or interrupt its current claim.  
+**Status:** READY — RKB-FIOO-015 Stage A compatibility discriminator is complete; this task is authorized for its bounded local-only implementation.  
 **Role sponsor:** FIOO  
 **Dependencies:** RKB-FIOO-015 Stage A only — its bounded read-only framework/SDK compatibility discriminator (not completion of FIOO-015); RKB-FIOO-016 accepted handler/mainline integration; RKB-FIOO-017 final usage receipt producer; existing shared RKB CLI helper. After this local task is accepted, FIOO-015 resumes Stage B: real Main/shared-controller provider acceptance.  
 **Target:** `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and its existing focused test module; no Notebook or provider send.  
@@ -57,3 +57,10 @@ Read and apply https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/
 | terminal completion discipline | current handler completes on first idle without tracking pending tool calls/final output | existing Live event stream provides call/result/completed events; tests currently do not cover a multi-call chain | keep only the minimal pending/final tracking required by protocol |
 
 Do not add speculative flags, retries, queues, states, session registries or infrastructure. State what was deliberately not added and how the owner can see the real result live.
+
+
+## Stage A prerequisite satisfied (2027-01-01)
+
+FIOO-015 Stage A is complete and recorded in its packet (GitHub blob `2230f8c9f65690690da75cd732abc5bf0739e502`). The mandatory shared `onedayonemasterpiece/live-interaction@main` implementation is BidiGenerateContent-only and is incompatible with the required Live Interactions v1beta wire contract; do not extend or use that Bidi transport. The official Google `google-genai >= 3.7.0` SDK route for `gemini-live-1` / `client.interactions.create(store=False)` / `client.aio.interactions.connect(api_version="v1beta")` is documented, with the discrete `input`, correlated `function_call` / `function_result`, `session.complete()`, `interaction.completed` and `session.detach()` protocol. RKB's existing abstract handler matches that event contract but does not yet prove an RKB-owned SDK adapter or Main dependency availability. Those are FIOO-015 Stage B, not this task.
+
+This task now owns only the current local handler defect and focused regression. Use the existing abstract `LiveSession`, existing CLI helper, current fake session/child boundaries, and existing usage receipt producer. Do not add a provider client, package/dependency, SDK transport, controller path, Main/Notebook/Kaggle change, real provider send, or new framework. Use a single session; run at least three dependent sequential searches and preserve all call/result/invocation/result-provenance correlations and final receipt. The exact acceptance and simplicity limits above remain unchanged.
