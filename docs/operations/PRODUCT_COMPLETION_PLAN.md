@@ -8,6 +8,15 @@ This correction supersedes every lower paragraph that places Gemini Live under t
 - **Shared framework scope:** the common cross-project limits framework applies to standard Gemini and hosted Gemma. OpenCode retains its own existing availability/allowance behavior. Gemini Live is explicitly exempt. RKB-FIOO-019 integrates only standard Gemini/Gemma and must not be a prerequisite for FIOO-015.
 - Production remains one selected backend per post. There is no fan-out and no infinite model loop across posts. One Live post uses one persistent Live interaction, which may make multiple result-dependent RKB CLI calls in that same session.
 
+
+## CURRENT OWNER CORRECTION — 2027-01-01 — cover every eligible free OpenCode model and retain per-model evidence
+
+OpenCode first means the current eligible free text/tool-call model pool, not one configured/default model repeatedly handling every post. FIOO-009 already contains the historic nine-candidate inventory, including Big Pickle; that inventory is a dated starting point, not a claim that every model remains currently eligible. RKB-FIOO-020 now owns refreshing the eligible pool, fair/least-covered allocation across distinct eligible posts and ordinary runs, and cumulative per-model usage/availability telemetry. Do not treat a Crux Alpha-only failure or a Big Pickle-only success as evidence about the entire pool.
+
+Use the allowed ordinary product requests across eligible model identities. If the allowance is shared across models, distribute the permitted requests across the eligible candidates; after exhaustion, the next already-justified normal run must continue with the least-covered candidate rather than resetting to one default. Do not add a per-model quota or exceed the actual provider allowance. Track exact model ID/variant, task type, run, physical outcome, native tool-call/RKB result, latency and authoritative usage fields; preserve raw rows and cumulative per-model totals across runs using existing persistence.
+
+Production remains exactly one selected backend/model per post. Model coverage/rotation is across distinct posts and normal runs, not same-post fan-out, retry after a valid answer or quality cascade. FIOO-020 is required for final OpenCode pool coverage/routing acceptance, but does not block initial independent caller qualification or the first real POST→COMMENT-DRAFT pair when another already-qualified runner is available. RKB-EXP-002/FQO must report quality by exact OpenCode model ID/variant with explicit denominators and UNKNOWNs, rather than one aggregate OpenCode quality score.
+
 ## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab fan-out, single-runner production, Live multi-tool session
 
 This clarification supersedes earlier wording below that implies all four inference callers must screen every operational post, or that Gemini Live performs only one RKB search per post. The current provider-admission exemption and application post-budget rules are defined in the preceding 2027-01-01 owner correction.
