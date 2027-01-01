@@ -4,7 +4,7 @@ The latest owner requirement supersedes all older three-caller/optional-Live wor
 
 Gemini Live 1 is unlimited at the provider-admission layer for this product and is outside the common cross-project limits framework. The shared framework applies to standard Gemini and hosted Gemma only. Live has no common-framework reservation, paid/free gate, alias/project check, provider quota or per-post cost/time admission cap. Its usage receipt is ordinary telemetry/provenance.
 
-The RKB application's own workload is finite under the existing Main envelope: at most 20 rotated wall sources and at most one new wall post per selected source each normal cycle (≤20 wall-post inputs pre-filter). The existing recall-first deterministic prefilter is already owned by FQO, with keep / safely exclude / uncertain-pass-through semantics. It runs before inference selection. Do not create another filter task, duplicate its owner, or change its thresholds here. Only eligible/pass-through posts selected by RKB-INFER-001 can use Live.
+The RKB application's own workload is finite under the existing Main envelope: at most 28 selected wall sources and at most one post-level triage item per selected wall each normal cycle (new or pending/retry; ≤28 wall-post inference inputs pre-filter). The existing recall-first deterministic prefilter is already owned by FQO, with keep / safely exclude / uncertain-pass-through semantics. It runs before inference selection. Do not create another filter task, duplicate its owner, or change its thresholds here. Only eligible/pass-through posts selected by RKB-INFER-001 can use Live.
 
 ## CURRENT OWNER PRODUCT OVERRIDE — 2026-12-31 — four callers, historical comment writing, finite commissioning, autonomous production
 
