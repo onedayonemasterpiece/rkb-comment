@@ -9780,3 +9780,8 @@ Canonical Notebook source was refetched from GitHub default `main` (no ref): blo
 Official restore CLI push of the exact restored `notebooks/main` path returned exit 0 and `Kernel version 57 successfully pushed.` No explicit `kernels run` was called. One follow-up status read returned `KernelWorkerStatus.QUEUED`; the Kaggle push appears to enqueue execution despite restore-only intent. No cancellation, duplicate push/run, second status poll or output read was performed. CLI did not expose a distinct operation ID; preserve exact argv/result/version only. Treat /57 as ACTIVE/UNKNOWN until terminal. `RKB-SCREEN-004` remains IN_PROGRESS; next action is same-kernel/version-57 terminal reconciliation followed by published-source identity readback. Do not duplicate or cancel.
 
 No provider/model request, VK write, SQL/DB/Dataset write, SQLite read, PR/merge or deployment occurred; no canonical production code change. Overall product remains incomplete; `goal_done=false`.
+## Main /57 provider-state transition — 2027-01-01T07:34:47.986Z
+
+Same kernel `154177798` status was read once more through the official DevCoveer CLI (project `rkb-comment`, profile `zigomaro`, exit 0). The preceding read after restore push returned `KernelWorkerStatus.QUEUED`; this later read returned `KernelWorkerStatus.RUNNING`. The exact Slack heartbeat is `1798788887.986879` (2027-01-01T07:34:47.986Z).
+
+No `kernels run`, cancellation, duplicate push, second workspace, output fetch or further source mutation was performed. The source-push action for provider version 57 is now actively executing; its inner run ID, terminal state and output/source readback remain UNKNOWN. Continue only observing this same kernel operation until terminal; no new push/run.
