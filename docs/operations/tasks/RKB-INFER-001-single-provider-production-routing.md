@@ -1,3 +1,12 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — Live has no provider quota; app post budget and existing filters bound its use
+
+This correction supersedes any lower wording that puts Gemini Live under the common cross-project limits framework or assigns Live a provider quota, controller admission, paid/free, alias/project, or per-post cost/time gate.
+
+- Gemini Live 1 is unlimited at the provider-admission layer for this product and is outside the common cross-project limits framework. FIOO-019 covers standard Gemini and hosted Gemma only. Do not add Live to that framework or wait for FIOO-019 before Live can be selected.
+- Live use is finite because the RKB application processes a bounded number of source posts. Reuse the existing Main per-cycle acquisition/workload envelope: at most 20 rotated wall sources, no more than one new wall post per selected source per normal cycle. This is an upper bound of 20 wall-post inputs before filtering; Live sessions are only for posts that pass the existing primary filter and are selected as Live by this router. Do not enlarge that envelope or introduce a separate Live call counter.
+- The existing recall-first deterministic prefilter is already an owned project stage; RKB-PIPE-001 identifies FQO as its owner and records keep / safely exclude / uncertain-pass-through outcomes. Run that existing filter before any inference. Safely excluded posts consume no inference capacity. Preserve uncertain pass-through and immutable UR-025. Do not create a filter task, duplicate its owner, or change thresholds in this routing task.
+- The standard Gemini/Gemma callers use the common framework's ordinary admission decision. OpenCode keeps its existing allowance behavior. Live is exempt. Keep one selected backend per eligible post; never fan out.
+
 # RKB-INFER-001 — Select one production inference backend per post
 
 **Task ID:** RKB-INFER-001  
@@ -6,13 +15,13 @@
 **Priority:** P0  
 **Status:** DRAFT — implement after MAIN-010, FIOO-010, FIOO-011 and FIOO-015/FIOO-018 have independently accepted their supported Main caller paths. One of the 20 complete source-native originals in SCREEN-002 v52 is sufficient to qualify each caller and seed the first operational pair; do **not** wait for SCREEN-002's separate 8-textless-row / protected-SQLite closure. That full recovery remains an independent G5 source-quality requirement and must not be reported DONE. Do not wait for this task to start laboratory debugging.  
 **Role sponsor:** Global Driver; FIOO owns provider-specific implementation; FQO reviews quality/denominators  
-**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals are already available; full SCREEN-002 8-textless-row / SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; existing shared-controller reservation/usage contract. RKB-EXP-002 informs later secondary-tier ordering but is not a gate to the first live draft pairs.  
+**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals are already available; full SCREEN-002 8-textless-row / SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; RKB-FIOO-019 for standard Gemini/Gemma only; the FQO-owned existing recall-first prefilter and current Main per-cycle wall-post budget. RKB-EXP-002 informs later secondary-tier ordering but is not a gate to the first live draft pairs.  
 **Target:** Main kernel `154177798`; existing monitor/candidate/audit/outbox/pair persistence and the existing four caller adapters. No new runtime or storage service.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
 ## Outcome
 
-For each genuine source-native original, production chooses one inference backend for that post's screening and optional supplemental comment draft. One post is not fanned out to all four models in production. Across different posts and runs, the system may use all four as quota/availability changes. Every draft/pair records the exact selected backend/model so the owner can see which inference prepared it.
+For each genuine source-native original, production chooses one inference backend for that post's screening and optional supplemental comment draft. One post is not fanned out to all four models in production. Across different posts and runs, the system may use all four as OpenCode availability or standard Gemini/Gemma framework decisions change; Live has no provider quota gate and is bounded by the application's per-cycle post workload. Every draft/pair records the exact selected backend/model so the owner can see which inference prepared it.
 
 The four-way same-original fan-out exists only in laboratory mode (EXP-002). It is isolated from operational routing, candidate decisions and comment publication. A lab result must not produce duplicate operational candidates or comment pairs.
 
@@ -22,7 +31,7 @@ The four-way same-original fan-out exists only in laboratory mode (EXP-002). It 
 2. **Gemini Live second:** use one persistent Live interaction per post; it may call the existing RKB CLI repeatedly within that session.
 3. **Standard Gemini and hosted Gemma third:** both are the reserve tier. Until EXP-002 yields real comparative evidence, use a deterministic provisional tie-break (Gemini before Gemma); this is not a claim that Gemini is better. The tie-break can be updated from measured yield, evidence fidelity, latency and accounted cost.
 
-Initial standard-Gemini ceiling: **100 actual provider generation requests per Main run** (not 100 posts). Count real provider generations, including any supported follow-up generation or retry; do not count only logical posts. Enforce this ceiling only if the existing shared controller can reliably apply and receipt it. If that mechanism does not exist, do not add a local counter or second quota ledger: mark the Gemini tier's 100-request cap as unimplemented/UNKNOWN and keep the route within existing stricter admission policy until the owner resolves it. OpenCode free-quota and Live cost/time limits remain owned by their current admission/controller mechanisms.
+Initial standard-Gemini ceiling: **100 actual provider generation requests per Main run** (not 100 posts). Count real provider generations, including any supported follow-up generation or retry; do not count only logical posts. Enforce this ceiling only if the existing shared controller can reliably apply and receipt it. If that mechanism does not exist, do not add a local counter or second quota ledger: mark the Gemini tier's 100-request cap as unimplemented/UNKNOWN and keep the route within existing stricter admission policy until the owner resolves it. OpenCode availability remains governed by its existing allowance. Gemini Live has no provider quota/cost admission gate; its operational usage is bounded by the existing app-side post workload (≤20 wall-post inputs/cycle before prefilter) and FQO's existing primary filter.
 
 ## Safe fallback semantics
 
@@ -53,16 +62,16 @@ Persist on the existing post/candidate/pair/audit record: selected provider and 
 ## Implementation boundaries
 
 - One selected provider execution per post; fallback attempts that were rejected before send do not count as a second model execution.
-- Use the existing shared controller for all Gemini/Gemma/Live admission, secret delivery and usage accounting. Never call provider endpoints or use raw credentials outside it.
+- Use the existing common limits framework for standard Gemini and hosted Gemma admission, secret delivery and usage accounting. Gemini Live is explicitly outside that framework; preserve its final usage receipt as telemetry and use the application's existing post workload budget to bound how many posts are routed to it. Never call provider endpoints or use raw credentials outside the respective existing guarded paths.
 - Reuse the existing OpenCode, standard Gemini, hosted Gemma and Live caller adapters. Do not introduce a generic agent framework or duplicate provider clients.
 - OpenCode, standard Gemini and hosted Gemma retain their existing bounded one-shot caller/tool contract; do not add a multi-search agent loop to those paths. For Live only, preserve one WebSocket interaction across repeated model-originated tool calls; do not rebuild an outer client-side model loop that sends a new prompt per search.
 - Keep the one Main kernel, one shared RKB CLI, latest mounted Dataset PostgreSQL read-only, DB/Dataset writes zero, VK writes zero until the one-time go-live gate.
 
 ## Acceptance
 
-- A deterministic test demonstrates OpenCode admission and quota exhaustion selecting Live for the next eligible post without fan-out.
+- A deterministic test demonstrates OpenCode allowance exhaustion selecting Live for the next eligible, prefilter-passing post without shared-framework admission or per-post Live quota; the test also proves the current per-cycle post budget prevents extra Live interactions beyond the eligible input set.
 - A definitive pre-send denial of the first required screening generation may fall through for that original; a later RKB-evidence/draft quota denial after a valid screening generation does not invoke a second backend for that same post, while the next eligible post selects the next admitted backend.
-- Further tests show Live is selected after OpenCode definitive unavailability; standard Gemini's 100 actual generation/Main-run ceiling is enforced and receipted by the existing shared controller, or explicitly remains UNKNOWN/BLOCKED when no such control exists (no local counter); Gemma is selected only when higher tiers are unavailable/not admitted.
+- Further tests show Live is selected after OpenCode definitive unavailability without a provider-quota gate; standard Gemini/Gemma are admitted by the common framework (and standard Gemini's optional 100-actual-generation/Main-run ceiling remains distinct/UNKNOWN if not enforceable—no local counter); Gemma is selected only when higher tiers are unavailable/not admitted.
 - The secondary Gemini/Gemma tie-break is recorded as provisional until EXP-002; after the experiment, the registry/packet records the evidence-based order. No quality ranking is inferred before measurements.
 - A valid `review`/negative/abstain result stops routing for that post; an uncertain provider send/usage outcome does not trigger a second provider call; controller admission denial safely falls through.
 - One real Main turn proves one selected provider handles the post and returns an evidence-backed screening result plus optional draft; original source identity/text/provenance remains durable; exact provider attribution is visible on the POST→COMMENT-DRAFT pair.
