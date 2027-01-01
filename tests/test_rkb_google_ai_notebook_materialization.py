@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 
@@ -20,34 +21,40 @@ NOTEBOOK = ROOT / "notebooks" / "main" / "rkb-vk-comments-monitor.ipynb"
 EXPECTED_PINS = {
     "scripts/production/rkb_googleai_rkb_cli_tool_turn.py": (
         "7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae",
-        "rkb_googleai_rkb_cli_tool_turn.py",
+        ("rkb_googleai_rkb_cli_tool_turn.py", "scripts/production/rkb_googleai_rkb_cli_tool_turn.py"),
+    ),
+    "scripts/production/rkb_gemini_live_rkb_cli_screening.py": (
+        "3577d5661a8a479a4755b34ea1394644108c8a4e",
+        ("scripts/production/rkb_gemini_live_rkb_cli_screening.py",),
     ),
     "google_ai/__init__.py": (
         "fa8cb6a5373548313f481cc8a86c85ad18c91650",
-        "google_ai/__init__.py",
+        ("google_ai/__init__.py",),
     ),
     "google_ai/client.py": (
         "dba3f62b5441fefd5b61a6a83a2139daf1c61472",
-        "google_ai/client.py",
+        ("google_ai/client.py",),
     ),
     "google_ai/exceptions.py": (
         "157bcec35f56e12f0f19ffcc1160fe747c1f97ae",
-        "google_ai/exceptions.py",
+        ("google_ai/exceptions.py",),
     ),
     "google_ai/limiter_supabase.py": (
         "7d54d8a01ff49861bab333bf1274ba492b2c82de",
-        "google_ai/limiter_supabase.py",
+        ("google_ai/limiter_supabase.py",),
     ),
     "google_ai/secrets.py": (
         "fbc47f15fc1eacabc80c8a648c5f3960d74b1376",
-        "google_ai/secrets.py",
+        ("google_ai/secrets.py",),
     ),
 }
 HELPER_NAMES = {
     "rkb_git_blob_sha",
+    "rkb_google_genai_version_meets_floor",
     "materialize_rkb_google_ai_sources",
     "_rkb_google_ai_path_is_under",
     "import_rkb_google_ai_materialized_sources",
+    "rkb_google_genai_live_interactions_surface",
     "rkb_google_ai_dependency_metadata",
 }
 SOURCE_ASSIGNMENTS = {"RKB_GOOGLEAI_SOURCE_PINS", "RKB_GOOGLEAI_SOURCE_TEXT"}
@@ -89,11 +96,11 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
         self.assertEqual(set(pins), set(EXPECTED_PINS))
         self.assertEqual(set(source_text), set(EXPECTED_PINS))
 
-        for source_path, (expected_blob, runtime_path) in EXPECTED_PINS.items():
-            self.assertEqual(
-                pins[source_path],
-                {"git_blob_sha": expected_blob, "runtime_path": runtime_path},
-            )
+        for source_path, (expected_blob, runtime_paths) in EXPECTED_PINS.items():
+            expected_pin = {"git_blob_sha": expected_blob, "runtime_path": runtime_paths[0]}
+            if len(runtime_paths) > 1:
+                expected_pin["additional_runtime_paths"] = list(runtime_paths[1:])
+            self.assertEqual(pins[source_path], expected_pin)
             data = source_text[source_path].encode("utf-8")
             self.assertEqual(namespace["rkb_git_blob_sha"](data), expected_blob)
 
@@ -103,8 +110,8 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
         for unchanged_pin in (
             'RKB_CLI_GIT_BLOB_SHA = "236dd52263ee7f2faa41af77bc7b4e9696f7ca3f"',
             'RKB_CLI_SHA256 = "9a03e8bb37c0b803533afc0ae29fa6437ee3cc030a94d52d8fa0b94b72d5ecd7"',
-            'RKB_PLUGIN_GIT_BLOB_SHA = "b14b43d37b3e885f5b20e80c70c7809213786348"',
-            'RKB_PLUGIN_TEST_GIT_BLOB_SHA = "5998bfa8f220d2a847abb308cde03be670aad2c9"',
+            'RKB_PLUGIN_GIT_BLOB_SHA = "d13dd723d590716581aaddb0da46203a88920e74"',
+            'RKB_PLUGIN_TEST_GIT_BLOB_SHA = "86b2a3ea5032896b31f7d8894556d78f697429b2"',
             'RKB_PLUGIN_FIXTURE_GIT_BLOB_SHA = "5ac914f61375b57f5e99d53fb587db961ed3ed9e"',
         ):
             self.assertIn(unchanged_pin, cell_source)
@@ -126,6 +133,7 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
         isolated_prefixes = (
             "google_ai",
             "rkb_googleai_rkb_cli_tool_turn",
+            "scripts",
             "google.genai",
             "google.generativeai",
             "supabase",
@@ -157,7 +165,38 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                 ), patch("builtins.__import__", side_effect=guarded_import):
                     receipts = namespace["materialize_rkb_google_ai_sources"](workdir)
                     import_receipt = namespace["import_rkb_google_ai_materialized_sources"](workdir)
-                    dependency_receipt = namespace["rkb_google_ai_dependency_metadata"]()
+
+                    sdk_surface = {
+                        "google.genai.client": SimpleNamespace(
+                            Client=SimpleNamespace(aio=property()),
+                            AsyncClient=SimpleNamespace(interactions=property()),
+                        ),
+                        "google.genai._gaos.google_genai": SimpleNamespace(
+                            AsyncGeminiNextGenInteractions=SimpleNamespace(
+                                create=lambda *args, **kwargs: None,
+                                connect=lambda *args, **kwargs: None,
+                            ),
+                        ),
+                    }
+
+                    with (
+                        patch.object(
+                            importlib.metadata,
+                            "version",
+                            side_effect=lambda name: {
+                                "google-genai": "3.7.0",
+                                "supabase": "2.0.0",
+                                "cryptography": "44.0.0",
+                            }.get(name),
+                        ),
+                        patch.object(
+                            importlib.util,
+                            "find_spec",
+                            side_effect=lambda name: object() if name in {"google.genai", "kaggle_secrets"} else None,
+                        ),
+                        patch.object(importlib, "import_module", side_effect=sdk_surface.__getitem__),
+                    ):
+                        dependency_receipt = namespace["rkb_google_ai_dependency_metadata"]()
 
                     package = importlib.import_module("google_ai")
                     with (
@@ -193,17 +232,33 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                 self.assertEqual(import_receipt, second_import)
                 self.assertEqual(sys.path[0], str(workdir))
 
-                for source_path, (expected_blob, runtime_path) in EXPECTED_PINS.items():
-                    target = (workdir / runtime_path).resolve()
-                    self.assertEqual(target.read_bytes(), source_text[source_path].encode("utf-8"))
+                for source_path, (expected_blob, runtime_paths) in EXPECTED_PINS.items():
+                    source_bytes = source_text[source_path].encode("utf-8")
                     self.assertEqual(receipts[source_path]["git_blob_sha"], expected_blob)
-                    self.assertEqual(receipts[source_path]["runtime_path"], str(target))
                     self.assertEqual(
-                        receipts[source_path]["sha256"],
-                        hashlib.sha256(target.read_bytes()).hexdigest(),
+                        receipts[source_path]["runtime_paths"],
+                        [str((workdir / runtime_path).resolve()) for runtime_path in runtime_paths],
                     )
-                    self.assertEqual(receipts[source_path]["bytes"], target.stat().st_size)
-                    self.assertTrue(target.is_relative_to(workdir))
+                    self.assertEqual(receipts[source_path]["runtime_path"], str((workdir / runtime_paths[0]).resolve()))
+                    for runtime_path in runtime_paths:
+                        target = (workdir / runtime_path).resolve()
+                        self.assertEqual(target.read_bytes(), source_bytes)
+                        self.assertEqual(
+                            hashlib.sha256(target.read_bytes()).hexdigest(),
+                            receipts[source_path]["sha256"],
+                        )
+                        self.assertEqual(receipts[source_path]["bytes"], target.stat().st_size)
+                        self.assertTrue(target.is_relative_to(workdir))
+
+                flat_helper = importlib.import_module("rkb_googleai_rkb_cli_tool_turn")
+                package_helper = importlib.import_module("scripts.production.rkb_googleai_rkb_cli_tool_turn")
+                live_handler = importlib.import_module("scripts.production.rkb_gemini_live_rkb_cli_screening")
+                self.assertIs(live_handler.cli, package_helper)
+                self.assertTrue(hasattr(live_handler, "LiveSession"))
+                self.assertTrue(hasattr(live_handler, "rkb_gemini_live_rkb_cli_screening"))
+                self.assertEqual(Path(flat_helper.__file__), (workdir / "rkb_googleai_rkb_cli_tool_turn.py").resolve())
+                self.assertEqual(Path(package_helper.__file__), (workdir / "scripts/production/rkb_googleai_rkb_cli_tool_turn.py").resolve())
+                self.assertEqual(Path(live_handler.__file__), (workdir / "scripts/production/rkb_gemini_live_rkb_cli_screening.py").resolve())
 
                 expected_module_files = {
                     "google_ai": "google_ai/__init__.py",
@@ -212,6 +267,8 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                     "google_ai.limiter_supabase": "google_ai/limiter_supabase.py",
                     "google_ai.secrets": "google_ai/secrets.py",
                     "rkb_googleai_rkb_cli_tool_turn": "rkb_googleai_rkb_cli_tool_turn.py",
+                    "scripts.production.rkb_googleai_rkb_cli_tool_turn": "scripts/production/rkb_googleai_rkb_cli_tool_turn.py",
+                    "scripts.production.rkb_gemini_live_rkb_cli_screening": "scripts/production/rkb_gemini_live_rkb_cli_screening.py",
                 }
                 for module_name, relative_path in expected_module_files.items():
                     self.assertEqual(
@@ -224,6 +281,14 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                 self.assertFalse(dependency_receipt["controller_reservation"])
                 self.assertFalse(dependency_receipt["secret_retrieval"])
                 self.assertIsInstance(dependency_receipt["kaggle_secrets_module_available"], bool)
+                google_genai = dependency_receipt["dependencies"]["google.genai"]
+                self.assertEqual(google_genai["version"], "3.7.0")
+                self.assertEqual(google_genai["minimum_version"], "3.7.0")
+                self.assertTrue(google_genai["version_meets_minimum"])
+                self.assertTrue(google_genai["module_available"])
+                self.assertTrue(google_genai["live_interactions_available"])
+                self.assertTrue(namespace["rkb_google_genai_version_meets_floor"]("3.7.0"))
+                self.assertFalse(namespace["rkb_google_genai_version_meets_floor"]("2.12.1"))
                 for dependency in dependency_receipt["dependencies"].values():
                     self.assertIsInstance(dependency["module_available"], bool)
                     self.assertTrue(
