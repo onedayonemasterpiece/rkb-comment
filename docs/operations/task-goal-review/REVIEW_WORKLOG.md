@@ -6170,3 +6170,61 @@ Four exact-related_id windows became terminal after the prior review snapshot. A
 - Review overhead/displacement remains UNKNOWN.
 
 **Single intervention path: TEST.** Continue H2's discriminating decision-point sample. At the next genuine choice, capture the same-time candidate set and exact ownership/conflict evidence plus a concrete immediate action for each candidate; compare expected product contribution, downstream unlock leverage and effort to verified result, then verify actual gates removed and newly actionable downstream tasks. Count only candidates passing both existing ownership and immediate-executability gates. No executor-prompt edit: no higher-leverage executable root was shown to have been passed over. Keep H1 and H3 evaluations separate; do not infer SIG-018 root cause from missing Slack results alone.
+
+## Entry 0089 — four terminal windows unverified; SIG-018 recurrence and H3 exposure counter advanced
+
+**Observed at:** 2027-01-01T15:28:53.716Z UTC (bounded Launcher snapshot); canonical main HEAD read at 2027-01-01T15:28:25Z.  
+**Review job:** `5657bd8b-3946-4a93-939b-b0227f215ed5` (started report accepted).  
+**Prior task-result Slack watermark:** `1798813467.709419`; **new watermark:** unchanged, `1798813467.709419` (no new task-specific messages; incremental read `has_more=false`).  
+**Scope:** only persistent Goal `rkb-comments-tasks`, lane `tasks`; 180-minute activity snapshot 2027-01-01T12:28:53.716Z–15:28:53.716Z, filtered to exact `related_id=rkb-comments-tasks`; Slack `C0C8RT9JB2P` / root `1798468236.395289`; current RKB main registry. No product task execution, product side effects or parent-Goal interaction by this review.
+
+### Goal and prompt readback
+
+- Current saved Goal: `rkb-comments-tasks`; state=active; enabled=true; lane=`tasks`; interval=8 minutes; device=`desktop`; run_count=361; done_at=null. Status `updated_at=2027-01-01T15:27:27.328Z`; lane last_job_id=`3db65d1a-b7f6-40c3-af56-8c2b22cfba2c`, last_started_at=`2027-01-01T15:27:27.328Z`, next_launch_at=`2027-01-01T15:35:27.328Z`.
+- Saved prompt length=`27,916` characters. The ORG-003/H3 current-main/SUPERSEDED correction is present; the historical Main-default / INT-001 paragraph is absent. This is the prompt revision already read back at 2027-01-01T13:44:39.824Z. No prompt or Goal update was made in this review.
+- Current canonical repository is `onedayonemasterpiece/rkb-comment@main`; HEAD `8ec9f17820d39a999c442b996331c9ed2bb2f490` (2027-01-01T15:28:25Z); `docs/operations/IMPLEMENTATION_TASKS.md` blob `1d231bea323f7927af9c73ee990b5f53cce67ab2`.
+- Review README unchanged, blob `290a7b8b62570604fae679c46802d9a60d72f52a`. Prior Worklog blob `0e08d05b19f466cf18fe6b95732318918449c33a`. Prior issue-ledger blob `97266786d7748d92967d03b64b92a4f0283ceb70`; this window's issue-ledger append was read back as blob `32278e0dc363eae62ae2b504c30bf22cf8ec544f`, commit `e1694b81d6c226fb8c9d3563aa4a7827f0efe48e`.
+
+### Newly terminal task-goal windows
+
+The bounded Launcher response contained 24 records with `related_id` exactly `rkb-comments-tasks`. Four additional windows became terminal since Entry 0088. `reported_at` is a Launcher marker, not substituted for delivery; delivery timestamps were not exposed and remain UNKNOWN.
+
+| Launcher job | Scheduled | Created / claimed | reported_at | Delivery | Model start → finish | Browser / model work / elapsed ms | Classification |
+|---|---|---|---|---|---|---|---|
+| `d13bb52e-cfd7-4ab5-bcc2-387327e33068` | 14:43:56.955Z | 14:36:44.205Z / 14:37:38.252Z | 14:44:27.231Z | UNKNOWN | 14:44:31.343Z → 14:55:34.370Z | 408,979 / 663,027 / 1,130,165 | UNVERIFIED |
+| `83a55603-76a3-486c-8f13-0dbaf77dad41` | 15:01:00.703Z | 14:54:01.717Z / 14:54:07.087Z | 15:01:29.146Z | UNKNOWN | 15:01:38.465Z → 15:11:24.527Z | 442,059 / 586,062 / 1,042,810 | UNVERIFIED |
+| `1e94304f-b4b3-4195-83c4-b2ed59fb9c51` | 15:09:29.146Z | 15:01:58.652Z / 15:02:10.724Z | 15:10:14.507Z | UNKNOWN | 15:10:19.320Z → 15:22:32.839Z | 483,783 / 733,519 / 1,234,187 | UNVERIFIED |
+| `9c423247-7d7e-40d4-9f49-31569120ea4c` | 15:18:14.507Z | 15:11:05.448Z / 15:11:10.371Z | 15:18:58.134Z | UNKNOWN | 15:19:07.688Z → 15:24:48.080Z | 467,763 / 340,392 / 822,632 | UNVERIFIED |
+
+For all four, Launcher reports `status=sent`, `model_status=done`, `execution=done`. The available `result_note` only says a new chat was created via Send and reasoning mode was enabled/verified; it is not a task-specific result. The incremental Slack read after `1798813467.709419` returned no new task-specific claim/result (`has_more=false)); the thread-read state remained at that watermark. Therefore, for each job the target task ID, before/after task status, selected/parked alternatives, exact next action, source/commit/blob/test/operation/receipt, canonical readback and downstream product effect are UNKNOWN. Do not infer the executor did no work, and do not infer safety/side-effect guardrails from missing reports.
+
+### Incomplete rows — not scored or polled
+
+- `995bc270-1182-4f37-8dc0-af1246348f42`: remains `status=sent`, `model_status=started`, `execution=unconfirmed`; scheduled 14:52:27.231Z; created/claimed 14:44:49.781Z / 14:45:07.708Z; reported 14:53:00.703Z; model start 14:53:02.727Z; finish UNKNOWN; accumulated model_work_ms=2,150,989 and elapsed_ms=2,643,935 at snapshot. INCOMPLETE; no repeat status read.
+- `508ef3b3-b72d-439a-89c1-03da0c51f445`: `status=sent`, `model_status=started`, `execution=started`; scheduled 15:26:58.134Z; created/claimed 15:19:16.309Z / 15:19:38.065Z; reported 15:27:27.328Z; model start 15:27:37.299Z; finish UNKNOWN; accumulated model_work_ms=76,417 and elapsed_ms=577,407 at snapshot. INCOMPLETE; no repeat status read.
+- `3db65d1a-b7f6-40c3-af56-8c2b22cfba2c`: `status=queued`, `execution=not_started`; scheduled 15:35:27.328Z, after the snapshot; created 15:27:28.983Z; claimed/model start/model finish UNKNOWN. INCOMPLETE.
+- No active job was polled or waited on.
+
+### Current task graph and H2 candidate reconstruction
+
+Current-main rows include P0 `RKB-OPS-002=IN_PROGRESS`, `RKB-MAIN-006=IN_PROGRESS`, `RKB-MAIN-008=VERIFY`, `RKB-MAIN-012=VERIFY`, `RKB-MAIN-010=IN_PROGRESS`, `RKB-SCREEN-002=BLOCKED`, `RKB-FIOO-010=IN_PROGRESS`, `RKB-FIOO-011=DRAFT`, `RKB-FIOO-015=IN_PROGRESS`, `RKB-FIOO-019=IN_PROGRESS`; P1 `RKB-EXP-004=IN_PROGRESS`, with EXP-003/005 and EXP-002 still DRAFT. Current rows show materially different gates: MAIN-010's Main version 59 is queued for same-run runtime readback; FIOO-010 awaits serialized Main integration by the FIOO-015 owner; FIOO-015 is assigned to the Global Driver; SCREEN-002 and MAIN-006 preserve the protected `secret_path` boundary; MAIN-008 lacks the supported project-scoped callback runtime; OPS-002 still lacks complete per-path owner/process mapping or an exact task_ref. These current graph facts are not contemporaneous candidate/ownership evidence for the four unreported decisions.
+
+No exact task ID or decision evidence is attributable to the four newly terminal windows. Therefore their candidate sets, upstream prerequisites, owner/conflict state and exact immediate actions cannot be reconstructed. The current graph contains several high-priority branches, but this alone does not prove that two materially different alternatives passed both ownership and immediate-executability at any of the four decision points. Do not count them as H2 exposures or infer a missed higher-value root.
+
+### Outcome metrics, systemic signal and hypothesis counters
+
+- Newly completed reviewable denominator: **4**. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=4; INCOMPLETE=3 (excluded).
+- Substantive window share = (0 + 0) / 4 = **0/4 (0%)**. Value-bearing delivery = **0/4 (0%)**. Evidence completeness with exact task ID + source/commit/blob or operation ID + result + canonical readback = **0/4 (0%)**. These are evidence-bounded scores, not proof of no underlying execution.
+- SIG-018 recurrence moves from 15/19 to **19/23** terminal reviewable windows across six consecutive review increments; current increment 4/4. The prompt already mandates the exact task-specific RESULT/HANDOFF and chronological narrative. Root cause remains UNKNOWN among execution-side omission, Slack-send/delivery failure and permitted evidence-surface limitation. This is a suspected systemic evidence-closeout signal, not a confirmed instruction defect.
+- H1 / ORG-001 remains RETAINED at its prior verified 3/3 qualifying exposures. This increment adds no exact already-running external runtime + separate executable sibling + same-window pivot exposure and no counterexample.
+- H2 owner-proposed value/unlock follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. Cumulative attributable decisions remain **76**; paired executable-candidate points **0/3**; higher-contribution roots demonstrably skipped **0**; dependency/acceptance gates removed **0**; downstream tasks newly READY **0**. Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3), separate.
+- H3 / ORG-003: all four new windows were created after the 2027-01-01T13:44:39.824Z correction and are terminal, advancing completed post-change windows from **3/3 to 7/3**. Qualifying exposures to a real current-main/SUPERSEDED or stale-topology decision remain **0/3**. H3 remains pending/inconclusive; no counterexample or regression is evidenced.
+- No acceptance/dependency gate removal or downstream READY transition can be attributed to these four windows. Wait/status/handoff waste and guardrails for the four unverified windows remain UNKNOWN. Review overhead and any displacement of task-goal execution remain UNKNOWN.
+
+### Persistence and next intervention
+
+- Issue-ledger addendum was read back on canonical main: commit `e1694b81d6c226fb8c9d3563aa4a7827f0efe48e`, resulting blob `32278e0dc363eae62ae2b504c30bf22cf8ec544f`. It updates SIG-018 and H3 counters only; no README change.
+- README remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`. This Worklog entry is append-only; prior entries remain byte-for-byte unchanged.
+- No executor prompt update: preserve Goal ID/lane/8-minute interval/desktop/enabled/run_count. No product task, registry, packet, plan, code, test, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation by this review.
+- **Single intervention path: TEST.** Continue the exact-job cross-match for each naturally terminal task-goal window against the same Slack thread and a canonical artifact/receipt/readback. A further missing result raises the recurrence denominator but does not identify root cause. The deciding observation is an attributable job/task-specific result or authoritative evidence of an attempted/failed delivery that separates execution omission from message-delivery/evidence-surface failure. No redundant prompt clause is added. H1, H2 and H3 remain separate.
+
