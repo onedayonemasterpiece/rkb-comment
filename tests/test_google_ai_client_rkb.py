@@ -12,7 +12,7 @@ from google_ai import (
 )
 
 
-DUMMY_SECRET = <redacted>
+DUMMY_SECRET = "rkb-test-secret-must-not-leak"
 LIMITER_CONTRACT = "google_ai_project_model_atomic_v1"
 BUCKET_STRATEGY = "rolling_60s_pacific_day_v2"
 
@@ -125,7 +125,7 @@ class FakeGoogleSDK:
         self.configured = False
 
     def configure(self, *, api_key):
-        assert api_key =<redacted> DUMMY_SECRET
+        assert api_key == DUMMY_SECRET
         self.configured = True
 
     def GenerativeModel(self, model_name):
@@ -198,3 +198,52 @@ def test_structured_client_preserves_content_and_orders_shared_accounting(caplog
     assert result.candidate_content is original_content
     assert result.function_calls == ({
         "name": "rkb_search",
+        "args": {"query": "Königsberg trade", "source_ids": []},
+        "id": "native-call-001",
+    },)
+    assert [events.index(name) for name in (
+        "reserve", "secret", "mark-sent", "provider", "finalize"
+    )] == sorted(events.index(name) for name in (
+        "reserve", "secret", "mark-sent", "provider", "finalize"
+    ))
+    assert events == ["reserve", "secret", "mark-sent", "provider", "finalize"]
+    assert secrets.names == ["GOOGLE_API_KEY"]
+    assert [name for name, _ in rpc.calls] == [
+        "google_ai_reserve", "google_ai_mark_sent", "google_ai_finalize"
+    ]
+    assert sdk.configured
+    assert DUMMY_SECRET not in caplog.text
+    assert DUMMY_SECRET not in repr(result)
+    assert DUMMY_SECRET not in repr(client)
+    assert "opaque-signature-sentinel" not in repr(result)
+
+
+@pytest.mark.parametrize(
+    ("reservation", "error"),
+    [
+        (_reservation(contract=None), RateLimitError),
+        (_reservation(contract="legacy_google_ai_v0"), RateLimitError),
+        (_reservation(strategy="legacy_fixed_minute_v1"), RateLimitError),
+        (_reservation(ok=False), RateLimitError),
+    ],
+    ids=("missing-contract", "legacy-contract", "legacy-bucket", "denied-reservation"),
+)
+def test_invalid_or_denied_reservation_fails_before_secret_or_provider(reservation, error):
+    events = []
+    client, rpc, secrets, sdk, _ = _client(events, reservation)
+
+    with pytest.raises(error):
+        asyncio.run(
+            client.generate_content_structured_async(
+                model="gemini-3.5-flash-lite",
+                prompt="RKB structured provider test",
+                candidate_key_ids=["key-record-001"],
+                allow_model_fallback=False,
+                max_provider_attempts=1,
+            )
+        )
+
+    assert events == ["reserve"]
+    assert len(rpc.calls) == 1
+    assert secrets.names == []
+    assert not sdk.configured
