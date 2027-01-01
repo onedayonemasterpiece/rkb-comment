@@ -15,6 +15,8 @@ Focused verification: `python -m json.tool` exit 0, job `job_ef159571e49ca336ad8
 
 **Exact window artifacts.** START/role claim Slack `1798833443.784609`; CHANGE START `1798833737.923879`; push heartbeat `1798834018.798889`; latest status heartbeat `1798834236.389399`. Full receipts, hashes, failed stage operation and next actions are appended in the canonical Worklog above.
 
+**Window exit / role release.** Final RESULT/HANDOFF posted at Slack `1798834355.924839`; last exact version-62 status was still `KernelWorkerStatus.RUNNING`. This window releases Global Driver with no successor assigned. Next window takes only Global Driver and observes that same `/62` operation to terminal; no repeat push/cancel. Current acceptance remains FALSE.
+
 ---
 
 CURRENT OVERRIDE — 2027-01-01T19:48:48.899Z — FIOO-020 child active; EXP-008 stale Notebook owner pointer corrected
