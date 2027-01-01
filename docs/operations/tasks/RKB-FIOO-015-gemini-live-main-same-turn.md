@@ -1,3 +1,20 @@
+## CURRENT OVERRIDE — 2027-01-01T12:33Z — exact r4 browser reconciliation remains UNKNOWN after reopening same chat
+
+**Current original attempt state.** Original FIOO-015 r4 Launcher job `83d3eb52-a08c-463e-9a5b-03a2366a71c2` remains `sent / model_status=started / execution=unconfirmed`; last model report `2027-01-01T11:58:54.221Z`; zero model-action events and zero server-observed receipts. Its confirmed task claim and change-start remain Slack `1798805197.257839` / `1798805199.271879`. The exact saved selector `handoff:src_9ab08bb3d36e4bf1a3bb3a43` was last observed clean at detached HEAD `3b6d303d81feb57e311117e0ecc4f3eb6e6518e8`, with no changed or untracked paths. No source change or test run is evidenced.
+
+**Read/reconcile chronology (same chat, no duplicate execution).**
+- Read-reply job `7646f825-8dd4-4ad7-9195-e0d0980c4492` completed but page inspection returned no message text and `connection_lost=true`; zero visible user/assistant turns.
+- Exact reconcile job `4c97cbd6-5a9e-4c04-a881-7426f3601aa7` completed `status=read`, `reconcile_status=sent`, `reconcile_evidence=unconfirmed`; no positive delivery/completion evidence; page still `connection_lost=true`.
+- Open-existing-chat job `c90cc029-4006-4bc3-8c1b-c896aae12095` completed `opened` for the same chat `6b3794f1-4294-83eb-b71c-4fd7a2d18648`; no prompt submitted.
+- Post-open read-reply job `053c084e-aa3b-447f-9472-2141d32c2f12`, request `rkb-fioo015-r4-reply-after-open-20270101T1234Z`, was `claimed` by Launcher at `2027-01-01T12:33:38.671Z` at latest status read. This is a read operation only, not a child task or delivery confirmation. Inspect this exact job ID; do not create another read job while it remains queued/claimed.
+- A same-chat `chatgpt_continue` attempt was rejected because original r4 remains working/unconfirmed. Do not retry continuation or launch a replacement while original is unresolved.
+
+**Lifecycle and duplicate index-view correction.** Child task claim + CHANGE START already justify `DISPATCHED → IN_PROGRESS`. Both deliberate table views of the same stable task ID in `IMPLEMENTATION_TASKS.md` (Active P0 and restored Live-task grouping) must show the same current lifecycle and child. Historical attempt r1/r2/r3/r5 IDs remain unchanged in the prior row/packet. No additional attempt or source workspace was created.
+
+**Next action.** Inspect only `053c084e-aa3b-447f-9472-2141d32c2f12` and the original r4 status. Once the same chat is readable and the original delivery/execution boundary is clear, continue that same task-owned selector only; do not duplicate or restage. If it remains unobservable, preserve UNKNOWN and do not claim a terminal failure. Source-only Stage-B scope remains offline cell-4 materialization + existing regression; no Main runtime, provider/controller/secret, Kaggle push/run, SQL/DB/Dataset or VK action.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01 — r4 child claim confirmed; task IN_PROGRESS, execution remains unconfirmed
 
 **Lifecycle correction.** This override supersedes the older statements that r4 had no child task claim and that the row should remain DISPATCHED. The exact r4 Launcher job `83d3eb52-a08c-463e-9a5b-03a2366a71c2` was delivered/model-started; its child-specific `[TASK CLAIM RKB-FIOO-015]` is Slack `1798805197.257839` and `[CHANGE START]` is `1798805199.271879` in active thread `C0C8RT9JB2P / 1798653918.246599`. These satisfy the packet's lifecycle transition to **IN_PROGRESS**. Preserve all prior attempt IDs unchanged.
