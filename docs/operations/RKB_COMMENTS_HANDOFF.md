@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-01T22:30Z — FIOO-020 implementation child delivered and model-started
+
+This supersedes the queued/locally-claimed lifecycle state in the preceding 22:29Z correction. It does not claim that code edits or tests have occurred.
+
+Exact child `dd8855bc-a06a-47cb-bf69-152339ea7e3e`, request `rkb-fioo020-model-pool-20270101T2227Z-03d69146-r1`, is now `status=sent / model_status=started / execution=started`; model start confirmed at `2027-01-01T22:29:44.985Z`. Its first reported progress is: verifying canonical main, ownership and the saved selector before edits. At this read, `chat_id=null`, model-action events 0 and server-observed receipts 0. Child-specific TASK CLAIM / CHANGE START, source edits, tests and acceptance are not yet observed. Do not equate Launcher delivery/model start with task ownership or product progress. Do not duplicate the job. The child must post its task-specific claim and CHANGE START in the canonical Slack root before entering the saved selector. Parent retains Global Driver/Main role and writer. No provider, Kaggle, secret, SQLite, DB, Dataset, SQL or VK action is authorized by this update; FIOO-020 stays IN_PROGRESS.
+
+Registry lifecycle commit `961890c3ba7c26d99db18b2bd6de06c5eab8c299`, registry blob `f34d015e154091deb19f40fcb3b578a7c27cf56c`. Saved handoff `handoff:src_4a835f967bbf83bd39ce0435` remains intact and non-cleanup-safe with the same two candidate changes.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T22:29Z — FIOO-020 child locally claimed, not delivered
 
 This is a lifecycle correction to the 22:28Z override immediately below; no product/source result or new task authority is implied.
