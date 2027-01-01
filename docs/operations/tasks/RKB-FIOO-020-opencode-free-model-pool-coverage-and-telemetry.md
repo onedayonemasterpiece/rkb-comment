@@ -1,4 +1,4 @@
-## CURRENT OVERRIDE — 2027-01-02T00:14:30Z — FIOO-020 fresh-base task-key migration is BLOCKED
+## CURRENT OVERRIDE — 2027-01-01T23:54:30Z — FIOO-020 fresh-base task-key migration is BLOCKED
 
 This is the newest task-state override and supersedes the older statements that the prior Global Driver window or the FIOO role holder is still actively reconciling this candidate. Canonical repository is `onedayonemasterpiece/rkb-comment@main`; canonical HEAD at this read is `89c8d82df9e89b79a3287ce31458400c5f6efd03`.
 
