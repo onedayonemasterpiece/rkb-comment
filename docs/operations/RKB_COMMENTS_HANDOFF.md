@@ -19,12 +19,12 @@
 - All provider sends/reservations=0, secret reads=0, VK writes=0, DB/Dataset writes=0, SQLite reads=0. Overall pipeline commissioning/go-live remains incomplete.
 
 ### Role ownership and exact next action
-- Global Driver: this window relinquishes at exit without successor; next eligible window takes Global Driver only and owns the next changed Main push/run/readback when a separately accepted product increment is ready. No repeat-only run. It must observe current exact Main state before any new same-kernel side effect.
+- Global Driver: explicitly relinquished at Slack `1798782517.682079` without successor; next eligible window takes Global Driver only and owns the next changed Main push/run/readback when a separately accepted product increment is ready. No repeat-only run. It must observe current exact Main state before any new same-kernel side effect.
 - PG Steward: unheld since prior explicit release Slack `1798781504.422309`; next eligible window takes PG Steward only.
 - FIOO: unheld since explicit release Slack `1798780810.145189`; next eligible window takes FIOO only.
 - FQO: no holder identified in the inspected active thread; do not bundle its takeover with other roles when separate windows can take them.
-- RKB-MAIN-012 task remains `VERIFY`; this window's task observation is handed off with no code writer or active kernel operation. Role/task sponsorship remains separate.
-- Current canonical main base before this Handoff refresh: `56f049b657a9be37c74dc74953ff8c5427d0627e`. Registry was not updated because no lifecycle transition occurred; it still records M012 as `VERIFY`.
+- RKB-MAIN-012 task remains `VERIFY`; this window explicitly relinquished its observation scope at Slack `1798782517.682079`, with no code writer or active kernel operation. Role/task sponsorship remains separate. A later overlapping task claim appeared at `1798782296.871419`, but the prior task-specific progress was `1798782148.148009` only 148 seconds earlier (<5m); the original claim therefore retained ownership through the completed output readback. No duplicate readback/side effect occurred.
+- Current canonical main base before this Handoff refresh: `4ff9191b39ca3a72771d20fe07ce9913738a0681`. Registry was not updated because no lifecycle transition occurred; it still records M012 as `VERIFY`.
 ---
 
 ## CURRENT OVERRIDE — 2027-01-01T00:35Z — Main v50 terminal/readback; runtime acceptance partial
