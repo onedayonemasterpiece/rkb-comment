@@ -1,6 +1,6 @@
 ## CURRENT REACTIVATION — 2027-01-01T02:12Z — provider-unavailable is misclassified as not-searchable
 
-**Lifecycle:** DISPATCHED / NOTEBOOK_CODE / P0. Global Driver is the Notebook writer/sponsor; FQO supplies metric/quality review. One-shot implementation child b222ea72-d53f-43d4-933b-6969c8d0e256 (request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1) is queued on desktop/Mayak at 2027-01-01T02:51:09.912Z; no chat ID or task-specific claim yet. Saved implementation selector: handoff:src_ad069daac8d2ee00aa99228a; preserve its existing baseline test. Main kernel 154177798 version 51 is RUNNING; no Kaggle push/run/output read in this attempt until that exact run is terminal.
+**Lifecycle:** IN_PROGRESS / NOTEBOOK_CODE / P0. Global Driver is the Notebook writer/sponsor; FQO supplies metric/quality review. One-shot child job b222ea72-d53f-43d4-933b-6969c8d0e256 / request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1 was sent to desktop/Mayak and model execution started at 2027-01-01T02:52:11.773Z. Its task-only claim is Slack 1798772017.997709; chat 6b3714d0-3534-83eb-a269-c3925eb78abf. It owns only the saved-selector cell-5 candidate/test, not the GD role or Main runtime. Selector handoff:src_ad069daac8d2ee00aa99228a; preserve the existing baseline test bytes. Main 154177798 version 51 is RUNNING; no new push/run until that exact operation is terminal.
 
 **Exact same-run evidence (reactivation discriminator satisfied):**
 - Canonical Main source: `notebooks/main/rkb-vk-comments-monitor.ipynb`, blob `8a9c703c518abe8066271dfc9e8b01bd51f759ff`; embedded code cell 5.
@@ -18,7 +18,7 @@
 
 **Guardrails / non-goals:** no filter, prefilter, prompt, UR-025, candidate-promotion or model-quality change; no new status, queue, worker, table, counter, service or retry path; no provider send/controller/secret action as part of this classification fix; VK writes=0, SQL/DB/Dataset writes=0. Existing source unavailable behavior remains terminal `review`; do not add fallback or positivity cascade here. Holdout/false-negative evidence remains mandatory for any later filter change, but this classification-only fix does not change filtering.
 
-**Current owner coordination:** FQO evidence and proposed bounded scope posted in the canonical active thread at Slack `1798769544.973219`. Global Driver retains the Main writer/sponsor scope and chooses execution timing after exact current writer release. The prior METRIC-002 NO_CHANGE disposition below is preserved as historical evidence, not erased.
+**Current owner coordination:** FQO evidence and proposed bounded scope posted in the canonical active thread at Slack `1798769544.973219`. Global Driver is currently unheld per Slack role correction 1798772010.701569; the next eligible recurring window must claim GD and handle Main runtime after v51 terminal. The prior METRIC-002 NO_CHANGE disposition below is preserved as historical evidence, not erased.
 
 # RKB-METRIC-002 — Implement proven monitor/crawler metric instrumentation and debug fixes
 

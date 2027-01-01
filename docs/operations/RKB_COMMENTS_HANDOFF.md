@@ -1,3 +1,33 @@
+CURRENT OVERRIDE — 2027-01-01T02:55:41Z — GD unheld; FIOO/PG/FQO held by 622 until exit; Main v51 RUNNING; METRIC-002 child claimed
+
+**Role liveness**
+- Global Driver/Main delivery: UNHELD. Window 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3 relinquished GD at Slack 1798771985.424339; c78ad6a4-9718-4b55-82fb-554dde73f650 withdrew its takeover at 1798771980.324069; correction 1798772010.701569 confirms no current GD holder. Next eligible recurring window must claim only GD. c78 remains read-only contributor.
+- FIOO sponsor/result owner, PG Steward and FQO: held separately by window 622 until its final RESULT; latest substantive heartbeat Slack 1798772120.188019. They will be explicitly released at exit. Task executor does not take a role.
+
+**Main 154177798 / FIOO-010**
+- One official DevCoveer push from FIOO-010 child 99dd1da0-d1c0-46dc-b0ec-19be974483c4 succeeded; ordinary CLI returned version 51. The exact kernel status is still RUNNING at 02:55Z. No duplicate push/run/cancel/output fetch. Exact external run/operation ID and terminal receipt/output/checkpoint are UNKNOWN pending terminal readback.
+- Canonical Main integration commit aa5c11529fcb1f5d5f93762ec3fa63e59c344de9 (other actor authored; child verified only). Notebook blob 33b5047600946968f0c57f84f74c7631804d93ca; test blob 1a54eb18cb5473aa457a26914b76dee234edd9f8. Focused test 1 passed/0.77s, operation op_4083a2d11b2a817ed8d529bc, job job_ef0ac2179f1c3fe7795e3ee7. Child released at Slack 1798771442.876209.
+- Next GD must observe this exact v51 operation to terminal and read same-run outputs/checkpoint before acceptance or any new Main push.
+
+**RKB-METRIC-002**
+- Bug: integrated Main v50's 28/28 upstream review/opencode_provider_unavailable outcomes were misclassified as not_searchable despite no query plan/search. Minimal cell-5 fix only: explicit unavailability → existing unavailable/no CLI; genuine successful empty-query remains not_searchable. No filter/prompt/UR-025/schema/counter/retry/queue/provider changes.
+- Implementation child b222ea72-d53f-43d4-933b-6969c8d0e256, request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1, chat 6b3714d0-3534-83eb-a269-c3925eb78abf, desktop/Mayak; started 02:52:11.773Z, task-specific claim Slack 1798772017.997709. Launcher latest observed status sent/model_status=started/execution=started, 0 action events/server receipts. Registry now IN_PROGRESS. Child claims only cell-5 candidate/test and no roles/Main runtime writer.
+- Exact saved selector handoff:src_ad069daac8d2ee00aa99228a remains at detached HEAD b60bd0c522dfd410ad404509fd8ec0bbc4388f3b, digest d9945ff43e83430b3ec514286a58dcaf3a9ac532fcc75595afbdad74e10dd147; sole existing untracked test tests/test_rkb_main_provider_unavailable_classification.py, 117 lines/4,508 B, SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a. Latest selector read 02:55:00Z shows no staged/unstaged change; do not clean/re-stage/replace.
+- Child must refresh latest default main (current before this docs update HEAD dd5acf585ffda8edaaad99b04c06a6c6257d34c9), patch only existing cell-5 branch using the current main Notebook, run focused regression, commit only Notebook+test via CAS. No Kaggle action while v51 runs. Task is not DONE until changed Main v52 terminal same-run audit/checkpoint readback.
+
+**FIOO / PG / FQO boundaries**
+- Strict zero-cost status UNKNOWN: ReserveResult has quotas/limits only, not price/zero-cost; reserve_ok is not a zero-cost receipt. No provider send/secret/controller action this window.
+- SCREEN-002 v50 manifest blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c: 28 source posts, 20 non-empty original_texts, 8 empty; protected SQLite stat/hash denied secret_path. No bypass.
+- Reuse accepted Main-009 v46 PG evidence; no DB/Dataset write. UR-025/filter unchanged.
+
+**Window status**
+- Slack START 1798771163.905829; FIOO/PG/FQO heartbeat 1798772120.188019; GD release/correction 1798771985.424339 / 1798772010.701569; child claim 1798772017.997709; FIOO-010 terminal RESULT 1798771442.876209.
+- Window 622 has no GD accountability now; it holds FIOO/PG/FQO only until final RESULT. No production source/Notebook/test changed by this parent; docs/registry/Handoff/Worklog and Launcher dispatch are the only parent mutations. Product acceptance FALSE; goal_done=false.
+- Next: next window takes GD; v51 exact-run terminal readback; METRIC-002 child completes candidate and focused test, then GD pushes one genuinely changed Main revision after v51 terminal; no overall acceptance until a real single-backend post→comment-draft pipeline is proven.
+
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T02:54:08Z — Global Driver unheld; Main v51 RUNNING; METRIC-002 child started but task claim not yet visible
 
 **Role liveness / precedence**
