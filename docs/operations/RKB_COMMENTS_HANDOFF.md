@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2027-01-01T01:30Z — RKB-FIOO-010 child started; Main Notebook inclusion gap is evidenced, runtime verification pending
+
+**Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job 50eb0440-cff7-4052-acc8-e3109d12e9db; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Product acceptance FALSE; goal_done=false.
+
+### Role ownership
+- Parent holds FIOO sponsor/result-owner only (START Slack 1798766840.286359). FIOO task child owns the bounded RKB-FIOO-010 task execution after child-specific claim Slack 1798766984.370579. Parent did not take Global Driver, PG Steward or FQO.
+- Global Driver remains unheld after explicit release Slack 1798765905.771509; that role owns all integrated Main Notebook/kernel writes. PG Steward remains unheld after release Slack 1798765708.883119. FQO remains unheld after 1798763035.029279. Do not infer role ownership from FIOO task ownership.
+
+### RKB-FIOO-010 — current child and registry
+- Stable task RKB-FIOO-010 / inference.gemini.standard.generate-content.same-turn-rkb remains IN_PROGRESS / RUNTIME_DELIVERY / P0. Canonical registry commit `694a0387560e09c82b6853069ea7ab61e126b271`, blob `506a9a0df182e860e8f60217fdb4587b2b063019` (prior CAS reservation commit `0eaaa2d250794095efd63b4fd4fce2e0298e0ce8`, blob `17533c5bd2a7e5651a8b0fafe6ae41635cd32de2`). All prior attempt IDs are preserved.
+- Current child: request `rkb-fioo010-standard-gemini-main-20270101T0127Z-50eb0440-r2`; Launcher job `a695ae6b-dcd8-4c55-a075-11e45b68e179`; sent/model_started `2027-01-01T01:29:27.208Z`; chat `6b370167-9a20-83eb-b31f-c9e0ca758943`; child task claim Slack `1798766984.370579`. At last status read, child had zero action events and zero server receipts; it is performing read-only Main v50 source/import discrimination. Do not duplicate or use another request key.
+- Exact saved workspace selector remains `handoff:src_d1a1dbfc808de43ce87d514c`; branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`; recorded base/HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`; old tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`. Fresh handoff inventory: exists, inactive, process scan complete, 28 unique changes, cleanupSafe=false. Preserve all workspace bytes; do not restage/clean/reset/stash/switch or enter another task workspace.
+
+### Exact product evidence
+- Latest canonical code/evidence main HEAD before this window's docs updates: `32e7e5a50b0fb6d42cf935a67cf33cfd550ed2c7`.
+- Notebook source `notebooks/main/rkb-vk-comments-monitor.ipynb` currently reads blob `8a9c703c518abe8066271dfc9e8b01bd51f759ff`. Parent independently parsed it (8 cells); no visible `google_ai`, GoogleAIClient, google.genai/google.generativeai, GenerateContent, function_call or provider-package import/install reference was found. This supports a source inclusion gap, but child must confirm exact published v50 pull and check for external runtime inclusion before closing root cause.
+- FIOO-013 handler/test are DONE on main (merge `38ec0bbd197aadef23064028075f8a27e6a91350`). FIOO-014 RKB-owned provider package is DONE on main (merge `e6a935cac4fa3b8fea612ff7eb750b698c67ea3e`; six exact source/test blobs are in its packet). Source acceptance does not prove actual Main importability or dependency versions.
+- Main kernel 154177798 remains v50 RUN COMPLETE; Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`; inner run `rkb-vk-monitor-20270101T001829Z`; audit SHA-256 `d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b`; 28 post records, 20 non-empty original text and 8 unavailable, all post decisions review. SCREEN-002 locator manifest has 28 native keys / 20 text hashes / 8 unavailable. Do not synthesize post text.
+- The exact typed Main-006 `provider_rate_limit` production readback remains UNKNOWN. No new Main push/run occurred.
+
+### Hypothesis / next action / non-effects
+- Hypothesis: the visible Main Notebook source lacks inclusion/import of the accepted RKB-owned Google provider package and FIOO-013 handler. Strongest counterargument: runtime inclusion could be external to visible Notebook cells; child is verifying by official CLI read-only pull and package/dependency inventory.
+- Child must not edit/push/run/cancel Notebook/kernel; Global Driver owns integrated Main Notebook/kernel changes. If a Notebook inclusion change is required, hand off exact v50 source SHA, minimal paths/diff, regression and launch requirement to a Global Driver holder.
+- Provider send remains prohibited until a genuine source-native original is accessible and the existing shared controller produces `google_ai.reserve_ok` proving strict zero-cost eligibility before secret retrieval/mark-sent/send. No direct keys, paid inference, standalone probes, controller bypass, new transport, second runtime or positive cascade.
+- This window performed no source-code change, Kaggle operation, provider reservation/send, secret read, SQL/DB/Dataset/VK mutation, publication, or workspace cleanup. Overall product acceptance remains FALSE; goal remains enabled and incomplete.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T01:20:54.822Z — RKB-FIOO-018 supporting-code DONE on canonical main; provider/Main Stage B remains open
 
 **Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job `f9fb7b9d-4c85-4a9e-8c1f-bc702c3bd805`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Product acceptance remains FALSE; `goal_done=false`.
