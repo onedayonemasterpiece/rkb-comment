@@ -6745,3 +6745,71 @@ The activity snapshot contains 24 rows with exact related_id=rkb-comments-tasks.
 - SIG-018 issue-ledger addendum was read back from main: SYSTEMIC_ISSUES_AND_EXPERIMENTS.md blob f835b4fa303fb35991cb753ef7de4ce2df1a6c32; commit dde779478812e0bb170302c135f6265360b4b810.
 - This Entry 0098 is appended only; preceding Worklog bytes are preserved. README remains unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a. The task-executor prompt and metadata are unchanged. No parent Goal, RKB product registry/task packet/plan, source, test, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation was performed by this review.
 - The task Goal remains enabled/active, so this review Goal remains open; goal_done=false.
+
+## Entry 0099 — four newly terminal task-goal windows UNVERIFIED; SIG-018 advances to 42/53
+
+**Observed:** 2027-01-01T22:12:19.951Z UTC, latest bounded Launcher activity snapshot (180 minutes, limit 300).  
+**Review job:** 2f1a3206-597b-4ec0-bb58-a6d85c1a7e07; start report accepted. Review-job scheduled, delivery, model-start and model-finish timestamps are UNKNOWN in the permitted target-filtered view.  
+**Prior review checkpoint:** Entry 0098, observed 2027-01-01T21:36:38.437Z; Slack watermark 1798827683.931469; SIG-018 recurrence 38/49; H1 retained 3/3; H2 follow-on 88 attributable decisions / 0 of 3 paired-candidate points.
+
+### Scope, Goal state and canonical sources
+
+- Scope remained only rkb-comments-tasks / lane tasks and canonical onedayonemasterpiece/rkb-comment@main. No RKB product task was selected, claimed, dispatched, executed, accepted, reprioritized or mutated by this review.
+- Current task Goal readback: ID rkb-comments-tasks; lane tasks; interval 8 minutes; device desktop; enabled=true; state=active; run_count=409; prompt length=27,975 characters; last job 5647869c-b36e-4342-ae71-8d219573c8ac; last_started_at 2027-01-01T22:08:14.171Z; next_launch_at 2027-01-01T22:16:14.171Z; done_at=null. The existing task-specific same-thread RESULT/HANDOFF closeout requirement remains present. No Goal update or prompt edit was made.
+- Current main HEAD: db56b1e0150df408739685ef722560b19650a454 (commit timestamp 2027-01-01T22:05:46Z). IMPLEMENTATION_TASKS.md blob f022735a1235abf14fc94bee15c71651c4c7ac50; PRODUCT_COMPLETION_PLAN.md blob 2636985efadc31a56bfeb3b328ecc3befce0fdd1; review README blob 290a7b8b62570604fae679c46802d9a60d72f52a; prior SYSTEMIC_ISSUES_AND_EXPERIMENTS.md blob f835b4fa303fb35991cb753ef7de4ce2df1a6c32; prior REVIEW_WORKLOG.md blob a05ebbaeee60566e00ce496ee08e422cb975899e.
+- The current authorized Slack read was limited to C0C8RT9JB2P / root 1798468236.395289, after watermark 1798827683.931469. It returned only the root, has_more=false and no new replies. No other Slack root was read.
+- Current task registry was compared with prior blob 7020405047db12564b26066548fb9f4c7892236b. Six task rows had text changes; only one task status changed: RKB-MAIN-013 IN_PROGRESS → DONE. The other changed rows (OPS-002, MAIN-010, METRIC-003, EXP-008 and FIOO-019) retained their status. The MAIN-013 transition belongs to the separate Global Driver child, not any of the four task-goal jobs below, and is not credited to this Goal.
+
+### Newly terminal exact-related Launcher windows
+
+All four records have exact related_id=rkb-comments-tasks, status=sent, model_status=done and execution=done. Exact delivery timestamps remain UNKNOWN; reported_at is only the Launcher report marker.
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start → finish (UTC) | Browser / model work / elapsed ms | Outcome |
+|---|---|---|---|---|---:|---|
+| 6ee75d9c-414b-4b0f-839d-8a8d3065c3c6 | 21:30:10.542Z | 21:22:46.176Z / 21:23:24.446Z | 21:30:48.884Z | 21:30:53.849Z → 21:43:01.619Z | 444,438 / 727,770 / 1,215,443 | UNVERIFIED |
+| 12f9d10a-1ff6-4184-8d88-52f9263e4d18 | 21:38:48.884Z | 21:31:01.727Z / 21:31:07.989Z | 21:42:23.797Z | 21:42:29.771Z → 21:54:44.907Z | 675,808 / 735,136 / 1,423,180 | UNVERIFIED |
+| affc48f2-dd04-412b-a70a-49d492eaef9a | 21:50:23.797Z | 21:42:33.724Z / 21:43:35.235Z | 21:50:58.871Z | 21:51:01.530Z → 21:56:26.637Z | 443,636 / 325,107 / 832,913 | UNVERIFIED |
+| c5897b8a-504a-4888-8a9e-d1df4d3f30bf | 21:58:58.871Z | 21:51:09.294Z / 21:51:46.817Z | 21:59:35.951Z | 21:59:35.951Z → 22:03:44.395Z | 469,134 / 248,444 / 755,101 | UNVERIFIED |
+
+- Exact GitHub searches for all four job IDs returned zero matches; none appears in current IMPLEMENTATION_TASKS.md blob f022735a1235abf14fc94bee15c71651c4c7ac50. The permitted Slack thread has no new reply. No target task ID, selected/parked alternatives, before/after task status, changed source path, commit/blob, test, operation/receipt or canonical readback can be attributed to any of the four.
+- Launcher result_note is only "New chat created via Send button. Reasoning mode enabled and verified." It is delivery/chat-creation metadata, not a task RESULT/HANDOFF or proof of product work.
+- Classify each of the four as UNVERIFIED. This is missing attributable evidence, not proof that no underlying work occurred. Side effects, ownership/overlap and safety guardrails remain UNKNOWN for these windows.
+
+### Incomplete rows — excluded and not polled
+
+- d5ff3965-47a3-4ac3-9eaf-beeb4a11ebbe remains status=sent, execution=unconfirmed, model_status=started; scheduled 2027-01-01T21:03:30.023Z; created/claimed 20:56:01.949Z / 20:56:37.108Z; model start 21:04:13.456Z; model finish UNKNOWN. INCOMPLETE.
+- 77655830-ec52-420e-9870-4df71890d273 remains status=sent, execution=started, model_status=started; scheduled 22:07:35.951Z; created/claimed 22:00:11.675Z / 22:00:38.383Z; model start 22:08:14.171Z; model finish UNKNOWN; model_work_ms=304,384 at this snapshot. INCOMPLETE; this snapshot is not a terminal duration.
+- 5647869c-b36e-4342-ae71-8d219573c8ac remains claimed / execution=not_started; scheduled 22:16:14.171Z; created/claimed 22:09:15.803Z / 22:09:36.687Z; model start/finish UNKNOWN. INCOMPLETE / preloaded.
+- No active row was polled or treated as complete. Missing delivery and model boundaries remain UNKNOWN.
+
+### Current graph evidence — outside task-goal attribution
+
+The only status transition in current main since the prior registry snapshot is RKB-MAIN-013 IN_PROGRESS → DONE, owned by Global Driver. Current registry records child job fc940838-160d-4ccc-9541-9549d50781c4, canonical integration commit b9880069d64587225da96945f85513058b423a15, Notebook blob 0d8213027c959ade7d418bfd50beb0c1b89df5b8, and the exact offline attribution regression result 1 passed / 2 deselected. Its packet readback is blob d5a8aeee408e391f025083ded0203fab22ecf9b9. The packet explicitly states that MAIN-010's same-turn runtime acceptance remains open and that no Kaggle runtime operation was part of MAIN-013. This is independently evidenced product/source/test movement in a different owner/workstream, not a result of any job scored here.
+
+A packet-freshness inconsistency is also visible: the canonical registry row says MAIN-013 DONE while the packet header still says READY. This is a second task-document freshness signal after the earlier FIOO-010 stale-next-action observation. It is not evidence that the task executor selected or acted on stale state: the registry is authoritative and the saved Goal says DONE rows are history. Treat as a signal, not a confirmed selector failure; no product packet/registry edit or prompt change is authorized.
+
+For H2's current-graph context, the registry still shows MAIN-010 IN_PROGRESS under the Global Driver runtime writer; FIOO-010, FIOO-015 and FIOO-019 in progress under their own execution scopes; FIOO-011 DRAFT; EXP-004 IN_PROGRESS under its Main writer scope; OPS-002 IN_PROGRESS in its task-lane scope; FIOO-020 IN_PROGRESS with a dirty selector / cleanupSafe=false and no active implementation child; and SCREEN-002 BLOCKED at the protected secret_path boundary. This current snapshot does not recover the missing candidate sets at the four terminal task-goal decision times.
+
+### Metrics and systemic review
+
+- Newly completed reviewable denominator: 4. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=4. INCOMPLETE rows are excluded.
+- Substantive window share=(0+0)/4=0/4 (0%). Value-bearing delivery=0/4 (0%). Evidence completeness=0/4 (0%).
+- Task-graph movement attributable to these four Goal windows: 0 verified prerequisite/acceptance gates removed; 0 downstream product tasks newly READY; 0 product acceptances. The separate MAIN-013 DONE transition is explicitly excluded.
+- SIG-018 recurrence extends from 38/49 to 42/53. This is the observed rate of terminal windows lacking attributable result/readback, not a statement that execution did not happen.
+- Waste: four of four newly completed windows are UNVERIFIED. No new attributable WAIT_ONLY, STATUS_ONLY or HANDOFF_ONLY behavior is established. Duplicate analysis, stale-snapshot rework and overlapping writers are UNKNOWN for the four unverified jobs.
+- Guardrails: no violation is proven; task ownership, external side effects and safety-guardrail compliance remain UNKNOWN for the four windows. Parent Goal interference by this review: none.
+- Review overhead/displacement: UNKNOWN. The permitted target-filtered activity record does not expose this review job's schedule/delivery/model boundaries or prove displacement of a task-goal window.
+
+### H1 / H2 and intervention decision
+
+- H1 / ORG-001 remains APPLIED and RETAINED after 3/3 qualifying post-change exposures (latest authoritative evaluation 2027-01-01T05:17:55.403Z). No new qualifying already-RUNNING-runtime plus independent sibling pivot exposure or counterexample appears in the four unverified windows. No edit/reversion.
+- H2 owner-proposed follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. The four windows add zero attributable decision observations: cumulative counter remains 88; qualifying paired-candidate points 0/3; demonstrably skipped higher-contribution/unlock roots 0; gates removed 0; downstream tasks newly READY 0. Do not infer an H2 exposure from the separate MAIN-013 progress or current graph.
+- No executor prompt revision. Current prompt length is 27,975; required task-specific RESULT/HANDOFF instruction remains present. Goal ID, lane, interval, device, enabled state and run counter were not modified.
+
+**Single intervention path: TEST.** Continue the existing SIG-018 cross-match on naturally terminal exact-related rows. The deciding future observation is one exact task-goal job whose task ID and result are independently attributable in either the approved Slack thread or a current-main task packet/receipt, so the two allowed evidence surfaces can be compared. If neither contains an attributable result, retain UNKNOWN. Do not read another Slack root or add redundant prompt language. Keep H1/H2 counters separate.
+
+### Persistence
+
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md addendum appended and read back; prior bytes preserved. The issue-ledger update commit and new blob SHA are recorded in the review completion receipt.
+- REVIEW_WORKLOG.md Entry 0099 appended; preceding entries preserved byte-for-byte. README unchanged. The review Goal remains open because rkb-comments-tasks remains enabled/active; goal_done=false.
+- No parent Goal, RKB product registry/task packet/plan, product code/test/PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation was performed by this review.
