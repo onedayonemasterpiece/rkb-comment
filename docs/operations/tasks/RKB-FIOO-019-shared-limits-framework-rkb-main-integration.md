@@ -70,3 +70,40 @@ The already accepted RKB-FIOO-014 provider package is a candidate source deliver
 ## Immediate next action
 
 Read the exact Events Bot request path and the FIOO-014 accepted RKB package side by side, trace the shared admission authority, then make the smallest RKB-owned wiring correction and its discriminating tests. Keep all existing attempt IDs and active Main writer ownership intact.
+
+## Current execution override — 2027-01-01 — independent RKB package producer
+
+**Selection class:** B — build the provider-client construction prerequisite now. The actual Main Notebook caller placements are held by the distinct FIOO-010 / FIOO-015 writer scopes; this task must not edit their Notebook cell or materialization-test paths. The selected package-side adapter is independent and can be merged/tested without entering the active Main workspace.
+
+### Verified source-path evidence
+
+- Read-only Events Bot production factory: `festival_web_research/runtime.py`, blob `f0c722a1319dcd8f315bf4832ea2a6081071e3a5`. It imports `GoogleAIClient` and `build_google_ai_limiter_supabase_client`; its production constructor passes the returned dedicated Supabase client to `GoogleAIClient` with `require_configured=True`. The caller then hands that client to `AntigravityInteractionsClient` / its coordinator.
+- The accepted Events Bot limiter modules are byte-identical to RKB-FIOO-014's RKB-owned package: `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`; `google_ai/limiter_supabase.py` blob `7d54d8a01ff49861bab333bf1274ba492b2c82de`. The RKB package also contains `google_ai/secrets.py` blob `fbc47f15fc1eacabc80c8a648c5f3960d74b1376` and `google_ai/__init__.py` blob `fa8cb6a5373548313f481cc8a86c85ad18c91650`.
+- Authoritative shared-state source is read-only Events Bot migration `supabase/migrations/20260731170000_google_ai_canonical_limiter_bootstrap.sql`, blob `490b186d654828286f2ba7be62be76f39ae7c964`. It defines one `google_ai_api_keys` registry, request/attempt and usage tables, and `google_ai_reserve`. The RPC serializes admission by `quota_scope/model`, aggregates counters for keys sharing the same Google Cloud project quota scope, and returns the versioned `google_ai_project_model_atomic_v1` contract. The rolling-window migration `supabase/migrations/20260803074500_google_ai_rolling_windows_pacific_rpd.sql`, blob `c45662af81516f9acae9c70e58682f3c1b75d5d6`, records the `rolling_60s_pacific_day_v2` strategy and uses the same quota-scope/model reservation path. This is the existing authority; do not reproduce it.
+- RKB's current Main Notebook materialization code reports `provider_send=false`, `controller_reservation=false`, and `secret_retrieval=false`. Its source materialization/importability report proves file delivery only; it does not construct the RKB `GoogleAIClient` with the shared Supabase client.
+- RKB-FIOO-014's current focused test uses a FakeRPC injected directly into `GoogleAIClient`; it verifies reserve/send/finalize ordering but does not exercise the production builder or the dedicated shared-credential-to-client construction path.
+
+### Bounded source change to unblock Main callers
+
+Implement the smallest RKB-owned factory/adapter using only the accepted package components. It must obtain the existing dedicated limiter URL and service-key values through the already-existing `SecretsProvider` (which supports environment and Kaggle Secrets), pass that pair to the existing `build_google_ai_limiter_supabase_client(..., require_configured=True)`, and construct the existing `GoogleAIClient` with that exact client and same secrets-provider instance. Require explicit consumer identity (and account identity where the existing API needs it). Preserve the default fail-closed behavior for missing/partial dedicated configuration. Export the callable from the RKB package so the Main caller owners can consume the exact same tested path. Do not mutate process environment or log/return secret values. Do not change the copied limiter/client/secrets modules.
+
+**Production line budget:** at most +35 lines, confined to `google_ai/__init__.py`.  
+**Test line budget:** at most +80 lines, confined to `tests/test_google_ai_client_rkb.py`.  
+**One distinguishing command:** `pytest -q tests/test_google_ai_client_rkb.py`. Extend the existing fake-based regression to instantiate the RKB factory (not a hand-constructed client), prove the dedicated URL/key are requested under their exact existing names and passed only to the existing builder, prove the returned GoogleAIClient carries the builder's fake shared Supabase client and the same SecretsProvider, and prove allow/deny still flows through the existing reserve → secret → mark-sent → provider → finalize order with deny stopping before secret/provider. Include a missing/partial-config fail-closed assertion. No live RPC, credentials or provider call.
+
+**Main writer boundary:** do not edit `notebooks/main/rkb-vk-comments-monitor.ipynb`, `tests/test_rkb_google_ai_notebook_materialization.py`, or any other FIOO-010 / FIOO-015-owned file/workspace. Their existing Notebook writer will later refresh the already-pinned `google_ai/__init__.py` source blob and call this factory in its own accepted Main caller slice. This package prerequisite is not Main runtime acceptance and does not authorize provider send.
+
+### Devserver-simplicity pre-PR self-check
+
+| added element | concrete failure it handles (observed) | existing mechanism checked (file:line) and why it is not enough | kept / deleted |
+|---|---|---|---|
+| RKB package factory using SecretsProvider + existing dedicated Supabase builder | Main materializer reports controller reservation and secret retrieval false; current RKB tests inject FakeRPC directly and do not provide a production RKB construction path | `google_ai/limiter_supabase.py:48-115` already builds the dedicated client, but nothing in RKB package joins its required config to the existing Kaggle-capable SecretsProvider and supplies it to GoogleAIClient | Keep one thin factory; no new backend or limiter |
+| Factory regression through existing provider test | Existing `tests/test_google_ai_client_rkb.py` tests the client only after direct FakeRPC injection, so it cannot catch a broken factory/config handoff | Existing success/deny tests cover client RPC ordering, but not factory construction or missing dedicated config | Extend the existing test module only; no second suite or live provider |
+| Notebook or runtime configuration changes | Not part of this independent source producer; Main Notebook cell-4 and materialization test are owned by active FIOO writers | Existing task-scoped one-writer boundary already handles caller placement | Delete / do not touch in this slice |
+
+**Net production budget:** +35 lines maximum; test budget +80 lines maximum.  
+**Deliberately not added:** state, flags, modes, retries, polling, timers, queues, watchdogs, gates, caches, transports, controllers, local counters, fallback ledgers, direct-key paths or runtime recovery.  
+**Deletion:** none; do not rewrite or fork the accepted copied modules.  
+**Live visibility:** the factory becomes consumable only after merge to RKB `main` and later use by the separately owned ordinary Main caller. This slice alone is not deployed or accepted runtime behavior.
+
+Before planning or editing, read and obey: https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
