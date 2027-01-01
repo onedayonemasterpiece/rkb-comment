@@ -1,9 +1,15 @@
+## CURRENT DISPATCH OVERRIDE — 2027-01-01 — preserve queued child; Gemini/Gemma only
+
+The canonical registry records the current child job `26693551-5a91-4de3-b00d-18d94701ddb6`, request `rkb-fioo019-shared-limiter-factory-20270101T1326Z-7328528d-r3`, currently `queued / execution=not_started / chat_id=null`. Earlier pre-delivery attempt `67aa8daf-e7f3-4b89-916b-04a4e5689f33` remains preserved. Do not resend, create a duplicate child, restage its selector or overlap a live attempt. Before any implementation edit, the child must read this current packet and use only the standard Gemini and hosted Gemma scope below. Gemini Live/FIOO-015 is excluded and is not a dependency. The existing FQO-owned primary filter is not part of this task.
+
+---
+
 # RKB-FIOO-019 — Integrate the existing cross-project limits framework into standard Gemini/Gemma RKB inference
 
 **Task ID:** `RKB-FIOO-019`  
 **Problem Key:** `inference.shared-cross-project-limits.rkb-integration`  
 **Task type:** `RUNTIME_DELIVERY / P0`  
-**Status:** `READY`  
+**Status:** `DISPATCHED` — canonical lifecycle/attempt state is maintained in `docs/operations/IMPLEMENTATION_TASKS.md`; latest child job `26693551-5a91-4de3-b00d-18d94701ddb6` / request `rkb-fioo019-shared-limiter-factory-20270101T1326Z-7328528d-r3` is queued, not model-started; preserve prior attempts and do not resend.  
 **Role sponsor:** FIOO  
 **Canonical implementation repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`  
 **Runtime target:** Main Kaggle kernel `154177798`; use the existing standard Gemini and hosted Gemma callers.  
