@@ -3,7 +3,7 @@ CURRENT OVERRIDE — 2027-01-01T01:10Z — FIOO-018 child claimed and IN_PROGRES
 **Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job 6c902ccf-ee59-4e14-ba6e-3e7a121879a8; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Product acceptance remains FALSE; goal_done=false.
 
 ### Role ownership and exit
-- Parent holds FIOO sponsor/result-owner (claim 1798764783.020209) and temporary Global Driver (role takeover/correction 1798765299.847669), taken after prior GD relinquish 1798764747.453619. Parent must relinquish both explicitly at its window exit without successor; child implementation claim does not inherit either role.
+- Parent explicitly relinquished FIOO sponsor/result-owner (original claim 1798764783.020209) and temporary Global Driver (takeover 1798765299.847669) at Slack 1798765905.771509; no successor was named. The child implementation claim does not inherit either role. Next arriving window must independently audit all four holders and take only the unheld role(s) needed.
 - PG Steward was briefly taken only by window 46cdd7ae-b6ab-47c7-8f9e-3cbeb17ffe6f at Slack 1798765584.130399 and explicitly relinquished at 1798765708.883119; no successor. FQO remains unheld after 1798763035.029279. The next arriving window audits roles independently and takes only what is unheld/needed.
 - Child job 3e7da3d0-49eb-4c2a-b9df-385ddff7faba owns only RKB-FIOO-018 implementation through acceptance/integration. It did not take parent FIOO sponsor or Global Driver.
 
@@ -27,7 +27,7 @@ CURRENT OVERRIDE — 2027-01-01T01:10Z — FIOO-018 child claimed and IN_PROGRES
 - The temporary PG Steward window independently read accepted PG-001 and MAIN-009 evidence: 3/3 correlated RU/DE/EN queries, 9 real passages, source/page locators/provenance, PostgreSQL 17.11, read-only SQL inventory 83 rows; DB/Dataset writes 0. `bounded_candidate_fusion_unverified` is a declared recall limitation, not a reason to reopen PG-001/MAIN-009 or repeat PG Lab. Its exact Worklog evidence is commit b85b68d53e9e26434c67c64ea8f7506516fd52b4 / blob 099b2851bee373131991747e4d847e064e64be80. That window relinquished PG Steward at 1798765708.883119; no PG role holder remains.
 
 ### Parent exit
-- Continue observing only the exact child job/thread while this window remains open. On parent exit, post Slack RESULT/HANDOFF with exact pins and UNKNOWNs, relinquish parent FIOO and Global Driver roles without successor, and call parent chatgpt_report status=done / goal_done=false. Do not imply child completion. Product outcome is still incomplete: no Live provider result, no four-caller same-original evidence, no POST→COMMENT-DRAFT series, no go-live acceptance or published VK comment IDs/URLs.
+- Parent role release is complete at Slack 1798765905.771509. This parent window reports done; child job/task ownership remains independent and active. Product outcome is still incomplete: no Live provider result, no four-caller same-original evidence, no POST→COMMENT-DRAFT series, no go-live acceptance or published VK comment IDs/URLs.
 
 ---
 
