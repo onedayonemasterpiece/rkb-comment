@@ -3,7 +3,7 @@
 **Latest recurring window:** comments lane, TASK mode, Launcher job/window f315fd06-eed9-4901-bb0a-725ff347cdaa. Canonical repository onedayonemasterpiece/rkb-comment@main. Global Driver only; START/takeover Slack 1798790542.368059, M006 task claim 1798791370.745909, /57 RESULT update 1798791178.680359, evidence CHANGE START 1798791720.015989, shared per-role evidence 1798791833.375339. This window did not take PG Steward, FIOO or FQO. Current Main side effect is terminal; no new push/run/cancel occurred.
 
 ### Role / task ownership
-- Global Driver — held by this window through its exit; it will be explicitly released without successor in the final Slack HANDOFF. Main /57 is terminal COMPLETE, so no same-kernel active side effect remains.
+- Global Driver — released without successor at Slack 1798791916.365959. Main /57 is terminal COMPLETE, so no same-kernel active side effect remains.
 - PG Steward — not taken. Last known explicit release Slack 1798789340.782949. The /57 PG evidence below is posted to the shared active thread for the next PG Steward holder.
 - FIOO — not taken. Last known explicit release Slack 1798784114.084359. The model/task ledger evidence below is posted for the next FIOO holder.
 - FQO — not taken. Last known explicit release Slack 1798784407.312599. The prefilter/audit result below is posted for the next FQO holder.
