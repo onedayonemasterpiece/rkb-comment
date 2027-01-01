@@ -187,3 +187,19 @@ After a fresh exact-head/ownership check, create the isolated handoff, implement
 - Keep `RKB-MAIN-008` in `VERIFY`. The exact two-file source candidate remains unchanged; the offline pure-matcher regression remains the prior 1 passed / 2 deselected receipt and does not become callback-runtime acceptance. This window ran no test and changed no production source or test file; provider requests=0, Main/Kaggle operations=0, PR/merge/deployment=0.
 - Resume only when the existing supported project-scoped OpenCode v2.7.0 callback route is exposed/readable, or a natural MAIN-010 Main same-turn result supplies exact `tool_attribution`. Do not repeat service inventories absent a new discriminator.
 
+
+
+## 2027-01-01T12:46:11Z — fresh RKB-project callback runtime capability read
+
+Task-lane window/job `7c258657-e199-4db7-8375-5b6fefce7fbf`; selected class C (bounded decision investigation), after a fresh exact-thread ownership check. Task-specific claim: Slack `1798807553.728449`. Canonical repository remains `onedayonemasterpiece/rkb-comment` @ `main`; main HEAD observed immediately before the read-only capability check was `736e4594caca7965c73face2698727439f9e8530`. Current task packet before this append: `670b9cea770dffaa18653a79aa9ce9cfcac9e69f`.
+
+The packet's remaining discriminator is unchanged: run the existing fake-CLI plugin-callback regression through an already-supported, project-scoped OpenCode runtime, exercising `Plugin.define → setup → execute → ctx.session.context` without any model/provider request. This check is upstream of the regression and does not touch the Main Notebook/runtime writer.
+
+At `2027-01-01T12:46:11.896300Z`, a bounded read-only DevCoveer host probe resolved project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`, `host_binding=false`:
+- `runtime(opencode)`: denied, `target_denied: runtime is not registered` at `12:46:11.926520Z`.
+- `runtime_file(opencode)`: denied, `target_denied: runtime file is not registered` at `12:46:11.927173Z`.
+- Complete project `inventory`: returned empty `services`, `logs`, `roots`, `health`, `runtimes`, `runtime_files`, `host_files`, and `config_presence` at `12:46:11.927953Z`.
+
+**Decision.** The current project-scoped runtime gate is still external to this task's RKB source scope: there is no supported registered OpenCode runtime/runtime-file or alternate callback execution surface exposed to `rkb-comment`. The host-level service observed by the earlier 01:39Z investigation is not an authorized project runtime and does not permit a registration, process, configuration, loopback, or credential bypass. Do not install/start/register it, create a bridge/tunnel, use a different project, invoke a model/provider, or substitute Main/Kaggle evidence for the specific callback test.
+
+**Disposition.** Keep `RKB-MAIN-008=VERIFY`; no acceptance criterion was satisfied by this capability read. No source/test paths changed, no tests ran, no child was dispatched, no PR/merge/deployment occurred, and no Main/Kaggle, provider, credential, DB/Dataset, SQL or VK operation occurred. The exact reactivation condition is an already-authorized `rkb-comment` project route for the OpenCode v2.7.0 callback runtime and its runtime file, or an equivalent already-authorized callback test surface. This result identifies that exact gate; it does not authorize creating the capability or block independent P0/P1 branches.
