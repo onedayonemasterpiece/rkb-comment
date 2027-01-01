@@ -75,3 +75,17 @@ DONE only after focused tests and a changed real Main run prove single-provider 
 ## Required executor report
 
 Read and apply https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. Name who observes the failure, the exact observed failure/root component, the one distinguishing test, the net production-line delta and what was deliberately not added. In the PR description include the required keep/delete table. No new retries, queues, workers, timers, registries, controllers or provider clients.
+
+
+## Decision record — 2027-01-01 — existing controller has no per-Main-run generation ceiling
+
+A bounded read-only source inspection for the 100-actual-generations-per-Main-run question found no such capability in the accepted RKB-owned shared-controller contract:
+
+- Canonical `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `reserve_external_call` (lines 1331–1417) creates a lease for one provider POST and sends `p_request_uid`, `p_attempt_no`, `p_consumer`, `p_account_name`, `p_model`, `p_reserved_tpm`, and candidate key IDs to `google_ai_reserve`. The external lease retains request/attempt, consumer/account/model, token reservation, key alias and minute/day buckets; it has no Main-run identifier.
+- The accepted controller contract is `google_ai_project_model_atomic_v1` with `rolling_60s_pacific_day_v2` buckets. Reservation returns/records provider quota dimensions `rpm`, `tpm`, and `rpd` scoped to Google Cloud project/model, not a specific Main kernel run. The ordinary finalizer `google_ai_finalize` records per-request usage tokens, duration and provider status; the external finalizer similarly records one provider interaction and usage.
+- The existing client regression `tests/test_google_ai_client_rkb.py` blob `723579c1865b470b4ad35d7e956a971e975630b4` asserts the exact reserve RPC payload key set at lines 44–52; it contains no run ID or per-run count.
+- The accepted RKB tool-turn helper `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` blob `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` captures usage for each actual generation call (function-call and, when needed, final generation), but delegates admission/accounting to the shared client and introduces no run-scoped limiter.
+
+**Decision:** the existing controller can account for each actual generation request and enforce its project/model rolling-minute and Pacific-day quotas, but cannot enforce or receipt the proposed 100-generation ceiling per Main run. Keep that optional ceiling explicitly **UNKNOWN / unimplemented** under the existing packet rule. Do not add a Notebook-local counter, second ledger, new controller field or other substitute. This is not a new dependency or owner gate: the selected-runner implementation must continue to use existing shared-controller admission/usage accounting and any stricter existing provider quota. The separate caller/runtime dependencies still govern when RKB-INFER-001 can move out of DRAFT.
+
+No code, tests, provider calls, reservations, Kaggle/Notebook operations, credential reads, SQL/DB/Dataset writes or VK actions were performed by this investigation.
