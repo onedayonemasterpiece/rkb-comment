@@ -6684,3 +6684,64 @@ All five have exact `related_id=rkb-comments-tasks`, `status=sent`, `model_statu
 ### Persistence
 
 This entry appends to Worklog only; all prior bytes are preserved. Issue-ledger addendum follows. README is unchanged. Review Goal remains enabled; the target task Goal is still enabled, so this review Goal is not complete.
+
+
+## Entry 0098 — three newly terminal task-goal windows UNVERIFIED; H1 retained and H2 unexposed
+
+**Observed:** 2027-01-01T21:36:38.437Z UTC, latest bounded Launcher activity snapshot (180 minutes, limit 300).
+**Review job:** c985ab2d-fbc2-472d-8c3b-fb196ea134c9; start report accepted. Review-job scheduled, delivery, model-start and model-finish timestamps are UNKNOWN in the permitted target-filtered view.
+**Prior review checkpoint:** Entry 0097, snapshot 2027-01-01T21:06:20.392Z; approved-thread watermark 1798827683.931469; prior SIG-018 recurrence 35/46; H2 follow-on 88 attributable decisions / 0 of 3 qualifying paired-candidate points.
+**Scope:** only rkb-comments-tasks / lane tasks and canonical onedayonemasterpiece/rkb-comment@main. This review did not select, claim, dispatch, execute, accept, reprioritize or mutate an RKB product task.
+
+### Goal and canonical-source readback
+
+- Current target Goal status: ID rkb-comments-tasks; lane tasks; interval 8 minutes; device desktop; enabled=true; state=active; run_count=405; last_job_id=12f9d10a-1ff6-4184-8d88-52f9263e4d18; last_started_at/updated_at=2027-01-01T21:30:48.884Z; next_launch_at=2027-01-01T21:38:48.884Z. The latest job is only claimed/not_started in the activity snapshot; the Goal counter is not treated as execution completion.
+- Persisted prompt length remains 27,975 / 28,000 characters. The H1 ownership/immediate-executability pivot and task-specific RESULT/HANDOFF closeout requirement remain present. No prompt revision or Goal metadata change was made.
+- Canonical main HEAD at this snapshot: b9880069d64587225da96945f85513058b423a15 (latest commit timestamp 2027-01-01T21:36:36Z). IMPLEMENTATION_TASKS.md blob 7020405047db12564b26066548fb9f4c7892236b; PRODUCT_COMPLETION_PLAN.md blob 2636985efadc31a56bfeb3b328ecc3befce0fdd1; README.md blob 290a7b8b62570604fae679c46802d9a60d72f52a.
+- Current graph context: RKB-INT-001 is SUPERSEDED; RKB-MAIN-010 is IN_PROGRESS with Main runtime/same-turn acceptance in the existing Global Driver writer scope; RKB-MAIN-013 is IN_PROGRESS on the isolated offline-attribution test slice (its packet reports model progress, not a finished patch/test/runtime); RKB-MAIN-008 remains VERIFY; RKB-SCREEN-002 remains BLOCKED at the protected secret_path boundary. None of the three newly terminal task-goal job IDs is present in the registry.
+- Authorized Slack increment: C0C8RT9JB2P / root 1798468236.395289, oldest 1798827683.931469. It returned only the root, has_more=false, no new replies and unchanged thread_read_state.last_read=1798827683.931469. No other Slack root was read.
+
+### Newly terminal exact-related Launcher windows
+
+The activity snapshot contains 24 rows with exact related_id=rkb-comments-tasks. Three rows became newly terminal since Entry 0097. All three are status=sent, model_status=done, execution=done. Exact delivery timestamps remain UNKNOWN; reported_at is only the Launcher report marker.
+
+| Launcher job | Scheduled | Created / claimed | Delivered | Model start → finish (UTC) | reported_at | Browser / model work / elapsed ms | Outcome |
+|---|---|---|---|---|---|---:|---|
+| 22bf64d2-66c9-4b92-be3c-5b386ec49321 | 20:38:51.314Z | 20:31:15.288Z / 20:31:36.289Z | UNKNOWN | 20:39:32.744Z → 21:07:56.488Z | 20:39:32.744Z | 476,455 / 1,703,744 / 2,201,200 | UNVERIFIED |
+| c49e52ae-3d8f-428b-b3e6-8372a2d5e830 | 21:12:10.512Z | 21:04:33.888Z / 21:04:37.026Z | UNKNOWN | 21:13:27.511Z → 21:19:04.849Z | 21:13:27.511Z | 530,485 / 337,338 / 870,961 | UNVERIFIED |
+| 48a2ba5d-75a3-406d-8907-99e4e0e1b1c7 | 21:21:27.511Z | 21:13:47.595Z / 21:14:37.337Z | UNKNOWN | 21:22:14.644Z → 21:29:13.082Z | 21:22:10.542Z | 453,205 / 418,438 / 925,487 | UNVERIFIED |
+
+- All three have target task ID UNKNOWN: no job-matched task claim/result or selected-versus-parked candidate set was found in the authorized thread or current registry. No relevant before/after task status, changed source path, commit/blob, test, operation/receipt or canonical readback can be attributed. Exact GitHub searches for each job ID returned zero matches. Do not infer that no underlying work occurred.
+- The result_note "New chat created via Send button. Reasoning mode enabled and verified." is Launcher chat-creation metadata, not a task RESULT/HANDOFF or proof of product work.
+
+### Incomplete and pre-start rows — excluded
+
+- d5ff3965-47a3-4ac3-9eaf-beeb4a11ebbe: status=sent, execution=unconfirmed, model_status=started; scheduled 21:03:30.023Z; created/claimed 20:56:01.949Z / 20:56:37.108Z; model start 21:04:13.456Z; finish UNKNOWN. INCOMPLETE; not polled.
+- 6ee75d9c-414b-4b0f-839d-8a8d3065c3c6: status=sent, execution=started, model_status=started; scheduled 21:30:10.542Z; created/claimed 21:22:46.176Z / 21:23:24.446Z; model start 21:30:53.849Z; finish UNKNOWN. INCOMPLETE; not polled.
+- 12f9d10a-1ff6-4184-8d88-52f9263e4d18: claimed/not_started; scheduled 21:38:48.884Z; created/claimed 21:31:01.727Z / 21:31:07.989Z; model start/finish UNKNOWN. INCOMPLETE; not polled.
+- Two pre-model delivery attempts, faa06555-4fcf-4ba9-9021-f9a58b7f1448 and a8d016ec-fdbc-4648-b70a-223d5b64173b, were blocked before model start by the missing “Размышление” control. They are not task-goal model executions and are outside the completed-window denominator.
+
+### Metrics and systemic review
+
+- Newly completed reviewable denominator: 3. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=3. The three incomplete rows above are excluded.
+- Substantive window share=(0+0)/3=0/3 (0%). Value-bearing delivery=0/3 (0%). Evidence completeness=0/3 (0%).
+- Task-graph movement: 0 verified prerequisite/acceptance gates removed; 0 downstream product tasks newly READY; 0 product acceptances. No change is attributed to these task-goal windows.
+- SIG-018 evidence-coverage recurrence extends from 35/46 to 38/49. This is a count of terminal windows lacking attributable result/readback, not a claim that execution did not occur.
+- Waste: 3/3 UNVERIFIED. No attributable WAIT_ONLY, STATUS_ONLY or HANDOFF_ONLY outcome is established in this increment. Duplicate analysis, stale-snapshot rework and overlapping writers are UNKNOWN for the three unverified windows.
+- Guardrails: no violation is proven, but ownership, side effects and safety-guardrail state for these three windows remain UNKNOWN because there is no attributable result. The review made no parent Goal or product mutation.
+- Review overhead/displacement: UNKNOWN; the permitted target-filtered activity view does not expose review-job schedule/delivery/model boundaries or prove displacement.
+
+### H1 / H2 and intervention decision
+
+- H1 / ORG-001 remains CONFIRMED; the corrective rule is APPLIED and RETAINED after 3/3 qualifying post-change exposures (latest authoritative evaluation 2027-01-01T05:17:55.403Z). None of these three windows provides a qualifying already-RUNNING-runtime plus independent-sibling same-window pivot or a counterexample. No further edit or reversion.
+- H2 owner-proposed follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. The three windows add zero attributable decision observations: cumulative counter remains 88; qualifying paired-candidate points 0/3; demonstrably skipped higher-contribution executable roots 0; product gates removed 0; downstream tasks newly READY 0. No selected/parked alternatives or time-specific ownership/executability snapshots can be reconstructed for these jobs.
+- Required historical reconciliation remains unchanged: 881530ec-e876-49fb-ba12-84b5d3621498 is INCONCLUSIVE because its complete decision-time owner/alternative snapshot is missing; 5ae233d4-61a2-4208-9016-8a378771e606 remains COUNTERARGUMENT DOMINATES (provisional) because of the fresh METRIC-001 writer and unresolved then-current runtime/input gate. Neither demonstrates a higher-contribution executable root passed over. The original ORG-002 formal experiment remains separately RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3).
+- No Pareto/value-density selector patch is justified. The current graph still distinguishes the serialized MAIN-010 runtime writer, the separate MAIN-013 offline-test scope, MAIN-008 verification evidence and the protected SCREEN-002 read boundary; absent task attribution does not establish a competing pair that passed both existing gates.
+
+**Single intervention path: TEST.** Continue the existing SIG-018 cross-match on naturally terminal exact-related rows. At the next review, cross-match each exact job ID against the authorized review-thread RESULT/HANDOFF and current-main task packet/receipt readback. The discriminating observation is an exact task/job for which one evidence channel contains a task-attributable result and the other does not. This distinguishes delivery/routing from execution-side closeout or canonical persistence. If neither allowed evidence surface contains an attributable result, retain UNKNOWN. Preserve the Slack watermark 1798827683.931469; do not read another root. H1 and H2 counters remain independent. No executor-prompt edit.
+
+### Persistence
+
+- SIG-018 issue-ledger addendum was read back from main: SYSTEMIC_ISSUES_AND_EXPERIMENTS.md blob f835b4fa303fb35991cb753ef7de4ce2df1a6c32; commit dde779478812e0bb170302c135f6265360b4b810.
+- This Entry 0098 is appended only; preceding Worklog bytes are preserved. README remains unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a. The task-executor prompt and metadata are unchanged. No parent Goal, RKB product registry/task packet/plan, source, test, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation was performed by this review.
+- The task Goal remains enabled/active, so this review Goal remains open; goal_done=false.
