@@ -5976,3 +5976,68 @@ One additional job, ac165cc7-89e9-478e-af32-f4d2f58d013c, was only preloaded/cla
 - Executor Goal prompt unchanged at 27,996 characters; Goal remains active/enabled, lane tasks, interval 8, device desktop, run_count=345. No goal update operation.
 - This review changed no product registry, plan, task packet, code, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure.
 - **Single intervention path: TEST.** For the next completed task-goal windows, match each exact related_id=rkb-comments-tasks Launcher job to its task-specific claim/result in the same Slack thread and its canonical artifact/readback; distinguish execution omission from delivery/evidence-surface failure only if permitted evidence supports it. Keep H2 separately pending for a true decision with two materially different same-outcome candidates both passing ownership and immediate-executability. Do not poll ac165cc7-89e9-478e-af32-f4d2f58d013c while it is preloaded/not_started.
+
+## Entry 0086 — four terminal windows unverified; stale INT-001 instruction corrected
+
+**Observed at:** 2027-01-01T13:44:39.824Z UTC (prompt patch/readback); bounded Launcher snapshot 2027-01-01T13:40:58.460Z UTC.
+**Review job:** c24dfbd2-4dd3-453f-acd1-4f7ce649634d.
+**Prior task-result watermark:** 1798806060.861809; corrected read-through watermark after this observation: 1798807660.482799.
+**Scope:** only persistent Goal rkb-comments-tasks / lane tasks. Launcher activity 180 minutes, 2027-01-01T10:40:58.460Z–13:40:58.460Z, filtered to exact related_id=rkb-comments-tasks. Slack C0C8RT9JB2P / root 1798468236.395289, incremental only. No product task execution or product side effects.
+
+### Goal and canonical-source readback
+
+- Before patch: Goal rkb-comments-tasks, state active, enabled=true, lane tasks, interval 8m, device desktop, run_count=349, done_at=null; updated_at=2027-01-01T13:34:10.219Z; prompt length=27,996 characters.
+- After patch/readback: same Goal ID, state active, enabled=true, lane tasks, interval 8m, device desktop, run_count=349, done_at=null; updated_at=2027-01-01T13:44:39.824Z; prompt length=27,916 characters. Complete persisted prompt exactly equalled submitted prompt; replacement present, old paragraph absent. No lane, schedule, enabled state, run counter or device change.
+- Current canonical repository: onedayonemasterpiece/rkb-comment@main; HEAD 110be956230b27f55fbbfc5d32b65775ed0d6d21 (2027-01-01T13:33:49Z); IMPLEMENTATION_TASKS.md blob 14f71dfbfb53b1779e4b89b5d06d10d91c64d4d6; PRODUCT_COMPLETION_PLAN.md blob a2e17f1489f331617555a1a1173230e3aa3f2813.
+- Review README unchanged, blob 290a7b8b62570604fae679c46802d9a60d72f52a. Prior Worklog blob c32c5dcd7372229ef62c589b5b61f375916bf33b; prior issue-ledger blob c08a719b4cddfee4c0dde36510d21e633e69ba08.
+
+### Newly terminal task-goal windows
+
+The activity response contained 21 timeline rows whose related_id was exactly rkb-comments-tasks. Four newer rows are terminal model executions after the previous checkpoint. For all four, model_status=done and execution=done. Delivery timestamp is not present and remains UNKNOWN; reported_at is not substituted for delivery or model start.
+
+| Launcher job | Scheduled | Created / claimed | reported_at | Delivery | Model start → finish | Browser / model work / elapsed ms | Task result |
+|---|---|---|---|---|---|---|---|
+| ac165cc7-89e9-478e-af32-f4d2f58d013c | 13:06:23.000Z | 12:58:30.817Z / 12:58:37.367Z | 13:06:59.170Z | UNKNOWN | 13:06:59.170Z → 13:20:49.964Z | 501803 / 830794 / 1339147 | No task-specific claim/result or attributable artifact; task ID UNKNOWN |
+| 69e7fa2b-0f2a-4782-8041-283f17285809 | 13:14:59.170Z | 13:07:55.824Z / 13:08:06.710Z | 13:15:49.383Z | UNKNOWN | 13:16:04.667Z → 13:29:16.166Z | 462673 / 791499 / 1280342 | No task-specific claim/result or attributable artifact; task ID UNKNOWN |
+| 7328528d-8bdc-4298-8e1b-ffe1dbf82dfa | 13:23:49.383Z | 13:15:58.302Z / 13:16:10.239Z | 13:25:23.564Z | UNKNOWN | 13:25:28.259Z → 13:31:05.410Z | 553325 / 337151 / 907108 | No task-specific claim/result or attributable artifact; task ID UNKNOWN |
+| 9f90f38f-7019-41cb-bd03-46d247b64df5 | 13:33:23.564Z | 13:26:04.402Z / 13:26:57.402Z | 13:34:10.219Z | UNKNOWN | 13:34:10.219Z → 13:37:48.392Z | 432817 / 218173 / 703990 | No task-specific claim/result or attributable artifact; task ID UNKNOWN |
+
+**Classification:** all four are UNVERIFIED. The first Slack read after the stored watermark returned only the already-reviewed MAIN-008 claim/result (1798807553.728449 / 1798807660.482799); the subsequent read after 1798807660.482799 returned no new task-specific messages (has_more=false). No task claim/result or canonical readback was attributable to the four jobs. Do not infer the underlying work did nothing: the permitted evidence cannot identify their task IDs, actual actions, artifacts, downstream effect or safety/side-effect state.
+
+### Incomplete rows — not scored or polled
+
+- b53b1005-48e4-420b-a14e-c4611c7cf58e: at snapshot status=sent, model_status=started, execution=unconfirmed; scheduled 11:31:31.696Z; created/claimed 11:23:51.645Z / 11:24:07.900Z; reported/model-start 11:32:44.142Z; model finish UNKNOWN; cumulative model_work_ms=7,785,912 and elapsed_ms=8,318,409 at snapshot. INCOMPLETE; no repeat status read.
+- b71be446-ff5d-4e7b-86a5-05d64d87521c: at snapshot status=claimed, execution=not_started; scheduled 13:42:10.219Z, after the 13:40:58 snapshot; created/claimed 13:34:14.276Z / 13:34:24.247Z; model start/finish UNKNOWN. INCOMPLETE. No subsequent state inferred.
+
+### Metrics and systemic closeout signal
+
+For four newly terminal/reviewable windows: PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=4. Substantive window share=(0+0)/4=0/4 (0% observable substantive outcomes); value-bearing delivery=0/4 (0%); exact task-result/artifact evidence completeness=0/4 (0%). These are evidence-bounded scores, not proof no underlying work occurred. No task-graph movement can be attributed; task IDs, status transitions, gates removed and downstream READY changes attributable to them remain UNKNOWN.
+
+**SIG-018 recurrence:** the prior two increments recorded seven missing task-specific RESULT/HANDOFFs among nine completed/reviewable windows (7/9). Four more completed windows lack the required task-specific claim/result and canonical readback: cumulative 11/13 across three review increments; current increment 4/4. This confirms recurring evidence-closeout absence in the permitted surface, not absence of execution. Causal attribution remains UNKNOWN between execution-side omission, Slack-send/delivery failure and an evidence-surface gap. The executor prompt already contains the required result/handoff instruction; no redundant SIG-018 prompt text was added.
+
+### H1 and H2 — independent conclusions
+
+- H1 / ORG-001 remains RETAINED at 3/3 qualifying post-change exposures per the latest issue-ledger correction/closeout. These four windows have no attributable decision evidence and add zero H1 exposures or counterexamples. No H1 edit/revert.
+- Original ORG-002/H2 formal experiment remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3). The separate owner-proposed H2 value/unlock follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE: cumulative attributable candidate decisions=74; qualifying paired-candidate points=0/3; higher-contribution executable roots demonstrably skipped=0. Four UNVERIFIED windows do not change this counter.
+- Current main explicitly marks RKB-INT-001 SUPERSEDED and says not to select, dispatch, reopen or use it as an active dependency/writer gate. It is not a current owner-controlled runtime-selection gate and is excluded from H2 candidate reasoning. Current graph includes MAIN-009 DONE; MAIN-010 IN_PROGRESS; MAIN-006 IN_PROGRESS; MAIN-008 and MAIN-012 VERIFY; FIOO-010 IN_PROGRESS; FIOO-011 DRAFT; FIOO-015 IN_PROGRESS; SCREEN-002 BLOCKED at protected source-read boundary; EXP-004 IN_PROGRESS. No exact decision-time candidate evidence from the four unverified windows is available.
+
+### ORG-003 / H3 prompt correction
+
+**Confirmed instruction-consistency defect:** the saved executor prompt still contained a hard-coded historical topology paragraph directing it to treat Main kernel 154177798 as the default current implementation target and advance RKB-INT-001, while the current canonical registry marks RKB-INT-001 SUPERSEDED and expressly prohibits selecting/reopening it. This directly conflicted with the prompt's own DONE/SUPERSEDED history rule and later superseded-task exclusion. Strongest counterargument: the general current-registry rules may already have caused the executor to disregard the stale paragraph; the four new terminal windows are UNVERIFIED, so actual misselection or product impact is not claimed.
+
+One-variable patch to rkb-comments-tasks.goal_prompt only:
+- Removed exact old text (715 characters): “For the current single-runtime graph, RKB-INT-000 completed the candidate comparison and recommends Main kernel 154177798 first because it already owns the monitor/crawler and resumable product state; PG Lab 155273942 is a retrieval/debug component baseline, not a reason to require an owner vote. Treat Main as the default implementation target unless fresh evidence proves it infeasible or contradicts the owner's product contract; resolve compatible source/Notebook/Dataset pins and advance RKB-INT-001 without waiting for another Product Value Owner selection. Do not promote INT-001 to READY or launch runtime work until its real technical inputs, safety, one-writer and acceptance prerequisites are evidenced.”
+- Inserted exact new text (635 characters): “Derive runtime/topology choices and active prerequisites from the latest owner product contract, current main registry and relevant current task packets; do not hard-code historical task IDs or architecture recommendations as current work. A task marked SUPERSEDED in current main is history: never select, dispatch, reopen, or use it as an active dependency or writer gate unless a current unsuperseded task explicitly depends on its output. Resolve ordinary technical choices autonomously; do not launch runtime work until its current target, compatible inputs, safety, one-writer boundary and acceptance prerequisites are evidenced.”
+- Prompt length 27,996 → 27,916 characters (−80). Existing Goal update operation used same Goal ID, lane tasks, interval 8, device desktop, enabled=true. Immediate status readback confirmed exact full-prompt equality, exact patch presence, old paragraph absence, state=active, run_count=349 preserved, done_at=null; no other prompt text changed.
+- Goal update/readback timestamp: 2027-01-01T13:44:39.824Z. This is not proof of improvement.
+
+**H3 evaluation rule:** require at least three completed post-change task-goal windows and at least three genuine exposures where the decision must consider a current-main SUPERSEDED row or a historical hard-coded task/topology reference. At each exposure, verify the selected task is from the current unsuperseded graph and no superseded item is revived or treated as a live dependency/gate. Current counters: completed post-change windows 0/3; qualifying exposures 0/3. The four completed windows above ended before the patch and do not count. Retain the patch only if predicted behavior appears without safety, ownership or productivity regression; if exposures do not occur, mark H3 INCONCLUSIVE. No bundled edit.
+
+### Guardrails and persistence
+
+- No parent Goal change; no task-goal interval/lane/device/enabled/run-count/completion-state change.
+- No RKB product task/registry/packet/plan/code/test/PR mutation; no runtime, Kaggle, VK, provider, PostgreSQL, Dataset, SQL, secret or controller side effect; no new coordination infrastructure.
+- Guardrails for the four unverified task-goal windows remain UNKNOWN. Review model-work overhead and any displacement of task-goal execution remain UNKNOWN; the permitted target-only activity view does not expose reliable review-job work duration.
+- README unchanged. Worklog appended; issue ledger receives SIG-018 frequency update and new ORG-003/H3 lifecycle record. No other RKB path changed.
+
+**Single intervention path: CHANGE.** The stale hard-coded INT-001/topology instruction was replaced with current-main precedence. The next discriminator is H3's three-window/three-exposure post-change evaluation; H2 and SIG-018 remain separate.
