@@ -231,3 +231,25 @@ Recurring comments window/job `88b06684-b1db-4366-8534-37f396068ab0`; direct rea
 **Protected/remaining acceptance.** The v50 SQLite `secret_path` denial remains binding; no alternate SQLite/Python/DB reader or bypass was attempted. Independent SQLite bytes/SHA/integrity/table/row acceptance remains UNKNOWN. The 8 missing source bodies remain unresolved, and the code-level reason for the code-less /56 exception is UNKNOWN because its message was not preserved. Keep SCREEN-002 **BLOCKED**; this addendum does not close the task. Continue the 20 original bodies as inputs to the separate caller owners; for the eight, do not repeat `wall.getById`, infer a negative decision, or use an alternate reader. Resume only on a naturally available, authorized source artifact/diagnostic that preserves a safe error category or when a product-supported source-acquisition trace becomes available.
 
 **This window's effects:** provider calls/reservations 0; VK API calls 0; VK writes 0; SQL/DB/Dataset writes 0; SQLite reads 0; Notebook/source changes 0; Kaggle push/run/cancel 0; tests 0; PR/merge/deployment 0. Registry lifecycle unchanged. The current cross-task Handoff override remains owned by the active Global Driver /57 reconciliation and was not edited from this task-only window.
+
+
+## 2027-01-01T12:35:29Z — ordinary-cycle source reacquisition discriminator (read-only)
+
+This addendum records a new canonical source-path trace; it is not a runtime observation and does not change the task's BLOCKED status.
+
+**Source pin.** Current canonical Main Notebook: `notebooks/main/rkb-vk-comments-monitor.ipynb`, blob `f73ecad10c49a241b93d4467fb34ef4cb98d3b78`. The embedded `VK_MONITOR_SOURCE` was read without execution.
+
+**Acquisition and filtering path.**
+- `collect_wall()` first receives an ordinary `reader.wall()` page. Its `audit_page` callback runs only for page 0 of `PREFILTER_SEQUENCE_SOURCE_OWNER_ID=-128773382`; it is not a general audit of all source pages.
+- `Portfolio.pending_wall_work()` and `wall_pending_marks()` select only `maybe`, `visual_pending`, and `new_pending` rows. The by-ID `wall_posts_by_ids()` call is limited to these already-pending rows when the current ordinary page does not contain them.
+- `Portfolio.was_scanned()` returns true for every scan decision except `visual_pending` and `maybe`. The ordinary page's `unseen` set excludes those already-scanned rows before `audit_post()` and triage. Thus the eight terminal-reviewed records are not selected for ordinary re-triage or by-ID reacquisition by the current path.
+- The only by-ID attempt for the eight exact native keys is already recorded in SCREEN-004 / Main /56: each attempted once, `VKAPIError`, blank/non-numeric code, no returned native identity or body. The sidecar did not retain the sanitized exception message, so the exact error boundary remains **UNKNOWN**. Do not repeat this call.
+
+**Producer decision.** A passive callback on future ordinary wall pages would capture an exact body only if the existing page request happened to return one of these IDs again. The current acquisition code does not guarantee that; it may return no target ID, or the same empty text. Such a callback would not create a source path for the missing originals and cannot satisfy SCREEN-002's eight-body requirement. Creating a child task around that speculative observer would be bookkeeping without a reliable producer. No new child task or Problem Key was created.
+
+**Remaining gates / safe continuation.**
+- Continue to supply the 20 verified source-native bodies to the separately owned caller tasks; do not make those callers wait for final SCREEN-002 closure.
+- Keep SCREEN-002 **BLOCKED** for the independently protected SQLite byte/hash/integrity/row-provenance requirement. The existing supported read route denied `file_stat` and `file_sha256` with `error.type=secret_path`; no alternate SQLite/Python/DB route is permitted.
+- For the eight textless records, preserve UNKNOWN for both source-body availability and the exact code-less VK error category. Resume only if an already-authorized source-native artifact/route produces the body or a safe acquisition-error discriminator, or the supported SQLite access policy changes. Do not infer a negative, a privacy/permission denial, or an owner-controlled credential gap from current evidence.
+
+**Window evidence / effects.** This was class C: bounded static source investigation. Task claim Slack `1798806662.616149`; result/handoff will be posted to the same active root. Changed source/test paths: none. Tests: not run. Main/Kaggle push/run/cancel: 0. VK API calls/writes: 0. Provider/controller/secret calls: 0. SQL/DB/Dataset writes and SQLite reads: 0. No worktree, selector, untracked artifact, or owner operation was modified.
