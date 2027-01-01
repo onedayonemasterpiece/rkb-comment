@@ -1,3 +1,15 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-01T23:23:17Z — false READY removed while the shared Main Notebook writer is unresolved
+
+This supersedes the older packet statement that FIOO-020's child is the only current Notebook writer and that FIOO-010 can dispatch immediately on that child's release. It does not change FIOO-010's implementation scope, shared Gemini/Gemma caller contract, admission policy, or product acceptance.
+
+**Exact resource reconciliation.** FIOO-020 child `dd8855bc-a06a-47cb-bf69-152339ea7e3e` released its two-path Notebook candidate at Slack `1798844880.346089`, with focused test PASS (1 passed, 4.38s; job `job_adddd98acef3e48d80aba3f7`, operation `op_7a8fbefdbc362f92ad5318a8`). However, Global Driver integration/review job `06d8a1b7-6c31-483c-8aa1-3bb1c08689b5` claimed FIOO-020 at Slack `1798844725.432979`; Launcher still reads `sent / model_status=started / execution=started` at `2027-01-01T23:22:40.132Z`, with last model report `23:01:13.646Z` and no terminal RESULT/RELEASE. A separate selector `src_7533adc9bf460ac86203887f` is listed with the same Notebook/test paths and `cleanupSafe=false`, but its exact mapping to that job/request is UNKNOWN. Therefore the single Notebook is not proven free. This is a conservative resource reservation, not a new product dependency.
+
+**Readiness correction.** Registry status is changed from `READY` to `DRAFT` only while the same-file integration/review reservation remains unreleased. `BLOCKED` is not used: there is no external authority/capability denial. No dependency edge to FIOO-020 is added: active writers block overlapping resources, not descendants in the product graph. Preserve the old FIOO-010 handoff `handoff:src_d1a1dbfc808de43ce87d514c` (58 changes, `cleanupSafe=false`); do not enter, clean, reset, restage or reuse it. No FIOO-010 executor is active and no provider send is authorized or needed for source/mock tests.
+
+**Next executable action.** Once the exact Global Driver FIOO-020 integration job posts terminal RESULT and explicit Notebook RELEASE (or a read-only reconciliation proves the worktree/process is no longer active and no unresolved integration operation remains), re-fetch current GitHub default `main`, inspect the newly integrated Notebook, change FIOO-010 back to `READY`, stage a new clean task-keyed handoff from that fresh baseline and immediately dispatch one implementation child. Preserve the shared parameterized GoogleAIClient: ordinary shared-framework ALLOW sends the exact request; DENY/LIMIT suppresses it; no extra price/tier/free/billing proof or second preflight. FIOO-011 remains its separate downstream Gemma acceptance. No owner contact and no provider/secret/Kaggle/SQL/DB/Dataset/SQLite/VK effects.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-02 — framework ALLOW authorizes the Gemini request; no second cost proof
 
 This supersedes every lower/historical FIOO-010 statement below that reserve_ok is insufficient until a separate zero-cost/billing entitlement receipt, free-tier field, billing-project lookup, alias mapping, policy version, owner approval, or other price proof is supplied.
