@@ -9671,3 +9671,47 @@ Window / Launcher job: `0643416c-114d-46e4-81f8-53f48b565c45`. Canonical target:
 - Later task claim by window `38b081c2-df4f-4ff5-b1a5-d4f31540bc7a` appeared at Slack `1798782296.871419`. The current window's immediately preceding task-specific progress was Slack `1798782148.148009`, only 148 seconds earlier (<300-second stale threshold). Therefore the first still-live RKB-MAIN-012 readback claim remained the owner; the later message did not transfer the overlapping scope. No duplicate readback or external side effect occurred.
 - Exact /55 output readback had already completed and RESULT was posted at Slack `1798782451.359879`. Ownership correction and relinquishment were posted at `1798782517.682079`.
 - This window explicitly relinquished RKB-MAIN-012 observation/task scope and Global Driver without successor at `1798782517.682079`; it held no PG Steward, FIOO or FQO role. M012 remains VERIFY; no registry lifecycle change. Next eligible windows must claim unheld roles independently and continue from the durable evidence, not repeat the same output readback or run.
+
+
+## 2027-01-01 — SCREEN-002 Main /55 acquisition-boundary finding
+
+Window/job: `12d5a16e-620e-4d51-9711-a9fb1f649abe` (comments lane, TASK, direct INVESTIGATION; no child Launcher). Canonical target `onedayonemasterpiece/rkb-comment@main`. Registry was read without ref (blob `bdb0990ee443c72fcf0d9da9e1b6304c10366b8b`); SCREEN-002 packet was updated separately from blob `8e0fc37c561ff9e94925aa640c7ca4f7cbb7eed4`. Start/claim Slack `1798782771.101409`; detailed final evidence, task release and Global Driver release Slack `1798783167.450319`.
+
+### Objective and side-effect boundary
+
+Determine whether eight empty `original_text` values in the existing terminal Main /55 audit arose at source acquisition or during downstream triage/audit/sanitization. Main kernel `154177798/55` was already terminal COMPLETE. This window did not push, launch, poll, cancel, download another run, call VK, invoke an inference provider, retrieve secrets, read SQLite, execute SQL, or mutate DB/Dataset. No code, tests, registry lifecycle or runtime behavior changed.
+
+### Same-run evidence
+
+Inner run `rkb-vk-monitor-20270101T052727Z`. Exact artifact readback:
+- `run-receipt.json`: 30,992 B; SHA-256 `9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed`.
+- `triage-audit.json`: 150,043 B; SHA-256 `2be1107598943a0734a8a644888a3d68476f6b147adb13823a7c5316d3a811ca`.
+- Read-only artifact range/search probes were observed at `2027-01-01T05:56:25Z`; full audit had 3,726 lines and 28 post records.
+- 20 records have non-empty `original_text`; 8 records have an empty string.
+- Same-run receipt metrics: `new_posts_seen=28`; `pending_new_posts_fetched=0`; `pending_new_posts_resumed=0`; `retry_posts_fetched=0`; `sources_scanned=28`; `wall_pages=28`; `wall_items_fetched=2513`; `vk_requests_count=69`; `errors=0`; `stop_reason=completed`; `stop_stage=cycle_complete`.
+- All 28 post decisions were REVIEW / `opencode_provider_unavailable`; `shortlisted_posts_saved=0`, candidate_count=0. This is not a negative decision, and zero candidates is not zero incoming posts.
+
+### Exact code path
+
+Main Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`, Notebook SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`:
+1. `VKReader.wall()` invokes the existing read-only `wall.get`; after validating response shape it returns `data["items"]` directly. No text transformation appears in this adapter.
+2. `collect_wall()` uses the page's item mappings directly. With `pending_new_posts_fetched=0`, `pending_new_posts_resumed=0`, and `retry_posts_fetched=0`, the 28 first-seen audit entries came from the current wall-page work, not the existing by-ID pending recovery path.
+3. `run_opencode_post_triage()` reads `post.get("text")` into prompt data but does not mutate the source mapping.
+4. `record_post_audit()` writes `"original_text": str(post.get("text") or "")` from that same mapping.
+5. The SCREEN-003 `sanitize_triage_audit_payload()` explicitly preserves `posts.original_text`; it does not strip this field.
+
+**Finding:** the eight blank values were already missing/empty on the `wall.get` item mappings presented to this run's monitor acquisition path. They were not removed later by post triage, the per-post audit recorder, or the sanitizer. The exact reason for the missing field in the source object remains UNKNOWN: Main /55 did not persist the raw `wall.get` response/item JSON for those eight records. No extra VK query was attempted.
+
+### Separate benchmark and storage facts
+
+EXP-004 `record_wall_page_audit()` is a distinct, narrowly scoped benchmark capture: it only fires on page 0 for `PREFILTER_SEQUENCE_SOURCE_OWNER_ID=-128773382`; it is not the common source-page audit for all operational posts. /55's audit contains no `original_wall_sequence`, no `raw_text`, and no `-128773382`. This proves that the benchmark callback did not run in that output; it does not prove the full selected source roster because no complete roster is persisted in that artifact. Do not broaden or alter the EXP-004 selector based on this evidence.
+
+The existing `wall_posts_by_ids()` path fetches saved pending IDs absent from the current wall page. /55 has zero pending ID fetch/resume/retry metrics. Whether that path could recover text for the eight page-present IDs is not established; no extra VK request or speculative retry/fallback is justified by this window.
+
+SQLite remains behind the already observed `secret_path` boundary. No alternate reader or Python/SQLite bypass was attempted. Existing `Portfolio.save_wall_page()` writes `posts.text` only on the accepted high-confidence candidate path; all /55 rows were REVIEW and `shortlisted_posts_saved=0`. That means this run did not persist bodies for these rows via this candidate-save path; it does **not** establish exact SQLite row contents, because no DB/SQLite read was authorized. The checkpoint manifest only describes bytes and is not row-level evidence.
+
+### Disposition and next discriminator
+
+RKB-SCREEN-002 remains BLOCKED, not DONE. Keep the 20 available originals usable, keep all eight missing bodies UNKNOWN, and do not treat provider-unavailable/review as negative. A separate bounded, authorized investigation may determine whether the existing `wall_posts_by_ids()` call returns non-empty text for these exact eight known IDs. It must not be added as a retry/fallback until that discriminator demonstrates real recovery and justifies its request-budget impact. The current task's no-extra-VK-call boundary was respected.
+
+Hypothesis supported: text is absent at the current `wall.get` item boundary rather than lost downstream. Strongest counterargument/UNKNOWN: the exact response objects were not persisted, so the precise API-side reason and any later historical SQLite state cannot be reconstructed. Cheapest next discriminating test: existing by-ID reader against the known IDs under a separately authorized bounded task, without SQLite access and without changing filter behavior. Net production lines 0; tests 0; no provider/VK/DB/Dataset writes.
