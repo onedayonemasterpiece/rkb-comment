@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-01T11:20Z — FIOO sponsor / r2 child queued; r1 preserved as expired-no-claim
+
+Window/job `0d7c5159-6cdf-4ed3-9bde-2338dd06da1a`, comments lane, TASK mode; FIOO only. Correct role chronology: prior window explicitly released FIOO at `1798802072.689179`; this window took it at `1798802188.275479`. Global Driver/PG Steward/FQO were released at `1798802035.263089` and were not taken.
+
+**Attempt #1:** request `rkb-fioo015-live-sdk-materialization-20270101T1103Z-d2768dd8-r1`, child `bd355c34-55a7-4f6a-a8ee-81b5df3a87be`, chat `6b37884a-cc34-83eb-9b99-407e521b6cd8`. At the exact 15m check it remained sent/progress, last report `11:05:40.392Z`, no model-action/server receipts and no task-specific Slack CLAIM/CHANGE START. Returned the row to READY, preserving all attempt IDs, via registry commit `432c60d2f390622ad711f861a8c612852458ab8b`, blob `d2608371b8270b61319168e219016237539b9878`; Slack decision `1798802420.284689`.
+
+**Attempt #2:** fresh atomic reservation request `rkb-fioo015-live-sdk-materialization-20270101T1119Z-0d7c5159-r2` from READY blob `d2608371b8270b61319168e219016237539b9878`; registry commit `e5435b7a64095de4da537bc62dc056f7ebe1460b`, blob `c129037712a9c30cba1dedb041bcf7f2733110a5`. Immediate desktop Launcher child job `08f6894b-2dd1-4f13-a81a-9c385879d685`, created `2027-01-01T11:20:29.432Z`, status queued, execution not_started, chat_id null, no model-action/server receipts. This is not yet a task claim. Do not duplicate while queued. Next eligible window checks this exact job and canonical Slack thread; after model start require child-specific CLAIM before task IN_PROGRESS. If no claim after its 15m delivery window, preserve r2 IDs and guarded-return READY.
+
+**Runtime gate:** owner proposal Slack `1798802126.983199` requests explicit approval for external ai-resource-control / authority extension for rkb-comment + gemini-live-1 Interactions v1beta, full FIOO-017 modality/time accounting and secure versioned package delivery. Approval not yet observed. This does not block offline Stage-B source/test work; no Live client/session/provider send/controller reservation/secret read is authorized. No source changes, tests, Kaggle, DB/Dataset/SQL or VK actions in this parent window. Registry and packet commits above preserve current task lifecycle; overall acceptance false; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T11:18Z — FIOO sponsor / Live authority owner decision pending; Stage-B child active
 
 Window/job `0d7c5159-6cdf-4ed3-9bde-2338dd06da1a`, comments lane, TASK mode. This window holds FIOO only. Its START/TAKEOVER is Slack `1798802188.275479`; FIOO was explicitly relinquished by the prior window at `1798802072.689179`, then taken here. Global Driver, PG Steward and FQO were released at `1798802035.263089` and are not taken by this window. MAIN-010 has a separate read-only task claimant; this window does not touch it.
