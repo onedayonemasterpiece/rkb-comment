@@ -1,3 +1,29 @@
+## CURRENT IMPLEMENTATION OVERRIDE — 2027-01-01T20:11Z — factory materialization is now present; Main caller use remains absent
+
+**Class C result / exact decision.** This is a new post-integration source discriminator, not a repeat of the 19:18Z materializer check. The prior FIOO-019 task-lane claim at Slack `1798823919.734769` was explicitly closed by its RESULT/HANDOFF at `1798824099.437349`. Since then, RKB-FIOO-010's accepted Main integration `55f16c84cf4f86192eebbb0d32f77bab4e5529fa` changed the Main Notebook source. This window's read-only claim is Slack `1798834306.493879`.
+
+**Canonical source evidence.**
+- Current repository remains `onedayonemasterpiece/rkb-comment@main`; no-ref HEAD at this check: `7b48f5ce7ba98c85d7c4ec36d5eba1eabbd4643b`. Registry blob at selection/check: `5fdd6b25cf224a3e421f7d62ccdf712aeebf4e0d`.
+- Accepted package source `google_ai/__init__.py` is blob `f0781481b1729486dce87027838597778367cb5b`. It exports `build_rkb_google_ai_client`, which constructs `GoogleAIClient` with `build_google_ai_limiter_supabase_client(require_configured=True)`, `SecretsProvider()`, and fallback flags disabled.
+- Main Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb` is blob `fab21046c679345bd86962a189604cfa29ef8eca`. Cell 4 now pins that exact package blob, embeds the same factory implementation, and includes `build_rkb_google_ai_client` in `required_exports` / `RKB_GOOGLEAI_DELIVERY_IMPORTABILITY`.
+- The bounded scan covered all 8 Notebook cells. The factory string appears only in the package-materializer cell 4; there are **zero** factory references or call sites in the other cells. Therefore the package is now materialized and importability-checked, but neither standard Gemini nor hosted Gemma constructs/uses the shared factory in Main's caller path.
+- Current test source `tests/test_rkb_google_ai_notebook_materialization.py` is blob `bf283012b7c454379ac1b9e6e69ecf3b2769a38b`; it verifies package-factory composition/materialization only, not a live Main caller. Prior FIOO-019 package test receipts remain supporting offline evidence, not Main runtime acceptance.
+
+**Consumer mapping / product decision.** The missing caller action belongs to existing consumers, not a new task:
+- `RKB-FIOO-010` / standard Gemini is `IN_PROGRESS / RUNTIME_DELIVERY / P0`.
+- `RKB-FIOO-011` / hosted Gemma is `DRAFT / RUNTIME_DELIVERY / P0`; its packet already identifies the accepted source-native originals and the normal shared-controller contract.
+Both must use the existing FIOO-019 shared factory in their ordinary Main caller path, then prove same-turn handler → shared CLI → source-backed passage plus the ordinary shared reserve/call/finalize/usage path. Gemini Live remains outside this framework. No new Problem Key or duplicate task is justified.
+
+**Runtime / ownership boundary.** Global Driver window `3d035034-1a3f-4a27-8106-076da3160ca9` owns RKB-MAIN-010 and the serialized Main Notebook/kernel. Its Slack heartbeat `1798834018.798889` records official DevCoveer Kaggle CLI push of version `/62` (project `rkb-comment`, profile `zigomaro`, exit 0; operation `op_83280cfb2f3ef7178a270c8f`, job `job_ef159571e49ca336ad8a0214`); the last reported same-kernel status is `QUEUED`. This window did not re-poll, fetch output, edit the Notebook, enter a workspace, push, run, cancel or interfere with that operation. Wait for its existing owner to terminally read back the exact run and release the one-Notebook writer before any FIOO-010/011 caller change.
+
+**Provider safety.** FIOO-010's current planner override states that `reserve_ok` proves quota admission only, not zero-cost eligibility; no provider send is allowed until the existing shared authority's own policy or an authoritative non-secret controller receipt proves zero-cost eligibility. No secondary gate, direct key, alias rotation, speculative reservation, secret read or provider probe is permitted. Preserve UNKNOWN; no owner escalation.
+
+**Class / accounting.** Selected Class C because the exact source integration changed the remaining consumer decision. Class A/B was not executable: all known standard Gemini/Gemma caller changes require the active serialized Main Notebook writer and its version-`/62` operation; FIOO-020's child is separately writing its own test-only scope; no independent supporting-code change is specified. Class D alone was lower precedence. This window changed no product source/test/Notebook paths, ran no tests, started no Kaggle/provider operation and produced no accepted runtime output. FIOO-019 remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`; Main caller/runtime acceptance remains open.
+
+**Next action.** After Main `/62` reaches terminal same-run readback and the Global Driver releases the Notebook writer, reselect the existing FIOO-010 consumer first against fresh main and exact task ownership. It should wire the already-materialized factory into the ordinary standard Gemini caller and add the packet-required distinguishing caller regression; then validate the real same-turn path only under the existing zero-cost shared-controller policy. FIOO-011 retains its own serialized slot after its dependencies and writer boundary are satisfied.
+
+---
+
 ## CURRENT IMPLEMENTATION OVERRIDE — 2027-01-01T17:18:39.734Z — Main materializer does not yet deliver the accepted shared-client factory
 
 **New exact consumer-side discriminator (Class C).** This is a source-read finding, not a Main runtime readback. Canonical repository is `onedayonemasterpiece/rkb-comment@main`; at this check GitHub main was `c96b01fb9431d0c6ad67ebd749bb0c9f1e8a0f0a`. The accepted FIOO-019 source remains commit `2a52dd6a5aeab3f31b2090b561f04f8fea2fd73b`, with current `google_ai/__init__.py` blob `f0781481b1729486dce87027838597778367cb5b`. That file exports `build_rkb_google_ai_client`, which constructs the required configured shared-limiter client and disables the existing fallback flags.
