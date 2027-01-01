@@ -1,3 +1,13 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — report OpenCode quality per free model, not as one provider aggregate
+
+The OpenCode arm in this experiment has a model dimension. Use the current eligible free text/tool-call candidate set from FIOO-020, with the nine-candidate historical baseline in FIOO-009/FIOO-020 (including Big Pickle) as the starting inventory. For each SHA-pinned benchmark original, assign exactly one eligible OpenCode model using balanced/least-covered allocation across the sample; retain exact model_id and variant on every result. The same original may still be evaluated by the four caller families under this lab-only protocol, but do not fan one original out to all nine OpenCode models. Production remains one selected backend/model per post.
+
+The experiment must report screening and output-quality results separately for each OpenCode model identity, including explicit denominators and UNKNOWN where the sample is too small: yield, precision/recall/false negatives where labels permit, abstention, evidence fidelity/citation validity, factuality/usefulness, malformed outputs and latency. Do not merge the nine model cohorts into one OpenCode score or infer that one model's errors/successes apply to all others.
+
+The benchmark contains a bounded 30–50 originals total, not a promise of 30–50 inferences per model. Balance the available originals across every currently eligible candidate; if the sample/shared allowance is insufficient for a stable ranking, publish the per-model sample counts and uncertainty and continue accumulating observations through already-justified ordinary product runs/FIOO-020. Do not create a repeat-only Kaggle run, add quota, use paid inference or claim full-pool quality coverage from a single model. FIOO-020 owns availability/physical-use telemetry; FQO/EXP-002 owns blinded outcome quality.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-01 — Live lab telemetry is not a framework gate
 
 Gemini Live 1 is outside the common cross-project limits framework and is unlimited at the provider-admission layer for this product. Do not seek or require a shared-framework lease, reservation, paid/free eligibility or provider quota before a Live lab execution. The common framework applies to standard Gemini and hosted Gemma only; OpenCode follows its existing allowance behavior.
