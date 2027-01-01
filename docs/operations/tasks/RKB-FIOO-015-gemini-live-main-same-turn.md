@@ -80,3 +80,25 @@ DONE only with a real, ordinary, Main/Kaggle Dataset-backed Gemini Live same-tur
 **Decision / gate.** Do not add speculative RPC parameters or flatten the Live modality receipt into aggregate totals and call that full billing acceptance. The actual deployed `google_ai_finalize_interaction` signature and any existing modality-aware extension must be proven through an authorized read-only controller contract route. If it supports the required basis, the smallest RKB-owned adapter and one distinguishing unit test can be specified in this task. If the deployed boundary is aggregate-only, the missing capability belongs to the shared controller backend; no SQL write or sibling-repository change is permitted in this RKB task lane. Keep this task DRAFT, with provider sends and Main runtime work unstarted until that discriminator is resolved.
 
 **Side-effect accounting:** RKB source changes 0; tests run 0; Kaggle/Main pushes/runs 0; controller reservations/provider sends 0; PostgreSQL/SQL/DB/Dataset writes 0; VK reads/writes 0.
+
+## Stage A — shared-framework compatibility and supported SDK route (2027-01-01)
+
+**Disposition: Stage A discriminator complete; Stage B remains unstarted / UNKNOWN.** This section records source/API compatibility only. No provider request, controller reservation, credential read, WebSocket session, Main Notebook/kernel operation, Kaggle push/run, SQL/DB/Dataset action or VK action occurred.
+
+### Shared framework is not the selected Live Interactions transport
+
+Canonical read-only reference `onedayonemasterpiece/live-interaction@main` was inspected at HEAD `e710e8e8143a3724d16250a6e439ccd178c279ca` (latest release observed: prerelease `v0.4.0-rc.18`, 2026-10-21; stable `v0.3.28`, 2026-10-11):
+
+- `python/live_interaction/provider.py`, blob `975c6fa02d24cf8acf8fa36ceae6d84d6ea2bd0c`, hardcodes the BidiGenerateContent v1beta WebSocket and allowlists `gemini-3.8-live` / `gemini-3.8-live-extended-thinking`; its `run()` rejects other models. Discrete text is translated to legacy `clientContent`; tool results to `toolResponse.functionResponses`.
+- `python/live_interaction/session_host.py`, blob `8757528bb183e87b3592a2635de40952e4d7fb75`, repeats the 3.8-only model set. The provider tests blob is `44bc220eb08eb1539874d2b4bec3fe8aa14bb532`; it tests the legacy Bidi messages, not Live Interactions.
+- This is a material wire-protocol mismatch, not a missing model allowlist entry. Do not route the required `gemini-live-1` Live Interactions contract through this Bidi framework, and do not modify this sibling framework as an RKB implementation target.
+
+### Supported official SDK surface exists; RKB production adapter remains UNKNOWN
+
+The official Google Gemini Live skill `google-gemini/gemini-skills/skills/gemini-live-api-dev/SKILL.md`, blob `c7c19e6256748a5981fd96235f92c10bbbf2a63d`, documents the supported Python route: `google-genai >= 3.7.0`, API `v1beta`, `client.interactions.create(model="gemini-live-1", store=False, ...)`, and `client.aio.interactions.connect(interaction.id, api_version="v1beta")`. It documents discrete `input`, model-originated `function_call`, matching `function_result` with the original `call_id`, `session.complete()`, `interaction.completed` and `session.detach()`. This differs from BidiGenerateContent.
+
+RKB's current `scripts/production/rkb_gemini_live_rkb_cli_screening.py` blob `f551e0dbd278ebd560f937aebd0b316352faf51f` already exposes the corresponding abstract `LiveSession.send/receive/complete/detach` event contract. Its current focused test blob `7a2d23885204cd8131314788d7d19b44e90497bd` explicitly verifies that this handler does not itself construct `google.genai.Client` or call `interactions.create`. Therefore the source establishes an official SDK route and an abstract handler contract, but **does not establish** an RKB-owned concrete SDK adapter, dependency availability in Main, successful controller admission, actual model eligibility in the shared controller, usage/cost accounting, same-process Main co-location, or a real Dataset-backed result.
+
+### Stage A handoff to FIOO-018
+
+This bounded discriminator resolves the exact Stage A dependency for FIOO-018. FIOO-018 may now implement and test only the repeated-call behavior against the existing abstract LiveSession and fake CLI boundaries. It must not add the provider SDK adapter, call a provider, or claim Main/controller acceptance. Once FIOO-018 local acceptance is complete, this task resumes Stage B: prove the concrete supported Live Interactions adapter and all runtime/controller/accounting/Main gates through the existing authorized path.
