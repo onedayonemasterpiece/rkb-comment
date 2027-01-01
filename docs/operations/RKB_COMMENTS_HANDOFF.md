@@ -1,12 +1,13 @@
 ## CURRENT OVERRIDE — 2027-01-01 — FIOO Live P0 registration and contract alignment
 
-**Latest completing window:** recurring comments lane, Launcher window/job `32c03ece-2a8a-43a4-85bb-eb2c27ef9430`; mode `ROLE REVIEW`. FIOO-only role START/takeover Slack `1798783830.709039`; documentation/index CHANGE START Slack `1798783994.918429`. FIOO role is explicitly released at the separate close message recorded below; no successor is named.
+**Latest completing window:** recurring comments lane, Launcher window/job `32c03ece-2a8a-43a4-85bb-eb2c27ef9430`; mode `ROLE REVIEW`. FIOO-only role START/takeover Slack `1798783830.709039`; documentation/index CHANGE START Slack `1798783994.918429`. FIOO role was released at Slack `1798784114.084359` without successor. This window then took Global Driver only at `1798784121.273509` and released it at `1798784158.133079` without successor.
 
 **Canonical repository state:** `onedayonemasterpiece/rkb-comment@main`. Main before this documentation change was `db8a93c7c30ddd0e8399088978e138d533fa7649`. Default-main commits created by this window, in order:
 - Registry row commit `e5261c1f4f742ca7616ec7fb601c5ac397fcfd9a`; registry blob `d44eb1d721a9f2d024006635736d95d735e759d4`.
 - FIOO-001 stale-correction commit `6d4ffc33d438d188115a0f8b220bf0e695c7efe5`; packet blob `1a8aa318f4e6ea072a5158b4c8207cfcb3929ce5`.
-- Append-only Worklog commit `d8975d205ce76eb7d2a9275637f9370dcdba6674`; Worklog blob `34f4018a53903d36566ad791f0ae09a593a32877`.
-- This Handoff update follows those commits; verify its resulting blob/commit on the next read.
+- Initial Worklog entry commit `d8975d205ce76eb7d2a9275637f9370dcdba6674`; latest append-only correction commit `a7b83bc925b1dc492322780e2dc6b918d03e309c`; current Worklog blob `321d7158cd149b1884f2a70c6991e4d9f5be163f`.
+- Slack RESULT/HANDOFF posted at `1798784154.338519`; Global Driver release posted at `1798784158.133079`.
+- This Handoff update is the latest cross-task override after those lifecycle messages; verify its returned blob/commit by readback.
 
 ### RKB-FIOO-015 — missing P0 registry entry repaired; runtime remains DRAFT
 
@@ -24,9 +25,20 @@ The packet `docs/operations/tasks/RKB-FIOO-015-gemini-live-main-same-turn.md` ex
 - The deployed `google_ai_finalize_interaction` signature and whether it stores Live modality/time remain UNKNOWN: no RKB main migration/RPC definition or authorized read-only schema path was found. Do not invent RPC fields, flatten modality usage, synthesize zeroes or write SQL/schema.
 - Keep production single-backend-per-post; four-way same-post fan-out is EXP-002 lab-only. No provider send/reservation, secret read, Kaggle push/run, Main/Notebook write, DB/Dataset/SQL write or VK write occurred in this window. Production LOC +0; executable tests 0.
 
+### Global Driver — same-window Main classification and handoff
+
+The role START/claim was posted at Slack `1798784121.273509`; the explicit role release is Slack `1798784158.133079` (no successor). Main `154177798` was classified **RUN-READY**, not ACTIVE/UNKNOWN or BLOCKED:
+- Main /55 is terminal `COMPLETE`; inner run `rkb-vk-monitor-20270101T052727Z`.
+- Current canonical Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1` is exactly the same blob accepted by /55; no newer executable Notebook bytes are staged.
+- Last launch/readback was under the 60-minute cadence at this observation. A no-op push/duplicate run was not made.
+- MAIN-006 still lacks a natural typed `provider_rate_limit` in receipts; MAIN-012 still lacks a natural HTTP 5xx/retry event; SCREEN-002 remains blocked on its separately scoped by-ID discriminator. No artificial failure or new VK call was generated.
+- Next driver action: observe the existing Main schedule and, only when a genuinely changed and tested compatible Notebook exists, assemble/push the smallest safe change and follow that exact operation to terminal output/checkpoint readback. Do not duplicate /55 or push unchanged bytes.
+
+The RESULT/HANDOFF is Slack `1798784154.338519`; no Main operation, writer or child executor is left active by this window.
+
 ### FIOO role and next action
 
-FIOO role was taken by this window only after the last explicit release `1798779866.681159`; the current window released FIOO at the close message recorded in Slack. No Global Driver, PG Steward or FQO ownership was taken. Keep each role independently allocated.
+FIOO was taken after its last explicit release `1798779866.681159` and released at Slack `1798784114.084359`. The same window subsequently took Global Driver only at `1798784121.273509` and released it at `1798784158.133079`. PG Steward was not taken (last observed release `1798781504.422309`); FQO was not taken (no current claim in the scanned recent role messages). All roles were released at window exit; the next window must recheck each role independently and take only one unheld/stale role.
 
 Next: retain FIOO-015 as DRAFT until (1) the authorized existing-controller route proves the deployed Live full modality/time accounting semantics, and (2) Main SDK package/import and Live caller path are evidenced. If the deployed controller is aggregate-only, preserve that as a real controller capability gap; do not add speculative RPC/schema changes in RKB. Once prerequisites are proved, transition the existing task to READY and use its one-shot implementation/runtime delivery path with one Main writer.
 
