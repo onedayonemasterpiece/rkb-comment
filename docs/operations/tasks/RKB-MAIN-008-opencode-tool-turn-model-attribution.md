@@ -169,3 +169,21 @@ After a fresh exact-head/ownership check, create the isolated handoff, implement
 **Decision / scope:** retain `VERIFY`. This is a new exact raw-artifact discriminator, not a runtime callback test or product acceptance. No test, code edit, Main/Kaggle operation, provider request, runtime installation, credential/controller access, SQL/DB/Dataset/VK mutation, PR action, merge or deployment occurred. No artifact was changed in the archived handoff.
 
 **Next discriminator:** use the exact `tool_attribution` tuple from a naturally occurring, already-justified MAIN-010 same-turn result if the normal monitor invokes the tool; otherwise run the packet's no-provider callback regression only through an already-authorized, existing OpenCode v2.7.0 runtime route. Do not repeat /45, invent a provider request, install a runtime or repeat the scoped runtime inventory.
+
+
+## CURRENT VERIFY UPDATE — 2027-01-01T01:39Z — host OpenCode service exists, but RKB runtime route remains unavailable
+
+**Why this discriminator was repeated.** The previous packet finding said the canonical RKB DevCoveer host had no registered OpenCode service/runtime. A fresh read-only service inventory now shows an active host-level service, so the exact question was whether that new fact makes the no-provider callback/context test executable through the existing RKB project route. This is new host evidence, not a repeated model/provider probe.
+
+**Host-level service observation (not a Main runtime receipt).**
+- At `2027-01-01T01:35:10.329171Z`, `host_probe(service_list, scope=all, pattern=opencode)` returned `opencode-devcoveer.service`, scope `user`, load `loaded`, active `active`, substate `running`, description `OpenCode DevCoveer authenticated localhost server`.
+- Complete user-service journal read at `2027-01-01T01:37:00.359224Z` contains systemd start at `2027-01-01T00:17:50Z` and OpenCode log at `2027-01-01T00:18:04Z`: `opencode server listening on http://127.0.0.1:4097`. This is a loopback listener on the DevCoveer host, not evidence that the remote Kaggle Main kernel can call it.
+- Complete network-listener inventory at `2027-01-01T01:36:20.199505Z` listed 32 TCP listeners but did not map sockets to process/service IDs. Do not infer the OpenCode listener from an unrelated port entry.
+- Exact `service` and `service_config` probes for `opencode-devcoveer.service` were denied at `2027-01-01T01:35:34.042Z`. The RKB-project-scoped `runtime(opencode)`, `runtime_file(opencode)`, and `process_tree(opencode-devcoveer.service)` probes were all denied at `2027-01-01T01:39:18.36Z`. `resources` reported `roots={}`; the scoped `runtime(kaggle)` lookup was also denied. No config, process arguments, environment, credential, or secret was read.
+
+**Decision / disposition.**
+- The earlier broad claim that no OpenCode systemd service exists on the host is superseded. The current precise fact is: a host-level OpenCode service is running and bound to loopback, but no registered `opencode` runtime/runtime-file or process-detail route is available to project `rkb-comment`; the service configuration and exact runtime version remain UNKNOWN.
+- This does not satisfy this task's requirement to exercise `Plugin.define → setup → execute → ctx.session.context` in an already-supported OpenCode v2.7.0 runtime. It also does not establish a same-process route from Main kernel `154177798`. Do not add a tunnel/bridge, install/register a runtime, call an arbitrary localhost HTTP endpoint, or issue a provider/model request as a substitute.
+- Keep `RKB-MAIN-008` in `VERIFY`. The exact two-file source candidate remains unchanged; the offline pure-matcher regression remains the prior 1 passed / 2 deselected receipt and does not become callback-runtime acceptance. This window ran no test and changed no production source or test file; provider requests=0, Main/Kaggle operations=0, PR/merge/deployment=0.
+- Resume only when the existing supported project-scoped OpenCode v2.7.0 callback route is exposed/readable, or a natural MAIN-010 Main same-turn result supplies exact `tool_attribution`. Do not repeat service inventories absent a new discriminator.
+
