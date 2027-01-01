@@ -74,3 +74,19 @@ This is a temporary evidence-producing task, not a permanent product fallback. D
 - Launcher request `rkb-screen004-byid-main-20270101T0649Z-01`, job `67e6097d-0622-4fab-9b42-fb55fa87e4ac`, chat `6b374d1f-13e0-83eb-bc6d-b5bc70229472`; exact delivery/model-start receipt is recorded at Slack `1798786423.666319`.
 - Exact current-main base: `0d16fbffbadd3aa380e14c47a6bb39117f691a93`; source handoff stage operation `op_20c864d4cc66bc8022bc462b`; selector `handoff:src_d9b13c859768954601f6fcbd`; clean, `baseOnly=true`, zero changed files, not reused. Empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
 - Main kernel `154177798` was terminal COMPLETE at preflight. No Kaggle call has been made; this selector was recorded in the canonical registry before any Kaggle action.
+
+## Candidate implementation and focused regression — 2027-01-01
+
+- Candidate is isolated in `handoff:src_d9b13c859768954601f6fcbd`, based on exact canonical Main `0d16fbffbadd3aa380e14c47a6bb39117f691a93`. Canonical Main Notebook remains blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`; canonical production delta is still 0.
+- Changed candidate paths: `notebooks/main/rkb-vk-comments-monitor.ipynb` (+26 production lines, no deletions; SHA-256 `947c6ccbb46ce2e46c28690dda73616f72d106638fd01b7c67cfa0a13af0d523`, 652,083 bytes) and candidate-only `tests/test_rkb_screen_by_id_original_recovery_probe.py` (38 lines; SHA-256 `220f444125b6714bb512e9ae4aade8b0c0d10edb543c04b51269a7c00236a292`, 2,530 bytes). No branch/commit/PR was created.
+- Required test: `pytest -q tests/test_rkb_screen_by_id_original_recovery_probe.py -p no:cacheprovider`; terminal local result `exit_code=0`, `1 passed in 0.36s`, DevCoveer operation `op_58dd81f58ad76207f5f7b1d6`. Earlier candidate-only failures were caught before any external call: first identified the nested cell-6 indentation boundary; second identified the test allowlist omission for local list.append. Both were corrected within existing line budgets; no VK/provider/DB/SQLite/Dataset action occurred in either failed test.
+
+### Devserver-simplicity candidate review
+
+| added element | concrete failure it handles (observed) | existing mechanism checked (file:line) and why it is not enough | kept / deleted |
+|---|---|---|---|
+| Temporary post-cycle by-ID probe | Eight existing first-seen audit rows have no original_text; the pending-only by-ID path did not run for them | `notebooks/main/rkb-vk-comments-monitor.ipynb`, cell 1 `VKReader.wall_posts_by_ids`; cell 6 immediately after `run_preview_cycle`. Method already validates the returned native owner/post identity but the first-seen call-site boundary did not invoke it | Temporary candidate only; must be absent from canonical source after restoration |
+| Focused fake-reader regression | Need exact eight-ID mapping/order, one call per ID, all-or-zero request-budget preflight and no DB/provider/VK-write path proof before the live run | Existing helper validates response identity, but the test suite had no regression for this exact eight-ID probe contract | Keep only in task-owned candidate; do not make a permanent product test |
+
+- Candidate self-check: production probe is 26 lines (limit +28); test is 38 lines (limit +45); one focused test only; no persistent state, fallback, retry, extra transport, new mode/flag, poll/timer/watchdog, controller/queue, source-selection/cursor/filter/prompt change, extra wall-page fetch, provider call or protected store read/write.
+- Kaggle calls: 0 before this entry. Main `/55` remains terminal COMPLETE from preflight. The only approved runtime step remaining is one candidate push/run with the exact handoff path, then same-run sidecar plus `run-receipt.json` correlation/readback and canonical-source restoration without executing the restored source.
