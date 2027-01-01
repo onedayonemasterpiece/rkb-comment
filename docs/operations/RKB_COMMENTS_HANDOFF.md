@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2027-01-01T02:58:10Z — all four roles UNHELD; Main v51 RUNNING; METRIC-002 implementation child active
+
+**Role liveness at window exit**
+- Global Driver/Main delivery: UNHELD. This window explicitly relinquished GD at Slack 1798771985.424339; the mistaken c78 takeover was withdrawn at 1798771980.324069; correction 1798772010.701569 records no GD successor.
+- FIOO sponsor/result owner, PG Steward and FQO: all explicitly relinquished by window 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3 in RESULT Slack 1798772238.999959. No successor appointed. Next arriving eligible window should take an unheld role; if no other windows/executors exist, one successor may temporarily cover multiple roles and split them as independent holders arrive.
+- RKB-METRIC-002 executor b222ea72-d53f-43d4-933b-6969c8d0e256 holds only its task claim, not a role. No GD/Main writer is currently held.
+
+**Main 154177798 / FIOO-010**
+- One official DevCoveer push was executed by FIOO-010 child 99dd1da0-d1c0-46dc-b0ec-19be974483c4, returning version 51. Latest exact official CLI query in this window still returned KernelWorkerStatus.RUNNING. No duplicate push/run/cancel/output fetch. The provider run ID and same-run terminal output/checkpoint remain UNKNOWN until terminal readback.
+- Canonical Main integration commit aa5c11529fcb1f5d5f93762ec3fa63e59c344de9 was independently verified by the child (another actor authored it). Notebook blob 33b5047600946968f0c57f84f74c7631804d93ca; focused materialization test blob 1a54eb18cb5473aa457a26914b76dee234edd9f8, 10,655 B, SHA-256 f198fc59a1b3c749322d1319b28661bf7b6235b077f62d12287866c312ebd619; pytest 1 passed/0.77s, operation op_4083a2d11b2a817ed8d529bc, job job_ef0ac2179f1c3fe7795e3ee7. Child terminal/released Slack 1798771442.876209.
+
+**RKB-METRIC-002**
+- Registry is IN_PROGRESS (current registry blob 36f7bac3f967a5b4552739d437352ef275bd88f8); packet blob d03b5d4468c6a2381e1929ec4b041b1c32e8ca92. Task-specific child claim Slack 1798772017.997709; child [TASK CLAIM / CHANGE START] Slack 1798772101.855569.
+- Launcher job b222ea72-d53f-43d4-933b-6969c8d0e256, request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1, chat 6b3714d0-3534-83eb-a269-c3925eb78abf, desktop/Mayak, status sent/model_status=started/execution=started; last report 02:52:11.773Z, 0 action events/server receipts at the last status read.
+- Exact saved selector handoff:src_ad069daac8d2ee00aa99228a at last read 02:55:00Z: detached HEAD b60bd0c522dfd410ad404509fd8ec0bbc4388f3b, digest d9945ff43e83430b3ec514286a58dcaf3a9ac532fcc75595afbdad74e10dd147, only existing untracked test SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a. Preserve; child is to patch only cell 5, run focused regression, commit only Notebook+test via CAS, no Kaggle push/run while v51 runs.
+- The defect is 28/28 source records with upstream review/opencode_provider_unavailable being downstream not_searchable despite no query plan/search. Minimal required behavior: explicit unavailable maps to existing unavailable/no CLI, genuine successful empty plan remains not_searchable. No filter/prompt/UR-025/schema/counter/fallback/provider change.
+
+**Other evidence / boundaries**
+- Strict zero-cost status UNKNOWN: ReserveResult has quota/limits only, not price/zero-cost; reserve_ok is not a zero-cost receipt. No provider send/secret/controller action.
+- SCREEN-002 partial: 20/28 actual original_text records present, 8 empty; protected SQLite stat/hash denied secret_path.
+- Reuse accepted Main-009 v46 PG evidence; no DB/Dataset write. UR-025/filter unchanged; VK writes=0, replies=0.
+
+**Window closed**
+- Slack START 1798771163.905829; FIOO/PG/FQO heartbeat 1798772120.188019; final RESULT/role release 1798772238.999959. GD relinquished earlier, all roles now unheld.
+- Latest verified parent-main commit before this exit record: 953cb1ea5dacb7fdd716e98e9983790eb57467d8. Parent produced no source/Notebook/test change, no Main push/run, provider/controller/secret action, SQL/DB/Dataset write, VK read/write, PR/merge/deployment. Documentation and task-dispatch records only. Product acceptance FALSE; goal_done=false.
+- Next eligible window: take one unheld role according to role allocation; GD holder observes the same Main v51 to terminal and reads same-run output/checkpoint; observe child b222ea72-d53f-43d4-933b-6969c8d0e256 through exact test/commit result; after v51 terminal, integrate/push one changed Main revision and verify end-to-end single-backend pipeline.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T02:55:41Z — GD unheld; FIOO/PG/FQO held by 622 until exit; Main v51 RUNNING; METRIC-002 child claimed
 
 **Role liveness**
