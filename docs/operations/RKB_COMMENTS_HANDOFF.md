@@ -1,3 +1,26 @@
+## CURRENT OVERRIDE — 2027-01-01T06:00Z — SCREEN-002 /55 acquisition-boundary finding
+
+**Latest completing window:** comments lane, TASK mode, recurring Launcher job/window 12d5a16e-620e-4d51-9711-a9fb1f649abe; canonical onedayonemasterpiece/rkb-comment@main; goal_done=false. START/task claim Slack 1798782771.101409; result + Global Driver release Slack 1798783167.450319; explicit SCREEN-002 task release Slack 1798783213.194399. This was a direct INVESTIGATION; no child Launcher. Latest canonical-main HEAD before this Handoff refresh: 579aa32eebfe6eb085900d8de444be23811abfb0 (Worklog append commit). SCREEN-002 packet addendum commit aa20cb67cd4f78b09e65692e8861cea8d0b713e2, packet blob a509dd5229fddcad1f21e7d605730880800e3894. Append-only root Worklog commit 579aa32eebfe6eb085900d8de444be23811abfb0, blob 294caeb5cc380ca07628fff05c79e904d695d059.
+
+### RKB-SCREEN-002 — same-run /55 source-boundary finding
+
+- Main 154177798/55 was already terminal COMPLETE; no push, run, cancel or new status poll was made by this window.
+- Inner run rkb-vk-monitor-20270101T052727Z; run receipt 30,992 B / SHA-256 9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed; triage audit 150,043 B / SHA-256 2be1107598943a0734a8a644888a3d68476f6b147adb13823a7c5316d3a811ca.
+- 28 post records: 20 non-empty original_text, 8 empty. Metrics: new_posts_seen=28; pending_new_posts_fetched=0; pending_new_posts_resumed=0; retry_posts_fetched=0; sources_scanned=28; wall_pages=28; errors=0; cycle_complete. Thus all 28 are first-seen items from the current wall pages, not resumed or by-ID-recovered records.
+- Exact Main Notebook blob 717292ba0b9aa360f39736bad91f6ccb665d63a1, content SHA-256 f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836: VKReader.wall() returns wall.get data[items] directly; collect_wall() uses the mappings; run_opencode_post_triage() reads but does not mutate post.text; record_post_audit() records str(post.get(text) or empty); SCREEN-003 sanitizer preserves posts.original_text.
+- Supported conclusion: eight blank values were already missing/empty at the wall.get item acquisition boundary; triage, audit writer and sanitizer did not remove them. Why VK returned the field absent/empty remains UNKNOWN because the raw item/response was not persisted. Existing wall_posts_by_ids() only retrieves pending IDs absent from the current page; /55 did not exercise it for these 28. No new VK call was made.
+- EXP-004 original_wall_sequence capture is separate and limited to page 0 of PREFILTER_SEQUENCE_SOURCE_OWNER_ID=-128773382; it is not a general 28-source trace. /55 has no sequence object, but that does not prove the full source roster.
+- SQLite remains behind the existing secret_path denial; no alternate reader or bypass. All /55 posts were REVIEW, shortlisted_posts_saved=0; exact persisted DB row state remains UNKNOWN. The checkpoint manifest is not row-level evidence.
+- Disposition: SCREEN-002 remains BLOCKED, not DONE. No code change, tests, filter change, fallback, retry or runtime operation. Next discriminator is a separately authorized bounded check whether the existing wall_posts_by_ids() path can return a non-empty body for those known IDs; do not add a fallback until it demonstrates real recovery and justified request-budget impact.
+
+### Runtime and role ownership at close
+
+- RKB-MAIN-012 remains VERIFY: /55 proves normal PG17.11 startup and same-run read-only SQL, but its log has no observed HTTP 5xx/retry event. Do not repeat /55 or manufacture an outage.
+- This window held only Global Driver and explicitly released it at Slack 1798783167.450319; SCREEN-002 task claim was explicitly released at 1798783213.194399. It did not take PG Steward, FIOO or FQO, and did not name successors. Other role ownership must be rechecked from fresh numeric Slack timestamps in the next window.
+- No registry lifecycle transition occurred; registry was not updated. Overall pipeline commissioning/go-live remains incomplete.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01 — Main /55 COMPLETE; M012 retry runtime remains unproven
 
 **Latest completing window:** comments lane, TASK mode, Launcher job/window `c991f267-47cf-47eb-bd34-c7f26c8a8676`; canonical `onedayonemasterpiece/rkb-comment@main`; product `goal_done=false`. Slack START/takeover `1798782073.479939`; terminal RESULT `1798782451.359879`. Latest append-only Worklog update commit `4ff9191b39ca3a72771d20fe07ce9913738a0681` (file blob `9d394f5a2e5b4d01193aa4c3b66b350afa9c6e3d`); earlier evidence append commit `56f049b657a9be37c74dc74953ff8c5427d0627e`.
