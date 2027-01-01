@@ -1,3 +1,51 @@
+## CURRENT OVERRIDE — 2027-01-01T13:23Z — Main /59 terminal; post-originated RKB tool result absent
+
+**Canonical identity / window.** `onedayonemasterpiece/rkb-comment`, default branch `main`; no-ref task index blob observed this window `e45a608dda2fd967b990f02943a00189af2aa0f6`; branch HEAD read `76f6ebf048cc571dd93695b0e5e19874bf09ee24`. Current active coordination root `C0C8RT9JB2P / 1798653918.246599`; predecessor `1798468236.395289` is archived. Parent Launcher recurring comments job `b2735e70-33d1-49ec-86e8-5befc08f460f`; START/TAKEOVER Slack `1798809365.730729`; heartbeat `1798809704.866289`; documentation-only CHANGE START `1798809836.017679`. This is a current evidence override, not goal completion.
+
+**Role ownership at this watermark.**
+- Global Driver: this window/job `b2735e70-33d1-49ec-86e8-5befc08f460f`; owns observation and same-run acceptance of the already-dispatched Main /59 plus the exact MAIN-010 result write-up only. It has not taken Notebook/source write scope.
+- PG Steward: explicitly released `1798807352.109799`; unheld at audit, not taken.
+- FIOO: explicitly released `1798807720.927599`; unheld at audit, not taken. A separate RKB-FIOO-019 child task claim at `1798809512.864179` is not a sponsor role claim.
+- FQO: no later located claim after explicit release `1798802035.263089`; not taken.
+Audit each role independently again in the next window; do not infer sponsor role transfer from task claims.
+
+**RKB-MAIN-010 — exact Main /59 terminal outcome.** P0 / RUNTIME_DELIVERY / IN_PROGRESS. The already accepted official authenticated DevCoveer push receipt is exactly `Kernel version 59 successfully pushed.` (project `rkb-comment`, profile `zigomaro`, command `kernels push -p notebooks/main`, exit 0); no separate CLI operation/request ID was supplied. This window's exact `kernels status zigomaro/rkb-vk-comments-monitor/59` returned exit 0 / `KernelWorkerStatus.COMPLETE`. Inner run `rkb-vk-monitor-20270101T123842Z`, created `2027-01-01T12:59:52.697876Z`, status `partial`; module commit `79f4010ca709f190078fbb9fc2dd221c2682c672`. No second push/run/cancel occurred.
+
+**Canonical output readback — only allowlisted non-SQLite files.** Downloaded through the official project/profile route to `.devcoveer/runtime-tmp/rkb-main010-v59-output-gd-b2735e70`. File bytes / SHA-256:
+- `run-receipt.json`: 30,296 / `7d508025cc9f98a660c5e93e8d795d6267ae1335151dcf82307fd4bf879b4ebb`
+- `triage-audit.json`: 153,590 / `844028549d19fbbb1d0b4b3c3571ef7aafd71f2e04728a7933224a49a0dc7619`
+- `preview-outbox.json`: 7,601 / `cd5fe3907c694de7b3cd3eb9f7a1913ec600bf732bc33d546fd1b9a7150b0d4f`
+- `checkpoint-integrity.json`: 396 / `86c2cd22a03d69c1629a6423765aca529694e66902ff7d91c25a2fb7e8d55c06`
+- `rkb_opencode_native_tool_receipt.json`: 2,606 / `f7f76f9b1c9d17859291f78e581017ba8126862f5435e6a8d0a1f676270e43c2`
+- `rkb_opencode_native_tool_receipts.jsonl`: 0 / empty SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `rkb_pg_cli_search_receipt.json`: 5,119 / `03c37f1ef578debd2f862f18af0f64fac747cb9a7170c5d24ddaec7693c9b9cc`
+- `pg_direct_open_receipt.json`: 5,121 / `a6209eed4eafa304d71d0182d7a557b04c6fcf78dc73d97a4f0b08a45f0fe1ee`
+- `rkb-vk-comments-monitor.log`: 27,197 / `074024e21cf36a3d53afc3c049f8c9156380a1e649cb0a811065b2e54219f1a8`
+- `opencode-model-inventory.json`: 162,542 / `069859ce4c7bc12e9b257c6f667103621b7488ad394a72c1d8e9a7f1f8cc77d9`
+All are local readbacks with `changed_during_read=false`. SQLite/DB output was not downloaded or read. The checkpoint manifest alone reports output SQLite 3,207,168 B / SHA-256 `3ada4a3697f183777cdb8d1c4eac8575e976f9c90d0fb3b18a06da6d7f4b3540` and restored input 2,936,832 B / SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`; these are manifest values, not independently verified DB bytes.
+
+**Same-run post evidence.** 28 posts seen; 1 keep, 2 exclude, 25 triage errors; 20 source samples (5 include / 8 exclude / 7 review). Only candidate is `vk:820742302:566`, initial keep on `opencode/muse-ember-1.1-free`, with two RKB queries, but its `rkb_screening.status=unavailable` / `rkb_native_opencode_TriageUnavailable` and no passages. `candidate_rows_enqueued=1`, claim status `active`; `comments_or_posts_sent=false`. It is not a completed evidence-backed decision or draft.
+
+Explicit model usage ledger: 34 attempts, 24 `inference_ok`, 10 `provider_free_limit`; breakdown: source 22 (20/2), post 4 (4/0), RKB evidence 8 (0/8). All 8 RKB-evidence denials followed the one kept post. Audit contains 24 rows reason `provider_free_limit` and one `opencode_invalid_output`; this aggregate audit count is not the same population as the logged attempt ledger. Native receipt reports 0 calls / 0 evidence / `rkb_native_live_turn=null`; production native-tool JSONL is 0 B.
+
+**What passed / what did not.** Main directly attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL 17.11, read-only, TCP disabled; SQL inventory exit 0 / 83 lines, database and Dataset mutations 0. Shared RKB CLI ran three RU/DE/EN queries, returned nine source-scoped passages, invocation UUIDs correlated, same Dataset snapshot true. Source ID `3b415103-a921-4008-b5d6-b0d418b06588`; invocation UUIDs `0d6a48cd-a2a6-49f5-b78d-78258e1066d1`, `b9156eeb-ee88-4b59-861d-cde370d50ae0`, `ed204954-929e-4ab0-b14b-7c81d0deab1a`. Example exact passage/locators include `c44b4edc-c544-5fe9-9d42-ad578af43485` pages 309, 317; `4703c8c5-f106-52ca-8ac1-8d2e61feb8ed` page 318; `92c5dc39-57da-5f78-b3cf-251b104aecaf` page 268. Results are marked incomplete / `bounded_candidate_fusion_unverified`. This proves Dataset/PG/CLI in Main, not an OpenCode-originated tool invocation from the normal production post.
+
+Native integration suite: mock same-turn test passed; live Dataset CLI same-turn test passed; attribution test failed because Node is absent from Kaggle PATH (`shutil.which("node")` returned none). Overall native integration remains failed, 2/3 tests passed; no Node install or package change.
+
+**Source-path finding.** Current canonical Notebook blob `f73ecad10c49a241b93d4467fb34ef4cb98d3b78`, byte SHA-256 `d7544f22d1192134fdabb9f0ef5a5b4e6918d121a981215d1370892298c721b0`, PR #21 merged at `d39b0c756d67d7f356e321caf1ccd513bee461ed`. Read-only source trace:
+- cell 6 `triage_post` runs `run_opencode_post_triage` and then separately `run_opencode_rkb_screening` (lines 129–163);
+- initial post call records `opencode_model_id` (cell 5 line 655 and validation result);
+- RKB stage separately calls `_run_opencode_json(... task_type="rkb_evidence", transcript_sink=...)` without passing the first stage's model ID (cell 5 lines 751–758);
+- `_run_opencode_json` starts a new `opencode run --standalone`; `model=None` selects from the free text candidate pool (cell 5 lines 444–565).
+/59 concretely records the post keep on `muse-ember-1.1-free`, then eight RKB-evidence free-limit denials before any native tool call. This is the present same-turn gap, not a PG/CLI failure. Next correction should preserve the selected provider/model for the post's native RKB turn or invoke only the existing definitive pre-send fallback contract. No separate limiter, key path, retry infrastructure or broad policy change. Cheapest discriminating test: one ordinary Main post turn with exact assistant/model → native tool call ID → unique shared CLI invocation UUID → source/page-linked passage returned to that same turn. Do not send standalone extra provider requests.
+
+**FIOO-015 single-file ownership boundary.** Exact child Launcher job `83d3eb52-a08c-463e-9a5b-03a2366a71c2` remains `sent / model_status=started / execution=unconfirmed`, last report `2027-01-01T11:58:54.221Z`, zero model-action events and zero server receipts. Task claim/change-start `1798805197.257839` / `1798805199.271879`; request `rkb-fioo015-live-sdk-materialization-e19d9c5b-r4`; selector `handoff:src_9ab08bb3d36e4bf1a3bb3a43`; staging op `op_9b625ad79f5949cbd29583be`; scope Notebook cell 4 + `tests/test_rkb_google_ai_notebook_materialization.py`. Since the whole Notebook is one write unit, this window did not edit any cell, access the selector or create a competing writer. Preserve that attempt and continue only after authoritative Launcher terminal/readable same-chat/server evidence and sponsor handoff. Separate FIOO-019 child path is only `google_ai/__init__.py` and `tests/test_google_ai_client_rkb.py`; no overlap, no role transfer.
+
+**Files and lifecycle.** Root Worklog append committed at `44f457156ee7ec7c6a8cb374935d5fcf4c6b088d`, new blob `281ce46fd0b3847de593d0c9f29cdb04674d3824`. MAIN-010 packet append committed at `ad5df73eb35cc40df13df323892562908a93c92a`, new blob `0aecf412b2e947e09db6a430d55cef00107b118d`. Registry was not updated because status remains IN_PROGRESS. Product acceptance FALSE; `goal_done=false`.
+
+**Net effects / safety.** This window performed terminal output readback, source inspection and continuity documentation only. No source/Notebook/test edit or DevCoveer local test; no new Main push/run/cancel; no further provider/controller/credential/secret calls; no SQL/DB/Dataset writes or SQLite read/bypass; no VK reads/writes. No dirty-worktree cleanup. Next window: re-audit all four roles, reconcile FIOO-015 exact child and sponsor, then advance MAIN-010 within the single Notebook writer boundary with the smallest changed/tested artifact and real same-turn Main readback.
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T12:50Z — Main /59 still RUNNING; FIOO r4 remains unconfirmed
 
 **Canonical identity / window.** Repository `onedayonemasterpiece/rkb-comment`, default branch `main`; no-ref task index blob `1599ec572847b97f52d3d0d4807ed465cb53371a`; latest branch HEAD read `736e4594caca7965c73face2698727439f9e8530`. Current active Slack root is `C0C8RT9JB2P / 1798653918.246599` (predecessor `1798468236.395289` is archived). Recurring Launcher parent window/job `dece1ba5-9f97-4f6b-bebd-26a202bd6c44`; `goal_done=false`.
