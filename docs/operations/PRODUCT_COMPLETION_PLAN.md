@@ -1,3 +1,28 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab fan-out, single-runner production, Live multi-tool session
+
+This clarification supersedes earlier wording below that implies all four inference callers must screen every operational post, or that Gemini Live performs only one RKB search per post.
+
+**Two modes, deliberately different:**
+
+- **Laboratory mode:** for the same SHA-pinned original, OpenCode, standard Gemini GenerateContent, hosted Gemma GenerateContent and Gemini Live each run independently. Compare all four; one caller's review, abstention, error or UNAVAILABLE does not gate another. This is the purpose of the paired four-caller experiment (EXP-002), not the operational production topology.
+- **Production mode:** one selected inference backend processes a given post. There is no four-way fan-out and no quality cascade. Across the stream, different posts may use different backends as quotas and availability change. A selected backend returns the screening decision and, when positive evidence supports a useful supplement, the optional comment draft for that same post. The pair records the actual backend/model and its invocation provenance.
+
+**Initial provider priority:**
+1. OpenCode first; consume its existing free allowance while the ordinary runtime/controller says it is available.
+2. Gemini Live next; it is the high-priority fallback and the preferred multi-step research path.
+3. Standard Gemini and hosted Gemma are the secondary reserve tier. Their relative order is not a measured conclusion yet; use a deterministic provisional tie-break only until EXP-002 supplies comparative evidence. The proposed standard-Gemini ceiling is 100 actual provider generation requests per Main run (not 100 posts); any stricter shared-controller/provider limit wins. Every billed generation/follow-up/retry counts against that ceiling.
+
+**Fallback safety:** move to the next backend only when the existing controller or provider gives a definitive pre-send denial/unavailability, or a terminal failure whose usage/lease outcome is known and accounted. If a request may have been accepted or billed and its outcome is uncertain, do not send a second provider request until the existing ledger resolves it. A valid review, negative decision or abstention is a terminal result for that post, not a reason to ask another model for a more positive answer. Preserve the original and the failed/admission-denied attempt evidence. Do not retry around controller policy or use direct keys.
+
+**Gemini Live is one persistent interaction per post, not one tool call.** Send the original text once, keep one Live Interactions v1beta WebSocket/session open, execute each model-originated rkb_search call through the existing shared CLI, and return a function_result correlated to that exact Live call_id. The model may request further searches based on earlier results; every CLI call has its own invocation UUID. For dependent searches, use and test the protocol's blocking/sequential tool behavior where the selected model/SDK supports it; asynchronous calls must not let the model act as though a result has already arrived. Continue listening on the same session until the final structured answer and the protocol's terminal sequence. Do not create a new Live session per tool call, resend the post, or complete/detach on an intermediate event. Complete once after the final model output with no pending tool call, then receive interaction.completed and preserve the full usage receipt. The exact framework/SDK event contract is verified before Main deployment.
+
+**Simplicity and storage:** reuse the four existing caller adapters, the existing shared controller, one Main kernel, the one shared RKB CLI and existing audit/outbox/checkpoint/pair persistence. Persist provider/model attribution, fallback/admission outcomes, Live interaction/tool IDs where applicable, each CLI invocation, RKB evidence and controller usage on the existing record. No new queue, worker, daemon, session registry, DB table, second controller, key-rotation scheme, second CLI or cross-kernel transport.
+
+**Debugging and acceptance:** locally test the Live event sequence and repeated dependent CLI calls with a mock Live session and a fake child speaking the existing CLI JSONL contract before any provider send. Then test the same handler through the explicitly authorized shared-controller path and Main runtime. EXP-002 compares all four independent callers on the same benchmark; this laboratory fan-out is separate from production routing and does not block the first live draft pairs. DRAFT-003 reviews real POST→COMMENT-DRAFT pairs across several cycles; each pair identifies the production backend used. VK writes remain zero until one-time pipeline acceptance and go-live.
+
+**Dependency path:** SCREEN-002 supplies genuine source-native originals → MAIN-010 / FIOO-010 / FIOO-011 / FIOO-015 independently qualify their caller paths; FIOO-018 corrects and locally tests multi-tool Live behavior → RKB-INFER-001 selects one production backend per post → SCREEN-001 records only positive evidence-backed results → LIVE-001 creates the selected runner's supplemental draft → DRAFT-002 persists the pair → DRAFT-003 performs finite commissioning → VK-003 publishes only after one-time enablement. EXP-002 is the separate four-caller lab comparison and informs the secondary-tier ordering/quality gate.
+
+---
 # RKB Comments — product completion plan
 
 ## CURRENT OWNER CLARIFICATION — 2026-12-31 — one-time commissioning, then autonomous scheduled production
