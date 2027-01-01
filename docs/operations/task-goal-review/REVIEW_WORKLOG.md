@@ -5500,3 +5500,4 @@ Denominator: **4 newly terminal, reviewable task-goal windows**. PRODUCT_ADVANCE
 - This review changed no product registry, plan, task packet, code, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure. Product artifacts/operations cited above belong to the task executor / parent lanes, not this review.
 - Slack watermark advances to 1798791370.745909; incremental thread response has_more=false. Review Goal remains enabled; goal_done=false.
 
+**Entry 0077 hash erratum:** the checkpoint-integrity.json SHA-256 in the e828427f same-run output list above was transcribed with one missing character. Correct value from the task RESULT at Slack 1798791012.626069 is 0f79f19fb2180020ef9681c1219eabcc7e58f23420a68c1cfcffb94503effe70. The previously written value is superseded; no underlying evidence or classification changes.
