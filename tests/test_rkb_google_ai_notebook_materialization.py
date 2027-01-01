@@ -28,7 +28,7 @@ EXPECTED_PINS = {
         ("scripts/production/rkb_gemini_live_rkb_cli_screening.py",),
     ),
     "google_ai/__init__.py": (
-        "fa8cb6a5373548313f481cc8a86c85ad18c91650",
+        "f0781481b1729486dce87027838597778367cb5b",
         ("google_ai/__init__.py",),
     ),
     "google_ai/client.py": (
@@ -199,6 +199,48 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                         dependency_receipt = namespace["rkb_google_ai_dependency_metadata"]()
 
                     package = importlib.import_module("google_ai")
+                    limiter = SimpleNamespace(kind="shared-limiter")
+                    secrets_provider = SimpleNamespace(kind="secrets-provider")
+                    client = SimpleNamespace(
+                        allow_reserve_fallback=True,
+                        allow_local_limiter_fallback=True,
+                        allow_local_limiter_on_reserve_error=True,
+                    )
+                    consumer = "rkb-materialization-test"
+                    account_name = "rkb-test-account"
+                    default_env_var_name = "RKB_TEST_GOOGLE_API_KEY"
+                    with (
+                        patch.object(
+                            package,
+                            "build_google_ai_limiter_supabase_client",
+                            return_value=limiter,
+                        ) as build_limiter,
+                        patch.object(
+                            package, "SecretsProvider", return_value=secrets_provider
+                        ) as secrets_provider_factory,
+                        patch.object(
+                            package, "GoogleAIClient", return_value=client
+                        ) as google_ai_client_factory,
+                    ):
+                        returned_client = package.build_rkb_google_ai_client(
+                            consumer=consumer,
+                            account_name=account_name,
+                            default_env_var_name=default_env_var_name,
+                        )
+
+                    self.assertIs(returned_client, client)
+                    build_limiter.assert_called_once_with(require_configured=True)
+                    secrets_provider_factory.assert_called_once_with()
+                    google_ai_client_factory.assert_called_once_with(
+                        supabase_client=limiter,
+                        secrets_provider=secrets_provider,
+                        consumer=consumer,
+                        account_name=account_name,
+                        default_env_var_name=default_env_var_name,
+                    )
+                    self.assertFalse(client.allow_reserve_fallback)
+                    self.assertFalse(client.allow_local_limiter_fallback)
+                    self.assertFalse(client.allow_local_limiter_on_reserve_error)
                     with (
                         patch.object(
                             package.GoogleAIClient,
