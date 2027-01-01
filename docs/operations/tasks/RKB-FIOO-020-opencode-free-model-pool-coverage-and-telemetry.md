@@ -1,3 +1,19 @@
+## CURRENT OVERRIDE — 2027-01-01T23:31:32Z — newer Global Driver owns FIOO-020 reconciliation; selector mapping resolved
+
+This supersedes the earlier current overrides that named job `06d8a1b7-6c31-483c-8aa1-3bb1c08689b5` as the current Global Driver holder. Preserve that older job/request as prior attempt history; it is not the latest active holder.
+
+**Current owner and activity.** Global Driver window/job `264800ba-fa3c-4dd0-8d93-95511b53c061`, request `goal-rkb-comments-comments-942`, chat `6b3832a4-7b14-83eb-87f4-e9480d25d01f`. It claimed/took over Global Driver + FIOO-020 integration at Slack `1798845651.581579`; latest heartbeat `1798845900.000459` (2027-01-02 01:25:00 EET). Exact Launcher read: `sent / model_status=progress / execution=progress`, last model report `2027-01-01T23:18:49.999Z`; no terminal parent RESULT/RELEASE or server receipts. Parent is active by current Slack evidence, not stale.
+
+**Exact parent workspace.** Parent selector is `handoff:src_7533adc9bf460ac86203887f`, detached HEAD/base `3afa5d5be3e22b0292ae26e712c1a57ffee83ba0`, tracked workspace digest `93a10757eafab1704d3222bdeae6bde1f6e0e871df8777d3e7a142a86765c7ed`. This resolves the former selector-linkage UNKNOWN. Preserve it and the child selector `handoff:src_4a835f967bbf83bd39ce0435`; both are dirty/non-cleanable and must not be entered, cleaned, reset, restaged or overwritten.
+
+**Current candidate/test evidence.** The current exact candidate is Notebook SHA-256 `c364e69d0295eaae46bd14e14285dd9314e146debbf7bf97b2e2e9cefd1cb8c0` (671,511 bytes) plus test SHA-256 `1d866c2589a7835ab53ad14de253f14433174961ad2498fa6dfdf2c3f0865444` (15,826 bytes). Parent independently reran `pytest tests/test_rkb_opencode_model_pool_history.py -q`: job `job_1a01a5b823383e3ae0d9be87`, operation `op_342ffdcc13b0c5a7c2fa4a79`, exit 0, 1 passed in 1.87s. This PASS is exact-byte candidate evidence, not integration or production acceptance.
+
+**Current blocker/discriminator.** Parent compares the stale-base candidate against fresh canonical `main` `e3973d91ecacb10ae84cf84acee9142e97efd098` and finds OpenCode runtime/helper cell differences. Latest heartbeat `1798845900.000459` says the parent is isolating only intended FIOO-020 cell changes before integration; it did not modify source/Notebook paths in that heartbeat. No commit/push/Main run is reported. The cheapest next discriminator remains end-to-end cell-diff closure against fresh main; carry the focused PASS forward only if the tested source/test/fixture/dependency closure is unchanged. Otherwise rerun the focused test on integrated bytes. Then integrate and verify commit/blob identities and only afterwards proceed to the separately owned Main runtime readback.
+
+**Task lifecycle.** FIOO-020 remains `IN_PROGRESS`; child `dd8855bc-a06a-47cb-bf69-152339ea7e3e` is terminal/released. No duplicate child or other Notebook writer. FIOO-010 stays `DRAFT` while the current Global Driver owns the same Notebook. This is a resource reservation, not a dependency edge or external `BLOCKED` gate. Product/production acceptance remains false; no owner contact or VK go-live acceptance.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T23:23:17Z — implementation child released; Global Driver integration review remains unresolved
 
 This supersedes stale lower text that still treats the FIOO-020 child as active or says no implementation child has run. It preserves all earlier attempts and does not change task ownership or claim product acceptance.
