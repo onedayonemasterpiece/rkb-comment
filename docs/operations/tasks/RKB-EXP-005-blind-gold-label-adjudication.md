@@ -4,7 +4,7 @@
 **Problem Key:** `screening.gold-corpus.blind-label-adjudication`  
 **Task type:** `INVESTIGATION`  
 **Priority:** `P1`  
-**Status:** `DRAFT` — do not begin annotation until `RKB-EXP-001`'s protocol is frozen and `RKB-EXP-003` has independently validated and pinned the actual Main-produced corpus.  
+**Status:** `DRAFT` — `RKB-EXP-001` protocol is accepted (`DONE`); begin annotation after `RKB-EXP-003` independently validates and pins the actual Main-produced corpus.  
 **Role sponsor:** FQO (measurement/filter-quality accountability; no FQO role takeover is implied).  
 **Dependencies:** `RKB-EXP-001` (frozen three-path protocol, label taxonomy and adjudication rules); `RKB-EXP-003` (accepted source-complete corpus SHA-256 and sequence manifest).  
 **Related tasks:** `RKB-EXP-004` (producer capture), `RKB-EXP-002` (paired live execution).  
@@ -82,6 +82,20 @@ EXP-004's accepted producer captures the native wall-page sequence before filter
 - Report the number of gold `USEFUL_POSITIVE` records excluded by the prefilter and the false-negative rate among all gold `USEFUL_POSITIVE` records (excluded useful positives / all useful positives), with uncertain and unavailable records shown separately rather than silently placed in either numerator or denominator. Reconcile each count to exact corpus identities and record the stratum. Do not treat source-level include/exclude decisions as post-level labels.
 - This addendum does not authorize a filter, threshold, prompt or UR-025 change. Any future filter change still requires a denominator-backed holdout, explicit false-negative review and live exclusion validation after integration into Main. Until that evidence exists, uncertain/media-only positives remain safe pass-through; the current `/52` result does not justify changing the filter.
 
+
+## FQO CURRENT REVIEW — 2027-01-01 — current-main prefilter behavior rechecked
+
+**Role/window.** FQO-only role review by recurring-goal window/job `a9838fd0-83fb-458f-aca9-7c6b17d703cc`; START/TAKEOVER in active Slack root `C0C8RT9JB2P / 1798653918.246599` at `1798820870.251559`. No other role, task writer, Main Notebook/kernel/runtime or provider scope was taken.
+
+**Current canonical source.** At review, GitHub default-main HEAD was `dc1e6580869cf5223c698a6b33ffd91f45a511b4`. Main Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb` blob is `6b3a52a5b1f828dc307b9f3bc0f2886f7936989c`. Its embedded `VK_MONITOR_SOURCE` still defines `deterministic_post_prefilter()` at module lines 137–169: when combined original text, attachment-description text and copy-history text are empty, it returns `send_to_opencode=false`; if attachments exist, the bucket is `media_only_without_textual_anchor` and `media_unverified=true`. The real `collect_wall()` caller at module lines 2183–2190 records the prefilter exclusion through the existing audit callback, marks the post scanned as `prefilter_excluded`, increments the exclusion metric and continues before the OpenCode call. This is a confirmed pre-inference exclusion path, not a measured false negative.
+
+**Regression boundary.** Current test `tests/test_rkb_main_prefilter_sequence_capture.py` blob `0f78f4c5fcec5ef64ab7e607a19952ba9566efb1` validates that original-page capture precedes filtering and that dispositions reconcile in the same audit. At lines 179–198 it supplies synthetic `prefilter` dictionaries to `record_post`; it does not execute the real `deterministic_post_prefilter()` function against a media-only post. No separate media-only classifier regression was found among the repository's listed top-level test files. This is a test-coverage observation only; no test was added or run in this review.
+
+**Denominator and interpretation.** The current `/52` same-run evidence in the preceding FQO addendum remains the only cited post-level audit for this question: 28 post rows, all `send_to_opencode=true`, zero post-level prefilter exclusions. It therefore supplies no denominator for this branch and no false-negative estimate. The current Main `/60` was still RUNNING under the independent Global Driver at review time; this window did not retrieve output or attribute any result to it. Do not infer the `/60` decision or output from source code, push status or the prior run.
+
+**Disposition.** The existing FQO addendum already owns this gap correctly: once EXP-003 validates the complete pre-filter corpus produced by EXP-004 (with EXP-008's source-selection/acquisition provenance where required), EXP-005 must annotate every unique record—including prefilter-excluded, media-only and NOT_PROCESSED rows—on both blind gold axes; preserve unavailable/media-dependent labels as UNCERTAIN; reconcile excluded useful positives and false-negative rate to the complete denominator. EXP-001 is already accepted; EXP-003 remains DRAFT awaiting the product-generated corpus. Keep this task DRAFT until that corpus is independently validated and pinned. Do not change the filter, thresholds, prompt or UR-025, and do not claim a false negative without adjudicated labels. No new task is needed because EXP-005's existing addendum already decomposes the proven measurement prerequisite.
+
+**Effects.** Documentation-only packet correction; zero Notebook/source lines, zero test edits/runs, zero Kaggle operations, zero provider/controller calls, zero SQL/DB/Dataset writes, zero VK actions. `UR-025` is unchanged.
 
 ## Closure
 
