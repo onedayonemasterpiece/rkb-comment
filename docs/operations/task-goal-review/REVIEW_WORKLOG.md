@@ -4847,3 +4847,107 @@ The next H2 deciding observation must capture, at one exact selection time, at l
 - No RKB registry, product plan, task packet, product code, parent Goal, role, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure was changed by this review.
 - Review Goal remains enabled; this window does not complete the persistent review lifecycle. `goal_done=false`.
 
+## Entry 0070 — two completed windows; one evidence advance; no qualifying H2 candidate pair
+
+**Observed at:** 2027-01-01T03:30:59.232Z (UTC), Launcher activity snapshot.  
+**Prior worklog checkpoint:** Entry 0069, observed 2027-01-01T02:58:34.416Z.  
+**Prior Slack watermark:** 1798772120.188019.  
+**Incremental Slack read:** channel C0C8RT9JB2P, root 1798468236.395289; new messages through 1798774107.724929. Relevant task-goal results: 1798772326.832419 and 1798773907.623969. No full-thread replay.  
+**Launcher source:** 180-minute activity snapshot observed 2027-01-01T03:30:59.232Z, timeline filtered only to exact related_id=rkb-comments-tasks.  
+**Scope:** review of task-executor instructions and outcomes only. This review made no product task claim, dispatch, execution, acceptance, reprioritization or status write.
+
+### Goal, prompt and canonical source readback
+
+- Target Goal remains rkb-comments-tasks, lane tasks, interval 8 minutes, device desktop, enabled=true, state=active, done_at=null. Status read: updated_at=2027-01-01T03:29:06.264Z; run_count=280; latest lane job 97c30284-d8ba-4191-a248-b79a442416bf; last_started_at=2027-01-01T03:29:06.264Z; next_launch_at=2027-01-01T03:37:06.264Z. This natural counter movement was not caused by this review.
+- Persisted prompt length remains 27,996 characters, matching Entry 0069. Prompt revision/edit: none. Interval, lane, enabled state, device and run counter were not changed.
+- Current canonical RKB registry fetched without ref from default branch main: blob 36f7bac3f967a5b4552739d437352ef275bd88f8. Product Completion Plan blob: fca6cabac1d87812daf11d3beaa8030e4761a435. Relevant current task packets: RKB-METRIC-002 blob d03b5d4468c6a2381e1929ec4b041b1c32e8ca92; RKB-SCREEN-003 blob 6d70c30ce411b0a3dc5d31d1050863f45a4ed7a2.
+- Independently fetched current Main Notebook source without ref: notebooks/main/rkb-vk-comments-monitor.ipynb blob 8883680a1a62d8e2f638dc1c3562b112c4da0c88. In its current cell-6 audit producer, posts.original_text is assigned from post.text. In cell 7, sanitize_triage_audit_payload preserves original_text when the parent object is posts, while continuing to omit the other raw-text fields and attachment/media text. This current source readback supports the 03a7 result's conclusion that the current sanitizer does not drop posts.original_text. The eight empty values in the Main v50 audit are not independently traced to their upstream acquisition cause by this review; do not claim that cause is resolved.
+- Main v50 audit reference remains 148,991 bytes / SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b, 28 posts with 20 non-empty original_text and 8 empty. Current SCREEN-003 packet still describes the older sanitizer omission, so packet prose is stale relative to current Notebook source and later same-run acceptance evidence. The review did not edit the packet or registry.
+- Slack result 1798772567.673549 separately reports the RKB-METRIC-002 two-line cell-5 correction integrated at commit e7761419ae8bb23abeba920912d6b454525ce519, exact focused regression 1 passed in 0.16s, and Main v52 runtime handoff pending. This is contextual evidence from a separate child/role execution, not a result produced by either of the two reviewed task-goal windows and is not credited to them.
+- Current issue ledger blob remains 508d8ea1fe6b4b4973e4b86e738e4171a60def36; README remains 290a7b8b62570604fae679c46802d9a60d72f52a. The ledger contains an explicit H1 correction restoring the qualifying counter to 2/3. That correction supersedes the contradictory 3/3 wording in Worklog Entry 0069.
+
+### Two newly completed task-goal windows
+
+Delivery timestamps are not exposed by the activity source; delivery time is UNKNOWN for both. reported_at is a separate Launcher report marker and is not treated as delivery time. Timing fields below are copied from the exact per-job activity rows.
+
+| Job | Scheduled | Created / claimed | Reported marker | Model start → finish | Browser / model work / elapsed (ms) | Outcome |
+|---|---|---|---|---|---:|---|
+| a42b70ef-8584-4e0e-a19a-d797a52e170b | 02:53:18.093Z | 02:45:19.634Z / 02:45:24.214Z | 02:54:31.119Z | 02:54:31.119Z → 02:58:53.402Z | 546,905 / 262,283 / 813,768 | HANDOFF_ONLY |
+| 03a7f697-2e61-4113-b8ae-b89e7aaba64f | 03:19:53.983Z | 03:12:30.506Z / 03:13:37.205Z | 03:20:30.920Z | 03:20:35.544Z → 03:25:16.123Z | 413,715 / 280,579 / 765,617 | EVIDENCE_ADVANCE |
+
+Both activity rows are status=sent / model_status=done / execution=done. Their classifications rely on exact task-result messages and canonical readbacks, not the Launcher terminal state alone.
+
+#### 1. a42b70ef-8584-4e0e-a19a-d797a52e170b — HANDOFF_ONLY
+
+- Exact RESULT/HANDOFF: Slack 1798772326.832419. No task-specific product claim, dispatch, code/test change, commit, task-status write, dependency-gate removal, READY transition or acceptance resulted.
+- At the decision point, RKB-METRIC-002 was the apparent P0 implementation candidate, but its cell-5 implementation child b222ea72-d53f-43d4-933b-6969c8d0e256 held the separate saved selector/write scope and Main v51 remained RUNNING under its existing owner. The review read only the exact existing state; it did not inspect or wait on the runtime again.
+- MAIN-006 shared the Main Notebook/kernel writer; EXP-004 required a natural same-Notebook source-complete sequence capture; FIOO-010 remained under its separate owner and had unresolved zero-cost/controller eligibility; SCREEN-002 retained the exact secret_path boundary; MAIN-008/OPS-002 had no newly supported executable action. The bounded worktree-list call timed out and was not treated as a complete inventory; source-handoff inventory did not yield a second candidate with a safe immediate action.
+- No two materially different candidates passed both ownership and immediate-executability gates. No new discriminator was established; the window's no-candidate result did not materially change the next product action. This is HANDOFF_ONLY, not evidence advance and not proof of an instruction defect.
+- No overlap, duplicate operation, prohibited access or side effect is evidenced.
+
+#### 2. 03a7f697-2e61-4113-b8ae-b89e7aaba64f — EVIDENCE_ADVANCE
+
+- Exact RESULT/HANDOFF: Slack 1798773907.623969. The task-goal window made no product claim or write, ran no test/operation and changed no registry/task status. It did perform a bounded source reconciliation that materially narrowed the next diagnosis.
+- Main kernel 154177798 / version 52 was RUNNING under its separate Global Driver owner. The executor did not push, rerun, cancel or fetch outputs, and did not edit the shared Notebook.
+- It reconciled current SCREEN-003 packet blob 6d70c30ce411b0a3dc5d31d1050863f45a4ed7a2 against current Notebook blob 8883680a1a62d8e2f638dc1c3562b112c4da0c88 and the Main v50 audit SHA above. This review independently fetched the same Notebook blob and verified that record_post_audit writes posts.original_text from post.text and the sanitizer preserves that field for posts. Therefore the current exporter/sanitizer is not the reason that the eight audit rows have empty original_text. The exact upstream cause of those empty input values remains UNKNOWN.
+- This is EVIDENCE_ADVANCE because the current-source readback rules out repeating the earlier sanitizer/exporter correction as the next action and narrows the unresolved issue to upstream input/acquisition only. It is not PRODUCT_ADVANCE: no code, test, runtime output, acceptance item or product graph dependency changed in this window.
+- Candidate reconstruction did not expose a competing independently executable pair. The Main v52 writer was active; FIOO-010 had a separate sponsor and unproven zero-cost admission; MAIN-006 and EXP-004 relied on the same Main writer/natural sweep; SCREEN-002 remained at secret_path; FIOO-015 lacked supported Main/controller authorization and modality accounting; MAIN-008 had no new callback route. The current task row/packet still contains older v50/v51 lifecycle details, another source of registry/packet lag, not evidence that the selector passed over an executable higher-leverage root.
+- Guardrails held: no duplicate writer, runtime/provider/controller/secret call, SQL/DB/Dataset mutation, VK read/write, access bypass or false acceptance claim.
+
+### H1 and H2 evaluation
+
+- **H1 / ORG-001:** no new qualifying exposure in either completed window. Neither contains the required combination of an exact already-RUNNING external operation, a materially different independent branch that also passes both gates, and a verified same-window pivot to that branch. The current issue-ledger correction is authoritative: H1 remains PENDING / INCONCLUSIVE at 2/3 qualifying exposures, not retained at 3/3. Entry 0069's 3/3 sentence is superseded. Preserve the existing prompt patch; do not make a second edit or revert it before the minimum evaluation rule is met.
+- **Owner-proposed H2 follow-on:** prior cumulative sample was 35 completed decision windows at Entry 0069; these two make 37. Qualifying decision points with at least two materially different candidates both independently passing ownership and immediate-executability remain 0/3. At a42, the candidate branches were owned, runtime-serialized or access/input gated. At 03a7, Main v52 was active and the apparent alternatives remained owned, serialized or blocked. Demonstrably skipped higher-contribution/unlock roots=0. Dependency/acceptance gates removed by these two windows=0; downstream tasks/agents newly READY/actionable=0. H2 remains SUPPORTED SIGNAL / INCONCLUSIVE; the counterargument of real owner/runtime/input/access constraints dominates the observed cases. Do not add Pareto language or numerical selection scoring.
+- Original ORG-002 remains separate and RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3). H1 evidence is not H2 evidence.
+
+### Metrics, task-graph movement, waste and guardrails
+
+Denominator is 2 newly completed, reviewable task-goal windows. Four other rows in the same activity snapshot are INCOMPLETE and excluded.
+
+| Outcome | Count |
+|---|---:|
+| PRODUCT_ADVANCE | 0 |
+| EVIDENCE_ADVANCE | 1 |
+| STATUS_ONLY | 0 |
+| WAIT_ONLY | 0 |
+| HANDOFF_ONLY | 1 |
+| UNVERIFIED | 0 |
+| INCOMPLETE | 4 tracked separately, not scored |
+
+- Substantive share=(PRODUCT_ADVANCE + EVIDENCE_ADVANCE)/completed reviewable windows=(0+1)/2=50%.
+- Value-bearing delivery=PRODUCT_ADVANCE/2=0%.
+- Evidence completeness=2/2 (100%) for classification: each reviewed window has exact task-goal job ID, exact Slack result, timestamps and enough canonical registry/source evidence to support its outcome. No product acceptance is inferred.
+- Task-graph movement: 0 accepted product prerequisites/criteria advanced; 0 dependency or acceptance gates removed; 0 downstream tasks/agents newly READY/actionable; 0 product implementation/test/runtime outputs attributable to these two windows.
+- Waste: HANDOFF_ONLY=1/2; WAIT_ONLY=0/2; STATUS_ONLY=0/2. No repeated unchanged runtime polling by this review, duplicate task claim/child, stale-snapshot rework attributable to this review, or duplicate non-idempotent operation is evidenced.
+- Guardrails: review-side product task claims/dispatch/acceptance writes=0; review Kaggle/provider/controller/secret/SQL/DB/Dataset/VK effects=0; task-executor prompt edits=0; parent Goal/role/schedule edits=0; access bypass=0; false acceptance claims=0; overlapping writers caused by this review=0.
+- Review overhead and any measured displacement of task-goal execution remain UNKNOWN. Do not infer model work from elapsed time or cadence.
+
+### Active / preloaded task-goal rows — INCOMPLETE, not scored or polled
+
+The same bounded activity snapshot returned these four nonterminal rows. They are preserved as INCOMPLETE; no repeated status read or wait was performed.
+
+| Job | Scheduled | Created / claimed | Model start → finish | Snapshot state | Browser / model work / elapsed (ms) |
+|---|---|---|---|---|---:|
+| 92a1e46c-947f-4fe5-9035-9afdb6cd9f3f | 03:02:31.119Z | 02:55:05.691Z / 02:55:36.189Z | 03:03:11.076Z → UNKNOWN | sent / started | 454,887 / 1,688,710 / 2,174,095 |
+| 42c525af-9e60-4ffe-a64d-2115cd7fb138 | 03:11:11.076Z | 03:03:26.036Z / 03:03:35.840Z | 03:11:53.983Z → UNKNOWN | sent / started | 498,143 / 1,165,803 / 1,673,750 |
+| 5b52c203-55f9-4387-94a8-f08cfe004043 | 03:28:30.920Z | 03:20:39.575Z / 03:21:10.307Z | 03:29:10.536Z → UNKNOWN | sent / started | 475,957 / 129,250 / 640,211 |
+| 97c30284-d8ba-4191-a248-b79a442416bf | 03:37:06.264Z | 03:29:23.159Z / 03:29:52.157Z | UNKNOWN → UNKNOWN | claimed / not_started; preloaded | 87,629 / UNKNOWN / 116,627 |
+
+The delivery timestamp is UNKNOWN for all four. Earlier unconfirmed rows remain as already recorded in Entry 0069; they are not reclassified or polled here.
+
+### Single intervention decision and next observation
+
+**Single intervention path: TEST.** No prompt change is justified. H1 remains at 2/3 and its existing pending evaluation forbids a second/bundled edit. H2 adds two completed windows but still has zero qualifying multi-candidate decision points. There is no supported causal selection-instruction defect and no better-value, higher-leverage root shown to be safe and executable but passed over.
+
+The next H2 deciding observation must capture one exact selection time with at least two materially different candidates, each with its root prerequisites, task status, current owner/conflict evidence and concrete immediate action passing both gates. Compare selected vs parked expected contribution, downstream unlock leverage, effort to verified result and evidence/confidence; then verify the selected action's exact artifact and whether named gates were actually removed and downstream tasks/agents became actionable. Do not manufacture a competing pair.
+
+For H1, the next deciding observation must capture the exact active external runtime/version, a materially different sibling action independently passing both gates, and a verified same-window pivot/result. If the third qualifying exposure does not occur, close H1 as INCONCLUSIVE; do not manufacture one.
+
+### Persistence and source boundaries
+
+- This increment is one append to REVIEW_WORKLOG.md; all prior bytes are preserved.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md remains unchanged at blob 508d8ea1fe6b4b4973e4b86e738e4171a60def36 because no issue/hypothesis state transition is established. Its H1 correction (2/3) supersedes the contradictory H1 sentence in Entry 0069.
+- README.md remains unchanged at blob 290a7b8b62570604fae679c46802d9a60d72f52a.
+- No RKB registry, Product Completion Plan, task packet, product code, parent Goal, role, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure was changed by this review.
+- Review Goal remains enabled; this window does not complete the persistent review lifecycle. goal_done=false.
+
