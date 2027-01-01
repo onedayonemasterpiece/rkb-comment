@@ -5,7 +5,7 @@ LIVE-001 remains the supplemental comment-generation stage, but the production p
 The pair must record which provider/model actually prepared it. If the selected runner returns review, abstention, unsupported evidence or no useful addition, no draft is emitted. Provider fallback semantics belong to RKB-INFER-001; this task must not implement a second router or bypass the shared controller.
 
 ---
-## CURRENT OWNER DIRECTIVE — 2026-12-31 — required Gemini Live supplemental-comment drafts from the live monitored corpus
+## CURRENT OWNER DIRECTIVE — 2027-01-01 — supplemental draft from the one selected inference backend
 
 ## CURRENT OWNER OPERATING CLARIFICATION — draft during commissioning, then autonomous publish
 
@@ -15,15 +15,15 @@ LIVE-001 is the generation stage of the autonomous historical-comment conveyor. 
 
 This directive supersedes the older SUPERSEDED / optional-research / out-of-scope text below. RKB-LIVE-001 is restored as a required product implementation task.
 
-# RKB-LIVE-001 — Generate grounded Gemini Live supplemental-comment drafts
+# RKB-LIVE-001 — Generate grounded supplemental-comment drafts through the selected inference backend
 
 **Task ID:** RKB-LIVE-001  
-**Problem Key:** inference.gemini-live.comment-draft-generation  
+**Problem Key:** inference.selected-runner.comment-draft-generation  
 **Task type:** NOTEBOOK_CODE / P1  
 **Priority:** P1  
-**Status:** DRAFT — requires SCREEN-001's live positive candidate records and FIOO-015's accepted Gemini Live Main/controller/same-turn path.  
+**Status:** DRAFT — requires RKB-INFER-001's single-backend route, SCREEN-001's positive records, and independently qualified production caller paths. When the selected backend is Live, FIOO-015/FIOO-018 Live acceptance is also required.  
 **Role sponsor:** Global Driver / Product Value Owner; FIOO owns the Live inference implementation contract  
-**Dependencies:** RKB-SCREEN-001 (positive candidate with exact original post and RKB evidence); RKB-FIOO-015 (Gemini Live 1 / Live Interactions v1beta Main-local CLI caller accepted); MAIN-009 shared Dataset/PostgreSQL/CLI.  
+**Dependencies:** RKB-INFER-001; RKB-SCREEN-001; MAIN-009 shared Dataset/PostgreSQL/CLI; accepted selected caller route(s). If the selected backend is Gemini Live, also require FIOO-015 and FIOO-018.  
 **Output consumer:** RKB-DRAFT-002.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -57,7 +57,7 @@ No reply generation or reply-opportunity selection is part of this task.
 
 ## Implementation and runtime boundary
 
-Reuse the FIOO-007 Live session handler contract and the shared RKB CLI. Add only the narrow drafting prompt/output validation and the required Main-runtime wiring. Reuse existing candidate, triage-audit, SQLite/checkpoint/outbox and model-result persistence before introducing a new structure. DRAFT-002 owns the durable list/pair record; this task owns only the generation result and its exact evidence/provenance.
+Reuse the already accepted caller handlers and shared RKB CLI. If Live is the selected backend, use the FIOO-018 multi-tool single-interaction handler; do not create an alternate Live loop. Add only the narrow drafting prompt/output validation and the required Main-runtime wiring. Reuse existing candidate, triage-audit, SQLite/checkpoint/outbox and model-result persistence before introducing a new structure. DRAFT-002 owns the durable list/pair record; this task owns only the generation result and its exact evidence/provenance.
 
 The production target is one integrated Main kernel `154177798` with the latest mounted Dataset PostgreSQL queried read-only. Any changed Notebook or supporting source must be pinned, tested, pushed through the official Kaggle route when runtime behavior changes, followed to terminal and independently read back from the same run.
 
@@ -66,8 +66,8 @@ The production target is one integrated Main kernel `154177798` with the latest 
 ## Acceptance
 
 - A natural, fresh post from the expanding normal monitor/crawler source set passes SCREEN-001 and has actual useful RKB evidence.
-- Gemini Live returns a structured supplemental comment draft in the same eligible Live flow, with model/session/tool/invocation/controller receipts.
-- If an additional RKB search is needed, the model-originated native tool call invokes the one shared CLI; the returned evidence is same-turn correlated and every claim/citation in the draft is traceable to that evidence.
+- The selected backend returns one structured supplemental comment draft for the eligible post, with exact provider/model/invocation/controller receipts.
+- If an additional RKB search is needed, the selected backend invokes the one shared CLI; returned evidence is correlated to that same caller turn. When Live is selected, multiple dependent calls must stay in the same Live interaction and preserve each call_id.
 - One pair can be emitted for the exact stable native post identity; duplicate/reobserved posts do not produce duplicate drafts.
 - Unsupported/no-value/incomplete cases abstain and retain their auditable reason without producing a draft.
 - The result is independently read back in the same Main run and can be consumed by DRAFT-002.
