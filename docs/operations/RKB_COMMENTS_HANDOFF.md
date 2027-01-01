@@ -1,3 +1,29 @@
+CURRENT OVERRIDE — 2027-01-01 — OpenCode free-model pool coverage task registered; preserve /61 evidence
+
+**Canonical state.** Repository onedayOnemasterpiece/rkb-comment@main. Latest documentation commit after task/plan/worklog updates: 10bfce2c7623b863f9e14f7187f98e2514bc1256. Main production kernel remains 154177798. Main /61 remains terminal COMPLETE, inner run rkb-vk-monitor-20270101T165515Z; exact product result remains 28/28 post inference_error on opencode/crux-alpha-free, 0 native RKB calls, 0 candidates/drafts. This is a Crux-specific observed outcome, not a conclusion about all free OpenCode models. Its raw error and pre-send/billing disposition remain UNKNOWN; do not replay uncertain requests or repeat /61.
+
+**Owner correction — free OpenCode means a model pool.** The nine historical free/tool-call candidates already listed in FIOO-009 must not be forgotten: opencode/big-pickle, opencode/deepseek-v4.1-flash-free, opencode/flint-v1.1-free, opencode/hy4-flash-free, opencode/iceman-free, opencode/mimo-v2.6-flash-free, opencode/muse-ember-1.1-free, opencode/nemotron-3.5-lightning-free, opencode/nemotron-3.5-super-vl-free. This is a dated inventory, not guaranteed current eligibility. Main /45 previously proved Big Pickle success in a real same-turn RKB search with Dataset passage/source/page/provenance; /61 tested only Crux Alpha. Never infer pool-wide status from one model.
+
+**Task graph.** New RKB-FIOO-020 is registered as RUNTIME_DELIVERY / P0 / DRAFT. It owns current eligibility refresh, fair/least-covered allocation across distinct eligible posts and ordinary runs, exact per-model raw attempt outcomes and cumulative cross-run statistics using existing persistence. Shared-pool exhaustion must not reset selection to one default: the next normal eligible run advances to the least-covered candidate. One selected model per production post remains mandatory; no same-post fan-out, retry after a valid answer, quality cascade, duplicate uncertain send or synthetic probe. FIOO-020 waits for the current MAIN-010 exclusive writer/runtime window to release before overlapping Notebook changes; read-only existing-receipt reconciliation can begin. RKB-FIOO-009 stays DONE only for its bounded Big Pickle proof, not for all-model coverage.
+
+**Linked acceptance.** RKB-INFER-001 now requires FIOO-020 for final OpenCode pool coverage/routing acceptance, but does not block the first POST→COMMENT-DRAFT pair if another qualified runner is available. RKB-EXP-002 now requires balanced OpenCode candidate cohorts by exact model_id/variant and per-model FQO quality reporting with explicit denominators/UNKNOWNs, not one aggregate OpenCode score. The main Product Completion Plan and canonical IMPLEMENTATION_TASKS registry carry the same dependency links.
+
+**Planner.** Persistent goal rkb-comments-plan remains enabled with one plan lane and 90-minute interval. Its prompt was updated with an explicit OpenCode free-model coverage rule: retain the nine historic candidates including Big Pickle, refresh current eligibility, accumulate per-model runtime stats across runs, distribute allowed posts across least-tested models, move to the next candidate after shared allowance exhaustion, preserve one model per post, and link FIOO-020/EXP-002 to INFER-001 final routing. Goal update_at 2027-01-01T17:57:17.631Z; prompt length 27,911 characters (<28,000). The separate rkb-comments-tasks goal remains enabled and will consume the canonical task registry on its next ordinary window.
+
+**Exact canonical readback pins.**
+- IMPLEMENTATION_TASKS.md blob e700e9d284be6586b8c9198f708d3397951f8aae; last task-index commit e6ba771e2e185c7d7070333bf66b8cd2d01c5f21.
+- PRODUCT_COMPLETION_PLAN.md blob 5883964b1fc3fc568c5f637fad3d631e8e1d216d.
+- FIOO-020 packet blob db4655dad8bd48ef72a8ae76133473e88cf41a06.
+- FIOO-009 packet blob 59ac01016ba3c24aa82b59cce5da5364bcba8633.
+- INFER-001 packet blob 6f2f5b233369c1048ea04450f66ee4cf6374a46a.
+- EXP-002 packet blob 3acf05a597db8582b36096b72d043e512c71323f.
+- RKB_COMMENTS_WORKLOG.md blob cd8f696e31747e666c1ae6e1996fafd997cdc6a3.
+All were read back from default main after writes.
+
+**Execution boundary.** This intervention changed task/planning documentation only. No product code, Notebook, tests, provider inference/request, Kaggle operation, quota spend, SQL/DB/Dataset write, VK action, direct key or secret read occurred. Product acceptance remains FALSE / goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T17:30:45.485Z — Main /61 terminal COMPLETE; MAIN-010 runtime acceptance not met
 
 **Canonical product and exact runtime.** `onedayonemasterpiece/rkb-comment@main`; current main HEAD at this handoff refresh: `7af91c33d66e5ed597c19b06aad46c47a3637277`. Canonical no-ref registry blob `f7d10d14b2f049a7fafaecbc128a18c6940583dd`; `RKB-MAIN-010` remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`. Main production kernel `154177798` / Kaggle profile `zigomaro` is now RUN-READY (no active kernel operation after exact terminal readback of `/61`); do not infer product acceptance from run completion.
