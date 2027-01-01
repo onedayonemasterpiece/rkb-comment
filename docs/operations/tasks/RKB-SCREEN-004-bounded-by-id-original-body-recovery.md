@@ -119,3 +119,35 @@ This is a temporary evidence-producing task, not a permanent product fallback. D
 - `/56` inner run ID, terminal state, sidecar bytes/SHA, run-receipt bytes/SHA, and per-ID results.
 - Exact source-restoration push/version and byte-readback; restoration deliberately deferred until terminal readback.
 - SCREEN-002 protected gate has not moved; it remains BLOCKED until an independently readable same-run by-ID result is available. SCREEN-002 is not accepted by this child.
+
+## Same-run result and canonical-source restoration — 2027-01-01T07:27Z–07:32Z
+
+Global Driver recurring window/job `f7f58870-4308-4e3d-99c1-3b140addd9ac`; takeover/START Slack `1798788559.121429`; restoration [CHANGE START] Slack `1798788678.639779`; persistence [CHANGE START] Slack `1798788753.503659`. Same task and saved selector continued; no new workspace or child task was created.
+
+### Main /56 exact terminal readback
+
+- Official DevCoveer Kaggle CLI identity on every call: project `rkb-comment`, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`, kernel `zigomaro/rkb-vk-comments-monitor` / ID `154177798`.
+- One `kernels status` returned exit 0 / `KernelWorkerStatus.COMPLETE`; no duplicate run or cancellation.
+- Exact output read returned both `wall-post-by-id-recovery.json` and `run-receipt.json` into `.screen004-v56-output`; exit 0. Kaggle CLI also automatically wrote `rkb-vk-comments-monitor.log` into that directory although it was not in the file-pattern. The extra log is preserved but was not read.
+- `wall-post-by-id-recovery.json`: 4,210 B; SHA-256 `54bc59da97d1651c8d60ff4870d8c657daee45443cc0aa9d1ad93d62f8feed79`. Inner run `rkb-vk-monitor-20270101T071155Z`; source commit `79f4010ca709f190078fbb9fc2dd221c2682c672`; source cell index 6; `probe_status=attempted`; request count 69→77.
+- All eight requested owner/post pairs were attempted exactly once and each returned `outcome=error`, `error.type=VKAPIError`, empty error code, no returned owner/post ID, no published timestamp, empty `original_text` (0 bytes, SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). IDs in order: `1981878:868`, `833241615:48`, `-222073295:11386`, `225151:711`, `-222537680:363`, `-223215711:831`, `2515139:6081`, `2731822:394`. This is a complete negative discriminator for the exact probe attempt, not recovered content. It does not distinguish the underlying VK error because the API wrapper provided an empty code.
+- `run-receipt.json`: 30,965 B; SHA-256 `bfb24fe5795a050c580a097c06a45aa8c0aad72b2bbf94f5dcd9f5c7b562a607`. Exact same inner run ID appears at lines 808 and 888; `stop_reason=completed`, `stop_stage=cycle_complete`. Content search covered all 30,965 bytes, zero files skipped, and confirmed the same run ID. SQLite itself was not read; only the run receipt's normal checkpoint metadata was present.
+- The receipt files' independent local SHA readbacks match their exact sizes/hashes above. No provider/model call, SQL/DB/Dataset read/write, SQLite read, or VK write occurred.
+
+### Published Main source restoration
+
+- Refetched canonical `main` without a ref immediately before restoration. Notebook Git blob remained `717292ba0b9aa360f39736bad91f6ccb665d63a1`; content SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`; 649,389 B.
+- Same saved selector `handoff:src_d9b13c859768954601f6fcbd`; guarded `write_text` replaced only `notebooks/main/rkb-vk-comments-monitor.ipynb`, checking prior candidate SHA `947c6ccbb46ce2e46c28690dda73616f72d106638fd01b7c67cfa0a13af0d523`, HEAD `0d16fbffbadd3aa380e14c47a6bb39117f691a93` and tracked workspace digest `f6b1d3a3252669ff57daaea0fdf9cc236ee81784a9dee9753549a0ba43561d0e`. Operation `op_4a89c0ea6792a8a222d8d647`; returned new SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`, 649,389 B.
+- Independent readback at 07:31:29Z confirmed exact restored file SHA/size, no staged/unstaged tracked paths, same detached HEAD, same task-only untracked test SHA `220f444125b6714bb512e9ae4aade8b0c0d10edb543c04b51269a7c00236a292`; temporary output JSON/log and test remain untracked and preserved in this task handoff. No merge, branch, PR or canonical Git production-code change.
+
+### Restoration push boundary — Main /57
+
+- The required official DevCoveer CLI push was made exactly once with project `rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_d9b13c859768954601f6fcbd/worktree/notebooks/main`; command `kernels push -p <saved-path>`; exit 0; stdout: `Kernel version 57 successfully pushed.`
+- No explicit `kernels run` was called. One subsequent `kernels status zigomaro/rkb-vk-comments-monitor` read returned exit 0 and `KernelWorkerStatus.QUEUED`. Therefore the platform appears to have queued an execution as a side effect of the source push despite the intended restore-only push. No cancellation, repeat push/run, output fetch or second status poll was made. Treat this exact Main /57 operation as ACTIVE/UNKNOWN until terminal and reconcile it without duplication.
+- No exact provider-side operation ID was exposed by the CLI output; receipt is the exact push argv, successful CLI result and naturally returned version 57. Do not invent a separate operation ID. Numeric version is recorded because the provider returned it, not used as a gate.
+
+### Disposition / next action
+
+- The /56 probe and its terminal sidecar/run-receipt are complete, but `RKB-SCREEN-004` remains IN_PROGRESS because the required restoration push /57 is currently QUEUED and its provider lifecycle is not terminal. Do not mark DONE and do not claim the restored source is not executing.
+- Next: observe only Main kernel `154177798` / the same version-57 push side effect until terminal. Do not cancel or duplicate. Once terminal, independently verify that published source is the canonical Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`; no second run or further source push is needed absent a demonstrated mismatch.
+- SCREEN-002 remains independently BLOCKED pending its own source-native input acceptance; this bounded probe does not reopen protected SQLite or establish recovered bodies. Product `goal_done=false`.
