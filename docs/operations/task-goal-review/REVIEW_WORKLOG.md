@@ -6616,3 +6616,8 @@ Both records have exact `related_id=rkb-comments-tasks`, `status=sent`, `model_s
 ### Persistence
 
 This entry is appended only; all prior Worklog entries remain byte-for-byte unchanged. The issue ledger receives a separate SIG-018/H1-state correction addendum. README remains unchanged. No task-goal prompt/Goal metadata, parent Goal, RKB product registry/task packet/plan, source, test, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation was performed by this review.
+
+
+### Erratum to Entry 0096 — scheduled_at transcription correction
+
+Entry 0096's table cell for Launcher job `4db1f1a5-abe9-49e4-80a1-0c72c7ef69da` contains an editing artifact before the timestamp. The exact `scheduled_at` is **2027-01-01T19:53:35.735Z** (not a different scheduled time); created, claimed, report-marker, model-start/finish and duration fields in that row are unchanged. The issue-ledger addendum already records the correct timestamp. This erratum leaves all preceding Worklog bytes unchanged.
