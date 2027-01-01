@@ -1,3 +1,8 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — provider attribution for one selected runner
+
+A production post uses one selected inference backend for its screening and optional supplemental comment draft. The same backend/model attribution is carried into the POST→COMMENT-DRAFT pair; do not imply that four models prepared each operational post. Four-way same-original execution is confined to EXP-002 lab mode. For Gemini Live, preserve its one session/interaction ID and every tool-call/CLI invocation correlation; for one-shot callers, keep their provider/model/request IDs. Persist only the existing pair/audit/outbox shape; add no new table or queue.
+
+---
 ## CURRENT OWNER DIRECTIVE — 2026-12-31 — durable live POST→COMMENT-DRAFT corpus and published-comment links
 
 ## CURRENT OWNER OPERATING CLARIFICATION — finite commissioning, then unattended production
@@ -38,7 +43,7 @@ Each pair must preserve at minimum:
 - positive screening decision/reason and evidence that RKB has useful material capable of supplementing this specific post;
 - exact proposed supplemental comment text, or explicit abstention/reason (no placeholder text);
 - exact RKB query/CLI invocation UUID, document/book/source/passage IDs, printed page/locator, excerpt and provenance that support the draft;
-- Gemini Live model ID, session/interaction/tool-call IDs, invocation/correlation IDs, controller accounting/usage receipt and generation timestamp;
+- selected provider/model ID, provider request/invocation IDs, controller accounting/usage receipt and generation timestamp; when Gemini Live is selected, also record session/interaction/tool-call IDs;
 - uncertainty/incomplete retrieval flags, draft revision/version and commissioning/production state;
 - after the one-time VK-003 go-live gate: publication status, actual VK comment ID, canonical clickable comment URL/permalink, published timestamp, exact comment content hash and idempotent write receipt. This status is machine-updated; it does not wait for pair-level approval.
 
