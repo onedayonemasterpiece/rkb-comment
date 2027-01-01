@@ -1,0 +1,1554 @@
+{
+  "schema_version": 1,
+  "task_id": "RKB-SCREEN-002",
+  "purpose": "Task-local replay/readback locator for natural Main monitor originals; source of truth remains the exact same-run triage-audit.json. Does not duplicate post bodies or create a persistent corpus.",
+  "generated_at_utc": "2027-01-01T00:49:52.495Z",
+  "repository": {
+    "full_name": "onedayonemasterpiece/rkb-comment",
+    "branch": "main"
+  },
+  "main_run": {
+    "kernel_id": 154177798,
+    "kernel": "zigomaro/rkb-vk-comments-monitor",
+    "kernel_version": 50,
+    "notebook_sha256": "3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7",
+    "run_id": "rkb-vk-monitor-20270101T001829Z",
+    "run_created_at_utc": "2027-01-01T00:32:51.580130+00:00",
+    "run_receipt_path": ".devcoveer/runtime-tmp/rkb-main50-output-20270101T003420Z-1211d812/run-receipt.json",
+    "run_receipt_bytes": 31164,
+    "run_receipt_sha256": "0c7057e918375d4cd4b14885f5448e612d3e263b36bf366f0369742e8d111b46",
+    "audit_path": ".devcoveer/runtime-tmp/rkb-main50-output-20270101T003420Z-1211d812/triage-audit.json",
+    "audit_bytes": 148991,
+    "audit_sha256": "d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b",
+    "audit_schema_version": 3,
+    "audit_posts_array": "posts"
+  },
+  "population": {
+    "audit_post_rows": 28,
+    "complete_originals": 20,
+    "missing_original_text": 8,
+    "opencode_decisions": {
+      "review": 28
+    },
+    "candidate_count": 0,
+    "unique_native_keys": 28,
+    "duplicate_native_keys": 0,
+    "source_of_truth": "main_run.audit.posts"
+  },
+  "records": [
+    {
+      "audit_index": 0,
+      "native_key": {
+        "owner_id": -171180694,
+        "post_id": 362970
+      },
+      "permalink": "https://vk.com/wall-171180694_362970",
+      "published_at_epoch": 1798732800,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "discovered_community",
+        "type": "community",
+        "title": "Балтрайон | Калининград"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "a53b722539396af551992c60d65251b171e6b42b3f1197f9104e2ee222fb6f52",
+      "original_text_utf8_bytes": 917,
+      "original_text_codepoints": 504,
+      "attachment_refs": [
+        {
+          "owner_id": -171180694,
+          "id": 456243199,
+          "type": "video",
+          "date_epoch": 1798732800,
+          "duration_seconds": 49
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 1,
+      "native_key": {
+        "owner_id": 1981878,
+        "post_id": 868
+      },
+      "permalink": "https://vk.com/wall1981878_868",
+      "published_at_epoch": 1798118540,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "discovered_profile",
+        "type": "profile",
+        "title": "Лора Вале"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [],
+      "copy_history_refs": [
+        {
+          "owner_id": -231561080,
+          "post_id": 567,
+          "permalink": "https://vk.com/wall-231561080_567",
+          "published_at_epoch": 1798116805,
+          "attachment_count": 9
+        }
+      ],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 2,
+      "native_key": {
+        "owner_id": -172225055,
+        "post_id": 1411
+      },
+      "permalink": "https://vk.com/wall-172225055_1411",
+      "published_at_epoch": 1798755439,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "discovered_community",
+        "type": "community",
+        "title": "Поисково-исторический центр \"Натангия\""
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "5a05a8e6b446d68790b6b6052f9318a95f9ea6625693470e6257bec05da3a4f5",
+      "original_text_utf8_bytes": 912,
+      "original_text_codepoints": 502,
+      "attachment_refs": [
+        {
+          "owner_id": -172225055,
+          "id": 457242030,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242031,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242032,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242033,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242034,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242035,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242036,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242037,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -172225055,
+          "id": 457242038,
+          "type": "photo",
+          "date_epoch": 1798755439,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 3,
+      "native_key": {
+        "owner_id": 820742302,
+        "post_id": 566
+      },
+      "permalink": "https://vk.com/wall820742302_566",
+      "published_at_epoch": 1798629721,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Галина Федорова"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "8999ae439d34f587c784e8caa2953acb82b1f8f1ada6e568bc76712adbefb4ef",
+      "original_text_utf8_bytes": 3502,
+      "original_text_codepoints": 1897,
+      "attachment_refs": [
+        {
+          "owner_id": 820742302,
+          "id": 457242166,
+          "type": "photo",
+          "date_epoch": 1798629719,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 4,
+      "native_key": {
+        "owner_id": -215868765,
+        "post_id": 391
+      },
+      "permalink": "https://vk.com/wall-215868765_391",
+      "published_at_epoch": 1797542556,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "discovered_community",
+        "type": "community",
+        "title": "Хаусмарки, барельефы, арки. Архитектурный декор"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "69c5c033036131f4f2d0e511117d243457f744ecaeb528caf81a7dc4058a3b2b",
+      "original_text_utf8_bytes": 3152,
+      "original_text_codepoints": 1764,
+      "attachment_refs": [
+        {
+          "owner_id": -215868765,
+          "id": 457239596,
+          "type": "photo",
+          "date_epoch": 1797542555,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -215868765,
+          "id": 457239597,
+          "type": "photo",
+          "date_epoch": 1797542555,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -215868765,
+          "id": 457239598,
+          "type": "photo",
+          "date_epoch": 1797542555,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 5,
+      "native_key": {
+        "owner_id": 833241615,
+        "post_id": 48
+      },
+      "permalink": "https://vk.com/wall833241615_48",
+      "published_at_epoch": 1780949209,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Svetlana Gid"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [
+        {
+          "owner_id": 833241615,
+          "id": 456239066,
+          "type": "video",
+          "date_epoch": 1780949199,
+          "duration_seconds": 45
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 6,
+      "native_key": {
+        "owner_id": -220261025,
+        "post_id": 530
+      },
+      "permalink": "https://vk.com/wall-220261025_530",
+      "published_at_epoch": 1798705800,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "discovered_community",
+        "type": "community",
+        "title": "Форт 1 «Штайн» #fort1stein"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "7a169c62919b5eca7de41624cebefeb42147331b6ff3181973e4095acb6f316d",
+      "original_text_utf8_bytes": 1255,
+      "original_text_codepoints": 697,
+      "attachment_refs": [
+        {
+          "owner_id": -220261025,
+          "id": 457240071,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240072,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240073,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240074,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240075,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240076,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -220261025,
+          "id": 457240077,
+          "type": "photo",
+          "date_epoch": 1797789619,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 7,
+      "native_key": {
+        "owner_id": 896241201,
+        "post_id": 48
+      },
+      "permalink": "https://vk.com/wall896241201_48",
+      "published_at_epoch": 1798731373,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Ольга Петровна"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "344b3fc16c8afa1550fcef505c4957af7d247f17b56f176f567d009687f91940",
+      "original_text_utf8_bytes": 2604,
+      "original_text_codepoints": 1475,
+      "attachment_refs": [
+        {
+          "owner_id": 896241201,
+          "id": 457239202,
+          "type": "photo",
+          "date_epoch": 1798731264,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 896241201,
+          "id": 457239203,
+          "type": "photo",
+          "date_epoch": 1798731268,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 896241201,
+          "id": 457239204,
+          "type": "photo",
+          "date_epoch": 1798731268,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 896241201,
+          "id": 457239205,
+          "type": "photo",
+          "date_epoch": 1798731269,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 896241201,
+          "id": 457239206,
+          "type": "photo",
+          "date_epoch": 1798731270,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 896241201,
+          "id": 457239207,
+          "type": "photo",
+          "date_epoch": 1798731271,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 8,
+      "native_key": {
+        "owner_id": -222073295,
+        "post_id": 11386
+      },
+      "permalink": "https://vk.com/wall-222073295_11386",
+      "published_at_epoch": 1798707872,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Замок Нойхаузен"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [
+        {
+          "owner_id": -222073295,
+          "id": 456239690,
+          "type": "video",
+          "date_epoch": 1798707866,
+          "duration_seconds": 10
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 9,
+      "native_key": {
+        "owner_id": 37305,
+        "post_id": 1097
+      },
+      "permalink": "https://vk.com/wall37305_1097",
+      "published_at_epoch": 1798738931,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Дина Лях"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "7155368e5a3a3e9dd9d7fec3d87d33477ca5202eb8ec47619d47b0ec6f87b6f6",
+      "original_text_utf8_bytes": 972,
+      "original_text_codepoints": 539,
+      "attachment_refs": [
+        {
+          "owner_id": -107282077,
+          "id": 457240127,
+          "type": "photo",
+          "date_epoch": 1798738931,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 10,
+      "native_key": {
+        "owner_id": -222526942,
+        "post_id": 10253
+      },
+      "permalink": "https://vk.com/wall-222526942_10253",
+      "published_at_epoch": 1797526416,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Сибирячка на Балтике"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "f12bbccf3f819b564b5aa523710ffce947ad2b77e9f9aa5fdf7683fd23c62c5e",
+      "original_text_utf8_bytes": 739,
+      "original_text_codepoints": 414,
+      "attachment_refs": [
+        {
+          "owner_id": 7704488,
+          "id": 457265076,
+          "type": "photo",
+          "date_epoch": 1797510791,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265077,
+          "type": "photo",
+          "date_epoch": 1797511222,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265078,
+          "type": "photo",
+          "date_epoch": 1797511588,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265080,
+          "type": "photo",
+          "date_epoch": 1797511805,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265083,
+          "type": "photo",
+          "date_epoch": 1797512426,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265099,
+          "type": "photo",
+          "date_epoch": 1797525992,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265103,
+          "type": "photo",
+          "date_epoch": 1797526121,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265104,
+          "type": "photo",
+          "date_epoch": 1797526130,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265105,
+          "type": "photo",
+          "date_epoch": 1797526138,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 7704488,
+          "id": 457265106,
+          "type": "photo",
+          "date_epoch": 1797526146,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 11,
+      "native_key": {
+        "owner_id": 225151,
+        "post_id": 711
+      },
+      "permalink": "https://vk.com/wall225151_711",
+      "published_at_epoch": 1773433923,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Анна Перепёлкина"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [
+        {
+          "owner_id": 225151,
+          "id": 456239587,
+          "type": "video",
+          "date_epoch": 1773433911,
+          "duration_seconds": 56
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 12,
+      "native_key": {
+        "owner_id": -222537680,
+        "post_id": 363
+      },
+      "permalink": "https://vk.com/wall-222537680_363",
+      "published_at_epoch": 1796808439,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Турист Калининград"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [],
+      "copy_history_refs": [
+        {
+          "owner_id": -222537676,
+          "post_id": 27,
+          "permalink": "https://vk.com/wall-222537676_27",
+          "published_at_epoch": 1796808417,
+          "attachment_count": 3
+        }
+      ],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 13,
+      "native_key": {
+        "owner_id": 1185866,
+        "post_id": 2424
+      },
+      "permalink": "https://vk.com/wall1185866_2424",
+      "published_at_epoch": 1731140559,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Екатерина Машинская"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "9fc915178fe249b170f8bc29b8a2dca45e8d601b4247c75e3fa9b8a2ba849314",
+      "original_text_utf8_bytes": 162,
+      "original_text_codepoints": 89,
+      "attachment_refs": [
+        {
+          "owner_id": 1185866,
+          "id": 456239066,
+          "type": "video",
+          "date_epoch": 1731140416,
+          "duration_seconds": 98
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 14,
+      "native_key": {
+        "owner_id": -222684674,
+        "post_id": 2892
+      },
+      "permalink": "https://vk.com/wall-222684674_2892",
+      "published_at_epoch": 1798750558,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Вольные маршруты"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "483b14d501a898b9bbe817f5c70f94528b8599d101c61c29b80cdd20cd986dcf",
+      "original_text_utf8_bytes": 3807,
+      "original_text_codepoints": 2091,
+      "attachment_refs": [
+        {
+          "owner_id": -222684674,
+          "id": 457247352,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247347,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247351,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247346,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247353,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247354,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247349,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247348,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -222684674,
+          "id": 457247350,
+          "type": "photo",
+          "date_epoch": 1798750558,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 15,
+      "native_key": {
+        "owner_id": 1396522,
+        "post_id": 10415
+      },
+      "permalink": "https://vk.com/wall1396522_10415",
+      "published_at_epoch": 1798743050,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Татьяна Чугунова"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "a8e18b74345ae2e312bf974e3856606594e7da14d976f122f2a6aff0907d5b63",
+      "original_text_utf8_bytes": 2569,
+      "original_text_codepoints": 1456,
+      "attachment_refs": [
+        {
+          "owner_id": 1396522,
+          "id": 457242746,
+          "type": "photo",
+          "date_epoch": 1798742984,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 16,
+      "native_key": {
+        "owner_id": -222836872,
+        "post_id": 1034
+      },
+      "permalink": "https://vk.com/wall-222836872_1034",
+      "published_at_epoch": 1798732806,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "СТУДТУР | БФУ им. И. Канта"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "030353dd69c64d5e02a0019fb35dd080bc60b3677be511e91155c0aabac6cfed",
+      "original_text_utf8_bytes": 2566,
+      "original_text_codepoints": 1422,
+      "attachment_refs": [
+        {
+          "owner_id": -222836872,
+          "id": 456243018,
+          "type": "photo",
+          "date_epoch": 1798474905,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 17,
+      "native_key": {
+        "owner_id": 1883305,
+        "post_id": 3303
+      },
+      "permalink": "https://vk.com/wall1883305_3303",
+      "published_at_epoch": 1797086770,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Евгения Богомолова"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "bb317508d02de0242e722c2bd5f1ff070f9bfe703213808acde156f68fc4d0ac",
+      "original_text_utf8_bytes": 797,
+      "original_text_codepoints": 436,
+      "attachment_refs": [
+        {
+          "owner_id": 1883305,
+          "id": 457263751,
+          "type": "photo",
+          "date_epoch": 1797086655,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 18,
+      "native_key": {
+        "owner_id": -223215711,
+        "post_id": 831
+      },
+      "permalink": "https://vk.com/wall-223215711_831",
+      "published_at_epoch": 1798753873,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Тюльпановый Лес"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [
+        {
+          "owner_id": -223215711,
+          "id": 456239497,
+          "type": "video",
+          "date_epoch": 1798753803,
+          "duration_seconds": 146
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 19,
+      "native_key": {
+        "owner_id": 2059710,
+        "post_id": 4822
+      },
+      "permalink": "https://vk.com/wall2059710_4822",
+      "published_at_epoch": 1798628413,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Екатерина Костюгова"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "68bcee3f01ab918f4fbd1600dc7adc66716ad833c4448313a7e65b06d8ca3919",
+      "original_text_utf8_bytes": 425,
+      "original_text_codepoints": 234,
+      "attachment_refs": [
+        {
+          "owner_id": 2059710,
+          "id": 457249980,
+          "type": "photo",
+          "date_epoch": 1798628386,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 20,
+      "native_key": {
+        "owner_id": -223375606,
+        "post_id": 3479
+      },
+      "permalink": "https://vk.com/wall-223375606_3479",
+      "published_at_epoch": 1798021490,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_project",
+        "type": "community",
+        "title": "Живой Калининград с гидом Ольгой Рубцовой"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "26975a5d2390ec63b98b7d2e87a5d50b08d660329e773fa7ed2efef6cb753faf",
+      "original_text_utf8_bytes": 217,
+      "original_text_codepoints": 118,
+      "attachment_refs": [
+        {
+          "owner_id": 41501067,
+          "id": 457247090,
+          "type": "photo",
+          "date_epoch": 1798021481,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 21,
+      "native_key": {
+        "owner_id": 2515139,
+        "post_id": 6081
+      },
+      "permalink": "https://vk.com/wall2515139_6081",
+      "published_at_epoch": 1795169633,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Ирина Миронова"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [],
+      "copy_history_refs": [
+        {
+          "owner_id": -40329195,
+          "post_id": 1042,
+          "permalink": "https://vk.com/wall-40329195_1042",
+          "published_at_epoch": 1795164586,
+          "attachment_count": 1
+        }
+      ],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 22,
+      "native_key": {
+        "owner_id": -224363824,
+        "post_id": 165
+      },
+      "permalink": "https://vk.com/wall-224363824_165",
+      "published_at_epoch": 1798614957,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "ДВАЖДЫ РУССКИЙ"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "c40053fc21b1398f4610d8ca7a1005b0a5ce3573bf4d4e966175d65cdf36ba7d",
+      "original_text_utf8_bytes": 307,
+      "original_text_codepoints": 166,
+      "attachment_refs": [],
+      "copy_history_refs": [
+        {
+          "owner_id": -23419392,
+          "post_id": 6368232,
+          "permalink": "https://vk.com/wall-23419392_6368232",
+          "published_at_epoch": 1798471233,
+          "attachment_count": 6
+        }
+      ],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 23,
+      "native_key": {
+        "owner_id": 2731822,
+        "post_id": 394
+      },
+      "permalink": "https://vk.com/wall2731822_394",
+      "published_at_epoch": 1796933582,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Юрий Якушкин"
+      },
+      "source_disposition": "review",
+      "original_text_available": false,
+      "original_text_sha256": null,
+      "original_text_utf8_bytes": 0,
+      "original_text_codepoints": 0,
+      "attachment_refs": [
+        {
+          "owner_id": -20468573,
+          "id": 456239242,
+          "type": "video",
+          "date_epoch": 1796933256,
+          "duration_seconds": 18
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": false
+    },
+    {
+      "audit_index": 24,
+      "native_key": {
+        "owner_id": -224486371,
+        "post_id": 70
+      },
+      "permalink": "https://vk.com/wall-224486371_70",
+      "published_at_epoch": 1798396420,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_project",
+        "type": "community",
+        "title": "Людмила Ногина I Гид Калининград I Экскурсии"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "75108a2b95fc966a59193d199bba53e38e7cb2d224aea223ddf25b4b1f749809",
+      "original_text_utf8_bytes": 521,
+      "original_text_codepoints": 286,
+      "attachment_refs": [
+        {
+          "owner_id": -224486371,
+          "id": 457239554,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239557,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239552,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239553,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239558,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239555,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -224486371,
+          "id": 457239556,
+          "type": "photo",
+          "date_epoch": 1798396420,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 25,
+      "native_key": {
+        "owner_id": 3028347,
+        "post_id": 3933
+      },
+      "permalink": "https://vk.com/wall3028347_3933",
+      "published_at_epoch": 1768804475,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Ия Кочкадаева"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "8a59cd9b9293f3d25a920dcf976c86ce48ee5f808066c35d9f82a65c42aba3ed",
+      "original_text_utf8_bytes": 1395,
+      "original_text_codepoints": 778,
+      "attachment_refs": [
+        {
+          "owner_id": 3028347,
+          "id": 457249348,
+          "type": "photo",
+          "date_epoch": 1768804423,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249349,
+          "type": "photo",
+          "date_epoch": 1768804432,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249350,
+          "type": "photo",
+          "date_epoch": 1768804440,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249351,
+          "type": "photo",
+          "date_epoch": 1768804441,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249352,
+          "type": "photo",
+          "date_epoch": 1768804443,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249353,
+          "type": "photo",
+          "date_epoch": 1768804444,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": 3028347,
+          "id": 457249354,
+          "type": "photo",
+          "date_epoch": 1768804446,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 26,
+      "native_key": {
+        "owner_id": -224493080,
+        "post_id": 45
+      },
+      "permalink": "https://vk.com/wall-224493080_45",
+      "published_at_epoch": 1798544384,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "organization_with_tours",
+        "type": "community",
+        "title": "Экскурсии по Черняховску и востоку области"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "0ebb7dd298887e813af40292b1c90ee312781c1ebd8a1538e7bf57560d445b85",
+      "original_text_utf8_bytes": 440,
+      "original_text_codepoints": 245,
+      "attachment_refs": [
+        {
+          "owner_id": -243413105,
+          "id": 457239199,
+          "type": "photo",
+          "date_epoch": 1798544384,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    },
+    {
+      "audit_index": 27,
+      "native_key": {
+        "owner_id": 3090615,
+        "post_id": 6964
+      },
+      "permalink": "https://vk.com/wall3090615_6964",
+      "published_at_epoch": 1798718417,
+      "capture_timestamp": null,
+      "source": {
+        "kind": "guide_personal",
+        "type": "profile",
+        "title": "Виктория Корнева"
+      },
+      "source_disposition": "review",
+      "original_text_available": true,
+      "original_text_sha256": "76f6bf2b1b0aba3c7c28f3e1cade25c4eae5dfa784c45f799c54dbd9805764b7",
+      "original_text_utf8_bytes": 16126,
+      "original_text_codepoints": 9233,
+      "attachment_refs": [
+        {
+          "owner_id": -212557298,
+          "id": 457243870,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243868,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243866,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243867,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243869,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243871,
+          "type": "photo",
+          "date_epoch": 1798677236,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243522,
+          "type": "photo",
+          "date_epoch": 1787180269,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243711,
+          "type": "photo",
+          "date_epoch": 1794175479,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243875,
+          "type": "photo",
+          "date_epoch": 1798712993,
+          "duration_seconds": null
+        },
+        {
+          "owner_id": -212557298,
+          "id": 457243876,
+          "type": "photo",
+          "date_epoch": 1798712993,
+          "duration_seconds": null
+        }
+      ],
+      "copy_history_refs": [],
+      "media_unverified": true
+    }
+  ],
+  "caller_input_contracts": [
+    {
+      "caller": "OpenCode",
+      "input_parameter": "post.text",
+      "source_field": "audit.posts[i].original_text",
+      "contract_basis": "Existing Main post triage call accepts the same post mapping/text; downstream RKB screening path is conditional within OpenCode, not a gate for other callers.",
+      "runtime_attempts_in_this_manifest": 0
+    },
+    {
+      "caller": "Standard Gemini",
+      "input_parameter": "prompt",
+      "helper": "rkb_googleai_rkb_cli_tool_turn(client, prompt, *, model, ...)",
+      "source_field": "audit.posts[i].original_text",
+      "contract_basis": "Existing helper accepts a scalar prompt and wraps it as content; static helper/test evidence only.",
+      "runtime_attempts_in_this_manifest": 0
+    },
+    {
+      "caller": "Hosted Gemma",
+      "input_parameter": "prompt",
+      "helper": "rkb_googleai_rkb_cli_tool_turn(client, prompt, *, model, ...)",
+      "source_field": "audit.posts[i].original_text",
+      "contract_basis": "Same existing helper accepts scalar prompt; model is caller-selected. Static helper/test evidence only.",
+      "runtime_attempts_in_this_manifest": 0
+    },
+    {
+      "caller": "Gemini Live",
+      "input_parameter": "post_text",
+      "helper": "rkb_gemini_live_rkb_cli_screening(session, post_text)",
+      "source_field": "audit.posts[i].original_text",
+      "contract_basis": "Existing helper validates nonempty text and sends that exact text into an already-open session. Static helper/test evidence only.",
+      "runtime_attempts_in_this_manifest": 0
+    }
+  ],
+  "dataset_evidence": {
+    "dataset_slug": "zigomaro/rkb-pg-checkpoints",
+    "postgres_version": "postgres (PostgreSQL) 17.11 (Ubuntu 17.11-1.pgdg24.04+2)",
+    "postgres_read_only": true,
+    "tcp_disabled": true,
+    "database_mutations": 0,
+    "dataset_mutations": 0,
+    "sql_exit_code": 0,
+    "relation_inventory_count": 82,
+    "relation_names": [
+      "rkb_v4.active_revision",
+      "rkb_v4.applied_ops",
+      "rkb_v4.disagreement_case_versions",
+      "rkb_v4.disagreement_cases",
+      "rkb_v4.disagreement_conclusions",
+      "rkb_v4.disagreement_contributions",
+      "rkb_v4.disagreement_draft_publications",
+      "rkb_v4.disagreement_draft_versions",
+      "rkb_v4.disagreement_drafts",
+      "rkb_v4.disagreement_events",
+      "rkb_v4.disagreement_evidence",
+      "rkb_v4.disagreement_grants",
+      "rkb_v4.disagreement_receipts",
+      "rkb_v4.editorial_story_heads",
+      "rkb_v4.editorial_story_receipts",
+      "rkb_v4.editorial_story_search",
+      "rkb_v4.editorial_story_versions",
+      "rkb_v4.editorial_variant_heads",
+      "rkb_v4.editorial_variant_versions",
+      "rkb_v4.geo_links",
+      "rkb_v4.geo_links_latest",
+      "rkb_v4.geo_lookup_names",
+      "rkb_v4.geo_manifest_heads",
+      "rkb_v4.geo_manifest_items",
+      "rkb_v4.geo_manifest_receipts",
+      "rkb_v4.geo_poi_links",
+      "rkb_v4.passage_search",
+      "rkb_v4.read_frontier",
+      "rkb_v4.recovery_state",
+      "rkb_v4.revisions",
+      "rkb_v4.schema_migrations",
+      "rkb_v4.source_activation_candidates",
+      "rkb_v4.source_activation_materialized",
+      "rkb_v4.source_activation_vectors",
+      "rkb_v4.source_batch_prepared",
+      "rkb_v4.source_batch_publications",
+      "rkb_v4.source_batch_receipts",
+      "rkb_v4.source_batch_vectors",
+      "rkb_v4.source_catalog",
+      "rkb_v4.source_catalog_corrections",
+      "rkb_v4.source_entity_aliases",
+      "rkb_v4.source_entity_finding_links",
+      "rkb_v4.source_entity_ids",
+      "rkb_v4.source_entity_mentions",
+      "rkb_v4.source_entity_references",
+      "rkb_v4.source_entity_relations",
+      "rkb_v4.source_entity_representations",
+      "rkb_v4.source_event_dates",
+      "rkb_v4.source_graph_documents",
+      "rkb_v4.source_graph_receipts",
+      "rkb_v4.source_illustration_availability",
+      "rkb_v4.source_illustration_candidates",
+      "rkb_v4.source_illustration_origins",
+      "rkb_v4.source_illustrations",
+      "rkb_v4.source_image_origins",
+      "rkb_v4.source_import_origins",
+      "rkb_v4.source_manifests",
+      "rkb_v4.source_observations",
+      "rkb_v4.source_passage_provenance",
+      "rkb_v4.source_poi_hypotheses",
+      "rkb_v4.source_read_completions",
+      "rkb_v4.source_regions",
+      "rkb_v4.source_research_frontier",
+      "rkb_v4.source_stage_batches",
+      "rkb_v4.source_stage_candidates",
+      "rkb_v4.source_stage_pages",
+      "rkb_v4.source_stage_sessions",
+      "rkb_v4.source_story_pending",
+      "rkb_v4.source_visibility",
+      "rkb_v4.sources",
+      "rkb_v4.stories",
+      "rkb_v4.story_assertion_versions",
+      "rkb_v4.story_editor_grants",
+      "rkb_v4.story_embedding_fragments",
+      "rkb_v4.story_embedding_fragments_before_batches",
+      "rkb_v4.story_history_receipts",
+      "rkb_v4.story_reconciliation_cursor",
+      "rkb_v4.story_reconciliation_intents",
+      "rkb_v4.story_search",
+      "rkb_v4.story_variant_versions",
+      "rkb_v4.story_versions",
+      "rkb_v4.writer_generations"
+    ],
+    "vk_named_relations": [],
+    "direct_open_receipt_sha256": "adcabd5d23e7224383c5a6d926c2f11c26937ea259916aa8df50aecd9148efaa",
+    "cli_search_receipt_sha256": "a426b338c61654c0a7526515f571e43fe76b99be5a8b5de978a8a0f815ccf07b",
+    "cli_requests_sha256": "dabf184b8950555a34269bf9ee8e20f02b1c47402c3ab5c6725f608f1f049222",
+    "cli_responses_sha256": "3995552b74618d9f6b69e6bd62266f14f24bb1d28ab2496d55090f1e4719caec",
+    "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+    "query_count": 3,
+    "evidence_count": 9,
+    "query_invocation_ids": [
+      "867a2be2-020d-40ef-b0fa-baae7dc55e77",
+      "b9fd182b-1395-4f81-adfa-00f47964c487",
+      "455c89d2-829b-4f16-a6d9-aa7cbd098353"
+    ],
+    "returned_passages": [
+      {
+        "passage_id": "c44b4edc-c544-5fe9-9d42-ad578af43485",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 309, 317",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "ru"
+      },
+      {
+        "passage_id": "99720685-b3e5-5e5a-b5cc-4d2a3cf34bc6",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 86",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "ru"
+      },
+      {
+        "passage_id": "5b688153-dc90-56ab-8a18-281d7b911622",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 86",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "ru"
+      },
+      {
+        "passage_id": "4703c8c5-f106-52ca-8ac1-8d2e61feb8ed",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 318",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "de"
+      },
+      {
+        "passage_id": "c44b4edc-c544-5fe9-9d42-ad578af43485",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 309, 317",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "de"
+      },
+      {
+        "passage_id": "42825ce2-be54-506d-b48a-b194d0ab0f52",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 268, 269",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "de"
+      },
+      {
+        "passage_id": "92c5dc39-57da-5f78-b3cf-251b104aecaf",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 268",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "en"
+      },
+      {
+        "passage_id": "42825ce2-be54-506d-b48a-b194d0ab0f52",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 268, 269",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "en"
+      },
+      {
+        "passage_id": "e874a3ae-390f-5c6d-80df-35b4726df1f1",
+        "source_id": "3b415103-a921-4008-b5d6-b0d418b06588",
+        "locator": "pages 313",
+        "title": "Die Haupt- und Residenz-Stadt Königsberg in Preußen",
+        "query_language": "en"
+      }
+    ],
+    "search_status": "partial",
+    "result_incomplete": true,
+    "limitations": [
+      "bounded_candidate_fusion_unverified"
+    ],
+    "interpretation": "The actual returned passages are from the 1840 Karl Faber book Die Haupt- und Residenz-Stadt Königsberg in Preußen, not VK post bodies. The 83-name read-only relation inventory has no relation name containing vk/wall/monitor/post/comment/outbox. This is a bounded schema-name observation, not proof that no generic record stores a VK reference or body."
+  },
+  "sqlite_boundary": {
+    "output_bytes": 3194880,
+    "manifest_declared_sha256": "eb3cadf217afad69226e048939dbd5b2e36b92eef73da65201e1df697d16ee65",
+    "independent_sha256": "UNKNOWN_SECRET_PATH_DENIED",
+    "integrity_check": "NOT_RUN",
+    "direct_file_stat_status": "denied",
+    "direct_file_sha256_status": "denied",
+    "disposition": "Do not bypass the protected secret_path denial with Python, SQLite URI, alternate readers or another runtime."
+  },
+  "no_side_effects": {
+    "provider_calls": 0,
+    "provider_reservations": 0,
+    "vk_api_calls": 0,
+    "vk_writes": 0,
+    "notebook_edits": 0,
+    "kaggle_pushes": 0,
+    "kaggle_runs": 0,
+    "postgresql_sql_writes": 0,
+    "database_writes": 0,
+    "dataset_writes": 0,
+    "pr_or_deployment_changes": 0
+  }
+}
