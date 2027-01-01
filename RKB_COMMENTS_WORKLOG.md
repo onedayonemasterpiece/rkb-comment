@@ -9031,3 +9031,38 @@ No source/test/Notebook/registry/PR/ref mutation; no child Launcher dispatch; so
 - Follow-up to the dispatch reservation above. Exact Launcher job `b669be26-9b41-4d0c-a4e8-5b8c32290a0b`, request `rkb-fioo010-standard-gemini-main-20270101T2308Z-1745982b-r1`, transitioned from locally claimed queue to `status=sent`, `execution=started`, `model_status=started` at `2026-12-31T23:11:18.600Z`; chat `6b36e109-4640-83eb-ac2f-10ba502f1c10`, URL `https://chatgpt.com/c/6b36e109-4640-83eb-ac2f-10ba502f1c10`. This is confirmed delivery/model start, not a task claim.
 - Active-thread Slack search after parent claim `1798758562.146039` returned only the parent sponsor claim; no child `[TASK CLAIM RKB-FIOO-010]` was present at readback. Parent heartbeat Slack `1798758729.963099`. Registry row was re-read as `DISPATCHED` with the confirmed sent/model-start receipt (registry update commit `4a702dbb4777789dc57b176426e800e1748da3de`, latest blob `4dc571ab64fa47070c32b93858de576cee09a21c`). Do not promote to `IN_PROGRESS` until the child task claim exists.
 - No task source edit, Notebook edit, tests, provider reservation/send, Kaggle push/run, secret access, SQL/PostgreSQL/DB/Dataset/VK mutation has occurred in this window. Parent will relinquish FIOO; the child continues only within the exact saved selector and must preserve its 2 modified docs + 28 unique untracked artifacts.
+
+
+## 2027-01-01T00:15Z — RKB-MAIN-006 source-rate-limit fix merged and Main version 50 running
+
+Window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67`; lane `comments`; mode TASK; primary role Global Driver; temporary unheld role scopes PG Steward, FIOO and FQO are separately recorded in the active Slack thread. Active coordination: `C0C8RT9JB2P / 1798468236.395289`.
+
+### Product change and integration
+- Canonical repo `onedayonemasterpiece/rkb-comment`; exact base HEAD `9c287745b17da5253031714b3a0fd0b1d5ac960e`.
+- PR #19 `https://github.com/onedayonemasterpiece/rkb-comment/pull/19`, branch `chatgpt/rkb-main006-source-rate-limit-reconcile-20270101-r1`, candidate commit `834ccf35d041d56e79d3790b9ef570d0360a2ef4`; GitHub compare exactly one commit ahead / zero behind, two files only.
+- Merge completed normally at `2027-01-01T00:10:38Z`; merge commit and canonical main HEAD `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; GitHub reports signed/verified merge commit, parents `9c287745b17da5253031714b3a0fd0b1d5ac960e` and `834ccf35d041d56e79d3790b9ef570d0360a2ef4`. Merge operation `op_d06df8e4340f541cd2be9bd4`. PR #18 was closed superseded, comment posted; no force push or branch rewrite.
+- Changed exactly: `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_main_source_triage_provider_rate_limit.py`. Narrow behavior only: catch typed `TriageUnavailable(reason="provider_rate_limit")` at `run_opencode_source_triage`, map it to the existing conservative review response and existing model-usage alias. Unrelated typed exceptions still propagate. No retries, fallback, model rotation, controller/accounting change, schema, queues, flags, metrics, or UR-025 changes.
+- Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`; test SHA-256 `eb0d1dec71613effed25e8dc3ecc690d42345b47599d49e1938988666167ed28`. Serialized Notebook diff one source line replaced; cell 5 source +8 lines; test module 168 lines.
+
+### Verification receipts
+- Focused test on exact pushed candidate commit: operation `op_b03a1367a70bd0e5bd91e6ec`, `pytest -q tests/test_rkb_main_source_triage_provider_rate_limit.py`, exit 0, 4 passed in 0.86s.
+- Post-merge source verification: branch `chatgpt/rkb-main006-postmerge-verify-20270101-r1` from exact origin/main/merge HEAD `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; tracked workspace clean. Exact merged Notebook and regression hashes read back and equal candidate hashes.
+- Post-merge full suite: operation `op_d4d22b74a7bce4c6d11e1be4`, `pytest -q tests`, exit 0, 40 passed / 2 skipped in 5.95s. No failures.
+- `notebooks/main/kernel-metadata.json` SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed`; confirms target Main kernel `zigomaro/rkb-vk-comments-monitor` / id 154177798, `code_file=rkb-vk-comments-monitor.ipynb`, private=true, latest Dataset source by slug `zigomaro/rkb-pg-checkpoints` plus existing monitor key/secret/state sources. `notebooks/main` contains exactly metadata + notebook.
+
+### Main v50 push and status
+- Fresh same-kernel CLI status before launch: `KernelWorkerStatus.COMPLETE`; only then used official authenticated `kaggle kernels push -p /home/dev/.local/share/openai-codex-mcp/handoffs/src_db1ba46e5a3d4e0fd653abd2/worktree/notebooks/main` via `project=rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`.
+- CLI exit 0, stdout `Kernel version 50 successfully pushed`. Default push runs the notebook; `--no-run` was not specified. No numeric version gate or package/CLI upgrade was introduced.
+- Immediate status after push: `QUEUED`; later read: `RUNNING`. Last official status read in this Worklog update still reports `KernelWorkerStatus.RUNNING`. No runtime session ID/operation receipt yet returned by CLI.
+- Kaggle MCP separate `kernels.get` request denied (`Permission 'kernels.get' was denied`); no data returned and no additional action. This does not override the official CLI status.
+
+### Current state / next action
+- Code and tests merged; test suite green. Runtime outcome is not complete. `RKB-MAIN-006` remains `IN_PROGRESS` until version 50 reaches terminal and its exact outputs/checkpoint are read back.
+- Do not duplicate or cancel the current same-kernel operation. Next: read `kaggle kernels status zigomaro/rkb-vk-comments-monitor`; once terminal, collect only version-50 output and verify the inner `cycle_complete` / error status, SQLite file bytes+SHA and checkpoint, source attempts/decisions with the failing source `review`, a subsequent source still processed, wall acquisition/pages/posts/audit, backlog deltas and same-runtime read-only RKB CLI results. Provider COMPLETE alone is not inner product completion.
+- No VK writes, provider sends, paid inference, secret disclosure, SQL/DB/Dataset writes, Dataset mutation or deployment occurred. Main push/run itself was the only external side effect.
+
+### Role / workspace preservation
+- Global Driver holds Main integration and same-kernel run follow-up. PG Steward next reads same-run Dataset/RKB CLI evidence; FIOO sponsor retains FIOO-010 IN_PROGRESS and the stale writer reservation was explicitly released at Slack `1798761584.443809`; FQO preserves UR-025, waits for actual candidates and will not change filter without denominator-backed holdout.
+- FIOO-010 saved workspace `handoff:src_d1a1dbfc808de43ce87d514c`, branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`; 2 dirty docs + 28 untracked artifacts remain untouched; inactive process scan, not cleanup-safe.
+- Main-006 task handoff `handoff:src_db1ba46e5a3d4e0fd653abd2`. Postmerge verification branch `chatgpt/rkb-main006-postmerge-verify-20270101-r1` at `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; tracked tree clean. Unrelated untracked `rkb-vk-comments-monitor.ipynb` preserved at 423,549 bytes / SHA-256 `82eb687a4a050fe7ca36bb03b9b6be4d9218f7fdb46d9525f543af5dae42835c`.
+- Product acceptance FALSE; overall goal remains enabled and `goal_done=false`.
