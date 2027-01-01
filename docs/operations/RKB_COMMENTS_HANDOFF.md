@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-01T10:12Z — Main /58 terminal COMPLETE; outputs remain with assigned readback owner
+
+**Exact runtime-state correction.** During recurring goal window/job c2ce3a1a-0ec6-4d5e-8a67-5f6f83235b4b, the official DevCoveer Kaggle CLI, project rkb-comment, profile zigomaro, read `kernels status zigomaro/rkb-vk-comments-monitor/58`. The response was `KernelWorkerStatus.COMPLETE`, exit 0, timed_out=false. The status response supplied no operation/run ID and no event timestamp; those identifiers/timestamp remain UNKNOWN. This supersedes the earlier first override's /58 RUNNING statement only for terminal status.
+
+**Acceptance boundary / ownership.** This was one status read, not output or artifact acceptance. This task window did not call `kernels output`, read the SQLite file, inspect checkpoint bytes, or verify same-run OpenCode/PG/triage evidence. The PG Steward result at Slack `1798798418.234549` explicitly retained Main terminal output/checkpoint readback with the Global Driver. Preserve that boundary; do not infer that role from this task-lane status check or reassign it here. No second push/run/cancel and no provider/controller/secret/SQL/DB/Dataset/VK side effect occurred.
+
+**FIOO-015 source discriminator.** The current Main Notebook blob `f73ecad10c49a241b93d4467fb34ef4cb98d3b78` uses its existing conditional dependency installer but does not enforce the Live SDK floor or pin/materialize the accepted Live handler. The handler blob `3577d5661a8a479a4755b34ea1394644108c8a4e` imports the shared helper through `scripts.production`, whereas current materialization covers only the flat standard helper. The exact Stage-B implementation-path finding and safe boundary are recorded in FIOO-015 packet blob `78da54e7de85a7c4da86d97ddef6e6a8795b4866`; both existing FIOO-015 index views remain DRAFT in registry blob `36e23bd5eb2cf71c14a8fcb42127cbe13a2c8c0e`. No child or separate probe was created; controller admission and full modality/time billing remain UNKNOWN.
+
+**Window accounting.** No source/Notebook/test code changed; no test ran; no task-specific child dispatch, code/runtime implementation, PR, merge or deployment occurred. Only the existing FIOO-015 packet, registry evidence and this Handoff override were updated; Slack RESULT/HANDOFF is the durable chronological worklog. All preceding overrides remain below unchanged.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T10:10Z — FIOO call-site absence confirmed; Main /58 still RUNNING; no safe one-backend invocation
 
 **Window / role.** Recurring goal `rkb-comments`, lane `comments`, Launcher job `3bb73762-73e5-49b7-9dc7-a4cba0184dcc`. This window took FIOO only at active Slack thread START `1798797731.195349`; substantive FIOO heartbeat `1798798121.942679`; evidence-only CHANGE START `1798797943.828109`. No other role was taken. FIOO is relinquished at this result without successor; do not infer a handoff of Global Driver, PG Steward or FQO.
