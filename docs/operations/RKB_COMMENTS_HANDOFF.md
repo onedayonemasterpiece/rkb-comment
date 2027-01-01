@@ -1,4 +1,4 @@
-## CURRENT OVERRIDE — 2027-01-01T09:10Z — RKB-MAIN-010 embedded attribution drift READY; child queued, not started
+## CURRENT OVERRIDE — 2027-01-01T09:10Z — RKB-MAIN-010 embedded attribution drift READY; child model started, task claim pending
 
 **Latest recurring window:** comments lane, TASK mode, Launcher job/window 5f977034-2cdb-4ca1-8c88-80a5f575d46c. Canonical repository onedayonemasterpiece/rkb-comment@main. Global Driver only; role claim Slack 1798793178.039309, substantial scope/change-start Slack 1798794174.071529, heartbeat Slack 1798794451.746869, RESULT/HANDOFF Slack 1798794637.850969, explicit Global Driver release Slack 1798794643.548059. No successor. Child is a task executor only and has not yet posted its own task claim.
 
