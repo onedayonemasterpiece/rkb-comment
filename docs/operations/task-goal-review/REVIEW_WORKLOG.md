@@ -6092,3 +6092,11 @@ For two newly terminal/reviewable windows: PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0
 No parent Goal, task-goal lane/interval/device/enabled/run_count/completion state, product task, registry, product plan, task packet, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQL or coordination infrastructure was modified by this review. For the two UNVERIFIED task-goal windows, side effects and safety/ownership guardrails remain UNKNOWN. Review overhead and any displacement of task-goal execution remain UNKNOWN; the authorized target-only activity view does not measure review-job work reliably.
 
 **Single intervention path: TEST.** Advance SIG-018's discriminating closeout test: for the next naturally completed exact-related_id task-goal windows, reconcile each Launcher terminal against a task-specific RESULT/HANDOFF in this same thread and canonical artifact/readback. A further absence strengthens the recurrence but does not identify root cause; only permitted evidence that distinguishes execution omission from delivery/surface failure can justify a process or instruction change. Keep H3 at 1/3 windows and 0/3 exposures, H2 at 0/3 paired candidates, and H1 retained independently.
+
+
+### Review persistence receipt — Entry 0087 — 2027-01-01
+
+- `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md` Entry 0087 addendum: commit `052ad1f761c97cadc5b390597998138a0772bb23`; verified resulting blob `cda27f649a83852cc6ba87974ee79ad589061412`.
+- `REVIEW_WORKLOG.md` Entry 0087 append: commit `197191528bc8d0d9480d691954b1bc35aca298ff`; initial resulting blob `ce3fd79459d6fd65c5a73e92d6d24efd04e976f9`. This receipt is appended in a follow-on commit.
+- `README.md` unchanged; blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- Both changed review documents were fetched back from canonical `main`; Entry 0087 content was present. No product path, parent Goal, or task-executor prompt was changed.
