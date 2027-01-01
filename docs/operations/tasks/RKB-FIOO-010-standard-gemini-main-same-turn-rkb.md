@@ -1,3 +1,17 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — shared parameterized Google caller, paired model validation
+
+This task owns the one RKB Google GenerateContent caller implementation consumed by both standard Gemini and Google Gemma. Use the already materialized `build_rkb_google_ai_client` and the existing shared GoogleAIClient; pass the exact configured `model_id` as a parameter. Reuse the same native RKB handler, provider-neutral CLI, SecretsProvider and RKB-FIOO-019 shared limits/controller path. Do not create a second Gemma client, transport, handler, controller, limiter, model-specific queue or duplicate accounting implementation.
+
+FIOO-010 remains the independent standard-Gemini acceptance. FIOO-011 remains the independent Google-Gemma acceptance and consumes this shared caller; it does not own another implementation. Their results must not be conflated.
+
+When both model cases and their ordinary shared admission policy are ready, validate both in one changed Main revision and one Main Kaggle run. The same-original paired comparison is lab-only and belongs to the preliminary paired stage in EXP-002: use one SHA-pinned genuine source-native original, invoke Gemini and Gemma independently, and capture distinct model IDs, request/turn IDs, native function-call IDs, CLI invocation IDs, controller accounting, results and passage provenance. The two results can independently satisfy the FIOO-010 and FIOO-011 runtime criteria from that one same-run readback; this does not close the full 30–50-post EXP-002 benchmark.
+
+Debug the common request/handler/CLI/controller path and both model responses together. After a demonstrated defect, make one coherent tested correction and re-run all unresolved Google model cases in one paired run. Do not create one Main launch per model, repeat valid calls, or promote production same-post fan-out. Production remains one selected backend per post.
+
+The existing no-paid-inference constraint is unchanged. Both model IDs use the existing ordinary shared admission authority. No provider send is allowed while zero-cost eligibility remains UNKNOWN; do not infer it from `reserve_ok`, quota or alias and do not add a second local gate.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-01T15:23:47Z — no owner escalation; shared admission remains the only eligibility authority
 
 This override supersedes the 2027-01-01T10:55Z section's description of zero-cost proof as an "owner-controlled billing/access fact" and its proposed alias → project → tier mapping request. The owner has delegated planning/deblocking and explicitly prohibits technical-fact, evidence or routine-approval requests to the owner. Slack message `1798816533.100509` ("OWNER INPUT REQUIRED") is superseded; no owner response is requested, and no follow-up or forwarding is authorized.
