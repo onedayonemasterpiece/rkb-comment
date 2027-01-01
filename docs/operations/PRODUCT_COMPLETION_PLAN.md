@@ -1,3 +1,13 @@
+## CURRENT OWNER CORRECTION — 2027-01-02 — shared limits ALLOW/DENY is the sole Gemini/Gemma send gate
+
+For standard Gemini and Google Gemma, the existing shared cross-project limits framework is the sole admission authority. This supersedes every lower/historical statement in this plan or its task packets that requires a separate zero-cost entitlement, free-tier, billing-project, alias/project mapping, price field, additional controller receipt, owner approval, or policy investigation after the framework response.
+
+The normal RKB GoogleAIClient GenerateContent call owns exactly one ordinary reserve/admission → mark-sent → provider request → usage/finalize sequence. If that ordinary framework admission returns ALLOW (ReserveResult.ok=true, represented in the existing receipt/event stream as google_ai.reserve_ok), proceed with that exact request. If it returns DENY/LIMIT, do not send; preserve the controller's rejection and let the existing router handle only a definitive pre-send denial. Do not perform a second/manual preflight reservation, speculative probe, local cost check, alias rotation, direct-key path, or retry of an uncertain send.
+
+The absence of a separate price, free_tier, billing_project, or zero_cost field in ReserveResult is not a blocker and must not be turned into another dependency. Do not infer price from a key alias or model name; use the shared framework's configured ALLOW/DENY decision as owner-directed policy. The no-paid-inference constraint remains in force through this existing authority. Source-code work, mock tests, caller wiring, and other no-send validation are allowed before a provider request; a real provider request occurs only as part of an ordinary value-bearing Main turn after ALLOW. Gemini Live remains explicitly outside this standard GenerateContent admission path.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-01 — Google caller reuse and owner-visible funnel metrics
 
 Standard Gemini and Google Gemma use one parameterized RKB Google GenerateContent caller. Their model IDs and acceptance evidence remain separate, but the code path, native RKB handler, CLI and common limits/controller integration are shared. FIOO-010 owns the shared caller implementation and Gemini result; FIOO-011 consumes it for the Google Gemma model-specific result. When both cases are eligible, validate them in one changed Main revision/run; same-original pairing is laboratory-only under the preliminary stage in EXP-002. Do not create a separate "Google Gemma" implementation or a Kaggle run per model. The legacy FIOO-011 Problem Key is retained only for continuity.
