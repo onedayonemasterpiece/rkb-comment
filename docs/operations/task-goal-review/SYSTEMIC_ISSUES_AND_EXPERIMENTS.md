@@ -2128,3 +2128,34 @@ The latest saved `rkb-comments-tasks` prompt owner revision is 27,975 characters
 - H1 / ORG-001 remains PENDING / INCONCLUSIVE at **2/3** qualifying exposures; these four windows show neither a qualifying third exposure nor a counterexample. No prompt edit or reversion.
 
 **Canonical context:** main HEAD at the start of this review was `87469f32f089cd2d14a9791a7a3b4861686bb6e6`; current product architecture marks INT-001 SUPERSEDED and routes through independent caller acceptance → RKB-INFER-001. The four unverified windows cannot establish which current candidate set they saw or whether any candidate passed both gates.
+
+
+## 2027-01-01T19:41Z review addendum — SIG-018 recurrence and two attributable H2 decisions
+
+### SIG-018 — two of four newly terminal windows remain unverified
+
+**Assessment:** suspected systemic evidence-closeout signal; causal attribution remains unresolved. No executor-prompt edit.
+
+The prior worklog baseline (Entry 0094) recorded 27 missing canonical task-result/readback windows out of 35 completed reviewable windows. Four additional exact-related_id task-goal jobs became terminal in this observation: `b37e9ec6-2fba-4fc4-a049-982173bd5fd2`, `483235c0-81d2-4f38-8603-6af7cde8f201`, `8535a192-02f4-449c-b1e5-d81081387a2b`, and `a4d06e8a-10f5-4e5c-b482-e23db26f3a4d`.
+
+- The first two remain **UNVERIFIED**: neither exact job ID appears in the current canonical task registry or any task packet identified from permitted evidence; the authorized review-thread read after watermark `1798827683.931469` returned no new replies. No task ID, decision/result, source artifact, operation receipt or canonical readback could be attributed. This does not prove that no underlying work occurred.
+- `8535a192-02f4-449c-b1e5-d81081387a2b` is attributable to `RKB-FIOO-010`. Its current packet readback (blob `44e54f875560ac8095b2d397faabb58911bc1fea`) preserves the exact task-window ID, source blobs `dba3f62b5441fefd5b61a6a83a2139daf1c61472`, `7d54d8a01ff49861bab333bf1274ba492b2c82de`, and `f0781481b1729486dce87027838597778367cb5b`, and evidence commit `bb0a2fbc32176e9ff9dee8efe407cd0c47441088`. The source inspection establishes that the RKB-facing reservation contract exposes quota/atomic metadata but no non-secret project, billing-tier, price or zero-cost eligibility proof. It therefore changes the next action: obtain an already-authorized non-secret controller policy/version readback; keep external controller policy UNKNOWN and do not send. This is **EVIDENCE_ADVANCE**, not code, provider, runtime or product acceptance.
+- `a4d06e8a-10f5-4e5c-b482-e23db26f3a4d` is attributable to `RKB-FIOO-020`. Its current task packet (blob `daeaed2b227e3a9eafdebaf344b0cf4f23b91122`) and registry readback preserve the Class A selector decision, request `rkb-fioo020-20270101T1936Z-a4d06e8a`, exact child job `136d5348-367e-4c2f-9810-f0cc03054558`, and its one exact status result `queued / execution=not_started`. No child claim, source edit, test or implementation result is recorded. This is **HANDOFF_ONLY**, not a product advance.
+- The allowed review-thread read remained empty after the watermark. These two attributable packet records cite task-activity in a different Slack root; this review did not read that other root. The absent reply in the authorized review root is therefore kept distinct from the independently read-back canonical packet evidence.
+
+Two new UNVERIFIED outcomes added to the previous 27/35 recurrence; the other two have attributable canonical records. Updated recurrence: **29/39**. This is an evidence-coverage rate, not proof of absent execution or a safety violation. Root cause remains UNKNOWN among execution-side omission, Slack-result delivery/thread routing, and the permitted evidence-surface boundary. The saved executor prompt already contains a task-specific RESULT/HANDOFF requirement; no deterministic missing instruction has been established.
+
+### ORG-002 / H2 owner-requested follow-on — two attributable decisions, no paired executable candidates
+
+The original ORG-002 3/3 experiment remains **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES** and is not reopened. The separate owner-requested follow-on remains **INCONCLUSIVE**.
+
+- The FIOO-010 source-contract decision in job `8535a192-02f4-449c-b1e5-d81081387a2b` is one attributable Class C decision. Its result narrows the RKB-side evidence gap but does not show a second materially different candidate that also passed ownership and immediate-executability.
+- The FIOO-020 decision in job `a4d06e8a-10f5-4e5c-b482-e23db26f3a4d` is one attributable Class A selection. The packet reconstructs the root/implementation action and competing branches: OPS-002 had a fresh task owner; MAIN-006/MAIN-010/SCREEN-001 were constrained by the serialized Main Notebook writer; MAIN-008/MAIN-012 were VERIFY without new discriminating evidence; SCREEN-002 retained its protected SQLite boundary; FIOO-010/015/019 remained at separately evidenced prerequisites. No materially different alternative is shown to have passed both existing gates. The child dispatch remained queued/not_started and did not demonstrate downstream unlock.
+- The follow-on's attributable decision-observation counter advances from **85 to 87**. Qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution executable roots remain **0**; product gates removed and downstream tasks newly READY remain **0**. The requested historical cases `881530ec-e876-49fb-ba12-84b5d3621498` (INCONCLUSIVE on incomplete decision-time alternatives) and `5ae233d4-61a2-4208-9016-8a378771e606` (counterargument-dominated provisionally because of the fresh METRIC-001 writer and unresolved runtime/input gate) remain as previously reconciled, not rescored.
+- Current main supersedes `RKB-INT-001`; it is not an active dependency. The current FIOO-020 candidate is an actual implementation branch, but this sample still supplies no second safe, independently executable candidate at the same decision point. No Pareto/value-density wording or selector patch is justified.
+
+### H1 / ORG-001
+
+H1 remains **PENDING / INCONCLUSIVE at 2/3 qualifying exposures**. None of the four new windows establishes an already-RUNNING external operation plus an independent sibling passing both gates and a verified same-window pivot, nor a counterexample. No second H1 edit or reversion.
+
+**Single intervention path: TEST.** Continue the SIG-018 evidence-closeout discriminator on naturally terminal exact-related_id task-goal jobs. At the next review, distinguish task-specific RESULT/HANDOFF presence in the authorized review thread from canonical packet/registry readback; only count a window UNVERIFIED when neither a task-attributable result nor canonical evidence can be recovered through allowed sources. Do not add a redundant prompt clause. Keep H1 and H2 counters separate.
