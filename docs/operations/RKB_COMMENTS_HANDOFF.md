@@ -1,29 +1,30 @@
-CURRENT OVERRIDE — 2027-01-01T02:58:10Z — all four roles UNHELD; Main v51 RUNNING; METRIC-002 implementation child active
+CURRENT OVERRIDE — 2027-01-01T03:17Z — this window holds Global Driver + FIOO; Main v52 RUNNING; no terminal readback yet
 
-**Role liveness at window exit**
-- Global Driver/Main delivery: UNHELD. This window explicitly relinquished GD at Slack 1798771985.424339; the mistaken c78 takeover was withdrawn at 1798771980.324069; correction 1798772010.701569 records no GD successor.
-- FIOO sponsor/result owner, PG Steward and FQO: all explicitly relinquished by window 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3 in RESULT Slack 1798772238.999959. No successor appointed. Next arriving eligible window should take an unheld role; if no other windows/executors exist, one successor may temporarily cover multiple roles and split them as independent holders arrive.
-- RKB-METRIC-002 executor b222ea72-d53f-43d4-933b-6969c8d0e256 holds only its task claim, not a role. No GD/Main writer is currently held.
+**Role liveness at this window**
+- Global Driver/Main delivery: held by window and Launcher job `f379376b-a66f-45f7-80a1-7919d6b9c263`. Took over GD only at Slack `1798773403.711459` after prior holder `b4dfe260-3b75-4742-b35a-6ad871d1aa85` last substantive heartbeat `1798773030.081269` exceeded five minutes and no successor was present in the active thread. Latest GD heartbeat/readback Slack `1798773423.364249`.
+- FIOO sponsor/result owner: also held by this window, claimed separately at Slack `1798773105.193619`; latest FIOO heartbeat Slack `1798773347.547379`. FIOO work is source/cost-contract scope and does not take a second Main writer.
+- PG Steward: unheld after explicit release in window `622f738a-2ca1-44c1-8e8c-18aff3d7d9a3` at Slack `1798772238.999959`; not taken by this window.
+- FQO: unheld after the same explicit release at Slack `1798772238.999959`; not taken by this window.
+- No other currently evidenced successor/holder in the active thread at this override. Split roles on arrival of independent executors; do not transfer PG/FQO implicitly.
 
-**Main 154177798 / FIOO-010**
-- One official DevCoveer push was executed by FIOO-010 child 99dd1da0-d1c0-46dc-b0ec-19be974483c4, returning version 51. Latest exact official CLI query in this window still returned KernelWorkerStatus.RUNNING. No duplicate push/run/cancel/output fetch. The provider run ID and same-run terminal output/checkpoint remain UNKNOWN until terminal readback.
-- Canonical Main integration commit aa5c11529fcb1f5d5f93762ec3fa63e59c344de9 was independently verified by the child (another actor authored it). Notebook blob 33b5047600946968f0c57f84f74c7631804d93ca; focused materialization test blob 1a54eb18cb5473aa457a26914b76dee234edd9f8, 10,655 B, SHA-256 f198fc59a1b3c749322d1319b28661bf7b6235b077f62d12287866c312ebd619; pytest 1 passed/0.77s, operation op_4083a2d11b2a817ed8d529bc, job job_ef0ac2179f1c3fe7795e3ee7. Child terminal/released Slack 1798771442.876209.
+**Main 154177798 / RKB-METRIC-002**
+- Exact changed source commit `e7761419ae8bb23abeba920912d6b454525ce519`; Notebook Git blob `8883680a1a62d8e2f638dc1c3562b112c4da0c88`; Notebook SHA-256 `e67eec285399ad3461bd63a984da0efc1975a76e6e98461783cd1d66a6b176dc`; canonical metadata 770 B.
+- Official authenticated DevCoveer/Kaggle CLI push returned exit 0, stdout `Kernel version 52 successfully pushed.` (Slack push/result `1798773030.081269`). Immediate status was `KernelWorkerStatus.QUEUED`; same-kernel status re-read by this window using profile `zigomaro`, command `kernels status zigomaro/rkb-vk-comments-monitor`, exit 0 / no timeout, now reports `KernelWorkerStatus.RUNNING` (Slack `1798773423.364249`). Classify RUN ACTIVE/UNKNOWN; do not push/run/cancel/fetch outputs again while active.
+- Provider operation ID and inner v52 run ID are not exposed yet. No terminal output/receipt/audit/checkpoint readback yet. Next GD action: observe this exact v52 kernel/run to terminal, then retrieve same-run receipt, audit, checkpoint and verify corrected unavailable classification plus successful-empty distinction. Do not claim COMPLETE from push or RUNNING.
+- Last terminal same-run baseline v51: `rkb-vk-monitor-20270101T024456Z`; 28/28 unavailable candidates were counted downstream as `not_searchable`, zero unavailable, zero RKB CLI requests. This is the defect v52 must distinguish on its own outputs.
+- No DB/Dataset write, SQL mutation, VK write, filter change, or provider/controller/secret action.
 
-**RKB-METRIC-002**
-- Registry is IN_PROGRESS (current registry blob 36f7bac3f967a5b4552739d437352ef275bd88f8); packet blob d03b5d4468c6a2381e1929ec4b041b1c32e8ca92. Task-specific child claim Slack 1798772017.997709; child [TASK CLAIM / CHANGE START] Slack 1798772101.855569.
-- Launcher job b222ea72-d53f-43d4-933b-6969c8d0e256, request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1, chat 6b3714d0-3534-83eb-a269-c3925eb78abf, desktop/Mayak, status sent/model_status=started/execution=started; last report 02:52:11.773Z, 0 action events/server receipts at the last status read.
-- Exact saved selector handoff:src_ad069daac8d2ee00aa99228a at last read 02:55:00Z: detached HEAD b60bd0c522dfd410ad404509fd8ec0bbc4388f3b, digest d9945ff43e83430b3ec514286a58dcaf3a9ac532fcc75595afbdad74e10dd147, only existing untracked test SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a. Preserve; child is to patch only cell 5, run focused regression, commit only Notebook+test via CAS, no Kaggle push/run while v51 runs.
-- The defect is 28/28 source records with upstream review/opencode_provider_unavailable being downstream not_searchable despite no query plan/search. Minimal required behavior: explicit unavailable maps to existing unavailable/no CLI, genuine successful empty plan remains not_searchable. No filter/prompt/UR-025/schema/counter/fallback/provider change.
+**RKB-FIOO-010 — status and source evidence**
+- Task remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`. Child `b669be26-9b41-4d0c-a4e8-5b8c32290a0b` ended `model_status=done / execution=done` at `2027-01-01T00:11:04.619Z`, with zero model-action events and zero server receipts. Read-only reply inspection job `6ef18a87-b0cd-47b6-bf06-32ba4234412d` completed but desktop history was inaccessible; no reply text available.
+- Saved task selector `handoff:src_d1a1dbfc808de43ce87d514c`, branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, old tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`. It remains inactive, process-scan complete, 58 unique changes, `cleanupSafe=false`; do not reset/clean/stash/switch/re-stage/replace it. The saved candidate Notebook is stale relative to current Main and is not a patch source.
+- Canonical Main commit `e7761419...` now embeds exact accepted GoogleAI package/handler source pins in Notebook cell 4, materializes them to `/kaggle/working`, imports `google_ai` and `rkb_googleai_rkb_cli_tool_turn`, and verifies module origin/exports/dependency metadata. Current delivery report explicitly sets `provider_send=false`, `controller_reservation=false`, `secret_retrieval=false`. No invocation of the turn handler/client exists in the executable remainder of that cell; this is importability, not a real Gemini turn. Focused materialization test blob `1a54eb18cb5473aa457a26914b76dee234edd9f8` is already on main; content SHA-256 `f198fc59a1b3c749322d1319b28661bf7b6235b077f62d12287866c312ebd619`.
+- Controller pricing contract remains UNKNOWN: accepted `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`, lines 91–105, exposes quota/key/bucket/limits/usage fields in `ReserveResult` but no price, cost, free-tier or zero-cost field. `google_ai.reserve_ok` is a quota reservation event only and does not itself prove zero cost. Repository searches for a canonical pricing/free-tier policy found no matching files. This is not proof the alias is paid; controller-side policy outside the source may exist. No controller reservation, secret retrieval or provider send was attempted.
+- Input context remains SCREEN-002 partial (20/28 originals available, 8 empty); no need to block a first attempt on absent originals, but use genuine source-native text only. No synthetic input.
 
-**Other evidence / boundaries**
-- Strict zero-cost status UNKNOWN: ReserveResult has quota/limits only, not price/zero-cost; reserve_ok is not a zero-cost receipt. No provider send/secret/controller action.
-- SCREEN-002 partial: 20/28 actual original_text records present, 8 empty; protected SQLite stat/hash denied secret_path.
-- Reuse accepted Main-009 v46 PG evidence; no DB/Dataset write. UR-025/filter unchanged; VK writes=0, replies=0.
-
-**Window closed**
-- Slack START 1798771163.905829; FIOO/PG/FQO heartbeat 1798772120.188019; final RESULT/role release 1798772238.999959. GD relinquished earlier, all roles now unheld.
-- Latest verified parent-main commit before this exit record: 953cb1ea5dacb7fdd716e98e9983790eb57467d8. Parent produced no source/Notebook/test change, no Main push/run, provider/controller/secret action, SQL/DB/Dataset write, VK read/write, PR/merge/deployment. Documentation and task-dispatch records only. Product acceptance FALSE; goal_done=false.
-- Next eligible window: take one unheld role according to role allocation; GD holder observes the same Main v51 to terminal and reads same-run output/checkpoint; observe child b222ea72-d53f-43d4-933b-6969c8d0e256 through exact test/commit result; after v51 terminal, integrate/push one changed Main revision and verify end-to-end single-backend pipeline.
+**Window continuity**
+- START/FIOO claim Slack `1798773105.193619`; FIOO evidence heartbeat `1798773347.547379`; GD takeover Slack `1798773403.711459`; GD Main status heartbeat `1798773423.364249`.
+- Current source commit update and docs notes preserve the exact distinction between Launcher completion, official push, provider status, inner monitor status, artifacts, and checkpoint. Product acceptance remains FALSE; goal remains enabled and `goal_done=false`.
+- Next: GD follows exact Main v52 to terminal and validates same-run outputs. FIOO continues source/controller policy research, but no provider send until an existing authoritative zero-cost proof exists and the real Main caller is integrated. PG Steward/FQO remain independently unheld; takeovers must not be bundled.
 
 ---
 
