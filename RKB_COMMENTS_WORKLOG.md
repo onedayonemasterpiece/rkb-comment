@@ -9477,3 +9477,43 @@ Slack task release RKB-SCREEN-002: 1798764745.647159. Global Driver relinquish w
 - Classification: current supported evidence cannot prove live alias/model billing entitlement or zero-cost eligibility. This remains budget-policy UNKNOWN, not proof that the alias is paid. No controller reservation, provider request, secret retrieval, direct-key path, new controller/endpoint/limiter, local price gate, SQL/DB/Dataset write, or VK action. Existing FIOO-010 task and exact old selector remain unchanged; no selector cleanup/re-stage.
 - No production source/Notebook/test change in this window. Devserver-simplicity skill was read before any possible edit/prompt; no code work was justified. PostgreSQL/SQL remains read-only, VK writes=0, UR-025 unchanged. Product acceptance FALSE; `goal_done=false`.
 - Next action: observe the exact Main v52 operation to terminal; then read its own same-run receipt/audit/checkpoint and verify both METRIC-002 classification and the exact MAIN-006 typed source error where present. FIOO-010 remains no-send until an already-authorized controller-owned redacted policy surface proves zero-cost for the exact provider/model/alias; do not create an endpoint or use a quota-only reserve as billing proof.
+
+
+---
+
+## 2027-01-01 03:39Z — RKB-METRIC-002 accepted on Main v52 (recurring comments window)
+
+**Рабочий результат окна:** закрыт подтверждённый raw-to-emitted дефект классификации RKB-METRIC-002 на реальном Main v52; общий comments pipeline остаётся не принят. Window/Launcher job: `019c4995-cb68-4bfe-824d-d2b25d2cd1f8`. Mode TASK. Global Driver only; role takeover Slack `1798774614.658659`; FIOO, PG Steward and FQO не принимались.
+
+**Canonical source and regression**
+- Repo `onedayonemasterpiece/rkb-comment@main`; current main HEAD at readback `318468cc9d3af810a1136d5eed77c54014159cc9`.
+- Integrated commit `e7761419ae8bb23abeba920912d6b454525ce519`, exactly two changed paths: Main Notebook and `tests/test_rkb_main_provider_unavailable_classification.py`.
+- Notebook blob `8883680a1a62d8e2f638dc1c3562b112c4da0c88`, SHA-256 `e67eec285399ad3461bd63a984da0efc1975a76e6e98461783cd1d66a6b176dc`; kernel metadata blob `53a7b54cf95bded8094f6bab4b4aa70cfc6bc122`.
+- Test blob `7f01dcfa249a357861f56dc089baa4836191d78a`, 4,508 B, SHA-256 `1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a`. Focused pytest PASS: 1 passed / 0.16s; operation `op_671d4e7f4d57f704ab65faab`, job `job_1cb22761694f73ab186ecf46`. Test asserts explicit upstream provider-unavailable→existing unavailable; successful completed empty plan→existing not_searchable; both existing cell-6 status counters; and no CLI invocation for either branch.
+- The scoped production change in cell 5 is two lines: explicit `opencode_provider_unavailable` returns the existing `unavailable` state with the same reason before the generic empty-query branch. No other filter, prompt, counter, schema or runtime mechanism was added.
+
+**Main v52 official operation and exact same-run readback**
+- Push of the changed Notebook to `zigomaro/rkb-vk-comments-monitor`, Main kernel `154177798`, returned exit 0 and version 52 at Slack `1798773030.081269`.
+- Official authenticated status check at 2027-01-01T03:36:20Z returned `KernelWorkerStatus.COMPLETE`, exit 0, no timeout.
+- Inner run `rkb-vk-monitor-20270101T031448Z`; run receipt status `complete`, created `2027-01-01T03:29:21.965731Z`.
+- Exact readback files and SHA-256:
+  - `run-receipt.json`: 30,965 B, `409d07e6b819a5e2eb54a4e3e7d0b3b6907b1f2140ed302faf152163ecc1eb61`.
+  - `triage-audit.json`: 149,013 B, `0b692c359b7b9834cecd609f5602bc8fc5b88f48fb1a4ac345370ba3fe29defc`.
+  - `checkpoint-integrity.json`: 396 B, `9058aff1d23455b8d535d1e9547ac0d9e25b54751f42b7c138ad633c2e00b411`.
+  - `rkb-vk-comments-monitor.log`: 27,119 B, `1f5d22ec510fe06d9368670224a56092a87b443ec986ccb269f87fc3ac2ab930`.
+  - All four project file SHA reads report `changed_during_read=false`. Output selection deliberately excluded `vk-monitor.sqlite3`.
+- Audit contains 28 post records. All 28 are top-level `review / opencode_provider_unavailable` and downstream `unavailable / opencode_provider_unavailable`. Thus none of the provider-unavailable posts is now mislabeled as `not_searchable`. The live sample does not contain a successful empty-plan case; that complementary branch is accepted from the focused test only.
+- Same-run stage facts: 28 wall pages; 28 new posts; errors 0; 20 source samples (2 include, 15 review, 3 exclude); candidate_count 0. Log explicitly says no VK comments or posts were sent. VK writes 0.
+- Checkpoint-integrity manifest declares output SQLite 3,194,880 B / SHA-256 `9cf7abfbd053af209d97cbc5e42a51480244127f1e64dacd93407b17197483a3` and restored input 2,936,832 B / SHA-256 `2025075c7920a3027338a08b0d78cbf3ecbd3219bd32bd64cf3dd134360957bd`. Raw SQLite was not retrieved or independently hashed; existing `secret_path` restriction remains in force. Manifest hash is not claimed as independent file-byte verification.
+- Dataset/PG stage used attached Dataset `zigomaro/rkb-pg-checkpoints`; PostgreSQL 17.11 read-only, TCP disabled, 83 SQL inventory lines; 3 correlated RU/DE/EN shared CLI requests; 9 source-scoped passages; SQL exit 0; DB and Dataset mutations 0. Broader retrieval result remains partial with `bounded_candidate_fusion_unverified`.
+- Same-run native OpenCode tool turn passed: invocation `97cd2eed-83ba-41fd-9bbe-34b6ec5ea68b`, passage `c44b4edc-c544-5fe9-9d42-ad578af43485`, source `3b415103-a921-4008-b5d6-b0d418b06588`, Karl Faber's 1840 `Die Haupt- und Residenz-Stadt Königsberg in Preußen`, printed pages 309 and 317.
+- Google AI package/handler was imported/materialized, but its same-run record shows `controller_reservation=false`, `provider_send=false`, `secret_retrieval=false`. No Gemini/Gemma/Live provider turn was made; no zero-cost policy was proven.
+
+**Disposition and remaining work**
+- `RKB-METRIC-002` lifecycle is transitioned to DONE in this main-branch registry/packet update. The runtime defect is fixed and its task acceptance is proven; the wider pipeline is not.
+- `RKB-MAIN-006` stays IN_PROGRESS: this run does not prove the exact typed source-side `provider_rate_limit` case. Do not infer it from unrelated errors/429s.
+- `RKB-FIOO-010` stays IN_PROGRESS: real standard Gemini/Gemma/Live caller execution and authoritative zero-cost evidence remain missing. No provider send.
+- `RKB-EXP-004` stays open: 20 source samples are not the required 30–50 consecutive original posts; target membership/order remains unresolved.
+- UR-025/filter/prompt unchanged; SQL/DB/Dataset writes 0; secrets exposed 0; VK writes/replies 0; no DRAFT-003 pipeline acceptance, no go-live.
+- Main 154177798 is RUN-READY after the terminal v52 readback; no unchanged/no-op run was attempted. Next Main action requires the next justified changed Notebook candidate.
+- Product/pipeline acceptance FALSE; persistent goal remains enabled; `goal_done=false`.
