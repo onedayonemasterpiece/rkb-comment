@@ -4,7 +4,7 @@ Gemini Live 1 is outside the common cross-project limits framework and is unlimi
 
 For the Live lab result, retain provider-reported `interaction.completed.usage`, interaction/session/tool/call IDs, physical generation counts and CLI invocation evidence. Record actual cost only when authoritative usage/price telemetry exposes it; otherwise mark cost UNKNOWN. This is experimental reporting, not a request-admission gate. Do not add a framework controller receipt to a Live cell or treat its absence as a Live failure.
 
-The 30–50-post experiment remains a separate fixed lab sample. The operational Live workload is bounded by the existing Main run envelope (≤20 rotated wall sources, ≤1 newly inspected post per selected source per cycle) after the existing FQO-owned recall-first prefilter. Do not create another filter or an operational Live quota in this lab task.
+The 30–50-post experiment remains a separate fixed lab sample. The operational Live workload is bounded by the existing Main run envelope (≤28 selected wall sources, ≤1 post-level triage item per selected wall per cycle; new or pending/retry) after the existing FQO-owned recall-first prefilter. Do not create another filter or an operational Live quota in this lab task.
 
 ## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab-only four-caller fan-out
 
