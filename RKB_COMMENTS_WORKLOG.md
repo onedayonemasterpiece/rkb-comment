@@ -9517,3 +9517,13 @@ Slack task release RKB-SCREEN-002: 1798764745.647159. Global Driver relinquish w
 - UR-025/filter/prompt unchanged; SQL/DB/Dataset writes 0; secrets exposed 0; VK writes/replies 0; no DRAFT-003 pipeline acceptance, no go-live.
 - Main 154177798 is RUN-READY after the terminal v52 readback; no unchanged/no-op run was attempted. Next Main action requires the next justified changed Notebook candidate.
 - Product/pipeline acceptance FALSE; persistent goal remains enabled; `goal_done=false`.
+
+---
+
+## 2027-01-01 03:43Z — ownership correction for recurring window 019c4995-cb68-4bfe-824d-d2b25d2cd1f8
+
+- The attempted Global Driver takeover posted at Slack `1798774614.658659` was invalid. It relied on heartbeat `1798774107.724929` but omitted the incumbent window `38a6a058-2669-491e-938a-9d4845101631` substantive GD/FIOO/PG/FQO update at `1798774529.921539`, only 85 seconds before the attempted takeover.
+- The incumbent's liveness correction explicitly retains all four roles. The attempted takeover was withdrawn at Slack `1798774933.962859`; timestamp clarification posted at `1798774951.164349`. Window 019c holds no role and does not release/transfer any incumbent role.
+- Its Main-v52 reads were safe read-only contributor work: official status COMPLETE and exact same-run receipt/audit/checkpoint-manifest/log readback, without raw SQLite, provider/controller/secret, DB/Dataset or VK side effects.
+- Commit `92316d47afceba11b09d6d9985d2b990098e8d9e` already recorded RKB-METRIC-002 as DONE and appended its evidence. This contributor's lifecycle/documentation write is disclosed for independent review by incumbent Global Driver; it is not a role claim or a second Notebook/kernel writer. If the incumbent finds a lifecycle discrepancy, reconcile the task row/packet under current ownership without resetting/repeating the accepted runtime.
+- Product pipeline remains unaccepted; goal remains enabled and `goal_done=false`.
