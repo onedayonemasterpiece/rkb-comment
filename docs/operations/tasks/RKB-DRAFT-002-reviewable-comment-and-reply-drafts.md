@@ -19,9 +19,9 @@ This directive supersedes the older SUPERSEDED / ChatGPT-out-of-scope / reply-dr
 **Problem Key:** comment.post-to-draft-pair.owner-review  
 **Task type:** NOTEBOOK_CODE / P1  
 **Priority:** P1  
-**Status:** DRAFT — depends on SCREEN-001's positive candidate records and LIVE-001's accepted Gemini Live draft output.  
+**Status:** DRAFT — depends on SCREEN-001's positive routed candidate records and RKB-INFER-001's per-post route; LIVE-001 supplies the draft path only when the selected provider is Gemini Live.  
 **Role sponsor:** Global Driver / Product Value Owner  
-**Dependencies:** RKB-SCREEN-001 (positive candidate with exact original post identity and RKB evidence); RKB-LIVE-001 (supplemental-comment draft plus exact provenance); MAIN-009 persistence/checkpoint baseline.  
+**Dependencies:** RKB-SCREEN-001 (positive candidate from the selected provider with exact original identity and RKB evidence); RKB-INFER-001 (one-provider production route); RKB-LIVE-001 only when Live is selected; MAIN-009 persistence/checkpoint baseline.  
 **Related later phase:** RKB-DRAFT-003 one-time pipeline commissioning; RKB-VK-003 autonomous comment publication after go-live.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -43,7 +43,7 @@ Each pair must preserve at minimum:
 - positive screening decision/reason and evidence that RKB has useful material capable of supplementing this specific post;
 - exact proposed supplemental comment text, or explicit abstention/reason (no placeholder text);
 - exact RKB query/CLI invocation UUID, document/book/source/passage IDs, printed page/locator, excerpt and provenance that support the draft;
-- selected provider/model ID, provider request/invocation IDs, controller accounting/usage receipt and generation timestamp; when Gemini Live is selected, also record session/interaction/tool-call IDs;
+- selected provider/model/version and route tier; each attempted provider/admission outcome and exact pre-send fallback reason; provider request/interaction and controller reservation/call/finalize/usage receipts; each distinct RKB CLI invocation UUID and evidence provenance; generation timestamp. For Gemini Live, additionally record the one session/interaction ID and every tool-call/function-result correlation;
 - uncertainty/incomplete retrieval flags, draft revision/version and commissioning/production state;
 - after the one-time VK-003 go-live gate: publication status, actual VK comment ID, canonical clickable comment URL/permalink, published timestamp, exact comment content hash and idempotent write receipt. This status is machine-updated; it does not wait for pair-level approval.
 
@@ -60,8 +60,8 @@ A draft must add relevant grounded context, not repeat or merely paraphrase the 
 
 ## Acceptance
 
-- Real source-derived positive candidates and LIVE-001 draft results produce a durable POST→COMMENT-DRAFT list.
-- Every pair has exact post identity/full text/permalink and traceable RKB provenance/source/page references plus model/invocation/controller metadata.
+- Real source-derived positive candidates and the same selected provider's optional draft result produce a durable POST→COMMENT-DRAFT list; do not invoke a second model solely for drafting.
+- Every pair has exact post identity/full text/permalink and traceable RKB source/page provenance plus one selected provider/model/tier and controller/invocation metadata. Any pre-send fallback attempts are recorded; a valid review/abstention is terminal. Live pairs preserve one session and all tool calls.
 - No pair is generated for negative, uncertain, unavailable, duplicate or evidence-unsupported posts; abstention/reason is recorded.
 - Repeated monitoring cycles are idempotent: one original post maps to one active pair; a revised draft updates the same pair with revision/provenance, not a duplicate row.
 - The owner can inspect the complete actual pair list and distinguish commissioning draft, abstention, failed/skipped and (after VK-003) published states; these statuses are persisted automatically after go-live without manual item approvals.
