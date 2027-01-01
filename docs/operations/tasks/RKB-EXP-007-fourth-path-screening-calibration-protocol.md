@@ -31,10 +31,10 @@ This task is only about screening decision quality. It is not the operational PO
 
 - Run identical source-derived benchmark posts with equivalent decision instructions and the same RKB evidence availability across all four modes.
 - Preserve the existing label taxonomy, adjudication, denominators, stop rules, UR-025 and treatment of uncertain, incomplete and abstained results.
-- Add Gemini Live model/interaction/session/tool-call/call IDs and shared-controller reservation/call/finalize/usage/cost accounting to the per-mode receipt schema.
+- Add Gemini Live model/interaction/session/tool-call/call IDs and provider-reported final usage telemetry to the per-mode receipt schema. Shared-framework reservation/call/finalize receipts apply only to standard Gemini/Gemma; Live has no framework reservation or admission gate.
 - Count logical post×caller separately from physical model generations, function calls, CLI invocations, retries, tool turns, tokens/audio billing and cost.
 - Compare yield, precision/recall, false negatives, abstention, evidence support/fidelity, validity, latency and controller-accounted cost for each caller.
-- Report unavailable Live route or missing controller evidence as UNKNOWN, never as zero quality or a silently optional caller.
+- Report actual Live execution failures as unavailable/UNKNOWN and missing provider usage fields as UNKNOWN telemetry, never as zero quality. Missing common-framework reservation evidence is not a Live route failure because Live is outside that framework.
 - Keep the 30–50-post EXP-004/003 source-complete benchmark sample separate from the operational stream of live POST→COMMENT-DRAFT pairs produced from the expanding monitor/crawler feed.
 
 ## Boundary
@@ -55,7 +55,7 @@ DONE only when the sponsor accepts the source-backed four-caller protocol addend
 
 ## CURRENT PROTOCOL ADDENDUM — four-caller receipt schema and physical accounting (2026-12-31)
 
-**Purpose.** Freeze the evidence shape EXP-002 must consume for Gemini Live without pretending that its production route, paid-tier authorization, Live usage accounting or Main acceptance already exists. This extends the accepted EXP-001 common decision record; it does not change model selection, product scope, UR-025, the sample, thresholds or execution authority.
+**Purpose.** Freeze the evidence shape EXP-002 must consume for Gemini Live. Live is unlimited at the provider-admission layer and is outside the common cross-project limits framework; there is no Paid-tier authorization or framework reservation to obtain for Live. The caller/runtime acceptance and availability of provider-reported usage fields remain separate evidence questions. This extends the accepted EXP-001 common decision record; it does not change model selection, product scope, UR-025, the sample, thresholds or execution authority.
 
 **Source basis.**
 - EXP-001 frozen common decision/benchmark method: `docs/operations/tasks/RKB-EXP-001-four-mode-post-screening-calibration.md`, blob `a7d4ab8d9970a1c1829ca68a82836543cdb80946`.
@@ -71,7 +71,7 @@ Reuse EXP-001's common decision record unchanged for every caller:
 - returned document/book ID, passage ID, source ID, printed-page locator, excerpt and provenance;
 - `completion_state`, caller/model identity, frozen prompt/schema version.
 
-Add a caller-specific receipt reference, not a second decision schema. The caller-specific envelope must link to the raw native model/tool receipt, the redacted shared-controller receipts, the correlated CLI request/response, and the same-run Notebook/output/checkpoint receipt by stable IDs and content hashes. A model-authored citation never substitutes for the correlated tool response.
+Add a caller-specific receipt reference, not a second decision schema. The caller-specific envelope links to the raw native model/tool receipt, the correlated CLI request/response, and the same-run Notebook/output/checkpoint receipt by stable IDs and content hashes. For standard Gemini/Gemma, also link the redacted shared-framework receipts. For Live, link the provider's interaction and final-usage receipts instead; do not invent or require a shared-framework lease. A model-authored citation never substitutes for the correlated tool response.
 
 ### 2. Required Live-specific identity and provenance fields
 
@@ -84,10 +84,11 @@ For a Live logical post×caller cell, retain the following fields when exposed b
 | Native tool call | exact Live `call_id` / function-call identifier, function name and matching function-result correlation | This is distinct from the RKB CLI `invocation_id`; never join them by position or proximity alone. |
 | RKB CLI turn | UUID `invocation_id`, exact three-field request (`query`, `source_ids`, `invocation_id`), correlated response status/hash, and returned evidence IDs/locators | Reuse the shared CLI contract; one Live tool call may invoke the CLI only through its exact correlated invocation. |
 | Main execution | kernel identity, official version/operation/run identifiers, Notebook SHA-256, Dataset identity, and output/checkpoint file hashes | All values must refer to the same accepted Main execution; a source pin or provider COMPLETE alone is insufficient. |
-| Controller lifecycle | redacted provider/project and model/alias mapping; route/eligibility outcome; reservation receipt/reference; exact `mark_sent` or authoritative provider-submission receipt/reference, timestamp and request/operation identity; provider/session call and completion lifecycle; finalization receipt/reference; usage receipt/reference and content hashes | Capture only what the existing shared controller actually emits. Preserve native field names and payload hashes; reservation alone is not proof of submission. Do not bypass it or fabricate a receipt ID. |
+| Shared-framework lifecycle (standard Gemini/Gemma only) | redacted provider/project and model/alias mapping; allow/deny/limit outcome; reservation and finalization receipt/reference; usage fields and content hashes | Capture only what the existing framework actually emits. This row does not apply to Live. |
+| Live provider lifecycle (no common-framework lease) | provider-reported model/session/interaction IDs; native call_id/function-call and matching function_result; provider submission/completion state when exposed; final `interaction.completed.usage` receipt/reference and content hash | Keep the provider's own identifiers and raw field names. Do not synthesize a reservation or controller receipt for Live. |
 | Usage and cost | raw provider usage payload/reference; controller-accounted usage and cost receipt; currency/unit and pricing basis only when actually returned | Preserve modality-specific text/audio/transcription/speech usage when exposed. If a modality counter or cost is absent, mark it UNKNOWN / NOT_EXPOSED, never zero or an estimate. |
 
-The Live envelope must also record whether the tested input/output was discrete text, whether any audio modality was present, and which usage modalities the authoritative provider/controller receipt actually reported. Discarding audio bytes or not playing audio does not prove that the interaction incurred no audio/transcription charge.
+The Live envelope must also record whether the tested input/output was discrete text, whether any audio modality was present, and which usage modalities the provider's final usage receipt actually reports. Missing provider usage fields remain UNKNOWN telemetry; do not estimate cost from discarded audio bytes or elapsed time. This does not gate Live admission.
 
 
 ### 2.1 RKB-owned final usage producer conformance — 2026-12-31
@@ -102,7 +103,7 @@ The accepted RKB producer's native allowlist is:
 
 Absent optional fields are omitted, not zero-filled. Missing, empty or malformed final usage fails closed. The exact focused command, `pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py -p no:cacheprovider`, passed 2 tests on the exact candidate before merge; the regression verifies final-snapshot-only behavior, TEXT/AUDIO modality preservation, an audio-time field, omission of absent fields, non-leakage of unknown fields and failure when the final usage receipt is missing. This is source/test producer acceptance, not a Live provider run.
 
-**Accounting boundary remains separate.** Preserve `result.usage` as provider-reported source evidence with its raw field names and content hash. Do not relabel it as controller-accounted usage or cost. Current-main `google_ai/client.py` remains blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` exposes aggregate token fields/telemetry, while `finalize_external_call` sends `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens` and `p_duration_ms`; it has no Live modality arrays or audio/time parameters. The exact deployed `google_ai_finalize_interaction` signature and any modality-aware extension remain UNKNOWN; the latest FIOO-015 source review found no RKB migration/RPC definition and the authorized project config-presence lookup was denied. Therefore controller-accounted modality usage, full Live billing and cost remain `UNKNOWN / NOT_EXPOSED` until established through an authorized read-only controller contract route. Never infer zero, estimate cost, flatten provider modality counters into aggregate controller fields, or issue a provider call to test this contract.
+**Accounting boundary remains separate.** Preserve `result.usage` as provider-reported source evidence with its raw field names and content hash. Do not relabel it as controller-accounted usage or cost. Current-main `google_ai/client.py` remains blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` exposes aggregate token fields/telemetry, while `finalize_external_call` sends `p_usage_input_tokens`, `p_usage_output_tokens`, `p_usage_total_tokens` and `p_duration_ms`; it has no Live modality arrays or audio/time parameters. The exact deployed `google_ai_finalize_interaction` signature and any modality-aware extension remain UNKNOWN; the latest FIOO-015 source review found no RKB migration/RPC definition and the authorized project config-presence lookup was denied. Therefore provider-reported Live modality usage or cost may remain `UNKNOWN / NOT_EXPOSED` when the final provider receipt does not expose it. This is a measurement limitation, not an admission gate or a reason to wait for a controller extension. Never infer zero or estimate cost; preserve the provider's modality fields as-is. Standard Gemini/Gemma controller accounting remains a separate shared-framework concern.
 
 ### 3. Logical versus physical accounting
 
@@ -120,13 +121,13 @@ One logical post×caller cell may contain multiple physical model generations, L
 
 ### 4. Explicit UNKNOWN and authorization semantics
 
-Carry separate states for route authorization, caller execution, controller lifecycle, usage completeness and cost observation. The common semantic decision remains separate from transport/capability outcomes.
+Carry separate states for caller execution, provider/framework lifecycle (as applicable to that caller), usage completeness and cost observation. Standard Gemini/Gemma framework admission and Live provider submission are different evidence paths. The common semantic decision remains separate from transport/capability outcomes.
 
 - No supported route, no authorized Paid-tier route, missing runtime, missing receipt, or missing usage/cost field is UNKNOWN / UNAVAILABLE for the relevant evidence dimension; it is not a semantic NEGATIVE, a zero-cost result, or a zero false-negative.
 - A route that is not authorized is not submitted. Preserve it as NOT_AUTHORIZED / NOT_SUBMITTED; do not reserve, send, retry, rotate to another model, use a direct key, or substitute `gemini-4-live`.
 - Provider submission without a complete controller finalization/usage receipt is an incomplete execution/accounting outcome, not a successful zero-cost call.
-- Cost is reportable only from the existing controller's actual redacted usage/cost receipt. Do not calculate/guess a Live bill from public prices, token approximations, discarded audio, catalogue labels, or elapsed time.
-- The one-time benchmark ceiling remains subordinate to existing controller policy. It is not budget authorization.
+- Standard Gemini/Gemma cost is reportable from the common framework's actual redacted usage/cost receipt. Live cost is reportable only when an authoritative provider-side receipt exposes it; otherwise mark UNKNOWN. Do not calculate/guess a Live bill from public prices, token approximations, discarded audio, catalogue labels, or elapsed time.
+- Standard Gemini/Gemma benchmark ceilings remain subordinate to their common framework policy. No provider quota or paid/free admission cap is imposed on Live; its experimental post count is defined by the fixed benchmark sample, not by a framework quota.
 
 These distinctions preserve the experiment denominator: unavailable/unauthorized/incomplete cells remain visible and uncovered, not silently dropped and not coerced into negative model judgments.
 
@@ -139,7 +140,7 @@ Before the first paired model generation, independently verify:
 4. every reported model/session/interaction/call/CLI/run/kernel/Notebook/Dataset/receipt ID resolves to an authoritative same-run artifact;
 5. logical post×caller counts reconcile to per-caller physical generation, tool-call, CLI, continuation and retry counts;
 6. usage and cost denominators are populated only from actual provider/controller receipts, with missing modality/cost values explicitly UNKNOWN;
-7. route authorization and the redacted provider/project/model-alias mapping are proven through the ordinary shared controller before submission; its `mark_sent`/provider-submission evidence resolves the physical-generation boundary (or remains `SUBMISSION_UNKNOWN`); no Paid-tier route, model substitution or provider operation is authorized by this protocol;
+7. standard Gemini/Gemma route authorization and redacted provider/project/model-alias mapping are proven through the ordinary shared framework before submission. Live is outside that framework; use the authoritative provider-side interaction/submission evidence available for physical-generation accounting, and record UNKNOWN when unavailable. No provider route or model substitution is inferred from a missing receipt;
 8. the original EXP-001 labels, double-blind adjudication, determinate/indeterminate treatment, paired analysis, statistical decision/stop rules and UR-025 remain byte-for-byte unchanged in meaning.
 
 **Boundary / status.** This addendum is a protocol artifact only. It adds no runtime state, database, table, queue, service, controller, transport, retry, timer, production flag or new data plane. It does not satisfy FIOO-015 runtime acceptance, authorize a provider request, or make EXP-002 executable. EXP-004→EXP-003→EXP-005 corpus production/validation/adjudication and all four independent caller acceptances remain separate prerequisites. Sponsor review of this exact fetched-back document is still required; no product or benchmark execution acceptance is claimed.
