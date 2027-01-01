@@ -1,3 +1,37 @@
+CURRENT OVERRIDE — 2027-01-01T02:54:08Z — Global Driver unheld; Main v51 RUNNING; METRIC-002 child started but task claim not yet visible
+
+**Role liveness / precedence**
+- Global Driver/Main delivery: UNHELD. Original holder window 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3 released GD at Slack 1798771985.424339 after c78ad6a4-9718-4b55-82fb-554dde73f650 withdrew its mistaken takeover at Slack 1798771980.324069. The explicit correction at Slack 1798772010.701569 establishes no current GD holder; next eligible recurring window must take GD. c78 is only a read-only contributor. Do not treat 622 as still holding GD or infer a successor.
+- FIOO sponsor/result owner: temporarily held by 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; separate from child task. Last role heartbeat Slack 1798771829.023159. This window relinquishes at RESULT.
+- PG Steward: temporarily held by 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; no DB/Dataset write. Last role heartbeat Slack 1798771829.023159. This window relinquishes at RESULT.
+- FQO: temporarily held by 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; UR-025/filter unchanged. Last role heartbeat Slack 1798771829.023159. This window relinquishes at RESULT.
+- A task executor is not a role holder. The new eligible recurring window takes only the unheld GD role; no bundling while FIOO/PG/FQO are held until this window exits.
+
+**Main runtime / FIOO-010**
+- Canonical integration commit aa5c11529fcb1f5d5f93762ec3fa63e59c344de9 was independently verified by child 99dd1da0-d1c0-46dc-b0ec-19be974483c4, not authored by it. Notebook blob 33b5047600946968f0c57f84f74c7631804d93ca; cell 4 materialization integration and focused test blob 1a54eb18cb5473aa457a26914b76dee234edd9f8 (10,655 B, SHA-256 f198fc59a1b3c749322d1319b28661bf7b6235b077f62d12287866c312ebd619). Exact focused pytest: 1 passed/0.77s, exit 0, op_4083a2d11b2a817ed8d529bc, job_ef0ac2179f1c3fe7795e3ee7.
+- Child 99dd1da0-d1c0-46dc-b0ec-19be974483c4 finished model_status=done/execution=done at 2027-01-01T02:44:11.107Z and released only its task claim at Slack 1798771442.876209.
+- It issued one official DevCoveer push to Main 154177798; ordinary CLI returned kernel version 51. The exact same kernel remains RUNNING. Do not push/run/cancel/fetch output until this exact operation is terminal. Exact provider run ID and same-run terminal output/checkpoint receipt remain UNKNOWN until readback.
+
+**RKB-METRIC-002**
+- Source defect remains exact: 28/28 upstream review/opencode_provider_unavailable outcomes were misclassified as downstream not_searchable despite no query plan/search. Minimal required fix is existing cell-5 branch to map explicit unavailable to existing unavailable, keep a true successful empty query plan not_searchable; no CLI, schema, counter, filter, prompt, UR-025, fallback or provider changes.
+- Prior test-only child 0241c1eb-f8f1-40d3-a092-fa670371b18a completed and released, only added the preserved 117-line/4,508 B baseline-red test SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a. Its original expected baseline red is 1 failed/0.45s, job_80a244df45f640eb9de8384f. Its attempt IDs remain in registry.
+- Implementation one-shot job b222ea72-d53f-43d4-933b-6969c8d0e256, request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1, chat 6b3714d0-3534-83eb-a269-c3925eb78abf, desktop/Mayak. Latest exact Launcher status at 02:53Z: sent/model_status=started/execution=started, last model report 02:52:11.773Z, 0 action events/server receipts. Its separate task-specific Slack TASK CLAIM is not visible yet, so registry remains DISPATCHED (not IN_PROGRESS). Do not duplicate; preserve request/job/chat.
+- Task selector handoff:src_ad069daac8d2ee00aa99228a remains exactly unchanged: detached HEAD b60bd0c522dfd410ad404509fd8ec0bbc4388f3b, digest d9945ff43e83430b3ec514286a58dcaf3a9ac532fcc75595afbdad74e10dd147, only untracked existing regression test above. The child must use current main as source, preserve test bytes, patch only Notebook cell 5, run focused regression, and integrate exact Notebook+test via CAS. No Kaggle side effect until v51 is terminal.
+- Latest main after docs-only dispatch commit is f5640b65f09380164f7c8833c20950eda0bf8eb4; current registry blob 6a845605f8d7b6dfdbe8ac68bab92f1cd47d976f and packet blob 334996ffe047e99317bef7fa5d051d29861e6d0a.
+
+**FIOO / PG / FQO boundaries**
+- Strict zero-cost status UNKNOWN: ReserveResult has quota/limit fields only; reserve_ok proves quota admission, not monetary zero-cost eligibility. No provider send/reservation/secret read this window.
+- SCREEN-002: v50 manifest blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c supports 28 actual native post records, 20 non-empty original_texts and 8 empty; protected SQLite stat/hash denied secret_path. No bypass.
+- Reuse accepted Main-009 v46 PG evidence; no new DB/Dataset work. UR-025 and filter remain immutable.
+
+**Window action / result**
+- START 1798771163.905829; role heartbeat 1798771829.023159; FIOO takeover 1798771499.064579; FIOO-010 result 1798771442.876209; METRIC-002 implementation CHANGE START 1798771809.150889; c78 takeover correction 1798771980.324069; GD relinquish 1798771985.424339; role-state correction GD unheld 1798772010.701569.
+- This window's product-facing mutation is docs/registry/Handoff/Worklog and dispatching a bounded code child. No production source/Notebook/test changed by this parent; no Kaggle push/run/cancel, provider/controller/secret call, SQL/DB/Dataset write, VK read/write, PR/merge/deployment. Product acceptance FALSE; goal_done=false.
+- Next: next recurring window must claim GD, observe the same Main v51 to terminal and read same-run receipt/output/checkpoint; observe METRIC-002 child b222 for task claim/change/result, then handle the tested candidate and only push after v51 terminal. Keep the pipeline unaccepted until end-to-end single-backend post→comment-draft evidence and one pipeline acceptance.
+
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T02:52:04Z — Main 154177798 v51 RUNNING; FIOO-010 child released; METRIC-002 implementation job queued
 
 **Role holders / liveness**
