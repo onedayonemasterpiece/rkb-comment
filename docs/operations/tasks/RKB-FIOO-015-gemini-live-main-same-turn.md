@@ -1,3 +1,17 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — Live is unlimited outside the common limits framework
+
+This correction supersedes all lower/historical FIOO-015 wording that makes Live Interactions wait for common-framework admission, a controller reservation, zero-cost/paid-free eligibility, model-alias/project validation, a provider quota, owner approval, or a separately set per-post spend/time cap.
+
+**Gemini Live 1 is unlimited for this product at the provider-admission layer and is not included in the common cross-project limits framework.** Do not add a Live consumer/model to that framework and do not reserve a framework lease for a Live interaction. FIOO-019 is only for standard Gemini and hosted Gemma; it is not a FIOO-015 dependency.
+
+The finite limit is in the RKB application: reuse the existing Main run envelope (up to 20 rotated wall sources and no more than one newly checked wall post per selected source per normal cycle) and the existing FQO-owned recall-first deterministic prefilter. Run the prefilter before inference selection. Only posts that survive as eligible/pass-through and are selected by RKB-INFER-001 may start a Live interaction. Thus there can be no more Live interactions in a cycle than eligible posts within the existing wall-post budget (at most 20 before filtering). Do not increase the post envelope, create a separate Live counter/quota, or add another filtering task.
+
+Keep FIOO-017's final `interaction.completed.usage` receipt as ordinary telemetry/provenance and preserve the existing Live session/tool-call correlation. Missing usage may be represented accurately in the result, but usage/cost is not a common-framework admission gate for Live. The same-turn Main proof remains required; the shared-limits framework is not.
+
+**Execution continuity is unchanged:** preserve r1–r5, r4 job `83d3eb52-a08c-463e-9a5b-03a2366a71c2`, read/reconcile job IDs, exact handoff selector and the currently recorded lifecycle. This correction changes task acceptance criteria only; it does not authorize a duplicate child, replace the unconfirmed job, or overlap a Main Notebook writer.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T12:35Z — post-open read completed; child remains unobservable
 
 - The exact post-open read job `053c084e-aa3b-447f-9472-2141d32c2f12` (`rkb-fioo015-r4-reply-after-open-20270101T1234Z`) is now terminal `status=read`. It returned `reply_text=null`, `connection_lost=true`, zero visible user/assistant turns and no model action/server receipts. Reopening the exact chat had no effect on observability.
