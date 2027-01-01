@@ -7,7 +7,7 @@ CURRENT OVERRIDE — 2027-01-01T00:51:09.066Z — SCREEN-003 accepted; SCREEN-00
 - This window owns Global Driver only. START/TAKEOVER Slack 1798764130.521029; latest heartbeat Slack 1798764412.991669.
 - SCREEN-003 read-only acceptance was released at Slack 1798764419.455329 after the terminal Main v50 audit met acceptance. SCREEN-002 direct INVESTIGATION is claimed at Slack 1798764421.277089; it remains IN_PROGRESS.
 - PG Steward, FIOO and FQO are not taken by this window. Separate FIOO-015 task-only discriminator is owned by another task-lane window; it is not transferred.
-- Next action: release SCREEN-002 task-only claim and Global Driver at exit, preserving their concrete next steps below.
+- Exit disposition: SCREEN-002 task-only claim released at Slack 1798764745.647159; Global Driver explicitly relinquished without successor at Slack 1798764747.453619; final window RESULT/HANDOFF posted at Slack 1798764749.318059.
 
 ### SCREEN-003 — accepted DONE
 - Main kernel 154177798 version 50; inner run rkb-vk-monitor-20270101T001829Z; pushed Notebook SHA-256 3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7.
