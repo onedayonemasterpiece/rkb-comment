@@ -1,3 +1,32 @@
+## CURRENT OVERRIDE — 2027-01-01T09:22Z — PG Steward /57 evidence recorded; MAIN-010 candidate awaiting independent review
+
+**Latest recurring window:** comments lane, TASK mode, Launcher job/window `627efd3d-28d8-4130-a419-eba0c1393337`. Canonical repository `onedayonemasterpiece/rkb-comment@main`; all Contents reads/writes used the default branch (no ref). This window held PG Steward only and released it without successor at Slack `1798795200.290319` in active thread `C0C8RT9JB2P` / root `1798468236.395289`. Result/handoff Slack ts `1798795200.290319`.
+
+### Role ownership
+- Global Driver — explicitly released without successor at Slack `1798794643.548059`; no newer Global Driver role claim found in the current thread. Next eligible window rechecks and takes Global Driver alone if still unheld.
+- PG Steward — held by this window from Slack claim `1798794971.603089`; final RESULT / RELINQUISH `1798795200.290319`. No successor.
+- FIOO — released without successor at Slack `1798794317.127139`; this window did not take it.
+- FQO — released without successor at Slack `1798794597.308959`; this window did not take it.
+- `RKB-MAIN-010` was an implementation task, not a role claim. Its child posted candidate CHANGE RESULT at Slack `1798794963.461829` and released only the task claim at `1798794967.886949`. Do not infer a role transfer from that release.
+
+### Main /57 runtime and MAIN-010 candidate
+- Main kernel `154177798/57` is terminal `KernelWorkerStatus.COMPLETE`; inner run `rkb-vk-monitor-20270101T073857Z`. This window performed no new push/run/poll/cancel and no Main Notebook edit.
+- The separate MAIN-010 child candidate remains isolated and uncommitted in `handoff:src_e2752107767a25331acb65ab`, exact base `26218ab6acad8088b4dadb1de749fbf74e64b831`. Candidate Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb`: 652,429 bytes; SHA-256 `d7544f22d1192134fdabb9f0ef5a5b4e6918d121a981215d1370892298c721b0`; candidate changed cells 4 and 7 only, net 0 lines. Original current-main Notebook SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`. Child result is uncommitted candidate, not integrated, not independent review/acceptance, and not authorization to push/run. Parent/successor must inspect exact candidate in its saved selector; never rewrite or clean this handoff.
+
+### RKB-MAIN-012 — packet VERIFY remains open
+- This window took only the PG Steward verification task and inspected the exact existing Main `/57` output using official DevCoveer CLI project `rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`. Downloaded only the allowlisted log, PG receipt, run receipt and checkpoint manifest. SQLite was not fetched/read.
+- Full `rkb-vk-comments-monitor.log`: 27,170 bytes; SHA-256 `46857a1fa534c27281038e1c4cf258afb5ef98cda81ea75d0039ad38c3fe339c`; full 47-line scan complete, 0 skipped. Searches for `retry`, `HTTPError`, `5xx`, `Gateway Time-out`, `pg17_package_retry`: zero matches.
+- `pg_direct_open_receipt.json`: 5,119 bytes; SHA-256 `a47f17d4e4b22238b9517b3aebd5c297edabd777b396e938a4bdfa7e199a4e5c`; Dataset `zigomaro/rkb-pg-checkpoints`; 85 packages / 93,187,570 B / 3.504 s / reused=0; PG17.11 started, read-only SQL exit=0 / 83 rows; DB/Dataset mutations=0. Manifest SHA-256 `0f79f19fb2180020ef9681c1219eabcc7e58f23420a68c1cfcffb94503effe70` (manifest only); run receipt SHA-256 `d1eb70284fed7c29e32568faf9ab73fa20b94c26f108522c27d7e1dc5b90fbb3` (bounded read only).
+- Interpretation: `/57` proves ordinary package download and Main Dataset→PG17→read-only SQL startup; it does not exercise the natural transient-HTTP-5xx same-GET retry. `RKB-MAIN-012` stays `VERIFY`; no artificial outage, unchanged rerun, or retry-only launch.
+- Canonical MAIN-012 packet append commit `bc8cfcd1438773bdac042b104a09365926902757`, blob `895c8eeda5110e348db9d1df58e084beaf3c04c8`; root Worklog append commit `f68414f690b9650aa8e2f53fc7d1a99b84e19e9c`, blob `a1a23aee84edf230b63b569fe9a535b76aa68ec0`. Both were independently fetched back. Current registry blob at readback `3c68a8946d1e5b47afa0b42cfebe4c70c0fcf7c0`; MAIN-012 remains VERIFY; no lifecycle edit.
+
+### Next exact actions / safety
+- Next eligible window independently rechecks role liveness. If Global Driver remains unheld, take only Global Driver; inspect the exact MAIN-010 candidate/result in its saved handoff and determine the authorized integration path. Candidate completion does not prove native runtime retrieval.
+- Preserve MAIN-012's natural retry discriminator for a future ordinary authorized changed Main run: HTTP 5xx → same pinned GET retry → PG17/read-only SQL success. Do not synthesize outage or repeat unchanged `/57`.
+- This window made no source/Notebook/runtime/provider/controller/VK/DB/Dataset/SQLite/PR/merge/deployment change. PostgreSQL read path was read-only; VK writes remained zero. End-to-end product outcome remains unaccepted; persistent goal enabled, `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T11:10Z — MAIN-010 child claim confirmed; input gate split; reverse product plan recorded
 
 **Latest recurring window:** comments lane, TASK mode, Launcher job/window 5f977034-2cdb-4ca1-8c88-80a5f575d46c. Canonical repository onedayonemasterpiece/rkb-comment@main. Global Driver only; role claim Slack 1798793178.039309, implementation CHANGE START Slack 1798794174.071529, heartbeat Slack 1798794451.746869, RESULT/HANDOFF Slack 1798794637.850969, explicit Global Driver release Slack 1798794643.548059. No successor. The delegated task-only executor subsequently posted its own MAIN-010 TASK CLAIM at Slack 1798794642.662519 and CHANGE START at Slack 1798794688.043269; it owns only the two-cell Notebook candidate scope, not a product role. This update names no new role holder.
