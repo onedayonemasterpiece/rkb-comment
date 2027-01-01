@@ -26,10 +26,15 @@ Main kernel `154177798` is the default integrated runtime under INT-000 and the 
 **Task ID:** RKB-SCREEN-001  
 **Problem Key:** screening.monitor-to-ranked-shortlist  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** DRAFT — wait for SCREEN-002's accepted source-native input manifest, MAIN-009, independently accepted capabilities for MAIN-010/FIOO-010/FIOO-011/FIOO-015, RKB-INFER-001's safe one-provider route and the monitor/crawler baseline. EXP-002 remains a lab quality gate before VK-003 publication, not a prerequisite for the first live draft pairs.  
+**Status:** DRAFT — one source-native original from SCREEN-002 v52 is enough to start the selected-runner screening path (20 full-text originals are already available). Do not wait for the separate SCREEN-002 8-textless-row / protected-SQLite closure to begin first caller/screening work or first owner-review pairs. Still require MAIN-009, independently accepted caller capabilities, RKB-INFER-001's safe one-provider route and the monitor/crawler baseline. Full source identity/text/provenance remains a G5/final-production acceptance requirement. EXP-002 is a lab quality gate before VK-003 publication, not a prerequisite for first live draft pairs.  
 **Role sponsor:** Global Driver; FQO quality review  
-**Dependencies:** RKB-SCREEN-002 read-only monitor-original recovery/input manifest; RKB-MAIN-009 Main integrated data plane; RKB-INFER-001 single-provider production route; accepted monitor/crawler source-acquisition baseline; METRIC-001 same-run revalidation. EXP-002 is a parallel screening-quality benchmark and becomes a prerequisite to VK-003 publication, not to initial production of owner-review pairs. RKB-RUN-001 is SUPERSEDED.  
+**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals already available; full 8-textless-row / protected-SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009 Main integrated data plane; RKB-INFER-001 single-provider production route; accepted monitor/crawler source-acquisition baseline; METRIC-001 same-run revalidation. EXP-002 is a parallel screening-quality benchmark and becomes a prerequisite to VK-003 publication, not to initial production of owner-review pairs. RKB-RUN-001 is SUPERSEDED.  
 **Target:** integrated Main kernel `154177798` by default; PG Lab `155273942` remains a retrieval/debug component baseline only. Reconsider Main only on fresh technical infeasibility evidence or an explicit owner direction change.
+
+
+## Input deblocking — v52 originals are sufficient to start; not full-source acceptance
+
+Main v52 contains 20 complete source-native original bodies with exact body-hash continuity from v50. Use one of these to begin selected-runner screening implementation and the first value-bearing candidate test when INFER-001 is ready. Do not block this task's initial work on the eight other rows whose bodies remain empty or on the protected SQLite byte/integrity readback that SCREEN-002 cannot currently perform. This is only an execution-seed decision: final candidate acceptance must still preserve the exact required native identity, full original text, permalink, community/timestamps, capture/source receipt, attachments/references and per-post provenance. Keep SCREEN-002 BLOCKED for its own remaining source-completeness/readback contract; do not lower SCREEN-001's final data requirements or invent missing provenance.
 
 ## Outcome
 
