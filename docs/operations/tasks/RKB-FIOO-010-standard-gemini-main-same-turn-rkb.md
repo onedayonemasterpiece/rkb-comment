@@ -1,3 +1,9 @@
+## CURRENT OWNER DEPENDENCY CORRECTION — 2027-01-01 — standard Gemini uses the common limits integration
+
+standard Gemini must use the existing common cross-project limits framework through RKB-FIOO-019. The framework's ordinary admission result is authoritative for this caller; do not add a second independent project/alias/paid-free/preflight gate. Preserve the existing task's stated zero-cost/provider policy as part of that ordinary shared admission contract. Gemini Live is outside this framework and is not an input/dependency to this task. The existing FQO-owned primary prefilter runs before any inference dispatch; do not add or take over filter work.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T02:15Z — both test children terminal; final focused test passes; direct-main path, GD owns integration
 
 - Canonical repo: onedayonemasterpiece/rkb-comment@main. RKB-FIOO-010 remains IN_PROGRESS / RUNTIME_DELIVERY / P0; no provider result/Main integration acceptance yet. Current FIOO sponsor is recurring window/job 36bb9ba8-19cd-433f-80e1-94e2d49c4626. Claim Slack 1798769071.512729; most recent FIOO-specific substantive heartbeat Slack 1798769692.112639. Global Driver/Main writer is window 8c818629-4930-438a-af85-827aa7e26526, claim Slack 1798769657.800779. FQO has no holder after window 8c explicitly released at Slack 1798769607.455989. PG Steward remains unheld. This window has relinquished Global Driver to 8c; it holds FIOO only.
