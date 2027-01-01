@@ -4663,7 +4663,7 @@ The next H2 deciding observation must reconstruct one exact selection timestamp 
 **Review Launcher job:** `a15774a5-3378-41ed-84b3-789b3be4a8aa`; `chatgpt_report(status="started")` accepted. This review job's delivered/model-start/model-finish timestamps are not exposed by the authorized task-goal activity view and remain UNKNOWN; review overhead and any schedule displacement remain UNKNOWN.  
 **Prior worklog checkpoint:** Entry 0067; pre-append Worklog blob `3cc41417ca3cb4261f20517d418ff2d7add6cc64`.  
 **Previous Slack watermark:** `1798767713.637369`. **New read-through watermark:** `1798770113.778379`; active thread `C0C8RT9JB2P` / root `1798468236.395289` read only after the previous watermark. The response had `has_more=false` and an empty next cursor.  
-**Activity scope:** 180 minutes, `2026-01-??` to `2027-01-01T02:22:19.132Z`; only timeline records with `related_id === "rkb-comments-tasks"` were retained (23 related rows). Parent `rkb-comments`, this review Goal and all other Goals were excluded from task-goal metrics.
+**Activity scope:** 180 minutes, `2026-12-31T23:22:19.132Z` to `2027-01-01T02:22:19.132Z`; only timeline records with `related_id === "rkb-comments-tasks"` were retained (23 related rows). Parent `rkb-comments`, this review Goal and all other Goals were excluded from task-goal metrics.
 
 ### Target Goal and saved prompt
 
