@@ -1,3 +1,13 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-01T23:31:32Z — active Global Driver handoff confirms same-Notebook hold
+
+This supersedes the earlier planner override's parent job identity. The previous `06d8a1b7-6c31-483c-8aa1-3bb1c08689b5` remains preserved as historical execution context; current Global Driver is `264800ba-fa3c-4dd0-8d93-95511b53c061`.
+
+Current Global Driver request `goal-rkb-comments-comments-942`, chat `6b3832a4-7b14-83eb-87f4-e9480d25d01f`, took over FIOO-020 integration at Slack `1798845651.581579` and posted a heartbeat `1798845900.000459`. Launcher reads `sent / model_status=progress / execution=progress`; latest model report `2027-01-01T23:18:49.999Z`. Its exact workspace is `handoff:src_7533adc9bf460ac86203887f` (base `3afa5d5be3e22b0292ae26e712c1a57ffee83ba0`, tracked digest `93a10757eafab1704d3222bdeae6bde1f6e0e871df8777d3e7a142a86765c7ed`). It has rerun the FIOO-020 exact-byte test successfully, but reports stale-base OpenCode runtime/helper cell differences versus current main `e3973d91ecacb10ae84cf84acee9142e97efd098` and is isolating the intended cell edits. No parent RESULT/RELEASE or integration commit exists yet.
+
+Therefore FIOO-010 remains `DRAFT`, not immediately executable, because it shares the single Main Notebook resource. Do not dispatch a competing writer. No FIOO-020 dependency edge is added and the transient resource reservation is not labeled external `BLOCKED`. Preserve the 58-change dirty FIOO-010 selector `handoff:src_d1a1dbfc808de43ce87d514c`. After the current parent explicitly releases and fresh main confirms no writer/process remains, re-evaluate the exact task, return it to READY only when actionable, stage a new clean task-keyed handoff, and dispatch one immediate child. Keep ordinary shared-framework ALLOW/DENY as the only Gemini/Gemma admission gate.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-01T23:23:17Z — false READY removed while the shared Main Notebook writer is unresolved
 
 This supersedes the older packet statement that FIOO-020's child is the only current Notebook writer and that FIOO-010 can dispatch immediately on that child's release. It does not change FIOO-010's implementation scope, shared Gemini/Gemma caller contract, admission policy, or product acceptance.
