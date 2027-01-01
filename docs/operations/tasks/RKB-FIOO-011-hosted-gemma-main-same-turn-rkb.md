@@ -1,3 +1,9 @@
+## CURRENT OWNER DEPENDENCY CORRECTION — 2027-01-01 — hosted Gemma uses the common limits integration
+
+hosted Gemma must use the existing common cross-project limits framework through RKB-FIOO-019. The framework's ordinary admission result is authoritative for this caller; do not add a second independent project/alias/paid-free/preflight gate. Preserve the existing task's stated zero-cost/provider policy as part of that ordinary shared admission contract. Gemini Live is outside this framework and is not an input/dependency to this task. The existing FQO-owned primary prefilter runs before any inference dispatch; do not add or take over filter work.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2026-12-31 — RKB implementation stays in rkb-comment
 
 **Functional boundary.** RKB Comments delivers a positive evidence-backed registry of original historical VK posts. Its required hosted Gemma caller runs in Main kernel 154177798: native model function call → RKB-owned handler → the one provider-neutral RKB CLI → latest Dataset-backed read-only PostgreSQL → real passages/source/page/provenance returned to the same model turn. RKB-specific code, tests, packets and PRs belong to `onedayonemasterpiece/rkb-comment`.
