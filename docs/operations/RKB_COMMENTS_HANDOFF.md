@@ -1,3 +1,37 @@
+## CURRENT OVERRIDE — 2027-01-01T00:16Z — MAIN-006 merged; Main version 50 RUNNING
+
+**Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Goal Launcher window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67`, goal `rkb-comments`, lane `comments`, interval 10m. Continue TASK mode; product goal remains enabled and `goal_done=false`.
+
+### Canonical source / current main
+- Repository `onedayonemasterpiece/rkb-comment`, default `main`. Latest main before this Handoff update: `4de8066ce81a2eb7bac8e88774a87de1b319b64d` (latest commits are docs-only task packet + Worklog records following the signed source merge).
+- RKB-MAIN-006 source implementation was merged normally as PR #19 at `2027-01-01T00:10:38Z`; merge commit `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; tested candidate `834ccf35d041d56e79d3790b9ef570d0360a2ef4`. PR #18 was closed as superseded; no branch force push.
+- Exact main Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`; test SHA-256 `eb0d1dec71613effed25e8dc3ecc690d42345b47599d49e1938988666167ed28`. Main post-merge `pytest -q tests`: 40 passed / 2 skipped in 5.95s, operation `op_d4d22b74a7bce4c6d11e1be4`; focused exact candidate: 4 passed in 0.86s, operation `op_b03a1367a70bd0e5bd91e6ec`.
+- Canonical task packet `docs/operations/tasks/RKB-MAIN-006-source-triage-provider-error-isolation.md` was appended with merge/launch evidence; packet update commit `b45d68db4bebadb8182e96658a5630e41bccd2c8`, blob `f9ba1c740c81774410a02f10e734d129e4facf6c`. Append-only `RKB_COMMENTS_WORKLOG.md` was updated; commit `4de8066ce81a2eb7bac8e88774a87de1b319b64d`, blob `f4cc1ab4806fded40d59bc422d8c4050770a111b`. Registry unchanged because task remains `IN_PROGRESS`.
+
+### Exact Main runtime state — do not duplicate
+- Main kernel: `zigomaro/rkb-vk-comments-monitor`, id `154177798`, official profile `zigomaro`. Metadata SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed`; `code_file=rkb-vk-comments-monitor.ipynb`; Dataset sources include latest-by-slug `zigomaro/rkb-pg-checkpoints` and existing monitor key/secret/state datasets.
+- Pre-push status was terminal COMPLETE. Official authenticated `kaggle kernels push -p /home/dev/.local/share/openai-codex-mcp/handoffs/src_db1ba46e5a3d4e0fd653abd2/worktree/notebooks/main` via `project=rkb-comment`, profile `zigomaro`, cwd `/home/dev/projects/rkb-comment`, exit 0; CLI printed `Kernel version 50 successfully pushed`. Default push executes; no `--no-run`.
+- Same-kernel status progression after that single accepted push: `QUEUED`, then `QUEUED`, then `RUNNING`. Last official CLI read returns `KernelWorkerStatus.RUNNING`, exit 0, not timed out. No second push/run/cancel. No separate session/run ID exposed yet.
+- Separate Kaggle MCP `kernels.get` was denied by permission (`Permission 'kernels.get' was denied`); it supplied no runtime status/output and is not used as a substitute. Official CLI is the current evidence.
+- **Next action:** read only `kaggle kernels status zigomaro/rkb-vk-comments-monitor`. If still RUNNING, do not duplicate; continue disjoint safe work or finish window with exact handoff. Once terminal, retrieve outputs for this Main run/version 50 and verify inner `cycle_complete`/errors, SQLite checkpoint bytes+SHA and checkpoint state, source attempt/decision ledger (rate-limited source should be `review`, subsequent source still proceeds), monitor wall page/post acquisition, audit IDs/permalinks, queue/backlog deltas, and any same-run PG shared-CLI passages/source IDs/page locators. Provider COMPLETE alone is not product acceptance. Keep `RKB-MAIN-006` IN_PROGRESS until that same-run readback passes.
+
+### Role ownership and current task boundaries
+- **Global Driver:** held by this window/job; owns the integrated Main Notebook, Main launch/readback, source/monitor progress and checkpoint evidence. No other Main writer is authorized while version 50 runs.
+- **FIOO:** held by this window as sponsor after stale child reconciliation. FIOO-010 stays IN_PROGRESS. The stale child’s Main writer reservation was explicitly released in Slack `1798761584.443809` after its saved handoff process scan completed inactive and no provider/server action receipts existed. Preserve exact selector `handoff:src_d1a1dbfc808de43ce87d514c`, branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`, its 2 dirty docs and 28 unique untracked prior artifacts. Workspace was not cleaned, switched or overwritten. No provider send was made. Resume only after real source-native original, package/handler import path in Main and ordinary shared-controller `google_ai.reserve_ok` strict zero-cost proof.
+- **PG Steward:** held temporarily by this window because previous holder relinquished at `1798760149.300119` and no successor claim followed in active thread. Next action after Main v50 is terminal: verify same-run Dataset-backed read-only RKB CLI real queries, passages, source IDs/locators and receipts. No separate PG Lab run, Dataset download, SQL write or second runtime.
+- **FQO:** held temporarily by this window because previous holder relinquished at `1798753755.066429` and no successor claim followed. UR-025 immutable. After Main v50 terminal output, preserve prefilter sequences/exclusions, candidate population/strata and false-negative audit. No hard filter, regex, score or filter change absent denominator-backed holdout plus review of false negatives.
+- A task sponsor/Executor does not imply a second Main writer. Task executor owns its packet through acceptance/merge; Global Driver owns integrated Main run. Respect one-writer per file/kernel. Existing independent task claims in Slack remain disjoint.
+
+### Preserved execution workspace
+- MAIN-006 task selector `handoff:src_db1ba46e5a3d4e0fd653abd2`; implementation branch `chatgpt/rkb-main006-source-rate-limit-reconcile-20270101-r1` at candidate `834ccf35d041d56e79d3790b9ef570d0360a2ef4`; separate post-merge verification branch `chatgpt/rkb-main006-postmerge-verify-20270101-r1` at merge HEAD `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`. Tracked verification worktree is clean.
+- Pre-existing unrelated untracked root file `rkb-vk-comments-monitor.ipynb` remains exactly 423,549 bytes / SHA-256 `82eb687a4a050fe7ca36bb03b9b6be4d9218f7fdb46d9525f543af5dae42835c`. Never clear, overwrite, stash or silently switch any dirty/untracked workspace.
+
+### Safety and goal state
+- VK writes remain 0; no provider send or paid inference; no credentials printed/read; no SQL/DB/Dataset writes or unapproved Dataset mutation; no separate PG runtime; no deployment. The sole external effect was the authorised Main monitor push/run of version 50.
+- Main monitor/source fix is merged and tests pass, but exact runtime output/checkpoint is pending while Main is RUNNING. Product acceptance remains FALSE. `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2026-12-31T23:16Z — FIOO-010 child claim confirmed; task IN_PROGRESS
 
 Active coordination: Slack C0C8RT9JB2P / root 1798468236.395289.
