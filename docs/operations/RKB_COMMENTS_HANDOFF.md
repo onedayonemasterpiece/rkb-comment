@@ -1,3 +1,33 @@
+CURRENT OVERRIDE — 2027-01-01T01:08Z — FIOO-018 child SENT/model started; awaiting exact child task claim
+
+**Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job 6c902ccf-ee59-4e14-ba6e-3e7a121879a8; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Product acceptance remains FALSE; goal_done=false.
+
+### Parent role holdings and release
+- Parent holds FIOO sponsor/result-owner (claim 1798764783.020209) and temporary Global Driver (correction/takeover 1798765299.847669), taken after previous GD relinquish 1798764747.453619; no eligible independent successor existed then. Parent window now closes by explicitly relinquishing both role holdings without successor. Child's FIOO-018 task claim is not a role transfer. PG Steward/FQO are unheld after 1798763031.678669 / 1798763035.029279. Next arriving windows must independently inspect all four roles and take only the needed unheld role(s).
+
+### Main / Global Driver
+- Main kernel 154177798: RUN COMPLETE for existing v50; no new push/run/cancel/download. Notebook SHA-256 3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7; inner run rkb-vk-monitor-20270101T001829Z; audit SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b; 28 rows, 20 non-empty original_text, 8 empty; all review.
+- SCREEN-003 DONE. SCREEN-002 remains IN_PROGRESS with locator manifest blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c (28 unique keys; 20 text hashes; 8 unavailable). SQLite secret_path access denied/UNKNOWN; no alternate-reader bypass. Next GD action: continue source-native original/input recovery from v50 evidence; no new Main run without an exact changed distinguishing input.
+
+### FIOO-015 Stage A / Stage B boundary
+- Shared sibling framework oneday…/live-interaction@main HEAD e710e8e8143a3724d16250a6e439ccd178c279ca is BidiGenerateContent-only, with 3.8-only Live allowlist and legacy clientContent / toolResponse.functionResponses; incompatible with required Live Interactions v1beta. Do not extend its model allowlist or use Bidi as substitute.
+- Official Google reference google-gemini/gemini-skills/skills/gemini-live-api-dev/SKILL.md blob c7c19e6256748a5981fd96235f92c10bbbf2a63d documents google-genai >=3.7.0, v1beta, gemini-live-1, interactions.create(store=False), interactions.connect, discrete input, function_call / matching function_result(call_id), session.complete, interaction.completed and session.detach. RKB abstract handler is compatible with event shape, but concrete RKB SDK adapter, dependency availability in Main, normal controller eligibility/usage accounting, same-process Main co-location and Dataset-backed same-turn result remain UNKNOWN / Stage B.
+- FIOO-015 packet blob 2230f8c9f65690690da75cd732abc5bf0739e502; Stage A Slack evidence 1798764885.540719 and correction 1798765038.031179.
+
+### FIOO-018 — one child delivered; task claim still pending
+- Existing task RKB-FIOO-018 remains DISPATCHED (do not mark IN_PROGRESS until child task claim). Packet blob b96e215673479cacf4e63f513066c9789d116afb. Exact scope: remove the obsolete one-call tool_called guard; local regression with >=3 dependent same-session Live calls, exact Live call_id/function_result, distinct CLI invocation UUIDs, final response after final result, one completion and full FIOO-017 usage receipt. Target only scripts/production/rkb_gemini_live_rkb_cli_screening.py and tests/test_rkb_gemini_live_rkb_cli_screening.py. Focused test: pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py --disable-warnings. Local fake-only; no provider/controller/Main/Kaggle/SQL/DB/Dataset/VK effects.
+- Child request rkb-fioo018-multi-tool-20270101T0105Z-6c902ccf-01; job 3e7da3d0-49eb-4c2a-b9df-385ddff7faba; chat 6b36fbbd-40d4-83eb-919a-6c7707218eae; URL https://chatgpt.com/c/6b36fbbd-40d4-83eb-919a-6c7707218eae. Exact job status SENT / model_status=started / execution=started at 2027-01-01T01:05:11.157Z. This is confirmed delivery/model start; task claim and CHANGE START are still not visible in active Slack thread.
+- Saved task selector handoff:src_6e3b72b746582e9c62cf3c40; detached clean base 34a0d97cab3ca82c6d763a9c78e0d8222f0d8ac3; empty patch SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; stage operation op_985a5c637dc968c266bb8770. Current main is five doc-only commits ahead; handler/test blobs remain identical. Do not restage or change selector merely because registry SHA advanced.
+- Canonical FIOO-018 row records request/job/chat and stays DISPATCHED in index commit 101744f90f9fe8dd88be9ac6a1b511e6b1d8e907, blob c95d30c4d980594b9a8b988566fcb7d980bbba51. Worklog dispatch follow-up commit e2e2ae961f628e37be3b762e078fde3d067ece6a, blob 3c0512842b690a3d9aff30546b02b31909a5ae72.
+- Another recurring-goal window 46cdd7ae-b6ab-47c7-8f9e-3cbeb17ffe6f posted a stale dispatch START using an old READY snapshot at Slack 1798765474.812479. The canonical row is already DISPATCHED with the exact single job above; correction/no-duplicate evidence is Slack 1798765566.351569. Launcher activity log contains one FIOO-018 independent-task job (3e7da3d0-49eb-4c2a-b9df-385ddff7faba), not a second child. No second request should be sent.
+- Next window must poll exact child job, read active Slack thread for [TASK CLAIM RKB-FIOO-018] and [CHANGE START], and only then transition DISPATCHED→IN_PROGRESS. If model finishes without claim, reconcile exact selector/process/diff before releasing or retrying. Do not launch a duplicate while SENT/active.
+
+### Exit
+- Parent window posts final Slack RESULT/HANDOFF, relinquishes FIOO sponsor role and temporary Global Driver role without successor, and calls parent chatgpt_report status=done / goal_done=false. Keep task/job active independently.
+- Product outcome remains incomplete: no Live provider result, no four-caller same-original evidence, no POST→COMMENT-DRAFT series, no go-live acceptance or published VK comment IDs/URLs.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T01:06Z — FIOO-018 one-shot job claimed in Launcher queue; delivery not confirmed
 
 **Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job 6c902ccf-ee59-4e14-ba6e-3e7a121879a8; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Product acceptance remains FALSE; goal_done=false.
