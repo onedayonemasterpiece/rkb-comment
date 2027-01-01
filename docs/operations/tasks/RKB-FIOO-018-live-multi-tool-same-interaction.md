@@ -6,7 +6,7 @@
 **Priority:** P0  
 **Status:** DRAFT — wait for the active read-only framework/SDK compatibility discriminator in RKB-FIOO-015 to identify the supported RKB Live runtime path. Do not duplicate or interrupt its current claim.  
 **Role sponsor:** FIOO  
-**Dependencies:** RKB-FIOO-015 read-only framework compatibility result; RKB-FIOO-016 accepted handler/mainline integration; RKB-FIOO-017 final usage receipt producer; existing shared RKB CLI helper.  
+**Dependencies:** RKB-FIOO-015 Stage A only — its bounded read-only framework/SDK compatibility discriminator (not completion of FIOO-015); RKB-FIOO-016 accepted handler/mainline integration; RKB-FIOO-017 final usage receipt producer; existing shared RKB CLI helper. After this local task is accepted, FIOO-015 resumes Stage B: real Main/shared-controller provider acceptance.  
 **Target:** `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and its existing focused test module; no Notebook or provider send.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -14,7 +14,7 @@
 
 The current integrated handler has a one-call guard (`tool_called`): the first `rkb_search` sets it, and any second model-originated function call fails as `unsupported_or_additional_function_call`. The handler therefore cannot let Gemini Live refine its retrieval from the first CLI result. This directly contradicts the owner's requirement that Live can make several evidence-dependent tool calls for one post.
 
-The product caller must keep one Live interaction/session and its WebSocket open while the model reasons, invokes the existing RKB CLI repeatedly, receives each corresponding result and decides whether another search is needed. It must not create one session per search or turn the interaction into repeated independent model requests.
+The product caller must keep one Live interaction/session and its WebSocket attached while the model reasons, invokes the existing RKB CLI repeatedly, receives each corresponding result and decides whether another search is needed. It must not create one session per search or turn the interaction into repeated independent model requests. The ordinary OpenCode, standard Gemini and hosted Gemma paths retain their existing bounded one-shot caller/tool contract; only Live gets this repeated same-session research behavior.
 
 ## Required behavior
 
@@ -22,8 +22,8 @@ The product caller must keep one Live interaction/session and its WebSocket open
 2. Accept repeated model-originated `rkb_search` function calls on that same session. For every call, validate the tool name and arguments, preserve the model's exact Live `call_id`, create a distinct CLI `invocation_id`, run the existing shared CLI helper, and return the actual result to that same session with the matching `call_id` and `name`.
 3. Continue receiving events after each `function_result`. The model may request another search using facts/gaps from the previous result. Support a sequential chain of at least three dependent searches in the distinguishing test; do not hardcode a maximum of one or two.
 4. Use the selected Live API/framework's documented blocking/sequential tool behavior for result-dependent research where supported. Verify the exact `gemini-live-1` + Live Interactions v1beta SDK contract; do not assume BidiGenerateContent semantics or rely on undocumented default behavior. Do not start a parallel second search unless the protocol and CLI contract explicitly support it.
-5. Treat intermediate tool events and intermediate idle/status updates according to the selected protocol. Never send `session.complete()` while a function call is outstanding or before the final structured model answer. After final output, complete once, receive `interaction.completed`, validate the final usage receipt and detach. A disconnect/detach is not completion.
-6. Keep the existing evidence-subset validation: every cited source/passage/locator must occur in the corresponding CLI result. Preserve per-call correlation and aggregate Live usage through the existing FIOO-017 producer.
+5. Treat intermediate tool events and intermediate idle/status updates according to the selected protocol; the first `idle` alone is not proof that the post is finished. Never send `session.complete()` while a function call is outstanding or before the final structured model answer. After final output with no pending tool calls, complete once, receive `interaction.completed`, validate the final usage receipt and detach. A disconnect/detach is not completion.
+6. Preserve each call_id → function_result and CLI invocation_id → exact JSONL result mapping for the whole interaction. Retain prior CLI results for the post; validate every final citation against the union of actual results from those calls (and preserve which call supplied each item), not only the last search result. Aggregate Live usage through the existing FIOO-017 producer.
 
 ## Local debugging boundary
 
