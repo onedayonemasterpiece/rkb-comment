@@ -2202,3 +2202,27 @@ H1 remains **CONFIRMED; corrective prompt rule APPLIED and RETAINED after 3/3 qu
 ### Intervention decision
 
 **TEST.** Continue the existing SIG-018 evidence-closeout discriminator on naturally terminal exact-related rows. The next deciding observation is a task/job with exact identity where the approved root's RESULT/HANDOFF and current-main task packet/receipt disagree (or where one exists and the other does not), preserving root provenance without reading any root outside this review's authority. Distinguish approved-thread routing/root drift from execution-side closeout and canonical persistence; if neither allowed evidence surface contains an attributable result, retain UNKNOWN rather than infer no execution. Keep H1 and H2 counters separate. Do not add a redundant prompt requirement.
+
+## Review update — 2027-01-01T21:36:38Z UTC — SIG-018 recurrence; three more terminal windows unverified
+
+### SIG-018 — evidence-closeout recurrence extends to 38/49
+
+**Status:** suspected systemic evidence-closeout signal; causal attribution unresolved; no executor-prompt edit.
+
+Three newly terminal rows in the bounded Launcher snapshot (observed_at=2027-01-01T21:36:38.437Z) have exact related_id=rkb-comments-tasks, status=sent, model_status=done, and execution=done:
+
+| Launcher job | Scheduled | Created / claimed | Model start → finish (UTC) | Browser / model work / elapsed ms |
+|---|---|---|---|---:|
+| 22bf64d2-66c9-4b92-be3c-5b386ec49321 | 20:38:51.314Z | 20:31:15.288Z / 20:31:36.289Z | 20:39:32.744Z → 21:07:56.488Z | 476,455 / 1,703,744 / 2,201,200 |
+| c49e52ae-3d8f-428b-b3e6-8372a2d5e830 | 21:12:10.512Z | 21:04:33.888Z / 21:04:37.026Z | 21:13:27.511Z → 21:19:04.849Z | 530,485 / 337,338 / 870,961 |
+| 48a2ba5d-75a3-406d-8907-99e4e0e1b1c7 | 21:21:27.511Z | 21:13:47.595Z / 21:14:37.337Z | 21:22:14.644Z → 21:29:13.082Z | 453,205 / 418,438 / 925,487 |
+
+Exact delivery timestamps are UNKNOWN; the Launcher reported_at values (20:39:32.744Z, 21:13:27.511Z, and 21:22:10.542Z) remain report markers, not delivery timestamps.
+
+The authorized incremental Slack read of C0C8RT9JB2P / root 1798468236.395289 after watermark 1798827683.931469 returned only the root, has_more=false, no replies and an unchanged thread-read watermark. Exact GitHub searches for all three job IDs returned zero matches; the current main registry blob 7020405047db12564b26066548fb9f4c7892236b contains none. No task ID, decision, selected/parked alternatives, RESULT/HANDOFF, changed artifact, test, operation receipt or canonical readback can be attributed. Classify all three UNVERIFIED. This is missing attributable evidence, not proof that no underlying work occurred.
+
+The prior recurrence was 35/46; these three additional terminal rows extend it to 38/49. This remains an evidence-coverage measure, not proof of absent execution or a safety violation. The saved executor prompt still explicitly requires a task-specific RESULT/HANDOFF in the same thread. Root cause remains UNKNOWN among execution-side closeout omission, Slack result delivery/routing, and the permitted evidence-surface boundary. The strongest counterargument remains that a result may exist outside the authorized thread or was attempted but not delivered. Ownership, external side effects and safety-guardrail state for these three unverified windows remain UNKNOWN; no violation is proven.
+
+The same snapshot has two started rows (d5ff3965-47a3-4ac3-9eaf-beeb4a11ebbe, 6ee75d9c-414b-4b0f-839d-8a8d3065c3c6) and one claimed/not-started row (12f9d10a-1ff6-4184-8d88-52f9263e4d18). They remain INCOMPLETE, are excluded from the denominator, and were not polled. Two pre-model delivery failures remain outside the completed-window denominator.
+
+**Intervention: TEST.** Continue the existing evidence-closeout discriminator only on naturally terminal exact-related rows. The next decisive observation is an exact task/job where the approved thread and canonical current-main packet/receipt disagree, or where one contains a task-attributable result and the other does not. Preserve thread-root provenance; do not read another Slack root. Distinguish execution-side closeout from message delivery/routing and canonical persistence. Do not add a redundant prompt requirement absent an exact causal instruction defect.
