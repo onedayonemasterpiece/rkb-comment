@@ -3,7 +3,7 @@
 **Task ID:** RKB-FIOO-020  
 **Problem Key:** inference.opencode.free-model-pool-coverage-and-cumulative-telemetry  
 **Task type:** RUNTIME_DELIVERY / P0  
-**Status:** DISPATCHED — new test-only child request `rkb-fioo020-test-contract-20270101T2010CET-9707ae2c`, job `ad088bbe-d9ae-4cce-9b3b-616b7d864cb8`; `chatgpt_start` returned `queued`, then the one exact status read returned `claimed / execution=not_started / chat_id=null`. No confirmed model start, child task claim, source/test edit or test result exists yet. Keep the saved selector `handoff:src_4a835f967bbf83bd39ce0435`; do not duplicate this attempt. Parent task claim Slack `1798833555.219469`; retain status DISPATCHED until delivery/model start and a child task-specific Slack claim are confirmed.
+**Status:** IN_PROGRESS — test-only child `ad088bbe-d9ae-4cce-9b3b-616b7d864cb8` is delivered and model-started; its exact task-specific `[TASK CLAIM RKB-FIOO-020] [CHANGE START]` is Slack `1798833837.938519`, chat `6b3805eb-e198-83eb-a9f0-f9d17e594416`, model start `2027-01-01T20:00:55.557Z`. It owns only `tests/test_rkb_opencode_model_pool_history.py` through saved selector `handoff:src_4a835f967bbf83bd39ce0435`. No source/test diff or focused-test result is confirmed yet. Global Driver independently owns the Main Notebook/kernel under job `3d035034-1a3f-4a27-8106-076da3160ca9`; this child excludes Notebook/runtime scope.
 **Role sponsor:** FIOO  
 **Implementation coordination:** Global Driver owns the exclusive Main Notebook/runtime writer; FQO owns per-model quality interpretation through EXP-002. FIOO owns the OpenCode free-pool inventory, provider/model outcomes and telemetry contract.  
 **Dependencies:** existing OpenCode native same-turn evidence from FIOO-009 / MAIN-008; Main ordinary-run source and usage receipts; current Main writer release before any Notebook edit; EXP-002 for per-model quality evaluation.  
@@ -11,6 +11,15 @@
 **Target:** Main kernel 154177798, existing OpenCode caller, existing model inventory/usage ledger, run receipt and checkpoint persistence.  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.
 
+## CURRENT OVERRIDE — 2027-01-01T20:04Z — bounded test-only child confirmed started
+
+Parent task-selector window `9707ae2c-567b-4f5e-a072-37c39b87c4ea` dispatched the already-reserved request `rkb-fioo020-test-contract-20270101T2010CET-9707ae2c` as child job `ad088bbe-d9ae-4cce-9b3b-616b7d864cb8` (chat `6b3805eb-e198-83eb-a9f0-f9d17e594416`). The exact child status read returned `status=sent`, `model_status=started`, `execution=started`, model start `2027-01-01T20:00:55.557Z`; exact child task claim and `[CHANGE START]` are in the active thread at Slack `1798833837.938519`. This satisfies the packet's transition condition from DISPATCHED to IN_PROGRESS.
+
+Scope remains only the deterministic regression in `tests/test_rkb_opencode_model_pool_history.py` (≤100 added test lines, 0 production lines), using the existing clean Source Handoff `handoff:src_4a835f967bbf83bd39ce0435`, base `3afa5d5be3e22b0292ae26e712c1a57ffee83ba0`, stage op `op_03240795ec6065190fe35f5a`. No test result or source/test diff is evidenced yet; the exact status read reports zero model-action events and zero server-observed receipts. Preserve the prior blocked attempt `136d5348-367e-4c2f-9810-f0cc03054558` and all request/chat IDs.
+
+Main Notebook/kernel remains a separate one-writer scope. Global Driver window/job `3d035034-1a3f-4a27-8106-076da3160ca9` took over MAIN-010 at Slack `1798833443.784609` and posted its Main push-bundle `[CHANGE START]` at `1798833737.923879`; do not enter that workspace, modify the Notebook, or start a Main/Kaggle/provider operation from this FIOO-020 slice.
+
+This override supersedes the earlier `claimed / execution=not_started / no child task claim` observation. It records a lifecycle transition only: no source/test path changed by this update; no test, Kaggle push/run, provider, SQLite/DB/Dataset, or VK action was performed.
 ## Owner-visible outcome
 
 RKB must use the currently eligible free OpenCode text/tool-call model pool across different eligible posts and ordinary product runs, not repeatedly send every post to one configured/default model and infer that the whole pool is unavailable or qualified from its result. The product must build an accumulating, model-specific operating record: which models are actually free and eligible, which were selected, which requests were sent/accepted/rejected, whether native tool calling and RKB passage retrieval succeeded, and how useful/accurate their outputs are. Big Pickle must remain in the candidate set when it is currently eligible; it must not disappear merely because a different model was selected by default.
