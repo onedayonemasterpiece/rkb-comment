@@ -1,3 +1,27 @@
+## Latest execution snapshot — 2027-01-01T12:36Z
+
+Canonical implementation/task index: `onedayonemasterpiece/rkb-comment@main`; active coordination thread `C0C8RT9JB2P / 1798653918.246599`. Persistent product goal remains enabled; full product acceptance is FALSE; `goal_done=false`.
+
+### Current execution ownership
+- Global Driver and PG Steward: recurring window/job `35607902-7df8-480b-b9b2-76c7a8b20516` (PG START Slack `1798806749.200319`; Global Driver START `1798806913.672319`). It owns observation of Main kernel `154177798` after one official `/59` push. Previous Global Driver receipt: `Kernel version 59 successfully pushed`; same-kernel readbacks QUEUED then RUNNING (Slack `1798806836.597399`). Do not duplicate its run.
+- FIOO: released by window/job `9c7320a6-1b63-4dad-a0f2-d98d2ca401e1` at RESULT/HANDOFF Slack `1798807010.293879`; currently unheld. FQO has no located successor after `1798802035.263089`.
+- The prior `9c7320a6...` window corrected its erroneous Global Driver/MAIN-010 claim at `1798806546.597189`; it made no Main write or runtime operation.
+
+### RKB-FIOO-015
+- P0 / RUNTIME_DELIVERY / FIOO; both task-index views agree on `IN_PROGRESS` after verified child task claim `1798805197.257839` and CHANGE START `1798805199.271879`.
+- Exact child r4: job `83d3eb52-a08c-463e-9a5b-03a2366a71c2`; request `rkb-fioo015-live-sdk-materialization-e19d9c5b-r4`; chat `6b3794f1-4294-83eb-b71c-4fd7a2d18648`; operation `op_9b625ad79f5949cbd29583be`; selector `handoff:src_9ab08bb3d36e4bf1a3bb3a43`; detached base `3b6d303d81feb57e311117e0ecc4f3eb6e6518e8`.
+- Latest original state: `sent / model_status=started / execution=unconfirmed`; last report `2027-01-01T11:58:54.221Z`; 0 action events / 0 server receipts. Saved selector last inspected clean at 12:26:56Z. Same-chat continuation was refused while unresolved.
+- Read job `7646f825-8dd4-4ad7-9195-e0d0980c4492` had no readable transcript; reconcile job `4c97cbd6-5a9e-4c04-a881-7426f3601aa7` returned `unconfirmed`; open job `c90cc029-4006-4bc3-8c1b-c896aae12095` reopened the same chat; post-open read job `053c084e-aa3b-447f-9472-2141d32c2f12` completed with no text, `connection_lost=true`, no visible turns. No terminal failure/non-acceptance was established. Do not retry, duplicate the child, or restage.
+- Offline Stage-B source-only scope remains Notebook cell 4 and `tests/test_rkb_google_ai_notebook_materialization.py`; no source/test changes or tests occurred in this window. Next FIOO window inspects the exact original r4 status and same chat/selector only after its execution boundary changes. Live controller admission and modality/time/cost accounting remain UNKNOWN; no Live provider send/session is authorized.
+
+### Canonical continuity receipts
+- FIOO-015 task packet commit `fd0c847d5f9c91f78faba832d1904a567be32c20`, blob `e172ab67c132a2b9bdbf81dc3c0540405ce4bb6f`.
+- Task registry commit `e8dd8e1c8a58c23e1d5bdd3f6ce6cdb97faf5cf5`, blob `1599ec572847b97f52d3d0d4807ed465cb53371a`; both FIOO-015 index views are `IN_PROGRESS`.
+- Root Worklog commit `11d49dfd80e0194a1f25e6e5cef48e2c52aca5ca`, blob `3310ca50716f34a10ccf24ea06191378818472ab`.
+- Current Handoff first override commit `39692e24d9fbeebcdcd84071da968e768d21f046`, blob `7de14aa4c54bc2c1d0527cb12f6f52e9f9138663`.
+
+---
+
 # RESTORE_CONTEXT — rkb-comment
 
 Последнее обновление: **1 января 2027**.
