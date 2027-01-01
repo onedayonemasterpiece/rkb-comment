@@ -1,6 +1,6 @@
 # RESTORE_CONTEXT — rkb-comment
 
-Последнее обновление: **22 декабря 2026**.
+Последнее обновление: **1 января 2027**.
 
 ## 1. Назначение
 
@@ -301,3 +301,33 @@ Launcher window/job 56f0974d-eed7-40b7-b18a-1894b6a6ddb1; canonical Slack RESULT
 - PG checkout unchanged: /home/dev/projects/mira-rkb-local-binding-20261206, branch chatgpt/rkb-pg-opencode-stage-c-20261227, HEAD 8b8da6965f7f957b0dec6369b99e2e325287499b, tracked digest a2c3b99ba2af801627ffaa714bcc7fd1b06970a4f34a77f3ff9a9f720b75512a. Producer SHA 760c93f23275d869a4e9a7f64a514e314eeaf98864294c8fd930c8a0a8dc7eb3; focused regression SHA 6063882965c97012adbee405912318099464206eefd39eb2bdf40a25f41f6d71. No source/Notebook/worktree writes; prior test evidence not rerun on unchanged inputs.
 - PG Lab /18 remains COMPLETE but Stage-C failed before the model tool; prior same-run values are base_sequence=70086, restored read-only applied_seq=70104, with no actual SQL/passage/source IDs. PG-004 remains the exclusive DISPATCHED/UNKNOWN exporter request 4a0f70d6-3f44-4c42-85b5-5c0d1db9f004 / job 18172ba9-6991-4d9d-ad45-a5e1af8ad8e; no retry, self-execution or reserved path writes.
 - Safety: VK writes=0, paid inference=0, production PG writes=0, Dataset mutations=0, credentials/ACL changes=0, merge/deploy=0. Next arriving windows take unheld roles independently; Main remains the oldest independent P0.
+
+
+## 20. Restore snapshot — 2027-01-01T08:18Z — Main /57 terminal; task graph refreshed
+
+Canonical execution target: GitHub repository onedayonemasterpiece/rkb-comment, default branch main. Read the compact active Slack thread C0C8RT9JB2P / root 1798468236.395289; do not reread the 2,018-message archive root 1798199123.337329 wholesale.
+
+### Latest Main operation and exact result
+- Main kernel 154177798, Kaggle project rkb-comment, profile zigomaro. The source-restoration push /57 has terminal official CLI status KernelWorkerStatus.COMPLETE (exit 0; not timed out). Inner run rkb-vk-monitor-20270101T073857Z, status partial, stop_reason=completed_with_errors, stop_stage=cycle_finished_with_errors; 26 errors at post triage.
+- Same-run: 28 wall pages / 2,513 wall items / 28 new posts; prefilter passed 28/28. Source triage attempted and assessed 20/20 with 0 source errors (2 include, 9 review, 9 exclude). Candidate count 0; no outbox candidates or VK writes. Pending-new-post deferred count 2,441.
+- Exact stable output hashes: run receipt 31,926 B / d1eb70284fed7c29e32568faf9ab73fa20b94c26f108522c27d7e1dc5b90fbb3; audit 150,150 B / 932ffe462d8973c0f7a0cd044dec173cde097edb9108339dd9592eb484deae71; checkpoint manifest 396 B / 0f79f19fb2180020ef9681c1219eabcc7e58f23420a68c1cfcffb94503effe70; preview 294 B / d8fec7c9d8e7f41b45e34f7c82755970702b5bc3100d4a378b0042367f387384; monitor log 27,170 B / 46857a1fa534c27281038e1c4cf258afb5ef98cda81ea75d0039ad38c3fe339c. All reads stable. SQLite was not selected, fetched, opened, read or hashed.
+- Natural M006 source-rate-limit discriminator: two source provider_rate_limit attempts on opencode/crux-alpha-free (source 2816414 / retry-after 6,523 ms; source 868977531 / 5,044 ms) both returned conservative review / opencode_provider_unavailable in the audit. Later source -93114971 succeeded; 20/20 source samples assessed and zero source errors. The accepted current Main handler matches merged PR #19; inherited focused test 4 passed and full tests 40 passed / 2 skipped. RKB-MAIN-006 stays IN_PROGRESS because independent SQLite checkpoint byte/SHA readback is still UNKNOWN after the protected-file hash was denied. Do not bypass the protected path or duplicate /57.
+- The raw pulled /57 Notebook has a different file hash from canonical Git main only because Kaggle serializes cell source arrays as strings for cells 1,4,6,7. Normalized comparison confirmed all source text, cell boundaries/metadata and top-level metadata equal. No corrective push is justified.
+
+### PG, FIOO and FQO boundaries
+- Same-run Dataset zigomaro/rkb-pg-checkpoints, PostgreSQL 17.11, read-only SQL (83 rows), TCP disabled, DB/Dataset mutations 0. Shared CLI batch: 3 correlated queries / 3 responses / 6 passages in 2 responses, one RU query unavailable; status partial, all_passages_source_scoped=false, bounded_candidate_fusion_unverified. This is batch evidence, not native model-originated calls. Native OpenCode RKB tool calls/evidence/search requests are all 0. No Gemini, Gemma or Live calls.
+- OpenCode ledger: 32 attempts, 21 source / 2 post / 9 RKB evidence; 20 inference_ok / 10 provider_free_limit / 2 provider_rate_limit. No provider cost metric in the run receipt.
+- FQO evidence: 8 audit rows have blank original_text; no original_wall_sequence, target owner -128773382, page positions or NOT_PROCESSED dispositions. EXP-004 30–50-row prefilter-sequence acceptance remains unmet and its task stays IN_PROGRESS under FQO. Keep its saved handoff selector handoff:src_14d45bf1d24bf8e332c8aadc separate.
+- SCREEN-004 is DONE in the canonical registry and task packet after the /56 negative by-ID result plus /57 source normalization check. Do not repeat the by-ID probe or source restore.
+- A separate SCREEN-002 investigator owns only a read-only /50 audit in selector handoff:src_8509f13c427b9351a9e79321; do not enter it or take its task.
+- RKB-MAIN-012 remains a separate PG component task; /57 does not demonstrate its required natural transient-5xx → same-GET retry sequence.
+
+### Current ownership and next actions
+- The 2027-01-01T08:18Z recurring comments window/job f315fd06-eed9-4901-bb0a-725ff347cdaa held Global Driver only and posted its [CHANGE START] plus per-role evidence in the active Slack thread. PG Steward, FIOO and FQO were not taken by that window; role evidence is in the shared thread and append-only root Worklog.
+- Next Global Driver: do not duplicate /57. M006 checkpoint byte/SHA remains UNKNOWN pending an actually supported readback route; preserve the protected-file boundary. Keep Main P0 visible and only launch a genuinely changed authorized Main candidate after an exact prior operation is terminal.
+- Next PG Steward: investigate the existing PG batch source-scope/evidence-shape/bounded-candidate-fusion limitations from the exact same-run receipts; do not create a second runtime or repeat the unchanged query batch.
+- Next FIOO: independently qualify OpenCode native same-turn RKB, standard Gemini, hosted Gemma and Live through the existing shared controller; production remains one selected backend per post; preserve no-retry/no-fan-out/accounting rules.
+- Next FQO: continue EXP-004 from its saved task-owned selector; preserve 30–50 consecutive source-native originals before filtering, with positions and processed/NOT_PROCESSED outcomes. /57 is not a benchmark pass.
+- Whole product remains unaccepted: native caller path and four callers unqualified, no candidate draft, no POST→COMMENT-DRAFT commission or pipeline-level go-live. VK writes=0, SQL/DB/Dataset writes=0, goal_done=false.
+- Append-only durable records: root Worklog blob 10d78bbaad9402ef640c019ef5ee1e1106764a21; M006 packet blob 584882b22b2f35a05b60d86d3f49c6d1f13ccff6; current Handoff contains the matching first CURRENT OVERRIDE. Current window's per-role Slack result message is 1798791833.375339.
+
