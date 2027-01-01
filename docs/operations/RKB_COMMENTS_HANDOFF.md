@@ -1,3 +1,9 @@
+## CURRENT OVERRIDE — 2027-01-01T22:31Z — FIOO-020 child chat exists; task claim still absent
+
+Exact child `dd8855bc-a06a-47cb-bf69-152339ea7e3e` / request `rkb-fioo020-model-pool-20270101T2227Z-03d69146-940b-4a2d-9d5b-d369922ec746` is `sent / model_status=started / execution=started` with chat_id `6b3828cd-2e24-83eb-aa0a-9c963d6ab6dd`. This chat ID is now confirmed. A full active-root read through Slack ts `1798842618.996879` still shows no child TASK CLAIM / CHANGE START; model-action events=0 and server-observed receipts=0. No child edit/test is evidenced yet. Do not duplicate, restage or enter the saved selector until the child posts its own claim and CHANGE START. Registry chat-ID correction commit `885de5bcc7328e26a335283cabb80f3cd8b709b4`, blob `fbcb2f705b3b8a7e9ead757c69ce78a08a4a2590`; FIOO-020 remains IN_PROGRESS.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T22:30Z — FIOO-020 implementation child delivered and model-started
 
 This supersedes the queued/locally-claimed lifecycle state in the preceding 22:29Z correction. It does not claim that code edits or tests have occurred.
