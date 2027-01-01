@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2027-01-01T03:55Z — window/job da5fc11a completed read-only SCREEN-002 investigation and released Global Driver; all four roles now unheld; Main v52 terminal
+
+**Role liveness / release**
+- Window and Launcher job: `da5fc11a-8948-430e-9d99-b229870745f7`. It claimed only Global Driver for the read-only SCREEN-002 investigation at Slack `1798775147.501009`, posted substantive evidence at `1798775659.741319`, and explicitly RELEASED Global Driver at Slack `1798775715.351479`.
+- The preceding incumbent `38a6a058-2669-491e-938a-9d4845101631` explicitly released Global Driver, FIOO, PG Steward and FQO at `1798775014.037319`. This completed window did not transfer any role. As of this override, Global Driver, FIOO, PG Steward and FQO are all unheld; the next eligible window takes only the role(s) whose independent liveness check shows no current holder.
+- An independent task claimant for EXP-004 posted its separate task claim at Slack `1798775633.794669`; that is not a role claim and does not change this role state. It owns its source-integration task scope only. Current completed window remained read-only and did not touch Notebook/EXP-004.
+
+**Main runtime**
+- Main kernel `154177798` was already terminal COMPLETE for inner run `rkb-vk-monitor-20270101T031448Z` (v52) before this investigation. At exit it remains RUN-READY; no push/run/cancel or no-op rerun was performed. PG Lab `155273942` remains component-only.
+- Canonical main moved during this window to `6114b3dd71526493c2fac4cc5537e53d52c35706` after the task packet and root Worklog updates below. The window's task-only detached handoff was intentionally based on exact prior main `b23209f8f4c4f2a56c08b94a0732787060b8495f`; no tracked code diff was made and the canonical checkout was not switched.
+
+**RKB-SCREEN-002 — v52 confirms no additional recoverable originals**
+- Task type INVESTIGATION / P0; task status remains BLOCKED, never DONE. No child Launcher, no code or Notebook changes.
+- Saved exact selector: `handoff:src_8509f13c427b9351a9e79321`; source handoff operation `op_df8d8bac8d44270177736d45`; request key `rkb-screen002-v52-audit-20270101-da5fc11a-r2`. Initial same-base attempt `op_fac4af1ee0e310fc1eb75fb1` failed in preflight because the commit was absent locally, with no side effects; local origin/main was refreshed by `git_fetch` op `op_33325ba6199f9950ef18295d`, checkout unchanged. Do not replay the failed request key or restage the existing selector.
+- Exact handoff output directory: `.devcoveer/runtime-tmp/rkb-screen002-v52-output-20270101-da5fc11a`. Official Kaggle CLI read used project `rkb-comment`, profile `zigomaro`, kernel `zigomaro/rkb-vk-comments-monitor/52`, exit 0. The exact file-pattern allowlist retrieved only receipt, audit, preview outbox, checkpoint-integrity manifest and log; SQLite was excluded.
+- Run `rkb-vk-monitor-20270101T031448Z`; receipt 30,965 B SHA-256 `409d07e6b819a5e2eb54a4e3e7d0b3b6907b1f2140ed302faf152163ecc1eb61`; audit 149,013 B SHA-256 `0b692c359b7b9834cecd609f5602bc8fc5b88f48fb1a4ac345370ba3fe29defc`; checkpoint manifest 396 B SHA-256 `9058aff1d23455b8d535d1e9547ac0d9e25b54751f42b7c138ad633c2e00b411`; preview outbox 294 B SHA-256 `72c6abd6e7bde2a51ca91aa28d27a26d2a306dddc88e51e346e13786a317c6e3`; log 27,119 B SHA-256 `1f5d22ec510fe06d9368670224a56092a87b443ec986ccb269f87fc3ac2ab930`.
+- Full audit parse + comparison to accepted v50 manifest: 28/28 native keys and permalinks unique and unchanged; 20 bodies present in both with identical text SHA-256; zero new, changed or lost full-text originals. Eight same native posts still have empty `original_text`: `1981878:868`, `833241615:48`, `-222073295:11386`, `225151:711`, `-222537680:363`, `-223215711:831`, `2515139:6081`, `2731822:394`. Three copy-history references carry no body text; video-only attachments also supply no body.
+- Per-post audit provenance has native IDs, permalink, published_at, source kind/type/title and attachment/copy-history metadata, but no per-post source_id, captured_at/capture_timestamp, run_id, page, cursor or wall locator. Root run metadata exists, per-post acquisition trace does not. Exact cause of the 8 empty bodies remains UNKNOWN: current evidence cannot determine whether VK's original object arrived empty or body was lost earlier in acquisition. Classify as product-side source-capture gap, not owner-controlled input.
+- All 28 model dispositions remain `review / unavailable / opencode_provider_unavailable`; they are not model-backed negatives. Post-specific RKB search requests=0, candidate_count=0; preview outbox is completed but empty; drafts=0; comments/posts sent=false. Receipt's separate OpenCode live-turn probe has a grounded passage/source/pages response but does not represent a result for any of the 28 operational posts.
+- RKB-SCREEN-003 is DONE on canonical main. Its accepted sanitizer fix preserves `original_text` for source objects where text exists; it cannot recreate bodies absent from the eight source rows. Do not duplicate SCREEN-003.
+- Exact existing SQLite read restriction remains: supported probes on the v50 output returned `secret_path`. No SQLite fetch, Python/alternate-reader attempt or bypass. No provider/controller call, Notebook/Main operation, SQL/DB/Dataset mutation, VK read/write, or production source change occurred.
+- Root task Worklog appended; exact current blob `a0675b5f9f682f18f06debeea039e7520d75402a`. SCREEN-002 packet updated with this v52 comparison and saved selector; current packet blob `8e0fc37c561ff9e94925aa640c7ca4f7cbb7eed4`. Registry pointer update follows separately; lifecycle state remains BLOCKED.
+
+**Next action**
+- Continue SCREEN-002 as BLOCKED at the protected SQLite boundary. Use the 20 already recovered original bodies for independent downstream callers without replaying v50/v52. For the eight empty bodies, qualify the existing source-acquisition path with a supported source trace or repair the existing Main producer so genuine source text and per-post locator are persisted before caller qualification. Do not retry SQLite through another route, interpret unavailable as a negative, alter UR-025, or mark task DONE.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T03:43Z — incumbent window 38a retains all four roles; 019c is read-only contributor; Main v52 terminal
 
 **Role liveness correction**
