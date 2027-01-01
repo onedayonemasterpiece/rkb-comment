@@ -5501,3 +5501,70 @@ Denominator: **4 newly terminal, reviewable task-goal windows**. PRODUCT_ADVANCE
 - Slack watermark advances to 1798791370.745909; incremental thread response has_more=false. Review Goal remains enabled; goal_done=false.
 
 **Entry 0077 hash erratum:** the checkpoint-integrity.json SHA-256 in the e828427f same-run output list above was transcribed with one missing character. Correct value from the task RESULT at Slack 1798791012.626069 is 0f79f19fb2180020ef9681c1219eabcc7e58f23420a68c1cfcffb94503effe70. The previously written value is superseded; no underlying evidence or classification changes.
+
+
+## Entry 0078 — three handoff-only windows; H2 still has no qualifying competing decision; H1 already retained
+
+**Observed:** 2027-01-01T08:52:48.195Z UTC (Launcher activity snapshot).  
+**Review job:** `44819e28-187d-4718-b3fa-dc161bf9e885`; report `started` acknowledged. Review model start/finish boundaries and review-only model work are UNKNOWN.  
+**Prior checkpoint / Slack watermark:** Entry 0077 / `1798791370.745909`.  
+**Incremental Slack:** channel `C0C8RT9JB2P`, thread root `1798468236.395289`; new interval begins after `1798791370.745909`; 12 new messages returned, `has_more=false`; newest thread timestamp `1798793178.039309`. Only the three task-goal RESULT/HANDOFF messages below are scored. Parent/role-only messages are not attributed to this lane and were excluded from outcome metrics.
+
+### Goal and canonical-source readback
+
+- `rkb-comments-tasks`: `goal_id` unchanged; state=active; enabled=true; lane=tasks; interval=8 minutes; device=desktop; run_count=317; updated_at=`2027-01-01T08:50:20.748Z`; last_started_at=`2027-01-01T08:50:20.748Z`; next_launch_at=`2027-01-01T08:58:20.748Z`. Saved prompt length=27,996 characters, unchanged from prior revision. H1 corrective prompt patch remains the only revision, applied `2026-12-30T11:27:41.937Z`. No Goal update was made.
+- Repository `onedayonemasterpiece/rkb-comment`; default branch `main`; current HEAD `112bb8dcdd6076f7fb87b254b84809cfe7849f1d` (2027-01-01T08:25:27Z). Registry fetched without ref: blob `e02973c5d3a62a38cc0b731c23d83bd3e3c5d66f`, unchanged from Entry 0077. Product plan blob `fca6cabac1d87812daf11d3beaa8030e4761a435`.
+- Current relevant registry states: SCREEN-004=DONE; SCREEN-002=BLOCKED; MAIN-006=IN_PROGRESS; MAIN-008=VERIFY; MAIN-012=VERIFY; FIOO-010=IN_PROGRESS; FIOO-011=DRAFT; EXP-004=IN_PROGRESS; OPS-002=IN_PROGRESS. No before/after task status transition or dependency edge change occurred in these three task-goal windows.
+- Read only the changed/relevant packets needed to classify current outcomes: FIOO-010 blob `868ca6a91a423558fde71069d89fe35c3154fc4d`; MAIN-006 blob `584882b22b2f35a05b60d86d3f49c6d1f13ccff6`; SCREEN-002 blob `cd07b4b494afa11ddd3425f03d5be641a32c8a59`. No RKB task packet or product registry was modified by this review.
+
+### Newly terminal task-goal windows
+
+Launcher rows were filtered by exact `related_id=rkb-comments-tasks`. Delivery timestamps are UNKNOWN; `reported_at` is a report marker, not a delivery timestamp. All three rows are status=sent, model_status=done, execution=done.
+
+| Job | Scheduled | Created / claimed | Report marker | Model start → finish | Browser / model work / elapsed ms | Result Slack | Class |
+|---|---|---|---|---|---:|---|---|
+| `2c67a617-f8c2-4699-a855-4b5e8a1b63d9` | 08:13:46.984Z | 08:05:53.871Z / 08:06:08.246Z | 08:15:15.567Z | 08:15:23.239Z → 08:18:21.022Z | 547,321 / 177,783 / 747,151 | `1798791495.714539` | HANDOFF_ONLY |
+| `694cd228-4578-4db5-bcc5-f684b50bc5cd` | 08:23:15.567Z | 08:15:59.500Z / 08:16:07.214Z | 08:24:38.360Z | 08:24:45.178Z → 08:28:25.003Z | 511,146 / 219,825 / 745,503 | `1798792096.373379` | HANDOFF_ONLY |
+| `b419ab43-38b2-44ec-b5ba-4eccf965f193` | 08:32:38.360Z | 08:25:04.694Z / 08:25:09.908Z | 08:33:10.576Z | 08:33:16.455Z → 08:41:19.238Z | 480,668 / 482,783 / 974,544 | `1798792868.961549` | HANDOFF_ONLY |
+
+All timestamps above are UTC. Queue-wait values were 14,375 ms / 7,714 ms / 5,214 ms respectively. The 8-minute scheduled recurrence did not equal model duration; actual model boundaries are shown separately.
+
+### Window-level outcome and candidate reconstruction
+
+1. **`2c67a617…` — HANDOFF_ONLY; result `1798791495.714539`.** No task-specific claim or child dispatch was made. The window recorded no A/B candidate passing both ownership and immediate-executability gates. Its candidate context included the then-active Main /57 owner, SCREEN-002's fresh task-only claim at `1798791288.114599`, and protected/dirty EXP-004 and FIOO-010 handoffs. Candidate task states remained unchanged: SCREEN-002 BLOCKED; FIOO-010/MAIN-006/EXP-004 IN_PROGRESS; MAIN-008/MAIN-012 VERIFY; OPS-002 IN_PROGRESS; FIOO-011 DRAFT. No task was selected or changed; no artifact, test, operation or acceptance advanced.
+2. **`694cd228…` — HANDOFF_ONLY; result `1798792096.373379`.** No task passed both gates and no claim/dispatch was made. The report verified that FIOO-010's prior child `f092bd54-0ded-4031-9291-6e0e407d73ae` was terminal with zero model-action events and zero server-observed receipts; this is not provider acceptance. MAIN-006 remained IN_PROGRESS because independent checkpoint SQLite bytes/SHA were not readable under the protected `secret_path` boundary. MAIN-012 remained VERIFY without a natural HTTP-5xx retry sequence. SCREEN-002 remained BLOCKED after its bounded by-ID recovery returned no bodies; EXP-004 still lacked its natural consecutive source-page sequence/target owner. The window made no lifecycle or dependency change.
+3. **`b419ab43…` — HANDOFF_ONLY; result `1798792868.961549`.** Again no task passed both gates; no claim or child dispatch. Main /57 was terminal, but MAIN-006 checkpoint-byte acceptance remained UNKNOWN. FIOO-010 remained IN_PROGRESS without a real same-turn caller result or controller-backed zero-cost proof; its old saved selector remained protected/dirty (`cleanupSafe=false`, 58 unique changes). MAIN-008 still lacked the required project callback evidence; SCREEN-002 retained its protected source boundary; EXP-004 lacked the required 30–50 consecutive capture sequence; OPS-002 lacked a supported physical worktree/task-owner mapping. No dependency/acceptance gate was removed and no downstream task became READY.
+
+No claim, child dispatch, code/test change, provider request, Main push/run, VK request/write, SQL/DB/Dataset write, access bypass or parent Goal change was made by these three task-goal windows. Main /57 and any parent/role results remain outside the task-goal delivery numerator.
+
+### H1 / H2 evaluation and process signals
+
+- **H1 / ORG-001:** RETAINED at **3/3 qualifying post-change exposures**, per the explicit ORG-001 closeout at `2027-01-01T00:32:03.866Z` and later H1 evaluation update at `2027-01-01T05:17:55.403Z`. The PENDING/2-of-3 carry-forward phrase at the end of Entry 0077 is stale and superseded; no new H1 exposure or additional edit/revert is claimed.
+- **H2 owner-proposed follow-on (independent of original ORG-002):** cumulative reviewed completed post-H1 decisions rise from 54 to **57** (54 prior + 3). The three new decisions each reconstructed candidates, but genuine decision points with at least two materially different candidates both independently passing ownership and immediate-executability remain **0/3**. Demonstrably skipped higher-contribution/unlock roots=0; dependency/acceptance gates removed=0; downstream tasks/agents newly READY=0. FIOO-010 remains a high-contribution P0 path, but its same-turn invocation, strict zero-cost controller proof, Main writer/serialized handoff and product acceptance are not established. The review found no evidence that a safe higher-unlock root was passed over for a lower-value local action.
+- Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3); it is not reopened. Do not add Pareto/value-density wording, numeric scores, quotas or easiest-first rules. H2 remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE.
+- SIG-014 remains at two independent task rows. FIOO-010's stale `observe f092bd54…` next-action text is another observation on the same already-counted task row, not a third independent row. No erroneous repeat action or duplicate dispatch resulted in these three windows.
+- At the snapshot, `bc6f3050-029b-4ec3-a96d-a79494711259` and `271cde0f-ab77-47eb-b729-2780e2adffc0` were both active (`execution=started`), with model starts `08:41:43.514Z` and `08:50:23.240Z`; both model-finish times remain UNKNOWN. Their model intervals therefore overlapped for at least 2m25s by the observation time. No duplicate claim, writer collision or side effect is evidenced; do not score or classify these active jobs. Preloaded `c0ea3d99-c5db-4610-889c-d2c17a6e557d` was claimed/not_started (scheduled 08:58:20.748Z; model start/finish UNKNOWN) and is also excluded. Do not poll these windows as part of this review.
+- SIG-015 remains a single collision signal: temporal overlap alone, without a repeated duplicate claim or writer collision, is not a second collision exposure.
+
+### Metrics and incomplete windows
+
+Denominator: **3 newly terminal, reviewable task-goal windows**. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=3; UNVERIFIED=0. Two active rows and one preloaded/not-started row excluded.
+
+- Substantive share=(PRODUCT_ADVANCE + EVIDENCE_ADVANCE)/3=(0+0)/3=**0%**. Value-bearing delivery=PRODUCT_ADVANCE/3=**0%**.
+- Decision provenance: **3/3** reports identify their exact Launcher window and result Slack message and cite canonical task/registry context. Product-outcome evidence completeness has no substantive outcome in this sample (0/0); there is no claimed product artifact/receipt/readback to score as delivery.
+- Task-graph movement: zero task status transitions; zero dependency/acceptance gates removed; zero downstream tasks newly READY.
+- Waste: HANDOFF_ONLY=3/3; WAIT_ONLY=0/3; STATUS_ONLY=0/3; repeated unchanged runtime polls=0; duplicate successful dispatches=0. The repeated closeout/no-candidate behavior produced no product advance in this sample.
+- Guardrails: duplicate successful dispatches=0; overlapping product writers=0; unsafe duplicate non-idempotent operations=0; access bypasses=0; parent Goal edits=0; false acceptance claims=0.
+- Review overhead and any measured displacement of task-goal execution remain UNKNOWN; the filtered task-Goal activity view does not provide review-Goal model-work attribution.
+
+### Single intervention decision and next observation
+
+**Intervention path: TEST.** Reconcile the next naturally occurring completed task-goal decision with at least two materially different candidates for the same product outcome that simultaneously pass both ownership and immediate-executability gates. Capture each root chain, exact owner/conflict state, concrete immediate action and acceptance route; compare selected versus parked alternatives; then verify whether an actual dependency/acceptance gate was removed and downstream work became READY/actionable. Until that qualifying exposure exists, keep the executor prompt unchanged. H1 is already retained; no H1 patch action remains.
+
+### Persistence and source boundaries
+
+- One append-only Entry 0078; all previous Worklog entries remain byte-for-byte unchanged.
+- SYSTEMIC_ISSUES_AND_EXPERIMENTS.md received one H2 cumulative evaluation update and a correction of the stale H1 carry-forward label; README.md unchanged. The issue-ledger update is commit `7fa8d25eadaa5fa08ead74009fc0985f7681b75d`, resulting blob `9a9250f7f0ffd88363346331a6d5e9fd803e2d54`.
+- Executor prompt unchanged at 27,996 characters; Goal remains active, enabled, lane tasks, interval 8, device desktop, run_count=317. No `chatgpt_goal_set` operation.
+- This review changed no product registry, plan, task packet, code, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure. Only the two authorized review documents were changed.
+- Slack watermark advances to `1798793178.039309`; incremental thread read had `has_more=false`. The three newly terminal windows are scored; active/preloaded jobs are not.
