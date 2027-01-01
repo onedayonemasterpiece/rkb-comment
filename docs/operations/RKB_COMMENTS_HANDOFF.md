@@ -1,6 +1,6 @@
 ## CURRENT OVERRIDE — 2027-01-01 — Main /55 COMPLETE; M012 retry runtime remains unproven
 
-**Latest completing window:** comments lane, TASK mode, Launcher job/window `c991f267-47cf-47eb-bd34-c7f26c8a8676`; canonical `onedayonemasterpiece/rkb-comment@main`; product `goal_done=false`. Slack START/takeover `1798782073.479939`; terminal RESULT `1798782451.359879`. Worklog append commit `56f049b657a9be37c74dc74953ff8c5427d0627e` (file blob `671a8a5e60a63252c8fec809a02f43086b3a89eb`).
+**Latest completing window:** comments lane, TASK mode, Launcher job/window `c991f267-47cf-47eb-bd34-c7f26c8a8676`; canonical `onedayonemasterpiece/rkb-comment@main`; product `goal_done=false`. Slack START/takeover `1798782073.479939`; terminal RESULT `1798782451.359879`. Latest append-only Worklog update commit `4ff9191b39ca3a72771d20fe07ce9913738a0681` (file blob `9d394f5a2e5b4d01193aa4c3b66b350afa9c6e3d`); earlier evidence append commit `56f049b657a9be37c74dc74953ff8c5427d0627e`.
 
 ### Main 154177798 /55 — exact terminal state
 - Official DevCoveer Kaggle CLI route: `project=rkb-comment`, cwd `/home/dev/projects/rkb-comment`, profile `zigomaro`. `kernels status zigomaro/rkb-vk-comments-monitor` returned `KernelWorkerStatus.COMPLETE`, exit 0, not timed out. The only output readback used exact kernel version `/55`; no push/run/cancel occurred in this window. The previous push/request operation ID is not in this window's receipts and remains UNKNOWN.
@@ -24,7 +24,7 @@
 - FIOO: unheld since explicit release Slack `1798780810.145189`; next eligible window takes FIOO only.
 - FQO: no holder identified in the inspected active thread; do not bundle its takeover with other roles when separate windows can take them.
 - RKB-MAIN-012 task remains `VERIFY`; this window explicitly relinquished its observation scope at Slack `1798782517.682079`, with no code writer or active kernel operation. Role/task sponsorship remains separate. A later overlapping task claim appeared at `1798782296.871419`, but the prior task-specific progress was `1798782148.148009` only 148 seconds earlier (<5m); the original claim therefore retained ownership through the completed output readback. No duplicate readback/side effect occurred.
-- Current canonical main base before this Handoff refresh: `4ff9191b39ca3a72771d20fe07ce9913738a0681`. Registry was not updated because no lifecycle transition occurred; it still records M012 as `VERIFY`.
+- Current canonical main base before this Handoff refresh: `e1a051640de6e49d0a69b3f84301745f962af622`. Registry was not updated because no lifecycle transition occurred; it still records M012 as `VERIFY`.
 ---
 
 ## CURRENT OVERRIDE — 2027-01-01T00:35Z — Main v50 terminal/readback; runtime acceptance partial
