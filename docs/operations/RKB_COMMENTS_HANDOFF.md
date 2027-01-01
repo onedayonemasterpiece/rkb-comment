@@ -1,6 +1,6 @@
-## CURRENT OVERRIDE — 2027-01-01 — Main /54 ERROR; RKB-MAIN-012 child IN_PROGRESS
+## CURRENT OVERRIDE — 2027-01-01 — Main /54 ERROR; RKB-MAIN-012 child IN_PROGRESS; parent window roles released
 
-**Active coordination:** Slack C0C8RT9JB2P, root 1798468236.395289. Recurring Launcher job/window 7a428162-8d6e-47bb-a4a8-c5743e98e002. Canonical repo onedayonemasterpiece/rkb-comment@main. Mode TASK. Product goal_done=false.
+**Active coordination:** Slack C0C8RT9JB2P, root 1798468236.395289. Recurring Launcher job/window 7a428162-8d6e-47bb-a4a8-c5743e98e002. Canonical repo onedayonemasterpiece/rkb-comment@main. Mode TASK. Product goal_done=false. Final Slack RESULT/HANDOFF 1798780053.218829.
 
 ### Main 154177798 /54 — exact terminal readback
 - Official Kaggle CLI (project rkb-comment, profile zigomaro) observed exact version zigomaro/rkb-vk-comments-monitor/54: RUNNING then terminal KernelWorkerStatus.ERROR. It is terminal; no retry, duplicate push, cancellation or new run was made.
@@ -8,21 +8,21 @@
 - Exact same-version allowed output set: only rkb-vk-comments-monitor.log, 12,863 B / SHA-256 0532f576ed00e24737676d5257fccfe07389c89d096cd2a81ad9f3df558bac18. run-receipt.json, triage-audit.json and checkpoint-integrity.json are absent. SQLite was excluded and never fetched/read.
 - Log records Dataset zigomaro/rkb-pg-checkpoints, 85 pinned packages, HTTP 504 in download_one() at urlopen(timeout=60), PG_DIRECT_OPEN_RESULT failed and postgres_started=false; Papermill failed at In [3]. No monitor/crawler, provider, MAIN-006 or EXP-004 behavior executed. No new Main action until PG bootstrap fix is accepted.
 
-### RKB-MAIN-012 — child owns task
-- Canonical packet docs/operations/tasks/RKB-MAIN-012-pg-package-download-http5xx-retry.md; NOTEBOOK_CODE/P0. Packet/task index created on main in commit f545c403091b228229bde6e8e929bf71aee4d6f5; M006 row normalized in 7a01a5f377df452851252a56846116027183063a.
+### RKB-MAIN-012 — implementation child remains IN_PROGRESS
+- Canonical packet docs/operations/tasks/RKB-MAIN-012-pg-package-download-http5xx-retry.md; NOTEBOOK_CODE/P0. Packet/task index created on main in commit f545c403091b228229bde6e8e929bf71aee4d6f5; MAIN-006 row normalized in 7a01a5f377df452851252a56846116027183063a.
 - Stage attempt 1 op_a3b9d92d63a3f8cb7f99f54b/request_key rkb-main012-stage-20270101-7a428162 failed at preflight, base unavailable; operation_get confirms zero side effects/verified rollback. Never replay.
 - origin/main exact SHA 7a01a5f377df452851252a56846116027183063a fetched/read back; clean task handoff op_d1570177b2c3c878cece1521, selector handoff:src_d37c9f2eed949b1c66788dda, detached exact HEAD, no changes, digest d78e07fdeb662b7323df675df4ad5bd4333d45e6bee55dfcf5255c514b68815b.
-- READY→DISPATCHED request_id rkb-main012-impl-20270101-7a428162-01; Launcher job e7bd805e-09b3-4a63-8833-e2bd2c213bb8, Mayak desktop, SENT, chat 6b3733db-9374-83eb-8f65-ec45a46c1268; model started at 2027-01-01T05:04:40.854Z. Child [CHANGE START] is posted at Slack 1798779902.309309 with exact task ID, role, workspace/base/digest, clean state and only intended paths; this is the task-specific claim. Registry transitioned to IN_PROGRESS in commit c444681f5302eedce00131566e6f95b02b5678d5, registry blob b9bda243e40b1572f21268767e2e7dec4de20f78. No duplicate start/continuation.
-- Child scope: only cell-3 download_one() + tests/test_rkb_main_pg_package_download_retry.py; same-GET 5xx retry, max 2 retries (1s/2s), preserve package pins, HTTPS/size/hash/temp-file/threadpool behavior; 404 and non-HTTP errors never retry. Mock-only tests; no network, PG runtime, Dataset, provider, DB/SQL, VK or SQLite. Child must post [CHANGE RESULT] with test and SHA/diff/LOC evidence.
-- Parent Global Driver retains canonical Main integration and Kaggle run/readback; child must not execute it.
+- READY→DISPATCHED request_id rkb-main012-impl-20270101-7a428162-01; Launcher job e7bd805e-09b3-4a63-8833-e2bd2c213bb8, Mayak desktop, SENT, chat 6b3733db-9374-83eb-8f65-ec45a46c1268; model started at 2027-01-01T05:04:40.854Z. Child [CHANGE START] Slack 1798779902.309309 names exact task ID, role, workspace/base/digest, clean state and only intended paths; registry is IN_PROGRESS (row SHA b9bda243e40b1572f21268767e2e7dec4de20f78). At close latest child status remains model_status=started / execution=started with no source diff/test receipt. Do not mark DONE or duplicate the job.
+- Child scope only cell-3 download_one() + tests/test_rkb_main_pg_package_download_retry.py; same-GET HTTP 5xx retry, max 2 retries (1s/2s), preserve package pins, HTTPS/size/hash/temp-file/threadpool behavior; 404 and non-HTTP errors never retry. Mock-only tests; no network, PG runtime, Dataset, provider, DB/SQL, VK or SQLite. Child must post [CHANGE RESULT] with test and SHA/diff/LOC evidence.
+- Parent window retains no role after close. Global Driver separately integrates and runs Main only after the child accepted source is merged.
 
-### Role ownership
-- Global Driver held by this window, latest heartbeat Slack 1798779871.311309; next action is Main integration/runtime readback only after M012 accepted.
-- PG Steward held by this window, latest heartbeat Slack 1798779869.615769; child M012 now owns its isolated package bootstrap implementation.
-- FIOO explicitly relinquished at Slack 1798779872.750259; successor window/job dfff0284-30e0-4559-9581-d782800b384c claimed FIOO at 1798779605.517699 and RKB-FIOO-010 review at 1798779620.602429. Do not touch FIOO task scope.
+### Role ownership at close
+- Global Driver explicitly relinquished by this window at Slack 1798780049.955099; next eligible window takes only Global Driver after checking exact thread claims.
+- PG Steward explicitly relinquished by this window at Slack 1798780051.453839; RKB-MAIN-012 remains owned by the independent child task executor and is not returned to READY.
+- FIOO explicitly relinquished earlier at Slack 1798779872.750259; current successor window/job dfff0284-30e0-4559-9581-d782800b384c claimed FIOO at 1798779605.517699 and RKB-FIOO-010 at 1798779620.602429. Do not claim or modify its scope.
 - FQO remains unclaimed; do not bundle.
 
-RKB-MAIN-006 remains IN_PROGRESS/not accepted; it depends on successful Main PG startup before its natural provider_rate_limit discriminator and EXP-004 35-row capture. RKB-MAIN-009 remains DONE for the exact prior successful Main PG/CLI port. Provider sends/reservations=0, SQL/DB/Dataset writes=0, VK reads/writes=0, no secret access, no SQLite bypass. Product acceptance/go-live and goal_done=false.
+RKB-MAIN-006 remains IN_PROGRESS/not accepted; it depends on successful Main PG startup before its natural provider_rate_limit discriminator and EXP-004 35-row capture. RKB-MAIN-009 remains DONE for the exact prior successful Main PG/CLI port. Provider sends/reservations=0, SQL/DB/Dataset writes=0, VK reads/writes=0, no secret access, no SQLite bypass. Product pipeline acceptance/go-live and goal_done=false.
 
 ---
 
