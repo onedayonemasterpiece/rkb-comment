@@ -9594,3 +9594,17 @@ Window / Launcher job: `0643416c-114d-46e4-81f8-53f48b565c45`. Canonical target:
 
 ---
 
+
+
+## 2027-01-01 — Main /54 terminal failure: transient PostgreSQL package HTTP 504
+
+- Recurring goal window / Launcher job: 7a428162-8d6e-47bb-a4a8-c5743e98e002; active Slack thread C0C8RT9JB2P, root 1798468236.395289.
+- Canonical repository: onedayonemasterpiece/rkb-comment@main; source Notebook blob c3e8f54598436a9417abe770dac7c28f97682e4; Main branch HEAD before this lifecycle change: b7ce9de6275f5037670b078e1bec18627379b30c.
+- Exact Main kernel: 154177798, kernel zigomaro/rkb-vk-comments-monitor/54; official Kaggle CLI status progressed from RUNNING to terminal KernelWorkerStatus.ERROR (exit 0, not timed out). No duplicate push/run/cancel.
+- Output readback used the exact allowed file pattern for run-receipt.json, triage-audit.json, checkpoint-integrity.json and rkb-vk-comments-monitor.log. Only the log was returned; output-directory file listing confirmed only rkb-vk-comments-monitor.log (12,863 B). Its SHA-256 is 0532f576ed00e24737676d5257fccfe07389c89d096cd2a81ad9f3df558bac18. Receipt, triage audit and checkpoint manifest are absent; SQLite was excluded and never fetched/read.
+- The exact log records Dataset zigomaro/rkb-pg-checkpoints attachment, PG blob size 9,587,179,520 bytes, pg17_package_download_begin count=85, then pg_direct_open_error with HTTP Error 504: Gateway Time-out / HTTPError from download_one()'s urllib.request.urlopen(request, timeout=60). PG_DIRECT_OPEN_RESULT: failed, postgres_started=false, apt_install_performed=false, database_mutations=0, dataset_mutations=0, elapsed 58.148s. Papermill stopped at In [3]; monitor/crawler and typed MAIN-006 behavior did not execute.
+- Exact source inspection on canonical Main confirms download_one() makes one HTTP request; the existing six-worker pool.map propagates the exception. Existing hash/size verification is reached only after a response and does not cover transient HTTP errors. Root cause is a missing bounded retry at this exact downloader; no evidence of stale Dataset, DB corruption or provider inference failure.
+- Existing RKB-MAIN-009 remains DONE for its exact prior successful Main PG/CLI port; this new HTTP 504 failure was not covered by that task's accepted input/runtime. RKB-MAIN-006 remains IN_PROGRESS and unaccepted: /54 failed before source triage/monitor execution, so it neither disproves nor proves the typed provider_rate_limit review mapping.
+- Created a distinct P0 source/runtime task RKB-MAIN-012 to implement only a bounded same-GET retry for HTTP 5xx (maximum two retries, 1s/2s delay), preserve exact pinned package verification, and add offline tests for transient 504 recovery, exhausted 504, and no retry for 404. No extra service, package installer, dependency, queue, worker, DB/Dataset mutation or provider call.
+- Roles held by this window at this evidence point: Global Driver claim Slack 1798779060.650629; FIOO claim Slack 1798778997.879259; PG Steward claim Slack 1798779294.997369; FQO not taken. Global Driver's only same-kernel action was reading terminal /54; no new kernel operation was started. Provider sends/reservations=0; SQL/DB/Dataset writes=0; VK reads/writes=0.
+- Product acceptance and go-live remain FALSE; goal_done=false.
