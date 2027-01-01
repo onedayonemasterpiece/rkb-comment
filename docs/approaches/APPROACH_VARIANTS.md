@@ -1,3 +1,8 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — inference modes and Live tool use
+
+The owner selected two distinct operating modes. Laboratory comparison independently runs all four callers on the same original; production selects one backend per post and falls back only on definitive unavailability/quota denial, never because a valid decision is review. Initial order is OpenCode free allowance → Gemini Live → secondary Gemini/Gemma tier; the latter's relative ranking awaits measured results. Gemini Live is one WebSocket interaction per post and may request multiple sequential RKB CLI calls, each returned to the same interaction with its original Live call ID. The exact selected framework/tool behavior must be tested locally before any Main provider send. See the current owner directive in docs/operations/PRODUCT_COMPLETION_PLAN.md and the only task registry docs/operations/IMPLEMENTATION_TASKS.md; this document remains a variant/reference log, not a second task plan.
+
+---
 # Реестр вариантов и решений — рабочий документ
 
 Этот документ ведёт исполнитель. Он **не является перечнем требований владельца** и не заменяет docs/requirements/USER_REQUIREMENTS.md.
