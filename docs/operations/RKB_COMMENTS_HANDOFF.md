@@ -7,7 +7,7 @@ CURRENT OVERRIDE — 2027-01-01T03:55Z — window/job da5fc11a completed read-on
 
 **Main runtime**
 - Main kernel `154177798` was already terminal COMPLETE for inner run `rkb-vk-monitor-20270101T031448Z` (v52) before this investigation. At exit it remains RUN-READY; no push/run/cancel or no-op rerun was performed. PG Lab `155273942` remains component-only.
-- Canonical main moved during this window to `6114b3dd71526493c2fac4cc5537e53d52c35706` after the task packet and root Worklog updates below. The window's task-only detached handoff was intentionally based on exact prior main `b23209f8f4c4f2a56c08b94a0732787060b8495f`; no tracked code diff was made and the canonical checkout was not switched.
+- Canonical-main documentation updates were committed sequentially: SCREEN-002 packet commit `55b6a7f4a0bb66ea6e58abffad7fcdbd378080f0`, root Worklog commit `6114b3dd71526493c2fac4cc5537e53d52c35706`, Handoff override commit `550e5367783957cc246293e4b46e000ad77e52e2`, and registry commit `325cbac2c830f93e28b06f1a2f0c4b461ba42644` (index blob `48c7405096dfc4c2abf94140125bdaa77862a4b3`). The task-only detached handoff was intentionally based on exact prior main `b23209f8f4c4f2a56c08b94a0732787060b8495f`; no tracked code diff was made and the canonical checkout was not switched. Further main commits may follow this override refresh.
 
 **RKB-SCREEN-002 — v52 confirms no additional recoverable originals**
 - Task type INVESTIGATION / P0; task status remains BLOCKED, never DONE. No child Launcher, no code or Notebook changes.
