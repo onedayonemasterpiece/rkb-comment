@@ -1,3 +1,15 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — OpenCode is a free-model pool, not one default model
+
+OpenCode first means the eligible OpenCode free-text/tool-call pool, not repeated use of one hardcoded/default model. RKB-FIOO-020 now owns current catalogue eligibility, coverage across distinct eligible posts/ordinary runs, and cumulative per-model runtime telemetry. The dated nine-candidate baseline (including opencode/big-pickle) is recorded in FIOO-009 and expanded in FIOO-020; refresh current eligibility from supported evidence rather than treating the historical list as an immutable allowlist.
+
+The selected OpenCode model must advance across eligible candidates by least-covered/fair rotation. If the free allowance is shared across models, distribute the permitted ordinary product requests across eligible model identities; if the allowance runs out, the next already-justified normal run resumes with the least-covered candidate rather than resetting to the same default. A run with one model only is not pool-wide availability evidence. Record exact model ID/variant, run, task type and physical outcome, then retain cumulative per-model results across runs.
+
+This rotation is across different posts and normal runs. Production still uses exactly one selected model per post: no same-post fan-out, retry after a valid answer, quality cascade, duplicate uncertain send or synthetic provider probe. A failure from opencode/crux-alpha-free is evidence about that selected model/request only, not about Big Pickle or the OpenCode pool.
+
+RKB-FIOO-020 is required for **final OpenCode pool coverage and routing acceptance**. It does not block initial independent caller qualification or the first real POST→COMMENT-DRAFT pair when another already-qualified runner is available. EXP-002/FQO must report output quality by exact OpenCode model ID/variant rather than aggregating the entire OpenCode provider into one score.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-01 — Live has no provider quota; app post budget and existing filters bound its use
 
 This correction supersedes any lower wording that puts Gemini Live under the common cross-project limits framework or assigns Live a provider quota, controller admission, paid/free, alias/project, or per-post cost/time gate.
@@ -15,7 +27,7 @@ This correction supersedes any lower wording that puts Gemini Live under the com
 **Priority:** P0  
 **Status:** DRAFT — implement after MAIN-010, FIOO-010, FIOO-011 and FIOO-015/FIOO-018 have independently accepted their supported Main caller paths. One of the 20 complete source-native originals in SCREEN-002 v52 is sufficient to qualify each caller and seed the first operational pair; do **not** wait for SCREEN-002's separate 8-textless-row / protected-SQLite closure. That full recovery remains an independent G5 source-quality requirement and must not be reported DONE. Do not wait for this task to start laboratory debugging.  
 **Role sponsor:** Global Driver; FIOO owns provider-specific implementation; FQO reviews quality/denominators  
-**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals are already available; full SCREEN-002 8-textless-row / SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; RKB-FIOO-019 for standard Gemini/Gemma only; the FQO-owned existing recall-first prefilter and current Main per-cycle wall-post budget. RKB-EXP-002 informs later secondary-tier ordering but is not a gate to the first live draft pairs.  
+**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals are already available; full SCREEN-002 8-textless-row / SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; RKB-FIOO-019 for standard Gemini/Gemma only; RKB-FIOO-020 for final OpenCode free-pool coverage/availability and cumulative model telemetry; the FQO-owned existing recall-first prefilter and current Main per-cycle wall-post budget. RKB-EXP-002 reports model-level quality and informs later tier ordering but is not a gate to the first live draft pairs. FIOO-020 likewise does not block the first pair when another accepted runner is available.  
 **Target:** Main kernel `154177798`; existing monitor/candidate/audit/outbox/pair persistence and the existing four caller adapters. No new runtime or storage service.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -27,7 +39,7 @@ The four-way same-original fan-out exists only in laboratory mode (EXP-002). It 
 
 ## Initial priority and request budgets
 
-1. **OpenCode first:** use its existing free allowance while the ordinary provider/runtime state says it is available.
+1. **OpenCode first:** treat the currently eligible free text/tool-call models as a pool. Use least-covered/fair model selection across distinct eligible posts and ordinary runs, with per-model runtime/usage evidence from FIOO-020. Do not repeatedly select one configured default while other eligible candidates remain untested. If the allowance is shared, distribute permitted requests across candidates; after exhaustion, continue with the least-covered candidate on the next value-bearing normal run. Keep one selected model per post.
 2. **Gemini Live second:** use one persistent Live interaction per post; it may call the existing RKB CLI repeatedly within that session.
 3. **Standard Gemini and hosted Gemma third:** both are the reserve tier. Until EXP-002 yields real comparative evidence, use a deterministic provisional tie-break (Gemini before Gemma); this is not a claim that Gemini is better. The tie-break can be updated from measured yield, evidence fidelity, latency and accounted cost.
 
@@ -69,6 +81,7 @@ Persist on the existing post/candidate/pair/audit record: selected provider and 
 
 ## Acceptance
 
+- Per-model raw attempt rows, grouped summaries and cumulative cross-run statistics for every currently eligible OpenCode model reconcile exactly to physical sends. One Crux Alpha failure or one Big Pickle success is never treated as pool-wide evidence; full OpenCode routing acceptance consumes FIOO-020, while first-pair generation may proceed on another already-qualified runner.
 - A deterministic test demonstrates OpenCode allowance exhaustion selecting Live for the next eligible, prefilter-passing post without shared-framework admission or per-post Live quota; the test also proves the current per-cycle post budget prevents extra Live interactions beyond the eligible input set.
 - A definitive pre-send denial of the first required screening generation may fall through for that original; a later RKB-evidence/draft quota denial after a valid screening generation does not invoke a second backend for that same post, while the next eligible post selects the next admitted backend.
 - Further tests show Live is selected after OpenCode definitive unavailability without a provider-quota gate; standard Gemini/Gemma are admitted by the common framework (and standard Gemini's optional 100-actual-generation/Main-run ceiling remains distinct/UNKNOWN if not enforceable—no local counter); Gemma is selected only when higher tiers are unavailable/not admitted.
