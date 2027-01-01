@@ -1,3 +1,22 @@
+## CURRENT VERIFY READBACK — 2027-01-01T22:03Z — Main /62 first-attempt PG package success; retry branch not exercised
+
+**Window / ownership.** Recurring goal window/job `10a9fc8f-5715-4de0-9270-dc48e7401c10`; PG Steward-only role claim Slack `1798840929.760189`; task claim `RKB-MAIN-012 / VERIFY` Slack `1798840981.091939`. Direct read-only verification in the recurring window; no child Launcher was created. Global Driver/Main caller scope remained with the separate holder recorded in the active Slack root. The active root already contained an earlier PG Steward readback of this exact /62 artifact at Slack `1798838599.791759`; this entry makes that observed result durable in the task packet and records this window's direct file read, not a second runtime event.
+
+**Exact existing same-run evidence.** Main kernel `154177798`, terminal COMPLETE /62; inner run `rkb-vk-monitor-20270101T201045Z`. The already-fetched allowlisted log was read from `.devcoveer/runtime-tmp/rkb-main010-v62-output-20270101/rkb-vk-comments-monitor.log`: 47 lines, 29,476 bytes, EOF reached, `changed_during_read=false`; SHA-256 `bd796e87654fad3afafc19c5f91c513a76b53ac24894ab30439badcd0174693a`. Run receipt fingerprint: 29,505 bytes / SHA-256 `5afa4c0e8d492c29b8ea5c2e45e6c9042f9678c0f915983a64b59a2adcaa7e91`.
+
+**Observed package and PG sequence.**
+- Existing Dataset `zigomaro/rkb-pg-checkpoints` attached.
+- `pg17_package_download_begin`: 85 pinned packages.
+- `pg17_packages_downloaded`: 85/85 packages, 93,187,570 bytes, 11.193 seconds, `reused=0`; completed on the natural first attempt.
+- No package-retry event appears in the complete log; the required natural HTTP 5xx → same-GET retry sequence is therefore **not observed** in /62.
+- PostgreSQL 17.11 started with `default_transaction_read_only=true`, TCP disabled. `rkb_read_only_sql_pass` exited 0 with 83 catalogue rows; `postgres_started=true`; database mutations=0 and Dataset mutations=0.
+
+**Disposition.** Keep `RKB-MAIN-012=VERIFY`. /62 independently demonstrates normal Dataset attachment, PG17 startup and read-only SQL, but it does not exercise the bounded 5xx retry. Do not manufacture an outage, send another package request, rerun unchanged Notebook bytes, or repeat /62. The next discriminator is a future already-justified ordinary Main run whose natural pinned-package GET encounters a transient HTTP 5xx, then shows the same-GET retry and successful PG17/read-only SQL in that same run. No retry-policy or source change is implied by this readback.
+
+**Window accounting.** Source/Notebook/test changes=0; tests=0; Kaggle push/run/cancel=0; provider/Live/controller/credential/secret actions=0; SQLite reads=0; SQL/DB/Dataset mutations=0; VK actions=0. Existing PG-001 v23 and Main-009 /46 acceptance remain valid for their respective Dataset/shared-CLI outcomes; the bounded candidate-fusion limitation remains truthfully `result_incomplete=true / bounded_candidate_fusion_unverified` and is not changed here.
+
+---
+
 # RKB-MAIN-012 — Recover transient PostgreSQL package-download HTTP failures
 
 **Task ID:** RKB-MAIN-012  
