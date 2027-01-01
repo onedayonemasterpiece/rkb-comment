@@ -1,4 +1,4 @@
-## CURRENT OVERRIDE — 2027-01-01T07:32Z — RKB-SCREEN-004 /56 complete negative probe; restored source push /57 queued
+## CURRENT OVERRIDE — 2027-01-01T07:34Z — RKB-SCREEN-004 /56 complete negative probe; restored source push /57 RUNNING
 
 **Latest recurring window:** `comments` lane, TASK mode, Launcher job/window `f7f58870-4308-4e3d-99c1-3b140addd9ac`; canonical `onedayonemasterpiece/rkb-comment@main`; overall `goal_done=false`. Global Driver only; START/takeover Slack `1798788559.121429`; documentation [CHANGE START] `1798788753.503659`. The current window did not take PG Steward, FIOO or FQO.
 
@@ -15,12 +15,12 @@
 - Canonical-main source refetched without a ref: Git blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`, content SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`, 649,389 B.
 - Same task selector `handoff:src_d9b13c859768954601f6fcbd`; guarded restoration operation `op_4a89c0ea6792a8a222d8d647` changed only the candidate Notebook to that exact source. Independent local SHA/size readback matches. Original task test and output files remain untracked/preserved; no canonical production source commit or merge occurred.
 - Official DevCoveer Kaggle CLI restore push (project `rkb-comment`, profile `zigomaro`, saved path `.../worktree/notebooks/main`) returned exit 0: `Kernel version 57 successfully pushed.` No explicit `kernels run` was called.
-- One status read after push returned `KernelWorkerStatus.QUEUED`. Treat Main version / the same push side effect as ACTIVE/UNKNOWN. This appears to be Kaggle push behavior; do not cancel, re-push or run again. Observe that exact operation to terminal in the next eligible window, then verify the published source identity. The CLI exposed no separate provider operation ID, so preserve the exact push receipt and returned version rather than invent one.
+- One status read after push returned `KernelWorkerStatus.QUEUED`; a later same-kernel status read returned `KernelWorkerStatus.RUNNING` (Slack heartbeat `1798788887.986879`, `2027-01-01T07:34:47.986Z`). Treat Main version / the same push side effect as ACTIVE/UNKNOWN. This appears to be Kaggle push behavior; do not cancel, re-push or run again. Observe that exact operation to terminal in the next eligible window, then verify the published source identity. The CLI exposed no separate provider operation ID, so preserve the exact push receipt and returned version rather than invent one.
 
 ### Current ownership and next action
 
 - Global Driver is held by this window and will be released explicitly at exit without a successor. PG Steward, FIOO and FQO were not taken by this window.
-- Main `154177798` classification at exit: ACTIVE/UNKNOWN due exact `/57` status `QUEUED`. Next: observe that same kernel operation to terminal, then verify the source of the published version is the canonical Notebook SHA above. No duplicate side effect.
+- Main `154177798` classification at exit: ACTIVE/UNKNOWN due exact `/57` status `RUNNING`. Next: observe that same kernel operation to terminal, then verify the source of the published version is the canonical Notebook SHA above. No duplicate side effect.
 - `RKB-SCREEN-004` remains IN_PROGRESS pending /57 terminal reconciliation; do not close based solely on /56 or the local source restore. `RKB-SCREEN-002` remains separately BLOCKED; no protected SQLite access, provider request, DB/Dataset/SQL write or VK write was made. Product commissioning and all four caller / pipeline-level acceptance remain incomplete; `goal_done=false`.
 
 ---
