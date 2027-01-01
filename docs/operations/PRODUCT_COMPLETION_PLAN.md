@@ -10,7 +10,7 @@ This correction supersedes every lower paragraph that places Gemini Live under t
 
 ## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab fan-out, single-runner production, Live multi-tool session
 
-This clarification supersedes earlier wording below that implies all four inference callers must screen every operational post, or that Gemini Live performs only one RKB search per post.
+This clarification supersedes earlier wording below that implies all four inference callers must screen every operational post, or that Gemini Live performs only one RKB search per post. The current provider-admission exemption and application post-budget rules are defined in the preceding 2027-01-01 owner correction.
 
 **Two modes, deliberately different:**
 
