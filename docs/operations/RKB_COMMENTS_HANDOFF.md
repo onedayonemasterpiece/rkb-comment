@@ -22,8 +22,8 @@
 
 ### Canonical records
 - MAIN-010 packet blob `36bf55798485b5bee8a191cc729d8a899c38cb01` (commit `a78d4a42ef185f8a7524833be39398c221b18ec2`).
-- Task registry blob `513d952c3917659d991870bc554d5a19580e3409` (commit `d16009eb848422bf115a23154871797601cbd9d4`).
-- Gap analysis / reverse plan and prior Handoff/Worklog update receipts are retained in the append-only Worklog. Persistent goals stay enabled and intervals unchanged (10m comments, 8m tasks, 35m review). Overall product acceptance false; `goal_done=false`.
+- Task registry latest blob `0adb7e8fd3db45acc87ac3a1fa370622defa7435` (commit `481ae7ee59119e1fdd6819de9d701acf6a05efd8`); current `main` HEAD is `481ae7ee59119e1fdd6819de9d701acf6a05efd8`.
+- Append-only Worklog latest blob `423d0f67d52bc782bb17087a21fe58a4ee95ef45` (commit `ac73c528270209c7e062c362812b36ba9a7087ec`) records the candidate/PR evidence. Gap analysis / reverse plan and prior receipts remain in that Worklog. Persistent goals stay enabled and intervals unchanged (10m comments, 8m tasks, 35m review). Overall product acceptance false; `goal_done=false`.
 
 ### Next exact actions
 - Keep one Global Driver only while resolving MAIN-010 integration policy: inspect the PR's actual required checks/rules via an authorized route; if the endpoint remains inaccessible, hand off PR #21 as the exact branch/commit and do not merge. Do not create another Notebook writer or provider child.
