@@ -1,10 +1,32 @@
+## CURRENT REACTIVATION — 2027-01-01T02:12Z — provider-unavailable is misclassified as not-searchable
+
+**Lifecycle:** `READY / NOTEBOOK_CODE / P0`. Global Driver is the Notebook writer/sponsor; FQO supplies the metric/quality review. No implementation child or workspace has been started by this FQO review. This task must serialize behind the currently owned Main Notebook writer; do not enter or edit its FIOO-010 selector.
+
+**Exact same-run evidence (reactivation discriminator satisfied):**
+- Canonical Main source: `notebooks/main/rkb-vk-comments-monitor.ipynb`, blob `8a9c703c518abe8066271dfc9e8b01bd51f759ff`; embedded code cell 5.
+- Lines 654–664: a recognized OpenCode provider/auth/region failure returns `decision="review"` and `reason="opencode_provider_unavailable"` without an `rkb_queries` field.
+- Lines 718–727: `run_opencode_rkb_screening()` treats any empty query list as `status="not_searchable"`, `reason="no_specific_historical_search_anchor"`, without distinguishing that upstream unavailable outcome.
+- Code cell 6 lines 240–256 aggregates those returned statuses into `rkb_screening_not_searchable` and `rkb_screening_unavailable`.
+- Main kernel `154177798`, v50 / inner run `rkb-vk-monitor-20270101T001829Z`, terminal COMPLETE. Same-run `triage-audit.json`: 148,991 B, SHA-256 `d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b`. All 28/28 records have top-level OpenCode `review / opencode_provider_unavailable` and downstream RKB `not_searchable / no_specific_historical_search_anchor`; none of those 28 had a model-originated query plan or a downstream RKB search. Thus all 28 are attributed to the wrong downstream class. This is a measurement/diagnostic semantic defect, not evidence that the underlying posts lack historical anchors.
+
+**Smallest proposed correction:**
+1. In the existing `run_opencode_rkb_screening()`, before the generic empty-query branch, distinguish the explicit upstream `opencode_provider_unavailable` result and return the existing `unavailable` status with that reason and no CLI invocation.
+2. Keep a successfully completed triage with an actually empty query plan as `not_searchable / no_specific_historical_search_anchor`.
+3. Add one focused offline two-case regression; verify both the per-post audit status and existing `rkb_screening_status_counts` aggregation. Preserve the existing public schema and all other reasons.
+
+**Acceptance:** exact candidate Notebook SHA/source pins; focused regression; official changed-version Main push and terminal run/readback on kernel `154177798`; audit/receipt/checkpoint hashes; demonstrate that an upstream unavailable outcome is never recorded as a historical-search negative, while genuine empty-plan triage remains `not_searchable`. Run the mature accepted monitor stages in the same execution. No numeric Kaggle version prerequisite.
+
+**Guardrails / non-goals:** no filter, prefilter, prompt, UR-025, candidate-promotion or model-quality change; no new status, queue, worker, table, counter, service or retry path; no provider send/controller/secret action as part of this classification fix; VK writes=0, SQL/DB/Dataset writes=0. Existing source unavailable behavior remains terminal `review`; do not add fallback or positivity cascade here. Holdout/false-negative evidence remains mandatory for any later filter change, but this classification-only fix does not change filtering.
+
+**Current owner coordination:** FQO evidence and proposed bounded scope posted in the canonical active thread at Slack `1798769544.973219`. Global Driver retains the Main writer/sponsor scope and chooses execution timing after exact current writer release. The prior METRIC-002 NO_CHANGE disposition below is preserved as historical evidence, not erased.
+
 # RKB-METRIC-002 — Implement proven monitor/crawler metric instrumentation and debug fixes
 
 **Task ID:** RKB-METRIC-002  
 **Problem Key:** metrics.main-monitor.instrumentation-and-runtime-debug  
 **Task type:** NOTEBOOK_CODE / P0  
 **Priority:** P0  
-**Status:** NO_CHANGE — the sponsor-accepted RKB-METRIC-001 v37/v38 reconciliation demonstrated no field-level counter arithmetic/producer defect or missing required counter. No code patch or no-op Notebook run is warranted for this scoped instrumentation task. Reactivate only if later accepted integrated-Main same-run evidence proves a new exact field-level defect with a pinned source and raw-to-emitted discriminator.  
+**Status:** READY — reactivated 2027-01-01 from a new exact integrated-Main v50 raw-to-emitted semantic-classification defect (recorded below). The earlier METRIC-001 v37/v38 NO_CHANGE remains valid for its original arithmetic/producer scope; this reactivation is limited to provider-unavailable versus not-searchable classification.  
 **Role sponsor:** Global Driver; FQO reviews denominator and quality semantics.  
 **Dependencies:** RKB-METRIC-001 accepted reconciliation; exact Main Notebook/source SHA; no dependency on a standalone run series.  
 **Target:** existing Main monitor component for diagnostic development; production promotion remains subject to PIPE-001's final one-runtime decision.
