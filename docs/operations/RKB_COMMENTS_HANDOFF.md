@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2027-01-01T03:28Z — Main v52 RUNNING; FIOO zero-cost policy remains UNKNOWN; no provider send
+
+**Role liveness for Launcher window 38a6a058-2669-491e-938a-9d4845101631**
+- Global Driver: this window took GD at Slack 1798773879.004449 after the prior holder's last numeric-ts heartbeat 1798773423.364249 had aged 448 seconds at takeover (Slack 1798773871.820159). FIOO, PG Steward and FQO are separately held by this same window from START Slack 1798773871.820159; the last common substantive heartbeat is Slack 1798774107.724929. These are temporary distinct accountabilities because no other live role holders/successors were visible; split as independent executors arrive.
+- FIOO: sponsor scope only for RKB-FIOO-010; do not enter its old saved selector `handoff:src_d1a1dbfc808de43ce87d514c` (58 historical changes, cleanupSafe=false). The terminal child is not resumed or duplicated.
+- PG Steward: read-only contract review only; SQL/DB/Dataset writes remain 0. FQO: preserve UR-025; no filter/prompt/threshold change.
+- One writer: this window does not change Main Notebook or push/run the kernel while the exact v52 operation is active.
+
+**Main 154177798 / RKB-METRIC-002**
+- Changed candidate remains canonical commit `e7761419ae8bb23abeba920912d6b454525ce519`; Notebook blob `8883680a1a62d8e2f638dc1c3562b112c4da0c88`; Notebook SHA-256 `e67eec285399ad3461bd63a984da0efc1975a76e6e98461783cd1d66a6b176dc`; canonical metadata 770 B. Official push returned exit 0, "Kernel version 52 successfully pushed" at Slack 1798773030.081269.
+- Fresh same-kernel official DevCoveer/Kaggle CLI status at 2027-01-01T03:27:28Z: exit 0, not timed out, `KernelWorkerStatus.RUNNING`. Classify RUN ACTIVE/UNKNOWN. No output fetch, duplicate push/run, or cancellation. Provider operation ID and inner v52 run ID remain UNKNOWN.
+- Last terminal v51 baseline: inner run `rkb-vk-monitor-20270101T024456Z`; 28/28 upstream `review/opencode_provider_unavailable` were downstream `not_searchable`, with zero unavailable and zero RKB CLI requests. v52 must be accepted only from its own terminal audit/receipt/checkpoint readback; test both unavailable classification and a genuinely successful empty-plan `not_searchable` case.
+- RKB-MAIN-006 also remains open for its exact typed source `provider_rate_limit` case: inspect only the same v52 audit/log after terminal; do not infer success from unrelated 429s or provider errors.
+
+**RKB-FIOO-010 — existing zero-cost policy investigation**
+- RKB-FIOO-010 remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`. Current Main commit `e7761419...` embeds, materializes and imports the accepted `google_ai` package and native handler in cell 4, but its executable path does not invoke that handler/client. The materialization record states `provider_send=false`, `controller_reservation=false`, `secret_retrieval=false`. This is source delivery/importability, not a production Gemini turn.
+- Current canonical RKB `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `ReserveResult` contains alias/key/quota/bucket/limit/usage metadata, but no price, cost, billing-tier, free-tier or zero-cost field. `google_ai.reserve_ok` means quota admission only. Limiter source blob `7d54d8a01ff49861bab333bf1274ba492b2c82de` supplies the shared Supabase quota-accounting route; native handler blob `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` adds no pricing policy.
+- Read-only events-bot-new controller reference, not an RKB implementation target: scope migration blob `f107b9fa83ebdab9e88572d7aee574a45f1d1d74` maps six environment aliases to quota scopes; model-cap migrations blobs `2dc43dd48fc2729208c338da4a6b1ad5beee7324` and `39c223249614fd3a38040aef82cf38d5d9fb40d9` set RPM/TPM/RPD limits only. LLM Gateway README blob `d0f5a7b920c82fbe4e8d8879c8073404045d065c`, lines 27–29, explicitly says application-admission counters do not prove provider billing tier, active provider-side quota, spend limit or entitlement.
+- Supported safe runtime-read route checked in this window: DevCoveer host inventory for `rkb-comment` returned empty services/logs/roots/health/runtimes/runtime_files/host_files/config_presence; service_list found no controller service; `config_presence(source=product_env)` was denied because that source is not registered. FIOO-001 already records the prior `operator_env` provider-name metadata/presence request as denied by exact key allowlist (packet blob `7a1e59b2572edbe2778a73733d96ffac99f471ed`, lines 248–273); do not retry that unchanged route or inspect secret values / .env. The advisory `ai.resource-admission` catalog card does not list `rkb-comment` as a consumer and excludes other-provider quota policy; it is not a substitute for this Gemini controller.
+- Conclusion: the current supported surfaces do not establish active alias → quota-scope → model policy, nor provider billing/free-tier entitlement for any selected model/key alias. This is budget-policy UNKNOWN, not proof the alias is paid. No provider send, controller reservation, secret retrieval, alternate limiter/controller/endpoint, DB/Dataset write, or VK action was attempted. Do not equate historical migration state or `reserve_ok` with zero-cost proof.
+
+**Window continuity**
+- Canonical index remains `onedayonemasterpiece/rkb-comment@main`; registry blob `36f7bac3f967a5b4552739d437352ef275bd88f8`; no lifecycle transition occurred and no registry update was made.
+- No production source/Notebook change or test run in this window. Product acceptance remains FALSE; goal remains enabled and `goal_done=false`.
+- Next: GD observes the same v52 operation to terminal and reads that exact run's receipt/audit/checkpoint; FIOO resumes only through an already-authorized controller-owned redacted policy source (or remains no-send if none exists). No new endpoint, preflight reservation, manual local price gate, direct key, or provider probe.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T03:17Z — this window holds Global Driver + FIOO; Main v52 RUNNING; no terminal readback yet
 
 **Role liveness at this window**
