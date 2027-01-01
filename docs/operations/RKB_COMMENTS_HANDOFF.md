@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-01T11:26Z — FIOO-015 r1 expired; r2 is the only current source/test dispatch
+
+**Continuity correction after the 11:24Z plan result.** The previous FIOO-015 attempt r1 (`bd355c34-55a7-4f6a-a8ee-81b5df3a87be`, request `rkb-fioo015-live-sdk-materialization-20270101T1103Z-d2768dd8-r1`) was reconciled by the FIOO/task window as `expired_no_claim`: no child-specific task claim/change-start, no model-action events or server receipts; no source/test edit. Preserve its IDs and history; do not resume or replay it.
+
+**Current same-task attempt r2.** The existing FIOO-015 offline Stage-B source/test slice was atomically reserved again as request `rkb-fioo015-live-sdk-materialization-20270101T1119Z-0d7c5159-r2`, child job `08f6894b-2dd1-4f13-a81a-9c385879d685`, chat `6b378c1d-e4fc-83eb-a875-aade1f0f0063`. Latest exact Launcher read at `2027-01-01T11:21:14.670Z`: `status=sent`, `model_status=started`, `execution=started`; child task-specific claim/start was not yet observed in the thread read through Slack ts `1798802562.696429`. Keep registry state `DISPATCHED`; do not infer `IN_PROGRESS`, acceptance, or source changes. Do not duplicate r2 or enter its Notebook/test paths.
+
+**Planner disposition unchanged.** Owner approval proposal for the distinct external Live controller/authority change remains at Slack `1798802126.983199`; no owner decision was present in the latest thread read. The offline source/test child does not authorize a Live provider send, controller reservation, secret access or Main/Kaggle operation. FIOO-015 runtime acceptance stays closed pending both its offline source/test acceptance and the separate owner-approved external contract/delivery.
+
+**Plan-window accounting.** This continuity correction changes only this first CURRENT OVERRIDE and the append-only Worklog; no packet, task index, Product Completion Plan, source, test or Notebook path is touched. Latest canonical main at inspection: `196f5b098d11ff8e52956f0ca32b6577e52ebfff`. No role takeover, child dispatch, code, tests, Main/Kaggle work, provider/controller/secret call, SQL/DB/Dataset/VK action, external tool modification, permission expansion or spend.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T11:24Z — FIOO-015 Live controller route requires owner approval
 
 **Planning result: PROPOSAL_SUBMITTED.** The owner-facing proposal was posted in the existing coordination thread at Slack ts `1798802126.983199`: https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798802126983199?thread_ts=1798468236.395289&cid=C0C8RT9JB2P. The proposal requests one explicit decision: authorize a narrowly scoped extension of the existing private `ai-resource-control` authority/package for the RKB consumer and the required Live Interactions v1beta route. No external change is authorized by this post.
