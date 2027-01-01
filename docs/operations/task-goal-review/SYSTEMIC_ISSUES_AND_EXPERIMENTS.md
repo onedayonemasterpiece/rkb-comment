@@ -716,6 +716,14 @@ At the next review, compare newly model-complete exact-related Launcher rows wit
 - Root cause remains **UNKNOWN** (possible routing/thread migration, delivery omission or executor closeout omission). The saved task prompt still contains the explicit task-specific RESULT/HANDOFF requirement. This evidence does not establish that the instruction itself is defective; no prompt change is justified.
 
 
+
+### Additional observation — 2027-01-01T04:06:31.966Z UTC
+
+- The target-only 180-minute Launcher snapshot contained exact-related task-goal job `f5a11255-8851-4c91-88fc-2c8aead885ed`: scheduled `2027-01-01T03:45:39.538Z`; created/claimed `03:37:51.162Z / 03:38:07.482Z`; report marker `03:46:12.096Z`; model start `03:46:15.965Z`; model finish `03:55:50.322Z`; `status=sent`, `model_status=done`, `execution=done`; `browser_action_ms=484614`, `model_work_ms=574357`, `elapsed_ms=1079160`. Distinct delivery time is UNKNOWN.
+- Incremental read of the only authorized thread `C0C8RT9JB2P / 1798468236.395289`, after watermark `1798774107.724929`, returned messages through `1798776221.388249` (`has_more=false)); none contained this exact job ID, a task ID, terminal task result, artifact reference or canonical readback. The job is therefore **UNVERIFIED / missing authorized task closeout**, not evidence that no work occurred. Do not infer its task or product outcome, inspect alternate threads/chats, or poll it.
+- In this same increment, two other terminal task-goal jobs did have exact result messages: `5b52c203-55f9-4387-94a8-f08cfe004043` at Slack `1798774497.695719`, and `3d0bc5c6-9ec0-49c1-902a-8a6983a60743` at Slack `1798776211.429059`. The unreported job is therefore one missing authorized closeout among three newly terminal rows; this adds one recurrence to the existing SIG-005 signal.
+- Root cause remains UNKNOWN (routing/thread migration, delivery omission, or executor closeout omission). The saved executor prompt still explicitly requires a task-specific RESULT/HANDOFF in this thread with exact task/artifact/readback. No instruction defect is established and no prompt change is justified.
+
 ---
 
 ## H2 owner-requested revalidation — 2026-12-31T01:36Z–01:38Z UTC
