@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2027-01-01T19:22:39Z — FIOO-010 materializer source integrated; caller and pipeline acceptance pending
+**Active coordination root.** Slack channel C0C8RT9JB2P, root 1798653918.246599; current window RESULT at 1798831359.769579. Re-read root AGENTS.md and this first CURRENT OVERRIDE on every window.
+
+**Canonical Main.** Repository onedayonemasterpiece/rkb-comment@main. Source integration commit 55f16c84cf4f86192eebbb0d32f77bab4e5529fa (parent bbebe7b2bcfd0b8cbc2bee6e0372f59274e43939); latest main before Handoff update e029e62db4f317bc152cf4c959a9e46985946b9c. Notebook blob fab21046c679345bd86962a189604cfa29ef8eca; focused test blob bf283012b7c454379ac1b9e6e69ecf3b2769a38b; package blob f0781481b1729486dce87027838597778367cb5b. Commit changed exactly the Notebook and existing materialization test. No registry lifecycle update; RKB-FIOO-010 stays IN_PROGRESS.
+
+**Verified source change.** Main Notebook cell 4 now pins and embeds exact canonical google_ai/__init__.py containing the shared-limiter client factory and includes build_rkb_google_ai_client in required_exports. The exact focused test adds a mock-only factory contract; child operation op_0214d8efadf7dca4f06c8fde, runner job_4f8bb33731f05306912a8b03, exit 0, 1 passed. Candidate file SHA-256: Notebook c5b93ab9cf8c09ffa4104a61f0ee80be5a451ec847b4fea8ba2e3ec8ac4772b5 (665646 B), test d454edd0f77daa09747f43334172d6dca972d02c835986a1d12a2237dd58df93 (17197 B). Exact Git blobs confirmed on default main after write.
+
+**Main runtime and outstanding product gap.** Main kernel 154177798 last official status COMPLETE. Last run /61 remains product PARTIAL: 28/28 post inference errors, zero native RKB calls/evidence and zero candidates/drafts. The exact Crux raw provider error and pre-send/charge reconciliation remain UNKNOWN; do not retry an uncertain possibly billed request. The PG CLI's 3 queries / 9 passages were partial and not post-turn-linked. Materializer source/test acceptance is not a real Gemini caller, zero-cost admission, POST→COMMENT-DRAFT or pipeline acceptance.
+
+**Next action / authority.** Global Driver remains the sole Main Notebook/kernel writer; this window holds Global Driver only. Reconcile existing shared-controller non-secret admission and usage evidence, then independently qualify the selected caller before any send. No new local gates or controller bypass. No Kaggle push/run/cancel, provider send/reservation, secret read, SQL/DB/Dataset mutation or VK write occurred in this window. VK writes=0; DB/Dataset writes=0. Product acceptance FALSE; persistent goal remains enabled; goal_done=false.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01 — OpenCode free-model pool coverage task registered; preserve /61 evidence
 **Active coordination root.** Slack channel C0C8RT9JB2P, root 1798653918.246599. Re-read root AGENTS.md and this first CURRENT OVERRIDE on every window before posting; never treat a historical prompt timestamp as authoritative or reuse a predecessor root.
 
