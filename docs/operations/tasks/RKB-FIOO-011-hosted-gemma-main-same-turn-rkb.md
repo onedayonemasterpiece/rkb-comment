@@ -1,3 +1,11 @@
+## CURRENT OWNER CORRECTION — 2027-01-02 — Google Gemma uses the same shared ALLOW/DENY contract
+
+For Google Gemma, the existing common cross-project limits framework's ordinary admission is the sole pre-send decision. This supersedes all lower/historical text below requiring separate zero-cost proof, a free-tier/billing receipt, price field, project/alias mapping or extra policy approval. The normal shared GoogleAIClient.generate_content_async invocation performs its standard reserve/admission → mark-sent → provider request → usage/finalize sequence. ALLOW (ReserveResult.ok=true / corresponding google_ai.reserve_ok receipt) means perform that exact request; DENY/LIMIT means do not send. No manual second reservation or separate price preflight.
+
+FIOO-011 remains the independent model-specific acceptance for the Gemma model_id, but it consumes the single parameterized caller implemented by FIOO-010. Do not create another client or standalone Gemma run. Once the FIOO-010 caller is integrated, qualify Gemini and Gemma in the same changed Main revision and one value-bearing run, capturing separate model/request/turn/function-call/CLI/controller/usage receipts. This task remains DRAFT until that shared caller and its ordered Main writer slot are available. The 20 source-native originals in SCREEN-002 v52 are sufficient to begin; the remaining eight textless rows and SQLite integrity closure are not gates to initial caller qualification. Code/tests are not blocked by cost metadata; actual provider send follows only an ordinary framework ALLOW.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-01 — Google Gemma is a model ID on the shared GenerateContent caller
 
 The legacy Problem Key `inference.gemma.hosted.generate-content.same-turn-rkb` is retained unchanged for continuity only. The product path is Google Gemma through the same Google GenerateContent caller used by standard Gemini; "hosted" does not name a separate service or integration.
