@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2027-01-01T22:50:56Z — FIOO-020 candidate continues; single-writer boundary retained
+
+This is a freshness addendum to the preceding Global Driver takeover override. It does not change role ownership or task status.
+
+**Latest preserved FIOO-020 candidate snapshot.** Read-only project probe at `2027-01-01T22:50:56.626122Z` in selector `handoff:src_4a835f967bbf83bd39ce0435`: Notebook SHA-256 `c696348bfdc9a345348586443bd8b1a5f5a559187f9c63c965ef91acd19c7ad6` (670361 bytes; mtime_ns `1798843804845991000`); regression test SHA-256 `00ca09d53b508000a946d7fa9ff12381ca31d68a7447c89bd9c4d4c91eac4fbc` (9051 bytes; mtime_ns `1798843783196104400`). Detached base `3afa5d5be3e22b0292ae26e712c1a57ffee83ba0`, tracked workspace digest `5021bb5f360c405921d992aed10271372e36874682d1c78d43d53068cff3a7bd`, staged none, one unstaged Notebook and one untracked test, no conflicts, complete scan.
+
+**Activity / disposition.** Exact child `dd8855bc-a06a-47cb-bf69-152339ea7e3e` remains `sent/model_status=started/execution=started`; fresh file writes demonstrate it is still active, so preserve its ownership and do not dispatch/take over another Notebook writer. Read-reply job `118d7dab-e01b-4586-807f-d9ea2b0d62a4` remains queued; do not duplicate.
+
+**Acceptance remains open.** Focused regression has not run, no PASS/full diff/commit/main integration/push/run/same-run output/checkpoint receipt exists. Main `/62` operation `op_83280cfb2f3ef7178a270c8f` remains terminal COMPLETE; no new run or provider/SQL/DB/Dataset/SQLite/VK side effect. Previous 22:48:57 hashes are superseded only as a workspace freshness snapshot; the prior takeover and role ownership evidence remain valid.
+
+---
 ## CURRENT OVERRIDE — 2027-01-01T22:48:57Z — Global Driver takeover; preserve active FIOO-020 candidate
 
 This is an additive cross-task continuity update. It does not change the OWNER POLICY correction for standard Gemini/Gemma in the next CURRENT OVERRIDE below: the shared cross-project limits framework remains the sole pre-send admission authority for those callers; Gemini Live remains outside it.
