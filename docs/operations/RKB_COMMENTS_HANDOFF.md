@@ -1,4 +1,40 @@
-## CURRENT OVERRIDE — 2027-01-01T06:00Z — SCREEN-002 /55 acquisition-boundary finding
+## CURRENT OVERRIDE — 2027-01-01 — FIOO Live P0 registration and contract alignment
+
+**Latest completing window:** recurring comments lane, Launcher window/job `32c03ece-2a8a-43a4-85bb-eb2c27ef9430`; mode `ROLE REVIEW`. FIOO-only role START/takeover Slack `1798783830.709039`; documentation/index CHANGE START Slack `1798783994.918429`. FIOO role is explicitly released at the separate close message recorded below; no successor is named.
+
+**Canonical repository state:** `onedayonemasterpiece/rkb-comment@main`. Main before this documentation change was `db8a93c7c30ddd0e8399088978e138d533fa7649`. Default-main commits created by this window, in order:
+- Registry row commit `e5261c1f4f742ca7616ec7fb601c5ac397fcfd9a`; registry blob `d44eb1d721a9f2d024006635736d95d735e759d4`.
+- FIOO-001 stale-correction commit `6d4ffc33d438d188115a0f8b220bf0e695c7efe5`; packet blob `1a8aa318f4e6ea072a5158b4c8207cfcb3929ce5`.
+- Append-only Worklog commit `d8975d205ce76eb7d2a9275637f9370dcdba6674`; Worklog blob `34f4018a53903d36566ad791f0ae09a593a32877`.
+- This Handoff update follows those commits; verify its resulting blob/commit on the next read.
+
+### RKB-FIOO-015 — missing P0 registry entry repaired; runtime remains DRAFT
+
+The packet `docs/operations/tasks/RKB-FIOO-015-gemini-live-main-same-turn.md` exists (packet blob `0e94791bc1426deb7ddb592f70ddb825cd6f3498`) and the current Product Completion Plan / Four Paths Acceptance require the four callers to be independently qualified. The P0 registry omitted this packet, so recurring TASK selection could not discover the Live Main acceptance. The registry now contains exactly one row:
+- ID/key: `RKB-FIOO-015` / `inference.gemini-live.main.same-turn-rkb`.
+- Status/type: `DRAFT` / `RUNTIME_DELIVERY / P0`.
+- Sponsor: FIOO. Target: Main kernel `154177798`, latest Dataset and shared RKB CLI.
+- No task executor, child Launcher or Main writer was started by this role review. The row explicitly forbids provider sends until actual Main SDK/caller delivery and existing shared-controller Live admission plus full modality/time finalization are evidenced.
+
+### Evidence and preserved UNKNOWNs
+
+- FIOO-016 Live handler/test integration, FIOO-017 final `interaction.completed.usage` allowlisted receipt producer (packet blob `3ee05082ac83c68009bacd7e209591f27e2bb368`) and FIOO-018 one-session/multi-tool handler regression (packet blob `bf0d85950fc7ab5b69812816fcb704e074815c62`) are supporting-code completions, not Main Live acceptance.
+- The official SDK WebSocket connection conforms to the existing LiveSession protocol; no custom adapter is justified. The real Main package/import and authorized caller create/connect path remain UNKNOWN.
+- RKB client blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `UsageInfo` and `finalize_external_call` include aggregate token counts and duration only, not Live modality/time data. FIOO-017 captures the final modality/time usage object but does not extend controller accounting.
+- The deployed `google_ai_finalize_interaction` signature and whether it stores Live modality/time remain UNKNOWN: no RKB main migration/RPC definition or authorized read-only schema path was found. Do not invent RPC fields, flatten modality usage, synthesize zeroes or write SQL/schema.
+- Keep production single-backend-per-post; four-way same-post fan-out is EXP-002 lab-only. No provider send/reservation, secret read, Kaggle push/run, Main/Notebook write, DB/Dataset/SQL write or VK write occurred in this window. Production LOC +0; executable tests 0.
+
+### FIOO role and next action
+
+FIOO role was taken by this window only after the last explicit release `1798779866.681159`; the current window released FIOO at the close message recorded in Slack. No Global Driver, PG Steward or FQO ownership was taken. Keep each role independently allocated.
+
+Next: retain FIOO-015 as DRAFT until (1) the authorized existing-controller route proves the deployed Live full modality/time accounting semantics, and (2) Main SDK package/import and Live caller path are evidenced. If the deployed controller is aggregate-only, preserve that as a real controller capability gap; do not add speculative RPC/schema changes in RKB. Once prerequisites are proved, transition the existing task to READY and use its one-shot implementation/runtime delivery path with one Main writer.
+
+Overall RKB product acceptance remains incomplete; `goal_done=false`.
+
+---
+
+## PREVIOUS OVERRIDE — 2027-01-01T06:00Z — SCREEN-002 /55 acquisition-boundary finding
 
 **Latest completing window:** comments lane, TASK mode, recurring Launcher job/window 12d5a16e-620e-4d51-9711-a9fb1f649abe; canonical onedayonemasterpiece/rkb-comment@main; goal_done=false. START/task claim Slack 1798782771.101409; result + Global Driver release Slack 1798783167.450319; explicit SCREEN-002 task release Slack 1798783213.194399. This was a direct INVESTIGATION; no child Launcher. Latest canonical-main HEAD before this Handoff refresh: 579aa32eebfe6eb085900d8de444be23811abfb0 (Worklog append commit). SCREEN-002 packet addendum commit aa20cb67cd4f78b09e65692e8861cea8d0b713e2, packet blob a509dd5229fddcad1f21e7d605730880800e3894. Append-only root Worklog commit 579aa32eebfe6eb085900d8de444be23811abfb0, blob 294caeb5cc380ca07628fff05c79e904d695d059.
 
