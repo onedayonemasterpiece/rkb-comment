@@ -9898,3 +9898,41 @@ Recurring comments window / Launcher job: 5f977034-2cdb-4ca1-8c88-80a5f575d46c. 
 - Child job eca973f2-5b0d-4db7-ac99-779844c96746 remains status=sent / model_status=started / execution=started, chat_id 6b376cb9-7680-83eb-a363-a5c0fa152fc1. Last model progress: verify selector/source pins. No child-specific Slack claim/CHANGE START exists yet; exact active-thread scan after Global Driver release ts 1798794643.548059 returned no newer messages. Keep DISPATCHED.
 - Registry Launcher cell now records the actual delivery/model-start transition while preserving status DISPATCHED: commit a7f50c11c725fcd2f067f4acb986af98e94fce86, registry blob 8d2cebe87e5ffff77100e708cac5470ed5323300. Do not mark IN_PROGRESS until executor's own task-specific claim and CHANGE START are in active Slack thread.
 - Handoff current-override correction records child model start + pending task claim: commit 96b7d462744044240d0acdf407e0454e7a866ceb, Handoff blob ff427c42c0635ad93a2ac217354e5d03b346808b. Parent Global Driver was already explicitly released without successor at Slack 1798794643.548059.
+
+
+## 2027-01-01 — product gap analysis, caller-input deblocking and reverse dependency plan
+
+**Scope / canonical baseline.** Analysis and documentation changes target only `onedayonemasterpiece/rkb-comment@main`. Current Main runtime remains kernel `154177798`; no new Main writer was claimed. The task registry remains the only task index. No new task was created because every confirmed gap mapped to an existing Problem Key and packet.
+
+**Evidence used.** SCREEN-002 v52 audit has 28 original-post rows: 20 complete source-native original bodies and eight empty bodies; the 20 full-body hashes are unchanged from v50. The supported SQLite stat/hash/integrity read returned `secret_path`; independent SQLite bytes, integrity, tables and row provenance remain UNKNOWN. The eight source bodies were separately attempted once through the existing by-ID discriminator, without recovery; do not repeat or bypass. SCREEN-002 remains BLOCKED for its own completeness/readback acceptance.
+
+Main /57 was provider COMPLETE but inner-run PARTIAL (`rkb-vk-monitor-20270101T073857Z`). Same-run ledger: 32 attempts; 20 `inference_ok`, 10 `provider_free_limit` (one source-level + nine RKB-evidence), two source-level `provider_rate_limit`. Both post-screen generations actually sent returned `inference_ok`; after source/RKB evidence consumed the OpenCode free pool, 26 subsequent posts were `triage_error/provider_free_limit`. No Gemini, Gemma or Live generations occurred. This is quota/routing evidence, not 26 billable failures or model-backed negatives. The two source `provider_rate_limit` events remain MAIN-006 evidence. UR-025 and filter policy are unchanged.
+
+**Deblocking decision.** The 20 usable source-native originals are enough to start each independent one-input caller qualification and the first real selected-runner screening/draft-pair path. MAIN-010, FIOO-010, FIOO-011, FIOO-015, INFER-001 and SCREEN-001 must not wait for SCREEN-002's remaining eight textless rows or protected SQLite integrity closure. Those remain a separate G5/final-production source-quality requirement; SCREEN-002 remains BLOCKED and is not marked DONE.
+
+**Quota routing decision.** Existing RKB-INFER-001 owns the v57 implication; no duplicate error task was warranted. A definitive pre-send denial of the first required screening generation may route that same original to the next admitted backend. After a valid screening generation, a later RKB-evidence/optional-draft denial must not launch a second model for that same post: retain the incomplete/abstention outcome and route the next eligible post using the shared controller's current state. Reconcile uncertain accepted/billed requests before fallback. No local counter or alternate controller.
+
+**Controller/cost gates remain hard.** Read-only source review of the existing Google controller does not prove zero-cost eligibility or the 100-generation/Main-run cap; its `reserve_ok` is quota reservation, not pricing/billing proof. Both are UNKNOWN, not evidence that the route is paid. No Gemini/Gemma/Live reservation or provider send is authorized until the existing controller demonstrates the applicable admission and accounting contract. No local quota counter, direct key, alias-to-price inference or RPC guess.
+
+**Reverse product plan:**
+1. PROD-001: two or more normal Main cycles, multiple source sweeps/day, idempotent POST→PUBLISHED COMMENT records, metrics/uncertainty, actual VK comment IDs and verified URLs.
+2. VK-003: qualify/reuse native schedule and authorized publication only after one-time DRAFT-003 owner acceptance/enablement.
+3. DRAFT-003: finite multi-iteration review of real pairs and one pipeline-level go-live acceptance; no per-pair approval.
+4. LIVE-001 + DRAFT-002: same selected backend screens and creates optional useful draft for that post; persist exact provider/model, tool/CLI, RKB source/page and controller provenance.
+5. INFER-001 + SCREEN-001: safe single-runner route, then positive-only evidence-backed persistence under unchanged UR-025.
+6. Independent caller acceptance: MAIN-010/OpenCode, FIOO-010/standard Gemini, FIOO-011/hosted Gemma, FIOO-015/FIOO-018/Live. Use the 20 complete originals to start; serialize the Main Notebook writer. Provider calls remain gated by the existing controller.
+7. Parallel final-quality/lab path: SCREEN-002 eight-body + SQLite integrity/provenance closure; EXP-004→EXP-003→EXP-005 plus EXP-001/EXP-007→EXP-002 for the 30–50-post blind benchmark. The lab benchmark informs quality/reserve ordering and gates publication, but does not block the first operational draft pairs.
+
+**Existing MAIN-010 execution.** No new child was launched. Existing job `eca973f2-5b0d-4db7-ac99-779844c96746` is delivered and task-claimed; child `[TASK CLAIM]` Slack `1798794642.662519`, `[CHANGE START]` Slack `1798794688.043269`, selector `handoff:src_e2752107767a25331acb65ab`, exact base `26218ab6acad8088b4dadb1de749fbf74e64b831`. Registry and packet were synchronized to IN_PROGRESS. Child scope remains Notebook cells 4 and 7 only, with local no-provider tests; it does not own Main push/run, provider sends or policy bypass. GitHub branch-protection read returned 403; integration permission remains UNKNOWN and must not be bypassed.
+
+**Canonical mainline documentation changes:**
+- Registry commit `86ec1b10649bd2f9d6cd8254962be528832fe0ef`, blob `3c68a8946d1e5b47afa0b42cfebe4c70c0fcf7c0`.
+- MAIN-010 packet commit `665813b00efe3e2b9ba566c809d4202ab132fea8`, blob `706542762658526525d51fd9a3a80619d9e99c19`.
+- INFER-001 packet commit `1ec87734520e9b0e4a6af32622d5fb0a5c71c40c`, blob `069af2adde6965276e68d058fe178050d6bdccaf`.
+- FIOO-011 packet commit `4d886ed47006aa9dd3700252f242e2cd8cb58b7c`, blob `9066ee8319860031c6855d4fbf723610d62a0931`.
+- SCREEN-001 packet commit `5b36e9c8c0369c77dc64601700dba5d809129a5f`, blob `fc872ee450705eeddbea8152c38686473a205f4c`.
+- Product Completion Plan commit `dfa2257425ebaa085fbd293b064d2e0e6f653256`, blob `974c98b23c8ebd8f56b4ce691733a3c6fd766481`.
+- FIOO-015 packet commit `1c4543f0145cb331d6b8eca92efbbe77166daaf7`, blob `43a077c725ede3fe903a4004a60327b10ea16cd7`.
+- Handoff commit `883aeda9ef28b64b461bd8fa579882e413d1dd93`, blob `b86610abb9f062de7a79a8fccca1c866acbbdf13`.
+
+**Execution accounting.** No new child dispatch or new task was created. No provider reservation/send, Main/Kaggle push/run/cancel, VK read/write, SQL/DB/Dataset mutation, secret read, PR/merge/deployment or workspace cleanup was performed in this analysis window. Persistent goal intervals/lanes were not changed. VK writes=0, DB/Dataset writes=0, `goal_done=false`.
