@@ -9740,3 +9740,13 @@ Hypothesis supported: text is absent at the current `wall.get` item boundary rat
 **Simplicity / side-effect accounting:** documentation-only; no new state, flags, retry, queue, worker, controller, transport, RPC, table, model routing or runtime mechanism. Production LOC +0; executable tests 0 (no executable source changed); Kaggle push/run 0; provider reservations/sends 0; secret reads 0; SQL/DB/Dataset writes 0; VK reads/writes 0; PR/merge/deployment 0. No local/Source Handoff workspace or dirty path was entered or changed.
 
 **Next discriminator:** use an already-supported, authorized read-only controller contract route (if available) to prove the deployed Live finalization/accounting basis; independently prove the official SDK package/import and caller create/connect path in Main. If the deployed controller is aggregate-only, retain the exact capability gap and do not invent schema/RPC changes. Once prerequisites are source-backed, the existing FIOO-015 DRAFT can be made READY for a serialized Main runtime execution. Overall product remains incomplete; `goal_done=false`.
+
+
+### Global Driver handoff correction — same window (2027-01-01)
+
+After the FIOO role review and explicit FIOO release, this same window separately took **Global Driver only** at Slack `1798784121.273509`. The earlier FIOO review entry is not a claim that Global Driver remains unowned by this window.
+
+- The prior Global Driver release without successor was Slack `1798783167.450319`; no newer Global Driver claim was present through the current active-thread read. FIOO was released at `1798784114.084359`.
+- Main `154177798` classification at takeover: **RUN-READY**. It is not ACTIVE/UNKNOWN or BLOCKED: Main /55 is terminal COMPLETE; inner run `rkb-vk-monitor-20270101T052727Z`; canonical Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1` is exactly the same blob used for /55. No changed executable Notebook artifact is ready, so no-op push/duplicate run was not performed. The last Main run was under the 60-minute push/readback cadence at this observation.
+- No Main source, Notebook, kernel, Dataset, PG, SQL, DB or VK mutation occurred. Next Global Driver action: assemble and push the smallest compatible changed Notebook only when a genuinely changed tested artifact exists; otherwise continue observing the normal scheduled Main cadence and keep /55 receipt/checkpoint pins.
+- This is a role continuity correction, not an implementation or acceptance claim. PG Steward and FQO were not taken. The FIOO role was explicitly released; Global Driver is released separately in the exit Slack handoff. Overall product remains incomplete; `goal_done=false`.
