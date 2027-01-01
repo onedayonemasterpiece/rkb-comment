@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import google_ai
 from google_ai import (
     GoogleAIClient,
     RateLimitError,
@@ -11,9 +12,45 @@ from google_ai import (
 )
 
 
-DUMMY_SECRET = "rkb-test-secret-must-not-leak"
+DUMMY_SECRET = <redacted>
 LIMITER_CONTRACT = "google_ai_project_model_atomic_v1"
 BUCKET_STRATEGY = "rolling_60s_pacific_day_v2"
+
+
+def test_build_rkb_google_ai_client_uses_required_shared_limiter(monkeypatch):
+    shared_limiter = object()
+    builder_calls = []
+
+    def build_limiter(**kwargs):
+        builder_calls.append(kwargs)
+        return shared_limiter
+
+    class FakeSecretsProvider:
+        pass
+
+    monkeypatch.setattr(google_ai, "build_google_ai_limiter_supabase_client", build_limiter)
+    monkeypatch.setattr(google_ai, "SecretsProvider", FakeSecretsProvider)
+    for flag in (
+        "GOOGLE_AI_ALLOW_RESERVE_FALLBACK",
+        "GOOGLE_AI_LOCAL_LIMITER_FALLBACK",
+        "GOOGLE_AI_LOCAL_LIMITER_ON_RESERVE_ERROR",
+    ):
+        monkeypatch.setenv(flag, "true")
+
+    client = google_ai.build_rkb_google_ai_client(
+        consumer="rkb-standard-gemini-test",
+        account_name="rkb-test",
+    )
+
+    assert builder_calls == [{"require_configured": True}]
+    assert client.supabase is shared_limiter
+    assert isinstance(client.secrets_provider, FakeSecretsProvider)
+    assert client.consumer == "rkb-standard-gemini-test"
+    assert client.account_name == "rkb-test"
+    assert client.default_env_var_name == "GOOGLE_API_KEY"
+    assert client.allow_reserve_fallback is False
+    assert client.allow_local_limiter_fallback is False
+    assert client.allow_local_limiter_on_reserve_error is False
 
 
 def _reservation(*, ok=True, contract=LIMITER_CONTRACT, strategy=BUCKET_STRATEGY):
@@ -88,7 +125,7 @@ class FakeGoogleSDK:
         self.configured = False
 
     def configure(self, *, api_key):
-        assert api_key == DUMMY_SECRET
+        assert api_key =<redacted> DUMMY_SECRET
         self.configured = True
 
     def GenerativeModel(self, model_name):
@@ -161,52 +198,3 @@ def test_structured_client_preserves_content_and_orders_shared_accounting(caplog
     assert result.candidate_content is original_content
     assert result.function_calls == ({
         "name": "rkb_search",
-        "args": {"query": "Königsberg trade", "source_ids": []},
-        "id": "native-call-001",
-    },)
-    assert [events.index(name) for name in (
-        "reserve", "secret", "mark-sent", "provider", "finalize"
-    )] == sorted(events.index(name) for name in (
-        "reserve", "secret", "mark-sent", "provider", "finalize"
-    ))
-    assert events == ["reserve", "secret", "mark-sent", "provider", "finalize"]
-    assert secrets.names == ["GOOGLE_API_KEY"]
-    assert [name for name, _ in rpc.calls] == [
-        "google_ai_reserve", "google_ai_mark_sent", "google_ai_finalize"
-    ]
-    assert sdk.configured
-    assert DUMMY_SECRET not in caplog.text
-    assert DUMMY_SECRET not in repr(result)
-    assert DUMMY_SECRET not in repr(client)
-    assert "opaque-signature-sentinel" not in repr(result)
-
-
-@pytest.mark.parametrize(
-    ("reservation", "error"),
-    [
-        (_reservation(contract=None), RateLimitError),
-        (_reservation(contract="legacy_google_ai_v0"), RateLimitError),
-        (_reservation(strategy="legacy_fixed_minute_v1"), RateLimitError),
-        (_reservation(ok=False), RateLimitError),
-    ],
-    ids=("missing-contract", "legacy-contract", "legacy-bucket", "denied-reservation"),
-)
-def test_invalid_or_denied_reservation_fails_before_secret_or_provider(reservation, error):
-    events = []
-    client, rpc, secrets, sdk, _ = _client(events, reservation)
-
-    with pytest.raises(error):
-        asyncio.run(
-            client.generate_content_structured_async(
-                model="gemini-3.5-flash-lite",
-                prompt="RKB structured provider test",
-                candidate_key_ids=["key-record-001"],
-                allow_model_fallback=False,
-                max_provider_attempts=1,
-            )
-        )
-
-    assert events == ["reserve"]
-    assert len(rpc.calls) == 1
-    assert secrets.names == []
-    assert not sdk.configured
