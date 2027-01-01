@@ -63,6 +63,26 @@ The artifact is a prerequisite for paired calibration, not evidence that any mod
 - No owner-export prerequisite, alternative acquisition route, raw credentials or sensitive provider payloads.
 - No PR merge, deployment, destructive cleanup or overwrite of unrelated evidence.
 
+
+## FQO addendum — prefilter-exclusion denominator and media-only uncertainty (2027-01-01)
+
+### Observed risk and current evidence
+
+The Main monitor source at Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1` contains a hard prefilter branch in `deterministic_post_prefilter`: when the combined original text, textual attachment descriptions and repost text are empty, it returns `send_to_opencode=false`. When attachments exist, the bucket is `media_only_without_textual_anchor` and `media_unverified=true`. This is a real code-path exclusion, but it is not by itself evidence that an excluded original is useful or a measured false negative.
+
+The complete retained Main `/52` audit was independently read from its exact same-run artifact: inner run `rkb-vk-monitor-20270101T031448Z`, 149,013 bytes, SHA-256 `0b692c359b7b9834cecd609f5602bc8fc5b88f48fb1a4ac345370ba3fe29defc`. It contains 28 post rows and 20 source samples. All 28 post rows have `send_to_opencode=true`; there are zero post-level prefilter exclusions. All 28 OpenCode decisions are `review` with `opencode_provider_unavailable`, and all 28 RKB screening results are `unavailable`. Twenty post rows have complete original text; eight do not (five have attachment references and three have copy-history-only context). The 20 source-sample decisions are 3 `exclude`, 2 `include`, and 15 `review`; these are source-level outcomes and must not be counted as post-level prefilter exclusions. This run therefore supplies no prefilter-exclusion denominator, no gold labels and no false-negative-rate estimate. Model unavailability is not a negative post label.
+
+EXP-004's accepted producer captures the native wall-page sequence before filtering and retains actual dispositions or `NOT_PROCESSED`; EXP-003 validates and pins that source-complete corpus. The gold-label input must preserve that full denominator rather than selecting only posts that reached a model.
+
+### Required denominator treatment when the EXP-003 corpus is accepted
+
+- Blindly annotate every unique source-native corpus record in original sequence order, including records marked prefilter-excluded and records still `NOT_PROCESSED`. Never form a positives-only or model-attempt-only annotation sample.
+- Preserve the original prefilter disposition, `send_to_opencode` value, bucket and signal metadata as an audit stratum; do not overwrite or infer a missing decision. Reconcile counts for passed-to-model, prefilter-excluded (sub-stratified at least into `media_only_without_textual_anchor` and `no_visible_content` where present), and `NOT_PROCESSED`/other unavailable stages against the complete unique corpus denominator.
+- Give every record the same two independent blind annotations on both existing gold axes, regardless of its prefilter disposition. Where an attachment or other media content was not actually available and reviewed, preserve the affected axis as `UNCERTAIN`; unresolved cases remain `INDETERMINATE`. Do not infer a negative from attachment IDs, a media-only flag, missing text, a model/provider outage or an absent caller result.
+- Report the number of gold `USEFUL_POSITIVE` records excluded by the prefilter and the false-negative rate among all gold `USEFUL_POSITIVE` records (excluded useful positives / all useful positives), with uncertain and unavailable records shown separately rather than silently placed in either numerator or denominator. Reconcile each count to exact corpus identities and record the stratum. Do not treat source-level include/exclude decisions as post-level labels.
+- This addendum does not authorize a filter, threshold, prompt or UR-025 change. Any future filter change still requires a denominator-backed holdout, explicit false-negative review and live exclusion validation after integration into Main. Until that evidence exists, uncertain/media-only positives remain safe pass-through; the current `/52` result does not justify changing the filter.
+
+
 ## Closure
 
 Keep `DRAFT` until EXP-001 and EXP-003 are accepted. Once both dependencies are satisfied and the exact corpus artifact is available, this is a direct read-only INVESTIGATION task and should be advanced in the recurring tasks window without a one-shot child Launcher job. Mark DONE only after the blind labels, adjudication, frozen artifact and independent readback all pass the acceptance criteria. EXP-002 must not start live model calls before that evidence exists.
