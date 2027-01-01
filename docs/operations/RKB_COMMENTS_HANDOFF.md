@@ -1,4 +1,30 @@
-## CURRENT OVERRIDE — 2027-01-01T06:38Z — RKB-MAIN-012 /55 PG verification; transient retry remains unproven
+## CURRENT OVERRIDE — 2027-01-01T07:32Z — RKB-SCREEN-004 /56 complete negative probe; restored source push /57 queued
+
+**Latest recurring window:** `comments` lane, TASK mode, Launcher job/window `f7f58870-4308-4e3d-99c1-3b140addd9ac`; canonical `onedayonemasterpiece/rkb-comment@main`; overall `goal_done=false`. Global Driver only; START/takeover Slack `1798788559.121429`; documentation [CHANGE START] `1798788753.503659`. The current window did not take PG Steward, FIOO or FQO.
+
+### RKB-SCREEN-004 — Main /56 exact terminal same-run result
+
+- Kernel `154177798`, project `rkb-comment`, profile `zigomaro`; official CLI status exit 0 / `KernelWorkerStatus.COMPLETE`.
+- Inner run `rkb-vk-monitor-20270101T071155Z`; `stop_reason=completed`; `stop_stage=cycle_complete`.
+- Sidecar `wall-post-by-id-recovery.json`: 4,210 B / SHA-256 `54bc59da97d1651c8d60ff4870d8c657daee45443cc0aa9d1ad93d62f8feed79`; all eight requested native identities attempted exactly once; request count 69→77. Every result was `VKAPIError` with blank code, no returned identity/timestamp and no original body. This is an exact negative discriminator for this probe, not recovered content.
+- Run receipt: 30,965 B / SHA-256 `bfb24fe5795a050c580a097c06a45aa8c0aad72b2bbf94f5dcd9f5c7b562a607`; exact same inner run ID appears twice. Neither SQLite nor the auto-downloaded log was read.
+- Full same-run receipt and ID-level details are appended in `docs/operations/tasks/RKB-SCREEN-004-bounded-by-id-original-body-recovery.md` and root `RKB_COMMENTS_WORKLOG.md`.
+
+### Exact canonical Notebook source restored in saved handoff
+
+- Canonical-main source refetched without a ref: Git blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`, content SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`, 649,389 B.
+- Same task selector `handoff:src_d9b13c859768954601f6fcbd`; guarded restoration operation `op_4a89c0ea6792a8a222d8d647` changed only the candidate Notebook to that exact source. Independent local SHA/size readback matches. Original task test and output files remain untracked/preserved; no canonical production source commit or merge occurred.
+- Official DevCoveer Kaggle CLI restore push (project `rkb-comment`, profile `zigomaro`, saved path `.../worktree/notebooks/main`) returned exit 0: `Kernel version 57 successfully pushed.` No explicit `kernels run` was called.
+- One status read after push returned `KernelWorkerStatus.QUEUED`. Treat Main version / the same push side effect as ACTIVE/UNKNOWN. This appears to be Kaggle push behavior; do not cancel, re-push or run again. Observe that exact operation to terminal in the next eligible window, then verify the published source identity. The CLI exposed no separate provider operation ID, so preserve the exact push receipt and returned version rather than invent one.
+
+### Current ownership and next action
+
+- Global Driver is held by this window and will be released explicitly at exit without a successor. PG Steward, FIOO and FQO were not taken by this window.
+- Main `154177798` classification at exit: ACTIVE/UNKNOWN due exact `/57` status `QUEUED`. Next: observe that same kernel operation to terminal, then verify the source of the published version is the canonical Notebook SHA above. No duplicate side effect.
+- `RKB-SCREEN-004` remains IN_PROGRESS pending /57 terminal reconciliation; do not close based solely on /56 or the local source restore. `RKB-SCREEN-002` remains separately BLOCKED; no protected SQLite access, provider request, DB/Dataset/SQL write or VK write was made. Product commissioning and all four caller / pipeline-level acceptance remain incomplete; `goal_done=false`.
+
+---
+## PREVIOUS OVERRIDE — 2027-01-01T06:38Z — RKB-MAIN-012 /55 PG verification; transient retry remains unproven
 
 **Latest window/job:** comments lane, TASK mode, `14307738-88f2-4207-b1e8-b8933095489d`; canonical `onedayonemasterpiece/rkb-comment@main`; base HEAD `422967ab23cdd274878ab4f44af7eb5e6ad5a675`. Slack START/PG Steward takeover `1798785452.357809`; documentation CHANGE START `1798785551.576369`. Prior PG Steward task/role claim `1798784745.728099` was >5m stale. This window held only PG Steward. Global Driver had been released at `1798784629.041619`; FIOO at `1798784114.084359`; FQO result/release at `1798784407.312599`; none was taken.
 
