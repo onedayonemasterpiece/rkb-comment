@@ -1,3 +1,11 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — Live lab telemetry is not a framework gate
+
+Gemini Live 1 is outside the common cross-project limits framework and is unlimited at the provider-admission layer for this product. Do not seek or require a shared-framework lease, reservation, paid/free eligibility or provider quota before a Live lab execution. The common framework applies to standard Gemini and hosted Gemma only; OpenCode follows its existing allowance behavior.
+
+For the Live lab result, retain provider-reported `interaction.completed.usage`, interaction/session/tool/call IDs, physical generation counts and CLI invocation evidence. Record actual cost only when authoritative usage/price telemetry exposes it; otherwise mark cost UNKNOWN. This is experimental reporting, not a request-admission gate. Do not add a framework controller receipt to a Live cell or treat its absence as a Live failure.
+
+The 30–50-post experiment remains a separate fixed lab sample. The operational Live workload is bounded by the existing Main run envelope (≤20 rotated wall sources, ≤1 newly inspected post per selected source per cycle) after the existing FQO-owned recall-first prefilter. Do not create another filter or an operational Live quota in this lab task.
+
 ## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab-only four-caller fan-out
 
 EXP-002 is the laboratory comparison only. Run all four independently accepted callers on the same SHA-pinned genuine originals, with equivalent instructions and RKB evidence availability. This is the one place where one post is intentionally sent to all four modes. It must not be copied into operational Main routing: production uses one selected backend per post, with safe quota/availability fallback handled by RKB-INFER-001. A valid review/abstention is terminal and does not trigger a second model.
