@@ -4,9 +4,9 @@
 **Problem Key:** inference.production.single-runner-quota-fallback  
 **Task type:** NOTEBOOK_CODE / P0  
 **Priority:** P0  
-**Status:** DRAFT — implement after SCREEN-002 has a source-native original manifest and MAIN-010, FIOO-010, FIOO-011, FIOO-015/FIOO-018 have independently accepted their supported Main caller paths. Do not wait for this task to start laboratory debugging.  
+**Status:** DRAFT — implement after MAIN-010, FIOO-010, FIOO-011 and FIOO-015/FIOO-018 have independently accepted their supported Main caller paths. One of the 20 complete source-native originals in SCREEN-002 v52 is sufficient to qualify each caller and seed the first operational pair; do **not** wait for SCREEN-002's separate 8-textless-row / protected-SQLite closure. That full recovery remains an independent G5 source-quality requirement and must not be reported DONE. Do not wait for this task to start laboratory debugging.  
 **Role sponsor:** Global Driver; FIOO owns provider-specific implementation; FQO reviews quality/denominators  
-**Dependencies:** RKB-SCREEN-002; RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; existing shared-controller reservation/usage contract. RKB-EXP-002 informs later secondary-tier ordering but is not a gate to the first live draft pairs.  
+**Dependencies:** one usable original from SCREEN-002 v52 (20 complete originals are already available; full SCREEN-002 8-textless-row / SQLite closure remains a parallel G5 data-quality requirement); RKB-MAIN-009; RKB-MAIN-010; RKB-FIOO-010; RKB-FIOO-011; RKB-FIOO-015; RKB-FIOO-018; existing shared-controller reservation/usage contract. RKB-EXP-002 informs later secondary-tier ordering but is not a gate to the first live draft pairs.  
 **Target:** Main kernel `154177798`; existing monitor/candidate/audit/outbox/pair persistence and the existing four caller adapters. No new runtime or storage service.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
 
@@ -31,6 +31,18 @@ Initial standard-Gemini ceiling: **100 actual provider generation requests per M
 - A valid `keep`, `review`, negative decision or abstention is a terminal response from the selected backend. Do not send the post to another model to seek a more positive verdict or better-sounding draft.
 - A failed caller never discards the original. Preserve its audit outcome and continue to the next backend only under the safe semantics above.
 - If no backend is admitted, retain the original and a truthful unavailable outcome in existing audit/outbox; do not invent a candidate or draft.
+- A pre-send free-limit denial before the first required screening generation may route that original to the next admitted backend. A quota denial after the selected backend has already returned a valid screening result must not trigger a second provider on that same post; record the missing evidence/draft step honestly and route the next eligible post with the shared controller's current state.
+
+## Main /57 quota evidence — routing behavior, not a new task
+
+Main kernel `154177798/57` is terminal COMPLETE; its inner run `rkb-vk-monitor-20270101T073857Z` is PARTIAL. The same-run usage ledger records 32 attempts: 20 `inference_ok`, 10 `provider_free_limit` (one source-level and nine RKB-evidence attempts), and two `provider_rate_limit` source attempts. Both post-level screening generations that were actually sent returned `inference_ok`. After the OpenCode free-text pool was exhausted by source/RKB-evidence work, 26 subsequent posts were recorded as `triage_error/provider_free_limit`; these 26 rows are not 26 accepted provider sends or 26 billable failures. There were no Gemini, hosted-Gemma or Live calls. The two source-level `provider_rate_limit` events are a separate case already covered by MAIN-006.
+
+This is evidence that the OpenCode free allowance can be exhausted during an ordinary run and that the next posts need a different admitted runner. It is not a reason to weaken UR-025, convert unavailable into a negative, or open a duplicate provider-error task.
+
+Routing distinction required by this evidence:
+- If the selected backend's **first required screening generation** is definitively denied before send because its existing free/quota allowance is exhausted, the router may select the next admitted backend for that same original, preserving the denied attempt and exact provenance.
+- Once a backend has returned a valid screening generation for a post, it remains that post's selected backend. A later RKB-evidence or optional-draft substep that is denied before send is recorded as unavailable/abstention on the existing record; do not call a second provider solely to complete, improve or make that same post more positive. The router selects the next admitted backend for the next eligible post using the shared controller's current state.
+- If send/acceptance or usage is uncertain, reconcile the existing controller/provider ledger before any fallback. Never replay a possibly billed model call.
 
 ## Per-post contract
 
@@ -49,6 +61,7 @@ Persist on the existing post/candidate/pair/audit record: selected provider and 
 ## Acceptance
 
 - A deterministic test demonstrates OpenCode admission and quota exhaustion selecting Live for the next eligible post without fan-out.
+- A definitive pre-send denial of the first required screening generation may fall through for that original; a later RKB-evidence/draft quota denial after a valid screening generation does not invoke a second backend for that same post, while the next eligible post selects the next admitted backend.
 - Further tests show Live is selected after OpenCode definitive unavailability; standard Gemini's 100 actual generation/Main-run ceiling is enforced and receipted by the existing shared controller, or explicitly remains UNKNOWN/BLOCKED when no such control exists (no local counter); Gemma is selected only when higher tiers are unavailable/not admitted.
 - The secondary Gemini/Gemma tie-break is recorded as provisional until EXP-002; after the experiment, the registry/packet records the evidence-based order. No quality ranking is inferred before measurements.
 - A valid `review`/negative/abstain result stops routing for that post; an uncertain provider send/usage outcome does not trigger a second provider call; controller admission denial safely falls through.
