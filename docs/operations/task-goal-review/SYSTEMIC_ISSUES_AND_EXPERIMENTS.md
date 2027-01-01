@@ -1964,3 +1964,34 @@ No counterexample or regression is evidenced. Retain the pending evaluation; do 
 - Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3); it is not conflated with the owner-proposed H2 follow-on.
 
 **Single intervention path: TEST.** Continue the SIG-018 closeout discriminator: for each next naturally terminal exact-related_id task-goal window, match its Launcher job to a task-specific RESULT/HANDOFF in the same active Slack thread and canonical artifact/readback. A further absence increases the recurrence denominator but does not identify root cause; only permitted evidence distinguishing execution omission from delivery/evidence-surface failure can justify a process or instruction change. Keep H3 pending at 1/3 windows and 0/3 qualifying exposures; leave H1 and H2 unchanged.
+
+
+## Review-window addendum — Entry 0088 — 2027-01-01T14:53:41.408Z UTC
+
+### SIG-018 — two additional terminal windows lack task-specific RESULT/HANDOFF
+
+**Status:** SUSPECTED SYSTEMIC EVIDENCE-CLOSEOUT SIGNAL; root cause unresolved; no prompt change.
+
+- New terminal windows `eb1364d1-4aa1-4231-afe1-0ddc688d9718` (model 14:26:26.223Z–14:33:32.237Z, 426,014 ms model work) and `7348aacd-6ea2-4d91-8f88-7e7085438a80` (14:36:00.735Z–14:41:54.200Z, 353,465 ms) have no task-specific claim/result or canonical artifact readback in the authorized Slack increment after watermark `1798812949.989469`.
+- Two other windows in the same increment did have complete evidence: `20597068-f5ee-4ff1-90b1-345d3b07a4f9` / `RKB-EXP-004`, claim/result `1798812949.989469` / `1798813104.005109`; and `1f5937b3-48f9-4c8c-8887-2d76de4a3bfe` / `RKB-MAIN-012`, claim/result `1798813242.079009` / `1798813467.709419`.
+- Recurrence increases from 13/15 to **15/19** across five consecutive review increments; current increment 2/4. The two missing outcomes are UNVERIFIED, not proof that no execution occurred. Task identity, actual actions, downstream product effect and safety/ownership state remain UNKNOWN.
+- Root cause remains UNKNOWN between execution-side omission, Slack-send/delivery failure and evidence-surface limitation. The saved executor prompt already mandates task-specific RESULT/HANDOFF in this thread. The permitted review surfaces cannot distinguish a model-side omission from an attempted-but-undelivered result. Do not add a redundant prompt clause or claim the issue is causally fixed.
+
+### ORG-002 / H2 owner-proposed value/unlock follow-on — two more decisions, no paired executable alternative
+
+**Assessment:** NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE; no selector edit.
+
+- New decision `20597068…` chose the bounded same-run EXP-004 audit. Main/runtime alternatives were held by a separate Main writer or the active FIOO-019 source/test owner; SCREEN-002 had no safe action through its protected SQLite boundary. The audit was executable now; no second materially different candidate is evidenced to pass both gates.
+- New decision `1f5937b3…` chose the read-only MAIN-012 PG log/receipt discriminator. FIOO-015 had an unresolved Main writer reservation; FIOO-019 had a separate active child owner; SCREEN-002 remained at the protected boundary; OPS-002's exact next action remained gated on a supported per-path owner/process mapping or exact task_ref not available in the current evidence. These are not competing executable alternatives.
+- Cumulative attributable decision observations increase from 74 to **76**. Qualifying paired-candidate decision points remain **0/3**; higher-contribution executable roots demonstrably skipped=0; gates removed=0; downstream tasks newly READY=0. The historical windows `881530ec-e876-49fb-ba12-84b5d3621498` and `5ae233d4-61a2-4208-9016-8a378771e606` remain reconciled in Worklog Entry 0004 and are not rescored here. Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3), separate from this follow-on.
+
+### ORG-003 / H3 — window minimum reached; exposure minimum not reached
+
+- Three completed post-change task-goal windows are now attributable (2a17dcd1…, 20597068…, 1f5937b3…), so the completed-window minimum is **3/3**. Genuine exposures requiring a decision about the stale hard-coded topology or a current-main SUPERSEDED row remain **0/3**.
+- No stale INT-001 selection/revival/live-gate use or regression is evidenced. Keep the saved correction under evaluation; do not declare success or revert without the qualifying exposure sample. H3 remains pending/inconclusive.
+
+### ORG-001 / H1
+
+H1 remains RETAINED at the previously verified 3/3 qualifying exposures. This increment adds no exact already-running external runtime + executable sibling + same-window pivot exposure and no counterexample.
+
+**Single intervention path: TEST.** Continue H2's real paired-candidate decision sample. At the next qualifying choice, require exact task/state, contemporaneous owner/conflict evidence and an immediate executable action for at least two materially different candidates; compare value, unlock leverage and effort, then verify downstream gates/READY changes. No task-executor prompt edit is justified by this evidence.
