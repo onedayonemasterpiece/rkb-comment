@@ -1,0 +1,59 @@
+# RKB-FIOO-018 — Multi-tool Gemini Live interaction and local CLI protocol test
+
+**Task ID:** RKB-FIOO-018  
+**Problem Key:** inference.gemini-live.multi-tool-same-interaction  
+**Task type:** SUPPORTING_CODE / P0  
+**Priority:** P0  
+**Status:** DRAFT — wait for the active read-only framework/SDK compatibility discriminator in RKB-FIOO-015 to identify the supported RKB Live runtime path. Do not duplicate or interrupt its current claim.  
+**Role sponsor:** FIOO  
+**Dependencies:** RKB-FIOO-015 read-only framework compatibility result; RKB-FIOO-016 accepted handler/mainline integration; RKB-FIOO-017 final usage receipt producer; existing shared RKB CLI helper.  
+**Target:** `scripts/production/rkb_gemini_live_rkb_cli_screening.py` and its existing focused test module; no Notebook or provider send.  
+**Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
+
+## Concrete failure and owner outcome
+
+The current integrated handler has a one-call guard (`tool_called`): the first `rkb_search` sets it, and any second model-originated function call fails as `unsupported_or_additional_function_call`. The handler therefore cannot let Gemini Live refine its retrieval from the first CLI result. This directly contradicts the owner's requirement that Live can make several evidence-dependent tool calls for one post.
+
+The product caller must keep one Live interaction/session and its WebSocket open while the model reasons, invokes the existing RKB CLI repeatedly, receives each corresponding result and decides whether another search is needed. It must not create one session per search or turn the interaction into repeated independent model requests.
+
+## Required behavior
+
+1. Send the original post text once to the already-open Live interaction.
+2. Accept repeated model-originated `rkb_search` function calls on that same session. For every call, validate the tool name and arguments, preserve the model's exact Live `call_id`, create a distinct CLI `invocation_id`, run the existing shared CLI helper, and return the actual result to that same session with the matching `call_id` and `name`.
+3. Continue receiving events after each `function_result`. The model may request another search using facts/gaps from the previous result. Support a sequential chain of at least three dependent searches in the distinguishing test; do not hardcode a maximum of one or two.
+4. Use the selected Live API/framework's documented blocking/sequential tool behavior for result-dependent research where supported. Verify the exact `gemini-live-1` + Live Interactions v1beta SDK contract; do not assume BidiGenerateContent semantics or rely on undocumented default behavior. Do not start a parallel second search unless the protocol and CLI contract explicitly support it.
+5. Treat intermediate tool events and intermediate idle/status updates according to the selected protocol. Never send `session.complete()` while a function call is outstanding or before the final structured model answer. After final output, complete once, receive `interaction.completed`, validate the final usage receipt and detach. A disconnect/detach is not completion.
+6. Keep the existing evidence-subset validation: every cited source/passage/locator must occur in the corresponding CLI result. Preserve per-call correlation and aggregate Live usage through the existing FIOO-017 producer.
+
+## Local debugging boundary
+
+Before any real provider send, run the exact handler locally against a deterministic fake LiveSession and a fake child that speaks the existing RKB CLI JSONL request/response contract. The test must exercise the production event handler and CLI helper boundary, not a second toy implementation. It must prove: one original input send; one session/socket; multiple dependent function calls; unique CLI invocation UUIDs; each function result matched to its originating Live call ID; final answer only after the last result; one completion; full usage readback. Also prove malformed/unknown calls and missing usage fail closed.
+
+This is the local protocol/CLI integration test. Actual provider authorization, shared-controller lease and usage/cost acceptance, Main process co-location and Dataset-backed same-turn acceptance remain exclusively in RKB-FIOO-015. Do not use a raw key, local alternate database, Dataset copy, standalone provider probe or paid call for this task.
+
+## Simplicity constraints
+
+- Reuse the current `LiveSession` interface, RKB CLI helper, usage receipt producer and tests; remove the obsolete one-call guard rather than adding a second execution framework.
+- No new session manager, session registry, queue, worker, daemon, timer, retry, bridge, transport, DB table, provider client, controller or duplicate CLI.
+- No microphone/audio input. Discard audio output as already specified, while preserving actual usage accounting.
+- Keep one interaction for one post; no new session per tool call.
+- Target production net change: no more than +80 lines in the handler. If the correct minimal patch exceeds this, report the exact reason before broadening.
+
+## One distinguishing regression
+
+`pytest -q tests/test_rkb_gemini_live_rkb_cli_screening.py --disable-warnings` must contain a sequence with at least three model-originated `rkb_search` calls, where call 2's query depends on CLI result 1 and call 3 depends on result 2. It must fail against the current one-call guard and pass with one session, correct call/result correlation and a final receipt. Existing focused tests remain green.
+
+## Closure
+
+DONE only when the handler supports the multi-tool single-interaction sequence locally and the exact-main focused tests pass. This is supporting code only. It does not prove a real Live provider send, shared-controller authorization/accounting, Main co-location, comment quality or product go-live; those remain in FIOO-015 / LIVE-001 / PROD-001.
+
+## Required executor report
+
+Read and apply https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. Report the exact source/test blobs, command/exit/count/duration, net production LOC, and this table:
+
+| added element | concrete failure it handles | existing mechanism checked and why insufficient | kept/deleted |
+|---|---|---|---|
+| repeated Live function-call handling | current handler rejects the second `rkb_search` on the same interaction | current one-call `tool_called` guard prevents the model using prior CLI results; existing CLI helper already supports separate invocations | remove one-call guard; reuse helpers |
+| terminal completion discipline | current handler completes on first idle without tracking pending tool calls/final output | existing Live event stream provides call/result/completed events; tests currently do not cover a multi-call chain | keep only the minimal pending/final tracking required by protocol |
+
+Do not add speculative flags, retries, queues, states, session registries or infrastructure. State what was deliberately not added and how the owner can see the real result live.
