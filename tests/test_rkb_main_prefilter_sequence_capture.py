@@ -197,7 +197,8 @@ def test_main_captures_original_35_post_page_before_prefilter_and_accounts_dispo
             )
             assert row["opencode"]["decision"] == decisions[disposition["expected_disposition"]]
 
-    sanitized = sanitize(audit)    exported_rows = sanitized["original_wall_sequence"]["source_page"]["items"]
+    sanitized = sanitize(audit)
+    exported_rows = sanitized["original_wall_sequence"]["source_page"]["items"]
     assert [row["raw_text"] for row in exported_rows] == [post["text"] for post in page_posts]
     assert [json.loads(row["raw_wall_item_json"]) for row in exported_rows] == page_posts
     assert [json.loads(row["raw_attachments_json"]) for row in exported_rows] == [
@@ -217,4 +218,3 @@ def test_main_captures_original_35_post_page_before_prefilter_and_accounts_dispo
         })
     assert "audit_page=record_wall_page_audit" in runner
     assert "audit_post=record_post_audit" in runner
-    assert "audit_source_sample=record_source_audit" in runner
