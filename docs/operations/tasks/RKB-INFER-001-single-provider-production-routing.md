@@ -22,7 +22,7 @@ The four-way same-original fan-out exists only in laboratory mode (EXP-002). It 
 2. **Gemini Live second:** use one persistent Live interaction per post; it may call the existing RKB CLI repeatedly within that session.
 3. **Standard Gemini and hosted Gemma third:** both are the reserve tier. Until EXP-002 yields real comparative evidence, use a deterministic provisional tie-break (Gemini before Gemma); this is not a claim that Gemini is better. The tie-break can be updated from measured yield, evidence fidelity, latency and accounted cost.
 
-Initial standard-Gemini ceiling: **100 actual provider generation requests per Main run**. Count real provider generations, including any tool-follow-up generation or retry; do not count only logical posts. Any stricter shared-controller/provider cap overrides this ceiling. OpenCode free-quota and Live cost/time limits remain owned by their current admission/controller mechanisms; do not create a second quota ledger.
+Initial standard-Gemini ceiling: **100 actual provider generation requests per Main run** (not 100 posts). Count real provider generations, including any supported follow-up generation or retry; do not count only logical posts. Enforce this ceiling only if the existing shared controller can reliably apply and receipt it. If that mechanism does not exist, do not add a local counter or second quota ledger: mark the Gemini tier's 100-request cap as unimplemented/UNKNOWN and keep the route within existing stricter admission policy until the owner resolves it. OpenCode free-quota and Live cost/time limits remain owned by their current admission/controller mechanisms.
 
 ## Safe fallback semantics
 
@@ -43,13 +43,13 @@ Persist on the existing post/candidate/pair/audit record: selected provider and 
 - One selected provider execution per post; fallback attempts that were rejected before send do not count as a second model execution.
 - Use the existing shared controller for all Gemini/Gemma/Live admission, secret delivery and usage accounting. Never call provider endpoints or use raw credentials outside it.
 - Reuse the existing OpenCode, standard Gemini, hosted Gemma and Live caller adapters. Do not introduce a generic agent framework or duplicate provider clients.
-- For Live, preserve one WebSocket interaction across repeated tool calls; do not rebuild an outer client-side model loop that sends a new prompt per search.
+- OpenCode, standard Gemini and hosted Gemma retain their existing bounded one-shot caller/tool contract; do not add a multi-search agent loop to those paths. For Live only, preserve one WebSocket interaction across repeated model-originated tool calls; do not rebuild an outer client-side model loop that sends a new prompt per search.
 - Keep the one Main kernel, one shared RKB CLI, latest mounted Dataset PostgreSQL read-only, DB/Dataset writes zero, VK writes zero until the one-time go-live gate.
 
 ## Acceptance
 
 - A deterministic test demonstrates OpenCode admission and quota exhaustion selecting Live for the next eligible post without fan-out.
-- Further tests show Live is selected after OpenCode definitive unavailability; standard Gemini is limited to 100 actual provider generation requests per Main run (or the stricter controller cap); Gemma is selected only when higher tiers are unavailable/not admitted.
+- Further tests show Live is selected after OpenCode definitive unavailability; standard Gemini's 100 actual generation/Main-run ceiling is enforced and receipted by the existing shared controller, or explicitly remains UNKNOWN/BLOCKED when no such control exists (no local counter); Gemma is selected only when higher tiers are unavailable/not admitted.
 - The secondary Gemini/Gemma tie-break is recorded as provisional until EXP-002; after the experiment, the registry/packet records the evidence-based order. No quality ranking is inferred before measurements.
 - A valid `review`/negative/abstain result stops routing for that post; an uncertain provider send/usage outcome does not trigger a second provider call; controller admission denial safely falls through.
 - One real Main turn proves one selected provider handles the post and returns an evidence-backed screening result plus optional draft; original source identity/text/provenance remains durable; exact provider attribution is visible on the POST→COMMENT-DRAFT pair.
