@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-01T16:06Z — MAIN-010 child delivered; model started; task claim pending
+
+**Canonical state.** Repository onedayonemasterpiece/rkb-comment@main. Registry delivery-state commit 3b98b3f6c57d1f592011e1b7659129b886665814; blob 678e2548e2ac9a3a933720e14810ff19d9d12b70. Root Worklog latest append commit 6a87af832595d1bd57845bcd57fcc0f6c652d72e; blob 56c94c18b74840c8e9b55ef633bdb7685e2d939f. Main Notebook remains blob b314c7c11038d7fd2996c1f90670f33c8ec5a7fc; SHA-256 0c96156fc78032ea423bf2fe6e9735de8cd333a4e4d0525040b01896fe6a7141.
+
+**Current Launcher lifecycle.** RKB-MAIN-010 child job 5fb979ff-cec5-4f19-9b1f-37c64ccd2185, request_id b18fe230-7952-4c8f-a90b-20270101a001, chat 6b37cecd-30dc-83eb-a831-b0e271595562. Exact status: sent / model_status=started / execution=started. Model progress says it is checking simplicity guidance, the active Slack thread and exact workspace identity before any write. The latest active-thread read after delivery found no child-specific TASK CLAIM or CHANGE START yet. This confirms delivery/model start only; no task-specific write ownership, file modification, tests or runtime actions are confirmed. Keep the same job; do not duplicate or continue with a new chat.
+
+**Task and next action.** The selected P0 is RKB-MAIN-010. Main /59 evidence and the exact missing-model propagation defect are detailed in the immediately previous override and append-only Worklog. Reuse handoff:src_e2752107767a25331acb65ab (clean exact-base task workspace); no new stage. Child must establish TASK CLAIM and CHANGE START in root C0C8RT9JB2P / 1798468236.395289 before the minimal cell-5 forwarding change and a fake-call regression in tests/test_rkb_main_provider_unavailable_classification.py. Until those Slack claims appear, make no source edits. No Main/Kaggle push/run, provider call, secret, SQL/DB/Dataset or VK effect is authorized by this window.
+
+**Overall status.** Stage-B FIOO-015 source delivery is already integrated, but its Live same-turn caller acceptance is pending. Main /59 OpenCode same-turn acceptance is still missing. Product acceptance remains FALSE, persistent goal enabled, goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T16:05Z — MAIN-010 selected-model propagation task queued; execution not started
 
 **Canonical state.** Repository onedayonemasterpiece/rkb-comment@main. Registry Launcher cell records request_id b18fe230-7952-4c8f-a90b-20270101a001 and child job 5fb979ff-cec5-4f19-9b1f-37c64ccd2185. Queue-state registry commit e87a6d08dc3c3b47ba004be9407af65b03cf041a; blob 3c336e2ac06e1824a9787a040da5c75f73a70573. Root Worklog append commit a421af7900d77c334026abcdaa6affcd14bd0d97; blob 0d49228f1e1fa9fce885ffc07ca2403ade8f1156. Main Notebook remains blob b314c7c11038d7fd2996c1f90670f33c8ec5a7fc; SHA-256 0c96156fc78032ea423bf2fe6e9735de8cd333a4e4d0525040b01896fe6a7141. No source/test code changed in this window.
