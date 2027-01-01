@@ -1,3 +1,10 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — lab-only four-caller fan-out
+
+EXP-002 is the laboratory comparison only. Run all four independently accepted callers on the same SHA-pinned genuine originals, with equivalent instructions and RKB evidence availability. This is the one place where one post is intentionally sent to all four modes. It must not be copied into operational Main routing: production uses one selected backend per post, with safe quota/availability fallback handled by RKB-INFER-001. A valid review/abstention is terminal and does not trigger a second model.
+
+The lab records screening yield/recall/false negatives, evidence fidelity, abstention, malformed outputs, latency, actual generation counts and controller-accounted cost. Gemini Live is one interaction with potentially several model-originated RKB CLI calls; count every tool invocation and all actual usage, not as four independent post samples. Use EXP-002 evidence to set the relative Gemini/Gemma secondary-tier order; do not claim a winner before the measurements. The lab benchmark remains separate from the operational live POST→COMMENT-DRAFT corpus and does not block the first live draft pairs or commissioning.
+
+---
 ## OWNER DIRECTIVE — 2026-12-31 — INT-001 retirement, single registry and one task per live caller
 
 The paired calibration task is a separate four-caller screening benchmark, not an integration parent and not the operational owner-review pair corpus. It uses a bounded 30–50-post sample of actual fresh originals captured by the Main monitor/crawler and independently validated/labeled. The live POST→COMMENT-DRAFT list is a separate continuously growing product output; its first rows do not wait for this experiment. MAIN-010, FIOO-010, FIOO-011 and FIOO-015 remain independent caller deliverables and their receipts must not be collapsed. The calibration result is a quality gate before owner-enabled VK publication.
@@ -15,7 +22,7 @@ The paired calibration task is a separate four-caller screening benchmark, not a
 
 ## Outcome
 
-Measure the four independent screening callers on the same real-source sample: candidate yield, recall, false negatives, abstention, RKB evidence support/fidelity, validity, latency and controller-accounted cost. Preserve UR-025 and uncertainty semantics; calibration does not authorize hard-rejects or threshold changes without denominator-backed false-negative review. This does not evaluate draft-comment quality; that is owner-supervised under DRAFT-003.
+Measure the four independent screening callers on the same real-source sample in laboratory mode only: candidate yield, recall, false negatives, abstention, RKB evidence support/fidelity, validity, latency and controller-accounted cost. Preserve UR-025 and uncertainty semantics; calibration does not authorize hard-rejects or threshold changes without denominator-backed false-negative review. This is not the production routing policy. Comment-draft quality is evaluated on actual selected-runner pairs under DRAFT-003; no operational post is duplicated by this lab experiment.
 
 ## Entry conditions
 
