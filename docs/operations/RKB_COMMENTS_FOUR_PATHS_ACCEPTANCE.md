@@ -1,3 +1,15 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — Live provider exemption and existing application post budget
+
+This correction supersedes the older Live-controller requirements below.
+
+- **Gemini Live 1 is unlimited at the provider-admission layer for this RKB product and is outside the common cross-project limits framework.** Do not require a shared-framework lease/reservation, provider-quota check, paid/free eligibility check, alias→project mapping, model/project admission proof, per-post spend/time cap, or controller approval before a Live interaction. Do not add a Live consumer/model to the common framework. Preserve the final provider `interaction.completed.usage` snapshot as telemetry/provenance only; missing usage/cost fields are measurement UNKNOWNs, not Live admission denials.
+- **The shared cross-project limits framework applies to standard Gemini GenerateContent and hosted Gemma GenerateContent only.** FIOO-019 integrates these callers. Its outcome is not a dependency or admission condition for Gemini Live/FIOO-015. OpenCode retains its existing allowance/availability behavior.
+- **The operational Live volume is bounded by the RKB application, not by a Live provider quota.** Reuse the existing Main run envelope: at most 20 rotated wall sources and at most one new wall post per selected source per normal cycle (at most 20 wall-post inputs before filtering). The existing recall-first deterministic prefilter runs first; FQO owns that already-existing stage and its keep / safely-exclude / uncertain-pass-through semantics. Only eligible/pass-through posts selected by RKB-INFER-001 can start a Live interaction. Do not create a new filter, duplicate FQO ownership, change its thresholds, enlarge the post envelope, or add a Live counter.
+- One selected backend per eligible production post remains mandatory. One Live post uses one persistent Live interaction, which may contain multiple result-dependent RKB CLI calls; the application post budget limits the number of such interactions, not the number of tool calls within one interaction.
+- In EXP-002/EXP-007, count Live interactions, tool calls and actual provider-reported usage as experimental telemetry. Report cost only if authoritative telemetry exposes it; otherwise mark UNKNOWN. No shared-framework reservation is needed to count a Live experiment cell.
+
+---
+
 # RKB Comments — four required inference callers and owner-reviewed comment-draft acceptance
 
 ## CURRENT OWNER CLARIFICATION — 2026-12-31 — finite commissioning and unattended scheduled production
