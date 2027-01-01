@@ -2022,3 +2022,38 @@ H1 / ORG-001 remains RETAINED at its prior verified 3/3 qualifying exposures; th
 ### Persistence receipt — Entry 0089 Worklog append
 
 The append-only `REVIEW_WORKLOG.md` Entry 0089 was committed to canonical `main` and independently fetched back. Commit: `07783d2494419c0e1150c24915c23ad7a6aed22a`; resulting blob: `875df5f6cff42c29e2f52191cc2170805f1b6170`. The previous Worklog content was preserved as an unchanged prefix. README remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
+
+
+## Review-window addendum — Entry 0090 — 2027-01-01T16:06Z UTC
+
+### SIG-018 — three more terminal task-goal windows lack attributable RESULT/HANDOFF
+
+**Status:** SUSPECTED SYSTEMIC EVIDENCE-CLOSEOUT SIGNAL; root cause unresolved; no redundant prompt clause or prompt edit.
+
+- Newly terminal exact-related Goal windows are `508ef3b3-b72d-439a-89c1-03da0c51f445` (model 15:27:37.299Z–15:36:53.093Z; 555,794 ms model work), `3db65d1a-b7f6-40c3-af56-8c2b22cfba2c` (15:36:16.690Z–15:43:27.973Z; 431,283 ms), and `7d83b0d8-7df2-4b42-a879-0476a17774ba` (15:44:58.857Z–15:54:02.385Z; 543,528 ms). All three have Launcher status=sent, model_status=done, execution=done. Their delivery timestamps remain UNKNOWN; reported_at is not delivery.
+- The permitted incremental read of `C0C8RT9JB2P` / `1798468236.395289` after watermark `1798813467.709419` exposed one task claim for `RKB-FIOO-019`, Class C read-only shared-admission path discrimination, but no corresponding RESULT/HANDOFF. The transcript did not expose the Slack timestamp or Launcher job ID for that claim, so it cannot be assigned reliably to any of the three completed windows. No task-specific result, operation receipt, artifact identity or canonical readback is attributable to any of these jobs.
+- All three are therefore UNVERIFIED. This is not evidence that no work occurred. The review cannot determine per-job selected/parked alternatives, exact execution, downstream result or side-effect/ownership guardrail state.
+- Recurrence increases from **19/23 to 22/26** terminal reviewable task-goal windows across seven consecutive review increments; this increment is **3/3** without an attributable task-specific result. The current saved executor prompt already requires a task-specific RESULT/HANDOFF in this thread. The permitted evidence still cannot distinguish model-side omission from attempted-but-undelivered Slack output or an evidence-surface limitation. Do not patch the prompt without evidence isolating an instruction cause.
+
+### ORG-002 / H2 owner-proposed value/unlock follow-on — current assessment remains inconclusive
+
+**Assessment:** NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. No selector defect is substantiated; no prompt edit.
+
+- The new Slack claim identifies `RKB-FIOO-019` and an immediate Class C discriminator: trace standard Gemini request → shared limits authority/state → allow/deny → provider-send/finalize, then decide whether an RKB-side adapter/call-path prerequisite remains for FIOO-010/011. The claim names no Launcher job ID or timestamp in the authorized transcript and has no visible RESULT/HANDOFF. It is an unpaired selection signal, not a verified outcome or qualifying H2 exposure.
+- Current `main` evidence supports the following constraints, not a missed executable alternative: `RKB-MAIN-010` is IN_PROGRESS with a reserved child attempt under the Global Driver; `RKB-FIOO-010` is IN_PROGRESS; `RKB-FIOO-011` is DRAFT and depends on FIOO-019 plus a released Main writer; `RKB-FIOO-015` is IN_PROGRESS and its sponsor owns the overlapping Main Notebook cell-4 materializer/test scope; `RKB-EXP-004` is IN_PROGRESS with its own serialized Main writer slot; `RKB-SCREEN-002` remains BLOCKED at the protected SQLite `secret_path` byte/integrity/provenance boundary (20/28 source-native originals are already available, so this remaining closure is not a gate to the first caller tests); `RKB-MAIN-012` is VERIFY with retry acceptance not yet exercised; `RKB-OPS-002` still lacks the exact supported `task_ref` needed for its remaining managed-path action. FIOO-019's source/test integration commit `2a52dd6a5aeab3f31b2090b561f04f8fea2fd73b` and its focused/full test passes are existing evidence; same-turn Main standard-caller acceptance remains open.
+- These branches are materially different, but the available evidence does not establish that two passed both ownership and immediate-executability at the FIOO-019 decision timestamp. The relevant current rows also include active writers/owners or explicit prerequisites. Do not count this claim as a paired-candidate point or infer that a higher-contribution root was passed over.
+- Cumulative attributable H2 decision observations remain **76**; qualifying paired-candidate points **0/3**; demonstrably skipped higher-contribution executable roots **0**; dependency/acceptance gates removed **0**; downstream tasks newly READY **0**. Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3), separate from this follow-on.
+
+### ORG-003 / H3 — completed-window minimum advances; exposure minimum remains absent
+
+The three newly terminal jobs were created after the 2027-01-01T13:44:39.824Z current-main/SUPERSEDED instruction correction. Completed post-change windows increase from **7/3 to 10/3**. No task decision can be attributed to the three jobs; qualifying exposures requiring a real choice involving stale hard-coded topology or a current-main SUPERSEDED row remain **0/3**. No success, regression or absence of stale-selection behavior can be inferred from the missing results. H3 remains PENDING / INCONCLUSIVE.
+
+### ORG-001 / H1 — correct the stale worklog characterization
+
+The current canonical H1 evaluation correction remains controlling: **2/3 qualifying exposures; PENDING / INCONCLUSIVE**. Worklog Entry 0089's phrase “RETAINED at 3/3” conflicts with that later correction and is superseded; it must not be used as the current H1 state. This increment adds no qualifying already-RUNNING external runtime + executable sibling + verified same-window pivot exposure. Keep the existing H1 correction under evaluation; no second edit or reversion.
+
+### Model-window overlap observation — writer guardrail remains UNKNOWN
+
+Launcher timing shows overlapping model execution windows: `508ef3b3…` and `3db65d1a…` overlap by approximately 36.4 seconds; `7d83b0d8…` and active `65ad5c79…` overlap by at least 26.3 seconds. `65ad5c79…` was still active when `43efbeb5…` started at 16:02:48.956Z. This proves model-window overlap, not overlapping task writers: task-specific claims/results and write scopes are unavailable for the affected windows. Record the writer guardrail as UNKNOWN, not as a confirmed violation. No scheduler or infrastructure change is authorized by this review.
+
+**Single intervention path: TEST.** Continue H2's discriminating sample, not a prompt edit. The next deciding observation must have a job-matched claim and RESULT/HANDOFF with exact Slack timestamps; a contemporaneous candidate set with task IDs/states, ownership/conflict evidence and concrete immediate action for each candidate; and later readback showing which dependency/acceptance gates were actually removed and which downstream tasks became actionable. Count an H2 exposure only when at least two materially different candidates pass both existing gates. Separately, retain SIG-018 as a suspected evidence-closeout signal until permitted evidence distinguishes execution omission from message-delivery/evidence-surface failure. H1, H2 and H3 remain independent.
