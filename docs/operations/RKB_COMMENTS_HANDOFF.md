@@ -1,3 +1,39 @@
+CURRENT OVERRIDE — 2027-01-01T04:31:54.823Z — window 18c0b52c-1b-bb-423e-8c32-fdd59cb36463 released Global Driver; Main v53 remains RUNNING; no successor
+
+**Role liveness / release**
+- The prior Global Driver holder was recurring comments window/job `18c0b52c-b1bb-423e-8c32-fdd59cb36463`, claim Slack `1798776944.998919`; its last role heartbeat was `1798777589.801779`, with ownership correction `1798777654.856639`.
+- This window explicitly released Global Driver without successor at Slack `1798777899.545669`. The role is unheld at this override. The next eligible window must take only Global Driver after independently checking current Slack timestamps and other roles.
+- A later overlapping GD claim at Slack `1798777645.178229` did not take ownership: the parent's prior heartbeat was only 55.376450 seconds old. The correction is at `1798777654.856639`; keep the invalid overlapping claim as contributor/reviewer unless a new valid handoff is posted.
+- This window did not take, transfer, or release FIOO, PG Steward or FQO. Keep their role ownership independent and audit each separately.
+
+**Main 154177798 — exact active operation**
+- Main kernel `154177798`, version 53, was pushed from the existing RKB-EXP-004 saved selector with official profile `zigomaro`; immediate state was QUEUED. Latest official CLI status at this window exit: `KernelWorkerStatus.RUNNING`, exit 0, no timeout/stderr. Kaggle kernel list reported `lastRunTime=2027-01-01T04:16:18.097000Z`.
+- Classify Main as RUN ACTIVE/UNKNOWN. Do not duplicate, cancel, or start a second push/run. Do not download output while RUNNING. Inner run ID, push operation ID and terminal receipt remain UNKNOWN.
+- Once terminal, retrieve only `run-receipt.json`, `triage-audit.json`, `checkpoint-integrity.json` and logs via official `kernels output` allowlist. Exclude SQLite.
+
+**RKB-EXP-004 — accepted source/test, v53 source mismatch, same-task correction**
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; registry fetched without ref, blob `8860585f85cd7ff6a47b22302d4d10246315cdd6`; row remains `IN_PROGRESS / NOTEBOOK_CODE / P1`.
+- PR #20 source/test merged at `05a96119ba35067c8172e27068a37b7c4a0d4345`. Inherited focused test `1 passed / 0.55 s`, DevCoveer operation `op_52c19acaa7a551559a529c58`, final test SHA-256 `3932977ae6908846d4f73c5b48b7cea5521acd407e29ea22983312ac86561a01`. This is accepted source/test evidence, not runtime acceptance.
+- Official pull of v53: 422,208 B / SHA-256 `882d6d437101e2ea0fe99fe91a8cbe2e197587960e37b7481b3fc16f20db03a7`. Metadata `kernel-metadata.json` SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed` selects `code_file=rkb-vk-comments-monitor.ipynb`; root file SHA-256 `bf07d414ce4d78f38b11d1a5e27b405098fdb339f983642e0a0375a4a9ce0384`. All 8 root cell sources match pulled v53 exactly.
+- Current accepted tracked Main Notebook in the task selector is 649,016 B / SHA-256 `3cb5f22e8fa6284ddd967640b0ec54883c8d2eb61141362f2a68ecf9fb724f0b`; pulled-v53 cell-source equality vs tracked Main is `[true,false,true,true,false,false,false,false]`, with cells 1,5,6,7 different. The stale code file misses current provider-rate-limit classification/unavailable mapping, native-identity `NOT_PROCESSED` disposition join and sanitizer change. Confirmed root cause is metadata `code_file` selecting the stale root duplicate, not a serialization-only mismatch. Evidence Slack `1798777427.226659`, comparison op `op_e7066ed70591530ba2ee8da9`.
+- Original child continuation `7c378161-6f97-4f30-b76c-f8875a263e9b` was blocked before send (“nothing was sent”). Its same prompt was automatically delivered in new chat via fallback job `5ddb4813-b37f-40fc-880d-22f89d74bbc6`, chat `6b372b1d-a1c4-83eb-88ee-1c804b3d7d0b`, model/execution started `2027-01-01T04:27:20.791Z`. No child change-start/result or server receipts observed at parent close. This is the same-task continuation, not a second independent child.
+- Child is instructed to inspect the installed CLI's nested relative `code_file` support and, only if supported, edit only existing `kernel-metadata.json` to point to `notebooks/main/rkb-vk-comments-monitor.ipynb`. No Kaggle side effect from child. Parent did not edit metadata. Preserve exact task selector `handoff:src_14d45bf1d24bf8e332c8aadc`, detached base and all 57 existing dirty/untracked artifacts; `cleanupSafe=false`. Preserve diagnostic `.rkb_exp004_v53_compare.py`.
+- Do not push another version until v53 is terminal and child metadata output is verified. Then use the official guarded route against the exact merged Main Notebook SHA and verify same-run terminal output.
+
+**Durable evidence / completion**
+- Worklog append contains the detailed v53 source proof and child continuation. Current handoff and worklog commits are listed in the latest Worklog section.
+- Parent exit RESULT/HANDOFF: Slack `1798777899.545669`.
+- VK writes/replies 0; provider sends/controller reservations 0; secrets exposed 0; SQL/DB/Dataset mutations 0. No Notebook/test source changes, no test rerun, no cleanup/reset/stash.
+- RKB-EXP-004 remains IN_PROGRESS until the same-run 35-row capture is independently read back. Overall comments pipeline acceptance/go-live false; persistent goal enabled, `goal_done=false`.
+
+**Next action**
+1. Next Global Driver takes the released role and observes the same Main v53 to terminal; then reads only allowlisted receipt/audit/checkpoint/log outputs.
+2. Reconcile only fallback child `5ddb4813-b37f-40fc-880d-22f89d74bbc6`; do not launch a duplicate. Verify the nested-path metadata change (or exact unsupported-CLI evidence).
+3. After v53 is terminal and the metadata/source SHA is verified, make one official changed push/run of the accepted Main Notebook. Keep RKB-EXP-004 IN_PROGRESS until 35 consecutive originals and dispositions are proven in the same terminal run.
+4. Overall product acceptance remains false; keep the persistent goal enabled.
+ 
+---
+
 CURRENT OVERRIDE — 2027-01-01T04:30:19.530Z — Global Driver window 18c0b52c active on Main v53; v53 metadata selected stale root Notebook; no terminal run yet
 
 **Role liveness**
