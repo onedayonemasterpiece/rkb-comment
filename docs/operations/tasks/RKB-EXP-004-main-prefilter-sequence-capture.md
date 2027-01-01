@@ -215,3 +215,31 @@ This is an additional **artifact-level validation** from the independent RKB-EXP
 - **Disposition:** no new owner input, Library inventory, VK/provider request or alternate acquisition route is required. Keep RKB-EXP-004 `DRAFT / NOTEBOOK_CODE / P1` only until its own latest-main source pin, focused regression scope and exclusive Main writer availability are confirmed. Then claim and dispatch this task independently; do not wait for INT-001 or another caller.
 
 No implementation, Notebook, Kaggle, VK/provider, SQL/DB/Dataset or registry lifecycle change was made by the EXP-003 readback or this packet append. The source of this section is the canonical Slack RESULT/HANDOFF and its exact same-run output readback, not an owner statement or a new test.
+
+
+## CURRENT OVERRIDE — 2027-01-01T06:04:06Z — Main v53 terminal readback; benchmark acceptance not met
+
+Recurring task-lane window / Launcher job `3b6e4bfd-6181-41e3-9a39-233cf10b715b`; canonical repository `onedayonemasterpiece/rkb-comment@main`; registry blob at START `bdb0990ee443c72fcf0d9da9e1b6304c10366b8b`; latest observed main HEAD `ee29477a53beadd41698e71d39dd061913f3b810`. Parent readback claim Slack `1798783396.806089`. No FQO sponsor role or Main Notebook writer role was taken.
+
+### Exact official Kaggle operation and output readback
+
+- Canonical DevCoveer CLI route: `project=rkb-comment`, profile `zigomaro`, kernel `154177798`.
+- One exact status read for `zigomaro/rkb-vk-comments-monitor/53`: exit 0, not timed out, `KernelWorkerStatus.COMPLETE`.
+- One exact-version output download: `kernels output zigomaro/rkb-vk-comments-monitor/53 --path <task-local unique directory>`; exit 0, not timed out. No second push/run/status poll/cancel.
+- Saved local output directory under the existing protected selector `handoff:src_14d45bf1d24bf8e332c8aadc`: `.devcoveer/runtime-tmp/rkb-exp004-v53-output-readback-20270101T0800Z/`. The saved selector remained intact; the output was placed in a new unique directory.
+- Inner run: `rkb-vk-monitor-20270101T041836Z`; receipt `status=complete`, `created_at=2027-01-01T04:31:18.206566+00:00`; `module_commit=79f4010ca709f190078fbb9fc2dd221c2682c672`. The receipt does not contain a `code_file` field. Kaggle notebook metadata lookup for version 53 was denied as `kernels.get`; version-to-Notebook metadata is therefore UNKNOWN. No alternate metadata route was attempted.
+- Stable same-run file readback (all file SHA reads reported `changed_during_read=false`):
+  - `run-receipt.json`: 30,708 bytes; SHA-256 `e6e3dcfceb693eb199513e41a59cf7d0e63597037cbcffa99d49b40309ae7d43`.
+  - `triage-audit.json`: 105,305 bytes; SHA-256 `af0751b63ccccd3fb662e808cd3cb6987b26f152a3e7ffd8ede93674db7e9b35`.
+  - `checkpoint-integrity.json`: 396 bytes; SHA-256 `a1570e71a67fb453fe09d2eaf134534b710462cb8c3ebfa245103e301bd6f116`.
+  - `rkb-vk-comments-monitor.log`: 24,044 bytes; SHA-256 `1fb41f4356454652f623a0eb8b76d6e0af60411b44bcc925871e887998602189`.
+- Full bounded receipt parsing (905 lines) shows run `status=complete`, `new_posts_seen=28`, `sources_scanned=28`, `wall_pages=28`, `vk_requests_count=69`, `opencode_attempted=28`, `opencode_assessed=28`, `opencode_excluded=28`, `opencode_keep=0`, `rkb_native_tool_call_count=0`, `rkb_search_requests=0`, `candidate_count=0`, and `comments_or_posts_sent=false`. All 28 post audit decisions are `review`; there are 20 source samples. The receipt records 28 post model requests as `inference_error` on `opencode/crux-alpha-free`; this is unavailable inference, not a negative historical assessment.
+- Complete content searches of the exact audit found no `original_wall_sequence` and no target owner `-128773382`; audit summary reports 28 posts, all `review`. The log contains the same inner run ID and no target owner. Thus the exact v53 output does **not** contain the required 30–50 consecutive source-complete benchmark originals, source/page positions, or per-row disposition/NOT_PROCESSED accounting. Run terminal completion is not EXP-004 product acceptance.
+- Checkpoint manifest only: `output_bytes=3203072`, declared SHA-256 `ffbf6076f1ecf7cb5ee277e19197ed264520ff3dd028eb89493bf971896f91e0`; restored input metadata `2936832` bytes / SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. These are manifest values only; no SQLite read/hash/query or DB/Dataset write was performed.
+- The official Kaggle output command's stdout also reports automatic download of `vk-monitor.sqlite3` as part of the complete output bundle. This window did not inspect, hash, query or otherwise read that database file; it remains untouched in the task-local output directory. No cleanup was attempted.
+
+### Disposition and next acceptance discriminator
+
+- Source/test delivery remains integrated via PR #20 squash merge `05a96119ba35067c8172e27068a37b7c4a0d4345`; branch head `79b4c06a65009a8434f1a828d36bc171f357d982`. Canonical Notebook blob recorded by the prior integration handoff: `c3e8f54598436a9417abe770dac7c28f97682e4b`; focused behavior test blob `0f78f4c5fcec5ef64ab7e607a19952ba9566efb1`; inherited exact test receipt `op_52c19acaa7a551559a529c58`, 1 passed / 0.55 s, test SHA-256 `3932977ae6908846d4f73c5b48b7cea5521acd407e29ea22983312ac86561a01`. These are prior accepted source/test facts, not tests run in this window.
+- This window changed no source or tests and created no commit/diff for implementation. It did not push/run/cancel a kernel or call VK/provider/SQL. The only task-progress action was terminal same-run output readback and this evidence append.
+- Keep task `IN_PROGRESS`, not DONE/VERIFY. Do not repush/re-run unchanged code, alter source selection, force the target source, or infer acceptance from `COMPLETE`. The next valid runtime acceptance requires a separately authorized ordinary Main cycle that naturally processes target owner `-128773382`, followed by same-run receipt/audit/log readback proving the entire 30–50-row pre-filter sequence and disposition accounting. Current source-selection roster in v53 is not exposed sufficiently to establish why the target was absent; this remains UNKNOWN. Recheck Main one-writer/operation ownership before any later runtime side effect.
