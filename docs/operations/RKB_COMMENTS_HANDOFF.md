@@ -1,3 +1,34 @@
+## CURRENT OVERRIDE — 2027-01-01T00:22Z — Main v50 RUNNING; FIOO-010 child terminal without delivery
+
+**Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Launcher window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Goal remains enabled, `goal_done=false`.
+
+### Current canonical state
+- Repository `onedayonemasterpiece/rkb-comment`, default branch `main`. Latest main before this Handoff update: `ec0a4fc523568b95f60df63008a879e02afb32b7` (Worklog update after source merge). Previous canonical source merge remains `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; no Notebook source change after it.
+- MAIN-006 packet record commit `b45d68db4bebadb8182e96658a5630e41bccd2c8`, blob `f9ba1c740c81774410a02f10e734d129e4facf6c`; latest append-only Worklog commit `ec0a4fc523568b95f60df63008a879e02afb32b7`, blob `1516f73b097f6a1acd91b4bf3f3c49ad6100114a`. FIOO-010 packet appended terminal-child evidence at commit `3cf570588b1e4680b7e19f290c9226d17ae7674f`, blob `ffc48994b8ec12b43d972df1bd93e8130284ec96`. Handoff is being updated by this current append; registry remains unchanged because both tasks remain IN_PROGRESS.
+
+### MAIN-006 — sole Main runtime operation
+- PR #19 merged normally into canonical main at `2027-01-01T00:10:38Z`; merge commit `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; candidate `834ccf35d041d56e79d3790b9ef570d0360a2ef4`. PR #18 is closed as superseded. Only changed product paths are Main Notebook cell 5 and focused regression file.
+- Exact merged Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`; test SHA-256 `eb0d1dec71613effed25e8dc3ecc690d42345b47599d49e1938988666167ed28`. Focused regression 4 passed in 0.86s (`op_b03a1367a70bd0e5bd91e6ec`); exact merged-main `pytest -q tests` 40 passed / 2 skipped in 5.95s (`op_d4d22b74a7bce4c6d11e1be4`).
+- Official authenticated Kaggle CLI push from exact `notebooks/main` absolute folder, project `rkb-comment`, profile `zigomaro`, was accepted exit 0 as version 50; pre-push same-kernel status COMPLETE. Status sequence after one push: QUEUED → RUNNING. Latest status re-read around 00:21Z is still `KernelWorkerStatus.RUNNING`, exit 0, not timed out. No second push/run/cancel and no output download while active. No session/run ID exposed yet.
+- **Next action:** official read-only CLI `kaggle kernels status zigomaro/rkb-vk-comments-monitor` only. When the exact same kernel reaches terminal, retrieve version-50 outputs and independently inspect the inner run receipt, SQLite bytes+SHA/checkpoint, source attempt/decision ledger, next source continuation, wall pages/new original posts/audit, backlog deltas and same-runtime read-only RKB CLI results. `KernelWorkerStatus.COMPLETE` is not inner product acceptance. Keep MAIN-006 IN_PROGRESS until these exact same-run checks pass.
+
+### Current role holders / handoffs
+- **Global Driver:** current window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67` retook the now-vacant role after window `8ce61c68-9a92-4125-8257-4a78bd4b3870` relinquished without successor at Slack `1798762840.293329`; new claim Slack `1798762886.858479`. It owns only the current Main run/readback and any next integrated Main Notebook/kernel write after version 50 terminal.
+- **PG Steward / FQO:** temporarily held by this window because prior holders relinquished at Slack `1798760149.300119` and `1798753755.066429`; no successor claimed in the active thread. PG next action is same-run Dataset/RKB CLI actual passages and source/page locators after Main v50 terminal; no second kernel/DB writes. FQO preserves immutable UR-025 and evaluates actual prefilter source/candidate population and exclusions after terminal Main evidence; no filter edit without denominator-backed holdout/false-negative review.
+- **FIOO sponsor:** held by this window after stale FIOO child terminal verification. FIOO-010 remains P0 / RUNTIME_DELIVERY / IN_PROGRESS. Child job `b669be26-9b41-4d0c-a4e8-5b8c32290a0b` / request `rkb-fioo010-standard-gemini-main-20270101T2308Z-1745982b-r1` / chat `6b36e109-4640-83eb-ac2f-10ba502f1c10` reached `model_status=done`, `execution=done`, finished `2027-01-01T00:11:04.619Z`; action events 0 and server receipts 0. Exact child claim Slack `1798758805.603169`.
+- FIOO-010 saved workspace remains `handoff:src_d1a1dbfc808de43ce87d514c`, branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`; 2 modified docs + 25 untracked historical artifacts; process scan complete/inactive, `cleanupSafe=false`, unique changes. Preserve all. A fallback reply-read job `0be95fe0-5866-4b5b-8b2f-7b3da5000943` is still claimed in Relay; it yielded no readable reply text yet and has no action receipts.
+- FIOO-010 next: next eligible FIOO sponsor takes over the stale task-specific claim. First inspect the child model summary if the queued fallback read yields it, then read current-main FIOO-013/014 source pins and Main import path. Do not write Main Notebook/kernel while version 50 is active. No provider send until real source-native original plus normal shared-controller `google_ai.reserve_ok` strict zero-cost proof. No standalone probe/direct key/synthetic input/paid call.
+
+### Preserved implementation workspaces
+- MAIN-006 task selector: `handoff:src_db1ba46e5a3d4e0fd653abd2`; implementation branch `chatgpt/rkb-main006-source-rate-limit-reconcile-20270101-r1` at candidate `834ccf35d041d56e79d3790b9ef570d0360a2ef4`; post-merge verification branch `chatgpt/rkb-main006-postmerge-verify-20270101-r1` at `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`, tracked worktree clean. Preserve unrelated untracked root Notebook `rkb-vk-comments-monitor.ipynb`, 423,549 bytes / SHA-256 `82eb687a4a050fe7ca36bb03b9b6be4d9218f7fdb46d9525f543af5dae42835c`.
+- FIOO-010 handoff remains separate; never reuse or clean it for MAIN-006. No shared dirty checkout cleanup/switch/stash/reset.
+
+### Goal/safety state
+- VK writes 0; no provider call/reservation, no secret disclosure, no SQL/DB/Dataset write, no unapproved Dataset mutation, no second runtime, no deployment. The sole external effect is the authorized Main v50 push/run.
+- Code integration/test acceptance is complete for MAIN-006, but production runtime acceptance is pending exact version-50 terminal outputs/checkpoint. FIOO-010 has no provider delivery receipt. Overall product acceptance FALSE; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T00:16Z — MAIN-006 merged; Main version 50 RUNNING
 
 **Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Goal Launcher window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67`, goal `rkb-comments`, lane `comments`, interval 10m. Continue TASK mode; product goal remains enabled and `goal_done=false`.
