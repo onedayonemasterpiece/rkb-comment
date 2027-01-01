@@ -1,3 +1,36 @@
+
+CURRENT OVERRIDE — 2027-01-01T00:51:09.066Z — SCREEN-003 accepted; SCREEN-002 v50 original manifest committed
+
+**Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher job/window a74cd720-6e7d-4c93-8758-57186071ad33; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Overall product acceptance remains FALSE; goal_done=false.
+
+### Current role ownership and release
+- This window owns Global Driver only. START/TAKEOVER Slack 1798764130.521029; latest heartbeat Slack 1798764412.991669.
+- SCREEN-003 read-only acceptance was released at Slack 1798764419.455329 after the terminal Main v50 audit met acceptance. SCREEN-002 direct INVESTIGATION is claimed at Slack 1798764421.277089; it remains IN_PROGRESS.
+- PG Steward, FIOO and FQO are not taken by this window. Separate FIOO-015 task-only discriminator is owned by another task-lane window; it is not transferred.
+- Next action: release SCREEN-002 task-only claim and Global Driver at exit, preserving their concrete next steps below.
+
+### SCREEN-003 — accepted DONE
+- Main kernel 154177798 version 50; inner run rkb-vk-monitor-20270101T001829Z; pushed Notebook SHA-256 3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7.
+- Exact triage-audit.json: 148,991 B / SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082650? (canonical SHA is in the packet and Worklog); full 3,725-line read in 24 chunks, JSON parsed: 28 post rows / 20 non-empty original_text / 8 empty; all 28 decision=review; 0 missing owner_id/post_id/permalink, 0 permalink mismatches. 83 attachment refs + 4 copy-history metadata refs; no other non-empty repost/copy/media description/caption/OCR/transcript fields.
+- SCREEN-003 packet, Worklog and task index were updated. Packet commit c5de2fde6112c58a919df5394a1040818e8be41f; Worklog commit 55616b69607626af7907d69cc3c7a21d90372251; registry commit 75286a6974ed59f92c4fba2cf203861da3a227bc. Main sanitizer regression inherited as PASS 1/1 (op_86f0622006808f2f433c84ca / job_c17888f23256b8ec72b419dc). No new runtime side effect.
+
+### SCREEN-002 — input recovery progressed, not accepted DONE
+- Created docs/operations/tasks/RKB-SCREEN-002/screening-input-manifest-v50.json; content blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c; Git commit dffc8266a90dd826ffe354e9593d5608cc1f7052. Manifest stores locators and per-body hashes, not body text. 28 unique native keys, 20 with non-empty original_text, 8 empty; all dispositions review; all IDs and permalinks match.
+- Same-run Dataset PG17.11 is read-only/TCP disabled, DB+Dataset writes 0. 82 relation names from the inventory had no vk/wall/monitor/post/comment/outbox names (limited name check only). Shared CLI returned 9 real historical passages from Karl Faber's 1840 Königsberg volume; 3 queries, all correlated, partial, all results incomplete / bounded_candidate_fusion_unverified. This is historical RKB data, not VK posts.
+- Existing direct input boundaries support the same raw text: OpenCode post.text; standard Gemini / Gemma prompt; Gemini Live post_text. Source-interface proof only, not a live caller acceptance. No provider attempts/reservations here.
+- SQLite exact boundary: checkpoint manifest declares 3,194,880 B / SHA-256 eb3cadf217afad69226e048939dbd5b2e36b92eef73da65201e1df697d16ee65; direct file_stat and file_sha256 were denied secret_path; independent hash/integrity/tables remain UNKNOWN/NOT RUN. Do not bypass with Python, SQLite URI or another runtime.
+- SCREEN-002 packet and registry moved DRAFT→IN_PROGRESS; new evidence is appended to Worklog. Current Main v50 output scratch remains read-only. No Main source/Notebook writer started.
+
+### Next product actions / explicit UNKNOWN
+1. Keep SCREEN-002 IN_PROGRESS. Consume the manifest for actual per-caller independent screening under MAIN-010/FIOO-010/011/015; do not infer runtime success from static helper signatures. The original source remains the same-run audit.
+2. Keep MAIN-006 IN_PROGRESS: v50 did not contain the exact provider_rate_limit counterexample; don't conflate provider_free_limit.
+3. PG query acceptance remains partial due bounded_candidate_fusion_unverified; no separate PG Lab runtime.
+4. SQLite protected-path denial remains a hard read boundary; do not bypass. Continue independent safe work while preserving this UNKNOWN.
+5. Overall product is not accepted: no positive post→comment-draft pairs, no one-time pipeline-level owner acceptance/go-live, no autonomous VK comment IDs/URLs.
+
+**Side-effect ledger this window:** provider calls/reservations 0; VK API reads/writes 0; SQL/DB/Dataset writes 0; Notebook/source changes 0; Kaggle push/run/cancel 0; PR/merge/deployment 0; cleanup 0.
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T00:35Z — Main v50 terminal/readback; runtime acceptance partial
 
 **Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Launcher job/window `1211d812-0d2b-471d-b05c-141597f71f08`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Product acceptance remains FALSE; `goal_done=false`.
