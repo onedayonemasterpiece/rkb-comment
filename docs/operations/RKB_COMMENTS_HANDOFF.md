@@ -1,4 +1,38 @@
-## CURRENT OVERRIDE — 2027-01-01T09:22Z — PG Steward /57 evidence recorded; MAIN-010 candidate awaiting independent review
+## CURRENT OVERRIDE — 2027-01-01T09:26Z — MAIN-010 embedded attribution candidate in PR #21; Main runtime acceptance remains open
+
+**Owner action / role.** Canonical repository `onedayonemasterpiece/rkb-comment@main`. Current user-directed window took Global Driver only at Slack `1798795360.905589` in active thread `C0C8RT9JB2P` / root `1798468236.395289`. Prior Global Driver release was `1798794643.548059`; MAIN-010 child TASK RELEASE was `1798794967.886949`. PG Steward relinquished at `1798795200.290319`; FIOO last released `1798794317.127139`; FQO last released `1798794597.308959`. No other role is taken here.
+
+### MAIN-010 child result and integration vehicle
+- Child Launcher job `eca973f2-5b0d-4db7-ac99-779844c96746`, request `rkb-main010-embedattr-20270101T1042Z-01`, chat `6b376cb9-7680-83eb-a363-a5c0fa152fc1`. Child RESULT Slack `1798794963.461829`, TASK RELEASE `1798794967.886949`; do not launch a duplicate.
+- Exact original selector `handoff:src_e2752107767a25331acb65ab` was reread after release. It contained only one modified tracked path, no staged/untracked paths. Candidate `notebooks/main/rkb-vk-comments-monitor.ipynb`: 652,429 B, SHA-256 `d7544f22d1192134fdabb9f0ef5a5b4e6918d121a981215d1370892298c721b0`; only cells 4 and 7 changed. Embedded plugin/test bytes and pins match canonical main blobs `d13dd723d590716581aaddb0da46203a88920e74` / `86b2a3ea5032896b31f7d8894556d78f697429b2`; fixture pin and unrelated content unchanged.
+- Exact offline receipts: JSON parse `job_c733209237260b5c7bfa228e` / `op_84a67f0b7b4000e723fa74bf`, exit 0; no-provider attribution regression `job_e5c1d6cf80dbb635136f0344` / `op_f8875143f7e0e0d547304f8a`, 1 passed / 2 deselected. No provider request.
+- Fetched latest origin/main `61372487f8d79988dd557d99513b1c17f2b61fad`; its Notebook blob is still baseline `717292ba0b9aa360f39736bad91f6ccb665d63a1`. Candidate preserved byte-for-byte, committed/pushed on `chatgpt/rkb-main010-embedded-attribution-20270101` as `e07efe6f3b902336164fe2c834f140e1ea409a30`. Compare to current main: ahead 1, behind 0, exactly one Notebook file, five JSON source-array substitutions (+5/-5).
+- PR #21 OPEN: https://github.com/onedayonemasterpiece/rkb-comment/pull/21; head `e07efe6f3b902336164fe2c834f140e1ea409a30`. Exact branch/commit/PR creation operation `op_0011f445ef4dab89f63912af`, `op_b0a93c3ff45a09f59fe2d40f`, `op_ada122894d8dde15bdf062ce` respectively.
+
+### Policy and runtime gates
+- PR combined commit statuses returned an empty list; PR workflow-run search returned zero runs. These are UNKNOWN/not PASS.
+- Branch-protection read remains 403 `Resource not accessible by integration`; branch/ruleset policy is therefore UNKNOWN. PR is opened as the available authorized proposal path; do not merge or bypass until actual required policy/checks are observable.
+- This PR is only embedded-source synchronization; it does not satisfy MAIN-010 Main runtime acceptance. Still required after authorized integration: one justified changed Main push/run and exact same-run native OpenCode assistant/tool/CLI correlation with a latest-Dataset-backed passage plus checkpoint/outbox invariants. No Main/Kaggle push/run, provider/controller request, secret, VK, SQL/DB/Dataset write, or deployment occurred.
+- Registry remains `RKB-MAIN-010=IN_PROGRESS`; packet and registry now contain child result + PR details. SCREEN-002 remains BLOCKED for its own 8 textless rows and SQLite `secret_path`; its 20 source-native originals remain sufficient to seed caller testing. Full SCREEN-002 is not an initial caller blocker.
+
+### Whole-product dependency state
+- Reverse critical path remains PROD-001 ← VK-003 ← DRAFT-003 ← DRAFT-002/LIVE-001 ← SCREEN-001/INFER-001 ← independent MAIN-010/FIOO-010/FIOO-011/FIOO-015/FIOO-018 acceptance.
+- Parallel final-quality/lab path remains SCREEN-002 full source-quality closure and EXP-004→EXP-003→EXP-005 plus EXP-001/EXP-007→EXP-002. These do not block first operational pairs from the 20 originals, but remain final G5 / publication-quality requirements.
+- v57 quota evidence remains under INFER-001: 20/32 inference_ok, 10 provider_free_limit (1 source + 9 RKB evidence), 2 provider_rate_limit. Two post-screen generations that were sent succeeded; 26 subsequent posts hit exhausted OpenCode allowance. No Gemini/Gemma/Live sends. Do not treat these as model-backed negatives or change UR-025. Safe fallback applies to definitive pre-send denial of first screening call; after valid screen, don't call another provider for that same post due a later evidence/draft quota denial.
+
+### Canonical records
+- MAIN-010 packet blob `36bf55798485b5bee8a191cc729d8a899c38cb01` (commit `a78d4a42ef185f8a7524833be39398c221b18ec2`).
+- Task registry blob `513d952c3917659d991870bc554d5a19580e3409` (commit `d16009eb848422bf115a23154871797601cbd9d4`).
+- Gap analysis / reverse plan and prior Handoff/Worklog update receipts are retained in the append-only Worklog. Persistent goals stay enabled and intervals unchanged (10m comments, 8m tasks, 35m review). Overall product acceptance false; `goal_done=false`.
+
+### Next exact actions
+- Keep one Global Driver only while resolving MAIN-010 integration policy: inspect the PR's actual required checks/rules via an authorized route; if the endpoint remains inaccessible, hand off PR #21 as the exact branch/commit and do not merge. Do not create another Notebook writer or provider child.
+- Once merged under authorized policy, qualify one real OpenCode Main same-turn call from an existing full-text original and exact PG/Dataset passage; then revisit dependent SCREEN-001/INFER-001/pair generation.
+- Preserve VK writes=0, provider reservations/sends=0 absent controller admission proof, DB/Dataset writes=0, no secrets and `goal_done=false`.
+
+---
+
+## PREVIOUS OVERRIDE — 2027-01-01T09:22Z — PG Steward /57 evidence recorded; MAIN-010 candidate awaiting independent review
 
 **Latest recurring window:** comments lane, TASK mode, Launcher job/window `627efd3d-28d8-4130-a419-eba0c1393337`. Canonical repository `onedayonemasterpiece/rkb-comment@main`; all Contents reads/writes used the default branch (no ref). This window held PG Steward only and released it without successor at Slack `1798795200.290319` in active thread `C0C8RT9JB2P` / root `1798468236.395289`. Result/handoff Slack ts `1798795200.290319`.
 
