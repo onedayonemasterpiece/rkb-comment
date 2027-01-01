@@ -1,7 +1,7 @@
 # RKB-SCREEN-004 — bounded by-ID recovery of eight missing original bodies
 
 **Problem Key:** `screening.monitor.original_by_id_recovery_discriminator`  
-**Status:** READY  
+**Status:** IN_PROGRESS  
 **Type / priority:** RUNTIME_DELIVERY / P0  
 **Role sponsor:** Global Driver (task/window scope only; no FQO, PG Steward or product-value role takeover)  
 **Dependency:** RKB-SCREEN-003 (DONE; supplies the exact native identities and accepted audit comparison). This task is an independent producer feeding RKB-SCREEN-002; it does not depend on SCREEN-002's protected SQLite read.  
@@ -67,3 +67,10 @@ Every development executor prompt must repeat that exact link, this user-visible
 | added element | concrete failure it handles (observed) | existing mechanism checked (file:line) and why it is not enough | kept / deleted |
 
 This is a temporary evidence-producing task, not a permanent product fallback. Do not merge the probe instrumentation; after same-run readback restore the canonical Main Notebook source as specified above.
+
+## Current execution — 2027-01-01
+
+- Status: IN_PROGRESS. Existing task claim Slack `1798786266.660729`; executor CHANGE START `1798786724.687019`. No duplicate claim and no role takeover.
+- Launcher request `rkb-screen004-byid-main-20270101T0649Z-01`, job `67e6097d-0622-4fab-9b42-fb55fa87e4ac`, chat `6b374d1f-13e0-83eb-bc6d-b5bc70229472`; exact delivery/model-start receipt is recorded at Slack `1798786423.666319`.
+- Exact current-main base: `0d16fbffbadd3aa380e14c47a6bb39117f691a93`; source handoff stage operation `op_20c864d4cc66bc8022bc462b`; selector `handoff:src_d9b13c859768954601f6fcbd`; clean, `baseOnly=true`, zero changed files, not reused. Empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Main kernel `154177798` was terminal COMPLETE at preflight. No Kaggle call has been made; this selector was recorded in the canonical registry before any Kaggle action.
