@@ -1,3 +1,28 @@
+## CURRENT OVERRIDE — 2027-01-01T00:31:53Z — Main v50 RUNNING; FIOO caller input contract clarified
+
+**Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Launcher job/window `1211d812-0d2b-471d-b05c-141597f71f08`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Product acceptance remains FALSE; `goal_done=false`.
+
+### Canonical state and current Main operation
+- Repository `onedayonemasterpiece/rkb-comment`, default branch `main`. Fresh GitHub branch read at 2027-01-01T00:31:18Z: HEAD `82961b26120dc6ba5bfad495f05384f297533d4b`. Registry fetched without ref remains blob `6922ee3dce0d48ab34c62378a1defe3c1478d05c`; no lifecycle transition occurred, so registry was not edited.
+- The only active Main operation in scope is kernel `154177798`, `zigomaro/rkb-vk-comments-monitor`, official profile `zigomaro`, version 50 from the accepted push of Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`. Latest official CLI read in the current active-thread slice (Slack `1798763513.394419`) returned exit 0 / not timed out / `KernelWorkerStatus.RUNNING`; this window's official CLI read also returned RUNNING. No run/session/CLI operation ID was exposed. No second push/run/cancel or active-output download.
+- MAIN-006 source merge remains PR #19 → `b83fbd3e84d840a8b1ca44b4b77c014fe1c81c72`; focused regression 4 passed (`op_b03a1367a70bd0e5bd91e6ec`); merged-main suite 40 passed / 2 skipped (`op_d4d22b74a7bce4c6d11e1be4`). MAIN-006 remains IN_PROGRESS until exact version-50 terminal output/checkpoint/source readback.
+- **Next Main action:** observe that same kernel. When terminal, read only version-50 outputs and verify inner status, receipt/audit, source continuation, original-post capture, wall pages/posts, backlog, same-run RKB CLI results and checkpoint. Respect any exact `secret_path` denial; never use an alternate reader to bypass it.
+
+### Current source/input finding for FIOO
+- Current canonical Notebook file blob at HEAD `82961b26120dc6ba5bfad495f05384f297533d4b` is `8a9c703c518abe8066271dfc9e8b01bd51f759ff`. It contains `original_text`, `sanitize_triage_audit_payload` and `provider_rate_limit`; it does **not** contain `google_ai`, `GoogleAIClient`, `SecretsProvider`, `generate_content_structured_async`, `rkb_googleai_rkb_cli_tool_turn` or `google.genai`. This is source-level Notebook evidence only; do not infer Kaggle runtime import/dependency state.
+- FIOO-014's RKB-owned provider package and FIOO-013 native handler are already DONE/source-merged; they do not prove Main delivery/import. The Main call-site wiring is still absent.
+- Independent SCREEN-002 task-lane investigation (result Slack `1798763513.394419`, packet blob `57e05f65e2d7d684cada91a5f34c4ac19a75cc82`) establishes that the same source-native original text can be passed directly to the existing helper boundaries: OpenCode receives `post["text"]`; the Google/Gemma helper accepts `prompt`; Gemini Live accepts and sends `post_text` unchanged. No new common raw-post adapter/schema/queue/store is warranted. The four independent caller call-sites and their own receipts remain unintegrated/unproven.
+- FIOO-010 child `b669be26-9b41-4d0c-a4e8-5b8c32290a0b` is terminal (`model_status=done`, `execution=done`) with 0 model-action events and 0 server receipts. Fallback read job `0be95fe0-5866-4b5b-8b2f-7b3da5000943` returned no readable reply text.
+- Exact FIOO-010 selector remains `handoff:src_d1a1dbfc808de43ce87d514c`, branch `chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1`, HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, tracked digest `3061600e8995f93a2b47a55b0c95958181cea46da745ae48c5eb2f7d59a64e82`. Fresh `git_state` read: staged 0, unstaged 2 docs, 25 untracked historical artifacts, scan complete. Preserve all; active=false but `cleanupSafe=false`; no clean/reset/stash/switch or new workspace.
+- FIOO-010 stays IN_PROGRESS. No provider send until an actual original is available from the terminal SCREEN-003/Main output, exact package/handler/runtime delivery is proven in Main, and the ordinary shared controller records `google_ai.reserve_ok` proving strict zero-cost eligibility. No standalone probe, direct-key path or synthetic input.
+
+### Roles and window accounting
+- This window took Global Driver (Slack claim `1798763334.227309`) and FIOO sponsor (role claim `1798763421.044709`); FIOO-010 task continuation claim is `1798763509.816159`. PG Steward and FQO remained unclaimed after previous explicit relinquishes (`1798763031.678669`, `1798763035.029279`); the separate SCREEN-002 task-lane worker did not claim either role and has relinquished its task claim.
+- This window made no source/Notebook code edits, no tests, no new Launcher child, no Kaggle push/run/cancel, no provider reservation/send, no secret access, no SQL/DB/Dataset/VK write, no PR/merge/deployment or workspace mutation. Product progress is limited to the source-level caller-boundary discriminator; Main v50 runtime acceptance remains UNKNOWN.
+- At window close, release this window's Global Driver and FIOO roles/task claim without successor. Next eligible windows independently take the unheld roles; preserve the active Main task and exact FIOO workspace state.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T00:22Z — Main v50 RUNNING; FIOO-010 child terminal without delivery
 
 **Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Launcher window/job `e065bea9-e5a0-4353-b109-4106ba7bfe67`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Goal remains enabled, `goal_done=false`.
