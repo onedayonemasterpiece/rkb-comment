@@ -196,3 +196,23 @@ No SQLite open, Python, URI, alternate reader, second runtime or protected selec
 - The exact v50 SQLite `secret_path` denial remains binding. No SQLite download, Python/alternate-reader attempt, SQL/DB/Dataset write, provider/controller call, Notebook edit/push/run/cancel, VK read/write, or production source change occurred in this window. Main v52 was already terminal COMPLETE; no no-op rerun was made.
 
 **Next action:** retain this task as BLOCKED at the protected SQLite read boundary; use the 20 already recovered original bodies for independent downstream caller work without replaying v50/v52. For the eight textless native posts, obtain a product-supported source-acquisition trace or repair the existing Main source capture so the ordinary audit output retains the real body and per-post locator before caller qualification. Do not use a SQLite workaround, infer a negative decision, or mark this task DONE from audit-only evidence.
+
+
+## 2027-01-01 — Main /55 source-boundary discriminator
+
+Recurring comments window/job `12d5a16e-620e-4d51-9711-a9fb1f649abe`; INVESTIGATION executed directly by the recurring window, no child Launcher. Start/claim Slack `1798782771.101409`; exact same-run progress Slack `1798782887.746559`; full result/handoff/release Slack `1798783167.450319`.
+
+Main `154177798/55` was already terminal COMPLETE; this investigation performed no push/run/cancel, VK request, provider send, SQLite fetch/read, or DB/Dataset mutation. Exact same-run `rkb-vk-monitor-20270101T052727Z`: run receipt 30,992 B / SHA-256 `9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed`; triage audit 150,043 B / SHA-256 `2be1107598943a0734a8a644888a3d68476f6b147adb13823a7c5316d3a811ca`. Read-only output inspection at 2027-01-01T05:56:25Z found 28 post records, 20 non-empty `original_text`, 8 empty. Same-run metrics: `new_posts_seen=28`, `pending_new_posts_fetched=0`, `pending_new_posts_resumed=0`, `retry_posts_fetched=0`, `sources_scanned=28`, `wall_pages=28`, `errors=0`, `stop_stage=cycle_complete`.
+
+Source trace against the exact Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1` (Notebook SHA-256 `f877df4ccf265f26761bf1504c7f1e1673d05722989744012ef12aa70a525836`):
+- `VKReader.wall()` calls the read-only `wall.get` method and returns `data["items"]` directly.
+- `collect_wall()` uses the page item mappings directly for first-seen work; /55 has zero pending ID fetch/resume/retry counts.
+- `run_opencode_post_triage()` reads the text into its prompt data but does not mutate the source mapping.
+- `record_post_audit()` records `str(post.get("text") or "")`.
+- SCREEN-003 sanitizer preserves `posts.original_text`; it does not strip this field.
+
+Conclusion: the eight empty strings were already absent/empty on the `wall.get` item mappings presented at this run's acquisition boundary. They were not removed by post triage, the per-post audit recorder, or the sanitizer. Why the provider response lacked text remains UNKNOWN because no raw wall-item JSON/response was retained for those eight. Existing `wall_posts_by_ids()` only retrieves pending IDs absent from the current page; /55 did not exercise it for these first-seen page items. No additional VK read was attempted.
+
+EXP-004 is a separate producer: `record_wall_page_audit()` only fires for page 0 of `PREFILTER_SEQUENCE_SOURCE_OWNER_ID=-128773382`; it is not a general 28-source page export. /55 audit has no `original_wall_sequence`, no `raw_text`, and no `-128773382`; this only shows that the benchmark callback did not run in /55, not which complete source roster was selected.
+
+SQLite remains outside scope: the existing `secret_path` denial is not bypassed. All /55 posts were REVIEW and `shortlisted_posts_saved=0`; candidate `posts.text` persistence is only on the accepted high-confidence path. Exact persisted SQLite row content remains UNKNOWN; the checkpoint manifest is not a row read. Keep SCREEN-002 BLOCKED, keep provider-unavailable/review distinct from negative, and do not claim body recovery. Next discriminator, in a separately authorized bounded task, is to establish whether the existing `wall_posts_by_ids()` path can return a non-empty body for the eight known IDs. Do not add a retry/fallback unless a bounded test demonstrates real recovery and justifies its request budget. No code change, tests, or lifecycle transition in this window; net production lines 0.
