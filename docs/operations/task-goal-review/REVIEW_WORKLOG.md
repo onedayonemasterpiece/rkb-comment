@@ -5051,3 +5051,99 @@ Next H2 deciding observation: at one exact selection time, reconstruct at least 
 - `README.md` remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
 - No RKB task registry, product plan, task packet, product code, parent Goal, role, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, PR or coordination infrastructure was changed by this review.
 - Task Goal remains enabled; review Goal remains enabled. This window does not complete the persistent review lifecycle; `goal_done=false`.
+
+
+## Entry 0072 — two CLI evidence advances, one no-candidate handoff; H1/H2 receive no qualifying exposure
+
+**Observed at:** 2027-01-01T04:43:46.845Z UTC (Launcher activity snapshot).  
+**Prior review checkpoint:** Entry 0071, observed 2027-01-01T04:06:31.966Z UTC.  
+**Prior Slack watermark:** `1798776221.388249`.  
+**Incremental Slack read:** channel `C0C8RT9JB2P`, root `1798468236.395289`; structured response contained 27 messages including the root and 26 subsequent messages, `has_more=false`; newest message timestamp `1798778635.698319`. The three task-goal results are Slack `1798776825.076229`, `1798777314.828909`, and `1798777710.162259`. Only new messages after the saved watermark were used for this increment.  
+**Launcher source:** 180-minute activity snapshot observed `2027-01-01T04:43:46.845Z`; filtered only to exact `related_id=rkb-comments-tasks`.  
+**Review window job:** `be58dab8-008d-4fd7-9b64-0887564e330a`; scheduled `04:40:33.190Z`, created `04:06:01.344Z`, claimed `04:06:10.495Z`, report marker `04:41:10.250Z`, model start `04:41:15.973Z`, model finish UNKNOWN at this snapshot. Delivery timestamp UNKNOWN. Snapshot cumulative browser_action_ms=`2,099,755`, model_work_ms=`150,872`, elapsed_ms=`2,265,501`; these are active-snapshot readings, not terminal durations.  
+
+### Goal and canonical-source readback
+
+- Target Goal remains `rkb-comments-tasks`, lane `tasks`, interval 8 minutes, device `desktop`, enabled=true, state=active, done_at=null. Status readback updated_at=`2027-01-01T04:39:34.617Z`; run_count=`288`; last_job_id=`b242630e-9e45-4a4d-a1f0-ed368a9f45dc`; next scheduled job remains on the eight-minute cadence. The exact saved prompt is **27,996 characters**, unchanged from Entry 0071. No Goal update was made.
+- Repository identity/default branch reverified as `onedayonemasterpiece/rkb-comment` / `main`. Current main commit `a0f62d168b34857cae40ff7a4444bab851c429bd`, dated `2027-01-01T04:32:07Z`, message `docs(rkb): release Global Driver and hand off active Main v53`. Current registry `IMPLEMENTATION_TASKS.md` blob=`8860585f85cd7ff6a47b22302d4d10246315cdd6`; Product Completion Plan blob=`fca6cabac1d87812daf11d3beaa8030e4761a435` (unchanged).
+- Current graph confirms EXP-004=`IN_PROGRESS / NOTEBOOK_CODE / P1`; MAIN-006=`IN_PROGRESS`; FIOO-010=`IN_PROGRESS`; FIOO-015=`DRAFT`; MAIN-010=`DRAFT`; SCREEN-002=`BLOCKED`; MAIN-008=`VERIFY`; MAIN-009=`DONE`; INT-001=`SUPERSEDED`. INT-001 is historical and was not treated as an active final-runtime-selection gate. No task status or dependency changed due to the three reviewed task-goal windows.
+
+### Newly terminal task-goal windows
+
+Launcher `reported_at` is retained as a report marker, not re-labelled as delivery time. Delivery timestamps are UNKNOWN for all three jobs.
+
+| Job | Scheduled | Created / claimed | Report marker | Model start → finish | Browser / model work / elapsed (ms) | Classification |
+|---|---|---|---|---|---:|---|
+| `2c1d6a80-00eb-4359-a1b1-e70eef058624` | 04:03:22.304Z | 03:55:55.911Z / 03:56:05.733Z | 04:04:43.982Z | 04:04:50.003Z → 04:13:54.374Z | 518,249 / 544,371 / 1,078,463 | HANDOFF_ONLY |
+| `213b5a97-a381-47fc-ab57-6534803257a1` | 04:12:43.982Z | 04:05:02.896Z / 04:05:42.262Z | 04:13:48.255Z | 04:13:51.717Z → 04:22:03.462Z | 485,993 / 491,745 / 1,020,566 | EVIDENCE_ADVANCE |
+| `346acea6-0ce6-4d74-aff0-78de1171b4da` | 04:21:48.255Z | 04:14:09.696Z / 04:14:19.891Z | 04:22:31.279Z | 04:22:37.065Z → 04:28:42.477Z | 491,388 / 365,412 / 872,781 | EVIDENCE_ADVANCE |
+
+All three Launcher rows were `status=sent`, `model_status=done`, `execution=done`. Classifications are based on the exact in-thread task results and the canonical source readback, not Launcher completion alone.
+
+#### 1. `2c1d6a80-00eb-4359-a1b1-e70eef058624` — HANDOFF_ONLY
+
+- Exact RESULT/HANDOFF: Slack `1798776825.076229`. The window concluded that no task passed both ownership and immediate-executability gates; it posted no claim, child dispatch, code/runtime mutation, or task-status mutation. This was an explicit no-candidate closeout, not PRODUCT_ADVANCE or EVIDENCE_ADVANCE.
+- Its candidate audit named `RKB-EXP-004` as the one READY P1 code task, but the task-specific claim `1798775633.794669` and child `98b94f68-ec96-4d74-8e8a-bdac582582a3` remained separate from the Global Driver/FIOO/PG/FQO role release. The last task evidence then available (`1798776211.429059`) said the child was started with zero action events and zero server receipts; no explicit task release was visible. The window correctly did not enter the saved selector, touch its Notebook/test paths, or dispatch a duplicate.
+- MAIN-006 needed a natural typed provider-rate-limit event; FIOO-010 lacked an authoritative zero-cost controller admission and real same-turn call; FIOO-015 and MAIN-010 lacked caller/controller prerequisites; SCREEN-002 remained at the protected SQLite `secret_path` boundary; MAIN-008 was VERIFY-only without callback attribution. No second materially different action passed both gates. No task, artifact, test, gate or downstream status advanced.
+
+#### 2. `213b5a97-a381-47fc-ab57-6534803257a1` — EVIDENCE_ADVANCE
+
+- Exact RESULT/HANDOFF: Slack `1798777314.828909`. For the existing EXP-004 Main v53 attempt, the installed CLI rejected `kernels status ... --path <saved-selector>` with exit 2 and `unrecognized arguments: --path`; `kernels status --help` showed that the subcommand accepts only the positional kernel argument. This is a local parser-contract failure before any Kaggle request, not a Kaggle/auth/region failure.
+- The evidence changed the diagnosis and the safe next command shape: the saved path is not a valid argument to `kernels status`; no retry without the selector, other Kaggle connector, output fetch, push, run, or cancel was performed. The task result retained the exact Main v53 and task/packet context; the subsequent official status read by the separate Global Driver at Slack `1798777096.289309` reported that same kernel RUNNING. No runtime acceptance was claimed.
+- No product artifact, source commit, focused test, task-state transition, dependency removal, or downstream READY transition resulted. The value here is the narrowed CLI-vs-platform diagnosis.
+
+#### 3. `346acea6-0ce6-4d74-aff0-78de1171b4da` — EVIDENCE_ADVANCE
+
+- Exact TASK CLAIM / RESULT: Slack `1798777583.614779` / `1798777710.162259`. This was a bounded read-only Class C diagnostic on the existing EXP-004 path, not a competing product root. It did not take Main Notebook/kernel ownership; Main v53 remained RUNNING under the Global Driver at the last exact status `1798777096.289309`.
+- The installed CLI help established a distinct contract: `kernels output` supports `-p/--path PATH` and `--file-pattern` for the output download destination, whereas `kernels status` does not accept a path. The read-only CLI task claim was explicitly released in the exact result. This improves the next safe same-run readback decision when the existing operation is terminal, but does not make v53 terminal or provide a receipt/audit/log/checkpoint.
+- `kernels status --help` was repeated after the prior job had already established the same no-path contract and after the Global Driver independently confirmed it; that repeated check is one bounded instance of avoidable diagnostic duplication. The new `kernels output --help` check was a distinct discriminator and is why the window remains EVIDENCE_ADVANCE rather than STATUS_ONLY.
+- No source change, test, push/run/cancel, provider/controller call, SQL/DB/Dataset write, VK write, task lifecycle transition or product acceptance occurred in this window.
+
+### H1 and H2 evaluation
+
+- **H1 / ORG-001:** no new qualifying exposure and no decisive counterexample. Job 2c1 did not observe the required already-RUNNING external runtime plus an independently executable sibling; jobs 213 and 346 had an exact Main v53 RUNNING under its existing owner, but no materially different sibling passed both gates and no verified same-window pivot occurred. H1 remains **PENDING / INCONCLUSIVE at 2/3 qualifying exposures**. Preserve its existing correction; no second edit or reversion.
+- **Owner-proposed H2 follow-on:** the three new completed windows add **0** qualifying multi-candidate decision points. In each reconstructed candidate set, the apparent alternatives failed ownership or immediate-executability because of the single Main writer/runtime, missing natural production evidence, strict controller/cost evidence, or the protected `secret_path` boundary. The CLI help investigation was an executable diagnostic along the EXP-004 path, not a second candidate root. No higher-contribution/unlock root was demonstrably passed over. The follow-on remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**, with qualifying multi-candidate exposures still **0/3**; dependency/acceptance gates removed by these windows=`0`; downstream tasks/agents newly READY/actionable=`0`. The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**.
+
+### Metrics, task-graph movement, waste and guardrails
+
+Denominator for this increment is **3 newly terminal task-goal windows**. Active/preloaded rows below are INCOMPLETE and excluded.
+
+| Outcome | Count |
+|---|---:|
+| PRODUCT_ADVANCE | 0 |
+| EVIDENCE_ADVANCE | 2 |
+| STATUS_ONLY | 0 |
+| WAIT_ONLY | 0 |
+| HANDOFF_ONLY | 1 |
+| UNVERIFIED | 0 |
+| INCOMPLETE | 3 tracked separately, not scored |
+
+- Substantive share=(PRODUCT_ADVANCE + EVIDENCE_ADVANCE)/completed rows=(0+2)/3=**66.7%**. Value-bearing delivery=PRODUCT_ADVANCE/3=**0%**.
+- Strict evidence completeness=`2/3`: the two CLI diagnostic windows carry the exact `RKB-EXP-004` task ID, main/registry/packet source pins, exact command result and canonical main readback. The no-candidate window has a canonical graph/claim readback but no selected task action/result satisfying the full task-ID + source/readback completeness criterion.
+- Task-graph movement attributable to these three windows: **0** product prerequisites/acceptance criteria advanced; **0** dependency/acceptance gates removed; **0** downstream tasks/agents newly READY/actionable; **0** product implementation/test/runtime artifacts produced.
+- Waste: HANDOFF_ONLY=1/3; repeated unchanged `kernels status --help` diagnostic=1 bounded repeat; WAIT_ONLY=0/3; STATUS_ONLY=0/3; UNVERIFIED=0/3. No repeated active-runtime polling, stale-snapshot rework, duplicate product operation, or review-created task claim.
+- Guardrails: review-side product claims/dispatch/acceptance writes=0; review Kaggle/provider/controller/secret/SQL/DB/Dataset/VK effects=0; task-executor prompt edits=0; parent Goal/role/schedule edits=0; access bypass=0; false acceptance claims=0; overlapping writers caused by this review=0.
+- Review overhead and any measured displacement of task-goal execution remain UNKNOWN. At the observation snapshot, this review's own job was still active; the model-work/browser/elapsed values above are cumulative active readings only.
+
+### Active / preloaded task-goal rows — INCOMPLETE, not scored or polled
+
+| Job | Scheduled | Created / claimed | Model start → finish | Snapshot state | Browser / model work / elapsed (ms) |
+|---|---|---|---|---|---:|
+| `7bfe0945-d2eb-46cc-a85a-986e8bc7d527` | 04:30:31.279Z | 04:23:08.825Z / 04:23:36.818Z | 04:31:02.139Z → UNKNOWN | sent / started | 445,321 / 661,079 / 1,134,393 |
+| `c6d58bc1-0b13-452b-9872-5b117e6267f8` | 04:39:02.139Z | 04:31:16.933Z / 04:31:38.381Z | 04:39:38.097Z → UNKNOWN | sent / started | 476,236 / 145,121 / 646,285 |
+| `b242630e-9e45-4a4d-a1f0-ed368a9f45dc` | 04:47:34.617Z | 04:39:48.984Z / 04:40:05.604Z | UNKNOWN → UNKNOWN | claimed / not_started; preloaded | 117,614 / UNKNOWN / 134,234 |
+
+Slack contains the EXP-004 continuation claim (`1798777832.519639`) and same-selector CHANGE START/RESULT (`1798777981.906279` / `1798778007.927149`) within the still-active `7bfe…` window, and a new SCREEN-002 task claim at `1798778635.698319` within the still-active `c6d58…` window. These are decision/claim signals only: neither Launcher row has a terminal model finish in the exact snapshot, so neither counts as a completed H1/H2 exposure or product acceptance. No repeated status read or wait was performed by this review.
+
+### Single intervention decision and next observation
+
+**Single intervention path: TEST.** No prompt change is justified. H1's 2/3 exposure rule remains open and no qualifying H1 event occurred in these three windows. H2's three new completed decisions still contain no pair of materially different executable candidates. No selector defect is evidenced; do not add Pareto language or numerical value scoring.
+
+The next H2 deciding observation must be a completed task-goal window with at least two materially different candidates that each independently pass ownership and immediate-executability at the same decision timestamp. Record each root/dependency chain, exact task-specific owner/conflict evidence, immediate action and acceptance path; compare selected vs parked expected product contribution, downstream unlock leverage, effort and confidence; then verify actual gate removal and downstream actionability. Do not count the two active windows until terminal results are available; do not manufacture a competing pair. For H1, require the exact active external runtime/version, an independently executable sibling, and a verified same-window pivot; otherwise close it INCONCLUSIVE if its third qualifying exposure never occurs.
+
+### Persistence and source boundaries
+
+- This increment appends exactly one Entry 0072 to `REVIEW_WORKLOG.md` and one H2 follow-on evaluation addendum to `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md`; all prior worklog/ledger bytes are preserved.
+- `README.md` remains unchanged. No task-executor prompt edit was made; saved prompt length remains 27,996 and target Goal metadata remains lane `tasks`, interval 8, device `desktop`, enabled=true. Parent Goal and its role/schedule model were not touched.
+- No RKB task registry, product plan, task packet, product code, runtime, provider, Kaggle operation, VK, PostgreSQL, Dataset, PR or coordination infrastructure was changed by this review.
+- The active Slack watermark is advanced to `1798778635.698319`; thread `has_more=false`. Review Goal remains enabled and this window does not complete the persistent review lifecycle; `goal_done=false`.
