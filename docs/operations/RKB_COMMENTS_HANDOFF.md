@@ -11,7 +11,7 @@ CURRENT OVERRIDE — 2027-01-01T00:51:09.066Z — SCREEN-003 accepted; SCREEN-00
 
 ### SCREEN-003 — accepted DONE
 - Main kernel 154177798 version 50; inner run rkb-vk-monitor-20270101T001829Z; pushed Notebook SHA-256 3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7.
-- Exact triage-audit.json: 148,991 B / SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082650? (canonical SHA is in the packet and Worklog); full 3,725-line read in 24 chunks, JSON parsed: 28 post rows / 20 non-empty original_text / 8 empty; all 28 decision=review; 0 missing owner_id/post_id/permalink, 0 permalink mismatches. 83 attachment refs + 4 copy-history metadata refs; no other non-empty repost/copy/media description/caption/OCR/transcript fields.
+- Exact triage-audit.json: 148,991 B / SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b; full 3,725-line read in 24 chunks, JSON parsed: 28 post rows / 20 non-empty original_text / 8 empty; all 28 decision=review; 0 missing owner_id/post_id/permalink, 0 permalink mismatches. 83 attachment refs + 4 copy-history metadata refs; no other non-empty repost/copy/media description/caption/OCR/transcript fields.
 - SCREEN-003 packet, Worklog and task index were updated. Packet commit c5de2fde6112c58a919df5394a1040818e8be41f; Worklog commit 55616b69607626af7907d69cc3c7a21d90372251; registry commit 75286a6974ed59f92c4fba2cf203861da3a227bc. Main sanitizer regression inherited as PASS 1/1 (op_86f0622006808f2f433c84ca / job_c17888f23256b8ec72b419dc). No new runtime side effect.
 
 ### SCREEN-002 — input recovery progressed, not accepted DONE
