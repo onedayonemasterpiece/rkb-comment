@@ -1,22 +1,27 @@
-## CURRENT OVERRIDE — 2027-01-01 — Main /54 terminal ERROR; PG retry task created, no duplicate run
+## CURRENT OVERRIDE — 2027-01-01 — Main /54 ERROR; RKB-MAIN-012 child delivered, awaiting task claim
 
 **Active coordination:** Slack C0C8RT9JB2P, root 1798468236.395289. Recurring Launcher job/window 7a428162-8d6e-47bb-a4a8-c5743e98e002. Canonical repo onedayonemasterpiece/rkb-comment@main. Mode TASK. Product goal_done=false.
 
 ### Main 154177798 /54 — exact terminal readback
-- Official Kaggle CLI (project rkb-comment, profile zigomaro) observed exact version zigomaro/rkb-vk-comments-monitor/54: RUNNING then terminal KernelWorkerStatus.ERROR, exit 0, no timeout. The same side effect is terminal; no retry, duplicate push, cancellation or new run was made.
-- The pushed Notebook is canonical source blob c3e8f54598436a9417abe770dac7c28f97682e4, SHA-256 3cb5f22e8fa6284ddd967640b0ec54883c8d2eb61141362f2a68ecf9fb724f0b; metadata SHA-256 e7cc125ec4c7f29765d3bfe795e1e87417d25ca33f530dfea77facebb58b9a55. Focused tests before push: 5 passed / 1.16s, job job_9524e59eeee70c0745cea8eb, operation op_7e7edcff1364b4779e493072 (MAIN-006 4 cases + EXP-004 1 case).
-- Exact same-version output readback, restricted to run receipt, triage audit, checkpoint-integrity and monitor log: only rkb-vk-comments-monitor.log present. It is 12,863 B / SHA-256 0532f576ed00e24737676d5257fccfe07389c89d096cd2a81ad9f3df558bac18. No run-receipt.json, triage-audit.json or checkpoint-integrity.json. SQLite was excluded from output selection and never read.
-- Log shows Dataset zigomaro/rkb-pg-checkpoints attached, 85 pinned PG packages entered download, then HTTP 504 in download_one() at urlopen(timeout=60); PG_DIRECT_OPEN_RESULT status failed, postgres_started=false, no SQL pass; Papermill terminated in In [3]. No monitor/crawler candidate, EXP-004 sequence or MAIN-006 runtime behavior ran. This is PG bootstrap failure, not a result on source triage.
-- Canonical Main download_one() presently has a single package GET, while the existing SHA/size check only runs after a successful response. This supports a narrowly bounded HTTP 5xx retry, not a new installer or PostgreSQL service.
+- Official Kaggle CLI (project rkb-comment, profile zigomaro) observed exact version zigomaro/rkb-vk-comments-monitor/54: RUNNING then terminal KernelWorkerStatus.ERROR. It is terminal; no retry, duplicate push, cancellation or new run was made.
+- Pushed Notebook blob c3e8f54598436a9417abe770dac7c28f97682e4, SHA-256 3cb5f22e8fa6284ddd967640b0ec54883c8d2eb61141362f2a68ecf9fb724f0b; metadata SHA-256 e7cc125ec4c7f29765d3bfe795e1e87417d25ca33f530dfea77facebb58b9a55. Focused prior tests: 5 passed / 1.16s, job job_9524e59eeee70c0745cea8eb, operation op_7e7edcff1364b4779e493072 (MAIN-006 4 cases + EXP-004 1 case).
+- Exact same-version allowed output set: only rkb-vk-comments-monitor.log, 12,863 B / SHA-256 0532f576ed00e24737676d5257fccfe07389c89d096cd2a81ad9f3df558bac18. run-receipt.json, triage-audit.json and checkpoint-integrity.json are absent. SQLite was excluded and never fetched/read.
+- Log records Dataset zigomaro/rkb-pg-checkpoints, 85 pinned packages, HTTP 504 in download_one() at urlopen(timeout=60), PG_DIRECT_OPEN_RESULT failed and postgres_started=false; Papermill failed at In [3]. No monitor/crawler, provider, MAIN-006 or EXP-004 behavior executed. No new Main action until PG bootstrap fix is accepted.
 
-### Task state and dependencies
-- RKB-MAIN-009 remains DONE for its prior exact Main Dataset→PG→CLI success; no re-open. RKB-MAIN-006 remains IN_PROGRESS and unaccepted; its typed provider-rate-limit behavior was not reached on /54.
-- New P0 task RKB-MAIN-012 (NOTEBOOK_CODE, PG Steward sponsor) is added to the single canonical task index as READY. Packet: docs/operations/tasks/RKB-MAIN-012-pg-package-download-http5xx-retry.md. Scope is at most two retries after initial for HTTP 5xx (1s/2s backoff), preserving package pins, HTTPS/size/hash checks and current thread pool; offline tests cover 504→200, exhausted 504 and 404 no-retry. Main Notebook integration/push/run/readback remains Global Driver scope.
-- Current task-index/default-main commit before this doc/lifecycle update: b7ce9de6275f5037670b078e1bec18627379b30c. New index/packet/Worklog/Handoff commit will be recorded after its exact main readback.
-- Global Driver claim: Slack 1798779060.650629; FIOO claim: Slack 1798778997.879259; PG Steward claim: Slack 1798779294.997369; FQO unheld/not taken. This window owns only the existing /54 terminal readback and separate task sponsor accountabilities; no new Main kernel side effect.
-- Provider send/reservation=0; SQL/DB/Dataset writes=0; VK reads/writes=0; no secret read; no SQLite bypass. Product pipeline acceptance/go-live and goal_done remain false.
+### RKB-MAIN-012 — dispatched implementation child
+- Canonical packet: docs/operations/tasks/RKB-MAIN-012-pg-package-download-http5xx-retry.md; type NOTEBOOK_CODE/P0; status DISPATCHED. Task index and packet were added to main in commit f545c403091b228229bde6e8e929bf71aee4d6f5; MAIN-006 row normalized in commit 7a01a5f377df452851252a56846116027183063a.
+- Stage attempt 1 op_a3b9d92d63a3f8cb7f99f54b/request_key rkb-main012-stage-20270101-7a428162 failed at preflight, base unavailable; operation_get confirms zero side effects/verified rollback. Never replay.
+- origin/main exact SHA 7a01a5f377df452851252a56846116027183063a fetched/read back; clean task handoff op_d1570177b2c3c878cece1521, selector handoff:src_d37c9f2eed949b1c66788dda, detached exact HEAD, no changes, digest d78e07fdeb662b7323df675df4ad5bd4333d45e6bee55dfcf5255c514b68815b.
+- READY→DISPATCHED CAS request_id rkb-main012-impl-20270101-7a428162-01; Launcher job e7bd805e-09b3-4a63-8833-e2bd2c213bb8, Mayak desktop, delivery SENT, chat 6b3733db-9374-83eb-8f65-ec45a46c1268. Latest status: execution awaiting_confirmation; no action events, no server receipts, no child-specific TASK CLAIM yet. Do not set IN_PROGRESS until model start and task claim; no duplicate.
+- Child scope is strictly cell-3 download_one() + tests/test_rkb_main_pg_package_download_retry.py; same-GET 5xx retry, 2 retries maximum (1s/2s), preserve package pins/HTTPS/size/hash/temp-file/threadpool behavior; 404 and non-HTTP errors never retry. Mock-only tests; no network, PG runtime, Dataset, provider, DB/SQL, VK or SQLite. Child must post [CHANGE START] before edits. Parent Global Driver retains canonical Main integration and Kaggle run/readback.
 
-**Next action:** task-keyed handoff and immediate desktop implementation child for RKB-MAIN-012; after source/test acceptance and Main integration, Global Driver may perform one genuinely changed Main push/run and same-run PG-startup readback.
+### Role ownership
+- Global Driver held by this window, latest heartbeat Slack 1798779871.311309; next action is Main integration/runtime readback only after M012 accepted.
+- PG Steward held by this window, latest heartbeat Slack 1798779869.615769; task M012 waits for child task claim/start and then owns package bootstrap code/test.
+- FIOO explicitly relinquished at Slack 1798779872.750259; successor window/job dfff0284-30e0-4559-9581-d782800b384c claimed FIOO at 1798779605.517699 and RKB-FIOO-010 sponsor review at 1798779620.602429. Do not touch FIOO task scope.
+- FQO remains unclaimed; do not bundle.
+
+RKB-MAIN-006 remains IN_PROGRESS/not accepted; it depends on a successful Main PG startup before its natural provider_rate_limit discriminator and EXP-004 35-row capture. RKB-MAIN-009 remains DONE for the exact prior successful Main PG/CLI port. Provider sends/reservations=0, SQL/DB/Dataset writes=0, VK reads/writes=0, no secret access, no SQLite bypass. Product acceptance/go-live and goal_done=false.
 
 ---
 
