@@ -1,3 +1,10 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — draft from the selected per-post inference
+
+LIVE-001 remains the supplemental comment-generation stage, but the production provider is selected once per post by RKB-INFER-001. The selected runner's same logical post execution produces the screening decision and, when positive RKB evidence supports a useful supplement, the optional comment draft. Do not make a second independent model call to a different provider solely for drafting, and do not run all four in production. Gemini Live is the preferred multi-step research-capable fallback after OpenCode; when selected, one persistent interaction may issue multiple RKB CLI tool calls before writing its draft. The other accepted callers use their own supported tool/function contract and the same output/evidence schema.
+
+The pair must record which provider/model actually prepared it. If the selected runner returns review, abstention, unsupported evidence or no useful addition, no draft is emitted. Provider fallback semantics belong to RKB-INFER-001; this task must not implement a second router or bypass the shared controller.
+
+---
 ## CURRENT OWNER DIRECTIVE — 2026-12-31 — required Gemini Live supplemental-comment drafts from the live monitored corpus
 
 ## CURRENT OWNER OPERATING CLARIFICATION — draft during commissioning, then autonomous publish
@@ -22,7 +29,7 @@ This directive supersedes the older SUPERSEDED / optional-research / out-of-scop
 
 ## Owner-visible result
 
-For each positively screened original post where actual RKB evidence contains useful information that can supplement the post, Gemini Live produces one concise, factual supplemental comment draft. The output is not a generic summary and must add grounded context the original post does not already state.
+For each original post selected by RKB-INFER-001, the selected inference runner produces one concise, factual supplemental comment draft only when its positive screening result and actual RKB evidence contain useful information that can supplement the post. The output is not a generic summary and must add grounded context the original post does not already state. The same selected backend handles this post's screening and draft; do not launch a second model provider for drafting.
 
 The draft is linked to the exact original native VK post identity and full original text, and to the exact RKB passages/source/page locators used. The result is handed to DRAFT-002 as one POST→COMMENT-DRAFT pair. The accumulating list of pairs created from fresh posts in the normal monitor/crawler feed is the real operational corpus for the owner's inspection. It is not a fixed 30–50-post batch and is not limited to one hardcoded public community.
 
@@ -30,10 +37,10 @@ For a positive candidate where the retrieved RKB material does not add a relevan
 
 ## Model/session and retrieval contract
 
-- Use the selected Gemini Live 1 model and Live Interactions API v1beta over WebSocket, with the discrete text-input path and the already qualified FIOO-015 shared-controller/session integration.
+- Use the provider/model selected for this post by RKB-INFER-001. When that provider is Gemini Live 1, use Live Interactions API v1beta over one persistent WebSocket interaction with the discrete text-input path and the FIOO-015/FIOO-018 shared-controller/session integration.
 - Provide the original post's unmodified text and metadata together with the actual RKB evidence produced by screening. When further retrieval is materially needed, use the native Live `rkb_search` function call against the one shared provider-neutral RKB CLI in the same Main process/context.
 - Every CLI request retains the exact three-field JSONL contract `query`, `source_ids`, `invocation_id`; the generated invocation UUID is distinct from the Live `call_id`. Correlate the returned result and accept citations only when the exact source_id/passage_id/locator tuple appears in that invocation's result.
-- Preserve Live session/tool call IDs, model ID, controller reservation/call/finalize/usage receipts, invocation UUIDs and the exact candidate identity.
+- Preserve the selected provider/model ID, controller reservation/call/finalize/usage receipts, invocation UUIDs and the exact candidate identity; additionally preserve Live session/interaction/tool-call IDs when Gemini Live is selected.
 - Do not use microphone PCM, store/play audio, create a second provider client/controller/CLI, bypass the existing controller, issue standalone provider probes or invent a provider fallback. Discard output audio if the API emits it, but account for actual billable usage.
 
 ## Draft quality and abstention
