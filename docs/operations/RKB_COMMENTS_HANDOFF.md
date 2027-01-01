@@ -1,3 +1,19 @@
+## CURRENT OVERRIDE — 2027-01-01T10:55Z — FIOO / standard Gemini cost entitlement is unproven; no reservation or send
+
+**Window / role.** Recurring goal `rkb-comments`, lane `comments`, Launcher job/window `f6f01e5f-90dc-470b-9470-b8bdff3f6c97`, TASK mode. This window took FIOO only at Slack 1798800811.063139 in `C0C8RT9JB2P / 1798468236.395289`. Global Driver was last released at `1798800310.082119`; PG Steward at `1798800466.792689`; FQO at `1798796694.160879`. No other role was taken. Main Notebook/kernel writer scope remains separate.
+
+**Canonical task state.** `onedayonemasterpiece/rkb-comment@main`; no-ref registry blob `36e23bd5eb2cf71c14a8fcb42127cbe13a2c8c0e`. `RKB-FIOO-010` remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`; product acceptance is false. No registry lifecycle transition in this window. Current packet receives an exact source/policy addendum; prior child attempts and `handoff:src_d1a1dbfc808de43ce87d514c` remain preserved and untouched.
+
+**Decisive controller finding.** RKB `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `ReserveResult` (lines 91–105) and `_reserve_result_from_data` (980–1036) expose quota/key-alias metadata but no project ID, billing-account state, Free-tier status or cost. An ordinary `google_ai.reserve_ok` is therefore quota admission, not proof of no charge. GitHub code search found no canonical RKB mapping for alias → project/billing tier.
+
+**External fact / consequence.** Google Cloud documents that Gemini API tier is project billing state: AI Studio-created projects start Free when unlinked from Cloud Billing, linking billing changes to Paid; Free is restricted to certain models. Google support separately states Free-tier eligibility is automatically evaluated by account/project and is not guaranteed for every project. Sources: https://docs.cloud.google.com/billing/docs/how-to/modify-project ; https://aistudio.google.com/docs/pricing ; https://discuss.ai.google.dev/t/persistent-http-403-on-ai-studio-keys-despite-valid-api-enablement-and-key-restrictions/212494 . No inference from pricing table or quota result can substitute for this specific project state.
+
+**Next safe action / owner input.** Need a redacted, non-secret mapping for every alias the existing normal controller may select: `key_alias → Google Cloud Project ID → current AI Studio tier/Free-tier eligibility`, together with the actual candidate model's Free-tier availability; or an already-authoritative existing controller report with those facts. No API keys, secret values or billing credentials. If multiple aliases are in the pool, cover all selectable aliases or prove the existing controller only selects an eligible one. This is a factual owner-controlled billing/access input, not a request for architecture approval. Until it exists, no provider reservation or Gemini send. No new controller, local limiter, table, queue, retry or alias-rotation mechanism.
+
+**Effects.** No code/Notebook/test change, child dispatch, Main push/run/cancel, provider/controller reservation/send, secret/credential read, SQL/DB/Dataset write, SQLite read or VK action. Main /58 same-run readback stays with its completed Global Driver owner; this window did not re-read it. FIOO is relinquished at the terminal Slack RESULT/HANDOFF; goal remains enabled and `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T10:47Z — PG Steward / Main /58 normal PG bootstrap; retry branch still unexercised
 
 **Window / role.** Recurring goal `rkb-comments`, lane `comments`, Launcher job/window `0c04a0a6-e28d-4c15-b94c-ea0294b4ad59`, TASK mode. This window took PG Steward only. START/TASK CLAIM Slack `1798800152.704959` in `C0C8RT9JB2P / 1798468236.395289`. Global Driver completed the exact Main /58 readback and relinquished only Global Driver at Slack `1798800310.082119`; this PG task did not take Main Notebook/kernel writer scope. No successor is assigned for PG Steward at this result.
