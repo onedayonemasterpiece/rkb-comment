@@ -1,3 +1,25 @@
+CURRENT OVERRIDE — 2027-01-01T20:18Z — successor owns exact Main version 62; run remains active
+**Active coordination root.** Slack channel `C0C8RT9JB2P`, root `1798653918.246599`; current root is confirmed by canonical `AGENTS.md`. This override supersedes the older 20:10Z override below. Active window: `5b314dbe-37dd-40c9-b9ab-e971cd29f9b5`; task claim/START `1798834483.041409`; latest substantive Global Driver heartbeat `1798834705.699879`.
+
+**Canonical checkpoint / durable Worklog.** Repository `onedayonemasterpiece/rkb-comment@main`. Main HEAD immediately before this Handoff refresh is Worklog commit `96276101f529768dadbdc503c7dc2f0606d640f7`; Worklog blob after append is `38db54635eceb4c6f64c65bdf09c27dc951a7582`. Task index blob `400bb07a200faba0c8ff3156727eb91d50f76f9a`; MAIN-010 packet blob `8effd7fcb07179dd63939e89131eecf5cbc03ca2`. `RKB-MAIN-010` remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`; no lifecycle transition is claimed.
+
+**Role ownership at this window.**
+- Global Driver — prior owner `3d035034-1a3f-4a27-8106-076da3160ca9` explicitly released at Slack `1798834355.924839`; this window took Global Driver only at `1798834483.041409`. Exact active task is MAIN-010 and exact Main operation is version `62`.
+- PG Steward — latest explicit release observed at `1798834050.681389`; this window did not take it.
+- FIOO — latest explicit release observed at `1798832947.649409`; this window did not take it. FIOO-020 test-only child posted terminal CHANGE RESULT at `1798834260.426399`; it delivered only an 87-line isolated test candidate, with intentional pre-fix RED (1 failed because no historical `runs.metrics_json` consumer). No production source/test integration was accepted. Do not enter its selector `handoff:src_4a835f967bbf83bd39ce0435` or change the child candidate.
+- FQO — latest explicit release observed at `1798832540.771229`; this window did not take it.
+Each role must be checked independently on the next arrival; do not assume these stale releases are still current if newer Slack claims have appeared.
+
+**RKB-MAIN-010 — exact Main version 62.** Current canonical no-ref source pins: Notebook blob `fab21046c679345bd86962a189604cfa29ef8eca`, SHA-256 `c5b93ab9cf8c09ffa4104a61f0ee80be5a451ec847b4fea8ba2e3ec8ac4772b5`, 665,646 bytes; metadata blob `53a7b54cf95bded8094f6bab4b4aa70cfc6bc122`, SHA-256 `de298aec2a8ab3e1704556b12306fcc6c50aa87f8a6a0e66fd5a095f42a0a8ed`, 770 bytes. These exact blobs match the accepted official DevCoveer push of version `62` from source commit `626dcdc0cf7b72d276625c858d530df6c1e3dc1b`; push exit 0, stdout `Kernel version 62 successfully pushed.` JSON parse receipt: job `job_ef159571e49ca336ad8a0214`, operation `op_83280cfb2f3ef7178a270c8f`, exit 0.
+
+Three exact official version-qualified CLI reads this window used project `rkb-comment`, profile `zigomaro`, kernel `zigomaro/rkb-vk-comments-monitor/62`; each exited 0 and returned `KernelWorkerStatus.RUNNING`. The latest status was immediately before heartbeat `1798834705.699879`. The exact side effect is ACTIVE: do not push, relaunch, cancel, or fetch outputs while still RUNNING. `kernels output --help` confirmed `--file-pattern`. After terminal only, retrieve `run-receipt.json`, `triage-audit.json` and the run log via filename regex. Never download/read `vk-monitor.sqlite3` or any DB blob.
+
+**New source discriminator.** Read-only parsing of the exact current-main Notebook found cell 6 preserves the selected post-triage `opencode_model_id` after visual refinement; cell 5 `run_opencode_rkb_screening` passes `model=triage.get("opencode_model_id")` into the native RKB-evidence OpenCode turn. Thus /62 tests the selected-model continuity correction and not the earlier /59 model-reselection defect. The literal `opencode_auth_mode=clean_signed_out` and `opencode_api_key_supplied=false` are configuration facts only; they prove neither same-turn success nor provider failure. Native assistant/tool/CLI identity and returned Dataset passage remain UNKNOWN until terminal same-run outputs are read.
+
+**Next action.** The next recurring window must take Global Driver only after checking for any newer claim, and continue observing this exact version `62` until terminal. Then fetch only receipt/audit/log and validate provider/model, same assistant turn, native `rkb_search` tool_call_id, CLI invocation_id, returned latest-Dataset passage/source/document/book ID/page locator/excerpt/provenance, plus the same-run monitor outputs and checkpoint manifest. If the run lacks a correlated native tool result, diagnose the exact output evidence; do not issue provider retries/fallback/fan-out. No SQL/DB/Dataset/VK writes, secret reads, SQLite reads or sibling-repository changes. Product acceptance remains FALSE; goal remains enabled and `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T20:10Z — Global Driver owns exact Main version 62; run active
 **Active coordination root.** Slack channel `C0C8RT9JB2P`, root `1798653918.246599`; root `AGENTS.md` blob `d6157060c9d594947886be0b2e626ad592a67405`. Read this override and the active root on every recurring window; do not use archived predecessor roots.
 
