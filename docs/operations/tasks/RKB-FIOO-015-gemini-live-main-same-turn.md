@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2027-01-01 — exact Stage-B source executor queued; no code action yet
+
+The offline source/test Stage-B slice was reserved and dispatched from task-lane window/job `d2768dd8-f3f1-48fd-9ed0-5c94f7833358`. Parent task claim is Slack `1798801404.277739`; chronological RESULT/HANDOFF is Slack `1798801623.658049` in thread `C0C8RT9JB2P / 1798468236.395289`. Atomic registry reservation was commit `c4564f8f10bab0f2f578c571c4561ed181684d61`, unique request_id `rkb-fioo015-live-sdk-materialization-20270101T1103Z-d2768dd8-r1`. Immediate desktop `chatgpt_start` returned child Launcher job `bd355c34-55a7-4f6a-a8ee-81b5df3a87be`, created `2027-01-01T11:03:59.496Z`, delivery `queued`; `execution=not_started`, `chat_id=null`, model-action events 0, server receipts 0. Preserve this exact attempt; no resend or repeated polling. Keep registry `DISPATCHED` until exact delivery/model-start and the child's task-specific claim. No source/test paths were changed and no tests were run by this parent window.
+
+Class B source prerequisite only; this dispatch is not FIOO-015 runtime acceptance. No Client construction, Live create/connect, WebSocket, controller reservation, secret retrieval, provider send, Main/Kaggle push/run, SQL/DB/Dataset write, SQLite read or VK action. Shared-controller Live route/admission and complete modality/time/cost accounting remain unresolved runtime gates. The previous packet override's READY state describes the pre-dispatch state and is superseded by this exact queued dispatch record.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01 — Producer-first Stage-B source delivery READY; provider runtime remains gated
 
 **Lifecycle decision.** The previous Stage-B note saying “Keep FIOO-015 DRAFT; no task promotion, child dispatch, code edit” is superseded for the narrowly bounded offline source/test producer below. The exact code delta was already specified in this packet and the current main contains every source dependency needed to implement and test it. The unresolved shared-controller admission and full modality/time billing contract block only client creation, provider/session work and Main/Kaggle runtime—not the code/materialization prerequisite. Do not create a child task or a new Problem Key; FIOO-015 itself owns this source slice.
