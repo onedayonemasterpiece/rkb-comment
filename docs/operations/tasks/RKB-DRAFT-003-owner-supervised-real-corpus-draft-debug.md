@@ -1,12 +1,17 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — commission the single-runner production path
+
+Production uses exactly one selected inference backend per original post; that provider owns screening, RKB research and the optional draft. Do not send one operational post to all four models and do not call Gemini Live as a second model just to draft after another provider screens. Each provider option must be independently qualified, while EXP-002 alone compares all four on the same lab originals. Every reviewed pair must identify the actual provider/model/tier and any safe pre-send fallback. For Live-selected posts, preserve one persistent interaction with repeated model-directed RKB CLI tool calls in the same session.
+
+---
 # RKB-DRAFT-003 — Commission and owner-validate the autonomous post-to-comment pipeline
 
 **Task ID:** RKB-DRAFT-003  
 **Problem Key:** comment.pipeline.owner-supervised-commissioning  
 **Task type:** RUNTIME_DELIVERY / P1  
 **Priority:** P1  
-**Status:** DRAFT — requires natural live POST→COMMENT-DRAFT pairs produced by the integrated monitor and Gemini Live flow.  
+**Status:** DRAFT — requires natural live POST→COMMENT-DRAFT pairs produced by RKB-INFER-001's one-provider-per-post route, with independent Main acceptance of all four provider options.  
 **Role sponsor:** Global Driver / Product Value Owner; FQO provides independent quality review  
-**Dependencies:** RKB-SCREEN-001; RKB-LIVE-001; RKB-DRAFT-002; FIOO-015; Main crawler/source-acquisition path; four-caller screening calibration result EXP-002 as the quality gate before full unattended publication.  
+**Dependencies:** RKB-SCREEN-001; RKB-INFER-001; RKB-LIVE-001 when Live is selected; RKB-FIOO-018 multi-tool Live handler; RKB-DRAFT-002; MAIN-010/FIOO-010/FIOO-011/FIOO-015 independent provider acceptance; Main crawler/source-acquisition path; EXP-002 lab-only four-caller calibration as quality gate before unattended publication.  
 **Output consumer:** RKB-VK-003 production-mode activation.  
 **Target:** integrated Main kernel `154177798`; canonical live pair list persisted by DRAFT-002.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
@@ -24,8 +29,8 @@ The live accumulating pair list is the real operational corpus for this validati
 ## Commissioning procedure
 
 1. Run the normal monitor/crawler against its actual configured and expanding set of public communities/profiles. Preserve source, wall/page, post identity, timestamps and original text.
-2. Apply filtering and the four required inference paths. A post is eligible for a comment only when it is genuinely commentable and the live RKB retrieval returns historical information that is useful to supplement that exact post.
-3. Gemini Live produces a proposed comment. DRAFT-002 persists the exact post→draft pair with all evidence and invocation provenance.
+2. Apply the one selected production provider to each post. That provider performs screening and RKB research and returns the optional draft only when useful evidence genuinely supplements the post. A valid review/abstention is terminal; fall back only on proven pre-send or terminal accounted provider unavailability. EXP-002 separately runs the same benchmark originals through all four options.
+3. The selected provider produces the proposed comment from the same post/evidence context. When Live is selected, one persistent interaction may make repeated CLI tool calls before its final decision/draft. DRAFT-002 persists the exact post→draft pair and provider/session/tool/CLI provenance.
 4. Present real pairs in source order. The owner evaluates representative pairs and the overall quality of the pipeline, not as an endless per-pair approval operator.
 5. For demonstrated defects, record the exact post/pair/revision and classify the issue: wrong eligibility, irrelevant RKB evidence, factual error, weak/unclear prose, repetition, citation/provenance mismatch, poor language/tone, abstention error, duplicate/correlation/persistence failure or latency/cost problem.
 6. Fix the smallest demonstrated prompt, model, code, provenance, correlation or persistence defect. Re-run the distinguishing case on fresh natural posts and preserve before/after evidence.
@@ -54,7 +59,7 @@ Commissioning is accepted only when:
 - factual claims, source IDs, passages and printed pages reconcile exactly to the actual same-turn CLI evidence;
 - weak/no-value/contradictory/incomplete cases abstain correctly;
 - no repeated/duplicated comments, wrong post associations, malformed output or dropped pair records are observed in the tested cycles;
-- all four screening callers and Live drafting have exact runtime/controller accounting, and operational metrics show acceptable latency/cost under the existing policy;
+- all four provider options have independent runtime/controller acceptance, while each production pair shows exactly one selected provider and only evidence-backed pre-send fallback; Live repeated tool calls remain in one session with complete usage accounting; operational metrics show acceptable latency/cost;
 - demonstrated defects are fixed and the distinguishing tests/cycles pass after the fixes;
 - the owner explicitly accepts the pipeline once and authorizes transition to autonomous production mode.
 
