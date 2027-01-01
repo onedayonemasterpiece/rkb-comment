@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-01T22:29Z — FIOO-020 child locally claimed, not delivered
+
+This is a lifecycle correction to the 22:28Z override immediately below; no product/source result or new task authority is implied.
+
+Exact Launcher job `dd8855bc-a06a-47cb-bf69-152339ea7e3e`, request `rkb-fioo020-model-pool-20270101T2227Z-03d69146-r1`, has advanced from `queued` to `claimed` at `2027-01-01T22:28:54.098Z`. The same exact status response says `execution=not_started`, `chat_id=null`, model-action events 0 and server-observed receipts 0. This means local preload/claim only; no model delivery, child task claim, CHANGE START, source edit or test execution. Do not retry or create another child while the same job exists. Registry lifecycle correction is in commit `80fa8fb0f08c76f255823e68a572b8889a7c0ccd`, registry blob `cccfc5fca9a6c70fe65e9e678273ad2702a4d657`; row stays IN_PROGRESS. Parent Global Driver continues to own Main; preserve the saved selector `handoff:src_4a835f967bbf83bd39ce0435` and its two dirty changes.
+
+The next action is one exact status read of this job when due or a task-specific child claim/result if delivered; an absent child claim is not permission to duplicate, re-stage, enter root checkout, or mark the task started. All provider/Kaggle/SQLite/DB/Dataset/SQL/VK prohibitions remain unchanged.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T22:28Z — Global Driver owns Main; FIOO-020 immediate child queued
 
 **Current window / role.** Persistent Goal `rkb-comments`, lane `comments`, 10-minute cadence. Window/job `03d69146-940b-4a2d-9d5b-d369922ec746`; canonical `onedayonemasterpiece/rkb-comment@main`; DevCoveer project `rkb-comment`; Main kernel `154177798`; active Slack root `C0C8RT9JB2P / 1798653918.246599`. This window took **Global Driver only** at Slack `1798842247.189799`; it retains integrated Main/kernel writer ownership. It did not take PG Steward, FIOO or FQO. Current explicit role releases at selection: PG Steward `1798841163.592949`, FIOO `1798839920.425719`, FQO `1798839181.014689`.
