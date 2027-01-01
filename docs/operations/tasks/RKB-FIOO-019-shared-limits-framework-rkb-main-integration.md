@@ -73,6 +73,8 @@ Read the exact Events Bot request path and the FIOO-014 accepted RKB package sid
 
 ## Current execution override — 2027-01-01 — independent RKB package producer
 
+**Owner correction — Gemini Live is outside this shared provider-limits framework.** The owner has specified that Gemini Live is treated as unlimited by the shared project request/quota limiter and must not be forced through the Gemini/Gemma `google_ai` admission path. This exemption concerns provider allocation only; the RKB product's Live workload remains finite under its existing run/post budgets. FIOO-019 wires the shared admission authority for standard Gemini and hosted Gemma. FIOO-015 retains separate Live transport, same-session calls and required usage/finalization evidence. Do not add a second/local limiter or a new Live gate.
+
 **Selection class:** B — build the provider-client construction prerequisite now. The actual Main Notebook caller placements are held by the distinct FIOO-010 / FIOO-015 writer scopes; this task must not edit their Notebook cell or materialization-test paths. The selected package-side adapter is independent and can be merged/tested without entering the active Main workspace.
 
 ### Verified source-path evidence
