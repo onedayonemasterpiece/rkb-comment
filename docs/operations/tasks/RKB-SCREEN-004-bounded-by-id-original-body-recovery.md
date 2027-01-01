@@ -151,3 +151,8 @@ Global Driver recurring window/job `f7f58870-4308-4e3d-99c1-3b140addd9ac`; takeo
 - The /56 probe and its terminal sidecar/run-receipt are complete, but `RKB-SCREEN-004` remains IN_PROGRESS because the required restoration push /57 is currently QUEUED and its provider lifecycle is not terminal. Do not mark DONE and do not claim the restored source is not executing.
 - Next: observe only Main kernel `154177798` / the same version-57 push side effect until terminal. Do not cancel or duplicate. Once terminal, independently verify that published source is the canonical Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1`; no second run or further source push is needed absent a demonstrated mismatch.
 - SCREEN-002 remains independently BLOCKED pending its own source-native input acceptance; this bounded probe does not reopen protected SQLite or establish recovered bodies. Product `goal_done=false`.
+## Main /57 provider-state transition — 2027-01-01T07:34:47.986Z
+
+Same kernel `154177798` status was read once more through the official DevCoveer CLI (project `rkb-comment`, profile `zigomaro`, exit 0). The preceding read after restore push returned `KernelWorkerStatus.QUEUED`; this later read returned `KernelWorkerStatus.RUNNING`. The exact Slack heartbeat is `1798788887.986879` (2027-01-01T07:34:47.986Z).
+
+No `kernels run`, cancellation, duplicate push, second workspace, output fetch or further source mutation was performed. The source-push action for provider version 57 is now actively executing; its inner run ID, terminal state and output/source readback remain UNKNOWN. Continue only observing this same kernel operation until terminal; no new push/run.
