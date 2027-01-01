@@ -91,28 +91,42 @@ async def rkb_gemini_live_rkb_cli_screening(session: LiveSession, post_text: str
     if not isinstance(post_text, str) or not post_text.strip():
         raise ValueError("post_text_required")
     child = None
-    cli_result = None
-    tool_called = False
+    function_results: dict[str, dict[str, Any]] = {}
+    invocation_results: dict[str, dict[str, Any]] = {}
+    pending_calls: set[str] = set()
     final_text = []
+    final_decision = None
     complete_sent = completed = False
     try:
         await session.send(post_text)
         async for event in session.receive():
             kind = cli._field(event, "event_type")
             if kind == "function_call":
-                if tool_called or cli._field(event, "name") != "rkb_search":
-                    raise ValueError("unsupported_or_additional_function_call")
+                if complete_sent or final_text:
+                    raise ValueError("function_call_after_final_answer")
+                if cli._field(event, "name") != "rkb_search":
+                    raise ValueError("unsupported_function_call")
                 call_id = cli._field(event, "call_id")
                 if not isinstance(call_id, str) or not call_id:
                     raise ValueError("live_function_call_id_required")
+                if call_id in function_results or call_id in pending_calls:
+                    raise ValueError("duplicate_live_function_call_id")
                 query, source_ids = cli._validated_args(cli._field(event, "arguments", {}))
-                tool_called = True
-                child = await asyncio.to_thread(cli._start_cli)
+                pending_calls.add(call_id)
+                if child is None:
+                    child = await asyncio.to_thread(cli._start_cli)
                 cli_result = await asyncio.to_thread(cli._cli_search, child, query, source_ids)
-                await session.send({
+                invocation_id = cli._field(cli_result, "invocation_id")
+                if not isinstance(invocation_id, str) or not invocation_id or invocation_id in invocation_results:
+                    raise ValueError("invalid_live_cli_invocation_result")
+                function_result = {
                     "event_type": "function_result", "call_id": call_id, "name": "rkb_search",
                     "is_error": False, "result": cli_result,
-                })
+                }
+                function_results[call_id] = function_result
+                invocation_results[invocation_id] = cli_result
+                await session.send(function_result)
+                pending_calls.remove(call_id)
             elif kind == "output.transcript.delta":
                 if (cli._field(event, "source") == "model"
                         and cli._field(event, "transcription_type") == "final"):
@@ -121,12 +135,21 @@ async def rkb_gemini_live_rkb_cli_screening(session: LiveSession, post_text: str
                 status = cli._field(event, "status")
                 if status in {"failed", "cancelled"}:
                     raise RuntimeError("live_interaction_" + status)
-                if status == "idle" and not complete_sent:
+                if (status == "idle" and final_text and not pending_calls
+                        and not complete_sent):
+                    if len(function_results) != len(invocation_results):
+                        raise ValueError("live_tool_result_correlation_incomplete")
+                    evidence = [
+                        item
+                        for response in function_results.values()
+                        for item in (response["result"].get("evidence") or [])
+                    ]
+                    final_decision = _validated_decision("".join(final_text), {"evidence": evidence})
                     complete_sent = True
                     await session.complete()
             elif kind == "interaction.completed":
-                if not complete_sent:
-                    raise RuntimeError("interaction_completed_before_idle")
+                if not complete_sent or pending_calls:
+                    raise RuntimeError("interaction_completed_before_final_answer")
                 usage = _final_usage_receipt(cli._field(event, "usage"))
                 completed = True
                 break
@@ -134,7 +157,7 @@ async def rkb_gemini_live_rkb_cli_screening(session: LiveSession, post_text: str
                 raise RuntimeError("live_interaction_error")
         if not completed:
             raise RuntimeError("live_interaction_stream_ended_before_completion")
-        result = _validated_decision("".join(final_text), cli_result)
+        result = final_decision
         result["usage"] = usage
         return result
     finally:

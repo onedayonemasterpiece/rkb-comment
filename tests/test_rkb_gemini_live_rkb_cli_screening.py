@@ -39,11 +39,14 @@ class _FakeCLI:
             self.ready = False
             return '{"type":"ready"}\n'
         request = self.requests[-1]
+        evidence = (self.evidence.get(request["query"], self.evidence)
+                    if isinstance(self.evidence, dict) else self.evidence)
+        evidence_rows = evidence if isinstance(evidence, list) else [evidence]
         return json.dumps({
             "codec": "rkb.local-search-result.v1",
             "status": "evidence_returned",
             "invocation_id": request["invocation_id"],
-            "evidence": [self.evidence],
+            "evidence": evidence_rows,
         }) + "\n"
 
     def wait(self):
@@ -55,23 +58,32 @@ class _FakeLiveSession:
     def __init__(self, events):
         self.events = events
         self.sent = []
+        self.received = []
+        self.timeline = []
         self.receive_calls = 0
         self.complete_calls = 0
         self.detach_calls = 0
 
     async def send(self, message):
         self.sent.append(message)
+        self.timeline.append(("send", message))
 
     async def receive(self):
         self.receive_calls += 1
         for event in self.events:
+            if callable(event):
+                event = event(self.sent)
+            self.received.append(event)
+            self.timeline.append(("receive", event))
             yield event
 
     async def complete(self):
         self.complete_calls += 1
+        self.timeline.append(("complete", None))
 
     async def detach(self):
         self.detach_calls += 1
+        self.timeline.append(("detach", None))
 
 
 @pytest.mark.asyncio
@@ -189,3 +201,142 @@ async def test_live_session_detaches_once_when_interaction_fails_after_ingress()
 
     assert session.sent == ["candidate post"]
     assert session.detach_calls == 1
+
+@pytest.mark.asyncio
+async def test_live_three_dependent_searches_share_one_interaction_and_union_evidence(monkeypatch):
+    case = next(item for item in json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
+                if item["case_id"] == "karl-faber-wool-sugar-ru-positive")
+    record = case["mock_evidence_record"]
+    source_id = case["source"]["source_id"]
+    post_text = "Кёнигсбергский торговый пост для трёх последовательных поисков"
+    records = [
+        {**record, "passage_id": f"{record['passage_id']}-chain-{index}",
+         "locator": f"{record['locator']}:chain-{index}"}
+        for index in range(1, 4)
+    ]
+    first_query = case["rkb_query"]
+    dependent_queries = []
+    evidence_by_query = {first_query: records[0]}
+
+    def second_call(sent):
+        first_result = sent[-1]
+        assert first_result["event_type"] == "function_result"
+        assert first_result["call_id"] == "live-call-1"
+        query = "follow passage " + first_result["result"]["evidence"][0]["passage_id"]
+        dependent_queries.append(query)
+        evidence_by_query[query] = records[1]
+        return {"event_type": "function_call", "call_id": "live-call-2", "name": "rkb_search",
+                "arguments": {"query": query, "source_ids": [source_id]}}
+
+    def third_call(sent):
+        second_result = sent[-1]
+        assert second_result["event_type"] == "function_result"
+        assert second_result["call_id"] == "live-call-2"
+        query = "verify locator " + second_result["result"]["evidence"][0]["locator"]
+        dependent_queries.append(query)
+        evidence_by_query[query] = records[2]
+        return {"event_type": "function_call", "call_id": "live-call-3", "name": "rkb_search",
+                "arguments": {"query": query, "source_ids": [source_id]}}
+
+    decision = {
+        "substantive_subject": True,
+        "rkb_evidence_supports_useful_comment": True,
+        "reason": "The combined passages support the subject across all three sequential searches.",
+        "evidence_refs": [
+            {"source_id": item["source_id"], "passage_id": item["passage_id"],
+             "locator": item["locator"]}
+            for item in records
+        ],
+    }
+
+    def final_answer(sent):
+        assert len(sent) == 4
+        assert [item["call_id"] for item in sent[1:]] == [
+            "live-call-1", "live-call-2", "live-call-3"
+        ]
+        assert sent[-1]["result"]["evidence"] == [records[2]]
+        return {"event_type": "output.transcript.delta", "source": "model",
+                "transcription_type": "final",
+                "text": json.dumps(decision, separators=(",", ":"))}
+
+    session = _FakeLiveSession([
+        {"event_type": "interaction.status_update", "status": "idle"},
+        {"event_type": "function_call", "call_id": "live-call-1", "name": "rkb_search",
+         "arguments": {"query": first_query, "source_ids": [source_id]}},
+        second_call,
+        third_call,
+        final_answer,
+        {"event_type": "interaction.status_update", "status": "idle"},
+        SimpleNamespace(event_type="interaction.completed", usage=SimpleNamespace(
+            total_input_tokens=31, total_output_tokens=12, total_tokens=43)),
+    ])
+    child = _FakeCLI(evidence_by_query)
+    popen_calls = []
+
+    def fake_popen(args, **kwargs):
+        popen_calls.append((args, kwargs))
+        return child
+
+    monkeypatch.setattr(cli.subprocess, "Popen", fake_popen)
+    result = await screening.rkb_gemini_live_rkb_cli_screening(session, post_text)
+
+    assert {key: value for key, value in result.items() if key != "usage"} == decision
+    assert result["usage"] == {
+        "total_input_tokens": 31, "total_output_tokens": 12, "total_tokens": 43
+    }
+    assert session.sent[0] == post_text
+    assert len(session.sent) == 4
+    function_results = session.sent[1:]
+    assert [item["call_id"] for item in function_results] == [
+        "live-call-1", "live-call-2", "live-call-3"
+    ]
+    assert all(item["event_type"] == "function_result"
+               and item["name"] == "rkb_search" and item["is_error"] is False
+               for item in function_results)
+    assert [item["result"]["evidence"] for item in function_results] == [
+        [records[0]], [records[1]], [records[2]]
+    ]
+
+    assert len(popen_calls) == 1
+    assert popen_calls[0][0][-1].endswith("rkb_pg_search_cli.py")
+    assert len(child.requests) == 3
+    assert [item["query"] for item in child.requests] == [
+        first_query, *dependent_queries
+    ]
+    invocation_ids = [item["invocation_id"] for item in child.requests]
+    assert len(set(invocation_ids)) == 3
+    assert all(UUID(value).version == 4 for value in invocation_ids)
+    assert [item["result"]["invocation_id"] for item in function_results] == invocation_ids
+    assert result["evidence_refs"] == decision["evidence_refs"]
+
+    assert session.receive_calls == 1
+    assert session.complete_calls == 1 and session.detach_calls == 1
+    final_index = next(i for i, (kind, event) in enumerate(session.timeline)
+                       if kind == "receive" and isinstance(event, dict)
+                       and event.get("event_type") == "output.transcript.delta")
+    complete_index = next(i for i, (kind, _) in enumerate(session.timeline)
+                          if kind == "complete")
+    completed_index = next(i for i, (kind, event) in enumerate(session.timeline)
+                           if kind == "receive"
+                           and cli._field(event, "event_type") == "interaction.completed")
+    assert final_index < complete_index < completed_index
+    assert child.stdin_closed and child.wait_calls == 1
+
+    unknown_session = _FakeLiveSession([
+        {"event_type": "function_call", "call_id": "unknown-call", "name": "other_tool",
+         "arguments": {}}
+    ])
+    with pytest.raises(ValueError, match="unsupported_function_call"):
+        await screening.rkb_gemini_live_rkb_cli_screening(unknown_session, post_text)
+    assert unknown_session.sent == [post_text]
+    assert unknown_session.complete_calls == 0 and unknown_session.detach_calls == 1
+
+    malformed_session = _FakeLiveSession([
+        {"event_type": "function_call", "call_id": "malformed-call", "name": "rkb_search",
+         "arguments": {"query": first_query, "unexpected": True}}
+    ])
+    with pytest.raises(ValueError, match="invalid_rkb_search_arguments"):
+        await screening.rkb_gemini_live_rkb_cli_screening(malformed_session, post_text)
+    assert malformed_session.sent == [post_text]
+    assert malformed_session.complete_calls == 0 and malformed_session.detach_calls == 1
+    assert len(popen_calls) == 1
