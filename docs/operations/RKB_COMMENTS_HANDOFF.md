@@ -1,3 +1,24 @@
+## CURRENT OVERRIDE — 2027-01-01 — Main v54 pushed; exact status QUEUED; terminal acceptance pending
+
+**Active coordination:** Slack `C0C8RT9JB2P`, root `1798468236.395289`. Recurring Launcher job/window `0643416c-114d-46e4-81f8-53f48b565c45`. Canonical repo `onedayonemasterpiece/rkb-comment@main`. Mode TASK. `goal_done=false`.
+
+### Global Driver handoff / active Main operation
+- This window explicitly released Global Driver without successor at Slack `1798778978.642019`. Next eligible window takes Global Driver and owns only the exact existing Main kernel operation `154177798/54`; do not launch another version/run or cancel.
+- Official CLI push (profile `zigomaro`, project `rkb-comment`) accepted the exact clean staging package `.devcoveer/runtime-tmp/rkb-main-push-v54-20270101T0645Z-0643416c`: stdout `Kernel version 54 successfully pushed`, exit 0, timed_out=false. Immediate exact status of `zigomaro/rkb-vk-comments-monitor/54` is `KernelWorkerStatus.QUEUED`, exit 0. No separate operation UUID was returned by the wrapper; kernel version `/54` is the exact identity.
+- Pushed Notebook is canonical default-main HEAD `a0f62d168b34857cae40ff7a4444bab851c429bd`, blob `c3e8f54598436a9417abe770dac7c28f97682e4b`, SHA-256 `3cb5f22e8fa6284ddd967640b0ec54883c8d2eb61141362f2a68ecf9fb724f0b` (649,016 B). Metadata SHA-256 `e7cc125ec4c7f29765d3bfe795e1e87417d25ca33f530dfea77facebb58b9a55` (785 B), `code_file=notebooks/main/rkb-vk-comments-monitor.ipynb`. Package file-list had exactly the metadata and the nested Notebook.
+- Current canonical Notebook source contains the EXP-004 first-page capture for owner `-128773382`, original 35-page sequence with dispositions, and MAIN-006 typed `provider_rate_limit` conservative-review mapping. Exact focused pytest job `job_9524e59eeee70c0745cea8eb`, op `op_7e7edcff1364b4779e493072`: 5 passed / 1.16 s (4 MAIN-006 + 1 EXP-004). Current test SHA-256s: MAIN-006 `eb0d1dec71613effed25e8dc3ecc690d42345b47599d49e1938988666167ed28`; EXP-004 `9b2704365c92dbdc308d26b8f37cabf4bfc32ca2c64f0d92360a492d901f7683`; fixture `97da15d597ead2f8792088dc5833149432e6c86a6dc7aa41d4edac46fe7a02f0`.
+- Prior Main `/53` is terminal COMPLETE, but it ran stale root Notebook SHA `882d6d437101e2ea0fe99fe91a8cbe2e197587960e37b7481b3fc16f20db03a7`; see root Worklog entry for full run receipt/audit/checkpoint/log SHA and PG evidence. It produced 28 review rows, zero candidates and no target sequence. It is not EXP-004 or MAIN-006 runtime acceptance.
+- Next step when `/54` is terminal: exact same-run allowlisted output readback for receipt, triage audit, monitor log and checkpoint-integrity manifest; exclude SQLite. Check 35 consecutive native IDs/text/page positions and actual screening disposition or `NOT_PROCESSED` for owner `-128773382`. Also inspect natural provider attempt ledger for typed `provider_rate_limit`; never manufacture a provider call.
+
+### Other role state and product boundary
+- PG Steward remained unclaimed. FIOO last substantive Slack evidence `1798777394.721999` was stale (>5 minutes) at this window's role audit; no successor FIOO claim was found. FQO remained unclaimed. This window claimed/released only Global Driver and did not transfer the other roles; subsequent windows assign them independently.
+- `RKB-EXP-004` and `RKB-MAIN-006` remain `IN_PROGRESS`; v54 runtime acceptance pending. PG full CLI acceptance, four callers, and operational POST→COMMENT-DRAFT acceptance remain open. VK writes=0, provider sends/reservations=0, SQL/DB/Dataset writes=0, no secret read, no SQLite bypass. Preserve all dirty handoffs and workspaces.
+- Product pipeline acceptance/go-live and `goal_done` remain false.
+
+**Durable evidence:** Slack RESULT/HANDOFF `1798778978.642019`; root Worklog appended with the exact v53/v54 receipts and next action.
+ 
+---
+
 CURRENT OVERRIDE — 2027-01-01T04:31:54.823Z — window 18c0b52c-1b-bb-423e-8c32-fdd59cb36463 released Global Driver; Main v53 remains RUNNING; no successor
 
 **Role liveness / release**
