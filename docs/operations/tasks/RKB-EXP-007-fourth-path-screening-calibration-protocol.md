@@ -1,3 +1,11 @@
+## CURRENT OWNER CORRECTION — 2027-01-01 — Live is outside the shared limits framework
+
+Gemini Live 1 is unlimited at the provider-admission layer for this product and is **not part of the common cross-project limits framework**. Do not require a shared-framework lease, reservation, paid/free or quota eligibility for Live in this laboratory protocol. Standard Gemini and hosted Gemma use the common framework; OpenCode retains its own existing availability/allowance behavior.
+
+For Live, preserve raw provider `interaction.completed.usage`, interaction/session/tool/call IDs, and actual physical generation/tool-call counts as experiment evidence. If actual billable cost is exposed by authoritative telemetry, report it; if not, leave cost UNKNOWN. This is a measurement-quality statement, not an admission gate or a reason to block Live. Do not synthesize controller receipts for Live or label missing framework reservation as a failed/unauthorized Live route.
+
+The finite operational Live workload belongs to RKB-INFER-001: existing Main post budget (≤20 wall-post inputs per normal cycle before filtering) and the existing FQO-owned recall-first prefilter. EXP-002's fixed 30–50-post benchmark is a separate lab sample; it does not create an operational post quota or alter the prefilter.
+
 # RKB-EXP-007 — Extend the frozen screening benchmark to Gemini Live caller four
 
 **Task ID:** RKB-EXP-007  
