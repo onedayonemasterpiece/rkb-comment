@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2027-01-01T01:20:54.822Z — RKB-FIOO-018 supporting-code DONE on canonical main; provider/Main Stage B remains open
+
+**Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job `f9fb7b9d-4c85-4a9e-8c1f-bc702c3bd805`; goal `rkb-comments`, lane `comments`, 10-minute interval. Mode TASK. Product acceptance remains FALSE; `goal_done=false`.
+
+### Latest canonical product change
+- `onedayonemasterpiece/rkb-comment@main` HEAD `756dff8ca31fec5aa64f9ebed3cfdabee024ba3c`, direct guarded fast-forward from `634e29055fa3c05fcc0e61741c7dbac03d68551d`; commit diff exactly two paths. Handler blob `3577d5661a8a479a4755b34ea1394644108c8a4e` / SHA-256 `1d4d88f1ea1b5660b9ee24a1bd61b4c7f1ccba3750e54667545ffbe2409ed0b5`; focused test blob `e9746df197f78e4bb27ffe9380e8d62e31b2cc1f` / SHA-256 `212c17b1257875e1b1a33867b2c6287695633caf072786052c4917c07f81b083`.
+- `RKB-FIOO-018` is DONE for its exact local supporting-code contract: three dependent sequential Live tool calls in one session, matching Live call IDs/results and unique CLI invocation UUIDs, unioned evidence, terminal completion discipline and usage receipt. Exact focused test receipt inherited from byte-identical candidate: 3 passed, exit 0, 0.32 s (`job_669ae76ce567cb27fc96cbda)); no replay after integration because unchanged input closure. Production net +23 LOC.
+- No branch/PR; main was unprotected (classic protection disabled, rulesets empty), and expected-parent non-force ref update succeeded. Temporary exact-byte export helper was deleted; task worktree retained unchanged with two intended dirty paths only.
+- Supporting-code DONE is not provider acceptance: FIOO-015 Stage B still needs concrete Live SDK adapter/import path, ordinary shared-controller eligibility and full usage accounting, same-process Main co-location and latest-Dataset-backed same-turn proof. No provider send/reservation occurred.
+
+### Role ownership and exit
+- This recurring window took FIOO sponsor/result-owner only at Slack `1798766163.093449`; it will relinquish FIOO in this window's final RESULT/HANDOFF. It did not take Global Driver, PG Steward or FQO.
+- Separate FIOO-010 task claim at Slack `1798766126.198979` owns selector `handoff:src_d1a1dbfc808de43ce87d514c`; this window did not enter or write that task workspace/Main Notebook.
+- FIOO-018 child job `3e7da3d0-49eb-4c2a-b9df-385ddff7faba` is terminal; its claim was released in child CHANGE RESULT Slack `1798765928.833389`. No FIOO-018 child writer remains.
+- PG Steward was released at Slack `1798765708.883119`; FQO remains unheld after `1798763035.029279`. GD was released by predecessor at `1798765905.771509`. No new holder is claimed here.
+
+### Main / Global Driver
+- Main kernel 154177798 remains RUN COMPLETE for existing v50; this window performed no new push/run/cancel/download. Notebook SHA-256 `3c233e68486f68fb5d2db516b02963ab0da10a41af662c4f04e7185daee249f7`; inner run `rkb-vk-monitor-20270101T001829Z`; audit SHA-256 `d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b`; 28 audit rows / 20 with original text / 8 unavailable.
+- SCREEN-003 DONE. SCREEN-002 remains IN_PROGRESS with locator manifest `9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c` (28 native keys / 20 text hashes / 8 unavailable); SQLite `secret_path` hash/integrity remains UNKNOWN after explicit access denial; no bypass.
+- MAIN-006's exact `provider_rate_limit` typed subtype production readback remains UNKNOWN even though v50 completed and source-triage error totals were zero. Do not equate `provider_free_limit` or generic inference_error with that subtype.
+
+### Remaining product priorities
+- Highest integration chain still includes FIOO-010, FIOO-011, FIOO-015 Stage B, MAIN-010, SCREEN-002 and INFER-001. FIOO-010's separate task claim is active; no provider call before normal shared controller records `google_ai.reserve_ok` proving zero-cost eligibility.
+- No production provider request or controller reservation; no VK writes; no Dataset/DB/SQL writes. EXP-002 remains lab-only. No comment pipeline acceptance or go-live.
+- At next window, audit the four role holders independently; do not infer role ownership from a task claim. Continue the highest-priority actionable registry task with exact task type/lifecycle rules. Product goal stays enabled and incomplete.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T01:12Z — FIOO-018 child IN_PROGRESS; parent FIOO and Global Driver roles released
 
 **Active coordination:** Slack C0C8RT9JB2P / root 1798468236.395289. Recurring Launcher parent window/job 6c902ccf-ee59-4e14-ba6e-3e7a121879a8; goal rkb-comments, lane comments, 10-minute interval. Mode TASK. Product acceptance remains FALSE; goal_done=false.
