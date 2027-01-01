@@ -1,3 +1,13 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — FIOO-009 DONE is a single-model proof, not free-pool coverage
+
+FIOO-009 remains DONE only for its bounded original outcome: it established one observed Main-context Big Pickle same-turn OpenCode→rkb_search→shared-CLI→Dataset passage result and preserved the separate /40 Big Pickle 403 as a run-scoped failure. Its DONE status does **not** establish that the wider OpenCode free-model pool was exercised, does not rank all free models, and does not complete model-by-model operating or quality statistics.
+
+The historical nine-candidate catalogue list below is already available evidence and is the starting baseline for RKB-FIOO-020; do not repeat broad discovery or treat the old catalogue snapshot as current eligibility. The 2027-01-01 Main /61 result exercised only opencode/crux-alpha-free (28 inference_error, 0 native RKB calls); that failure does not establish that Big Pickle or the other candidates are unavailable.
+
+The old FIOO-009 task-local non-goal against model rotation is superseded **only for fair coverage across distinct eligible posts and ordinary runs** by FIOO-020. Production still selects exactly one model for a post; no same-post fan-out, retry after a valid answer, quality cascade, duplicate uncertain send or synthetic provider probe is allowed. FIOO-020 owns dynamic eligibility, least-covered candidate progression and cumulative per-model telemetry. EXP-002/FQO owns per-model quality comparison. FIOO-009's historical evidence and results below remain unchanged.
+
+---
+
 # RKB-FIOO-009 — Qualify OpenCode model availability across normal Main run contexts
 
 **Task ID:** `RKB-FIOO-009`  
