@@ -1,3 +1,15 @@
+## CURRENT OWNER CLARIFICATION — 2027-01-01 — Live is a multi-tool single-interaction production backend
+
+FIOO-015 qualifies Gemini Live as one available production backend, not a mandatory caller for every operational post. Production uses one selected backend per post (RKB-INFER-001); four-way same-original execution is EXP-002 lab-only. Live's initial priority is immediately after OpenCode's existing free allowance and before the Gemini/Gemma reserve tier.
+
+**The accepted Live behavior is one persistent interaction/WebSocket per post, not one function call per post.** Send the original text once. Keep the same Live Interactions v1beta session open while the model originates multiple result-dependent `rkb_search` calls. Execute each through the existing same-process RKB CLI; return a `function_result` correlated to the exact originating Live `call_id`; assign a distinct CLI `invocation_id` per tool call. Use the selected framework's supported sequential/blocking semantics for dependent calls and verify them, not assumptions. Do not complete/detach on intermediate idle/status updates or create a new Live session per search. Complete once only after the final structured answer and no pending calls; then receive `interaction.completed` and preserve full usage.
+
+FIOO-018 owns the local deterministic multi-tool handler regression (at least three dependent CLI calls in one fake session). FIOO-015 consumes its accepted handler plus the current read-only framework compatibility discriminator and owns the real Main proof: supported initial-session handshake, explicit Live route authorization, shared-controller admission, complete modality/time/cost accounting (including any billable audio/transcript), same-process CLI + mounted Dataset access, and same-turn evidence. No provider send until every controller/route/cost gate is proven. The local mock test alone is not Live production acceptance.
+
+No new session manager, session registry, queue, worker, daemon, alternate controller, provider client, transport, bridge or second CLI. Reuse the current Live handler, FIOO-017 usage producer, shared controller, one Main kernel and existing read-only RKB CLI. VK writes remain zero.
+
+---
+
 # RKB-FIOO-015 — Accept Gemini Live as the fourth Main inference caller
 
 **Task ID:** RKB-FIOO-015  
