@@ -1,3 +1,11 @@
+## CURRENT OVERRIDE — 2027-01-01T11:21Z — RKB-FIOO-015 r2 model started; child claim pending
+
+Current parent window `0d7c5159-6cdf-4ed3-9bde-2338dd06da1a`, FIOO sponsor only. r1 request/job/chat preserved as expired-no-claim. r2 request `rkb-fioo015-live-sdk-materialization-20270101T1119Z-0d7c5159-r2`, child job `08f6894b-2dd1-4f13-a81a-9c385879d685`, chat `6b378c1d-e4fc-83eb-a875-aade1f0f0063`: Launcher says sent/model_status=started/execution=started; created 11:20:29.432Z, claimed 11:20:35.765Z, model start and last report 11:21:17.260Z, action events=0, server receipts=0. Latest Slack read after r1 READY return did not yet contain a task-specific claim or CHANGE START. Keep task `DISPATCHED`; do not infer task ownership from Launcher status. The executor must post its task-specific claim/change-start and save its exact DevCoveer handoff selector before code edits. Preserve one-writer scope and no old-chat continuation.
+
+Registry r2 start readback: commit `04994f58c91324175c953e868bef7b5f074e6dac`, blob `8824394d3c542670599aa997a8f15c1c67466bfc`; packet update commit `e455818c5112c910fa4423d20cd55d4e0783e966`, blob `263d7ac12053b1d2c44b45536bd4d6fb703b489e`. The only currently outstanding owner-controlled runtime authorization is the private authority extension/private package delivery already documented; the offline source child is separate. No Live session/client/provider/controller/secret, Kaggle/Notebook sponsor-side writes, SQL/DB/Dataset or VK actions.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T11:20Z — FIOO sponsor / r2 child queued; r1 preserved as expired-no-claim
 
 Window/job `0d7c5159-6cdf-4ed3-9bde-2338dd06da1a`, comments lane, TASK mode; FIOO only. Correct role chronology: prior window explicitly released FIOO at `1798802072.689179`; this window took it at `1798802188.275479`. Global Driver/PG Steward/FQO were released at `1798802035.263089` and were not taken.
