@@ -1,3 +1,30 @@
+## CURRENT OVERRIDE — 2027-01-01T21:00Z — Main /62 audit still lacks the benchmark sequence
+
+RKB-COMMENTS-TASKS window/job `f100e3c9-caa9-4c3b-b642-3da9dd27979c`; canonical `onedayonemasterpiece/rkb-comment@main`; registry at selection blob `73d835d5c212ced1163a00085a82faf2c53f0385`; packet before this append `fea22d5a4cf5762769a4ff73b03ab79cc023ff7a`. Selected `RKB-EXP-004`, `IN_PROGRESS / NOTEBOOK_CODE / P1`, Class C — one new same-run artifact discriminator. Task-only read claim: Slack `1798837159.653049` in active root `C0C8RT9JB2P / 1798653918.246599`.
+
+### New exact same-run artifact evidence
+
+- The already-produced Main kernel `154177798/62` is terminal `KernelWorkerStatus.COMPLETE`; inner run `rkb-vk-monitor-20270101T201045Z`. The terminal operation and output hashes are inherited from the active RKB-MAIN-010 Handoff / Slack result `1798836370.466919`; this window did not call Kaggle or start a run.
+- Read the canonical project's existing output `.devcoveer/runtime-tmp/rkb-main010-v62-output-20270101/triage-audit.json` through DevCoveer project `rkb-comment`. `file_stat`: 143,747 bytes. SHA-256 `a6a78f27dd006c5bb10a09af887e45d911529e2fbbe0c3efa21b96fec01f18a7`; `changed_during_read=false`.
+- Complete full-file scans covered exactly 143,747 bytes, one file, zero skipped, no truncation, stable reads. Searches for `original_wall_sequence`, `page_position`, designated owner `-128773382`, `raw_wall_item_json`, and `NOT_PROCESSED` all returned confirmed zero matches.
+- This /62 audit therefore contains no accepted source-native page sequence, no designated source identity, no page-position field, no raw original wall item and no explicit unprocessed disposition. The 30–50-original benchmark denominator remains unfulfilled by this artifact. This is a readback of an existing product output, not proof of a filter false negative or proof that the target source was absent.
+- **UNKNOWN preserved:** the allowed audit cannot distinguish whether the designated owner was absent from the selected source roster, or was selected but its first ordinary `reader.wall()` request failed before the existing page-capture callback. Do not infer either explanation; do not read protected SQLite, force selection, make another VK request or change UR-025.
+
+### Selection, ownership and next producer
+
+- The task lane's P0 `RKB-METRIC-004` helper is already `DISPATCHED` to job `de74fb8d-925a-4eed-90c9-274399509991` with saved selector `handoff:src_78de47e9901391a1b67b8946`; it was separately status-checked once and must not be duplicated or polled. It is an independent three-file helper path, not this Notebook.
+- A fresh FIOO-010 P0 task claim is visible at Slack `1798836681.150119`. The exact EXP-008 implementation target is the same single `notebooks/main/rkb-vk-comments-monitor.ipynb` and its existing regression file; do not start a competing Notebook writer while that claim remains active. FIOO-020's partial selector `handoff:src_4a835f967bbf83bd39ce0435` remains explicitly protected/no-touch.
+- The concrete missing producer is already registered as `RKB-EXP-008` (`DRAFT / NOTEBOOK_CODE / P1`, packet `docs/operations/tasks/RKB-EXP-008-wall-source-selection-receipt.md`, blob `4c433e7466d5292102509888ad82a668e38c12e5`). Its existing packet specifies the exact per-source selected-roster/acquisition outcome added to the same-run `triage-audit.json`, the +30 net production-line cap and one distinguishing existing-test command. Do not create another child or alter the spec.
+- `RKB-EXP-008` remains DRAFT, not READY: its single-Notebook writer gate is unresolved while the fresh FIOO-010 task claim remains active. Once that writer explicitly releases, re-fetch main/registry and recheck all exact one-writer/runtime reservations; then use the existing guarded lifecycle and dispatch one implementation child. The accepted EXP-004 page-capture callback/test already exists on main (PR #20 merge `05a96119ba35067c8172e27068a37b7c4a0d4345`, prior focused regression 1 passed); the missing work is the separate per-source roster/outcome producer, not a duplicate page-capture implementation.
+
+### Verification and window effects
+
+- No source/Notebook/test change, commit or implementation diff. No tests run. No Kaggle push/run/status/cancel, provider/controller request, VK read/write, SQL/DB/Dataset write, SQLite read, secret read, PR/merge or cleanup occurred. The audit read was a project output readback only.
+- Task remains `IN_PROGRESS / NOTEBOOK_CODE / P1`; no acceptance, no benchmark corpus and no task-goal completion. This is not an idle-check marker.
+- Task claim at Slack `1798837159.653049` is released in the window's RESULT/HANDOFF. The next actionable producer is the existing `RKB-EXP-008` task after the precise Main Notebook one-writer gate releases; do not wait on the already-dispatched METRIC-004 job as the only next action.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T14:14:52Z — Main /59 did not emit the EXP-004 source sequence
 
 RKB-COMMENTS-TASKS window/job `20597068-f5ee-4ff1-90b1-345d3b07a4f9`; canonical `onedayonemasterpiece/rkb-comment@main`; registry blob at START `05336b217897cced75ae533a3ddd492883415227`; packet blob before this append `d08b1172ec8ee9d77826e2ce3557dd4957aa608a`. Selected class C — a bounded, decision-changing read-only check of the first ordinary Main run after the accepted capture producer was integrated. No code/runtime write scope was claimed. Task claim in the specified existing Slack thread: `1798812949.989469`.
