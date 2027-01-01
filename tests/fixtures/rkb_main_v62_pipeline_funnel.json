@@ -1,0 +1,204 @@
+{
+  "projection_note": "Aggregate-only safe projection of pinned Main /62 receipt and audit facts; post-level rows are count-weighted and contain no post, source, permalink, owner or context identities.",
+  "source": {
+    "run_id": "rkb-vk-monitor-20270101T201045Z",
+    "notebook_blob": "fab21046c679345bd86962a189604cfa29ef8eca",
+    "receipt_bytes": 29505,
+    "receipt_sha256": "5afa4c0e8d492c29b8ea5c2e45e6c9042f9678c0f915983a64b59a2adcaa7e91",
+    "audit_bytes": 143747,
+    "audit_sha256": "a6a78f27dd006c5bb10a09af887e45d911529e2fbbe0c3efa21b96fec01f18a7"
+  },
+  "receipt": {
+    "run_id": "rkb-vk-monitor-20270101T201045Z",
+    "status": "complete",
+    "candidate_count": 0,
+    "rkb_native_tool_integration_status": "failed",
+    "metrics": {
+      "guide_registry_sources_configured": 209,
+      "guide_registry_communities_configured": 110,
+      "guide_registry_profiles_configured": 99,
+      "new_sources_discovered": 0,
+      "discovery_pages": 1,
+      "crawler_communities_total": 143,
+      "crawler_communities_total_after": 143,
+      "crawler_profiles_total": 526,
+      "crawler_profiles_total_after": 526,
+      "crawler_community_sample_attempts": 7,
+      "crawler_profile_sample_attempts": 13,
+      "crawler_community_sample_posts_fetched": 35,
+      "crawler_profile_sample_posts_fetched": 60,
+      "crawler_sample_posts_fetched": 95,
+      "crawler_community_sources_included": 2,
+      "crawler_community_sources_reviewed": 5,
+      "crawler_community_sources_excluded": 0,
+      "crawler_profile_sources_included": 0,
+      "crawler_profile_sources_reviewed": 10,
+      "crawler_profile_sources_excluded": 3,
+      "monitored_communities_total": 137,
+      "monitored_communities_total_after": 139,
+      "monitored_profiles_total": 103,
+      "monitored_profiles_total_after": 103,
+      "monitor_communities_selected": 14,
+      "monitor_communities_scanned": 14,
+      "monitor_communities_blocked": 0,
+      "monitor_profiles_selected": 14,
+      "monitor_profiles_scanned": 14,
+      "monitor_profiles_blocked": 0,
+      "wall_items_fetched": 2513,
+      "wall_items_skipped": 38,
+      "new_posts_seen": 28,
+      "prefilter_passed": 28,
+      "prefilter_excluded": 0,
+      "opencode_attempted": 28,
+      "opencode_assessed": 28,
+      "opencode_model_request_attempts": 49,
+      "opencode_model_successful_requests": 8,
+      "opencode_model_quota_rejections": 1,
+      "opencode_post_model_request_attempts": 28,
+      "opencode_source_model_request_attempts": 21,
+      "opencode_decision_excluded": 0,
+      "opencode_excluded": 28,
+      "opencode_keep": 0,
+      "opencode_maybe": 0,
+      "opencode_model_usage": [
+        {
+          "model_id": "opencode/big-pickle",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/mimo-v2.6-flash-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/deepseek-v4.1-flash-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/iceman-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/nemotron-3.5-super-vl-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/nemotron-3.5-lightning-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/hy4-flash-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/muse-ember-1.1-free",
+          "status": "inference_ok",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/flint-v1.1-free",
+          "status": "provider_free_limit",
+          "task_type": "source",
+          "variant": null,
+          "count": 1
+        },
+        {
+          "model_id": "opencode/crux-alpha-free",
+          "status": "inference_error",
+          "task_type": "source",
+          "variant": null,
+          "count": 12
+        },
+        {
+          "model_id": "opencode/crux-alpha-free",
+          "status": "inference_error",
+          "task_type": "post",
+          "variant": null,
+          "count": 28
+        }
+      ],
+      "rkb_queries_planned": 0,
+      "opencode_rkb_model_request_attempts": 0,
+      "rkb_native_tool_call_count": 0,
+      "rkb_native_tool_evidence_count": 0,
+      "rkb_screening_status_counts": {
+        "unavailable": 28
+      },
+      "shortlisted_posts_saved": 0,
+      "candidate_rows_enqueued": 0,
+      "candidate_queue_pending_before": 50,
+      "candidate_queue_pending_after": 50,
+      "candidate_queue_claimed_in_run": 0,
+      "candidate_queue_claim_status": "completed",
+      "candidate_queue_pending_after_claim": 67,
+      "rkb_pg_cli_batch_status": "partial",
+      "rkb_pg_cli_batch_query_count": 3,
+      "rkb_pg_cli_batch_response_count": 3,
+      "rkb_pg_cli_batch_evidence_count": 9,
+      "rkb_pg_cli_batch_result_incomplete": true,
+      "rkb_pg_cli_batch_limitation": "bounded_candidate_fusion_unverified",
+      "rkb_native_tool_integration_test_status": "failed",
+      "comments_or_posts_sent": false
+    }
+  },
+  "audit": {
+    "run_id": "rkb-vk-monitor-20270101T201045Z",
+    "posts": [
+      {
+        "count": 28,
+        "opencode": {
+          "decision": "review",
+          "reason": "opencode_provider_unavailable",
+          "rkb_screening": {
+            "status": "unavailable",
+            "reason": "opencode_provider_unavailable"
+          }
+        }
+      }
+    ],
+    "summary": {
+      "post_count": 28,
+      "post_decision_counts": {
+        "review": 28
+      },
+      "source_decision_counts": {
+        "include": 2,
+        "review": 15,
+        "exclude": 3
+      },
+      "source_decision_counts_by_type": {
+        "community": {
+          "include": 2,
+          "review": 5
+        },
+        "profile": {
+          "review": 10,
+          "exclude": 3
+        }
+      },
+      "source_sample_count": 20
+    }
+  }
+}
