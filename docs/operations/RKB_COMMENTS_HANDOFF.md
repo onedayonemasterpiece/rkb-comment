@@ -1,3 +1,41 @@
+CURRENT OVERRIDE — 2027-01-01T02:52:04Z — Main 154177798 v51 RUNNING; FIOO-010 child released; METRIC-002 implementation job queued
+
+**Role holders / liveness**
+- Global Driver/Main writer: recurring window and Launcher job 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; START Slack 1798771163.905829; latest heartbeat Slack 1798771829.023159.
+- FIOO sponsor/result owner: same window; independently held, not acquired by task assignment.
+- PG Steward: same window; use accepted read-only evidence only; no Dataset/SQL/DB write.
+- FQO: same window; UR-025 and filter unchanged.
+- No later role claim by another recurring window is present as of this override. This window will explicitly relinquish all four role claims at RESULT; the next eligible window takes any unheld roles independently.
+
+**Main runtime / FIOO-010**
+- Canonical main source commit aa5c11529fcb1f5d5f93762ec3fa63e59c344de9 was independently verified by child 99dd1da0-d1c0-46dc-b0ec-19be974483c4; child did not create that commit. It changes only Main Notebook cell 4 and adds tests/test_rkb_google_ai_notebook_materialization.py. Notebook blob 33b5047600946968f0c57f84f74c7631804d93ca; test blob 1a54eb18cb5473aa457a26914b76dee234edd9f8 (10,655 B, SHA-256 f198fc59a1b3c749322d1319b28661bf7b6235b077f62d12287866c312ebd619).
+- Focused integrated test on main@aa5c11529fcb1f5d5f93762ec3fa63e59c344de9: pytest -s -q --disable-warnings tests/test_rkb_google_ai_notebook_materialization.py → 1 passed in 0.77s, exit 0; operation op_4083a2d11b2a817ed8d529bc; runner job job_ef0ac2179f1c3fe7795e3ee7.
+- Child job 99dd1da0-d1c0-46dc-b0ec-19be974483c4 terminal model_status=done/execution=done at 2027-01-01T02:44:11.107Z, task claim explicitly released in Slack 1798771442.876209. It verified, not authored, commit aa5c115...
+- Its official DevCoveer Kaggle push to Main 154177798 succeeded once and ordinary CLI returned kernel version 51. Status transitioned QUEUED→RUNNING and remained RUNNING at latest status (02:51Z). Exact push/run operation ID and terminal receipt/output/checkpoint are not yet visible in the child RESULT; run id remains UNKNOWN. No second push/run/cancel/output read. Treat v51 as the single active external operation.
+- On v51 terminal, use official DevCoveer CLI to read exact version 51 outputs/run receipt/checkpoint before any subsequent push. Do not equate push or status COMPLETE with runtime acceptance.
+
+**RKB-MAIN-006**
+- Existing source mapping/test change is merged; Main v50 did not contain the exact live typed source provider_rate_limit in its same-run output. No no-op rerun; inspect the natural current Main run only after v51 reaches terminal, and record exact discriminator or UNKNOWN.
+
+**RKB-METRIC-002**
+- Exact bug: Main v50's 28/28 upstream review/opencode_provider_unavailable rows were downstream misclassified not_searchable/no_specific_historical_search_anchor; no model query plan or RKB search existed. Current Notebook blob before this fix is 33b5047600946968f0c57f84f74c7631804d93ca. Packet blob 8c5ae28bce0140fb7d4e1a810a5fceba2000d05a.
+- Test-only producer attempt 0241c1eb-f8f1-40d3-a092-fa670371b18a completed and released (Slack 1798770266.369279): only existing test tests/test_rkb_main_provider_unavailable_classification.py (117 lines/4,508 B, SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a), baseline red 1 failed/0.45s, job_80a244df45f640eb9de8384f; no Notebook change.
+- Current implementation child one-shot: job b222ea72-d53f-43d4-933b-6969c8d0e256, request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1, desktop/Mayak, queued at 02:51:09.912Z, chat_id=null, execution=not_started. Task-specific claim has not yet appeared. Exact saved selector: handoff:src_ad069daac8d2ee00aa99228a, detached HEAD b60bd0c522dfd410ad404509fd8ec0bbc4388f3b, tracked digest d9945ff43e83430b3ec514286a58dcaf3a9ac532fcc75595afbdad74e10dd147, only existing untracked test above. Preserve it; refresh latest main source (parent after dispatch docs commit 0fb4ceafc294bd1372cd3e765ce72e45b9c6a1c1) and patch only cell 5. This is safe code/test work while v51 runs; no Kaggle push/run in the child attempt.
+- Registry and task packet now say DISPATCHED; do not create a duplicate while queued/sent. After delivery, require task-specific claim; if no delivery after 15 min, follow bounded retry rules and preserve the attempt IDs.
+
+**FIOO / SCREEN / PG boundaries**
+- Strict zero-cost status remains UNKNOWN: ReserveResult exposes quota/limits, not monetary eligibility; reserve_ok is not a zero-cost receipt. No provider send/reservation/secret read this window.
+- SCREEN-002 v50 manifest blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c points to 28 true native post rows, 20 non-empty original_texts and 8 empty. SQLite supported file_stat/file_sha256 reads remain denied secret_path; do not bypass.
+- Reuse accepted Main-009 v46 PG evidence; no repeated PG run or DB/Dataset write.
+
+**Window evidence**
+- Slack START 1798771163.905829; heartbeats 1798771396.144599 and 1798771829.023159; task takeover FIOO-010 1798771499.064579; FIOO-010 result/release 1798771442.876209; METRIC-002 [CHANGE START] 1798771809.150889; registry lifecycle [CHANGE START] 1798771472.766079; current exact commits and child receipts above.
+- This window performed no production source/Notebook/test change, no provider/controller/secret call, no SQL/DB/Dataset write, no VK read/write, no PR/merge/deployment. The docs-only registry/Handoff/Worklog transition and Launcher dispatch are the only mutations here. Product acceptance remains FALSE; goal_done=false.
+- Next: observe exact existing Main v51 to terminal, read its same-run outputs/checkpoint; observe queued METRIC-002 child to delivery/task claim and preserve its exact selector; once tested candidate is committed, push one changed Main revision only after v51 terminal. Then accept same-run RKB-010 / MAIN-006 / METRIC evidence; no product go-live until full pipeline acceptance.
+
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T02:45:53Z — Main 154177798 RUN ACTIVE/UNKNOWN; RKB-FIOO-010 child chat still generating; METRIC-002 returned to READY
 
 **Role holders / liveness**

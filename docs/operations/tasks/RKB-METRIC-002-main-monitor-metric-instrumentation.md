@@ -1,6 +1,6 @@
 ## CURRENT REACTIVATION — 2027-01-01T02:12Z — provider-unavailable is misclassified as not-searchable
 
-**Lifecycle:** `READY / NOTEBOOK_CODE / P0`. Global Driver is the Notebook writer/sponsor; FQO supplies the metric/quality review. No implementation child or workspace has been started by this FQO review. This task must serialize behind the currently owned Main Notebook writer; do not enter or edit its FIOO-010 selector.
+**Lifecycle:** DISPATCHED / NOTEBOOK_CODE / P0. Global Driver is the Notebook writer/sponsor; FQO supplies metric/quality review. One-shot implementation child b222ea72-d53f-43d4-933b-6969c8d0e256 (request rkb-metric002-cell5-impl-20270101T0250Z-622f738a-r1) is queued on desktop/Mayak at 2027-01-01T02:51:09.912Z; no chat ID or task-specific claim yet. Saved implementation selector: handoff:src_ad069daac8d2ee00aa99228a; preserve its existing baseline test. Main kernel 154177798 version 51 is RUNNING; no Kaggle push/run/output read in this attempt until that exact run is terminal.
 
 **Exact same-run evidence (reactivation discriminator satisfied):**
 - Canonical Main source: `notebooks/main/rkb-vk-comments-monitor.ipynb`, blob `8a9c703c518abe8066271dfc9e8b01bd51f759ff`; embedded code cell 5.
