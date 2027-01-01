@@ -1,4 +1,5 @@
 CURRENT OVERRIDE — 2027-01-01 — OpenCode free-model pool coverage task registered; preserve /61 evidence
+**Active coordination root.** Slack channel C0C8RT9JB2P, root 1798653918.246599. Re-read root AGENTS.md and this first CURRENT OVERRIDE on every window before posting; never treat a historical prompt timestamp as authoritative or reuse a predecessor root.
 
 **Canonical state.** Repository onedayonemasterpiece/rkb-comment@main. Registry/worklog update commit: 10bfce2c7623b863f9e14f7187f98e2514bc1256. Main production kernel remains 154177798. Main /61 remains terminal COMPLETE, inner run rkb-vk-monitor-20270101T165515Z; exact product result remains 28/28 post inference_error on opencode/crux-alpha-free, 0 native RKB calls, 0 candidates/drafts. This is a Crux-specific observed outcome, not a conclusion about all free OpenCode models. Its raw error and pre-send/billing disposition remain UNKNOWN; do not replay uncertain requests or repeat /61.
 
