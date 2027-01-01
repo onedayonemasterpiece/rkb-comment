@@ -10,6 +10,52 @@ Keep FIOO-017's final `interaction.completed.usage` receipt as ordinary telemetr
 
 **Execution continuity is unchanged:** preserve r1–r5, r4 job `83d3eb52-a08c-463e-9a5b-03a2366a71c2`, read/reconcile job IDs, exact handoff selector and the currently recorded lifecycle. This correction changes task acceptance criteria only; it does not authorize a duplicate child, replace the unconfirmed job, or overlap a Main Notebook writer.
 
+
+---
+
+## CURRENT IMPLEMENTATION OVERRIDE — 2027-01-01 — Main Live caller is absent; reuse the accepted session handler
+
+This override is the current Stage-B execution direction. It supersedes lower/historical FIOO-015 language that makes Gemini Live wait for a common-controller reservation, quota lease, zero-cost/paid-free eligibility proof, project/model billing gate, or aggregate controller-finalize adaptation. Those requirements do not apply to Live. The current owner correction at the top of this packet is authoritative: Live is outside the common cross-project limits framework. This does not change standard Gemini/Gemma admission, which remains in FIOO-019 / FIOO-010 / FIOO-011.
+
+**Current canonical source snapshot (read-only).**
+- `onedayonemasterpiece/rkb-comment@main` at review base `d5e4cece0411a29f2bf454bc5231ed5a9952c964`; Main Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`.
+- The Notebook has 8 cells. A full parsed-cell scan found zero occurrences/call-sites for `interactions.create`, `interactions.connect`, `aio.interactions`, and `gemini-live-1`. The Live handler name appears in cell 4 only as the pinned/materialized module and importability check; no monitor caller constructs an interaction, opens a Live WebSocket, or invokes the handler.
+- Cell 4 already declares `google-genai>=3.7.0`, pins/materializes the accepted handler blob `3577d5661a8a479a4755b34ea1394644108c8a4e`, and records importability. That producer's runtime output has not been read back from a run using this exact Notebook blob. The prior Main /62 run predates this Notebook revision; it is not evidence that the current Main caller works.
+- Main-013's child completed and released its one-file/cell-7 scope: job `fc940838-160d-4ccc-9541-9549d50781c4`, exact child `[CHANGE RESULT] / [TASK RELEASE]` Slack `1798839520.019429`; Main source commit `b9880069d64587225da96945f85513058b423a15`. Its source change does not add a Live caller. Main kernel `154177798` /62 (`op_83280cfb2f3ef7178a270c8f`, run `rkb-vk-monitor-20270101T201045Z`) was terminal COMPLETE, but 28/28 rows remained review due to `opencode_provider_unavailable`, with zero native `rkb_search` calls and no same-turn Dataset passages. No run/readback for Notebook blob `0d821302...` is evidenced here.
+
+**Accepted supporting implementation — do not duplicate.**
+- FIOO-016 is DONE for integration of the provider-neutral Live handler and focused test into canonical main. Handler blob: `3577d5661a8a479a4755b34ea1394644108c8a4e`; focused test blob: `e9746df197f78e4bb27ffe9380e8d62e31b2cc1f`.
+- FIOO-017 is DONE for the authoritative final `interaction.completed.usage` receipt. It returns allow-listed JSON-safe aggregate, modality and time fields, omits absent optional values rather than synthesizing zeros, and fails closed on missing/malformed final usage.
+- FIOO-018 is DONE for the same-session multi-tool behavior. Its focused regression drives three sequential, result-dependent `rkb_search` calls through one session/one receive iterator; the original is sent once; each Live `call_id` receives its matching result; each CLI execution has a distinct invocation UUID; final citations validate against the union of returned evidence; completion is sent once after final output and the pending-call set is empty; then the final usage receipt is consumed. The existing handler uses one CLI child for the interaction and detaches in `finally`. No second handler, session wrapper, transport, queue, worker, retry or new task is justified.
+
+**Official SDK lifecycle detail — use the context manager.**
+- Official SDK source pin `googleapis/python-genai`, `_interactions_websocket.py`, blob `753d70a4e41962585586cd6bec0262650cf18a5f`: `InteractionWebSocketConnection` implements `send`, async-iterator `receive`, `complete` and idempotent `detach`. `complete()` sends completion but intentionally leaves the socket open for the acknowledgement; the handler must continue receiving through `interaction.completed` before returning.
+- Official SDK source pin `_gaos/google_genai.py`, blob `ff2024093c6371220820b27a4ca92d76d4ab6239`: `AsyncInteractions.connect()` returns an awaitable/context-managed `InteractionWebSocketConnectionContext`. Its `__aenter__` opens the socket; its `__aexit__` calls `detach()` and exits the underlying WebSocket transport context. Merely awaiting the context opens the session but skips that lower transport context exit. Because the existing RKB handler itself calls `session.detach()` after the final completion, an outer `async with` is safe: detach is explicitly idempotent, and context exit still closes the underlying transport.
+- The next Main caller should create exactly one `gemini-live-1` interaction using the official v1beta route, then use the same connection for the complete handler invocation:
+
+  ```python
+  interaction = await client.aio.interactions.create(
+      model='gemini-live-1', store=False, ...
+  )
+  async with client.aio.interactions.connect(
+      interaction.id, api_version='v1beta'
+  ) as session:
+      result = await rkb_gemini_live_rkb_cli_screening(session, original_text)
+  ```
+
+  Reuse the official SDK connection directly as the existing `LiveSession`; do not add a custom adapter. The create/connect caller must remain in the one Main monitor process with the current handler and Dataset-backed shared RKB CLI. Do not detach, reconnect or create a new interaction between dependent searches.
+
+**Live admission, credentials and usage correction.**
+- Do not require FIOO-019, a common-framework reservation/lease, controller quota, per-alias/project paid-free proof, a 100-generation local cap, or a cost/billing gate for Live. FIOO-019 applies to standard Gemini and hosted Gemma only. The existing Main/FQO post envelope and recall-first prefilter bound which candidates can reach inference; do not add a separate Live quota/counter.
+- Preserve the existing approved secure credential delivery and SDK client-construction mechanism. Never read, print, log, serialize or expose key values; do not introduce a direct-key path, key rotation, local limiter, second controller or new secret transport. If the supported credential source needed by the already-approved runtime client is not available in Main, record the exact observed capability as UNKNOWN/BLOCKED and continue disjoint safe work; do not bypass it or request an invented owner approval.
+- Keep FIOO-017's final usage object as ordinary interaction telemetry/provenance. Do not add controller finalize fields, infer missing usage as zero, or turn modality/time usage into a Live admission gate. Missing SDK fields remain omitted/UNKNOWN as specified by FIOO-017.
+
+**Next execution / acceptance.**
+- FIOO-015 remains the one existing P0 task for the Main Live caller and same-turn acceptance. No new Problem Key or support task is warranted. It remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`; do not move it to DONE on source importability or mock tests.
+- The Main Notebook writer is released from MAIN-013 at Slack `1798839520.019429`. The next Global Driver window must re-read default `main`, take/confirm the Global Driver and task-specific FIOO-015 write scope, inspect the exact current cell/path and existing secure client-construction route, and implement only the minimal caller in the existing Main monitor flow. Preserve one-writer; do not touch any saved dirty handoff unless its exact task owner releases it.
+- Reuse the existing SDK floor and embedded handler/importability marker; no separate no-op run or duplicate dependency inventory. After the caller changes, push/run the genuinely changed Notebook through the official authenticated route and read back that exact run's output/checkpoint. Prove one real original, one Live session, result-dependent calls (when requested), same Main process, latest mounted Dataset PostgreSQL via the shared read-only CLI, exact source IDs/passages/locators, final decision and usage telemetry. Production remains one selected backend per post; EXP-002 remains lab-only.
+- This window performed no source/test/Notebook edit, tests, Kaggle push/run, provider call, Live session, controller reservation, credential read, SQL/DB/Dataset/SQLite action or VK action. Main same-turn Live acceptance and the wider pipeline remain open.
+
 ---
 
 ## CURRENT OVERRIDE — 2027-01-01T12:35Z — post-open read completed; child remains unobservable
