@@ -1995,3 +1995,25 @@ No counterexample or regression is evidenced. Retain the pending evaluation; do 
 H1 remains RETAINED at the previously verified 3/3 qualifying exposures. This increment adds no exact already-running external runtime + executable sibling + same-window pivot exposure and no counterexample.
 
 **Single intervention path: TEST.** Continue H2's real paired-candidate decision sample. At the next qualifying choice, require exact task/state, contemporaneous owner/conflict evidence and an immediate executable action for at least two materially different candidates; compare value, unlock leverage and effort, then verify downstream gates/READY changes. No task-executor prompt edit is justified by this evidence.
+
+## Review update — 2027-01-01T15:28:53.716Z UTC — SIG-018 recurrence; H3 window counter advanced
+
+### SIG-018 — four further terminal windows lack task-specific RESULT/HANDOFF
+
+**Status:** SUSPECTED SYSTEMIC EVIDENCE-CLOSEOUT SIGNAL; root cause unresolved; no prompt change.
+
+The new bounded Launcher snapshot (2027-01-01T12:28:53.716Z–15:28:53.716Z) contained four additional exact-related_id=rkb-comments-tasks terminal windows: `d13bb52e-cfd7-4ab5-bcc2-387327e33068` (model 14:44:31.343Z–14:55:34.370Z; 663,027 ms model work), `83a55603-76a3-486c-8f13-0dbaf77dad41` (15:01:38.465Z–15:11:24.527Z; 586,062 ms), `1e94304f-b4b3-4195-83c4-b2ed59fb9c51` (15:10:19.320Z–15:22:32.839Z; 733,519 ms), and `9c423247-7d7e-40d4-9f49-31569120ea4c` (15:19:07.688Z–15:24:48.080Z; 340,392 ms). All four have model_status=done and execution=done. Delivery timestamps are UNKNOWN; reported_at is not substituted for delivery.
+
+The authorized Slack read of C0C8RT9JB2P / 1798468236.395289 after prior task-result watermark `1798813467.709419` returned no new task-specific claim/result (has_more=false). The Launcher result_note for these records is only the generic chat-creation/reasoning-mode note; it is not a task result or canonical readback. All four are therefore UNVERIFIED: task IDs, selected/parked alternatives, exact actions, source/artifact/operation receipts, task state changes, downstream effects and side-effect/guardrail state remain UNKNOWN. Do not infer no underlying work.
+
+Recurrence rises from **15/19 to 19/23** terminal reviewable windows across six consecutive review increments; this increment is **4/4** missing attributable task results. The executor prompt already explicitly requires a task-specific RESULT/HANDOFF in this same thread and a chronological execution narrative. The permitted evidence still cannot distinguish execution-side omission, Slack-send/delivery failure or an evidence-surface limitation. No additional instruction defect is established; do not add a redundant prompt clause.
+
+### ORG-003 / H3 — completed-window count advances; qualifying exposure remains absent
+
+The four new windows were created after the 2027-01-01T13:44:39.824Z current-main/SUPERSEDED correction and are terminal, bringing the post-change completed-window count from 3/3 to **7/3**. None has an attributable task decision, so qualifying exposures that actually require choosing whether to use a historical hard-coded topology/task reference or current-main SUPERSEDED row remain **0/3**. No stale INT-001 selection/revival/live-gate use or regression is evidenced. H3 remains pending/inconclusive; the completed-window minimum does not substitute for the exposure minimum.
+
+### H1 / H2 — unchanged and independent
+
+H1 / ORG-001 remains RETAINED at its prior verified 3/3 qualifying exposures; this increment adds no exact already-running external runtime + competing executable branch + same-window pivot exposure. The owner-proposed H2 value/unlock follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE: cumulative attributable decision observations remain **76**, qualifying paired executable-candidate points **0/3**, demonstrably skipped higher-contribution roots **0**, gates removed **0**, and downstream tasks newly READY **0**. The four UNVERIFIED windows add no decision evidence. Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3), separate from the owner-proposed H2 follow-on.
+
+**Single intervention path: TEST.** Continue the exact-job cross-match for each naturally terminal task-goal window: same-thread task-specific claim/result containing the job/task IDs, followed by canonical artifact/receipt/readback. A further missing result increases the evidence-absence denominator but does not identify root cause. Reopen an instruction change only when permitted evidence demonstrates a specific causal instruction defect; otherwise retain the current prompt and keep H1, H2 and H3 separate.
