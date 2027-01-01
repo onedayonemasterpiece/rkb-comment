@@ -1,3 +1,37 @@
+CURRENT OVERRIDE — 2027-01-01T02:45:53Z — Main 154177798 RUN ACTIVE/UNKNOWN; RKB-FIOO-010 child chat still generating; METRIC-002 returned to READY
+
+**Role holders / liveness**
+- Global Driver / Main writer: recurring window and Launcher job 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; START claim Slack 1798771163.905829, latest substantive heartbeat 1798771396.144599.
+- FIOO sponsor/result owner: same window 622f738a-2ca1-44c1-8e8c-18aff3d7d9a3; explicitly taken separately in START 1798771163.905829. This is not implied by the FIOO-010 task claim.
+- PG Steward: same window, temporary holder after the prior explicit release; no Dataset/SQL/DB writes.
+- FQO: same window, temporary holder after prior release; UR-025 and filter remain unchanged.
+- No later role claim by another recurring window is present in the active thread as of this override. Window will explicitly relinquish all four roles in its RESULT; the next eligible window takes any role still unheld.
+
+**Main runtime and RKB-MAIN-006**
+- Official DevCoveer Kaggle CLI kernels status for zigomaro/rkb-vk-comments-monitor, project rkb-comment, profile zigomaro, cwd /home/dev/projects/rkb-comment: exit 0, KernelWorkerStatus.RUNNING at 2027-01-01T02:41:58Z and again at 02:42:54Z. Main 154177798 is RUN ACTIVE/UNKNOWN; this CLI output exposes no operation/run ID, so exact active operation identity remains UNKNOWN. Do not fetch this active run's outputs, cancel, duplicate, or no-op push.
+- RKB-MAIN-006 packet first CURRENT OVERRIDE blob 31f22101b573911a53f89a35a9ecca42f2f58158: source provider_rate_limit → conservative review mapping and focused 4-case regression are merged; Main v50 terminal readback did NOT encounter the exact live typed source subtype. Its next distinguishing evidence is an otherwise-authorized natural Main cycle with that typed subtype, not another unchanged run. Prior child f2cb330c-8be3-4106-8bc2-314037132bb9 is terminal model_status=done, finished 2026-12-31T21:54:01.630Z.
+
+**RKB-FIOO-010 same-scope writer reconciliation**
+- Task remains IN_PROGRESS / RUNTIME_DELIVERY / P0. Existing child 99dd1da0-d1c0-46dc-b0ec-19be974483c4, request rkb-fioo010-mainline-integrate-cell4-20270101T0217Z-8c818629-r1, chat 6b370d3d-6e80-83eb-b460-7bbefa088a65; valid child claim Slack 1798770011.997399, CHANGE START 1798770019.067969. Fresh Launcher status at 02:42Z: sent / model_status=started / execution=started, last model report 2027-01-01T02:19:55.668Z, 0 model-action events, 0 server receipts.
+- Same-chat read job a3454892-e986-4729-a804-2478d90f32c7 completed at 2027-01-01T02:41:13.673Z: history_error=true, reply_text=null, reply_generating=true, page answering=true. No release/result text.
+- Exact saved selector handoff:src_d1a1dbfc808de43ce87d514c read at 2027-01-01T02:40:13.160991Z: branch chatgpt/rkb-fioo010-standard-gemini-main-20261231-r1; HEAD 02be0c4738a6b99164f56c80e26b9586446bc022; tracked digest 54860169fad02704a90d637c91489b80b676e0c70882f11ecd7636d5a4355b05; staged []; unstaged three paths; 58 dirty/untracked changes. Handoff inventory: inactive/processScanComplete, but cleanupSafe=false, unique_changes, currentChangeCount=58. Preserve every byte. Do not edit/cleanup/re-stage/switch or create a competing writer while this same chat remains generating. No provider/secret/controller, Main push/run, SQL/DB/Dataset or VK side effect is evidenced for this child.
+
+**RKB-METRIC-002 lifecycle reconciliation**
+- Packet blob 8c5ae28bce0140fb7d4e1a810a5fceba2000d05a current lifecycle says READY / NOTEBOOK_CODE / P0; production fix is the narrow cell-5 branch that maps explicit upstream opencode_provider_unavailable to existing unavailable while keeping successful empty query plans not_searchable.
+- Test-only child 0241c1eb-f8f1-40d3-a092-fa670371b18a is terminal model_status=done / execution=done, finished 02:24:30.024Z, release Slack 1798770266.369279. Its only artifact is tests/test_rkb_main_provider_unavailable_classification.py, 117 lines / 4,508 bytes, SHA-256 1cb7bed5a8accd7d17a45f95e9c97afeba451fbea17cd7b9d17bcd2812e12b3a; expected baseline-red 1 failed / 0.45 s (job job_80a244df45f640eb9de8384f), actual unavailable=0/not_searchable=2, CLI calls=0. It did not edit the Notebook or accept the product task.
+- Registry lifecycle correction: DISPATCHED → READY; retain the complete test-producer request/job/chat/selector/operation evidence and the red baseline. No implementation child has started. Do not dispatch the cell-5 Notebook child until FIOO-010's same Notebook writer is terminal/released.
+
+**SCREEN-002 and FIOO safety**
+- SCREEN-002 v50 manifest blob 9ae0aadb0a18cad351239ffa3c32b2ece35c1e3c identifies 28 actual post audit rows/unique native keys, 20 non-empty source-native original texts and 8 empty; exact audit SHA-256 d9786b9b43b6d12c801e71fc68d165bf24379082681250d79b401d175f3f501b. This is partial source recovery, not SQLite acceptance. Supported SQLite file_stat and file_sha256 returned denied / secret_path; no alternate read/bypass.
+- FIOO zero-cost eligibility remains UNKNOWN: existing ReserveResult has quota fields but no monetary-cost field, and google_ai.reserve_ok proves quota admission only. No provider call/reservation/secret read was made by this window.
+
+**Window activity / side effects**
+- Slack START 1798771163.905829, role heartbeat 1798771396.144599, RKB-FIOO-010 task takeover 1798771499.064579.
+- No code, Notebook or test changes by this window; no Kaggle push/run/cancel, provider/controller/secret call, SQL/DB/Dataset write, VK read/write, PR/merge or deployment. Existing test results above belong to their exact prior child attempts.
+- Next: observe this exact Main 154177798 status until terminal, then retrieve the exact same-run terminal output and discriminate the source-rate-limit subtype. In parallel, continue read-only reconciliation of this same FIOO-010 child/chat. Once the chat is terminal/released, re-read exact selector/digest and continue its cell-4-only transplant. Then schedule RKB-METRIC-002 cell-5 implementation child after the Notebook writer is released.
+
+---
+
 CURRENT OVERRIDE — 2027-01-01T02:31Z — stale child chat still generating; task takeover pending safe reconciliation; Main RUN-READY
 
 **Role holders / liveness**
