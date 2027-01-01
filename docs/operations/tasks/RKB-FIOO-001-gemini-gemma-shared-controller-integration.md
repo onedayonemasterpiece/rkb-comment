@@ -26,19 +26,16 @@ FIOO-001/005/008 must qualify the existing Gemini/Gemma caller and shared-contro
 This override supersedes every lower paragraph that requires a Product Value Owner kernel vote. It changes no provider policy or acceptance criterion and does not claim live provider acceptance.
 ---
 
-## CURRENT OWNER PRODUCT ACCEPTANCE CORRECTION — 2026-12-30 — three required callers; Gemini Live optional
+## HISTORICAL / SUPERSEDED OWNER PRODUCT ACCEPTANCE CORRECTION — 2026-12-30 — three callers; Gemini Live optional
 
-The current RKB Comments product acceptance has exactly **three required inference callers**:
+**Historical evidence only; this statement is superseded.** The current owner clarification in [the Product Completion Plan](../PRODUCT_COMPLETION_PLAN.md) dated 2027-01-01 and the current directive in [Four Paths Acceptance](../RKB_COMMENTS_FOUR_PATHS_ACCEPTANCE.md) dated 2026-12-31 require four independently qualified screening callers:
 
 1. OpenCode native custom tool/plugin.
 2. Standard Gemini GenerateContent native function calling.
 3. Hosted Gemma GenerateContent native function calling.
+4. Gemini Live 1 through Live Interactions v1beta WebSocket.
 
-Each caller must independently invoke the one shared provider-neutral RKB CLI and receive actual latest-Dataset-backed PostgreSQL passages, source IDs, locators and provenance in its own same model turn. Gemini and Gemma must retain the existing shared controller and accounting path.
-
-**Gemini Live is optional audio/transcription experimentation.** It is not a required fourth caller, not part of mandatory text calibration, not a P0/P1 prerequisite for the core product, and must not displace or block standard Gemini/Gemma GenerateContent work. RKB-FIOO-006/007 remain optional Live-specific investigation/supporting work; their status does not change the three-caller acceptance.
-
-This 2026-12-30 correction supersedes the lower 2026-12-29 section titled “OWNER CORRECTION — Gemini Live is a required fourth inference mode”. Preserve that older section as historical evidence, but do not follow its conflicting requirement. The canonical registry's CURRENT PRODUCT ACCEPTANCE OVERRIDE and the current active Slack owner direction are authoritative.
+This is an independent caller-qualification requirement, not a production fan-out requirement. EXP-002 remains lab-only; production selects one backend per post. Gemini Live is an independently qualified production backend with one persistent multi-tool interaction per post. [RKB-FIOO-015](RKB-FIOO-015-gemini-live-main-same-turn.md) owns its Main/controller/CLI/Dataset same-turn acceptance. Do not follow the older three-caller / Live-optional conclusion preserved below.
 
 ---
 
