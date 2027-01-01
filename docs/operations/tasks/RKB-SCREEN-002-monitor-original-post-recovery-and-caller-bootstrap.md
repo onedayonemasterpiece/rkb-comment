@@ -117,3 +117,26 @@ The exact RKB-owned capture/export path is now source-proven:
 **One-writer boundary:** SCREEN-003 shares `notebooks/main/rkb-vk-comments-monitor.ipynb` with the protected IN_PROGRESS RKB-EXP-004 workspace `handoff:src_14d45bf1d24bf8e332c8aadc`. That is serialized resource ownership, not a product dependency. SCREEN-003 remains DRAFT and must not be claimed/dispatched or enter that handoff until the exact task-specific writer is relinquished and the fresh-main source/test base is revalidated.
 
 No source/Notebook code, test, Kaggle operation, provider call/reservation, VK action, SQL/DB/Dataset write, PR, merge or deployment occurred in this source-trace window.
+
+## 2027-01-01 — source-level same-original caller input contract (Class C)
+
+**Decision unlocked.** Determine whether the downstream four-caller path needs a new common raw-post adapter before the accepted original-text producer can feed independent callers. This inspection is limited to the exact input boundary and current Main call-site wiring; it is not same-run or four-caller runtime acceptance.
+
+**Current canonical source pins.** GitHub default `main` HEAD at the read was `697ed450a3439daffeae1e1da915d9849e119b07` (commit timestamp `2027-01-01T00:23:16Z`). Relevant source blobs read from that default branch:
+
+- Main Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb`: `8a9c703c518abe8066271dfc9e8b01bd51f759ff`.
+- Google/Gemini-Gemma turn helper `scripts/production/rkb_googleai_rkb_cli_tool_turn.py`: `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae`.
+- Its focused test `tests/test_rkb_googleai_rkb_cli_tool_turn.py`: `962495c2377c5a5f34e613bcca8f3dc07f06b8c7`.
+- Gemini Live helper `scripts/production/rkb_gemini_live_rkb_cli_screening.py`: `f551e0dbd278ebd560f937aebd0b316352faf51f`.
+- Its focused test `tests/test_rkb_gemini_live_rkb_cli_screening.py`: `7a2d23885204cd8131314788d7d19b44e90497bd`.
+
+**Source-backed input findings.**
+
+1. **OpenCode.** Main Notebook cell 5's `run_opencode_post_triage(post, ...)` serializes `str(post.get("text") or "")` into the model's post text. Its follow-on `run_opencode_rkb_screening(post, triage)` uses that same post mapping for RKB evidence lookup. The follow-on RKB search is conditional on OpenCode's own triage (e.g. exclude/intrusive/no query plan); this is an internal OpenCode stage, not a gate that should control the other providers.
+2. **Standard Gemini and hosted Gemma.** The existing `rkb_googleai_rkb_cli_tool_turn(client, prompt, *, model, ...)` accepts a generic prompt and wraps a scalar prompt as one content item before calling the existing client. The existing focused test is parameterized for both `gemini-3.5-flash-lite` and `gemma-4-26b-a4b-it`; the same helper path therefore covers both model identifiers at its current interface. This is source/test-contract evidence, not proof that the Main Notebook imports or invokes it.
+3. **Gemini Live.** The existing `rkb_gemini_live_rkb_cli_screening(session, post_text)` validates a non-empty string and calls `session.send(post_text)`. Its focused test asserts that the first sent message equals the exact input `post_text`. The helper operates on an already-open session; this finding does not authorize or create a session.
+4. **Main call sites.** Inspection of every cell in the current Main Notebook found no direct import/call-site references to `rkb_googleai_rkb_cli_tool_turn`, `rkb_gemini_live_rkb_cli_screening`, `generate_content_structured_async`, or Gemini/Gemma integration terms. The Notebook therefore does not yet fan one acquired post out to these helpers. This is a missing Main integration, not evidence that the helper input shapes need another adapter.
+
+**Decision.** No additional common adapter, schema, queue, store or producer task is justified by these source interfaces. Once SCREEN-003's ordinary same-run `triage-audit.json` readback supplies a real `original_text`, the existing caller-specific integration tasks can pass that exact value as the OpenCode post's `text`, the Google helper's prompt content (with its model selected by the caller), and Gemini Live's `post_text`. Each provider still needs its own independent Main call site and result receipt; no caller's positive result may gate another caller.
+
+**Evidence boundary / unresolved acceptance.** These are static source reads and test-source inspections only. No test was executed in this window. No real original was read from the v50 output; no caller was invoked; no provider/model request, zero-cost reservation, session, Kaggle operation, Notebook edit, DB/Dataset/SQL write or VK action occurred. Main v50's official CLI status read during this window was exit 0 / `KernelWorkerStatus.RUNNING`; its owner retains the sole runtime/output scope. SCREEN-003's merged sanitizer fix is still awaiting terminal same-run audit readback. SCREEN-002 remains DRAFT and dependent on that accepted output. The v48 SQLite `secret_path` restriction remains unchanged and was not retried.
