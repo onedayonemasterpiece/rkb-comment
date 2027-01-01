@@ -1929,3 +1929,38 @@ Frequency now stands at **11 missing task-specific results / 13 completed review
 - Original ORG-002/H2 formal experiment remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3).
 - The separate owner-proposed H2 value/unlock follow-on remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE: cumulative attributable decision count=74; qualifying paired-candidate points=0/3; higher-contribution executable roots demonstrably skipped=0. The four UNVERIFIED windows do not change this counter.
 - Current RKB-INT-001 is SUPERSEDED and is not an active owner-controlled kernel-selection gate. No Pareto or task-value selector edit was made.
+
+## Review-window addendum — Entry 0087 — 2027-01-01T14:17:49.559Z UTC
+
+### SIG-018 — two additional terminal windows lack canonical task RESULT/HANDOFF
+
+**Status:** SUSPECTED SYSTEMIC EVIDENCE-CLOSEOUT SIGNAL; root cause unresolved; no prompt change.
+
+Two additional exact-related_id task-goal windows are terminal in Launcher but have no attributable task-specific result/readback in the authorized active thread:
+
+- `b71be446-ff5d-4e7b-86a5-05d64d87521c`: model started 13:51:30.193Z, finished 13:59:53.229Z; model work 503,036 ms; reported 13:51:25.467Z; delivery UNKNOWN.
+- `2a17dcd1-5c31-4ec7-a414-0dbf3d9f7076`: model started 14:00:12.885Z, finished 14:11:51.546Z; model work 698,661 ms; reported 14:00:10.787Z; delivery UNKNOWN.
+
+Both are UNVERIFIED, not evidence that no execution occurred. The authorized Slack increment after watermark `1798807660.482799` returned only the unrelated active-window claim `1798812949.989469`; no terminal result for either job. The current review increment is 2/2 without attributable task-specific result/readback. Cumulative recurrence is now **13 missing canonical task results / 15 terminal reviewable windows (13/15)** across four consecutive review increments.
+
+The executor prompt already explicitly mandates a task-specific RESULT/HANDOFF in this thread. No exact instruction defect is identified. Root cause remains UNKNOWN between execution-side omission, Slack-send/delivery failure, and a limitation of the permitted evidence surface. Strongest counterargument: a result may exist outside the authorized thread or may have been attempted but not delivered. The active thread's receipt alone cannot establish execution-side omission. Do not add a redundant prompt instruction or infer no work.
+
+**Affected path / impact:** outcome auditability, avoiding duplicate work, and continuity of task ownership/results. Task identity, canonical artifact, product/task-graph effect and guardrail state for these two windows remain UNKNOWN. No false acceptance or safety conclusion is drawn.
+
+### ORG-003 / H3 — post-change evaluation remains pending
+
+The saved executor prompt remains at 27,916 characters and contains the current-main/SUPERSEDED correction persisted and fully read back at 2027-01-01T13:44:39.824Z. No second edit or revert.
+
+- Completed post-change windows: **1/3 definitely attributable**. `2a17dcd1-5c31-4ec7-a414-0dbf3d9f7076` was created after the patch and is UNVERIFIED; it counts only toward the completed-window minimum, not a decision exposure.
+- `b71be446-ff5d-4e7b-86a5-05d64d87521c` was created/scheduled before the patch; its exact queued prompt revision is not exposed, so it is excluded conservatively.
+- Qualifying decision exposures requiring consideration of a historical hard-coded topology/task reference or current-main SUPERSEDED row: **0/3**. The active `20597068-f5ee-4ff1-90b1-345d3b07a4f9` selected current unsuperseded `RKB-EXP-004`, but is INCOMPLETE and does not establish that the selector had to consider the old INT-001 instruction.
+
+No counterexample or regression is evidenced. Retain the pending evaluation; do not make another prompt edit while the minimum evaluation rule remains unmet.
+
+### H1 / H2 — unchanged, separate conclusions
+
+- **H1 / ORG-001:** RETAINED at its prior verified 3/3 qualifying exposures. This increment adds no qualifying already-running-runtime / executable-sibling / same-window-pivot exposure and no counterexample.
+- **H2 owner-proposed value/unlock follow-on:** NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. Cumulative attributable decision count remains 74; qualifying paired-candidate points 0/3; demonstrably skipped higher-contribution executable roots 0; dependency/acceptance gates removed 0; downstream tasks newly READY 0. The two new windows have no attributable decision evidence. The two historical windows explicitly named by the owner were previously reconciled and are not rescored. The current task graph and active EXP-004 packet show no same-outcome alternative proven to pass both ownership and immediate-executability. No selector/Pareto prompt patch.
+- Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3); it is not conflated with the owner-proposed H2 follow-on.
+
+**Single intervention path: TEST.** Continue the SIG-018 closeout discriminator: for each next naturally terminal exact-related_id task-goal window, match its Launcher job to a task-specific RESULT/HANDOFF in the same active Slack thread and canonical artifact/readback. A further absence increases the recurrence denominator but does not identify root cause; only permitted evidence distinguishing execution omission from delivery/evidence-surface failure can justify a process or instruction change. Keep H3 pending at 1/3 windows and 0/3 qualifying exposures; leave H1 and H2 unchanged.
