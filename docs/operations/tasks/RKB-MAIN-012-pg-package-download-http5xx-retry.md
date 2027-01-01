@@ -3,7 +3,7 @@
 **Task ID:** RKB-MAIN-012  
 **Problem Key:** main.dataset-postgres.package-download-transient-http-retry  
 **Task type:** NOTEBOOK_CODE / P0  
-**Status:** READY — observed Main /54 terminal failure; implementation not yet dispatched.  
+**Status:** VERIFY — bounded retry implementation is integrated and focused tests passed; Main /55 proves PG17/read-only SQL but contains no natural HTTP 5xx retry event, so runtime acceptance remains incomplete.  
 **Role sponsor:** PG Steward (package-download and Dataset/PostgreSQL contract); Global Driver owns canonical Main Notebook integration and the Main kernel push/run/readback.  
 **Canonical repository:** onedayonemasterpiece/rkb-comment, default branch main.  
 **Target:** notebooks/main/rkb-vk-comments-monitor.ipynb, cell 3 (Dataset-direct PostgreSQL bootstrap); Main kernel 154177798; attached Dataset zigomaro/rkb-pg-checkpoints.
@@ -68,3 +68,19 @@ No provider/controller reservation or send; no credential/secret retrieval; no S
 **Deliberately not added:** new state/flags, configurable retries, exponential/unbounded loops, new dependencies, new queues/workers, a second downloader/installer, new PG runtime, direct provider/controller calls, or any DB/Dataset write.  
 **Deleted:** no existing safety/hash/size checks or package pins; remove no unrelated code.  
 **Live visibility:** only the existing Main run's natural log and normal receipt/output path show package recovery and subsequent PG/monitor stages. A merged commit or green offline test is not runtime acceptance.
+
+
+## 2027-01-01T06:38Z — independent exact Main /55 PG and shared-CLI readback
+
+**Scope and method.** PG Steward VERIFY for the single existing Main kernel operation, `154177798/55`, inner run `rkb-vk-monitor-20270101T052727Z`. The official DevCoveer Kaggle CLI used project `rkb-comment`, profile `zigomaro`, exit 0 and `timed_out=false`. Exact version status returned `KernelWorkerStatus.COMPLETE`. A second same-version `kernels output` read fetched only `rkb-vk-comments-monitor.log`, `run-receipt.json`, `pg_direct_open_receipt.json`, `rkb_pg_cli_search_receipt.json` and `checkpoint-integrity.json`; SQLite was excluded.
+
+**Independent file receipts and runtime facts.**
+- `run-receipt.json`: 30,992 bytes; SHA-256 `9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed`; inner status `complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- `rkb-vk-comments-monitor.log`: 27,139 bytes; SHA-256 `6f2c775446f59a467bcb78cca5e3350c29d636d65252a4e68ec8dd88bdc37515`. It records the PG17 package-download begin for 85 pinned packages and the subsequent PG-ready event.
+- `pg_direct_open_receipt.json`: 5,121 bytes; SHA-256 `ef036e6e6e07ee885026a49135f9e193012336e5380fd30981dd4351f40c4842`. Dataset `zigomaro/rkb-pg-checkpoints`; 85 packages / 93,187,570 bytes; PostgreSQL 17.11 started; `default_transaction_read_only=true`; TCP disabled; read-only SQL exit 0 / 83 rows; database mutations=0 and Dataset mutations=0.
+- `rkb_pg_cli_search_receipt.json`: 5,122 bytes; SHA-256 `de42522ba548a4031abe6d6578035a8a85f14b1ccee61f037abd2750d14d07bf`. One CLI process, 3 correlated requests and 3 responses, 9 source-scoped passages, no process/parse failure. Its status is `partial`, all three query summaries set `result_incomplete=true`, with limitation `bounded_candidate_fusion_unverified`; this is real retrieval evidence, not complete search acceptance.
+- `checkpoint-integrity.json`: 396 bytes; SHA-256 `02047b5cf02840277b0e415eabdb38016e26a95769bc49a3f7f2cee962f69179`. It declares the output SQLite artifact as 3,198,976 bytes / SHA-256 `0d164ab3e00147b896eef81faf4ccd687d0d477f1c74b5b7764477cc7d06f6ff` and the restored input as 2,936,832 bytes / SHA-256 `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. SQLite was not fetched, read or independently rehashed; these are manifest-declared values only.
+
+**Distinguishing retry result.** A complete read-only content scan covered the exact log, run receipt and PG receipt (3 files / 63,252 bytes, zero skipped). It found no `HTTPError`, `504`, `5xx` or `provider_rate_limit`. The run receipt contains a distinct `provider_free_limit` entry; it is not the package downloader's HTTP error and is not the typed OpenCode `provider_rate_limit`. The only `retry` matches were `retry_after_ms=null` and zero post retry counters; the PG package log/receipt does not record a retry. The packages downloaded successfully in this run, so the exact transient-5xx branch was not exercised.
+
+**Disposition.** The same-run PG17 startup and read-only SQL contract are independently verified. The shared CLI produced nine real passages with three correlated calls but remains partial under `bounded_candidate_fusion_unverified`. The required natural HTTP 5xx → same-GET retry → PG17 startup → read-only SQL sequence is NOT evidenced in /55. Keep `RKB-MAIN-012` at canonical registry status `VERIFY`, not DONE. Do not generate an artificial outage, issue another package request, or repeat an unchanged Main run solely to hit the branch. Next discriminator is an ordinary authorized Main run whose existing log naturally records a transient package HTTP 5xx retry followed by PG17/SQL success. No Notebook code, task lifecycle, or registry status changed in this verification.

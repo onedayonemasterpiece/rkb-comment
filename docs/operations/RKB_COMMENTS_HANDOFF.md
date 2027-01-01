@@ -1,4 +1,20 @@
-## CURRENT OVERRIDE — 2027-01-01 — FIOO Live P0 registration and contract alignment
+## CURRENT OVERRIDE — 2027-01-01T06:38Z — RKB-MAIN-012 /55 PG verification; transient retry remains unproven
+
+**Latest window/job:** comments lane, TASK mode, `14307738-88f2-4207-b1e8-b8933095489d`; canonical `onedayonemasterpiece/rkb-comment@main`; base HEAD `422967ab23cdd274878ab4f44af7eb5e6ad5a675`. Slack START/PG Steward takeover `1798785452.357809`; documentation CHANGE START `1798785551.576369`. Prior PG Steward task/role claim `1798784745.728099` was >5m stale. This window held only PG Steward. Global Driver had been released at `1798784629.041619`; FIOO at `1798784114.084359`; FQO result/release at `1798784407.312599`; none was taken.
+
+### RKB-MAIN-012 — independent exact same-run readback
+- Main kernel `154177798/55`, official profile `zigomaro`, terminal `KernelWorkerStatus.COMPLETE`, exit 0. Inner run `rkb-vk-monitor-20270101T052727Z`, `status=complete`, `stop_reason=completed`, `stop_stage=cycle_complete`.
+- A fresh same-version `kernels output` read fetched only five allowlisted artifacts (log, run receipt, PG direct-open receipt, shared CLI receipt, checkpoint-integrity manifest), explicitly excluding SQLite. The exact output directory was task-local under `.devcoveer/runtime-tmp/rkb-main55-pg-verify-20270101T0635Z-14307738`.
+- Log 27,139 B / `6f2c775446f59a467bcb78cca5e3350c29d636d65252a4e68ec8dd88bdc37515`; run receipt 30,992 B / `9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed`; PG open receipt 5,121 B / `ef036e6e6e07ee885026a49135f9e193012336e5380fd30981dd4351f40c4842`; shared CLI receipt 5,122 B / `de42522ba548a4031abe6d6578035a8a85f14b1ccee61f037abd2750d14d07bf`; checkpoint manifest 396 B / `02047b5cf02840277b0e415eabdb38016e26a95769bc49a3f7f2cee962f69179`.
+- PG direct-open receipt: Dataset `zigomaro/rkb-pg-checkpoints`, PG17.11, 85 packages / 93,187,570 B, `postgres_started=true`, `default_transaction_read_only=true`, TCP disabled, SQL exit 0 / 83 rows, DB/Dataset mutations=0.
+- Shared RKB CLI receipt: 3 correlated queries and 3 responses, 9 source-scoped passages, one process, exit 0; limitation `bounded_candidate_fusion_unverified`, status `partial`, and all three result summaries incomplete. This is real same-run source evidence, not complete candidate-fusion acceptance.
+- Complete content search of the exact log + run receipt + PG receipt (63,252 B; scan complete, no files skipped) found no `HTTPError`, `504`, `5xx`, package `retry` event or typed `provider_rate_limit`. A separate `provider_free_limit` attempt appears and is not equivalent. Run receipt `retry_after_ms=null`; post retry counters are zero. Package downloads succeeded without a retry.
+- Checkpoint manifest declares output SQLite 3,198,976 B / SHA `0d164ab3e00147b896eef81faf4ccd687d0d477f1c74b5b7764477cc7d06f6ff`; restored input 2,936,832 B / SHA `2025075c7920a3027338a08b0d78cbf3becd3219bd32bd64cf3dd134360957bd`. These are manifest-declared only; SQLite was not fetched, read or independently rehashed.
+
+**Disposition:** normal PG17 + read-only SQL path is independently verified. The full CLI result stays partial. M012 remains VERIFY because its exact acceptance requires a natural HTTP 5xx → same-GET retry → PG17 startup → SQL pass, absent in /55. Do not synthesize an outage or repeat unchanged Main. Next discriminator is an ordinary authorized Main cycle that naturally records that sequence. Current task packet's stale READY header is corrected to VERIFY; the evidence is appended to the root Worklog and packet. Registry row is unchanged. No code, Notebook, Main operation, provider, credentials, SQLite, DB/Dataset/SQL write, VK, PR or deployment action occurred. Overall product remains incomplete; `goal_done=false`.
+
+---
+## PREVIOUS OVERRIDE — 2027-01-01T06:15Z — FIOO Live P0 registration and contract alignment
 
 **Latest completing window:** recurring comments lane, Launcher window/job `32c03ece-2a8a-43a4-85bb-eb2c27ef9430`; mode `ROLE REVIEW`. FIOO-only role START/takeover Slack `1798783830.709039`; documentation/index CHANGE START Slack `1798783994.918429`. FIOO role was released at Slack `1798784114.084359` without successor. This window then took Global Driver only at `1798784121.273509` and released it at `1798784158.133079` without successor.
 

@@ -9750,3 +9750,21 @@ After the FIOO role review and explicit FIOO release, this same window separatel
 - Main `154177798` classification at takeover: **RUN-READY**. It is not ACTIVE/UNKNOWN or BLOCKED: Main /55 is terminal COMPLETE; inner run `rkb-vk-monitor-20270101T052727Z`; canonical Notebook blob `717292ba0b9aa360f39736bad91f6ccb665d63a1` is exactly the same blob used for /55. No changed executable Notebook artifact is ready, so no-op push/duplicate run was not performed. The last Main run was under the 60-minute push/readback cadence at this observation.
 - No Main source, Notebook, kernel, Dataset, PG, SQL, DB or VK mutation occurred. Next Global Driver action: assemble and push the smallest compatible changed Notebook only when a genuinely changed tested artifact exists; otherwise continue observing the normal scheduled Main cadence and keep /55 receipt/checkpoint pins.
 - This is a role continuity correction, not an implementation or acceptance claim. PG Steward and FQO were not taken. The FIOO role was explicitly released; Global Driver is released separately in the exit Slack handoff. Overall product remains incomplete; `goal_done=false`.
+
+
+## 2027-01-01T06:38Z — RKB-MAIN-012 independent same-run PG/CLI verification
+
+PG Steward window/job `14307738-88f2-4207-b1e8-b8933095489d`; active Slack START/TAKEOVER `1798785452.357809`; documentation [CHANGE START] `1798785551.576369`. Canonical `onedayonemasterpiece/rkb-comment@main`, observed base HEAD `422967ab23cdd274878ab4f44af7eb5e6ad5a675`, task row remains VERIFY. Exact prior PG Steward claim `1798784745.728099` was stale (>5m); this window took PG Steward only and did not take Global Driver, FIOO or FQO.
+
+Independent official DevCoveer Kaggle CLI readback of exact Main kernel `154177798/55`: version status `KernelWorkerStatus.COMPLETE`, exit 0; downloaded only five allowlisted outputs (kernel log, run receipt, PG direct-open receipt, PG shared CLI receipt and checkpoint-integrity manifest), never SQLite. Run `rkb-vk-monitor-20270101T052727Z` is complete with `stop_reason=completed` and `stop_stage=cycle_complete`. Exact evidence:
+- log: 27,139 B / SHA-256 `6f2c775446f59a467bcb78cca5e3350c29d636d65252a4e68ec8dd88bdc37515`;
+- run receipt: 30,992 B / SHA-256 `9ec3a7f80506d276974e4c11bf1d1d8da4ea4dfdd483992e9396aeb92afd6aed`;
+- PG direct-open receipt: 5,121 B / SHA-256 `ef036e6e6e07ee885026a49135f9e193012336e5380fd30981dd4351f40c4842`;
+- shared CLI receipt: 5,122 B / SHA-256 `de42522ba548a4031abe6d6578035a8a85f14b1ccee61f037abd2750d14d07bf`;
+- checkpoint-integrity manifest: 396 B / SHA-256 `02047b5cf02840277b0e415eabdb38016e26a95769bc49a3f7f2cee962f69179`.
+
+PG receipt confirms Dataset `zigomaro/rkb-pg-checkpoints`, PostgreSQL 17.11 started, 85 pinned packages downloaded (93,187,570 B), `default_transaction_read_only=true`, TCP disabled, read-only SQL exit 0 / 83 rows, database mutations=0, Dataset mutations=0. Shared CLI receipt confirms 3/3 correlated queries/responses, 9 source-scoped passages, one CLI process, no process or parse failures; status remains `partial` because `bounded_candidate_fusion_unverified`.
+
+Complete content search across the exact kernel log, run receipt and PG receipt (3 files / 63,252 bytes; scan complete; no files skipped) found no `HTTPError`, `504`, `5xx` or `provider_rate_limit`. One `provider_free_limit` entry is a distinct category. No package retry is recorded; retry_after_ms is null. Thus PG/SQL normal-start evidence is independently reproduced, but the packet's required natural transient-5xx → same-GET retry → PG17 → SQL success sequence is absent. SQLite is NOT independently hashed; only the manifest's declared output size/hash are known. RKB-MAIN-012 remains VERIFY; no task lifecycle transition.
+
+Canonical documentation correction: task packet status line is corrected from stale READY/not-dispatched to VERIFY and this evidence is appended; this Worklog entry and matching first CURRENT Handoff override preserve same-run facts and exact unknowns. Registry row unchanged. No production code/Notebook edits, tests, Main push/run/cancel, provider sends/reservations, secrets, SQLite, SQL mutation, DB/Dataset write, VK read/write, PR or deployment occurred. Overall product remains incomplete; goal_done=false.
