@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-01T14:14:52Z — Main /59 did not emit the EXP-004 source sequence
+
+RKB-COMMENTS-TASKS window/job `20597068-f5ee-4ff1-90b1-345d3b07a4f9`; canonical `onedayonemasterpiece/rkb-comment@main`; registry blob at START `05336b217897cced75ae533a3ddd492883415227`; packet blob before this append `d08b1172ec8ee9d77826e2ce3557dd4957aa608a`. Selected class C — a bounded, decision-changing read-only check of the first ordinary Main run after the accepted capture producer was integrated. No code/runtime write scope was claimed. Task claim in the specified existing Slack thread: `1798812949.989469`.
+
+### Exact new product-output evidence
+
+- Main `154177798/59` was already terminal `KernelWorkerStatus.COMPLETE`; its same-run inner ID is `rkb-vk-monitor-20270101T123842Z`. These version/status/run facts are inherited from the current canonical RKB-MAIN-010 packet, not a new Kaggle operation in this window. No status poll, push, run, cancel or output download was made here.
+- The existing local product-output artifact `.devcoveer/runtime-tmp/rkb-main010-v59-output-gd-b2735e70/triage-audit.json` was read through the exact DevCoveer project `rkb-comment`. `file_stat`: 153,590 bytes; regular file; untracked runtime output. `file_sha256`: `844028549d19fbbb1d0b4b3c3571ef7aafd71f2e04728a7933224a49a0dc7619`; `changed_during_read=false`.
+- Five bounded full-file searches were run against that single file. The scan completed across all 153,590 bytes, with `skipped=0`, `changed_during_read=false`. Exact searches for `original_wall_sequence`, `source_sequence`, target owner `-128773382`, and `page_position` each returned zero matches. The same-run ID search found `rkb-vk-monitor-20270101T123842Z` at line 1628.
+- Therefore /59 produced no accepted 30–50 source-complete benchmark sequence: the audit has no `original_wall_sequence`, no target owner identity and no page-position field. Benchmark denominator remains **0/30–50**. This is a negative observation from the exact published same-run audit, not a claim that the capture code is absent or that a filter produced a false negative.
+- **UNKNOWN preserved:** the current allowed output does not distinguish whether owner `-128773382` was absent from the configured/selected source batch, or whether it was selected but its first ordinary `reader.wall()` request failed before the existing callback. The runtime `config["sources"]` roster and exact selected owner IDs are not exposed in the permitted artifacts. Do not read through `secret_path`, force source selection, make another VK request, add diagnostic state, alter UR-025 or change the source selector.
+
+### Selection and alternatives
+
+- Class A/B was not executable: the accepted EXP-004 callback/test is already integrated, while any change to the Main Notebook or another Main run overlaps the unresolved FIOO-015 r4 one-Notebook-writer reservation and the current Global Driver's separate Main /59 reconciliation. FIOO-019's child has separately posted its task claim and `[CHANGE START]` and owns only `google_ai/__init__.py` plus `tests/test_google_ai_client_rkb.py`; that scope was not entered. MAIN-006/010/012 and FIOO-010/011 likewise have current Main-runtime, natural-output or their own writer/authorization gates. SCREEN-002's eight-ID by-ID attempt already reached a terminal negative result; no repeated VK recovery is justified.
+- The /59 output is new evidence relative to the prior /57 packet readback and answers the downstream discriminator: the integrated producer still did not emit the target sequence in that ordinary run. It does not change the authorized implementation choice or justify a new retry/selector/observer path.
+- Inherited integration evidence remains unchanged: PR #20 merged at `05a96119ba35067c8172e27068a37b7c4a0d4345`; focused behavior test receipt `op_52c19acaa7a551559a529c58` was 1 passed / 0.55 s on the accepted source/test bytes. This window did not rerun the test.
+
+### Verification and next action
+
+- Changed production/test paths: none. Commit/diff for implementation: none. Tests run: 0. Kaggle push/run/status/cancel/output-download calls by this window: 0. Provider calls/reservations: 0. VK calls/writes: 0. SQLite/SQL/DB/Dataset reads/writes: 0. No secrets or protected task handoffs were accessed.
+- Task remains `IN_PROGRESS / NOTEBOOK_CODE / P1`; no READY code/runtime task was created and no gate was removed. Next executable EXP-004 action is to consume the next already-authorized ordinary Main cycle after the existing Main writer releases, then inspect that exact same-run audit for the 30–50 consecutive source-complete target originals. Do not force the target into a batch or repeat an unchanged run. Continue other independent P0/P1 branches in their owners' existing scopes.
+- This is not an idle-check marker and does not complete the task or the persistent task-goal lane.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T09:09:17Z — Main capture code/test already integrated; /57 did not trigger target-source capture
 
 - FQO review window/job: `ee866f4a-f13b-44b7-abf5-b9eba098f343`; FQO-only START/takeover Slack `1798794406.940969`; evidence-update CHANGE START Slack `1798794557.512209`. The current Main Notebook writer remains Global Driver job `5f977034-2cdb-4ca1-8c88-80a5f575d46c` (START `1798793178.039309`, source CHANGE START `1798794174.071529`); this review did not enter its workspace or take Main write scope.
