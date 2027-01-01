@@ -1,3 +1,19 @@
+## CURRENT OVERRIDE — 2027-01-01T23:31:32Z — current Global Driver job 2648 owns FIOO-020 integration review
+
+This supersedes the 23:27Z and 23:29Z liveness/owner fields. The earlier parent job `06d8a1b7-6c31-483c-8aa1-3bb1c08689b5` is preserved as prior attempt context; the current holder is the newer window/job below.
+
+**Current owner.** Global Driver window/job `264800ba-fa3c-4dd0-8d93-95511b53c061`, request `goal-rkb-comments-comments-942`, chat `6b3832a4-7b14-83eb-87f4-e9480d25d01f`. Role/task takeover Slack `1798845651.581579`; heartbeat `1798845900.000459` (2027-01-02 01:25:00 EET). Exact Launcher state `sent / model_status=progress / execution=progress`, latest model report `2027-01-01T23:18:49.999Z`. It is actively reconciling FIOO-020.
+
+**Current parent workspace / test.** Parent selector `handoff:src_7533adc9bf460ac86203887f`, detached base `3afa5d5be3e22b0292ae26e712c1a57ffee83ba0`, tracked workspace digest `93a10757eafab1704d3222bdeae6bde1f6e0e871df8777d3e7a142a86765c7ed`. Parent reran the exact final candidate/test pair: Notebook SHA-256 `c364e69d0295eaae46bd14e14285dd9314e146debbf7bf97b2e2e9cefd1cb8c0`; test SHA-256 `1d866c2589a7835ab53ad14de253f14433174961ad2498fa6dfdf2c3f0865444`; `pytest tests/test_rkb_opencode_model_pool_history.py -q`, job `job_1a01a5b823383e3ae0d9be87`, op `op_342ffdcc13b0c5a7c2fa4a79`, exit 0 / 1 passed in 1.87s. Parent comparison against fresh main `e3973d91ecacb10ae84cf84acee9142e97efd098` shows stale-base OpenCode runtime/helper cell differences; it is isolating only FIOO-020 edits before integration. No integration commit, push or Main run is currently evidenced.
+
+**Preserve state.** Keep parent selector `src_7533adc9bf460ac86203887f`, child selector `src_4a835f967bbf83bd39ce0435`, and older FIOO-010 selector `src_d1a1dbfc808de43ce87d514c` intact; do not clean/reset/reuse. FIOO-020 remains IN_PROGRESS. FIOO-010 remains DRAFT because it conflicts on the same Notebook; no FIOO-020 dependency edge is added. Do not dispatch another Notebook writer.
+
+**Cadence.** `rkb-comments-plan` is enabled on its sole `plan` lane with durable prompt/interval 90 minutes. Previously preloaded launch `2027-01-01T23:32:01.535Z` remains queued from the old cadence; next recurrence rollover is still unverified. Do not duplicate it.
+
+**Window disposition.** PLAN_ADVANCE remains: cadence corrected, false FIOO-010 readiness removed, child release and exact-parent test evidence reconciled. No product implementation, no task dispatch, no owner contact, no provider/secret/Kaggle/SQL/DB/Dataset/SQLite/VK action. Runtime/product acceptance and one-time VK go-live acceptance remain false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T23:27:47Z — planner cadence corrected; FIOO-020 child released, integration owner still unresolved
 
 This is the current cross-task handoff. It supersedes the older first override below that described FIOO-020's child as actively writing. It does not claim product acceptance, reassign the implementation task, or waive any runtime/owner gate.
