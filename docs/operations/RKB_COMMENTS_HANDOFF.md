@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-01T15:38Z — FIOO-015 Stage-B integrated to canonical main; runtime remains IN_PROGRESS
+
+**Canonical state.** Repository `onedayonemasterpiece/rkb-comment@main`; final source commit `5e048f2fd4e5f7c9ef00c1d51ff97307414a51fa` (parent `12cef6faf3df3f342aae0a2a27000ce4340245a2`). Default-main readback and target blobs are verified. No task lifecycle transition: `RKB-FIOO-015=IN_PROGRESS / RUNTIME_DELIVERY / P0`. Append-only Worklog extension blob SHA `a896ce62b816a84a2a7c91f23cf5d660a725172f`.
+
+**Accepted Stage-B source/test slice.** Exactly two files were fast-forwarded to main: Notebook blob `b314c7c11038d7fd2996c1f90670f33c8ec5a7fc` (SHA-256 `0c96156fc78032ea423bf2fe6e9735de8cd333a4e4d0525040b01896fe6a7141`, +54/-15, net +39) and focused test blob `d2aa8f68188855bd69f591c40a71fc02f9c350bd` (SHA-256 `ced6f6a45b9bbfe3e09b8765c75a6135b9081b0de1cc5182de7d21c92ba213b1`, +87/-22, net +65). Final-parent focused test `pytest -q tests/test_rkb_google_ai_notebook_materialization.py`: job `job_68246dc0fba92e5b3c458317`, operation `op_0e8d1087c70a6d15cc0a16a5`, exit 0, 1 passed in 0.75s. The same exact blobs are now on main; no post-fast-forward rerun, CI status list empty (CI UNKNOWN).
+
+**Transport deviation disclosed.** Original `src_9ab08bb3d36e4bf1a3bb3a43` and prior captures `src_df9af5ea187ac2c1ffd95f13` / `src_871fef748961317657c8791a` were preserved. Planner at Slack `1798817533.312509` had instructed no third capture; I created `src_3a5e4498987c95941c36744a` on fresh base `12cef6...` instead of reconciling `src_871...`. It contained the same exact two-path patch `af31af85ca454596d00fb45ab8e9266aea9916478ef014a645cb385c81fdbb32`, passed the final-base test and generated the integrated commit. Do not clean/rewrite any of these transport records; no more captures. First old-base transport commit `d13ed84831ee7d08969098f3f24d5f2f5ba1ddf9` remains outside main; final commit is `5e048f2...`.
+
+**Main/runtime classification.** Read-only `kaggle kernels status zigomaro/rkb-vk-comments-monitor` returned `KernelWorkerStatus.COMPLETE`, exit 0 (terminal; no duplicate active run). This is not a Live or pipeline acceptance. No Main/Kaggle push/run, provider/controller/credential/Live send, SQL/DB/Dataset write or VK write occurred in this source-only stage.
+
+**Next action.** Continue the existing FIOO-015 runtime acceptance on current canonical main: supported Main caller/session path, one persistent Live Interactions session per eligible post with all result-dependent CLI calls in that session, and one real original → Live evidence-backed decision with actual same-run Dataset/PG/shared-CLI passages/source IDs and final interaction completion/usage readback. Preserve the ≤28-wall/≤1-post-per-source envelope and FQO prefilter. No common-framework admission lease or separate Live quota; FIOO-015 remains IN_PROGRESS until the actual same-turn pipeline result and go-live prerequisites are accepted.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T15:23:50Z — FIOO-015 Stage-B candidate trimmed to packet budget; Main integration remains pending
 
 **Canonical state.** Repository `onedayonemasterpiece/rkb-comment@main`; active Slack root `C0C8RT9JB2P / 1798653918.246599`. Append-only Worklog entry is committed at `79ffa2a02614af067d4cacee8c535c45d4f4bbfc4`; Worklog blob `2aad413a190dbc185ee301cca37e7733972468b1`. No task registry lifecycle transition was made; `RKB-FIOO-015` remains `IN_PROGRESS / RUNTIME_DELIVERY / P0`.
