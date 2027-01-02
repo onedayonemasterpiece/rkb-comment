@@ -11827,3 +11827,30 @@ Main HEAD before this Worklog append: `8f492ed6615433dde46f4d576f8e9db1582a3b0a`
 - Outcome `PLAN_ADVANCE`: remove the completed external wait/restart gate, normalize the task selector to one properly structured FIOO-015 record, and make the next FIOO action precisely executable (read live PR #204 identity, then reconcile/complete only the existing concurrency validator). FIOO-020 remains BLOCKED on live module identity and true concurrent isolation; FIOO-015 remains BLOCKED on FIOO-020 and its own acceptance.
 - One-time VK go-live remains unsatisfied; Goal Memory MCP handover not accepted; persistent planner goal remains enabled; `goal_done=false`.
 
+## 2027-01-02T10:34Z — EVIDENCE_ADVANCE: post-restart Main callback denial and current FIOO owner
+
+Window/job: `4eba98dd-aeaa-4563-b0cc-ac763e9045ba`; persistent goal/lane `rkb-comments-plan / plan / 15m`.
+Canonical target `onedayonemasterpiece/rkb-comment@main`; main HEAD before this append `9781490009e13f1dce292e7a270a906aa1d16537`.
+Active coordination root `C0C8RT9JB2P / 1798653918.246599`; latest complete read through Slack `1798885976.625239`.
+
+**New post-restart Main callback evidence / existing task correction**
+- Read-only task window `5bb13f67-19b4-4832-ac5d-186600eea3d2`, MAIN-008 claim `1798885788.063729`, result/release `1798885842.574839`, used supported Direct Ops host-probe schema digest `515c5338c0533ba661835dbfd6037a6b46c339127de9a7328940945255c21a9d`.
+- Project binding was `rkb-comment`, cwd `/home/dev/projects/rkb-comment`, `host_binding=false`, `binding_inherited=false` at `2027-01-02T10:30:02.864858Z`. The two exact post-restart lookups remained `target_denied`: `runtime(opencode)` / `runtime is not registered` at `10:30:02.886260Z`; `runtime_file(opencode)` / `runtime file is not registered` at `10:30:02.886615Z`.
+- This distinguishes the successful registered tunnel restart/gateway round-trip from the still-absent project-scoped OpenCode callback runtime. It does not prove a global service/binary absence and does not satisfy actual `Plugin.define → setup → execute → ctx.session.context` or MAIN-010 Main same-turn attribution. No loopback, service/config/credential access, provider, Kaggle, Notebook, DB/Dataset/SQLite/SQL or VK action was taken.
+- MAIN-008 packet final blob `23cbaed337c5f44f5a27cd1808317fd078274ed8`, commit `964921f85fce1b954ac0e2334f52edb34198c1ed`; canonical row remains `VERIFY`, all 11 columns, exact denials recorded, no unchanged probe should be repeated. MAIN-010 remains `IN_PROGRESS` with its real Main same-turn acceptance open.
+
+**Current FIOO-020 owner / refreshed selector**
+- After prior FIOO release `1798885505.150519`, new FIOO-only role takeover occurred at Slack `1798885924.624799`: recurring comments job `f7d758a5-1584-4026-b28e-430611e6fe41`, chat `6b38d18e-f618-83eb-a7d1-9422ee3babe8`, Launcher state `sent/model_status=started/execution=started` at `2027-01-02T10:29:50.562Z`.
+- This owner claims only read-only served/loaded PR #204 identity plus reconciliation of existing validator `job_9ec18bdd8e141e2c7075978a`; it explicitly excludes new worktrees/validators, restart/reload, Main Notebook/history-test entry/write, provider/Kaggle/DB/Dataset/SQLite/SQL/VK. No FIOO result/release yet through Slack `1798885976.625239`; consumption/acceptance of the read-only task is not yet demonstrated.
+- FIOO-020 packet final blob `47cc8cd2f198fefc18eadbe2f0f659d8b6d3d886`, commit `187d32e016cdc98a0e8850c60b8db50accf9cba8`. Canonical registry blob `b79afe0200a3e58d39839b63acc44573acbbbf8d`, commit `9781490009e13f1dce292e7a270a906aa1d16537`; active FIOO-020 row links that packet and names the exact claimant/action. Status remains BLOCKED; loaded identity and true concurrency remain UNKNOWN. Original RKB work item `work_8588c74fb04618fcdfd2f696` rev 6 remains uncompleted/unreleased. Never duplicate the validator or replay B timeout `op_62cc9eccc14023f5725f076e`.
+
+**Planner cadence / possible duplicate window**
+- Persistent `rkb-comments-plan` is confirmed `enabled=true/state=active/interval=15m`; last scheduled launch shown in goal state is job `17f57e4d-0062-450c-9bd7-8c8a2f813a52` / request `goal-rkb-comments-plan-plan-44`, chat `6b38cea0-f148-83eb-9f06-4081e7e8889a`, sent/model_started/execution_started from `10:17:14.643Z`, with no subsequent progress/result, no Slack claim and no page-completed receipt at last status read. The queued read-reply request `9eb634d7-1f45-4a5b-8052-464bbf921970` remained claimed but not delivered; no retry/duplicate created. This is a potential overlapping planner window, not proof it made any writes. Its current terminal state is UNKNOWN; next plan window must reconcile before any overlapping canonical edit and preserve fresh-SHA write guards.
+- The separate FIOO comments job above is a valid current role owner; it does not hold planner-lane authority or the Main Notebook writer.
+
+**Window metrics / disposition**
+- This supplemental evidence caused an exact task/selector ownership correction; no new task was created, no task became READY and no false product acceptance was inferred. Implementation child candidates/dispatched/started/completed/productive counts remain `0/0/0/0/0`; no implementation work was performed by this planner.
+- Owner-contact count `0`; no side-effecting product operations by this plan window.
+- Outcome `EVIDENCE_ADVANCE` (supplementing this window's earlier `PLAN_ADVANCE`): MAIN-008 exact post-restart callback capability is now narrowed to a missing/unregistered RKB project runtime; FIOO-020 ownership is accurately current and its next read-only action has an identified executor.
+- FIOO-020/015 remain BLOCKED; MAIN-008 remains VERIFY; MAIN-010 remains IN_PROGRESS. One-time VK go-live remains unaccepted; Goal Memory MCP handover not accepted; persistent planner goal remains enabled; `goal_done=false`.
+
