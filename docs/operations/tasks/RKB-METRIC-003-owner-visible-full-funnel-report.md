@@ -1,3 +1,13 @@
+CURRENT EXECUTION — 2027-01-02T14:02Z — METRIC-003 child started on separate Notebook branch
+
+- Canonical main at this read: `2ca3e546ab47c0f5828408be5e7c736ed923c4a6`; registry dispatch/lifecycle receipt is in the current `IMPLEMENTATION_TASKS.md` row.
+- Child job `e37c4ce3-fc55-4b1e-9267-7a0f6fd1ab18`, request `rkb-metric003-owner-funnel-20270102T1400Z-r1`, chat `6b3902d5-6cd4-83eb-8781-ffd5a547ca00`; model started `2027-01-02T13:59:59.088Z`.
+- Child posted `[CHANGE START RKB-METRIC-003]` and confirms its independent task handoff `handoff:src_3e5e7af29a7484acbdf07fec`, clean, base `d2911bf08f11e11076dd4b4154fa3318d89a03bc`. It has confirmed fresh main `13c6aa7200f7ed4cc0b46abc963ab0c710fa38dd` is two docs-only commits ahead. Refresh only this handoff before editing.
+- FIOO-020's work item `work_8588c74fb04618fcdfd2f696` remains untouched in its own physical checkout. METRIC-003 may make its own Notebook change on this independent branch; no same-path reservation transfers across checkouts. Merge conflicts are normal PR integration, with no separate integration task.
+- This child must not start Kaggle/Main push/run; same-run report/receipt/audit readback remains final acceptance. No source/test write, test, PR or merge is reported yet.
+
+---
+
 ## CURRENT CORRECTION — 2027-01-02T13:56Z — independent Notebook branch may proceed; no global path lock
 
 This supersedes only the old `single Main Notebook writer` / `serialize behind FIOO-020` wording in this packet and registry. It does not take over, release or enter FIOO-020's physical work item.
