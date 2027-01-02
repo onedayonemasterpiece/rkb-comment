@@ -7506,3 +7506,62 @@ Three exact-related task-goal jobs reached `status=sent / model_status=done / ex
 ### Persistence and non-interference
 
 - This worklog entry is appended only; preceding content is preserved byte-for-byte. The issue ledger receives only the new material SIG-018 counter update; README remains unchanged. No task-executor prompt, Goal metadata, parent Goal/role/schedule, product registry/packet/plan, code/test/PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure mutation was performed. The task-executor Goal remains enabled, so the review Goal remains open; `goal_done=false`.
+
+
+## Review-window addendum — 2027-01-02T10:28:50.078Z — four terminal windows UNVERIFIED; H2 unchanged
+
+### Scope, Goal and canonical readbacks
+
+- Review Launcher job: `ce5115f5-f742-4d78-bd84-66d65c586652`; `chatgpt_report(status="started")` accepted.
+- Target Goal readback: ID `rkb-comments-tasks`, state `active`, `enabled=true`, lane `tasks`, interval **8 minutes**, device `desktop`, run_count **469**, last_job_id `b39495c3-fcea-424c-aa1f-72e4f57b6b02`, last_started_at / updated_at `2027-01-02T10:16:40.609Z`, next_launch_at `2027-01-02T10:24:40.609Z`, done_at=null. Persisted prompt length **27,974 characters**, matching the prior recorded length; prompt revision hash is not exposed and remains UNKNOWN. No prompt or Goal metadata was changed.
+- Activity source: `chatgpt_activity_log(window_minutes=180, limit=300)`, observed `2027-01-02T10:28:50.078Z`, bounds `07:28:50.078Z–10:28:50.078Z`. Exactly **14** timeline records had `related_id=rkb-comments-tasks`; unrelated fleet rows were excluded.
+- Canonical `main` was first read at HEAD `b4ed33d1cba7da3bd8e1759507bf4cd14c0e6bc7` / registry blob `eba39c5b07cee79ba99df25770598439460e67d2`. Before writing, a refresh detected a newer current-main commit: HEAD `9816811094ada410fa9826177f18a44e3a5f4513` (2027-01-02T10:31:11Z, `docs: record FIOO post-restart planning advance`) and registry blob `0be8b6907869e664542138a8f5b350f88ddb9b42`. The current-graph assessment below uses the refreshed HEAD. `PRODUCT_COMPLETION_PLAN.md` blob: `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`.
+
+### Newly terminal task-goal windows
+
+Four previously incomplete or newly observed records reached `status=sent / model_status=done / execution=done` after the prior review watermark. Exact Launcher fields (UTC):
+
+| Job ID | scheduled_at | created_at | claimed_at | reported_at | model start | model finish | model_work_ms |
+|---|---|---|---|---|---|---|---:|
+| `b80495a8-4602-4594-8f3f-348a731e5e89` | 09:20:32.419Z | 09:13:07.884Z | 09:13:17.977Z | 09:41:52.541Z | 09:41:56.483Z | 09:57:42.064Z | 945,581 |
+| `937b3155-9cbe-4280-8a3b-5a94a6a2726a` | 09:49:52.541Z | 09:42:20.076Z | 09:43:59.901Z | 09:50:24.815Z | 09:50:24.815Z | 09:59:39.484Z | 554,669 |
+| `c4d50e8d-c4cd-47d1-b903-7e9ef6fcdd55` | 09:58:24.815Z | 09:50:27.568Z | 09:50:32.596Z | 09:58:57.482Z | 09:59:03.652Z | 10:07:55.484Z | 531,832 |
+| `9bbbce03-023e-43a9-be1f-58b813379dd4` | 10:06:57.482Z | 09:59:29.738Z | 09:59:59.607Z | 10:07:38.471Z | 10:07:44.247Z | 10:12:13.971Z | 269,724 |
+
+`reported_at` is preserved as the Launcher field; it is not represented as an exact delivery timestamp. `delivered_at` is not exposed and remains UNKNOWN. The explicit `model_work_ms` values above are used; elapsed time and scheduled interval are not substituted.
+
+- Cross-match against refreshed current-main `IMPLEMENTATION_TASKS.md` blob `0be8b6907869e664542138a8f5b350f88ddb9b42`: none of the four exact job IDs occurs in the registry.
+- Authorized incremental Slack read: channel `C0C8RT9JB2P`, root `1798468236.395289`, `oldest=1798827683.931469`, limit 1000. Returned only the root; `has_more=false`, empty cursor, read marker unchanged at `1798827683.931469`. No new task-specific claim/result was available. No alternate root was read.
+- For all four jobs, target task ID, before/after task status, selected and parked candidates, canonical artifact/commit/blob, test/operation/receipt, and dependency/downstream effect are UNKNOWN in the permitted sources. Their Launcher note is delivery metadata, not a task result. Classify **UNVERIFIED**. Do not infer the executor did no private work.
+
+### Incomplete records — excluded from scoring
+
+- `5bb13f67-19b4-4832-ac5d-186600eea3d2`: scheduled `10:15:38.471Z`; created `10:08:34.965Z`; claimed `10:09:00.688Z`; reported `10:16:40.609Z`; model started `10:16:49.375Z`; model finish UNKNOWN; activity snapshot showed model_work_ms `720703`, state `sent / started / execution=started`. **INCOMPLETE** at this observation; the accumulated value is not a terminal duration. No polling.
+- `b39495c3-fcea-424c-aa1f-72e4f57b6b02`: scheduled `10:24:40.609Z`; created `10:17:38.865Z`; claimed `10:28:07.365Z`; no report/model-start/model-finish timestamp; `claimed / execution=not_started`. **INCOMPLETE**. No polling.
+- Other older exact-related rows are not rescored in this increment. The four terminal jobs above are the only newly completed reviewable windows in this review interval.
+
+### Outcome metrics and task graph
+
+- Newly completed reviewable windows: **4**; PRODUCT_ADVANCE=0, EVIDENCE_ADVANCE=0, STATUS_ONLY=0, WAIT_ONLY=0, HANDOFF_ONLY=0, UNVERIFIED=4, INCOMPLETE=0.
+- Substantive window share = `(0+0)/4 = 0/4`; value-bearing delivery = `0/4`; evidence completeness = `0/4`. No product/task-graph movement is attributable in the permitted sources. These are attribution metrics, not proof of no work. Waste behaviours and safety/overlap guardrails remain UNKNOWN for these jobs; review overhead and any displacement of task execution remain UNKNOWN.
+- Current graph facts from refreshed main: `RKB-FIOO-020=BLOCKED`; its previously active external job `211b87af-5efe-4e9e-bb10-668523067be2` is terminal (finished `2027-01-02T10:06:40.350Z`) and registered tunnel restart `op_3a582a37dcf7736e7d5b1d7e` plus gateway round-trip passed. However active manifest/bridge identity remains old, loaded process identity is `not_observable`, installed/served inventory is UNKNOWN, and two-work_id concurrency proof remains outstanding under existing owned work items. Original RKB work item `work_8588c74fb04618fcdfd2f696` is still uncompleted/unreleased and reserves the Main Notebook/history-test delivery. `RKB-FIOO-015=BLOCKED` behind FIOO-020; `RKB-FIOO-010=DRAFT`; `RKB-MAIN-010=IN_PROGRESS` under the separately owned Global Driver/runtime acceptance path; `RKB-FIOO-021/022=DONE`; `RKB-INT-001=SUPERSEDED`. This graph is not attributed to the four reviewed jobs and does not prove a candidate was executable at their decision times.
+- The apparent P0 roots are still gated by an active/reserved owner work item, unverified live runtime identity or an existing Global Driver Main acceptance path; the DRAFT task is not proven immediately executable from this evidence. No candidate can be certified as passing both same-time ownership and immediate-executability at a decision point in these four windows. Current graph context is not retroactively substituted for historical candidate snapshots.
+
+### H1 / H2 and systemic signals
+
+- **H2 / ORG-002 owner-proposed selection hypothesis:** initial assessment remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The requested historical windows `881530ec-e876-49fb-ba12-84b5d3621498` and `5ae233d4-61a2-4208-9016-8a378771e606` remain reconciled in earlier entries and are not rescored. The four new UNVERIFIED windows add no decision-point exposure: attributable decision observations remain **97**, qualifying paired-candidate points **0/3**, demonstrably skipped higher-contribution executable roots **0**, verified product dependency gates removed **0**, downstream tasks newly READY **0**. Original ORG-002's formal three-point experiment remains separately RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3). No Pareto/value-density prompt edit.
+- **H1 / ORG-001:** no new already-running-runtime + executable-sibling + same-window-pivot exposure or counterexample. The supplied instruction says PENDING while the existing issue ledger records APPLIED / RETAINED 3/3; this source conflict remains unresolved. No H1 edit/reversion.
+- **SIG-018:** permitted-surface attribution advances from 56/85 to **56/89** (four more terminal records, no task-specific claim/result/canonical registry match). Root cause remains UNKNOWN among execution-side result omission, Slack routing/dynamic-root divergence, and the review's permitted evidence-surface limit. This does not establish an executor-instruction defect.
+- **SIG-020:** the four newly terminal records provide **4/4** additional distinct scheduled-at model-start/model-finish exposures after the prior mixed delivery sample. This is a recovery signal, not resolution; earlier expired and needs_review rows remain unresolved. Exact delivery timestamps and root cause remain UNKNOWN. No retries/polls.
+- Guardrails: this review performed no product-task claim/dispatch/acceptance/status mutation; no runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential, PR, source or test side effect; no parent Goal change; no coordination infrastructure. The permitted review-ledger updates are the only writes.
+
+### Single intervention path: TEST
+
+Leave `rkb-comments-tasks.goal_prompt` and all Goal metadata unchanged. Continue exact-job-to-permitted-thread-to-current-main cross-matching on naturally terminal windows. The next H2 deciding observation must include a timestamped selection snapshot with at least two materially different candidates both passing contemporaneous ownership and immediate-executability, selected-versus-parked actions, and a later canonical readback of actual prerequisite removal/downstream READY effect. For SIG-018 distinguish execution-side closeout from routing or evidence-surface limitations before any instruction edit. For SIG-020 observe naturally occurring distinct scheduled records; do not poll, retry or requeue uncertain jobs.
+
+### Persistence
+
+- Previous review text was preserved byte-for-byte; README charter unchanged.
+- Issue ledger append/readback completed first: blob `b04ecb4dba1d0d7375f499df24b6cd04c09d2f12`, commit `599c00b5b68666cd8968bbd748604d96a60216e1`.
+- This worklog append is the final review-file write in this window. Its resulting blob SHA and final main commit SHA are returned by the following update/readback and are reported with the completed review.
+- Task Goal remains enabled; review Goal remains open; `goal_done=false`.
