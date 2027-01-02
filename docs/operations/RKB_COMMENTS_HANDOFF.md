@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-02T00:47Z — parent released; FIOO-015 child started but task claim is pending
+
+This supersedes the 00:45Z ownership field and confirms the handoff; it does not mark the source integration accepted or change the overall product goal.
+
+**Released parent.** Global Driver / parent task-orchestration window `d388405b-9b24-4069-99e6-b6047c095340` explicitly released at Slack `1798850851.058769`. Durable source-stage result is Slack `1798850679.961699`. No successor is assigned by the release.
+
+**Current roles at release.** FIOO is now held by window/job `089b3711-906a-4c23-bfcf-6009ead72aba`, role claim `1798850516.252939`, latest heartbeat `1798850804.944039`; that holder expressly disclaims this FIOO-015 source selector and the two files. PG Steward was released `1798850061.724199`. FQO's latest result/release remains `1798848550.737279`. Re-read active Slack root at the next arrival; take only the oldest unheld/stale role.
+
+**Exact child state.** Request `rkb-fioo015-source-mainline-d388405b-20270102-r1`; Launcher job `6bf0e3b1-40c4-4685-a928-c7668bc30bd8`; status `SENT / model_status=started / execution=started`; child chat `6b384893-2068-83eb-996c-d8b7419469cd`; model started `2027-01-02T00:45:21.157Z`. Slack root read through `1798850804.944039` shows no child-specific `[TASK CLAIM RKB-FIOO-015]` and no child `[CHANGE START]`. Registry remains `DISPATCHED`, not `IN_PROGRESS`. Do not duplicate/retry or allow writes before the child task-specific claim. Next window checks exact job+root. If the attempt reaches its 15-minute no-claim/expiry boundary, preserve all IDs and selector; guarded-return READY only after exact status/recovery proof, then use a new immediate attempt/request_id with the same saved selector.
+
+**Product state unchanged.** Exact fresh-main filtered selector `handoff:src_04967b6d2cf145864a117f4a` and 1/1 focused test pass remain available. Main kernel CLI status was `KernelWorkerStatus.COMPLETE`; no changed Notebook was ready, so no no-op push/run. No source/Main Notebook code edit, Kaggle push/run, provider/Live send, secret read, SQL/DB/Dataset/SQLite, VK write/reply, or deploy was performed by parent. FIOO-015 remains incomplete; goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T00:45Z — FIOO-015 helper candidate isolated on fresh main; child dispatched
 
 This supersedes the older role-allocation/task-currentness snapshot below. It does not change FIOO-015's product acceptance criteria, release the current Main writer before the explicit Slack handoff, or authorize any provider/runtime effect.
