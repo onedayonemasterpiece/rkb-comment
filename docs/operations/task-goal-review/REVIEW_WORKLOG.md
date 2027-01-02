@@ -7277,3 +7277,8 @@ Creation / claim times from the same exact-related Launcher rows: `3a7b` created
 ### Persistence and non-interference
 
 - This entry is append-only. Current `main` registry and Product Completion Plan were read only; relevant task packets were read only. Only review records are being updated. No task-executor prompt/metadata or parent Goal/role/schedule, product registry/packet, product code/test, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credential or coordination-infrastructure state was mutated by this review. The task-executor Goal remains active/enabled, so this review Goal remains open and `goal_done=false`.
+
+
+### Append-only correction — Launcher job identifier
+
+The preceding `03:06:29Z` addendum's first table row contains a transcription error in the abbreviated `3a7b` job UUID. The correct exact Launcher job ID, confirmed by a fresh exact-related activity-log read at `2027-01-02T03:07:48.476Z`, is **`3a7b492f-1dfe-47b6-8e04-6bdef6097365`** (not the malformed UUID printed in that table). Its schedule, creation/claim, model-start/finish, timing, task ID, packet evidence and EVIDENCE_ADVANCE classification remain unchanged. No other entry content is amended.
