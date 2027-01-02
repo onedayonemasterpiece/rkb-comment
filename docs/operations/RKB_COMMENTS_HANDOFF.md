@@ -1,3 +1,25 @@
+CURRENT OVERRIDE — 2027-01-02 — native parallel dispatch and exact Notebook resource scope
+
+This supersedes only older interpretations that count multiple Launcher jobs as concurrent or require FIOO-010 to wait for all FIOO-020 acceptance before any disjoint work. It does not release an active work item, waive the one-writer rule for an overlapping file, or change product acceptance.
+
+**Execution model**
+- ChatGPT Task Launcher uses a serial Chrome-local queue. Several `chatgpt_start` calls can enqueue tasks, but they do not establish simultaneous model execution.
+- For genuine concurrent implementation of independent tasks, use asynchronous native DevCoveer `start_task` once per child with exact `project="rkb-comment"`, `access="write"`, and provider omitted (OpenCode default). Each child must have its own native thread UUID, bound `work_id` and `managed_worktree`; start independent children without waiting for the previous child to finish. Do not select native Codex without explicit owner authorization.
+- Use ChatGPT Launcher for serial tasks or when native concurrent execution is unavailable. Report queued/claimed Launcher work separately; never count it as parallel model work.
+
+**FIOO-020 exact resource reservation**
+- Current task-bound work item `work_8588c74fb04618fcdfd2f696` is active, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`.
+- Its authorized write set is exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. It does not own the whole repository, all Main runtime work, other tests, helper modules, or disjoint tasks.
+- FIOO-020's product status is BLOCKED / unverified, and its four delivery criteria remain unverified; its task-bound work item remains active and must not be silently released or duplicated. Its reservation blocks only the two exact paths above while active.
+
+**FIOO-010 ordering**
+- FIOO-010's final Main Notebook change cannot overlap FIOO-020's Notebook write. The same-path reservation is legitimate and remains in force until the exact FIOO-020 work item is completed and released with readback.
+- Do not turn that file reservation into a project-wide or whole-task lock. FIOO-010 may perform genuinely disjoint source/test preparation and establish its own fresh-main task workspace without waiting for FIOO-020 product acceptance. FIOO-020 installed-runtime/two-work_id checks are not a product dependency of Gemini; they are relevant only when the chosen native execution route itself requires that control-plane capability to be verified.
+- Keep FIOO-010 DRAFT until its own exact fresh-main task workspace and canonical task-index row are verified. Preserve its old dirty Source Handoff; never enter, reset, clean or re-key it. Its final Main Notebook integration waits only for release of the overlapping FIOO-020 resource, not for unrelated FIOO-020 criteria.
+- No ownership transfer, worktree release, Notebook edit, provider send, Kaggle action or product acceptance is implied by this correction.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T11:59Z — FIOO-019 packet readiness contradiction reconciled; resource-scoped execution remains authoritative
 
 This supersedes only the stale FIOO-019 packet sentence that called FIOO-010 READY and reserved it behind the historical child job dd8855bc-a06a-47cb-bf69-152339ea7e3e. It does not change task-registry lifecycle, product acceptance, role ownership, Notebook/resource reservations or the 2027-01-02T11:43Z resource-scoped concurrency rule above this work.
