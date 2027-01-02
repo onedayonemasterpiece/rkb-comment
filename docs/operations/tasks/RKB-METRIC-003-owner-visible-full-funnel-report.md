@@ -35,7 +35,7 @@ This supersedes only the old `single Main Notebook writer` / `serialize behind F
 **Task ID:** `RKB-METRIC-003`  
 **Problem Key:** `metrics.owner-visible.full-funnel-health-report`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `READY` — report scope/helper/fixture are pinned; the Notebook implementation can proceed in an independent task-owned branch. Only the shared live-kernel run/readback remains a separate effect.  
+**Status:** `BLOCKED` — Notebook caller and offline integration regression are implemented in PR #28 at exact HEAD `904c91ab4b9c0a40209da663eb04de8a5f667e8b`; focused tests pass. Repository merge guard requires a real GitHub check-run on that exact PR head, but no workflow/check-run is currently available. Same-run Kaggle/Main output readback also remains a separate later acceptance step.  
 **Role sponsor:** Global Driver; FQO reviews denominator/quality semantics.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **Target:** Main Kaggle kernel `154177798`; use existing `run-receipt.json`, `triage-audit.json`, run history, outbox and checkpoint metadata.
