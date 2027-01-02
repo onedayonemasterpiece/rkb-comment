@@ -1,3 +1,35 @@
+CURRENT OVERRIDE — 2027-01-02T11:43Z — resource-scoped concurrency replaces global writer lock
+
+This supersedes the 2027-01-02T10:58Z planner rule "Only one canonical writer at a time" and any interpretation that planner/task windows must otherwise be read-only. It does NOT change product acceptance, task ownership, safety/cost controls or the one-writer rule for genuinely overlapping resources.
+
+**Canonical change**
+- Repository: `onedayonemasterpiece/rkb-comment@main`.
+- Root `AGENTS.md` changed in commit `66a4e102067daec628cbc71ab091fd90a0348a01`; new blob `ea7f23b74c71db2ef633f65ff82f2c3503d45e31`.
+- The new root rule defines resource-scoped concurrency: independent tasks use independent task-owned workspaces; only same-file/branch/Notebook/kernel/non-idempotent-target overlap serializes. The single task registry remains on main and uses exact-blob-SHA CAS; a conflict requires refreshing and reapplying only the task's own row delta. Handoff/Worklog writes serialize only per file, never blocking disjoint implementation work.
+- Task-owned integration is authorized: each implementation executor tests its exact candidate SHA, pushes only its own branch, creates/reuses a SHA-pinned PR, waits for required checks on the exact head, merges its own accepted PR under repository policy, and verifies that tested SHA in origin/main. Native managed worktrees use `managed_worktree mode=remote_finish` after merge. Launcher Source Handoffs use their own exact-SHA ancestry/readback before safe cleanup. No global integrator, no unrelated PR merge, no force-push or deployment.
+
+**Persistent goal instructions updated and read back**
+- `rkb-comments-plan`: still enabled, one `plan` lane, 15-minute interval. Updated at `2027-01-02T11:40:57.117Z`; prompt length 27,583. The global plan-writer restriction is removed. Independent planner/executor windows may proceed concurrently in task-owned workspaces; only actual path/resource collisions serialize. The plan work-batch remains up to three independent implementation children.
+- `rkb-comments-tasks`: still enabled, one `tasks` lane, 8-minute interval. Updated at `2027-01-02T11:42:13.676Z`; prompt length 27,970. It now selects up to three independent actionable tasks per window and permits up to three resource-disjoint implementation dispatches, each with its own request ID, task-keyed Source Handoff, registry CAS, Slack claim and exact job/chat evidence. Each child owns its branch, focused tests, SHA-pinned PR, exact-head checks, own merge and verified cleanup. Claims are per task and per scope.
+
+**Launcher prompt-consumption UNKNOWNs — preserve, do not duplicate**
+- Task-lane next job `285634f2-f4c2-4908-a692-3f28f919e228`, request `goal-rkb-comments-tasks-tasks-475`, remains `claimed / execution=not_started`, scheduled `2027-01-02T11:44:00.220Z`. It was preloaded before the prompt update; whether its stored payload contains the new prompt is UNKNOWN. Do not retry, cancel or duplicate it; its successor must verify effective prompt consumption.
+- Planner next job `d4b38227-9a73-4d8c-ab0d-3e72b6d8c66a`, request `goal-rkb-comments-plan-plan-49`, remains `claimed / execution=not_started`, scheduled `2027-01-02T11:51:38.853Z`. It was also preloaded before the prompt update; prompt consumption is UNKNOWN. Preserve the same job/request and verify through the next successor; do not duplicate/cancel.
+
+**Workspace identity and concurrency boundary**
+- ChatGPT Launcher executor: stable task-keyed Source Handoff, with unique `request_id` for delivery idempotency; never substitute a Launcher ID for a native `task_ref`.
+- Native DevCoveer executor: native thread UUID plus bound `work_id`, one managed worktree per task; use the PR #205 exact-head merge/check/remote_finish lifecycle.
+- The two identities/routes must not be cross-mapped. Never share a workspace or branch between tasks.
+- PR #205 makes safe native-worktree integration available but does not prove a measured throughput of 32 worktrees. Actual simultaneous productive overlap remains to be measured; do not infer it from the configured ceiling or number of queued jobs.
+
+**Product state unchanged**
+- No task readiness, dependency, role/resource ownership, Notebook/kernel, provider, Kaggle, DB/Dataset/SQLite/SQL or VK state changed in this planning correction.
+- Preserve the existing Main work item `work_8588c74fb04618fcdfd2f696`, FIOO-020 acceptance boundary and all saved dirty/unknown workspaces. This update does not release them or authorize overlapping edits.
+- Next windows must verify that the updated prompts are actually consumed, then measure concurrent task overlap and accepted merges. No-READY remains a task-registry fact to re-evaluate from fresh main; do not invent readiness from this prompt edit.
+- Owner-contact count: 0. Planner/product goal completion: false; keep both goals enabled.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T11:33Z — origin/main tracking ref refreshed; Planner result pinned
 
 This supersedes only the prior coordination watermark and Planner window-close receipt. It does not change product acceptance, task readiness, dependency state, implementation ownership or any external runtime/workspace reservation.
