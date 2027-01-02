@@ -626,3 +626,22 @@ At `2027-01-02T03:09:12.584837Z`, typed `worktree_list(work_id=work_a7a789558e7d
 
 
 **Append-only Worklog pointer — 2027-01-02T03:18Z.** Full window trace is recorded in root `RKB_COMMENTS_WORKLOG.md`, append commit `c74fef776014acb34bbaf424552fe905d230aa07`, resulting blob `3ea34306a9ee584330e46870a01b52626696a3e8`; readback verified. This packet remains the task-local evidence source; the Worklog is its chronological cross-reference.
+
+
+## RKB-OPS-002 scoped origin/main freshness refresh — 2027-01-02T09:20Z — recurring window 1036d332
+
+**Selection / ownership.** Recurring comments Launcher job/window `1036d332-5f43-4f29-9a30-44a18694f91f`; exact task-only claim Slack `1798881571.009689`; [CHANGE START] Slack `1798881645.409109`. The current active root is `C0C8RT9JB2P / 1798653918.246599`. This was a bounded continuation of the existing RKB-OPS-002 non-checkout-changing `origin/main` freshness sub-scope. It did not take, release, or transfer any product role.
+
+**New discriminator.** DevCoveer `project_probe(remote_head, remote=origin, branch=main)` at `2027-01-02T09:19:17.237178Z` verified GitHub remote `origin/main=e4e9921fdfa08c45cd39731cbe902c98e49681e9`; local `refs/remotes/origin/main=d8c9591bd2394949ead1f3df70183da889e775c2`; `same_as_local_tracking=false`. The previous accepted refresh at `2027-01-02T00:16:02.647796Z` had matched at `f50155aafb2225dcca9f9fec93dcb8f3ff9ddccd`; this was new upstream movement, not an inventory repeat.
+
+**Action / exact receipt.** Existing typed DevCoveer action `project_action(git_fetch, remote=origin, branch=main)` returned `status=ok`, `operation_id=op_4b41f5a0ea0a0f816d4abbc6`, fetched SHA `e4e9921fdfa08c45cd39731cbe902c98e49681e9`, `checkout_updated=false`, `replayed=false`. An initial client-side schema validation rejected an unnecessary `request_key` field before any action execution; the corrected supported schema call above ran once. No checkout fast-forward or source/worktree action was attempted.
+
+**Immediate exact readback.** DevCoveer `project_probe` at `2027-01-02T09:20:19.891107Z` returned:
+- Verified GitHub remote `origin/main=e4e9921fdfa08c45cd39731cbe902c98e49681e9`.
+- Local tracking ref `refs/remotes/origin/main=e4e9921fdfa08c45cd39731cbe902c98e49681e9`; `same_as_local_tracking=true`.
+- Physical root checkout still branch `main`, HEAD `a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`; tracked workspace digest remains `1b88fb5a74700874896b6b0ba4988c9ad2e6cd4148fe800265e8a057841b9451`; staged and unstaged tracked paths empty.
+- The root probe still reports 184 untracked paths and `scan_complete=false`, `clean=null`; all untracked runtime artifacts remain preserved. The incomplete scan is not evidence that the workspace is clean or safe to synchronize.
+
+**Disposition / effects.** This advances only the bounded origin/tracking freshness sub-scope; it does not resolve OPS-002's outstanding global task→workspace owner mapping. Keep `RKB-OPS-002=IN_PROGRESS`; do not update lifecycle status. Exact effects: fetched one remote tracking ref; physical checkout updated=false; no fast-forward, branch switch, PR/ref mutation, worktree entry/reconcile/cleanup, source/test/Notebook edits, tests, child dispatch, Kaggle push/run, provider/controller/credential/secret request, SQL/DB/Dataset/SQLite access, VK action, deployment or publication. Preserve all prior refs, handoffs, untracked files and UNKNOWN owners.
+
+**Next action.** Resume OPS-002 only when a current task packet supplies another genuinely unresolved exact `work_id` or supported API evidence exposes a scoped path→owner/task_ref mapping. Do not repeat broad inventory, infer physical absence from incomplete lists, clean any handoff, or fast-forward this dirty root checkout.
