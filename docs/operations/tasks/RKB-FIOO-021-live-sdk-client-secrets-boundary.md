@@ -1,3 +1,20 @@
+## CURRENT OVERRIDE — 2027-01-02T03:33Z — PR #23 merged; missing-SDK fail-closed test remains
+
+This supersedes the 03:14Z child-in-progress lifecycle snapshot only. The first implementation child completed and released; the merged source is present on main. The task remains open because the exact offline regression does not exercise the unavailable-modern-SDK/non-callable-constructor branch required by the current task contract.
+
+**Canonical delivery evidence**
+- Repository `onedayonemasterpiece/rkb-comment@main`; merge/current HEAD at this read: `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b` (current main has since advanced through documentation/control-plane commits; re-fetch no-ref main before the next write).
+- First child job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`, request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`, chat `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c`; model finished `2027-01-02T03:26:57.009Z`. Child CHANGE RESULT Slack `1798860410.947679`; explicit TASK RELEASE `1798860412.479409`.
+- Branch commit `bea25a020ca81fbe1602528ee696ff36671d261c`; PR #23 merged at `2027-01-02T03:24:56Z`, merge commit `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`. Exact main blobs: `google_ai/client.py` `1513ad564752cdcfa4d44645dce4f96bc3017ac6`; `tests/test_google_ai_live_sdk_client.py` `dac0ae142102453ed8ece3d06facc3b8f312be1f`. Both equal the tested branch blobs; only these two paths changed.
+- Focused command `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`: candidate operation `op_c7b48d8f434118a087b9d21e`, exit 0 / 1 passed / 0.48s; exact PR-head operation `op_8062ea94ae1dd8bdef303f97`, exit 0 / 1 passed / 0.22s. Broader suite operation `op_c8e49fce3174465b3068cb08`, exit 0 / 51 passed / 2 skipped. No merged-main rerun was performed; exact merged-main blobs match the tested PR head.
+- The merged regression proves successful fake construction and missing-key-before-construction. It does **not** exercise `self.genai_new is None` or a non-callable `Client`, although the production helper has a fail-closed branch for those cases. The packet's current contract requires an explicit fake-backed unavailable-SDK/constructor negative case; do not waive it.
+
+**Next attempt — same stable task / same Problem Key**
+- Previous child and selector `handoff:src_bd2b6256fd9914a07bfd3b5b` are released/clean; no remaining writer.
+- Return task to READY for one narrow follow-up. New attempt request key: `rkb-fioo021-sdk-constructor-negative-test-20270102T0332Z-e9210a39-r2`. Stage a fresh clean Source Handoff from the latest default main with stable task key `RKB-FIOO-021`; do not reuse the previous selector.
+- New child may edit only `tests/test_google_ai_live_sdk_client.py`; production `google_ai/client.py` is already merged and must remain unchanged. Add fake-backed assertions for absent modern SDK and/or non-callable `Client`, proving fail-closed behavior before construction/provider interaction. Exact focused pytest must pass. No real credentials/provider call, no Live session, no Notebook/Main/Kaggle/DB/Dataset/SQL/VK work.
+- After test commit/PR merge, compare exact merged-main test blob to the tested candidate; carry forward the passing receipt only if the relevant test/source/dependency closure is byte-identical. Then mark FIOO-021 DONE and unblock FIOO-015's separate runtime task. FIOO-015 runtime acceptance remains unsatisfied now.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:14Z — child claim + CHANGE START verified; FIOO-021 IN_PROGRESS
 
 This supersedes only the 03:10Z model-start-without-claim state. The exact implementation child has consumed the task and owns its two-file scope in the sole authorized handoff. This does not claim implementation completion.
