@@ -623,3 +623,6 @@ At `2027-01-02T03:09:12.584837Z`, typed `worktree_list(work_id=work_a7a789558e7d
 **Execution accounting.** Class C bounded decision investigation. Product source/test paths changed: 0; code diff: none; tests: 0; child Launcher dispatches: 0; Kaggle push/run/readback: 0; provider/controller/credential/secret calls: 0; SQL/DB/Dataset/SQLite access: 0; VK actions: 0; branch/PR/ref mutation or cleanup: 0. No implementation/runtime acceptance is claimed.
 
 **Next action.** Use the exact `worktree_list(work_id)` + guarded `managed_worktree(mode=status, task_ref=work_id)` route only for another independently evidenced unresolved work ID in a current task packet. The historical inventory's only other known records are already dispositioned, completed, or active under another writer/role; do not query or take over those records. Do not repeat broad inventories or infer physical absence from this task-specific `not_found`.
+
+
+**Append-only Worklog pointer — 2027-01-02T03:18Z.** Full window trace is recorded in root `RKB_COMMENTS_WORKLOG.md`, append commit `c74fef776014acb34bbaf424552fe905d230aa07`, resulting blob `3ea34306a9ee584330e46870a01b52626696a3e8`; readback verified. This packet remains the task-local evidence source; the Worklog is its chronological cross-reference.
