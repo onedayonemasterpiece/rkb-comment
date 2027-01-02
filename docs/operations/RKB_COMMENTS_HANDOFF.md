@@ -1,3 +1,32 @@
+## CURRENT OVERRIDE — 2027-01-02T02:41Z — FIOO-020 child delivered and model-started; task claim not yet evidenced
+
+This supersedes only the 02:40Z child-local-claim state. It preserves all earlier evidence, dirty selectors, attempt IDs, dependency links, acceptance criteria and one-time go-live condition.
+
+**Canonical and coordination**
+- Target: onedayonemasterpiece/rkb-comment@main. Latest main commit observed before this Handoff update: 04f67a60e128026df4b60cb17ff824f05ec739aa (2027-01-02T02:41:13Z); registry blob ce48d31b8fd67a65411447ca6bd58dbbaf4b3dfe; FIOO-020 packet blob 6370d7b4935a8076482dee38a44f553e8eddba48.
+- Active Slack root: C0C8RT9JB2P / 1798653918.246599. Latest full root read: 752 messages, has_more=false, watermark 1798857637.385229. Reread this same root next window; do not use archived roots.
+- Planner window/job: 2028a07d-d2be-4a34-8ae6-019c786c6a48; owner contact count 0; no project implementation role was taken.
+
+**PLAN_ADVANCE — false blocker removed and canonical task graph cleaned**
+- FIOO-020 mainline defect is grounded in Main Notebook blob 0d8213027c959ade7d418bfd50beb0c1b89df5b8: generic nonzero OpenCode exit records inference_error and raises without advancing the candidate cursor; catalogue refresh resets in-memory rotation; historical raw/grouped attempts are persisted to terminal Portfolio.runs.metrics_json but not consumed cumulatively on restored runs. Main /62: 28/28 post requests selected Crux Alpha and ended inference_error, with 0 native post-originated RKB calls. Billing/acceptance disposition for generic errors remains UNKNOWN; do not retry/fallback same post.
+- The previous migration-first gate was false for starting the existing task: task work_id work_8588c74fb04618fcdfd2f696 has an active, clean managed worktree. Guarded status op_4e2fdba39adf60df1eeaa08e verified branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, path /home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696, HEAD/base ec405490f6459f2c4c757afde2d2d0ce1f6410b4. Direct Ops run_tool/text_edit/write_text/git_fetch accept this work_id. The stale/dirty root checkout is not the work area. Legacy selectors src_4a835f967bbf83bd39ce0435 and src_7533adc9bf460ac86203887f remain untouched; uncertain or failed migration operations remain unreplayed.
+- Canonical registry commit f73c205581fa6d7ff3a616946fffd2730ec08e62 marked the duplicate legacy FIOO-020 row SUPERSEDED and removed its misleading BLOCKED state; canonical row is the only active task identity. Current registry status is DISPATCHED. No Product Completion Plan graph update was justified.
+
+**Exact child lifecycle**
+- Atomic intent request_id rkb-fioo020-model-pool-20270102T0435EET-r1, Launcher job 8e0b4602-26bc-4413-b2f0-f550067511f9, desktop/Маяк. Exact status: SENT, model_status=started, execution=started, model start 2027-01-02T02:39:52.483Z, chat_id 6b386371-14b0-83eb-828b-60bd591ccf05. Child's first report says it is verifying the managed worktree and current no-ref main packet, then will work only in the two allowed files.
+- This is delivery/model start, not yet proof that RKB-FIOO-020 implementation task has been claimed. No task-specific [TASK CLAIM RKB-FIOO-020] or [CHANGE START] was present in the complete root read through 1798857637.385229. Keep task status DISPATCHED, preserve one job/request, and do not duplicate. Promote to IN_PROGRESS only after exact child claim + CHANGE START.
+- Global Driver role remains separately held by job 3547174b-5443-4c56-b842-460f81edfccf (Slack claim 1798856350.543449). Its task-only claim at 1798857571.981529 is read-only verification of the legacy task-keyed selector src_4a835f967bbf83bd39ce0435; no selector mutation/Main push/run is allowed there. Implementation child must not enter that selector or the other legacy selector. PG Steward latest result 1798857098.209299; FIOO latest explicit release 1798855846.242319; FQO last known evidence 1798851658.771179 remains stale/UNKNOWN; roles must be re-audited next window.
+
+**Executor scope and acceptance**
+- Existing work_id work_8588c74fb04618fcdfd2f696 only; only notebooks/main/rkb-vk-comments-monitor.ipynb and tests/test_rkb_opencode_model_pool_history.py. Every Direct Ops action must carry work_id and exact guarded expected_head. Reconcile fresh GitHub default main against this isolated branch first. No canonical root checkout edits; no second worktree; preserve legacy selectors.
+- Acceptance: terminal restored Portfolio.runs.metrics_json history; current dynamic free/tool-call eligibility; least-covered exact (model_id, variant) and deterministic persisted-field tie continuity; cumulative raw/grouped totals without double-counting; offline SQLite/fake-subprocess regression. Generic nonzero error for post A remains one terminal inference_error with no same-post retry/provider fallback/fan-out; a later distinct post B can advance to the next eligible model. The nine historic candidates including Big Pickle are discovery seeds only.
+- No provider sends, secrets, Kaggle, DB/Dataset/production SQLite, SQL, VK, publication or Main push/run/integration within the child. Global Driver separately owns Main runtime integration. The Planner performed no product code/test implementation and no Main/runtime side effect.
+
+**Durable readbacks**
+- Task packet current override commit df5276f53fe2f76e8cf0bbb83c3ad4264c9017ea (superseded by further packet lifecycle overrides; current blob 6370d7b4935a8076482dee38a44f553e8eddba48).
+- Registry updates: f73c205581fa6d7ff3a616946fffd2730ec08e62 (duplicate row superseded); 47f6337a393518b4d033ce9c3c518907700f4183 (atomic intent); f1160c120260140ba9ffb248b43d8c01af12184d (start-job recording); a1b4d3025d043ba167014ffe848743b7cbc73e59 (local claim); e2d33761cdb91289b1b4fbfd14514062899e06e8 (model-start recorded). Latest registry blob at read ce48d31b8fd67a65411447ca6bd58dbbaf4b3dfe; canonical row DISPATCHED. Previous task/prompt history retained.
+- Worklog append for this window is the next durable close action. Product acceptance remains unverified; goal_done=false.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:40Z — Planner deblocked FIOO-020; child is locally claimed, not executing
 
 This supersedes only the prior cross-task continuity snapshot. Preserve all earlier worklog entries, role handoffs, source selectors, attempt IDs, product criteria and one-time go-live acceptance condition.
