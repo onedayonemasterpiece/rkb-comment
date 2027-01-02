@@ -1,3 +1,22 @@
+CURRENT OVERRIDE — 2027-01-02T10:54Z — FIOO role released; EXP-008 raw diff review claimed; Main work item still reserved
+
+This supersedes only the 10:53Z FIOO ownership and EXP-008 next-action details. It does not change the RKB product acceptance or Main Notebook single-writer rules.
+
+**Canonical pins**
+- Repository `onedayonemasterpiece/rkb-comment@main`; parent HEAD `be1e108c531db0096eb5f2c49b6851ac98a32864`.
+- Registry old blob `e9ce7bf2d77b94f221e6d8b01892142832ab266c`; new blob `2fe94373af1ea7600964490417dbb419c6081b09`. Exactly two existing rows changed, with no lifecycle transitions: `RKB-FIOO-020` remains `BLOCKED`; `RKB-EXP-008` remains `IN_PROGRESS`.
+- FIOO-020 packet remains owner-authored blob `151a78f383c1263e5aa175f644c3a58893c4022b`; EXP-008 packet remains `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`.
+- Worklog old blob `cb27efd52eacf7e2eac6cf7ab88f8fc34be86b6a`; new append blob `e001f6dbe1c901a756a676030cb6acf6327e4c40`; prior prefix preserved byte-for-byte. Product Completion Plan unchanged `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`.
+- Active Slack root `C0C8RT9JB2P / 1798653918.246599`; complete read through `1798887263.456399`, `has_more=false`.
+
+**Ownership and open gates**
+- FIOO window/job `243f1085-745f-454c-af3d-c8599200275a` explicitly RESULT/ROLE RELEASE at Slack `1798887193.309689`; no successor FIOO role claim through `1798887263.456399`. FIOO role is now unheld. Do not mistake this for release of the original RKB Main work item `work_8588c74fb04618fcdfd2f696` rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, which remains reserved and uncompleted.
+- FIOO-020 retains validator 45-pass/647-pass results and PR #205 merge; shared validator remains active/unverified, live runtime rejects `remote_finish`, loaded PR #204 identity unknown, and true two-work_id concurrent route/action/recovery proof absent. No restart while Mayak persistent-goal execution and Fregat import work remain active. FIOO-020 stays BLOCKED.
+- EXP-008 raw two-file candidate-diff review is claimed by task-only window/job `2cec655d-b255-47a9-95cc-5c4f03c811b4`, claim Slack `1798887263.456399`. Scope is only the preserved/inactive selector `handoff:src_b45c0e8df11149bdda54e62a`; it is read-only and disjoint from Main. Do not duplicate. After its result/release, integration still requires explicit release of the original Main work item.
+- Planner did not take any role. Owner contacts 0; no children dispatched. Goal remains enabled, `goal_done=false`; one-time VK go-live remains unsatisfied; Goal Memory MCP handover not accepted.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:53Z — FIOO-020 registry owner synchronized to fresh diagnostic heartbeat
 
 This supersedes only the 10:52Z registry-pointer statement in the preceding Handoff. The FIOO owner-authored task packet and Worklog evidence remain authoritative and unchanged.
