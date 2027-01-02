@@ -1,3 +1,23 @@
+## CURRENT OWNER OVERRIDE — 2027-01-02 — exclusive Planner authority and successor Slack root
+
+**Active coordination root:** `C0C8RT9JB2P / 1798903212.713849` ([open the active thread](https://mira-projects.slack.com/archives/C0C8RT9JB2P/p1798903212713849)).
+**Archived predecessor:** `C0C8RT9JB2P / 1798653918.246599`. It exceeded the 1,000-message limit: a bounded read returned 1,001 messages and `has_more=true`. Keep it as an evidence archive; do not post new routine updates there. The successor root is now the sole active coordination thread.
+
+This is the current owner correction for `rkb-comments-plan`. It supersedes any older/contradictory line that narrows the Planner to a proposal-only role, prevents cross-lane planning/deblocking, or imposes repository-path-wide reservations.
+
+- The Planner owns exclusive, priority product-wide planning/deblocking: reverse planning, open-world gap analysis, task decomposition, canonical task graph, readiness/priority/ownership, task-pool formation, dispatch and repair of planning/task-control/continuity mechanisms. It may inspect all relevant systems and direct/reassign/take over planning work across lanes.
+- The Planner may dispatch multiple independent implementation children in a planning session through the canonical per-task CAS and unique Launcher `request_id`. It must not implement the underlying RKB feature/runtime deliverable; product implementation stays with the assigned ChatGPT Launcher executor.
+- No global repository/path writer lock. Reservations bind to an exact physical checkout/workspace or non-forkable effect, never a path name across branches. Distinct task-owned workspaces may edit the same Notebook/file. Serialize only the same physical checkout, live kernel, DB mutation, or non-idempotent external effect. Resolve ordinary source conflicts through each task's normal tested PR integration; no default integration task.
+- Preserve stale/dirty predecessors and all attempt history. For a new implementation attempt, use the same stable Task ID with a distinct physical workspace/attempt identity, based on the exact current `main`; no prerequisite to migrate, release, inventory or clean an old attempt. Do not invent a selector if the supported tool cannot express the required identity.
+- Use only the canonical task index `docs/operations/IMPLEMENTATION_TASKS.md`; no shadow registry/queue. RKB development children use ChatGPT Task Launcher (`device_id="desktop"`, Маяк), not native Codex/OpenCode agents. No owner contact for routine technical choices; owner contacts in this window: 0.
+- Read only the latest 30 relevant updates after the saved watermark plus applicable pins. At 1,000 messages in a root, create one successor in this same channel and update this pointer before posting more routine reports. No new channel or pin registry.
+
+**Handoff / next planning action:** refresh current default-main HEAD, task index, packets and lifecycle, then assess all unfinished actionable tasks and their exact attempt/effect ownership. Dispatch each immediately actionable independent task with a successful task-row CAS. Current open priorities/statuses remain those in the canonical registry; this override does not itself change any product task status or acceptance. Preserve UNKNOWN for the RKB-scoped loaded-bridge/runtime identity until an existing authorized route proves it. The one-time VK go-live acceptance remains an explicit pre-existing owner gate and has not been claimed.
+
+Window timestamp: 2027-01-02T15:20:31Z. The successor Slack root is verified by its returned permalink; canonical root-pointer readback follows this commit.
+ 
+---
+
 CURRENT OWNER OVERRIDE — 2027-01-02 — unified task dispatch, attempt identity and bounded coordination
 
 This override supersedes every older instruction below that says the Planner must not dispatch implementation children, that `rkb-comments-tasks` is the exclusive dispatcher, that task discovery is READY-only, or that a new attempt must reuse/migrate/release the previous handoff.
