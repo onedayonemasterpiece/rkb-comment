@@ -7282,3 +7282,12 @@ Creation / claim times from the same exact-related Launcher rows: `3a7b` created
 ### Append-only correction — Launcher job identifier
 
 The preceding `03:06:29Z` addendum's first table row contains a transcription error in the abbreviated `3a7b` job UUID. The correct exact Launcher job ID, confirmed by a fresh exact-related activity-log read at `2027-01-02T03:07:48.476Z`, is **`3a7b492f-1dfe-47b6-8e04-6bdef6097365`** (not the malformed UUID printed in that table). Its schedule, creation/claim, model-start/finish, timing, task ID, packet evidence and EVIDENCE_ADVANCE classification remain unchanged. No other entry content is amended.
+
+
+### Review persistence receipt — verified canonical readback
+
+- Final Worklog evidence + identifier-correction version before this receipt: commit `1e6a690f3dae305f14f56dcfb83c08e4e9cb5755`, blob `28cda53711db032ec617ea5b7898f02061a6e96a`; fetched back from canonical main and verified the review addendum and corrected exact Launcher job ID.
+- H2 issue-ledger addendum: commit `8e36b7276ade13d2c9ebc4db3d9f00a5401a65e7`, blob `d4b5bae6a3af847ab6255bfa554f36ee2f252d22`; fetched back and verified the `94 → 97` counter, all three exact window IDs, H1 retained state and no-prompt-change disposition.
+- `README.md` was not changed; fetched blob remains `290a7b8b62570604fae679c46802d9a60d72f52a`.
+- At readback, canonical `main` had advanced to `6fe8032b646eed185cc8dd7f415f1aba93b24e8b`; comparison from the issue-ledger write commit showed one additional mainline commit and no change to either review record. This review's only repository writes were the two authorized review documents.
+- No executor prompt edit was made. Current Goal readback remains `rkb-comments-tasks`, active/enabled, lane `tasks`, interval 8 minutes, device `desktop`, run_count 440. Review Goal completion remains window-only; `goal_done=false`.
