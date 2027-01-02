@@ -1,3 +1,40 @@
+## CURRENT OVERRIDE — 2027-01-02T09:05:41Z — Direct Ops source fix merged; runtime deployment/parallel-worktree proof remains
+
+This supersedes only the 08:35Z statement that the shared Direct Ops gateway source still lacked task-worktree routing. It does not change this RKB task's product scope or acceptance criteria. The code-level blocker is corrected on the shared tool's canonical main; the installed service and live task-bound behavior are not yet proven.
+
+**Canonical RKB state at packet update**
+- Repository: `onedayonemasterpiece/rkb-comment@main`; main HEAD before this packet write: `b0242a7da29c76791762778fc77c7fe21ceaf7c8`.
+- FIOO-020 packet blob before update: `7caa2d202d03c3f3da43554385d313341a9ae327`.
+- Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`.
+
+**Shared Direct Ops repair — source and CI complete**
+- Shared repository: `onedayonemasterpiece/codex-devcoveer-mcp`; PR #203, `fix: route task-bound Direct Ops to managed worktrees`, merged 2027-01-02T08:53:27Z.
+- Candidate head: `4eefc1b8b5448ea2f0d4813d07d31f3836b7b605`; merge commit / current shared `main` HEAD: `5db0939f3106af0a89aa021fd004b04fb40e84c8`.
+- Exact changed files: `runtime/direct_actions.py`, `runtime/direct_ops_gateway.py`, `runtime/native_managed_worktrees.py`, `tests/test_direct_ops_gateway.py`, `tests/test_native_managed_worktrees.py` (5 files; +462/−10).
+- GitHub Actions workflow run `53274168129`, job `164981577597`, completed success. The full `python -m pytest -q` step reported **637 passed, 6 skipped, 1 warning** in 23.97s. This is merged shared-tool source/CI evidence, not proof the host is serving the new bridge.
+- Implementation contract remains fail-closed for stale/mismatched receipts, legacy canonical-root routing without a managed receipt, canonical process-recovery records, and task-worktree routing for normal probes/actions.
+
+**Installed runtime — still an external deployment/verification boundary**
+- At 2027-01-02T09:00:00Z host probe, registered tunnel service `codex-devserver-tunnel.service` was active/running (PID `3317037`, NRestarts=0; service start 01:26:36Z).
+- Installed MCP manifest still reported version `3.39.0-native-thread-links`, 27 tools, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`; its file mtime predates PR #203. The loaded process version/hash was `not_observable`; do not infer which source is loaded from the file read alone.
+- Host filesystem free bytes were `338436096` (~322.8 MiB), below the source-handoff admission threshold of `536870912` bytes (512 MiB). The earlier staging op `op_2e90365d6cdd942ff30b7d3e` stopped at preflight with no side effects; never replay it with a new request key or reclaim dirty worktrees.
+- The local checked-out installer at `scripts/install-current-canonical-runtime.sh` is from dirty branch `chatgpt/large-file-delete-hash-guard-20270101` / HEAD `ccd5d9ebe9c12125640b5deb9a1ef2ca999828f4`, local SHA-256 `80e37821a7b5d029f32f9f7295532ea8de00d8146baffc36b97042c8ac2448e7`. It differs from shared-main version (Git blob `f9d46ce5970fdd12355f8783803dd773257c0e79`) and omits the current `install-interservice-skill.py` and `install-agent-handoff-skill.py` steps. That checkout also has unrelated dirty and untracked work. Do not execute the stale helper, switch/reset/clean the checkout, or overwrite its files.
+- A separate FIOO read-only diagnostic Launcher job `60352f18-d0c1-4915-9773-e630dc9e4534` still reports `sent/model_status=started` (latest model report 08:46:12Z); no explicit release was present in the active thread through Slack message `1798880649.975329`. Treat tunnel restart as unsafe until that window is explicitly released/reconciled.
+
+**Preserved task identity and next actionable sequence**
+- RKB implementation checkpoint remains `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696` at `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; exact managed path remains unchanged. Prior child released at Slack `1798864024.163629` with no RKB source/test edits. Do not create/adopt/migrate a replacement.
+- Shared control-plane checkpoint `work_aae16f93cbe83166fcdee012` remains the existing repair work item; latest recovery snapshot still reports it active/revision 4/product_status=unverified and its old next_step incorrectly says CI is in progress. No replacement work item is required; its next action must be refreshed to the merged-main deployment/readback and live two-independent-work_id smoke.
+- RKB-FIOO-020 remains **BLOCKED** until the corrected bridge is installed from a clean, exact shared-main source and a real supported Direct Ops read/write/test proves two independent work IDs resolve to distinct registered task-owned worktrees while operation receipts/checkpoints stay canonical. Do not mark READY based on merge or CI alone.
+- Once the installed runtime and two-work_id isolation smoke pass, resume the same RKB `work_8588c74fb04618fcdfd2f696` for its existing exact two-file Notebook/history-test task and offline regression; do not overlap its Notebook writer. Only after its task release may downstream Main Live same-turn acceptance in FIOO-015 resume.
+- FIOO-015 remains BLOCKED; FIOO-021 and FIOO-022 remain DONE. No product acceptance, Main/Kaggle/provider/DB/Dataset/SQLite/SQL/VK action, deployment, or publication is implied here.
+
+**Window accounting**
+- This is `EVIDENCE_ADVANCE`: the previous shared-gateway source defect is fixed and fully CI-tested; the decision boundary has moved to runtime deployment/readback and real isolation proof.
+- This planner performed no shared-tool source implementation, RKB Notebook/product implementation, product tests, provider call, Main/Kaggle operation, production DB/Dataset/SQLite/SQL operation, VK action, service restart or deployment. Owner contacts: 0. No implementation children dispatched by this planner in this window. One-time VK go-live acceptance remains unsatisfied; `goal_done=false`.
+- Reopen if the FIOO read-only window explicitly releases, a safe exact-main installer route is available without mutating the dirty checkout, or runtime file/manifest readback shows the new bridge was installed. Do not repeat unchanged /62 or the previous disk preflight.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T08:35Z — FIOO-020 blocked by verified Direct Ops managed-worktree routing defect
 
 This supersedes the earlier 04:18Z statement that the task-bound managed-worktree route was ready to execute. The RKB task's managed worktree exists and is clean; the shared Direct Ops gateway does not route ordinary project actions to it.
