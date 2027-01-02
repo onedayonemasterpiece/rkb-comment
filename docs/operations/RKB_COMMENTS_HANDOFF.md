@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2027-01-02T10:59Z — planner result and append-only close receipt verified
+
+This supersedes only the 10:58Z Slack watermark and Worklog pointer; the serialization correction and product/role boundaries below remain in force.
+
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; exact parent HEAD for this prepend: `1a3450d20b07936e4fddb030a1a7bb70c243d129`.
+- Planner RESULT for job `8e147a9e-dea6-4d6b-ad8e-530224f7980c` is posted at Slack `1798887654.387569` in active root `C0C8RT9JB2P / 1798653918.246599`. Full thread readback: 922 messages, `has_more=false`, exact result is latest.
+- Append-only Worklog close receipt is committed/readable at blob `fb08932598b03475a4ee5c7ce113611bf5348460`; commit `1a3450d20b07936e4fddb030a1a7bb70c243d129`. It pins the Slack result and preserves the earlier `2027-01-02T10:57Z` PLAN_ADVANCE entry.
+- Existing goal `rkb-comments-plan` remains `enabled=true`, one `plan` lane, `interval_minutes=15`; serialization prompt was read back at 27,878 characters with the clause present. The preloaded next job `64f8eff4-b590-4404-bfe4-d1e6e07a258f` remains `claimed / execution=not_started`; effective consumption of the updated prompt remains UNKNOWN.
+- Product tasks, readiness, dependencies, acceptance and resource ownership are unchanged. `RKB-FIOO-020=BLOCKED`, `RKB-EXP-008=IN_PROGRESS`, no READY task; original Main work item remains reserved/unreleased. Owner contact 0; no product implementation or runtime side effect. Goal `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:58Z — plan-lane write serialization corrected; current coordination reconciled
 
 This supersedes only the 10:56Z planner/role watermark and adds the durable planner control-plane correction. It does not change product acceptance, task readiness, product implementation ownership or any runtime/workspace reservation.
