@@ -1,3 +1,16 @@
+CURRENT OWNER CORRECTION — 2027-01-02 — CHATGPT LAUNCHER IS THE ONLY RKB DEVELOPMENT EXECUTOR; TASK POOL MUST BE BUILT, NOT WAITED FOR
+
+This overrides every lower historical instruction that routes RKB implementation to native DevCoveer/OpenCode/Codex agents, treats READY rows as the only discovery pool, or limits one recurring window to one implementation dispatch.
+
+- RKB source, tests, code review and implementation tasks are executed by ChatGPT conversations created through ChatGPT Task Launcher `chatgpt_start`. Do not use native DevCoveer `start_task`/`continue_task`, Codex or OpenCode as development agents. OpenCode is for production inference in Kaggle only.
+- Multi-task queueing is simple: call `chatgpt_start` once for each selected implementation task, repeatedly and sequentially in the same window, each with a unique `request_id` and that task's stable Source Handoff. Do not wait for a previous job to be claimed, delivered, started, read or completed before submitting the next. Chrome stores jobs in its durable local queue, fetches up to 16 per batch and executes them serially. No new queue, executor type, parallel-task label or alternate start method is needed. There is no artificial three-task cap; fill each available batch with real non-conflicting work.
+- “Independent” is only a technical property: two tasks' write paths, workspaces and non-idempotent external effects do not conflict. Do not encode it as a new task type or job category. One writer remains allowed per overlapping file/resource.
+- READY is the result of task preparation, not the filter for task discovery. Every task window must inspect unfinished DRAFT/IN_PROGRESS/BLOCKED/VERIFY work, find the earliest concrete safe deliverable, remove false dependencies, complete missing packet details or create a narrowly linked prerequisite packet/READY row. Do not mark READY without complete scope, ownership, prerequisites, exact files, test and acceptance. A blocked parent may still have disjoint supporting work that can be dispatched. Zero READY rows is a planning/decomposition defect to correct in the same window—not permission to idle until the next interval.
+- Preserve exact task/job/chat IDs, per-task claims, CAS dispatch-intent in the existing Launcher cell, and source handoffs. Queue several jobs; do not duplicate an existing live attempt or overlap a real same-path writer.
+- Chrome queue is serial, so this is not simultaneous model execution. It does create several independent ChatGPT work windows in advance; accurately report queued vs delivered vs started vs completed.
+
+---
+
 CURRENT PLANNER OVERRIDE — 2027-01-02T12:35Z — FIOO-010 source-side Gemini/Gemma caller is merged; Main invocation remains open
 
 This supersedes only lower/historical packet and handoff statements that the shared source-side composition helper is still missing or must be implemented again. It does not waive FIOO-010/011 product acceptance, release any active Notebook resource, or convert an incomplete task workspace into READY.
@@ -43,10 +56,10 @@ CURRENT OVERRIDE — 2027-01-02 — native parallel dispatch and exact Notebook 
 
 This supersedes only older interpretations that count multiple Launcher jobs as concurrent or require FIOO-010 to wait for all FIOO-020 acceptance before any disjoint work. It does not release an active work item, waive the one-writer rule for an overlapping file, or change product acceptance.
 
-**Execution model**
-- ChatGPT Task Launcher uses a serial Chrome-local queue. Several `chatgpt_start` calls can enqueue tasks, but they do not establish simultaneous model execution.
-- For genuine concurrent implementation of independent tasks, use asynchronous native DevCoveer `start_task` once per child with exact `project="rkb-comment"`, `access="write"`, and provider omitted (OpenCode default). Each child must have its own native thread UUID, bound `work_id` and `managed_worktree`; start independent children without waiting for the previous child to finish. Do not select native Codex without explicit owner authorization.
-- Use ChatGPT Launcher for serial tasks or when native concurrent execution is unavailable. Report queued/claimed Launcher work separately; never count it as parallel model work.
+**Development dispatch — ChatGPT Launcher only**
+- Every implementation task is a separate ChatGPT conversation created by `chatgpt_start`. To queue several tasks, call `chatgpt_start` repeatedly, one task per call, sequentially within the same planner/executor window. Use a unique `request_id`, a stable task-keyed Source Handoff, and no future `scheduled_at`. Do not wait for the first job to be delivered, opened, started or completed before submitting the next.
+- Chrome stores jobs in its durable local stack, fetches up to 16 in a batch and executes them serially. Several jobs can therefore be queued at once; they are separate work items, not simultaneously running models. Do not add a special parallel-task type/label or arbitrary three-job cap.
+- Development MUST NOT use native DevCoveer `start_task`/`continue_task`, native Codex or OpenCode. OpenCode is production inference only inside Kaggle. Deterministic project/Git/test tools remain tools, not developer-agent execution.
 
 **FIOO-020 exact resource reservation**
 - Current task-bound work item `work_8588c74fb04618fcdfd2f696` is active, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`.
