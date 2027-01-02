@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-02T11:04Z — raw-diff reviewer released; embedded source hunk and production-line budget remain UNKNOWN
+
+This supersedes only the prior instruction to await the raw-diff reviewer. Candidate contents, <=30 net production-line cap, task lifecycle and Main writer ownership are unchanged.
+
+**Claim, release, exact disposition**
+- Task-only reviewer job `2cec655d-b255-47a9-95cc-5c4f03c811b4`; claim Slack `1798887263.456399`; release/result `1798887509.556529` / `1798887756.982779`.
+- Test-file diff and changed-path inventory verified: 166 additions, zero deletions. The full embedded `VK_MONITOR_SOURCE` raw hunk was not reviewed because the 668,001-byte Notebook serializes it on one JSON line and bounded text read truncates it. The inherited `+30 net production lines` was explicitly not independently revalidated. Raw-source scope and budget remain UNKNOWN; do not claim acceptance.
+- Prior callback-contract review (runner lines around 879/898, same-run audit/export) is separate and does not substitute for the omitted raw hunk review.
+
+**Preserved candidate**
+- Selector `handoff:src_b45c0e8df11149bdda54e62a`; exact base `c9666a40e8245b720e1ec09245aee795b607f5e3`; path `/home/dev/.local/share/openai-codex-mcp/handoffs/src_b45c0e8df11149bdda54e62a/worktree`.
+- `source_handoff_list` at `2027-01-02T11:00:36.737639Z`: workspace exists, inactive, process scan complete, unclean, head referenced, two unique changes, not subsumed, `cleanupSafe=false`.
+- `worktree_compare` completed `11:01:33.580491Z`: candidate HEAD remains base; two modified files, no untracked. Notebook raw blob `2af2b8f141574115145792d1bf4d87923d632ca4`, SHA-256 `8bc32695dbaf352fdb7f19d6e774e18ef1059b6fea0ebf250e3ee16949845fd1`, 668,001 bytes. Test raw blob `6c8e63e194833999bff01cfcff06ac8f911ef988`, SHA-256 `e873348211a3221c132dd0c18dd756fb2c53be833c861d8ebe504d73c75ec3b7`, 14,776 bytes. Compare target was local observed `origin/main=e4e9921fdfa08c45cd39731cbe902c98e49681e9`, not a current GitHub-main full-source diff. Preserve unchanged.
+ 
+**Next exact discriminator — same task, read-only**
+- Make a new TASK-only claim against the same Problem Key and saved selector; no new candidate, implementation child, or project-role takeover.
+- JSON-parse the exact candidate `.ipynb` in memory, extract the cell/source string containing `VK_MONITOR_SOURCE`, compare it with the same cell in the pinned base/current target Notebook, and emit bounded hunks plus exact added/deleted nonblank production-line counts and any out-of-scope paths. Do not rewrite/reserialize the Notebook, write temporary project files, run the product Notebook, call providers, or touch Kaggle/DB/Dataset/SQLite/SQL/VK.
+- Keep the already-verified test diff (166 additions/0 deletions); no repeat test run solely for this review. A passing review must prove <=30 net production lines and specified source-roster/acquisition-receipt-only scope. If supported tools cannot read the exact saved worktree, report the exact access/tool limitation and preserve UNKNOWN. Do not mark READY.
+- After this discriminator passes, Main integration still requires explicit release of original FIOO-020 work item `work_8588c74fb04618fcdfd2f696`, rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, reserving the Notebook and `tests/test_rkb_opencode_model_pool_history.py`. Role release is not work-item release.
+
+**Main and FIOO-020 reconciliation**
+- Global Driver RESULT `1798887534.944169`: kernel 154177798 returned `KernelWorkerStatus.COMPLETE`; lastRunTime `2027-01-01T20:08:07.500000`; last known /62 inner run `rkb-vk-monitor-20270101T201045Z`. Main is not RUN-READY only because the exact work item above remains reserved. No new run/push or product side effect.
+- FIOO-020 remains BLOCKED: validator work `work_dbcb73a9c74152638932b35e` active/unverified; shared suites 45/647 passed and PR #205 merged, but serving runtime rejects `remote_finish`, loaded PR #204 identity and real concurrent two-work_id recovery remain UNKNOWN. No restart while Mayak persistent-goal and Fregat book-import work are active.
+- FIOO role release `1798887193.309689` and Global Driver result/release `1798887534.944169` do not release the reserved Main work item.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T10:47Z — source contract review complete; Main integration remains gated
 
 This supersedes only the earlier statement that the candidate's source-content/callback review remained outstanding. It does not change the task lifecycle, the +30 net production-line budget, the one-writer rule, the EXP-004 denominator, or Main runtime acceptance.

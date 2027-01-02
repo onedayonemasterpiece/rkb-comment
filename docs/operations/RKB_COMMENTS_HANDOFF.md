@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2027-01-02T11:04Z — EXP-008 reviewer released with raw source hunk UNKNOWN; Main /62 confirmed COMPLETE, not RUN-READY
+
+This supersedes the 10:59Z coordination watermark and appends the latest task/Global Driver results. Product acceptance, Main writer reservation and serialized plan-lane writer rule are unchanged.
+
+**Canonical pins and coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; parent HEAD `bc8e0705c2273c9e08d31d10d5e9161435ead1ed`.
+- Root `AGENTS.md` blob `d6157060c9d594947886be0b2e626ad592a67405`; `docs/operations/AGENTS.md` returned 404.
+- Registry old blob `2fe94373af1ea7600964490417dbb419c6081b09`; new blob `ee475da6fbd01b31072c971ed45063cde34489da`. Exactly one row changed: `RKB-EXP-008` remains `IN_PROGRESS / NOTEBOOK_CODE / P1`; pointer now references packet `2d5c1cc5c1998423b3f7e920fcf096edffb80d35`.
+- EXP-008 packet old blob `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`; new blob `2d5c1cc5c1998423b3f7e920fcf096edffb80d35`. FIOO-020 packet remains `151a78f383c1263e5aa175f644c3a58893c4022b`; Product Completion Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; lifecycle `7ed169bac17586009ba9d404c05210e9f73060a4`.
+- Worklog old blob `fb08932598b03475a4ee5c7ce113611bf5348460`; new append blob `754f64bb47bfcd5a37e3e8ec4760c5b8c3d18925`; prior `3117482`-byte prefix preserved byte-for-byte.
+- Active root `C0C8RT9JB2P / 1798653918.246599`; latest complete read `1798887756.982779`, 923 messages, `has_more=false`.
+
+**EXP-008**
+- Task-only raw diff reviewer `2cec655d-b255-47a9-95cc-5c4f03c811b4` claimed `1798887263.456399`, released `1798887509.556529`, result `1798887756.982779`. Test/path inventory verified; test delta +166/-0. Embedded `VK_MONITOR_SOURCE` hunk was not reviewed: one 668,001-byte JSON line truncated by bounded text read; <=30 production-line cap not revalidated. Preserve UNKNOWN; no acceptance/READY.
+- Candidate remains `handoff:src_b45c0e8df11149bdda54e62a` at `/home/dev/.local/share/openai-codex-mcp/handoffs/src_b45c0e8df11149bdda54e62a/worktree`, inactive, unclean, process scan complete, unique changes, `cleanupSafe=false`; Notebook/test SHA-256s `8bc32695dbaf352fdb7f19d6e774e18ef1059b6fea0ebf250e3ee16949845fd1` / `e873348211a3221c132dd0c18dd756fb2c53be833c861d8ebe504d73c75ec3b7`. Do not clean/re-stage.
+- Next: same-Problem-Key TASK-only JSON-aware read-only extraction of the embedded source cell from candidate vs base/current target, bounded diff and exact production line counts; no Notebook rewrite, temporary files or product side effects. If inaccessible through supported tooling, record limitation and keep UNKNOWN.
+- Main integration still requires explicit release of original work item `work_8588c74fb04618fcdfd2f696` rev6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`.
+
+**Main / FIOO-020**
+- Global Driver RESULT `1798887534.944169`: kernel 154177798 `KernelWorkerStatus.COMPLETE`, lastRunTime `2027-01-01T20:08:07.500000`, inner /62 `rkb-vk-monitor-20270101T201045Z`. Not RUN-READY solely because original Main work item above remains reserved.
+- FIOO role release `1798887193.309689`; Global Driver role release `1798887534.944169`. Neither frees Main work item.
+- FIOO-020 BLOCKED: validator active/unverified; suites 45/647 and PR #205 merged, but serving runtime rejects `remote_finish`, loaded PR #204 identity and real concurrent two-work_id recovery UNKNOWN. No restart while Mayak persistent-goal/Fregat import work active.
+
+**Plan control plane**
+- Goal `rkb-comments-plan` remains enabled at 15m. Completed planner job `8e147a9e-dea6-4d6b-ad8e-530224f7980c` updated existing prompt to serialize canonical writes; no new service/registry. Preloaded successor `64f8eff4-b590-4404-bfe4-d1e6e07a258f` remains `claimed / execution=not_started`, scheduled `11:05:39.091Z`; prompt consumption UNKNOWN; do not duplicate/cancel.
+- No task READY, no false blocker removed, no child dispatched; owner contacts 0. Goal remains `goal_done=false`; VK go-live and Goal Memory MCP handover remain unmet.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:59Z — planner result and append-only close receipt verified
 
 This supersedes only the 10:58Z Slack watermark and Worklog pointer; the serialization correction and product/role boundaries below remain in force.
