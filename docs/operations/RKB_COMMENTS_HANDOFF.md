@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2027-01-02T11:06Z — planner result pinned; task state unchanged
+
+This supersedes only the 11:04Z coordination watermark and window-close receipt. No task/acceptance/readiness state is changed.
+
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; parent HEAD `1dc3d600432828394fbf5989de594137b35621cc`.
+- Registry `ee475da6fbd01b31072c971ed45063cde34489da`; EXP-008 packet `2d5c1cc5c1998423b3f7e920fcf096edffb80d35`; FIOO-020 packet `151a78f383c1263e5aa175f644c3a58893c4022b`; Product Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b).
+- Worklog old blob `754f64bb47bfcd5a37e3e8ec4760c5b8c3d18925`; new append blob `07fa4c4e580f01d8caa302fd821c828aca38f200`; prior `3121439`-byte prefix preserved byte-for-byte.
+- Planner result from job `96a0f82e-ecd3-45ca-a5e8-203a14b395fb` posted at `1798888101.551179` in root `C0C8RT9JB2P / 1798653918.246599`; post-send full readback `924` messages, `has_more=false`, result latest.
+- Persistent `rkb-comments-plan` remains enabled at 15m. Preloaded next job `64f8eff4-b590-4404-bfe4-d1e6e07a258f` remains `claimed / execution=not_started`; consumption of the serialized prompt remains UNKNOWN.
+- `RKB-EXP-008=IN_PROGRESS`, embedded source diff/+30 cap UNKNOWN, next action JSON-aware read-only extraction. `RKB-FIOO-020=BLOCKED`; original Main work item remains held. No task READY, no child dispatched, no owner contact, no product side effect. `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T11:04Z — EXP-008 reviewer released with raw source hunk UNKNOWN; Main /62 confirmed COMPLETE, not RUN-READY
 
 This supersedes the 10:59Z coordination watermark and appends the latest task/Global Driver results. Product acceptance, Main writer reservation and serialized plan-lane writer rule are unchanged.
