@@ -3,7 +3,8 @@
 **Task ID:** RKB-SCREEN-007  
 **Problem Key:** `screening.main.strict-positive-evidence-admission`  
 **Type / priority:** NOTEBOOK_CODE / P0  
-**Status:** READY — independent source/test slice of RKB-SCREEN-001. SCREEN-005 and SCREEN-006 are DONE. No Main runtime, provider send, database write or FIOO work-item access is required for this source/test delivery.  
+**Status:** IN_PROGRESS — the exact task-owned child has started this isolated source/test attempt; source/test acceptance and Main runtime remain open. SCREEN-005 and SCREEN-006 are DONE. No Main runtime, provider send, database write or FIOO work-item access is required for this source/test delivery.  
+**Active attempt:** request_id `rkb-screen007-main-admission-20270102-646a3f69-r1`; Launcher job `921daee4-3aec-4dc5-9fda-2af92e628485`; chat `6b39283f-741c-83eb-836a-1ded0322c05f`; Source Handoff `src_a5936982b41a95bdebaa5f0f`; workspace `RKB-SCREEN-007/attempt-01-646a3f69`; dispatch base `646a3f694018be5393e64ee7a8e6168d459da9c3`. Launcher readback: `sent / model_status=started / execution=started`, model_started_at `2027-01-02T16:39:41.006Z`. Child `[CHANGE START]` at active Slack root `1798903212.713849`, message `1798908165.062079`, confirms it entered the exact task-owned handoff; it will refresh the handoff to current main before edits. No duplicate attempt is authorized.  
 **Sponsor:** Global Driver; FQO review  
 **Parent / consumer:** RKB-SCREEN-001 (remains DRAFT until its selected-runner, Main baseline and real-runtime criteria are met).  
 **Dependencies:** RKB-SCREEN-005 DONE; RKB-SCREEN-006 DONE.  
