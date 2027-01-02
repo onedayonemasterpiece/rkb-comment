@@ -1,3 +1,25 @@
+## CURRENT OVERRIDE — 2027-01-02T01:05Z — independent FIOO-015 source PR child queued
+
+Recurring task-lane window/job: 8809c3ca-3d74-4e83-995b-47e5df82d81b; persistent goal/lane rkb-comments-tasks / tasks; goal_done=false. Canonical repository: onedayonemasterpiece/rkb-comment@main. Active Slack root: C0C8RT9JB2P / 1798653918.246599.
+
+### Current task and dispatch state
+- Selected Class A, P0 RKB-FIOO-015 for its already specified source-integration slice. Parent task claim Slack 1798851793.749169 covers only that task's source-integration/dispatch scope; no product role is claimed.
+- Prior source child job 6bf0e3b1-40c4-4685-a928-c7668bc30bd8 is terminal blocked (2027-01-02T00:56:42.965Z) and explicitly released at Slack 1798851396.746389. It made no committed source/test changes. The preserved selector handoff:src_04967b6d2cf145864a117f4a remains the only source candidate; readback 2027-01-02T01:02:01.340117Z: active=false, processScanComplete=true, exactly two unique paths, cleanupSafe=false.
+- Fresh main at selection c6a419e7535114029713e45dcf7b566dd39a3a72; compare from selector base e9cb57fe0226f6940cf70c66d96cdbed2bb14b3b shows 18 documentation-only commits. google_ai/client.py remains blob dba3f62b5441fefd5b61a6a83a2139daf1c61472; tests/test_google_ai_live_sdk_client.py is absent. Exact candidate SHAs and patch digest are recorded in the FIOO-015 packet.
+- The old direct-main transfer route is prohibited. Current owner prompt authorizes the implementation child to use the normal task-owned chatgpt/* branch/PR path and merge. The repo currently reports main protected=false / required checks disabled. The child must use only the saved selector, verify the PR diff contains only the two allowed source/test paths, run the focused test on the PR and merged main, and never retry git_commit_push(main).
+- Registry row is DISPATCHED. CAS lifecycle: IN_PROGRESS→READY commit b0c08dca63284d66d7014fd7a87e2ce6fea2b334 / blob 70ecac15c62b5b0be94416539c2ad63116a3a2c0; READY→DISPATCHED reservation commit 56ef1946995a8cb2cfe7a7083c91e1f2d3a57fc7 / blob bb067a48285fbe46d3978f67ca036af7c93975b7; job receipt commit efaba2b439c5e54343d93817d2bc488591f387ed / registry blob 69d5139923253020b415453c5c6e2ca9b826951b.
+- New request_id rkb-fioo015-pr-integrate-20270102T0103Z-8809c3ca-r2; exact child Launcher job 70a28f2d-ec84-4491-a857-fa6b6a266349; returned queued / execution=not_started at 2027-01-02T01:04:29.334Z on Mayak/desktop; chat_id null, no model-action events or server receipts. Do not duplicate or poll repeatedly. Keep DISPATCHED until confirmed model start and child-specific [TASK CLAIM RKB-FIOO-015] + [CHANGE START] appear in the active root.
+
+### Other live scopes / roles
+- FQO is still held by window/job 9b1432c3-9dff-4a59-a790-a20b5b8875a2, claim Slack 1798851268.087569, latest heartbeat 1798851658.771179. Its separate RKB-EXP-008 implementation reservation is request rkb-exp008-wall-source-receipt-20270102-0059Z-9b1432c3-r1, Launcher job b81e1cd4-d67e-4627-a6c7-0c36d6229c62, last returned queued; selector handoff:src_b45c0e8df11149bdda54e62a is distinct and clean. Do not overlap its Main Notebook scope.
+- Global Driver last explicitly released at Slack 1798850851.058769; FIOO at 1798850877.656779; PG Steward at 1798850061.724199. This task-lane window did not take any of those roles. Re-read the live Slack root on the next arrival; do not infer role ownership from this note alone.
+
+### Product boundary / next action
+- This source-integration child does not own the Main Notebook/kernel/runtime. No source path has been committed, no new test was run, no PR exists, and no Kaggle push/run, provider send, secret read, DB/Dataset/SQLite/SQL operation, VK write, or deployment occurred in this window. The previous captured-base test receipt remains historical only.
+- Next eligible task-lane window: read current no-ref registry and Slack root; reconcile only Launcher job 70a28f2d-ec84-4491-a857-fa6b6a266349 and its child-specific task claim. Preserve attempt and selector; do not duplicate. Once the source child is accepted/released, FIOO-015 remains IN_PROGRESS for its later real Main Live same-turn runtime result. Overall product goal remains incomplete.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T01:04Z — append-only Worklog update verified
 
 This supersedes only the documentation bookkeeping in the 01:01Z override; task ownership and task acceptance state remain unchanged.
