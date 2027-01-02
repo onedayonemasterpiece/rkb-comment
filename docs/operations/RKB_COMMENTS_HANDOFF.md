@@ -3,7 +3,7 @@
 This supersedes only the role-holder statement in the preceding 10:15Z override. The project-binding and live host evidence below remains valid.
 
 **FIOO role chronology (exact Slack UTC epoch)**
-- Window/job `798e45cd-79c7-4960-82e9-b1b500476000` initially claimed FIOO at `1798883985.859799` (2027-01-02T10:00:?Z). It did not post a role-specific heartbeat within five minutes.
+- Window/job `798e45cd-79c7-4960-82e9-b1b500476000` initially claimed FIOO at `1798883985.859799` (2027-01-02T09:59:45.859Z). It did not post a role-specific heartbeat within five minutes.
 - Window/job `9ed09412-3f31-4c4b-abe8-75c28815cb49` then made the later valid FIOO takeover at Slack `1798884549.541119` (2027-01-02T10:09:09Z), after explicitly recording the older claim stale. Its exact Launcher status currently reads `sent / model_status=started / execution=started`, model started/reported `2027-01-02T10:07:08.381Z`.
 - The later substantive message from job `798e45...` at `1798884917.299869` (2027-01-02T10:15:17Z) was **contributor evidence after the later takeover**, not a renewal or transfer back of FIOO. It does not supersede the later role claim.
 - The complete root read returned 892 messages, no more pages; no FIOO role-specific heartbeat/release from `9ed09412...` appears after its takeover in that read. Its liveness is therefore **stale/UNKNOWN under the five-minute rule** and must be re-evaluated by the next arriving window. Do not treat this current window/job `798e45...` as FIOO holder or write owner; returning former holders remain contributors until explicitly handed the role back.
