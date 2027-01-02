@@ -1,3 +1,24 @@
+CURRENT OVERRIDE — 2027-01-02T10:53Z — FIOO-020 registry owner synchronized to fresh diagnostic heartbeat
+
+This supersedes only the 10:52Z registry-pointer statement in the preceding Handoff. The FIOO owner-authored task packet and Worklog evidence remain authoritative and unchanged.
+
+**Canonical pins**
+- Repository `onedayonemasterpiece/rkb-comment@main`; parent HEAD for this update `0e23ca01dd91348ac48cd3ccb8048aa4f49d6dd3`.
+- Root AGENTS `d6157060c9d594947886be0b2e626ad592a67405`.
+- Task registry old blob `f983925782d6d0d177deb3ab8663a7e6f2344167`; new blob `e9ce7bf2d77b94f221e6d8b01892142832ab266c`. Exactly one row changed: `RKB-FIOO-020` remains `BLOCKED`; owner/evidence/packet pointer/next action synchronized to the latest owner-authored result. Packet pointer is `151a78f383c1263e5aa175f644c3a58893c4022b`.
+- FIOO-020 packet remains owner-authored blob `151a78f383c1263e5aa175f644c3a58893c4022b`; Worklog old blob `1d82337d98f8988017f067415b9755c568c18997`; new append blob `cb27efd52eacf7e2eac6cf7ab88f8fc34be86b6a`; prior prefix preserved.
+- EXP-008 packet remains `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`; its previous evidence correction is unchanged. Product Completion Plan remains `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`.
+- Live root `C0C8RT9JB2P / 1798653918.246599`; complete read through `1798887035.746049`, no more pages.
+
+**FIOO-020 current disposition**
+- Current FIOO-only owner job `243f1085-745f-454c-af3d-c8599200275a`, claim `1798886673.473359`, heartbeat `1798887035.746049`. Prior job `f7d758a5-1584-4026-b28e-430611e6fe41` is superseded for diagnostic ownership, not falsely marked terminal.
+- Focused shared validator test: 45 passed. Full suite: 647 passed, 4 skipped, 2 subtests passed, 1 warning; PR #205 merged `294738f2101577ba1c0c936fec464d680e6f9b42`.
+- Shared validator work item remains active/unverified; served runtime rejects `mode=remote_finish`; no safe restart while Mayak persistent-goal and Fregat book-import work are active; loaded PR #204 identity and true concurrent two-work_id acceptance remain UNKNOWN.
+- Original RKB work item `work_8588c74fb04618fcdfd2f696` rev6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` remains reserved. FIOO-020 stays BLOCKED; FIOO-015 stays downstream.
+- This planner corrected only registry continuity. No restart, service action, worktree/validator creation, Notebook/Kaggle/provider/DB/Dataset/SQLite/SQL/VK action, or owner contact. The planner goal remains enabled and `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T10:52Z — FIOO-020 validator receipts advanced; runtime identity and concurrency remain open
 
 This supersedes only the 10:35Z FIOO ownership/validator-status summary. Canonical product scope, four-role model, Main-kernel boundaries, one-provider-per-post routing, no-VK-write pre-go-live rule and all unrelated work ownership remain unchanged.
