@@ -4,7 +4,7 @@ This supersedes the earlier sponsor-liveness snapshot only. It does **not** rele
 
 **Canonical read pins**
 - Repository `onedayonemasterpiece/rkb-comment@main`; HEAD observed at this update: `dc47abc2860b8c843ef72fdb7aed810d64cd2b15`.
-- Registry blob `7ea805e14a85af2029b180bdae9a4bb2df68f334`; active row remains `RKB-FIOO-020 / inference.opencode.free-model-pool-coverage-and-cumulative-telemetry / IN_PROGRESS / RUNTIME_DELIVERY / P0`.
+- Registry blob `05141ddd17521b3b207d7b6d0d244b5bd641acf2`; active row remains `RKB-FIOO-020 / inference.opencode.free-model-pool-coverage-and-cumulative-telemetry / IN_PROGRESS / RUNTIME_DELIVERY / P0`.
 - Main Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`; FIOO-020 packet blob `7ea805e14a85af2029b180bdae9a4bb2df68f334`.
 - Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`; complete read watermark before this result was `1798858852.787699`; this window's durable RESULT/HANDOFF is Slack `1798858992.785319`.
 - This window/job `6b43a156-02e6-4df6-b942-7a6ac0e82f35` claimed FIOO only at Slack `1798858339.787999` and released FIOO only at `1798858992.785319`. No successor is named.
