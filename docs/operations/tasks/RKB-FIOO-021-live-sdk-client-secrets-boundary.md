@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-02T03:10Z — executor model started; TASK CLAIM / CHANGE START not yet observed
+
+This supersedes only the 03:09Z local-batch lifecycle state. A real desktop chat now exists and the model has begun reading/verifying the task, but formal task consumption is not yet established in the active coordination thread.
+
+- Exact request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`; Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`; desktop Маяк.
+- Relay/Chrome local claim: `2027-01-02T03:08:21.706Z`. Model start: `2027-01-02T03:09:42.184Z`. Chat ID `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c`; status `sent / model_status=started / execution=started`; first progress report: "Starting exact-scope RKB-FIOO-021 source handoff verification."
+- The active Slack root read still contains no child-authored `[TASK CLAIM RKB-FIOO-021]` or `[CHANGE START]`. The prior parent reservation message includes these strings as instructions; do not mistake that parent message for child claim. Therefore the canonical registry lifecycle stays `DISPATCHED`, not `IN_PROGRESS`, and no source-write permission has been evidenced yet.
+- Registry lifecycle readback commit `24d3d16b9389c2d14fe94b32207226475405d7cd`, blob `1ffd18a688c2f312b36cdf94a7e54aebdc1fdaaf`. The clean source handoff remains `handoff:src_bd2b6256fd9914a07bfd3b5b`; do not create or use another workspace.
+- The exact implementation boundary remains the 03:07Z override: existing `_get_api_key(self.default_env_var_name)`; modern `self.genai_new`; callable `Client`; local `sdk.Client(api_key=key)`; SDK-client-only return; fail closed; no legacy SDK fallback or session lifecycle. Only `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`.
+
+**Next action:** inspect only chat `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c` / job above for the child's exact task-specific Slack claim and CHANGE START. On proof, transition DISPATCHED→IN_PROGRESS and monitor only the two allowed files and focused fake-backed regression. Do not duplicate the live child and do not infer source progress from this initial message.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:09Z — child locally claimed; still not model-started
 
 This supersedes only the 03:06Z queued status. The child is not yet executing the task, and no source writes are authorized without its own TASK CLAIM + CHANGE START.
