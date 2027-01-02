@@ -2322,3 +2322,26 @@ Qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-c
 H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation at 2027-01-01T05:17:55.403Z; this sample contains no qualifying already-RUNNING-runtime plus independently executable sibling plus verified same-window pivot and no counterexample. SIG-019 remains a single ownership-freshness signal: the new EXP-008 decision respected the current FIOO-015 task-specific writer scope and did not attempt a conflicting stage/write. No second occurrence supports a systemic ownership-instruction defect.
 
 **Single intervention path: TEST.** Continue H2's discriminating sample until three real decision points each show at least two materially different candidates passing contemporaneous ownership and immediate-executability gates, followed by verification of actual dependency removals and downstream READY transitions. Keep H1 and SIG-019 separate. No task-executor prompt edit.
+
+
+## Review-window addendum — 2027-01-02T01:16:55.019Z UTC — H2 adds one unpaired P0 selection; SIG-018 51/68
+
+### H2 owner-proposed value/unlock follow-on — one new attributable selection observation
+
+The attributable decision counter advances **92 → 93** from task-goal window `8809c3ca-3d74-4e83-995b-47e5df82d81b`. This was a real selection observation, but not a qualifying paired-candidate exposure:
+
+- Pre-CAS registry blob `70ecac15c62b5b0be94416539c2ad63116a3a2c0` showed `RKB-FIOO-015` as READY / P0 / RUNTIME_DELIVERY. Its source-integration child `6bf0e3b1-40c4-4685-a928-c7668bc30bd8` was terminally blocked and explicitly released; the saved two-path source selector was preserved. The exact action was a supported task-owned PR integration route, not a generic investigation.
+- The executor's parent window reserved one immediate child request `rkb-fioo015-pr-integrate-20270102T0103Z-8809c3ca-r2`, job `70a28f2d-ec84-4491-a857-fa6b6a266349`. It returned queued / execution=not_started, with no child TASK CLAIM / CHANGE START, no action events and no server receipts. Current main registry blob `69d5139923253020b415453c5c6e2ca9b826951b` and FIOO-015 packet blob `9b70a6502639da2fcb41daca4d7fc0bd6cf2ef4e` retain the exact selection, dispatch and readback. No source/test bytes changed and no product gate was removed.
+- The pre-CAS comparison shows no second materially different candidate proven to pass contemporaneous ownership and immediate-executability. MAIN-010 remained IN_PROGRESS under its Main-runtime owner; MAIN-006/012 retained Global Driver / Main runtime or protected `secret_path` constraints; MAIN-008/012 were still VERIFY with outstanding owner/runtime acceptance; FIOO-010/011 were DRAFT or prerequisite-dependent; FIOO-019 was already IN_PROGRESS under its FIOO owner; SCREEN-002 remained blocked at the protected `secret_path` boundary. These are counterarguments to treating the handoff as a missed higher-value executable root, not proof that no other work ever existed.
+- Product Completion Plan blob `ca746c3cb77eeea7a96bc1433f6e7acd4ee72ecf` confirms Gemini Live's caller path is independent of the standard Gemini/Gemma shared-limits work; FIOO-019 is not a FIOO-015 prerequisite.
+
+Qualifying paired-candidate decision points remain **0/3**; demonstrably skipped higher-contribution executable roots remain **0**; product gates removed/downstream product tasks made READY remain **0**. H2 follow-on remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The original ORG-002 experiment remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**. No value-density/Pareto selector prompt edit is justified. Continue **TEST** until a genuine same-time decision shows at least two materially different candidates both passing ownership and immediate-executability gates, followed by verified graph effects.
+
+### H1 / ORG-001 and SIG-019
+
+H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation (2027-01-01T05:17:55.403Z). Neither new terminal window supplies an already-RUNNING external runtime, an independently executable sibling and a same-window pivot, nor a counterexample. SIG-019 remains a single ownership-freshness signal; no second independent exposure is evidenced. No prompt edit/reversion.
+
+### SIG-018 — evidence-coverage recurrence update
+
+The prior review-surface coverage was **50/66**. Two more exact-related task-goal windows became terminal: `14b9c181-39aa-4166-855c-976f1f7332c9` is UNVERIFIED because no task ID/result/readback is attributable in the authorized Slack root or current main registry/packet; `8809c3ca-3d74-4e83-995b-47e5df82d81b` is attributable as HANDOFF_ONLY with exact RKB-FIOO-015 selection/child-dispatch/readback, not product progress. Coverage therefore advances to **51/68**. This rate measures the review's permitted evidence surface, not proof that unverified execution did not happen. The authorized Slack root `C0C8RT9JB2P / 1798468236.395289` had no new replies after watermark `1798827683.931469`; no alternate root was read.
+
