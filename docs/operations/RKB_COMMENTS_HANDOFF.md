@@ -1,3 +1,24 @@
+## CURRENT OVERRIDE — 2027-01-02T03:10Z — FIOO-021 model started; child claim/change-start not yet visible
+
+This supersedes only the 03:09Z pre-start state. The desktop model now has a live chat and has begun exact-scope source-handoff verification. This still does not establish child task ownership/claim or source-write start; preserve the current dispatch and do not duplicate it.
+
+**Canonical read pins**
+- Repo `onedayonemasterpiece/rkb-comment@main`; HEAD immediately before this Handoff prepend: `b264ee6c29436c2750d76fdf2b214ea1cb613a15`.
+- Registry blob `1ffd18a688c2f312b36cdf94a7e54aebdc1fdaaf`; FIOO-021 remains `DISPATCHED / SUPPORTING_CODE / P0`; both FIOO-015 views remain `BLOCKED`.
+- FIOO-021 packet blob `f7c47e37944b11686884a533b21ac64391dc6d1b`; Worklog latest blob `79828447de0b313ae6f687df53105df39296641a`; Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; FIOO-015 packet blob `a4a3dc8adbe13f7fffad9bee41bdbbf15b863af1`.
+- Active Slack root `C0C8RT9JB2P / 1798653918.246599`; complete read watermark `1798859470.506069` (776 messages, has_more=false). Planner reservation `1798859024.820439`; planner PLAN_ADVANCE `1798859181.411909`; SDK boundary correction `1798859282.316499`; local-batch readback `1798859369.377199`; model-start readback `1798859470.506069`.
+- Planner window/job `rkb-comments-plan / 9e46fe13-d310-42d0-83f3-34a44790c74f`; no owner contact; planning/deblocking scope only.
+
+**Task and child**
+- FIOO-021 exact request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`, Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`, desktop Маяк; local batch claim `2027-01-02T03:08:21.706Z`, model start `2027-01-02T03:09:42.184Z`, chat `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c`, execution=started. Initial progress says "Starting exact-scope RKB-FIOO-021 source handoff verification."
+- Root read through `1798859470.506069` contains no child-authored `[TASK CLAIM RKB-FIOO-021]` or `[CHANGE START]`; the parent reservation's quoted requirement is not child task-consumption evidence. Keep task `DISPATCHED`, not `IN_PROGRESS`, until exact child-authored claim/start appears. No duplicate child or task handoff.
+- Exact clean source selector remains `handoff:src_bd2b6256fd9914a07bfd3b5b`, stage op `op_aff8fb7af2f0e8a5df4c9dea`, base `0b946b25b6cc501187154218ab7b3c5b2eba89f5`, zero changed paths, digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`.
+- FIOO-021 scope remains only `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`: use existing `_get_api_key(self.default_env_var_name)`, modern `self.genai_new`, callable `Client`, local `sdk.Client(api_key=key)`, SDK-client-only return; fail closed; no legacy SDK fallback or session lifecycle. FIOO-016 handles already-open LiveSession; FIOO-015 handles session creation and persistent Main Interactions v1beta same-turn/runtime acceptance.
+- FIOO-015 remains blocked until FIOO-021's exact two-file source change is merged to main and focused offline regression is read back passing. FIOO-020 remains on the disjoint Notebook/model-pool test worktree. Old FIOO-015 selectors remain preserved and untouched.
+
+**Next action**
+- Inspect only chat `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c` / job above. Wait for child-authored task claim and change-start; then transition registry to IN_PROGRESS and monitor the exact two-file diff, fake-backed pytest, PR/checks and merged-main readback. Do not equate initial model start with implementation or product acceptance. Overall product acceptance and one-time VK go-live remain incomplete; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:09Z — FIOO-021 child locally claimed, execution still NOT STARTED
 
 This is the newest planner lifecycle record. It supersedes the 03:08Z "queued" wording below, not the underlying dispatch request or technical scope. Local-batch claim is not model delivery, implementation start or task consumption.
