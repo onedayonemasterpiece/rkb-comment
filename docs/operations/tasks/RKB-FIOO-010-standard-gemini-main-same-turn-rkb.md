@@ -1,3 +1,17 @@
+## CURRENT DEPENDENCY UPDATE — 2027-01-02T15:43:36Z — async Main callback path is a required prerequisite
+
+The latest dispatched attempt is terminal and made no changes: Launcher job `2452fb3f-02c4-48ba-b61c-f63dcf32b430`, chat `6b3917d6-5104-83eb-8716-a32877173e43`, request `rkb-fioo010-standard-gemini-main-20270102T1527Z-r2-d65c2350`, Source Handoff `src_8b3779eb30100619bc890150`, terminal `model_status=blocked` at `2027-01-02T15:43:36.016Z`. The child explicitly reports no source edits, tests, branch, PR, merge, CI or runtime operation. Preserve the exact attempt and handoff; do not reuse it for another child.
+
+A complete exact-main source read resolves the immediate technical blocker:
+- Notebook `0d8213027c959ade7d418bfd50beb0c1b89df5b8`, cell 1 embedded `VK_MONITOR_SOURCE`: synchronous `collect_wall` calls `dict(triage_post(...))` without awaiting, and synchronous `run_preview_cycle` calls `collect_wall`.
+- Notebook cell 6 supplies the only Main `run_preview_cycle` callsite.
+- The accepted `rkb_googleai_rkb_cli_screening_turn` and `GoogleAIClient.generate_content_structured_async` are asynchronous. The embedded `AsyncSearchBridge` has no Main instantiation/callsite; instantiating it would add the forbidden loop/thread mechanism.
+- This is an ordinary internal execution-capability prerequisite, not an owner decision, external permission denial, or product UNKNOWN.
+
+**Dependency:** RKB-FIOO-023 (`main.monitor.async-post-triage-callback-execution`) is now the source/test prerequisite. It owns the awaitable callback path through existing `collect_wall` / `run_preview_cycle` and the single Notebook callsite; it must not invoke a provider or run Kaggle. Keep this task DRAFT until FIOO-023 is merged and independently verified on current `main`. Then stage a fresh attempt from current `main` with a new workspace key; preserve all historical workspaces and attempts.
+
+**Remaining config requirement:** the source shows Main reads non-secret runtime config from `runtime_cipher_files[0].with_name("config.json")` (Notebook cell 2). The exact standard model ID and consumer are still unverified in a source-safe read. Once the async prerequisite is merged, use the existing project-scoped Kaggle CLI route to inspect only the allowlisted non-secret model/consumer fields, never print the full config or credentials. Do not invent values or declare access blocked before using that supported route. No provider send until the exact existing values are established and the ordinary shared controller returns ALLOW.
+
 ## CURRENT EXECUTOR OVERRIDE — 2027-01-02T15:27Z — independent Main caller source slice is executable
 
 This is the current top-level correction for FIOO-010. It supersedes historical `DRAFT`/path-wide-writer assertions below and any older second-price-proof requirement. It does not declare provider/runtime acceptance or release a live Main kernel effect.
