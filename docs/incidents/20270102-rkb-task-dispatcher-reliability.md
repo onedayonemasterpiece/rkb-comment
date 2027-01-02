@@ -137,3 +137,12 @@ The owner supplied two recent child/window outcomes. This record captures only t
 
 Correction to the earlier response: the proposal to create a reusable Notebook reader and a repository CI producer was over-engineering and is withdrawn. No code change or CI workflow is authorised by these observations. The standard-tool-first principle now replaces the format-specific guidance. The task-goal prompt's prior narrow override is being removed. The already-started child job d56538a6-aca3-4a25-ba3f-94eccf2ddbe0 cannot be cancelled through the available Launcher API; its packet and the active Slack root are being corrected so it must make no source change and close the unsupported attempt. Preserve the existing PR and task history.
 
+
+
+### Correction — rely on existing simplicity skill and native connectors
+
+The extra general “standard-tool-first” sections and Goal-prompt prepends were removed in this correction because they duplicated the already-existing cross-product `devserver-simplicity` skill and risked becoming a second process standard. The existing skill already requires evidence of a concrete failure, use of existing mechanisms/platform guarantees, subtraction rather than extra gates, and no new parser/workflow/recovery path without proof that existing tools are insufficient.
+
+For remote repository facts, use the standard GitHub connector (the PR #28 patch was retrievable through `fetch_pr_patch`). For a local-only, unpushed Source Handoff, use the tool for its actual project workspace; GitHub cannot fetch data that has never been pushed. Neither case warrants formalising a specific file format.
+
+The only targeted correction retained is the owner override at the top of the RKB-METRIC-003 packet withdrawing the proposed CI workflow child. The already-started job could not be cancelled through the available Launcher API; the same withdrawal was posted in the active Slack root. Its child status must be reconciled before the task row is returned from DISPATCHED. No code change or CI workflow was written by this correction work.
