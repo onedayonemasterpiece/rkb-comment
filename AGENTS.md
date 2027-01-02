@@ -64,6 +64,15 @@ Continuous integration is mandatory, but integration ownership is **not global**
 
 Routine task packets should carry only this compact rule and their own exact integration boundary; they do not inherit RKB-OPS-002's global inventory/cleanup scope.
 
+## Resource-scoped parallel execution — current owner correction (2027-01-02)
+
+- There is no global RKB implementation-writer lock, planner-writer lock, clean-checkout lock or dedicated integrator. A same-file planning write may require a short compare-and-swap; it must not make unrelated task/role windows read-only or force them to wait.
+- Independent tasks may execute concurrently in separate task-owned workspaces. ChatGPT Launcher tasks use a unique `request_id` and their stable task-keyed Source Handoff. Native DevCoveer tasks use their native thread UUID plus bound `work_id` and `managed_worktree`. Never cross-map these identities or share a workspace/branch.
+- Concurrency is resource-scoped: one writer per overlapping file, branch, Notebook/kernel or non-idempotent external target. Disjoint paths and independent helper, fixture, package and test work continue while another writer is active.
+- The canonical task registry remains one file on `main`. Update it using the exact current blob SHA (CAS). On a stale-SHA conflict, fetch the newest version and reapply only the task's own row/field delta; never overwrite another writer's change. Handoff prepend and Worklog append are path-specific writes, not a project-wide lock.
+- Each implementation child owns its branch and integration: run focused tests on the exact candidate SHA, push only its branch, create/reuse a SHA-pinned PR, wait for required checks on that exact head, merge under repository policy, and verify that the tested SHA is in `origin/main`. Then use `managed_worktree mode=remote_finish` for native managed worktrees. For Launcher Source Handoffs, verify exact-SHA ancestry/readback before safe cleanup. No central integrator.
+- An overlap, merge conflict or unavailable check blocks only the affected target. Continue every independent task whose paths and external effects are disjoint. The configured worktree limit of 32 is a resource ceiling, not proven throughput; measure actual overlap and accepted outcomes.
+
 ## HARD PROJECT BOUNDARY — RKB Comments is its own project
 
 RKB Comments is an independent product. Its only canonical implementation repository is `onedayonemasterpiece/rkb-comment`; its canonical DevCoveer project and working root are `rkb-comment` and `/home/dev/projects/rkb-comment`.
@@ -85,7 +94,7 @@ A task status, Launcher delivery, ChatGPT execution state, Slack role ownership 
 Before code changes or executor prompts, read and obey the Devserver simplicity skill:
 https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
 
-Preserve dirty/untracked worktrees and exact checkpoints. VK writes=0, paid inference=0, no credentials/ACL changes, no production PG writes, no unapproved Dataset mutation, no PR merge/deploy. OpenCode Web Search disabled; Web Fetch forbidden.
+Preserve dirty/untracked worktrees and exact checkpoints. VK writes=0, paid inference=0, no credentials/ACL changes, no production PG writes and no unapproved Dataset mutation. The owning task may merge only its own PR after required checks pass on the exact PR-head SHA and verify that tested SHA in origin/main; no unrelated PR merges, force-pushes or deployment. Native managed worktrees use remote_finish only after merge; Launcher handoffs are cleaned only after exact-SHA ancestry/readback. OpenCode Web Search disabled; Web Fetch forbidden.
 
 
 ## Task lifecycle state is not runtime state
