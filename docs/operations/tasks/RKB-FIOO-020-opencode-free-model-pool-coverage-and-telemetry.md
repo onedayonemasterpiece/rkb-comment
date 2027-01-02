@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-02T04:10Z — fallback chat started; same work item, pre-edit checks only
+
+This supersedes the queued-continuation snapshot in the 04:08Z override. No new task or worktree is created.
+
+- Original child job `8e0b4602-26bc-4413-b2f0-f550067511f9` was terminal BLOCKED/released without source edits.
+- Same-work continuation job `731db1a9-41ff-498d-8bf2-b4cc2e49432a`, request `rkb-fioo020-resume-same-work-20270102T0400Z-r1`, was terminal BLOCKED before send: `chat_id=6b38728b-203c-83eb-b007-ec56b45a22fe`, `user_messages=0`, message `ChatGPT conversation unavailable; nothing was sent`.
+- Launcher automatically created the same-line-of-work fallback job `66bd39ce-5144-4ca1-b289-043978dbca10`, request `fallback-731db1a9-41ff-498d-8bf2-b4cc2e49432a`, `status=sent`, `model_status=started`, `execution=started` at `2027-01-02T04:04:40.733Z`; new authoritative chat `6b38774d-0a28-83eb-91aa-680074333cbd`. Previous chat URL `https://chatgpt.com/c/6b38728b-203c-83eb-b007-ec56b45a22fe`; fallback chat URL `https://chatgpt.com/c/6b38774d-0a28-83eb-91aa-680074333cbd`. Do not retry the blocked predecessor or start a duplicate.
+- Latest model progress: “Resuming existing RKB-FIOO-020 work_id; beginning required pre-edit identity, instruction, registry, and Slack-writer checks. No source edits yet.” No resumed child TASK CLAIM + CHANGE START is visible yet; keep registry status DISPATCHED until that claim/start, then IN_PROGRESS.
+- Same work identity remains `work_8588c74fb04618fcdfd2f696`, revision 6, active, blockers empty. Managed `.codex` path and Git-listed `.local` spelling resolve to the same branch/HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; complete comparison returned 130 files all `same_as_target`; Main Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`. No source changes/tests yet.
+- Keep scope to `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Child must read current no-ref main, compare same worktree, edit only compatible two-file delta, run offline SQLite/fake-subprocess regression, and record exact receipts. No Main run, provider, Kaggle, production DB/Dataset/SQLite, SQL or VK action.
+- This same Main Notebook resource remains reserved by FIOO-020; FIOO-015 must not start a competing Notebook writer.
+
 ## CURRENT OVERRIDE — 2027-01-02T04:08Z — same native work_id restored; continuation queued
 
 This supersedes the earlier 03:31Z path-identity blocker and the 02:44Z child lifecycle snapshot. No new worktree or task is created.
