@@ -1,3 +1,30 @@
+CURRENT OVERRIDE — 2027-01-02T10:47Z — EXP-008 source contract reviewed; FIOO-020/Main single-writer gate remains
+
+This supersedes only the 10:35Z note's EXP-008 raw source-content review status and advances the Worklog/task-packet pins. It does not change product acceptance, the Main Notebook ownership boundary, or the Goal Memory MCP handover requirement.
+
+**Canonical pins and active coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; exact parent HEAD for this atomic planning update: `f411571fb4328069bdef5c26ed745076cb8fa50e`.
+- Root `AGENTS.md` blob: `d6157060c9d594947886be0b2e626ad592a67405`.
+- Canonical index old blob `b79afe0200a3e58d39839b63acc44573acbbbf8d`; new blob `f983925782d6d0d177deb3ab8663a7e6f2344167`. Exactly one row changed: `RKB-EXP-008` remains `IN_PROGRESS / NOTEBOOK_CODE / P1`; packet pointer advanced; evidence and next action now record completed bounded source-content/callback review and remaining raw-diff/integration/runtime gates.
+- EXP-008 packet old blob `4d598c74fe67a4a8a5ef8f159be20e12c77b1854`; new blob `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`. New first CURRENT OVERRIDE records task window `b39495c3-fcea-424c-aa1f-72e4f57b6b02`, claim/release/result Slack `1798885976.625239` / `1798886432.081969` / `1798886434.288259`.
+- Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b` unchanged; no dependency graph change.
+- Append-only Worklog old blob `5e43bc78674a59bf60356488c05961402ccb34a6`; new blob `05ebd4e0ce89e126abf5997d4ee4bc925776abba`; prior `3098860`-byte prefix preserved byte-for-byte. The new entry is the planner window close receipt and will be pinned with the final Slack result after posting.
+- Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`; latest complete read before this result reached `1798886777.753699`, `has_more=false`.
+
+**EXP-008 — source review result and exact disposition**
+- Candidate selector `handoff:src_b45c0e8df11149bdda54e62a`, base `c9666a40e8245b720e1ec09245aee795b607f5e3`, remains preserved/inactive/untouched, `cleanupSafe=false`. Exactly two modified paths; 128 same-as-target; zero untracked. Candidate Notebook/test SHA-256s: `8bc32695dbaf352fdb7f19d6e774e18ef1059b6fea0ebf250e3ee16949845fd1` and `e873348211a3221c132dd0c18dd756fb2c53be833c861d8ebe504d73c75ec3b7`.
+- Candidate callback lines 879/898 place `wall_source_selection_receipt` in the same-run triage audit. The 386-line test loads the actual Notebook module and exercises real `run_preview_cycle`, including selected order/kinds, successful page, typed rate-limit stop, not-attempted remainder and sanitized/exported audit. Existing 35-row capture remains wired. Inherited child receipts: full test 2 passed / 2.83 s and focused case 1 passed; this planner review ran no tests.
+- Current Main `f411571fb4328069bdef5c26ed745076cb8fa50e` is 262 commits ahead / zero behind candidate base; 17 files changed, neither target path changed; no-ref target blobs remain `0d8213027c959ade7d418bfd50beb0c1b89df5b8` and `0f78f4c5fcec5ef64ab7e607a19952ba9566efb1`. This is path compatibility, not integration. Embedded Notebook line 20 was truncated and the raw Git diff was not separately inspected.
+- Keep `RKB-EXP-008=IN_PROGRESS`, no READY transition. Next: after the FIOO-020 diagnostic returns and original work item `work_8588c74fb04618fcdfd2f696` is explicitly completed and released with a readback, Main integrator rechecks exact main/ownership, integrates this same two-path candidate, inspects raw diff, runs the exact focused pytest command, then verifies one justified ordinary Main same-run audit. No second task child or selector.
+ 
+**FIOO-020 / FIOO-010 and cadence**
+- Current FIOO-only read diagnostic window/job `243f1085-745f-454c-af3d-c8599200275a`, task claim Slack `1798886673.473359`; Launcher last read `started` at `2027-01-02T10:42:59.781Z`. It owns only the served-module/validator discriminator. Original RKB work item `work_8588c74fb04618fcdfd2f696` rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` remains unreleased and reserves Main Notebook + history test. FIOO-020 remains BLOCKED; no duplicate, reload, restart, or Notebook action.
+- `RKB-FIOO-010` remains DRAFT: current RKB Direct Ops schema exposes `managed_worktree(create)` only from canonical checkout HEAD (explicit branch/head is rejected); `adopt` requires an already existing registered exact physical path. Current local checkout is 344 commits behind Main with an incomplete scan and extensive untracked runtime artifacts; it remains untouched. The old FIOO-010 selector has 58 changes and `cleanupSafe=false`; no re-key, clean, reset, restage or migration retry. The already-existing shared Direct Ops routing changes are merged/owned; no duplicate shared task created.
+- Previous planner job `17f57e4d-0062-450c-9bd7-8c8a2f813a52` remains `sent / model_status=started / execution=unconfirmed`; its read-reply produced no readable page content (inaccessible frame). No Slack claim/result or conflicting write is evidenced. Preserve UNKNOWN; no retry or duplicate.
+- This planner window holds no product role. No implementation children were eligible: candidate/dispatched/started/completed/productive `0/0/0/0/0`; owner contacts `0`; Product Plan unchanged; Goal `rkb-comments-plan` remains enabled, `goal_done=false`. One-time VK go-live remains unsatisfied; Goal Memory MCP handover is not accepted.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T10:35Z — planner corrections and current FIOO owner / post-restart Main runtime evidence
 
 This supersedes only stale role-liveness, task-selector, and pre/post-restart capability observations in the preceding Handoff. It does not change the canonical product goal, the one-time VK go-live acceptance, the Main Notebook ownership boundary, or the Goal Memory MCP handover requirement.
