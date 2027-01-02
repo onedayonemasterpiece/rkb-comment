@@ -1,3 +1,18 @@
+CURRENT PLANNER OVERRIDE — 2027-01-02T12:18Z — FIOO-010 readiness is path-scoped, not gated by FIOO-020 product acceptance
+
+This corrects the previous planner Worklog closeout at Slack `1798891212.252329` and the task-lane closeout at Slack `1798891805.591449`, whose next-step wording incorrectly made FIOO-020 product acceptance/release a prerequisite to FIOO-010 readiness. The first owner override below and the FIOO-010 packet's current owner correction are authoritative.
+
+- FIOO-010 remains `DRAFT` because no clean, physical, exact-current-`main` task-owned workspace bound to its stable Task ID has been verified. That is its current workspace/readiness condition; it is not blocked by FIOO-020 product acceptance and no FIOO-020 dependency edge is added.
+- FIOO-020's active work item `work_8588c74fb04618fcdfd2f696` (revision 6, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`) reserves exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Its unresolved loaded-bridge identity and concurrent-two-work_id acceptance are not prerequisites for FIOO-010's genuinely disjoint source/test preparation or exact-main workspace setup.
+- FIOO-010 must continue any proven disjoint preparation and its own workspace setup without waiting for FIOO-020 product acceptance. Do not invent a separate deliverable where no independent change is identified.
+- Only FIOO-010's final Notebook edit and any overlapping Main kernel operation remain serialized until that exact FIOO-020 work item is completed and explicitly released with readback. This is a same-resource reservation, not whole-task or project-wide ownership.
+- Fresh workspace evidence at this correction: DevCoveer resolves one `rkb-comment` root checkout at `a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`, 405 commits behind fresh GitHub `main` `0563b607370460735e64de96ba5ef3ac0ffa5211`; tracked scan is incomplete and untracked runtime artifacts remain preserved. The bounded `worktree_list` probe timed out; it does not prove no other physical checkout exists. The complete Source Handoff inventory returned 45 retained entries and zero cleanup-safe entries. Existing `managed_worktree(create)` rejects an arbitrary requested base and the prior stable-task stage collision/migration unknown remain preserved. Therefore no exact-main task workspace is currently verified; do not claim FIOO-010 READY, enter/reset/re-key the old 58-change selector, or clean any handoff.
+- The separate OPS-002 `origin/main` freshness delta remains under reconciliation: the prior job `1036d332-5f43-4f29-9a30-44a18694f91f` is still reported `sent / progress / execution=unconfirmed`; its read-only reconciliation is queued as `4d3ce157-3910-49d5-a2b6-fa74c9510c69`. Do not repeat the same local tracking-ref update until that exact attempt is reconciled.
+
+No task status, dependency, product acceptance, owner role, work item, provider operation or implementation ownership changes in this override.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02 — native parallel dispatch and exact Notebook resource scope
 
 This supersedes only older interpretations that count multiple Launcher jobs as concurrent or require FIOO-010 to wait for all FIOO-020 acceptance before any disjoint work. It does not release an active work item, waive the one-writer rule for an overlapping file, or change product acceptance.
