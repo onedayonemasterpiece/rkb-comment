@@ -1,0 +1,55 @@
+# RKB-FIOO-021 — Private Gemini Live SDK client construction at the existing secret boundary
+
+## CURRENT OVERRIDE — 2027-01-02 — separated source prerequisite for FIOO-015
+
+This task owns the independently testable RKB source prerequisite only. It does not replace, complete or accept RKB-FIOO-015. RKB-FIOO-015 remains the consumer and owns the real Main Live Interactions v1beta same-turn result, Main runtime, Dataset evidence and final usage receipt.
+
+### Observed problem and root cause
+
+The canonical repository is `onedayonemasterpiece/rkb-comment@main`. At HEAD `5ba1366ac97d5bfee7cf27916f572801d38fd14c` (2027-01-02T02:45:36Z), `google_ai/client.py` is blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`. Its existing `GoogleAIClient._get_api_key()` uses the injected `SecretsProvider` first and the existing environment aliases as its current fallback. The class has no private Live SDK factory (`_build_live_sdk_client`); `tests/test_google_ai_live_sdk_client.py` does not exist on main (404).
+
+The missing producer is narrowly the SDK-client construction boundary: the existing RKB GoogleAIClient can obtain its key through the established secret-provider method, but cannot yet construct and return the Live SDK client without pushing credential handling into a caller. The user-visible consequence is that a selected Live post cannot be serviced by the Main caller through the existing client boundary. This affects each Live-qualified post; it is not a request for a new credential system or a provider preflight.
+
+The old FIOO-015 source dispatch is not a clean execution path: r1 (`6bf0e3b1-40c4-4685-a928-c7668bc30bd8`) ended blocked/released; r2 (`70a28f2d-ec84-4491-a857-fa6b6a266349`) was released at Slack `1798853556.552889` without source changes, branch, PR or commit; r3 (`96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad`) was blocked before delivery and has no child task claim or writes. The two-file candidate capture `src_04967b6d2cf145864a117f4a` is not bound to a stable task key. The existing stable FIOO-015 selector `src_9ab08bb3d36e4bf1a3bb3a43` contains four changed paths, including the Main Notebook and its materializer test; guarded migration to a two-path allowlist was rejected as `outcome_unknown` (`op_9de616e59c3988e32c3840a2`) and must not be replayed. A new task key is used here because the existing FIOO-015 workspace identity is occupied by a mixed, preserved handoff; old captures remain untouched.
+
+### Scope
+
+Only these two paths may change:
+
+1. `google_ai/client.py` — add a private `GoogleAIClient._build_live_sdk_client` method that obtains the key through the existing `_get_api_key` / injected `SecretsProvider` boundary, uses it locally only to construct the supported Live SDK client, and returns only the SDK-client object. Preserve the existing key-source behavior. Fail closed if no usable key or required SDK constructor is available. Do not return, store, log, or expose key material to Monitor/caller code.
+2. `tests/test_google_ai_live_sdk_client.py` — add a focused offline regression using fake SecretsProvider and SDK constructor objects. Prove the injected key is used only for SDK construction, the method returns the SDK client rather than the key, and the missing-key path fails before construction. Never use real credentials, environment secrets or provider calls.
+
+### Dependencies and consumer
+
+- Prerequisite: RKB-FIOO-014 (DONE) — RKB-owned GoogleAIClient package and SecretsProvider source are present on main.
+- Consumer: RKB-FIOO-015 (Live Main same-turn runtime delivery). The dependency direction is **FIOO-015 depends on FIOO-021**. FIOO-021 does not depend on the FIOO-015 runtime outcome.
+- The accepted FIOO-016 Live handler and FIOO-018 local multi-tool contract remain unchanged. No FIOO-019/shared standard Gemini/Gemma admission dependency applies to Gemini Live.
+
+### Acceptance criteria
+
+- The helper uses only the existing client key-resolution boundary; no new secret route, credential parameter from Monitor, state, provider/session registry, retry, fallback, environment lookup, key cache or logging path is added.
+- The SDK constructor receives the key obtained by the existing client boundary; the only return value is the constructed SDK client. Missing key/constructor fails closed before any provider interaction.
+- The regression is fully offline and proves both success and fail-closed behavior with fakes.
+- Exact focused command passes on the task branch and is rerun against the exact PR head: `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`.
+- Diff contains only the two listed files. Production delta budget: at most +35 net LOC; test delta budget: at most +100 LOC. Report actual production/test LOC changes in the PR and explain any shortfall rather than exceeding the budget.
+- The task executor owns its own merge into canonical `main) through the existing PR/check policy and verifies the exact merged-main blobs/test. No sponsor approval or second integration task is required.
+
+### Non-goals and safety boundaries
+
+No Notebook or Kaggle changes; no Main kernel push/run; no real Gemini Live session or provider request; no credential reads outside the existing fake-backed unit boundary; no controller/limiter/admission/accounting changes; no PostgreSQL, Dataset, production SQLite, SQL, VK, publishing, scheduler, package pin or dependency-manifest change. Live remains outside the common Gemini/Gemma limits framework and bounded by the existing application post budget. No change to one-selected-backend-per-post or FIOO-015 runtime acceptance.
+
+### Distinguishing test and rollback
+
+The single distinguishing regression must fail on current main because the helper/test are absent, then pass on the task branch. Use the existing test runner and fakes; no live service is needed. If review or merged-main verification fails, revert only this task's two-file commit/PR contribution; preserve all unrelated workspaces and historical FIOO-015 selectors.
+
+### Immediate executable action
+
+After this packet and registry dependency are present on main, create a fresh clean Source Handoff bound to task key `RKB-FIOO-021` at the exact current default-main HEAD. The executor must read root `AGENTS.md`, the first CURRENT OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`, this packet, and the devserver-simplicity skill before code changes. Then claim this exact task in the active Slack root, implement only the two files, run the focused regression, and integrate its own tested change under normal repository checks.
+
+### Executor simplicity record
+
+- Who notices / frequency: the Live same-turn Main caller, on every selected Live post before client construction succeeds.
+- Concrete failure: the factory method and its test are absent on canonical main.
+- Root: missing private client-construction method; the existing _get_api_key/SecretsProvider path is present and must be reused.
+- No new persistent state, retry, cache, gate, transport, service, controller or fallback is authorized.
+- PR description must include the devserver-simplicity §6 element table, net production/test LOC, deleted behavior (if any), deliberate non-additions, and the precise live visibility limitation (source merge is not Main runtime acceptance).
