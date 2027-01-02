@@ -1,3 +1,24 @@
+CURRENT PLANNER OVERRIDE — 2027-01-02T12:34Z — FIOO-010 source slice merged; FIOO-020 same work item resumed
+
+This supersedes only stale FIOO-010 workspace/source-readiness and FIOO-020 idle-session descriptions. It does not mark either product acceptance complete or release the FIOO-020 exact-path reservation.
+
+**Canonical source result**
+- RKB repository `onedayonemasterpiece/rkb-comment@main` is at merge `e6e9570dce12926fbafc60676838805b792cd226`.
+- FIOO-010 source-only PR #25 (`https://github.com/onedayonemasterpiece/rkb-comment/pull/25`) was squash-merged with expected candidate head `60dd735bc07d58f508fa8db640a6ccf9b915c647`, based on `9895941685edec9024db3f76271e981f04bfa49a`.
+- Exactly two source/test files were changed: `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` and `tests/test_rkb_googleai_rkb_cli_tool_turn.py`. Main fetch-back blobs: `b39768f18f1a3497f56b575e0e8467fc31fe085e` and `3b6946fdb72c0d5013f89d3da525dde95223e51a`.
+- Candidate raw SHA-256: source `37dc8b785c68ef0ba2e7d31b1445f4899e310c3281c09a3d4901424faebac30c`; test `efb1cd0595af16c790ca7b8d1778a41749b61320aa3232d363280d7734f44d0d`. Focused `pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py`: 7 passed / 0.66s, exit 0, operation `op_03780eb05b59bd5786a8d9f1`.
+- This accepts the composition helper/source seam only. Main Notebook invocation and a real same-turn Dataset-backed passage, shared-controller receipt and provider result remain unverified. No provider, secret, Kaggle, DB/Dataset/SQLite/SQL or VK side effect occurred.
+
+**Concurrency and resource boundary**
+- ChatGPT Task Launcher uses a serial Chrome-local queue. Several queued jobs are not simultaneous model workers. Genuine parallel implementation requires one asynchronous native DevCoveer OpenCode `start_task` per independent child, each with its own native thread UUID, bound `work_id` and `managed_worktree`. Count concurrency only from observed overlapping model-work intervals and accepted results in distinct task-owned workspaces.
+- FIOO-020's existing persistent `work_8588c74fb04618fcdfd2f696` still reserves exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. It does not own the rest of the repository, helper modules or disjoint tests.
+- OpenCode OOM killed the service process at 12:12:55Z; the service restarted, but the original task initially read idle with no assistant result. The same native task `dvt_56bc0bcedada4870874a3fdc4882d0b4` has now been continued in the same session and same `work_id`; latest continuation reply is `running / continued_same_session`. This is not a product receipt: all four FIOO-020 criteria remain unverified until source changes/tests and explicit work-item release are read back.
+- Keep the two-path reservation in force until that same work item is completed and explicitly released. Do not remove it manually or create a competing Notebook writer. Continue disjoint work; do not make FIOO-010 wait for FIOO-020 loaded-bridge/two-work_id product acceptance. Only FIOO-010's final Notebook edit and overlapping Main kernel operation wait for release of the exact Notebook resource.
+- FIOO-010 remains DRAFT for the final Main Notebook/runtime acceptance only. Its disjoint source-side caller composition has already merged via PR #25. After FIOO-020's explicit same-work release, dispatch a separate native async FIOO-010 child from fresh main to wire the helper into Main and perform the ordinary same-run acceptance. Do not require unrelated FIOO-020 runtime gates unless the execution route itself requires that runtime capability.
+- The stale FIOO-010 selector `handoff:src_d1a1dbfc808de43ce87d514c` still contains 58 unique changes and `cleanupSafe=false`; preserve it untouched. The source-only successor used for PR #25 has been merged; no dirty selector or runtime artifact was cleaned by this result.
+
+---
+
 CURRENT PLANNER OVERRIDE — 2027-01-02T12:18Z — FIOO-010 readiness is path-scoped, not gated by FIOO-020 product acceptance
 
 This corrects the previous planner Worklog closeout at Slack `1798891212.252329` and the task-lane closeout at Slack `1798891805.591449`, whose next-step wording incorrectly made FIOO-020 product acceptance/release a prerequisite to FIOO-010 readiness. The first owner override below and the FIOO-010 packet's current owner correction are authoritative.

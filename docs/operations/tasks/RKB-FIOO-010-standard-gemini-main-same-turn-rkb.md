@@ -1,3 +1,17 @@
+## CURRENT WINDOW RESULT — 2027-01-02T12:33Z — FIOO-010 source-side composition merged; only Main Notebook integration remains
+
+This supersedes only earlier workspace-readiness wording for the disjoint FIOO-010 source/test slice. It does not mark the Main runtime outcome complete or release the FIOO-020 Notebook reservation.
+
+- **Source implementation is now on canonical main.** PR #25 (https://github.com/onedayonemasterpiece/rkb-comment/pull/25) merged by squash at e6e9570dce12926fbafc60676838805b792cd226. Tested candidate SHA: 60dd735bc07d58f508fa8db640a6ccf9b915c647, based on 9895941685edec9024db3f76271e981f04bfa49a. Exactly two paths changed: scripts/production/rkb_googleai_rkb_cli_tool_turn.py and tests/test_rkb_googleai_rkb_cli_tool_turn.py.
+- **Fetch-back pins:** source blob b39768f18f1a3497f56b575e0e8467fc31fe085e; focused test blob 3b6946fdb72c0d5013f89d3da525dde95223e51a. Candidate file SHA-256: source 37dc8b785c68ef0ba2e7d31b1445f4899e310c3281c09a3d4901424faebac30c; test efb1cd0595af16c790ca7b8d1778a41749b61320aa3232d363280d7734f44d0d.
+- **Offline verification:** pytest -q tests/test_rkb_googleai_rkb_cli_tool_turn.py, exit 0, 7 passed in 0.66s; operation op_03780eb05b59bd5786a8d9f1. This composes the existing shared factory with the existing native same-turn handler; no second client/transport/controller/limiter/retry path was added.
+- **Scope boundary:** this is source/component delivery only. The Main Notebook still lacks caller invocation and no real same-turn Dataset-backed passage, controller, provider or usage receipt is claimed. No provider, secret, Kaggle, DB/Dataset/SQLite/SQL or VK side effect occurred.
+- **FIOO-020 remains path-scoped.** Persistent work item work_8588c74fb04618fcdfd2f696 remains active and reserves exactly notebooks/main/rkb-vk-comments-monitor.ipynb and tests/test_rkb_opencode_model_pool_history.py. Do not edit either path until that same work item is completed and explicitly released with readback. Its installed-bridge/two-work_id runtime acceptance is not a product dependency of Gemini.
+- **Execution state:** original FIOO-020 OpenCode task dvt_56bc0bcedada4870874a3fdc4882d0b4 was continued in the same session and work_id; latest delivery is running. Product criteria remain unverified until source/test readback.
+- **Disposition:** keep FIOO-010 Main Notebook/runtime acceptance open. Only Notebook wiring and its same-run acceptance remain in that task scope; they serialize only on the two reserved FIOO-020 paths. The old 58-change selector handoff:src_d1a1dbfc808de43ce87d514c remains untouched. Do not wait for unrelated FIOO-020 runtime gates once the exact Notebook resource is released.
+
+---
+
 ## CURRENT OWNER CORRECTION — 2027-01-02 — FIOO-020 reservation is path-scoped, not a whole-task dependency
 
 This supersedes the earlier wording that required all FIOO-020 installed-runtime and two-work_id acceptance gates to pass before any FIOO-010 execution. It does not release either task's current workspace, alter FIOO-010's product acceptance, or authorize overlapping Notebook writes.
