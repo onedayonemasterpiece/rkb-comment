@@ -1,3 +1,36 @@
+CURRENT OWNER OVERRIDE — 2027-01-02 — unified task dispatch, attempt identity and bounded coordination
+
+This override supersedes every older instruction below that says the Planner must not dispatch implementation children, that `rkb-comments-tasks` is the exclusive dispatcher, that task discovery is READY-only, or that a new attempt must reuse/migrate/release the previous handoff.
+
+## Dispatch ownership
+- `rkb-comments-plan` is authorized to batch-dispatch several independent implementation children in each planning session. `rkb-comments-tasks` remains the routine 8-minute selector/dispatcher. `rkb-comments` remains the product/runtime/role goal and does not dispatch implementation children.
+- Planner and task-goal use the same canonical task-row compare-and-swap: write a unique `request_id` into that task's existing Launcher cell against the current registry blob SHA. Only the successful CAS winner calls `chatgpt_start`; a loser refreshes and must not send that attempt.
+- A planner session may enqueue every safe independent task it has prepared, sequentially without waiting for earlier sends/model starts and without an arbitrary per-window cap. A live attempt blocks only its own duplicate, not other task IDs or disjoint work.
+- Select from all unfinished actionable tasks, not only rows currently marked `READY`. Inspect the task and dependency packets; split or repair the earliest safe executable slice, and set `READY` where the established lifecycle requires it. Dispatch the executable slice in the current planning/task window, not at the next interval.
+- The Planner owns reverse planning, gap analysis, dependencies, packet/readiness correction and proactive deblocking, but does not implement the underlying product feature. It may create/decompose and dispatch the implementation child in the same planning session.
+
+## Decomposition and integration
+- The Planner and every executor may split an oversized/complex task when it is unlikely to finish in one window or contains independently verifiable outcomes. Prefer a few cohesive, testable slices with explicit dependency direction, files, tests, acceptance and downstream consumers. Keep the parent open until full acceptance. Do not create speculative children or trivial microtasks; do not split tightly coupled work.
+- Each implementation executor owns its source changes, tests, integration and merge of its own tested work into canonical `main`. Normal merge conflicts are resolved by that executor by updating from current `main`, resolving conflicts and rerunning affected tests.
+- A separate integration task is an exceptional deblocking measure only for a genuine cross-task conflict or merge-order problem that cannot reasonably be resolved by the owning task. It is not a routine integrator, review gate or approval stage.
+
+## Workspace identity and non-blocking retries
+- `task` is the stable logical Task ID. `workspace_key` is the unique physical attempt key (for example `<Task ID>/<attempt identity>`). `request_key` is only the unique staging-operation idempotency key; Launcher `request_id` is the dispatch attempt id.
+- Continue the same attempt from the same usable checkout across partial windows. For a new attempt, use a new `workspace_key` and stage from the exact current `main`; preserve the old handoff unchanged. A new clean attempt does not require migrating, releasing, inventorying or cleaning an old handoff.
+- Serialize only writes to the same physical checkout and non-forkable live effects. Same-path edits in distinct task-owned worktrees are allowed; ordinary Git integration resolves conflicts.
+
+## Slack reading and rollover
+- Read at most the latest 30 messages in the active coordination root after the saved watermark, plus applicable pinned messages found with Slack `has:pin`. Never replay the full thread or an archived predecessor. Do not build a pin registry.
+- When the active root reaches 1,000 messages, create one successor root in the same channel, carry forward a compact decision/open-task handoff and update the canonical root pointer in the operations AGENTS/Handoff. Do not create another channel.
+
+## Kaggle invocation
+- Use the existing official `kaggle_cli` through direct `@codex DevCoveer` project tools with `project="rkb-comment"`, cwd `/home/dev/projects/rkb-comment`, authenticated profile `zigomaro`. Use the existing project launch code. A wrong project/cwd/profile/command/invocation is an invocation defect to diagnose, not an access blocker. A genuine denied credential/permission boundary remains real.
+- This is a direct tool invocation; it does not authorize native Codex/OpenCode development-agent tasks. Never switch to the sibling `regional-knowledge-base` project for RKB Comments operations.
+
+## Recipient preflight
+- Do not check the tools/capabilities of a child chat before it exists. Send the complete packet and exact attempt selector. The recipient validates its own tools and repository/workspace after delivery, before claiming or changing files. A recipient-side error belongs to that attempt and must not block independent tasks.
+
+---
 CURRENT OVERRIDE — 2027-01-02T14:24Z — SCREEN-005 source/test extraction merged and post-merge verified
 
 SCREEN-005 is DONE for its two-file supporting-code scope: PR #27 merged as ff5548a1f8d555d4f28d358023163e2ca8ec75f8; current main HEAD at post-merge check d7f4b843a9a0fa73953bc61e16e00947c3010d20; pytest -q tests/test_rkb_screening.py 20 passed (op_8a4c49d5257e54ceddfe546d); import smoke PASS (op_1c0e93c88a11d8784de9ab33). Exact main blobs: module 776cbe83e07dc191e2dcae5fdda57f48ebacb086, test fc4178e87399bfa1f5ca7fcdf96d224ec9dcb79e. Child job 1e83a034-23fa-4fde-b5df-2f3c9aae0038 is terminal; its inability to run post-merge tests was resolved by the exact-main isolated verification. Full evidence is appended to the canonical Worklog and packet. Follow-on Notebook cell-4 materialization remains SCREEN-001, not part of SCREEN-005.
