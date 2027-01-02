@@ -1,3 +1,13 @@
+## OWNER CORRECTION — 2027-01-02 — withdraw repository CI workflow attempt
+
+The instruction below to add `.github/workflows/rkb-metric003-funnel.yml` is withdrawn. Do not create or edit workflow files, do not modify PR #28 or its branch, and do not stage or commit a CI change. The evidence now verified through standard GitHub tools is: `main.protected=false`; classic required-status enforcement is off with no contexts/checks; repository rulesets are empty; PR #28 head `c9c1c47eec346222121f1be764dcca1003aea22b` has no combined statuses and no Actions workflow runs; neither current main nor the PR base contains `.github/workflows`. The branch-protection detail endpoint is not exposed to this integration, but the branch metadata and ruleset results do not show a native required-check rule.
+
+The earlier `checks_missing` result has not been traced to a native GitHub merge-policy requirement. Do not satisfy an unverified gate by introducing repository automation. Keep PR #28 unchanged and use the standard GitHub PR/status/merge APIs for any subsequent, separately authorised integration decision. This task remains about the owner-visible report and its existing acceptance; no CI implementation is part of it.
+
+The task child `d56538a6-aca3-4a25-ba3f-94eccf2ddbe0` was already delivered and started before this correction. Preserve its staged handoff; make no source change, report the correction and exact current workspace state, and finish the window as no-change/withdrawn CI attempt. Do not launch a replacement attempt.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T15:05Z — missing check-run is an in-scope CI implementation, not an owner wait
 
 **Selection:** Class A — IMPLEMENT NOW. The report implementation and distinguishing offline test are already complete in the preserved PR candidate; the only current code/merge gate is the absence of a real check-run. This window establishes a minimal repository-owned producer for that check instead of waiting for an owner to supply a check manually.
