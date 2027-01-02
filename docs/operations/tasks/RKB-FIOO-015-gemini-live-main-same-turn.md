@@ -1,3 +1,25 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02T09:12Z — FIOO-020 shared-source fix merged; installed runtime/readback remains open
+
+This supersedes only the lower 08:41Z description of the shared Direct Ops source-routing defect as still unfixed. It does not waive FIOO-015's real Main Live same-turn acceptance or the one-time VK go-live acceptance.
+
+**Source prerequisites remain complete**
+- RKB-FIOO-021 remains DONE via PR #23 merge ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b; production source blob 1513ad564752cdcfa4d44645dce4f96bc3017ac6.
+- RKB-FIOO-022 remains DONE via PR #24 merge 93f26f20814f92aa491cef31312f4e3a939d254d; test blob 8762e586b1359074b101e6098e63957b4a3a5623; focused offline pytest op_a6d898de921c5af8576454e5, exit 0 / 3 passed.
+
+**FIOO-020 dependency: updated control-plane state**
+- Shared repository onedayonemasterpiece/codex-devcoveer-mcp@main now contains PR #203 fix: route task-bound Direct Ops to managed worktrees, merged 2027-01-02T08:53:27Z as 5db0939f3106af0a89aa021fd004b04fb40e84c8. GitHub Actions run 53274168129, job 164981577597, completed success; full suite reported 637 passed, 6 skipped, 1 warning. The shared-source routing defect is corrected and tested; this is not runtime deployment or RKB product acceptance.
+- RKB-FIOO-020 remains BLOCKED on installed-runtime verification and a live two-independent-work_id isolation smoke. The latest FIOO-020 packet is be7dff086b88b246687c411c0e59162cd87ad706. At the 09:00Z host probe, the tunnel service was active, but the installed manifest still showed version 3.39.0-native-thread-links, 27 tools and bridge SHA-256 6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1; its mtime predates PR #203. Loaded process version/hash was not_observable, so runtime installation remains UNKNOWN rather than proven old or new.
+- Host free space was 338436096 bytes (~322.8 MiB), below the existing 512 MiB source-handoff threshold. The prior staging preflight op_2e90365d6cdd942ff30b7d3e stopped before side effects; do not replay it, reclaim dirty worktrees, or execute the dirty local installer checkout. That installer is on branch chatgpt/large-file-delete-hash-guard-20270101 at ccd5d9ebe9c12125640b5deb9a1ef2ca999828f4, differs from shared main and omits current install steps.
+- The exact RKB work item remains work_8588c74fb04618fcdfd2f696 revision 6, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696 at ec405490f6459f2c4c757afde2d2d0ce1f6410b4. Its previous implementation child explicitly released at Slack 1798864024.163629 with no Notebook/test edits; the persistent work item is still preserved and must be resumed and completed, then explicitly released before FIOO-015 takes the Main Notebook.
+- The shared control-plane work item remains work_aae16f93cbe83166fcdee012 revision 4 / product_status=unverified in the latest packet. Its old next_step claiming CI is in progress is stale after PR #203; its next step is exact-main installation/readback plus the two-work_id isolation smoke. Do not create a replacement checkpoint.
+- FIOO read-only diagnostic job 60352f18-d0c1-4915-9773-e630dc9e4534 claimed FIOO at Slack 1798879753.133089; Launcher still reports sent / model_status=started / execution=started, last model report 2027-01-02T08:46:12.539Z, and no explicit FIOO release is present through Slack 1798880893.758119. Do not restart/reload the service while this job remains unconfirmed.
+
+**FIOO-015 lifecycle and next acceptance**
+FIOO-015 remains BLOCKED. FIOO-021/022 are done, and the old gateway source defect is fixed, but no installed-runtime proof or two-work_id smoke exists, and the persistent FIOO-020 Main Notebook work item has not been completed/released. After the same FIOO-020 work item passes its exact two-file regression and is explicitly released, resume this task's own real Main Live Interactions v1beta session, model-originated RKB CLI calls, matching function_result/call_id with distinct CLI UUIDs, latest Dataset-backed read-only PG evidence and passage provenance, final interaction completion and usage receipt. No new task or product acceptance is inferred from PR #203 or CI.
+
+One-time VK pipeline acceptance/go-live remains separate and unsatisfied; goal_done=false.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T08:41Z — FIOO-021/FIOO-022 source prerequisites DONE; FIOO-020 remains BLOCKED
 
 This supersedes only the prerequisite status and resource-blocker statements below. It does not accept or waive FIOO-015's Main runtime outcome or the one-time VK go-live acceptance.
