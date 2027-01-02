@@ -2593,3 +2593,42 @@ The current main graph continues to show material execution/ownership gates on t
 - **Reopen condition for H2:** a naturally occurring, timestamped task-goal decision must identify two or more materially different candidates that both pass same-time ownership and immediate-executability; record selected vs parked action, expected product contribution/unlock leverage/effort/evidence; then verify the chosen action's artifact, actual dependency removal and downstream READY/actionability. If no such exposures occur across the required three completed windows, close this follow-on INCONCLUSIVE. No Pareto wording or numeric scoring patch is justified.
 
 **Single intervention path: TEST.** Leave `rkb-comments-tasks.goal_prompt` and its metadata unchanged. Continue only on a fresh qualifying decision-point exposure; do not poll active windows or recheck unchanged blocker evidence absent a material source update.
+
+
+### H2 owner-proposed follow-on — 2027-01-02T15:03:22Z — CLOSED INCONCLUSIVE
+
+**Disposition: CLOSED — INCONCLUSIVE; no selector defect demonstrated.** This closes only the owner-proposed H2 follow-on under ORG-002. It does not reopen or alter the original ORG-002 experiment, which remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3).
+
+#### Previously requested historical windows (reconciled, not rescored)
+
+1. **881530ec-e876-49fb-ba12-84b5d3621498 — RKB-METRIC-001.** The already-recorded claim/progress receipts 1798630542.708749 and 1798630771.238129 show read-only reconciliation of existing v37 raw outputs and Notebook source; no field-level metric-code defect was demonstrated. Apparent alternatives were gated: INT-001 by the then-owner-controlled final runtime/input choice; FIOO-005 by a PG-Lab-specific receipt/permission; METRIC-002 by a proven counter defect; TUNE-001 by a measured parameter bottleneck; VK-001 by a positive-post locator and authorized identity-preserving reader; EXP-003 by the owner-supplied corpus. The exact decision-time candidate/owner snapshot is incomplete. No higher-contribution root was shown simultaneously safe, unowned and immediately executable; no dependency gate or downstream READY state was verified.
+2. **5ae233d4-61a2-4208-9016-8a378771e606 — RKB-VK-001 packet-scope correction.** Existing artifact evidence is commit eb68d364756300a731b567e9489cdaace4a6c9e1 / packet blob 4d685df3faae931c384ef959153a4ec2f0903f8e. It narrowed scope to read-only comment/thread context for already-positive SCREEN-001 candidates; it did not remove the positive-post or authorized-reader gates. RKB-METRIC-001 was the clearest P0 alternative, but its latest recorded task-specific activity 1798630771.238129 was about 2m26s before this job's model start (11:41:57.333Z), evidence of a recent writer rather than a proven free competitor. INT-001 remained owner-gated; FIOO-005 lacked its PG-Lab-specific receipt; EXP-003 required owner input. The exact selection timestamp and full same-time candidate/ownership snapshot are UNKNOWN. The owner/runtime counterargument therefore dominates; no safe higher-leverage candidate is proven passed over.
+
+#### New completed-window stop sample
+
+The exact-related Launcher activity snapshot at 2027-01-02T15:03:22.149Z supplied three newly terminal task-goal windows. Each row was status=sent / model_status=done / execution=done. Exact delivery timestamps are not exposed; reported_at is not substituted for delivery. The generic Launcher result note (“New chat created via Send button. Reasoning mode enabled and verified”) is delivery/UI metadata, not a task result.
+
+| Job ID | Scheduled UTC | Created / claimed UTC | Report marker UTC | Model start → finish UTC | Browser action ms | Model work ms |
+|---|---|---|---|---|---:|---:|
+| 9472e92b-caad-4224-a92c-24842e373158 | 14:19:11.346 | 14:11:26.291 / 14:12:21.306 | 14:20:09.304 | 14:20:09.304 → 14:39:13.215 | 467,998 | 1,143,911 |
+| 34d21597-6aa3-4685-90dd-461908c51751 | 14:28:09.304 | 14:21:03.579 / 14:29:27.657 | 14:30:02.374 | 14:30:06.040 → 14:37:40.651 | 34,717 | 454,611 |
+| 42f78d0b-5f62-4dc3-bd96-fda3340acd5f | 14:38:02.374 | 14:30:07.955 / 14:30:26.400 | 14:38:37.887 | 14:38:42.484 → 14:47:14.740 | 491,487 | 512,256 |
+
+None of these exact Launcher job IDs occurs in current-main IMPLEMENTATION_TASKS.md (blob eb7c930e5e909a0a7210d34fbdacac68da9079ee). The authorized incremental Slack read of C0C8RT9JB2P / 1798468236.395289 after watermark 1798827683.931469 returned one new message, Global Driver at 1798901971.893319, and no task-goal claim/result. Thus target task ID, decision-time candidates, selected/parked action, result, artifact/receipt and canonical task readback are UNKNOWN for all three. Classify them UNVERIFIED, not as evidence that the executor did no private work.
+
+At least three newly terminal windows have now elapsed without an attributable decision-point record. Qualifying paired-candidate exposures remain 0/3; demonstrably skipped higher-contribution executable roots remain 0. No product dependency gate removal or downstream READY transition is attributable to this sample. The 0/3 reflects missing qualifying exposures, not a measured zero in product work.
+
+#### Fresh current-main counterargument
+
+Canonical main HEAD at this review: 02c2755dc51b0f1ab5dde5df024e648cc8fe880c. Registry blob: eb7c930e5e909a0a7210d34fbdacac68da9079ee. Product Completion Plan blob: 7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b.
+
+- RKB-FIOO-020 remains BLOCKED: A/B work-ID isolation and validator readiness are PASS, but authoritative loaded bridge identity is not_observable and the supported RKB-scoped reader is unavailable. The original work item work_8588c74fb04618fcdfd2f696 remains active, uncompleted and unreleased, reserving notebooks/main/rkb-vk-comments-monitor.ipynb and tests/test_rkb_opencode_model_pool_history.py. Current packet blob: 3c2d7de5cf012a27de3d1411c01a3a1e7ac6ff19.
+- RKB-FIOO-015 remains BLOCKED behind the same loaded-identity proof and explicit release of that original work item before its own serialized Main Live acceptance. Current packet blob: 34f69cfabda1d4c16b800b3feb7fa94d0dd604d5.
+- RKB-FIOO-010 and RKB-FIOO-011 remain DRAFT. FIOO-010 still needs an exact-main physical workspace and release of the reserved Notebook writer; FIOO-011 consumes the shared caller and serialized writer. FIOO-010 packet blob: 5d6aff7ebf51eadc586d9fd5b7055369c0f77e4b.
+- RKB-FIOO-019 remains IN_PROGRESS under FIOO; RKB-MAIN-010 remains IN_PROGRESS with runtime acceptance in Global Driver scope; RKB-EXP-008 remains IN_PROGRESS under FQO; RKB-SCREEN-002 remains BLOCKED at its protected secret_path read boundary. Its 20 already recovered source-native originals remain usable by independent caller work, so that final G5 boundary is not a gate to initial caller qualification.
+
+The current graph provides no same-time pair of materially different candidates both passing ownership and immediate-executability. The explicit three-window stop rule has been met without the required decision-point exposures. Close this H2 follow-on INCONCLUSIVE, not successful and not a confirmed systemic selector defect. Do not encode Pareto/value-density wording in the executor prompt.
+
+**Reopen condition:** only a fresh task-goal result with a timestamped contemporaneous snapshot showing at least two materially different candidates both passing ownership and immediate-executability; it must record the selected and parked actions, expected product contribution/unlock leverage/effort with evidence, and later canonical proof of artifact, actual dependency removal and downstream READY/actionability. Repeated status reads, present-day graph snapshots, or unattributed terminal Launcher jobs do not reopen H2.
+
+**Single intervention path: NO CHANGE.** Do not edit rkb-comments-tasks.goal_prompt or its metadata. The current evidence supports the runtime/ownership boundary over a selector defect; H1 remains separate and unchanged.
