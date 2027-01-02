@@ -1,4 +1,6 @@
 """Offline discriminator for the exact Main /62 funnel reconciliation."""
+import ast
+import hashlib
 import json
 from pathlib import Path
 
@@ -72,3 +74,49 @@ def test_main_v62_funnel_preserves_grains_phases_and_unknowns():
     assert "| POST to COMMENT-DRAFT pairs | not_implemented | UNKNOWN | UNKNOWN | UNKNOWN |" in markdown
     assert "| VK publication | not_reached | UNKNOWN | UNKNOWN | UNKNOWN |" in markdown
     assert fixture["projection_note"].startswith("Aggregate-only safe projection")
+
+
+def test_main_notebook_pins_and_writes_the_full_funnel_from_same_run_artifacts():
+    root = Path(__file__).resolve().parents[1]
+    notebook = json.loads((root / "notebooks/main/rkb-vk-comments-monitor.ipynb").read_text(encoding="utf-8"))
+    cell4 = "".join(notebook["cells"][4]["source"])
+    cell7 = "".join(notebook["cells"][7]["source"])
+
+    assignments = {}
+    for node in ast.walk(ast.parse(cell4)):
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if isinstance(target, ast.Name) and target.id in {
+                "RKB_GOOGLEAI_SOURCE_PINS", "RKB_GOOGLEAI_SOURCE_TEXT"
+            }:
+                assignments[target.id] = ast.literal_eval(node.value)
+
+    pins = assignments["RKB_GOOGLEAI_SOURCE_PINS"]
+    sources = assignments["RKB_GOOGLEAI_SOURCE_TEXT"]
+    helper_path = "scripts/production/rkb_pipeline_funnel.py"
+    helper_bytes = (root / helper_path).read_bytes()
+    blob_sha = hashlib.sha1(
+        b"blob " + str(len(helper_bytes)).encode("ascii") + b"\0" + helper_bytes
+    ).hexdigest()
+    assert set(pins) == set(sources)
+    assert pins[helper_path] == {
+        "runtime_path": helper_path,
+        "git_blob_sha": blob_sha,
+    }
+    assert sources[helper_path] == helper_bytes.decode("utf-8")
+
+    ast.parse(cell7)
+    assert cell7.index("_funnel_markdown_path =") < cell7.index('print(json.dumps({')
+    for evidence in (
+        "from scripts.production.rkb_pipeline_funnel import",
+        "checkpoint_manifest_path.read_bytes()",
+        "triage_audit_path.read_bytes()",
+        "preview_path.read_bytes()",
+        "checkpoint_path.read_bytes()",
+        "history_rows=_funnel_history_rows",
+        "pipeline-funnel.md",
+        "pipeline-funnel.json",
+        "pipeline_funnel_same_run_evidence_mismatch",
+    ):
+        assert evidence in cell7, evidence
