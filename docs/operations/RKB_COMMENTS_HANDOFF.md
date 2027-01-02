@@ -1,3 +1,32 @@
+CURRENT OVERRIDE — 2027-01-02T11:33Z — origin/main tracking ref refreshed; Planner result pinned
+
+This supersedes only the prior coordination watermark and Planner window-close receipt. It does not change product acceptance, task readiness, dependency state, implementation ownership or any external runtime/workspace reservation.
+
+**Canonical pins and coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; parent HEAD for this prepend: `2ec3e93f269cc61a1e4ecf8dd238e1541e580d95`.
+- Root `AGENTS.md` blob `d6157060c9d594947886be0b2e626ad592a67405`; canonical task index blob `ee475da6fbd01b31072c971ed45063cde34489da`; Product Completion Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; lifecycle `7ed169bac17586009ba9d404c05210e9f73060a4`.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`. Planner-only claim `1798889122.689299`; closeout scope `1798889556.925199`; Planner RESULT for job `64f8eff4-b590-4404-bfe4-d1e6e07a258f` posted at `1798889604.373639`.
+- Append-only Worklog old blob `07fa4c4e580f01d8caa302fd821c828aca38f200`; new append blob `80570da15dcdea4adb8a4f0ed3842ab82524ee69`; commit `2ec3e93f269cc61a1e4ecf8dd238e1541e580d95`. The previous 3,122,399-byte Worklog content is verified as an exact prefix.
+- Persistent goal `rkb-comments-plan` remains enabled, single `plan` lane, 15 minutes. This window's whole-goal completion is false; preserve future recurring windows.
+
+**Planning/control-plane advance — stale origin reference**
+- GitHub `main` was `85dfb619ed3df8e44f04228b0304604bc92c0e8b`; the local DevCoveer `refs/remotes/origin/main` was stale at `e4e9921fdfa08c45cd39731cbe902c98e49681e9`. Typed Direct Ops `git_fetch(remote=origin, branch=main)` succeeded as `op_00738b815c6ca070be2eee92`, fetched `85dfb619...`, and reported `checkout_updated=false`, `replayed=false`. Post-readback: fresh remote and local tracking ref both `85dfb619...`, `same_as_local_tracking=true`.
+- Root checkout `/home/dev/projects/rkb-comment` itself remains at `a1f5055fcdaafb8b1ea635ddad15d9cc33d77975` (405 commits behind at read); untracked `.devcoveer/runtime-tmp/` evidence made the inventory incomplete (`scan_complete=false`, `clean=null`). No checkout fast-forward, branch switch, cleanup or artifact overwrite. This intervention only fixes the remote tracking ref used as the basis for future isolated tasks; it does not make the stale root checkout safe for writes.
+
+**Current product-task boundaries — unchanged**
+- `RKB-FIOO-020=BLOCKED`. Preserve original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Its exact physical worktree inventory path is `/home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/rkb-comment-work_8588c74fb04618fcdfd2f696`; the stale `.codex/worktrees` alias in its task next-step returned not_found. Complete compare to fresh `origin/main=85dfb619...` classified 133 paths: 115 same-as-target, 15 old tracked differences, 3 deleted local. Reserved Main Notebook is identical to current main (blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`, 665,890 bytes, SHA-256 `0469af06ebb3b28554625e8eca2136e3015d228b039eea7c5574eecdfe75a4bd`); focused history test is absent in both. All four delivery criteria remain unverified. Loaded shared bridge identity and genuine concurrent two-work_id acceptance are still UNKNOWN/unmet. Do not edit or finish the work item, enter its paths outside its task owner, or release it based on this read.
+- A separate read-only FIOO-020 addressability check is claimed by task window `6aca9383-29f1-4c3f-86d7-08888f9d5819` at Slack `1798889531.928209`; let that attempt finish without overlap.
+- `RKB-EXP-008=IN_PROGRESS`. Existing candidate `handoff:src_b45c0e8df11149bdda54e62a` remains preserved. Its 668,001-byte one-line Notebook truncates in both `read_text` and native `project_probe.diff`; GitHub fetch_blob for its local-only candidate blob returned 404; pathless `python_script` requires a script path, while the packet forbids temporary parser writes. Embedded source hunk and exact nonblank production-line delta vs the +30 budget remain UNKNOWN. The task window `0c8eff58-c9ba-4461-9b0b-9987466f93d9` released its bounded read claim at `1798889425.129789`, result `1798889439.224859`. Do not repeat these reads without a distinct supported complete-byte/JSON-aware path.
+- Latest task selector reported zero READY rows, no immediately executable P0/P1 implementation branch and no nonterminal P2 branch. No task row, packet or dependency edge changed; Product Completion Plan unchanged. No implementation children created or dispatched; no executor consumed a planner-authored task change.
+
+**Window accounting and next discriminator**
+- Exact result: `PLAN_ADVANCE` for current tracking ref only; no product blocker removed or acceptance inferred. Candidate/dispatched/started/completed/productive counts `0/0/0/0/0`; owner-contact count `0`.
+- No product code/test/Notebook, runtime, shared service, provider, Kaggle, DB/Dataset/SQLite/SQL or VK side effect. VK writes remain zero before the one-time go-live gate. Final go-live acceptance remains unsatisfied.
+- Next: reconcile the already-running addressability check; preserve the FIOO-020 runtime identity/concurrency and explicit work-item release gates. Do not sync the root checkout while its untracked scan remains incomplete. Resume EXP-008 only if an already-authorized exact-byte reader becomes available; do not create a temporary parser.
+- Goal Memory MCP has not demonstrably taken over/imported this continuity, completed a successful equivalent planning cycle and received owner acceptance. Keep this Planner goal enabled; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T11:06Z — planner result pinned; task state unchanged
 
 This supersedes only the 11:04Z coordination watermark and window-close receipt. No task/acceptance/readiness state is changed.
