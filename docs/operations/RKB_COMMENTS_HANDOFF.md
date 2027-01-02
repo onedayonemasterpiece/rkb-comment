@@ -1,3 +1,40 @@
+## CURRENT OVERRIDE — 2027-01-02T10:22Z — Mayak job 211 terminal; FIOO owner actively executing registered restart
+
+This supersedes the stale 10:20Z statements that external job 211 is still started/UNKNOWN and that FIOO owner liveness is stale. Prior project-binding, non-replayability, original-work-item preservation, and product-acceptance evidence below remains valid.
+
+**Canonical pins and coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; fresh HEAD before this prepend `bdef9b962871b888146a7d881f31df56173f3ce3` (`2027-01-02T10:24:36Z`).
+- Root AGENTS blob remains `d6157060c9d594947886be0b2e626ad592a67405`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md` blob `eba39c5b07cee79ba99df25770598439460e67d2`; `RKB-FIOO-020` and `RKB-FIOO-015` remain BLOCKED. No status transition.
+- Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; graph/acceptance unchanged.
+- Append-only Worklog now blob `27ab5aa7d317c01489a26fcea3cf9ab46c46a1b8`, append commit `bdef9b962871b888146a7d881f31df56173f3ce3`; prior blob `9d96cd3256a774bdd4c7a24ab4df000507ac7aae` preserved as exact byte prefix.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`; this planning window's update is Slack `1798885441.737759`.
+
+**External restart deferral — resolved**
+- Fleet activity log observed `2027-01-02T10:20:15.903Z` reports exact job `211b87af-5efe-4e9e-bb10-668523067be2` (goal `vk-afisha-recovery`) archived, `status=sent`, `model_status=done`, `execution=done`, `model_finished_at=2027-01-02T10:06:40.350Z`.
+- Launcher per-job `chatgpt_task_status` still returns `Job not found`; this lookup error is superseded by the explicit archived terminal fleet record. Do not retain the old “still started” interpretation.
+- Shared work items `work_aae16f93cbe83166fcdee012` and `work_f6e9e01c6c2327bc7df3c81b` had their specific external-job deferral cleared; they still require live post-restart acceptance.
+
+**Current FIOO ownership and action — do not duplicate**
+- FIOO-only role holder is job `9ed09412-3f31-4c4b-abe8-75c28815cb49`, takeover claim Slack `1798884549.541119`.
+- Fresh role-specific heartbeat at Slack `1798885215.998949` confirms it is active; exact Launcher status at `2027-01-02T10:20:18.609Z` is `sent / model_status=progress / execution=progress`. This supersedes 10:20Z's stale/UNKNOWN liveness conclusion.
+- The owner has reconciled recovery snapshots for `work_aae16f93cbe83166fcdee012`, `work_dbcb73a9c74152638932b35e`, and `work_f6e9e01c6c2327bc7df3c81b` as having no uncertain operations. The exact parallel job `job_9ec18bdd8e141e2c7075978a` remains another worktree owner's job; status lookup from this planner context is denied, so do not infer terminal and do not enter/duplicate it.
+- Next action is owned by FIOO: one restart of the already-registered alias `mcp_tunnel` (unit `codex-devserver-tunnel.service`), then exact service/manifest/readiness readback and bounded post-restart route smoke. This planner does not perform or duplicate the side effect.
+
+**Live module proof still pending**
+- Pre-restart host evidence from `2027-01-02T10:18:23Z`: service active PID `4096725`, NRestarts=0, started `09:10:12Z`.
+- Pre-restart active manifest: `3.39.0-native-thread-links`, 27 tools, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`.
+- Expected installed PR #204 module SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`; PR #204 is shared repo main commit `d23daa9a6a68d118a75c33afd190b2cfb233cceb`, CI `53279898293` / job `164999954446` = 642 passed / 6 skipped, install-to-disk `job_3b7ca997b2cb7e31dfb065cf` / `op_e109c7dfee8c0fefc43caae8`.
+- The PID/manifest values above are before the planned restart. No post-restart loaded-module identity or readiness has yet been reported to this planner window; do not claim PR #204 is serving live.
+
+**RKB product and task disposition**
+- FIOO-020 still requires loaded PR #204 identity/readiness, genuinely concurrent two-work_id route/action/test receipts and canonical readback, then implementation of its exact two authorized Main Notebook/history-test paths and explicit release of the original RKB work item `work_8588c74fb04618fcdfd2f696` (revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`). FIOO-015 retains its own real Main Live same-turn acceptance after that release.
+- A/B smoke work IDs `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` are shared `codex-devcoveer-mcp` IDs, not RKB IDs. B operation `op_62cc9eccc14023f5725f076e` remains `outcome_unknown/timeout`, non-replayable; cleanup operation `op_22ea902c9f4474afeb41ea20` already handled its smoke file.
+- No task became READY; no false lifecycle change; no RKB implementation dispatch. Owner contacts 0. No Main Notebook, provider, Kaggle, PG, DB/Dataset/SQLite/SQL, VK or service action by this plan window.
+- Outcome `EVIDENCE_ADVANCE`: the terminal external-job gate is cleared and FIOO is executing the next owned restart step; loaded-module and concurrent-isolation acceptance are still open. One-time VK go-live remains unsatisfied; Goal Memory MCP handover not accepted; `goal_done=false`. Persistent planner goal remains enabled.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T10:20Z — FIOO ownership correction after later takeover
 
 This supersedes only the role-holder statement in the preceding 10:15Z override. The project-binding and live host evidence below remains valid.
