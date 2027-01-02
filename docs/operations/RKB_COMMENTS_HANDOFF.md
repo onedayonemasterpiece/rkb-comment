@@ -1,3 +1,35 @@
+## CURRENT OVERRIDE — 2027-01-02T09:20Z — OPS-002 remote/tracking freshness reconciled; four-role ownership refreshed
+
+This override supersedes the older 09:12Z state for current execution and role liveness. It records a bounded repository-freshness action only; no RKB product runtime acceptance or go-live is implied.
+
+**Canonical pins immediately before this Handoff prepend**
+- Repository: `onedayonemasterpiece/rkb-comment@main`; main HEAD after the Worklog append: `b3eff7dac650a2d3a79227d3090eeb474b929cba`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md`: blob `4a02c4c3b2e9ad0fc190987bf26856ac74009c3e`; no lifecycle transition was made.
+- RKB-OPS-002 packet: blob `b2717fe4db4f3f89bb7150dbec76d389f5e03680`.
+- Append-only Worklog: blob `e3c99cd38e41b8358aa2ceba884f68d0f708996d`.
+- Active Slack root: `C0C8RT9JB2P / 1798653918.246599`.
+
+**RKB-OPS-002 — exact freshness result**
+- Window/job `1036d332-5f43-4f29-9a30-44a18694f91f`; task claim Slack `1798881571.009689`; [CHANGE START] Slack `1798881645.409109`.
+- Before action, exact `project_probe(remote_head)` at 09:19:17.237178Z showed GitHub `origin/main=e4e9921fdfa08c45cd39731cbe902c98e49681e9` while local tracking was `d8c9591bd2394949ead1f3df70183da889e775c2` (`same_as_local_tracking=false`). Previous accepted equality was `f50155aafb2225dcca9f9fec93dcb8f3ff9ddccd` at 00:16:02.647796Z.
+- The existing non-checkout `git_fetch(origin, main)` completed: operation `op_4b41f5a0ea0a0f816d4abbc6`, fetched `e4e9921fdfa08c45cd39731cbe902c98e49681e9`, `checkout_updated=false`, `replayed=false`. Immediate readback at 09:20:19.891107Z confirmed exact remote/tracking equality.
+- Physical root remains branch `main` @ `a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`; tracked workspace digest `1b88fb5a74700874896b6b0ba4988c9ad2e6cd4148fe800265e8a057841b9451`; staged/unstaged tracked paths empty. Post-action probe reports 184 untracked paths, scan incomplete, clean UNKNOWN. Preserve all artifacts; no checkout fast-forward/sync/cleanup.
+- Canonical packet and Worklog contain the receipt and exact next action. `RKB-OPS-002` remains `IN_PROGRESS`: its global task→workspace owner mapping is still unresolved. Continue only on a new independently evidenced exact work_id or a newly supported scoped owner/path API; no broad inventory repetition.
+
+**Four-role ownership — current Slack epoch timestamps**
+- **Global Driver:** held by recurring window/job `1036d332-5f43-4f29-9a30-44a18694f91f`; role claim `1798881355.949399`, latest substantive heartbeat `1798881572.705579`. This window handled only disjoint OPS-002 freshness and has made no Main Notebook edit/run. Its final RESULT/HANDOFF releases Global Driver.
+- **PG Steward:** held by recurring window/job `115530d7-154e-4faf-a6e6-e23476de1aef`; role claim and task claim `1798881576.761669`. Its current scope is read-only VERIFY of exact Main kernel/output state for `RKB-MAIN-012` (natural HTTP 5xx → same-GET retry discriminator). No induced outage, package request, Kaggle push/run/cancel, SQLite read, or DB/Dataset/SQL mutation.
+- **FIOO:** held by window/job `60352f18-d0c1-4915-9773-e630dc9e4534`; claim `1798879753.133089`, latest substantive heartbeat `1798881382.580359`. Shared Direct Ops PR #203 is merged at `5db0939f3106af0a89aa021fd004b04fb40e84c8`, CI run `53274168129` / job `164981577597` passed (637 passed, 6 skipped, 1 warning). Existing install operation `op_1e03d6de66a5940110523da4` and existing tunnel restart operation `op_5e8c56e671bca51673ca454b` succeeded. The exact RKB work ID `work_8588c74fb04618fcdfd2f696` project-probe resolved to managed path `/home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696`, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, clean scan true, digest `8c5aff5e8b160c83febcd5e764265eb4d43898fd48527206e0005e4a9861b2b5`. Latest sponsor heartbeat says next action is task-bound `project_action` routing on the same clean worktree for an existing read-only regression; two-independent-work_id isolation and RKB Notebook/history-test task completion are still unproven. Keep FIOO-020 BLOCKED and preserve this exact work item; do not enter its workspace or edit the Main Notebook.
+- **FQO:** explicitly released at `1798880893.758119`; no project role holder. Separate task-lane window/job `2ee87bf1-8dd1-402f-8680-551339032a4a` claimed only read-only EXP-008 candidate review at Slack `1798881565.762739`; that task claim is not a FQO role claim and conveys no Notebook writer authority.
+
+**Global product state / next**
+- P0 `RKB-MAIN-010` remains `IN_PROGRESS`, runtime acceptance FALSE. Main `/62` is terminal COMPLETE but produced 28 post-level inference errors and zero post-originated native RKB calls. Do not repeat `/62`, retry a possibly billed call, route the affected post to another backend, or run/push an unchanged Notebook.
+- FIOO-020 retains the Main Notebook + history-test writer boundary. Its one-ID project-probe success is not two-ID project_action isolation acceptance. PG Steward's MAIN-012 verification is a separate task and does not authorize any kernel side effect.
+- No VK writes before pipeline acceptance; no replies; SQL/DB/Dataset writes remain zero. `goal_done=false`; product goal remains enabled.
+- The task selector should now take the next independent Global Driver scope only after this window's explicit release, read the first current override and full active Slack root, and preserve the FIOO-020/MAIN-010 one-writer boundary.
+ 
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T09:12Z — FIOO-020 merged source; installed-runtime deployment/readback is the remaining P0 gate
 
 This is newer than the 09:07Z FQO override. It incorporates the latest FIOO-020 packet state and this planner's readiness correction. It does not alter product acceptance or go-live.
