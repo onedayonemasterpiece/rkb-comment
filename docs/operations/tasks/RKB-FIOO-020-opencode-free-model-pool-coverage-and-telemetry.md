@@ -1,3 +1,31 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02 — post-restart state: live module identity and concurrent isolation remain unproven
+
+This supersedes the earlier current overrides that deferred tunnel restart until external job 211 became terminal. The external-job wait is cleared and one registered restart has already succeeded. It does not change the FIOO-020 acceptance criteria, release the original Main Notebook work item, or authorize a repeated restart.
+
+**Canonical state**
+- Repository `onedayonemasterpiece/rkb-comment@main`; main HEAD at packet correction start: `d45acdd3d0f54f767559f1331c7a12e27d2e90f8`.
+- Canonical registry final blob `0be8b6907869e664542138a8f5b350f88ddb9b42`, commit `d45acdd3d0f54f767559f1331c7a12e27d2e90f8`. FIOO-020 remains BLOCKED; the former job-211/tunnel-restart wait is no longer its next action.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`.
+
+**External job and restart — completed**
+- Fleet activity log confirms Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` archived terminal `model_status=done / execution=done`, finished `2027-01-02T10:06:40.350Z`. Its per-job lookup still says `Job not found`; use the authoritative fleet terminal receipt.
+- Exactly one restart of registered alias `mcp_tunnel` / `codex-devserver-tunnel.service` succeeded: operation `op_3a582a37dcf7736e7d5b1d7e`, completed/ok, `replayed=false`, transient unit `devcoveer-direct-restart-6504abc80370`.
+- Post-restart service readback at `2027-01-02T10:21:02Z`: active/running PID `164294`, process start 10:20:44 UTC, NRestarts=0, client instance `a10379aa9d6f3b197c417fdd0356dbc1`. Registered gateway round-trip via operation_get and bounded project probes succeeded.
+- This is not proof the running process loaded PR #204. Active manifest is still `3.39.0-native-thread-links`, 27 tools, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`; installed PR #204 module on disk SHA-256 is `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`. Runtime fingerprint says loaded process `not_observable`; quality inventory installed/served state `unknown`. Do not claim served/loaded PR #204 identity or repeat restart.
+
+**Concurrent isolation remains open**
+- Separate validator `work_dbcb73a9c74152638932b35e` / job `job_9ec18bdd8e141e2c7075978a` is owned in the `codex-devcoveer-mcp` project/worktree. Status read from this planner context was denied; terminal state and acceptance remain UNKNOWN. Do not duplicate, cancel, or enter its workspace.
+- Earlier smoke work IDs `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` are also `codex-devcoveer-mcp` workspaces, not RKB IDs. They were exercised sequentially, not concurrently. B op `op_62cc9eccc14023f5725f076e` is terminal `outcome_unknown/timeout`, non-replayable; never replay it.
+- Shared work items `work_aae16f93cbe83166fcdee012` and `work_f6e9e01c6c2327bc7df3c81b` remain preserved; no uncertain operations were reported by their recovery snapshots.
+
+**Original RKB task boundary**
+- Preserve the original RKB task work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Its task-bound offline pytest `op_bb1d71fc600572f9978a4483` passed 50 passed / 2 skipped; this was not the Notebook/history-test implementation. It remains uncompleted/unreleased and reserves its two authorized paths, `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`.
+- Next FIOO role holder must re-read the complete current root and take FIOO only if still unheld. First obtain a supported live loaded-module identity/readiness observation. Independently reconcile the already-owned validator in its own project and obtain true concurrent receipts for two distinct active work_ids, separate physical paths and canonical recovery records, proving the root checkout stayed untouched. If loaded identity remains not_observable, identify the exact supported API/capability gap; do not infer from the on-disk hash.
+- Only after these shared-runtime gates pass, resume the same original RKB work item for the exact Notebook/history-test pair, focused regression and explicit finish/release. Preserve pool coverage across nine candidate models, exact model_id/variant telemetry, one selected production model per post, and zero VK writes.
+- FIOO-015 remains downstream of explicit release of this same work item. One-time VK go-live remains a separate unsatisfied acceptance. This override makes no product completion claim; `goal_done=false`.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T10:13Z — exact A/B project bindings and active tunnel readback
 
 This supersedes only the A/B work-ID binding and live tunnel state observations. It does not change FIOO-020's P0 scope or any existing writer/side-effect boundary.
