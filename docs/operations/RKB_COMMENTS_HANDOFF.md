@@ -1,3 +1,21 @@
+## CURRENT OVERRIDE — 2027-01-02T00:34Z — PG RKB-MAIN-012 verified on exact main; runtime retry remains VERIFY
+
+This supersedes the older role-allocation and PG task-state snapshot below. It does not alter or release the active Global Driver scope, and it does not resolve the separate FIOO-015 old-attempt uncertainty.
+
+**Window / role / task release.** Recurring comments window/job `e0fb7969-69a9-4e2c-8133-684a91a6132d` held PG Steward at Slack `1798849295.408639`, claimed only `RKB-MAIN-012 / VERIFY` at `1798849906.966529`, and released both task and role at `1798850061.724199`. The current task was a direct read-only verification; no child Launcher was created and no Notebook/kernel writer scope was taken.
+
+**Role allocation at this override.** Global Driver is held by window/job `d388405b-9b24-4069-99e6-b6047c095340`, role START Slack `1798849753.460109`; preserve that sole Main Notebook/kernel writer. PG Steward was released at `1798850061.724199`. FIOO has no successor after its last explicit release `1798848123.793659`. FQO's latest claim `1798848527.674979` and result `1798848550.737279` are older than five minutes at this snapshot; the next arriving window must re-check the live root and take the oldest stale/unheld role only. Do not bundle role takeovers while other windows exist.
+
+**RKB-MAIN-012 exact-main verification.** Canonical Main HEAD at selection: `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Main kernel `154177798` was read through the official authenticated Kaggle CLI and returned `KernelWorkerStatus.COMPLETE`. The previously recorded selector was absent from the complete inventory, so one fresh clean exact-main selector was staged for stable task ID `RKB-MAIN-012`: `handoff:src_d37c9f2eed949b1c66788dda`, empty patch, base equal to Main HEAD; operation `op_8f9c41fac2e54604ebd3c035`. It remained clean and unchanged at HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` with tracked digest `8c5aff5e8b160c83febcd5e764265eb4d43898fd48527206e0005e4a9861b2b5`.
+
+Current Notebook SHA-256 `0469af06ebb3b28554625e8eca2136e3015d228b039eea7c5574eecdfe75a4bd`; exact retry test SHA-256 `12499d5d75c7cc87c0cd2c8264f7f90a425f5c277fa3dc6df17952b99c4944ad`. Focused retry test operation `op_f1cbbdb335273446bda82cf2` / job `job_59f5a901356181cad397ac53`: 3 passed in 0.40s. PG CLI batch + Notebook materialization regressions operation `op_443b0c672837ca8c33c566c1` / job `job_9157189bcec501783747666c`: 2 passed in 1.38s. Total 5 passed; source was not modified.
+
+The already-produced Main /62 run records 85/85 pinned packages / 93,187,570 bytes in 11.193s without a package HTTP 5xx/retry event; PG17 started and read-only SQL passed. Therefore code and focused tests are verified, but the natural same-GET HTTP 5xx → retry → PG17/read-only SQL runtime sequence is not observed. Keep `RKB-MAIN-012=VERIFY`; do not induce an outage or repeat unchanged Notebook bytes. Task packet append commit: `e5cd3b7cd62d85414ea0dea51899f7b8c3b9995b`; root Worklog append commit: `44252377f640196b359a91d29249c8ab46a76e22`.
+
+**Next action.** The next already-justified changed Main run may provide the natural retry discriminator. Global Driver owns integration/push/run/readback; PG Steward can independently inspect the same-run PG receipts/log and read-only search evidence after that terminal run. No SQL/DB/Dataset mutation, SQLite read, provider/controller/credential/secret action or VK write occurred here. Product outcome remains incomplete; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-01T23:56:46Z — FIOO-020 blocked at stable task-key fresh-base migration; role released
 
 This supersedes the older 23:31Z owner snapshot that names window 264800ba-fa3c-4dd0-8d93-95511b53c061 as active Global Driver. All older attempt IDs and selectors remain preserved as history; do not infer that a prior Launcher status reserves a role or workspace.
