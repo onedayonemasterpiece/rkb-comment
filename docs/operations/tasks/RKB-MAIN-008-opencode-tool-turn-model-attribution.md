@@ -1,3 +1,22 @@
+## CURRENT VERIFY UPDATE — 2027-01-02T10:30Z — post-restart project callback runtime still not registered
+
+This supersedes earlier pre-restart observations for the RKB-project-scoped callback capability. It does not change the accepted offline matcher/source scope or satisfy the real callback/Main same-turn acceptance.
+
+**Exact new post-restart evidence**
+- Task-lane window/job `5bb13f67-19b4-4832-ac5d-186600eea3d2`; bounded read-only MAIN-008 claim Slack `1798885788.063729`; RESULT/HANDOFF Slack `1798885842.574839`.
+- Canonical target `onedayonemasterpiece/rkb-comment@main`; no-ref main HEAD observed by that task window `b4ed33d1cba7da3bd8e1759507bf4cd14c0e6bc7`; registry blob it read `f4f5d4a147ca4ed2288f059c7dc141de6e19ce10`. Current planner registry update is blob `0be8b6907869e664542138a8f5b350f88ddb9b42`.
+- Supported DevCoveer Direct Ops host-probe schema described successfully (schema digest `515c5338c0533ba661835dbfd6037a6b46c339127de9a7328940945255c21a9d`). One batched host-probe call resolved `project=rkb-comment`, cwd `/home/dev/projects/rkb-comment`, `host_binding=false`, `binding_project=rkb-comment`, `binding_inherited=false`; observation `2027-01-02T10:30:02.864858Z`.
+- Exact project-scoped results: `runtime(opencode)` denied / `target_denied` / `runtime is not registered` at `2027-01-02T10:30:02.886260Z`; `runtime_file(opencode)` denied / `target_denied` / `runtime file is not registered` at `2027-01-02T10:30:02.886615Z`.
+- This is after the registered tunnel restart `op_3a582a37dcf7736e7d5b1d7e` and successful bounded Direct Ops gateway round-trip. Therefore a healthy/restarted gateway is not equivalent to an RKB-project-scoped OpenCode runtime binding.
+- The earlier host-level `opencode-devcoveer.service` listener on `127.0.0.1:4097` is not a supported RKB project runtime, and its service/config/process detail remains denied/UNKNOWN. No loopback call, alternate project, endpoint, credential, service config or host process inspection is authorized by this result.
+
+**Disposition and reactivation condition**
+- Retain `RKB-MAIN-008=VERIFY`. The source/matcher slice and offline regression remain integrated/accepted; the exact `Plugin.define → setup → execute → ctx.session.context` runtime callback acceptance remains unproven. This read-only denial does not satisfy it and does not create a READY task.
+- Do not install/register/start/restart the host service, add a bridge/tunnel, try an alternate project, make a standalone model/provider request, or repeat the exact unchanged probes. Reactivate only after a supported `rkb-comment` project-scoped `runtime(opencode)` and `runtime_file(opencode)` binding becomes observable, or a naturally justified MAIN-010 Main same-turn result returns the exact `tool_attribution` tuple.
+- MAIN-010 remains IN_PROGRESS with real Main same-turn acceptance outstanding. No Notebook/Kaggle/provider/DB/Dataset/SQLite/SQL/VK action, source edit, test, PR or deployment occurred in the discriminator window. Product acceptance remains false; `goal_done=false`.
+
+---
+
 # RKB-MAIN-008 — exact OpenCode tool-turn model attribution
 
 ## Identity and lifecycle
