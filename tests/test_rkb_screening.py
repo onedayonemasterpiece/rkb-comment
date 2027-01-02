@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.production.rkb_screening import validate_assessment
+from scripts.production.rkb_screening import is_positive_evidence_candidate, validate_assessment
 
 AVAILABLE_PASSAGE_IDS = {f"passage-{i}" for i in range(1, 8)}
 IDS_ERROR = "RKB assessment cites an unknown or duplicate passage"
@@ -66,3 +66,59 @@ def test_validate_assessment_uses_only_current_search_passage_ids(updates, expec
         "reason": "grounded reason", "comment_angles": ["specific angle"],
         "unsupported_claims": [],
     }
+
+
+
+def _positive_candidate(**rkb_updates):
+    rkb = {
+        "status": "supported", "basis": "supported", "relation": "direct_subject",
+        "anchor_strength": "strong", "commentability": "high",
+        "supporting_passage_ids": ["passage-1"],
+        "evidence": [{"passage_id": "passage-1", "source_id": "source-1",
+                      "locator": "p. 12", "body": "A complete relevant passage."}],
+        "retrieval_incomplete": False, "searches": [{"status": "ok", "incomplete": False}],
+    }
+    rkb.update(rkb_updates)
+    return {
+        "decision": "keep", "history_relevance": "strong", "historical_anchor": "strong",
+        "regional_relevance": "explicit", "commentability": "high",
+        "media_unverified": False, "social_fit": "relevant", "rkb_screening": rkb,
+    }
+
+
+def test_positive_candidate_requires_complete_matching_real_evidence():
+    assert is_positive_evidence_candidate(_positive_candidate()) is True
+
+
+def test_positive_candidate_rejects_unavailable_rkb_despite_valid_ur025():
+    triage = _positive_candidate(status="unavailable")
+    assert is_positive_evidence_candidate(triage) is False
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("status", "not_checked"), ("status", "not_applicable"), ("status", "not_searchable"),
+    ("status", "partial"), ("status", "not_found_in_checked_queries"), ("status", "unknown"),
+    ("basis", "partial"), ("relation", "contextual_only"), ("anchor_strength", "plausible"),
+    ("commentability", "medium"), ("supporting_passage_ids", []),
+    ("supporting_passage_ids", [""]), ("supporting_passage_ids", ["passage-1", "passage-1"]),
+    ("evidence", []),
+    ("evidence", [{"passage_id": "other", "source_id": "source-2", "locator": "p. 3", "text": "Other post"}]),
+    ("evidence", [{"passage_id": "passage-1", "source_id": "source-1", "text": "No locator"}]),
+    ("retrieval_incomplete", True), ("searches", []),
+    ("searches", [{"status": "failed", "incomplete": False}]),
+    ("searches", [{"status": "ok", "incomplete": True}]),
+])
+def test_positive_candidate_rejects_incomplete_or_unmatched_rkb(field, value):
+    triage = _positive_candidate(**{field: value})
+    assert is_positive_evidence_candidate(triage) is False
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("decision", "maybe"), ("history_relevance", "weak"), ("historical_anchor", "plausible"),
+    ("regional_relevance", "unrelated"), ("commentability", "medium"),
+    ("media_unverified", 0), ("social_fit", "intrusive"), ("social_fit", None),
+])
+def test_positive_candidate_preserves_ur025_gate(field, value):
+    triage = _positive_candidate()
+    triage[field] = value
+    assert is_positive_evidence_candidate(triage) is False
