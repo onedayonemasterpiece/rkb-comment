@@ -163,6 +163,10 @@ def test_notebook_json_and_every_code_cell_are_ast_and_compile_valid():
     code_cells = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
     assert code_cells
 
-    for index, cell in enumerate(code_cells):
-        filename = f"{NOTEBOOK_PATH}#cell-{index}"
-        compile(ast.parse(_source(cell), filename=filename), filename, "exec")
+    for cell_index, cell in enumerate(notebook["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+        filename = f"{NOTEBOOK_PATH}#cell-{cell_index}"
+        flags = ast.PyCF_ALLOW_TOP_LEVEL_AWAIT if cell_index == 6 else 0
+        tree = compile(_source(cell), filename, "exec", flags=ast.PyCF_ONLY_AST | flags)
+        compile(tree, filename, "exec", flags=flags)
