@@ -1,3 +1,16 @@
+## CURRENT OVERRIDE — 2027-01-02T08:33Z — FIOO-022 candidate/test independently verified; integration pending
+
+This is a narrow freshness update to the 08:31Z MAIN-010 override immediately below; it does not change task ownership, one-writer rules, or product acceptance.
+
+**Fresh canonical head before this prepend:** 93f26f20814f92aa491cef31312f4e3a939d254d. The 08:31Z MAIN-010 correction remains valid: current Notebook blob 0d8213027c959ade7d418bfd50beb0c1b89df5b8 forwards the selected model to the rkb_evidence call, and test blob d320e1eb30f439152d55a86faa61089a86511213 asserts that contract. Main /62 remains terminal COMPLETE and unaccepted; no repeat.
+
+**FIOO role and FIOO-022 update.** FIOO remains held by window/job 6662d7e6-e455-4519-8fbc-23b0243824f5; fresh substantive sponsor countercheck at Slack 1798878729.993439 verifies the separate FIOO-022 child candidate. The one-file candidate is tests/test_google_ai_live_sdk_client.py, raw SHA-256 73f8941aeef5fe76b4030ca042dd316f18d0965663af368617e3655dc2cc6277 (2,389 bytes), exactly +24 lines / 0 deletions; focused pytest operation op_a6d898de921c5af857645e4 completed exit 0, 3 passed in 0.65s. Production google_ai/client.py remains unchanged at raw SHA-256 5c09683fa33d38e6f9a87deeed30d051d6cea75ee203d8bd6ba2c258daca3a59. This is a verified candidate, not canonical-main acceptance: child CHANGE RESULT/RELEASE, test-only integration and merged-main blob readback remain outstanding. The child owns only this file; do not duplicate or edit it. FIOO countercheck is fresh role evidence; no FIOO takeover is indicated.
+
+**Other role freshness.** Global Driver remains this window/job 2d289227-89ce-4fc7-9d02-db4b81a285f8 (claim Slack 1798878472.652629). PG Steward last explicit release 1798857098.209299; FQO last substantive evidence 1798851658.771179; both remain unheld/stale in this snapshot. No other role was taken.
+
+**No Main writer change.** FIOO-020 remains on the same managed work_id/worktree and its read-only writer-route claim was released at Slack 1798878545.609889. The unsupported path-binding limitation and prior pre-effect workspace_drift failures remain; its separate DevCoveer routing repair is not taken over here. Main classification stays BLOCKED for the next changed Notebook push/run; no Notebook, provider, Kaggle, DB/Dataset/SQLite, or VK action was performed.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T08:31Z — MAIN-010 model pass-through present on main; Main /62 terminal but unaccepted
 
 This supersedes only the stale MAIN-010 source-path diagnosis and current Global Driver/Main status below. Existing task/role ownership and acceptance boundaries remain unchanged.
