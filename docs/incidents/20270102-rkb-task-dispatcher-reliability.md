@@ -84,3 +84,35 @@ Active goal configuration observed:
 ## Change log
 
 - **2027-01-02 — opened:** recorded owner requirements and first comparison against current `main` and active goal prompts. No product source, task packet, goal prompt or running workspace was changed by this audit. This incident file is the only intended repository change in this step.
+
+
+## Corrective execution and verification — 2027-01-02
+
+This section supersedes the initial audit's "Corrective work still required" items to the extent listed below. No product implementation child was selected or dispatched by this corrective-maintenance work; Planner and the recurring task goal retain that responsibility.
+
+### Canonical instructions corrected on `main`
+
+- `AGENTS.md` — commit `5e5e3afb300ae305727524d24486aaf07afcdb5a`, blob `1081b1c34093e8d176c8c110366a9d8273254d6e`. Removed the legacy paragraph that made `rkb-comments-tasks` the only dispatcher. Now the Planner may batch-dispatch and the task goal remains the routine dispatcher, both guarded by the same per-task CAS / unique `request_id`. Discovery covers all unfinished actionable tasks, not READY alone. Added bounded Slack policy, decomposition authority and direct DevCoveer Kaggle CLI route.
+- `docs/operations/WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md` — commit `c3f8800a40418366117f8751ba23363233bc39b5`, blob `7772a33bbc958a84f8304c948372fe99f35fff78`. Removed the Planner prohibition, the task-goal-only CAS rule and READY-only dispatch wording. Replaced the invalid `workspace_key=<stable Task ID>` rule with stable `task` + unique per-attempt `workspace_key`; new attempts may start from current `main` without predecessor migration/release/cleanup. Clarified same-attempt continuation and physical-write/effect-only serialization.
+- `docs/operations/RKB_COMMENTS_HANDOFF.md` — commit `06733e02774877c7bc903e5cd2402a42f597895c`, blob `bd7b3111539c73ac0e9ed031991ed9e37af165c`, followed by the successor-root-pointer clarification commit in this update. Added a top-priority override that explicitly supersedes older sole-dispatcher instructions and defines dispatch, decomposition, merge, workspace, Slack, Kaggle and recipient-preflight rules.
+- The previous Planner prompt referenced `docs/operations/AGENTS.md`, which does not exist in this repository. It now resolves the active root from root `AGENTS.md` plus the first current override in `RKB_COMMENTS_HANDOFF.md`.
+
+### Active Goal prompts corrected and read back
+
+- `rkb-comments-plan`: enabled, 90-minute interval; latest prompt save `2027-01-02T15:11:54.599Z`, 27,872 characters. It may dispatch multiple independent implementation children in one planning session using the shared per-task CAS. READY is a lifecycle result, not a discovery filter. It may decompose and make a task executable, but does not implement the product feature itself.
+- `rkb-comments-tasks`: enabled, 8-minute interval; latest prompt save `2027-01-02T15:11:18.653Z`, 27,223 characters. It remains the routine selector/dispatcher and now dispatches any complete executable slice after setting READY only where the lifecycle requires it; blocked parents do not suppress independent helper/source/test slices. Slack reads are capped at 30 latest messages plus applicable pins.
+- `rkb-comments` remains the product/runtime/role goal without implementation-child dispatch; `rkb-comments-task-review` remains review-only. Neither competes for the same task CAS.
+
+### Direct Ops attempt-identity defect fixed and live-tested
+
+- Root cause in `onedayonemasterpiece/codex-devcoveer-mcp`: `runtime/direct_actions.py` rejected `task != workspace_key` and selected the stable Task ID as the physical workspace key. The existing regression test encoded that incorrect rejection.
+- PR #206 merged to `main` at commit `d8dcccdabc51b06e96c6fad853410de6a1ebc84e`. The updated regression verifies that a stable Task ID can be staged with a distinct attempt key while preserving legacy task-only and workspace-key-only callers. PR CI final result: 645 passed, 6 skipped, 0 failed.
+- The canonical runtime was installed from `origin/main` with deferred restart and the tunnel was restarted once. Service readback returned active/running with a new PID. This was a targeted shared-runtime update required to make per-attempt workspace keys usable through the live Direct Ops endpoint.
+- Live RKB stage request `op_4672c5c4c6a7abc14ef1b8c4` (receipt `2c3092ce5fe1a3f09e106e00`) succeeded with stable `task=RKB-FIOO-010` and distinct `workspace_key=RKB-FIOO-010/20270102T1659EET-clean-main-r2`. It created `handoff:src_b9a40f5c650c9f3960f17699`. Readback: `changedFiles=[]`, `currentChangeCount=0`, `active=false`, `clean=true`, `headReferenced=true`, `cleanupSafe=true`. No predecessor handoff was migrated, released, cleaned, entered or overwritten. This empty handoff is a mechanism-validation fixture, not an implementation-child dispatch and must not be presented as product progress.
+
+### Current boundaries / not yet proven
+
+- No new product implementation Launcher children were started by this corrective-maintenance work. Fresh implementation starts, child claims, concurrent code changes, tests and merges must be produced by `rkb-comments-plan` and `rkb-comments-tasks` under the updated prompts; historical job counts are not evidence of current parallel effectiveness.
+- The source-handoff live test proves that a clean new attempt can be staged independently of the old handoff. It does not by itself prove two product agents have completed concurrent implementation and merged tested SHAs into `main`.
+- Ordinary integration conflicts belong to each task executor. A separate integration task is allowed only as a bounded deblocking exception for a genuine cross-task conflict/merge-order problem, not as the normal integration path.
+- `ACL` means access-control rules/permissions. Goal prompts delegate engineering authority but do not grant credentials or platform permissions absent from the connected environment.
