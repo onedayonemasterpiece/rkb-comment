@@ -1,3 +1,27 @@
+## CURRENT WINDOW RESULT — 2027-01-02T03:50Z — task-keyed fresh-main workspace could not be established
+
+This addendum records the exact current-window attempt. It does not alter FIOO-010's product scope or authorize reuse of any prior workspace.
+
+- Recurring comments window/job: `a451e615-e49c-4563-a05d-bc0a690326f9`.
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`; no-ref main at the attempted stage was `0f8bc4729500f1a52e92568122d4f7b007b3b393`. The current main later advanced to `c5801b49bd65a045676efbed52158f801fb0ef38` for the separate FIOO-022 dispatch reservation; no FIOO-010 source files changed in that registry-only advance.
+- Current task row remained `DRAFT / RUNTIME_DELIVERY / P0` at registry blob `605bba38ae694d4f983ddc5009a5c89ea22b48b2`. No FIOO-010 task claim, CHANGE START, child dispatch, or lifecycle transition was made by this window.
+
+**Exact staging and migration evidence**
+1. Previous empty stage request `rkb-fioo010-main-caller-20270102T0145EET-ca68a1f8-r1`, operation `op_863c31cc442034b5c344dcc3`, failed `workspace key collision: base SHA mismatch`; the receipt verified `side_effects_started=false`, `rollback_verified=true`, and no workspace/file changes.
+2. This window's fresh-main empty stage used stable `task=RKB-FIOO-010`, base `0f8bc4729500f1a52e92568122d4f7b007b3b393`, empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, request key `rkb-fioo010-main-same-turn-20270102T0345Z-a451e615-r2`. Operation `op_d954097138d9e66b300f868b` failed at existing-handoff validation with the same base-SHA collision. Exact operation readback confirms `side_effects_started=false`, `rollback_verified=true`, residual state empty. No new selector was created.
+3. The only supported same-task successor attempt used the preserved selector `src_d1a1dbfc808de43ce87d514c`, source branch HEAD `02be0c4738a6b99164f56c80e26b9586446bc022`, new base `0f8bc4729500f1a52e92568122d4f7b007b3b393`, request key `rkb-fioo010-main-same-turn-20270102T0348Z-a451e615-migrate1`, and a single candidate whitelist path `tests/test_rkb_google_ai_notebook_materialization.py` (its content already matched current main; SHA-256 `d454edd0f77daa09747f43334172d6dca972d02c835986a1d12a2237dd58df93`). Operation `op_d2fa6f7cafd725fffe6bfa91` returned `outcome_unknown` because the actual source handoff changed-path set did not exactly equal the whitelist. The operation has been read with `operation_get`; `recovery_snapshot` seq `99104` still classifies it uncertain and says not to replay. Do not retry this request key or repeat migration until a supported readback resolves it.
+4. Complete comparison of the old selector against verified `refs/remotes/origin/main` at the attempted base was complete (not truncated): 66 paths same, 53 untracked, 30 tracked paths differing from target, 32 local deletions, 3 divergences. The old Notebook is divergent (target blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`, old branch blob `bce78a5fb68c39b1f71778196fe80459918e35c5`, working-file SHA-256 `c5b93ab9cf8c09ffa4104a61f0ee80be5a451ec847b4fea8ba2e3ec8ac4772b5`). Do not carry it to Main.
+5. The preserved selector remains `handoff:src_d1a1dbfc808de43ce87d514c`, inactive, process-scan complete, 58 unique changes, `clean=false`, `cleanupSafe=false`. The stale shared root checkout was not entered or modified. Preserve all prior untracked/deleted/dirty content.
+
+**Disposition**
+- The concrete blocker is the task-keyed fresh-base workspace route: staging collides with the existing FIOO-010 task binding, while the supported migration cannot isolate the actual 118-path change set under its bounded whitelist. This is a DevCoveer capability/workspace boundary, not a request for owner approval or price/billing evidence.
+- No source/test edits, test runs, commits, branches, PRs, Launcher child jobs, Kaggle pushes/runs, provider/controller/credential/secret calls, SQL/DB/Dataset/SQLite actions, or VK actions occurred.
+- Next safe action: use a supported path that yields a clean physical checkout at the exact current `main` SHA bound to the same stable Task ID, or provide a narrowly scoped task-key successor/migration that can preserve the legacy selector without carrying its stale Notebook or unrelated artifacts. Then continue the existing FIOO-010 caller contract and its one distinguishing regression. Do not re-key, clean, reset, enter, or overwrite `src_d1a1dbfc808de43ce87d514c`.
+
+The FIOO sponsor role was subsequently taken over by window `4b9fd164-365f-4dcc-ba94-d648eb20c142` at Slack `1798861711.139639`; this window releases its earlier FIOO claim. Separate task RKB-FIOO-022 is already DISPATCHED with its own clean selector and must not be duplicated or confused with FIOO-010.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-01T23:31:32Z — active Global Driver handoff confirms same-Notebook hold
 
 This supersedes the earlier planner override's parent job identity. The previous `06d8a1b7-6c31-483c-8aa1-3bb1c08689b5` remains preserved as historical execution context; current Global Driver is `264800ba-fa3c-4dd0-8d93-95511b53c061`.
