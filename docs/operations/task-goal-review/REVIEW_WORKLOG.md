@@ -7159,3 +7159,68 @@ This entry is append-only. Current main registry and Product Completion Plan wer
 - `REVIEW_WORKLOG.md` append write: commit `3c688d7a89664f2abe69f420b18f5d2daca13665`; blob/readback SHA `9460f41c55daca48f19a53c515a7e7482e2662cd`; exact appended entry verified.
 - `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md` SIG-018 addendum: commit `c915cc17510c0a2bbd06ec1f907a19b41a5206ed`; blob/readback SHA `6c2d938f5ecef341d75561ec48ec633aa6c6be36`; exact appended addendum verified.
 - Main HEAD after both content writes/readbacks: `c915cc17510c0a2bbd06ec1f907a19b41a5206ed`. The receipt itself is an append-only worklog-only follow-up; its resulting commit is reported in the review closeout.
+
+
+
+## Review-window addendum — 2027-01-02T02:27:09Z — four terminal windows; SIG-018 52/73
+
+### Scope, saved watermark and current Goal state
+
+- Review job: \`f637f76a-bed6-46d5-8297-c1c2373af248\`; \`chatgpt_report(started)\` returned \`ok=true\`.
+- Canonical repository: \`onedayonemasterpiece/rkb-comment@main\`. Review charter \`README.md\` blob remains \`290a7b8b62570604fae679c46802d9a60d72f52a\`.
+- Prior saved Slack watermark: \`1798827683.931469\`. One incremental read of the specifically authorized thread \`C0C8RT9JB2P / 1798468236.395289\` returned only its root, \`has_more=false\`, no cursor, and no new task-goal replies. The watermark therefore remains unchanged.
+- A relevant current-main task packet references a different root, \`C0C8RT9JB2P / 1798653918.246599\`, and claim timestamp \`1798855521.812029\`. That is outside this review's explicitly authorized thread scope; it was not opened or used as Slack evidence. The packet's canonical operation/result record is used below, while the claim's thread provenance remains unverified through the permitted Slack surface.
+- Current \`chatgpt_goal_status(rkb-comments-tasks)\`: same Goal, \`state=active\`, \`enabled=true\`, lane \`tasks\`, interval 8 minutes, device \`desktop\`, \`run_count=436\`, prompt length 27,974 characters. No Goal/prompt mutation occurred. The status API exposes no dedicated prompt revision identifier; its \`updated_at=2027-01-02T02:27:09.264Z\` is recorded as Goal metadata, not assumed to be a prompt revision. Exact prompt text was read; no change was justified.
+- Goal status points to latest job \`315d11ec-8289-436d-96b7-cd327845f01d\` with \`last_started_at=2027-01-02T02:27:09.264Z\`, but it is absent from the bounded activity timeline. Treat it as the latest preloaded/uncorroborated pointer, not as a verified started execution or completed window. Do not poll it.
+
+### Newly terminal task-goal windows
+
+The bounded 180-minute activity log was filtered to exact \`related_id=rkb-comments-tasks\`. Four windows not yet terminally scored at the previous checkpoint now have terminal model/execution state. No delivery timestamp is exposed separately; \`reported_at\` is not relabelled as delivery.
+
+| Launcher job | Scheduled | Delivery | Reported marker | Model start | Model finish | Browser / model work | Classification |
+|---|---|---|---|---|---|---:|---|
+| \`d80bbaf6-ecb7-4e0f-872f-6644be2fa040\` | 2027-01-02T01:31:43.144Z | UNKNOWN | 01:32:44.330Z | 01:32:44.330Z | 01:59:29.585Z | 428,032 / 1,605,255 ms | UNVERIFIED |
+| \`bade23cd-aaaf-43f4-bd9a-74b627d59d8b\` | 2027-01-02T01:49:33.001Z | UNKNOWN | 01:50:29.915Z | 01:50:31.360Z | 02:02:46.924Z | 460,313 / 735,564 ms | UNVERIFIED |
+| \`1bbec44e-25ff-423e-be48-2f3e1ed8e887\` | 2027-01-02T01:58:29.915Z | UNKNOWN | 01:59:00.691Z | 01:59:04.194Z | 02:10:27.016Z | 284,544 / 682,822 ms | EVIDENCE_ADVANCE |
+| \`2bce80d2-06e2-435d-9337-2e32f274e10c\` | 2027-01-02T02:07:00.691Z | UNKNOWN | 02:07:47.386Z | 02:07:51.951Z | 02:14:00.780Z | 467,902 / 368,829 ms | UNVERIFIED |
+
+Created/claimed timestamps were, respectively: d80 \`01:24:13.386Z / 01:25:36.298Z\`; bade \`01:42:30.022Z / 01:42:49.602Z\`; 1bbec \`01:50:37.632Z / 01:54:16.147Z\`; 2bce \`01:59:48.003Z / 01:59:59.484Z\`. Every row reports \`status=sent\`, \`model_status=done\`, \`execution=done\`.
+
+#### Window-level evidence and classification
+
+- **d80bbaf6… — UNVERIFIED.** Exact model start/finish proves terminal execution only. No target task ID, task-specific result, artifact/operation receipt or canonical readback is attributable in the authorized Slack thread or current-main registry/relevant packet search. Task, outcome, next action and side-effect/guardrail state remain UNKNOWN. No progress is credited.
+- **bade23cd… — UNVERIFIED.** Same evidence boundary: terminal execution is proven, but no task ID/result/readback is attributable through the permitted sources. No progress is credited; task and side-effect/guardrail state remain UNKNOWN.
+- **1bbec44e… — EVIDENCE_ADVANCE, task \`RKB-OPS-002\`.** The current-main packet \`docs/operations/tasks/RKB-OPS-002-reconcile-branches-prs-and-workspaces.md\`, blob \`3c81b9bd7b1889baa4da64dfcd387e4d57b08730\`, records this exact task-lane job and a bounded read-only mapping action. The prior lookup assumption was that \`managed_worktree.task_ref\` needed a UUID. The packet records schema digests \`c9b8faa24ffbf7634302508b8f2f46557603d7ed8cca4dbada11ebc45f27ba57\` (\`worktree_list\`) and \`255db1149d48e19b2d885f41f87e39da6ba725697164a0ff6b4eea464352898f\` (\`managed_worktree\`); the latter accepts \`work_[0-9a-f]{24}\`. Exact \`work_id=work_8588c74fb04618fcdfd2f696\` was returned by read-only \`worktree_list\` and then accepted as \`task_ref\` by guarded \`managed_worktree(mode=status)\`, operation \`op_d235fcd02c7b01d7da3962f1\`. The latter returned \`state=active\`, exact same branch/HEAD, \`dirty=false\`; the two APIs reported different absolute worktree roots, so path/symlink equivalence remains UNKNOWN and no path was entered. Packet update commit: \`58bb22e6ec6a433f4ff935d3d825a18c9c64b0f5\`. This removes the task_ref lookup gap for this one record and changes the next safe read-only action for another specifically identified record. It does not complete global owner/path mapping, change the OPS-002 registry status (\`IN_PROGRESS\`), remove a product-runtime dependency, make a downstream product task READY, change source/test bytes, run tests, or deliver product acceptance. It is EVIDENCE_ADVANCE, not PRODUCT_ADVANCE.
+- **2bce80d2… — UNVERIFIED.** Terminal execution is visible in Launcher, but exact repository search for this job ID returned no current-main registry or task-packet match, and the authorized Slack thread had no new result. Target task, selected/parked alternatives, result/readback, and side-effect/guardrail state remain UNKNOWN. No progress is credited.
+
+The RKB-OPS-002 packet's recorded result is bounded to one exact \`work_id\`; its current registry row remains \`IN_PROGRESS\` and retains the broader remaining mapping requirement. The packet does not justify treating OPS-002 as complete. Its embedded claim points to the non-authorized Slack root noted above; no content from that root was read.
+
+### Incomplete windows and overlap guardrail
+
+- Still nonterminal in the activity slice: \`84378960-48ba-43c7-b648-c247fc1ce009\` (sent / model started / execution unconfirmed; finish UNKNOWN); \`ec495552-ef2d-4ead-84bd-ebcba7a9b72f\` (same); \`bd1c371a-fa37-4b7b-bc23-5a5f6ca795e9\` (same); \`3a7b492f-1dfe-47c7-b648-c247fc1ce009\` (sent / started, execution started; finish UNKNOWN); and \`05d1430f-6bd9-47cb-a348-49d1eeb3c70c\` (claimed / execution not_started; model start and finish UNKNOWN). These remain INCOMPLETE and are not scored or polled.
+- The model intervals for 1bbec and 2bce overlap from 02:07:51.951Z to 02:10:27.016Z (155.065 seconds). The 1bbec action is documented as read-only; the 2bce task and side effects are UNVERIFIED. Therefore overlapping product writers are UNKNOWN, not zero. No duplicate non-idempotent operation is evidenced in the 1bbec packet. No parent-Goal change or review-authorized product side effect occurred.
+- Review retrieval overhead: three bounded activity-log reads, two Goal-state reads and one incremental authorized Slack-thread read were made in this review. Review model-work time and any displacement of task execution remain UNKNOWN; elapsed time is not used as a substitute.
+
+### Metrics and hypothesis evaluation
+
+- Four newly completed reviewable windows: PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=1; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=3.
+- Substantive share = (PRODUCT_ADVANCE + EVIDENCE_ADVANCE) / completed reviewable windows = **1/4 (25%)**. Value-bearing delivery = **0/4 (0%)**. Evidence completeness = **1/4 (25%)**.
+- Task-graph movement: zero verified product prerequisite/acceptance gates removed, zero downstream product tasks newly READY, and zero product implementations/tests/runtime acceptances attributable to these four windows. The single evidence advance narrowed one read-only worktree/task_ref lookup capability only.
+- SIG-018 permitted-surface attribution: prior **51/69**; one packet-attributable canonical result and three newly terminal UNVERIFIED windows produce **52/73**. This is a review evidence-coverage measure, not proof the three windows did no work or violated policy.
+- **H1 / ORG-001:** remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation (2027-01-01T05:17:55.403Z). None of these windows supplies the required already-RUNNING external operation plus independently executable sibling plus verified same-window pivot, and none is a counterexample. No edit/reversion.
+- **H2 / ORG-002 owner-proposed follow-on:** the attributable decision-observation counter advances **93 → 94** from 1bbec. Its bounded action was one read-only OPS-002 mapping route; no contemporaneous evidence proves a second materially different candidate also passed ownership and immediate-executability, or that a higher-contribution/high-unlock root was passed over. Qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution roots **0**; product gates removed/downstream tasks newly READY **0**. H2 remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**. No Pareto/value-density wording or selector prompt patch.
+- The four newly reviewable windows add no qualifying H1 exposure. Do not merge H1/H2 samples.
+
+### Single intervention decision
+
+**TEST.** Keep the executor prompt unchanged. Advance two discriminating observations, without a new infrastructure or product-task mutation:
+
+1. On a future naturally completed task-goal window, the exact task-specific claim/result must be visible in the review-authorized root \`C0C8RT9JB2P / 1798468236.395289\`, and must cross-match to a current-main task ID plus an exact canonical operation/artifact/result readback. This decides whether SIG-018 is caused by executor closeout omission or by the review's permitted evidence-surface mismatch. Do not follow the alternate root referenced inside the OPS-002 packet unless review authority is explicitly changed.
+2. For H2, count a qualifying exposure only when a timestamped decision demonstrates at least two materially different candidates both passing contemporaneous ownership and immediate-executability gates; compare selected vs parked expected product contribution, downstream unlock leverage, effort to verified result and confidence, then verify actual gate removal/downstream READY effects. Otherwise retain NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE.
+
+### Canonical readback and persistence baseline
+
+- Current main HEAD before this review's writes: \`35bf46038ba837818b931a509f3141d4a75de503\`.
+- Current registry blob: \`ab321027695f0455793a5945894c6bbd6bc08d08\`; current Product Completion Plan blob: \`ca746c3cb77eeea7a96bc1433f6e7acd4ee72ecf\`.
+- Previous review Worklog blob: \`956862fe59c213ef4d1d9f64508c24d961998875\`; previous issue-ledger blob: \`6c2d938f5ecef341d75561ec48ec633aa6c6be36\`.
+- No task-executor Goal prompt or metadata was changed; no parent Goal, role, interval, lane, enabled state, run counter, registry, product packet, product code, runtime, provider, Kaggle, VK, database, Dataset or coordination infrastructure was mutated by this review. The executor Goal remains active, so this review Goal stays open and \`goal_done=false\`.
