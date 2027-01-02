@@ -1,3 +1,25 @@
+## CURRENT OVERRIDE — 2027-01-02T08:41Z — FIOO-021/FIOO-022 source prerequisites DONE; FIOO-020 remains BLOCKED
+
+This supersedes only the prerequisite status and resource-blocker statements below. It does not accept or waive FIOO-015's Main runtime outcome or the one-time VK go-live acceptance.
+
+**Source prerequisite closure**
+- RKB-FIOO-021 is DONE. PR #23 source/helper merge: ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b; production blob google_ai/client.py: 1513ad564752cdcfa4d44645dce4f96bc3017ac6.
+- Linked RKB-FIOO-022 is DONE. PR #24 test-only merge: 93f26f20814f92aa491cef31312f4e3a939d254d; exact main test blob tests/test_google_ai_live_sdk_client.py: 8762e586b1359074b101e6098e63957b4a3a5623. Focused offline pytest operation op_a6d898de921c5af8576454e5: exit 0, 3 passed in 0.65s. Candidate/main blob match independently verified.
+- These source prerequisites do not prove a real Live provider session, Main turn, Dataset-backed RKB search or publication.
+
+**Remaining dependency — FIOO-020**
+- RKB-FIOO-020 is BLOCKED by the shared DevCoveer Direct Ops workspace-routing defect, not by an unresolved source requirement. Preserve the same native work_id work_8588c74fb04618fcdfd2f696, revision 6, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, HEAD ec405490f6459f2c4c757afde2d2d0ce1f6410b4 and existing managed path.
+- Its prior child explicitly released at Slack 1798864024.163629 without source/test edits. Read-only route discriminator found no tool-addressable alias for the managed checkout; ordinary project action/probe tools do not expose a path/worktree binding. Prior writes failed pre-application with workspace_drift.
+- Shared-gateway repair attempt op_2e90365d6cdd942ff30b7d3e failed preflight before side effects: free space 223,969,280 bytes (~214 MiB), process scan incomplete and auto_delete_safe=0. Do not retry the staging key, delete/clean dirty workspaces, write the canonical root, or create/adopt/migrate a replacement.
+- FIOO-015 remains BLOCKED until the same FIOO-020 work completes and releases the Main Notebook delivery dependency. The next valid route is the supported task-bound writer action to this same existing work_id after safe workspace capacity or a proven remote test/test-merge path exists.
+
+**FIOO-015 next acceptance**
+After FIOO-020 is completed/released, continue this task's existing Main path: one real Main Live Interactions v1beta session/post; same-turn model-originated RKB CLI search calls; return each function_result to the matching call_id; use latest Dataset PostgreSQL read-only through the shared CLI; preserve source/document/book IDs, page locators/provenance, run correlation and final usage receipt; demonstrate final output only after all pending calls complete. No second runtime, duplicate session, provider fan-out, DB/Dataset write, VK write, deploy or publish is authorized by this source prerequisite closure.
+
+One-time VK pipeline go-live acceptance remains separate and unsatisfied. Overall RKB COMMENTS goal remains enabled; goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T04:10Z — FIOO-020 fallback child started; Main resource still reserved
 
 This supersedes the 04:08Z continuation-queued snapshot only.
