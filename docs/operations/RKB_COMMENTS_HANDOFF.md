@@ -1,3 +1,35 @@
+## CURRENT OVERRIDE — 2027-01-02T08:31Z — MAIN-010 model pass-through present on main; Main /62 terminal but unaccepted
+
+This supersedes only the stale MAIN-010 source-path diagnosis and current Global Driver/Main status below. Existing task/role ownership and acceptance boundaries remain unchanged.
+
+**Canonical pins at this prepend**
+- Repo: onedayonemasterpiece/rkb-comment@main; exact main HEAD read at 2027-01-02T08:31:40Z: 8514476d4baac6f675fbd4b32e059e9a1fad12a3.
+- Registry blob: 2a3a3a6c8e53c996746b551e86ecefc68e7c5e7b. MAIN-010 packet after source correction: commit 0e903225270e97e672e59172708c94ace5f781b3, blob ce4975a0b370f14fd021b122069d8a7fa137827e.
+- Worklog append: commit 41837bf890bdec636975ae954713541a704b23b0, blob 2a5779437783a814d3e064bbaf6dc660bcd9d109. Previous Handoff blob: 8d693a014f52e070ce76a0bebfdbd00c30f916dc.
+- Active Slack root C0C8RT9JB2P / 1798653918.246599; Global Driver claim 1798878472.652629; bounded read-only MAIN-010 claim 1798878719.615639.
+
+**MAIN-010 — source continuity is already integrated; runtime is not accepted**
+- Current Main Notebook blob 0d8213027c959ade7d418bfd50beb0c1b89df5b8. Cell 5 already forwards model=triage.get("opencode_model_id") to the rkb_evidence call. Cell 6 carries that ID through visual refinement.
+- Existing test tests/test_rkb_main_opencode_model_continuity.py blob d320e1eb30f439152d55a86faa61089a86511213 asserts both visual-refinement preservation and exact selected-model forwarding to the rkb_evidence boundary; its provider call is stopped. This is source/test evidence, not runtime acceptance.
+- This corrects the older 2027-01-01T14:08Z packet note that the screening call omitted the selected model. Do not duplicate the fix or repeat that analysis.
+- Official DevCoveer Kaggle CLI readback: Main kernel 154177798 /62 is terminal KernelWorkerStatus.COMPLETE; inner run rkb-vk-monitor-20270101T201045Z. Same-run evidence: 28 real posts, all chose opencode/crux-alpha-free and ended inference_error / conservative unavailable-review; zero post-originated native RKB calls. PG17/read-only SQL and separate PG CLI passages do not prove a model-originated same-turn result. Billing/pre-send disposition remains UNKNOWN. Do not repeat /62.
+- Acceptance remains false until one ordinary post turn issues native rkb_search, gets the latest-Dataset-backed passage/source/page/provenance back into the same model turn, carries exact model/assistant/tool/CLI correlation, and the same run's output/checkpoint is read back.
+
+**Main execution classification / writer boundary**
+- Main kernel: terminal; no active /62 operation. Main delivery classification: BLOCKED for the next changed Notebook push/run, not RUN-ACTIVE and not RUN-READY. There is no new tested Notebook candidate available to launch and its one-writer path is currently not tool-addressable.
+- FIOO-020 remains IN_PROGRESS on its existing work_id work_8588c74fb04618fcdfd2f696, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696 @ ec405490f6459f2c4c757afde2d2d0ce1f6410b4. The child 66bd39ce-5144-4ca1-b289-043978dbca10 released at Slack 1798864024.163629 without source/test edits.
+- The read-only route discriminator was released at Slack 1798878545.609889. It proves the exact managed checkout exists but has no tool-addressable alias; Direct Ops text_edit/write_text/run_tool accepts no path/worktree selector and resolves only canonical root rkb-comment. Prior writes failed pre-application with workspace_drift. FIOO sponsor separately took the shared DevCoveer writer-routing repair. Do not write the dirty root, replay failed operations, restage/migrate a handoff, or create a second worktree. No Notebook change or launch while this boundary remains unresolved.
+- FIOO-022 child job 1da18017-bd10-4be8-8fca-68120e928f70 / chat 6b38b433-7e00-83eb-b4a9-427369b3af2d owns only tests/test_google_ai_live_sdk_client.py; claim/start Slack 1798878364.535659 / 1798878366.405819. Do not overlap or duplicate.
+
+**Role snapshot / next arrivals**
+- Global Driver: current window/job 2d289227-89ce-4fc7-9d02-db4b81a285f8; claimed at Slack 1798878472.652629. No other role was taken.
+- PG Steward: last explicit release 1798857098.209299; unheld.
+- FIOO: latest role-level substantive evidence 1798878178.665389; it is stale at this 08:31Z snapshot even though later messages were task-only. Recheck; next arriving window takes only FIOO if no fresh role heartbeat/successor appears.
+- FQO: latest substantive role evidence 1798851658.771179; stale/unheld. Do not bundle role takeovers.
+
+**Next action.** Keep MAIN-010 IN_PROGRESS and goal_done=false. Continue only after a supported writer route reaches the same FIOO-020 worktree and its task/resource release is reconciled; then assemble the smallest tested compatible Notebook change and use the official push/run/readback path. No new provider send, retry/fan-out, VK/DB/Dataset write, credential, no-op Kaggle run or goal completion is authorized by this source correction.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T04:21Z — shared Launcher fix merged and push-CI green; device rollout not yet seen
 
 This supersedes only the Launcher-delivery evidence/next-step portion of the 04:20Z snapshot below. The same active Slack root, RKB child ownership and product acceptance conditions remain unchanged.
