@@ -1,3 +1,30 @@
+## CURRENT OVERRIDE — 2027-01-02T08:35Z — FIOO-020 blocked by verified Direct Ops managed-worktree routing defect
+
+This supersedes the earlier 04:18Z statement that the task-bound managed-worktree route was ready to execute. The RKB task's managed worktree exists and is clean; the shared Direct Ops gateway does not route ordinary project actions to it.
+
+**Exact RKB task/attempt state**
+- Canonical target remains `onedayonemasterpiece/rkb-comment@main`; active Slack root `C0C8RT9JB2P / 1798653918.246599`.
+- FIOO-020 fallback job `66bd39ce-5144-4ca1-b289-043978dbca10`, chat `6b38774d-0a28-83eb-91aa-680074333cbd`, claimed/started at Slack `1798863277.442089`, explicitly released without source/test edits at Slack `1798864024.163629`.
+- Persistent work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696` at `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; exact registered managed path `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696`. Preserve the same checkpoint and paths; do not create or adopt a second worktree.
+- Two failed pre-application writes already carried the correct work_id: `op_19ecb81b87756f910b66e0df` and `op_134316a002cf69a2312eb6b2`. Both failed with `workspace_drift`; no source/test bytes were changed.
+
+**Verified shared-tool root cause**
+- Shared repo `onedayonemasterpiece/codex-devcoveer-mcp@main` is `2afb4d7dde0417386d7e553196c61553cf406ede` (2027-01-02T01:23:47Z).
+- At that SHA, `runtime/direct_ops_gateway.py` validates task metadata through `resolve_context(project_root, metadata)` and then calls `_run_native_direct_ops_v2(project_root, ...)` with the unchanged canonical root (lines 258, 277–280). `resolve_context` in `runtime/process_recovery.py` validates the work item/checkpoint but does not choose its managed checkout. `runtime/direct_actions.py` then resolves the canonical root and compares the task's `expected_head` against that root, causing the observed `workspace_drift`.
+- `native_managed_worktrees.managed_worktree(mode=status)` can already resolve the exact active receipt/path. `direct_probe_core._binding_for_root` already supports inheriting the repository binding from a worktree's `origin` remote. Therefore the smallest correction is to route filesystem/project operations via a separate validated workspace root in context, while retaining the canonical project root for process-recovery records, task checkpoints and operation receipts. Do not globally replace the receipt/ledger cwd with the worktree path: `operations` and `works` are keyed by the canonical cwd.
+- This is a shared gateway routing defect, not an RKB Notebook defect, missing `work_id`, stale path alias, or ordinary FIOO task gap. The read-only route discriminator was released at Slack `1798878545.609889`.
+
+**Control-plane repair attempt / current external boundary**
+- This planner opened a separate shared-tool checkpoint `work_aae16f93cbe83166fcdee012` in project `codex-devcoveer-mcp`, pinned fetched main `2afb4d7dde0417386d7e553196c61553cf406ede`, and prepared the narrow gateway+regression repair under the previously read devserver-simplicity contract.
+- Exact task-keyed Source Handoff preflight failed as operation `op_2e90365d6cdd942ff30b7d3e`: `insufficient free disk space for source handoff`; recovery confirms `phase=preflight`, `side_effects_started=false`, `rollback_verified=true`, `collateral_effects_verified=true`, `residual_state={}`. Its work checkpoint is now `waiting`, revision 2. Do not replay this staging request or substitute an untested write route.
+- Host resource read at 2027-01-02T08:29:29Z reported `projects.free_bytes=223969280` (~214 MiB). The managed-worktree resource scan is incomplete (`process_refs.complete=false`) and reports `auto_delete_safe=0`; no worktree/artifact cleanup is safe or authorized from that evidence.
+
+**Disposition and next action**
+- FIOO-020 is `BLOCKED` only on the shared Direct Ops task-workspace routing capability. No product acceptance criterion is waived. Once the shared gateway can be changed and its focused tests run in an isolated workspace, continue the same `work_8588c74fb04618fcdfd2f696` checkpoint; then perform the exact two-file Notebook/history implementation and offline regression. Only after explicit Notebook-writer release may a changed Main runtime acceptance proceed.
+- Do not retry the released child, modify the canonical dirty checkout, re-stage a second RKB workspace, run Kaggle/provider operations, or claim Main /62 as pool acceptance. Product feature implementation remains unperformed by the planner. VK writes remain zero before the pre-existing one-time pipeline acceptance.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T04:18Z — fallback child claimed; FIOO-020 is IN_PROGRESS
 
 This supersedes only the 04:10Z fallback-chat pre-edit snapshot. No new task, worktree or request is created.
