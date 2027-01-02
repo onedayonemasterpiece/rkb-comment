@@ -11063,3 +11063,8 @@ Recurring comments window/job `d388405b-9b24-4069-99e6-b6047c095340`; Global Dri
 - Main readback through authenticated DevCoveer CLI/profile `zigomaro`: `kernels status zigomaro/rkb-vk-comments-monitor`, exit 0, `KernelWorkerStatus.COMPLETE`. No push/run was appropriate because no changed compatible Notebook had been assembled. Main is RUN-READY for the next real changed Notebook; COMPLETE status alone is not output/checkpoint acceptance.
 - No canonical source code changed in this recurring window (net 0 LOC). No provider send/Live session, secret read, SQL/DB/Dataset/SQLite, VK write/reply, or deployment. Task remains IN_PROGRESS overall; child attempt DISPATCHED; overall `goal_done=false`.
 - Two failed preflight capture operations remain scoped UNKNOWN and are not replayed: `op_38cf5e7ca8f7947e54cc1dfc` (secret_path) and `op_454369bcf8038add47f92c4a` (handoff_denied). Exact operation_get/recovery_snapshot confirmed error details; successful filtered transfer used the separate supported `worktree_capture_handoff` operation.
+
+
+## UPDATE — 2027-01-02T00:45:21Z — FIOO-015 child delivery confirmed, claim not yet posted
+
+Launcher request `rkb-fioo015-source-mainline-d388405b-20270102-r1` is confirmed sent: job `6bf0e3b1-40c4-4685-a928-c7668bc30bd8`, `model_status=started`, `execution=started`, model start `2027-01-02T00:45:21.157Z`, chat `6b384893-2068-83eb-996c-d8b7419469cd`. The current active-root read through `1798850679.961699` shows no child-specific [TASK CLAIM RKB-FIOO-015] or [CHANGE START]. Task status remains `DISPATCHED`; delivery is not ownership or write permission. Do not duplicate the child. New FIOO role holder window `089b3711-906a-4c23-bfcf-6009ead72aba` expressly disclaimed the current task's source paths.
