@@ -1,3 +1,37 @@
+## CURRENT OVERRIDE — 2027-01-02T04:07Z — FIOO-022 exact-selector retry queued; sponsor released
+
+This supersedes the older top-level role/window snapshot only. It does not change task scope, source pins, role definitions or any task-owned worktree.
+
+**Canonical continuity pins**
+- Repo `onedayonemasterpiece/rkb-comment@main`; main immediately before this Handoff prepend `fbe18b75408ac893e3db7a55d634cbd6ae4173c3`.
+- Registry blob `6103a7804289bfece504e30744212278d6220d0a`; Worklog append commit `97737a2965e7d159659e3b9e8eec626c6749f1d3`, Worklog blob `c9488ef6a275e861f47bfc0baf7fb1a9f16b01c5`; prior Handoff blob `8bd468e658125884b8b2b1065aa2891bad8925f6`.
+- Active Slack root `C0C8RT9JB2P / 1798653918.246599`; last complete read through `1798862696.482229`.
+- This recurring window/job `4b9fd164-365f-4dcc-ba94-d648eb20c142`; FIOO role was claimed at `1798861711.139639` and is explicitly released in its RESULT/HANDOFF in this root. No product-wide goal completion; `goal_done=false`.
+
+**Role liveness at this handoff**
+- Global Driver: last explicit release `1798860765.046519`; no newer role claim found in the complete root read. This window did not take it.
+- PG Steward: last explicit release `1798857098.209299`; not taken by this window.
+- FIOO: this window held sponsor accountability from `1798861711.139639`; it releases FIOO in the accompanying RESULT/HANDOFF. The next eligible window takes FIOO if still unheld.
+- FQO: latest substantive evidence `1798851658.771179`; stale/unheld; not taken.
+- A task-specific executor claim is not a role claim. No other role was bundled.
+
+**RKB-FIOO-022 / P0 task state**
+- Task remains `DISPATCHED / SUPPORTING_CODE / P0`; latest row is in `docs/operations/IMPLEMENTATION_TASKS.md`. Its current Launcher attempt is job `e63250b3-2c8d-406c-a657-ded6df6ebf68`, request `rkb-fioo022-sdk-constructor-negative-test-20270102T0402Z-retry-1-b8cffe4c`, retry_of job `b8cffe4c-be5f-46e2-9ef8-0b3444c872a9`. At `2027-01-02T04:06:18.829Z` delivery was `claimed` / `local_batch=true`, `chat_id=null`, `execution=not_started`: preloaded into Chrome's durable local queue, not yet delivered. The Launcher explicitly says not to retry or create a duplicate while claimed.
+- Attempt 2 job `b8cffe4c-be5f-46e2-9ef8-0b3444c872a9` was proven not sent: terminal `blocked`, `chat_id=null`, `user_messages=0`, `execution=not_started`; error was missing `Размышление` control at `2027-01-02T04:05:35.340Z`. An authorized `chatgpt_retry` of that same stored prompt created the current attempt 3 above.
+- Attempt 1 job `b62f8d13-e199-474a-9c0c-48f0f5e84d72` / request `rkb-fioo022-sdk-constructor-negative-test-20270102T0346Z-e9210a39-r1` reached model start and child TASK CLAIM/CHANGE START Slack `1798862208.623009`, but terminally stopped `blocked` at `2027-01-02T04:00:12.662Z`; it explicitly released at `1798862410.105879` before any edit. Preserve all three job IDs and request IDs.
+
+**Exact existing workspace and verified execution route**
+- Reuse only `handoff:src_7c5af525d0aa448339ec0d08`; original base/HEAD `7130cd9def221011f54b090bdac0878cad69f1c6`; clean tracked digest `0605242c3d7de2daba96ead0e3e6a33a1db62c8bdaa32bd0b2f168800be9c15d`; no successor or second workspace exists.
+- Supported route is `mcp__Codex_DevCoveer__project_action({project:"handoff:src_7c5af525d0aa448339ec0d08", action:...})`. The exact selector resolves the saved handoff's physical cwd for `text_edit` and `run_tool`; the first child stopped before trying this route.
+- Sponsor baseline-only focused pytest operation `op_d3cc30dd7457626c4d1009e1`: exit 0, `1 passed in 0.17s`, exact required command `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`; expected HEAD/digest guards passed and workspace remained clean. This proves route availability only, not the missing regression or task acceptance.
+- Original target test raw SHA-256 `4c780baec7f8c4a789c4c9518a3fa5de3d9d67772e0f94cdc9b3eb19b0df2f36` (1,505 B); production `google_ai/client.py` raw SHA-256 `5c09683fa33d38e6f9a87deeed30d051d6cea75ee203d8bd6ba2c258daca3a59`. No candidate bytes or accepted test result yet.
+
+**Next exact action**
+- Continue observing only attempt 3 job `e63250b3-2c8d-406c-a657-ded6df6ebf68`; do not retry/duplicate while claimed. After it is `sent/model_status=started`, require that child's own `[TASK CLAIM RKB-FIOO-022]` and `[CHANGE START]` in the active root before edits.
+- Child changes only `tests/test_google_ai_live_sdk_client.py`: fake-backed failures for absent `_genai_new` and non-callable `Client`, asserting `ProviderError(provider_sdk_unavailable)`, `retryable=false` and zero constructor calls; production delta 0; additions <=30 lines. Run exact focused pytest on the same saved selector with current expected digest.
+- After a passing candidate, fetch current no-ref `main`, confirm the two allowed paths are unchanged from the handoff base, then integrate only the tested test-file bytes using current blob-SHA guard on canonical `main` and verify byte-identical readback. Do not PR/branch or bypass an actual repo rule; no new workspace/migration.
+- No provider/Live calls, credentials/controller, Main Notebook/Kaggle, DB/SQL/Dataset/SQLite writes, VK writes, deploy or publish occurred. FIOO-021 remains `IN_PROGRESS` pending this linked regression; FIOO-015 runtime remains unaccepted. Persistent product goal stays enabled and `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:31:43Z — Global Driver MAIN-010; FIOO-020 released BLOCKED pending same worktree restoration
 
 This supersedes only the prior top-level window/ownership snapshot. It does not alter the FIOO sponsor's task lifecycle row or any task-owned source workspace.
