@@ -126,7 +126,7 @@ This section supersedes the initial audit's "Corrective work still required" ite
 - The task goal remains the 8-minute routine dispatcher; the Planner remains authorized to batch-dispatch independent tasks in its own session. The actual child delivery/claim/change/test/merge evidence is still to be produced by those goal windows.
 
 
-### 2027-01-02T15:2xZ — recurring child-window dead ends surfaced by owner
+### 2027-01-02 — recurring child-window dead ends surfaced by owner
 
 The owner supplied two recent child/window outcomes. This record captures only the shared orchestration failure classes, not the underlying product-task design:
 
