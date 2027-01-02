@@ -2301,3 +2301,24 @@ The same completed FIOO-010 window adds one attributable decision observation (8
 H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation at `2027-01-01T05:17:55.403Z`. This window adds no qualifying already-RUNNING-runtime plus independent sibling pivot exposure and no H1 counterexample. No further edit or reversion.
 
 **Review intervention: TEST.** Preserve this as a signal, then perform the timestamp cross-check described above on a future naturally occurring exposure. Keep SIG-019, SIG-018 evidence-coverage tracking, H1 and H2 logically separate. Do not edit the task-executor Goal until the new exposure supports or rejects an instruction-level cause.
+
+
+## Review update — 2027-01-02T00:41:16.426Z UTC — H2 no paired candidate; SIG-018 coverage 50/66
+
+### SIG-018 — evidence-coverage recurrence update
+
+The prior review-surface coverage was 48/61. Five additional terminal task-goal windows were reconciled: two have attributable canonical evidence and three remain UNVERIFIED, so cumulative coverage is now **50/66**. Exact task-result readback is still absent for jobs 896406fe-a624-43d1-9221-65ee881bd47f, 6d5237f8-5ce4-478a-a7e0-23dfba1aeb82 and e47fb9d2-a7dd-4f18-991b-8b0691e5d935: the authorized Slack root had no new messages, no exact job match appeared in the current registry and repository job-ID search returned no matching packet. These are evidence-surface gaps, not proof that the windows did no work or violated policy. Preserve the three as UNVERIFIED and keep execution/ownership side effects UNKNOWN.
+
+### H2 owner-proposed value/unlock follow-on — two more decision observations, still no qualifying pair
+
+Two new attributable decision observations move the cumulative counter **90 → 92**:
+- da1c9351-4d9a-4d47-8fb2-712a2566d754 selected RKB-EXP-008 for a bounded readiness/ownership check. The current registry confirms that FIOO-015 r4 remains an unresolved task-specific Main Notebook writer scope; its queued read-only reply is not a release. No EXP-008 child/selector/task claim was created. This establishes the current gate but does not document a second executable candidate.
+- 5e6503a3-44c0-4d71-8ff2-3fc8f18afb43 selected the exact OPS-002 remote-tracking freshness action after finding origin/main=f50155aafb2225dcca9f9fec93dcb8f3ff9ddccd and local tracking=89c8d82df9e89b79a3287ce31458400c5f6efd03. One fetch operation op_153c09ca24eee51f7e8e4b99 plus same-operation readback at 2027-01-02T00:16:02.647796Z aligned both refs at f50155aafb2225dcca9f9fec93dcb8f3ff9ddccd. The other P0/P1 Main branches were behind the FIOO-015 writer, FIOO-020 same-task-key migration, protected secret_path, missing RKB-scoped OpenCode runtime or a natural 5xx trigger. No materially different higher-contribution candidate is shown to have passed both existing gates at the same decision point.
+
+Qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution executable roots remain **0**; product gates removed/downstream product tasks made READY remain **0**. H2 follow-on remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**. Do not bundle the two hypotheses or change the task-executor prompt.
+
+### H1 / ORG-001 and SIG-019
+
+H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation at 2027-01-01T05:17:55.403Z; this sample contains no qualifying already-RUNNING-runtime plus independently executable sibling plus verified same-window pivot and no counterexample. SIG-019 remains a single ownership-freshness signal: the new EXP-008 decision respected the current FIOO-015 task-specific writer scope and did not attempt a conflicting stage/write. No second occurrence supports a systemic ownership-instruction defect.
+
+**Single intervention path: TEST.** Continue H2's discriminating sample until three real decision points each show at least two materially different candidates passing contemporaneous ownership and immediate-executability gates, followed by verification of actual dependency removals and downstream READY transitions. Keep H1 and SIG-019 separate. No task-executor prompt edit.
