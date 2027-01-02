@@ -185,3 +185,24 @@ async def rkb_googleai_rkb_cli_tool_turn(
     finally:
         if child is not None:
             await asyncio.to_thread(_close_cli, child)
+
+
+async def rkb_googleai_rkb_cli_screening_turn(
+    prompt: Any,
+    *,
+    model: str,
+    consumer: str,
+    account_name: str | None = None,
+    client_factory: Callable[..., GoogleAIClient] | None = None,
+    cli_factory: Callable[[], CLIProcess] = _start_cli,
+) -> RKBGoogleAITurnResult:
+    """Build the shared Google client and run one native RKB same-turn screen."""
+    if client_factory is None:
+        from google_ai import build_rkb_google_ai_client
+
+        client_factory = build_rkb_google_ai_client
+
+    client = client_factory(consumer=consumer, account_name=account_name)
+    return await rkb_googleai_rkb_cli_tool_turn(
+        client, prompt, model=model, cli_factory=cli_factory
+    )
