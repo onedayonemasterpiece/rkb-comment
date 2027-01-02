@@ -4,7 +4,7 @@ This supersedes only the A/B work-ID binding and live tunnel state observations.
 
 **Exact project binding for the two existing shared smoke work IDs**
 - Read-only `recovery_snapshot` against DevCoveer project `rkb-comment` for both `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` returned `status=denied / errorCategory=workspace_drift`: "work belongs to a different physical checkout; select its project before execution".
-- Read-only recovery in `codex-devcoveer-mcp` resolved both exact IDs to `project=c odex-devcoveer-mcp` (canonical cwd `/home/dev/projects/codex-devcoveer-mcp`) and distinct managed paths:
+- Read-only recovery in `codex-devcoveer-mcp` resolved both exact IDs to `project=codex-devcoveer-mcp` (canonical cwd `/home/dev/projects/codex-devcoveer-mcp`) and distinct managed paths:
   - A: `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_8ff1a415a3b83e17ddb7f907`.
   - B: `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_4cfab666a8089f34d425f652`.
 - Therefore A/B are shared-control-plane workspaces, not RKB project work IDs. This is a correct project boundary, not a routing failure. Never pass these IDs to project `rkb-comment`; the original RKB task remains `work_8588c74fb04618fcdfd2f696`.
