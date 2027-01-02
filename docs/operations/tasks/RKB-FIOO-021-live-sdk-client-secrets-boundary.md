@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-02T03:07Z — FIOO sponsor resolved the exact SDK construction boundary
+
+This supersedes only the phrase "supported Live SDK constructor" in the lower task text; the task ID, exact two-file scope, source handoff, dispatch request, budgets and acceptance criteria remain unchanged.
+
+- Independent read-only FIOO sponsor review (Slack role claim `1798859093.273579`, result/release `1798859185.327039`) confirmed the canonical `google_ai/client.py` boundary: `GoogleAIClient.genai_new` lazily imports modern `from google import genai` and returns `None` if import fails (lines 1254–1263); the existing SDK construction idiom is `new_sdk.Client(api_key=api_key)` (line 3039); `_get_api_key()` (line 3377 onward) resolves through injected SecretsProvider first with the existing configured environment fallback; existing missing-key call sites raise terminal `ReservationError` (e.g. line 2073). No credential values were read.
+- Required implementation shape: resolve via the existing `_get_api_key(self.default_env_var_name)`; obtain `self.genai_new`; require that the SDK object exists and `Client` is callable; keep the key local to `sdk.Client(api_key=key)`; return only that SDK-client instance. Fail closed if key, modern SDK import or callable constructor is missing, using existing exception conventions.
+- Do NOT fall back to legacy `google.generativeai`; do not add a credential route, direct Monitor secret read, duplicate env/Kaggle/decryption logic, public credential parameter, key cache, retry, quota gate, dependency pin or state.
+- Accepted FIOO-016 handler takes an already-open `LiveSession` and handles the native function_call/function_result + CLI invocation UUID + completion/usage path. It neither creates the SDK client nor opens a Live session. FIOO-021 owns only the private client factory; Live session creation, persistent Interactions v1beta same-turn behavior, Main/CLI/Dataset proof remain FIOO-015. No `aio.interactions` or session lifecycle code in this task.
+- Offline test should inject a fake SecretsProvider and fake modern SDK object as `client._genai_new`; assert fake key reaches only fake `Client(api_key=...)`, method returns only the fake SDK-client instance, and missing key/SDK constructor never calls the constructor. No real secrets/provider request.
+
+Current task/job status remains DISPATCHED / queued: request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`, Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`; no model start, child claim or source change is established. Preserve the exact existing selector `handoff:src_bd2b6256fd9914a07bfd3b5b`; do not duplicate while this request remains queued.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:06Z — FIOO-021 dispatched; Launcher child remains queued
 
 This supersedes only the 03:01Z READY/handoff next-action state. The implementation is not yet consumed or started; do not infer code progress, test results or task completion from the queue receipt.
