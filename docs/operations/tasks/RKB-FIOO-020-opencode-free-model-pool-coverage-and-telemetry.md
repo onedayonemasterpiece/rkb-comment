@@ -1,3 +1,39 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02T09:53Z — PR #204 lifecycle repair merged; post-restart acceptance remains pending
+
+This supersedes only earlier statements about the shared Direct Ops route/lifecycle evidence. It does not change this RKB product task's scope, acceptance criteria, reserved Notebook ownership, or the one-time VK go-live condition.
+
+**Canonical RKB state and active coordination**
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`; audited Main HEAD: `13870e44d9e6e70d810827d1e001c31566160a23`.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`; full thread read through `1798882469.344219`, no later messages in the readback.
+- This planner changed no product source, Notebook, tests, provider, Kaggle, DB/Dataset/SQLite/SQL, or VK state.
+
+**FIOO-020 — action-route evidence now exists**
+- Shared Direct Ops PR #203 remains merged on `onedayonemasterpiece/codex-devcoveer-mcp@main` at `5db0939f3106af0a89aa021fd004b04fb40e84c8`; source/CI evidence remains as recorded below.
+- The preserved RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4), was reached through the newly installed route. Task-bound `run_tool(pytest)` operation `op_bb1d71fc600572f9978a4483` ran in its exact managed checkout and passed `50 passed, 2 skipped` in 3.78s; the following task-bound Git readback preserved the same HEAD and digest `8c5aff5e8b160c83febcd5e764265eb4d43898fd48527206e0005e4a9861b2b5`. This was an offline regression, not Notebook implementation or Main runtime acceptance.
+- Two distinct shared-tool smoke work IDs also produced task-bound write/read/test receipts: A `work_8ff1a415a3b83e17ddb7f907` write `op_292b0cfa9462e60d9f661be5` (SHA-256 `5e59b2e31f40bf15ea131bde962ca062aad4cb10214eb0bcfa68145646a3decd`) and test `op_6a5ed03630b780a0a86fce5e` (`23 passed`, exit 0); B `work_4cfab666a8089f34d425f652` write `op_a01aa349a9c20ccbf8a4161b` (SHA-256 `4d9e90bf3554361fcb6a9ffd9b2e4062aa210d204d642d01dec3d8f79bf3f7b5`). A and B operations were sequential, not concurrent.
+- B's exact managed-checkout lifecycle suite operation `op_f169206bc1c226cbe83bb833` executed in B's path and returned `7 failed, 34 passed`. Failures were in finish/cleanup expectations (`worktree_in_use`, `target_checkout_dirty`, missing `cleaned`), not evidence of cross-worktree write routing. The separate narrow B pytest operation `op_62cc9eccc14023f5725f076e` is confirmed by `operation_get` as terminal `outcome_unknown/timeout`; do not replay this key or count it as a pass.
+
+**New root cause and shared lifecycle correction**
+- The B-side `worktree_in_use` false positive is now explained by a specific shared managed-worktree lifecycle defect: same-UID access to `/proc/<pid>/fd` for the dedicated per-user `ssh-agent.service` is intentionally denied, and the lifecycle code treated that unreadable directory as proof that the target worktree was in use.
+- Shared PR #204, `fix: avoid false worktree-in-use from protected ssh-agent`, merged 2027-01-02T09:44:01Z to `onedayonemasterpiece/codex-devcoveer-mcp@main` as `d23daa9a6a68d118a75c33afd190b2cfb233cceb`. Exact changed files: `runtime/native_managed_worktrees.py` and `tests/test_native_managed_worktrees.py`. The match is fail-closed: skip only `comm == ssh-agent` together with the exact current-user `user@UID.service/app.slice/ssh-agent.service` cgroup; other process names/cgroups remain protected.
+- GitHub Actions run `53279898293`, job `164999954446`, completed success on PR head `3bb59b63882621e170f55a54b5486b70b3742417`; the full `python -m pytest -q` step passed (642 passed, 6 skipped).
+- The exact shared-main source was installed to disk by job `job_3b7ca997b2cb7e31dfb065cf`, operation `op_e109c7dfee8c0fefc43caae8`; installed `native_managed_worktrees.py` SHA-256 is `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`. This is an on-disk installation receipt, not proof the running tunnel has loaded it.
+- Installed-module temporary-Git lifecycle E2E job `job_8ad9045c246be9aee8c559d7` proved two separate branches/worktrees can commit and integrate, that a real child process in A blocks cleanup with `worktree_in_use`, and that after the child exits A/B owned worktrees are integrated/retired safely. This E2E used temporary repositories and is not RKB Notebook acceptance.
+- The control-plane work item `work_aae16f93cbe83166fcdee012` is still active, revision 6, `product_status=unverified`; its next step is specifically to wait for the external Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` to become terminal, then restart only the registered `mcp_tunnel/codex-devserver-tunnel`, verify readiness/active manifest and run a bounded post-restart route smoke. At the latest status read this job was `sent / model_status=started / execution=started` (model start `2027-01-02T09:44:38.886Z`); the service restart is therefore still deferred. Do not restart while that job is active.
+- A separate end-to-end parallel integration check is already active as work item `work_dbcb73a9c74152638932b35e`, revision 1, with child job `job_9ec18bdd8e141e2c7075978a`; it owns its own managed workspace. Do not duplicate it or count it as complete. The lifecycle fix's incident work item `work_f6e9e01c6c2327bc7df3c81b` is also active/revision 2. Keep these shared work items separate from the RKB Notebook writer.
+
+**Disposition and exact next action**
+- `RKB-FIOO-020` remains **BLOCKED**. The earlier broad claim that no task-bound action route existed is obsolete; live task-bound route/write/read/test behavior is now evidenced. The remaining control-plane acceptance is: (1) after job `211b87af-5efe-4e9e-bb10-668523067be2` is terminal, perform the registered tunnel restart and verify the loaded PR #204 runtime; (2) run the already-owned, bounded concurrent two-work_id probe/action/test using distinct managed paths, exact per-work receipts and canonical recovery records, while proving the canonical checkout remains untouched; (3) preserve every uncertain operation and never replay `op_62cc9eccc14023f5725f076e`.
+- Once those gates pass, resume only the same RKB work item `work_8588c74fb04618fcdfd2f696` for its existing two authorized paths, `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`, run its focused offline regression, and explicitly finish/release that exact work item. Do not create/adopt a replacement or enter the held Notebook from this planning window.
+- Only after that explicit release may FIOO-015 start its own real Main Live same-turn acceptance. One-time VK go-live remains a separate unsatisfied acceptance. No product acceptance is inferred from PR #203/#204, CI, or temporary-repository E2E.
+
+**Window accounting**
+- Planner outcome: `EVIDENCE_ADVANCE`; no status transition to READY/DONE is justified.
+- Owner contacts: 0. No new implementation child was dispatched: the critical branch already has preserved owners/work IDs and the independent shared end-to-end validation is already running. No task duplication, concurrent writer, retry of an uncertain side effect, cleanup of dirty worktrees, provider/Kaggle/DB/Dataset/SQL/VK action, or acceptance waiver.
+- Persistent goal remains enabled; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T09:05:41Z — Direct Ops source fix merged; runtime deployment/parallel-worktree proof remains
 
 This supersedes only the 08:35Z statement that the shared Direct Ops gateway source still lacked task-worktree routing. It does not change this RKB task's product scope or acceptance criteria. The code-level blocker is corrected on the shared tool's canonical main; the installed service and live task-bound behavior are not yet proven.
