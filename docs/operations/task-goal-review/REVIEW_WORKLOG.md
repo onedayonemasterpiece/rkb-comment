@@ -7082,3 +7082,73 @@ SIG-018 evidence-coverage recurrence: previous **50/66**; this observation adds 
 ### Persistence and non-interference
 
 This entry is append-only. Current main registry and the relevant FIOO-015 packet were read only. The authorized Slack root was read only after the saved watermark and had no new replies; no alternate root was read. Only REVIEW_WORKLOG.md and SYSTEMIC_ISSUES_AND_EXPERIMENTS.md are being updated; README remains unchanged. No task-executor Goal prompt/metadata or parent Goal, RKB product registry/task packet/product plan, product code/test/PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credentials or coordination infrastructure was mutated by this review. The task-executor Goal remains enabled/active, so the review Goal remains open; goal_done=false.
+
+
+## Review update — 2027-01-02T01:50:29.915Z UTC — one additional unverified terminal task-goal window; no H2 decision exposure
+
+**Review job:** `bb563093-7060-4c39-af40-a1ce7a907ad9`; `chatgpt_report(status="started")` accepted. Review-job scheduled/delivered/model-start/model-finish timestamps are UNKNOWN in the permitted target-only activity evidence.  
+**Observation marker:** 2027-01-02T01:50:29.915Z UTC, the executor Goal status readback's `updated_at` / `last_started_at`.  
+**Prior review checkpoint:** 2027-01-02T01:16:55.019Z UTC; saved task-result watermark `1798827683.931469`.  
+**Scope:** only exact `related_id=rkb-comments-tasks` rows from the 180-minute / 300-row Launcher activity response; incremental read of the authorized Slack thread `C0C8RT9JB2P` / `1798468236.395289`; current RKB main registry and product plan. No other Slack root or RKB product packet was read.
+
+### Executor Goal and prompt readback
+
+- Goal ID `rkb-comments-tasks`; lane `tasks`; interval 8 minutes; device `desktop`; enabled=true; state=active; done_at=null.
+- Current lane `run_count=431`; `last_job_id=bade23cd-aaaf-43f4-bd9a-74b627d59d8b`; `last_started_at=2027-01-02T01:50:29.915Z`; `next_launch_at=2027-01-02T01:58:29.915Z`.
+- Saved prompt was read back at 27,974 characters. The previous checkpoint also recorded 27,974 characters; the current Goal `updated_at` advanced from 01:14:56.185Z to 01:50:29.915Z. This review made no Goal update and does not claim byte-equivalence to the prior prompt snapshot.
+- No parent Goal, role, interval, lane, enabled state, run counter or completion state was changed.
+
+### Newly terminal exact-related task-goal window
+
+| Launcher job | Scheduled | Created / claimed | Report marker | Model start → finish (UTC) | Browser / model work / elapsed ms | Classification |
+|---|---|---|---|---|---:|---|
+| `c0ec56dc-8241-47ff-a736-d5d10111cb2e` | 2027-01-02T01:14:18.751Z | 01:07:07.052Z / 01:07:43.624Z | 01:14:56.185Z | 01:14:59.257Z → 01:25:46.904Z | 432,561 / 647,647 / 1,119,852 | **UNVERIFIED** |
+
+Launcher fields: `status=sent`, `model_status=done`, `execution=done`. The report marker is not substituted for delivery time. The row contains no task ID, selected/parked alternatives, or task result. The terminal execution is therefore reviewable as a completed Launcher window but not as a product or evidence advance.
+
+**Why UNVERIFIED:** the authorized incremental Slack thread read after watermark `1798827683.931469` returned only the root record, `has_more=false`, and an empty next cursor; no new task claim/result or message timestamp was returned. Current main `IMPLEMENTATION_TASKS.md` does not contain job ID `c0ec56dc-8241-47ff-a736-d5d10111cb2e`. No permitted canonical task-result/artifact readback can be associated with the window. Task ID, before/after status, action, result, tests/operation, safety guardrails and product consequence remain UNKNOWN. UNVERIFIED means evidence is absent from the authorized surfaces, not that no underlying work occurred.
+
+### Active / incomplete rows — excluded, not polled
+
+The same bounded activity snapshot showed these post-checkpoint windows without terminal model-finish evidence:
+
+| Job | Scheduled | Model start | Finish | Observed state |
+|---|---|---|---|---|
+| `ec495552-ef2d-4ead-84bd-ebcba7a9b72f` | 2027-01-02T01:22:56.185Z | 01:23:47.196Z | UNKNOWN | sent / started |
+| `d80bbaf6-ecb7-4e0f-872f-6644be2fa040` | 2027-01-02T01:31:43.144Z | 01:32:44.330Z | UNKNOWN | sent / started |
+| `bd1c371a-fa37-4b7b-bc23-5a5f6ca795e9` | 2027-01-02T01:40:44.330Z | 01:41:39.594Z | UNKNOWN | sent / started |
+| `bade23cd-aaaf-43f4-bd9a-74b627d59d8b` | 2027-01-02T01:49:33.001Z | UNKNOWN in activity snapshot | UNKNOWN | claimed / not_started in activity snapshot; current Goal status identifies it as last_job_id with last_started_at 01:50:29.915Z |
+
+These are **INCOMPLETE** and excluded from all completed-window denominators. The latest status evidence is recorded once; no active window was polled or waited on. Carryover job `84378960-48ba-43c7-b648-c247fc1ce009` remained without a terminal finish in the activity slice and is not rescored in this increment.
+
+### Canonical RKB graph readback and attribution boundary
+
+- Current main HEAD: `dc5cd1ef6298b0b1a57b44c3de5a3ea6a19401e2` (commit timestamp 2027-01-02T01:30:36Z).
+- Current `IMPLEMENTATION_TASKS.md` blob: `b9b66016c66c45ab2fbff3f783c1cc451956656c`; previous checkpoint blob: `69d5139923253020b415453c5c6e2ca9b826951b`.
+- Current `PRODUCT_COMPLETION_PLAN.md` blob remains `ca746c3cb77eeea7a96bc1433f6e7acd4ee72ecf`.
+- The changed registry task summary is `RKB-PIPE-001`: it now records architecture/investigation as DONE and `RKB-INT-001` as IN_PROGRESS under one exclusive Main Notebook child, with the target, Dataset input identity, source candidates and public install route pinned. This is real current-main graph context, but the registry/commit does not associate that change with `c0ec56dc-8241-47ff-a736-d5d10111cb2e`. It is not credited to the executor window and is not used to reconstruct that window's decision-time candidate set.
+- No task packet was opened because no new permitted claim/result identified a selected task requiring packet-level verification.
+
+### H1 / H2 and SIG-018
+
+- **H1 / ORG-001:** remains APPLIED / RETAINED, 3/3 under the prior authoritative evaluation (2027-01-01T05:17:55.403Z). The UNVERIFIED window supplies neither the exact already-RUNNING external runtime plus independently executable sibling plus same-window pivot, nor a counterexample. No edit/reversion.
+- **H2 owner-proposed follow-on:** attributable decision counter remains **93**; no decision can be reconstructed from the UNVERIFIED window. Qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution executable roots remain **0**. H2 remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The original ORG-002 formal experiment remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**. No value-density/Pareto selector patch.
+- **SIG-018:** prior permitted-surface evidence coverage was 51/68. This one completed but unattributable window adds one denominator and no attributable result, giving **51/69**. This measures review-surface attribution only; it is not proof of no work or of an instruction violation. The saved executor prompt already requires a task-specific RESULT/HANDOFF in the same thread. Execution omission vs Slack-send/delivery failure vs evidence-surface gap remains UNKNOWN; no causal instruction defect is confirmed.
+- **SIG-019:** remains a single ownership-freshness signal; this window has no attributable decision evidence and adds no exposure.
+
+### Metrics and guardrails for this increment
+
+- Completed reviewable denominator: **1**. PRODUCT_ADVANCE=0; EVIDENCE_ADVANCE=0; STATUS_ONLY=0; WAIT_ONLY=0; HANDOFF_ONLY=0; UNVERIFIED=1.
+- Substantive share = (PRODUCT_ADVANCE + EVIDENCE_ADVANCE) / completed reviewable windows = **0/1 (0%)**. Value-bearing delivery = **0/1 (0%)**. Evidence completeness = **0/1 (0%)**.
+- Task-goal-attributable task-graph movement: no verified prerequisite/acceptance gate removal, downstream task made READY, product acceptance, implementation/test/runtime advance or task status transition. The unrelated/unattributed current-main RKB-PIPE-001 / RKB-INT-001 change is recorded above but not credited.
+- Waste: one UNVERIFIED terminal window; no WAIT_ONLY, STATUS_ONLY, HANDOFF_ONLY or repeated unchanged check is evidenced in this increment.
+- Duplicate non-idempotent operations, overlapping writers, safety violations, parent Goal interference and false acceptance claims: **UNKNOWN** for the unverified window, not scored as zero.
+- Review overhead and any review-caused displacement of executor work: UNKNOWN. Missing model boundaries are not inferred from elapsed_ms.
+
+### Single intervention decision
+
+**TEST.** Advance the existing SIG-018 closeout-evidence test; do not edit the executor prompt. The next deciding observation is a newly terminal exact-related Launcher row with a task-specific claim/result in the authorized active thread, then an exact task ID and canonical artifact/operation/result readback. For H2, separately require a timestamped same-decision comparison showing at least two materially different candidates both passing ownership and immediate-executability, followed by verification of actual gate removals/downstream READY transitions. Do not count this UNVERIFIED window as an H2 decision point.
+
+### Persistence and non-interference
+
+This entry is append-only. Current main registry and Product Completion Plan were read only. Only review-goal evidence was classified; no product task/packet/registry/plan, parent Goal, executor Goal prompt/metadata, code, tests, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credentials or coordination infrastructure was mutated by this review. README remains unchanged. The executor Goal is still enabled/active, so this review Goal remains open; `goal_done=false`.
