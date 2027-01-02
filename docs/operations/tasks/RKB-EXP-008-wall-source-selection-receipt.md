@@ -1,3 +1,60 @@
+## CURRENT OVERRIDE — 2027-01-02 — RKB-EXP-008 r8 staged from latest main after doc-only advancement
+
+The r7 base-only handoff was preserved, but canonical main advanced after it was staged. Before sending any child, this task now uses a fresh r8 handoff from the then-current main. No predecessor is migrated, copied, edited or cleaned.
+
+**r7 predecessor retained**
+- Workspace key: `RKB-EXP-008/attempt-r7-main-4558d049`; selector `handoff:src_1844161e4bfdde2ab1ec0098`; exact base `4558d049455b8f7bf57a0c8b55b1a118ccf03546`; stage operation `op_e6be20f6f675bb09290a2853`.
+- It remains clean, inactive, process-scan complete, referenced, zero changes. It is not the selected executor workspace.
+
+**Latest-main discriminator**
+- GitHub `main` had advanced to `15d7b997dc7028464819a83da9e8920f649eb54b` (three commits beyond `4558d049`). GitHub compare showed exactly three changed paths: `docs/operations/IMPLEMENTATION_TASKS.md`, `docs/operations/task-goal-review/REVIEW_WORKLOG.md`, and this task packet. Neither Notebook nor focused test changed.
+- The exact current target blobs were read: Notebook `13732c4e00529a49b756611dddc94dd9cb7a2501`; focused test `0f78f4c5fcec5ef64ab7e607a19952ba9566efb1`.
+- A project-scoped `git_fetch(remote=origin, branch=main)` fetched `15d7b997dc7028464819a83da9e8920f649eb54b` without updating the checkout: operation `op_b16e39cc351a1e869555953e` (`checkout_updated=false`).
+
+**Fresh r8 attempt — selected executor workspace**
+- Stable Task ID: `RKB-EXP-008`; Problem Key: `screening.gold-corpus.wall-source-selection-receipt`.
+- Workspace key: `RKB-EXP-008/attempt-r8-main-15d7b997`.
+- Source Handoff: `handoff:src_814dd3b9c9a664594bbd2274`.
+- Exact base: `15d7b997dc7028464819a83da9e8920f649eb54b`.
+- Stage request key: `rkb-exp008-stage-r8-main-15d7b997`; operation `op_b78343bfc58dc6ad86f5c94e`. The initial client call returned an internal error, but `recovery_snapshot` found this exact operation completed and one `operation_get` read confirmed `status=ok`, `baseOnly=true`, `changedFiles=[]`, and empty-patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Exact `source_handoff_list` readback: `src_814dd3b9c9a664594bbd2274` exists, inactive, clean, process-scan complete, HEAD referenced, currentChangeCount=0. r7, r6 and the old dirty candidate remain separately preserved; in particular `src_b45c0e8df11149bdda54e62a` remains `cleanupSafe=false` and untouched.
+- The selected child must use only this r8 handoff. Do not copy/migrate any previous patch; previous candidates remain unaccepted.
+
+**Class-A implementation contract — unchanged**
+The user-visible result is a truthful same-run ordered record of which configured wall sources were selected and what happened for each, so an absent target can be distinguished from a selected source whose first wall request failed or was never attempted.
+
+Observed producer gap: Main /59 and /62 audits contain no selected owner IDs, original wall sequence/page position or per-owner request outcome. `Portfolio.sources()` already returns the selected list and `run_preview_cycle()` retains it, but the current export contains only aggregate per-kind counts/acquisition errors; the existing page audit callback is invoked only after a successful wall response. This prevents distinguishing “not selected” from “selected but request failed / stopped / not attempted.” This is a product-generated evidence gap, not an owner-export prerequisite.
+
+Root cause: the existing acquisition path never exports the selected roster and its per-source terminal outcome into the existing same-run audit. Reuse that path; do not change source selection, rotation or request ordering.
+
+Exact write scope remains only:
+1. `notebooks/main/rkb-vk-comments-monitor.ipynb` — the existing `run_preview_cycle()` selected-source list / per-source wall acquisition / same-run `triage-audit.json` path.
+2. `tests/test_rkb_main_prefilter_sequence_capture.py` — one focused regression using the existing fakes.
+
+Persist a bounded ordered receipt in the same-run `triage-audit.json`. Each selected-source row records selection position, numeric owner ID, source kind and one finite truthful outcome: page returned, request error, blocked, budget/rate stop, triage stop or not attempted. Include page count only when a page was returned; include only an already-available safe numeric VK error code or exception class, never raw exception text. Preserve existing source order and rotation. Do not force the target source into the batch. Keep EXP-004's existing 35-row original-page capture callback and its acceptance semantics unchanged.
+
+**One distinguishing regression / required command**
+```bash
+pytest -q tests/test_rkb_main_prefilter_sequence_capture.py -p no:cacheprovider -k wall_source_selection_receipt
+```
+The test must prove exact ordered selected owner IDs/kinds; page returned; a typed wall failure attached to the correct owner without raw error text; a later source after stop marked not attempted; and the receipt surviving the existing audit sanitizer/export path.
+
+**Line budget:** at most +30 net nonblank production lines. Reuse existing helpers and the existing audit path. If the required behavior cannot fit, report the exact deficit; do not exceed the budget.
+
+**Development skill (mandatory before planning or code):**
+https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md
+
+Executor prompt must include the user-visible outcome, observed /59 and /62 evidence gap, root cause above, +30 net production-line budget, the one distinguishing test, explicit non-goals and this pre-PR self-check table:
+
+| added element | concrete failure it handles (observed) | existing mechanism checked and why it is not enough | kept / deleted |
+|---|---|---|---|
+| ordered per-source selection/acquisition rows in the existing same-run audit | /59 and /62 audits contain no selected owner IDs or per-owner wall outcomes, so they cannot distinguish target absent from first wall request failing | `Portfolio.sources()` already returns the selected list and `run_preview_cycle()` holds it, but only aggregate per-kind counts/errors are exported; `audit_page` runs only after a successful wall response | Keep only bounded rows in the existing audit; delete/omit raw exception text, new stores/state, source-selection changes, retries and extra readers |
+
+**Explicit non-goals:** no second database reader, separate service/store/table/queue/registry, selector or rotation changes, forced target selection, retries, polling, timers, watchdogs, new transport, provider/model/controller calls, Kaggle push/run/cancel, SQL/DB/Dataset/SQLite access, VK read/write, secrets, or changes to EXP-004's 35-row callback. No Main runtime acceptance is claimed by this code slice; runtime remains a separate authorized operation.
+
+The child owns its own SHA-pinned PR, exact-head checks, normal merge to current canonical main, and tested-main blob verification. Do not claim source/test acceptance until the required test and PR evidence exist; do not claim Main runtime acceptance from offline tests.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02 — RKB-EXP-008 r7 clean current-main restart after pre-edit delivery block
 
 The previous r6 Launcher child is terminal and did not begin source editing. Preserve all prior task and attempt identities; this is a fresh physical attempt for the same stable Task ID and Problem Key, not a new task.
