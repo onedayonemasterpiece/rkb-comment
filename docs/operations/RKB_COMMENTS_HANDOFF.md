@@ -1,3 +1,22 @@
+## CURRENT OVERRIDE — 2027-01-02T10:20Z — FIOO ownership correction after later takeover
+
+This supersedes only the role-holder statement in the preceding 10:15Z override. The project-binding and live host evidence below remains valid.
+
+**FIOO role chronology (exact Slack UTC epoch)**
+- Window/job `798e45cd-79c7-4960-82e9-b1b500476000` initially claimed FIOO at `1798883985.859799` (2027-01-02T10:00:?Z). It did not post a role-specific heartbeat within five minutes.
+- Window/job `9ed09412-3f31-4c4b-abe8-75c28815cb49` then made the later valid FIOO takeover at Slack `1798884549.541119` (2027-01-02T10:09:09Z), after explicitly recording the older claim stale. Its exact Launcher status currently reads `sent / model_status=started / execution=started`, model started/reported `2027-01-02T10:07:08.381Z`.
+- The later substantive message from job `798e45...` at `1798884917.299869` (2027-01-02T10:15:17Z) was **contributor evidence after the later takeover**, not a renewal or transfer back of FIOO. It does not supersede the later role claim.
+- The complete root read returned 892 messages, no more pages; no FIOO role-specific heartbeat/release from `9ed09412...` appears after its takeover in that read. Its liveness is therefore **stale/UNKNOWN under the five-minute rule** and must be re-evaluated by the next arriving window. Do not treat this current window/job `798e45...` as FIOO holder or write owner; returning former holders remain contributors until explicitly handed the role back.
+- Global Driver release `1798883702.033809`, PG Steward release `1798881749.249829`, and FQO release `1798880893.758119` remain unchanged. No other roles were taken by this window.
+
+**Contributor evidence and product disposition**
+- This window's FIOO read-only contribution is recorded at Slack `1798884917.299869`, FIOO-020 packet blob `af40fc9df2ae033c1351f3b53eebd372cd76fae8`, Worklog blob `c24f5208d0021c87d5f3b2a1d90d1fadaa41762f`, and the preceding Handoff override. Exact findings: A/B work IDs bind to `codex-devcoveer-mcp`, not `rkb-comment`; B timeout `op_62cc9eccc14023f5725f076e` is non-replayable; live tunnel PID/manifest predates PR #204 merge; Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` returned `Job not found` and is not terminal proof.
+- No service restart, worktree operation, source/test edit, provider/Kaggle/DB/Dataset/SQLite/SQL/VK action, or test run was performed by this window. FIOO-020 remains BLOCKED; registry unchanged.
+- The original RKB FIOO-020 work item `work_8588c74fb04618fcdfd2f696` and its Main Notebook/history-test writer remain preserved and untouched. The active shared parallel validator `work_dbcb73a9c74152638932b35e / job_9ec18bdd8e141e2c7075978a` is not duplicated or entered.
+- Next arriving window should read the root again, independently check role liveness and take FIOO only if the latest claim is stale/released; otherwise remain contributor. The product next step remains exact Mayak terminal proof, then registered tunnel restart/live module readback, then finish the already-owned concurrent work, then resume/release the original RKB work item. `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T10:15Z — FIOO-only reconciliation; A/B project binding verified; tunnel reload UNKNOWN
 
 This supersedes only the FIOO-020 project-binding and live host observations below. No task lifecycle status or product acceptance is changed.
