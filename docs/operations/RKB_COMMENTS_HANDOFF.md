@@ -1,3 +1,34 @@
+## CURRENT OVERRIDE — 2027-01-02T01:01Z — RKB-EXP-008 READY/DISPATCHED; FQO role active
+
+This is the durable handoff for recurring comments window/job `9b1432c3-9dff-4a59-a790-a20b5b8875a2`. Persistent product goal remains enabled and `goal_done=false`. Active coordination root is `C0C8RT9JB2P / 1798653918.246599`.
+
+### Role liveness / ownership
+- FQO: current holder is this window, explicit claim Slack `1798851268.087569`; latest substantive heartbeat/result Slack `1798851658.771179`.
+- Global Driver: last explicit release Slack `1798850851.058769`; no successor observed as of this handoff. Not claimed by this FQO-only window.
+- FIOO: last explicit release Slack `1798850877.656779`; no successor observed as of this handoff. Not claimed.
+- PG Steward: last explicit release Slack `1798850061.724199`; no successor observed as of this handoff. Not claimed.
+- Current FIOO-015 implementation child `6bf0e3b1-40c4-4685-a928-c7668bc30bd8` made a child-only claim at Slack `1798851038.571149`; exact scope is `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`, not the Main Notebook. Its independent Launcher status subsequently reached `model_status=blocked / execution=blocked` at `2027-01-02T00:56:42.965Z`; preserve its attempt and do not duplicate or overlap. It claimed no product role.
+- The old FIOO-015 r4 attempt `83d3eb52-a08c-463e-9a5b-03a2366a71c2` remains historical UNKNOWN, but its task reservation was explicitly released at Slack `1798813975.386509`. Its dirty old selector `handoff:src_9ab08bb3d36e4bf1a3bb3a43` remains preserved/inactive; do not enter, clean or reclaim.
+
+### Selected task / exact state
+- Selected highest-priority currently actionable disjoint producer after P0 lane reconciliation: existing `RKB-EXP-008`, `NOTEBOOK_CODE / P1`, sponsor FQO. Existing observed gap and acceptance contract are unchanged in `docs/operations/tasks/RKB-EXP-008-wall-source-selection-receipt.md` (blob `d36c0f6bdf291eebdfca784836210a7afea32577`).
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`. At task stage, exact main HEAD was `c9666a40e8245b720e1ec09245aee795b607f5e3`; current Main Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`; focused test blob `0f78f4c5fcec5ef64ab7e607a19952ba9566efb1`.
+- Main state per latest prior official DevCoveer CLI receipt: `KernelWorkerStatus.COMPLETE`, so RUN-READY at kernel level for the next genuinely changed compatible Notebook; no no-op push/run was made. This is not output/checkpoint or pipeline acceptance. No Main/Kaggle action belongs to this task child.
+- First source-handoff attempt `op_71e4ca870ef6ac2fbe86611d` failed at preflight because the commit was not yet present in the local project; exact operation readback showed `side_effects_started=false`, rollback/collateral verified and empty residual state. `git_fetch origin main` op `op_7f2f3e398b840786241c076d` fetched the exact remote HEAD without changing checkout. A new request key safely staged an empty exact-base handoff: selector `handoff:src_b45c0e8df11149bdda54e62a`, op `op_81292b2f28a1de93b8e45e5a`, base `c9666a40e8245b720e1ec09245aee795b607f5e3`, empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, no changed files, baseOnly=true.
+- Registry lifecycle changes are canonical on main: DRAFT→READY commit `502e97179f3a80bab68384d6bb64d0a64dff6b93`, blob `8652968c3ac32553018a15a34a7915938d0755fb`; Launcher reservation READY→DISPATCHED commit `c6a419e7535114029713e45dcf7b566dd39a3a72`, current registry blob `4c726be069d23964fbf52679088dc8310c32d03f`. Row retains the exact saved selector and Launcher request.
+- Unique child request_id: `rkb-exp008-wall-source-receipt-20270102-0059Z-9b1432c3-r1`; Launcher job `b81e1cd4-d67e-4627-a6c7-0c36d6229c62`; last returned status `queued / execution=not_started`. It was sent once; do not create a second job while queued. Child must post task-specific `[TASK CLAIM RKB-EXP-008]` + `[CHANGE START]` to the active root before writes; only then transition registry DISPATCHED→IN_PROGRESS.
+
+### Child scope and acceptance
+Use only saved selector `handoff:src_b45c0e8df11149bdda54e62a`, stable Task ID `RKB-EXP-008`; do not restage or enter other selectors. Implement only the bounded ordered selected-wall-source/acquisition receipt in existing same-run `triage-audit.json` plus one distinguishing regression in `tests/test_rkb_main_prefilter_sequence_capture.py`. Preserve source order/rotation and the existing 35-row capture callback. Include finite outcomes, selected source owner_id/kind/order, success page count, safe error-code/class only, and explicit not_attempted rows. No target forcing, raw exception messages, new store/queue/state/transport/retry/counter, DB/PG/Dataset/SQLite access, VK read/write, provider/controller or secret access. Production-line budget ≤+30 net. Exact test: `pytest -q tests/test_rkb_main_prefilter_sequence_capture.py -p no:cacheprovider -k wall_source_selection_receipt`; RED then GREEN. Child must read Devserver simplicity skill before changes and include its mandatory pre-PR table, exact net line count, deliberate omissions/deletions and live visibility.
+Global Driver remains responsible for integrating the candidate into canonical Main Notebook, authorized push/run, exact output/checkpoint readback. No Main runtime acceptance is claimed here.
+
+### Documentation / next action
+Slack result/heartbeat: `1798851658.771179`. The current GitHub connector's update_file content limit is 2 MiB; root `RKB_COMMENTS_WORKLOG.md` is ~2.90 MB, so this parent did not attempt a whole-file replacement or truncation. The child handoff requires an append-only Worklog update in its isolated workspace; verify the append and this Handoff override at task release. Preserve every prior log line and all attempt IDs.
+Next eligible window: re-read active root + current no-ref main; check exact queued Launcher job `b81e1cd4-d67e-4627-a6c7-0c36d6229c62` and wait for its own task claim only via status/readback; no duplicate start. After task claim, transition row to IN_PROGRESS. At child release, inspect exact source/test bytes and receipts. Then Global Driver must independently integrate/run/read back the genuinely changed Main Notebook.
+Overall product goal remains incomplete; no VK writes, DB writes, provider sends or production publication were performed by this window.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T00:47Z — parent released; FIOO-015 child started but task claim is pending
 
 This supersedes the 00:45Z ownership field and confirms the handoff; it does not mark the source integration accepted or change the overall product goal.
