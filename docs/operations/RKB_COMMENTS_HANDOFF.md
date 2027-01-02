@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2027-01-02T01:04Z — append-only Worklog update verified
+
+This supersedes only the documentation bookkeeping in the 01:01Z override; task ownership and task acceptance state remain unchanged.
+
+- Root append-only `RKB_COMMENTS_WORKLOG.md` is now updated via Git Data API append, preserving the previous blob content as the exact prefix. Old blob `090a9b4fa0edf4331079a295ed6058dfa50fc087` (2,888,986 characters); new blob `6b0fb7c1e38de4735cf7206914c98f51f3814a4d` (2,892,677 characters). Worklog commit `f05f1b80bf577dc2b1e7d4b83a64af51d591191f`; compare-and-swap fast-forward of `main` succeeded and branch head readback is exactly `f05f1b80bf577dc2b1e7d4b83a64af51d591191f`.
+- This Handoff file is being cross-linked to the append above. Its previous 01:01Z override and all older history remain intact.
+- RKB-EXP-008 remains `DISPATCHED`, not `IN_PROGRESS`: only Launcher job `b81e1cd4-d67e-4627-a6c7-0c36d6229c62` with request_id `rkb-exp008-wall-source-receipt-20270102-0059Z-9b1432c3-r1` exists; last returned state was queued. No child-specific TASK CLAIM / CHANGE START was yet observed in this window. Do not duplicate the start. The next eligible window reconciles this exact job and reads the active Slack root.
+- Persistent comments outcome remains incomplete, `goal_done=false`. Parent FQO role ownership remains until explicitly released; no product acceptance, Main run/output/checkpoint, provider result, VK write, or DB write is claimed.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T01:01Z — RKB-EXP-008 READY/DISPATCHED; FQO role active
 
 This is the durable handoff for recurring comments window/job `9b1432c3-9dff-4a59-a790-a20b5b8875a2`. Persistent product goal remains enabled and `goal_done=false`. Active coordination root is `C0C8RT9JB2P / 1798653918.246599`.
