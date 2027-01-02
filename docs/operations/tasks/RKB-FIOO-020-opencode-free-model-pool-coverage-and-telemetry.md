@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T02:39:16Z — Launcher item locally claimed, execution still NOT STARTED
+
+This supersedes only the 02:39Z dispatch-lifecycle paragraph above. The implementation route, two-file scope and acceptance criteria remain unchanged.
+
+- Exact child job 8e0b4602-26bc-4413-b2f0-f550067511f9, request rkb-fioo020-model-pool-20270102T0435EET-r1, desktop/Маяк. Latest Launcher status: claimed, local_batch=true, claimed_at=2027-01-02T02:39:16.874Z, execution=not_started, chat_id=null. This is a local Chrome queue claim only: no browser delivery/model start and no task-specific [TASK CLAIM RKB-FIOO-020] or [CHANGE START] are observed. Preserve the exact request/job and do not duplicate.
+- Registry records DISPATCHED, not IN_PROGRESS, and the Launcher cell distinguishes local batch claim from child execution. Next lifecycle transition requires exact model-start/delivery plus the child task-specific Slack claim; until then the child has not consumed the implementation task.
+- Current complete active Slack root C0C8RT9JB2P / 1798653918.246599 has 751 messages, has_more=false, last watermark 1798857571.981529. Global Driver window 3547174b-5443-4c56-b842-460f81edfccf is active and has a separate read-only claim at 1798857571.981529 for verifying legacy task-keyed selector src_4a835f967bbf83bd39ce0435; it explicitly excludes selector mutation and Main push/run. This does not change the isolated implementation child's allowed workspace: it must use only work item work_8588c74fb04618fcdfd2f696 and must not enter either legacy selector or interact with the Global Driver's read.
+- Main /62 remains terminal and unaccepted. No provider, Kaggle, DB/Dataset/SQLite-production, SQL, VK, secret, Main Notebook integration/push/run or product acceptance is authorized for the implementation child.
+- Latest observed canonical main commit before this packet write: 06e8852b10b4ee44a3e8aa5dcafcfb822b3bb19e. Packet prior blob: 63b792d6010103ed2d05c07d898058c5a64f4d7c. goal_done=false.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:39Z — FIOO-020 task child reserved; queued, not yet claimed
 
 This supersedes only the 02:35Z override's dispatch state. The old Source Handoff migration gate remains superseded for the current task-bound managed-worktree execution route. Preserve all prior evidence and acceptance criteria below.
