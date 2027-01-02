@@ -7,9 +7,9 @@ This supersedes only stale role-liveness, task-selector, and pre/post-restart ca
 - Root `AGENTS.md` blob: `d6157060c9d594947886be0b2e626ad592a67405`.
 - Canonical index `docs/operations/IMPLEMENTATION_TASKS.md`: latest blob `b79afe0200a3e58d39839b63acc44573acbbbf8d` (active FIOO-020 row records current FIOO-only owner; FIOO-015 has one canonical BLOCKED row plus one SUPERSEDED duplicate; MAIN-008 remains VERIFY; MAIN-010 remains IN_PROGRESS).
 - Product Completion Plan blob: `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b` (unchanged; dependency graph/acceptance unchanged).
-- Append-only Worklog blob: `4c59b39354cb06cb8eb300612e147f1dc4ce7c07`; its earlier prefix is preserved exactly and the latest supplemental entry records MAIN-008 post-restart denial and current FIOO role.
+- Append-only Worklog blob: `5e43bc78674a59bf60356488c05961402ccb34a6` (includes final Slack receipt `1798886323.866649`); its earlier prefix is preserved exactly and the latest supplemental entry records MAIN-008 post-restart denial and current FIOO role.
 - FIOO-020 packet blob `47cc8cd2f198fefc18eadbe2f0f659d8b6d3d886`; FIOO-015 packet blob `568b9d8ad856d48dbf4c63129d111c35bef0b304`; MAIN-008 packet blob `23cbaed337c5f44f5a27cd1808317fd078274ed8`.
-- Coordination/evidence thread is still channel `C0C8RT9JB2P`, live root `1798653918.246599`. The latest complete read has `has_more=false` and reaches Slack `1798885976.625239`; do not use an archived predecessor root.
+- Coordination/evidence thread is still channel `C0C8RT9JB2P`, live root `1798653918.246599`. The pre-result complete read had `has_more=false` through Slack `1798885976.625239`; this planner window's final result is message `1798886323.866649`, verified as the latest thread message with `has_more=false`; do not use an archived predecessor root.
 
 **FIOO-020 — current role holder and exact action**
 - Prior FIOO owner job `9ed09412-3f31-4c4b-abe8-75c28815cb49` explicitly released at Slack `1798885505.150519`; its one registered restart is complete, not pending.
