@@ -1,3 +1,22 @@
+## CURRENT RESULT OVERRIDE — 2027-01-02T13:03Z — concurrent work-ID isolation and validator PASS; loaded bridge identity UNKNOWN
+
+This supersedes only the stale claims below that genuine two-work-ID concurrency or validator readiness remain unproven. It does not mark FIOO-020 DONE, release its original RKB work item, or authorize a service restart/reload or Main Notebook operation.
+
+**Exact new evidence from the active coordination root**
+- FIOO-only window/job `1b84addc-7aab-4393-b5e1-edb2cfcab883`; task/role claim Slack `1798894795.128059`; evidence heartbeat `1798894914.561589`; RESULT and explicit FIOO role release Slack `1798895004.160309`. No Global Driver, PG Steward or FQO role was taken.
+- Independent concurrent managed-worktree discriminator is now **PASS**. A: work ID `work_51de3fdc9681c0ccd8357bfd`, job `job_53beeef54c664c30f67ba254`, 13 passed, exit 0. B: work ID `work_4cfab666a8089f34d425f652`, operation `op_b53efacc8f424c09b7d8a568`, 6 passed / 35 deselected, exit 0. Their operation intervals overlap by approximately 3.49 seconds and the complete worktree inventory confirmed separate physical managed paths.
+- Existing validator work ID `work_dbcb73a9c74152638932b35e` is reported `done / product_status=ready`; remote-finish receipt `op_43d01a6305c2d916f11a36be`. The previous A/B-sequential and validator-unverified conclusions are superseded. Preserve the old non-replayable timeout `op_62cc9eccc14023f5725f076e`; it was not retried.
+- Read-only served-runtime fingerprint: service active PID `384713`, `NRestarts=0`; manifest still reports installed-runtime-catalog version `3.39.0-native-thread-links`, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`. Runtime-file observation at `2027-01-02T13:01:24.834784Z` reports process import snapshot `12:13:17.905Z`, but `loaded_process_version=not_observable`, loaded SHA/module null. Journal identity search is incomplete (`coverage_complete=false)); do not infer module absence or identity from PID, disk SHA, manifest or gateway activity.
+- The one permitted restart already occurred as `op_3a582a37dcf7736e7d5b1d7e`; do not restart/reload again.
+
+**Remaining RKB ownership / disposition**
+- Original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains active/clean and unreleased. It reserves exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. The FIOO role release is not a work-item release.
+- Keep `RKB-FIOO-020=BLOCKED` solely on the authoritative loaded-module identity/readiness proof and completion/release of this same original RKB work item. Do not enter or write either reserved path, create a replacement work item, re-run the A/B pair, duplicate the validator, or use an unsupported host/process route.
+- After an already-supported RKB-project-scoped read proves the loaded bridge version/module identity, resume the same original work item, perform its exact Notebook/history-test scope, obtain the required readback and explicitly finish/release it. If no supported identity route exists, preserve UNKNOWN and remain blocked.
+- This diagnostic window changed no RKB source, test, Notebook, runtime, registry or task status; no provider, Kaggle, DB/Dataset/SQLite/SQL, VK or service mutation occurred. Tests executed by the pre-existing independent A/B tasks only; this window ran 0 tests. Product acceptance remains false.
+
+---
+
 ## CURRENT RESULT OVERRIDE — 2027-01-02T11:32:17Z — task-bound worktree route/schema now visible; product gates remain open
 
 This supersedes only the 10:52Z statement that the currently described Direct Ops schema still lacks `managed_worktree(mode=remote_finish)`. It does **not** claim the operation was invoked, that the loaded PR #204/205 module identity is proven, or that concurrent-worktree acceptance passed. It does not change task scope, the reserved Main writer, or product acceptance.
