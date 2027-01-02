@@ -11907,3 +11907,15 @@ Active coordination root `C0C8RT9JB2P / 1798653918.246599`; latest complete read
 - Outcome `EVIDENCE_ADVANCE`: canonical ownership and next-action state are synchronized to two fresh, explicit Slack events. No implementation children created or dispatched; no candidate/started/completed/productive counts changed. Owner contacts 0. No Notebook, code, service, Kaggle, provider, DB/Dataset/SQLite/SQL/VK action. Product Completion Plan unchanged; persistent planner goal remains enabled and `goal_done=false`.
 - Previous Worklog blob `cb27efd52eacf7e2eac6cf7ab88f8fc34be86b6a`; previous `3108450`-byte prefix is preserved exactly.
 
+
+## 2027-01-02T10:56Z — planner continuity: Global Driver claim and EXP-008 raw-diff reviewer active
+
+- Canonical main parent: `608781400095122c0f9683b0289a55877e95c379`; registry blob remains `2fe94373af1ea7600964490417dbb419c6081b09`; EXP-008 packet blob `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`; FIOO-020 packet blob `151a78f383c1263e5aa175f644c3a58893c4022b`; Product Completion Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`.
+- Complete active Slack root read: `C0C8RT9JB2P / 1798653918.246599`, 915 messages, `has_more=false`, latest `1798887342.048019`.
+- Global Driver-only role claim is now active: recurring job `624ddd1b-4016-4c39-9dfe-cc1b0308f4db`, Slack `1798887342.048019`. It explicitly avoids the reserved Main work item and the separate EXP-008 candidate selector.
+- EXP-008 raw two-file diff review remains owned by task-only window/job `2cec655d-b255-47a9-95cc-5c4f03c811b4`, claim `1798887263.456399`, over `handoff:src_b45c0e8df11149bdda54e62a`; it is read-only and separate from Main Notebook runtime.
+- FIOO role was explicitly released at `1798887193.309689`; no successor FIOO claim appears through the current Slack watermark. This does not release original RKB work item `work_8588c74fb04618fcdfd2f696` rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, which remains reserved/unreleased.
+- Registry lifecycle states remain EXP-008 `IN_PROGRESS`, FIOO-020 `BLOCKED`, FIOO-010 `DRAFT`; no READY transition. No child dispatched; no task executor consumed a planner-created change in this window. Owner contacts 0. No Main/Notebook/provider/Kaggle/DB/Dataset/SQLite/SQL/VK/service side effect.
+- Outcome remains `EVIDENCE_ADVANCE`: synchronize latest coordination watermark and active Global Driver ownership. Next discriminator: finish the read-only raw-diff review, then require explicit release of the original Main work item before any Main integration; FIOO-020 additionally needs safe live-runtime refresh, loaded identity and genuine concurrent two-work_id recovery receipts. Goal remains enabled, `goal_done=false`.
+- Previous Worklog blob `e001f6dbe1c901a756a676030cb6acf6327e4c40`; previous `3110993`-byte prefix is preserved byte-for-byte.
+

@@ -1,3 +1,27 @@
+CURRENT OVERRIDE — 2027-01-02T10:56Z — Global Driver claim current; EXP-008 diff review active; Main writer still reserved
+
+This supersedes only the 10:54Z role-liveness and Slack evidence-watermark details. It does not change task readiness, product acceptance, or Main Notebook ownership.
+
+**Canonical pins and current thread**
+- Repository `onedayonemasterpiece/rkb-comment@main`; exact parent HEAD `608781400095122c0f9683b0289a55877e95c379`.
+- Registry `2fe94373af1ea7600964490417dbb419c6081b09`; EXP-008 packet `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`; FIOO-020 packet `151a78f383c1263e5aa175f644c3a58893c4022b`; Product Completion Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`.
+- Worklog old blob `e001f6dbe1c901a756a676030cb6acf6327e4c40`; new append blob `65c66dcbd49fa77a5a67dd3988fee20f696d5dfc`; prior `3110993`-byte prefix preserved byte-for-byte.
+- Active root `C0C8RT9JB2P / 1798653918.246599`; complete read through `1798887342.048019` (915 messages, `has_more=false`).
+
+**Role and task ownership**
+- Global Driver-only claim: job `624ddd1b-4016-4c39-9dfe-cc1b0308f4db`, Slack `1798887342.048019`. It explicitly preserves both the Main writer reservation and the EXP-008 read-only review boundary.
+- FIOO-only role explicitly released at `1798887193.309689`; no successor FIOO claim through the latest read. Its diagnostic result is retained; no further FIOO role currently held.
+- EXP-008 raw two-file diff review is active under task-only job `2cec655d-b255-47a9-95cc-5c4f03c811b4`, claim `1798887263.456399`, selector `handoff:src_b45c0e8df11149bdda54e62a`; read-only and not a Main Notebook writer.
+- Original RKB Main work item `work_8588c74fb04618fcdfd2f696` rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` remains explicitly uncompleted/unreleased. A recurring FIOO role release or a successful separate validator suite does not release it.
+
+**Critical-path conditions unchanged**
+- `RKB-FIOO-020=BLOCKED`: shared validator tests 45/647 passed and PR #205 merged, but validator work item remains active/unverified; served runtime rejects `remote_finish`; loaded PR #204 identity unknown; true concurrent two-work_id route/action and recovery receipts absent. No restart while Mayak persistent-goal and Fregat book-import operations are active.
+- `RKB-EXP-008=IN_PROGRESS`: source/callback contract already reviewed; raw two-file diff review now owned by the task-only child. Wait for its result/release. Integration still requires explicit release of the original Main work item.
+- `RKB-FIOO-010=DRAFT`: exact-base task worktree is not safely constructible from the stale/dirty canonical checkout; old 58-change handoff is preserved and untouched.
+- No task became READY and no false product blocker was removed. No child was dispatched; no owner contact or product implementation/service/Notebook/Kaggle/provider/DB/Dataset/SQLite/SQL/VK action occurred. Persistent planner goal remains enabled; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:54Z — FIOO role released; EXP-008 raw diff review claimed; Main work item still reserved
 
 This supersedes only the 10:53Z FIOO ownership and EXP-008 next-action details. It does not change the RKB product acceptance or Main Notebook single-writer rules.
