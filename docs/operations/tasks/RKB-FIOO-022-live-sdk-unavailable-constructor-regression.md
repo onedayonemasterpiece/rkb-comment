@@ -1,3 +1,24 @@
+## CURRENT OVERRIDE — 2027-01-02T04:05Z — corrected r2 route verified; same existing handoff, no new workspace
+
+This supersedes the first child's 04:00Z blocked result and the 03:47Z one-shot staging snapshot.
+
+**Attempt 1 reconciled**
+- Job `b62f8d13-e199-474a-9c0c-48f0f5e84d72`, chat `6b3874c8-96d0-83eb-a7f0-3da52cf4e786`, request `rkb-fioo022-sdk-constructor-negative-test-20270102T0346Z-e9210a39-r1` finished `blocked` at `2027-01-02T04:00:12.662Z`, posted CHANGE RESULT + TASK RELEASE at Slack `1798862410.105879`. No file edits, tests, commit, PR or provider side effect. Do not retry that chat/job.
+- The claimed missing capability was a wrong-route diagnosis. FIOO sponsor verified the top-level `mcp__Codex_DevCoveer__project_action` resolves the exact saved handoff selector and runs tests there. Baseline-only proof: op `op_d3cc30dd7457626c4d1009e1`, exit 0 / 1 passed / 0.17s; this is not candidate acceptance.
+
+**Verified exact handoff route**
+- Use top-level `mcp__Codex_DevCoveer__project_action` with `project="handoff:src_7c5af525d0aa448339ec0d08"` for all file reads, writes and tests. Do not use `direct_ops_v2` project_action against the canonical root; do not use the canonical root checkout.
+- Exact selector remains clean at HEAD/base `7130cd9def221011f54b090bdac0878cad69f1c6`, tracked digest `0605242c3d7de2daba96ead0e3e6a33a1db62c8bdaa32bd0b2f168800be9c15d`.
+- Only writable file: `tests/test_google_ai_live_sdk_client.py`; baseline raw SHA-256 `4c780baec7f8c4a789c4c9518a3fa5de3d9d67772e0f94cdc9b3eb19b0df2f36`, 1,505 bytes. Production `google_ai/client.py` raw SHA-256 `5c09683fa33d38e6f9a87deeed30d051d6cea75ee203d8bd6ba2c258daca3a59`; immutable.
+- For the edit use action `text_edit` on that exact path with `expected_sha256` equal to the baseline test SHA, `expected_head` equal to the handoff HEAD and `expected_workspace_digest` equal to the clean digest above. After editing, read back `git_state`, `file_sha256` and the one-file diff using the same selector.
+- Run `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider` through the same top-level `project_action` selector with `action.kind="run_tool"`, `tool="pytest"`, and the refreshed post-edit `expected_head` / `expected_workspace_digest`. Verify the PR diff is exactly this test file against current main; the source/test paths are unchanged by the docs-only main advances.
+
+**Attempt 2 — already reserved by FIOO sponsor**
+- Stable Task ID `RKB-FIOO-022`; request ID `rkb-fioo022-sdk-constructor-negative-test-20270102T0402Z-4b9fd164-r2` is the sponsor's READY→DISPATCHED reservation. The registry row is authoritative; this packet does not start or duplicate the child.
+- FIOO sponsor window `4b9fd164-365f-4dcc-ba94-d648eb20c142` owns the single immediate desktop child start. New child must post a fresh TASK CLAIM + CHANGE START in the active root before editing; no new workspace, migration, re-stage or second task.
+- Add fake-backed cases for `self.genai_new is None` and a non-callable `Client`, assert existing `ProviderError` and zero constructor calls. Fake key only; no real secret/provider. Production delta 0. After focused test, commit/push only the test file, open/merge the PR, verify merged-main test blob equals the tested candidate, then post CHANGE RESULT and TASK RELEASE.
+- FIOO-021 remains IN_PROGRESS and FIOO-015 BLOCKED until this regression is merged and read back.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:47Z — clean task-keyed Source Handoff staged; READY for one-shot dispatch
 
 - Canonical repo `onedayonemasterpiece/rkb-comment@main`; exact no-ref base `7130cd9def221011f54b090bdac0878cad69f1c6`.
@@ -16,7 +37,7 @@
 
 **Sponsor:** FIOO
 
-**Status:** DISPATCHED (registry is authoritative)
+**Status:** READY (registry is authoritative; sponsor retry r2 reserved)
 
 ## Observed problem and root cause
 
