@@ -1,3 +1,22 @@
+## CURRENT OVERRIDE — 2027-01-02T03:59Z — FIOO-021 source merged; acceptance and Main resource remain gated
+
+This supersedes only the earlier source-availability/lifecycle snapshot. It does not change or waive FIOO-015's product runtime acceptance, the one-time VK go-live condition, or any provider/security boundary.
+
+**FIOO-021 source prerequisite is now present on main**
+- Current canonical repo HEAD: `df4a745b31d3e6d32455605d3c21a552e42c07a6`.
+- PR #23 merged at `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; source blob `google_ai/client.py` `1513ad564752cdcfa4d44645dce4f96bc3017ac6`; focused test blob `tests/test_google_ai_live_sdk_client.py` `dac0ae142102453ed8ece3d06facc3b8f312be1f`. The previous statement that the private SDK factory/test are absent on main is superseded.
+- FIOO-021 focused PR-head pytest `op_8062ea94ae1dd8bdef303f97`: exit 0 / 1 passed; broad suite `op_c8e49fce3174465b3068cb08`: exit 0 / 51 passed / 2 skipped. The merged regression covers success and missing-key-before-construction.
+- FIOO-021 remains `IN_PROGRESS`, not DONE: the explicit absent-modern-SDK/non-callable-`Client` fail-closed regression is missing. Linked follow-up FIOO-022 is the single active test-only child: job `b62f8d13-e199-474a-9c0c-48f0f5e84d72`, chat `6b3874c8-96d0-83eb-a7f0-3da52cf4e786`, child TASK CLAIM + CHANGE START Slack `1798862208.623009`; only `tests/test_google_ai_live_sdk_client.py` is in scope. No result, test receipt or PR yet.
+
+**Independent Main resource blocker**
+- FIOO-020 remains `IN_PROGRESS` / work item `work_8588c74fb04618fcdfd2f696`, state `waiting`, revision 5, expected branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, expected HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`.
+- Its task-owned Main Notebook/workspace identity is still unresolved: the managed `.codex` path and Git-listed `.local` path disagree; no source edit, focused test, commit or release has been verified. This is a resource overlap because FIOO-015 also requires the same Main Notebook; do not dispatch a second Notebook writer while FIOO-020 remains waiting/owns that scope.
+- No FIOO-015 child is active. The old FIOO-015 selectors remain untouched.
+
+**FIOO-015 lifecycle / next action**
+- FIOO-015 remains `BLOCKED` only on (1) full FIOO-021 acceptance after FIOO-022's missing-SDK regression is merged/read back and (2) release/restoration of the overlapping Main Notebook resource held by FIOO-020. There is no owner decision or go-live acceptance gate at this stage.
+- Once both are true, resume the existing Stage-B path and prove a real Main Live same-turn RKB CLI call with the selected backend, returned latest-Dataset evidence, source/document/book IDs, page locator/provenance and same-run receipts/usage. No provider send, Main run or one-time publication acceptance is claimed here.
+
 ## CURRENT OVERRIDE — 2027-01-02 — source handoff key collision isolated as FIOO-021
 
 This supersedes only the 01:52Z source-child dispatch note. The Live Main same-turn product outcome remains unaccepted. No runtime, provider or owner go-live condition is waived.
