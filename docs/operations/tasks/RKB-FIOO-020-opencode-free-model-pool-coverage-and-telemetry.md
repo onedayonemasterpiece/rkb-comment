@@ -1,3 +1,28 @@
+## CURRENT RESULT OVERRIDE — 2027-01-02T10:52Z — validator CI/PR #205 readback; RKB acceptance remains open
+
+This supersedes only the 10:33Z FIOO-owner/validator status above. It does not change the RKB product contract, production one-provider-per-post rule, original Main Notebook ownership, or FIOO-020 acceptance criteria.
+
+**FIOO ownership for this window**
+- Current recurring comments window/job: `243f1085-745f-454c-af3d-c8599200275a`. FIOO-only claim at Slack `1798886673.473359`; substantive evidence heartbeat at `1798887035.746049`; active thread `C0C8RT9JB2P / 1798653918.246599`. No other product role was taken. The stale prior FIOO claimant was job `f7d758a5-1584-4026-b28e-430611e6fe41` (claim `1798885924.624799`); this window did not enter its original RKB work item.
+
+**Read-only evidence from the existing shared-control-plane validator**
+- Correct project binding is `codex-devcoveer-mcp`, not `rkb-comment`. Existing validator work item `work_dbcb73a9c74152638932b35e` is revision 2, still `active / product_status=unverified`; its retained physical worktree is `/home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_dbcb73a9c74152638932b35e`.
+- Existing child job `job_9ec18bdd8e141e2c7075978a` (start operation `op_34ce53755069ba69013d7c0b`) completed the focused `tests/test_native_managed_worktrees.py` suite: 45 passed, exit 0, in its exact managed worktree.
+- Follow-on full-suite job `job_37634f802856eb658d37c2eb` (start operation `op_431b71fe678dcf2e881d82a8`) completed: 647 passed, 4 skipped, 2 subtests passed, 1 warning, exit 0, 141.56s. Its exact cwd was `/home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_dbcb73a9c74152638932b35e`.
+- GitHub PR #205 is merged: feature head `4f1f0c9816610e2fa37c6dd72c24342868b78d74`, merge commit `294738f2101577ba1c0c936fec464d680e6f9b42`, merged `2027-01-02T10:45:23Z`. Exact-head Actions run `53286359793` completed with `conclusion=success` on `4f1f0c9816610e2fa37c6dd72c24342868b78d74`. The PR adds the `managed_worktree mode=remote_finish` path and exact-head PR-check/merge gating.
+- The existing validator work item remains active and its current next-step note says cleanup is pending because the currently served runtime rejects `mode=remote_finish` (its schema has not been refreshed). The note explicitly defers any tunnel restart while the Mayak persistent-goal execution and Fregat book-import work are active. This window made no restart/reload, retry, cleanup, new worktree or second validator call.
+
+**What this evidence does not establish**
+- The 45/647-test receipts and PR merge are shared-control-plane component evidence. They are not proof that two distinct work IDs executed route/write/test operations concurrently. A/B smoke IDs `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` were sequential; B operation `op_62cc9eccc14023f5725f076e` remains non-replayable `outcome_unknown/timeout`. The new validator `work_dbcb73a9c74152638932b35e` is still `product_status=unverified`; the other existing lane `work_51de3fdc9681c0ccd8357bfd` has no completed paired-concurrency receipt in the evidence read.
+- Loaded PR #204 runtime identity remains unobservable. The last authoritative manifest was still `3.39.0-native-thread-links` / bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`; installed-on-disk module SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97` is not loaded-process proof. The one authorized `mcp_tunnel` restart already completed at `op_3a582a37dcf7736e7d5b1d7e`; do not repeat it in this window.
+- Preserve original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. It remains uncompleted/unreleased and reserves only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`.
+
+**Disposition**
+- `RKB-FIOO-020` remains BLOCKED; no product acceptance or registry lifecycle transition. `RKB-FIOO-015` remains downstream. Once a later safe runtime refresh/readiness readback proves the loaded module and the existing validator supplies genuine two-work_id concurrent route/action receipts plus canonical-checkout isolation, resume only the same original RKB work item for its two authorized paths, focused regression and explicit release.
+- No RKB code, Notebook, Kaggle, model/provider, DB/Dataset/SQLite/SQL, VK or shared-service mutation was made. VK writes=0, paid inference=0, DB/Dataset writes=0; goal remains enabled and `goal_done=false`.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T10:33Z — FIOO-only read-only served-runtime discriminator now claimed
 
 This supersedes only the prior "next FIOO role holder must claim if unheld" ownership sentence. The post-restart technical acceptance state and all product/Notebook/worktree boundaries below remain in force.
