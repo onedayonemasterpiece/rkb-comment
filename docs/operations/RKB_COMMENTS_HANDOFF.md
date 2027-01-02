@@ -6901,3 +6901,8 @@ The final FIOO-005 packet blob is `c966e621f5aa578c1e57023ae3753e8721676a6`; thi
 ## Verified terminal pointer set — 2026-12-31
 
 Final canonical registry blob: `bbcb2dc0f666e90a326af0fcfe9ca75d11a749b5`; the sole FIOO-005 row is `DONE / INVESTIGATION / P0` and points to final packet blob `c966e621f5aa578c1e57023ae3753e8721676a6`. Parent FIOO-001 current packet blob is `7a1e59b2572edbe2778a73733d96ffac99f471ed`; root Worklog current blob is `4a59d7df9031b688f3cf5a2ad72ea220cb5c42e7`. FIOO-010 and FIOO-011 remain separate DRAFT runtime-delivery outcomes. Product acceptance remains open.
+
+
+## UPDATE — 2027-01-02T00:45:21Z — FIOO-015 child delivery confirmed, claim not yet posted
+
+Launcher request `rkb-fioo015-source-mainline-d388405b-20270102-r1` is confirmed sent: job `6bf0e3b1-40c4-4685-a928-c7668bc30bd8`, `model_status=started`, `execution=started`, model start `2027-01-02T00:45:21.157Z`, chat `6b384893-2068-83eb-996c-d8b7419469cd`. The current active-root read through `1798850679.961699` shows no child-specific [TASK CLAIM RKB-FIOO-015] or [CHANGE START]. Task status remains `DISPATCHED`; delivery is not ownership or write permission. Do not duplicate the child. New FIOO role holder window `089b3711-906a-4c23-bfcf-6009ead72aba` expressly disclaimed the current task's source paths.
