@@ -88,16 +88,6 @@ Routine task packets should carry only this compact rule and their own exact int
 - An overlap or merge conflict blocks only the affected integration target. Continue every independent task whose workspaces and external effects are disjoint.
 
 
-## Standard-tool-first engineering rule — cross-product
-
-At every system boundary, use the existing native API, connector or project tool that owns the fact before inventing a workaround. Inspect its actual supported operations and call the narrowest relevant operation. For example, use GitHub tools for repository files/blobs, PR patches, commit statuses and Actions; use the owning project workspace for local unpushed changes; use the target service's supported interface for runtime state.
-
-Distinguish three facts: an object does not exist; it exists but is not exposed by this integration; or an attempted operation returned a specific permission denial. Do not convert one into another. A read-endpoint 403 is not proof that the corresponding write is forbidden. A missing status/run is evidence about that commit and provider, not a requirement to create CI.
-
-Do not formalize individual file formats or add a format-specific parser, workflow, check producer, service, transport or other shared mechanism for a one-off incident. Use existing language/runtime libraries or the native system API when structured access is genuinely required. Add reusable shared machinery only when a demonstrated recurring product need has no adequate standard tool and the change is within authorised scope. Otherwise preserve the source, report the exact tool boundary and continue independent work.
-
-A blocked result must identify the exact target, native operation attempted, returned result and remaining authority boundary. Do not invent infrastructure to satisfy an assumed gate; first establish that the owning system actually requires it.
-
 ## Window-sized task decomposition
 
 - Any Planner or task executor may decompose a task when it is too large/complex for one window, has an uncertain completion path, or contains independently verifiable outcomes. Prefer a small number of cohesive slices with explicit dependency direction, scope/files, distinguishing tests, acceptance and downstream consumers. Keep the parent task open until its full acceptance is satisfied. Do not split tightly coupled work, speculative changes or trivial microtasks. An executor should split proactively rather than allow an assignment to become unbounded.
