@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-02T03:06Z — FIOO-021 SDK boundary reviewed; FIOO sponsor role released
+
+This supersedes only the preceding FIOO sponsor-role snapshot. It does not change task ownership or the FIOO-021 dispatch; it does not claim code delivery or Live runtime acceptance.
+
+**Canonical read pins**
+- Repository `onedayonemasterpiece/rkb-comment@main`; this Handoff update follows Worklog append commit `c8b13a399dc94d69ec84ee57ceb7a95f61a3d731`.
+- Registry blob `704044b1fc560733ab621143e41d35a9c4ebcd7e`; FIOO-021 remains `DISPATCHED / SUPPORTING_CODE / P0`.
+- FIOO-021 packet blob `6fd894221838418c054b860216bd69af850b8131`; FIOO-015 packet blob remains `a4a3dc8adbe13f7fffad9bee41bdbbf15b863af1`.
+- Worklog append commit `c8b13a399dc94d69ec84ee57ceb7a95f61a3d731`; new Worklog blob `97dcb858194a33cf46503973e449bf8602c19cbe`.
+- Active Slack root `C0C8RT9JB2P / 1798653918.246599`; FIOO-only role claim `1798859093.273579`; review RESULT / ROLE RELEASE `1798859185.327039`.
+
+**FIOO sponsor review — read-only**
+- Current main `google_ai/client.py` blob `dba3f62b5441fefd5b61a6a83a2139daf1c61472`: `genai_new` lazily imports current `google.genai` and returns None on ImportError (lines 1254–1263); the existing SDK construction idiom is `new_sdk.Client(api_key=api_key)` (line 3039); `_get_api_key()` (lines 3377 onward) uses the injected SecretsProvider before its existing environment fallback; existing missing-key call sites raise terminal `ReservationError` (line 2073). No credential values were read.
+- Review conclusion: FIOO-021 can stay minimal — resolve via existing `_get_api_key(self.default_env_var_name)`, require `genai_new` and callable `Client`, keep key local to `Client(api_key=...)`, return only the SDK-client object. Fail closed on missing key/modern SDK/constructor; do not use the legacy `google.generativeai` fallback for Live. No new credential route, state, cache, retry, quota gate, dependency pin or public API.
+- Accepted FIOO-016 handler `3577d5661a8a479a4755b34ea1394644108c8a4e` consumes an already-open LiveSession and performs function_call/function_result + CLI invocation correlation; session creation and persistent Live Interactions v1beta runtime remain FIOO-015 scope, not FIOO-021.
+- This is review evidence only. No FIOO-021 source edits, tests or task lifecycle transition.
+
+**Queued child and owner boundaries**
+- Exact FIOO-021 request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`, job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`, still reads `queued / execution=not_started / chat_id=null`; the CAS winner owns that exact immediate start/reconciliation. Do not duplicate or mark `IN_PROGRESS` until the child posts its own TASK CLAIM + CHANGE START.
+- FIOO-020 remains the distinct Notebook/model-pool writer; its two paths are disjoint from FIOO-021.
+- This window/job `8f60b5a8-319d-485e-bbcc-7420ab845a12` claimed FIOO only and released it without successor. Global Driver, PG Steward and FQO were not taken or transferred. Owner contact=0.
+
+**Effects / outcome**
+- No worktree/source edits, test, provider/Live send, real credential read, Main/Kaggle action, DB/Dataset/SQL/SQLite operation, VK action, deploy or publish occurred.
+- FIOO-021 source implementation, FIOO-015 Live Main same-turn result, POST→COMMENT-DRAFT pipeline acceptance and go-live remain unverified; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:05Z — PLAN_ADVANCE FIOO-021 reserved and queued; child consumption UNKNOWN
 
 This supersedes only earlier planner/source-handoff snapshots. Preserve all old task attempts, selectors, active product writer ownership, and one-time product acceptance conditions. This planner owns planning/deblocking only; it has not implemented the Live SDK helper.
