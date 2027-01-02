@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-02T04:21Z — shared Launcher fix merged and push-CI green; device rollout not yet seen
+
+This supersedes only the Launcher-delivery evidence/next-step portion of the 04:20Z snapshot below. The same active Slack root, RKB child ownership and product acceptance conditions remain unchanged.
+
+**Canonical pins at this prepend**
+- RKB `onedayonemasterpiece/rkb-comment@main`; main immediately before this Handoff prepend: `1af77287064f9910acec3cd7236b6b462da71da2`.
+- Registry blob `f2069b18f7a9e0b3b1116539ecbed91356bf5f6c`; FIOO-020 remains `IN_PROGRESS` after child TASK CLAIM + CHANGE START `1798863277.442089`, same `work_id=work_8588c74fb04618fcdfd2f696`, job `66bd39ce-5144-4ca1-b289-043978dbca10`, authoritative chat `6b38774d-0a28-83eb-91aa-680074333cbd`.
+- FIOO-020 packet blob `b0543e452414ed9fd1a189f5ebbca5d295642f1f`; Product Completion Plan remains `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`, no graph change.
+- Append-only Worklog current blob `7e4574d097d834149fcafb6369bd63eb4927679d` (includes this planner's 04:19Z full result append and the subsequent same-window FIOO-020 handoff evidence).
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`; full thread read reached `has_more=false`, latest task claim message `1798863277.442089`.
+
+**Shared Launcher control-plane correction**
+- Four pre-send task failures in one hour had the exact same `Размышление`-control-not-found-after-12s result and no chat/user message/model start: `01f13fe5-6635-4dd0-99b7-a21c0b6ea0c7`, `1f521769-69a2-4d70-b87e-52d783887c0e`, `b8cffe4c-be5f-46e2-9ef8-0b3444c872a9`, `e63250b3-2c8d-406c-a657-d6dfd6ebf68`.
+- Root cause in `onedayonemasterpiece/chatgpt-mcp-launcher`: `enableReasoning()` treated an absent optional composer toggle as fatal before Send. PR [#180](https://github.com/onedayonemasterpiece/chatgpt-mcp-launcher/pull/180) merged into main as `b25c7191128289e9c5dcc9d10d76b2572f1afc0b`. Only `extension/page-driver.js` + `tests/send-button.test.mjs` changed. Missing-only is now non-fatal; existing 12s recheck, unknown/ambiguous/disabled guards and unique original Send path remain unchanged.
+- PR CI run `53246932924` PASS. Main push CI run `53247149130` PASS; Windows job `164895752034` reports Node regression PASS, updater schedule/install-root checks PASS and `Install and verify no-admin updater` PASS.
+
+**Do not call this deployed**
+- Latest device read at `2027-01-02T04:18:52Z`: Mayak and Fregat online and `runtime_integrity=ok`, but both active/installed revisions still `dbee60fd3c049a2a29e397fcc01ca175158e4f56`, not merged `b25c719...`.
+- Both updater states remain `error / webexception_timeout`, last check `04:15:24.982Z`. No post-fix queued task has yet reached a sent/model-started result. The fix is merged and CI-verified, but deployed fleet behavior is UNKNOWN. Do not manually trigger an updater or duplicate the existing queued RKB-FIOO-022 attempt.
+- Next discriminator: scheduled updater readback on both profiles; require active=installed=`b25c719...`, integrity OK, and a legitimate task send succeeds without the former missing-toggle error.
+
+**RKB task status unaffected**
+- FIOO-022 attempt 4 job `6e13d2ac-19fe-4246-b843-50438e33b6ae` remains the only queued child; no retry/duplicate or candidate test acceptance. FIOO-021 remains `IN_PROGRESS`; FIOO-015 remains `BLOCKED` until FIOO-022 acceptance and FIOO-020 releases the Main Notebook.
+- Owner contacts: 0. No RKB product source/Notebook/PG/data/runtime/VK edits by this planner; no provider, credential, Kaggle, DB/Dataset/SQLite/SQL, publish or go-live action. One-time VK acceptance and Goal Memory MCP handover remain outstanding. Keep this persistent goal enabled; `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T04:20Z — FIOO-020 child claim confirmed; Notebook resource held; FIOO-015 remains blocked
 
 This supersedes the older 04:09Z pre-claim status. It preserves all existing task packets, role scopes, work IDs and product acceptance conditions.
