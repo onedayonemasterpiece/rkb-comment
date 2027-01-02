@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-02T04:18Z — fallback child claimed; FIOO-020 is IN_PROGRESS
+
+This supersedes only the 04:10Z fallback-chat pre-edit snapshot. No new task, worktree or request is created.
+
+- Exact child TASK CLAIM + CHANGE START is in active Slack root `C0C8RT9JB2P / 1798653918.246599`, message `1798863277.442089` (2027-01-02T04:14:37Z). Launcher job `66bd39ce-5144-4ca1-b289-043978dbca10`; authoritative chat `6b38774d-0a28-83eb-91aa-680074333cbd`; request `fallback-731db1a9-41ff-498d-8bf2-b4cc2e49432a`.
+- Same persistent `work_id=work_8588c74fb04618fcdfd2f696`, revision 6, active, blockers=[]; branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696` at expected HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Child claim explicitly owns only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. It verified fresh RKB main `0931407589e385587e2dec4eeda801337ac73fb3`, Notebook byte-identical to main and focused test absent on both sides; no source edits/tests yet at claim time.
+- Lifecycle is now `IN_PROGRESS` (canonical registry row readback blob `b8d8e2d8e916a4ed7b4daaf027d328b1987aabc5`); child-specific TASK CLAIM + CHANGE START is the qualifying event. Do not retry the blocked predecessor jobs, create a new worktree or claim overlapping Main Notebook work.
+- Next child action: fresh no-ref main fetch/compare in the same native work item, preserve any concurrent changes, edit only the two allowed paths, and run offline SQLite/fake-subprocess history regression. No same-post retry/fanout; a failed post remains terminal.
+- FIOO-022 test-only child remains independently queued as job `6e13d2ac-19fe-4246-b843-50438e33b6ae`; it owns a different test path. Do not duplicate its delivery; its merge/acceptance remains pending. FIOO-015 stays `BLOCKED` until FIOO-021/FIOO-022 acceptance and the Main Notebook writer releases.
+- Product acceptance, Main runtime, provider, Kaggle, DB/Dataset/production SQLite, SQL, VK and external side effects remain NOT RUN by this child at claim time. This override records an implementation start, not source/test completion.
+- Canonical main HEAD immediately before this packet prepend: `c57645051a09131c0c63d8a791799b3849cafbdd`. Goal remains enabled; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T04:10Z — fallback chat started; same work item, pre-edit checks only
 
 This supersedes the queued-continuation snapshot in the 04:08Z override. No new task or worktree is created.
