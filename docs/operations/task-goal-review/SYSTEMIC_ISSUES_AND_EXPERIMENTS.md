@@ -2356,3 +2356,37 @@ The prior evidence-coverage count was **51/68**. This new unverified terminal wi
 **Causal attribution remains unresolved.** The executor prompt already requires a task-specific RESULT/HANDOFF in this same thread. The allowed evidence cannot distinguish execution-side omission from Slack-send/delivery failure or a permitted-evidence-surface gap. Do not add a redundant prompt instruction and do not claim a confirmed instruction defect.
 
 **Intervention: TEST.** On the next newly terminal exact-related window, cross-match the job against a task-specific result in the authorized thread and canonical artifact/operation/result readback. Keep H1 / ORG-001 and H2 / ORG-002 separate: H1 remains APPLIED / RETAINED 3/3; H2 follow-on decision counter stays 93 with 0/3 qualifying paired-candidate points and remains INCONCLUSIVE; original ORG-002 remains RESOLVED / REJECTED (3/3). No task-executor prompt edit.
+
+
+
+## 2027-01-02T02:27Z — SIG-018 recurrence and H2 decision-counter update
+
+### SIG-018 — permitted evidence-surface attribution
+
+Prior measured coverage was **51/69**. Four exact-related task-goal windows became terminal since the last checkpoint. One has a canonical, task-specific operation/result record in the current-main RKB-OPS-002 packet; three have no attributable task ID/result/readback in the review-authorized Slack root or current-main registry/relevant packet search. Coverage is now **52/73**. This denominator is a permitted-surface attribution measure, not proof that the three UNVERIFIED windows did no work or violated policy.
+
+The attributable window is \`1bbec44e-25ff-423e-be48-2f3e1ed8e887\`: current-main packet blob \`3c81b9bd7b1889baa4da64dfcd387e4d57b08730\`, operation \`op_d235fcd02c7b01d7da3962f1\`, read-only \`worktree_list\` plus guarded \`managed_worktree(mode=status)\` readback for exact \`work_id=work_8588c74fb04618fcdfd2f696\`. It establishes that this exact \`work_id\` is accepted as \`task_ref\` for one managed-worktree record; global path/owner mapping remains incomplete and the two reported absolute roots are not reconciled. The remaining terminal windows are \`d80bbaf6-ecb7-4e0f-872f-6644be2fa040\`, \`bade23cd-aaaf-43f4-bd9a-74b627d59d8b\`, and \`2bce80d2-06e2-435d-9337-2e32f274e10c\`; all have terminal Launcher execution timestamps but no attributable task/result/readback in the permitted evidence surface.
+
+**Root-correlation limitation.** The authorized incremental Slack read of \`C0C8RT9JB2P / 1798468236.395289\` after watermark \`1798827683.931469\` returned no new replies. The canonical OPS-002 packet's recorded claim instead references \`C0C8RT9JB2P / 1798653918.246599\` (claim timestamp \`1798855521.812029\`). That alternate thread was not opened because it is outside this review's explicit authority. This is a material review evidence-surface mismatch; it does not establish that the executor omitted a result, because the task packet contains the exact operation/readback and the saved executor prompt already requires task-specific closeout. Keep root cause UNKNOWN between executor closeout/delivery and review-scope mismatch. **No redundant prompt instruction is justified.**
+
+The known 1bbec model interval overlaps 2bce for 155.065 seconds. The 1bbec operation is read-only; the 2bce task and side effects are UNVERIFIED. Product-writer overlap and related safety guardrails are UNKNOWN, not scored as zero. Preserve SIG-018 as a suspected evidence-closeout/attribution signal; do not promote it to a confirmed instruction defect without a permitted, cross-matched result.
+
+### ORG-002 / H2 owner-proposed value/unlock follow-on — one new unpaired decision
+
+The attributable decision-observation counter advances **93 → 94** from 1bbec. The reconstructed action is one bounded Class-C read-only OPS-002 mapping discriminator. The exact work_id was available and the operation returned a same-record guarded status readback. The available decision evidence does not establish a second materially different candidate that independently passed contemporaneous ownership and immediate-executability, nor a higher-contribution/high-unlock root passed over. No Main/Notebook writer was taken, no product source/test changed, no product dependency was removed, and no downstream product task became READY.
+
+Accordingly:
+- Initial assessment remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**.
+- Qualifying paired-candidate decisions remain **0/3**.
+- Demonstrably skipped higher-contribution executable roots remain **0**.
+- Product dependency gates removed / downstream tasks newly READY remain **0**.
+- No Pareto/value-density language, numeric score, quota, easiest-first ordering or selector prompt patch is supported.
+- The original ORG-002 formal evaluation remains separately **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)** and is not reopened or padded.
+
+### ORG-001 / H1
+
+H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation (2027-01-01T05:17:55.403Z). None of these windows supplies an already-RUNNING external operation plus an independently executable sibling and a verified same-window pivot; no counterexample is evidenced. No edit/reversion.
+
+### Intervention
+
+**TEST.** Keep the executor prompt unchanged. The next SIG-018 discriminator is a newly terminal exact-related Launcher row with a task-specific claim/result visible in the review-authorized root \`1798468236.395289\`, cross-matched to the canonical task ID and operation/artifact/result readback. Do not follow the alternate root embedded in a packet unless review authority changes. H2 remains under its existing three-window / three-qualifying-paired-decision rule; count only same-decision candidates proven to pass both gates, then verify realized dependency and downstream READY effects.
