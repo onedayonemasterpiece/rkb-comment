@@ -1,3 +1,31 @@
+## CURRENT OVERRIDE — 2027-01-02T03:03Z — FIOO sponsor diagnosis; role released; child still active/UNKNOWN
+
+This supersedes the earlier sponsor-liveness snapshot only. It does **not** release the FIOO-020 implementation child's task or transfer its worktree. Preserve all earlier receipts, attempt history, selectors and acceptance criteria.
+
+**Canonical read pins**
+- Repository `onedayonemasterpiece/rkb-comment@main`; HEAD observed at this update: `dc47abc2860b8c843ef72fdb7aed810d64cd2b15`.
+- Registry blob `7ea805e14a85af2029b180bdae9a4bb2df68f334`; active row remains `RKB-FIOO-020 / inference.opencode.free-model-pool-coverage-and-cumulative-telemetry / IN_PROGRESS / RUNTIME_DELIVERY / P0`.
+- Main Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`; FIOO-020 packet blob `7ea805e14a85af2029b180bdae9a4bb2df68f334`.
+- Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`; complete read watermark before this result was `1798858852.787699`; this window's durable RESULT/HANDOFF is Slack `1798858992.785319`.
+- This window/job `6b43a156-02e6-4df6-b942-7a6ac0e82f35` claimed FIOO only at Slack `1798858339.787999` and released FIOO only at `1798858992.785319`. No successor is named.
+
+**Independent FIOO source diagnosis**
+- Current Main Notebook cell 5, lines 508–515, records `inference_error` and raises immediately on a generic nonzero OpenCode CLI exit without advancing the candidate cursor. Cursor advance is already present for timeout, definitive `provider_free_limit`, invalid JSON and success. Keep the failed post terminal: do not retry that post or add production fan-out/fallback.
+- Notebook cell 6 stores raw per-run `opencode_model_usage` and its summary; cell 7 persists the metrics into the existing `runs.metrics_json`. The current Main source still has no restored-history consumer. FIOO-020's `history`, `rotation`, `totals` and `offline-regression` criteria remain open.
+- No code or test source was changed by this sponsor window. Tests run: 0. No Main push/run, provider send, secret access, SQL/DB/Dataset/production SQLite action, VK write/reply, deploy or publish.
+
+**FIOO-020 executor liveness / exact side effects**
+- Sole child: Launcher job `8e0b4602-26bc-4413-b2f0-f550067511f9`, request `rkb-fioo020-model-pool-20270102T0435EET-r1`, chat `6b386371-14b0-83eb-828b-60bd591ccf05`, `work_id=work_8588c74fb04618fcdfd2f696`; TASK CLAIM + CHANGE START at Slack `1798857777.480259`. Its write allowlist remains only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`.
+- Latest original job read: `sent / model_status=started / execution=started`; last model report `2027-01-02T02:39:52.483Z`. Launcher activity log observed at `2027-01-02T03:01:34.733Z`: model work `1302250ms`, `model_finished_at=null`.
+- Read jobs `b12c6b3b-c73d-4247-aaee-03d22398ba35` and `ab5409d5-df9d-4209-8f13-0024981d67af` completed but could not read the conversation (`history_error=true`, `reply_generating=true`; later report `2027-01-02T02:59:57.908Z`). This does not prove child completion or source activity. Strongest counterargument to takeover is that the ChatGPT page still reports `answering=true`.
+- Exact task-bound managed-worktree status op `op_5deaac63c0402cadb461676d`: active, clean, HEAD/base `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, exact path `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_8588c74fb04618fcdfd2f696`. Recovery snapshot + `work_resume`: active work revision 4, product_status `unverified`, open criteria `history, rotation, totals, offline-regression`, blockers/waiting none; no source-write/test op observed.
+- Recovery shows older `op_fe99bb218b7d552074d296bb` as `outcome_unknown`; exact `operation_get` classified it as `migrate_source_handoff` rejected with `SourceHandoffError: source handoff is not bound to this project and task key`. This was not replayed; it is separate from the current managed worktree. Do not retry/re-key.
+- The task-specific claim is older than five minutes and has no progress heartbeat. However, the child generation still appears live. Keep the implementation lane `ACTIVE/UNKNOWN`, not DONE; do not start a parallel writer. Next window must reconcile the exact original job/chat and same `work_id`; after generation is terminal, take over the same stable task/work item if no fresh task progress/release exists. Do not create a duplicate task workspace.
+
+**Next execution**
+- Consume the exact child diff, focused offline SQLite/fake-subprocess test receipt and explicit release if it finishes. If taking over after exact reconciliation, continue only the two allowed paths in the same `work_id`, verify the fresh-main base, run the focused regression, and record exact hashes. Main runtime integration is later, separately owned by Global Driver.
+- Product acceptance and go-live remain unverified; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:45Z — FIOO-020 implementation owner active; task claim consumed
 
 This supersedes only the previous 02:43Z lifecycle snapshot. Preserve all earlier receipts, attempt history, selectors and owner-controlled product acceptance criteria.
