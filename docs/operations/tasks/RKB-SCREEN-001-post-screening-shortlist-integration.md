@@ -1,3 +1,10 @@
+## 2027-01-02 — serialized screening-module extraction dependency
+
+`RKB-SCREEN-005` is a disjoint supporting-code task that extracts the current 366-line `RKB_SCREENING_SOURCE` embedded in Main Notebook cell 1 into `scripts/production/rkb_screening.py`, with a focused offline test of the existing evidence-assessment contract. It owns only `scripts/production/rkb_screening.py` and `tests/test_rkb_screening.py`; it does not own or edit the Notebook.
+
+The future SCREEN-001 integration step is a single-cell update to Main Notebook cell 4: add the exact source pin/text for `scripts/production/rkb_screening.py` to the existing pinned `scripts.production.*` source materialization/import path, import the module and set `sys.modules["rkb_screening"]` before unchanged cell 5 imports its four public functions. This integration is serialized after RKB-SCREEN-005 is DONE and the original FIOO-020 work item `work_8588c74fb04618fcdfd2f696` explicitly completes/releases `notebooks/main/rkb-vk-comments-monitor.ipynb`. This is an integration-specific prerequisite only; SCREEN-001 remains DRAFT and its other preparations are not gated by it. No FIOO-020 reservation or ownership is changed.
+
+---
 ## CURRENT OWNER CLARIFICATION — 2027-01-01 — one production runner, lab-only fan-out
 
 The operational candidate registry consumes one selected provider result per original post, chosen by RKB-INFER-001. Do not require all four caller results on every production post. The same original is independently sent to all four only in EXP-002 laboratory mode. A provider review, abstention, definitive unavailable outcome or error is retained without discarding the original; only safe pre-send/terminal-unavailable failures may fall through to the next provider. A valid review is terminal, not a reason to query another model for a keep.
