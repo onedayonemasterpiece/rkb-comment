@@ -1,3 +1,14 @@
+## ACCEPTED IMPLEMENTATION — 2027-01-02 — PR #29 merged to canonical main
+
+- Tested feature head: `a13dd6e19bd4ffd8e5269b9493e2faa1e9a3fb3f`.
+- Normal PR: [#29](https://github.com/onedayonemasterpiece/rkb-comment/pull/29), closed/merged at `2027-01-02T15:54:47Z`; merge commit `0b9c3843928d4d471adfcbf39fe02253cab44f08`.
+- GitHub metadata confirms `merged=true`, base `main`, exact tested head above, and exactly two changed paths: `scripts/production/rkb_screening.py`, `tests/test_rkb_screening.py`.
+- Focused offline test from the child RESULT / PR body: `pytest -q tests/test_rkb_screening.py -p no:cacheprovider` → `50 passed in 0.10s`. The distinguishing regression rejects an unavailable RKB result despite otherwise valid UR-025 fields.
+- Exact tested-head combined status read returned no published checks/statuses. Repository permissions read shows `admin=true` and `push=true`; the active root also records `main protected=false`, no required contexts and no rulesets. There was no required-check gate and no bypass/forged status. The independent METRIC-003 child owns the new workflow/check-run work; do not duplicate that scope.
+- Source-only acceptance complete. No Notebook/Main runtime, provider, SQL/DB/Dataset/SQLite, or VK action occurred. SCREEN-001 remains open on its separate runner/Notebook dependencies.
+
+**Status: DONE** — source implementation, exact two-file scope, focused regression, PR merge and tested-main ancestry are accepted. This does not accept SCREEN-001 or the overall product.
+ 
 # RKB-SCREEN-006 — Positive candidate admission requires real RKB evidence
 
 - **Task ID:** RKB-SCREEN-006
