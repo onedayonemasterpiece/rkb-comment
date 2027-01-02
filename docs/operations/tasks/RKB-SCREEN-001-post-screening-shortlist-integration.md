@@ -80,3 +80,12 @@ A fresh integrated run:
 ## Closure
 
 DONE only after focused tests and a changed real Main Kaggle run prove the positive registry is populated from fresh posts across the live configured source set, qualified by the selected production caller and useful RKB evidence, durable, idempotent and independently readable with exact source/page provenance. Four independent same-post results belong to the separate EXP-002 lab. The operational owner-review corpus is produced downstream by LIVE-001/DRAFT-002; the fixed 30–50 EXP sample is for separate calibration.
+
+
+## CURRENT SOURCE ROUTE CORRECTION — 2027-01-02 — strict Main gate is a disjoint source/test child
+
+The canonical Notebook blob `13732c4e00529a49b756611dddc94dd9cb7a2501` shows the exact production call path: cell 1 executes embedded `RKB_SCREENING_SOURCE` into `sys.modules["rkb_screening"]` before executing `VK_MONITOR_SOURCE`; cell 6 attaches `rkb_screening` in `triage_post()` and then makes the positive-save decision. The older cell-4 `scripts.production.*` materialization description above is not the current gate's call path and must not be used to select its source location.
+
+The permissive pre-RKB visual-refinement call must remain unchanged because it runs before the RKB result exists. RKB-SCREEN-007 is a linked NOTEBOOK_CODE/P0 source/test child: it wires the existing `is_positive_evidence_candidate()` helper only to the post-RKB candidate admission and legacy pending-row reconciliation. Its exact write set is Notebook cell 1 + cell 6 and a new focused offline test; it does not touch cell 4, cell 5/7, the FIOO-020 history test, or any FIOO workspace. It uses a separate task-owned Source Handoff from current main. The active FIOO workspace is not entered or mutated; independent task branches may edit disjoint Notebook cells and reconcile only real merge conflicts after refreshing main.
+
+RKB-SCREEN-007 is a source/test prerequisite consumed by SCREEN-001, not a substitute for RKB-INFER-001, the accepted monitor/crawler baseline, or real Main same-run acceptance. SCREEN-001 remains DRAFT until its full packet criteria are met. No new queue/table or runtime action is authorized by this split.
