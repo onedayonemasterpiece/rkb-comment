@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T02:39:52Z — model started; exact task claim still absent
+
+This supersedes only the local-queue lifecycle paragraph above. The implementation workspace, allowed paths and acceptance criteria remain unchanged.
+
+- Exact Launcher job 8e0b4602-26bc-4413-b2f0-f550067511f9 / request rkb-fioo020-model-pool-20270102T0435EET-r1 is now SENT with model_status=started and execution=started at 2027-01-02T02:39:52.483Z; chat ID 6b386371-14b0-83eb-828b-60bd591ccf05. Model's initial report: it will verify the exact managed worktree and current no-ref main packet/instructions, then work only in the two allowed files.
+- This is delivery/model-start evidence, not proof it has claimed or consumed RKB-FIOO-020. The complete Slack root read through 1798857637.385229 did not contain a child-specific [TASK CLAIM RKB-FIOO-020] or [CHANGE START]. Keep canonical registry status DISPATCHED until both are observed; no duplicate job/request.
+- The current exact managed target remains work_id work_8588c74fb04618fcdfd2f696, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, baseline ec405490f6459f2c4c757afde2d2d0ce1f6410b4. Do not edit the canonical root checkout or either legacy selector. Carry work_id on all Direct Ops project actions.
+- Global Driver 3547174b-5443-4c56-b842-460f81edfccf separately holds read-only verification of the old task-keyed selector (Slack claim 1798857571.981529). Do not overlap that read; this implementation child's only valid path is the existing task-bound managed worktree. No Notebook/Main integration, push, Kaggle or provider operation is in this task.
+- Latest main commit observed before this packet write: e2d33761cdb91289b1b4fbfd14514062899e06e8; packet prior blob: 2627f709f0354787f294d4b71f066c6c7409db79. goal_done=false.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:39:16Z — Launcher item locally claimed, execution still NOT STARTED
 
 This supersedes only the 02:39Z dispatch-lifecycle paragraph above. The implementation route, two-file scope and acceptance criteria remain unchanged.
