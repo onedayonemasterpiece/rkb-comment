@@ -1,3 +1,48 @@
+## CURRENT OVERRIDE — 2027-01-02T08:42Z — FIOO-022 and linked FIOO-021 DONE; FIOO-020 remains BLOCKED
+
+This supersedes only the stale FIOO-021/FIOO-022/FIOO-015 dependency statements in lower snapshots. It preserves the 08:37Z FIOO-020 shared Direct Ops route/capacity blocker and the latest MAIN-010 current-main correction. No full product acceptance or go-live is implied.
+
+**Canonical pins immediately before this prepend**
+- Repo: onedayonemasterpiece/rkb-comment@main; main HEAD b420887fbceaa57a42d58538139a2c0ad05ae0e0.
+- Task index: docs/operations/IMPLEMENTATION_TASKS.md blob 10491ffd552b1ef889c91b0fb1a1248a6510d4fc; lifecycle rows RKB-FIOO-021 DONE, RKB-FIOO-022 DONE, both duplicate RKB-FIOO-015 rows remain BLOCKED, RKB-FIOO-020 BLOCKED.
+- Append-only root Worklog blob bbe7b7138c10e121d9b3ac7e87ad7d913fa060e8.
+- Task packet blobs: FIOO-015 5c361484b0460adb7f622432ef8fd6182d7c0774; FIOO-021 fee54c496950836c745009f54d9a2b3f1984129a; FIOO-022 9d14a5e2f6c41303259680311f6f59fd8827058c.
+- Active Slack root C0C8RT9JB2P / 1798653918.246599.
+
+**RKB-FIOO-022 — DONE**
+- Task child request rkb-fioo022-sdk-constructor-negative-test-20270102T0824Z-6662d7e6-r3; Launcher job 1da18017-bd10-4be8-8fca-68120e928f70; chat 6b38b433-7e00-83eb-b4a9-427369b3af2d.
+- Child TASK CLAIM / CHANGE START Slack 1798878364.535659 / 1798878366.405819; CHANGE RESULT / TASK RELEASE 1798878839.920229 / 1798878841.589999.
+- Existing selector only: handoff:src_7c5af525d0aa448339ec0d08; tested branch commit 7344187bfe31bdbc07318d02050b4db8475b758d; test-only PR #24 merged by squash as 93f26f20814f92aa491cef31312f4e3a939d254d.
+- Exact changed path: tests/test_google_ai_live_sdk_client.py; parameterized offline cases for absent modern SDK and non-callable Client; ProviderError(provider_sdk_unavailable, retryable=false), fake constructor never called. Diff +24/-0 by retrieved PR diff.
+- Focused operation op_a6d898de921c5af8576454e5; exit 0, 3 passed in 0.65s, empty stderr. Candidate raw SHA-256 73f8941aeef5fe76b4030ca042dd316f18d0965663af368617e3655dc2cc6277; latest merged-main Git blob 8762e586b1359074b101e6098e63957b4a3a5623 is identical. Production main blob 1513ad564752cdcfa4d44645dce4f96bc3017ac6 unchanged.
+- Rulesets read []; child reports main unprotected and required checks disabled. Independent status/workflow reads returned empty arrays. Branch-protection read to this integration returned 403; no successful CI run is claimed and no required-check bypass occurred.
+
+**RKB-FIOO-021 — DONE**
+- PR #23 source/helper merge ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b remains on main; source/helper blob 1513ad564752cdcfa4d44645dce4f96bc3017ac6 and original success/missing-key test blob dac0ae142102453ed8ece3d06facc3b8f312be1f.
+- The linked FIOO-022 test supplied the final explicit missing-SDK/non-callable-Client acceptance. Parent packet's closure rule is met; task row and packet now DONE. FIOO-021 source/client acceptance does not claim Live runtime acceptance.
+
+**RKB-FIOO-015 — still BLOCKED**
+- Both registry rows remain BLOCKED; packet top override was refreshed. Source prerequisites FIOO-021 and FIOO-022 are complete. Remaining dependency is the same FIOO-020 Main Notebook delivery work, not an owner input or permission for an overlapping writer.
+- Do not infer Live Interactions v1beta runtime success from source/unit tests. FIOO-015 still needs the real Main same-turn call, dependent model-originated RKB CLI searches through the shared CLI, matching function_result/call_id with distinct CLI UUIDs, latest Dataset PostgreSQL read-only evidence and provenance, final interaction completion and usage receipt.
+
+**RKB-FIOO-020 — BLOCKED; preserve exact task**
+- Work item work_8588c74fb04618fcdfd2f696, revision 6, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, HEAD ec405490f6459f2c4c757afde2d2d0ce1f6410b4; keep its registered managed path and exact task key.
+- Previous implementation child job 66bd39ce-5144-4ca1-b289-043978dbca10 / chat 6b38774d-0a28-83eb-91aa-680074333cbd released at Slack 1798864024.163629 without source/test edits.
+- Read-only route discriminator claim/release Slack 1798878389.133679 / 1798878545.609889 established the managed checkout is present only as a physical path in worktree_list, with no tool-addressable alias; available Direct Ops project actions/probes do not accept a validated path/worktree binding. Prior correct-work_id writes failed before application with workspace_drift.
+- Shared gateway repair preflight op_2e90365d6cdd942ff30b7d3e failed before side effects: free space 223,969,280 bytes (~214 MiB); process scan incomplete; auto_delete_safe=0. No dirty/unverified workspace cleanup or new workspace is allowed. Resume only after safe workspace capacity or a proven remote test/test-merge path, using this same RKB work_id. This route blocker does not change product scope.
+
+**Role / window ownership**
+- This recurring window/job 6662d7e6-e455-4519-8fbc-23b0243824f5 held only the FIOO sponsor role; it releases FIOO in the final Slack RESULT/HANDOFF. The FIOO-022 child claim was not a role claim.
+- Global Driver job 2d289227-89ce-4fc7-9d02-db4b81a285f8 claimed at Slack 1798878472.652629 and explicitly released at 1798878869.449999. No other role was taken by this window. PG Steward/FQO remain independently assignable per the latest root audit; no bundling.
+- The latest root read is 1798879041.617329. No new FIOO successor claim was present at the last audit.
+
+**Next action**
+- Next recurring window reads this current override, fresh no-ref main, registry and active Slack root, then checks the unheld role(s) independently. FIOO-020 needs a safely available shared-tool execution route before source edits/tests; do not repeat the same failed disk preflight, create a workspace, or write the canonical root.
+- Once FIOO-020 delivers/releases the exact Notebook + regression scope, resume FIOO-015 Stage B with the existing Main runtime and obtain a real same-turn Live result. One-time VK go-live acceptance remains separate and unsatisfied.
+- No provider send, secret/credential read, Main/Kaggle push/run, PG/DB/Dataset/SQLite/SQL mutation, VK write, deploy or publish occurred in this window. Persistent goal remains enabled; goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T08:37Z — FIOO-020 is BLOCKED by verified shared Direct Ops workspace routing defect
 
 This supersedes only the FIOO-020 execution/status statements in the 08:33Z and 08:31Z overrides below. MAIN-010's source continuity correction and terminal /62 facts remain valid; FIOO-022 remains a disjoint test-only candidate awaiting child release/integration. Existing role ownership and product acceptance conditions do not change.
