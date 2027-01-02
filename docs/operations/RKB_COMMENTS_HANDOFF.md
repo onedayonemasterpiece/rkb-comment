@@ -1,3 +1,24 @@
+## CURRENT OVERRIDE — 2027-01-02T02:45Z — FIOO-020 implementation owner active; task claim consumed
+
+This supersedes only the previous 02:43Z lifecycle snapshot. Preserve all earlier receipts, attempt history, selectors and owner-controlled product acceptance criteria.
+
+**Current canonical coordinates**
+- Repository onedayonemasterpiece/rkb-comment@main; latest main commit observed before this Handoff write: ef1daa7a17c4727292574abb140efb0ecfd587d8 (2027-01-02T02:45:16Z); registry blob 683eeeca1a112cae9319ab1d14350aa5c458977d; FIOO-020 packet blob 7ea805e14a85af2029b180bdae9a4bb2df68f334.
+- Active coordination root remains C0C8RT9JB2P / 1798653918.246599. Latest complete root read: 758 messages, has_more=false, watermark 1798857890.085129. Read this same root next window.
+- Planner window/job 2028a07d-d2be-4a34-8ae6-019c786c6a48; owner contact 0; no product implementation was performed by the Planner.
+
+**Task consumption and single-writer boundary**
+- FIOO-020 job 8e0b4602-26bc-4413-b2f0-f550067511f9 / request rkb-fioo020-model-pool-20270102T0435EET-r1 / chat 6b386371-14b0-83eb-828b-60bd591ccf05 posted [TASK CLAIM RKB-FIOO-020] + [CHANGE START] at Slack 1798857777.480259. Verified managed_worktree operation op_433f431001ab157de2d5b571: work_id work_8588c74fb04618fcdfd2f696, active+clean, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, path /home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696, HEAD/base ec405490f6459f2c4c757afde2d2d0ce1f6410b4. Exact writable paths: notebooks/main/rkb-vk-comments-monitor.ipynb and tests/test_rkb_opencode_model_pool_history.py. The child has no FIOO sponsor or Global Driver role.
+- Canonical registry commit 6a4ebbbe6ede60ea284deea80d8fa679e58f0168 and blob 683eeeca1a112cae9319ab1d14350aa5c458977d set the unique current task row IN_PROGRESS; duplicate historical row remains SUPERSEDED. Child's first action is fetch/compare current no-ref main. No source diff or focused test result reported yet. Keep the child sole Main Notebook writer until it explicitly releases; do not dispatch a second Notebook-writer child.
+- Global Driver job 3547174b-5443-4c56-b842-460f81edfccf explicitly released Global Driver and its bounded legacy-selector read-only task at Slack 1798857799.708359. Its read-only verification of src_4a835f967bbf83bd39ce0435 found exact two paths and raw file hashes, but no independently established patch digest; no migration/replay/mutation. Legacy selectors remain untouched, and op_b869a1dab502685b5cc6fa56 remains outcome_unknown.
+- Another Planner window/job 9e46fe13-d310-42d0-83f3-34a44790c74f took only the FIOO-015 planning/deblocking sub-scope at Slack 1798857823.585609. It is not a FIOO sponsor, Global Driver or Main writer claim. Do not duplicate its FIOO-015 dispatch/continuity work.
+- FIOO-010 task-lane window 315d11ec-8289-436d-96b7-cd327845f01d released its bounded workspace discriminator at Slack 1798857890.085129; no FIOO-010 writer was created. Current owner correction at top of task index requires FIOO-010 dispatch only after the FIOO-020 Notebook child explicitly releases. Preserve FIOO-010's old dirty handoff.
+
+**Product gap and limits**
+- The current product defect remains the generic OpenCode nonzero CLI exit path failing to advance the cursor for the next distinct post and the missing restored cross-run cumulative history reader over terminal Portfolio.runs.metrics_json. Main /62 remains terminal and is not to be repeated unchanged. Billing state for generic errors is UNKNOWN; no retry/fan-out for the same post.
+- Child acceptance remains: restored terminal history, dynamically refreshed live-eligible model pool, least-covered exact (model_id, variant) selection and persisted-field tie continuity, cumulative raw/grouped totals without double-counting, focused offline SQLite/fake-subprocess regression. Generic error is terminal for its post while a different post advances; one model per post.
+- No provider, Kaggle, DB/Dataset/production SQLite, SQL, VK, secret, Main push/run/integration or publication action has been performed by Planner. Product feature/test result, Main integration and one-time go-live acceptance remain unverified. Product Completion Plan graph unchanged; goal_done=false.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:43Z — Global Driver released; FIOO-020 implementation child owns clean task-bound worktree
 
 This supersedes only the prior CURRENT OVERRIDE lifecycle snapshot. Preserve all earlier task, operation, selector and receipt history verbatim.
