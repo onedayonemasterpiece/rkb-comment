@@ -1,3 +1,15 @@
+## CURRENT OWNER CORRECTION — 2027-01-02 — FIOO-020 reservation is path-scoped, not a whole-task dependency
+
+This supersedes the earlier wording that required all FIOO-020 installed-runtime and two-work_id acceptance gates to pass before any FIOO-010 execution. It does not release either task's current workspace, alter FIOO-010's product acceptance, or authorize overlapping Notebook writes.
+
+- FIOO-020 work item `work_8588c74fb04618fcdfd2f696` is active and reserves exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Preserve its revision-6 worktree; do not edit or release those paths from FIOO-010.
+- This is a real one-writer constraint for those two paths, not ownership of the entire RKB repository, Main runtime, or all FIOO work. FIOO-010 must continue any proven disjoint source/test preparation and its own fresh-main workspace setup without waiting for FIOO-020 product acceptance. Do not invent work when no disjoint deliverable exists.
+- FIOO-010's final Main Notebook edit and any overlapping kernel operation remain serialized until the exact FIOO-020 work item is completed and its release is read back. The two-work_id runtime check is a control-plane capability gate only for execution routes that depend on that capability; it is not a permanent product dependency between Gemini and OpenCode.
+- FIOO-010 remains DRAFT until its own fresh-main task workspace is verified and its row exists in the canonical task index. Preserve the old dirty `handoff:src_d1a1dbfc808de43ce87d514c`; never enter, clean, reset, or re-key it. Native concurrent children must use separate native thread UUID + bound `work_id` + managed worktrees; Launcher jobs are serial queue items, not parallel workers.
+- No task status, task ownership, work-item state, provider/Kaggle action, Notebook content, or product acceptance changes are implied by this clarification.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T09:12Z — FIOO-010 remains DRAFT until an exact-main task workspace exists
 
 This supersedes lower/historical statements that FIOO-010 is currently READY or that the only remaining hold is a live Global Driver claim. It changes no Gemini/Gemma caller contract, admission policy, source scope, or product acceptance criterion.
