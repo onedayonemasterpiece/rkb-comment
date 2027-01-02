@@ -2455,3 +2455,31 @@ The current review instruction for this window says H1's post-change evaluation 
 - **Falsifiable next observation:** in later naturally occurring exact-related records, capture distinct scheduled cycle identity, created/claimed timestamps, status transitions, any sent/model-start time, model finish, and explicit error note. A repeated expiry/needs_review pattern across at least two genuinely distinct scheduled cycles with no model start would strengthen a platform-delivery hypothesis; normal send/start transitions would support a transient queue/UI explanation. Do not poll these already-observed rows, retry uncertain sends, or create a new worker/queue/timer.
 - **Intervention decision: TEST.** Leave rkb-comments-tasks.goal_prompt unchanged. The issue is at the delivery boundary before model execution, and the existing prompt cannot correct a model that was never started. Keep this signal separate from H1/H2 and from SIG-018 closeout attribution.
 
+
+
+## 2027-01-02T08:53Z — SIG-018 additional three terminal windows; SIG-020 mixed delivery exposure
+
+### SIG-018 — permitted-surface attribution recurrence
+
+**Status:** suspected evidence-closeout / attribution signal; cause unresolved. No executor-prompt edit.
+
+- Three additional exact-related Launcher jobs reached `sent / model_status=done / execution=done` with exact model start/finish boundaries: `29f6d08c-6b4b-4bd1-bd4d-f626851dc49b` (08:20:05.325Z–08:29:14.476Z; 549,151 ms model work), `99e2c5a4-0867-4b73-a7c0-006511a164e9` (08:29:05.396Z–08:33:25.691Z; 260,295 ms), and `db95641c-7ec4-459d-8674-42366f8727ff` (08:46:44.663Z–08:51:50.867Z; 306,204 ms).
+- The authorized incremental read of `C0C8RT9JB2P / 1798468236.395289` after watermark `1798827683.931469` returned only the root, with `has_more=false`, empty cursor and unchanged read marker. None of the three exact job IDs appears in current-main `IMPLEMENTATION_TASKS.md` blob `10491ffd552b1ef889c91b0fb1a1248a6510d4fc` (HEAD `4e1e4bf56117e2f57355e334a527fe7e4a07b334`).
+- No task ID, task-specific claim/result, changed artifact, test, operation receipt or canonical readback is attributable in the permitted sources. All three are UNVERIFIED; they are not presumed to have done no work. The exact delivery cause remains UNKNOWN among execution-side result omission, Slack routing/delivery or dynamic-root divergence, and the review's pinned evidence-surface boundary.
+- Prior attribution was 55/80; three additional terminal exact-related rows add three denominator entries and no attributable outcomes: **55/83**. This is a permitted-source coverage measure, not proof of an instruction violation or safety incident. The executor prompt already requires a task-specific RESULT/HANDOFF; no deterministic missing instruction is established.
+- The current main task graph changed materially from prior HEAD `d8c9591bd2394949ead1f3df70183da889e775c2` (22 commits ahead, 0 behind), but no causal link from these three jobs to those commits is supported.
+
+### SIG-020 — Launcher pre-model-start delivery reliability
+
+**Status:** suspected mixed delivery-reliability signal; partially recovered in the new sample, not resolved and not confirmed systemic. No executor-prompt edit.
+
+- The earlier 2027-01-02T08:16Z snapshot had 0/8 exact-related jobs at model start. The next 180-minute snapshot observed 2027-01-02T08:52:00.839Z and contained 9 exact-related rows: 3 sent/model-started/model-finished; 3 expired/not_started; 2 needs_review/unknown with unconfirmed-send/no-current-window notes; and 1 claimed/not_started.
+- The three successfully delivered jobs are the exact IDs and model-work durations listed above. Remaining pre-start rows: `5a2faeae-615b-4b44-882b-c2567e988c37`, `365fa355-6fa2-4947-870f-7859028e637a`, and `b8e127ae-cbc5-4b1a-8821-37c7d1dbad23` expired; `a4c4f8df-f52d-414c-9b04-065e934d71e3` and `f6ee0299-65e0-48c0-b609-c95607b8cc97` remained needs_review; `9f9fb140-3823-4a79-aa47-7695e45a72b8` was still claimed/not_started at the snapshot.
+- These 9 records cover four distinct `scheduled_at` values and are not nine independent recurrence cycles. The mixed sample supports partial delivery recovery after the prior no-start sample; it does not establish a stable success rate, cause, or full recovery. Whether either needs_review send was delivered remains UNKNOWN. Do not retry/poll uncertain jobs.
+- The failure boundary is before/around message delivery and model activation; successful model windows still lack permitted task-result readback. This is distinct from task selection/decomposition, H1 runtime-wait behavior, H2 candidate valuation, or SIG-018 result attribution. Continue TEST only with naturally occurring distinct scheduled cycles and exact created/claimed/sent/model-start/finish transitions. No new worker, queue, retry loop, timer or service.
+
+### H1 / ORG-001 and H2 / ORG-002 — no evaluation transition
+
+- H1 remains source-conflicted: the current supplied review instruction says PENDING, while the saved issue ledger says APPLIED / RETAINED 3/3. These three un-attributed windows provide no runtime-plus-executable-sibling/pivot exposure and no counterexample. No H1 edit/reversion until the exact original exposure receipts resolve the conflict.
+- H2's initial owner-proposed assessment remains **NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE**. The three jobs contain no timestamped decision or selected/parked task candidates; qualifying paired-candidate points remain 0/3, and no new H2 decision observation is counted. Current FIOO-020/FIOO-015 owner/runtime gates explain their present non-executability but cannot be retroactively substituted for historical decision-time candidate evidence. No Pareto/value-density prompt change is supported.
+- **Intervention: TEST.** Keep `rkb-comments-tasks.goal_prompt` unchanged. The next decisive observation is a task-goal window with task-specific evidence in the authorized Slack root and canonical main readback; H2 additionally requires two materially different candidates both passing same-time ownership and immediate-executability, followed by verified dependency/downstream READY consequences.
