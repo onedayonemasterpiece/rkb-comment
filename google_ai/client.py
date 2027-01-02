@@ -3391,6 +3391,19 @@ class GoogleAIClient:
                 return value
         return None
 
+    def _build_live_sdk_client(self) -> Any:
+        key = self._get_api_key(self.default_env_var_name)
+        if not key:
+            raise ReservationError(f"API key not found: {self.default_env_var_name}")
+        sdk = self.genai_new
+        if sdk is None or not callable(getattr(sdk, "Client", None)):
+            raise ProviderError(
+                error_type="provider_sdk_unavailable",
+                error_message="google.genai Client constructor is unavailable",
+                retryable=False,
+            )
+        return sdk.Client(api_key=key)
+
     def _prompt_estimate_components(self, prompt: Any) -> tuple[str, int]:
         if isinstance(prompt, str):
             return prompt, 0
