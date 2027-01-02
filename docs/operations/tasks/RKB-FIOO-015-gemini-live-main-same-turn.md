@@ -1,3 +1,19 @@
+## CURRENT WINDOW OVERRIDE — 2027-01-02T00:45Z — fresh-main SDK helper candidate and child dispatch
+
+Recurring comments window/job `d388405b-9b24-4069-99e6-b6047c095340`; Global Driver only. Active Slack root `C0C8RT9JB2P / 1798653918.246599`; parent [TASK CLAIM RKB-FIOO-015] + [CHANGE START] `1798850136.665059`; [CHANGE RESULT] `1798850679.961699`.
+
+**Fresh-main filtered handoff:** canonical main was refreshed to `e9cb57fe0226f6940cf70c66d96cdbed2bb14b3b`. Exact saved selector `handoff:src_04967b6d2cf145864a117f4a`; patch SHA-256 `36bfc074115e4efdc01df083a76852177bec07b49f191db662d22780dbbbef35`; tracked digest `bd017921a3af1995c441c2e6df66d014b939730817fc14b3ff3b969a7b10e664`. It contains exactly two staged paths and no unstaged/untracked/conflicts: `google_ai/client.py` SHA-256 `04a503d0da1ff7ae89a59a487995464491884ad0e3f3cc380cf0fd885634e76d`, `tests/test_google_ai_live_sdk_client.py` SHA-256 `896b59ad5f48cd72c4885289159efe3d7a1e64b4483e3e92cb07b72721f987b5`. Old selector `src_9ab...` and broad backup `src_888...` remain preserved; unrelated Notebook/materializer edits are excluded. Filtered capture op `op_2cf52685f4782d039324cc3a`.
+
+**Regression:** `pytest -q tests/test_google_ai_live_sdk_client.py` on exact fresh-main handoff; job `job_f0c3f5e693c0303ee2d9430a`, operation `op_2e51d51a6342e4d61b906b1a`, exit 0, 1 passed in 0.19s. This is mock/source behavior only, not a credential-in-Main or Live-session proof.
+
+**Child implementation reservation:** request_id `rkb-fioo015-source-mainline-d388405b-20270102-r1`; Launcher job `6bf0e3b1-40c4-4685-a928-c7668bc30bd8`; initially QUEUED at `00:44:29.646Z`, then CLAIMED into local Chrome batch at `00:44:35.919Z`; execution still `not_started`, no chat id/action receipts. Registry CAS commit `926a5e7c83b1362c2a182e6361a943149a353916`, new blob `a415876cda581879f817b7f4f98ae06f10686227`; primary row status `DISPATCHED`. No further Launcher start until this exact attempt is reconciled. The child is only authorized for these two files and source-level integration/test; no Notebook/Main/Kaggle/provider/Live/DB/Dataset/VK effects.
+
+**This window made no source edits** (net 0 LOC) and made no Kaggle push/run, Live provider send, secret read, DB/Dataset/SQLite/SQL access, VK action or deployment. Main CLI readback: `KernelWorkerStatus.COMPLETE`; no active operation. Keep task `IN_PROGRESS` as product status after the child’s valid claim/accepted integration; the current execution attempt is `DISPATCHED`. Main same-turn Live caller, persistent-session function-result loop, same-run RKB passages/source locators, final decision and `interaction.completed.usage` remain unproven.
+
+**Next:** reconcile exact child delivery/task claim, integrate this two-file source change into default main, then continue Main Notebook caller assembly/run/readback in the single Main runtime. Keep overall goal_done=false.
+
+---
+
 ## CURRENT FIOO SPONSOR REVIEW — 2027-01-02T00:00:26Z — Live SDK helper candidate preserves credential boundary; Main integration remains open
 
 Reviewing window/job: `d1998f77-8b25-4021-993b-5b9aeba50006`; FIOO role claim / investigation START: active Slack `1798847700.849159`. This is a read-only source review, not a task lifecycle transition or product acceptance.
