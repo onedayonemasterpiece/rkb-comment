@@ -1,3 +1,27 @@
+## CURRENT RESULT OVERRIDE — 2027-01-02T13:24Z — RKB-scoped bridge reader is not registered
+
+This supersedes only the assumption in the 13:03Z result that the loaded bridge identity may be obtained through an already-supported RKB-project host-probe route. It does not change FIOO-020's acceptance contract, release its original work item, or authorize a new host/runtime service, a sibling-project read, or a service restart.
+
+**Exact current-main and task ownership**
+- Canonical repository: `onedayonemasterpiece/rkb-comment@main`; main HEAD at this check: `9d6a7a166020e3fe4c0717676611fbf4a104ac2d`.
+- Registry blob before this evidence update: `3b1fab887c2f56a2092d634f2d536ee1c642bb5b`; FIOO-020 packet blob before update: `8d5c89669c576f7be67f3754f07c51053729c5a4`.
+- Active Slack root: `C0C8RT9JB2P / 1798653918.246599`. This window's bounded read-only FIOO-020 claim is Slack `1798896231.190129`.
+- Original RKB work item `work_8588c74fb04618fcdfd2f696` remains active at revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; its only reserved paths remain `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. No release or takeover is inferred from the prior FIOO role release.
+
+**New RKB-project-scoped read evidence**
+- At `2027-01-02T13:23:13.149427Z`, `host_probe(project="rkb-comment", kind="runtime_file", file="bridge")` returned `status=denied`, error type `target_denied`, exact message `runtime file is not registered`. The project binding resolved to `rkb-comment`; no file bytes or module identity were returned.
+- At `2027-01-02T13:24:00.242900Z`, `host_probe(project="rkb-comment", kind="service_list", scope="all", pattern="mcp_tunnel", limit=50)` returned `status=ok`, `complete=true`, `truncated=false`, `services=[]`, `count=0`. Thus this project-scoped service query exposes no registered `mcp_tunnel` service.
+- Together these results do **not** prove which bridge module is loaded. They prove that the attempted registered-file route is not available under this RKB project selector and that the scoped service query found no `mcp_tunnel` service. The authoritative loaded module version/SHA remains **UNKNOWN**.
+
+**Disposition and boundaries**
+- Keep `RKB-FIOO-020=BLOCKED` and downstream `RKB-FIOO-015=BLOCKED`. The required loaded-process identity cannot be established through the supported RKB-scoped reads demonstrated here. Do not query another project's runtime, inspect host process memory/paths through an alternate scope, register a new service, restart/reload, or bypass the project binding.
+- Preserve the same active work item and its two exact reserved paths. Do not create a replacement work item, enter that worktree, edit the Notebook/history test, or start a Main kernel operation.
+- The independent concurrency pair and validator readiness remain PASS from the earlier exact receipts; they were not repeated. The one previously authorized restart `op_3a582a37dcf7736e7d5b1d7e` remains historical and must not be repeated.
+- This window changed no RKB source, tests, Notebook, runtime, PR, task status, work item or workspace. Tests=0; Kaggle push/run/cancel=0; provider/secret/controller calls=0; SQL/DB/Dataset/SQLite writes=0; VK writes=0; cleanup/deployment=0.
+- Reactivation condition: an already-authorized, RKB-project-scoped read route must become available and return authoritative loaded bridge module identity/readiness. Only then resume the **same** work item for its existing two-file scope, verify its exact task acceptance, and explicitly release it. A new route or service in the shared control-plane repository is outside this RKB-only task lane and is not authorized by this result.
+
+---
+
 ## CURRENT RESULT OVERRIDE — 2027-01-02T13:03Z — concurrent work-ID isolation and validator PASS; loaded bridge identity UNKNOWN
 
 This supersedes only the stale claims below that genuine two-work-ID concurrency or validator readiness remain unproven. It does not mark FIOO-020 DONE, release its original RKB work item, or authorize a service restart/reload or Main Notebook operation.
