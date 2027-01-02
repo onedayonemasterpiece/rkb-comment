@@ -11726,3 +11726,28 @@ Owner contacts: 0. Planner did not write product source, Notebook, tests, provid
 
 **Outcome / accounting.** `EVIDENCE_ADVANCE`. Statuses: RKB-FIOO-020 BLOCKED; RKB-FIOO-015 BLOCKED; RKB-MAIN-010 IN_PROGRESS; RKB-MAIN-008 VERIFY. Owner contacts 0. Candidate / dispatched / started / completed / productive implementation children = 0 / 0 / 0 / 0 / 0. No product implementation, no Notebook/PG/DB/Dataset/Kaggle/provider/VK action, no owner escalation, duplicate writer, destructive worktree cleanup, side-effect replay or false acceptance. Next: after job 211 is terminal, perform the registered tunnel restart, verify loaded PR #204 runtime, complete post-restart concurrent two-work_id route/receipt proof, then resume and explicitly release the original FIOO-020 RKB work item before FIOO-015 Main Live acceptance. One-time VK go-live remains unsatisfied; Goal Memory MCP handover not accepted; `goal_done=false`.
 
+
+
+## 2027-01-02T10:13Z — FIOO-020 exact A/B project binding and live tunnel state
+
+Window/job: `798e45cd-79c7-4960-82e9-b1b500476000`; lane `rkb-comments/comments/10m`; active Slack root `C0C8RT9JB2P / 1798653918.246599`. FIOO-only takeover `1798883985.859799`; substantive heartbeat `1798884917.299869`. Four-role state at takeover: Global Driver explicitly released `1798883702.033809`; PG Steward released `1798881749.249829`; FQO released `1798880893.758119`; only FIOO was taken.
+
+**A/B work IDs are cross-project shared-tool IDs, not RKB IDs.**
+- Direct Ops `recovery_snapshot` for `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` under project `rkb-comment` both returned denied `workspace_drift`: the work belongs to another physical checkout.
+- Under project `codex-devcoveer-mcp`, the same exact records returned `project=codex-devcoveer-mcp`, cwd `/home/dev/projects/codex-devcoveer-mcp`, and distinct managed directories:
+  - A: `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_8ff1a415a3b83e17ddb7f907`.
+  - B: `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_4cfab666a8089f34d425f652`.
+- Treat as an expected project boundary; never invoke these work IDs through `rkb-comment`.
+- B focused run `op_62cc9eccc14023f5725f076e` was read via `operation_get`: `outcome_unknown/timeout`, trusted subprocess timed out; key `parallel-worktree-routing-focused-gateway-test-b-20270102` must not be replayed. The existing B smoke file was subsequently deleted by successful operation `op_22ea902c9f4474afeb41ea20`. Prior A/B work was sequential, not concurrent.
+- Independent parallel-validation work item `work_dbcb73a9c74152638932b35e` remains separately owned/active, revision 1, exact managed path `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_dbcb73a9c74152638932b35e`; job-start operation `op_34ce53755069ba69013d7c0b` created `job_9ec18bdd8e141e2c7075978a` with initial status `running`. Do not duplicate or enter it. A job-status read without that task's bound work context was denied `job_denied: direct job belongs to another project/worktree`; no terminal result is inferred.
+
+**Fresh host readback (2027-01-02T10:13:39Z).**
+- Registered user service `codex-devserver-tunnel.service` / alias `mcp_tunnel`: active/running, PID `4096725`, NRestarts=0, start timestamp `2027-01-02 09:10:12 UTC`.
+- Installed manifest remains version `3.39.0-native-thread-links`, 27 tools, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`.
+- Shared PR #204 merged `2027-01-02T09:44:01Z` as `d23daa9a6a68d118a75c33afd190b2cfb233cceb`; installed module on disk via job `job_3b7ca997b2cb7e31dfb065cf` / operation `op_e109c7dfee8c0fefc43caae8`, SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`. The active service process predates the merge; no evidence proves the running tunnel has loaded PR #204.
+- Exact external Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` queried through Launcher `chatgpt_task_status` returned `Job not found`. This is not terminal proof. The registered service was not restarted.
+
+**Disposition.**
+- FIOO-020 remains BLOCKED; registry row unchanged (no lifecycle transition or product acceptance). Original RKB work item `work_8588c74fb04618fcdfd2f696` revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` remains untouched; no Main Notebook/history-test edit, provider/Kaggle/DB/Dataset/SQLite/SQL/VK operation, retry or worktree cleanup.
+- Next: obtain terminal proof for the exact Mayak job through its registered route; only then use registered `mcp_tunnel` restart and verify loaded module/manifest identity. Do not duplicate the active `work_dbcb...` concurrent validator and do not replay `op_62cc...`. After routing acceptance, resume/release only the original RKB FIOO-020 work item; only then proceed to dependent FIOO-015 Main Live acceptance.
+- Evidence also appended to FIOO-020 packet (commit `f824e4dd31863a558d1b3e8d0da7f17e8d6408f1`, blob `af40fc9df2ae033c1351f3b53eebd372cd76fae8`). `goal_done=false`.
