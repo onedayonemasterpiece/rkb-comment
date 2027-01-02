@@ -1,9 +1,10 @@
 import ast
+import asyncio
 import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Mapping
+from typing import Any, Callable, Mapping, Sequence
 
 
 TARGET_OWNER_ID = -128773382
@@ -218,3 +219,121 @@ def test_main_captures_original_35_post_page_before_prefilter_and_accounts_dispo
         })
     assert "audit_page=record_wall_page_audit" in runner
     assert "audit_post=record_post_audit" in runner
+
+def test_wall_source_selection_receipt_records_ordered_outcomes_and_exports_safely():
+    root = Path(__file__).parents[1]
+    notebook = json.loads(
+        (root / "notebooks/main/rkb-vk-comments-monitor.ipynb").read_text(encoding="utf-8")
+    )
+    cells = [_cell_source(cell) for cell in notebook["cells"]]
+    module_source = _embedded_vk_source(cells[1])
+    runner = cells[6]
+    assert 'triage_audit_rows["wall_source_selection"] = result["wall_source_selection"]' in runner
+    exporter = cells[7]
+    assert "triage_audit_path.write_text(" in exporter
+    assert "sanitize_triage_audit_payload(triage_audit_rows)" in exporter
+
+    namespace = {
+        "Any": Any, "Callable": Callable, "Mapping": Mapping, "Sequence": Sequence,
+        "VKReader": object, "Portfolio": object,
+        "RATE_LIMIT_ERRORS": {6, 9, 429}, "PRIVACY_ERRORS": {7, 15, 18, 30, 203},
+    }
+    module_tree = ast.parse(module_source)
+    for class_name in ("VKAPIError", "VKRequestBudgetExceeded", "TriageUnavailable"):
+        node = next(
+            item for item in module_tree.body
+            if isinstance(item, ast.ClassDef) and item.name == class_name
+        )
+        exec(compile(ast.Module(body=[node], type_ignores=[]), f"<{class_name}>", "exec"), namespace)
+
+    sources = [
+        {"owner_id": -101, "kind": "community"},
+        {"owner_id": 202, "kind": "profile"},
+        {"owner_id": -303, "kind": "community"},
+    ]
+    attempted = []
+
+    class Cursor:
+        def fetchall(self):
+            return []
+
+        def fetchone(self):
+            return (0,)
+
+    class Database:
+        def execute(self, *_args):
+            return Cursor()
+
+    class Store:
+        db = Database()
+
+        def start_run(self, _run_id):
+            pass
+
+        def reconcile_noncompliant_pending_candidates(self):
+            return {"count": 0}
+
+        def sources(self, _limit):
+            return sources
+
+        def discovery_state(self, _owner_id, _relation):
+            return {"complete": True, "blocked": False}
+
+        def get_meta(self, _key):
+            return "subscriptions"
+
+        def pending_profiles(self, _limit):
+            return []
+
+        def enqueue_candidates(self, _limit):
+            return 0
+
+        def list_pending_candidates(self, _limit):
+            return []
+
+        def profile_review_queue(self, _limit):
+            return []
+
+        def finish_run(self, *_args):
+            pass
+
+    async def fake_collect_wall(_reader, _store, source, **_kwargs):
+        attempted.append(source["owner_id"])
+        if source["owner_id"] == -101:
+            return {"pages": 1}
+        if source["owner_id"] == 202:
+            raise namespace["VKAPIError"]("wall.get", 6, "RAW_WALL_ERROR_MUST_NOT_LEAK")
+        raise AssertionError("source after rate stop must not be attempted")
+
+    namespace["collect_wall"] = fake_collect_wall
+    run_cycle, _ = _load_function(module_source, "run_preview_cycle", namespace)
+    reader = type("Reader", (), {"request_count": 0, "rate_limited": False})()
+    result = asyncio.run(run_cycle(
+        reader, Store(), RUN_ID, wall_sources=3, wall_pages=1,
+        discovery_pages=0, profile_samples=0,
+        triage_post=lambda *_args: {}, triage_source=lambda *_args: {},
+    ))
+    assert attempted == [-101, 202]
+    audit = {
+        "schema_version": 3, "run_id": RUN_ID, "posts": [], "source_samples": [],
+        "wall_source_selection": result["wall_source_selection"],
+    }
+    assert audit["wall_source_selection"] == [
+        {
+            "selection_position": 0, "owner_id": -101, "source_kind": "community",
+            "outcome": "page_returned", "page_count": 1,
+        },
+        {
+            "selection_position": 1, "owner_id": 202, "source_kind": "profile",
+            "outcome": "budget_rate_stop", "vk_error_code": 6,
+        },
+        {
+            "selection_position": 2, "owner_id": -303, "source_kind": "community",
+            "outcome": "not_attempted",
+        },
+    ]
+
+    sanitize, _ = _load_function(exporter, "sanitize_triage_audit_payload", namespace)
+    exported = json.loads(json.dumps(sanitize(audit), ensure_ascii=False))
+    assert exported["wall_source_selection"] == audit["wall_source_selection"]
+    assert "RAW_WALL_ERROR_MUST_NOT_LEAK" not in json.dumps(exported, ensure_ascii=False)
