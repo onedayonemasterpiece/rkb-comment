@@ -1,3 +1,29 @@
+## CURRENT OVERRIDE — 2027-01-02T15:05Z — missing check-run is an in-scope CI implementation, not an owner wait
+
+**Selection:** Class A — IMPLEMENT NOW. The report implementation and distinguishing offline test are already complete in the preserved PR candidate; the only current code/merge gate is the absence of a real check-run. This window establishes a minimal repository-owned producer for that check instead of waiting for an owner to supply a check manually.
+
+**Exact current evidence**
+- Canonical `main`: `88dd5de336339692fd4c19c7333e9322e7dea8c8`.
+- Existing PR #28 remains open on `chatgpt/rkb-metric003-owner-funnel-d7f4b84`, exact head `c9c1c47eec346222121f1be764dcca1003aea22b`; its only product paths are the Notebook caller and the focused regression.
+- Fresh `get_commit_combined_status` on that head returned `statuses=[]`; `fetch_commit_workflow_runs(event="push")` returned `workflow_runs=[]`. The current `.github/workflows` path returns 404. The `main` branch metadata is `protected=false`, with classic required statuses disabled and no configured contexts. The earlier exact normal merge attempt was denied `checks_missing`; do not fabricate a status or bypass the guard.
+- The exact focused test on the existing PR head already passed: `pytest -q tests/test_rkb_pipeline_funnel_report.py` — 2 passed / 0.38s. The test and helper imports use only the Python standard library plus pytest; no project install or secrets are needed.
+
+**Minimal implementation scope for this continuation**
+- Add only `.github/workflows/rkb-metric003-funnel.yml` to the existing task-owned feature branch. Trigger on pushes to `chatgpt/**` and pull requests targeting `main`; grant only `contents: read`; use GitHub-hosted Ubuntu, Python 3.13, install pytest, and run exactly `python -m pytest -q tests/test_rkb_pipeline_funnel_report.py`.
+- Keep the existing Notebook and test patch unchanged. Reuse PR #28 and update its branch with a new commit so the workflow's push-triggered run emits a real check on the new exact head. Preserve the old handoff `src_121d887ecd0dcb3d89c28361`; create a new attempt-keyed Source Handoff using stable task ID `RKB-METRIC-003` and a unique workspace key. The previous patch is worth carrying forward; do not enter or rewrite the predecessor workspace.
+- Line budget: at most 24 new workflow lines; zero additional production Notebook lines; zero test-file changes.
+- Distinguishing acceptance: on the exact updated PR #28 head, a real GitHub Actions push run completes successfully with the named funnel regression check and the focused pytest command passes. Then re-read exact PR head/checks and use the normal guarded merge only if GitHub permits it. If Actions is disabled or the real check cannot run, preserve the exact provider/API denial and do not bypass the merge guard.
+
+**Explicit non-goals:** no changes to report logic, Notebook cells, helper, existing test or metrics semantics; no Kaggle push/run, provider calls, DB/Dataset/SQLite/SQL, VK action, secrets, branch-protection change, fake status, merge bypass, deployment, additional workflows, full-suite expansion, queues, controllers, retries, timers, polling or new recovery machinery. Do not enter FIOO-020's physical workspace or handoff. Runtime same-run report/receipt/audit/checkpoint readback remains outstanding after code integration.
+
+**Devserver-simplicity pre-PR self-check**
+| added element | concrete failure it handles (observed) | existing mechanism checked and why it is not enough | kept / deleted |
+|---|---|---|---|
+| One push/PR workflow running the exact funnel regression | PR #28 head has zero check-runs, zero combined statuses and zero workflow runs; the normal merge guard returned `checks_missing` | `.github/workflows` does not exist; a local pytest pass validates code but cannot publish a GitHub check-run | Keep this one read-only, least-privilege regression workflow; add no other automation |
+
+Report the exact workflow diff/commit, the exact new PR head, run and check-run IDs/status, exact pytest result, whether PR #28 merged, and the post-merge main SHA. The owner-visible result is the actual green check attached to the report PR, not a local test claim.
+
+---
 CURRENT EXECUTION — 2027-01-02 — Notebook integration implemented; final exact-head tests pass; PR #28 awaiting CI
 
 - Canonical `main` at latest lifecycle evidence read: `2a2fcdbc586082d387a05a1a32ef6971403fbdb9`. The current `main` advanced beyond the feature base only in documentation; its latest intervening commit added the independent task-dispatcher incident record. No overlap with this task's Notebook/test diff was observed.
@@ -36,7 +62,7 @@ This supersedes only the old `single Main Notebook writer` / `serialize behind F
 **Task ID:** `RKB-METRIC-003`  
 **Problem Key:** `metrics.owner-visible.full-funnel-health-report`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `BLOCKED` — Notebook caller and offline integration regression are implemented in PR #28 at exact HEAD `c9c1c47eec346222121f1be764dcca1003aea22b`; focused tests pass. Repository merge guard requires a real GitHub check-run on that exact PR head, but no workflow/check-run is currently available. Same-run Kaggle/Main output readback also remains a separate later acceptance step.  
+**Status:** `READY` — the Notebook caller and offline integration regression are implemented in PR #28 at exact HEAD `c9c1c47eec346222121f1be764dcca1003aea22b`. The merge guard's `checks_missing` result is now treated as an in-scope technical prerequisite: add the smallest repository-owned GitHub Actions workflow on this task's branch to run the existing focused regression and produce a genuine check-run. Same-run Kaggle/Main output readback remains a separate later acceptance step.
 **Role sponsor:** Global Driver; FQO reviews denominator/quality semantics.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **Target:** Main Kaggle kernel `154177798`; use existing `run-receipt.json`, `triage-audit.json`, run history, outbox and checkpoint metadata.
