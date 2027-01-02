@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-02T01:06Z — FIOO-015 dispatch trace cross-linked and read back
+
+Supersedes only the 01:05Z bookkeeping state; it preserves all task/role ownership and acceptance boundaries recorded below.
+
+- Current main after packet, registry, Handoff and Worklog append commits is `99662074a5ba19ac2311c5f039850f36225d1ff5`. Registry blob `69d5139923253020b415453c5c6e2ca9b826951b`; RKB-FIOO-015 row remains `DISPATCHED`. Packet blob `9b70a6502639da2fcb41daca4d7fc0bd6cf2ef4e` contains the exact child delivery record. Append-only Worklog blob `e396bb3004c0f5746d2418e42e33a3f71974e732`, commit `bd225a1ad2be0bfae39d679030efd13c68824ee3`; readback proved old prefix preservation and exact appended trace.
+- Durable parent `[TASK RESULT / HANDOFF]` is in the existing Slack root at `1798851994.771329`; parent task claim is `1798851793.749169`. This task lane owns no product role.
+- Exact child request `rkb-fioo015-pr-integrate-20270102T0103Z-8809c3ca-r2`, Launcher job `70a28f2d-ec84-4491-a857-fa6b6a266349`, status only `queued / execution=not_started` at `2027-01-02T01:04:29.334Z`, device Mayak/desktop, chat_id null, no action/server receipts. Child task claim / CHANGE START not yet confirmed. Preserve DISPATCHED; no duplicate, no repeated polling.
+- The existing `handoff:src_04967b6d2cf145864a117f4a` remains inactive with complete process scan and two unique source/test files; cleanupSafe=false. It is disjoint from FQO's Main Notebook handoff.
+- FQO still holds its own role at latest visible claim/heartbeat `1798851268.087569` / `1798851658.771179`; its separate EXP-008 child job is `b81e1cd4-d67e-4627-a6c7-0c36d6229c62`, request `rkb-exp008-wall-source-receipt-20270102-0059Z-9b1432c3-r1`, last state queued; preserve its separate selector and do not enter it. Global Driver, FIOO and PG Steward last explicit releases remain `1798850851.058769`, `1798850877.656779` and `1798850061.724199` respectively; re-read active root to determine current liveness.
+- Next task-lane window: fetch the canonical no-ref registry and current override, read the active Slack root, then use at most one exact Launcher status read for job `70a28f2d-ec84-4491-a857-fa6b6a266349`. Do not duplicate if queued/claimed/sent. Keep DISPATCHED until model start and the implementation child's task-specific claim/CHANGE START are confirmed; only then set IN_PROGRESS. No code/test/PR/Main/Kaggle/provider/runtime acceptance is claimed by this parent window.
+- Overall RKB Comments product outcome remains incomplete; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T01:05Z — independent FIOO-015 source PR child queued
 
 Recurring task-lane window/job: 8809c3ca-3d74-4e83-995b-47e5df82d81b; persistent goal/lane rkb-comments-tasks / tasks; goal_done=false. Canonical repository: onedayonemasterpiece/rkb-comment@main. Active Slack root: C0C8RT9JB2P / 1798653918.246599.
