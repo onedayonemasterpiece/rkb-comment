@@ -1,3 +1,21 @@
+## CURRENT CLASS-C RESULT — 2027-01-02T14:54Z — correct relative reader confirmed; Notebook diff remains truncated
+
+Task-lane window/job `67c8445f-d789-4353-b906-343acc3b45fc`; task claim Slack `1798901669.800589`; canonical root `C0C8RT9JB2P / 1798653918.246599`.
+
+This is a new bounded read attempt, not a repeat of the rejected absolute-path read:
+
+- Canonical `source_handoff_list` identifies `src_b45c0e8df11149bdda54e62a` as present, inactive, process scan complete, unclean with exactly two unique changes, and `cleanupSafe=false`. Preserve the exact handoff; no cleanup or modification.
+- The supported project-relative `read_text` now reaches `notebooks/main/rkb-vk-comments-monitor.ipynb`. Exact worktree file identity remains SHA-256 `8bc32695dbaf352fdb7f19d6e774e18ef1059b6fea0ebf250e3ee16949845fd1`, 668,001 bytes, base/HEAD `c9666a40e8245b720e1ec09245aee795b607f5e3`. The bounded line read reaches the large cell-1 JSON-escaped source line, but ends with `incomplete_reason=byte_limit`; no byte-offset continuation is exposed.
+- `project_probe.diff(base=<exact base>, target=WORKTREE, path=<Notebook>)` identifies the correct changed path but returns 130,355 bytes with `complete=false`, `truncated=true`, `redacted=true`. The earlier `target=HEAD` form resolves base and target to the same SHA and is not a worktree diff.
+- The same WORKTREE diff on `tests/test_rkb_main_prefilter_sequence_capture.py` is complete and unredacted: 166 added lines, zero removed, with the candidate test SHA-256 `e873348211a3221c132dd0c18dd756fb2c53be833c861d8ebe504d73c75ec3b7`. The 386-line test includes a deterministic three-source receipt case: page returned, VK rate-stop, and not-attempted; it asserts raw error text is excluded from exported audit. This is source/test review only, not a test execution.
+- Bounded content search finds the audit callback in Notebook cell 6 at lines 879/898: `record_wall_source_selection` stores `wall_source_selection_receipt` and is passed as `audit_wall_source_selection`. It does not expose the full embedded `VK_MONITOR_SOURCE` body.
+
+**Disposition:** retain `RKB-EXP-008=IN_PROGRESS`. The exact embedded-source hunk, full scope, and <=30 net nonblank production-line acceptance remain UNKNOWN because the supported diff/read responses truncate or redact the single large Notebook cell. Do not mark READY, merge, or dispatch a runtime operation from this partial review. No tests, source writes, PR changes, Kaggle/provider/DB/Dataset/SQLite/SQL/VK operations, or cleanup occurred.
+
+**Next discriminator:** use an already-authorized bounded byte-stream or in-memory parser on this exact saved handoff and exact base/current Notebook to extract the complete embedded source, compare source-level nonblank lines, and confirm the only production change is the specified source-selection receipt. Do not repeat the absolute-path read or the same capped WORKTREE diff. If no supported byte-range/parser route exists, preserve UNKNOWN and leave the attempt untouched.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T11:04Z — raw-diff reviewer released; embedded source hunk and production-line budget remain UNKNOWN
 
 This supersedes only the prior instruction to await the raw-diff reviewer. Candidate contents, <=30 net production-line cap, task lifecycle and Main writer ownership are unchanged.
