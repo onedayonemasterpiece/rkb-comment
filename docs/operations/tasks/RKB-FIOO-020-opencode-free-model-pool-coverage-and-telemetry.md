@@ -1,3 +1,15 @@
+## CURRENT OVERRIDE — 2027-01-02T04:08Z — same native work_id restored; continuation queued
+
+This supersedes the earlier 03:31Z path-identity blocker and the 02:44Z child lifecycle snapshot. No new worktree or task is created.
+
+- Same task/work identity: `work_8588c74fb04618fcdfd2f696`, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, original HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`.
+- Read-only recovery established that the Git-listed `.local` spelling and managed `.codex` path resolve to the same exact branch/HEAD. Task-bound managed status op `op_6afc8a20f5ce2b19ad0da975` returned active/clean; complete worktree_compare on the registered `.codex` path at `2027-01-02T03:58:13.034218Z` returned 130 files, all `same_as_target`; current Main Notebook blob is `0d8213027c959ade7d418bfd50beb0c1b89df5b8`. No adopt/create/finish/migrate or replacement was used. The earlier path-identity mismatch is resolved; preserve the same work_id and physical worktree.
+- Revision-checked `work_checkpoint` advanced revision 5→6, `waiting`→`active`, `blockers=[]`, `waiting.kind=none`; all four product acceptance criteria remain unverified.
+- Same-work continuation is queued: Launcher job `731db1a9-41ff-498d-8bf2-b4cc2e49432a`, request `rkb-fioo020-resume-same-work-20270102T0400Z-r1`, chat `6b38728b-203c-83eb-b007-ec56b45a22fe`, created `2027-01-02T04:00:26.336Z`, `QUEUED / execution=not_started`. No resumed child TASK CLAIM + CHANGE START yet. The registry must remain DISPATCHED until that child-authored claim/start, then IN_PROGRESS.
+- The previous implementation child released BLOCKED without source edits; do not treat the queued continuation as consumed. Do not poll/resend while queued and do not start a duplicate child.
+- Exclusive scope remains `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Next child action: fetch latest no-ref main, compare this exact worktree, then make only the compatible two-file changes; run offline SQLite/fake-subprocess regression and record exact diff/SHA. One selected model per distinct post; no same-post retry/fan-out; no Main run, provider, Kaggle, production DB/Dataset/SQLite, SQL or VK action.
+- This same Main Notebook resource remains reserved by FIOO-020; FIOO-015 must not start a competing Notebook writer.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:44Z — implementation child claimed; task IN_PROGRESS
 
 This supersedes only earlier Launcher/claim lifecycle paragraphs. It does not weaken acceptance or alter the two-file scope.
