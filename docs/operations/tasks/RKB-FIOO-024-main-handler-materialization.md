@@ -1,9 +1,19 @@
+## CURRENT ATTEMPT — 2027-01-02T16:14Z — same task attempt started
+
+- Stable task: `RKB-FIOO-024`; CAS request: `rkb-fioo024-materialization-20270102-481175c9-r1`.
+- Launcher job `b79aff75-1838-4297-8d25-b182b7ef9d7c`; exact status read: `sent`, `model_status=started`, `execution=started`; chat `6b392220-8df0-83eb-a44e-8c5716ca0b8f`; claimed `2027-01-02T16:12:45.999Z`; model started `2027-01-02T16:13:33.832Z`.
+- Task claim Slack `1798906277.836199`; Source Handoff `src_725a14ea1121c75960caf6e3`; workspace key `RKB-FIOO-024/20270102-481175c9-r1`; stage operation `op_a33f5c5380c27dfd583f1496`; original base `481175c9464638be49fde17d0e95d3315bf15665`.
+- Canonical main subsequently advanced through FIOO-023 PR #30 merge to `be8bd474e08817e493cb8a4681dff72b0365ea5c), and lifecycle records have since advanced it further. Before any edit, refresh the exact current default-branch SHA; preserve the predecessor. Use a same-task linked fresh workspace if replacing the old base is cheaper than migration. Do not duplicate the active chat/job or enter another task's checkout.
+- No source diff, test, PR or runtime acceptance is claimed by this dispatcher. Required next executor action remains the regression-first sequence below.
+
+---
+
 # RKB-FIOO-024 — Refresh the embedded Main Gemini/Gemma handler materialization
 
 - **Task ID:** `RKB-FIOO-024`
 - **Problem Key:** `inference.gemini.main-notebook-handler-materialization-stale-pin`
 - **Type / priority:** `SUPPORTING_CODE / P0`
-- **Status:** READY — isolated source/test prerequisite; no Main runtime effect.
+- **Status:** IN_PROGRESS — exact ChatGPT Launcher attempt sent and model started; source/test acceptance pending.
 - **Role sponsor:** FIOO.
 - **Dependencies:** none for this narrow materializer correction. It is an independent prerequisite consumed by RKB-FIOO-010; it does not own or duplicate FIOO-023's async callback work.
 - **Downstream consumer:** RKB-FIOO-010 (standard Gemini Main same-turn caller); FIOO-011 may consume the refreshed handler through the same Main bundle later.
