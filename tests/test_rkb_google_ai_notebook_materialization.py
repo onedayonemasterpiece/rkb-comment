@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "notebooks" / "main" / "rkb-vk-comments-monitor.ipynb"
 EXPECTED_PINS = {
     "scripts/production/rkb_googleai_rkb_cli_tool_turn.py": (
-        "7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae",
+        "b39768f18f1a3497f56b575e0e8467fc31fe085e",
         ("rkb_googleai_rkb_cli_tool_turn.py", "scripts/production/rkb_googleai_rkb_cli_tool_turn.py"),
     ),
     "scripts/production/rkb_gemini_live_rkb_cli_screening.py": (
@@ -293,6 +293,7 @@ class RkbGoogleAiNotebookMaterializationTests(unittest.TestCase):
                         self.assertTrue(target.is_relative_to(workdir))
 
                 flat_helper = importlib.import_module("rkb_googleai_rkb_cli_tool_turn")
+                self.assertTrue(hasattr(flat_helper, "rkb_googleai_rkb_cli_screening_turn"))
                 package_helper = importlib.import_module("scripts.production.rkb_googleai_rkb_cli_tool_turn")
                 live_handler = importlib.import_module("scripts.production.rkb_gemini_live_rkb_cli_screening")
                 self.assertIs(live_handler.cli, package_helper)
