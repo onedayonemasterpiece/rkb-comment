@@ -1,3 +1,11 @@
+## CURRENT OWNER CORRECTION — 2027-01-02 — Launcher-only implementation dispatch; no native Codex/OpenCode development agents
+
+This supersedes only historical packet notes recommending a native DevCoveer/OpenCode worktree or executor. RKB product implementation, source changes, tests and reviews must be performed in ChatGPT conversations created by `chatgpt_start`. Queue several distinct tasks by calling `chatgpt_start` once per task, sequentially, with unique `request_id` and each task's stable Source Handoff. Do not wait between submissions; Chrome stores up to 16 fetched jobs in its durable local stack and executes them serially. Do not create a special "parallel" task category or impose a three-job cap. Do not use native DevCoveer `start_task`/`continue_task`, Codex or OpenCode as development agents. OpenCode is production inference only inside Kaggle.
+
+The source-side helper/test from PR #25 is already merged. The remaining FIOO-010 delivery is only the Main Notebook invocation and same-run acceptance. Its overlap with FIOO-020's exact Main Notebook reservation still prevents that one file write, but does not block disjoint source/test/helper work or the Launcher queue itself. Do not reuse the historical native worktree route.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T12:52Z — managed_worktree(create) already creates from the verified fresh origin default branch
 
 This supersedes only the lower/historical conclusions in this packet that no existing exact-current-main physical worktree creator is exposed, or that `managed_worktree(mode=create)` bases a new worktree on the local canonical checkout HEAD. It does not release or alter any existing work item or product resource reservation.
