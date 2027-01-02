@@ -7759,4 +7759,4 @@ Keep `rkb-comments-tasks.goal_prompt` and Goal metadata unchanged. Continue exac
 ### Persistence
 
 - Issue ledger append was fetched back and compared byte-for-byte before this worklog append: `verified=true`; blob `754682723237da40e799b4cc3e5c5ba5aeef6c61`; commit `577bb8ca6edf9e700eb3dd35418beeb704f33a4c`.
-- The append-only worklog update is this final review-file write. Record its blob SHA and commit SHA after immediate fetch-back. Review Goal completion remains false; task executor Goal remains enabled.
+- The append-only worklog was fetched back byte-for-byte after update; final blob/commit identities are reported in the review-window completion receipt. Review Goal completion remains false; task executor Goal remains enabled.
