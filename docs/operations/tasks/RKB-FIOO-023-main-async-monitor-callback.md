@@ -1,9 +1,20 @@
+## ACCEPTED IMPLEMENTATION — 2027-01-02T16:16:50Z — PR #30 merged
+
+- Tested PR head: `c3887bcd8bfa2f39ac0796669aa086a593ca7fc0`; normal merge commit/current main at acceptance: `be8bd474e08817e493cb8a4681dff72b0365ea5c`.
+- Exact changed paths: `notebooks/main/rkb-vk-comments-monitor.ipynb`, `tests/test_rkb_main_source_triage_provider_rate_limit.py`, `tests/test_rkb_main_async_monitor_callback.py`.
+- Focused command: `pytest -q tests/test_rkb_main_async_monitor_callback.py tests/test_rkb_main_source_triage_provider_rate_limit.py -p no:cacheprovider`; result: 8 passed in 1.85s on the exact tested head.
+- Merged-main readback blobs match the tested PR: Notebook `c6c8b90fcf9fb79d52c8ef9832a3da5cb29c3c6f`; compile test `ebdc52401f5ea8c81e548617c2115550e30cf1c6`; async regression `3d48fe9e6e25674addc1451093fa86f43085dc52`.
+- Task result/attempt trace: Slack `1798906666.366819`; Source Handoff `src_8e7fc9f3cb6f993c1f3178bd`; workspace `RKB-FIOO-023/20270102-async-monitor-r1-52507147`; request `rkb-fioo023-async-monitor-20270102T1750EET-r1-9cc1d2`.
+- Runtime acceptance: NOT RUN. No Kaggle/Main operation, provider/controller call, secret read, DB/Dataset/SQLite/SQL write, or VK action. Consumer RKB-FIOO-010 remains open until FIOO-024 is independently merged and a real same-run outcome is accepted.
+
+---
+
 # RKB-FIOO-023 — Awaitable post-triage callback in the Main monitor
 
 - **Task ID:** `RKB-FIOO-023`
 - **Problem Key:** `main.monitor.async-post-triage-callback-execution`
 - **Type / priority:** `SUPPORTING_CODE / P0`
-- **Status:** READY — source-only prerequisite; no Main runtime effect.
+- **Status:** DONE — source/test implementation merged and verified on current main; Main runtime acceptance remains open.
 - **Sponsor:** FIOO; downstream integration consumer RKB-FIOO-010 (standard Gemini) and then RKB-FIOO-011 (Google Gemma).
 - **Dependencies:** none for this isolated source/test slice. It does not take over either caller task.
 - **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.
