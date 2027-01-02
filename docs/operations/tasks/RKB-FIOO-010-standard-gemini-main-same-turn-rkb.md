@@ -1,3 +1,22 @@
+## CURRENT PLANNER CONTRACT CORRECTION — 2027-01-02 — absent Main model/consumer config is not a gate
+
+The dispatched r7 child completed its supported read and stopped before editing. Launcher job `bec4ef00-8d3c-4024-a978-acbfc87bb0fc`, request `rkb-fioo010-standard-gemini-main-20270102T1925EET-r7-e11e2156`, chat `6b39388a-fc00-83eb-93b3-e4d6facd5aa2`, Source Handoff `src_5ade76922420b2c38cae120b`. Terminal state: `model_status=blocked` at `2027-01-02T17:53:37.208Z`; no source/test change, branch, PR, test, Kaggle run or provider action. Preserve all IDs and the clean predecessor handoff.
+
+**Observed facts.** The official project-scoped Kaggle CLI route (`project=rkb-comment`, profile `zigomaro`) successfully downloaded only Main's non-secret `config.json` (46,079 bytes). Bounded inspection found no standard-Gemini model field and no consumer field, including nested fields. No alternate standard-Gemini values exist in the Main Notebook source. This is a true absence in the app config, not an access denial or reason to request owner input. The existing Main callback is the missing caller, while FIOO-023 and FIOO-024 are now accepted and merged.
+
+**Technical contract correction.** Use the current RKB-owned Google client/test contract directly; do not add configuration fields or wait for an unproduced config value:
+- Standard Gemini model ID: `gemini-3.5-flash-lite`. This is already exercised by current-main `tests/test_google_ai_client_rkb.py` (blob `f1bceb2a61d5324abb15d12dc0b26669f9e7418f`: provider model resolves to `models/gemini-3.5-flash-lite`) and `tests/test_rkb_googleai_rkb_cli_tool_turn.py` (blob `3b6946fdb72c0d5013f89d3da525dde95223e51a`: same parameterized standard Gemini caller contract). Current `google_ai/client.py` (blob `1513ad564752cdcfa4d44645dce4f96bc3017ac6`) includes this exact ID in its supported lite-model chain.
+- Consumer identity: `kaggle`. The current RKB client documents its consumer as the runtime identifier (bot/kaggle/script) and the existing RKB request tests instantiate the standard Google client with `consumer="kaggle"`. Main's target is the Kaggle notebook. Pass this non-secret identity to the existing builder; it is an attribution/controller request field, not a credential or a model-availability preflight.
+- Keep the existing factory and same-turn handler. No new config surface, model alias, consumer mapping table, provider client, controller, limiter or dependency. Do not copy test-only consumer labels into production. No `account_name` override is needed; retain the existing environment default.
+
+**Admission and runtime.** The normal call goes once through `build_rkb_google_ai_client(consumer="kaggle")` and the existing shared controller. Its ordinary request result is the only send gate: ALLOW performs that exact request; DENY/LIMIT suppresses it. Do not add a price/billing proof, manual preflight, second reservation or owner approval. Code and fake-only tests proceed without a provider request. Runtime remains separate and only a normal, value-bearing Main cycle may exercise the caller; no provider send is made by this source child outside that cycle.
+
+**Decision and counterargument.** Class B contract repair followed by Class A implementation is the smallest supported path. The earlier packet statement that both values must be sourced from Main config is disproven by the completed official read. The model is selected from the current canonical client/test contract, not invented from an external catalogue; the consumer uses the client's existing Kaggle runtime identity. Counterargument: the actual Main config did not declare the model. The product already requires a standard Gemini caller, current RKB code explicitly exercises this model through the shared client, and the shared normal admission call remains authoritative. If the eventual ordinary run rejects the selected model, preserve that actual response and correct from evidence; do not probe or invent a fallback.
+
+This correction supersedes the older `Remaining config requirement` and all lower text requiring an already-configured standard-Gemini model ID or consumer field. No product scope, safety, access or paid-spend policy is changed.
+
+---
+
 ## CURRENT DEPENDENCY UPDATE — 2027-01-02 — stale embedded handler is a second independent prerequisite
 
 A fresh exact-main materializer regression review found another concrete source prerequisite, separate from the async callback prerequisite already assigned to FIOO-023:
