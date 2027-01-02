@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2027-01-02T02:42Z — final readback: child model-started, task claim still absent
+
+This supersedes only the 02:41Z registry/root snapshot. All previous continuity, role boundaries, selectors, attempt IDs, product criteria and go-live gate remain in force.
+
+- Current default-main HEAD before this prepend: 5686deebc899442c810b5bb1af3e7744250c1ede (2027-01-02T02:42:02Z); registry blob 9ac0ababeb53b86a4507f414cea305e11ee26f6b; FIOO-020 packet blob 6370d7b4935a8076482dee38a44f553e8eddba48. The unique canonical FIOO-020 row remains DISPATCHED; the legacy duplicate row remains SUPERSEDED. Registry row now carries the current canonical Problem Key as read on main; preserve concurrent task-index edits and do not overwrite unrelated rows.
+- Active root C0C8RT9JB2P / 1798653918.246599; complete read through 1798857736.024649, 753 messages, has_more=false. This includes the Planner's PLAN_ADVANCE report at 1798857736.024649. No child-specific RKB-FIOO-020 TASK CLAIM/CHANGE START has appeared after that report.
+- Exact child status remains Launcher job 8e0b4602-26bc-4413-b2f0-f550067511f9 / request rkb-fioo020-model-pool-20270102T0435EET-r1: SENT, model_status=started, execution=started, chat 6b386371-14b0-83eb-828b-60bd591ccf05; last model progress 2027-01-02T02:39:52.483Z. The job was claimed locally before delivery at 02:39:16.874Z. No later model report has been returned. Child delivery/start is proven; task-specific consumption remains UNKNOWN. Keep DISPATCHED, do not duplicate, and do not promote to IN_PROGRESS without its Slack claim + CHANGE START.
+- Global Driver job 3547174b-5443-4c56-b842-460f81edfccf remains separately assigned to read-only selector verification from Slack 1798857571.981529; no Main/selector mutation is authorized by that claim. Implementation executor remains restricted to work_id work_8588c74fb04618fcdfd2f696 and the two packet-scoped files only.
+- Main /62 is terminal; no provider, Kaggle, DB/Dataset/SQLite-production, SQL, VK, secret, Main push/run/integration or publication action has been performed by this Planner. No product implementation/test was performed here. Owner contact 0; goal_done=false.
+- Product graph unchanged; no Product Completion Plan edit. Continue from the existing child job and active thread; task consumption, feature acceptance and go-live remain unverified.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:41Z — FIOO-020 child delivered and model-started; task claim not yet evidenced
 
 This supersedes only the 02:40Z child-local-claim state. It preserves all earlier evidence, dirty selectors, attempt IDs, dependency links, acceptance criteria and one-time go-live condition.
