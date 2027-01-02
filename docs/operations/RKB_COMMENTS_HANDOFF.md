@@ -1,3 +1,43 @@
+## CURRENT OVERRIDE — 2027-01-02T03:31:43Z — Global Driver MAIN-010; FIOO-020 released BLOCKED pending same worktree restoration
+
+This supersedes only the prior top-level window/ownership snapshot. It does not alter the FIOO sponsor's task lifecycle row or any task-owned source workspace.
+
+**Canonical read pins**
+- Repo onedayonemasterpiece/rkb-comment@main; main HEAD immediately before this Handoff prepend: 612096cef5c590d2bf0a71f2d36712997a6c17c6; prior Handoff blob: 859b69891587bf2c96d114fea0f3b9a4001faa5b.
+- Registry blob: 298cbd6ca12eb2f23c128737b227770fdcad4383; MAIN-010 packet blob: 7876cf23e21ffe1190e63147a28e587c0abb6b18; FIOO-020 packet blob: 7ea805e14a85af2029b180bdae9a4bb2df68f334; Worklog append commit: 612096cef5c590d2bf0a71f2d36712997a6c17c6.
+- Active Slack root: C0C8RT9JB2P / 1798653918.246599; complete readback latest 1798860538.265369. This window/job 8692efaa-1ed1-4f84-bf1a-494e56ca0e4c; Global Driver claim 1798860417.879649; role release is in the accompanying RESULT/HANDOFF.
+
+**Role ownership**
+- Global Driver: this window held the role for MAIN-010 and releases it in its RESULT; no successor is assigned.
+- PG Steward: last explicit release 1798857098.209299; unheld and not taken.
+- FIOO: last explicit release 1798859185.327039; unheld as a product role and not taken. FIOO-021 child task released its own task, not the FIOO sponsor role.
+- FQO: latest substantive role evidence 1798851658.771179, stale/unheld and not taken. Only Global Driver was held.
+
+**Main / RKB-MAIN-010**
+- Main kernel 154177798; prior inner /62 run rkb-vk-monitor-20270101T201045Z is terminal COMPLETE. Do not repeat unchanged.
+- /62 processed 28 originals; all 28 post-level attempts selected opencode/crux-alpha-free and ended inference_error; zero post-originated native RKB calls. Generic request send/billing disposition remains UNKNOWN.
+- MAIN-010 still requires an ordinary Main post turn with same assistant-message/native tool-call/shared-CLI invocation and provider/model attribution, a returned latest-Dataset passage with source/document/book ID and printed-page locator/provenance, plus same-run checkpoint/outbox receipt readback. Lab v25/offline test/catalogue/terminal status alone do not accept it.
+- Classification: BLOCKED for a new launch candidate at this handoff: no changed/tested Main Notebook candidate is currently ready, and the same-file P0 FIOO-020 prerequisite is blocked before source edits. No push/run was made.
+
+**FIOO-020 child and same-worktree blocker**
+- Exact child job 8e0b4602-26bc-4413-b2f0-f550067511f9, request rkb-fioo020-model-pool-20270102T0435EET-r1, chat 6b386371-14b0-83eb-828b-60bd591ccf05, work work_8588c74fb04618fcdfd2f696, prior child claim/CHANGE START 1798857777.480259. Child is terminal model_status=blocked / execution=blocked at 2027-01-02T03:28:59.646Z; its CHANGE RESULT + TASK RELEASE are Slack 1798860538.265369.
+- work_resume: state waiting, revision 5, product_status unverified. Expected branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696, expected HEAD/base ec405490f6459f2c4c757afde2d2d0ce1f6410b4. Allowed files remain only the Main Notebook and tests/test_rkb_opencode_model_pool_history.py.
+- Managed status op op_a5977080700eb9781b4ebf11 reports active/clean, but Git-listed physical path /home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696 is not_found through worktree_compare. Adopt ops op_b9e69dd9a80d44971c237822 (alternate path) and op_40050c8dfea219e9a1f129f0 (Git-listed path) fail not_found / missing or symlinked. Guarded text_edit op_5ac427983cfc4c43e7c4ccbe was denied before write because Direct Ops resolved stale root HEAD a1f5055fcdaafb8b1ea635ddad15d9cc33d77975, not task HEAD. No source edits, tests, commit, push or merge; diff empty. Do not replay any uncertain operation or create a replacement/migrate a handoff.
+- Required next action: DevCoveer workspace/lifecycle operator restores or reattaches the SAME pre-existing worktree directory/identity. Verify real directory, managed status, worktree_compare and guarded Direct Ops at exact work ID/HEAD. Then continue the same task and exact paths. The current index row remains IN_PROGRESS pending FIOO sponsor's lifecycle correction; this Global Driver window does not mutate that row.
+
+**Independent FIOO-021 source prerequisite**
+- Child job e8fcdcf0-28d7-43db-b881-c30f7415e8c8, child CHANGE RESULT/TASK RELEASE Slack 1798860410.947679 / 1798860412.479409.
+- PR #23 merged at ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b; tested branch head bea25a020ca81fbe1602528ee696ff36671d261c. Exactly google_ai/client.py and tests/test_google_ai_live_sdk_client.py; focused pytest 1 passed on candidate and branch; merged-main blobs equal tested blobs; post-merge rerun not performed. Source prerequisite only; no FIOO-015 Main Live runtime acceptance.
+
+**Other task work / safety**
+- EXP-008 child has its separate saved selector handoff:src_b45c0e8df11149bdda54e62a; another task-lane window owns a bounded read-only compatibility discriminator. Do not enter its workspace or collide with its task review.
+- No SQL/DB/Dataset writes, secrets/controller access, provider sends, production SQLite reads or VK writes occurred. No new Main push/run/cancel.
+- Product-wide POST→COMMENT-DRAFT cycles, independent qualification of all four callers, Live one-session multi-call return loop, single pipeline go-live acceptance and unattended real-ID publication remain unverified. goal_done=false.
+
+**Next Global Driver action**
+- Reconcile the exact FIOO-020 physical workspace restoration. Once the same worktree is addressable, advance its existing work item to tested source candidate and release; then assemble the smallest compatible changed Main Notebook from accepted inputs, make one official changed-version push, follow that exact operation to terminal and verify same-run outputs/checkpoint and the MAIN-010 same-turn Dataset passage. Never rerun /62 unchanged.
+
+
 ## CURRENT OVERRIDE — 2027-01-02T03:23Z — Global Driver MAIN-010 /62 terminal; FIOO-020 worktree/execution UNKNOWN
 
 This supersedes only the prior top-level window/ownership snapshot. It does not release, take over, or alter any task-owned writer; no source, test, Notebook, kernel, Dataset, database, or VK mutation occurred in this window.
