@@ -1,3 +1,29 @@
+CURRENT OVERRIDE — 2027-01-02T11:59Z — FIOO-019 packet readiness contradiction reconciled; resource-scoped execution remains authoritative
+
+This supersedes only the stale FIOO-019 packet sentence that called FIOO-010 READY and reserved it behind the historical child job dd8855bc-a06a-47cb-bf69-152339ea7e3e. It does not change task-registry lifecycle, product acceptance, role ownership, Notebook/resource reservations or the 2027-01-02T11:43Z resource-scoped concurrency rule above this work.
+
+**Canonical planning correction**
+- Repository `onedayonemasterpiece/rkb-comment@main`; canonical HEAD immediately before this continuity prepend: `e69fe4e44cc70e31e185e822a7f18c01a340aee0`.
+- Canonical registry blob remains `ee475da6fbd01b31072c971ed45063cde34489da`: `RKB-FIOO-019=IN_PROGRESS`, `RKB-FIOO-010=DRAFT`, `RKB-FIOO-020=BLOCKED`. No lifecycle/status/dependency row changed.
+- `docs/operations/tasks/RKB-FIOO-019-shared-limits-framework-rkb-main-integration.md` had a contradictory top-level disposition: its accepted ALLOW/DENY paragraph said FIOO-010 was READY and waiting for historical child `dd8855bc-a06a-47cb-bf69-152339ea7e3e`. Reconciled that sentence against the current registry and the newer FIOO-010 result:
+  - First correction commit `fa5663bfc2c4b03f834276d42a359c791b7d3302`, initial new blob `e93a59591415585ea435cebfa0997befac9adb47`.
+  - Final cleanup commit `e69fe4e44cc70e31e185e822a7f18c01a340aee0`, final blob `0d04fb6be40da563c27a9294c0831523858810e8`; raw commit-pinned readback confirmed `FIOO-010=DRAFT`, the persistent work item, the prior child release, and removal of the duplicate trailing sentence.
+  - The packet still preserves FIOO-019 as IN_PROGRESS for integrated Main runtime receipts. The ordinary shared-framework ALLOW authorizes the exact standard Gemini/Gemma request; DENY/LIMIT suppresses it. No price/free-tier/manual preflight or second reservation gate was introduced.
+- The underlying FIOO-010 Class-C result is packet commit `b28680c0e3dec921c4ab241572f6750a22d3f351`. It found no currently exposed supported route to create/resolve a clean physical checkout at exact current main bound to the stable RKB-FIOO-010 task; the historical `handoff:src_d1a1dbfc808de43ce87d514c` still has 58 unique changes and `cleanupSafe=false`. Do not retry its failed stage/migration under another key or enter/reset that selector.
+- Historical FIOO-020 child `dd8855bc-a06a-47cb-bf69-152339ea7e3e` is terminal/released (Slack `1798844508.384119`); it is not the current writer. The distinct persistent RKB work item `work_8588c74fb04618fcdfd2f696` remains `active`, revision 6, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, exact path `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696`. Fresh readback operation `op_a6c3ca6fc938623161d22557` confirms it is active and clean; it reserves `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Role release or child release does not release this persistent work item.
+- Therefore FIOO-010 remains DRAFT and FIOO-011 remains DRAFT. Do not mark FIOO-010 READY/dispatch until both a supported exact-current-main task-owned workspace route exists and the persistent FIOO-020 work item is explicitly completed/released. No task became READY in this window.
+
+**Execution/concurrency interpretation**
+- The 11:43Z resource-scoped rule remains current: no global planner, source-writer, clean-checkout or integrator lock. Independent tasks may write in their own task-owned workspaces; only actual overlapping paths/resources and non-idempotent effects serialize.
+- The Launcher goal still batches up to three independent READY children, but its local delivery stack can be serial. Do not count three queued jobs as three concurrent model workers. True productive parallelism remains UNKNOWN until overlapping model-work intervals and accepted results are evidenced in distinct task-owned workspaces. Native DevCoveer identifiers remain native thread UUID + bound work_id; Launcher request/job IDs must not be substituted.
+- No implementation child was dispatched by this Planner window. Current candidate/dispatched/started/completed/productive counts = `0 / 0 / 0 / 0 / 0`; no task is newly READY. This is not a global lock or a request to wait on all work: every disjoint executor remains free to advance its own resources under current instructions.
+
+**Window ownership and non-effects**
+- Planner window/job `d738c1d0-533a-4715-bf6e-65390bae2f4b`; packet-only task claim in the active root at Slack `1798890995.851429`. The preceding Planner window `d4b38227-9a73-4d6b-adcf-9d1372d794ae` explicitly stood down from Handoff/Worklog writes at Slack `1798890860.301079`; its read-only inspection made no changes.
+- No task-index, dependency, readiness, priority, role, Main Notebook, test, source, runtime, provider, Kaggle, DB/Dataset/SQLite/SQL, or VK action occurred. No product implementation or acceptance was performed or inferred. Owner contacts: 0. Product go-live acceptance and Goal Memory MCP handover remain outstanding; persistent planner goal remains enabled.
+- Reopen FIOO-010 only on a newly verified supported fresh-main workspace route plus explicit release of `work_8588c74fb04618fcdfd2f696`; do not repeat already-completed schema checks or use stale selectors. Reopen FIOO-020 only on new authoritative loaded-module/runtime identity and real concurrent two-work_id route/action receipts.
+
+---
 CURRENT OVERRIDE — 2027-01-02T11:43Z — resource-scoped concurrency replaces global writer lock
 
 This supersedes the 2027-01-02T10:58Z planner rule "Only one canonical writer at a time" and any interpretation that planner/task windows must otherwise be read-only. It does NOT change product acceptance, task ownership, safety/cost controls or the one-writer rule for genuinely overlapping resources.
