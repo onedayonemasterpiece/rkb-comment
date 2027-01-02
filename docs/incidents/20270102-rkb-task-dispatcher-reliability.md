@@ -116,3 +116,11 @@ This section supersedes the initial audit's "Corrective work still required" ite
 - The source-handoff live test proves that a clean new attempt can be staged independently of the old handoff. It does not by itself prove two product agents have completed concurrent implementation and merged tested SHAs into `main`.
 - Ordinary integration conflicts belong to each task executor. A separate integration task is allowed only as a bounded deblocking exception for a genuine cross-task conflict/merge-order problem, not as the normal integration path.
 - `ACL` means access-control rules/permissions. Goal prompts delegate engineering authority but do not grant credentials or platform permissions absent from the connected environment.
+
+
+### Latest Launcher scheduling observation — 2027-01-02T15:13Z
+
+- Updated Handoff root-pointer clarification: commit `88dd5de336339692fd4c19c7333e9322e7dea8c8`, blob `ce8cc6f3d09f7a20281d0b6888950513ac3d6dee`. The current root pointer is kept in the first override of `docs/operations/RKB_COMMENTS_HANDOFF.md`, with root `AGENTS.md` consistent.
+- The next Planner lane job is `c80ebce0-929f-4a0f-983d-8447febc629f`, request `goal-rkb-comments-plan-plan-58`, claimed/preloaded at `2027-01-02T15:13:58.337Z`, scheduled for `2027-01-02T16:43:40.164Z`. The next task-goal job is `6488e264-b6e5-42c7-a81d-ff32fce84676`, request `goal-rkb-comments-tasks-tasks-499`, claimed/preloaded at the same time, scheduled for `2027-01-02T15:20:53.998Z`.
+- Both statuses are `claimed / execution=not_started / chat_id=null`: they are stored in the local Launcher queue, not delivered/executing ChatGPT conversations. These observations are **not** counted as fresh implementation starts, child claims, parallel code changes or product progress. Do not retry the same request IDs or create duplicates.
+- The task goal remains the 8-minute routine dispatcher; the Planner remains authorized to batch-dispatch independent tasks in its own session. The actual child delivery/claim/change/test/merge evidence is still to be produced by those goal windows.
