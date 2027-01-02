@@ -1,3 +1,43 @@
+## CURRENT OVERRIDE — 2027-01-02T03:23Z — Global Driver MAIN-010 /62 terminal; FIOO-020 worktree/execution UNKNOWN
+
+This supersedes only the prior top-level window/ownership snapshot. It does not release, take over, or alter any task-owned writer; no source, test, Notebook, kernel, Dataset, database, or VK mutation occurred in this window.
+
+**Canonical read pins**
+- Repo `onedayonemasterpiece/rkb-comment@main`; main HEAD at this handoff: `be90129cd6136f56c72e86c6edadc073d917b35a`.
+- Registry blob: `298cbd6ca12eb2f23c128737b227770fdcad4383`; Main Notebook blob: `0d8213027c959ade7d418bfd50beb0c1b89df5b8`; prior Handoff blob: `6c46a374edae5925cdb84aae530f222a8f094bd2`.
+- Active Slack root: `C0C8RT9JB2P / 1798653918.246599`; complete readback latest observed `1798860002.444319`; this window's Global Driver claim `1798859866.167369`, heartbeat `1798860227.749049`.
+- Launcher window/job: `bc02a7a1-e326-4214-a694-7121d27b6a10`; persistent goal remains `rkb-comments / comments / 10m`, `goal_done=false`.
+
+**Role ownership**
+- Global Driver: this window is current holder (claim `1798859866.167369`); primary P0 is RKB-MAIN-010 and the next changed Main 154177798 run/readback.
+- PG Steward: last explicit release `1798857098.209299`; unheld, not taken.
+- FIOO: last explicit release `1798859185.327039`; unheld as a product role. FIOO-021 child task claim does not claim FIOO sponsor.
+- FQO: last substantive role evidence `1798851658.771179`; stale/unheld, not taken. Only Global Driver was claimed.
+
+**Main / RKB-MAIN-010**
+- Main kernel `154177798` was read via authenticated official Kaggle CLI at approximately `2027-01-02T03:14Z`: `KernelWorkerStatus.COMPLETE`. Inner run `rkb-vk-monitor-20270101T201045Z` (/62) is terminal; do not repeat it unchanged.
+- /62 had 28 actual posts; all 28 post-level OpenCode attempts selected `opencode/crux-alpha-free` and ended `inference_error`; zero post-originated native RKB calls. The corpus was not empty. Generic error send/billing attribution remains UNKNOWN; no retry/fallback/fan-out is justified.
+- Classification: RUN-READY only for a genuinely changed, source-pinned Notebook. No push/run was made in this window. MAIN-010 remains IN_PROGRESS; its same-turn OpenCode → shared RKB CLI → latest Dataset passage/source/locator proof is still absent.
+
+**FIOO-020 exact task/work reconciliation**
+- Sole current task writer: job `8e0b4602-26bc-4413-b2f0-f550067511f9`, request `rkb-fioo020-model-pool-20270102T0435EET-r1`, chat `6b386371-14b0-83eb-828b-60bd591ccf05`, child TASK CLAIM + CHANGE START `1798857777.480259`, work `work_8588c74fb04618fcdfd2f696`. Authorized source paths remain only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`.
+- `work_resume` reports the same work item `active`, revision 4, product_status `unverified`, no handoff available. Managed-worktree status op `op_433f431001ab157de2d5b571` reported active/clean at HEAD/base `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, but physical path observations disagree and direct worktree_compare returns not_found. Inventory is incomplete; absence is not proven.
+- Latest exact action `text_edit` op `op_5ac427983cfc4c43e7c4ccbe` returned `outcome_unknown / workspace_drift` against expected checkpoint `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. `operation_get` confirms the same result and that request key must not be replayed. Keep that operation UNKNOWN; do not reissue under a new key.
+- Original child Launcher status remains `sent / model_status=started / execution=unconfirmed`, last model report `2027-01-02T02:39:52.483Z`. Prior reconciliation job `542bb89c-3007-4cb0-9240-cbfa089ce262` reported `ChatGPT conversation unavailable; no completion proof`. This window queued a further read-only reconcile `aef32814-a1b5-4fc7-b670-9125fcd73a6c`; it was only `claimed` at last read, not yet delivered/read. No task release, completion, source diff, test, PR or merge is established. Preserve ownership and workspace; no takeover until an authoritative exact terminal/release + diff/checkpoint readback.
+- No FIOO-020 source candidate is yet accepted, so the Main changed-version run is not ready to launch.
+
+**Other isolated task work**
+- FIOO-021 child `e8fcdcf0-28d7-43db-b881-c30f7415e8c8` owns its separate selector `handoff:src_bd2b6256fd9914a07bfd3b5b` and only `google_ai/client.py` / `tests/test_google_ai_live_sdk_client.py`; child claim/start `1798859588.603439` / `1798859590.711479`. No source/test result yet.
+- EXP-008 child `b81e1cd4-d67e-4627-a6c7-0c36d6229c62` owns its own task-keyed selector `handoff:src_b45c0e8df11149bdda54e62a` and Main Notebook / `tests/test_rkb_main_prefilter_sequence_capture.py`; claim/start `1798852610.913629`. Its status is also execution-unconfirmed; read-only reconcile job `e2c7039b-c080-45d6-866d-77a1ea5d3990` was claimed but not yet read. These remain separate task workspaces; serialize integration into canonical Main and kernel operations.
+- No FIOO-021/EXP-008 source changes were entered or touched by this Global Driver window.
+
+**This-window disposition / next action**
+- No [CHANGE START] was required because no code change occurred. No tests were run. No provider send, Main push/run, SQL/DB/Dataset/SQLite mutation, or VK write occurred.
+- Next Global Driver window: read the pending reconcile result for original FIOO-020 job `8e0b4602-26bc-4413-b2f0-f550067511f9`; if it proves completion/terminal block, reconcile exact work/diff/test state before integration. Otherwise preserve its exact scope and continue only disjoint read-only work. Once a tested two-file FIOO-020 candidate is released and integrated to current main, assemble the smallest compatible changed Notebook, push once through the authorized DevCoveer/Kaggle route, observe that exact operation to terminal, and verify same-run output/checkpoint. Never rerun /62 unchanged.
+- No product-wide acceptance: production POST→COMMENT-DRAFT cycles, four independent caller qualifications, Live same-session tool loop, one pipeline-level go-live acceptance, and unattended real-ID publication remain unverified. `goal_done=false`.
+
+
+
 ## CURRENT OVERRIDE — 2027-01-02T03:14Z — FIOO-021 child consumed; implementation IN_PROGRESS
 
 This supersedes only the 03:10Z no-claim state. The exact task-bound implementation child has posted its own claim and change-start. This proves task consumption and a live exclusive work scope, not source/test completion.
