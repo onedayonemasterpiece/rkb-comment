@@ -7850,3 +7850,43 @@ No executor prompt patch: the 27,905-character current owner revision is preserv
 **Next decision-changing evidence:** for H1, one naturally completed window with the exact running-runtime + executable-sibling + same-window-pivot combination (or decisive counterexample); for H2, only the fresh qualifying multi-candidate decision and subsequent canonical gate-removal/downstream-READY proof described above. Otherwise retain the current decisions without repetitive checks.
 
 **Persistence:** README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`; issue ledger unchanged at blob `9917c9e917a83adfd260028e569aa752dfece1ea`. This append-only Worklog update is the only review-document write in this window. Record its resulting blob SHA and final canonical main commit SHA after readback. Review Goal remains open; `goal_done=false`.
+
+
+## Review-window addendum — 2027-01-02T16:50:53.936Z UTC — attribution boundary; NO CHANGE
+
+**Review Launcher job:** `9aff5c91-8950-49ec-bffd-f51cbeadedb9`; start report accepted. **Intervention: NO CHANGE.** No task-executor prompt edit and no Goal metadata change.
+
+### Saved executor state and source watermark
+
+- `rkb-comments-tasks` readback: enabled=true / active; lane `tasks`; interval 8 minutes; device `desktop`; run_count=510; last job `68273f4f-a67c-4e98-883e-cad4f495db89`; updated_at `2027-01-02T16:49:56.847Z`; saved prompt length 27,982 characters. The prior review checkpoint recorded 27,905 characters; the intervening owner-prompt diff is UNKNOWN. Preserve the current saved prompt; no write was attempted.
+- Launcher snapshot: observed_at `2027-01-02T16:50:53.936Z`, window `13:50:53.936Z–16:50:53.936Z`, 180 minutes / 300-row limit; only exact `related_id=rkb-comments-tasks` rows considered. Compared with the prior review watermark, eight rows newly reached terminal `sent / model_status=done / execution=done`. `delivered_at` is not exposed and remains UNKNOWN; `reported_at` below is only a report marker, not a delivery timestamp. Every row's generic result note is Launcher UI/delivery metadata, not a task result.
+
+| Launcher job ID | Scheduled UTC | Created / claimed UTC | Report marker UTC | Model start → finish UTC | Browser action ms | Model work ms | Elapsed ms |
+|---|---|---|---|---|---:|---:|---:|
+| `1435b3f9-470b-4998-8c22-9942f1f251c1` | 15:29:37.125 | 15:21:55.083 / 15:21:59.227 | 15:30:44.863 | 15:30:50.123 → 15:39:40.205 | 525,636 | 530,082 | 1,065,122 |
+| `bde9d41c-751b-4545-8de7-f8b35fe66eff` | 15:38:44.863 | 15:30:55.835 / 15:32:03.830 | 15:39:37.764 | 15:39:43.092 → 15:45:54.399 | 453,934 | 371,307 | 898,564 |
+| `8364e794-3283-448f-9689-ffe47fb70bac` | 15:47:37.764 | 15:39:57.894 / 15:40:51.902 | 15:48:17.676 | 15:48:20.334 → 16:01:38.819 | 445,774 | 798,485 | 1,300,925 |
+| `b0ebb2bf-7ff8-4e46-8929-a1abe43218dc` | 15:56:17.676 | 15:49:01.244 / 15:49:27.018 | 15:56:56.639 | 15:56:59.281 → 16:03:28.344 | 449,621 | 389,063 | 867,100 |
+| `e5c9f2da-215e-4642-b490-01795919c8c9` | 16:04:56.639 | 15:57:00.834 / 15:57:27.318 | 16:05:41.503 | 16:05:42.839 → 16:14:29.291 | 494,185 | 526,452 | 1,048,457 |
+| `471ed5bd-003b-42f8-9652-355abfde9748` | 16:13:41.503 | 16:06:03.001 / 16:06:27.501 | 16:14:41.932 | 16:14:49.317 → 16:23:41.302 | 494,431 | 531,985 | 1,058,301 |
+| `bce38cea-09f4-4f93-baf9-3c4e00e9b4cd` | 16:22:41.932 | 16:15:05.929 / 16:15:28.417 | 16:23:17.823 | 16:23:17.823 → 16:40:54.785 | 469,406 | 1,056,962 | 1,548,856 |
+| `a73c0fa3-66ca-428f-a41d-86bd062a35df` | 16:31:17.823 | 16:24:08.008 / 16:24:26.505 | 16:31:48.414 | 16:31:55.045 → 16:47:18.433 | 441,909 | 923,388 | 1,390,425 |
+
+For all eight, target task ID, decision-time task state, selected/parked action, task-specific claim/result, artifact/test/operation/receipt, canonical task readback and downstream effect are UNKNOWN. No job ID matches in current-main `IMPLEMENTATION_TASKS.md`; the authorized Slack increment below contains no task-goal-specific result. Classify them **UNVERIFIED**. This does not establish that no private work occurred. Whether any window waited, repeated unchanged reads, or made an unsafe/overlapping change is UNKNOWN; no such event is inferred.
+
+- Three other exact-related rows were not scored: `c54d9a66-6b1b-4d2f-9fb3-c3fdf2045670` and `f78699ab-95d8-4053-944c-f8880466dc3b` were `sent / model_status=started / execution=started` with no model finish; `68273f4f-a67c-4e98-883e-cad4f495db89` was `claimed / execution=not_started`. All remain **INCOMPLETE**; no status polling or retries.
+- Authorized Slack increment: channel `C0C8RT9JB2P`, root `1798468236.395289`, after watermark `1798903951.566269`. It returned four new Global Driver START/TAKEOVER messages at `1798905123.872889`, `1798905798.486729`, `1798906393.220629`, and `1798907087.118159`; `has_more=false`. No task-goal claim/result was present. New Slack watermark: `1798907087.118159`. No alternate root or historical thread was read.
+
+### Current-main task-graph cross-check
+
+- Canonical source read at main HEAD `c94d768b9ee5a81c2dad694ff26ea11e34cef39f`: registry blob `6c325b539a23f53c628bca97044893540d14091c`. Previous review checkpoint: HEAD `5263ab2c4b8cbefea45dcdde98c5f28e78e26d23`, registry blob `967a752cbe9bb625ab80250962cf7944172d5cd0`.
+- Five registry rows differ from that checkpoint: `RKB-FIOO-010` (still DISPATCHED under FIOO with a fresh r5 attempt); `RKB-SCREEN-006` (now DONE); new `RKB-FIOO-023` and `RKB-FIOO-024` (DONE supporting-code rows); and new `RKB-SCREEN-007` (IN_PROGRESS under Global Driver/FQO). These are separately owned role/task movements. None contains any of the eight task-goal Launcher job IDs, and no same-time task-goal candidate/ownership snapshot is available. Do not attribute these changes to `rkb-comments-tasks` or treat them as evidence of its selected/parked candidates.
+- The latest persisted prompt already requires a task-specific claim for every selected task and an end-of-window result naming the task class, changed paths/commit, tests vs runtime vs acceptance, and the concrete gate/next action. The absence of that evidence in the authorized review surface does not identify a missing prompt instruction; executor omission, Slack/root routing divergence, and review-surface attribution remain unresolved alternatives.
+
+### Hypothesis decisions and single intervention path
+
+- **H1 / ORG-001:** no new qualifying exposure or counterexample. The eight windows do not show the required combination of an already-RUNNING external runtime, an independently executable sibling passing ownership/immediate-executability, and a verified same-window pivot. Preserve the latest review checkpoint's **PENDING, 2/3** counter; the older 3/3 issue-header conflict remains unresolved and is not adjudicated by unattributed windows. No second H1 edit/reversion.
+- **H2 / ORG-002 owner-proposed follow-on:** remains **CLOSED — INCONCLUSIVE**. No timestamped task-goal decision with two or more materially different executable candidates, selected vs parked action, or subsequent dependency-removal/downstream-READY proof appeared. Do not reopen from current graph changes owned by other roles.
+- **Single path: NO CHANGE.** The current evidence supports an attribution/ownership boundary over a task-selector or prompt defect. Repeating the already-present claim/closeout instruction would not discriminate execution-side omission from Slack/root-routing or review-surface limitations. Do not edit `rkb-comments-tasks.goal_prompt`, the parent Goal, README, issue ledger, product registry or task packets. Reopen H1 only on its exact runtime-plus-executable-sibling-plus-pivot exposure (or decisive counterexample); reopen H2 only on a fresh same-decision paired-candidate record followed by canonical artifact, actual dependency removal and downstream actionability.
+
+**Persistence intent:** this is a concise factual checkpoint for the eight newly terminal, otherwise unattributable windows and the new Slack watermark; no aggregate metrics were recomputed and no old windows were reclassified. README blob unchanged: `290a7b8b62570604fae679c46802d9a60d72f52a`; issue-ledger blob unchanged: `9917c9e917a83adfd260028e569aa752dfece1ea`. Review Goal remains open; `goal_done=false`.
