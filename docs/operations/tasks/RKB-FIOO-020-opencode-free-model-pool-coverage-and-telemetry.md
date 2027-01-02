@@ -1,3 +1,28 @@
+## CURRENT RESULT OVERRIDE — 2027-01-02T11:32:17Z — task-bound worktree route/schema now visible; product gates remain open
+
+This supersedes only the 10:52Z statement that the currently described Direct Ops schema still lacks `managed_worktree(mode=remote_finish)`. It does **not** claim the operation was invoked, that the loaded PR #204/205 module identity is proven, or that concurrent-worktree acceptance passed. It does not change task scope, the reserved Main writer, or product acceptance.
+
+**Canonical selection and exact readbacks**
+- Canonical target `onedayonemasterpiece/rkb-comment@main`; GitHub default-main HEAD at selection: `3b468186756b9868f44742d2cf60091121b140c7`.
+- No-ref registry blob: `ee475da6fbd01b31072c971ed45063cde34489da`. FIOO-020 packet blob before this append: `151a78f383c1263e5aa175f644c3a58893c4022b`. Task remains `BLOCKED / RUNTIME_DELIVERY / P0`.
+- Active Slack root: `C0C8RT9JB2P / 1798653918.246599`; task-only Class C claim `1798889531.928209`.
+- DevCoveer project probe resolved `rkb-comment` to `/home/dev/projects/rkb-comment`. `worktree_list` at `2027-01-02T11:32:17.237996Z` returned `complete=false`, `truncated=false`; it listed the exact managed path `/home/dev/.codex/worktrees/devcoveer-managed/rkb-comment-work_work_8588c74fb04618fcdfd2f696`, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. The item had no separate `tool_addressable` alias in that list.
+- The current Direct Ops `describe` response returned schema digest `53f6c48c5e95e757b8a36e3d9d725cc12bc0fe73fc525f6001532d5ec01b5143`, gateway revision `process-recovery-1`, contract digest `64ba162433fc6ff90d62bcbb8599ddf811039fdbb744925495be2dd4f483ecea`. Its `managed_worktree` payload schema now includes mode `remote_finish`; `text_edit` and `run_tool` schemas include `work_id` and guarded `expected_head`.
+- Read-only `managed_worktree(mode=status, task_ref=work_8588c74fb04618fcdfd2f696, work_id=work_8588c74fb04618fcdfd2f696)` succeeded as operation `op_ba14f47b046e6eb00c8f08f9`: state `active`, `dirty=false`, exact branch/path/HEAD above; canonical root target HEAD remained `a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`, `target_dirty=true`. No file contents were read.
+
+**Interpretation and remaining acceptance**
+- The supported task-bound selector/status surface is present, and the current operation descriptions now advertise the `remote_finish` mode. The earlier conclusion that no task-bound project route exists is no longer accurate.
+- Schema advertisement is not execution proof. This window did not call `remote_finish`, `text_edit`, `run_tool`, or any write/cleanup operation. It did not verify loaded-process module identity or PR #204/205 runtime provenance.
+- Existing validator work item `work_dbcb73a9c74152638932b35e` remains `active / product_status=unverified` in the latest FIOO-020 receipt. Its focused/full test receipts and PR #205 merge are component evidence, not proof of two distinct work IDs performing concurrent route/action operations. The B timeout `op_62cc9eccc14023f5725f076e` remains non-replayable and must not be retried.
+- The original RKB work item `work_8588c74fb04618fcdfd2f696` remains active/clean at revision 6 and reserves only `notebooks/main/rkb-vk-comments-monitor.ipynb` plus `tests/test_rkb_opencode_model_pool_history.py`. No source/test ownership was assumed or entered.
+
+**Disposition**
+- Keep `RKB-FIOO-020=BLOCKED`; no registry lifecycle transition or product acceptance. The selector/schema observation removes the obsolete "no task-bound action route / no remote_finish schema" claim, but not the explicit packet gates for authoritative loaded-module identity and genuine concurrent two-work-ID acceptance.
+- After those gates are independently satisfied through the already-existing validator/work item, resume the same RKB task work item. Do not create a replacement workspace, re-run the timed-out operation, enter the current worktree from this selector window, or start a Main Notebook operation.
+- Window accounting: Class C, selected because the post-restart/PR #205 schema change could alter the exact supported continuation route. No higher Class A/B action passed the packet's current readiness gates. Changed RKB source/test paths: none; packet evidence append only. Tests=0; Kaggle push/run/cancel=0; provider/SQL/DB/Dataset/SQLite/VK/service actions=0; no cleanup or deployment.
+
+---
+
 ## CURRENT RESULT OVERRIDE — 2027-01-02T10:52Z — validator CI/PR #205 readback; RKB acceptance remains open
 
 This supersedes only the 10:33Z FIOO-owner/validator status above. It does not change the RKB product contract, production one-provider-per-post rule, original Main Notebook ownership, or FIOO-020 acceptance criteria.
