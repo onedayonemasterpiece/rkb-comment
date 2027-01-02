@@ -1,3 +1,20 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02T10:33Z — FIOO-only read-only served-runtime discriminator now claimed
+
+This supersedes only the prior "next FIOO role holder must claim if unheld" ownership sentence. The post-restart technical acceptance state and all product/Notebook/worktree boundaries below remain in force.
+
+**Current owner / exact action**
+- FIOO role was explicitly released by job `9ed09412-3f31-4c4b-abe8-75c28815cb49` at Slack `1798885505.150519`.
+- New FIOO-only takeover: Launcher job `f7d758a5-1584-4026-b28e-430611e6fe41`, chat `6b38d18e-f618-83eb-a7d1-9422ee3babe8`, current claim Slack `1798885924.624799`. Launcher state at `2027-01-02T10:29:50.562Z`: `sent / model_status=started / execution=started`.
+- The new owner claims only this task's read-only served-runtime/module-identity discriminator and reconciliation of the already-existing independent validator. It preserves the same original RKB work item `work_8588c74fb04618fcdfd2f696`, both existing A/B smoke IDs, all UNKNOWN operations, and validator `job_9ec18bdd8e141e2c7075978a`. No new worktree/task/request, duplicate validator, restart/reload, Main Notebook/history-test entry or write, provider, Kaggle, DB/Dataset/SQLite/SQL or VK action is claimed.
+- The latest active-root read for this planning window reaches Slack `1798885976.625239`; there is no FIOO result or release after this new claim yet. This is an active claimed read-only discriminator, not acceptance or an indication that the shared work item is released.
+
+**Still-unmet acceptance**
+- Exactly one registered restart already succeeded: `op_3a582a37dcf7736e7d5b1d7e`; post-restart service PID `164294`; gateway round-trip passed. Active manifest remains old bridge `3.39.0-native-thread-links`, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`; installed PR #204 module SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`; runtime loaded-process state `not_observable`; quality inventory installed/served state `unknown`.
+- Independent parallel validator `work_dbcb73a9c74152638932b35e` / job `job_9ec18bdd8e141e2c7075978a` belongs to `codex-devcoveer-mcp`; status from this planner context is denied, so preserve terminal state/acceptance as UNKNOWN. Earlier A/B calls were sequential, not concurrent; timeout `op_62cc9eccc14023f5725f076e` remains non-replayable.
+- FIOO-020 stays BLOCKED until supported live loaded-module identity/readiness and genuinely concurrent independent worktree receipts are proven. Only then resume the same original RKB task work item for the exact Notebook/history-test pair and explicitly finish/release it; FIOO-015 is downstream of that release.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02 — post-restart state: live module identity and concurrent isolation remain unproven
 
 This supersedes the earlier current overrides that deferred tunnel restart until external job 211 became terminal. The external-job wait is cleared and one registered restart has already succeeded. It does not change the FIOO-020 acceptance criteria, release the original Main Notebook work item, or authorize a repeated restart.
