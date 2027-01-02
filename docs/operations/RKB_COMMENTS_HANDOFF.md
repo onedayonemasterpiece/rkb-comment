@@ -1,3 +1,30 @@
+## CURRENT OVERRIDE — 2027-01-02T10:52Z — FIOO-020 validator receipts advanced; runtime identity and concurrency remain open
+
+This supersedes only the 10:35Z FIOO ownership/validator-status summary. Canonical product scope, four-role model, Main-kernel boundaries, one-provider-per-post routing, no-VK-write pre-go-live rule and all unrelated work ownership remain unchanged.
+
+**Canonical pins and coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; main HEAD immediately before this Handoff prepend: `6f254df3cd1c45f112cf04165a3fbb55fb613a36`.
+- Task index remains `docs/operations/IMPLEMENTATION_TASKS.md` blob `b79afe0200a3e58d39839b63acc44573acbbbf8d`; FIOO-020 remains BLOCKED, so no registry lifecycle update was made.
+- FIOO-020 packet now has a new first result override; Worklog append commit `6f254df3cd1c45f112cf04165a3fbb55fb613a36`, final blob `1d82337d98f8988017f067415b9755c568c18997`.
+- Active coordination root `C0C8RT9JB2P / 1798653918.246599`. Current FIOO-only window/job `243f1085-745f-454c-af3d-c8599200275a`; claim `1798886673.473359`, evidence heartbeat `1798887035.746049`. Global Driver last explicit release `1798885647.629059`, PG Steward `1798881749.249829`, FQO `1798880893.758119`; this window took FIOO only.
+
+**Existing validator — new receipts, no ownership transfer**
+- Existing cross-project validator work item `work_dbcb73a9c74152638932b35e` remains `active / product_status=unverified`, revision 2, and is not an RKB work item. Its focused lifecycle job `job_9ec18bdd8e141e2c7075978a` (`op_34ce53755069ba69013d7c0b`) passed 45 tests.
+- Follow-on full suite `job_37634f802856eb658d37c2eb` (`op_431b71fe678dcf2e881d82a8`) passed 647, skipped 4, 2 subtests passed, 1 warning; exact worktree path `/home/dev/.local/share/devcoveer/auth/codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_dbcb73a9c74152638932b35e`.
+- PR #205 merged `2027-01-02T10:45:23Z`; head `4f1f0c9816610e2fa37c6dd72c24342868b78d74`, merge commit `294738f2101577ba1c0c936fec464d680e6f9b42`; GitHub Actions run `53286359793` completed success on that exact head. PR adds `remote_finish` with exact-head check-run and remote-main ancestry verification.
+- The other validator work item still notes cleanup pending: the currently served runtime rejects `mode=remote_finish`, and the new runtime schema has not been refreshed. Its note defers tunnel restart while Mayak persistent-goal and Fregat book-import work are active. No restart/reload, retry, cleanup, new task, or new worktree was made from this window.
+- These receipts do not yet establish two distinct work IDs concurrently performing route/write/test actions. Earlier A/B work IDs were sequential; B timeout `op_62cc9eccc14023f5725f076e` remains non-replayable. The exact concurrent pair and canonical-root isolation receipt are still absent.
+
+**Runtime and RKB Notebook boundary**
+- Loaded PR #204 module identity remains `not_observable`. Last known active manifest `3.39.0-native-thread-links` / SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`; on-disk installed module SHA `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97` is not proof of loaded identity. The single registered restart `op_3a582a37dcf7736e7d5b1d7e` is complete; do not repeat it while the external active-work restriction remains.
+- Original RKB work item `work_8588c74fb04618fcdfd2f696`, rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains uncompleted/unreleased. Its two reserved paths are the Main Notebook and focused model-pool-history regression; no entry or write occurred.
+- `RKB-FIOO-020` stays BLOCKED; `RKB-FIOO-015` remains downstream. Next: after the existing runtime refresh is safe, obtain authoritative loaded-module/readiness proof and reconcile the existing validator's genuine two-work-ID concurrent route/action receipts plus canonical-root isolation. Only then resume the same original RKB work item and its exact two paths. No owner authorization, version-number gate, or fresh validator was invented.
+
+**Window result**
+- Outcome `EVIDENCE_ADVANCE`: existing validator full suite and exact-head PR merge are now confirmed. Product acceptance remains UNKNOWN/BLOCKED; no VK writes, provider sends, DB/Dataset writes, RKB Notebook mutations, or service lifecycle actions were performed. Goal stays enabled; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:47Z — EXP-008 source contract reviewed; FIOO-020/Main single-writer gate remains
 
 This supersedes only the 10:35Z note's EXP-008 raw source-content review status and advances the Worklog/task-packet pins. It does not change product acceptance, the Main Notebook ownership boundary, or the Goal Memory MCP handover requirement.
