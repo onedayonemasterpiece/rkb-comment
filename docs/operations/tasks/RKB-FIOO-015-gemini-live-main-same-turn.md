@@ -1,3 +1,17 @@
+## CURRENT DEPENDENCY OVERRIDE — 2027-01-02T13:03Z — FIOO-020 concurrency and validator gates PASS; loaded identity and work-item release remain open
+
+This supersedes only the lower FIOO-020 dependency statements below that still classify two-work-ID concurrency or validator readiness as UNKNOWN. It does not waive FIOO-015's real Main Live acceptance or authorize Main writer entry.
+
+- FIOO-020's independent A/B work-ID isolation is now PASS: A `work_51de3fdc9681c0ccd8357bfd` / `job_53beeef54c664c30f67ba254` (13 passed); B `work_4cfab666a8089f34d425f652` / `op_b53efacc8f424c09b7d8a568` (6 passed / 35 deselected); separate physical managed paths and approximately 3.49 seconds of measured overlap.
+- The existing validator `work_dbcb73a9c74152638932b35e` reports `done / product_status=ready`, with remote-finish receipt `op_43d01a6305c2d916f11a36be`. These gates no longer block FIOO-015.
+- The one remaining shared-runtime acceptance gap is authoritative loaded bridge identity: the latest runtime-file fingerprint reports `loaded_process_version=not_observable`, loaded SHA/module null. Preserve this UNKNOWN; do not infer from installed file SHA, manifest version, PID, schema source or gateway health, and do not repeat the already-completed restart `op_3a582a37dcf7736e7d5b1d7e`.
+- The same original RKB work item `work_8588c74fb04618fcdfd2f696`, rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains active/clean/unreleased and reserves exactly the Main Notebook and `tests/test_rkb_opencode_model_pool_history.py`. FIOO's role release at Slack `1798895004.160309` did not release that work item.
+- Therefore keep FIOO-015 BLOCKED until (1) loaded-module identity/readiness is proven by an already-supported route and (2) the original FIOO-020 work item is completed and explicitly released/read back. Do not wait again for the already-passed concurrency/validator gates.
+- FIOO-021/022 remain DONE (PR #23/#24 merged); no additional source helper or test-only child is justified. FIOO-015 itself still requires an actual Main Gemini Live Interactions v1beta session, model-originated RKB shared-CLI calls with matching `function_result/call_id` and distinct CLI UUIDs, current Dataset-backed read-only PG passages with source/book/document/page provenance, terminal interaction completion and a correlated final usage receipt.
+- Source/Notebook/Kaggle/provider/DB/Dataset/SQLite/SQL/VK/service actions in the FIOO-020 diagnostic window were zero. No FIOO-015 Main session or provider send is claimed.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02 — FIOO-020 restart wait cleared; Main Live acceptance remains downstream
 
 This supersedes the prior statement that FIOO-020 must wait for external Mayak job 211 and a future tunnel restart. That prerequisite is complete, but FIOO-020 has not passed live loaded-module identity or genuine concurrent two-work_id isolation. This does not relax FIOO-015's own Main Live same-turn acceptance or the one-time VK go-live gate.
