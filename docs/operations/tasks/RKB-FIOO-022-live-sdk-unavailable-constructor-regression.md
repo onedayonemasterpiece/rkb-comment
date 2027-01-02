@@ -1,3 +1,32 @@
+## CURRENT OVERRIDE — 2027-01-02T08:39Z — DONE: PR #24 merged and exact test readback verified
+
+This supersedes only the pending execution/integration state below. The task's required offline regression is implemented, tested, merged, and independently read back on the canonical default branch. The broader Gemini Live and Main pipeline runtime outcomes remain separate.
+
+**Canonical delivery**
+- Repository: onedayonemasterpiece/rkb-comment@main.
+- Child request: rkb-fioo022-sdk-constructor-negative-test-20270102T0824Z-6662d7e6-r3; Launcher job: 1da18017-bd10-4be8-8fca-68120e928f70; chat: 6b38b433-7e00-83eb-b4a9-427369b3af2d.
+- Child TASK CLAIM / CHANGE START: Slack 1798878364.535659 / 1798878366.405819; CHANGE RESULT / TASK RELEASE: 1798878839.920229 / 1798878841.589999.
+- Existing selector only: handoff:src_7c5af525d0aa448339ec0d08. Candidate branch commit 7344187bfe31bdbc07318d02050b4db8475b758d. Test-only PR #24 merged by squash as 93f26f20814f92aa491cef31312f4e3a939d254d.
+
+**Accepted change**
+- Only path: tests/test_google_ai_live_sdk_client.py. Exact diff +24/-0 by retrieved PR diff; one parameterized test exercises absent modern SDK and non-callable Client.
+- Each case asserts ProviderError(error_type="provider_sdk_unavailable", retryable=False) and zero fake constructor calls. Existing success and missing-key coverage remains.
+- Candidate raw SHA-256: 73f8941aeef5fe76b4030ca042dd316f18d0965663af368617e3655dc2cc6277 (2,389 bytes).
+- Focused command: pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider; operation op_a6d898de921c5af8576454e5; exit 0, 3 passed in 0.65s, empty stderr.
+
+**Canonical readback and policy**
+- PR changed-filename API and PR diff show only the test file. The merged main Git blob 8762e586b1359074b101e6098e63957b4a3a5623 is identical to the tested candidate; production google_ai/client.py main blob 1513ad564752cdcfa4d44645dce4f96bc3017ac6 remains unchanged.
+- Rulesets read returned []; commit statuses and PR/push workflow runs were empty. Child's repo-policy inspection found main unprotected with required checks disabled. Branch-protection read to this integration returned 403; do not claim CI success or bypass.
+- No provider/credential/Live/Kaggle/Notebook/DB/Dataset/SQL/VK/deploy/publish action occurred.
+
+**Disposition**
+- RKB-FIOO-022 is DONE for its exact offline regression outcome only.
+- Linked parent RKB-FIOO-021's remaining acceptance dependency is satisfied; its source/helper and original success/missing-key tests were already merged by PR #23. FIOO-021 can close.
+- RKB-FIOO-015 Main Live same-turn runtime acceptance remains separate and blocked by RKB-FIOO-020. Do not treat this unit test as provider or Main runtime acceptance.
+- This is not completion of the RKB COMMENTS product goal; goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T04:05Z — corrected r2 route verified; same existing handoff, no new workspace
 
 This supersedes the first child's 04:00Z blocked result and the 03:47Z one-shot staging snapshot.
