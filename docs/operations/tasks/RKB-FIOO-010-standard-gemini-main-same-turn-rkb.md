@@ -1,3 +1,18 @@
+## CURRENT DEPENDENCY UPDATE — 2027-01-02 — stale embedded handler is a second independent prerequisite
+
+A fresh exact-main materializer regression review found another concrete source prerequisite, separate from the async callback prerequisite already assigned to FIOO-023:
+
+- At Main HEAD `60d646d3d64e9b9f7750b281d7091193bae16609`, Notebook `notebooks/main/rkb-vk-comments-monitor.ipynb` remains blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`.
+- Cell 4 pins embedded handler source `scripts/production/rkb_googleai_rkb_cli_tool_turn.py` to stale blob `7c12c54298a26e13d8ed451b8b43e4c0c7f4d8ae` and embeds the old 188-line source, which lacks `rkb_googleai_rkb_cli_screening_turn`.
+- Current canonical handler on main is blob `b39768f18f1a3497f56b575e0e8467fc31fe085e`, 209 lines, including the async screening entrypoint. Existing test `tests/test_rkb_google_ai_notebook_materialization.py` repeats the old pin and does not assert the missing export.
+- The package factory remains present; this is a stale embedded handler/source-pin defect, not a missing factory, external permission or owner input.
+
+**Independent prerequisite:** RKB-FIOO-024 (`inference.gemini.main-notebook-handler-materialization-stale-pin`) owns only the existing cell-4 handler pin/source text and the existing materialization regression. It must update to exact current-main blob `b39768f18f1a3497f56b575e0e8467fc31fe085e`, assert that the imported handler exports `rkb_googleai_rkb_cli_screening_turn`, and pass `pytest -q tests/test_rkb_google_ai_notebook_materialization.py -p no:cacheprovider`. Its packet is `docs/operations/tasks/RKB-FIOO-024-main-handler-materialization.md`. This branch is disjoint from FIOO-023's async callback cells/tests and requires no Main runtime action.
+
+FIOO-023 and FIOO-024 are parallel source prerequisites consumed by FIOO-010; neither depends on the other. Keep FIOO-010 DRAFT until both are merged and independently verified on current main. Preserve all prior attempts/workspaces; then start FIOO-010 from fresh current main with a new attempt key and its existing official project-scoped Kaggle CLI route for allowlisted non-secret model/consumer config only. No provider send until the ordinary shared controller returns ALLOW.
+
+---
+
 ## CURRENT DEPENDENCY UPDATE — 2027-01-02T15:43:36Z — async Main callback path is a required prerequisite
 
 The latest dispatched attempt is terminal and made no changes: Launcher job `2452fb3f-02c4-48ba-b61c-f63dcf32b430`, chat `6b3917d6-5104-83eb-8716-a32877173e43`, request `rkb-fioo010-standard-gemini-main-20270102T1527Z-r2-d65c2350`, Source Handoff `src_8b3779eb30100619bc890150`, terminal `model_status=blocked` at `2027-01-02T15:43:36.016Z`. The child explicitly reports no source edits, tests, branch, PR, merge, CI or runtime operation. Preserve the exact attempt and handoff; do not reuse it for another child.
