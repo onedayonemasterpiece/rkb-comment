@@ -1,3 +1,28 @@
+## CURRENT OVERRIDE — 2027-01-02T03:09Z — FIOO-021 child locally claimed, execution still NOT STARTED
+
+This is the newest planner lifecycle record. It supersedes the 03:08Z "queued" wording below, not the underlying dispatch request or technical scope. Local-batch claim is not model delivery, implementation start or task consumption.
+
+**Canonical read pins**
+- Repo `onedayonemasterpiece/rkb-comment@main`; HEAD immediately before this Handoff prepend: `28e94e37aacb71153cf1f6d7824a370bea089b6d`.
+- Registry blob `6f47d08644bd2e669839d2c8feb54741752a8dd6`; FIOO-021 remains `DISPATCHED / SUPPORTING_CODE / P0`; both FIOO-015 views remain `BLOCKED`.
+- FIOO-021 packet blob `ca9d1f75cdf1d1b86ccb7e713650b56f53d59a8e`; Worklog latest blob `2b8267d4963eabc56b6386f600ee845cd58325ae`; Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; FIOO-015 packet blob `a4a3dc8adbe13f7fffad9bee41bdbbf15b863af1`.
+- Active Slack root `C0C8RT9JB2P / 1798653918.246599`; complete read watermark `1798859369.377199` (775 messages, has_more=false). Current planner reservation `1798859024.820439`; result `1798859181.411909`; SDK boundary correction `1798859282.316499`; lifecycle correction `1798859369.377199`.
+- Planner window/job `9e46fe13-d310-42d0-83f3-34a44790c74f`; no owner contact. Planner owns deblocking only, not FIOO sponsor or product implementation.
+
+**Task graph / technical contract**
+- `RKB-FIOO-021 / inference.gemini-live.sdk-client-secret-boundary` is the smallest source prerequisite for FIOO-015. Dependency is one-way: **FIOO-015 depends on FIOO-021**. FIOO-015 remains blocked until FIOO-021's exact two-file source change is merged to main and its focused regression is independently read back passing; real Main Live Interactions v1beta same-turn/session/Dataset runtime acceptance remains FIOO-015.
+- FIOO-021 only changes `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`. Use existing `_get_api_key(self.default_env_var_name)`; require modern `self.genai_new` and callable `Client`; call `sdk.Client(api_key=key)` with key local; return only SDK-client object. Fail closed if key/SDK/constructor unavailable; no legacy `google.generativeai` fallback. No session creation, `aio.interactions`, provider send, new credential route, cache, retry, quota/admission, dependency pin, Notebook/runtime/Kaggle/PG/DB/Dataset/SQLite/SQL/VK work.
+- Exact clean task-owned Source Handoff remains `handoff:src_bd2b6256fd9914a07bfd3b5b`, stage op `op_aff8fb7af2f0e8a5df4c9dea`, base `0b946b25b6cc501187154218ab7b3c5b2eba89f5`, zero changed paths, detached clean readback/digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`.
+
+**Current child lifecycle**
+- Exact request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`; Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`.
+- Launcher transitioned from `queued` to `claimed` at `2027-01-02T03:08:21.706Z`, `local_batch=true`, desktop Маяк. Latest status still `execution=not_started`, `chat_id=null`: task is preloaded into Chrome's durable local batch and may be waiting behind the current browser action. It is not model delivery and there is no child TASK CLAIM or CHANGE START in the active thread.
+- Keep registry DISPATCHED; do not mark IN_PROGRESS, create a duplicate start, or authorize source writes until model delivery AND child-owned `[TASK CLAIM RKB-FIOO-021]` + `[CHANGE START]` are observed. If local batch entry expires unstarted, reconcile terminal status and existing selector before any re-reservation.
+- FIOO-020 remains on its separate Main Notebook/model-pool test worktree with disjoint paths. Old FIOO-015 selectors remain preserved and untouched; do not replay migration `op_9de616e59c3988e32c3840a2`.
+
+**Next action**
+- Reconcile only the exact FIOO-021 job. On actual model delivery and task claim/start, track the two-file source diff, focused offline regression, PR/checks and merged-main readback; only then unblock FIOO-015. Overall autonomous product and one-time VK go-live acceptance remain incomplete; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:08Z — FIOO-021 exact SDK boundary pinned; single child remains queued
 
 This is the latest planner continuity for the FIOO-021 source prerequisite. The newer FIOO sponsor review below is preserved as the technical source evidence; this planner does not take the FIOO sponsor role or implement product code.
