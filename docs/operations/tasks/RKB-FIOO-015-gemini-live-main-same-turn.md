@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T04:08Z — FIOO-020 worktree restored; Main resource still reserved
+
+This supersedes the 03:59Z path-mismatch snapshot. It does not change FIOO-015's runtime acceptance or the one-time VK go-live condition.
+
+- FIOO-021 source prerequisite is present: PR #23 merged at `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; main source/test blobs remain `1513ad564752cdcfa4d44645dce4f96bc3017ac6` / `dac0ae142102453ed8ece3d06facc3b8f312be1f`. Focused pytest `op_8062ea94ae1dd8bdef303f97`: 1 passed; broad suite `op_c8e49fce3174465b3068cb08`: 51 passed, 2 skipped. The absent-SDK/non-callable-`Client` negative case is still missing.
+- FIOO-022 attempt 1 ended blocked/released without edits. Sponsor's corrected attempt 2 is queued: request `rkb-fioo022-sdk-constructor-negative-test-20270102T0402Z-4b9fd164-r2`, job `b8cffe4c-be5f-46e2-9ef8-0b3444c872a9`, delivery `2027-01-02T04:03:48.930Z`, chat ID null at last read. It uses the exact existing handoff and top-level `project_action` selector route; no test result/PR yet. FIOO-021 remains IN_PROGRESS until this regression is merged/read back.
+- FIOO-020's previous managed-path discrepancy is resolved: the same work_id `work_8588c74fb04618fcdfd2f696` was reactivated at revision 6, status active, blockers empty. The `.codex` managed path and `.local` Git-listed spelling resolve to the same branch/HEAD; complete comparison reports 130 files identical. Same-work continuation job `731db1a9-41ff-498d-8bf2-b4cc2e49432a` / request `rkb-fioo020-resume-same-work-20270102T0400Z-r1` is QUEUED, execution not started; no resumed child claim/start yet. The earlier path mismatch is no longer a blocker, but FIOO-020 still reserves the same Main Notebook resource.
+- FIOO-015 remains BLOCKED only on (1) FIOO-021 acceptance after FIOO-022 merges, and (2) release of the overlapping Main Notebook resource held by FIOO-020. No FIOO-015 child is active. The previous “FIOO-020 path identity unresolved” statement is superseded; the resource is now restored/reserved, not missing.
+- Once FIOO-022 is accepted and FIOO-020's same-work continuation completes/releases the Notebook scope, resume the existing Stage-B path and prove a real Main Live same-turn RKB CLI call with selected backend, latest-Dataset evidence, source/document/book IDs, page locator/provenance and same-run receipts/usage. No provider send, Main run or one-time publication acceptance is claimed here.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:59Z — FIOO-021 source merged; acceptance and Main resource remain gated
 
 This supersedes only the earlier source-availability/lifecycle snapshot. It does not change or waive FIOO-015's product runtime acceptance, the one-time VK go-live condition, or any provider/security boundary.
