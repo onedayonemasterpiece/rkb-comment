@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-02T03:06Z — FIOO-021 dispatched; Launcher child remains queued
+
+This supersedes only the 03:01Z READY/handoff next-action state. The implementation is not yet consumed or started; do not infer code progress, test results or task completion from the queue receipt.
+
+- Canonical target `onedayonemasterpiece/rkb-comment@main`; last verified HEAD at this update is `ffc8b3d7c1d445b810e9646e8fb8e0eab3ce7411`. Registry blob `704044b1fc560733ab621143e41d35a9c4ebcd7e`; FIOO-021 row is `DISPATCHED / SUPPORTING_CODE / P0`.
+- Stable request ID: `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`. Atomic READY→DISPATCHED reservation used registry blob `8f08cd2f0eda37c3888e513aab7b3c5b2eba89f5`; reservation commit `50107883275070279eaf4d2009c5077ad9616d77`; job-ID readback commit `9197f6c1dbbf5e35c1d509fd23ea972adbeaaaa4`; current row blob `704044b1fc560733ab621143e41d35a9c4ebcd7e`.
+- Task-specific Slack reservation/claim record is `1798859024.820439`; planner PLAN_ADVANCE result is `1798859181.411909`; active thread root remains `C0C8RT9JB2P / 1798653918.246599`.
+- Child job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8` was accepted by Relay at `2027-01-02T03:04:02.086Z` on desktop Маяк, but repeated latest status reads still report `queued`, `execution=not_started`, `chat_id=null`. No `[TASK CLAIM RKB-FIOO-021]` or `[CHANGE START]` from the child has been observed. Executor consumption is UNKNOWN; no source writes are authorized until the child task claim and CHANGE START appear.
+- Exact Source Handoff remains `handoff:src_bd2b6256fd9914a07bfd3b5b`, stage op `op_aff8fb7af2f0e8a5df4c9dea`, exact base `0b946b25b6cc501187154218ab7b3c5b2eba89f5`, baseOnly=true/reused=false, zero changed files, clean digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`. Keep using this selector only; do not create another attempt while the current request remains queued.
+- The child implementation scope and acceptance are unchanged: only `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`; re-use existing `_get_api_key()`/SecretsProvider; return only SDK-client object; offline fake regression; production net delta ≤35 LOC; test ≤100 LOC; focused command `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`; no Notebook/Main/Kaggle/provider send/secret/DB/Dataset/SQL/VK/controller/admission/dep-pin work.
+- FIOO-015 remains BLOCKED until FIOO-021's exact two-file source change is merged to main and focused test passes on merged-main readback. FIOO-020 remains a disjoint Notebook/test writer. Owner contact zero; overall product acceptance and go-live remain unverified.
+
+**Next action:** check only child job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`; keep DISPATCHED while queued. On exact child TASK CLAIM + CHANGE START, transition to IN_PROGRESS and monitor its test/diff/PR. If it reaches terminal failure or expires unclaimed, reconcile status and selector before any new reservation. Do not duplicate during a live/queued job.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:01Z — clean task-keyed Source Handoff staged
 
 This supersedes only the pending-staging next action above. FIOO-021 is now genuinely READY for an implementation child; this does not assert child consumption, code delivery, test success or Main runtime acceptance.
