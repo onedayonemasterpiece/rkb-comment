@@ -11235,3 +11235,8 @@ Outcome: PLAN_ADVANCE. Full active Slack root read completed at C0C8RT9JB2P / 17
 
 **Next action.** Next eligible window must read the same Slack root and current default-main registry/Handoff, inspect this exact Launcher job `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad` without duplicating it, wait for a child-specific FIOO-015 claim/CHANGE START before source mutation, then verify exact two-file branch/PR/head/focused-test/merge receipts. If the child never leaves local batch within the lifecycle expiry, reconcile the exact attempt and preserve its IDs before guarded READY/retry. Do not change Main Notebook or run /62 unchanged.
 
+
+
+## Erratum — 2027-01-02T02:13Z — exact prior RKB-FIOO-015 r2 child job ID
+
+In the immediately preceding 02:12Z window entry, the historical r2 child job ID was mistyped. The exact ID from Slack `[CHANGE RESULT RKB-FIOO-015]` at `1798853546.651859` is `70a28f2d-ec84-4491-a857-fa6b6a266349`. All other r2 identifiers and the current r3 job `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad` are unchanged. This erratum is append-only; no prior Worklog bytes were rewritten.
