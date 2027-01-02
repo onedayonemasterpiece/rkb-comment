@@ -37,7 +37,7 @@ This supersedes the first child's 04:00Z blocked result and the 03:47Z one-shot 
 
 **Sponsor:** FIOO
 
-**Status:** READY (registry is authoritative; sponsor retry r2 reserved)
+**Status:** DISPATCHED (registry is authoritative; sponsor retry r2 is queued)
 
 ## Observed problem and root cause
 
