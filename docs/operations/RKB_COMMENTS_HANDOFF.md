@@ -6,10 +6,6 @@
 This is the current owner correction for `rkb-comments-plan`. It supersedes any older/contradictory line that narrows the Planner to a proposal-only role, prevents cross-lane planning/deblocking, or imposes repository-path-wide reservations.
 
 
-### Cross-product engineering rule — native tools before new machinery
-
-Follow root `AGENTS.md` **“Standard-tool-first engineering rule — cross-product”**. Use the owning system's standard APIs/connectors for its files, PRs, statuses and runtime facts; use project-workspace tools only for local, unpushed artifacts. Distinguish missing data, integration visibility limits and actual permission denials. Do not add a format-specific parser, CI workflow/check producer or other reusable infrastructure because of one isolated report. A missing check-run is not itself a requirement to introduce CI.
-
 - The Planner owns exclusive, priority product-wide planning/deblocking: reverse planning, open-world gap analysis, task decomposition, canonical task graph, readiness/priority/ownership, task-pool formation, dispatch and repair of planning/task-control/continuity mechanisms. It may inspect all relevant systems and direct/reassign/take over planning work across lanes.
 - The Planner may dispatch multiple independent implementation children in a planning session through the canonical per-task CAS and unique Launcher `request_id`. It must not implement the underlying RKB feature/runtime deliverable; product implementation stays with the assigned ChatGPT Launcher executor.
 - No global repository/path writer lock. Reservations bind to an exact physical checkout/workspace or non-forkable effect, never a path name across branches. Distinct task-owned workspaces may edit the same Notebook/file. Serialize only the same physical checkout, live kernel, DB mutation, or non-idempotent external effect. Resolve ordinary source conflicts through each task's normal tested PR integration; no default integration task.
