@@ -2527,3 +2527,42 @@ The current review instruction for this window says H1's post-change evaluation 
 - **H1 / ORG-001:** no new already-running-runtime + independently executable sibling + same-window-pivot exposure or counterexample. Respect the current review instruction's PENDING evaluation; the historical ledger's prior RETAINED 3/3 result remains a source conflict to resolve only with authoritative prompt/history evidence. No second H1 edit.
 - **H2 / ORG-002 owner-proposed retest:** remains NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE. The newly attributable RKB-EXP-008 work is a P1 evidence branch; it does not supply a timestamped contemporaneous comparison showing a higher-contribution P0/root action was also safe and immediately executable. The current graph's P0 alternatives remain constrained by owner/work-item/runtime gates. Qualifying paired-candidate points remain `0/3`; demonstrably skipped higher-contribution executable roots `0`; verified product gates removed `0`; downstream tasks newly READY `0`. The original ORG-002 three-point experiment remains separately RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3); it is not the current owner-requested retest.
 - No task-executor prompt or Goal metadata, parent Goal, registry, product packet/plan, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, PR or coordination infrastructure was changed by this review. The only intervention decision is TEST: continue collecting natural task-goal decision points and cross-matching terminal results; do not manufacture candidate competition or modify the prompt.
+
+
+
+## 2027-01-02T12:04:21.729Z — SIG-018 four additional terminal windows; H1/H2 unchanged
+
+**Canonical source:** `onedayonemasterpiece/rkb-comment@main`, HEAD `cfa51727bf6e2457771f18153b66a8b6df4002d2`; current registry blob `ee475da6fbd01b31072c971ed45063cde34489da`; Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`. Target Goal readback: `rkb-comments-tasks`, lane `tasks`, enabled, active, interval 8 minutes, desktop, run_count 477; current prompt length 27,970 characters. The previous review recorded 27,974 characters; exact intervening prompt diff/revision is unavailable. No prompt or Goal metadata edit was made.
+
+### SIG-018 — additional terminal windows without permitted task-result attribution
+
+Four newly terminal exact-related Launcher windows are added to the existing permitted-surface attribution sample. Their exact model boundaries are:
+
+| Job | Scheduled UTC | Created / claimed UTC | Reported UTC | Model start UTC | Model finish UTC | Browser action ms | Model work ms | Elapsed ms |
+|---|---|---|---|---|---|---:|---:|---:|
+| `0c8eff58-c9ba-4461-9b0b-9987466f93d9` | 10:56:13.490 | 10:48:52.554 / 10:49:01.096 | 11:18:57.264 | 11:19:03.506 | 11:30:56.850 | 1,796,168 | 713,344 | 2,524,296 |
+| `6aca9383-29f1-4c3f-86d7-08888f9d5819` | 11:26:57.264 | 11:18:59.847 / 11:22:17.128 | 11:27:27.018 | 11:27:31.554 | 11:35:33.196 | 309,890 | 481,642 | 993,349 |
+| `94f96ce3-16cb-4095-81c3-6529118816f1` | 11:35:27.018 | 11:28:04.479 / 11:28:17.121 | 11:36:00.220 | 11:36:02.245 | 11:41:39.294 | 463,099 | 337,049 | 814,815 |
+| `285634f2-f4c2-4908-a692-e0282a0c5ce1` | 11:44:00.220 | 11:36:05.166 / 11:36:40.324 | 11:44:29.336 | 11:44:32.494 | 11:51:44.313 | 469,012 | 431,819 | 939,147 |
+
+All four are now `status=sent / model_status=done / execution=done`. `delivered_at` is not exposed and remains UNKNOWN; `reported_at` is not substituted for delivery time. The first job was previously INCOMPLETE in the last review and is now terminal. The other three are newly terminal since that review.
+
+The authorized incremental Slack read of `C0C8RT9JB2P / 1798468236.395289`, oldest `1798827683.931469`, returned only the root, `has_more=false`, and an empty cursor. None of the four exact job IDs occurs in current-main `IMPLEMENTATION_TASKS.md` blob `ee475da6fbd01b31072c971ed45063cde34489da`. No task-specific claim/result, target task ID, before/after task state, candidate set, changed artifact, test receipt, operation receipt or canonical readback is attributable in the permitted sources. Each remains **UNVERIFIED**; this is not evidence that no private work occurred.
+
+SIG-018 permitted-surface attribution advances from **58/93 to 58/97**. This is an evidence-coverage measure, not proof of no work, prompt violation, execution-side omission or safety incident. Causal attribution remains UNKNOWN among execution-side result omission, Slack routing/thread divergence and the review's bounded evidence surface. The executor prompt already requires task-specific closeout; this sample does not identify a deterministic missing instruction. Keep SIG-018 suspected and do not patch the prompt on this evidence.
+
+### SIG-020 — normal model activation continues
+
+All four newly terminal windows have explicit model-start and model-finish timestamps (4/4). This adds another normal activation/recovery observation, not a delivery timestamp or root-cause resolution. Older expired/needs_review records remain unresolved; no uncertain send was polled, retried or requeued.
+
+### H1 / ORG-001 — no evaluation transition
+
+The latest canonical H1 correction remains controlling: **2/3 qualifying post-change exposures; PENDING / INCONCLUSIVE**. The earlier stale header stating RETAINED at 3/3 is superseded by that correction. None of these four windows provides an already-RUNNING external runtime, an independently executable sibling passing both gates, and a verified same-window pivot. Keep the existing corrective prompt patch in place; no second edit or reversion.
+
+### H2 / ORG-002 owner-proposed retest — no qualifying decision point
+
+**Initial/current assessment: NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE.** The four terminal windows have no attributable task identity or decision-point evidence and therefore add zero H2 decision exposures. Cumulative attributable decision observations remain **97**; qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution executable roots remain **0**; verified dependency gates removed remain **0**; downstream tasks newly READY remain **0**. The original ORG-002 three-point experiment remains separately RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3); it is not the owner-proposed follow-on retest.
+
+The current main graph continues to show material execution/ownership gates on the apparent P0 roots: `RKB-FIOO-020=BLOCKED`, `RKB-FIOO-015=BLOCKED`, `RKB-FIOO-010/011=DRAFT`, `RKB-MAIN-010=IN_PROGRESS` under Global Driver, and `RKB-FIOO-019=IN_PROGRESS` under FIOO. `RKB-EXP-008` remains `IN_PROGRESS` under FQO. These current rows support the runtime/ownership counterargument but cannot reconstruct the candidate set at the four historical decision times. Do not count a status as proof of same-time executability, and do not infer that the entire graph has no future alternatives. No Pareto/value-density prompt edit is justified.
+
+**Single intervention path: TEST.** Leave `rkb-comments-tasks.goal_prompt` and all Goal metadata unchanged. Continue H1 only until its existing third qualifying exposure or the INCONCLUSIVE stop condition. Continue H2 only on naturally completed task-goal windows with job-matched task claims/results, a timestamped comparison of at least two materially different candidates both passing same-time ownership and immediate-executability, and later canonical evidence of dependency removal/downstream READY effect. Continue SIG-018 cross-matching exact jobs against the authorized thread and current-main task evidence; do not broaden the evidence surface or create infrastructure.
