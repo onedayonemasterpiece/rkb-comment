@@ -1,3 +1,12 @@
+## R8 DISPATCH RECEIPT — 2027-01-02 — per-task CAS verified; Launcher accepted queue entry
+
+- Unique request_id: `rkb-exp008-wall-source-receipt-r8-main-15d7b997-01`.
+- Per-task CAS: registry update committed `c9f33fc0b9de845b07054d8499511fc35780c5e4`; new registry blob `8b6374948f1d374438ea3cff62fd9e10be46622e`. Follow-up no-ref fetch read the exact row as `DISPATCHED` with this request_id and the r8 Source Handoff selector before send.
+- Task-specific claim in active Slack root `C0C8RT9JB2P / 1798903212.713849`: message `1798911480.092769`.
+- `chatgpt_start` accepted this request_id as Launcher job `5d936517-aa45-4243-bc7a-7e6309918fd4`, created `2027-01-02T17:38:36.080Z`; returned `status=queued`, `execution=not_started`, `chat_id=null`, `device=Маяк`. This is QUEUED only; model start/delivery has not yet been claimed or read back. Do not resend while queued/claimed/sent.
+- Child prompt includes exact r8 handoff/workspace/base, skill URL, observed /59 and /62 output gap, root cause, exact two-path write set, +30 production-line cap, required distinguishing pytest, explicit non-goals and the mandatory pre-PR self-check table. Child owns source/test/PR/merge/main-blob acceptance; Main runtime is explicitly out of scope.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02 — RKB-EXP-008 r8 staged from latest main after doc-only advancement
 
 The r7 base-only handoff was preserved, but canonical main advanced after it was staged. Before sending any child, this task now uses a fresh r8 handoff from the then-current main. No predecessor is migrated, copied, edited or cleaned.
