@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2027-01-02T13:50Z — SCREEN-005 source read unlocked; FIOO-020 write reservation unchanged
+
+This supersedes only the 13:41Z SCREEN-005 BLOCKED/read-prohibition statements in the preceding override and packet. It does NOT release, modify, access or take over FIOO-020's original work item.
+
+- Canonical `rkb-comment/main` at this correction: `d7b1413527ba9520e88dad482d56a55191fb26c1`.
+- Read-only GitHub fetch of `notebooks/main/rkb-vk-comments-monitor.ipynb` returned immutable blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`. The notebook has 8 cells; cell 1 contains `RKB_SCREENING_SOURCE` and the embedded `validate_assessment` / `normalize_search_result` definitions. The former claim that the source could only be obtained after FIOO release was false.
+- Root `AGENTS.md` now states reservations protect writes/effects, never immutable reads. `RKB-SCREEN-005` packet and registry now classify the task `READY` for only `scripts/production/rkb_screening.py` and `tests/test_rkb_screening.py`. The task must copy the exact embedded source and run its focused regression from a fresh current-main task branch.
+- FIOO-020 remains active: work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Its write reservation remains exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Do not enter/write its physical workspace, modify either path, or touch its live Main/Kaggle/provider/DB/VK effects. Immutable GitHub read did not access the reserved worktree.
+- Prior SCREEN attempt remains preserved: request `rkb-screen005-assessment-module-20270102T1334Z-r1`, job `62807270-59ce-4693-85c3-4f41fbe340b1`, terminal BLOCKED at `2027-01-02T13:41:26.453Z`; zero source/test edits and zero tests. No duplicate/continuation of that request.
+- Old base-only selector `handoff:src_b2ae9328ac9b3188713d31a4` had zero changed paths, was inactive/clean and cleanup-safe at readback. It is not a usable fresh-main implementation base. Preserve its ID as attempt history; use a new fresh-main handoff for the READY retry.
+- SCREEN-005 does not edit the Notebook or FIOO history-test. The later SCREEN-001 Notebook materialization remains separately serialized behind the actual Notebook write/effect reservation. No FIOO work-item release, Kaggle operation, provider call, database/Dataset/SQLite/SQL/VK mutation, or live runtime action occurred.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T13:41Z — SCREEN-005 child delivered then BLOCKED at protected source boundary
 
 This is a task execution supplement only. It does not supersede, modify or release the FIOO-020 ownership facts in the immediately following 13:22Z override.
