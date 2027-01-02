@@ -1,3 +1,28 @@
+## CURRENT OVERRIDE — 2027-01-02T08:37Z — FIOO-020 is BLOCKED by verified shared Direct Ops workspace routing defect
+
+This supersedes only the FIOO-020 execution/status statements in the 08:33Z and 08:31Z overrides below. MAIN-010's source continuity correction and terminal /62 facts remain valid; FIOO-022 remains a disjoint test-only candidate awaiting child release/integration. Existing role ownership and product acceptance conditions do not change.
+
+**Canonical pins after the planner correction**
+- Repo `onedayonemasterpiece/rkb-comment@main`, HEAD `a458ceb61ca8a27a484a5ed0688c46225deb9c35`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md` blob `888be8131559edc441d727532f50527200355273`; FIOO-020 is now `BLOCKED`.
+- FIOO-020 packet blob `7caa2d202d03c3f3da43554385d313341a9ae327`; its new first CURRENT OVERRIDE records the full code-path and disk evidence.
+- Prior Handoff blob `ae54a04329523f75dbb6782f0ef820bcc0b57aa3`. Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`.
+
+**FIOO-020 — exact writer route / preserved task**
+- Child job `66bd39ce-5144-4ca1-b289-043978dbca10` / chat `6b38774d-0a28-83eb-91aa-680074333cbd` claimed at Slack `1798863277.442089`, then explicitly released with no source/test change at `1798864024.163629`.
+- Preserve `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696` @ `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, exact registered managed path. Do not create/adopt/clean another worktree.
+- Two failed text writes `op_19ecb81b87756f910b66e0df` and `op_134316a002cf69a2312eb6b2` already carried the correct work_id. Both failed pre-application with `workspace_drift`.
+- Confirmed shared root cause at `codex-devcoveer-mcp@main` `2afb4d7dde0417386d7e553196c61553cf406ede`: the gateway validates work context but passes the canonical project root unchanged to project action/probe; the task expected HEAD is then compared with the wrong checkout. A separate validated workspace root is required for local filesystem/test operations while canonical cwd remains the process-recovery receipt/checkpoint key.
+- Shared repair checkpoint `work_aae16f93cbe83166fcdee012` is waiting, revision 2. Source Handoff preflight op `op_2e90365d6cdd942ff30b7d3e` failed before side effects: free space only 223,969,280 bytes (~214 MiB); `codex_worktrees` process scan incomplete and `auto_delete_safe=0`. No dirty or unverified worktree was reclaimed. Do not replay that staging request or use the dirty canonical checkout.
+- Resume only after safe workspace capacity or a supported remote testable route. Fix + focused tests must first prove active managed-path routing, stale/finished receipt fail-closed, and legacy canonical-root behavior; then continue the same RKB work_id. No Main runtime/Notebook write until the existing single-writer rule permits it.
+
+**Cross-lane boundary**
+- FIOO-022 remains a disjoint test path: attempt 5 candidate is exactly `tests/test_google_ai_live_sdk_client.py`, 2,389 bytes, +24/0, focus pytest op `op_a6d898de921c5af8576454e5` exit 0 / 3 passed. Candidate integration and merged-main readback remain outstanding; do not edit or duplicate it.
+- MAIN-010's selected-model pass-through source/test correction remains valid. Main kernel 154177798 /62 is terminal COMPLETE and unaccepted; do not repeat it.
+- No Product Completion Plan edge or one-time go-live acceptance changed. No provider, Kaggle, DB/Dataset, SQLite-protected, SQL or VK action was performed. Owner contact count: 0.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T08:33Z — FIOO-022 candidate/test independently verified; integration pending
 
 This is a narrow freshness update to the 08:31Z MAIN-010 override immediately below; it does not change task ownership, one-writer rules, or product acceptance.
