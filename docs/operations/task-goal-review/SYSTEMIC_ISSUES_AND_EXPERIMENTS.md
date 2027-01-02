@@ -2410,3 +2410,29 @@ H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation 
 ### ORG-001 / H1 — no new exposure in the 2027-01-02T03:07Z increment
 
 H1 remains **APPLIED / RETAINED, 3/3** under the completed 2027-01-01T05:17:55.403Z evaluation. None of the three newly terminal windows demonstrates an already-RUNNING external operation plus an independent executable sibling and a verified same-window pivot. No new H1 exposure or counterexample is counted; no additional prompt edit/reversion.
+
+
+## Review update — 2027-01-02T03:38:55.094Z UTC — four unverified windows; SIG-018 to 55/80; H2 no new candidate evidence
+
+### SIG-018 — permitted-surface evidence-closeout recurrence
+
+**Status:** suspected systemic evidence-closeout / attribution signal; causal attribution unresolved; no executor-prompt edit.
+
+- Four new exact-related_id Launcher rows reached `sent / model_status=done / execution=done`: `61f30975-bf63-487c-ab2e-b2b192c600c9`, `f0c2838c-993c-479a-8e4f-d1032a628011`, `77d7a7b3-a17d-47bb-b831-9c8b2b9a9e26`, and `8a0a9881-54b9-4b3e-bcd5-9be9756a7dbe`. Their exact timestamps and Launcher timing fields are in the matching Worklog addendum.
+- The authorized incremental read of `C0C8RT9JB2P / 1798468236.395289` after watermark `1798827683.931469` returned only the root, `has_more=false`, empty cursor and unchanged read marker. Exact current-main `IMPLEMENTATION_TASKS.md` blob `5483829e8fb92ec4c2e8d694395ebd7a027bc1ff` contains none of the four job IDs. No task identity, task-specific claim/result, changed artifact, test, operation receipt or canonical readback is attributable in the permitted sources. All four are UNVERIFIED, not presumed no-work.
+- Prior permitted-surface attribution was **55/76**. These four terminal rows add four denominator entries and no attributable outcomes: **55/80**. This is an evidence-coverage measure, not proof the task executor performed no work, violated an instruction, or caused a safety incident.
+- Root cause remains UNKNOWN among execution-side RESULT/HANDOFF omission, Slack result delivery/routing or dynamic live-root divergence, and the review's pinned evidence-surface boundary. The saved executor prompt already explicitly requires a task-specific RESULT/HANDOFF; no deterministic missing instruction has been demonstrated. Do not add redundant closeout wording. No guardrail state is inferred from missing evidence.
+- **Intervention: TEST.** Continue the exact-job cross-match on naturally terminal windows. Reopen an instruction-cause hypothesis only when permitted evidence distinguishes an execution-side omission from routing/delivery or review-surface limitation.
+
+### ORG-002 / H2 owner-proposed value/unlock follow-on — no new attributable decisions
+
+- **Disposition:** `NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE`; attributable task-window decision observations remain **97**; qualifying paired-candidate points remain **0/3**; demonstrably skipped higher-contribution executable roots **0**; verified product gates removed **0**; downstream product tasks newly READY from the reviewed windows **0**.
+- Four new terminal rows are UNVERIFIED and cannot supply task selection timestamps, actual selected/parked alternatives or contemporaneous owner/executability states. They add no qualifying exposure.
+- Current main's `RKB-FIOO-021` row has returned to READY after its first child merged PR #23 and explicitly released; the remaining task is a narrow fake-backed negative regression for absent modern SDK / non-callable Client. The packet requires this exact regression before FIOO-015 can proceed. This is now a concrete upstream action worth observing at a future selection point; it was not proven to be an unowned/immediately executable alternative passed over by any of the four windows. At the last window's model start the first FIOO-021 child had not yet released. FIOO-020 remained a separate owned P0 path. No Pareto/value-density wording change.
+- The historical owner-requested windows `881530ec-e876-49fb-ba12-84b5d3621498` and `5ae233d4-61a2-4208-9016-8a378771e606` remain as previously reconciled; do not rescore. Original ORG-002 remains RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3), separate from this follow-on.
+
+### ORG-001 / H1 — source-of-truth discrepancy preserved
+
+The current review instruction for this window says H1's post-change evaluation is PENDING; the existing issue ledger and 2027-01-02T03:07Z addendum say APPLIED / RETAINED after 3/3 qualifying exposures. No new H1 exposure/counterexample is attributable in the four UNVERIFIED windows, and this review did not revalidate the original three exposure receipts. Preserve the conflict for exact-source reconciliation; make no further H1 edit or reversion based on this increment.
+
+**Single intervention path: TEST.** Leave `rkb-comments-tasks.goal_prompt` unchanged. The next deciding H2 observation must contain a timestamped selection snapshot where at least two materially different candidates both pass ownership and immediate-executability, then follow the selected action to canonical readback of actual prerequisite removal/downstream READY. The next SIG-018 observation must continue exact job-to-thread-to-main cross-matching without reading an unauthorized root. H1's original exposure receipts must resolve the conflicting PENDING versus 3/3 status before another H1 decision.
