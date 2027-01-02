@@ -1,3 +1,37 @@
+## CURRENT OVERRIDE — 2027-01-02T09:12Z — FIOO-020 merged source; installed-runtime deployment/readback is the remaining P0 gate
+
+This is newer than the 09:07Z FQO override. It incorporates the latest FIOO-020 packet state and this planner's readiness correction. It does not alter product acceptance or go-live.
+
+**Canonical pins immediately before this prepend**
+- Repository: onedayonemasterpiece/rkb-comment@main; main HEAD after Worklog append: f76127f78e971ae5c862049555ac915a293e4694.
+- Task registry docs/operations/IMPLEMENTATION_TASKS.md: blob 4a02c4c3b2e9ad0fc190987bf26856ac74009c3e.
+- FIOO-010 packet: blob f3e606eaa7e36a61802bc2d24762ef3a3970a32b; FIOO-015 packet: blob d0defc17e71272a9f45a73260a7514ca3b3b3a9a; FIOO-020 packet: blob be7dff086b88b246687c411c0e59162cd87ad706.
+- Append-only Worklog: blob 00dc4c5398dfad3276e644f688d75d289ad79309.
+- Active Slack root remains C0C8RT9JB2P / 1798653918.246599.
+
+**Shared Direct Ops source and CI**
+- onedayonemasterpiece/codex-devcoveer-mcp PR #203 fix: route task-bound Direct Ops to managed worktrees merged 2027-01-02T08:53:27Z; merge/current shared main 5db0939f3106af0a89aa021fd004b04fb40e84c8. Five paths changed (+462/-10). Actions run 53274168129, job 164981577597, completed success; full suite 637 passed, 6 skipped, 1 warning.
+- The source defect is fixed and CI-tested. This is not installed-runtime proof or an RKB product delivery.
+
+**Installed runtime / deployment safety**
+- At the last host probe (2027-01-02T09:00Z), codex-devserver-tunnel.service was active (PID 3317037, NRestarts=0), but the MCP manifest still showed 3.39.0-native-thread-links, 27 tools and bridge SHA-256 6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1; its mtime predates PR #203. Loaded process version/hash is not_observable, so the actual loaded code is UNKNOWN.
+- Host free bytes were 338436096 (~322.8 MiB), below the existing 512 MiB Source Handoff threshold. Do not replay preflight op_2e90365d6cdd942ff30b7d3e, clean/reclaim dirty worktrees, or execute the stale local installer from branch chatgpt/large-file-delete-hash-guard-20270101 / HEAD ccd5d9ebe9c12125640b5deb9a1ef2ca999828f4; it differs from shared main and omits current install steps.
+- FIOO diagnostic job 60352f18-d0c1-4915-9773-e630dc9e4534 has a FIOO claim at Slack 1798879753.133089; Launcher state remains sent/model_status=started/execution=started, last report 2027-01-02T08:46:12.539Z, with no explicit release through Slack 1798880893.758119. It is still unconfirmed. Do not restart/reload the tunnel until it is reconciled and released.
+
+**Task graph and readiness**
+- RKB-FIOO-020 stays BLOCKED. Preserve exact RKB work item work_8588c74fb04618fcdfd2f696 revision 6, branch chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696 @ ec405490f6459f2c4c757afde2d2d0ce1f6410b4; no replacement. Shared control-plane checkpoint work_aae16f93cbe83166fcdee012 remains active/revision 4/product_status=unverified. After installation, prove two distinct registered work_ids map to distinct task-owned worktrees while operation receipts/checkpoints stay canonical; then resume the same RKB task's exact Notebook/history-test pair and explicitly release.
+- FIOO-015 stays BLOCKED downstream. FIOO-021/022 remain DONE; PR #203 does not satisfy Live Main same-turn acceptance.
+- FIOO-010 stays DRAFT. Its previous child delivered no accepted source/test result; old 58-change selector remains unsafe; its clean exact-main workspace discriminator still has no supported verified path. The shared PR solves routing to existing managed worktrees but does not prove a clean exact-main checkout for FIOO-010. Do not dispatch it until an exact-main physical workspace exists and the overlapping FIOO-020 Notebook work item is released.
+- FQO released at 1798880893.758119; Global Driver released at 1798878869.449999; PG Steward released at 1798857098.209299. FIOO diagnostic role remains unconfirmed, not released.
+- Registry readback: 0 READY rows; FIOO-020 BLOCKED, both duplicate FIOO-015 rows BLOCKED, FIOO-010 DRAFT. No dependency edge was added. Product Completion Plan remains unchanged; the existing graph already contains the appropriate consumers and acceptance sequence.
+
+**Window result**
+EVIDENCE_ADVANCE: the shared-source root cause is fixed and CI-proven; the remaining blocker is narrowed to installed-runtime deployment/readback and two-work_id isolation. Canonical registry, packets and Worklog were read back on main. Owner contacts=0; no product code/runtime/provider/Kaggle/DB/Dataset/SQLite/SQL/VK/go-live action; goal_done=false.
+
+**Next executable action**
+After FIOO's explicit release, use a clean exact-shared-main install route, verify the installed bridge/process identity, run the two-work_id isolation smoke, then resume the preserved RKB work item. Keep the Notebook single-writer boundary; only after the same work item is completed/released may FIOO-015 proceed.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T09:07Z — FQO EXP-008 candidate sponsor readback; no new filter task
 
 This is the newest cross-task handoff at canonical `main`. It supersedes the older FQO/EXP-008 attempt description in this file and records the newer shared Direct Ops source/CI evidence for FIOO-020 without implying runtime installation. It does not change product acceptance or go-live status.
