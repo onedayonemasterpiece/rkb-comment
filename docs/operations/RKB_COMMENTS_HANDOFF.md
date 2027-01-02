@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-02T01:25Z — plan lane reconciled child starts; Global Driver reassigned separately
+
+This refreshes cross-task continuity while preserving all previous task attempts, role states, dirty selectors and product acceptance conditions.
+
+- Canonical repository: onedayonemasterpiece/rkb-comment@main; base main HEAD for this change ecbb6b888d20ded1e9ff10a6926abe6b4c4026cc. Prior blobs: registry 69d5139923253020b415453c5c6e2ca9b826951b, Handoff ec9186498e665bd128bee8c8f42e5520ad2a5509, Worklog 9bc6792eec72e88fd2e96874fb01d7439b133a87, FIOO-015 packet 9b70a6502639da2fcb41daca4d7fc0bd6cf2ef4e, EXP-008 packet d36c0f6bdf291eebdfca784836210a7afea32577.
+- Active Slack root C0C8RT9JB2P / 1798653918.246599; complete read: 710 messages, has_more=false.
+- RKB-FIOO-015 child claim + CHANGE START Slack 1798852247.873289; Launcher job 70a28f2d-ec84-4491-a857-fa6b6a266349; request rkb-fioo015-pr-integrate-20270102T0103Z-8809c3ca-r2; model_status=progress / execution=progress, last report 2027-01-02T01:21:25.760Z, chat 6b384dcd-1fa0-83eb-b370-56654b36162e. It owns only google_ai/client.py and tests/test_google_ai_live_sdk_client.py; current work is verification, not yet implementation result.
+- RKB-EXP-008 child claim + CHANGE START Slack 1798852610.913629; job b81e1cd4-d67e-4627-a6c7-0c36d6229c62; request rkb-exp008-wall-source-receipt-20270102-0059Z-9b1432c3-r1; delivered chat 6b384da6-dfd8-83eb-a992-c9a20a2e39c3, execution=unconfirmed, no action/server receipt. It owns only Main Notebook and tests/test_rkb_main_prefilter_sequence_capture.py; selector handoff:src_b45c0e8df11149bdda54e62a.
+- Registry and packets now record both tasks IN_PROGRESS because child task-specific claims and CHANGE STARTs exist. FIOO-015 Launcher progress is verified; EXP-008 model execution is still UNKNOWN.
+- Global Driver: new window/job 900465a2-ac98-45ae-a293-bef6cde6046e started at Slack 1798852888.052569. Prior /62 window a1761ecf-5817-461f-8bd8-06dae1df9ec2 posted its result/release at Slack 1798852968.458609. This plan does not take Global Driver or touch Main kernel/runtime. FQO last role heartbeat 1798851658.771179; no newer role release/claim in this full root read; EXP-008 task child remains separate. PG Steward last release 1798850061.724199; FIOO last role release 1798850877.656779.
+- No third child dispatched; remaining candidates overlap Main Notebook/runtime or lack a safe discriminator. No false product dependency edge added.
+- No product source/Notebook/test edits, PR, merge, pytest, Main push/run, provider, DB/Dataset/SQL/SQLite, VK write or deployment by this planning window. No owner contact. Product go-live remains unaccepted; goal remains enabled; goal_done=false.
+- Next action: review both exact child CHANGE RESULTs with allowed-path diffs and focused test evidence; do not duplicate or enter either selector.
+
 ## CURRENT OVERRIDE — 2027-01-02T01:23Z — Global Driver MAIN-010 /62 terminal-output reconciliation and release
 
 Supersedes only the newest bookkeeping and Global Driver role state. All prior task packets, role ownership, protected handoffs and acceptance boundaries below remain in force.

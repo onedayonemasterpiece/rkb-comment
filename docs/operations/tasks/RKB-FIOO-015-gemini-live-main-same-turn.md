@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T01:25Z — FIOO-015 child task consumed; source integration progressing
+
+This supersedes only the dispatch-only lifecycle note. It does not claim implementation acceptance, code changes, test success, PR, merge, or product/runtime acceptance.
+
+- Canonical target: onedayonemasterpiece/rkb-comment@main; base main HEAD for this planning correction: ecbb6b888d20ded1e9ff10a6926abe6b4c4026cc; registry state is now IN_PROGRESS.
+- Child request rkb-fioo015-pr-integrate-20270102T0103Z-8809c3ca-r2, Launcher job 70a28f2d-ec84-4491-a857-fa6b6a266349, chat 6b384dcd-1fa0-83eb-b370-56654b36162e. Latest status: sent / model_status=progress / execution=progress; model started 2027-01-02T01:07:37.271Z, last report 2027-01-02T01:21:25.760Z; model_action_events=[]; no server action receipt.
+- Child-owned TASK CLAIM RKB-FIOO-015 + CHANGE START confirmed in the active root at Slack 1798852247.873289; parent task claim 1798851793.749169. Child progress says required simplicity skill, root AGENTS, packet and current Handoff were read; fresh-main pin/compare was checked. No source diff, focused test, branch/PR or merge has been reported.
+- Saved selector handoff:src_04967b6d2cf145864a117f4a remains the only task workspace. No restage/reset/cleanup. Allowed paths only: google_ai/client.py and tests/test_google_ai_live_sdk_client.py. Integration route: task-owned chatgpt/* branch -> PR -> merge, not direct main push.
+- Task is genuinely IN_PROGRESS because the executor posted task-specific claim and CHANGE START. Implementation acceptance remains UNKNOWN. Next discriminator: exact child CHANGE RESULT with two-file diff, focused pytest receipt, branch/PR and readback.
+
 
 
 ## 2027-01-02T00:47Z — parent release and exact child handoff state
@@ -244,7 +254,7 @@ No new session manager, session registry, queue, worker, daemon, alternate contr
 **Problem Key:** inference.gemini-live.main.same-turn-rkb  
 **Task type:** RUNTIME_DELIVERY / P0  
 **Priority:** P0  
-**Status:** READY for the independently executable Stage-B source/test delivery only. After that slice is accepted and merged, keep this RUNTIME_DELIVERY task IN_PROGRESS until real Main same-turn acceptance and the existing shared-controller Live route, admission, and complete modality/time/cost accounting are independently proven. This source-only dispatch does not authorize a provider request or Main/Kaggle runtime.  
+**Status:** IN_PROGRESS — the independent source/test delivery child posted TASK CLAIM + CHANGE START at Slack `1798852247.873289`; its implementation result is not yet verified. After that slice is accepted and merged, keep this RUNTIME_DELIVERY task IN_PROGRESS until real Main same-turn acceptance and the existing shared-controller Live route, admission, and complete modality/time/cost accounting are independently proven. This source-only dispatch does not authorize a provider request or Main/Kaggle runtime.  
 **Role sponsor:** FIOO  
 **Dependencies:** RKB-MAIN-009 (Main Dataset/PostgreSQL/shared CLI); RKB-FIOO-006 (selected Live architecture); RKB-FIOO-007 (accepted mock handler); RKB-FIOO-016 (handler/test integrated on main); RKB-FIOO-017 (validated final modality/time usage receipt producer); RKB-FIOO-005 (standard-provider topology; Live WebSocket path must be separately qualified).  
 **Target:** Main Kaggle kernel `154177798`, latest attached Dataset; no separate Live runtime or bridge.  
