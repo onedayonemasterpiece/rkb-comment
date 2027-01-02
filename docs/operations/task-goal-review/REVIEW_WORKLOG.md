@@ -7152,3 +7152,10 @@ These are **INCOMPLETE** and excluded from all completed-window denominators. Th
 ### Persistence and non-interference
 
 This entry is append-only. Current main registry and Product Completion Plan were read only. Only review-goal evidence was classified; no product task/packet/registry/plan, parent Goal, executor Goal prompt/metadata, code, tests, PR, runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, credentials or coordination infrastructure was mutated by this review. README remains unchanged. The executor Goal is still enabled/active, so this review Goal remains open; `goal_done=false`.
+
+
+### Persistence receipt — readback after this review's two content writes
+
+- `REVIEW_WORKLOG.md` append write: commit `3c688d7a89664f2abe69f420b18f5d2daca13665`; blob/readback SHA `9460f41c55daca48f19a53c515a7e7482e2662cd`; exact appended entry verified.
+- `SYSTEMIC_ISSUES_AND_EXPERIMENTS.md` SIG-018 addendum: commit `c915cc17510c0a2bbd06ec1f907a19b41a5206ed`; blob/readback SHA `6c2d938f5ecef341d75561ec48ec633aa6c6be36`; exact appended addendum verified.
+- Main HEAD after both content writes/readbacks: `c915cc17510c0a2bbd06ec1f907a19b41a5206ed`. The receipt itself is an append-only worklog-only follow-up; its resulting commit is reported in the review closeout.
