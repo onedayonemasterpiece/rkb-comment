@@ -2345,3 +2345,14 @@ H1 remains **APPLIED / RETAINED, 3/3** under the prior authoritative evaluation 
 
 The prior review-surface coverage was **50/66**. Two more exact-related task-goal windows became terminal: `14b9c181-39aa-4166-855c-976f1f7332c9` is UNVERIFIED because no task ID/result/readback is attributable in the authorized Slack root or current main registry/packet; `8809c3ca-3d74-4e83-995b-47e5df82d81b` is attributable as HANDOFF_ONLY with exact RKB-FIOO-015 selection/child-dispatch/readback, not product progress. Coverage therefore advances to **51/68**. This rate measures the review's permitted evidence surface, not proof that unverified execution did not happen. The authorized Slack root `C0C8RT9JB2P / 1798468236.395289` had no new replies after watermark `1798827683.931469`; no alternate root was read.
 
+
+
+### SIG-018 recurrence — 2027-01-02T01:50:29.915Z UTC — one more terminal window lacks attributable RESULT/HANDOFF
+
+The next exact-related terminal task-goal window after the prior checkpoint is `c0ec56dc-8241-47ff-a736-d5d10111cb2e`: scheduled 2027-01-02T01:14:18.751Z; model start 01:14:59.257Z; model finish 01:25:46.904Z; model work 647,647 ms; `model_status=done`, `execution=done`. No task ID or result is attributable in the permitted surface. The incremental read of `C0C8RT9JB2P / 1798468236.395289` after watermark `1798827683.931469` returned only the root, `has_more=false`, and no cursor; the current main registry blob `b9b66016c66c45ab2fbff3f783c1cc451956656c` contains no reference to this job ID. It remains **UNVERIFIED**; selected task, result, artifact/readback, and its side-effect/safety state are UNKNOWN.
+
+The prior evidence-coverage count was **51/68**. This new unverified terminal window changes it to **51/69**. This is a permitted-surface attribution metric, not proof the task did no work. Current main HEAD is `dc5cd1ef6298b0b1a57b44c3de5a3ea6a19401e2`; its `RKB-PIPE-001` summary records architecture/investigation DONE and `RKB-INT-001` IN_PROGRESS under an exclusive Main Notebook child, but no evidence attributes that registry change to this Launcher job.
+
+**Causal attribution remains unresolved.** The executor prompt already requires a task-specific RESULT/HANDOFF in this same thread. The allowed evidence cannot distinguish execution-side omission from Slack-send/delivery failure or a permitted-evidence-surface gap. Do not add a redundant prompt instruction and do not claim a confirmed instruction defect.
+
+**Intervention: TEST.** On the next newly terminal exact-related window, cross-match the job against a task-specific result in the authorized thread and canonical artifact/operation/result readback. Keep H1 / ORG-001 and H2 / ORG-002 separate: H1 remains APPLIED / RETAINED 3/3; H2 follow-on decision counter stays 93 with 0/3 qualifying paired-candidate points and remains INCONCLUSIVE; original ORG-002 remains RESOLVED / REJECTED (3/3). No task-executor prompt edit.
