@@ -1,9 +1,21 @@
+## CURRENT CORRECTION — 2027-01-02T13:56Z — independent Notebook branch may proceed; no global path lock
+
+This supersedes only the old `single Main Notebook writer` / `serialize behind FIOO-020` wording in this packet and registry. It does not take over, release or enter FIOO-020's physical work item.
+
+- The pure report builder is already merged as RKB-METRIC-004 / PR #22 (`a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`) with its focused regression. The parent report semantics and /62 discriminator are already specified in this packet; do not repeat that investigation.
+- FIOO-020 work item `work_8588c74fb04618fcdfd2f696` remains active and reserves its physical workspace and two paths for that work item. That does not reserve the repository-relative Notebook path across independent branches. METRIC-003 may edit the same Notebook in its own task-keyed handoff/branch, run offline tests, and own its ordinary PR/merge. Do not enter or write FIOO-020's physical checkout or its handoff.
+- Implement the smallest Notebook caller for the existing helper `scripts/production/rkb_pipeline_funnel.py`, materialized through the existing cell-4 `scripts.production.*` mechanism. Reuse its existing fixture/regression and add only the narrow integration assertion needed; do not add another metrics store or transport.
+- Do not start a Kaggle/Main kernel push/run in this child. That is a shared live effect and remains separate from code-branch parallelism; the exact same-run report/receipt/audit output readback remains outstanding for later authorized runtime execution. This does not block the code/test/PR branch.
+- Do not change filters, UR-025, provider routing, source quotas, OpenCode allocation, FIOO-020, database/SQLite/SQL/Dataset state or VK. No provider, Kaggle, DB, Dataset, SQLite, SQL, VK or service operation is required for the branch implementation.
+
+---
+
 # RKB-METRIC-003 — Owner-visible full-funnel health report
 
 **Task ID:** `RKB-METRIC-003`  
 **Problem Key:** `metrics.owner-visible.full-funnel-health-report`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `DRAFT` — report scope and evidence are pinned; implementation belongs in the next value-bearing Main Notebook revision under the single-writer rule.  
+**Status:** `READY` — report scope/helper/fixture are pinned; the Notebook implementation can proceed in an independent task-owned branch. Only the shared live-kernel run/readback remains a separate effect.  
 **Role sponsor:** Global Driver; FQO reviews denominator/quality semantics.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **Target:** Main Kaggle kernel `154177798`; use existing `run-receipt.json`, `triage-audit.json`, run history, outbox and checkpoint metadata.
@@ -89,7 +101,7 @@ Do not change UR-025, source discovery quotas, wall limits, inference routing, p
 
 ## Dependencies and next action
 
-Reuse existing Main metrics and accepted metric semantics from METRIC-001/002. Coordinate the single Main Notebook writer. The next executor should first test the report builder against the /62 receipt/audit fixtures, then integrate the smallest report-generation delta into the current Main Notebook, run focused regression, and attach it to the next justified changed Kaggle revision/run.
+Reuse existing Main metrics and accepted metric semantics from METRIC-001/002 and the merged METRIC-004 helper. Use a fresh task-owned branch from current main; the Notebook path may be edited independently from FIOO-020's isolated physical workspace. First run the existing /62 fixture regression, then add the smallest Notebook source-pin/call delta and focused integration assertion. Do not access the FIOO-020 worktree or start a Kaggle/Main kernel operation in this child. Same-run output/receipt/audit readback remains required for final acceptance but does not gate source implementation, tests, PR or merge.
 
 
 ## 2027-01-01 — /62 source-level reconciliation of the two acceptance ambiguities
