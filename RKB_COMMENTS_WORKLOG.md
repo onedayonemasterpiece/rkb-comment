@@ -11247,3 +11247,8 @@ In the immediately preceding 02:12Z window entry, the historical r2 child job ID
 - Exact parent RESULT/HANDOFF + explicit `[TASK RELEASE RKB-FIOO-015]` and `[ROLE RELEASE — GLOBAL DRIVER ONLY]` posted in active root at Slack `1798856042.643429`. Parent task claim and Global Driver role from `1798855674.145969` are released; no successor named.
 - Final Launcher read for exact child `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad`: `claimed / local_batch=true / execution=not_started / chat_id=null`, `claimed_at=2027-01-02T02:11:41.423Z`. No child-specific RKB-FIOO-015 claim/CHANGE START in Slack through `1798856016.727749`. This remains a durable local batch item, not an executing child or source writer. Keep exact job/request; no duplicate. Next window should reconcile the same job and only after the task-level expiry apply guarded retry rules.
 - No source/test/branch/PR/merge/Kaggle/provider/DB/Dataset/SQL/SQLite/VK/deploy action took place after the preceding Worklog entry. Product acceptance and go-live remain false; `goal_done=false`.
+
+
+## 2027-01-02T02:14Z — RKB-FIOO-015 r3 Launcher claim lifecycle readback
+
+The final Launcher status read showed child job `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad` transition from queued to `claimed/local_batch=true` at `2027-01-02T02:11:41.423Z`; `execution=not_started`, `chat_id=null`, no child-specific Slack TASK CLAIM/CHANGE START. This is a local Chrome queue claim, not model delivery or permission to write source. Appended that real lifecycle transition to the RKB-FIOO-015 Launcher cell (new registry blob `ab321027695f0455793a5945894c6bbd6bc08d08`); all earlier attempt IDs remain. No duplicate child or source operation. Parent task/Global Driver release remains Slack `1798856042.643429`; `goal_done=false`.
