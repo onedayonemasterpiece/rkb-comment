@@ -363,3 +363,43 @@ def validate_assessment(value: Any, *, available_passage_ids: set[str]) -> dict[
         "comment_angles": short_list("comment_angles", 3),
         "unsupported_claims": short_list("unsupported_claims", 4),
     }
+
+
+def is_positive_evidence_candidate(triage: Any) -> bool:
+    if not isinstance(triage, Mapping) or any((
+        triage.get("decision") != "keep",
+        triage.get("history_relevance") != "strong",
+        triage.get("historical_anchor") != "strong",
+        triage.get("regional_relevance") not in {"explicit", "implicit", "comparison"},
+        triage.get("commentability") != "high",
+        triage.get("media_unverified") is not False,
+    )):
+        return False
+    social_fit = triage.get("social_fit")
+    if not isinstance(social_fit, str) or not social_fit.strip() or social_fit == "intrusive":
+        return False
+    rkb = triage.get("rkb_screening")
+    if not isinstance(rkb, Mapping):
+        return False
+    passage_ids, evidence, searches = map(rkb.get, ("supporting_passage_ids", "evidence", "searches"))
+    if (
+        rkb.get("status") != "supported" or rkb.get("basis") != "supported"
+        or rkb.get("relation") != "direct_subject"
+        or rkb.get("anchor_strength") != "strong" or rkb.get("commentability") != "high"
+        or rkb.get("retrieval_incomplete") is not False
+        or not isinstance(passage_ids, list) or not passage_ids
+        or any(not isinstance(item, str) or not item.strip() for item in passage_ids)
+        or len(set(passage_ids)) != len(passage_ids)
+        or not isinstance(evidence, list) or not any(
+            isinstance(item, Mapping) and item.get("passage_id") in passage_ids
+            and isinstance(item.get("source_id"), str) and item["source_id"].strip()
+            and isinstance(item.get("locator"), str) and item["locator"].strip()
+            and any(isinstance(item.get(field), str) and item[field].strip() for field in ("body", "text"))
+            for item in evidence
+        )
+        or not isinstance(searches, list) or not searches
+        or not all(isinstance(item, Mapping) and item.get("status") == "ok"
+                   and item.get("incomplete") is False for item in searches)
+    ):
+        return False
+    return True
