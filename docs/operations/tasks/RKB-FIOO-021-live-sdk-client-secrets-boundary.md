@@ -32,7 +32,7 @@ Only these two paths may change:
 - The regression is fully offline and proves both success and fail-closed behavior with fakes.
 - Exact focused command passes on the task branch and is rerun against the exact PR head: `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`.
 - Diff contains only the two listed files. Production delta budget: at most +35 net LOC; test delta budget: at most +100 LOC. Report actual production/test LOC changes in the PR and explain any shortfall rather than exceeding the budget.
-- The task executor owns its own merge into canonical `main) through the existing PR/check policy and verifies the exact merged-main blobs/test. No sponsor approval or second integration task is required.
+- The task executor owns its own merge into canonical `main` through the existing PR/check policy and verifies the exact merged-main blobs/test. No sponsor approval or second integration task is required.
 
 ### Non-goals and safety boundaries
 
