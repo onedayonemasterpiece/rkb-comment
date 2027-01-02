@@ -1,3 +1,23 @@
+## CURRENT OVERRIDE — 2027-01-02T03:43Z — PR #23 merged; linked test-only follow-up RKB-FIOO-022
+
+This supersedes the 03:33Z same-task retry proposal. The first implementation child completed and released; its source and existing regression are merged. The remaining explicit fail-closed constructor case is now isolated as linked task RKB-FIOO-022 because the stable FIOO-021 Source Handoff cannot be safely re-staged at a new base after its branch commit.
+
+**Verified FIOO-021 delivery**
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; source merge commit `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; branch commit `bea25a020ca81fbe1602528ee696ff36671d261c`; PR #23.
+- Exact main blobs: `google_ai/client.py` `1513ad564752cdcfa4d44645dce4f96bc3017ac6`; `tests/test_google_ai_live_sdk_client.py` `dac0ae142102453ed8ece3d06facc3b8f312be1f`.
+- Child job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8` completed at `2027-01-02T03:26:57.009Z`; child CHANGE RESULT `1798860410.947679`; explicit TASK RELEASE `1798860412.479409`.
+- Focused PR-head pytest `op_8062ea94ae1dd8bdef303f97`: exit 0 / 1 passed / 0.22s. Broader suite `op_c8e49fce3174465b3068cb08`: exit 0 / 51 passed / 2 skipped. The merged regression covers successful fake construction and missing-key-before-construction.
+
+**Remaining acceptance gap**
+- The current owner correction at the 03:07Z override requires fail-closed behavior when the modern SDK import is absent or `Client` is non-callable. The production method contains that branch, but the merged regression does not exercise it. Do not waive this test requirement.
+- The previous selector `handoff:src_bd2b6256fd9914a07bfd3b5b` is released, clean and committed at `bea25a020ca81fbe1602528ee696ff36671d261c`; its pinned original base is `0b946b25b6cc501187154218ab7b3c5b2eba89f5`.
+- Same-task re-stage at a new base was rejected as workspace-key collision (op `op_595b6effed8c29b55764ecb1`); initial stage preflight also reported base unavailable before local fetch (op `op_526a7625fb90005494bf5d07`). Both migration attempts were rejected because the committed handoff HEAD no longer matches the pinned original base (ops `op_9b0fc1b1562ed22ac78582dc`, `op_53861850e8ad7ff62dd1bffc`). Recovery readbacks show no successor handoff or residual mutation. Do not reuse the old selector, replay these operations, or manufacture a migration patch.
+
+**Linked follow-up / lifecycle**
+- New task `RKB-FIOO-022`, Problem Key `inference.gemini-live.sdk-unavailable-constructor-regression`, is the smallest independent outcome: one offline test-only regression in `tests/test_google_ai_live_sdk_client.py`. It uses a new stable task key and its own clean Source Handoff. It depends only on the already-merged FIOO-021 source artifact `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`, not on FIOO-021 task status; FIOO-021's acceptance depends on FIOO-022 completing. This keeps the graph acyclic.
+- FIOO-021 remains `IN_PROGRESS` until FIOO-022's missing-SDK/non-callable-constructor regression is merged and read back. FIOO-015 remains `BLOCKED` until FIOO-021 is accepted; its own Main Live same-turn runtime acceptance remains separate and unproven.
+- No production source change is permitted in FIOO-022. No real credentials/provider, Live session, Notebook/Main/Kaggle, PG/DB/Dataset/SQL/VK operations.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:33Z — PR #23 merged; missing-SDK fail-closed test remains
 
 This supersedes the 03:14Z child-in-progress lifecycle snapshot only. The first implementation child completed and released; the merged source is present on main. The task remains open because the exact offline regression does not exercise the unavailable-modern-SDK/non-callable-constructor branch required by the current task contract.
