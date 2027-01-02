@@ -1,3 +1,15 @@
+## CURRENT OWNER CORRECTION — 2027-01-02 — remove recurring evidence and integration dead ends
+
+The root `AGENTS.md` section **“Hard blocker-resolution rule — no dead-end investigations or owner escalations”** is binding for every task window, Planner cycle and child prompt. This section makes its two recurring cases operational:
+
+- A source handoff or Notebook that is too large/serialized for the available reader is an artifact-reader/transport capability defect. Preserve its bytes and identity; do not make a child burn a window searching for hypothetical streaming APIs or end with a product-level UNKNOWN. A Class C investigation is allowed only when its required source can be read through an identified supported call and its decision can be closed in the current window. Otherwise Planner creates/dispatches the smallest reusable read-capability task and the task dispatcher pivots to another executable A/B slice.
+- `checks_missing`, an absent `.github/workflows` directory, or no check-run on a PR head is not automatically an owner/admin dependency. Verify exact-head runs/statuses, the repository's write authority and the branch/ruleset evidence available through the connected API. A 403 on a configuration-read endpoint is an endpoint-specific UNKNOWN, not proof that a write is forbidden. If source writes are authorized, make a genuine repo-level CI producer through the normal PR flow and verify the resulting check-run on the exact SHA. Never bypass or forge a check. Escalate only after the exact required write/admin mutation is denied by GitHub with a concrete permission error.
+- Every blocked result must state the actual operation attempted and its exact platform result, not a presumed missing capability. Before ending the window, continue the earliest reusable technical prerequisite or another independent executable branch. Do not confuse an honest task-level UNKNOWN with permission to stop the dispatcher.
+
+This correction changes neither product acceptance nor security policy; it removes unsupported owner-gate assumptions and makes proven reusable capability gaps actionable.
+
+---
+
 ## OWNER CORRECTION — test evidence, merge equivalence and regression cadence (2026-12-31)
 
 Do not require a duplicate test run solely because a merge happened. Test evidence belongs to a specific test-input/dependency closure, not to the ceremony or commit label.
