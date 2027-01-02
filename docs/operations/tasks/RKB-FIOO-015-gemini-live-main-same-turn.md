@@ -1,3 +1,8 @@
+
+
+## 2027-01-02T00:47Z — parent release and exact child handoff state
+
+Parent window/job `d388405b-9b24-4069-99e6-b6047c095340` released Global Driver and its parent FIOO-015 task-orchestration claim at active-root Slack `1798850851.058769`. Exact implementation child request `rkb-fioo015-source-mainline-d388405b-20270102-r1`, job `6bf0e3b1-40c4-4685-a928-c7668bc30bd8`, is `SENT/model_status=started/execution=started`, chat `6b384893-2068-83eb-996c-d8b7419469cd`, started `2027-01-02T00:45:21.157Z`. Slack root latest read `1798850804.944039` contains no child-specific FIOO-015 task claim or CHANGE START; registry stays `DISPATCHED`, no writer permission. Preserve job/request and selector `handoff:src_04967b6d2cf145864a117f4a`; do not duplicate. On the next arrival re-read role liveness and take only the oldest unheld/stale role. FIOO is held by window `089b3711-906a-4c23-bfcf-6009ead72aba` (claim `1798850516.252939`, heartbeat `1798850804.944039`) and that holder expressly avoids the two source paths; PG Steward was released `1798850061.724199`; FQO latest result `1798848550.737279`. If child no-claim expiry reaches 15m, reconcile exact job/side effects, preserve history, guarded-return READY only after proof and launch a fresh immediate attempt using the same selector with new request_id.
 ## CURRENT WINDOW OVERRIDE — 2027-01-02T00:45Z — fresh-main SDK helper candidate and child dispatch
 
 Recurring comments window/job `d388405b-9b24-4069-99e6-b6047c095340`; Global Driver only. Active Slack root `C0C8RT9JB2P / 1798653918.246599`; parent [TASK CLAIM RKB-FIOO-015] + [CHANGE START] `1798850136.665059`; [CHANGE RESULT] `1798850679.961699`.
