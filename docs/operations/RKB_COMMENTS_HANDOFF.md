@@ -1,3 +1,25 @@
+## CURRENT OVERRIDE — 2027-01-02T04:20Z — FIOO-020 child claim confirmed; Notebook resource held; FIOO-015 remains blocked
+
+This supersedes the older 04:09Z pre-claim status. It preserves all existing task packets, role scopes, work IDs and product acceptance conditions.
+
+**Canonical pins.** Repo `onedayonemasterpiece/rkb-comment@main`; main before this Handoff prepend `973fd69b015cb7de88454300c9a56d5f1537f3ab`; prior Handoff blob `e6bbd9f3ede441c4ac2c2e4bd2ec3da672cab4f8`; active Slack root `C0C8RT9JB2P / 1798653918.246599`; current thread's last substantive message `1798863277.442089`.
+
+**RKB-FIOO-020 / P0 — actual implementation consumption.**
+- Original persistent native work item `work_8588c74fb04618fcdfd2f696`, revision 6 active, blockers empty, waiting none; exact branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, expected HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. Managed status op `op_6afc8a20f5ce2b19ad0da975` active/clean; complete 130-file compare at 03:58:13.034218Z all same_as_target.
+- First child job `8e0b4602-26bc-4413-b2f0-f550067511f9` released BLOCKED without edits at Slack `1798860538.265369`. Continuation job `731db1a9-41ff-498d-8bf2-b4cc2e49432a` failed before send because its successor conversation was unavailable. Launcher fallback job `66bd39ce-5144-4ca1-b289-043978dbca10`, request `fallback-731db1a9-41ff-498d-8bf2-b4cc2e49432a`, authoritative chat `6b38774d-0a28-83eb-91aa-680074333cbd`, model start 04:04:40.733Z.
+- **Child-authored TASK CLAIM + CHANGE START is now present** at Slack `1798863277.442089` (04:14:37Z). Claim confirms same work_id/branch/HEAD, freshly fetched no-ref main `0931407589e385587e2dec4eeda801337ac73fb3`, complete managed worktree compare at 04:14:05Z, Notebook byte-identical to main and focused history test absent before edits. The canonical task index is now `IN_PROGRESS` (index blob `b8d8e2d8e916a4ed7b4daaf027d328b1987aabc5`).
+- This valid claim arrived after the nominal five-minute model-start deadline, but no replacement handoff or retry had been dispatched and no competing writer owned either path. Accept the actual child claim and do not duplicate it. The child owns only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`.
+- Product acceptance remains unverified: terminal restored Portfolio runs.metrics_json raw-attempt history; malformed/nonterminal/unrestored rows excluded; least-covered live-eligible model selection with deterministic persisted-field tie continuity; cumulative raw/grouped totals without restored-run double-count; focused offline SQLite/fake-subprocess regression. Preserve one model per post, no same-post retry/fan-out; a failed post remains terminal and the next distinct post may advance. No product implementation is claimed complete yet.
+
+**RKB-FIOO-022 / P0 and FIOO-021.**
+- FIOO-022 stays sponsor/task-lane-owned and DISPATCHED on exact selector `handoff:src_7c5af525d0aa448339ec0d08`; only path `tests/test_google_ai_live_sdk_client.py`. Latest attempt 4 job `6e13d2ac-19fe-4246-b843-50438e33b6ae` was queued at sponsor read; no child candidate output/test/merge. FIOO sponsor was explicitly released; no role takeover here. Do not duplicate its child or alter the saved selector.
+- FIOO-021 remains IN_PROGRESS until FIOO-022's absent-SDK/non-callable-Client candidate regression passes and merges. FIOO-015 remains BLOCKED on that prerequisite and on FIOO-020's release of the single Main Notebook resource. Its registry row now accurately reflects the active FIOO-020 child and explicitly prohibits an overlapping Notebook writer.
+
+**Product reverse path.** MAIN-010 still requires ordinary same-turn Main retrieval, native tool invocation, latest Dataset source/document/book ID and printed-page provenance, plus same-run checkpoint/outbox readback. PROD-001 still requires the integrated repeated autonomous pipeline, attributable POST→COMMENT-DRAFT then POST→PUBLISHED COMMENT pairs, accurate report and scheduled publication with real IDs/URLs. VK writes remain zero until the explicit one-time pipeline go-live acceptance.
+
+**Planner result/accounting.** PLAN_ADVANCE + EVIDENCE_ADVANCE: false missing-worktree diagnosis removed; same work item checkpoint reactivated; fallback continuation consumed; FIOO-020 status is IN_PROGRESS; FIOO-015 gate reflects both real prerequisites. Registry FIOO-015 update commit `27377975febf0cf50c74d8d2e15ef0e07842bafd` / blob `06f5db1bc04e6d9035f63457d6b475b8f2859c1d`. No FIOO-020 source/test edit or test receipt yet. Owner contact 0; no provider/credentials/Live/Kaggle/PG/DB/Dataset/production SQLite/SQL/VK/Main-runtime action by this planner. Product Completion Plan unchanged; one-time go-live acceptance not inferred. Goal remains enabled, Goal Memory MCP handover not accepted, `goal_done=false`.
+
+---
 ## CURRENT OVERRIDE — 2027-01-02T04:09Z — FIOO released; FIOO-022 attempt 4 queued, no source changes
 
 This supersedes the older top-level role/window snapshot only. It preserves all existing task packets, role scopes and exact task-owned workspaces.
