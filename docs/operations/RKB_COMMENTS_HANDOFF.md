@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2027-01-02T13:22Z — RKB-project host_probe confirms bridge runtime file is not registered
+
+This supersedes only the prior instruction to obtain loaded bridge identity through an RKB-project-scoped read route without specifying the result of that exact binding test. It does not mark FIOO-020 DONE, release its original work item, authorize a restart/reload, or change Main Notebook ownership.
+
+- Canonical target `onedayonemasterpiece/rkb-comment@main`; active Slack root `C0C8RT9JB2P / 1798653918.246599`. FIOO-only window/job `3ee20411-92e6-4314-a2a2-9405aeb7c3fd`; role/task claim Slack `1798896131.912889`.
+- Exact canonical project-bound probe at `2027-01-02T13:22:16.996369Z`: `host_probe(project="rkb-comment", runtime_file(file="bridge"))` resolved `project=rkb-comment`, `cwd=/home/dev/projects/rkb-comment`, `host_binding=false`, `binding_project=rkb-comment`, `binding_inherited=false`; result `denied / target_denied / runtime file is not registered`, complete and not truncated. The runtime-file capability is therefore not registered for the RKB project binding; this is not loaded-module identity evidence.
+- Prior shared-control-plane fingerprint `2027-01-02T13:01:24.834784Z` under `codex-devcoveer-mcp` still reports `loaded_process_version=not_observable`, loaded SHA/module null, journal coverage incomplete. No manifest/catalog, installed-file SHA, PID, schema digest or gateway response substitutes for loaded-module proof. The one authorized restart `op_3a582a37dcf7736e7d5b1d7e` already completed; do not repeat.
+- Original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains active/unreleased and reserves exactly `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. Preserve its worktree and all uncertain operations.
+- FIOO-020 remains BLOCKED; FIOO-015 remains BLOCKED pending the same loaded-bridge identity and explicit release. FIOO-010 remains DRAFT; its merged source helper is complete, and its remaining Notebook invocation overlaps the reserved path. No product implementation, source/test/Notebook write, test, provider/Kaggle/DB/Dataset/SQLite/SQL/VK operation, restart/reload, child dispatch or task lifecycle transition occurred in this window.
+- Durable Worklog append committed as `51f426108ecdbb0b204b197027fbed1e1892b7ad`, new blob `625881c3700e8710ddd9a22016da2890af35820e`.
+- Next action: retain the exact capability UNKNOWN. Resume only if an already-supported RKB-scoped route exposes authoritative loaded-module identity; then continue the same original work item and explicitly release its two paths. No alternate project binding or restart is authorized by this result. Persistent goal remains enabled; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T13:16Z — planner reconciled FIOO-020 current evidence and canonical task-index pointer
 
 This supersedes only stale task-index/continuity wording that still described FIOO-020 A/B concurrency or validator readiness as pending, or pointed at its superseded packet blob. It does not mark FIOO-020 DONE, release its original RKB work item, authorize a restart/reload, or change Main Notebook ownership.
