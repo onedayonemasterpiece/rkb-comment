@@ -1,3 +1,37 @@
+## CURRENT OVERRIDE — 2027-01-02T10:15Z — FIOO-only reconciliation; A/B project binding verified; tunnel reload UNKNOWN
+
+This supersedes only the FIOO-020 project-binding and live host observations below. No task lifecycle status or product acceptance is changed.
+
+**Canonical pins immediately before this Handoff prepend**
+- Repository `onedayonemasterpiece/rkb-comment@main`; latest main commit after Worklog append: `c8e2f00c74e42f04bf02d34a5012560a49173ca0`.
+- Registry `docs/operations/IMPLEMENTATION_TASKS.md`: blob `eba39c5b07cee79ba99df25770598439460e67d2`; `RKB-FIOO-020` remains BLOCKED; no row transition.
+- FIOO-020 packet: blob `af40fc9df2ae033c1351f3b53eebd372cd76fae8`, update commit `f824e4dd31863a558d1b3e8d0da7f17e8d6408f1`.
+- Append-only Worklog: blob `c24f5208d0021c87d5f3b2a1d90d1fadaa41762f`, append commit `c8e2f00c74e42f04bf02d34a5012560a49173ca0`.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`; current window FIOO role claim `1798883985.859799`, latest substantive evidence heartbeat `1798884917.299869`.
+
+**FIOO-020 — exact A/B project identity**
+- Direct Ops `recovery_snapshot` for both `work_8ff1a415a3b83e17ddb7f907` and `work_4cfab666a8089f34d425f652` under `rkb-comment` returned `denied / workspace_drift` (work belongs to a different physical checkout).
+- The same IDs under `codex-devcoveer-mcp` resolved to that exact project/canonical cwd and two distinct managed worktrees:
+  - A `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_8ff1a415a3b83e17ddb7f907`.
+  - B `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_4cfab666a8089f34d425f652`.
+- A/B are shared-control-plane test IDs, not RKB project work IDs. This is correct project binding; do not address them through `rkb-comment`.
+- B focused run `op_62cc9eccc14023f5725f076e` is confirmed by `operation_get` as `outcome_unknown/timeout`, trusted subprocess timed out; do not replay. Existing B smoke artifact cleanup completed in `op_22ea902c9f4474afeb41ea20`. Prior A/B actions were sequential, not concurrent.
+- Separate active parallel-validation work `work_dbcb73a9c74152638932b35e` (revision 1) already owns path `/home/dev/.codex/worktrees/devcoveer-managed/codex-devcoveer-mcp-work_dbcb73a9c74152638932b35e`; job-start operation `op_34ce53755069ba69013d7c0b` created `job_9ec18bdd8e141e2c7075978a` with initial status running. It belongs to another task owner; do not duplicate or enter it. A job-status read without that bound context was denied `job_denied: direct job belongs to another project/worktree`; no current terminal result is inferred.
+
+**Fresh live tunnel observation — 2027-01-02T10:13:39Z**
+- Registered `codex-devserver-tunnel.service` / alias `mcp_tunnel` is active/running, PID `4096725`, NRestarts=0, start `2027-01-02 09:10:12 UTC`.
+- Advertised installed manifest remains `3.39.0-native-thread-links`, 27 tools, bridge SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`.
+- Shared PR #204 merged `2027-01-02T09:44:01Z` at `d23daa9a6a68d118a75c33afd190b2cfb233cceb`; exact module was installed to disk by `job_3b7ca997b2cb7e31dfb065cf` / `op_e109c7dfee8c0fefc43caae8`, SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`. The active service process predates the merge; no live evidence shows the running tunnel loaded PR #204.
+- Exact external Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` queried through Launcher `chatgpt_task_status` returned `Job not found`. This is UNKNOWN, not a terminal result. No service restart was performed; the required external-job terminal gate remains unsatisfied/unobservable through this status route.
+
+**Role ownership / next action**
+- FIOO-only takeover posted at Slack `1798883985.859799`; latest substantive heartbeat `1798884917.299869`. Global Driver was explicitly released `1798883702.033809`; PG Steward `1798881749.249829`; FQO `1798880893.758119`. Only FIOO is held by this window.
+- Preserve original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; Main Notebook and focused history test remain untouched.
+- Keep FIOO-020 BLOCKED. Obtain a verifiable terminal receipt for exact Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` through its registered route; only after terminal proof restart the registered `mcp_tunnel`, verify loaded module/manifest identity, then finish the existing concurrent two-work-ID acceptance without duplicating `work_dbcb...`. Do not replay `op_62cc...`.
+- After shared route acceptance, resume/release only the original RKB work item; only then proceed to dependent FIOO-015 Main Live acceptance. Production VK writes remain zero until one-time pipeline go-live acceptance. Persistent goal remains enabled; `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T09:53Z — FIOO-020 live route proven; shared lifecycle fix merged; tunnel reload/concurrent acceptance pending
 
 This override supersedes the older 09:20Z role and FIOO-020 state. It preserves all product requirements and writer boundaries; no product acceptance or go-live is implied.
