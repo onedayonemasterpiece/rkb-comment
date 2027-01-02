@@ -1,3 +1,26 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02 — FIOO-020 restart wait cleared; Main Live acceptance remains downstream
+
+This supersedes the prior statement that FIOO-020 must wait for external Mayak job 211 and a future tunnel restart. That prerequisite is complete, but FIOO-020 has not passed live loaded-module identity or genuine concurrent two-work_id isolation. This does not relax FIOO-015's own Main Live same-turn acceptance or the one-time VK go-live gate.
+
+**Canonical dependency state**
+- Repository `onedayonemasterpiece/rkb-comment@main`; main HEAD before this packet prepend: `1387205d488d9c66adb20151e01c8c0a4d76cd2e`.
+- Canonical task-index correction is in registry blob `0be8b6907869e664542138a8f5b350f88ddb9b42`, commit `d45acdd3d0f54f767559f1331c7a12e27d2e90f8`. FIOO-015 has one canonical BLOCKED row under Active P0 tasks; its former duplicate index row is marked SUPERSEDED. FIOO-020 remains BLOCKED.
+- Active coordination root remains `C0C8RT9JB2P / 1798653918.246599`.
+
+**FIOO-020 prerequisite — precise current state**
+- External job `211b87af-5efe-4e9e-bb10-668523067be2` is terminal in the fleet record (`done/done`, archived, finished `2027-01-02T10:06:40.350Z`).
+- Exactly one restart of registered `mcp_tunnel` completed as operation `op_3a582a37dcf7736e7d5b1d7e`, result ok, replayed=false. Post-restart service is active PID `164294`; bounded gateway round-trip succeeded.
+- PR #204 is installed to disk (module SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`), but loaded process identity is `not_observable`, active manifest remains old bridge `3.39.0-native-thread-links` / SHA-256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`, and quality inventory installed/served is `unknown`. True concurrent worktree isolation remains UNKNOWN: validator `work_dbcb73a9c74152638932b35e` / `job_9ec18bdd8e141e2c7075978a` is another project's work; status is denied from this context. Prior A/B smoke actions were sequential, not concurrent; do not replay B timeout `op_62cc9eccc14023f5725f076e`.
+- Preserve FIOO-020's original work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`; it is still uncompleted/unreleased and reserves the Main Notebook and history-test files. Do not enter it until FIOO-020's shared-runtime gates are actually accepted.
+
+**FIOO-015's own acceptance remains unchanged**
+- FIOO-021 and FIOO-022 are DONE: PR #23 merge `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; PR #24 merge `93f26f20814f92aa491cef31312f4e3a939d254d`; focused offline test `op_a6d898de921c5af8576454e5`, 3 passed.
+- FIOO-015 remains BLOCKED until FIOO-020 passes live loaded-module identity/readiness and true concurrent isolation, then completes and explicitly releases the same original RKB work item. Only after that release may FIOO-015 take the serialized Main runtime path.
+- Require an actual Gemini Live Interactions v1beta session, model-originated RKB shared-CLI calls, matching function_result/call_id with distinct CLI invocation UUIDs, latest Dataset-backed read-only PG passages with source/document/book IDs and page provenance, terminal interaction completion and a correlated final usage receipt. PRs, CI, restart, gateway smoke, or offline tests do not satisfy this Main product acceptance.
+- This planner performed no provider send, Main Notebook edit/run, Kaggle action, PG/DB/Dataset/SQLite/SQL operation, VK write, deployment, or publication. Owner contacts remain zero. One-time VK go-live remains the only pre-existing owner-controlled product acceptance; Goal Memory MCP handover is not accepted; `goal_done=false`.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T09:53Z — FIOO-020 route now has live action proof; PR #204 service activation still gates continuation
 
 This supersedes only the earlier description of the Direct Ops install/action proof. It does not waive FIOO-015 Main Live same-turn acceptance, FIOO-020's existing Notebook/history-test task, or the pre-existing one-time VK go-live acceptance.
