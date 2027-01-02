@@ -1,3 +1,37 @@
+## CURRENT OVERRIDE — 2027-01-02 — fresh-main RKB-EXP-008 implementation attempt
+
+The prior implementation candidate `handoff:src_b45c0e8df11149bdda54e62a` remains preserved and unaccepted. Its 668,001-byte Notebook diff is truncated/redacted (130,355 bytes returned, `complete=false`), so the embedded source hunk and the required +30 net production-line cap were not independently verified. Do not copy, migrate, merge, edit or clean that candidate. The earlier empty handoffs `src_9c7d09fa750e026038848f32` (base `df6edbcea2b3599a791477d2df50d59baa2e0f10`) and `src_04d04dc548f785c24c8a1385` (base `f3fa606a906a3ba25c5a9ccc48b3612e246efa0c`) are also preserved as base-only attempts; neither contains source changes.
+
+A fresh clean attempt for this same stable Task ID is staged from current canonical `main`:
+- request_id: `rkb-exp008-wall-source-receipt-20270102T1853EET-r6-e4b7aee`
+- workspace_key: `RKB-EXP-008/20270102T1853EET-r6-e4b7aee`
+- Source Handoff: `handoff:src_be0b07f59a5fd165a289ca69`
+- base / main at staging: `e4b7aee2c9a2ecaea89d1b08c82f87479b12cfcd`
+- stage operation: `op_13b60d76f5ccec8475a7c1f9`
+- starting patch: empty; changed files: none.
+
+This is a new physical attempt for the existing Problem Key `screening.gold-corpus.wall-source-selection-receipt`, not a new task. The previous child explicitly released this task at Slack `1798853420.000829`; no active EXP-008 child claim was found in the latest live-root read. FQO remains the role sponsor; this executor does not take the FQO role. Set lifecycle to READY for this fresh source/test attempt; do not claim product/runtime acceptance.
+
+**Implementation contract for this attempt:** from the current `run_preview_cycle()` selected `sources` list and its existing per-source loop, persist a bounded ordered receipt in the same-run `triage-audit.json`. Each selected source row must record selection position, numeric owner ID, source kind and a finite truthful outcome (page returned, request error, blocked, budget/rate stop, triage stop, or not attempted); include page count when returned and only an already-available safe numeric VK error code or exception class. Preserve source order and current selection/rotation behavior. Do not force the target source into the batch. Keep the existing 35-row original-page capture callback and its acceptance semantics unchanged.
+
+**Distinguishing regression:** in one bounded `run_preview_cycle` test using existing fakes, prove exact ordered selected owner IDs/kinds; a successful page is marked returned; a typed wall failure is attached to the right owner without its raw message; a later source after a stop is explicitly not attempted; and the receipt survives the existing audit sanitizer/export path. Exact command:
+
+```bash
+pytest -q tests/test_rkb_main_prefilter_sequence_capture.py -p no:cacheprovider -k wall_source_selection_receipt
+```
+
+**Line budget:** at most +30 net nonblank production lines. Reuse existing helpers and the existing audit path. If the required behavior cannot fit, report the exact deficit; do not exceed the budget.
+
+**Development skill:** before planning or writing code, read and obey https://github.com/onedayonemasterpiece/codex-devcoveer-mcp/blob/main/skills/devserver-simplicity/SKILL.md. The executor prompt must repeat the user-visible outcome, observed /59 and /62 output gaps, the root cause in the selected-list/per-source exception path, this line budget, the one distinguishing test, and the explicit non-goals below. Include this pre-PR self-check table:
+
+| added element | concrete failure it handles (observed) | existing mechanism checked and why it is not enough | kept / deleted |
+|---|---|---|---|
+| ordered per-source selection/acquisition rows in the existing same-run audit | /59 and /62 audits contain no selected owner IDs or per-owner wall outcomes, so they cannot distinguish target absent from first wall request failing | `Portfolio.sources()` already returns the selected list and `run_preview_cycle()` holds it, but only aggregate per-kind counts/errors are exported; `audit_page` runs only after a successful wall response | Keep only bounded rows in the existing audit; delete/omit raw exception text, new stores/state, source-selection changes, retries and extra readers |
+
+**Non-goals:** no second database reader, separate service/store/table/queue/registry, selector or rotation changes, forced target selection, retries, polling, timers, watchdogs, new transport, provider/model/controller calls, Kaggle push/run/cancel, SQL/DB/Dataset/SQLite access, VK read/write, secrets, or changes to EXP-004's 35-row callback. The child owns only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_main_prefilter_sequence_capture.py` in this isolated handoff, focused tests, its own SHA-pinned PR, normal merge and tested-main blob verification. No Main runtime acceptance is claimed by this code slice; runtime remains a separate authorized operation.
+
+---
+
 ## CURRENT CLASS-C RESULT — 2027-01-02T14:54Z — correct relative reader confirmed; Notebook diff remains truncated
 
 Task-lane window/job `67c8445f-d789-4353-b906-343acc3b45fc`; task claim Slack `1798901669.800589`; canonical root `C0C8RT9JB2P / 1798653918.246599`.
