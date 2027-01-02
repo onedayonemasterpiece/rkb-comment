@@ -11751,3 +11751,15 @@ Window/job: `798e45cd-79c7-4960-82e9-b1b500476000`; lane `rkb-comments/comments/
 - FIOO-020 remains BLOCKED; registry row unchanged (no lifecycle transition or product acceptance). Original RKB work item `work_8588c74fb04618fcdfd2f696` revision 6, branch `chatgpt/devcoveer-rkb-comment-work_work_8588c74fb04618fcdfd2f696`, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4` remains untouched; no Main Notebook/history-test edit, provider/Kaggle/DB/Dataset/SQLite/SQL/VK operation, retry or worktree cleanup.
 - Next: obtain terminal proof for the exact Mayak job through its registered route; only then use registered `mcp_tunnel` restart and verify loaded module/manifest identity. Do not duplicate the active `work_dbcb...` concurrent validator and do not replay `op_62cc...`. After routing acceptance, resume/release only the original RKB FIOO-020 work item; only then proceed to dependent FIOO-015 Main Live acceptance.
 - Evidence also appended to FIOO-020 packet (commit `f824e4dd31863a558d1b3e8d0da7f17e8d6408f1`, blob `af40fc9df2ae033c1351f3b53eebd372cd76fae8`). `goal_done=false`.
+
+
+## 2027-01-02T10:20Z — FIOO ownership chronology correction
+
+The 10:13Z read-only evidence and its receipts remain valid. Correct the role-holder interpretation as follows:
+- Window/job `798e45cd-79c7-4960-82e9-b1b500476000` claimed FIOO at Slack `1798883985.859799` = `2027-01-02T09:59:45.859Z`. No role-specific heartbeat was posted by that window within five minutes.
+- Window/job `9ed09412-3f31-4c4b-abe8-75c28815cb49` made a later FIOO takeover at Slack `1798884549.541119` = `2027-01-02T10:09:09.541Z`, explicitly treating the earlier claim stale. Its exact Launcher status was `sent/model_status=started/execution=started`, model started/reported `2027-01-02T10:07:08.381Z`.
+- Message `1798884917.299869` from job `798e45...` was posted at `2027-01-02T10:15:17.299Z`, after the successor's takeover. It is contributor evidence only, not a role renewal or transfer back. The former holder is a contributor until explicitly handed the role back.
+- The complete root read showed no subsequent FIOO role heartbeat/release from `9ed09412...` after its takeover. At the end of this window its liveness is stale/UNKNOWN under the 5-minute rule and must be rechecked by the next arriving window; this window does not take or release the successor's role.
+- Handoff superseding correction: commit `c43da4cdfbb6a1213218536e50f97306001ee3cb`, then exact epoch correction commit `71aa41f2da37b40c6d2d5be11420163d0e945c8b`, final blob `4f832806717bc423c829865a626df2f0914a3838`.
+
+No product state changed. FIOO-020 remains BLOCKED; registry unchanged. Existing A/B cross-project binding, B unknown timeout `op_62cc9eccc14023f5725f076e` non-replayability, live tunnel old manifest/PID, Mayak `Job not found` UNKNOWN, and no restart remain as recorded above. Original RKB task `work_8588c74fb04618fcdfd2f696` and Main Notebook writer remain untouched; active shared parallel validator `work_dbcb73a9c74152638932b35e` is not duplicated. `goal_done=false`.
