@@ -37,6 +37,15 @@ Do NOT look for the task registry in the local `regional-knowledge-base` project
 - `rkb-comments` owns integrated product/runtime progress and existing role accountability. It may discover, register or correct actionable tasks and perform its own authorized runtime work; it does not dispatch implementation children.
 - No other goal or window creates competing dispatch intent for the same attempt. Dispatch authority is per-task CAS, not an exclusive global dispatcher role.
 
+## Registry-first task creation and explicit dispatch reporting
+
+- A task is created by the Planner/window agent in the canonical registry, never by Launcher. Before any Launcher call, assign the permanent Task ID and Problem Key; create the complete packet and its row in `docs/operations/IMPLEMENTATION_TASKS.md`; commit both to `main`; then read back the exact row and packet. A task is not registered merely because a packet, Slack message, handoff or Launcher prompt exists.
+- Only after that readback, CAS-reserve a unique attempt `request_id` in the same task row. The winning dispatcher may call `chatgpt_start`, passing the stable Task ID and links to the canonical registry row and packet. Record `request_id`, returned `job_id`, and the actual delivery state in that same row. The Launcher is a delivery/runner mechanism, not the task index or task identity.
+- The Task ID persists across attempts and execution methods. `request_id`, `job_id`, `chat_id` and workspace/handoff keys identify attempts, not new tasks. Never create a replacement Task ID merely because a launch failed.
+- If an attempt is definitively not delivered/started, preserve its attempt history and return the same task row to `READY` by guarded CAS; continue that same Task ID using another already-available authorised execution method. If delivery is uncertain or may have started, reconcile the exact attempt before any retry or handoff. A Launcher failure is not by itself a product `BLOCKED` state or an owner decision. Do not invent tools, queues, registries or infrastructure for fallback.
+- Every window result that creates or dispatches work must report two separate facts: **registered task** — stable Task ID, Problem Key, canonical registry link, packet link, `main` commit/readback and lifecycle status; **delivery attempt** — `request_id`, `job_id` and exact state. Say explicitly when a task is registered but not yet dispatched. `QUEUED` means queued, not started. Do not describe a Launcher job as the task itself.
+
+
 
 ## Where work belongs
 
