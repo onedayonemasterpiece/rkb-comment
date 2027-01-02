@@ -4,7 +4,7 @@ This supersedes only the prior top-level window/ownership snapshot. It does not 
 
 **Canonical read pins**
 - Repo onedayonemasterpiece/rkb-comment@main; main HEAD immediately before this Handoff prepend: 612096cef5c590d2bf0a71f2d36712997a6c17c6; prior Handoff blob: 859b69891587bf2c96d114fea0f3b9a4001faa5b.
-- Registry blob: 298cbd6ca12eb2f23c128737b227770fdcad4383; MAIN-010 packet blob: 7876cf23e21ffe1190e63147a28e587c0abb6b18; FIOO-020 packet blob: 7ea805e14a85af2029b180bdae9a4bb2df68f334; Worklog append commit: 612096cef5c590d2bf0a71f2d36712997a6c17c6.
+- Registry blob: 298cbd6ca12eb2f23c128737b227770fdcad4383; MAIN-010 packet blob: 7876cf23e21ffe1190e63147a28e587c0abb6b18; FIOO-020 packet blob: 7ea805e14a85af2029b180bdae9a4bb2df68f334; Worklog append/correction commit: fd86e778ded7619370f55fe2c22a6896f6e786ab.
 - Active Slack root: C0C8RT9JB2P / 1798653918.246599; complete readback latest 1798860538.265369. This window/job 8692efaa-1ed1-4f84-bf1a-494e56ca0e4c; Global Driver claim 1798860417.879649; role release is in the accompanying RESULT/HANDOFF.
 
 **Role ownership**
