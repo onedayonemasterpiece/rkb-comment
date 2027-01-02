@@ -5,6 +5,11 @@
 
 This is the current owner correction for `rkb-comments-plan`. It supersedes any older/contradictory line that narrows the Planner to a proposal-only role, prevents cross-lane planning/deblocking, or imposes repository-path-wide reservations.
 
+
+### Cross-cutting blocker rule — source evidence and CI
+
+Apply the root `AGENTS.md` section **“Hard blocker-resolution rule — no dead-end investigations or owner escalations”** to all Planner and task-goal work. In particular, an unreadable large/one-line Notebook is a reusable reader/transport defect, not a Class C result; preserve the artifact, dispatch the smallest shared capability fix and keep another independent A/B path moving. A missing CI workflow/check-run is not an owner/admin gate until the exact required write/admin operation has actually been denied. A 403 on reading branch protection/rulesets is only an endpoint-specific limitation. Use genuine workflow-generated check-runs on the exact candidate SHA; never forge or bypass repository policy.
+
 - The Planner owns exclusive, priority product-wide planning/deblocking: reverse planning, open-world gap analysis, task decomposition, canonical task graph, readiness/priority/ownership, task-pool formation, dispatch and repair of planning/task-control/continuity mechanisms. It may inspect all relevant systems and direct/reassign/take over planning work across lanes.
 - The Planner may dispatch multiple independent implementation children in a planning session through the canonical per-task CAS and unique Launcher `request_id`. It must not implement the underlying RKB feature/runtime deliverable; product implementation stays with the assigned ChatGPT Launcher executor.
 - No global repository/path writer lock. Reservations bind to an exact physical checkout/workspace or non-forkable effect, never a path name across branches. Distinct task-owned workspaces may edit the same Notebook/file. Serialize only the same physical checkout, live kernel, DB mutation, or non-idempotent external effect. Resolve ordinary source conflicts through each task's normal tested PR integration; no default integration task.
