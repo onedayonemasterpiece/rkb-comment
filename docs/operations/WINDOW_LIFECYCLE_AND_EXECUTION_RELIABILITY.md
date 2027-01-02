@@ -1,9 +1,3 @@
-## CURRENT OWNER CORRECTION — 2027-01-02 — standard tools before new machinery
-
-The root `AGENTS.md` section **“Standard-tool-first engineering rule — cross-product”** is binding for Planner, task-goal and executor windows. Use the existing native API/integration for the system of record; distinguish absent data from an integration limitation and an actual permission denial. Do not introduce format-specific readers, CI workflows, check producers or other shared mechanisms to resolve an isolated report. The fact that a local handoff is not available through GitHub does not make its file format a product capability gap. A missing check-run does not itself establish that CI is required. Preserve exact evidence and continue other executable work.
-
----
-
 ## OWNER CORRECTION — test evidence, merge equivalence and regression cadence (2026-12-31)
 
 Do not require a duplicate test run solely because a merge happened. Test evidence belongs to a specific test-input/dependency closure, not to the ceremony or commit label.
