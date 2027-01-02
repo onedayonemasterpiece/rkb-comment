@@ -1,3 +1,17 @@
+CURRENT OVERRIDE — 2027-01-02T13:41Z — SCREEN-005 child delivered then BLOCKED at protected source boundary
+
+This is a task execution supplement only. It does not supersede, modify or release the FIOO-020 ownership facts in the immediately following 13:22Z override.
+
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; observed HEAD `7ea5894172b6c9e4a81d570f45850bdd4c9d350d`.
+- `RKB-SCREEN-005 / screening.assessment.validator-module` remains `BLOCKED`; packet blob `79002c571a33e08c4a6369c9d39e35b3ad807188`; task-keyed base-only Handoff `handoff:src_b2ae9328ac9b3188713d31a4`, base `93ed56027331d793a09da74399c78956ec5b0779`, empty patch / zero changed paths.
+- Idempotency request_id `rkb-screen005-assessment-module-20270102T1334Z-r1` produced exactly one child: job `62807270-59ce-4693-85c3-4f41fbe340b1`, chat `6b38fde8-1400-83eb-a714-f1669baf3d45`, Маяк/desktop. Launcher status first reached `sent`, model started `2027-01-02T13:39:02.172Z`, then final `model_status=blocked` / `execution=blocked` at `2027-01-02T13:41:26.453Z`.
+- Child read back current main/registry/packet, honored BLOCKED, and confirmed source/test writes=0, tests=0, Notebook access=0, commit/PR/merge=0. It posted the result in Slack root `C0C8RT9JB2P / 1798653918.246599`, reply `1798897284.656799`.
+- This clarifies the task-lane result immediately below: that lane did not itself send a child before its release, but a separate Planner window subsequently used the same reserved idempotency key and started the one child. No second child was created.
+- Exact original FIOO-020 work item `work_8588c74fb04618fcdfd2f696`, rev 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains active/unreleased and reserves Main Notebook + `tests/test_rkb_opencode_model_pool_history.py`. This supplement changes none of those facts.
+- Reactivate SCREEN-005 only after exact completion/release of that same work item is independently read back on current main/Handoff. A FIOO role release alone is insufficient. Then resume the existing task and preserved handoff.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T13:22Z — RKB-project host_probe confirms bridge runtime file is not registered
 
 This supersedes only the prior instruction to obtain loaded bridge identity through an RKB-project-scoped read route without specifying the result of that exact binding test. It does not mark FIOO-020 DONE, release its original work item, authorize a restart/reload, or change Main Notebook ownership.

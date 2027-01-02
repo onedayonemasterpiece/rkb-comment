@@ -1,3 +1,15 @@
+## Subsequent Planner dispatch reconciliation — 2027-01-02T13:41Z
+
+The earlier task-lane result below correctly records that its own window did not call `chatgpt_start`; a separate Planner window then called `chatgpt_start` with the already-reserved, identical idempotency key `rkb-screen005-assessment-module-20270102T1334Z-r1`. It returned Launcher job `62807270-59ce-4693-85c3-4f41fbe340b1`, chat `https://chatgpt.com/c/6b38fde8-1400-83eb-a714-f1669baf3d45`, status `sent`, model started `2027-01-02T13:39:02.172Z` on Маяк/desktop. This is one child, not two.
+
+The child re-read current `main` and the corrected packet, then reported `model_status=blocked` / `execution=blocked` at `2027-01-02T13:41:26.453Z`. Its result confirms no Notebook inspection, no source/test writes, no tests, branch, commit, PR or merge. It also confirms that `handoff:src_b2ae9328ac9b3188713d31a4` is only a clean base-only selector with zero changed paths, not a source artifact. The child posted its result to the active Slack thread at `1798897284.656799`.
+
+Thus the task remains **BLOCKED**. The earlier packet statement `No child chatgpt_start was sent` is historical to the task-lane window and is superseded by this exact later dispatch/readback. No duplicate child or continuation was attempted. The child had no authority to read, stage, write or test the reserved Notebook or history-test paths.
+
+Exact reactivation condition is unchanged: the original FIOO-020 work item `work_8588c74fb04618fcdfd2f696` must be explicitly completed/released by its owner/executor; a FIOO role release is not sufficient. Then re-fetch main and resume this same task/handoff.
+
+---
+
 ## 2027-01-02 — CURRENT EXECUTION GATE OVERRIDE
 
 The earlier wording that this task had no dependency on the Main Notebook writer was incomplete: only the output write set is disjoint. The module source itself must be copied exactly from `RKB_SCREENING_SOURCE` in Notebook cell 1, and the original FIOO-020 work item `work_8588c74fb04618fcdfd2f696` is active at revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, reserving `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. The current FIOO-020 handoff expressly says not to inspect, stage, write or test against those paths until release. The output files in this task are separate, but the source bytes are not independently available from a non-reserved source artifact in this packet. No bypass or stale/inferred code copy is authorized.
