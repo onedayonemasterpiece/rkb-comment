@@ -9,6 +9,7 @@ import pytest
 from scripts.production.rkb_googleai_rkb_cli_tool_turn import (
     MissingCandidateContent,
     UnexpectedFinalFunctionCall,
+    rkb_googleai_rkb_cli_screening_turn,
     rkb_googleai_rkb_cli_tool_turn,
 )
 
@@ -250,3 +251,80 @@ async def test_final_function_call_fails_closed_after_exactly_two_generations():
     assert client.requests[1]["prompt"][-2] is original_candidate
     assert len(children) == 1
     assert len(children[0].requests) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("model", ["gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"])
+async def test_screening_turn_composes_shared_client_factory_with_same_turn_handler(model):
+    case = next(
+        x for x in json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
+        if x["case_id"] == "karl-faber-wool-sugar-ru-positive"
+    )
+    source_id = case["source"]["source_id"]
+    candidate_content = SimpleNamespace(parts=[SimpleNamespace(thought_signature="opaque")])
+    usage = SimpleNamespace(input_tokens=8, total_tokens=11)
+    function_calls = [{
+        "name": "rkb_search",
+        "args": {"query": case["rkb_query"], "source_ids": [source_id]},
+        "id": "google-call-composed",
+    }]
+
+    class FakeGoogleAIClient:
+        def __init__(self):
+            self.requests = []
+            self.responses = [
+                SimpleNamespace(
+                    text="",
+                    usage=usage,
+                    function_calls=function_calls,
+                    candidate_content=candidate_content,
+                ),
+                SimpleNamespace(
+                    text="The source describes the wool trade and sugar refineries.",
+                    usage=usage,
+                    function_calls=(),
+                    candidate_content=None,
+                ),
+            ]
+
+        async def generate_content_structured_async(self, **request):
+            self.requests.append(request)
+            return self.responses.pop(0)
+
+    client = FakeGoogleAIClient()
+    factory_calls = []
+
+    def make_client(**kwargs):
+        factory_calls.append(kwargs)
+        return client
+
+    children = []
+
+    def make_child():
+        child = _FakeCLI(case)
+        children.append(child)
+        return child
+
+    result = await rkb_googleai_rkb_cli_screening_turn(
+        "Find sources about Königsberg trade",
+        model=model,
+        consumer="rkb-comments",
+        account_name="rkb-test-account",
+        client_factory=make_client,
+        cli_factory=make_child,
+    )
+
+    assert factory_calls == [{
+        "consumer": "rkb-comments",
+        "account_name": "rkb-test-account",
+    }]
+    assert len(client.requests) == 2
+    assert all(request["model"] == model for request in client.requests)
+    assert result.text.startswith("The source describes")
+    assert result.usage == (usage, usage)
+    assert len(result.cli_results) == 1
+    assert result.cli_results[0]["evidence"][0]["source_id"] == source_id
+    assert len(children) == 1
+    assert len(children[0].requests) == 1
+    assert children[0].requests[0]["source_ids"] == [source_id]
+    UUID(children[0].requests[0]["invocation_id"])
