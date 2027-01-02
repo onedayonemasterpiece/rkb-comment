@@ -1,8 +1,17 @@
+## 2027-01-02 — CURRENT EXECUTION GATE OVERRIDE
+
+The earlier wording that this task had no dependency on the Main Notebook writer was incomplete: only the output write set is disjoint. The module source itself must be copied exactly from `RKB_SCREENING_SOURCE` in Notebook cell 1, and the original FIOO-020 work item `work_8588c74fb04618fcdfd2f696` is active at revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, reserving `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. The current FIOO-020 handoff expressly says not to inspect, stage, write or test against those paths until release. The output files in this task are separate, but the source bytes are not independently available from a non-reserved source artifact in this packet. No bypass or stale/inferred code copy is authorized.
+
+**Status correction:** BLOCKED until that same original FIOO-020 work item is explicitly completed/released. No replacement work item, Main Notebook read, test against the reserved paths, or child dispatch is permitted before then. Reactivation is triggered by an exact current-main/Handoff readback showing that same work item is terminal/released; then re-fetch current main, read the cell-1 source once under the released boundary, extract the two exact output paths, run the focused test/import check, and continue the existing acceptance/merge flow. This gate does not change or release FIOO-020 ownership.
+
+**Window evidence:** current default main was `93ed56027331d793a09da74399c78956ec5b0779`; the task-keyed base-only Source Handoff `handoff:src_b2ae9328ac9b3188713d31a4` was staged at that SHA with an empty patch (no changed paths). No child `chatgpt_start` was sent. The earlier base staging attempt against `aac0c735fb266493743f378a47942233719c2e95` failed in preflight because the commit was not yet present locally; it made no side effects. Preserve the task-keyed handoff; do not clean it.
+
+---
 # RKB-SCREEN-005 — extract the Main RKB screening module
 
 **Task ID:** RKB-SCREEN-005  
 **Stable Problem Key:** `screening.assessment.validator-module`  
-**Status:** READY  
+**Status:** BLOCKED — source input is in the Notebook reserved by the active FIOO-020 work item; reactivate only after that exact work item explicitly releases the Notebook.  
 **Type / priority:** SUPPORTING_CODE / P0  
 **Role sponsor:** Global Driver; FQO quality review  
 **Canonical target:** `onedayonemasterpiece/rkb-comment@main`  
@@ -43,7 +52,7 @@ Preserve the exact current exception contract and normalized output. Do not broa
 
 ## Dependencies and serialized Notebook integration
 
-This task itself has no dependency on the Main Notebook writer, Kaggle, providers or FIOO-020. Its two paths are disjoint from the exact FIOO-020 reservation:
+The two output paths below are disjoint from FIOO-020's exact write reservation, but this task does have an input-read dependency: the only identified source for the module is embedded in Main Notebook cell 1. The active original FIOO-020 work item reserves that Notebook and explicitly forbids inspecting, staging, writing or testing against either reserved path until it is released. Therefore source extraction is not executable before that exact release; do not fetch or inspect the Notebook through another route. The task becomes READY again only after the same original work item is explicitly completed/released and the current main/source input can be safely read. Its two output paths remain:
 
 - `notebooks/main/rkb-vk-comments-monitor.ipynb`
 - `tests/test_rkb_opencode_model_pool_history.py`
