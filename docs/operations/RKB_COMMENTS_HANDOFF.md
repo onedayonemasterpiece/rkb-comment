@@ -1,3 +1,31 @@
+CURRENT OVERRIDE — 2027-01-02T10:58Z — plan-lane write serialization corrected; current coordination reconciled
+
+This supersedes only the 10:56Z planner/role watermark and adds the durable planner control-plane correction. It does not change product acceptance, task readiness, product implementation ownership or any runtime/workspace reservation.
+
+**Canonical pins and coordination**
+- Repository `onedayonemasterpiece/rkb-comment@main`; exact parent HEAD for this prepend: `d839c22b158cc2b084758a8efa6d83d4404abf44`.
+- Canonical registry blob `2fe94373af1ea7600964490417dbb419c6081b09`; Product Completion Plan `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; lifecycle contract `7ed169bac17586009ba9d404c05210e9f73060a4`.
+- FIOO-020 packet `151a78f383c1263e5aa175f644c3a58893c4022b`; EXP-008 packet `e420e5000fb9feb8f0c5b8164e16cdc3e9b14fc6`.
+- Append-only Worklog now blob `21b729a7b80a6d0e58c5b58bf93a3dca9316bef3`; planner correction commit `d839c22b158cc2b084758a8efa6d83d4404abf44`. The new `2027-01-02T10:57Z` entry records the overlap evidence, goal update and exact unknowns.
+- Active root remains `C0C8RT9JB2P / 1798653918.246599`; latest complete read `1798887534.944169`, 921 messages, `has_more=false`.
+
+**Planner cadence/control-plane correction**
+- Existing persistent goal `rkb-comments-plan` updated at `2027-01-02T10:56:53.946Z`: `enabled=true`, one `plan` lane, `interval_minutes=15`, prompt length 27,878. Goal readback confirms a new PLAN-WRITE SERIALIZATION rule: reconcile prior plan jobs/Slack claims before writes; one canonical writer at a time; other windows may do disjoint read-only work; take over only after >5m without heartbeat and confirmation no active write remains; record in the existing Slack thread. No shadow registry, queue or service was introduced.
+- Triggering evidence: older planner job `17f57e4d-0062-450c-9bd7-8c8a2f813a52` remains `started/unconfirmed` without a claim/result; planner job `96a0f82e-ecd3-45ca-a5e8-203a14b395fb` eventually posted its RESULT at `1798887493.948149` after this window had started and after the goal update; current planner job `8e147a9e-dea6-4d6b-ad8e-530224f7980c` started at `10:50:39.091Z`. The next queued job `64f8eff4-b590-4404-bfe4-d1e6e07a258f`, request `goal-rkb-comments-plan-plan-47`, remains `claimed / execution=not_started`, scheduled `11:05:39.091Z`; whether its already-preloaded payload contains the new prompt is UNKNOWN. Do not duplicate or cancel it; its successor must verify effective prompt consumption.
+- Planner control-plane takeover/claim: Slack `1798887458.707009`; this window's explicit Worklog/Handoff-only write scope: `1798887505.283419`. Current planner owns no product role and no product implementation resource.
+
+**Current product and role state**
+- Global Driver job `624ddd1b-4016-4c39-9dfe-cc1b0308f4db` explicitly relinquished its role in RESULT `1798887534.944169`. Its official Kaggle CLI readback for project `rkb-comment` shows Main kernel `154177798` = `KernelWorkerStatus.COMPLETE`; last known operation remains `/62`, inner `rkb-vk-monitor-20270101T201045Z`. Main is not RUN-READY because original RKB work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, remains uncompleted/unreleased and reserves `notebooks/main/rkb-vk-comments-monitor.ipynb` plus `tests/test_rkb_opencode_model_pool_history.py`. Do not enter or launch it.
+- FIOO role was explicitly released at `1798887193.309689`; this does not release that original work item. `RKB-FIOO-020` remains `BLOCKED`: shared validator work item `work_dbcb73a9c74152638932b35e` is active/unverified; served runtime rejects `remote_finish`; loaded PR #204 identity remains unknown; true concurrent two-work_id route/action and recovery receipts are absent. Prior A/B were sequential and B timeout `op_62cc9eccc14023f5725f076e` remains non-replayable. No restart while Mayak persistent-goal and Fregat book-import work are active.
+- EXP-008 raw diff reviewer job `2cec655d-b255-47a9-95cc-5c4f03c811b4` released at `1798887509.556529`. Its test-file diff and changed-path inventory were verified; complete embedded `VK_MONITOR_SOURCE` diff remains UNKNOWN because it is serialized on one JSON line beyond bounded read. Do not treat inherited +30 production-line claim as independently revalidated. Saved selector remains untouched. Main integration still requires explicit release of the original work item.
+- Registry lifecycle state unchanged: `RKB-FIOO-020=BLOCKED`, `RKB-EXP-008=IN_PROGRESS`; no READY row. No implementation children created/dispatched and no executor has yet consumed the new serialization instruction. Product Plan unchanged.
+
+**Next executable planner action / boundaries**
+- On the next plan window, read back the effective prompt and exact state of job `64f8eff4-b590-4404-bfe4-d1e6e07a258f`; enforce one canonical writer and preserve its attempt identity. Continue backward planning from FIOO-020/Main and the source-corpus branch without entering the active/reserved workspaces or repeating the EXP-008 raw-diff review. Reopen only on new loaded-runtime, concurrency/recovery, Main work-item release or candidate-diff evidence.
+- Owner contacts: 0. No Main Notebook, product code/runtime, Kaggle, provider, DB/Dataset/SQLite/SQL, VK or shared-service action. One-time VK go-live remains unaccepted; Goal Memory MCP handover not accepted. Persistent planner goal remains enabled; `goal_done=false`.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T10:56Z — Global Driver claim current; EXP-008 diff review active; Main writer still reserved
 
 This supersedes only the 10:54Z role-liveness and Slack evidence-watermark details. It does not change task readiness, product acceptance, or Main Notebook ownership.
