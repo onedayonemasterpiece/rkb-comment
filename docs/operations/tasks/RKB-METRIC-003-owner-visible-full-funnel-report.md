@@ -62,7 +62,7 @@ This supersedes only the old `single Main Notebook writer` / `serialize behind F
 **Task ID:** `RKB-METRIC-003`  
 **Problem Key:** `metrics.owner-visible.full-funnel-health-report`  
 **Task type:** `NOTEBOOK_CODE / P0`  
-**Status:** `READY` — the Notebook caller and offline integration regression are implemented in PR #28 at exact HEAD `c9c1c47eec346222121f1be764dcca1003aea22b`. The merge guard's `checks_missing` result is now treated as an in-scope technical prerequisite: add the smallest repository-owned GitHub Actions workflow on this task's branch to run the existing focused regression and produce a genuine check-run. Same-run Kaggle/Main output readback remains a separate later acceptance step.
+**Status:** `DISPATCHED` — Launcher child `d56538a6-aca3-4a25-ba3f-94eccf2ddbe0` is queued (created `2027-01-02T15:17:00.355Z`, `execution=not_started`); request `rkb-metric003-ci-workflow-20270102T1505Z-r1-88dd5de`; exact task attempt/workspace is unchanged. The parent [TASK CLAIM] is now in active successor root Slack `1798903784.487369`; do not resend while queued. Focused source test had already passed 2/2 on PR #28 pre-workflow head; no new run/check/merge is yet claimed.
 **Role sponsor:** Global Driver; FQO reviews denominator/quality semantics.  
 **Canonical repository:** `onedayonemasterpiece/rkb-comment`, default branch `main`.  
 **Target:** Main Kaggle kernel `154177798`; use existing `run-receipt.json`, `triage-audit.json`, run history, outbox and checkpoint metadata.
