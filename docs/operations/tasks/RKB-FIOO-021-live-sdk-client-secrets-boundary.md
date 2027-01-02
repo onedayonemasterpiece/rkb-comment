@@ -1,3 +1,21 @@
+## CURRENT OVERRIDE — 2027-01-02T08:40Z — DONE: linked unavailable-SDK regression accepted
+
+This supersedes the pending-acceptance statements below. The source factory and original success/missing-key tests were merged in PR #23; the linked RKB-FIOO-022 test-only follow-up now supplies the required missing-SDK/non-callable-Client regression and has been merged/read back. FIOO-021's exact packet acceptance is complete. The separate Main Live runtime acceptance remains owned by FIOO-015.
+
+**Accepted delivery chain**
+- FIOO-021 source/helper PR #23 merge: ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b. Exact production main blob: 1513ad564752cdcfa4d44645dce4f96bc3017ac6. Its original success/missing-key test blob: dac0ae142102453ed8ece3d06facc3b8f312be1f.
+- Linked FIOO-022 test PR #24 merged by squash: 93f26f20814f92aa491cef31312f4e3a939d254d. Tested candidate head: 7344187bfe31bdbc07318d02050b4db8475b758d. Only changed path is tests/test_google_ai_live_sdk_client.py; merged-main blob 8762e586b1359074b101e6098e63957b4a3a5623 is byte-identical to the tested candidate.
+- FIOO-022 focused regression operation op_a6d898de921c5af8576454e5: exit 0, 3 passed in 0.65s. It tests absent modern SDK and non-callable Client, checks ProviderError(provider_sdk_unavailable, retryable=false), and proves no fake constructor call. Original FIOO-021 focused PR-head op_8062ea94ae1dd8bdef303f97: 1 passed; broad op_c8e49fce3174465b3068cb08: 51 passed, 2 skipped.
+- FIOO-022 child job 1da18017-bd10-4be8-8fca-68120e928f70; chat 6b38b433-7e00-83eb-b4a9-427369b3af2d; claim/change start Slack 1798878364.535659 / 1798878366.405819; result/release 1798878839.920229 / 1798878841.589999.
+
+**Disposition and boundaries**
+- Registry task RKB-FIOO-021 is DONE. This closes only the source/client construction prerequisite.
+- RKB-FIOO-015's real Main Live Interactions v1beta same-turn result remains a separate runtime acceptance; FIOO-020's Main Notebook delivery dependency remains open and blocked by its verified managed-worktree routing/capacity issue.
+- No real credentials/provider/Live request, Notebook/Main/Kaggle run, PostgreSQL/DB/Dataset/SQL, production SQLite, VK, deploy or publish occurred for this linked test acceptance.
+- Product pipeline and one-time go-live acceptance remain incomplete; persistent goal stays enabled and goal_done=false.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T03:43Z — PR #23 merged; linked test-only follow-up RKB-FIOO-022
 
 This supersedes the 03:33Z same-task retry proposal. The first implementation child completed and released; its source and existing regression are merged. The remaining explicit fail-closed constructor case is now isolated as linked task RKB-FIOO-022 because the stable FIOO-021 Source Handoff cannot be safely re-staged at a new base after its branch commit.
