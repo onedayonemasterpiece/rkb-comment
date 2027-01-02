@@ -39,6 +39,17 @@ Only these two paths may be changed:
 
 Do not create a new test file. Do not edit the embedded monitor callback, Notebook cells 1 or 6, the async call chain or any path owned by FIOO-023. FIOO-023 and FIOO-024 may update separate cells in task-owned branches; reconcile normal Git conflicts if needed, without entering another task's checkout.
 
+## Mandatory regression-first order
+
+Before editing Notebook cell 4, establish the defect on the unchanged exact base:
+
+1. Edit **only** `tests/test_rkb_google_ai_notebook_materialization.py`: change the expected handler pin to the current canonical blob `b39768f18f1a3497f56b575e0e8467fc31fe085e` and add the direct assertion that the imported flat handler exports `rkb_googleai_rkb_cli_screening_turn`. Do not modify the Notebook in this first step.
+2. Run `pytest -q tests/test_rkb_google_ai_notebook_materialization.py -p no:cacheprovider`. Record the exact failing output. The failure must distinguish the unchanged stale Notebook pin/source from the valid factory; a generic import/test-harness failure is not sufficient. If the test unexpectedly passes, stop before touching cell 4 and correct the regression so it detects the observed stale materialization.
+3. Only after capturing that red result, update the one permitted cell-4 handler pin and embedded source to the exact current-main handler bytes.
+4. Rerun the same command and require a green result on the final candidate/PR head.
+
+This order is mandatory. A post-edit passing test alone does not satisfy the requested baseline regression.
+
 ## Line budget and distinguishing regression
 
 - Embedded handler source: exactly the observed +21-line addition relative to the old 188-line copy; no removal or unrelated source rewrite.
