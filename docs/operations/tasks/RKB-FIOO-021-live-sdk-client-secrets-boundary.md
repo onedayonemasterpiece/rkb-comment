@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T03:09Z — child locally claimed; still not model-started
+
+This supersedes only the 03:06Z queued status. The child is not yet executing the task, and no source writes are authorized without its own TASK CLAIM + CHANGE START.
+
+- Exact child request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`; Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`.
+- Status transitioned from Relay `queued` to `claimed` at `2027-01-02T03:08:21.706Z`, `local_batch=true`, desktop Маяк. Latest Launcher read still says `execution=not_started`, `chat_id=null`; it is preloaded into Chrome's durable local queue and may be waiting behind the current browser action. This is not a model delivery or task-consumption receipt.
+- Canonical registry remains `DISPATCHED`; lifecycle row blob after this status correction `6f47d08644bd2e669839d2c8feb54741752a8dd6`, commit `4c1db8626239299fb5fb57c90efecb6f95995bc6`. Do not mark `IN_PROGRESS` until model delivery and child-owned `[TASK CLAIM RKB-FIOO-021]` + `[CHANGE START]` are both observed in the active Slack root.
+- Keep the one reserved request and selector `handoff:src_bd2b6256fd9914a07bfd3b5b`; do not launch or create a duplicate while the local-batch entry remains live. If it expires unstarted, reconcile terminal job state, task registry and selector before a new reservation.
+- Exact implementation boundary remains in the next lower 03:07Z override: modern `self.genai_new`, callable `Client`, local `Client(api_key=key)`, existing `_get_api_key(self.default_env_var_name)`, no legacy `google.generativeai` fallback, no Live session lifecycle or non-scoped paths.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:07Z — FIOO sponsor resolved the exact SDK construction boundary
 
 This supersedes only the phrase "supported Live SDK constructor" in the lower task text; the task ID, exact two-file scope, source handoff, dispatch request, budgets and acceptance criteria remain unchanged.
