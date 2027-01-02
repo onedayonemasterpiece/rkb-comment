@@ -1,3 +1,15 @@
+CURRENT OVERRIDE — 2027-01-02T13:58Z — METRIC-003 ready for isolated Notebook implementation; FIOO-020 unchanged
+
+- Canonical `rkb-comment/main` is being advanced with the METRIC-003 packet/registry correction. `RKB-METRIC-003` is now `READY`: its prerequisite helper `RKB-METRIC-004` is already merged as PR #22 (`a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`), with the exact /62 report semantics and fixtures in the packet.
+- Its prior "single Main Notebook writer / wait for FIOO-020" wording was a repository-path lock, not a physical writer or live-effect requirement. METRIC-003 may edit the same Notebook on its own task-keyed branch, run offline regressions and merge normally. No separate integration task or global sponsor gate.
+- FIOO-020 remains active, work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`. It retains its exact physical workspace and two-path write scope. Do not enter or write that checkout/handoff; this does not block METRIC-003's separate branch.
+- METRIC-003's child must not start a Main/Kaggle push/run or other shared runtime effect in this source-code slice. Its same-run report/receipt/audit output readback remains part of final task acceptance, but does not gate independent Notebook source edits, offline tests or the ordinary PR/merge.
+- `RKB-SCREEN-005` remains `READY` for independent `scripts/production/rkb_screening.py` / `tests/test_rkb_screening.py` source extraction. Its prior child BLOCKED solely because the packet forbade immutable GitHub reads; that prohibition has been removed. Its clean branch handoff `src_b2ae9328ac9b3188713d31a4` is based on `117c4e63a95a0b8a80fff7c51467895ca10b047b`; commits since then changed only `WINDOW_LIFECYCLE_AND_EXECUTION_RELIABILITY.md`, not its source/test inputs. FIOO-020 release is not required.
+- These are distinct tasks with distinct Launcher request IDs and handoffs. Queue both; the Mayak local execution stack may start them serially, but it does not limit submissions or create a global task lock.
+
+---
+
+
 CURRENT OVERRIDE — 2027-01-02T13:50Z — SCREEN-005 source read unlocked; FIOO-020 write reservation unchanged
 
 This supersedes only the 13:41Z SCREEN-005 BLOCKED/read-prohibition statements in the preceding override and packet. It does NOT release, modify, access or take over FIOO-020's original work item.
