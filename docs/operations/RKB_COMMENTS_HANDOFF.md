@@ -1,3 +1,10 @@
+CURRENT OVERRIDE — 2027-01-02T14:24Z — SCREEN-005 source/test extraction merged and post-merge verified
+
+SCREEN-005 is DONE for its two-file supporting-code scope: PR #27 merged as ff5548a1f8d555d4f28d358023163e2ca8ec75f8; current main HEAD at post-merge check d7f4b843a9a0fa73953bc61e16e00947c3010d20; pytest -q tests/test_rkb_screening.py 20 passed (op_8a4c49d5257e54ceddfe546d); import smoke PASS (op_1c0e93c88a11d8784de9ab33). Exact main blobs: module 776cbe83e07dc191e2dcae5fdda57f48ebacb086, test fc4178e87399bfa1f5ca7fcdf96d224ec9dcb79e. Child job 1e83a034-23fa-4fde-b5df-2f3c9aae0038 is terminal; its inability to run post-merge tests was resolved by the exact-main isolated verification. Full evidence is appended to the canonical Worklog and packet. Follow-on Notebook cell-4 materialization remains SCREEN-001, not part of SCREEN-005.
+
+This does not release or change FIOO-020. Its original work item work_8588c74fb04618fcdfd2f696, revision 6 / HEAD ec405490f6459f2c4c757afde2d2d0ce1f6410b4, remains active and retains only its physical workspace / Notebook + history-test write reservation. No entry/write to that workspace or either reserved path occurred.
+
+---
 CURRENT OVERRIDE — 2027-01-02T14:15Z — FIOO-020 RKB-scoped reader inventory empty; identity UNKNOWN; FIOO released
 
 This supersedes only the 14:13Z Global Driver continuity note's next-action statement that a FIOO-only window should keep looking for an already-supported RKB-scoped reader. The exact inventory has now been checked. This does not release the original Main work item, authorize a new reader/service/host route, or permit a Main kernel operation.
