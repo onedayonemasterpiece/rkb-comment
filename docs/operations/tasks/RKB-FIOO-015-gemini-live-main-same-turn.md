@@ -1,3 +1,12 @@
+## CURRENT OVERRIDE — 2027-01-02T04:10Z — FIOO-020 fallback child started; Main resource still reserved
+
+This supersedes the 04:08Z continuation-queued snapshot only.
+
+- FIOO-021 source/test remain merged at PR #23 / `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; focused pytest 1 passed, broad 51 passed / 2 skipped. The absent-SDK/non-callable-`Client` regression remains outstanding.
+- FIOO-022 attempt 4 remains queued: job `6e13d2ac-19fe-4246-b843-50438e33b6ae`, request `rkb-fioo022-sdk-constructor-negative-test-20270102T0402Z-retry-2-e63250b3`, no chat/model start yet. Do not retry/resend while queued.
+- FIOO-020's continuation job `731db1a9-41ff-498d-8bf2-b4cc2e49432a` was blocked before send (`user_messages=0`); the launcher created fallback job `66bd39ce-5144-4ca1-b289-043978dbca10`, now `sent / model_status=started / execution=started`, authoritative chat `6b38774d-0a28-83eb-91aa-680074333cbd`. Latest progress is pre-edit identity/instruction/registry/Slack-writer checks; no source edits or resumed TASK CLAIM + CHANGE START yet. The same work_id is active revision 6, blockers empty, and the exact Main Notebook worktree is restored (130 files identical; Notebook blob `0d8213027c959ade7d418bfd50beb0c1b89df5b8`). The earlier path mismatch is removed; the Notebook resource is now occupied by the active fallback child.
+- FIOO-015 remains BLOCKED until FIOO-022's regression is accepted and FIOO-021 closes, and FIOO-020 completes/releases the same Main Notebook resource. No FIOO-015 child is active; no owner/go-live gate is inferred.
+
 ## CURRENT OVERRIDE — 2027-01-02T04:08Z — FIOO-020 worktree restored; Main resource still reserved
 
 This supersedes the 03:59Z path-mismatch snapshot. It does not change FIOO-015's runtime acceptance or the one-time VK go-live condition.
