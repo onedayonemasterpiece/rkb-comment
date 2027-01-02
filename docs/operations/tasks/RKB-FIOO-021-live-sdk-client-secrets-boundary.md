@@ -1,3 +1,17 @@
+## CURRENT OVERRIDE — 2027-01-02T03:14Z — child claim + CHANGE START verified; FIOO-021 IN_PROGRESS
+
+This supersedes only the 03:10Z model-start-without-claim state. The exact implementation child has consumed the task and owns its two-file scope in the sole authorized handoff. This does not claim implementation completion.
+
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; current main at the planner's fresh read before this update: `ced3f2a829af2418d608f7b035eda4f1d2af0ab6`. Registry transition commit `529991c7605abd3e883d2846bc74f6762d3dfa0e`, blob `30a197eec93ce9d39505c6046d7a0c3775d7cda4`; status `IN_PROGRESS / SUPPORTING_CODE / P0`.
+- Exact child request `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`; Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`; chat `6b386a6a-90a8-83eb-b81a-2da30e3dfd0c`; model started `2027-01-02T03:09:42.184Z`.
+- Child-authored task claim `[TASK CLAIM RKB-FIOO-021]` at Slack `1798859588.603439`; child-authored `[CHANGE START — RKB-FIOO-021]` at `1798859590.711479`. Active root `C0C8RT9JB2P / 1798653918.246599`.
+- Sole authorized selector `handoff:src_bd2b6256fd9914a07bfd3b5b`; workspace `/home/dev/.local/share/openai-codex-mcp/handoffs/src_bd2b6256fd9914a07bfd3b5b/worktree`; detached HEAD/base `0b946b25b6cc501187154218ab7b3c5b2eba89f5`; digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`; initial clean scan, zero staged/unstaged/untracked/conflicts.
+- Main drift is docs-only: main `ced3f2a829af2418d608f7b035eda4f1d2af0ab6` is 37 commits ahead of stage base; compare lists exactly 7 doc/control-plane/worklog paths, no allowed source path. Current `google_ai/client.py` blob remains `dba3f62b5441fefd5b61a6a83a2139daf1c61472`, identical to pinned stage; focused test still absent. The child is therefore authorized to proceed on this existing pinned handoff; do not create a second handoff or migrate it.
+- Exact scope remains only `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`; modern `self.genai_new.Client(api_key=key)` via existing `_get_api_key(self.default_env_var_name)`, local key handling, SDK-client-only return, fail closed, no legacy SDK fallback or session lifecycle. Focused offline pytest: `pytest -q tests/test_google_ai_live_sdk_client.py -p no:cacheprovider`.
+- Both FIOO-015 registry views remain BLOCKED until FIOO-021's exact two-file source change is merged to canonical main and the focused regression is read back passing. No source diff, test, PR or merge is claimed at this point. FIOO-020 is the disjoint Notebook/test writer.
+
+**Next action:** follow only this claimed child and selector; require exact two-file diff, focused test operation/exit/pass count, then review PR/checks and merged-main blob/test evidence. Do not unblock FIOO-015 on dispatch or source-branch status alone.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:13Z — child task consumed; FIOO-021 IN_PROGRESS
 
 This supersedes only the 03:10Z model-start-without-claim state. The child has now posted its own exact task claim and change-start in the active thread. This is verified task consumption, not code/test completion.
