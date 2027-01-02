@@ -99,19 +99,19 @@ If one packet fact is stale, refresh that fact and continue. Do not restart repo
 
 ## 0a. Goal ownership and dispatch
 
-The recurring `rkb-comments-plan` goal (90 minutes) owns planning-methodology and task-control deblocking: correct false dependencies, repair task packets/readiness/prompts and remove blockers to execution. It does not dispatch product implementation children.
+The recurring `rkb-comments-plan` goal (90 minutes) owns planning-methodology and task-control deblocking: correct false dependencies, create/repair complete task packets and READY rows, and remove blockers to execution. It never calls `chatgpt_start` for product implementation children.
 
-The `rkb-comments` product goal (10 minutes) owns integrated product/runtime progress and existing role accountability. It may discover and register a concrete task or perform its own authorized runtime action. It does not dispatch implementation children.
+The `rkb-comments` product goal (10 minutes) owns integrated product/runtime progress and existing role accountability. It may discover and record an exact product gap for Planner, or perform its own authorized runtime action. It does not select registry tasks, create implementation packets, or dispatch implementation children.
 
-The `rkb-comments-tasks` goal (8 minutes) is the sole routine selector and dispatcher for RKB implementation tasks. It consumes READY rows from the one canonical registry and calls `chatgpt_start`. Other goals must not send duplicate implementation children or competing dispatch intents. They may update/create a fully specified READY task for the task goal to consume.
+The `rkb-comments-tasks` goal (8 minutes) is the sole routine selector and dispatcher for RKB implementation tasks. It consumes READY rows from the one canonical registry and calls `chatgpt_start` once per independent actionable task; multiple jobs may be enqueued in one window with no one-task/window cap. Other goals must not send implementation children or competing dispatch intents. `rkb-comments-task-review` (35 minutes) reviews task-goal effectiveness only; it does not select, claim, dispatch or execute product tasks.
 
 A complete implementation packet names the observable product outcome, observed evidence/root cause, accountable sponsor, exact write scope, baseline, focused regression, measurable acceptance, downstream consumer and next action. Analysis-only `INVESTIGATION` and packet-required `VERIFY` work may be performed directly by the task goal; they do not need a child Launcher chat.
 
 ## 0a1. Research-to-task closeout
 
-Every material finding that indicates a real product/code/runtime change must leave a canonical actionable task in the same discovery window: update the existing Problem Key or create the smallest complete packet and READY row on `main`. Do not stop at an analytical conclusion, Slack proposal or CHANGE START. A proven gap must have a concrete test/acceptance and downstream consumer; weak hypotheses do not require tickets.
+Every material finding in a planning/deblocking window that indicates a real product/code/runtime change must leave a canonical actionable task in that same Planner window: update the existing Problem Key or create the smallest complete packet and READY row on `main`. The 10-minute product/runtime goal records the exact defect/evidence and hands it to Planner; it does not duplicate packet/task creation. Do not stop at an analytical conclusion or Slack proposal. A proven gap must have a concrete test/acceptance and downstream consumer; weak hypotheses do not require tickets.
 
-Registration and dispatch are separate. The discovering product/planner window does not dispatch. The sole task goal selects and dispatches implementation rows on its next scheduled window, and may enqueue multiple independent tasks in the same window. No one-task/window or arbitrary three-task cap. If there are no READY rows, the task goal traces the highest-priority unfinished path back to the earliest actionable prerequisite and makes that slice READY; it does not end at a status-only report.
+Registration and dispatch are separate. Planner registers/repairs complete READY rows but does not dispatch implementation children. The sole task goal selects and dispatches implementation rows on its next scheduled window, and may enqueue multiple independent tasks in the same window. No one-task/window or arbitrary three-task cap. If there are no READY rows, the task goal traces the highest-priority unfinished path back to the earliest actionable prerequisite and makes that slice READY; it does not end at a status-only report.
 
 For uncertainty, create one bounded INVESTIGATION with a falsifiable question, cheapest distinguishing test and closure condition. For proven no-change, record evidence-backed NO_CHANGE. Do not create speculative tickets or force code edits.
 
