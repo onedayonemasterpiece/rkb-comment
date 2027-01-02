@@ -1,3 +1,14 @@
+## CURRENT OVERRIDE — 2027-01-02T03:01Z — clean task-keyed Source Handoff staged
+
+This supersedes only the pending-staging next action above. FIOO-021 is now genuinely READY for an implementation child; this does not assert child consumption, code delivery, test success or Main runtime acceptance.
+
+- Exact default-main base at stage: `0b946b25b6cc501187154218ab7b3c5b2eba89f5`. Local `origin/main` refreshed without checkout mutation: operation `op_c01d38829bb835f9ba43777f`, `checkout_updated=false`.
+- Stable task key: `RKB-FIOO-021`; unique stage request key: `rkb-fioo021-live-sdk-client-20270102T0302Z-9e46fe13-r1`.
+- Source Handoff stage succeeded: operation `op_aff8fb7af2f0e8a5df4c9dea`; exact selector `handoff:src_bd2b6256fd9914a07bfd3b5b`; base SHA matches `0b946b25b6cc501187154218ab7b3c5b2eba89f5`; empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; `baseOnly=true`, `reused=false`, no changed files.
+- Selector readback at `2027-01-02T03:01:27.903251Z`: detached HEAD equals the exact base; staged/unstaged/untracked/conflicts are all empty; `scan_complete=true`, `clean=true`, `changed_during_read=false`; tracked workspace digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`. `google_ai/client.py` is tracked, 159,272 bytes, SHA-256 `4ec51114a6f81006378efd7edc1a0456ca11a920a45e3010ac525b2c4a7b0c13`; target regression path is absent, ready to be added.
+- Conflict check: the active FIOO-020 implementation writer owns only `notebooks/main/rkb-vk-comments-monitor.ipynb` and `tests/test_rkb_opencode_model_pool_history.py`. No current FIOO-015 implementation child is active; old FIOO-015 workspaces remain untouched. This task's two exact files do not overlap the FIOO-020 writer.
+- Next action: atomic READY→DISPATCHED reservation against a fresh registry blob SHA, task-specific Slack reservation, and immediate desktop child start using request ID `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`. The child must make its own `[TASK CLAIM RKB-FIOO-021]` and `[CHANGE START]` before any source writes; only that proves task consumption.
+
 # RKB-FIOO-021 — Private Gemini Live SDK client construction at the existing secret boundary
 
 ## CURRENT OVERRIDE — 2027-01-02 — separated source prerequisite for FIOO-015
