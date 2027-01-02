@@ -3,7 +3,8 @@
 **Task ID:** RKB-SCREEN-008  
 **Problem Key:** `screening.notebook-scoped-rkb-search-worker-and-adaptive-recall`  
 **Type / priority:** NOTEBOOK_CODE / P0  
-**Status:** READY — source/test implementation only. Runtime acceptance remains with the existing RKB-MAIN-010 Main owner; quality/recall calibration remains with the existing RKB-EXP-002 benchmark.  
+**Status:** DISPATCHED — source/test implementation only. Runtime acceptance remains with the existing RKB-MAIN-010 Main owner; quality/recall calibration remains with the existing RKB-EXP-002 benchmark.  
+**Active attempt:** request_id `rkb-screen008-notebook-worker-adaptive-20270102T1711Z-r2`; workspace_key `RKB-SCREEN-008/20270102T1711Z-r2`; Source Handoff `src_4cb42dc6adc0aa16b55a4bed`; base `0eaecc5364e5579699668877bcaaab7c09e7b493`; stage op `op_c81cc9f9e032d9722b6579df`; Launcher job `ff14659c-41f2-497d-afab-f5f50e31c5e0`. Latest exact Launcher status read: `queued / execution=not_started / chat_id=null`; preserve this one job and do not duplicate.  
 **Parent / consumer:** RKB-SCREEN-001 (positive evidence-backed candidate registry; remains DRAFT until its other dependencies and live acceptance are met).  
 **Dependencies:** RKB-SCREEN-005 DONE; RKB-SCREEN-006 DONE. SCREEN-007 remains a separate strict positive-admission source/test task and must not be duplicated or taken over.  
 **Target runtime:** Main kernel `154177798`, project `rkb-comment`, attached Dataset `zigomaro/rkb-pg-checkpoints`.
