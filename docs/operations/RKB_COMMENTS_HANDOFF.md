@@ -21,7 +21,7 @@ This override supersedes every older instruction below that says the Planner mus
 
 ## Slack reading and rollover
 - Read at most the latest 30 messages in the active coordination root after the saved watermark, plus applicable pinned messages found with Slack `has:pin`. Never replay the full thread or an archived predecessor. Do not build a pin registry.
-- When the active root reaches 1,000 messages, create one successor root in the same channel, carry forward a compact decision/open-task handoff and update the canonical root pointer in the operations AGENTS/Handoff. Do not create another channel.
+- When the active root reaches 1,000 messages, create one successor root in the same channel, carry forward a compact decision/open-task handoff and update the canonical root pointer in the first CURRENT OWNER OVERRIDE in `docs/operations/RKB_COMMENTS_HANDOFF.md`, and keep root `AGENTS.md` consistent. Do not create another channel.
 
 ## Kaggle invocation
 - Use the existing official `kaggle_cli` through direct `@codex DevCoveer` project tools with `project="rkb-comment"`, cwd `/home/dev/projects/rkb-comment`, authenticated profile `zigomaro`. Use the existing project launch code. A wrong project/cwd/profile/command/invocation is an invocation defect to diagnose, not an access blocker. A genuine denied credential/permission boundary remains real.
