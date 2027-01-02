@@ -7676,3 +7676,9 @@ Leave `rkb-comments-tasks.goal_prompt` and all Goal metadata unchanged. Continue
 - README charter remains unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`.
 - This append is the final review-file write. Record its resulting blob SHA and final canonical main commit SHA after update/readback in the completed review response.
 - Task executor Goal remains enabled at its original 8-minute interval, lane `tasks`, desktop; review Goal remains open; `goal_done=false`.
+
+
+### Final target-Goal readback after review-file persistence
+
+- Final status readback at `2027-01-02T12:08:49.992Z` still shows `rkb-comments-tasks` active/enabled, lane `tasks`, interval 8 minutes, desktop, run_count 477, last_job_id `08de0776-81fd-4e22-9346-ae2ce5895d4c`; no metadata drift is observed.
+- The persisted prompt length now reads **27951 characters**, down from **27,970** at the initial Goal read of this review window and **27,974** at the previous review checkpoint. The exact intervening text diff and revision hash are unavailable. This is treated as a newer externally supplied prompt state; the review did not write or overwrite it.
