@@ -7291,3 +7291,8 @@ The preceding `03:06:29Z` addendum's first table row contains a transcription er
 - `README.md` was not changed; fetched blob remains `290a7b8b62570604fae679c46802d9a60d72f52a`.
 - At readback, canonical `main` had advanced to `6fe8032b646eed185cc8dd7f415f1aba93b24e8b`; comparison from the issue-ledger write commit showed one additional mainline commit and no change to either review record. This review's only repository writes were the two authorized review documents.
 - No executor prompt edit was made. Current Goal readback remains `rkb-comments-tasks`, active/enabled, lane `tasks`, interval 8 minutes, device `desktop`, run_count 440. Review Goal completion remains window-only; `goal_done=false`.
+
+
+### Superseding UUID correction — exact Launcher source value
+
+The immediately preceding identifier-correction paragraph also contains a transcription error. The exact job ID from the exact-related Launcher activity row (read at `2027-01-02T03:07:48.476Z`) is **`3a7b492f-1dfe-47c7-b6e8-04bdef6097365`**. This supersedes both malformed UUID strings printed earlier for the first row of the 03:06:29Z table. The other two job IDs and all schedule/model timing fields, packet evidence, task ID, outcome classification and counters remain unchanged. The source activity row is terminal (`status=sent`, `model_status=done`, `execution=done`).
