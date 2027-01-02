@@ -1,3 +1,26 @@
+CURRENT OVERRIDE — 2027-01-02T14:12Z — four goal responsibilities separated; duplicate selector removed
+
+Canonical main at this update: 4eb6457eed2bc51933ae5c6ecd50a8f3602c0d97.
+
+The active RKB persistent goals have four distinct scopes; intervals below are verified from current goal status:
+
+- rkb-comments-plan — 90m, enabled. Owns product-wide planning/deblocking, dependency/packet/READY correction and task-control repair. It does NOT send implementation children.
+- rkb-comments-tasks — 8m, enabled. Sole routine selector/dispatcher for implementation tasks. It can enqueue one child per independent actionable READY task in the same window; no one-job/window cap.
+- rkb-comments — 10m, enabled. Product/runtime/role execution and Main acceptance only. Its prior generic TASK selector, READY-row CAS and source-child chatgpt_start loop were removed from the current prompt at 2027-01-02T14:09:11.251Z. It no longer competes with the dedicated task selector/dispatcher. Its in-flight pre-update window was already queued as job 7b354baf-70ca-442e-8666-81cb786727e7, scheduled 14:11:48.905Z, currently claimed / execution=not_started / chat_id=null; that local preloaded job retains its earlier prompt snapshot and cannot be retroactively rewritten through an exposed cancel/update-job operation. Subsequent product-goal windows use the role/runtime-only prompt.
+- rkb-comments-task-review — 35m, enabled. Reviews task-goal effectiveness only; it does not select/claim/dispatch product tasks or alter the product goal.
+
+The dedicated Planner prompt was read back at 2027-01-02T14:10:14.560Z (90m, enabled): its task batch prepares complete READY rows and explicitly does not call chatgpt_start; the Task goal is the sole dispatcher. The lifecycle contract now records the same split (commit 4eb6457eed2bc51933ae5c6ecd50a8f3602c0d97).
+
+Two independent implementation jobs remain active:
+- SCREEN-005: job 1e83a034-23fa-4fde-b5df-2f3c9aae0038, chat 6b390254-42a4-83eb-b84b-01ccad435519, source/test handoff src_b2ae9328ac9b3188713d31a4.
+- METRIC-003: job e37c4ce3-fc55-4b1e-9267-7a0f6fd1ab18, chat 6b3902d5-6cd4-83eb-8781-ffd5a547ca00, separate Notebook handoff src_3e5e7af29a7484acbdf07fec.
+Their states and next actions remain in the canonical registry rows. FIOO-020's original work item and exact physical write boundary remain untouched. No product implementation/test/PR/runtime acceptance is claimed by this Planner.
+
+This is subtraction/role clarification only: no new scheduler, queue, lock, service, cap or approval mechanism was added. The single old preloaded product-goal job above may still execute its prior snapshot once; it is not evidence that the revised product goal still selects/dispatches tasks.
+
+---
+
+
 CURRENT OVERRIDE — 2027-01-02T14:02Z — two independent implementation children are active
 
 This supersedes only earlier statements that the FIOO-020 Notebook reservation leaves no executable implementation branches. It does NOT release, modify or enter FIOO-020's original work item.
