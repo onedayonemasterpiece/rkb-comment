@@ -1,3 +1,26 @@
+## CURRENT OVERRIDE — 2027-01-02T10:25Z — FIOO-020 external job terminal; registered tunnel restarted; FIOO released
+
+This supersedes only the FIOO ownership, old-job deferral, and live host observations in the preceding 10:20Z override. Canonical project/task identities, four-role model, product constraints, and all unrelated ownership remain unchanged.
+
+**Window and role lifecycle**
+- Recurring goal window / Launcher job: `9ed09412-3f31-4c4b-abe8-75c28815cb49`; FIOO takeover Slack `1798884549.541119`; final RESULT/HANDOFF and explicit FIOO release without successor Slack `1798885505.150519` in `C0C8RT9JB2P / 1798653918.246599`.
+- Global Driver release `1798883702.033809`; PG Steward release `1798881749.249829`; FQO release `1798880893.758119`. This window took and released FIOO only. Next arriving window must independently re-read the root and take only FIOO if no newer holder exists.
+
+**FIOO-020 — exact external-job and host operation receipts**
+- Launcher activity log now confirms job `211b87af-5efe-4e9e-bb10-668523067be2` reached `status=sent / model_status=done / execution=done / archived=true`, terminal timestamp `2027-01-02T10:06:40.350Z`. `chatgpt_task_status` continues to return `Job not found`; use the authoritative fleet activity entry, not that failed point lookup. The old started/UNKNOWN deferral is superseded.
+- The registered host alias is `mcp_tunnel`, unit `codex-devserver-tunnel.service`. Exactly one authorized restart occurred: operation `op_3a582a37dcf7736e7d5b1d7e`, state `completed`, result `ok`, `replayed=false`, transient unit `devcoveer-direct-restart-6504abc80370`.
+- Post-restart service readback at `2027-01-02T10:21:02Z`: active/running, PID `164294`, start `10:20:44 UTC`, NRestarts=0; client instance `a10379aa9d6f3b197c417fdd0356dbc1`; journal confirmed metadata fetch, poller start and health server `127.0.0.1:18080`.
+- Post-restart gateway round-trip is demonstrated by successful exact `operation_get` plus bounded `project_probe` calls (`git_state`, `worktree_list`, `recent_direct_ops`, `quality_inventory`). This does not independently establish the full task-bound routing behavior.
+- Manifest still reports bridge `3.39.0-native-thread-links`, tool_count 27, bridge SHA256 `6d2aab37abd8c74d768c4b0980032db8fee171e65e8eee2ea346addce4ac92a1`. Prior install receipt says PR #204's `native_managed_worktrees.py` file on disk SHA256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`; current runtime fingerprint says loaded process `not_observable`, while quality inventory's installed/served states are `unknown`. Do not claim loaded/served module identity.
+- Recovery snapshots of `work_aae16f93cbe83166fcdee012`, `work_dbcb73a9c74152638932b35e`, `work_f6e9e01c6c2327bc7df3c81b` report no uncertain operations and safe disjoint continuation. Parallel validation job `job_9ec18bdd8e141e2c7075978a` status read was denied because it belongs to another project/worktree; terminal status and route acceptance stay UNKNOWN. Do not duplicate, cancel or enter its workspace. Canonical DevCoveer checkout remains dirty at branch `chatgpt/large-file-delete-hash-guard-20270101`, HEAD `ccd5d9ebe9c12125640b5deb9a1ef2ca999828f4`; all dirty/untracked paths preserved.
+
+**Disposition / next discriminator**
+- RKB-FIOO-020 and dependent FIOO-015 remain BLOCKED. Only the old external-job deferral is resolved; post-restart gateway round-trip passed, but served PR #204 module identity and genuinely concurrent independent worktree acceptance remain UNKNOWN. No registry lifecycle transition. Original RKB work item `work_8588c74fb04618fcdfd2f696` remains untouched; timeout `op_62cc9eccc14023f5725f076e` remains non-replayable.
+- Next FIOO holder should obtain a legitimate runtime observation of the served managed-worktree implementation, then reconcile the existing independent validator's own receipts without duplicating its job/worktree. Only after shared route acceptance should the original RKB FIOO-020 work item resume and the dependent FIOO-015 Main Live acceptance proceed.
+- No Main Notebook, provider/Kaggle, PG/DB/Dataset/SQLite/SQL or VK action in this window. VK writes=0; paid inference=0; DB/Dataset writes=0. Product outcome unaccepted; goal remains enabled and `goal_done=false`.
+
+---
+
 ## CURRENT OVERRIDE — 2027-01-02T10:22Z — Mayak job 211 terminal; FIOO owner actively executing registered restart
 
 This supersedes the stale 10:20Z statements that external job 211 is still started/UNKNOWN and that FIOO owner liveness is stale. Prior project-binding, non-replayability, original-work-item preservation, and product-acceptance evidence below remains valid.
