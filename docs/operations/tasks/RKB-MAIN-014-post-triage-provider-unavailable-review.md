@@ -12,7 +12,7 @@
 
 ## User-visible outcome
 
-When the existing OpenCode post-triage adapter returns `decision="review"` because the provider is unavailable, the monitor records a terminal review disposition. It must not count that item as excluded, and it must not retry the same ambiguous/unavailable provider attempt on a later normal cycle. A normal explicit `maybe` remains review-pending according to the existing contract; `keep` and `exclude` retain their existing dispositions.
+When the existing OpenCode post-triage adapter returns `decision="review"` because the provider is unavailable, the monitor records a terminal review disposition. It must not count that item as excluded, and it must not retry the same ambiguous/unavailable provider attempt on a later normal cycle. An explicit `maybe` keeps its existing `maybe_reviewed` behavior and metrics; `keep` and `exclude` retain their existing dispositions.
 
 ## Observed failure and root cause
 
