@@ -1,3 +1,28 @@
+## CURRENT OVERRIDE — 2027-01-02T03:05Z — PLAN_ADVANCE FIOO-021 reserved and queued; child consumption UNKNOWN
+
+This supersedes only earlier planner/source-handoff snapshots. Preserve all old task attempts, selectors, active product writer ownership, and one-time product acceptance conditions. This planner owns planning/deblocking only; it has not implemented the Live SDK helper.
+
+**Canonical coordinates / evidence watermarks**
+- Repository `onedayonemasterpiece/rkb-comment@main`; HEAD observed immediately before this Handoff prepend: `b760a0878e85f040888694f1e087a3e08729b7e7` (2027-01-02T03:05:00Z).
+- Canonical task index blob `704044b1fc560733ab621143e41d35a9c4ebcd7e`; Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`; FIOO-021 packet blob `3095aee340c47fc51c1a3a66806002187bade1d0`; FIOO-015 packet blob `a4a3dc8adbe13f7fffad9bee41bdbbf15b863af1`; Worklog latest blob `79eaf61c16e5754b163650a6b9b491c7ea01c262`.
+- Active Slack root remains `C0C8RT9JB2P / 1798653918.246599`; complete read watermark `1798859093.273579` (769 messages, has_more=false). This planner's dispatch reservation message is `1798859024.820439`; another planner independently recorded the same request/result but did not replace or duplicate it.
+- Planner window/job `9e46fe13-d310-42d0-83f3-34a44790c74f`; no owner contact; no FIOO sponsor, Global Driver or Main runtime role is claimed.
+
+**FIOO-021 task and dispatched child**
+- New task `RKB-FIOO-021 / inference.gemini-live.sdk-client-secret-boundary` is the smallest source prerequisite for the missing private Live SDK factory and offline regression. Only writable paths: `google_ai/client.py` and `tests/test_google_ai_live_sdk_client.py`. It must reuse existing `_get_api_key()` / injected SecretsProvider, expose only the SDK-client object, and keep the raw key local to client construction. FIOO-014 is DONE; FIOO-015 consumes this task.
+- Dependency direction: `RKB-FIOO-015 depends on RKB-FIOO-021`. FIOO-015 is BLOCKED pending FIOO-021's exact two-file source change being merged to canonical main and the focused regression read back passing. FIOO-015 retains its unchanged Main Live Interactions v1beta same-turn/runtime acceptance.
+- A clean fresh task-bound handoff for FIOO-021 was staged successfully: stage request `rkb-fioo021-live-sdk-client-20270102T0302Z-9e46fe13-r1`; stage op `op_aff8fb7af2f0e8a5df4c9dea`; selector `handoff:src_bd2b6256fd9914a07bfd3b5b`; exact base `0b946b25b6cc501187154218ab7b3c5b2eba89f5`; empty patch, baseOnly=true, reused=false; readback clean detached, no changed paths, tracked digest `e150968136d31767c40e6479921c4ac926104e8066119d42404749d5593cb417`; original source file SHA-256 `4ec51114a6f81006378efd7edc1a0456ca11a920a45e3010ac525b2c4a7b0c13`; focused test path absent.
+- READY→DISPATCHED reservation was a guarded registry update against old blob `8f08cd2f0eda37c3888e513aab7b3c5b2eba89f5` (reservation commit `50107883275070279eaf4d2009c5077ad9616d77`; later Launcher-ID readback commit `9197f6c1dbbf5e35c1d509fd23ea972adbeaaaa4`; current registry blob `704044b1fc560733ab621143e41d35a9c4ebcd7e`). Unique request ID `rkb-fioo021-live-sdk-client-20270102T0303Z-9e46fe13-r1`. Launcher job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8`, queued on desktop Маяк at `2027-01-02T03:04:02.086Z`. Latest status read still `status=queued`, `execution=not_started`, `chat_id=null`; no child-specific TASK CLAIM or CHANGE START has been seen. Keep row DISPATCHED, do not mark IN_PROGRESS, and do not duplicate while this exact request remains queued.
+- Child must post `[TASK CLAIM RKB-FIOO-021]` and `[CHANGE START]` to the active root before source writes. This is the discriminator for consumption, not the Launcher queue receipt.
+
+**Disjoint execution / safety**
+- FIOO-020 implementation child `8e0b4602-26bc-4413-b2f0-f550067511f9` retains its separate clean managed worktree and only the Main Notebook + `tests/test_rkb_opencode_model_pool_history.py` paths. FIOO-021's two files are disjoint; no shared-path conflict is present.
+- Old FIOO-015 selector `src_04967b6d2cf145864a117f4a` remains an unbound capture; old task-keyed selector `src_9ab08bb3d36e4bf1a3bb3a43` contains four mixed paths including Notebook/materializer test. Neither was touched or reused. Migration operation `op_9de616e59c3988e32c3840a2` remains non-replayable; preserve all prior attempts.
+- No provider/Live interaction, real credential read, Main/Kaggle push/run, DB/Dataset/SQLite/SQL, VK write, deploy or publish occurred. Gemini Live remains outside the common Gemini/Gemma admission framework; no admission/quota gate or go-live acceptance is added.
+
+**Next action**
+- Reconcile exact child job `e8fcdcf0-28d7-43db-b881-c30f7415e8c8` until model delivery is evidenced; if queued, preserve it and do not create another attempt. After child task claim/CHANGE START, maintain the two-file scope and track focused test, PR/merge and merged-main readback. Only then change FIOO-015's blocked dependency state. Overall RKB goal remains incomplete; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T03:03Z — FIOO sponsor diagnosis; role released; child still active/UNKNOWN
 
 This supersedes the earlier sponsor-liveness snapshot only. It does **not** release the FIOO-020 implementation child's task or transfer its worktree. Preserve all earlier receipts, attempt history, selectors and acceptance criteria.
