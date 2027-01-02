@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T02:13Z — parent role/task released; preserve queued FIOO-015 child
+
+This supersedes only the 02:12Z snapshot's current-holder status; prior history below is retained verbatim.
+
+- Canonical `onedayonemasterpiece/rkb-comment@main`; no-ref HEAD at release `1de4e811f6e576ce3a20d607ec1d03ac552dff87`. Current registry blob `10c3924a7e79a8a40f0c5b66e1c9e0fffae54cc3`; Worklog blob before this append `87285c161d1cadf212a82ec6ee62880eb9915bf6`; Handoff blob before this prepend `653ec0e6eb3258a05ab0eae0036848b2200fc5c1`.
+- Parent recurring window/job `6ec90f0d-0bda-402a-bfb8-dc05f4def04d` posted final Slack RESULT/HANDOFF and released its parent RKB-FIOO-015 task claim plus Global Driver role at `1798856042.643429`. It held Global Driver only. No successor assigned; next arrival must read full root and take only the oldest unheld/stale role.
+- Child `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad`, request `rkb-fioo015-pr-integrate-20270102T0207Z-6ec90f0d-r3`, is still `claimed/local_batch=true`, `execution=not_started`, `chat_id=null`, `claimed_at=2027-01-02T02:11:41.423Z`. No task-specific child claim/CHANGE START observed through Slack `1798856016.727749`. This is not a source writer and not delivery confirmation. Preserve it; do not duplicate while this exact local batch is claimed. Next window's first task action is reconcile this job and await child claim; if task-level expiry is reached, preserve attempt IDs and use guarded READY/retry.
+- Stable task remains `RKB-FIOO-015=IN_PROGRESS / RUNTIME_DELIVERY / P0`. Exact selector `handoff:src_04967b6d2cf145864a117f4a` and two candidate file hashes remain as in 02:12Z override / Worklog. No source/PR/merge acceptance yet.
+- Main `154177798` status remains `KernelWorkerStatus.COMPLETE`; kernel-level RUN-READY only for a genuinely changed compatible Notebook; /62 not accepted. No Main Notebook, provider, credentials, DB/Dataset/SQL/SQLite/VK actions in this window. Product pipeline/go-live incomplete; `goal_done=false`.
+
 ## CURRENT OVERRIDE — 2027-01-02T02:12Z — Global Driver FIOO-015 source child queued; Main runtime remains RUN-READY only
 
 This snapshot supersedes only cross-task continuity details. Product outcome and go-live remain incomplete; `goal_done=false`.

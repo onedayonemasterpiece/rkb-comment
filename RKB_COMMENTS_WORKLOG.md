@@ -11240,3 +11240,10 @@ Outcome: PLAN_ADVANCE. Full active Slack root read completed at C0C8RT9JB2P / 17
 ## Erratum — 2027-01-02T02:13Z — exact prior RKB-FIOO-015 r2 child job ID
 
 In the immediately preceding 02:12Z window entry, the historical r2 child job ID was mistyped. The exact ID from Slack `[CHANGE RESULT RKB-FIOO-015]` at `1798853546.651859` is `70a28f2d-ec84-4491-a857-fa6b6a266349`. All other r2 identifiers and the current r3 job `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad` are unchanged. This erratum is append-only; no prior Worklog bytes were rewritten.
+
+
+## 2027-01-02T02:13Z — RKB Comments window final release addendum
+
+- Exact parent RESULT/HANDOFF + explicit `[TASK RELEASE RKB-FIOO-015]` and `[ROLE RELEASE — GLOBAL DRIVER ONLY]` posted in active root at Slack `1798856042.643429`. Parent task claim and Global Driver role from `1798855674.145969` are released; no successor named.
+- Final Launcher read for exact child `96093ac9-4a4f-4f8a-a49f-86d4dbe3f8ad`: `claimed / local_batch=true / execution=not_started / chat_id=null`, `claimed_at=2027-01-02T02:11:41.423Z`. No child-specific RKB-FIOO-015 claim/CHANGE START in Slack through `1798856016.727749`. This remains a durable local batch item, not an executing child or source writer. Keep exact job/request; no duplicate. Next window should reconcile the same job and only after the task-level expiry apply guarded retry rules.
+- No source/test/branch/PR/merge/Kaggle/provider/DB/Dataset/SQL/SQLite/VK/deploy action took place after the preceding Worklog entry. Product acceptance and go-live remain false; `goal_done=false`.
