@@ -212,3 +212,17 @@ Independent read-only verification by recurring comments window/job `3d4539e7-2a
 At `2027-01-01T13:47:22.975406Z`, current `host_probe(project="rkb-comment")` returned `runtime(opencode)=denied/target_denied/runtime is not registered` and `runtime_file(opencode)=denied/target_denied/runtime file is not registered`. The same bounded read found `opencode-devcoveer.service` loaded/active/running as a systemd user service, while the complete registered project inventory returned empty services/logs/roots/health/runtimes/runtime_files/host_files/config_presence. The host service's existence does not satisfy the registered project-scoped runtime/file binding and does not prove Kaggle Main has the exact OpenCode v2.7.0 callback/context route.
 
 **Disposition unchanged: VERIFY.** The exact `Plugin.define → setup → execute → ctx.session.context` callback acceptance is still unproven. Do not register/start/restart the service, create a bridge/tunnel, install a runtime or make a model/provider request to manufacture evidence. The next valid producer is a naturally available, already-supported project-scoped callback runtime or an ordinary Main same-turn result carrying exact `tool_attribution`; otherwise preserve the exact UNKNOWN. No source/test/Notebook change or runtime/provider/Kaggle/DB/Dataset/VK action was made in this verification.
+
+
+## 2027-01-02T02:15:51Z — independent current RKB-project callback runtime recheck
+
+Recurring comments window/job `87ea79aa-f256-4f8c-9229-1a24e7473610`; task-only claim Slack `1798856093.535889`; active root `C0C8RT9JB2P / 1798653918.246599`. This was a fresh read-only check of the exact outstanding capability boundary; no role claim.
+
+At `2027-01-02T02:15:51.484849Z`, DevCoveer `host_probe(project="rkb-comment")` returned:
+- `runtime(opencode)`: `denied / target_denied / runtime is not registered` at `02:15:51.605181Z`.
+- `runtime_file(opencode)`: `denied / target_denied / runtime file is not registered` at `02:15:51.605310Z`.
+- Complete project inventory: `services=[]`, `logs=[]`, `roots=[]`, `health=[]`, `runtimes=[]`, `runtime_files=[]`, `host_files=[]`, `config_presence=[]` at `02:15:51.605569Z`.
+
+**Disposition unchanged: VERIFY.** The already-supported RKB project-scoped OpenCode v2.7.0 callback route required to exercise `Plugin.define → setup → execute → ctx.session.context` is still not registered/readable. The prior host-level loopback service observation is not a registered project runtime and does not authorize use of its endpoint. Do not start/install/register/restart a service, create a tunnel/bridge, access credentials, or make a provider/model request. Resume only if the existing authorized project-scoped callback route becomes available, or if an ordinary MAIN-010 Main result naturally records exact `tool_attribution`.
+
+This window changed no source/test/Notebook/selector, ran no test, and performed no Main/Kaggle/provider/controller/credential/secret/SQL/DB/Dataset/SQLite/VK action. No task lifecycle transition is claimed; overall product acceptance remains false and `goal_done=false`.
