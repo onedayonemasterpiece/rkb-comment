@@ -1,3 +1,16 @@
+CURRENT OVERRIDE — 2027-01-02T14:02Z — two independent implementation children are active
+
+This supersedes only earlier statements that the FIOO-020 Notebook reservation leaves no executable implementation branches. It does NOT release, modify or enter FIOO-020's original work item.
+
+- Canonical `onedayonemasterpiece/rkb-comment@main` at this read: `2ca3e546ab47c0f5828408be5e7c736ed923c4a6`.
+- `RKB-SCREEN-005` is IN_PROGRESS under Launcher job `1e83a034-23fa-4fde-b5df-2f3c9aae0038`, request `rkb-screen005-assessment-module-20270102T1356Z-r2`, chat `6b390254-42a4-83eb-b84b-01ccad435519`. Model start `13:57:50.725Z`; latest progress `14:01:50.932Z`; child has posted TASK CLAIM + CHANGE START. Own handoff `src_b2ae9328ac9b3188713d31a4`, two source/test paths only.
+- `RKB-METRIC-003` is IN_PROGRESS under Launcher job `e37c4ce3-fc55-4b1e-9267-7a0f6fd1ab18`, request `rkb-metric003-owner-funnel-20270102T1400Z-r1`, chat `6b3902d5-6cd4-83eb-8781-ffd5a547ca00`. Model start `13:59:59.088Z`; child posted CHANGE START. Own handoff `src_3e5e7af29a7484acbdf07fec`, independent Notebook integration branch, no Kaggle/Main push/run in the child.
+- These are distinct tasks with distinct Launcher jobs, chats, request IDs and source handoffs. Both were accepted and model-started; one child was already reporting progress after the second child started. Launcher submission has no one-job/window admission cap. Mayak's local scheduling does not justify withholding additional independent submissions.
+- FIOO-020 remains work item `work_8588c74fb04618fcdfd2f696`, revision 6 / HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, with its own physical workspace and two paths. It is not a repo-wide Notebook lock. No child enters or writes that physical workspace.
+- No product source/test write, successful test, PR/merge or live runtime acceptance has yet been reported by these two children at this override. Do not claim completion prematurely. The next steps are their exact focused tests, independent PR/merge/readback; runtime same-run acceptance remains separate where required.
+
+---
+
 CURRENT OVERRIDE — 2027-01-02T13:58Z — METRIC-003 ready for isolated Notebook implementation; FIOO-020 unchanged
 
 - Canonical `rkb-comment/main` is being advanced with the METRIC-003 packet/registry correction. `RKB-METRIC-003` is now `READY`: its prerequisite helper `RKB-METRIC-004` is already merged as PR #22 (`a1f5055fcdaafb8b1ea635ddad15d9cc33d77975`), with the exact /62 report semantics and fixtures in the packet.
