@@ -1,3 +1,21 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02T09:12Z — FIOO-010 remains DRAFT until an exact-main task workspace exists
+
+This supersedes lower/historical statements that FIOO-010 is currently READY or that the only remaining hold is a live Global Driver claim. It changes no Gemini/Gemma caller contract, admission policy, source scope, or product acceptance criterion.
+
+**Verified lifecycle and workspace boundary**
+- Canonical RKB main at the start of this correction: 39837336e1cefc6d78ffea127a2f29a157ff813f. The prior FIOO-010 child b669be26-9b41-4d0c-a4e8-5b8c32290a0b is terminal model_status=done / execution=done, with zero model-action events and zero server receipts; it delivered no accepted implementation. No current FIOO-010 implementation executor exists.
+- The old selector handoff:src_d1a1dbfc808de43ce87d514c still has 58 unique changes and cleanupSafe=false; it is preserved and must not be entered, cleaned, reset, re-keyed or reused.
+- The bounded workspace discriminator is still decisive: managed_worktree(create) operation op_2b9159b46b3743ff710545dd accepts only task_ref and creates from the canonical checkout HEAD; the subsequent status operation op_cd6adb9807f3545892bdd76b returned not_found. The bound record work_64ff429ce0541b8787eb5337 was closed done / revision 2 with a failed workspace prerequisite, not product delivery. The current typed RKB action set exposes no arbitrary-base worktree creator or verified exact-current-main physical path for this task.
+- Shared Direct Ops source routing is now corrected on its canonical main by PR #203 / merge 5db0939f3106af0a89aa021fd004b04fb40e84c8, but the installed runtime is not verified to serve that code. This merge does not create an FIOO-010 workspace or resolve its exact-main binding.
+- FIOO-020's child release at Slack 1798864024.163629 is not the same as finishing/releasing its persistent Notebook work item. Preserve the FIOO-020 work item work_8588c74fb04618fcdfd2f696 revision 6, expected HEAD ec405490f6459f2c4c757afde2d2d0ce1f6410b4, as the single Main Notebook resource owner until that work item has completed and its managed-worktree release is read back. The separate FIOO sponsor diagnostic job 60352f18-d0c1-4915-9773-e630dc9e4534 remains sent / model_status=started / execution=started with no explicit FIOO release in the active root through 1798880893.758119; do not restart the tunnel or dispatch an overlapping Notebook writer.
+
+**Readiness decision**
+FIOO-010 remains DRAFT, not READY and not product-BLOCKED. A missing executor alone is not readiness: the implementation child cannot act immediately because no clean task-owned checkout at the exact current main exists, and the old selector is unsafe to reuse. Do not add a product dependency edge to FIOO-020; this is a shared Main Notebook resource/workspace constraint, not a permanent product prerequisite.
+
+**Next executable transition**
+After the FIOO-020 installed-runtime/readback and two-work_id isolation gates pass, complete and explicitly release the existing FIOO-020 work item. Then establish a clean physical checkout at the fresh default-main SHA through an already-supported managed-worktree/source-handoff route; verify exact path, branch, HEAD, task binding and clean digest. Only then transition this row to READY, create a fresh task-keyed handoff, and immediately dispatch one implementation child for the existing parameterized Gemini caller and its distinguishing offline regression. No provider send is needed for source/import/mock tests; a real request still follows only the ordinary shared-framework ALLOW.
+
+---
 ## CURRENT WINDOW RESULT — 2027-01-02T03:50Z — task-keyed fresh-main workspace could not be established
 
 This addendum records the exact current-window attempt. It does not alter FIOO-010's product scope or authorize reuse of any prior workspace.
