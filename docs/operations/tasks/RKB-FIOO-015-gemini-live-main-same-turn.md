@@ -1,3 +1,27 @@
+## CURRENT PLANNER OVERRIDE — 2027-01-02T09:53Z — FIOO-020 route now has live action proof; PR #204 service activation still gates continuation
+
+This supersedes only the earlier description of the Direct Ops install/action proof. It does not waive FIOO-015 Main Live same-turn acceptance, FIOO-020's existing Notebook/history-test task, or the pre-existing one-time VK go-live acceptance.
+
+**Source prerequisites remain complete**
+- RKB-FIOO-021 remains DONE via PR #23 merge `ad150d1c0dbc8fe94a62c32f6a14b1dbec7ab97b`; production source blob `1513ad564752cdcfa4d44645dce4f96bc3017ac6`.
+- RKB-FIOO-022 remains DONE via PR #24 merge `93f26f20814f92aa491cef31312f4e3a939d254d`; test blob `8762e586b1359074b101e6098e63957b4a3a5623`; focused offline pytest `op_a6d898de921c5af8576454e5`, exit 0 / 3 passed.
+
+**FIOO-020 dependency — state after the latest live receipts**
+- Shared routing source PR #203 remains merged at `5db0939f3106af0a89aa021fd004b04fb40e84c8`; full CI passed (637 passed, 6 skipped, 1 warning). The source was installed with job `job_c01f8c5b80e4b3326ffc92a1` / operation `op_1e03d6de66a5940110523da4`; registered tunnel restart operation `op_5e8c56e671bca51673ca454b` succeeded.
+- The original RKB FIOO-020 work item `work_8588c74fb04618fcdfd2f696`, revision 6, HEAD `ec405490f6459f2c4c757afde2d2d0ce1f6410b4`, passed task-bound offline pytest through the installed route: `op_bb1d71fc600572f9978a4483`, 50 passed / 2 skipped; post-run readback preserved the exact checkpoint digest. This is route/test proof, not Notebook implementation or Main Live acceptance.
+- Two distinct shared-tool smoke IDs A/B each reached their own managed worktrees and completed task-bound writes/readbacks. A's focused suite passed 23 tests (`op_6a5ed03630b780a0a86fce5e`); B's broad lifecycle suite returned 7 failures / 34 passed (`op_f169206bc1c226cbe83bb833`) because finish/cleanup treated the protected per-user ssh-agent /proc directory as worktree-in-use. The narrow B operation `op_62cc9eccc14023f5725f076e` is terminal `outcome_unknown/timeout`; it was not replayed. A/B were sequential, not concurrent.
+- The exact root cause is now addressed in shared PR #204, merged 2027-01-02T09:44:01Z to `codex-devcoveer-mcp@main` as `d23daa9a6a68d118a75c33afd190b2cfb233cceb`. It skips only the exact current-user `ssh-agent.service` process/cgroup and preserves fail-closed behavior for every other process. CI run `53279898293` / job `164999954446` passed (642 passed, 6 skipped). Exact main source install-to-disk: job `job_3b7ca997b2cb7e31dfb065cf`, operation `op_e109c7dfee8c0fefc43caae8`, installed module SHA-256 `804850745662e936518851d9f64fda65960c7c7a72eb0ddbd8a2313e85b9ef97`. Installed-module lifecycle E2E `job_8ad9045c246be9aee8c559d7` proved safe integration/retirement and active-child retention in temporary repositories.
+- PR #204 is installed to disk, not yet proven loaded by the running tunnel. The shared lifecycle work item `work_f6e9e01c6c2327bc7df3c81b` and Direct Ops control-plane work item `work_aae16f93cbe83166fcdee012` remain active. A separate two-task parallel integration check `work_dbcb73a9c74152638932b35e` / child job `job_9ec18bdd8e141e2c7075978a` is already running; do not duplicate or assume its result.
+- The service restart is explicitly deferred until the external Mayak job `211b87af-5efe-4e9e-bb10-668523067be2` becomes terminal. Latest exact Launcher read: `sent / model_status=started / execution=started`, model start `2027-01-02T09:44:38.886Z`. No tunnel restart is permitted while it remains active.
+- Preserve the exact RKB work item `work_8588c74fb04618fcdfd2f696`; it has not completed/released its Main Notebook writer. After the external job is terminal, the existing owner must restart the registered service, verify the loaded PR #204 runtime, complete post-restart two-work_id concurrent routing/receipt proof, then finish the exact two-file Notebook/history-test task and explicitly release the original work item.
+
+**FIOO-015 disposition**
+- Remains **BLOCKED**. FIOO-021/022 are DONE, but the Main Live same-turn requirement is not met. No evidence yet shows a real Gemini Live Interactions v1beta session, model-originated RKB CLI calls, matching function_result/call_id with distinct CLI UUIDs, latest Dataset-backed read-only PG passages/source provenance, terminal interaction completion and accurate usage receipt.
+- Only after the same FIOO-020 work item passes its remaining shared-runtime/concurrency gates, completes its exact Notebook/history-test change and is explicitly released may FIOO-015 take the serialized Main runtime path. Then require this task's own real Main Live same-turn evidence; PR #203/#204, CI or isolated tests are not substitutes.
+- One-time VK go-live remains a separate unsatisfied acceptance. This planner changed no product source, Notebook, provider, Kaggle, DB/Dataset/SQLite/SQL, or VK state; owner contacts 0; `goal_done=false`.
+
+---
+
 ## CURRENT PLANNER OVERRIDE — 2027-01-02T09:12Z — FIOO-020 shared-source fix merged; installed runtime/readback remains open
 
 This supersedes only the lower 08:41Z description of the shared Direct Ops source-routing defect as still unfixed. It does not waive FIOO-015's real Main Live same-turn acceptance or the one-time VK go-live acceptance.
