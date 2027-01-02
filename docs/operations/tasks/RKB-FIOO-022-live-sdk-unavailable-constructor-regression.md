@@ -1,3 +1,13 @@
+## CURRENT OVERRIDE — 2027-01-02T03:47Z — clean task-keyed Source Handoff staged; READY for one-shot dispatch
+
+- Canonical repo `onedayonemasterpiece/rkb-comment@main`; exact no-ref base `7130cd9def221011f54b090bdac0878cad69f1c6`.
+- Stable task key `RKB-FIOO-022`; child request ID `rkb-fioo022-sdk-constructor-negative-test-20270102T0346Z-e9210a39-r1`; staging request key `rkb-fioo022-sdk-constructor-negative-test-20270102T0346Z-e9210a39-r1-stage`.
+- Source Handoff stage operation `op_23fbe9ffd7430681692a75e9`; selector `handoff:src_7c5af525d0aa448339ec0d08`; base-only empty patch SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; no changed files.
+- Exact selector readback: detached HEAD/base `7130cd9def221011f54b090bdac0878cad69f1c6`; clean, zero staged/unstaged/untracked/conflicts, scan complete; tracked workspace digest `0605242c3d7de2daba96ead0e3e6a33a1db62c8bdaa32bd0b2f168800be9c15d`.
+- Pinned source `google_ai/client.py` raw SHA-256 `5c09683fa33d38e6f9a87deeed30d051d6cea75ee203d8bd6ba2c258daca3a59`; sole writable test `tests/test_google_ai_live_sdk_client.py` raw SHA-256 `4c780baec7f8c4a789c4c9518a3fa5de3d9d67772e0f94cdc9b3eb19b0df2f36`.
+- The current test covers successful construction and missing-key fail-closed. Add only the missing-SDK and non-callable-Client fake negative cases. Expected existing exception is `ProviderError` (see `google_ai/client.py` factory and `google_ai/exceptions.py`); the constructor must not be called in either failure case.
+- No child job has started yet. Next: atomic READY→DISPATCHED registry reservation, task-specific Slack reservation in the active root, then immediate desktop `chatgpt_start` with this exact request ID. Child must post its own TASK CLAIM + CHANGE START before edits.
+
 # RKB-FIOO-022 — Offline regression for unavailable Gemini Live SDK constructor
 
 **Problem Key:** `inference.gemini-live.sdk-unavailable-constructor-regression`
@@ -6,7 +16,7 @@
 
 **Sponsor:** FIOO
 
-**Status:** READY
+**Status:** DISPATCHED (registry is authoritative)
 
 ## Observed problem and root cause
 
