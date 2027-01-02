@@ -107,6 +107,7 @@ def test_main_notebook_pins_and_writes_the_full_funnel_from_same_run_artifacts()
     assert sources[helper_path] == helper_bytes.decode("utf-8")
 
     ast.parse(cell7)
+    assert cell7.index("_funnel_markdown_path =") < cell7.index('print(json.dumps({')
     for evidence in (
         "from scripts.production.rkb_pipeline_funnel import",
         "checkpoint_manifest_path.read_bytes()",
