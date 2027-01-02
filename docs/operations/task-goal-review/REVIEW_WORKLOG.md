@@ -7801,3 +7801,52 @@ All three rows were status=sent / model_status=done / execution=done. Launcher r
 
 - SYSTEMIC_ISSUES_AND_EXPERIMENTS.md addendum read back byte-for-byte: blob 9917c9e917a83adfd260028e569aa752dfece1ea; commit dafb3c96cd175ab58801ac84979c2a8b08d3758a.
 - This append is the final review-file write. Record resulting Worklog blob and final canonical main commit after readback. README was not changed. Review Goal remains open; goal_done=false.
+
+
+## Review-window addendum — 2027-01-02T15:39:04.163Z — exact-surface reconciliation; H1/H2 unchanged; NO CHANGE
+
+**Review Launcher job:** `243f639f-4fca-42ac-9e67-a2a4d8611c3a`; `chatgpt_report(status=started)` returned `ok=true`.  
+**Observed Launcher snapshot:** `2027-01-02T15:39:04.163Z`; bounded window `12:39:04.163Z–15:39:04.163Z`, 180 minutes / 300-row limit; only exact `related_id=rkb-comments-tasks` rows were used.  
+**Canonical source:** `onedayonemasterpiece/rkb-comment@main`, HEAD `5263ab2c4b8cbefea45dcdde98c5f28e78e26d23`. Registry blob `967a752cbe9bb625ab80250962cf7944172d5cd0`; Product Completion Plan blob `7af8e28c256c15b26acb1ec38e9e5d2f6c6bb69b`. Main advanced 36 commits from the previous observed HEAD `02c2755dc51b0f1ab5dde5df024e648cc8fe880c`; that repository movement is not attributed to the task-goal windows below.  
+**Review-document source blobs before this append:** README `290a7b8b62570604fae679c46802d9a60d72f52a`; Worklog `69fd1c4c2a4e57da0590e379021616cb0bba533c`; issue ledger `9917c9e917a83adfd260028e569aa752dfece1ea`. README and issue ledger were not changed.
+
+### Executor Goal and watermark
+
+- Current `rkb-comments-tasks` status readback: `enabled=true`, `state=active`, lane `tasks`, interval **8 minutes**, device `desktop`, `done_at=null`; `run_count=501`; `last_job_id=bde9d41c-751b-4545-8de7-f8b35fe66eff`; `last_started_at=2027-01-02T15:30:44.863Z`; `next_launch_at=2027-01-02T15:38:44.863Z`. The current saved prompt is **27,905 characters**. Its exact diff from the preceding 26,480-character checkpoint is UNKNOWN; current owner text was preserved. No prompt or Goal metadata update was attempted.
+- Authorized Slack increment: channel `C0C8RT9JB2P`, root `1798468236.395289`, oldest `1798901971.893319`, limit 1000. Returned four new messages, newest `1798903951.566269`, `has_more=false`, empty cursor. All four are Global Driver role messages; none is a task-goal claim/result. New Slack watermark: `1798903951.566269`. No alternate root or historical thread was read.
+- The Launcher does not expose `delivered_at`; delivery times remain UNKNOWN. `reported_at` below is retained as a report marker, not substituted for delivery time.
+
+### Three newly terminal task-goal windows — UNVERIFIED
+
+All three records show `status=sent / model_status=done / execution=done`. Their generic Launcher result note is delivery/UI metadata, not evidence of task execution. Their exact task IDs, decision-time task states, selected/parked alternatives, substantive actions, artifacts/tests/operations/receipts, task-specific Slack result, canonical task readback and downstream effects are unavailable in the authorized evidence surfaces. Classify them **UNVERIFIED**; this is an attribution limit, not a claim that no work occurred.
+
+| Launcher job ID | Scheduled UTC | Created / claimed UTC | Report marker UTC | Model start → finish UTC | Browser action ms | Model work ms | Elapsed ms |
+|---|---|---|---|---|---:|---:|---:|
+| `cd2224a9-c4a4-440f-ac58-94bb1c90219c` | 15:03:39.931 | 14:55:46.229 / 14:55:56.698 | 15:04:13.235 | 15:04:17.737 → 15:32:22.723 | 496,537 | 1,684,986 | 2,196,494 |
+| `195f9093-5b83-44d6-b369-16d865ef846e` | 15:12:13.235 | 15:04:48.740 / 15:04:58.565 | 15:12:53.998 | 15:12:57.995 → 15:30:27.232 | 475,433 | 1,049,237 | 1,538,492 |
+| `6488e264-b6e5-42c7-a81d-ff32fce84676` | 15:20:53.998 | 15:13:51.620 / 15:13:58.337 | 15:21:37.125 | 15:21:51.514 → 15:38:08.930 | 458,788 | 977,416 | 1,457,310 |
+
+- `1435b3f9-470b-4998-8c22-9942f1f251c1` was `sent / started / execution=started` at observation; model finish UNKNOWN. It is **INCOMPLETE**. `bde9d41c-751b-4545-8de7-f8b35fe66eff` was `claimed / not_started`; delivery and model timestamps UNKNOWN. It is **INCOMPLETE**. Neither was polled or scored.
+- New completed reviewable sample: **3**; PRODUCT_ADVANCE=0, EVIDENCE_ADVANCE=0, UNVERIFIED=3. Supporting measures only: substantive share (0/3), value-bearing delivery (0/3), evidence completeness (0/3). These figures are not a deliverable or proof of zero private work.
+
+### H1 / ORG-001 — no evaluation transition
+
+H1 remains **PENDING, 2/3 qualifying post-change exposures** under the current review checkpoint. None of the three new windows has an attributable task identity or proves the complete discriminator: an already-RUNNING external runtime, an independently executable sibling passing ownership and immediate-executability, and a verified same-window pivot. No new H1 exposure or decisive counterexample is evidenced. Preserve the existing prompt correction; no second edit or reversion.
+
+### H2 / ORG-002 owner-proposed value/unlock hypothesis — immediate reassessment; no reopen trigger
+
+**Initial assessment requested by the owner:** **COUNTERARGUMENT DOMINATES / NO COMPETING EXECUTABLE CANDIDATE / INCONCLUSIVE.** This is an immediate reconciliation of the named historical signals and current main graph, not a new qualifying decision point and not a prompt-change justification.
+
+- Historical job `881530ec-e876-49fb-ba12-84b5d3621498` was already reconciled and is not rescored. Its task-specific claims/progress `1798630542.708749` and `1798630771.238129` show read-only RKB-METRIC-001 v37 raw-output/source reconciliation; no metric-code defect or higher-leverage root demonstrably passed over. Apparent alternatives were gated by then-current owner/runtime/input, permission, missing measured-defect or corpus prerequisites. Its same-time candidate/ownership snapshot was incomplete.
+- Historical job `5ae233d4-61a2-4208-9016-8a378771e606` was already reconciled and is not rescored. It produced the RKB-VK-001 packet-scope correction, commit `eb68d364756300a731b567e9489cdaace4a6c9e1`, packet blob then `4d685df3faae931c384ef959153a4ec2f0903f8e`. The apparent P0 RKB-METRIC-001 alternative had a task-specific writer result `1798630771.238129` about 2m26s before this window's model start; that is evidence of a recent writer, not a proven free competitor. INT-001, FIOO-005 and EXP-003 were owner/runtime/permission/corpus gated. The exact same-time candidate/ownership snapshot is UNKNOWN.
+- Current-main graph reinforces the counterargument, without retroactively substituting current status for historical decision-time evidence: RKB-METRIC-001 is `NO_CHANGE` after sponsor acceptance; RKB-VK-001 is `BLOCKED` on an exact positive-post locator and authorized identity-preserving reader; RKB-FIOO-020 remains `BLOCKED` on authoritative loaded bridge identity plus release/completion of its preserved same-work Main writer `work_8588c74fb04618fcdfd2f696`; RKB-FIOO-015 remains downstream-blocked on the FIOO-020 identity/release condition. FIOO-010/011 are respectively DISPATCHED/DRAFT with exact Main workspace/one-writer prerequisites; FIOO-019, MAIN-010 and EXP-008 are already owned in-progress branches; SCREEN-002 remains blocked at protected `secret_path` for its separate SQLite/source-completeness closure, while 20 full originals remain available for independent caller work; SCREEN-005 is DONE; INFER-001 and PROD-001 are DRAFT. No pair of materially different candidates is evidenced as simultaneously passing both ownership and immediate-executability.
+- The three new terminal windows above add **zero attributable H2 decision points**. They do not reopen the previously closed owner-proposed H2 follow-on under the top-level stop/reopen rule: no fresh timestamped selection snapshot or counterexample appeared. Preserve its prior **CLOSED — INCONCLUSIVE** disposition; do not rescore the two historical windows or treat these unverified windows as decision exposures. This does not resolve the original ORG-002 experiment differently; it remains **RESOLVED / REJECTED — COUNTERARGUMENT DOMINATES (3/3)**.
+- H2 would reopen only on a fresh task-goal decision proving two or more materially different candidates both passed contemporaneous ownership and immediate-executability, with selected vs parked action and evidence-based expected contribution, downstream unlock leverage, effort and confidence; the selected action must later be tied to canonical artifact, actual dependency removal and downstream READY/actionability. Owner/runtime gates and present-day graph snapshots alone do not satisfy this condition.
+
+### Single intervention path: NO CHANGE
+
+No executor prompt patch: the 27,905-character current owner revision is preserved; H1 has no new qualifying evaluation point; H2 has no demonstrated skipped executable root; prior H2 follow-on stop condition remains closed. No task-goal prompt/metadata or parent-Goal change. No product task was selected, claimed, dispatched, executed, accepted, reprioritized or modified by this review. No runtime, provider, Kaggle, VK, PostgreSQL, Dataset, SQLite, PR, code/test or coordination-infrastructure side effect was made. Review overhead and any displacement of task-goal execution remain UNKNOWN.
+
+**Next decision-changing evidence:** for H1, one naturally completed window with the exact running-runtime + executable-sibling + same-window-pivot combination (or decisive counterexample); for H2, only the fresh qualifying multi-candidate decision and subsequent canonical gate-removal/downstream-READY proof described above. Otherwise retain the current decisions without repetitive checks.
+
+**Persistence:** README unchanged at blob `290a7b8b62570604fae679c46802d9a60d72f52a`; issue ledger unchanged at blob `9917c9e917a83adfd260028e569aa752dfece1ea`. This append-only Worklog update is the only review-document write in this window. Record its resulting blob SHA and final canonical main commit SHA after readback. Review Goal remains open; `goal_done=false`.
